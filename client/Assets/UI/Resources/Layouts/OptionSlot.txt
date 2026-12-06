@@ -1,0 +1,16 @@
+# OptionSlot, from Exalt resources.assets (export_ui_layout.py)
+N	0	-1	OptionSlot	1	0,0,0,0	0.5,0.5	700,32	0,0	1,1	0
+C	Image	Color=#8d8d8d00	RaycastTarget=1	Sprite=sprite:pixel	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+C	Button	Transition=1	Colors.NormalColor=#ffffffff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#c8c8c880	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=1	TargetGraphic=@0:Image
+C	LayoutElement	IgnoreLayout=0	MinWidth=-1	MinHeight=-1	PreferredWidth=-1	PreferredHeight=40	FlexibleWidth=-1	FlexibleHeight=-1	LayoutPriority=1
+B	UI.Slots.Options.OptionSlot	optionName=@5:TextMeshProUGUI	optionKey=@3:TextMeshProUGUI	optionButton=@0:Button
+N	1	0	Name Background	1	0,0,0.571,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:options_field_01	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	2	0	Input Value Background	1	0.575,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:options_field_02	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	3	2	Input Value	1	0,0,1,1	0.5,0.5	0,-2	0,-1	1,1	0
+C	TextMeshProUGUI	RaycastTarget=0	text=W	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#ffffffff	fontSize=24	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=2	VerticalAlignment=512	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0.132,0,1.328,0
+N	4	3	TMP SubMeshUI [DisposableDroidBB SDF Material + DisposableDroidBB_bld SDF Atlas]	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	TMP_SubMeshUI	RaycastTarget=1
+N	5	0	Name	1	0,0,0.571,1	0,0.5	-16,0	16,0	1,1	0
+C	TextMeshProUGUI	RaycastTarget=0	text=Move Up	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#a0a0a0ff	fontSize=24	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=1	VerticalAlignment=4096	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0,0,-0.014,0

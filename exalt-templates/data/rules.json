@@ -1,0 +1,1864 @@
+{
+ "build": "62f17777a",
+ "version": "7.3.0.1.0",
+ "profiles": {
+  "data": {
+   "drop": [],
+   "attrs": null,
+   "key_display": true,
+   "dye_bit": true,
+   "parts": false
+  },
+  "items": {
+   "drop": [
+    "EnchantmentSlots",
+    "UniqueID",
+    "feedPower",
+    "Track",
+    "DropTradable",
+    "Rarity"
+   ],
+   "attrs": [
+    "type",
+    "id"
+   ],
+   "key_display": true,
+   "dye_bit": true,
+   "parts": true
+  },
+  "items_rarity": {
+   "drop": [
+    "EnchantmentSlots",
+    "UniqueID",
+    "feedPower",
+    "Track",
+    "DropTradable"
+   ],
+   "attrs": [
+    "type",
+    "id"
+   ],
+   "key_display": true,
+   "dye_bit": true,
+   "parts": true
+  },
+  "pets": {
+   "drop": [
+    "EnchantmentSlots",
+    "UniqueID",
+    "Track",
+    "DropTradable"
+   ],
+   "attrs": [
+    "type",
+    "id"
+   ],
+   "key_display": true,
+   "dye_bit": false,
+   "parts": false,
+   "types": {
+    "0xC6136": "0xC616"
+   }
+  },
+  "gravestone": {
+   "drop": [
+    "Gravestone",
+    "SecretGravestone",
+    "ItemTier",
+    "ThemeName",
+    "Description"
+   ],
+   "attrs": null,
+   "key_display": false,
+   "dye_bit": false,
+   "parts": false,
+   "class": "GameObject"
+  },
+  "emote": {
+   "drop": [],
+   "attrs": null,
+   "key_display": false,
+   "dye_bit": false,
+   "parts": true,
+   "builder": "emote"
+  },
+  "raw": {
+   "drop": [],
+   "attrs": null,
+   "key_display": false,
+   "dye_bit": false,
+   "parts": false
+  }
+ },
+ "sheets": {
+  "chars16x16dEncounters": "exaltChars16x16dEncounters",
+  "chars16x16dEncounters2": "exaltChars16x16dEncounters2",
+  "chars16x16dMountains1": "exaltChars16x16dMountains1",
+  "chars16x16rEncounters": "exaltChars16x16rEncounters",
+  "chars8x8dBeach": "exaltChars8x8dBeach",
+  "chars8x8dEncounters": "exaltChars8x8dEncounters",
+  "chars8x8dHero1": "exaltChars8x8dHero1",
+  "chars8x8rEncounters": "exaltChars8x8rEncounters",
+  "chars8x8rHero2": "exaltChars8x8rHero2",
+  "chars8x8rHigh": "exaltChars8x8rHigh",
+  "chars8x8rPets1": "exaltChars8x8rPets1",
+  "entranceEffectsObjects": "entranceEffectsIcons",
+  "lofiChar16x16": "exaltLofiChar16x16",
+  "lofiChar216x16": "exaltLofiChar216x16",
+  "lofiChar28x8": "exaltLofiChar28x8",
+  "lofiChar8x8": "exaltLofiChar8x8",
+  "lofiCharBig": "exaltLofiCharBig",
+  "lofiEnvironment": "exaltLofiEnvironment",
+  "lofiEnvironment2": "exaltLofiEnvironment2",
+  "lofiEnvironment3": "exaltLofiEnvironment3",
+  "lofiInterface2": "exaltLofiInterface2",
+  "lofiInterfaceBig": "exaltLofiInterfaceBig",
+  "lofiObj": "exaltLofiObj",
+  "lofiObj2": "exaltLofiObj2",
+  "lofiObj3": "exaltLofiObj3",
+  "lofiObj4": "exaltLofiObj4",
+  "lofiObj5": "exaltLofiObj5",
+  "lofiObj6": "exaltLofiObj6",
+  "lofiObjBig": "exaltLofiObjBig",
+  "lofiProjs": "exaltLofiProjs",
+  "lofiProjsBig": "exaltLofiProjsBig",
+  "players": "exaltPlayers"
+ },
+ "parts": {
+  "UGCSetpieceObjects16x16": [
+   [
+    8,
+    "UGCSetpieceObjects16x16"
+   ],
+   [
+    16,
+    "UGCSetpieceObjects16x16Big16"
+   ]
+  ],
+  "archbishopObjects16x16": [
+   [
+    8,
+    "archbishopObjects16x16"
+   ],
+   [
+    16,
+    "archbishopObjects16x16Big16"
+   ]
+  ],
+  "d2LofiObjEmbed": [
+   [
+    8,
+    "d2LofiObjEmbed"
+   ],
+   [
+    16,
+    "d2LofiObjEmbedBig16"
+   ]
+  ],
+  "d3LofiObjBigEmbed": [
+   [
+    8,
+    "d3LofiObjBigEmbed"
+   ],
+   [
+    16,
+    "d3LofiObjBigEmbedBig16"
+   ]
+  ],
+  "entranceEffectsObjects": [
+   [
+    8,
+    "entranceEffectsIcons"
+   ],
+   [
+    16,
+    "entranceEffectsIconsBig16"
+   ]
+  ],
+  "lofiObj2": [
+   [
+    8,
+    "exaltLofiObj2"
+   ],
+   [
+    16,
+    "exaltLofiObj2Big16"
+   ]
+  ],
+  "lofiObj3": [
+   [
+    8,
+    "exaltLofiObj3"
+   ],
+   [
+    16,
+    "exaltLofiObj3Big16"
+   ]
+  ],
+  "lofiObj4": [
+   [
+    8,
+    "exaltLofiObj4"
+   ],
+   [
+    16,
+    "exaltLofiObj4Big16"
+   ]
+  ],
+  "lofiObj5": [
+   [
+    8,
+    "exaltLofiObj5"
+   ],
+   [
+    16,
+    "exaltLofiObj5Big16"
+   ]
+  ],
+  "lofiObj": [
+   [
+    8,
+    "exaltLofiObj"
+   ],
+   [
+    16,
+    "exaltLofiObjBig16"
+   ],
+   [
+    32,
+    "exaltLofiObjBig32"
+   ]
+  ],
+  "lofiProjs": [
+   [
+    8,
+    "exaltLofiProjs"
+   ],
+   [
+    16,
+    "exaltLofiProjsBig16"
+   ]
+  ],
+  "gen3SetObjects": [
+   [
+    8,
+    "gen3SetObjects"
+   ],
+   [
+    16,
+    "gen3SetObjectsBig16"
+   ]
+  ],
+  "iceCitadelObjects8x8": [
+   [
+    8,
+    "iceCitadelObjects8x8"
+   ],
+   [
+    16,
+    "iceCitadelObjects8x8Big16"
+   ]
+  ],
+  "lofiObj5new": [
+   [
+    8,
+    "lofiObj5new"
+   ],
+   [
+    16,
+    "lofiObj5newBig16"
+   ]
+  ],
+  "lofiObjShiny": [
+   [
+    8,
+    "lofiObjShiny"
+   ],
+   [
+    16,
+    "lofiObjShinyBig16"
+   ]
+  ],
+  "nightmatterRiftObjects8x8": [
+   [
+    8,
+    "nightmatterRiftObjects8x8"
+   ],
+   [
+    16,
+    "nightmatterRiftObjects8x8Big16"
+   ]
+  ],
+  "oryxHordeObjects8x8": [
+   [
+    8,
+    "oryxHordeObjects8x8"
+   ],
+   [
+    16,
+    "oryxHordeObjects8x8Big16"
+   ]
+  ],
+  "steamworksObjects8x8": [
+   [
+    8,
+    "steamworksObjects8x8"
+   ],
+   [
+    16,
+    "steamworksObjects8x8Big16"
+   ]
+  ]
+ },
+ "places": {
+  "UGCSetpieceObjects16x16": {
+   "80": [
+    "UGCSetpieceObjects16x16Big16",
+    "80"
+   ]
+  },
+  "playerskins32": {
+   "8": [
+    "playerskins32Small16",
+    "1"
+   ],
+   "9": [
+    "playerskins32Small16",
+    "2"
+   ],
+   "1": [
+    "playerskins32Small16",
+    "0"
+   ],
+   "6": [
+    "playerskins32Big40",
+    "0"
+   ]
+  },
+  "playerskins": {
+   "806": [
+    "playerskinsBig16",
+    "0"
+   ],
+   "865": [
+    "playerskinsBig9",
+    "6"
+   ],
+   "851": [
+    "playerskinsBig9",
+    "0"
+   ],
+   "860": [
+    "playerskinsBig9",
+    "4"
+   ],
+   "853": [
+    "playerskinsBig9",
+    "2"
+   ],
+   "858": [
+    "playerskinsBig9",
+    "3"
+   ],
+   "866": [
+    "playerskinsBig9",
+    "7"
+   ],
+   "852": [
+    "playerskinsBig9",
+    "1"
+   ],
+   "862": [
+    "playerskinsBig9",
+    "5"
+   ],
+   "874": [
+    "playerskinsBig9",
+    "8"
+   ],
+   "889": [
+    "playerskinsBig9",
+    "9"
+   ],
+   "894": [
+    "playerskinsBig24",
+    "0"
+   ],
+   "1020": [
+    "playerskinsBig16",
+    "2"
+   ],
+   "909": [
+    "playerskinsBig24",
+    "1"
+   ],
+   "910": [
+    "playerskinsBig24",
+    "2"
+   ],
+   "911": [
+    "playerskinsBig24",
+    "3"
+   ],
+   "916": [
+    "playerskinsBig9",
+    "10"
+   ],
+   "925": [
+    "playerskinsBig9",
+    "11"
+   ],
+   "931": [
+    "playerskinsBig9",
+    "12"
+   ],
+   "950": [
+    "playerskinsBig16",
+    "1"
+   ]
+  },
+  "playerskins16": {
+   "85": [
+    "playerskins16Small9",
+    "0"
+   ],
+   "110": [
+    "playerskins16Big24",
+    "0"
+   ],
+   "109": [
+    "playerskins16Big32",
+    "1"
+   ],
+   "124": [
+    "playerskins16Big21",
+    "0"
+   ],
+   "125": [
+    "playerskins16Big23",
+    "0"
+   ]
+  },
+  "chars8x8rPets1": {
+   "295": [
+    "exaltChars8x8rPets1Big16",
+    "0"
+   ],
+   "129": [
+    "exaltChars8x8rPets1Big16",
+    "129"
+   ],
+   "127": [
+    "exaltChars8x8rPets1Big16",
+    "127"
+   ],
+   "128": [
+    "exaltChars8x8rPets1Big16",
+    "128"
+   ],
+   "157": [
+    "exaltChars8x8rPets1Big16",
+    "157"
+   ],
+   "231": [
+    "exaltChars8x8rPets1Big16",
+    "231"
+   ],
+   "302": [
+    "exaltChars8x8rPets1Big16",
+    "1"
+   ],
+   "310": [
+    "exaltChars8x8rPets1Big16",
+    "2"
+   ]
+  },
+  "petsDivine": {
+   "223": [
+    "petsDivineBig32",
+    "0"
+   ],
+   "225": [
+    "petsDivineBig24",
+    "0"
+   ],
+   "226": [
+    "petsDivineBig32",
+    "1"
+   ],
+   "228": [
+    "petsDivineBig32",
+    "2"
+   ],
+   "231": [
+    "petsDivineBig24",
+    "1"
+   ],
+   "232": [
+    "petsDivineBig24",
+    "2"
+   ],
+   "233": [
+    "petsDivineBig24",
+    "3"
+   ],
+   "235": [
+    "petsDivineBig24",
+    "4"
+   ],
+   "236": [
+    "petsDivineBig24",
+    "5"
+   ],
+   "237": [
+    "petsDivineBig24",
+    "6"
+   ],
+   "240": [
+    "petsDivineBig24",
+    "7"
+   ],
+   "241": [
+    "petsDivineBig24",
+    "8"
+   ],
+   "244": [
+    "petsDivineBig24",
+    "9"
+   ],
+   "275": [
+    "petsDivineSmall8",
+    "0"
+   ],
+   "278": [
+    "petsDivineBig24",
+    "10"
+   ],
+   "297": [
+    "petsDivineSmall8",
+    "1"
+   ],
+   "298": [
+    "petsDivineSmall8",
+    "2"
+   ],
+   "299": [
+    "petsDivineSmall8",
+    "3"
+   ],
+   "300": [
+    "petsDivineSmall8",
+    "4"
+   ],
+   "301": [
+    "petsDivineSmall8",
+    "5"
+   ],
+   "302": [
+    "petsDivineSmall8",
+    "6"
+   ],
+   "342": [
+    "petsDivineBig18",
+    "0"
+   ],
+   "344": [
+    "petsDivineSmall8",
+    "7"
+   ],
+   "345": [
+    "petsDivineSmall8",
+    "8"
+   ],
+   "346": [
+    "petsDivineSmall8",
+    "9"
+   ],
+   "347": [
+    "petsDivineSmall8",
+    "10"
+   ],
+   "348": [
+    "petsDivineSmall8",
+    "11"
+   ],
+   "349": [
+    "petsDivineSmall8",
+    "12"
+   ],
+   "350": [
+    "petsDivineSmall8",
+    "13"
+   ],
+   "351": [
+    "petsDivineSmall8",
+    "14"
+   ],
+   "357": [
+    "petsDivineSmall8",
+    "15"
+   ],
+   "358": [
+    "petsDivineSmall8",
+    "16"
+   ],
+   "360": [
+    "petsDivineSmall8",
+    "17"
+   ],
+   "389": [
+    "petsDivineSmall8",
+    "18"
+   ],
+   "390": [
+    "petsDivineSmall8",
+    "19"
+   ],
+   "397": [
+    "petsDivineSmall8",
+    "20"
+   ],
+   "415": [
+    "petsDivineSmall8",
+    "21"
+   ]
+  }
+ },
+ "files": {
+  "exalt_abyss_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_abyss_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_ancient_ruins_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_ancient_ruins_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_arcane_styles.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_bazaar_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_bazaar_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_behaviour_gaps_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_boss_gods_shots.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_candyland_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_cave_treasures_extra_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_cave_treasures_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_cave_treasures_tiles_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_cave_treasures_tiles_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_cnidarian_reef_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_cnidarian_reef_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_crawling_depths_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_crawling_depths_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_creeps.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_cultist_hideout_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_cultist_hideout_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_cursed_library_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_cursed_library_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": false
+  },
+  "exalt_daily_quest_items.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_daily_quest_room_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_davy_jones_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_deadwater_docks_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_deadwater_docks_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_deadwater_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_deadwater_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_decoys.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": false
+  },
+  "exalt_dungeon_portals.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_dungeon_shots.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_dust_items.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_emotes.xml": {
+   "profile": "emote",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_enchant_slots.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_enchantments.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_encounters_b10.xml": {
+   "profile": "items",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_encounters_b24.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_encounters_heroes.xml": {
+   "profile": "items",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_encounters_new_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_enemy_exp.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_enemy_realmscore.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_enemy_shots_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_entrances.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_equipment_sets.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_exaltation_banners_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_forbidden_jungle_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_forestmaze_floor_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_forestmaze_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_forestmaze_portal_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_forestmaze_shots_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_forestmaze_walls_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_forge.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_form_skins.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_freed_ground.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_fungal_cavern_ground.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_fungal_cavern_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_gravestones.xml": {
+   "profile": "gravestone",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_guill_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": false
+  },
+  "exalt_haunted_cemetery_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_haunted_cemetery_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_haunted_cemetery_portal_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_haunted_cemetery_shots_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_helper_dialogs.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_heroes_extra_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_heroic_udl_enemies_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_heroic_udl_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_heroic_udl_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_hidden_interregnum_map_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_hidden_interregnum_map_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_hidden_interregnum_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_hive_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_hive_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_ice_sculptor_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_infernal_abyss_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_infernal_abyss_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": false
+  },
+  "exalt_inner_workings_ground.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_inner_workings_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_item_extras.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_items_abilities.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_items_armor.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_items_blueprints.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_items_consumables.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_items_cosmetics.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_items_crystals.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_items_keys.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_items_marks.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_items_materials.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_items_other.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_items_petfood.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_items_pets.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_items_procs.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_items_projectiles.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_items_rings.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_items_shards.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_items_skins.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_items_styles.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_items_tokens.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_items_unlockers.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_items_usables.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_items_wares.xml": {
+   "profile": "items_rarity",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_items_weapons.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_kogbold_ground.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_kogbold_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_lost_halls_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_lost_halls_keys_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_lost_halls_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": false
+  },
+  "exalt_mad_lab_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": false
+  },
+  "exalt_magicwoods_fountain_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_magicwoods_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_magicwoods_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": false
+  },
+  "exalt_marble_colossus_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_moonlight_village_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_moonlight_village_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_nexus_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_nexus_info_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_nexus_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_ocean_trench_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_ocean_trench_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_oryx_infested_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_oryx_infested_shots_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_oryx_sanctuary_archbishop_objects.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_oryx_sanctuary_archbishop_shots_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_oryx_sanctuary_barriers.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_oryx_sanctuary_doors_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_oryx_sanctuary_east_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_oryx_sanctuary_east_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_oryx_sanctuary_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_oryx_sanctuary_north_objects.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_oryx_sanctuary_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_oryx_sanctuary_shots_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_oryx_sanctuary_south_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_oryx_sanctuary_south_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_oryx_wine_cellar_sanctuary_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_oryxmania_arena_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_oryxmania_crab_cnidaria_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": false
+  },
+  "exalt_parasite_chambers_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_parasite_den_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_parasite_den_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_pet_objects.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_pets.xml": {
+   "profile": "pets",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_petyard_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_petyard_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_pirate_cave_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_pirate_cave_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_player_stats.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_proc_objects.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_puppet_encore_enemies_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": false
+  },
+  "exalt_puppet_encore_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_puppet_encore_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": false
+  },
+  "exalt_puppet_theatre_enemies_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_puppet_theatre_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_puppet_theatre_projectiles_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_adept_veteran.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_b26_behemoth.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_realm_b26_cityrat.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": false
+  },
+  "exalt_realm_b26_goblin.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_realm_b26_mvshrine.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_b26_setpieces.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_b26_temple.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_bare_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_bare_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_beacons.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_realm_biomes_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_crystal_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_decor_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_decor_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_droppers.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_realm_encounters.xml": {
+   "profile": "items",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_realm_event_ground.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_realm_event_ground_mega2.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_realm_event_ground_monolith.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_realm_event_spawners.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_realm_events_mega2_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_events_mega2_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_floral_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_floral_grove_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_floral_grove_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_hallows_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_hallows_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_hero_bosses_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": false
+  },
+  "exalt_realm_heroes_alien_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_heroes_city_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": false
+  },
+  "exalt_realm_heroes_hallows_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_heroes_pieces_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_heroes_pieces_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_heroes_shots_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_jailers.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_realm_lh_plaza_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_lh_plaza_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_maze_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_maze_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_mega_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_risenhell_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_roads_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_roads_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_rookie_missing.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_realm_setpieces_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_sinister_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_retro_forest_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_retro_pirate_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_retro_spiderden_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_secluded_thicket_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_secluded_thicket_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_set_projectiles.xml": {
+   "profile": "items",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_skins.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_snakepit_enemies_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_snakepit_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_snakepit_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_soulbound_dust.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_specpen_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_spiderden_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_spiderden_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_spriteworld_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_spriteworld_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": false
+  },
+  "exalt_spriteworld_portal_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_textiles_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": false
+  },
+  "exalt_the_machine_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_the_machine_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": false
+  },
+  "exalt_the_nest_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_the_nest_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": false
+  },
+  "exalt_the_tavern_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_the_tavern_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_the_void_floors_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_the_void_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_the_void_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_third_dimension_ground.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_third_dimension_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_tomb_ground.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": false
+  },
+  "exalt_tomb_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": false
+  },
+  "exalt_toxic_sewers_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_toxic_sewers_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_toxic_sewers_shots_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_undead_lair_enemies_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_undead_lair_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_undead_lair_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_vault_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_vault_objects.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_wardrobe.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_winter_nexus_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_winter_nexus_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_woodland_labyrinth_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_woodland_labyrinth_puke_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_woodland_labyrinth_tiles_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  }
+ }
+}

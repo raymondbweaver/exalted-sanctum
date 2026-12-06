@@ -1,0 +1,97 @@
+using System;
+using System.Collections;
+using UnityEngine;
+
+namespace ExaltedSanctum.Game
+{
+    public sealed partial class GameClient : MonoBehaviour, ICombatHost
+    {
+        private const float HoldSeconds = 2.2f, FadeSeconds = 0.7f;
+        private static readonly Color SplashBack = new Color(0.12f, 0.04f, 0.18f);
+        private bool booting = true, splashSkipped;
+        private Texture2D splashTex;
+        private float splashShownAt, splashReleasedAt = -1f;
+        private int splashPictureFrom = int.MaxValue;
+
+        private void BeginSplash()
+        {
+            splashShownAt = Time.realtimeSinceStartup;
+            var args = Environment.GetCommandLineArgs();
+            splashSkipped = Array.IndexOf(args, "-uicheck") >= 0 || Array.IndexOf(args, "-rendercheck") >= 0 || Array.IndexOf(args, "-audiocheck") >= 0;
+            try
+            {
+                bool forCheck = false;
+                if ((!splashSkipped || forCheck) && AssetFiles.Exists("UI/Menus/Splash.png"))
+                {
+                    splashTex = new Texture2D(2, 2, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+                    splashTex.LoadImage(AssetFiles.ReadBytes("UI/Menus/Splash.png"));
+                }
+            }
+            catch (Exception e) { Debug.LogWarning("Splash: " + e.Message); splashTex = null; }
+        }
+
+        private IEnumerator BootAfterFirstFrame()
+        {
+            yield return new WaitForEndOfFrame();
+            yield return null;
+            double t = LoadTimes.Now;
+            Debug.Log(string.Format(System.Globalization.CultureInfo.InvariantCulture, "[load] data starts {0:0} ms after the process", Time.realtimeSinceStartup * 1000f));
+            var files = GameData.ReadDataFiles();
+            splashPictureFrom = Time.frameCount + 3;
+            var load = System.Threading.Tasks.Task.Run(() => GameData.Load(files));
+            int cap = Application.targetFrameRate, vsync = QualitySettings.vSyncCount, frames = 0;
+            QualitySettings.vSyncCount = 0; Application.targetFrameRate = 30;
+            while (!load.IsCompleted)
+            {
+                frames++;
+                yield return null;
+            }
+            QualitySettings.vSyncCount = vsync; Application.targetFrameRate = cap;
+            if (load.IsFaulted) Debug.LogWarning("The data did not load on a worker (" + load.Exception.GetBaseException().Message + "); loading it here");
+            else bootData = load.Result;
+            Debug.Log(string.Format(System.Globalization.CultureInfo.InvariantCulture, "[load] data: {0:0} ms on a worker, {1} splash frames drawn meanwhile", LoadTimes.Now - t, frames));
+            Boot();
+        }
+
+        private GameData bootData;
+
+        internal bool SplashOver;
+
+        private void BootDone()
+        {
+            booting = false;
+            splashReleasedAt = Time.realtimeSinceStartup;
+        }
+
+        private void DrawSplash(float alpha)
+        {
+            float w = UnityEngine.Screen.width, h = UnityEngine.Screen.height;
+            var old = GUI.color;
+            GUI.color = new Color(SplashBack.r, SplashBack.g, SplashBack.b, alpha);
+            GuiBatch.DrawTexture(new Rect(0, 0, w, h), Texture2D.whiteTexture);
+            if (splashTex != null && (!booting || Time.frameCount >= splashPictureFrom))
+            {
+                float s = Mathf.Max(w / splashTex.width, h / splashTex.height);
+                float dw = splashTex.width * s, dh = splashTex.height * s;
+                GUI.color = new Color(1f, 1f, 1f, alpha);
+                GuiBatch.DrawTexture(new Rect((w - dw) / 2f, (h - dh) / 2f, dw, dh), splashTex);
+            }
+            GUI.color = old;
+        }
+
+        private void DrawSplashFade()
+        {
+            if (splashReleasedAt < 0f || splashSkipped) return;
+            float fadeFrom = Mathf.Max(splashReleasedAt, splashShownAt + HoldSeconds);
+            float t = (Time.realtimeSinceStartup - fadeFrom) / FadeSeconds;
+            if (t >= 1f)
+            {
+                if (splashTex != null) { Destroy(splashTex); splashTex = null; }
+                splashReleasedAt = -1f; splashSkipped = true;
+                return;
+            }
+            DrawSplash(1f - Mathf.Clamp01(t));
+        }
+    }
+}
+// Last modified by raymond at 12:52 AM EST December 6th, 2026

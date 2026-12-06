@@ -1,0 +1,90 @@
+﻿using System;
+using System.Linq;
+using wServer.realm.entities;
+
+namespace wServer.realm.setpieces
+{
+    internal class TempleA : Temple
+    {
+        private readonly Random rand = new Random();
+
+        public override int Size
+        {
+            get { return 60; }
+        }
+
+        public override void RenderSetPiece(World world, IntPoint pos)
+        {
+            var t = new int[Size, Size];
+            var o = new int[Size, Size];
+
+            GenerateFloor(t, rand);
+
+            const int bas = 17;
+            for (int x = 0; x < 20; x++)
+            {
+                o[bas + x, bas] = x == 19 ? 2 : 1;
+                o[bas + x, bas + 1] = 2;
+            }
+            for (int y = 0; y < 20; y++)
+            {
+                o[bas, bas + y] = y == 19 ? 2 : 1;
+                if (y != 0)
+                    o[bas + 1, bas + y] = 2;
+            }
+            for (int x = 0; x < 19; x++)
+            {
+                o[bas + 8 + x, bas + 25] = 2;
+                o[bas + 8 + x, bas + 26] = x == 0 ? 2 : 1;
+            }
+            for (int y = 0; y < 19; y++)
+            {
+                if (y != 18)
+                    o[bas + 25, bas + 8 + y] = 2;
+                o[bas + 26, bas + 8 + y] = y == 0 ? 2 : 1;
+            }
+            o[bas + 5, bas + 5] = 3;
+            o[bas + 21, bas + 5] = 3;
+            o[bas + 5, bas + 21] = 3;
+            o[bas + 21, bas + 21] = 3;
+            o[bas + 9, bas + 9] = 3;
+            o[bas + 17, bas + 9] = 3;
+            o[bas + 9, bas + 17] = 3;
+            o[bas + 17, bas + 17] = 3;
+
+            for (int x = 0; x < Size; x++)
+                for (int y = 0; y < Size; y++)
+                {
+                    if (((x > 5 && x < bas) || (x < Size - 5 && x > Size - bas) ||
+                         (y > 5 && y < bas) || (y < Size - 5 && y > Size - bas)) &&
+                        o[x, y] == 0 && t[x, y] == 1)
+                    {
+                        double r = rand.NextDouble();
+                        if (r > 0.6)
+                            o[x, y] = 4;
+                        else if (r > 0.35)
+                            o[x, y] = 5;
+                        else if (r > 0.33)
+                            o[x, y] = 6;
+                    }
+                }
+
+            int rotation = rand.Next(0, 4);
+            for (int i = 0; i < rotation; i++)
+            {
+                t = SetPieces.rotateCW(t);
+                o = SetPieces.rotateCW(o);
+            }
+
+            Render(this, world, pos, t, o);
+
+            var container = new Container(world.Manager, 0x0501, null, false);
+            Item[] items = chest.GetLoots(world.Manager, 3, 8).ToArray();
+            wServer.logic.loot.Loot.Fill(container, items);
+            container.Move(pos.X + Size/2, pos.Y + Size/2);
+            world.EnterWorld(container);
+
+        }
+    }
+}
+// Last modified by raymond at 12:52 AM EST December 6th, 2026

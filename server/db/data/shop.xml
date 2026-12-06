@@ -1,0 +1,380 @@
+<Shop>
+  <Skins tab="Skins" />
+  <Offer id="midas-luck-box" name="Midas Luck Box" tab="Deals,Utility" gold="450" new="1" guarantee="69" color="#b316b8">
+    <Reward tier="Legendary" rate="2"><Item count="25">Golden Lucky Clover</Item></Reward>
+    <Reward rate="8"><Item count="5">Golden Lucky Clover</Item></Reward>
+    <Reward rate="40"><Item count="3">Golden Lucky Clover</Item></Reward>
+    <Reward rate="50"><Item count="5">Lucky Clover</Item></Reward>
+  </Offer>
+  <Offer id="unlock-the-char-box" name="Unlock The Char Box" tab="Deals,Utility" gold="999" color="#b316b8">
+    <Reward tier="Legendary" rate="2"><Item count="5">Char Slot Unlocker</Item></Reward>
+    <Reward tier="Epic" rate="8"><Item count="4">Char Slot Unlocker</Item></Reward>
+    <Reward tier="Rare" rate="20"><Item count="3">Char Slot Unlocker</Item></Reward>
+    <Reward rate="30"><Item count="2">Char Slot Unlocker</Item></Reward>
+    <Reward rate="40"><Item count="1">Char Slot Unlocker</Item></Reward>
+  </Offer>
+  <Offer id="vault-bundle-pack" name="Vault Bundle Pack" tab="Deals,Utility" gold="2599" was="3000" sale="1" limit="1" color="#155866">
+    <Item count="6">Vault Chest Unlocker</Item>
+  </Offer>
+  <Offer id="char-slots-pack" name="Char Slots Pack" tab="Deals,Utility" gold="2599" was="3000" sale="1" limit="1" color="#c7961c">
+    <Item count="3">Char Slot Unlocker</Item>
+  </Offer>
+  <Offer id="qol-box" name="QoL Box" tab="Deals,Utility" gold="69" color="#b316b8">
+    <Reward tier="Legendary" rate="2"><Item count="1">Backpack</Item><Item count="2">Lucky Clover</Item><Item count="1">Loot Drop Potion</Item><Item count="1">Loot Tier Potion</Item></Reward>
+    <Reward tier="Epic" rate="8"><Item count="1">Lucky Clover</Item><Item count="1">Loot Drop Potion</Item><Item count="1">Loot Tier Potion</Item><Item count="1">XP Booster 1 hr</Item></Reward>
+    <Reward rate="20"><Item count="1">Loot Drop Potion</Item></Reward>
+    <Reward rate="20"><Item count="1">Loot Tier Potion</Item></Reward>
+    <Reward rate="25"><Item count="1">XP Booster 20 min</Item></Reward>
+    <Reward rate="25"><Item count="1">Lucky Clover</Item></Reward>
+  </Offer>
+  <Offer id="ambrosia-pentapack" name="Ambrosia Pentapack" tab="Deals,Food" gold="3749" was="5000" sale="1" color="#e2b51c">
+    <Item count="5">Ambrosia</Item>
+  </Offer>
+  <Offer id="super-ambrosia-box-ii" name="Super Ambrosia Box II" tab="Deals,Food" gold="199" color="#3fc21c">
+    <Reward tier="Legendary" rate="2"><Item count="10">Ambrosia</Item></Reward>
+    <Reward rate="4"><Item count="5">Ambrosia</Item></Reward>
+    <Reward rate="6"><Item count="4">Ambrosia</Item></Reward>
+    <Reward rate="8"><Item count="3">Ambrosia</Item></Reward>
+    <Reward rate="10"><Item count="2">Ambrosia</Item></Reward>
+    <Reward rate="20"><Item count="1">Ambrosia</Item></Reward>
+    <Reward rate="25"><Item count="1">Superburger</Item></Reward>
+    <Reward rate="25"><Item count="1">Power Pizza</Item></Reward>
+  </Offer>
+  <Offer id="reforged-sulphur-box" name="Reforged Sulphur Box" tab="Deals,Forge" gold="149" color="#b316b8">
+    <Reward tier="Legendary" rate="2"><Item count="20">Superior Sulphur</Item><Item count="20">Paramount Sulphur</Item><Item count="20">Exalted Sulphur</Item></Reward>
+    <Reward tier="Epic" rate="6"><Item count="15">Superior Sulphur</Item><Item count="15">Paramount Sulphur</Item><Item count="15">Exalted Sulphur</Item></Reward>
+    <Reward tier="Rare" rate="12"><Item count="10">Superior Sulphur</Item><Item count="10">Paramount Sulphur</Item><Item count="10">Exalted Sulphur</Item></Reward>
+    <Reward rate="20"><Item count="2">Exalted Sulphur</Item></Reward>
+    <Reward rate="20"><Item count="1">Exalted Sulphur</Item></Reward>
+    <Reward rate="20"><Item count="2">Paramount Sulphur</Item></Reward>
+    <Reward rate="20"><Item count="3">Superior Sulphur</Item></Reward>
+  </Offer>
+  <Offer id="woodland-labyrinth-keys" name="Woodland Labyrinth Keys" tab="Deals,Keys" gold="199" color="#7a17c9">
+    <Reward tier="Legendary" rate="2"><Item count="50">Woodland Labyrinth Key</Item></Reward>
+    <Reward tier="Epic" rate="4"><Item count="20">Woodland Labyrinth Key</Item></Reward>
+    <Reward tier="Rare" rate="6"><Item count="1">Lucky Clover</Item><Item count="1">Loot Tier Potion</Item><Item count="1">Greater Sulphur</Item><Item count="1">Loot Drop Potion</Item><Item count="1">XP Booster 1 hr</Item><Item count="1">Backpack</Item></Reward>
+    <Reward rate="6"><Item count="10">Woodland Labyrinth Key</Item></Reward>
+    <Reward rate="10"><Item count="5">Woodland Labyrinth Key</Item></Reward>
+    <Reward rate="12"><Item count="4">Woodland Labyrinth Key</Item></Reward>
+    <Reward rate="15"><Item count="3">Woodland Labyrinth Key</Item></Reward>
+    <Reward rate="20"><Item count="2">Woodland Labyrinth Key</Item></Reward>
+    <Reward rate="25"><Item count="1">Woodland Labyrinth Key</Item></Reward>
+    <Reward pool="1" rate="16.6667"><Item count="1">Lucky Clover</Item></Reward>
+    <Reward pool="1" rate="16.6667"><Item count="1">Loot Tier Potion</Item></Reward>
+    <Reward pool="1" rate="16.6667"><Item count="1">Greater Sulphur</Item></Reward>
+    <Reward pool="1" rate="16.6667"><Item count="1">Loot Drop Potion</Item></Reward>
+    <Reward pool="1" rate="16.6667"><Item count="1">XP Booster 1 hr</Item></Reward>
+    <Reward pool="1" rate="16.6665"><Item count="1">Backpack</Item></Reward>
+  </Offer>
+  <Offer id="moonlight-village-keys" name="Moonlight Village Keys" tab="Deals,Keys" gold="299" color="#7a17c9">
+    <Reward tier="Legendary" rate="2"><Item count="50">Moonlight Village Key</Item></Reward>
+    <Reward tier="Epic" rate="4"><Item count="20">Moonlight Village Key</Item></Reward>
+    <Reward tier="Rare" rate="6"><Item count="1">Lucky Clover</Item><Item count="1">Loot Tier Potion</Item><Item count="1">Greater Sulphur</Item><Item count="1">Loot Drop Potion</Item><Item count="1">XP Booster 1 hr</Item><Item count="1">Backpack</Item></Reward>
+    <Reward rate="6"><Item count="10">Moonlight Village Key</Item></Reward>
+    <Reward rate="10"><Item count="5">Moonlight Village Key</Item></Reward>
+    <Reward rate="12"><Item count="4">Moonlight Village Key</Item></Reward>
+    <Reward rate="15"><Item count="3">Moonlight Village Key</Item></Reward>
+    <Reward rate="20"><Item count="2">Moonlight Village Key</Item></Reward>
+    <Reward rate="25"><Item count="1">Moonlight Village Key</Item></Reward>
+    <Reward pool="1" rate="16.6667"><Item count="1">Lucky Clover</Item></Reward>
+    <Reward pool="1" rate="16.6667"><Item count="1">Loot Tier Potion</Item></Reward>
+    <Reward pool="1" rate="16.6667"><Item count="1">Greater Sulphur</Item></Reward>
+    <Reward pool="1" rate="16.6667"><Item count="1">Loot Drop Potion</Item></Reward>
+    <Reward pool="1" rate="16.6667"><Item count="1">XP Booster 1 hr</Item></Reward>
+    <Reward pool="1" rate="16.6665"><Item count="1">Backpack</Item></Reward>
+  </Offer>
+  <Offer id="ice-tomb-keys" name="Ice Tomb Keys" tab="Deals,Keys" gold="299" color="#7a17c9">
+    <Reward tier="Legendary" rate="2"><Item count="50">Ice Tomb Key</Item></Reward>
+    <Reward tier="Epic" rate="4"><Item count="20">Ice Tomb Key</Item></Reward>
+    <Reward tier="Rare" rate="6"><Item count="1">Lucky Clover</Item><Item count="1">Loot Tier Potion</Item><Item count="1">Greater Sulphur</Item><Item count="1">Loot Drop Potion</Item><Item count="1">XP Booster 1 hr</Item><Item count="1">Backpack</Item></Reward>
+    <Reward rate="6"><Item count="10">Ice Tomb Key</Item></Reward>
+    <Reward rate="10"><Item count="5">Ice Tomb Key</Item></Reward>
+    <Reward rate="12"><Item count="4">Ice Tomb Key</Item></Reward>
+    <Reward rate="15"><Item count="3">Ice Tomb Key</Item></Reward>
+    <Reward rate="20"><Item count="2">Ice Tomb Key</Item></Reward>
+    <Reward rate="25"><Item count="1">Ice Tomb Key</Item></Reward>
+    <Reward pool="1" rate="16.6667"><Item count="1">Lucky Clover</Item></Reward>
+    <Reward pool="1" rate="16.6667"><Item count="1">Loot Tier Potion</Item></Reward>
+    <Reward pool="1" rate="16.6667"><Item count="1">Greater Sulphur</Item></Reward>
+    <Reward pool="1" rate="16.6667"><Item count="1">Loot Drop Potion</Item></Reward>
+    <Reward pool="1" rate="16.6667"><Item count="1">XP Booster 1 hr</Item></Reward>
+    <Reward pool="1" rate="16.6665"><Item count="1">Backpack</Item></Reward>
+  </Offer>
+  <Offer id="key-box" name="Key Box" tab="Deals,Keys" gold="99" color="#7a17c9">
+    <Reward tier="Legendary" rate="2"><Item count="3">Shatters Key</Item></Reward>
+    <Reward tier="Epic" rate="8"><Item count="1">Lost Halls Key</Item></Reward>
+    <Reward tier="Rare" rate="15"><Item count="1">The Nest Key</Item></Reward>
+    <Reward rate="25"><Item count="1">Ocean Trench Key</Item></Reward>
+    <Reward rate="25"><Item count="1">Cursed Library Key</Item></Reward>
+    <Reward rate="25"><Item count="1">Lab Key</Item></Reward>
+  </Offer>
+  <Offer tab="Keys" item="Pirate Cave Key" gold="50" />
+  <Offer tab="Keys" item="Forest Maze Key" gold="50" />
+  <Offer tab="Keys" item="Spider Den Key" gold="50" />
+  <Offer tab="Keys" item="Totem Key" gold="50" />
+  <Offer tab="Keys" item="The Hive Key" gold="50" />
+  <Offer tab="Keys" item="Snake Pit Key" gold="50" />
+  <Offer tab="Keys" item="Sprite World Key" gold="50" />
+  <Offer tab="Keys" item="Ancient Ruins Key" gold="100" />
+  <Offer tab="Keys" item="Magic Woods Key" gold="50" />
+  <Offer tab="Keys" item="Candy Key" gold="200" />
+  <Offer tab="Keys" item="Undead Lair Key" gold="50" />
+  <Offer tab="Keys" item="Theatre Key" gold="50" />
+  <Offer tab="Keys" item="Toxic Sewers Key" gold="50" />
+  <Offer tab="Keys" item="Cursed Library Key" gold="100" />
+  <Offer tab="Keys" item="Lab Key" gold="100" />
+  <Offer tab="Keys" item="Abyss of Demons Key" gold="50" />
+  <Offer tab="Keys" item="Manor Key" gold="50" />
+  <Offer tab="Keys" item="Cemetery Key" gold="100" />
+  <Offer tab="Keys" item="The Machine Key" gold="100" />
+  <Offer tab="Keys" item="TM Key" gold="100" />
+  <Offer tab="Keys" item="Davy&#x27;s Key" gold="100" />
+  <Offer tab="Keys" item="Ocean Trench Key" gold="150" />
+  <Offer tab="Keys" item="Ice Cave Key" gold="100" />
+  <Offer tab="Keys" item="The Crawling Depths Key" gold="100" />
+  <Offer tab="Keys" item="Woodland Labyrinth Key" gold="100" />
+  <Offer tab="Keys" item="Deadwater Docks Key" gold="100" />
+  <Offer tab="Keys" item="Puppet Master&#x27;s Encore Key" gold="150" />
+  <Offer tab="Keys" item="Reef Key" gold="100" />
+  <Offer tab="Keys" item="Parasite Chambers Key" gold="100" />
+  <Offer tab="Keys" item="The Tavern Key" gold="150" />
+  <Offer tab="Keys" item="Sulfurous Wetlands Key" gold="100" />
+  <Offer tab="Keys" item="Mountain Temple Key" gold="100" />
+  <Offer tab="Keys" item="Draconis Key" gold="200" />
+  <Offer tab="Keys" item="Tomb of the Ancients Key" gold="200" />
+  <Offer tab="Keys" item="The Third Dimension Key" gold="150" />
+  <Offer tab="Keys" item="Shaitan&#x27;s Key" gold="100" />
+  <Offer tab="Keys" item="Heroic Undead Lair Key" gold="100" />
+  <Offer tab="Keys" item="Infernal Abyss of Demons Key" gold="100" />
+  <Offer tab="Keys" item="Secluded Thicket Key" gold="200" />
+  <Offer tab="Keys" item="High Tech Terror Key" gold="150" />
+  <Offer tab="Keys" item="Ice Citadel Key" gold="200" />
+  <Offer tab="Keys" item="Fungal Cavern Key" gold="200" />
+  <Offer tab="Keys" item="The Nest Key" gold="200" />
+  <Offer tab="Keys" item="Kogbold Steamworks Key" gold="200" />
+  <Offer tab="Keys" item="Shatters Key" gold="200" />
+  <Offer tab="Keys" item="Lost Halls Key" gold="200" />
+  <Offer tab="Keys" item="Moonlight Village Key" gold="200" />
+  <Offer tab="Keys" item="Spectral Penitentiary Key" gold="200" />
+  <Offer tab="Keys" item="Advanced Kogbold Steamworks Key" gold="200" />
+  <Offer tab="Keys" item="Malogia Key" gold="100" />
+  <Offer tab="Keys" item="Untaris Key" gold="100" />
+  <Offer tab="Keys" item="Forax Key" gold="100" />
+  <Offer tab="Keys" item="Katalund Key" gold="100" />
+  <Offer tab="Keys" item="Neo Malogia Key" gold="150" />
+  <Offer tab="Keys" item="Neo Untaris Key" gold="150" />
+  <Offer tab="Keys" item="Neo Forax Key" gold="150" />
+  <Offer tab="Keys" item="Neo Katalund Key" gold="150" />
+  <Offer tab="Keys" item="Bella&#x27;s Key" gold="200" />
+  <Offer tab="Keys" item="Ice Tomb Key" gold="200" />
+  <Offer tab="Food" item="Soft Drink" gold="30" />
+  <Offer tab="Food" item="Ear of Corn" gold="70" />
+  <Offer tab="Food" item="Egg Omelette" gold="100" />
+  <Offer tab="Food" item="Great Taco" gold="110" />
+  <Offer tab="Food" item="Sliced Yam" gold="120" />
+  <Offer tab="Food" item="Picante Taco" gold="130" />
+  <Offer tab="Food" item="Power Pizza" gold="160" />
+  <Offer tab="Food" item="Mead" gold="200" />
+  <Offer tab="Food" item="Napalm Taco" gold="270" />
+  <Offer tab="Food" item="Gold Bar" gold="280" />
+  <Offer tab="Food" item="Broccoli" gold="300" />
+  <Offer tab="Food" item="French Toast" gold="380" />
+  <Offer tab="Food" item="Roast Biff" gold="400" />
+  <Offer tab="Food" item="Superburger" gold="460" />
+  <Offer tab="Food" item="Strawberry Milkshake" gold="420" />
+  <Offer tab="Food" item="Atomic Taco" gold="580" />
+  <Offer tab="Food" item="Ice Cream" gold="600" />
+  <Offer tab="Food" item="Hot Cross Buns" gold="640" />
+  <Offer tab="Food" item="Banana" gold="720" />
+  <Offer tab="Food" item="Mashed Potatoes" gold="760" />
+  <Offer tab="Food" item="Carrot Cake" gold="800" />
+  <Offer tab="Food" item="Pecan Pie" gold="890" />
+  <Offer tab="Food" item="Apple Pie" gold="1000" />
+  <Offer tab="Food" item="Ambrosia" gold="1000" />
+  <Offer tab="Pets" item="Uncommon Aquatic Egg" gold="300" />
+  <Offer tab="Pets" item="Uncommon Automaton Egg" gold="300" />
+  <Offer tab="Pets" item="Uncommon Avian Egg" gold="300" />
+  <Offer tab="Pets" item="Uncommon Canine Egg" gold="300" />
+  <Offer tab="Pets" item="Uncommon Exotic Egg" gold="300" />
+  <Offer tab="Pets" item="Uncommon Farm Egg" gold="300" />
+  <Offer tab="Pets" item="Uncommon Feline Egg" gold="300" />
+  <Offer tab="Pets" item="Uncommon Humanoid Egg" gold="300" />
+  <Offer tab="Pets" item="Uncommon Insect Egg" gold="300" />
+  <Offer tab="Pets" item="Uncommon Penguin Egg" gold="300" />
+  <Offer tab="Pets" item="Uncommon Reptile Egg" gold="300" />
+  <Offer tab="Pets" item="Uncommon Spooky Egg" gold="300" />
+  <Offer tab="Pets" item="Uncommon Woodland Egg" gold="300" />
+  <Offer tab="Pets" item="Rare Aquatic Egg" gold="1200" />
+  <Offer tab="Pets" item="Rare Automaton Egg" gold="1200" />
+  <Offer tab="Pets" item="Rare Avian Egg" gold="1200" />
+  <Offer tab="Pets" item="Rare Canine Egg" gold="1200" />
+  <Offer tab="Pets" item="Rare Exotic Egg" gold="1200" />
+  <Offer tab="Pets" item="Rare Farm Egg" gold="1200" />
+  <Offer tab="Pets" item="Rare Feline Egg" gold="1200" />
+  <Offer tab="Pets" item="Rare Humanoid Egg" gold="1200" />
+  <Offer tab="Pets" item="Rare Insect Egg" gold="1200" />
+  <Offer tab="Pets" item="Rare Penguin Egg" gold="1200" />
+  <Offer tab="Pets" item="Rare Reptile Egg" gold="1200" />
+  <Offer tab="Pets" item="Rare Spooky Egg" gold="1200" />
+  <Offer tab="Pets" item="Rare Woodland Egg" gold="1200" />
+  <Offer tab="Pets" item="Legendary Aquatic Egg" gold="3500" />
+  <Offer tab="Pets" item="Legendary Automaton Egg" gold="3500" />
+  <Offer tab="Pets" item="Legendary Avian Egg" gold="3500" />
+  <Offer tab="Pets" item="Legendary Canine Egg" gold="3500" />
+  <Offer tab="Pets" item="Legendary Exotic Egg" gold="3500" />
+  <Offer tab="Pets" item="Legendary Farm Egg" gold="3500" />
+  <Offer tab="Pets" item="Legendary Feline Egg" gold="3500" />
+  <Offer tab="Pets" item="Legendary Humanoid Egg" gold="3500" />
+  <Offer tab="Pets" item="Legendary Insect Egg" gold="3500" />
+  <Offer tab="Pets" item="Legendary Penguin Egg" gold="3500" />
+  <Offer tab="Pets" item="Legendary Reptile Egg" gold="3500" />
+  <Offer tab="Pets" item="Legendary Spooky Egg" gold="3500" />
+  <Offer tab="Pets" item="Legendary Woodland Egg" gold="3500" />
+  <Offer id="Rare Aquatic Egg (fame)" tab="Pets" item="Rare Aquatic Egg" fame="3000" />
+  <Offer id="Rare Automaton Egg (fame)" tab="Pets" item="Rare Automaton Egg" fame="3000" />
+  <Offer id="Rare Avian Egg (fame)" tab="Pets" item="Rare Avian Egg" fame="3000" />
+  <Offer id="Rare Canine Egg (fame)" tab="Pets" item="Rare Canine Egg" fame="3000" />
+  <Offer id="Rare Exotic Egg (fame)" tab="Pets" item="Rare Exotic Egg" fame="3000" />
+  <Offer id="Rare Farm Egg (fame)" tab="Pets" item="Rare Farm Egg" fame="3000" />
+  <Offer id="Rare Feline Egg (fame)" tab="Pets" item="Rare Feline Egg" fame="3000" />
+  <Offer id="Rare Humanoid Egg (fame)" tab="Pets" item="Rare Humanoid Egg" fame="3000" />
+  <Offer id="Rare Insect Egg (fame)" tab="Pets" item="Rare Insect Egg" fame="3000" />
+  <Offer id="Rare Penguin Egg (fame)" tab="Pets" item="Rare Penguin Egg" fame="3000" />
+  <Offer id="Rare Reptile Egg (fame)" tab="Pets" item="Rare Reptile Egg" fame="3000" />
+  <Offer id="Rare Spooky Egg (fame)" tab="Pets" item="Rare Spooky Egg" fame="3000" />
+  <Offer id="Rare Woodland Egg (fame)" tab="Pets" item="Rare Woodland Egg" fame="3000" />
+  <Offer tab="Equipment" item="Divine Flail" gold="449" />
+  <Offer tab="Equipment" item="Sword of Splendor" gold="449" />
+  <Offer tab="Equipment" item="Dagger of Sinister Deeds" gold="449" />
+  <Offer tab="Equipment" item="Moonstone Blades" gold="449" />
+  <Offer tab="Equipment" item="Bow of Mystical Energy" gold="449" />
+  <Offer tab="Equipment" item="Longbow of the Morning Spirit" gold="449" />
+  <Offer tab="Equipment" item="Morning Star of Conjuration" gold="449" />
+  <Offer tab="Equipment" item="Wand of Evocation" gold="449" />
+  <Offer tab="Equipment" item="Spellblade of the Heavens Light" gold="449" />
+  <Offer tab="Equipment" item="Staff of the Vital Unity" gold="449" />
+  <Offer tab="Equipment" item="Sadamune" gold="449" />
+  <Offer tab="Equipment" item="Sunset Tachi" gold="449" />
+  <Offer tab="Equipment" item="Archon Sword" fame="600" />
+  <Offer tab="Equipment" item="Infernal Flail" fame="600" />
+  <Offer tab="Equipment" item="Emeraldshard Dagger" fame="600" />
+  <Offer tab="Equipment" item="Verdant Blades" fame="600" />
+  <Offer tab="Equipment" item="Bow of Fey Magic" fame="600" />
+  <Offer tab="Equipment" item="Mystic Longbow" fame="600" />
+  <Offer tab="Equipment" item="Morning Star of the Night" fame="600" />
+  <Offer tab="Equipment" item="Wand of Shadow" fame="600" />
+  <Offer tab="Equipment" item="Spellblade of Corrupt Premonitions" fame="600" />
+  <Offer tab="Equipment" item="Staff of Diabolic Secrets" fame="600" />
+  <Offer tab="Equipment" item="Dragonbone Tachi" fame="600" />
+  <Offer tab="Equipment" item="Ichimonji" fame="600" />
+  <Offer tab="Equipment" item="Mithril Flail" fame="1000" />
+  <Offer tab="Equipment" item="Skysplitter Sword" fame="1000" />
+  <Offer tab="Equipment" item="Agateclaw Dagger" fame="1000" />
+  <Offer tab="Equipment" item="Occult Blades" fame="1000" />
+  <Offer tab="Equipment" item="Bow of Innocent Blood" fame="1000" />
+  <Offer tab="Equipment" item="Crimson Longbow" fame="1000" />
+  <Offer tab="Equipment" item="Morning Star of Harrowing Memories" fame="1000" />
+  <Offer tab="Equipment" item="Wand of Ancient Warning" fame="1000" />
+  <Offer tab="Equipment" item="Spellblade of Starry Insight" fame="1000" />
+  <Offer tab="Equipment" item="Staff of Astral Knowledge" fame="1000" />
+  <Offer tab="Equipment" item="Accursed Tachi" fame="1000" />
+  <Offer tab="Equipment" item="Muramasa" fame="1000" />
+  <Offer tab="Equipment" item="Celebrant Flail" fame="2000" />
+  <Offer tab="Equipment" item="Sword of Acclaim" fame="2000" />
+  <Offer tab="Equipment" item="Bloodshed Blades" fame="2000" />
+  <Offer tab="Equipment" item="Dagger of Foul Malevolence" fame="2000" />
+  <Offer tab="Equipment" item="Bow of Covert Havens" fame="2000" />
+  <Offer tab="Equipment" item="Longbow of the Endless Sky" fame="2000" />
+  <Offer tab="Equipment" item="Morning Star of Repentance" fame="2000" />
+  <Offer tab="Equipment" item="Wand of Recompense" fame="2000" />
+  <Offer tab="Equipment" item="Spellblade of the Sun" fame="2000" />
+  <Offer tab="Equipment" item="Staff of the Cosmic Whole" fame="2000" />
+  <Offer tab="Equipment" item="Masamune" fame="2000" />
+  <Offer tab="Equipment" item="Skyslash Tachi" fame="2000" />
+  <Offer tab="Equipment" item="Griffon Hide Armor" fame="600" />
+  <Offer tab="Equipment" item="Abyssal Armor" fame="600" />
+  <Offer tab="Equipment" item="Robe of the Elder Warlock" fame="600" />
+  <Offer tab="Equipment" item="Hydra Skin Armor" fame="1000" />
+  <Offer tab="Equipment" item="Acropolis Armor" fame="1000" />
+  <Offer tab="Equipment" item="Robe of the Grand Sorcerer" fame="1000" />
+  <Offer tab="Equipment" item="Wyrmhide Armor" fame="2000" />
+  <Offer tab="Equipment" item="Dominion Armor" fame="2000" />
+  <Offer tab="Equipment" item="Robe of the Star Mother" fame="2000" />
+  <Offer tab="Equipment" item="Tome of Renewing" fame="600" />
+  <Offer tab="Equipment" item="Golden Shield" fame="600" />
+  <Offer tab="Equipment" item="Destruction Sphere Spell" fame="600" />
+  <Offer tab="Equipment" item="Seal of the Divine" fame="600" />
+  <Offer tab="Equipment" item="Cloak of the Red Agent" fame="600" />
+  <Offer tab="Equipment" item="Magesteel Quiver" fame="600" />
+  <Offer tab="Equipment" item="Steel Helm" fame="600" />
+  <Offer tab="Equipment" item="Felwasp Toxin" fame="600" />
+  <Offer tab="Equipment" item="Essence Tap Skull" fame="600" />
+  <Offer tab="Equipment" item="Demonhunter Trap" fame="600" />
+  <Offer tab="Equipment" item="Timelock Orb" fame="600" />
+  <Offer tab="Equipment" item="Prism of Figments" fame="600" />
+  <Offer tab="Equipment" item="Cloudflash Scepter" fame="600" />
+  <Offer tab="Equipment" item="Wind Circle" fame="600" />
+  <Offer tab="Equipment" item="Tome of Divine Favor" fame="1000" />
+  <Offer tab="Equipment" item="Mithril Shield" fame="1000" />
+  <Offer tab="Equipment" item="Magic Nova Spell" fame="1000" />
+  <Offer tab="Equipment" item="Seal of the Holy Warrior" fame="1000" />
+  <Offer tab="Equipment" item="Cloak of Endless Twilight" fame="1000" />
+  <Offer tab="Equipment" item="Golden Quiver" fame="1000" />
+  <Offer tab="Equipment" item="Golden Helm" fame="1000" />
+  <Offer tab="Equipment" item="Nightwing Venom" fame="1000" />
+  <Offer tab="Equipment" item="Lifedrinker Skull" fame="1000" />
+  <Offer tab="Equipment" item="Dragonstalker Trap" fame="1000" />
+  <Offer tab="Equipment" item="Banishment Orb" fame="1000" />
+  <Offer tab="Equipment" item="Prism of Phantoms" fame="1000" />
+  <Offer tab="Equipment" item="Scepter of Skybolts" fame="1000" />
+  <Offer tab="Equipment" item="Ice Star" fame="1000" />
+  <Offer tab="Equipment" item="Tome of Holy Guidance" fame="2000" />
+  <Offer tab="Equipment" item="Colossus Shield" fame="2000" />
+  <Offer tab="Equipment" item="Elemental Detonation Spell" fame="2000" />
+  <Offer tab="Equipment" item="Seal of the Blessed Champion" fame="2000" />
+  <Offer tab="Equipment" item="Cloak of Ghostly Concealment" fame="2000" />
+  <Offer tab="Equipment" item="Quiver of Elvish Mastery" fame="2000" />
+  <Offer tab="Equipment" item="Helm of the Great General" fame="2000" />
+  <Offer tab="Equipment" item="Baneserpent Poison" fame="2000" />
+  <Offer tab="Equipment" item="Bloodsucker Skull" fame="2000" />
+  <Offer tab="Equipment" item="Giantcatcher Trap" fame="2000" />
+  <Offer tab="Equipment" item="Planefetter Orb" fame="2000" />
+  <Offer tab="Equipment" item="Prism of Apparitions" fame="2000" />
+  <Offer tab="Equipment" item="Scepter of Storms" fame="2000" />
+  <Offer tab="Equipment" item="Doom Circle" fame="2000" />
+  <Offer tab="Equipment" item="Ring of Paramount Attack" fame="625" />
+  <Offer tab="Equipment" item="Ring of Paramount Defense" fame="625" />
+  <Offer tab="Equipment" item="Ring of Paramount Dexterity" fame="625" />
+  <Offer tab="Equipment" item="Ring of Paramount Health" fame="625" />
+  <Offer tab="Equipment" item="Ring of Paramount Magic" fame="625" />
+  <Offer tab="Equipment" item="Ring of Paramount Speed" fame="625" />
+  <Offer tab="Equipment" item="Ring of Paramount Vitality" fame="625" />
+  <Offer tab="Equipment" item="Ring of Paramount Wisdom" fame="625" />
+  <Offer tab="Equipment" item="Ring of Exalted Attack" fame="1000" />
+  <Offer tab="Equipment" item="Ring of Exalted Defense" fame="1000" />
+  <Offer tab="Equipment" item="Ring of Exalted Dexterity" fame="1000" />
+  <Offer tab="Equipment" item="Ring of Exalted Health" fame="1000" />
+  <Offer tab="Equipment" item="Ring of Exalted Magic" fame="1000" />
+  <Offer tab="Equipment" item="Ring of Exalted Speed" fame="1000" />
+  <Offer tab="Equipment" item="Ring of Exalted Vitality" fame="1000" />
+  <Offer tab="Equipment" item="Ring of Exalted Wisdom" fame="1000" />
+  <Offer tab="Utility" item="Char Slot Unlocker" gold="1000" />
+  <Offer tab="Utility" item="Vault Chest Unlocker" gold="500" />
+  <Offer tab="Utility" item="Forge Chest Unlocker" gold="500" />
+  <Offer tab="Utility" item="Backpack" gold="500" />
+  <Offer tab="Utility" item="Lucky Clover" gold="100" />
+  <Offer tab="Utility" item="Golden Lucky Clover" gold="250" />
+  <Offer tab="Utility" item="Loot Drop Potion" gold="100" />
+  <Offer tab="Utility" item="Loot Tier Potion" gold="100" />
+  <Offer tab="Utility" item="XP Booster 20 min" gold="30" />
+  <Offer tab="Utility" item="XP Booster 1 hr" gold="80" />
+  <Offer tab="Forge" item="Basic Sulphur" gold="60" />
+  <Offer tab="Forge" item="Greater Sulphur" gold="100" />
+  <Offer tab="Forge" item="Superior Sulphur" gold="200" />
+  <Offer tab="Forge" item="Paramount Sulphur" gold="500" />
+  <Offer tab="Forge" item="Exalted Sulphur" gold="800" />
+  <Offer tab="Forge" item="Medium Dust Chest" gold="500" />
+  <Offer tab="Forge" item="Large Dust Chest" gold="1000" />
+  <Offer tab="Forge" item="Gigantic Dust Chest" gold="2000" />
+</Shop>
+<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->

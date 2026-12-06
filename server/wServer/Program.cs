@@ -1,0 +1,147 @@
+using System;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using db;
+using log4net;
+using log4net.Config;
+using wServer.networking;
+using wServer.realm;
+using System.Timers;
+
+namespace wServer
+{
+    internal static class Program
+    {
+        internal static SimpleSettings Settings;
+
+        private static readonly ILog log = LogManager.GetLogger("Server");
+        public static readonly DateTime StartTime = DateTime.Now;
+        public static RealmManager manager = new RealmManager(0, 0);
+
+        public static int serverTPS = 5;
+        public static int serverMaxClients = 100;
+        public static int Port = 2050;
+        public static string serverDatabaseConnString = "Server=127.0.0.1;Database=;uid=;password=;max pool size=30"; 
+
+        [System.Runtime.InteropServices.DllImport("winmm.dll")]
+        private static extern uint timeBeginPeriod(uint uMilliseconds);
+
+        public static string ReleaseVersion()
+        {
+            try { return File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "VERSION")).Trim(); }
+            catch (Exception) { return "?"; }
+        }
+
+        private static void Main(string[] args)
+        {
+            GlobalContext.Properties["LogName"] = "wserver";
+            XmlConfigurator.ConfigureAndWatch(new FileInfo("log4net.config"));
+
+            AppDomain.CurrentDomain.UnhandledException += (s, e) => log.Fatal("Unhandled exception:", e.ExceptionObject as Exception);
+            System.Threading.Tasks.TaskScheduler.UnobservedTaskException += (s, e) =>
+            {
+                log.Error("Unobserved task exception:", e.Exception);
+                e.SetObserved();
+            };
+
+            try { timeBeginPeriod(1); } catch { }
+
+            System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.SustainedLowLatency;
+            wServer.realm.TickProfile.Start();
+
+            Thread.CurrentThread.CurrentCulture = CultureInfo.InvariantCulture;
+            Thread.CurrentThread.Name = "Entry";
+
+            using (Settings = new SimpleSettings("wServer"))
+            {
+                string perfText;
+                Settings.TryGetValue("perfLog", out perfText);
+                PerfLog.Mode = PerfLog.Parse(perfText);
+                serverDatabaseConnString = Settings.GetValue("conn");
+                realm.KeyStars.Read(Settings);
+                int tickMs = Math.Max(50, Settings.GetValue<int>("tickMs", "100"));
+                serverTPS = Math.Max(1, 1000 / tickMs);
+                string oldTps;
+                if (Settings.TryGetValue("tps", out oldTps))
+                    log.WarnFormat("wServer.cfg: 'tps:{0}' is no longer read; the tick is tickMs ({1} ms)", oldTps, 1000 / serverTPS);
+                serverMaxClients = Settings.GetValue<int>("maxClient", "100");
+                wServer.realm.worlds.OryxCastle.InfestedOn = Settings.GetValue<bool>("infestedCastle", "true");
+                try { using (var db = new Database(serverDatabaseConnString)) { db.EnsureSchema(); db.DeleteExpiredGifts(); } }
+                catch (Exception ex) { log.Error("The schema check failed (the columns and tables of server/setup/05 to 09 may be missing)", ex); }
+
+                wServer.realm.worlds.RealmMap.LogChoice();
+                manager = new RealmManager(serverMaxClients, serverTPS);
+
+                manager.Initialize();
+                try { using (var db = new Database(serverDatabaseConnString)) db.MigrateGraveSet(manager.GameData.Wardrobe.SoldStones()); }
+                catch (Exception ex) { log.Error("The gravestone set could not be moved to ownedGraves", ex); }
+                try
+                {
+                    bool migrated;
+                    var classes = manager.GameData.ObjectDescs.Values.Where(d => d.Player).Select(d => d.ObjectType).ToList();
+                    int off;
+                    using (var db = new Database(serverDatabaseConnString)) off = db.CharactersOffClasses(classes, out migrated);
+                    if (off > 0 || !migrated)
+                        log.Warn(off + " living characters are on no class number of the data" + (migrated ? "" : ", and the class move of #710 is not recorded") +
+                            ": stop the servers and run tools/typeids/migrate-db.ps1 -Database <this database> -Apply");
+                }
+                catch (Exception ex) { log.Error("The class number check (#710) failed", ex); }
+                if (Settings.GetValue<bool>("warmup", "true")) Warmup.Run();
+                manager.Run();
+
+                Port = Settings.GetValue<int>("port", "2050");
+                TlsFront.Configure(Settings);
+                var server = new Server(manager, Port);
+
+                Console.CancelKeyPress += (sender, e) => e.Cancel = true;
+
+                server.Start();
+                log.Info("Exalted Sanctum v" + ReleaseVersion() + ": server initialized.");
+                string oldRestart;
+                if (Settings.TryGetValue("restartMinutes", out oldRestart))
+                    log.WarnFormat("wServer.cfg: 'restartMinutes:{0}' is no longer read; the world server does not restart by itself (#988)", oldRestart);
+
+                db.StopSignal.Wait();
+
+                log.Info("Terminating...");
+                server.Stop();
+                manager.Stop();
+                db_Flush();
+                log.Info("Server terminated.");
+            }
+        }
+
+        private static void db_Flush()
+        {
+            if (!DatabaseHandler.WaitForPending(15000))
+                log.Warn("Some database writes were still pending after 15 s.");
+        }
+
+        private static void SaveEveryoneAndExit()
+        {
+            var accounts = new System.Collections.Generic.List<Account>();
+            try
+            {
+                foreach (var c in manager.Clients.Values)
+                {
+                    if (c.Account != null) accounts.Add(c.Account);
+                    c.Save(true);
+                }
+                log.InfoFormat("Restarting: saved and released {0} accounts", accounts.Count);
+                db_Flush();
+                using (var conn = new Database(serverDatabaseConnString))
+                    foreach (var acc in accounts) conn.UnlockAccount(acc);
+            }
+            catch (Exception ex) { log.Error("Save before restart failed:", ex); }
+            Environment.Exit(-1);
+        }
+
+        internal static void AutoRestartc(object sender, ElapsedEventArgs e)
+        {
+            SaveEveryoneAndExit();
+        }
+    }
+}
+// Last modified by raymond at 12:52 AM EST December 6th, 2026

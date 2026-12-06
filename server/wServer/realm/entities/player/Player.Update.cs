@@ -1,0 +1,422 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using wServer.networking.svrPackets;
+using wServer.realm.terrain;
+
+namespace wServer.realm.entities
+{
+    public partial class Player
+    {
+        public const int RADIUS = 15;
+
+        int Radius { get { var w = Owner; return w != null ? w.SightRadius : RADIUS; } }
+
+        int mapWidth, mapHeight;
+
+        HashSet<Entity> clientEntities = new HashSet<Entity>();
+        internal bool HasOnClient(Entity e) { return clientEntities.Contains(e); }
+        HashSet<IntPoint> clientStatic = new HashSet<IntPoint>(new IntPointComparer());
+        List<IntPoint> SightTiles = new List<IntPoint>();
+
+        bool sightIsCircle = true;
+        int sightCX, sightCY;
+        readonly HashSet<IntPoint> sightFillSet = new HashSet<IntPoint>(new IntPointComparer());
+        readonly List<IntPoint> fillTiles = new List<IntPoint>();
+        readonly HashSet<IntPoint> fillFloor = new HashSet<IntPoint>(new IntPointComparer());
+        readonly Queue<IntPoint> fillQueue = new Queue<IntPoint>();
+        int fillX = int.MinValue, fillY, fillDelay;
+
+        bool SightContains(int x, int y)
+        {
+            if (sightIsCircle)
+            {
+                int dx = x - sightCX, dy = y - sightCY;
+                return dx * dx + dy * dy <= Radius * Radius;
+            }
+            return sightFillSet.Contains(new IntPoint(x, y));
+        }
+
+        bool TileSent(int x, int y)
+        {
+            var w = Owner;
+            if (w == null || tiles == null || x < 0 || y < 0 || x >= tiles.Width || y >= tiles.Height) return false;
+            return tiles[x, y] != 0 && w.Map[x, y].TileId != 0xff;
+        }
+
+        bool LeftSight(Entity e)
+        {
+            if (!sightIsCircle) return !SightContains((int)e.X, (int)e.Y) && !TouchesFillFloor((int)e.X, (int)e.Y);
+            int keep = Radius + 1;
+            return MathsUtils.DistSqr(e.X, e.Y, X, Y) > keep * keep;
+        }
+
+        bool TouchesFillFloor(int x, int y)
+        {
+            for (int dy = -1; dy <= 1; dy++)
+                for (int dx = -1; dx <= 1; dx++)
+                    if (fillFloor.Contains(new IntPoint(x + dx, y + dy))) return true;
+            return false;
+        }
+
+        private void AddNewEntities(HashSet<Entity> into)
+        {
+            var w = Owner;
+            if (w.PlayersVersion != seenPlayersVersion || playerDropped)
+            {
+                seenPlayersVersion = w.PlayersVersion;
+                playerDropped = false;
+                foreach (var i in w.Players)
+                {
+                    if (clientEntities.Add(i.Value))
+                        into.Add(i.Value);
+                }
+            }
+            foreach (Entity i in Owner.PlayersCollision.HitTest(X, Y, Radius))
+            {
+                TickProfile.EntitiesVisited++;
+                if (!World.OnPlayerSide(i)) continue;
+                if (clientEntities.Add(i))
+                    into.Add(i);
+            }
+            foreach (Entity i in Owner.EnemiesCollision.HitTest(X, Y, Radius))
+            {
+                TickProfile.EntitiesVisited++;
+                var owners = (i as Container)?.BagOwners;
+                if (owners?.Length > 0 && Array.IndexOf(owners, AccountId) == -1)
+                    continue;
+
+                if ((SightContains((int)i.X, (int)i.Y) || Owner.SeenPastFloorFill(i)) && clientEntities.Add(i))
+                    into.Add(i);
+            }
+            foreach (Entity i in Owner.PetsCollision.HitTest(X, Y, Radius))
+            {
+                TickProfile.EntitiesVisited++;
+                if (SightContains((int)i.X, (int)i.Y) && clientEntities.Add(i))
+                    into.Add(i);
+            }
+            if (questEntity != null && questEntity.Owner != null && clientEntities.Add(questEntity))
+                into.Add(questEntity);
+            foreach (var e in Owner.SeenEverywhere)
+                if (e.Owner != null && clientEntities.Add(e))
+                    into.Add(e);
+            foreach (var b in Owner.BeaconArray)
+                if (SeesFromAfar(b) && clientEntities.Add(b))
+                    into.Add(b);
+        }
+
+        private void Drop(int id) { if (dropIds.Add(id)) dropList.Add(id); }
+        private int seenPlayersVersion = -1;
+        private bool playerDropped;
+        private readonly HashSet<int> dropIds = new HashSet<int>();
+        private readonly List<int> dropList = new List<int>();
+        private void CollectRemovedEntities()
+        {
+            foreach (Entity i in clientEntities)
+            {
+                var player = i as Player;
+                if (player != null && (player.isNotVisible && i != this && !PvP))
+                {
+                    Drop(i.Id);
+                }
+            }
+            foreach (Entity i in clientEntities)
+            {
+                if (i is Player && i.Owner != null) continue;
+                bool isStatic = i is StaticObject && (i as StaticObject).Static;
+                if (isStatic && i != questEntity && !Owner.SeenEverywhere.Contains(i) && MathsUtils.DistSqr(i.X, i.Y, X, Y) > (Radius + 3) * (Radius + 3))
+                    Drop(i.Id);
+                else if (!isStatic && i != questEntity && LeftSight(i) && !SeesFromAfar(i) && !Owner.SeenEverywhere.Contains(i))
+                    Drop(i.Id);
+                else if (i.Owner == null)
+                    Drop(i.Id);
+                if (!(i is Player)) continue;
+                if ((i as Player).isNotVisible && i != this && !PvP)
+                    Drop(i.Id);
+            }
+        }
+
+        void GetNewStatics(IEnumerable<IntPoint> area, List<ObjectDef> ret)
+        {
+            foreach (var i in area)
+            {
+                int x = i.X;
+                int y = i.Y;
+
+                if (x < 0 || x >= mapWidth || y < 0 || y >= mapHeight)
+                    continue;
+
+                var tile = Owner.Map[x, y];
+                if (tile.ObjId != 0 && tile.ObjType != 0 && clientStatic.Add(new IntPoint(x, y)))
+                    ret.Add(tile.ToDef(x, y));
+            }
+        }
+
+        void GetRemovedStatics(List<IntPoint> ret)
+        {
+            foreach (var i in clientStatic)
+            {
+                var dx = i.X;
+                var dy = i.Y;
+                var tile = Owner.Map[i.X, i.Y];
+                if (tile.ObjType == 0)
+                {
+                    int objId = Owner.Map[i.X, i.Y].ObjId;
+                    if (objId != 0)
+                        ret.Add(i);
+                }
+                else if ((dx - X) * (dx - X) + (dy - Y) * (dy - Y) > (Radius + 3) * (Radius + 3) && tile.ObjId != 0)
+                    ret.Add(i);
+            }
+        }
+
+        int lastScanX = -1, lastScanY = -1, mapScanDelay, lastScanVersion = -1;
+        terrain.Wmap scannedMap; int scannedVersion, scannedRadius, scannedX, scannedY; SentTiles scannedTiles;
+        bool enteredOnly;
+        readonly HashSet<Entity> updateSent = new HashSet<Entity>();
+        readonly List<UpdatePacket.TileData> scanTiles = new List<UpdatePacket.TileData>();
+        Predicate<Entity> droppedMatch;
+        readonly List<ObjectDef> newStaticsList = new List<ObjectDef>();
+        readonly List<IntPoint> removeStaticsList = new List<IntPoint>();
+
+        bool ScanSquare(Wmap map, IntPoint i, List<UpdatePacket.TileData> list)
+        {
+            TickProfile.TilesScanned++;
+            int x = i.X;
+            int y = i.Y;
+
+            WmapTile tile;
+            if (x < 0 || x >= mapWidth ||
+                y < 0 || y >= mapHeight ||
+                !WmapTile.NeedsSend(tiles[x, y], (tile = map[x, y]).UpdateCount)) return false;
+            bool neverSent = tiles[x, y] == 0;
+            tiles[x, y] = tile.UpdateCount;
+            if (tile.TileId == 0xff && neverSent) return false;
+            list.Add(new UpdatePacket.TileData()
+            {
+                X = (short)x,
+                Y = (short)y,
+                Tile = (Tile)tile.TileId
+            });
+            return true;
+        }
+        internal void SendUpdate(bool newTick)
+        {
+            long u0 = System.Diagnostics.Stopwatch.GetTimestamp(), a0 = TickJitter.Allocated();
+            try { SendUpdateCore(newTick); }
+            finally { TickProfile.UpdateTotal += System.Diagnostics.Stopwatch.GetTimestamp() - u0; TickProfile.AllocUpdate += TickJitter.Allocated() - a0; }
+        }
+
+        private void SendUpdateCore(bool newTick)
+        {
+            if (Owner == null || client.Stage == networking.ProtocalStage.Disconnected) return;
+            long t0 = System.Diagnostics.Stopwatch.GetTimestamp(), t1, u0Core = t0;
+            TickProfile.AllocStage(-1);
+            int _x = (int)X;
+            int _y = (int)Y;
+            bool scanMap = _x != lastScanX || _y != lastScanY || ++mapScanDelay >= Manager.Logic.UpdatesFor(500)
+                || (Owner.RescanOnMapChange && Owner.Map.Version != lastScanVersion);
+            if (scanMap) { lastScanX = _x; lastScanY = _y; mapScanDelay = 0; lastScanVersion = Owner.Map.Version; }
+            if (Owner.FloorFillSight)
+            {
+                int fx = (int)X, fy = (int)Y;
+                if (fx != fillX || fy != fillY || ++fillDelay >= Manager.Logic.UpdatesFor(500))
+                {
+                    Sight.FillFloor(Owner.Map, fx, fy, Radius, fillTiles, sightFillSet, fillFloor, fillQueue, Owner.SightBlockers);
+                    fillX = fx;
+                    fillY = fy;
+                    fillDelay = 0;
+                }
+                SightTiles.Clear();
+                if (scanMap) SightTiles.AddRange(fillTiles);
+                sightIsCircle = false;
+            }
+            else
+            {
+                SightTiles.Clear();
+                if (scanMap)
+                {
+                    var m = Owner.Map;
+                    if (m == scannedMap && m.Version == scannedVersion && Radius == scannedRadius && tiles == scannedTiles)
+                    {
+                        Sight.FillSightCircleEntered(this, Radius, scannedX, scannedY, SightTiles);
+                        enteredOnly = true;
+                    }
+                    else
+                        Sight.FillSightCircle(this, Radius, SightTiles);
+                    scannedMap = m; scannedVersion = m.Version; scannedRadius = Radius; scannedTiles = tiles; scannedX = _x; scannedY = _y;
+                }
+                sightIsCircle = true;
+                sightCX = (int)X;
+                sightCY = (int)Y;
+            }
+
+            mapWidth = Owner.Map.Width;
+            mapHeight = Owner.Map.Height;
+            var map = Owner.Map;
+
+            t1 = System.Diagnostics.Stopwatch.GetTimestamp(); TickProfile.UpdSight += t1 - t0; t0 = t1; TickProfile.AllocStage(0);
+            var sendEntities = updateSent;
+            sendEntities.Clear();
+            AddNewEntities(sendEntities);
+            t1 = System.Diagnostics.Stopwatch.GetTimestamp(); TickProfile.UpdNew += t1 - t0; t0 = t1; TickProfile.AllocStage(1);
+
+            var list = scanTiles;
+            list.Clear();
+            int sent = 0;
+            if (scanMap)
+                for (int k = 0; k < SightTiles.Count; k++)
+                    if (ScanSquare(map, SightTiles[k], list)) sent++;
+            fames.TileSent(sent);
+            t1 = System.Diagnostics.Stopwatch.GetTimestamp(); TickProfile.UpdTiles += t1 - t0; t0 = t1; TickProfile.AllocStage(2);
+
+            dropIds.Clear();
+            dropList.Clear();
+            CollectRemovedEntities();
+            if (dropList.Count > 0)
+            {
+                foreach (var e in sendEntities)
+                    if (dropIds.Contains(e.Id)) networking.UpdateOrder.Count(ref networking.UpdateOrder.AddedAndRemoved);
+                foreach (var e in clientEntities) if (dropIds.Contains(e.Id)) { ForgetRecord(e); if (e is Player) playerDropped = true; }
+                clientEntities.RemoveWhere(droppedMatch ?? (droppedMatch = e => dropIds.Contains(e.Id)));
+            }
+
+            t1 = System.Diagnostics.Stopwatch.GetTimestamp(); TickProfile.UpdRemoved += t1 - t0; t0 = t1; TickProfile.AllocStage(3);
+            var newStatics = newStaticsList;
+            newStatics.Clear();
+            if (scanMap) GetNewStatics(SightTiles, newStatics);
+            var removeStatics = removeStaticsList;
+            removeStatics.Clear();
+            if (scanMap) GetRemovedStatics(removeStatics);
+            int removedStatics = removeStatics.Count;
+            enteredOnly = false;
+
+            t1 = System.Diagnostics.Stopwatch.GetTimestamp(); TickProfile.UpdStatics += t1 - t0; t0 = t1; TickProfile.AllocStage(4);
+            long pa0 = TickJitter.Allocated();
+            if (sendEntities.Count > 0 || list.Count > 0 || dropList.Count > 0 || newStatics.Count > 0 || removedStatics > 0)
+            {
+                var objects = new ObjectDef[sendEntities.Count + newStatics.Count];
+                int o = 0;
+                foreach (var e in sendEntities) objects[o++] = e.ToDefinition(this);
+                newStatics.CopyTo(objects, o);
+                var removed = new int[dropList.Count + removedStatics];
+                dropList.CopyTo(removed);
+                for (int r = 0; r < removedStatics; r++)
+                {
+                    var i = removeStatics[r];
+                    removed[dropList.Count + r] = Owner.Map[i.X, i.Y].ObjId;
+                    clientStatic.Remove(i);
+                }
+                client.SendPacket(new UpdatePacket()
+                {
+                    Tiles = list.ToArray(),
+                    NewObjects = objects,
+                    RemovedObjectIds = removed
+                });
+                if (sendEntities.Count > 0) BirthEffects.SendAfterUpdate(this, sendEntities);
+                if (sendEntities.Contains(this))
+                    client.Entry.FirstUpdate(Owner.Name, list.Count, objects.Length, (System.Diagnostics.Stopwatch.GetTimestamp() - u0Core) * 1000.0 / System.Diagnostics.Stopwatch.Frequency);
+            }
+            broughtThisUpdate = sendEntities;
+            TickProfile.UpdPacket += System.Diagnostics.Stopwatch.GetTimestamp() - t0;
+            TickProfile.AllocUpdPacket += TickJitter.Allocated() - pa0;
+            if (newTick) SendNewTick();
+            else SightTiles.Clear();
+        }
+
+        public Dictionary<Entity, StatRecord> oldStats = new Dictionary<Entity, StatRecord>();
+
+        readonly Stack<StatRecord> freeRecords = new Stack<StatRecord>();
+        const int FreeRecordsMax = 256;
+
+        internal StatRecord NewRecord()
+        {
+            return freeRecords.Count > 0 ? freeRecords.Pop() : new StatRecord();
+        }
+
+        void ForgetRecord(Entity e)
+        {
+            StatRecord rec;
+            if (!oldStats.TryGetValue(e, out rec)) return;
+            oldStats.Remove(e);
+            FreeRecord(rec);
+        }
+
+        internal void FreeRecord(StatRecord rec)
+        {
+            if (freeRecords.Count >= FreeRecordsMax) return;
+            rec.Reset();
+            freeRecords.Push(rec);
+        }
+
+        public override void Dispose()
+        {
+            clientEntities.Clear();
+            clientStatic.Clear();
+            oldStats.Clear();
+            freeRecords.Clear();
+            broughtThisUpdate = null;
+            tiles = null;
+            Guild?.Left(this);
+            base.Dispose();
+        }
+
+        public bool firstExport = false;
+
+        int tickId = 0;
+        HashSet<Entity> broughtThisUpdate;
+        readonly List<Entity> tickSent = new List<Entity>();
+        readonly List<StatRecord> tickRecords = new List<StatRecord>();
+        private void SendNewTick()
+        {
+            long n0 = System.Diagnostics.Stopwatch.GetTimestamp(), a0 = TickJitter.Allocated();
+            try { SendNewTickCore(); }
+            finally { TickProfile.NewTickTotal += System.Diagnostics.Stopwatch.GetTimestamp() - n0; TickProfile.AllocNewTick += TickJitter.Allocated() - a0; }
+        }
+
+        private void SendNewTickCore()
+        {
+            long t0 = System.Diagnostics.Stopwatch.GetTimestamp(), t1;
+            var sendEntities = tickSent;
+            var records = tickRecords;
+            sendEntities.Clear();
+            records.Clear();
+            foreach (var i in clientEntities)
+            {
+                StatRecord rec;
+                if (oldStats.TryGetValue(i, out rec))
+                {
+                    if (i.UpdateCount <= rec.SentUpdate) continue;
+                    rec.SentUpdate = i.UpdateCount;
+                }
+                sendEntities.Add(i);
+                records.Add(rec);
+            }
+
+            if (broughtThisUpdate != null)
+                foreach (var e in sendEntities)
+                    if (broughtThisUpdate.Contains(e)) networking.UpdateOrder.Count(ref networking.UpdateOrder.Twice);
+
+            var p = new NewTickPacket();
+            tickId++;
+            p.TickId = tickId;
+            p.TickTime = Manager.Logic.globalTime.thisTickTimes;
+            p.ServerRealTimeMs = LogicTicker.ServerMs;
+            p.ServerLastRttMs = (ushort)Math.Min(ushort.MaxValue, Math.Max(0, LastRttMs));
+            t1 = System.Diagnostics.Stopwatch.GetTimestamp(); TickProfile.NtLoop += t1 - t0; t0 = t1;
+            long a0 = TickJitter.Allocated(), a1;
+            var statuses = new ObjectStats[sendEntities.Count];
+            for (int k = 0; k < statuses.Length; k++) statuses[k] = sendEntities[k].ExportStats(this, records[k]);
+            p.UpdateStatuses = statuses;
+            t1 = System.Diagnostics.Stopwatch.GetTimestamp(); TickProfile.NtExport += t1 - t0; t0 = t1;
+            a1 = TickJitter.Allocated(); TickProfile.AllocNtExport += a1 - a0;
+            TickSent(tickId, p.ServerRealTimeMs);
+            Client.SendPacket(p);
+            TickProfile.NtSend += System.Diagnostics.Stopwatch.GetTimestamp() - t0;
+            TickProfile.AllocNtSend += TickJitter.Allocated() - a1;
+
+            SightTiles.Clear();
+        }
+    }
+}
+// Last modified by raymond at 12:52 AM EST December 6th, 2026

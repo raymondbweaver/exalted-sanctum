@@ -1,0 +1,24 @@
+# ToggleOptionSlot, from Exalt resources.assets (export_ui_layout.py)
+N	0	-1	ToggleOptionSlot	1	0,0,0,0	0.5,0.5	700,32	0,0	1,1	0
+C	Image	Color=#8d8d8d00	RaycastTarget=1	Sprite=sprite:pixel	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+C	Button	Transition=1	Colors.NormalColor=#ffffffff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#c8c8c880	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=1	TargetGraphic=@0:Image
+C	LayoutElement	IgnoreLayout=0	MinWidth=-1	MinHeight=-1	PreferredWidth=-1	PreferredHeight=40	FlexibleWidth=-1	FlexibleHeight=-1	LayoutPriority=1
+B	UI.Slots.Options.ToggleOptionSlot	optionName=@8:TextMeshProUGUI	optionButton=@0:Button	toggleButton=@3:Toggle	toggleLabel=@7:TextMeshProUGUI	offToggle=@4
+N	1	0	Name Background	1	0,0,0.571,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:options_field_01	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	2	0	Input Value Background	1	0.575,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:options_field_02	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	3	2	Toggle	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Toggle	Transition=1	Colors.NormalColor=#ffffffff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#ffffffff	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=0	TargetGraphic=@4:Image	toggleTransition=1	graphic=@6:Image	IsOn=1
+N	4	3	Background	1	0.5,0.5,0.5,0.5	0.5,0.5	114.667,30	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:options_off	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	5	4	OFF	1	0.5,0.5,0.5,0.5	0.5,0.5	32,24	-25,0	1,1	0
+C	TextMeshProUGUI	RaycastTarget=0	text=OFF	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#521515ff	fontSize=24	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=2	VerticalAlignment=4096	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0,0,0,0
+B	I2.Loc.Localize	mTerm=Options.Off	mTermSecondary=	PrimaryTermModifier=0	SecondaryTermModifier=0	TermPrefix=	TermSuffix=	LocalizeOnAwake=1	IgnoreRTL=0	MaxCharactersInRTL=0	IgnoreNumbersInRTL=1	CorrectAlignmentForRTL=1	AddSpacesToJoinedLanguages=0	AllowLocalizedParameters=1	AllowParameters=1	AlwaysForceLocalize=0	LocalizeCallBack.MethodName=	mGUI_ShowReferences=0	mGUI_ShowTems=1	mGUI_ShowCallback=0	mLocalizeTargetName=I2.Loc.LocalizeTarget_TextMeshPro_UGUI
+N	6	3	Checkmark	1	0.5,0.5,0.5,0.5	0.5,0.5	114.667,30	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:options_on	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	7	6	ON	1	0.5,0.5,0.5,0.5	0.5,0.5	32,24	28,0	1,1	0
+C	TextMeshProUGUI	RaycastTarget=0	text=ON	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#ffffffff	fontSize=24	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=2	VerticalAlignment=4096	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0,0,0,0
+B	I2.Loc.Localize	mTerm=Options.On	mTermSecondary=	PrimaryTermModifier=0	SecondaryTermModifier=0	TermPrefix=	TermSuffix=	LocalizeOnAwake=1	IgnoreRTL=0	MaxCharactersInRTL=0	IgnoreNumbersInRTL=1	CorrectAlignmentForRTL=1	AddSpacesToJoinedLanguages=0	AllowLocalizedParameters=1	AllowParameters=1	AlwaysForceLocalize=0	LocalizeCallBack.MethodName=	mGUI_ShowReferences=0	mGUI_ShowTems=1	mGUI_ShowCallback=0	mLocalizeTargetName=I2.Loc.LocalizeTarget_TextMeshPro_UGUI
+N	8	0	Name	1	0,0,0.571,1	0,0.5	-16,0	16,0	1,1	0
+C	TextMeshProUGUI	RaycastTarget=0	text=Move Up	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#a0a0a0ff	fontSize=24	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=1	VerticalAlignment=4096	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0,0,-0.014,0

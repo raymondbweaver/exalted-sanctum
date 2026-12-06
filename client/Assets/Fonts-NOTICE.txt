@@ -1,0 +1,8 @@
+Fonts under Resources/
+
+ChronoType.ttf    The game's own display font: Exalt's ChronoType, byte for byte (md5 c7eef44ec2c5adb5a4d8ddb18b2ef27e).
+                  Exalt's asset carries no licence text; it is the font Exalt draws almost all of its interface in.
+UbuntuMedium.ttf  Ubuntu Medium, as Exalt ships it for chat lines and the speech balloon (md5 2aaaafd5fe853746266cad7eafcc871e).
+                  Licensed under the Ubuntu Font Licence 1.0, https://ubuntu.com/legal/font-licence : free to use, study, modify and
+                  redistribute under that licence (the name "Ubuntu" is reserved for unmodified copies).
+MyriadPro*.ttf    The old Flash client's fonts; kept until the screens that still use them move to UiText.

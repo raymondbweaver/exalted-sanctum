@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Exalted Sanctum news</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="account-action.css">
+  <link rel="stylesheet" href="news-admin.css">
+  <script src="news-admin.js" defer></script>
+</head>
+<body>
+  <header class="bar"><div class="inner"><span class="home"><img src="crest.png" alt="" width="30" height="30"><span>EXALTED SANCTUM</span></span></div></header>
+  <main class="wide">
+    <h1>News</h1>
+    <p id="message" role="status">Sign in with a rank 7 account to write the news the launcher and the game show.</p>
+
+    <form id="signin">
+      <label for="login">Email or account name</label>
+      <input id="login" autocomplete="username" maxlength="254" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" maxlength="256" required>
+      <button type="submit">Sign in</button>
+    </form>
+
+    <section id="editor" hidden>
+      <p class="who"><span id="who"></span> <button id="signout" type="button" class="link">Sign out</button></p>
+      <form id="item">
+        <h2 id="item-title">Add news</h2>
+        <label for="title">Title</label>
+        <input id="title" maxlength="128" required>
+        <label for="text">Text</label>
+        <textarea id="text" maxlength="4000" rows="10"></textarea>
+        <p class="hint"><span id="count">0</span> of 4000 characters. The launcher shows two lines on its card and the whole text, scrolling, when the item is opened.</p>
+        <label for="picture">Picture (optional; PNG or JPEG, up to 3 MB)</label>
+        <input id="picture" type="file" accept="image/png,image/jpeg">
+        <p class="hint">Best 1094 x 724 (3:2). Any 3:2 picture is scaled and cropped to fill the card, so keep what matters near the middle. Other shapes are cropped to 3:2 the same way. The small cards and the opened article show the same picture.</p>
+        <div id="current" hidden>
+          <img id="current-picture" alt="The item's picture">
+          <label class="check"><input id="remove-picture" type="checkbox"> Remove this picture</label>
+        </div>
+        <label for="link">Link (optional)</label>
+        <input id="link" maxlength="256" placeholder="https://exaltedsanctum.com/...">
+        <label for="date">Date (optional; empty is now for a new item, unchanged for an edit)</label>
+        <input id="date" type="datetime-local">
+        <label for="icon">Icon (optional; Splash or TitleBackground picks the launcher's picture)</label>
+        <input id="icon" maxlength="16">
+        <div class="buttons">
+          <button id="save" type="submit">Add</button>
+          <button id="cancel" type="button" class="secondary" hidden>Cancel</button>
+        </div>
+      </form>
+      <h2>All news</h2>
+      <p class="hint">Newest first. The launcher and the game's news panel show the newest seven.</p>
+      <ul id="list"></ul>
+    </section>
+  </main>
+</body>
+</html>
+<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->

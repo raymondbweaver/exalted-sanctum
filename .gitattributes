@@ -1,0 +1,19 @@
+# Text files are stored with LF and checked out with Windows line endings.
+* text=auto
+
+*.cs diff=csharp
+
+# Binary game data and assets: never touch line endings, never try to diff.
+*.png binary
+*.jpg binary
+*.swf binary
+*.dll binary
+*.exe binary
+*.ttf binary
+*.otf binary
+*.wmap binary
+*.jm binary
+*.mp3 binary
+*.wav binary
+*.ogg binary
+*.nupkg binary

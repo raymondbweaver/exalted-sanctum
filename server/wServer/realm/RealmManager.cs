@@ -1,0 +1,351 @@
+using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Threading;
+using db;
+using log4net;
+using wServer.logic;
+using wServer.networking;
+using wServer.realm.commands;
+using wServer.realm.entities;
+using wServer.realm.worlds;
+using System.Threading.Tasks;
+
+namespace wServer.realm
+{
+    public struct RealmTime
+    {
+        public int thisTickCounts;
+        public int thisTickTimes;
+        public long tickCount;
+        public long tickTimes;
+    }
+
+    public class TimeEventArgs : EventArgs
+    {
+        public TimeEventArgs(RealmTime time)
+        {
+            Time = time;
+        }
+
+        public RealmTime Time { get; private set; }
+    }
+
+    public enum PendingPriority
+    {
+        Emergent,
+        Destruction,
+        Networking,
+        Normal,
+        Creation,
+    }
+
+    public class RealmManager
+    {
+        public const int MAX_CLIENT = 100;
+        public const int MAX_INREALM = 85;
+        public static int MaxInRealm = MAX_INREALM;
+        public const string RealmFull = "Realm is full";
+        private static readonly ILog log = LogManager.GetLogger(typeof (RealmManager));
+
+        public static readonly string[] AllRealmNames =
+        {
+            "Bat", "Beholder", "Blob", "Chimera", "Cube", "Cyclops", "Deathmage", "Demon", "Djinn",
+            "Dragon", "Drake", "Flayer", "Gargoyle", "Ghost", "Giant", "Goblin", "Golem", "Gorgon",
+            "Harpy", "Hobbit", "Hydra", "Imp", "Kraken", "Leviathan", "Lich", "Medusa", "Minotaur",
+            "Mummy", "Ogre", "Orc", "Phoenix", "Pirate", "Reaper", "Satyr", "Scorpion", "Skeleton",
+            "Slime", "Snake", "Spectre", "Spider", "Sprite", "Titan", "Unicorn", "Wyrm", "Hearth",
+            "Squall", "Frontier", "Reverie", "Horizon", "Lumen", "Cronus", "Mesa", "Zephyr", "Meridian"
+        };
+
+        public static List<string> realmNames = new List<string>(AllRealmNames);
+
+        public static bool IsRealmName(string name)
+        {
+            return name != null && Array.IndexOf(AllRealmNames, name) >= 0;
+        }
+
+        public static List<string> CurrentRealmNames = new List<string>();
+
+        public readonly ConcurrentDictionary<int, Client> Clients = new ConcurrentDictionary<int, Client>();
+
+        public readonly ConcurrentDictionary<int, World> Worlds = new ConcurrentDictionary<int, World>();
+        private Thread logic;
+        private Thread network;
+        private Thread save;
+        private int nextWorldId;
+
+        public RealmManager(int maxClient, int tps)
+        {
+            MaxClient = maxClient;
+            TPS = tps;
+        }
+
+        public int MaxClient { get; private set; }
+        public int TPS { get; private set; }
+
+        public RealmPortalMonitor Monitor { get; private set; }
+        public NetworkTicker Network { get; private set; }
+        public LogicTicker Logic { get; private set; }
+        public AutoSave Save { get; private set; }
+
+        public XmlData GameData { get; private set; }
+        public BehaviorDb Behaviors { get; private set; }
+
+        public ChatManager Chat { get; private set; }
+        public CommandManager Commands { get; private set; }
+        public bool Terminating { get; private set; }
+
+        public int TimeOut = 60;
+        public int conTimes = 1;
+
+        public readonly ConcurrentDictionary<int, int> TransferTimes = new ConcurrentDictionary<int, int>();
+
+        public bool TryConnect(Client client)
+        {
+            if (Clients.TryAdd(client.Account.AccountId, client))
+                return true;
+            Client old;
+            if (Clients.TryGetValue(client.Account.AccountId, out old) && old != client &&
+                (old.IsReconnecting || old.Stage == ProtocalStage.Disconnected))
+            {
+                Clients[client.Account.AccountId] = client;
+                return true;
+            }
+            return false;
+        }
+
+        public void Disconnect(Client psr)
+        {
+            psr?.Save();
+            Unregister(psr);
+        }
+
+        public void Unregister(Client psr)
+        {
+            ((System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<int, Client>>)Clients)
+                .Remove(new System.Collections.Generic.KeyValuePair<int, Client>(psr.Account.AccountId, psr));
+        }
+
+        public World AddWorld(int id, World world)
+        {
+            if (world.Manager != null)
+                throw new InvalidOperationException("World already added.");
+            world.Id = id;
+            OnWorldAdded(world);
+            Worlds[id] = world;
+            return world;
+        }
+
+        public World AddWorld(World world, int? id = null)
+        {
+            if (world.Manager != null)
+                throw new InvalidOperationException("World already added.");
+            world.Id = id == null ? Interlocked.Increment(ref nextWorldId) : (int)id;
+            OnWorldAdded(world);
+            Worlds[world.Id] = world;
+            return world;
+        }
+
+        public void AddWorldAsync(World world, Action<World> ready)
+        {
+            if (world.Manager != null || world.Building)
+                throw new InvalidOperationException("World already added.");
+            world.Id = Interlocked.Increment(ref nextWorldId);
+            world.Building = true;
+            System.Threading.Tasks.Task.Factory.StartNew(() =>
+            {
+                long started = Environment.TickCount;
+                bool built = false;
+                try
+                {
+                    world.Manager = this;
+                    built = true;
+                }
+                catch (Exception ex) { log.Error("World " + world.Id + " " + world.GetType().Name + " could not be built", ex); }
+                int took = Environment.TickCount - (int)started;
+                OnLogicThread(t =>
+                {
+                    world.Building = false;
+                    if (built)
+                    {
+                        Worlds[world.Id] = world;
+                        if (world is GameWorld) Monitor.WorldAdded(world);
+                        log.InfoFormat("World {0}({1}) {2} added, built off the logic thread in {3} ms.", world.Id, world.Name, world.GetType().Name, took);
+                    }
+                    else world.Manager = null;
+                    ready(built ? world : null);
+                });
+            }, System.Threading.Tasks.TaskCreationOptions.LongRunning);
+        }
+
+        private readonly object handOver = new object();
+        private List<Action<RealmTime>> beforeLogic = new List<Action<RealmTime>>();
+
+        private void OnLogicThread(Action<RealmTime> work)
+        {
+            lock (handOver)
+                if (Logic == null) { beforeLogic.Add(work); return; }
+            Logic.AddPromptAction(work);
+        }
+
+        public void CloseWorld(World world)
+        {
+            Monitor.WorldRemoved(world);
+        }
+
+        public bool RemoveWorld(World world)
+        {
+            if (world.Manager == null)
+            {
+                log.ErrorFormat("RealmManager tried to remove an uninitialized world!");
+                return false;
+            }
+            if (!world.isDisposing)
+                return false;
+            World dummy;
+            if (Worlds.TryRemove(world.Id, out dummy))
+            {
+                OnWorldRemoved(dummy);
+                world?.Dispose();
+            }
+            return false;
+        }
+
+        public World GetWorld(int id)
+        {
+            World ret;
+            if (!Worlds.TryGetValue(id, out ret)) return null;
+            if (ret.Id == 0) return null;
+            return ret;
+        }
+
+        public Player FindPlayer(string name)
+        {
+            if (name.Split(' ').Length > 1)
+                name = name.Split(' ')[1];
+            return (from i in Worlds
+                where i.Key != 0
+                from e in i.Value.Players
+                where String.Equals(e.Value.Client.Account.Name, name, StringComparison.CurrentCultureIgnoreCase)
+                select e.Value).FirstOrDefault();
+        }
+
+        public Player FindPlayerRough(string name)
+        {
+            Player dummy;
+            foreach (var i in Worlds)
+                if (i.Key != 0)
+                    if ((dummy = i.Value.GetUniqueNamedPlayerRough(name)) != null)
+                        return dummy;
+            return null;
+        }
+
+        private void OnWorldAdded(World world)
+        {
+            world.Manager = this;
+            if (world is GameWorld)
+                Monitor.WorldAdded(world);
+            log.InfoFormat("World {0}({1}) {2} added.", world.Id, world.Name, world.GetType().Name);
+        }
+
+        private void OnWorldRemoved(World world)
+        {
+            world.Manager = null;
+            if (world is GameWorld)
+                Monitor.WorldRemoved(world);
+            RepeatedErrors.Forget(world.Name + "(" + world.Id + ")|");
+            log.InfoFormat("World {0}({1}) {2} removed.", world.Id, world.Name, world.GetType().Name);
+        }
+
+        public void Initialize()
+        {
+            log.Info("Initializing Realm Manager...");
+
+            GameData = new XmlData();
+            Behaviors = new BehaviorDb(this);
+
+            AddWorld(World.NEXUS_ID, Worlds[0] = new Nexus());
+            Monitor = new RealmPortalMonitor(this);
+
+            AddWorld(World.TUT_ID, new Tutorial(true));
+            AddWorld(World.NEXUS_LIMBO, new NexusLimbo());
+            AddWorld(World.VAULT_ID, new Vault(true));
+            AddWorld(World.PET_YARD_ID, new PetYard(true));
+            AddWorld(World.DAILY_QUEST_ID, new DailyQuestRoom(true));
+            AddWorld(World.TEST_ID, new Test());
+            AddWorld(World.RAND_REALM, new RandomRealm());
+            AddWorld(World.MARKET_ID, new Market());
+
+            Monitor.KeepOpen();
+               
+
+            Chat = new ChatManager(this);
+            Commands = new CommandManager(this);
+
+            log.Info("Realm Manager initialized.");
+        }
+
+        public void Run()
+        {
+            log.Info("Starting Realm Manager...");
+
+            Network = new NetworkTicker(this);
+            lock (handOver)
+            {
+                Logic = new LogicTicker(this);
+                foreach (var work in beforeLogic) Logic.AddPromptAction(work);
+                beforeLogic.Clear();
+            }
+            Player.WatchGifts(this);
+            Save = new AutoSave(this);
+            network = new Thread(Network.TickLoop)
+            {
+                Name = "Network",
+                CurrentCulture = CultureInfo.InvariantCulture
+            };
+            logic = new Thread(Logic.TickLoop)
+            {
+                Name = "Logic",
+                CurrentCulture = CultureInfo.InvariantCulture
+            };
+            save = new Thread(Save.TickLoop)
+            {
+                Name = "Save",
+                CurrentCulture = CultureInfo.InvariantCulture
+            };
+            logic.Start();
+            network.Start();
+            save.Start();
+            LogicWatchdog.Start(this);
+
+            log.Info("Realm Manager started.");
+        }
+
+        public void Stop()
+        {
+            log.Info("Stopping Realm Manager...");
+
+            Terminating = true;
+            List<Client> saveAccountUnlock = new List<Client>();
+            foreach (Client c in Clients.Values)
+            {
+                saveAccountUnlock.Add(c);
+                c.Disconnect("server stopping");
+            }
+            using (var db = new Database(Program.Settings.GetValue("conn")))
+                foreach (Client c in saveAccountUnlock)
+                    db.UnlockAccount(c.Account);
+
+            GameData.Dispose();
+            logic.Join();
+            save.Join();
+            network.Join();
+
+            log.Info("Realm Manager stopped.");
+        }
+    }
+}
+// Last modified by raymond at 12:52 AM EST December 6th, 2026

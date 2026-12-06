@@ -1,0 +1,14 @@
+using System;
+
+namespace ExaltedSanctum.Protocol
+{
+    public static class HealthChange
+    {
+        public static int UnreportedDamage(int before, int after, int oldMaximum, int newMaximum, int reportedDamage)
+        {
+            int baseline = newMaximum < oldMaximum ? Math.Min(before, newMaximum) : before;
+            return Math.Max(0, baseline - after - reportedDamage);
+        }
+    }
+}
+// Last modified by raymond at 12:52 AM EST December 6th, 2026

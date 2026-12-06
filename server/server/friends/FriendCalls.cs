@@ -1,0 +1,83 @@
+using System;
+using db;
+
+namespace server.friends
+{
+    [HttpUrlRequest("/friends/getList")]
+    internal class getList : RequestHandler
+    {
+        protected override void HandleRequest()
+        {
+            using (var db = new Database(Program.Settings.GetValue("conn")))
+            {
+                var acc = ResolveAccount(db);
+                if (acc == null) { WriteError("Account credentials not valid"); return; }
+                Write(db.HttpFriendList(acc.AccountId));
+            }
+        }
+    }
+
+    [HttpUrlRequest("/friends/getRequests")]
+    internal class getRequests : RequestHandler
+    {
+        protected override void HandleRequest()
+        {
+            using (var db = new Database(Program.Settings.GetValue("conn")))
+            {
+                var acc = ResolveAccount(db);
+                if (acc == null) { WriteError("Account credentials not valid"); return; }
+                Write(db.HttpFriendRequests(acc.AccountId));
+            }
+        }
+    }
+
+    internal abstract class FriendAction : RequestHandler
+    {
+        protected abstract string Act(Database db, Account acc, string targetName);
+
+        protected override void HandleRequest()
+        {
+            string target = (NameValueCollection["targetName"] ?? "").Trim();
+            if (target.Length == 0 || target.Length > 20) { WriteError("Player not found."); return; }
+            using (var db = new Database(Program.Settings.GetValue("conn")))
+            {
+                var acc = ResolveAccount(db);
+                if (acc == null) { WriteError("Account credentials not valid"); return; }
+                string error = Act(db, acc, target);
+                if (error != null) WriteError(error);
+                else Write("<Success/>");
+            }
+        }
+    }
+
+    [HttpUrlRequest("/friends/requestFriend")]
+    internal class requestFriend : FriendAction
+    {
+        protected override string Act(Database db, Account acc, string targetName) { return db.RequestFriend(acc, targetName); }
+    }
+
+    [HttpUrlRequest("/friends/acceptRequest")]
+    internal class acceptRequest : FriendAction
+    {
+        protected override string Act(Database db, Account acc, string targetName) { return db.AcceptFriend(acc, targetName); }
+    }
+
+    [HttpUrlRequest("/friends/rejectRequest")]
+    internal class rejectRequest : FriendAction
+    {
+        protected override string Act(Database db, Account acc, string targetName) { return db.RejectFriend(acc, targetName); }
+    }
+
+    [HttpUrlRequest("/friends/blockRequest")]
+    internal class blockRequest : FriendAction
+    {
+        protected override string Act(Database db, Account acc, string targetName) { return db.BlockFriendRequest(acc, targetName); }
+    }
+
+    [HttpUrlRequest("/friends/removeFriend")]
+    internal class removeFriend : FriendAction
+    {
+        protected override string Act(Database db, Account acc, string targetName) { return db.RemoveFriend(acc, targetName); }
+    }
+}
+// Last modified by raymond at 12:52 AM EST December 6th, 2026

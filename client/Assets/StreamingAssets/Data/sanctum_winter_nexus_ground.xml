@@ -1,0 +1,221 @@
+<GroundTypes>
+  <Ground type="0xe600" id="Sanctum XN Deep Water">
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0x0</Index>
+    </Texture>
+    <NoWalk />
+    <Animate dx="0" dy="0.3">Wave</Animate>
+    <BlendPriority>2</BlendPriority>
+  </Ground>
+  <Ground type="0xe601" id="Sanctum Ice Slide">
+    <RandomTexture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x1</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x2</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x3</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x4</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x5</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x6</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x6</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x6</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x6</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x7</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x8</Index>
+      </Texture>
+    </RandomTexture>
+    <BlendPriority>20</BlendPriority>
+    <SlideAmount>0.95</SlideAmount>
+    <Speed>1</Speed>
+  </Ground>
+  <Ground type="0xe602" id="Sanctum XN Shallow Water">
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0x9</Index>
+    </Texture>
+    <Sink />
+    <Animate dx="0" dy="0.3">Wave</Animate>
+    <Speed>0.7</Speed>
+    <BlendPriority>0</BlendPriority>
+  </Ground>
+  <Ground type="0xe603" id="Sanctum SW Dark Wood Floor Bottom">
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0xa</Index>
+    </Texture>
+    <BlendPriority>6</BlendPriority>
+  </Ground>
+  <Ground type="0xe604" id="Sanctum XN Nexus Speedy">
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0xb</Index>
+    </Texture>
+    <Speed>1.4</Speed>
+    <BlendPriority>6</BlendPriority>
+  </Ground>
+  <Ground type="0xe605" id="Sanctum XN Dark Wood NoWalk">
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0xa</Index>
+    </Texture>
+    <NoWalk />
+    <BlendPriority>6</BlendPriority>
+  </Ground>
+  <Ground id="Sanctum Nexus Oryxmas Rug" type="0xe606">
+    <SameTypeEdgeMode />
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0xc</Index>
+    </Texture>
+    <Edge>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0xd</Index>
+      </Texture>
+    </Edge>
+    <InnerCorner>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0xe</Index>
+      </Texture>
+    </InnerCorner>
+    <Corner>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0xf</Index>
+      </Texture>
+    </Corner>
+    <NoBlend />
+  </Ground>
+  <Ground type="0xe607" id="Sanctum SW Light Wood Floor Bottom">
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0x10</Index>
+    </Texture>
+    <BlendPriority>6</BlendPriority>
+  </Ground>
+  <Ground type="0xe608" id="Sanctum Candy Grahm Cracker">
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0x11</Index>
+    </Texture>
+    <BlendPriority>1</BlendPriority>
+  </Ground>
+  <Ground type="0xe609" id="Sanctum SW Light Wood Golden">
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0x12</Index>
+    </Texture>
+    <BlendPriority>6</BlendPriority>
+  </Ground>
+  <Ground type="0xe60a" id="Sanctum SW Light Wood Red">
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0x13</Index>
+    </Texture>
+    <BlendPriority>6</BlendPriority>
+  </Ground>
+  <Ground type="0xe60b" id="Sanctum SW Light Wood Green">
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0x14</Index>
+    </Texture>
+    <BlendPriority>6</BlendPriority>
+  </Ground>
+  <Ground type="0xe60c" id="Sanctum XN ICLight">
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0x15</Index>
+    </Texture>
+    <Sink />
+    <Speed>0.7</Speed>
+    <BlendPriority>0</BlendPriority>
+  </Ground>
+  <Ground type="0xe60d" id="Sanctum Oryx Castle Rug">
+    <SameTypeEdgeMode />
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0x16</Index>
+    </Texture>
+    <Edge>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x17</Index>
+      </Texture>
+    </Edge>
+    <InnerCorner>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x18</Index>
+      </Texture>
+    </InnerCorner>
+    <Corner>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x19</Index>
+      </Texture>
+    </Corner>
+  </Ground>
+  <Ground type="0xe60e" id="Sanctum XN ICDark">
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0x1a</Index>
+    </Texture>
+    <Sink />
+    <NoWalk />
+    <BlendPriority>4</BlendPriority>
+  </Ground>
+  <Ground type="0xe60f" id="Sanctum AN Rkpt">
+    <RandomTexture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x1b</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x1c</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x1d</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x1e</Index>
+      </Texture>
+    </RandomTexture>
+    <BlendPriority>-2</BlendPriority>
+  </Ground>
+</GroundTypes>
+<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->

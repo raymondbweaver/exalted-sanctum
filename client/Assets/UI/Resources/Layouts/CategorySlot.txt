@@ -1,0 +1,6 @@
+# Category Slot, from Exalt resources.assets (export_ui_layout.py)
+N	0	-1	Category Slot	1	0,0,0,0	0.5,0.5	223.7,32	0,0	1,1	0
+C	LayoutElement	IgnoreLayout=0	MinWidth=-1	MinHeight=-1	PreferredWidth=-1	PreferredHeight=40	FlexibleWidth=-1	FlexibleHeight=-1	LayoutPriority=1
+B	UI.Slots.Options.CategoryNameSlot	categoryNameLabel=@1:TextMeshProUGUI
+N	1	0	Name	1	0,0,1,1	0,0.5	-2,0	2,0	1,1	0
+C	TextMeshProUGUI	RaycastTarget=0	text=Move Up	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#ffffffff	fontSize=28	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=1	VerticalAlignment=4096	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0,0,0,0

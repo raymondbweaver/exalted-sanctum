@@ -1,0 +1,71 @@
+﻿using System.Collections.Generic;
+
+namespace wServer.networking.handlers
+{
+    internal partial class UsePortalPacketHandler
+    {
+        internal static readonly HashSet<ushort> Opens = new HashSet<ushort>
+        {
+            0x0703, 0x0712, 0x071c, 0x0704, 0x071d, 0x0753, 0x1756, 0x0750, 0x0720, 0x072f,
+            0x071e, 0x2000, 0x2001, 0x2002, 0x2003, 0x0242, 0x2007,
+            0x071b,
+            0x0718,
+            0x0719,
+            0x5f34,
+            0x075c,
+            0x0798,
+            0x070c,
+            0x0734,
+            0x071a,
+            0x0733,
+            0x3962,
+            0xab56,
+            0x0890,
+            0xeff8,
+            0x0730,
+            0x0739,
+            0x0741,
+            0x25b9,
+            0x023e,
+            0x184a,
+            0x0d7b,
+            0xfd80,
+            0x075d,
+            0x074a,
+            0xfd9f,
+            0x011d,
+            0x4b66,
+            0x10a3,
+            0x09fa,
+            0x072e,
+            0xb26f,
+            0x3a0d,
+            0x087c,
+            0x2353,
+            0x7466,
+            0x369f,
+            0x4fdf,
+            0x65de, 0x6610, 0x660f, 0x65db, 0x52a, 0x52c, 0x52b, 0x529, 0xcb87, 0xcb88, 0x771,
+            0xc268,
+            0xabd2,
+            0x4550,
+            0xc500,
+            0xc119,
+            0x074b,
+            0x0717,
+            0x5e2e,
+            0x6d99,
+            0xfe25,
+            0xb024,
+            0xb063,
+            0x4c03,
+            0xb013,
+        };
+
+        internal static string NotInGame(string dungeon)
+        {
+            return dungeon + " is not in the game yet.";
+        }
+    }
+}
+// Last modified by raymond at 12:52 AM EST December 6th, 2026

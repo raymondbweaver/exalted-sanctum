@@ -1,0 +1,2736 @@
+<Objects>
+  <Object type="0xe523" id="Nexus Fountain Purple">
+    <Class>GameObject</Class>
+    <Model>Tower</Model>
+    <Effect color="0xb048f0">Fountain</Effect>
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0x50</Index>
+    </Texture>
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe524" id="Nexus FoB Purple">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x40</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x40</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x41</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x42</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x43</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <ShadowSize>0</ShadowSize>
+    <Z>2</Z>
+  </Object>
+  <Object type="0xe525" id="Nexus FoS DL Purple">
+    <Class>GameObject</Class>
+    <Model>CloningVat</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x44</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x44</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x45</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x46</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x47</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe526" id="Nexus FoS DM Purple">
+    <Class>GameObject</Class>
+    <Model>CloningVat</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x48</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x48</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x49</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x4a</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x4b</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe527" id="Nexus FoS DR Purple">
+    <Class>GameObject</Class>
+    <Model>CloningVat</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x4c</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x4c</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x4d</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x4e</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x4f</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe528" id="Nexus FoS ML Purple">
+    <Class>GameObject</Class>
+    <Model>CloningVat</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x50</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x50</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x51</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x52</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x53</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe529" id="Nexus FoS MM Purple">
+    <Class>GameObject</Class>
+    <Model>CloningVat</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x54</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x54</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x55</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x56</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x57</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe52a" id="Nexus FoS MR Purple">
+    <Class>GameObject</Class>
+    <Model>CloningVat</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x58</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x58</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x59</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x5a</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x5b</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe52b" id="Nexus FoS UL Purple">
+    <Class>GameObject</Class>
+    <Model>CloningVat</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x5c</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x5c</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x5d</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x5e</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x5f</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe52c" id="Nexus FoS UM Purple">
+    <Class>GameObject</Class>
+    <Model>CloningVat</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x60</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x60</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x61</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x62</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x63</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe52d" id="Nexus FoS UR Purple">
+    <Class>GameObject</Class>
+    <Model>CloningVat</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x64</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x64</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x65</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x66</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x67</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe52e" id="Nexus FoRpl Is DL Lilac">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0x51</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x51</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x52</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x53</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x54</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe52f" id="Nexus FoRpl Is DM Lilac">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0x55</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x55</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x56</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x57</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x58</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe530" id="Nexus FoRpl Is DR Lilac">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0x59</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x59</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x5a</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x5b</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x5c</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe531" id="Nexus FoRpl Is ML Lilac">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0x5d</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x5d</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x5e</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x5f</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x60</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe532" id="Nexus FoRpl Is MR Lilac">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0x61</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x61</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x62</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x63</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x64</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe533" id="Nexus FoRpl Is UL Lilac">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0x65</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x65</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x66</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x67</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x68</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe534" id="Nexus FoRpl Is UM Lilac">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0x69</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x69</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x6a</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x6b</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x6c</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe535" id="Nexus FoRpl Is UR Lilac">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0x6d</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x6d</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x6e</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x6f</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x70</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe536" id="Nexus FoRpl Os DL Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0x71</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x71</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x72</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x73</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x74</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe537" id="Nexus FoRpl Os DM Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0x75</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x75</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x76</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x77</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x78</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe538" id="Nexus FoRpl Os DR Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0x79</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x79</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x7a</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x7b</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x7c</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe539" id="Nexus FoRpl Os ML Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0x7d</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x7d</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x7e</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x7f</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x80</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe53a" id="Nexus FoRpl Os MR Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0x81</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x81</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x82</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x83</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x84</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe53b" id="Nexus FoRpl Os UL Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0x85</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x85</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x86</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x87</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x88</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe53c" id="Nexus FoRpl Os UM Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0x89</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x89</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x8a</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x8b</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x8c</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe53d" id="Nexus FoRpl Os UR Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0x8d</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x8d</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x8e</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x8f</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x90</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe53e" id="Nexus BFoRpl DDL Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0x91</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x91</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x92</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x93</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x94</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe53f" id="Nexus BFoRpl DDM Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0x95</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x95</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x96</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x97</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x98</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe540" id="Nexus BFoRpl DDR Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0x99</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x99</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x9a</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x9b</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x9c</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe541" id="Nexus BFoRpl DL Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0x9d</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x9d</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x9e</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0x9f</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xa0</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe542" id="Nexus BFoRpl DLL Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0xa1</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xa1</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xa2</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xa3</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xa4</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe543" id="Nexus BFoRpl DM Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0xa5</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xa5</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xa6</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xa7</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xa8</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe544" id="Nexus BFoRpl DR Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0xa9</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xa9</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xaa</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xab</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xac</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe545" id="Nexus BFoRpl DRR Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0xad</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xad</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xae</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xaf</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xb0</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe546" id="Nexus BFoRpl ML Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0xb1</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xb1</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xb2</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xb3</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xb4</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe547" id="Nexus BFoRpl MLL Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0xb5</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xb5</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xb6</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xb7</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xb8</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe548" id="Nexus BFoRpl MR Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0xb9</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xb9</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xba</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xbb</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xbc</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe549" id="Nexus BFoRpl MRR Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0xbd</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xbd</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xbe</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xbf</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xc0</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe54a" id="Nexus BFoRpl UL Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0xc1</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xc1</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xc2</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xc3</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xc4</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe54b" id="Nexus BFoRpl ULL Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0xc5</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xc5</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xc6</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xc7</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xc8</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe54c" id="Nexus BFoRpl UM Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0xc9</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xc9</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xca</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xcb</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xcc</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe54d" id="Nexus BFoRpl UR Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0xcd</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xcd</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xce</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xcf</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xd0</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe54e" id="Nexus BFoRpl URR Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0xd1</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xd1</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xd2</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xd3</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xd4</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe54f" id="Nexus BFoRpl UUL Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0xd5</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xd5</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xd6</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xd7</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xd8</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe550" id="Nexus BFoRpl UUM Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0xd9</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xd9</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xda</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xdb</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xdc</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe551" id="Nexus BFoRpl UUR Gold">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumNexus8x8</File>
+      <Index>0xdd</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xdd</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xde</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xdf</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus8x8</File>
+          <Index>0xe0</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe552" id="Nexus HW HF Is1 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x68</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x68</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x69</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x6a</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x6b</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe553" id="Nexus HW HF Is2 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x6c</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x6c</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x6d</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x6e</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x6f</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe554" id="Nexus HW HF Is3 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x70</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x70</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x71</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x72</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x73</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe555" id="Nexus HW HF Os Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x74</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x74</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x75</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x76</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x77</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe556" id="Nexus HW HF Os 2 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x78</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x78</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x79</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x7a</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x7b</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe557" id="Nexus HW HF Os 3 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x7c</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x7c</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x7d</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x7e</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x7f</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe558" id="Nexus HW Is Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <RandomTexture>
+      <Texture>
+        <File>sanctumNexus16x16</File>
+        <Index>0x80</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumNexus16x16</File>
+        <Index>0x81</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumNexus16x16</File>
+        <Index>0x82</Index>
+      </Texture>
+    </RandomTexture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe559" id="Nexus HW Os Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <RandomTexture>
+      <Texture>
+        <File>sanctumNexus16x16</File>
+        <Index>0x83</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumNexus16x16</File>
+        <Index>0x84</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumNexus16x16</File>
+        <Index>0x85</Index>
+      </Texture>
+    </RandomTexture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe55a" id="Nexus HW Pt Lich 1 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x86</Index>
+    </Texture>
+    <Color>0xf7da65</Color>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe55b" id="Nexus HW Pt Lich 2 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x87</Index>
+    </Texture>
+    <Color>0xf7da65</Color>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe55c" id="Nexus HW Pt Lich 3 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x88</Index>
+    </Texture>
+    <Color>0xf7da65</Color>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe55d" id="Nexus HW Pt Lich 4 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x89</Index>
+    </Texture>
+    <Color>0xf7da65</Color>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe55e" id="Nexus HW Pt RD 1 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x8a</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe55f" id="Nexus HW Pt RD 2 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x8b</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe560" id="Nexus HW Pt RD 3 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x8c</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe561" id="Nexus HW Pt RD 4 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x8d</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe562" id="Nexus HW Pt Sept 1 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x8e</Index>
+    </Texture>
+    <Color>0xf7da65</Color>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe563" id="Nexus HW Pt Sept 2 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x8f</Index>
+    </Texture>
+    <Color>0xf7da65</Color>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe564" id="Nexus HW Pt Sept 3 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x90</Index>
+    </Texture>
+    <Color>0xf7da65</Color>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe565" id="Nexus HW Pt Sept 4 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x91</Index>
+    </Texture>
+    <Color>0xf7da65</Color>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe566" id="Nexus HW WD Ct 1 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x92</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe567" id="Nexus HW WD Ct 2 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x93</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe568" id="Nexus HW WD Ct 3 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x94</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe569" id="Nexus HW WD Ct 4 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x95</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe56a" id="Nexus HW Wd Is 1 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x96</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe56b" id="Nexus HW Wd Is 2 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x97</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe56c" id="Nexus HW Wd Is 3 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x98</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe56d" id="Nexus HW Wd Is 4 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x99</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe56e" id="Nexus HW Wd Os 1 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x9a</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe56f" id="Nexus HW Wd Os 2 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x9b</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe570" id="Nexus HW Wd Os 3 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x9c</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe571" id="Nexus HW Wd Os 4 Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x9d</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe572" id="Nexus Gt Plr Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x9e</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe573" id="Nexus Gt Plr HF Gold">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0x9f</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0x9f</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0xa0</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0xa1</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0xa0</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe574" id="Nexus Gt L Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xa2</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe575" id="Nexus Gt M Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xa3</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe576" id="Nexus Gt R Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xa4</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe577" id="Nexus Gt Rt L Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xa2</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Rotation>90</Rotation>
+  </Object>
+  <Object type="0xe578" id="Nexus Gt Rt M Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xa3</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Rotation>90</Rotation>
+  </Object>
+  <Object type="0xe579" id="Nexus Gt Rt R Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xa4</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Rotation>90</Rotation>
+  </Object>
+  <Object type="0xe57a" id="Nexus GtB 1 Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xa5</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe57b" id="Nexus GtB 2 Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xa6</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe57c" id="Nexus GtB 3 Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xa7</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe57d" id="Nexus GtB 4 Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xa8</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe57e" id="Nexus GtB 5 Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xa9</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe57f" id="Nexus GtB 6 Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xaa</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe580" id="Nexus GtB Rt 1 Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xa5</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Rotation>90</Rotation>
+  </Object>
+  <Object type="0xe581" id="Nexus GtB Rt 2 Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xa6</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Rotation>90</Rotation>
+  </Object>
+  <Object type="0xe582" id="Nexus GtB Rt 3 Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xa7</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Rotation>90</Rotation>
+  </Object>
+  <Object type="0xe583" id="Nexus GtB Rt 4 Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xa8</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Rotation>90</Rotation>
+  </Object>
+  <Object type="0xe584" id="Nexus GtB Rt 5 Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xa9</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Rotation>90</Rotation>
+  </Object>
+  <Object type="0xe585" id="Nexus GtB Rt 6 Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xaa</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Rotation>90</Rotation>
+  </Object>
+  <Object type="0xe586" id="Nexus GtD M Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xab</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe587" id="Nexus GtD Rt M Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xab</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Rotation>90</Rotation>
+  </Object>
+  <Object type="0xe588" id="Nexus GtDB Rt 1 Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xac</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Rotation>90</Rotation>
+  </Object>
+  <Object type="0xe589" id="Nexus GtDB Rt 2 Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xad</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Rotation>90</Rotation>
+  </Object>
+  <Object type="0xe58a" id="Nexus GtDB Rt 3 Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xae</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Rotation>90</Rotation>
+  </Object>
+  <Object type="0xe58b" id="Nexus GtDB Rt 4 Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xaf</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Rotation>90</Rotation>
+  </Object>
+  <Object type="0xe58c" id="Nexus GtDB Rt 5 Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xb0</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Rotation>90</Rotation>
+  </Object>
+  <Object type="0xe58d" id="Nexus GtDB Rt 6 Gold">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xb1</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Rotation>90</Rotation>
+  </Object>
+  <Object type="0xe58e" id="Nexus AN GtEd 1 Gold">
+    <Class>GameObject</Class>
+    <Model>Gate End 1</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xb2</Index>
+    </Texture>
+    <Static />
+    <FullOccupy />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe58f" id="Nexus AN GtEd 2 Gold">
+    <Class>GameObject</Class>
+    <Model>Gate End 2</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xb2</Index>
+    </Texture>
+    <Static />
+    <FullOccupy />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe590" id="Nexus GtEd 1 Gold">
+    <Class>GameObject</Class>
+    <Model>Gate End 1</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xb3</Index>
+    </Texture>
+    <Static />
+    <FullOccupy />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe591" id="Nexus GtEd 2 Gold">
+    <Class>GameObject</Class>
+    <Model>Gate End 2</Model>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xb3</Index>
+    </Texture>
+    <Static />
+    <FullOccupy />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe592" id="Nexus Htd Fr Magenta">
+    <Class>Character</Class>
+    <NoMiniMap />
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xb4</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0xb4</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0xb5</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0xb6</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0xb7</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Size>80</Size>
+    <ShadowSize>0</ShadowSize>
+    <ShadowColor>0xECFFB2</ShadowColor>
+    <Z>2.9</Z>
+    <DisplayId>HN Htd Fr</DisplayId>
+  </Object>
+  <Object type="0xe593" id="Nexus Cdl Magenta">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumNexus16x16</File>
+      <Index>0xb8</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0xb9</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0xba</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0xb8</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumNexus16x16</File>
+          <Index>0xbb</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+    <Size>80</Size>
+    <ShadowSize>100</ShadowSize>
+    <ShadowColor>0xECFFB2</ShadowColor>
+  </Object>
+</Objects>
+<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->

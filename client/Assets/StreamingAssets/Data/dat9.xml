@@ -1,0 +1,255 @@
+﻿<Objects>
+  <Object type="0x683" id="Pirate Lieutenant">
+    <Group>Cave Pirate Bosses</Group>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>pirateCaveChars8x8</File><Index>3</Index>
+    </AnimatedTexture>
+    <HitSound>monster/pirates_hit</HitSound>
+    <DeathSound>monster/pirates_death</DeathSound>
+    <Size>100</Size>
+    <MaxHitPoints>70</MaxHitPoints>
+    <Defense>2</Defense>
+    <Projectile id="0">
+      <ObjectId>Pirate Shot</ObjectId>
+      <Damage>10</Damage>
+      <Speed>50</Speed>
+      <LifetimeMS>2000</LifetimeMS>
+    </Projectile>
+  </Object>
+  <Object type="0x684" id="Pirate Commander">
+    <Group>Cave Pirate Bosses</Group>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>pirateCaveChars8x8</File><Index>4</Index>
+    </AnimatedTexture>
+    <HitSound>monster/pirates_hit</HitSound>
+    <DeathSound>monster/pirates_death</DeathSound>
+    <Size>100</Size>
+    <MaxHitPoints>80</MaxHitPoints>
+    <Defense>3</Defense>
+    <Projectile id="0">
+      <ObjectId>Pirate Shot</ObjectId>
+      <Damage>12</Damage>
+      <Speed>50</Speed>
+      <LifetimeMS>2000</LifetimeMS>
+    </Projectile>
+  </Object>
+  <Object type="0x685" id="Pirate Captain">
+    <Group>Cave Pirate Bosses</Group>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>pirateCaveChars8x8</File><Index>5</Index>
+    </AnimatedTexture>
+    <HitSound>monster/pirates_hit</HitSound>
+    <DeathSound>monster/pirates_death</DeathSound>
+    <Size>120</Size>
+    <MaxHitPoints>100</MaxHitPoints>
+    <Defense>4</Defense>
+    <Projectile id="0">
+      <ObjectId>Pirate Shot</ObjectId>
+      <Damage>14</Damage>
+      <Speed>50</Speed>
+      <LifetimeMS>2250</LifetimeMS>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Pirate Shot</ObjectId>
+      <Size>120</Size>
+      <Damage>18</Damage>
+      <Speed>130</Speed>
+      <LifetimeMS>800</LifetimeMS>
+    </Projectile>
+  </Object>
+  <Object type="0x686" id="Pirate Admiral">
+    <Group>Cave Pirate Bosses</Group>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>pirateCaveChars8x8</File><Index>6</Index>
+    </AnimatedTexture>
+    <HitSound>monster/pirates_hit</HitSound>
+    <DeathSound>monster/pirates_death</DeathSound>
+    <Size>120</Size>
+    <MaxHitPoints>120</MaxHitPoints>
+    <Defense>5</Defense>
+    <Projectile id="0">
+      <ObjectId>Pirate Shot</ObjectId>
+      <Damage>15</Damage>
+      <Speed>50</Speed>
+      <LifetimeMS>2250</LifetimeMS>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Pirate Shot</ObjectId>
+      <Size>120</Size>
+      <Damage>20</Damage>
+      <Speed>130</Speed>
+      <LifetimeMS>800</LifetimeMS>
+    </Projectile>
+  </Object>
+  <Object type="0x687" id="Cave Pirate Brawler">
+    <Group>Cave Pirates</Group>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>pirateCaveChars8x8</File><Index>0</Index>
+    </AnimatedTexture>
+    <HitSound>monster/cave_pirates_hit</HitSound>
+    <DeathSound>monster/cave_pirates_death</DeathSound>
+    <Size>100</Size>
+    <MaxHitPoints>20</MaxHitPoints>
+    <Defense>0</Defense>
+    <Projectile id="0">
+      <ObjectId>Pirate Sword</ObjectId>
+      <Damage>4</Damage>
+      <Speed>65</Speed>
+      <LifetimeMS>600</LifetimeMS>
+    </Projectile>
+  </Object>
+  <Object type="0x688" id="Cave Pirate Sailor">
+    <Group>Cave Pirates</Group>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>pirateCaveChars8x8</File><Index>1</Index>
+    </AnimatedTexture>
+    <HitSound>monster/cave_pirates_hit</HitSound>
+    <DeathSound>monster/cave_pirates_death</DeathSound>
+    <Size>100</Size>
+    <MaxHitPoints>30</MaxHitPoints>
+    <Defense>0</Defense>
+    <Projectile id="0">
+      <ObjectId>Pirate Sword</ObjectId>
+      <Damage>7</Damage>
+      <Speed>65</Speed>
+      <LifetimeMS>600</LifetimeMS>
+    </Projectile>
+  </Object>
+  <Object type="0x689" id="Cave Pirate Veteran">
+    <Group>Cave Pirates</Group>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>pirateCaveChars8x8</File><Index>2</Index>
+    </AnimatedTexture>
+    <HitSound>monster/cave_pirates_hit</HitSound>
+    <DeathSound>monster/cave_pirates_death</DeathSound>
+    <Size>100</Size>
+    <MaxHitPoints>35</MaxHitPoints>
+    <Defense>2</Defense>
+    <Projectile id="0">
+      <ObjectId>Pirate Sword</ObjectId>
+      <Damage>8</Damage>
+      <Speed>65</Speed>
+      <LifetimeMS>800</LifetimeMS>
+    </Projectile>
+  </Object>
+  <Object type="0x68a" id="Cave Pirate Moll">
+    <Group>Cave Pirate Pets</Group>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>pirateCaveChars8x8</File><Index>8</Index>
+    </AnimatedTexture>
+    <HitSound>monster/cave_pirates_hit</HitSound>
+    <DeathSound>monster/cave_pirates_death</DeathSound>
+    <Size>100</Size>
+    <MaxHitPoints>5</MaxHitPoints>
+    <Defense>0</Defense>
+  </Object>
+  <Object type="0x68b" id="Cave Pirate Parrot">
+    <Group>Cave Pirate Pets</Group>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>pirateCaveChars8x8</File><Index>9</Index>
+    </AnimatedTexture>
+    <HitSound>monster/cave_pirates_hit</HitSound>
+    <DeathSound>monster/cave_pirates_death</DeathSound>
+    <Size>70</Size>
+    <MaxHitPoints>5</MaxHitPoints>
+    <Defense>0</Defense>
+  </Object>
+  <Object type="0x68c" id="Cave Pirate Macaw">
+    <Group>Cave Pirate Pets</Group>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>pirateCaveChars8x8</File><Index>10</Index>
+    </AnimatedTexture>
+    <HitSound>monster/cave_pirates_hit</HitSound>
+    <DeathSound>monster/cave_pirates_death</DeathSound>
+    <Size>70</Size>
+    <MaxHitPoints>5</MaxHitPoints>
+    <Defense>0</Defense>
+  </Object>
+  <Object type="0x68d" id="Cave Pirate Monkey">
+    <Group>Cave Pirate Pets</Group>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>pirateCaveChars8x8</File><Index>11</Index>
+    </AnimatedTexture>
+    <HitSound>monster/cave_pirates_hit</HitSound>
+    <DeathSound>monster/cave_pirates_death</DeathSound>
+    <Size>70</Size>
+    <MaxHitPoints>5</MaxHitPoints>
+    <Defense>0</Defense>
+  </Object>
+  <Object type="0x68e" id="Cave Pirate Hunchback">
+    <Group>Cave Pirate Pets</Group>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>pirateCaveChars8x8</File><Index>12</Index>
+    </AnimatedTexture>
+    <HitSound>monster/cave_pirates_hit</HitSound>
+    <DeathSound>monster/cave_pirates_death</DeathSound>
+    <Size>70</Size>
+    <MaxHitPoints>5</MaxHitPoints>
+    <Defense>0</Defense>
+  </Object>
+  <Object type="0x68f" id="Cave Pirate Cabin Boy">
+    <Group>Cave Pirate Pets</Group>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>pirateCaveChars8x8</File><Index>7</Index>
+    </AnimatedTexture>
+    <HitSound>monster/cave_pirates_hit</HitSound>
+    <DeathSound>monster/cave_pirates_death</DeathSound>
+    <Size>70</Size>
+    <MaxHitPoints>5</MaxHitPoints>
+    <Defense>0</Defense>
+  </Object>
+<Object type="0x2fb0" id="PC Dreadstump Cannon Stern">
+    <Enemy />
+    <NoMiniMap />
+    <Class>Character</Class>
+    <DisplayId>Dreadstump Cannon</DisplayId>
+    <Invincible />
+    <AnimatedTexture>
+      <File>theGoldenArcher</File>
+      <Index>3</Index>
+    </AnimatedTexture>
+    <Size>120</Size>
+    <Projectile id="0">
+      <ObjectId>Pirate Cannon Bullet</ObjectId>
+      <Damage>25</Damage>
+      <Speed>60</Speed>
+      <Size>160</Size>
+      <LifetimeMS>2750</LifetimeMS>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>White Bullet</ObjectId>
+      <Damage>0</Damage>
+      <Speed>0</Speed>
+      <Size>0</Size>
+      <LifetimeMS>1</LifetimeMS>
+    </Projectile>
+    <Labels>ENEMY</Labels>
+  </Object>
+</Objects>
+<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->

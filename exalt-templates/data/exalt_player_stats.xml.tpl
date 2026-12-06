@@ -1,0 +1,1681 @@
+<PlayerStats>
+  <!--@exalt PlayerStat id="Shots" type="" from="players" sha="a3d5a0cd" -->
+  <!--@exalt PlayerStat id="ShotsThatDamage" type="" from="players" sha="2c974b30" -->
+  <!--@exalt PlayerStat id="SpecialAbilityUses" type="" from="players" sha="8016f6b8" -->
+  <!--@exalt PlayerStat id="TilesUncovered" type="" from="players" sha="525de150" -->
+  <!--@exalt PlayerStat id="Teleports" type="" from="players" sha="cdc32b88" -->
+  <!--@exalt PlayerStat id="PotionsDrunk" type="" from="players" sha="eb6f1bad" -->
+  <!--@exalt PlayerStat id="MonsterKills" type="" from="players" sha="024deb32" -->
+  <!--@exalt PlayerStat id="MonsterAssists" type="" from="players" sha="7157afc8" -->
+  <!--@exalt PlayerStat id="PartyLevelUps" type="" from="players" sha="09d6fe09" -->
+  <!--@exalt PlayerStat id="LesserGodKills" type="" from="players" sha="20e3b7f8" -->
+  <!--@exalt PlayerStat id="EncounterKills" type="" from="players" sha="4879b8c2" -->
+  <!--@exalt PlayerStat id="HeroKills" type="" from="players" sha="1cc9f139" -->
+  <!--@exalt PlayerStat id="CritterKills" type="" from="players" sha="f1ee2324" -->
+  <!--@exalt PlayerStat id="BeastKills" type="" from="players" sha="3554e828" -->
+  <!--@exalt PlayerStat id="HumanoidKills" type="" from="players" sha="4d40723f" -->
+  <!--@exalt PlayerStat id="UndeadKills" type="" from="players" sha="b2febce3" -->
+  <!--@exalt PlayerStat id="NatureKills" type="" from="players" sha="2168e4ea" -->
+  <!--@exalt PlayerStat id="ConstructKills" type="" from="players" sha="5e7ee667" -->
+  <!--@exalt PlayerStat id="GrotesqueKills" type="" from="players" sha="2c4579be" -->
+  <!--@exalt PlayerStat id="StructureKills" type="" from="players" sha="ed050bcf" -->
+  <!--@exalt PlayerStat id="GodKills" type="" from="players" sha="24af0df1" -->
+  <!--@exalt PlayerStat id="GodAssists" type="" from="players" sha="4f3af437" -->
+  <!--@exalt PlayerStat id="CubeKills" type="" from="players" sha="8f00714d" -->
+  <!--@exalt PlayerStat id="OryxKills" type="" from="players" sha="ccb31e2f" -->
+  <!--@exalt PlayerStat id="QuestsCompleted" type="" from="players" sha="3265f11c" -->
+  <!--@exalt PlayerStat id="MinutesActive" type="" from="players" sha="d17da693" -->
+  <!--@exalt PlayerStat id="DungeonTypesCompleted" type="" from="players" sha="897fb3cb" -->
+  <!--@exalt PlayerStat id="PirateCavesCompleted" type="" from="players" sha="623d823d" -->
+  <!--@exalt PlayerStat id="UndeadLairsCompleted" type="" from="players" sha="970d61fe" -->
+  <!--@exalt PlayerStat id="AbyssOfDemonsCompleted" type="" from="players" sha="7e389e69" -->
+  <!--@exalt PlayerStat id="SnakePitsCompleted" type="" from="players" sha="eb416a51" -->
+  <!--@exalt PlayerStat id="SpiderDensCompleted" type="" from="players" sha="4e902908" -->
+  <!--@exalt PlayerStat id="SpriteWorldsCompleted" type="" from="players" sha="044c4dca" -->
+  <!--@exalt PlayerStat id="TombOfTheAncientsCompleted" type="" from="players" sha="f5f51edd" -->
+  <!--@exalt PlayerStat id="OceanTrenchesCompleted" type="" from="players" sha="c22bc504" -->
+  <!--@exalt PlayerStat id="ForbiddenJunglesCompleted" type="" from="players" sha="c7084b87" -->
+  <!--@exalt PlayerStat id="ManorOfTheImmortalsCompleted" type="" from="players" sha="2d15c913" -->
+  <!--@exalt PlayerStat id="ForestMazesCompleted" type="" from="players" sha="c4d4da7d" -->
+  <!--@exalt PlayerStat id="LairOfDraconisCompleted" type="" from="players" sha="0969c8dd" -->
+  <!--@exalt PlayerStat id="CandylandHuntingGroundsCompleted" type="" from="players" sha="d6301c3e" -->
+  <!--@exalt PlayerStat id="HauntedCemeteriesCompleted" type="" from="players" sha="916594be" -->
+  <!--@exalt PlayerStat id="CaveOfAThousandTreasuresCompleted" type="" from="players" sha="6ddabf07" -->
+  <!--@exalt PlayerStat id="MadLabsCompleted" type="" from="players" sha="5255c97d" -->
+  <!--@exalt PlayerStat id="DavyJonesLockersCompleted" type="" from="players" sha="8fd95e98" -->
+  <!--@exalt PlayerStat id="IceCavesCompleted" type="" from="players" sha="d1bf0f67" -->
+  <!--@exalt PlayerStat id="DeadwaterDocksCompleted" type="" from="players" sha="c002fccd" -->
+  <!--@exalt PlayerStat id="CrawlingDepthsCompleted" type="" from="players" sha="7470ac4c" -->
+  <!--@exalt PlayerStat id="WoodlandLabyrinthsCompleted" type="" from="players" sha="3cecb55d" -->
+  <!--@exalt PlayerStat id="BattleForTheNexusCompleted" type="" from="players" sha="9207bb19" -->
+  <!--@exalt PlayerStat id="TheShattersCompleted" type="" from="players" sha="74973618" -->
+  <!--@exalt PlayerStat id="BelladonnasGardensCompleted" type="" from="players" sha="0744ef89" -->
+  <!--@exalt PlayerStat id="PuppetMastersTheatresCompleted" type="" from="players" sha="d3ce89d9" -->
+  <!--@exalt PlayerStat id="ToxicSewersCompleted" type="" from="players" sha="db16931c" -->
+  <!--@exalt PlayerStat id="TheHivesCompleted" type="" from="players" sha="060f0264" -->
+  <!--@exalt PlayerStat id="MountainTemplesCompleted" type="" from="players" sha="167cf2f3" -->
+  <!--@exalt PlayerStat id="TheNestsCompleted" type="" from="players" sha="f14629f0" -->
+  <!--@exalt PlayerStat id="LostHallsCompleted" type="" from="players" sha="a46b2003" -->
+  <!--@exalt PlayerStat id="CultistHideoutsCompleted" type="" from="players" sha="94447270" -->
+  <!--@exalt PlayerStat id="TheVoidsCompleted" type="" from="players" sha="017b3e4a" -->
+  <!--@exalt PlayerStat id="PuppetMastersEncoresCompleted" type="" from="players" sha="acc962e7" -->
+  <!--@exalt PlayerStat id="LairOfShaitansCompleted" type="" from="players" sha="b57c4181" -->
+  <!--@exalt PlayerStat id="ParasiteChambersCompleted" type="" from="players" sha="44fed7d5" -->
+  <!--@exalt PlayerStat id="MagicWoodsCompleted" type="" from="players" sha="a55c2967" -->
+  <!--@exalt PlayerStat id="CnidarianReefsCompleted" type="" from="players" sha="ce267ac0" -->
+  <!--@exalt PlayerStat id="SecludedThicketsCompleted" type="" from="players" sha="68f0a2e4" -->
+  <!--@exalt PlayerStat id="CursedLibrariesCompleted" type="" from="players" sha="220b41ab" -->
+  <!--@exalt PlayerStat id="FungalCavernsCompleted" type="" from="players" sha="092ff290" -->
+  <!--@exalt PlayerStat id="CrystalCavernsCompleted" type="" from="players" sha="d3be9e9c" -->
+  <!--@exalt PlayerStat id="AncientRuinsCompleted" type="" from="players" sha="22a435bc" -->
+  <!--@exalt PlayerStat id="ForaxsCompleted" type="" from="players" sha="099d2796" -->
+  <!--@exalt PlayerStat id="LegacyHeroicAbyssOfDemonsCompleted" type="" from="players" sha="7984aa8a" -->
+  <!--@exalt PlayerStat id="LegacyHeroicUndeadLairsCompleted" type="" from="players" sha="7d59f986" -->
+  <!--@exalt PlayerStat id="HighTechTerrorsCompleted" type="" from="players" sha="7cd75b25" -->
+  <!--@exalt PlayerStat id="IceTombsCompleted" type="" from="players" sha="a13660da" -->
+  <!--@exalt PlayerStat id="KatalundsCompleted" type="" from="players" sha="f38bfa6a" -->
+  <!--@exalt PlayerStat id="MadGodMayhemsCompleted" type="" from="players" sha="8f6aebb0" -->
+  <!--@exalt PlayerStat id="MalogiasCompleted" type="" from="players" sha="bca7a3ed" -->
+  <!--@exalt PlayerStat id="OryxsCastlesCompleted" type="" from="players" sha="c80d1193" -->
+  <!--@exalt PlayerStat id="OryxsChambersCompleted" type="" from="players" sha="79262b6c" -->
+  <!--@exalt PlayerStat id="OryxsSanctuarysCompleted" type="" from="players" sha="6098ae08" -->
+  <!--@exalt PlayerStat id="RainbowRoadsCompleted" type="" from="players" sha="45fa8b21" -->
+  <!--@exalt PlayerStat id="SantasWorkshopsCompleted" type="" from="players" sha="64afd907" -->
+  <!--@exalt PlayerStat id="TheMachinesCompleted" type="" from="players" sha="06c0b6ae" -->
+  <!--@exalt PlayerStat id="UntarisCompleted" type="" from="players" sha="9e3aa75a" -->
+  <!--@exalt PlayerStat id="WineCellarsCompleted" type="" from="players" sha="8239a0bb" -->
+  <!--@exalt PlayerStat id="ThirdDimensionsCompleted" type="" from="players" sha="157504b7" -->
+  <!--@exalt PlayerStat id="BeachzonesCompleted" type="" from="players" sha="d8713085" -->
+  <!--@exalt PlayerStat id="SulfurousWetlandsCompleted" type="" from="players" sha="d001cd64" -->
+  <!--@exalt PlayerStat id="InterregnumsCompleted" type="" from="players" sha="3e288c75" -->
+  <!--@exalt PlayerStat id="KogboldSteamworksCompleted" type="" from="players" sha="312997cf" -->
+  <!--@exalt PlayerStat id="MoonlightVillageCompleted" type="" from="players" sha="b1eeee27" -->
+  <!--@exalt PlayerStat id="AdvancedKogboldSteamworksCompleted" type="" from="players" sha="df9a9179" -->
+  <!--@exalt PlayerStat id="PlaguedNestsCompleted" type="" from="players" sha="ab072f18" -->
+  <!--@exalt PlayerStat id="TavernsCompleted" type="" from="players" sha="99f8549e" -->
+  <!--@exalt PlayerStat id="QueenBunnyCompleted" type="" from="players" sha="0e04303f" -->
+  <!--@exalt PlayerStat id="StatPotionsConsumed" type="" from="players" sha="0d726419" -->
+  <!--@exalt PlayerStat id="SpectralPenitentiaryCompleted" type="" from="players" sha="fe79b6cf" -->
+  <!--@exalt PlayerStat id="CronusTrialsCompleted" type="" from="players" sha="71e1da61" -->
+  <!--@exalt PlayerStat id="Ruins" type="" from="players" sha="68c40cab" -->
+  <!--@exalt PlayerStat id="Beach" type="" from="players" sha="aef2124f" -->
+  <!--@exalt PlayerStat id="Undead Forest" type="" from="players" sha="94204c40" -->
+  <!--@exalt PlayerStat id="Forest" type="" from="players" sha="e6c06e5f" -->
+  <!--@exalt PlayerStat id="Plains" type="" from="players" sha="63f4e9b8" -->
+  <!--@exalt PlayerStat id="Wither" type="" from="players" sha="b6c2f1a6" -->
+  <!--@exalt PlayerStat id="Dark Forest" type="" from="players" sha="a5ebaced" -->
+  <!--@exalt PlayerStat id="Desert" type="" from="players" sha="0749a665" -->
+  <!--@exalt PlayerStat id="Coral Reefs" type="" from="players" sha="2a317561" -->
+  <!--@exalt PlayerStat id="Sprite Forest" type="" from="players" sha="34b9a29d" -->
+  <!--@exalt PlayerStat id="Haunted Hallows" type="" from="players" sha="113a5aec" -->
+  <!--@exalt PlayerStat id="Shipwreck Cove" type="" from="players" sha="e8f85974" -->
+  <!--@exalt PlayerStat id="Dead Church" type="" from="players" sha="e5f4b95c" -->
+  <!--@exalt PlayerStat id="Risen Hell" type="" from="players" sha="bde99ea6" -->
+  <!--@exalt PlayerStat id="Abandoned City" type="" from="players" sha="e04a66e8" -->
+  <!--@exalt PlayerStat id="Deep Sea Abyss" type="" from="players" sha="e6589864" -->
+  <!--@exalt PlayerStat id="Carboniferous" type="" from="players" sha="6156dab0" -->
+  <!--@exalt PlayerStat id="Floral Escape" type="" from="players" sha="4a1dee66" -->
+  <!--@exalt PlayerStat id="Sanguine Forest" type="" from="players" sha="e5d25716" -->
+  <!--@exalt PlayerStat id="Runic Tundra" type="" from="players" sha="c50dce2e" -->
+  <!--@exalt PlayerStat id="WhiteSnakeInvasionICompleted" type="" from="players" sha="8830e197" -->
+  <!--@exalt PlayerStat id="WhiteSnakeInvasionIICompleted" type="" from="players" sha="44addc9b" -->
+  <!--@exalt PlayerStat id="WhiteSnakeInvasionIIICompleted" type="" from="players" sha="c8099c37" -->
+  <!--@exalt PlayerStat id="HeroicUndeadLairsCompleted" type="" from="players" sha="146df433" -->
+  <!--@exalt PlayerStat id="InfernalAbyssOfDemonsCompleted" type="" from="players" sha="e270cb46" -->
+  <!--@exalt PlayerStat id="StromwellsRiftICompleted" type="" from="players" sha="86811e79" -->
+  <!--@exalt PlayerStat id="StromwellsRiftIICompleted" type="" from="players" sha="26aa1696" -->
+  <!--@exalt PlayerStat id="StromwellsRiftIIICompleted" type="" from="players" sha="946888c6" -->
+  <!--@exalt PlayerStat id="NeoMalogiasCompleted" type="" from="players" sha="035442cf" -->
+  <!--@exalt PlayerStat id="NeoUntarisCompleted" type="" from="players" sha="9821bcfa" -->
+  <!--@exalt PlayerStat id="NeoForaxsCompleted" type="" from="players" sha="50d38270" -->
+  <!--@exalt PlayerStat id="NeoKatalundsCompleted" type="" from="players" sha="11cf5f52" -->
+  <!--@exalt PlayerStat id="LegacyPirateCaveCompleted" type="" from="players" sha="ac2ad1c6" -->
+  <!--@exalt PlayerStat id="LegacyForestMazeCompleted" type="" from="players" sha="a675fa32" -->
+  <!--@exalt PlayerStat id="LegacySpiderDenCompleted" type="" from="players" sha="d99ba828" -->
+  <!--@exalt PlayerStat id="LegacySpriteWorldCompleted" type="" from="players" sha="45a8cebc" -->
+  <!--@exalt PlayerStat id="LegacyAbyssOfDemonsCompleted" type="" from="players" sha="3ee6d3ac" -->
+  <!--@exalt PlayerStat id="LegacyUndeadLairCompleted" type="" from="players" sha="a9bf25e4" -->
+  <!--@exalt PlayerStat id="LegacyDeadwaterDocksCompleted" type="" from="players" sha="6a0e828d" -->
+  <!--@exalt PlayerStat id="LegacyCrawlingDepthsCompleted" type="" from="players" sha="8d073be6" -->
+  <!--@exalt PlayerStat id="LegacyWoodlandLabyrinthCompleted" type="" from="players" sha="992aecad" -->
+  <!--@exalt PlayerStat id="LegacyLairOfDraconisCompleted" type="" from="players" sha="ac42e22e" -->
+  <!--@exalt PlayerStat id="LegacyLairOfShaitanCompleted" type="" from="players" sha="935092db" -->
+  <!--@exalt PlayerStat id="LegacyTheShattersCompleted" type="" from="players" sha="5a35744e" -->
+  <!--@exalt Enemy id="135-315 Diagonal Trap" type="" from="high" sha="db211f47" -->
+  <!--@exalt Enemy id="45-225 Diagonal Trap" type="" from="high" sha="d81746bb" -->
+  <!--@exalt Enemy id="Aberrant Blaster" type="" from="oryxWineCellar" sha="1a2e0e58" -->
+  <!--@exalt Enemy id="Aberrant of Oryx" type="" from="oryxWineCellar" sha="423143e6" -->
+  <!--@exalt Enemy id="Abomination of Oryx" type="" from="oryxWineCellar" sha="3d445f3a" -->
+  <!--@exalt Enemy id="Abyss Idol" type="" from="abyssOfDemonsObjects" sha="04b51242" -->
+  <!--@exalt Enemy id="Active Sarcophagus" type="" from="tombOfTheAncients" sha="493548c5" -->
+  <!--@exalt Enemy id="Actual Ent Ancient" type="" from="heroes" sha="fdf9f2d5" -->
+  <!--@exalt Enemy id="Actual Ghost King" type="" from="heroes" sha="b7e5b5cf" -->
+  <!--@exalt Enemy id="Actual Greater Nature Sprite" type="" from="heroes" sha="3d63074e" -->
+  <!--@exalt Enemy id="Actual Lich" type="" from="heroes" sha="ac1dd7ec" -->
+  <!--@exalt Enemy id="Admiral of Pirates" type="" from="rookie" sha="cc621bed" -->
+  <!--@exalt Enemy id="Adult White Dragon" type="" from="high" sha="721a4d3a" -->
+  <!--@exalt Enemy id="Anti-Spectator" type="" from="oryxChamber" sha="5e83ecad" -->
+  <!--@exalt Enemy id="Arachna the Spider Queen" type="" from="spiderDenObjects" sha="9e3a05a0" -->
+  <!--@exalt Enemy id="Archbishop Leucoryx" type="" from="archbishopObjectsMen" sha="3309b345" -->
+  <!--@exalt Enemy id="Archbishop Wall Projectile North" type="" from="archbishopObjectsMen" sha="b4ad20d6" -->
+  <!--@exalt Enemy id="Archbishop Wall Projectile South" type="" from="archbishopObjectsMen" sha="aa90337a" -->
+  <!--@exalt Enemy id="Archdemon Malphas" type="" from="abyssOfDemonsObjects" sha="57adc93a" -->
+  <!--@exalt Enemy id="Armor Guard" type="" from="manorOfTheImmortals" sha="8969952f" -->
+  <!--@exalt Enemy id="Armored Squirrel" type="" from="forestMaze" sha="74658988" -->
+  <!--@exalt Enemy id="Assassin of Oryx" type="" from="oryxChamber" sha="f795d1de" -->
+  <!--@exalt Enemy id="Bandit Enemy" type="" from="oldShore" sha="5b89220c" -->
+  <!--@exalt Enemy id="Bandit Leader" type="" from="oldShore" sha="de2ff00d" -->
+  <!--@exalt Enemy id="Basilisk" type="" from="forbiddenJungle" sha="52d4b0a6" -->
+  <!--@exalt Enemy id="Basilisk Baby" type="" from="forbiddenJungle" sha="9ff72c4f" -->
+  <!--@exalt Enemy id="Beach Bum" type="" from="encounters" sha="f8370c37" -->
+  <!--@exalt Enemy id="Beach Spectre" type="" from="encounters" sha="20d92821" -->
+  <!--@exalt Enemy id="Beam Priest" type="" from="tombOfTheAncients" sha="97a3b4ff" -->
+  <!--@exalt Enemy id="Beam Priestess" type="" from="tombOfTheAncients" sha="21b0bb63" -->
+  <!--@exalt Enemy id="Beginner Quest Chest" type="" from="objects" sha="f1bb1e5c" -->
+  <!--@exalt Enemy id="Beholder" type="" from="mountains" sha="34c2ffb4" -->
+  <!--@exalt Enemy id="Big Green Slime" type="" from="mid" sha="43aac62f" -->
+  <!--@exalt Enemy id="Big Yeti" type="" from="iceCitadelObjects" sha="04c6753a" -->
+  <!--@exalt Enemy id="Bile of Oryx" type="" from="oryxWineCellar" sha="993db167" -->
+  <!--@exalt Enemy id="Birdman" type="" from="heroes" sha="e004c11c" -->
+  <!--@exalt Enemy id="Birdman Chief" type="" from="heroes" sha="35abac86" -->
+  <!--@exalt Enemy id="Black Bat" type="" from="mid" sha="770d409c" -->
+  <!--@exalt Enemy id="Black Den Spider" type="" from="spiderDenObjects" sha="e8ea98f9" -->
+  <!--@exalt Enemy id="Black Moon" type="" from="oryxChamber" sha="821820a9" -->
+  <!--@exalt Enemy id="Black Planet" type="" from="oryxChamber" sha="4b63208f" -->
+  <!--@exalt Enemy id="Black Spotted Den Spider" type="" from="spiderDenObjects" sha="e5097bab" -->
+  <!--@exalt Enemy id="Blacksmith of the Abyss" type="" from="abyssOfDemonsObjects" sha="57984ebd" -->
+  <!--@exalt Enemy id="Bloated Mummy" type="" from="tombOfTheAncients" sha="166c2a97" -->
+  <!--@exalt Enemy id="Blue Flaming Skull" type="" from="encounters" sha="ada0d8b5" -->
+  <!--@exalt Enemy id="Blue Satellite" type="" from="mid" sha="138dbc8e" -->
+  <!--@exalt Enemy id="Blue Sprite Tree" type="" from="staticobjects" sha="37c3ca51" -->
+  <!--@exalt Enemy id="Blue Swarm Masters" type="" from="tombOfTheAncients" sha="6f06ee4c" -->
+  <!--@exalt Enemy id="Blue Swarm Minions" type="" from="tombOfTheAncients" sha="d447c8ab" -->
+  <!--@exalt Enemy id="Bonegrind the Butcher" type="" from="tutorial_monsters" sha="a62aeae5" -->
+  <!--@exalt Enemy id="Brown Den Spider" type="" from="spiderDenObjects" sha="f79fd9cf" -->
+  <!--@exalt Enemy id="Brown Python" type="" from="snakePit" sha="db894fc3" -->
+  <!--@exalt Enemy id="Brute of the Abyss" type="" from="abyssOfDemonsObjects" sha="0c7a64e0" -->
+  <!--@exalt Enemy id="Brute Warrior of the Abyss" type="" from="abyssOfDemonsObjects" sha="b93fb63f" -->
+  <!--@exalt Enemy id="Butcher" type="" from="tutorial_monsters" sha="013b6dd3" -->
+  <!--@exalt Enemy id="Canopic Jar 1" type="" from="tombOfTheAncients" sha="ddde1103" -->
+  <!--@exalt Enemy id="Canopic Jar 2" type="" from="tombOfTheAncients" sha="fec8ced6" -->
+  <!--@exalt Enemy id="Canopic Jar 3" type="" from="tombOfTheAncients" sha="e78345ed" -->
+  <!--@exalt Enemy id="Canopic Jar 4" type="" from="tombOfTheAncients" sha="7618bcc2" -->
+  <!--@exalt Enemy id="Carboniferous Bush Monster" type="" from="veteran" sha="24c08cd0" -->
+  <!--@exalt Enemy id="Carboniferous Dinosaur" type="" from="veteran" sha="6904d12b" -->
+  <!--@exalt Enemy id="Carboniferous Dragonfly" type="" from="veteran" sha="8cf7e1e6" -->
+  <!--@exalt Enemy id="Carboniferous Flytrap" type="" from="veteran" sha="2aa79147" -->
+  <!--@exalt Enemy id="Carboniferous Flytrap Minion" type="" from="veteran" sha="05f416a1" -->
+  <!--@exalt Enemy id="Carboniferous Mantis" type="" from="veteran" sha="6236ef80" -->
+  <!--@exalt Enemy id="Carboniferous Spider" type="" from="veteran" sha="0bbb5abb" -->
+  <!--@exalt Enemy id="Carboniferous Spider Minion" type="" from="veteran" sha="bdc9b760" -->
+  <!--@exalt Enemy id="Cave Pirate Brawler" type="" from="pirateCaveObjects" sha="c9c92965" -->
+  <!--@exalt Enemy id="Cave Pirate Cabin Boy" type="" from="pirateCaveObjects" sha="4ca90c38" -->
+  <!--@exalt Enemy id="Cave Pirate Hunchback" type="" from="pirateCaveObjects" sha="e8f2f72b" -->
+  <!--@exalt Enemy id="Cave Pirate Macaw" type="" from="pirateCaveObjects" sha="eb157c41" -->
+  <!--@exalt Enemy id="Cave Pirate Moll" type="" from="pirateCaveObjects" sha="08c83346" -->
+  <!--@exalt Enemy id="Cave Pirate Monkey" type="" from="pirateCaveObjects" sha="3d583a3b" -->
+  <!--@exalt Enemy id="Cave Pirate Parrot" type="" from="pirateCaveObjects" sha="6f74681a" -->
+  <!--@exalt Enemy id="Cave Pirate Sailor" type="" from="pirateCaveObjects" sha="3346f558" -->
+  <!--@exalt Enemy id="Cave Pirate Veteran" type="" from="pirateCaveObjects" sha="5b731a0a" -->
+  <!--@exalt Enemy id="Center Tomb Fire Turret" type="" from="tombOfTheAncients" sha="5f2e7c93" -->
+  <!--@exalt Enemy id="Center Tomb Frost Turret" type="" from="tombOfTheAncients" sha="e408965f" -->
+  <!--@exalt Enemy id="Center Tomb Thunder Turret" type="" from="tombOfTheAncients" sha="dad03b60" -->
+  <!--@exalt Enemy id="Chase Element" type="" from="oryxChamber" sha="b9defd36" -->
+  <!--@exalt Enemy id="Citadel Epic Quest Chest" type="" from="objects" sha="d1068a02" -->
+  <!--@exalt Enemy id="City Beholder" type="" from="adept" sha="484d81fd" -->
+  <!--@exalt Enemy id="City Djinn" type="" from="adept" sha="4b1a80b9" -->
+  <!--@exalt Enemy id="City Ent God" type="" from="adept" sha="5eab30e4" -->
+  <!--@exalt Enemy id="City Flying Brain" type="" from="adept" sha="1b38a04a" -->
+  <!--@exalt Enemy id="City Gladiator" type="" from="adept" sha="1d414c4b" -->
+  <!--@exalt Enemy id="City Jester" type="" from="adept" sha="6c64c247" -->
+  <!--@exalt Enemy id="City Medusa" type="" from="adept" sha="b75c7446" -->
+  <!--@exalt Enemy id="City Paper Bot" type="" from="adept" sha="ff8b6ddd" -->
+  <!--@exalt Enemy id="City Rock Bot" type="" from="adept" sha="fde30c45" -->
+  <!--@exalt Enemy id="City Satyr" type="" from="adept" sha="bae8a034" -->
+  <!--@exalt Enemy id="City Slime God" type="" from="adept" sha="2d15f753" -->
+  <!--@exalt Enemy id="City Steel Bot" type="" from="adept" sha="a29bd01d" -->
+  <!--@exalt Enemy id="Clockwork Golem" type="" from="mid" sha="abc504e4" -->
+  <!--@exalt Enemy id="Cloning Vat" type="" from="staticobjects" sha="6e72852e" -->
+  <!--@exalt Enemy id="Coffin" type="" from="manorOfTheImmortals" sha="277741cc" -->
+  <!--@exalt Enemy id="Coffin Creature" type="" from="manorOfTheImmortals" sha="3e28fcfc" -->
+  <!--@exalt Enemy id="Coral Gift" type="" from="oceanTrench" sha="0878d32a" -->
+  <!--@exalt Enemy id="Crusher Abomination" type="" from="madLab" sha="d362f243" -->
+  <!--@exalt Enemy id="Crystal Prisoner" type="" from="mountains" sha="d24b67f9" -->
+  <!--@exalt Enemy id="Crystal Prisoner Clone" type="" from="mountains" sha="caec555c" -->
+  <!--@exalt Enemy id="Crystal Prisoner Steed" type="" from="mountains" sha="3aa7bf2f" -->
+  <!--@exalt Enemy id="Crystallized Epic Quest Chest" type="" from="objects" sha="3012028d" -->
+  <!--@exalt Enemy id="Cube Blaster" type="" from="encounters" sha="75ddbbcc" -->
+  <!--@exalt Enemy id="Cube Defender" type="" from="encounters" sha="bac2fbc5" -->
+  <!--@exalt Enemy id="Cube God" type="" from="encounters" sha="7a81e369" -->
+  <!--@exalt Enemy id="Cube Overseer" type="" from="encounters" sha="bef5ada7" -->
+  <!--@exalt Enemy id="Cultish Epic Quest Chest" type="" from="objects" sha="78d5b14e" -->
+  <!--@exalt Enemy id="Cupcake" type="" from="candyLand" sha="7164e979" -->
+  <!--@exalt Enemy id="Cyclops" type="" from="heroes" sha="9b1a33f8" -->
+  <!--@exalt Enemy id="Cyclops God" type="" from="heroes" sha="96c8d5e3" -->
+  <!--@exalt Enemy id="Cyclops King" type="" from="heroes" sha="b190e339" -->
+  <!--@exalt Enemy id="Cyclops Noble" type="" from="heroes" sha="db30b25d" -->
+  <!--@exalt Enemy id="Cyclops Prince" type="" from="heroes" sha="d2a143bb" -->
+  <!--@exalt Enemy id="Cyclops Warrior" type="" from="heroes" sha="40353fe1" -->
+  <!--@exalt Enemy id="Dark Elf Cleric" type="" from="high" sha="369ce8c7" -->
+  <!--@exalt Enemy id="Dark Elf Queen" type="" from="high" sha="da443d42" -->
+  <!--@exalt Enemy id="Dark Elf Royal Guard" type="" from="high" sha="78f1efdb" -->
+  <!--@exalt Enemy id="Dark Elf Scout" type="" from="high" sha="cf59e874" -->
+  <!--@exalt Enemy id="Dark Elf Swordsman" type="" from="high" sha="0440029f" -->
+  <!--@exalt Enemy id="Darkness Golem" type="" from="mid" sha="790ab1e4" -->
+  <!--@exalt Enemy id="Davy Jones" type="" from="ghostShip" sha="21def2b6" -->
+  <!--@exalt Enemy id="Dead Church Bat" type="" from="adept" sha="3a3ad86a" -->
+  <!--@exalt Enemy id="Dead Church Cleric" type="" from="adept" sha="58f66582" -->
+  <!--@exalt Enemy id="Dead Church Necromancer" type="" from="adept" sha="c053d7a5" -->
+  <!--@exalt Enemy id="Dead Church Nun" type="" from="adept" sha="d9c28ec9" -->
+  <!--@exalt Enemy id="Dead Church Revenant" type="" from="adept" sha="34305b11" -->
+  <!--@exalt Enemy id="Dead Church Skeleton" type="" from="adept" sha="efe2eb7c" -->
+  <!--@exalt Enemy id="Dead Church Vampire" type="" from="adept" sha="b2f41f5a" -->
+  <!--@exalt Enemy id="Deathmage" type="" from="heroes" sha="5c85360f" -->
+  <!--@exalt Enemy id="Deep Sea Beast" type="" from="oceanTrench" sha="d28c043f" -->
+  <!--@exalt Enemy id="Deep Sea Hydra" type="" from="veteran" sha="62cf2542" -->
+  <!--@exalt Enemy id="Deep Sea Jellyfish" type="" from="veteran" sha="f85452ee" -->
+  <!--@exalt Enemy id="Deep Sea Kraken" type="" from="veteran" sha="cf9584c6" -->
+  <!--@exalt Enemy id="Deep Sea Siren" type="" from="veteran" sha="6cb03f6b" -->
+  <!--@exalt Enemy id="Deep Sea Squid" type="" from="veteran" sha="78d972d5" -->
+  <!--@exalt Enemy id="Deep Sea Submarine" type="" from="veteran" sha="7396b160" -->
+  <!--@exalt Enemy id="Demon" type="" from="heroes" sha="4d6f786b" -->
+  <!--@exalt Enemy id="Demon Mage of the Abyss" type="" from="abyssOfDemonsObjects" sha="88b64d0e" -->
+  <!--@exalt Enemy id="Demon of the Abyss" type="" from="abyssOfDemonsObjects" sha="92ee5685" -->
+  <!--@exalt Enemy id="Demon Warg" type="" from="mid" sha="aed93fe7" -->
+  <!--@exalt Enemy id="Demon Warrior" type="" from="heroes" sha="7c566171" -->
+  <!--@exalt Enemy id="Demon Warrior of the Abyss" type="" from="abyssOfDemonsObjects" sha="5d9578f5" -->
+  <!--@exalt Enemy id="Desert Werewolf" type="" from="mid" sha="0a89bf74" -->
+  <!--@exalt Enemy id="Desire Troll" type="" from="candyLand" sha="02f481c7" -->
+  <!--@exalt Enemy id="Destructible Blue Wall" type="" from="staticobjects" sha="fc7c1809" -->
+  <!--@exalt Enemy id="Destructible Brown Wall" type="" from="staticobjects" sha="54a0d0ce" -->
+  <!--@exalt Enemy id="Destructible Castle Wall" type="" from="oryxCastle" sha="c12628f7" -->
+  <!--@exalt Enemy id="Destructible Grey Wall" type="" from="staticobjects" sha="7551aa4b" -->
+  <!--@exalt Enemy id="Destructible Purple Wall" type="" from="staticobjects" sha="d89d8e97" -->
+  <!--@exalt Enemy id="Destructible Red Wall" type="" from="staticobjects" sha="5c0726de" -->
+  <!--@exalt Enemy id="Djinn" type="" from="mountains" sha="6c5c352c" -->
+  <!--@exalt Enemy id="Dr Terrible" type="" from="madLab" sha="093587f4" -->
+  <!--@exalt Enemy id="Dr Terrible Escaped Experiment" type="" from="madLab" sha="62524a71" -->
+  <!--@exalt Enemy id="Dr Terrible Mini Bot" type="" from="madLab" sha="baae31e3" -->
+  <!--@exalt Enemy id="Dr Terrible Rampage Cyborg" type="" from="madLab" sha="3b5ddbb9" -->
+  <!--@exalt Enemy id="Dragon Egg" type="" from="high" sha="3233db4c" -->
+  <!--@exalt Enemy id="Drake Baby" type="" from="mid" sha="4a35c31c" -->
+  <!--@exalt Enemy id="Dreadstump the Pirate King" type="" from="pirateCaveObjects" sha="ab46b0f0" -->
+  <!--@exalt Enemy id="Dwarf Axebearer" type="" from="mid" sha="ba13684c" -->
+  <!--@exalt Enemy id="Dwarf King" type="" from="mid" sha="bbde8372" -->
+  <!--@exalt Enemy id="Dwarf Mage" type="" from="mid" sha="3592fa43" -->
+  <!--@exalt Enemy id="Dwarf Veteran" type="" from="mid" sha="e56bf89d" -->
+  <!--@exalt Enemy id="DWD Admiral" type="" from="deadwaterDocksObjects" sha="8d889df1" -->
+  <!--@exalt Enemy id="DWD Barrel Explosive" type="" from="deadwaterDocksObjects" sha="ad4d4754" -->
+  <!--@exalt Enemy id="DWD Boatswain" type="" from="deadwaterDocksObjects" sha="8556be0c" -->
+  <!--@exalt Enemy id="DWD Brawler" type="" from="deadwaterDocksObjects" sha="62696136" -->
+  <!--@exalt Enemy id="DWD Buccaneer" type="" from="deadwaterDocksObjects" sha="7a263e5f" -->
+  <!--@exalt Enemy id="DWD Cannoneer" type="" from="deadwaterDocksObjects" sha="f9c3b745" -->
+  <!--@exalt Enemy id="DWD Captain" type="" from="deadwaterDocksObjects" sha="2266530e" -->
+  <!--@exalt Enemy id="DWD Commander" type="" from="deadwaterDocksObjects" sha="34803b91" -->
+  <!--@exalt Enemy id="DWD Cook" type="" from="deadwaterDocksObjects" sha="7b383eaa" -->
+  <!--@exalt Enemy id="DWD Cutthroat" type="" from="deadwaterDocksObjects" sha="6eb58e77" -->
+  <!--@exalt Enemy id="DWD Doctor" type="" from="deadwaterDocksObjects" sha="5c5ee96d" -->
+  <!--@exalt Enemy id="DWD Helmsman" type="" from="deadwaterDocksObjects" sha="6ffe4e22" -->
+  <!--@exalt Enemy id="DWD Jon Bilgewater the Pirate King" type="" from="deadwaterDocksObjects" sha="37bac288" -->
+  <!--@exalt Enemy id="DWD Lieutenant" type="" from="deadwaterDocksObjects" sha="5c7d8427" -->
+  <!--@exalt Enemy id="DWD Macaw" type="" from="deadwaterDocksObjects" sha="79d4ad5c" -->
+  <!--@exalt Enemy id="DWD Massive Parrot" type="" from="deadwaterDocksObjects" sha="784db557" -->
+  <!--@exalt Enemy id="DWD Mini Krabs" type="" from="deadwaterDocksObjects" sha="9b7af2a0" -->
+  <!--@exalt Enemy id="DWD Mr Krabs" type="" from="deadwaterDocksObjects" sha="8edf947b" -->
+  <!--@exalt Enemy id="DWD Navigator" type="" from="deadwaterDocksObjects" sha="4323e39b" -->
+  <!--@exalt Enemy id="DWD Parrot" type="" from="deadwaterDocksObjects" sha="545cd836" -->
+  <!--@exalt Enemy id="DWD Raider" type="" from="deadwaterDocksObjects" sha="2511a2ac" -->
+  <!--@exalt Enemy id="DWD Sailor" type="" from="deadwaterDocksObjects" sha="4d6b2dcb" -->
+  <!--@exalt Enemy id="DWD Sharpshooter" type="" from="deadwaterDocksObjects" sha="44aeee40" -->
+  <!--@exalt Enemy id="DWD Shipwright" type="" from="deadwaterDocksObjects" sha="55decaed" -->
+  <!--@exalt Enemy id="DWD Swashbuckler" type="" from="deadwaterDocksObjects" sha="3b582e7f" -->
+  <!--@exalt Enemy id="DWD Veteran" type="" from="deadwaterDocksObjects" sha="cda1e5c1" -->
+  <!--@exalt Enemy id="DWD Watchman" type="" from="deadwaterDocksObjects" sha="45703308" -->
+  <!--@exalt Enemy id="Eagle Sentry" type="" from="tombOfTheAncients" sha="c2243e30" -->
+  <!--@exalt Enemy id="Earth Golem" type="" from="mid" sha="9e8aa8bd" -->
+  <!--@exalt Enemy id="Easily Destructible Blue Wall" type="" from="staticobjects" sha="742270ef" -->
+  <!--@exalt Enemy id="Easily Enraged Bunny" type="" from="low" sha="1e9ca798" -->
+  <!--@exalt Enemy id="Elf Archer" type="" from="low" sha="7b23a471" -->
+  <!--@exalt Enemy id="Elf Mage" type="" from="low" sha="de607aab" -->
+  <!--@exalt Enemy id="Elf Swordsman" type="" from="low" sha="ea68a20d" -->
+  <!--@exalt Enemy id="Elf Wizard" type="" from="low" sha="b2e707dd" -->
+  <!--@exalt Enemy id="Enforcer Bot 3000" type="" from="madLab" sha="06419f88" -->
+  <!--@exalt Enemy id="Enraged Bunny" type="" from="low" sha="2b8f0681" -->
+  <!--@exalt Enemy id="Ent" type="" from="heroes" sha="eeeb7ae7" -->
+  <!--@exalt Enemy id="Ent Ancient" type="" from="heroes" sha="65bdee7d" -->
+  <!--@exalt Enemy id="Ent God" type="" from="mountains" sha="e5d58e5f" -->
+  <!--@exalt Enemy id="Ent Sapling" type="" from="heroes" sha="74313d3c" -->
+  <!--@exalt Enemy id="Escaped Experiment" type="" from="madLab" sha="71589598" -->
+  <!--@exalt Enemy id="Evil Chicken" type="" from="tutorial_monsters" sha="9597da15" -->
+  <!--@exalt Enemy id="Evil Chicken God" type="" from="tutorial_monsters" sha="6c8d8c1d" -->
+  <!--@exalt Enemy id="Evil Chicken Minion" type="" from="tutorial_monsters" sha="bb7de7a7" -->
+  <!--@exalt Enemy id="Eyeball" type="" from="willemTesting" sha="9239dbb9" -->
+  <!--@exalt Enemy id="F.E.R.A.L." type="" from="highTechTerrorObjects" sha="4ff773d2" -->
+  <!--@exalt Enemy id="Fairy" type="" from="candyLand" sha="61fde920" -->
+  <!--@exalt Enemy id="Fighter Bee" type="" from="mid" sha="5bf378b8" -->
+  <!--@exalt Enemy id="Fire Golem" type="" from="mid" sha="789d798b" -->
+  <!--@exalt Enemy id="Fire Python" type="" from="snakePit" sha="7069f84d" -->
+  <!--@exalt Enemy id="Fire Sprite" type="" from="mid" sha="39bdf79d" -->
+  <!--@exalt Enemy id="Fishman" type="" from="oceanTrench" sha="1ed04949" -->
+  <!--@exalt Enemy id="Fishman Warrior" type="" from="oceanTrench" sha="1424e554" -->
+  <!--@exalt Enemy id="Flamer" type="" from="high" sha="da655f81" -->
+  <!--@exalt Enemy id="Flamer King" type="" from="high" sha="d3efbe82" -->
+  <!--@exalt Enemy id="Flayer" type="" from="high" sha="9d9991c4" -->
+  <!--@exalt Enemy id="Flayer God" type="" from="high" sha="5e338e5a" -->
+  <!--@exalt Enemy id="Flayer Veteran" type="" from="high" sha="834b660e" -->
+  <!--@exalt Enemy id="Floral Dragon" type="" from="veteran" sha="0520fec8" -->
+  <!--@exalt Enemy id="Floral Hand" type="" from="veteran" sha="fd49069d" -->
+  <!--@exalt Enemy id="Floral Lily" type="" from="veteran" sha="b43b72dc" -->
+  <!--@exalt Enemy id="Floral Rafflesia" type="" from="veteran" sha="0f229817" -->
+  <!--@exalt Enemy id="Floral Rhino" type="" from="veteran" sha="5a0ef7b2" -->
+  <!--@exalt Enemy id="Floral Sunflower" type="" from="veteran" sha="82ba47bf" -->
+  <!--@exalt Enemy id="Floral Tiger" type="" from="veteran" sha="ffa1f7c2" -->
+  <!--@exalt Enemy id="Flying Brain" type="" from="mountains" sha="a5d599d0" -->
+  <!--@exalt Enemy id="Forest Goblin" type="" from="forestMaze" sha="57d43e00" -->
+  <!--@exalt Enemy id="Forest Goblin Mage" type="" from="forestMaze" sha="6f4a838a" -->
+  <!--@exalt Enemy id="Forest Nymph" type="" from="low" sha="5691f40e" -->
+  <!--@exalt Enemy id="Ghost Archer" type="" from="heroes" sha="562adb4c" -->
+  <!--@exalt Enemy id="Ghost God" type="" from="mountains" sha="f9a852c2" -->
+  <!--@exalt Enemy id="Ghost King" type="" from="heroes" sha="1534cb2e" -->
+  <!--@exalt Enemy id="Ghost Knight" type="" from="heroes" sha="3da2f9d9" -->
+  <!--@exalt Enemy id="Ghost Lanturn Off" type="" from="ghostShip" sha="97603e24" -->
+  <!--@exalt Enemy id="Ghost Mage" type="" from="heroes" sha="d147c1ba" -->
+  <!--@exalt Enemy id="Ghost Mage of Septavius" type="" from="undeadLairObjects" sha="6611d222" -->
+  <!--@exalt Enemy id="Ghost Master" type="" from="heroes" sha="ca2a13d3" -->
+  <!--@exalt Enemy id="Ghost of Roger" type="" from="ghostShip" sha="23b0f977" -->
+  <!--@exalt Enemy id="Ghost Paladin" type="" from="heroes" sha="b1991a37" -->
+  <!--@exalt Enemy id="Ghost Pirate Sr" type="" from="ghostShip" sha="738eeb55" -->
+  <!--@exalt Enemy id="Ghost Rogue" type="" from="heroes" sha="4b4f6386" -->
+  <!--@exalt Enemy id="Ghost Rogue of Septavius" type="" from="undeadLairObjects" sha="46223208" -->
+  <!--@exalt Enemy id="Ghost Ship" type="" from="encounters" sha="fbe53533" -->
+  <!--@exalt Enemy id="Ghost Warrior" type="" from="heroes" sha="b3fc3b41" -->
+  <!--@exalt Enemy id="Ghost Warrior of Septavius" type="" from="undeadLairObjects" sha="91e78256" -->
+  <!--@exalt Enemy id="GhostShip Barrel" type="" from="staticobjects" sha="b8b6fe33" -->
+  <!--@exalt Enemy id="GhostShip Rat" type="" from="ghostShip" sha="43a87e2c" -->
+  <!--@exalt Enemy id="Giant Crab" type="" from="low" sha="5c7c254d" -->
+  <!--@exalt Enemy id="Giant Squid" type="" from="oceanTrench" sha="55d7e1ee" -->
+  <!--@exalt Enemy id="Gigacorn" type="" from="candyLand" sha="1b7dbe90" -->
+  <!--@exalt Enemy id="Goblin Mage" type="" from="low" sha="b55bebe2" -->
+  <!--@exalt Enemy id="Goblin Rogue" type="" from="low" sha="bd637108" -->
+  <!--@exalt Enemy id="Goblin Warrior" type="" from="low" sha="a3e999ff" -->
+  <!--@exalt Enemy id="Grand Sphinx" type="" from="encounters" sha="a5a9e656" -->
+  <!--@exalt Enemy id="Gray Blob" type="" from="mid" sha="cf6c0e2a" -->
+  <!--@exalt Enemy id="Gray Satellite 1" type="" from="mid" sha="fd7d02fb" -->
+  <!--@exalt Enemy id="Gray Satellite 2" type="" from="mid" sha="330b7088" -->
+  <!--@exalt Enemy id="Gray Satellite 3" type="" from="mid" sha="d6c87c95" -->
+  <!--@exalt Enemy id="Great Coil Snake" type="" from="heroes" sha="d4096ea6" -->
+  <!--@exalt Enemy id="Great Lizard" type="" from="mid" sha="200a26e7" -->
+  <!--@exalt Enemy id="Great Snake Egg" type="" from="heroes" sha="670add41" -->
+  <!--@exalt Enemy id="Great Temple Snake" type="" from="heroes" sha="5596798f" -->
+  <!--@exalt Enemy id="Greater Nature Sprite" type="" from="heroes" sha="9131b508" -->
+  <!--@exalt Enemy id="Greater Pit Snake" type="" from="snakePit" sha="20478089" -->
+  <!--@exalt Enemy id="Greater Pit Viper" type="" from="snakePit" sha="de832718" -->
+  <!--@exalt Enemy id="Green Den Spider Hatchling" type="" from="spiderDenObjects" sha="8b9539f6" -->
+  <!--@exalt Enemy id="Green Gelatinous Cube" type="" from="oldShore" sha="030a298d" -->
+  <!--@exalt Enemy id="Green Potion" type="" from="madLab" sha="3688d725" -->
+  <!--@exalt Enemy id="Green Satellite" type="" from="mid" sha="b347ff5d" -->
+  <!--@exalt Enemy id="Green Sprite Tree" type="" from="staticobjects" sha="f8bd82a3" -->
+  <!--@exalt Enemy id="Grey Sea Slurp" type="" from="oceanTrench" sha="59425847" -->
+  <!--@exalt Enemy id="Guardian Element 1" type="" from="oryxChamber" sha="2f34391d" -->
+  <!--@exalt Enemy id="Guardian Element 2" type="" from="oryxChamber" sha="71b14c40" -->
+  <!--@exalt Enemy id="Guardian Element 3" type="" from="oryxChamber" sha="a4f5b455" -->
+  <!--@exalt Enemy id="Guardian Element 4" type="" from="oryxChamber" sha="4f1ed741" -->
+  <!--@exalt Enemy id="Guardian of the Lost Lands" type="" from="encounters" sha="788f8d32" -->
+  <!--@exalt Enemy id="Guill Potion Gift" type="" from="npc" sha="cf346f80" -->
+  <!--@exalt Enemy id="Gumball Machine" type="" from="candyLand" sha="6627acc6" -->
+  <!--@exalt Enemy id="Hallows Banshee" type="" from="adept" sha="e9f21b5d" -->
+  <!--@exalt Enemy id="Hallows Beholder" type="" from="adept" sha="85f3e460" -->
+  <!--@exalt Enemy id="Hallows Brute" type="" from="adept" sha="0547959c" -->
+  <!--@exalt Enemy id="Hallows Ghost God" type="" from="adept" sha="692f399a" -->
+  <!--@exalt Enemy id="Hallows Horseman" type="" from="adept" sha="f250cd2a" -->
+  <!--@exalt Enemy id="Hallows Skeleton" type="" from="adept" sha="517711f2" -->
+  <!--@exalt Enemy id="Hallows Werewolf" type="" from="adept" sha="a03cc79c" -->
+  <!--@exalt Enemy id="Hallows Wraith" type="" from="adept" sha="7a89b714" -->
+  <!--@exalt Enemy id="Haunted Spirit" type="" from="heroes" sha="6d6541ca" -->
+  <!--@exalt Enemy id="Hell Dog 1" type="" from="adept" sha="26688954" -->
+  <!--@exalt Enemy id="Hell Dog 2" type="" from="adept" sha="426e032a" -->
+  <!--@exalt Enemy id="Hell Dog 3" type="" from="adept" sha="d2d87e28" -->
+  <!--@exalt Enemy id="Hell Dragon" type="" from="adept" sha="c4a12bb5" -->
+  <!--@exalt Enemy id="Hell Ghost" type="" from="adept" sha="ca4a001b" -->
+  <!--@exalt Enemy id="Hell Skeleton" type="" from="adept" sha="e2307a09" -->
+  <!--@exalt Enemy id="Hell Skull" type="" from="adept" sha="116ffbac" -->
+  <!--@exalt Enemy id="Hell White Demon" type="" from="adept" sha="a2863918" -->
+  <!--@exalt Enemy id="Hellhound" type="" from="manorOfTheImmortals" sha="5b850348" -->
+  <!--@exalt Enemy id="Helmet Head" type="" from="manorOfTheImmortals" sha="09fab800" -->
+  <!--@exalt Enemy id="Henchman of Oryx" type="" from="oryxWineCellar" sha="eb046df9" -->
+  <!--@exalt Enemy id="Hermit God" type="" from="encounters" sha="143df195" -->
+  <!--@exalt Enemy id="Hermit God Tentacle" type="" from="encounters" sha="cec16b94" -->
+  <!--@exalt Enemy id="Hermit Minion" type="" from="encounters" sha="7c58ecf2" -->
+  <!--@exalt Enemy id="Heroic Lair Spectral Skeleton" type="" from="undeadLairObjects" sha="aa27a3a4" -->
+  <!--@exalt Enemy id="HLibrary Deholder" type="" from="cursedLibraryObjects" sha="73e79fbe" -->
+  <!--@exalt Enemy id="Hobbit Archer" type="" from="low" sha="290b6fbc" -->
+  <!--@exalt Enemy id="Hobbit Mage" type="" from="low" sha="d904a9fe" -->
+  <!--@exalt Enemy id="Hobbit Rogue" type="" from="low" sha="8715a918" -->
+  <!--@exalt Enemy id="Honeyed Epic Quest Chest" type="" from="objects" sha="2d4a03eb" -->
+  <!--@exalt Enemy id="Horned Drake" type="" from="mid" sha="7915e1ca" -->
+  <!--@exalt Enemy id="Horrid Reaper" type="" from="encounters" sha="12c8fab5" -->
+  <!--@exalt Enemy id="Horrific Creation" type="" from="madLab" sha="fd9be90b" -->
+  <!--@exalt Enemy id="HpD Blob" type="" from="parasiteDenObjects" sha="adb8a26a" -->
+  <!--@exalt Enemy id="HUDL Black Slime" type="" from="undeadLairObjects" sha="52349459" -->
+  <!--@exalt Enemy id="HUDL Brown Slime" type="" from="undeadLairObjects" sha="df901ac2" -->
+  <!--@exalt Enemy id="HUDL Construct Colossus" type="" from="undeadLairObjects" sha="09634dd0" -->
+  <!--@exalt Enemy id="HUDL Ghost God" type="" from="undeadLairObjects" sha="dcda1668" -->
+  <!--@exalt Enemy id="HUDL Giant Bat" type="" from="undeadLairObjects" sha="17289598" -->
+  <!--@exalt Enemy id="HUDL Hulking Mummy" type="" from="undeadLairObjects" sha="d87c2595" -->
+  <!--@exalt Enemy id="HUDL Living Armor" type="" from="undeadLairObjects" sha="15b81afd" -->
+  <!--@exalt Enemy id="HUDL Phantom God" type="" from="undeadLairObjects" sha="4029a36d" -->
+  <!--@exalt Enemy id="HUDL Septavius the Ghost God" type="" from="undeadLairObjects" sha="24297708" -->
+  <!--@exalt Enemy id="HUDL Skeletal Magistrate" type="" from="undeadLairObjects" sha="7cfa4e75" -->
+  <!--@exalt Enemy id="HUDL Spectre God" type="" from="undeadLairObjects" sha="4944d602" -->
+  <!--@exalt Enemy id="HUDL Wraith" type="" from="undeadLairObjects" sha="5768f9c1" -->
+  <!--@exalt Enemy id="Hunter Centaur" type="" from="high" sha="55c14f38" -->
+  <!--@exalt Enemy id="Ice Sprite" type="" from="mid" sha="31b51654" -->
+  <!--@exalt Enemy id="Imp" type="" from="heroes" sha="95057c7b" -->
+  <!--@exalt Enemy id="Imp of the Abyss" type="" from="abyssOfDemonsObjects" sha="b15ea2c2" -->
+  <!--@exalt Enemy id="Inactive Sarcophagus" type="" from="tombOfTheAncients" sha="03bda919" -->
+  <!--@exalt Enemy id="Infested Anti-Spectator" type="" from="oryxChamber" sha="2faaa8d9" -->
+  <!--@exalt Enemy id="Infested Black Moon" type="" from="oryxChamber" sha="8d79de96" -->
+  <!--@exalt Enemy id="Infested Black Planet" type="" from="oryxChamber" sha="d27f6df8" -->
+  <!--@exalt Enemy id="Infested Chase Element" type="" from="oryxChamber" sha="927a5754" -->
+  <!--@exalt Enemy id="Infested Cog Artifact2 L" type="" from="oryxWineCellar" sha="67c7a325" -->
+  <!--@exalt Enemy id="Infested Cog Artifact2 R" type="" from="oryxWineCellar" sha="e9a5add6" -->
+  <!--@exalt Enemy id="Infested Guardian Element 1" type="" from="oryxChamber" sha="f50ba975" -->
+  <!--@exalt Enemy id="Infested Guardian Element 2" type="" from="oryxChamber" sha="7698d975" -->
+  <!--@exalt Enemy id="Infested Guardian Element 3" type="" from="oryxChamber" sha="6a267c48" -->
+  <!--@exalt Enemy id="Infested Guardian Element 4" type="" from="oryxChamber" sha="91225c06" -->
+  <!--@exalt Enemy id="Infested Oryx Guardian Sword" type="" from="oryxCastle" sha="fc64f3d7" -->
+  <!--@exalt Enemy id="Infested Oryx Stone Guardian Left" type="" from="oryxCastle" sha="bb341af9" -->
+  <!--@exalt Enemy id="Infested Oryx Stone Guardian Right" type="" from="oryxCastle" sha="90a24571" -->
+  <!--@exalt Enemy id="Infested Oryx the Mad God 1" type="" from="oryxChamber" sha="1b31bc36" -->
+  <!--@exalt Enemy id="Infested Oryx the Mad God 2" type="" from="oryxWineCellar" sha="52d49b5f" -->
+  <!--@exalt Enemy id="Infested Outer Guardian Element" type="" from="oryxChamber" sha="be044d11" -->
+  <!--@exalt Enemy id="Infested pD Blob Colony" type="" from="oryxCastle" sha="b30886e2" -->
+  <!--@exalt Enemy id="Infested pD Boss" type="" from="oryxCastle" sha="06be98e1" -->
+  <!--@exalt Enemy id="Infested pD Maw 2" type="" from="oryxWineCellar" sha="76ddc93f" -->
+  <!--@exalt Enemy id="Infested pD Maw C" type="" from="oryxCastle" sha="be12b508" -->
+  <!--@exalt Enemy id="Infested pD Painling 2" type="" from="oryxWineCellar" sha="16c6ba4d" -->
+  <!--@exalt Enemy id="Infested pD Painling C" type="" from="oryxCastle" sha="81fab1cd" -->
+  <!--@exalt Enemy id="Infested pD Pterasite Colony" type="" from="oryxCastle" sha="811cbee6" -->
+  <!--@exalt Enemy id="Infested pD Stalker" type="" from="oryxChamber" sha="9ee6c9de" -->
+  <!--@exalt Enemy id="Infested pD Stalker C" type="" from="oryxCastle" sha="68239f47" -->
+  <!--@exalt Enemy id="Infested pD Swarm Colony" type="" from="oryxCastle" sha="b88cdfcc" -->
+  <!--@exalt Enemy id="Infested pD Tongue 2" type="" from="oryxWineCellar" sha="f8bd2bb1" -->
+  <!--@exalt Enemy id="Infested pD Tongue C" type="" from="oryxCastle" sha="bba194a7" -->
+  <!--@exalt Enemy id="Infested pD Walker" type="" from="oryxChamber" sha="471287ec" -->
+  <!--@exalt Enemy id="Infested pD Walker 2" type="" from="oryxWineCellar" sha="b7f1daeb" -->
+  <!--@exalt Enemy id="Infested pD Walker C" type="" from="oryxCastle" sha="80f253ec" -->
+  <!--@exalt Enemy id="Infested Ring Element" type="" from="oryxChamber" sha="f4c29f98" -->
+  <!--@exalt Enemy id="Infested Suit of Armor" type="" from="oryxCastle" sha="abfc2d41" -->
+  <!--@exalt Enemy id="Infested White Moon" type="" from="oryxChamber" sha="861392bf" -->
+  <!--@exalt Enemy id="Infested White Planet" type="" from="oryxChamber" sha="61ebcf1c" -->
+  <!--@exalt Enemy id="Ink Bubble" type="" from="oceanTrench" sha="bfac199c" -->
+  <!--@exalt Enemy id="Jackal Assassin" type="" from="tombOfTheAncients" sha="4a82493b" -->
+  <!--@exalt Enemy id="Jackal Lord" type="" from="tombOfTheAncients" sha="24437798" -->
+  <!--@exalt Enemy id="Jackal Priest" type="" from="tombOfTheAncients" sha="ea41efc4" -->
+  <!--@exalt Enemy id="Jackal Veteran" type="" from="tombOfTheAncients" sha="ef1846fe" -->
+  <!--@exalt Enemy id="Jackal Warrior" type="" from="tombOfTheAncients" sha="8463fafc" -->
+  <!--@exalt Enemy id="Jungle Fire" type="" from="forbiddenJungle" sha="3a22a140" -->
+  <!--@exalt Enemy id="Jungle Plant Solid" type="" from="forbiddenJungle" sha="ef4b8162" -->
+  <!--@exalt Enemy id="Jungle Totem" type="" from="forbiddenJungle" sha="16f93e61" -->
+  <!--@exalt Enemy id="Juvenile White Dragon" type="" from="high" sha="d94e4477" -->
+  <!--@exalt Enemy id="Kage Kami" type="" from="heroes" sha="317cb2f4" -->
+  <!--@exalt Enemy id="Kingdom Stowaway" type="" from="deadwaterDocksObjects" sha="66fc1272" -->
+  <!--@exalt Enemy id="Kitchen Guard" type="" from="tutorial_monsters" sha="18571777" -->
+  <!--@exalt Enemy id="Knight of the Lost Lands" type="" from="encounters" sha="da7b995d" -->
+  <!--@exalt Enemy id="Lab Destructible Wall" type="" from="staticobjects" sha="98cea810" -->
+  <!--@exalt Enemy id="Lab Table" type="" from="madLab" sha="c3ed97de" -->
+  <!--@exalt Enemy id="Lair Big Black Slime" type="" from="undeadLairObjects" sha="0f4491b9" -->
+  <!--@exalt Enemy id="Lair Big Brown Slime" type="" from="undeadLairObjects" sha="c8ccb7de" -->
+  <!--@exalt Enemy id="Lair Blue Spectre" type="" from="undeadLairObjects" sha="6b7705a9" -->
+  <!--@exalt Enemy id="Lair Brown Bat" type="" from="undeadLairObjects" sha="748d2b68" -->
+  <!--@exalt Enemy id="Lair Construct Giant" type="" from="undeadLairObjects" sha="05ad9e2e" -->
+  <!--@exalt Enemy id="Lair Construct Titan" type="" from="undeadLairObjects" sha="e60efd54" -->
+  <!--@exalt Enemy id="Lair Ghost Archer" type="" from="undeadLairObjects" sha="50a31655" -->
+  <!--@exalt Enemy id="Lair Ghost Bat" type="" from="undeadLairObjects" sha="00a8c45a" -->
+  <!--@exalt Enemy id="Lair Ghost Knight" type="" from="undeadLairObjects" sha="3d3070df" -->
+  <!--@exalt Enemy id="Lair Ghost Mage" type="" from="undeadLairObjects" sha="c086676f" -->
+  <!--@exalt Enemy id="Lair Ghost Paladin" type="" from="undeadLairObjects" sha="0b24ac57" -->
+  <!--@exalt Enemy id="Lair Ghost Rogue" type="" from="undeadLairObjects" sha="1433478e" -->
+  <!--@exalt Enemy id="Lair Ghost Warrior" type="" from="undeadLairObjects" sha="e91a1fe5" -->
+  <!--@exalt Enemy id="Lair Grey Spectre" type="" from="undeadLairObjects" sha="1ea02b97" -->
+  <!--@exalt Enemy id="Lair Little Black Slime" type="" from="undeadLairObjects" sha="cf115d1b" -->
+  <!--@exalt Enemy id="Lair Little Brown Slime" type="" from="undeadLairObjects" sha="8403704f" -->
+  <!--@exalt Enemy id="Lair Medium Black Slime" type="" from="undeadLairObjects" sha="b039d27a" -->
+  <!--@exalt Enemy id="Lair Mummy" type="" from="undeadLairObjects" sha="16bde84d" -->
+  <!--@exalt Enemy id="Lair Mummy King" type="" from="undeadLairObjects" sha="8fab6145" -->
+  <!--@exalt Enemy id="Lair Mummy Pharaoh" type="" from="undeadLairObjects" sha="427949e6" -->
+  <!--@exalt Enemy id="Lair Reaper" type="" from="undeadLairObjects" sha="68410cc3" -->
+  <!--@exalt Enemy id="Lair Skeleton" type="" from="undeadLairObjects" sha="b30f91e2" -->
+  <!--@exalt Enemy id="Lair Skeleton King" type="" from="undeadLairObjects" sha="792bcc2e" -->
+  <!--@exalt Enemy id="Lair Skeleton Mage" type="" from="undeadLairObjects" sha="0f9f7a94" -->
+  <!--@exalt Enemy id="Lair Skeleton Swordsman" type="" from="undeadLairObjects" sha="c288d6ea" -->
+  <!--@exalt Enemy id="Lair Skeleton Veteran" type="" from="undeadLairObjects" sha="1d0a29e0" -->
+  <!--@exalt Enemy id="Lair Spectral Skeleton" type="" from="undeadLairObjects" sha="84c8c0fd" -->
+  <!--@exalt Enemy id="Lair Vampire" type="" from="undeadLairObjects" sha="785baeeb" -->
+  <!--@exalt Enemy id="Lair Vampire King" type="" from="undeadLairObjects" sha="a2145bbc" -->
+  <!--@exalt Enemy id="Lair White Spectre" type="" from="undeadLairObjects" sha="68bb0c85" -->
+  <!--@exalt Enemy id="Large Ghost" type="" from="heroes" sha="0b233437" -->
+  <!--@exalt Enemy id="Left Horizontal Trap" type="" from="high" sha="5f41ac19" -->
+  <!--@exalt Enemy id="Lesser Bald Vampire" type="" from="manorOfTheImmortals" sha="a1c7dbd9" -->
+  <!--@exalt Enemy id="Leviathan" type="" from="mountains" sha="532decca" -->
+  <!--@exalt Enemy id="Library Avalon the Archivist" type="" from="cursedLibraryObjects" sha="73541409" -->
+  <!--@exalt Enemy id="Library Beholder" type="" from="cursedLibraryObjects" sha="26fcb939" -->
+  <!--@exalt Enemy id="Library Book Bomb" type="" from="cursedLibraryObjects" sha="26c63f2e" -->
+  <!--@exalt Enemy id="Library Bookshelf Empty Destructible" type="" from="cursedLibraryObjects" sha="374c91c6" -->
+  <!--@exalt Enemy id="Library Bookwyrm" type="" from="cursedLibraryObjects" sha="f8c893a5" -->
+  <!--@exalt Enemy id="Library Corruption Phantom" type="" from="cursedLibraryObjects" sha="e4134ad7" -->
+  <!--@exalt Enemy id="Library Corruption Phantom Wisp Charger" type="" from="cursedLibraryObjects" sha="28397130" -->
+  <!--@exalt Enemy id="Library Corruption Phantom Wisp Ravager" type="" from="cursedLibraryObjects" sha="93749a4f" -->
+  <!--@exalt Enemy id="Library Corruption Phantom Wisp Stalker" type="" from="cursedLibraryObjects" sha="70e4393e" -->
+  <!--@exalt Enemy id="Library Corruption Phantom Wisp Watcher" type="" from="cursedLibraryObjects" sha="ad579aa3" -->
+  <!--@exalt Enemy id="Library Deholder" type="" from="cursedLibraryObjects" sha="0da20c1c" -->
+  <!--@exalt Enemy id="Library Eye of the Edified" type="" from="cursedLibraryObjects" sha="71b329da" -->
+  <!--@exalt Enemy id="Library Hand of the Helpless" type="" from="cursedLibraryObjects" sha="b855ec85" -->
+  <!--@exalt Enemy id="Library Headless Specter" type="" from="cursedLibraryObjects" sha="d2202388" -->
+  <!--@exalt Enemy id="Library Lips of the Lost" type="" from="cursedLibraryObjects" sha="11791766" -->
+  <!--@exalt Enemy id="Library Maggot" type="" from="cursedLibraryObjects" sha="058bdcb6" -->
+  <!--@exalt Enemy id="Library Poltergeist" type="" from="cursedLibraryObjects" sha="a55b652f" -->
+  <!--@exalt Enemy id="Library Soulless Scholar" type="" from="cursedLibraryObjects" sha="d8a24a99" -->
+  <!--@exalt Enemy id="Library Soulless Scribe" type="" from="cursedLibraryObjects" sha="5a0930c3" -->
+  <!--@exalt Enemy id="Library Soulless Student" type="" from="cursedLibraryObjects" sha="2fb2aff9" -->
+  <!--@exalt Enemy id="Library Table Inner Object" type="" from="cursedLibraryObjects" sha="cd4a50d8" -->
+  <!--@exalt Enemy id="Library Table Outer Object" type="" from="cursedLibraryObjects" sha="d39fd7f7" -->
+  <!--@exalt Enemy id="Lich" type="" from="heroes" sha="3b62dd8b" -->
+  <!--@exalt Enemy id="Lil Feratu" type="" from="manorOfTheImmortals" sha="b58e2b7f" -->
+  <!--@exalt Enemy id="Lil Sumo" type="" from="low" sha="7af631fa" -->
+  <!--@exalt Enemy id="Lil' Ghost Pirate" type="" from="ghostShip" sha="f1955d47" -->
+  <!--@exalt Enemy id="Limon Element 1" type="" from="spriteWorldObjects" sha="ec150a9f" -->
+  <!--@exalt Enemy id="Limon Element 2" type="" from="spriteWorldObjects" sha="5deda15f" -->
+  <!--@exalt Enemy id="Limon Element 3" type="" from="spriteWorldObjects" sha="541eb8b7" -->
+  <!--@exalt Enemy id="Limon Element 4" type="" from="spriteWorldObjects" sha="d345e2db" -->
+  <!--@exalt Enemy id="Limon the Sprite God" type="" from="spriteWorldObjects" sha="48bba228" -->
+  <!--@exalt Enemy id="Lion Archer" type="" from="tombOfTheAncients" sha="99716c44" -->
+  <!--@exalt Enemy id="Little Green Slime" type="" from="mid" sha="f9c992d3" -->
+  <!--@exalt Enemy id="Lizard God" type="" from="high" sha="81739c41" -->
+  <!--@exalt Enemy id="Lord of the Lost Lands" type="" from="encounters" sha="63744850" -->
+  <!--@exalt Enemy id="Lord Ruthven" type="" from="manorOfTheImmortals" sha="c19a3a30" -->
+  <!--@exalt Enemy id="Maggot" type="" from="ghostShip" sha="dcd02e21" -->
+  <!--@exalt Enemy id="Magic Sprite" type="" from="mid" sha="5e003121" -->
+  <!--@exalt Enemy id="Malphas Hound" type="" from="abyssOfDemonsObjects" sha="5f1c0947" -->
+  <!--@exalt Enemy id="Mama Megamoth" type="" from="forestMaze" sha="72cb72f9" -->
+  <!--@exalt Enemy id="Marble Epic Quest Chest" type="" from="objects" sha="7b2b8c50" -->
+  <!--@exalt Enemy id="Mask Hunter" type="" from="forbiddenJungle" sha="ca5aab69" -->
+  <!--@exalt Enemy id="Mask Shaman" type="" from="forbiddenJungle" sha="4370f47a" -->
+  <!--@exalt Enemy id="Mask Warrior" type="" from="forbiddenJungle" sha="489688e8" -->
+  <!--@exalt Enemy id="Masked Party God" type="" from="encounters" sha="35dfaf68" -->
+  <!--@exalt Enemy id="md1 CreepyHands" type="" from="lairOfShaitan" sha="61d4ac51" -->
+  <!--@exalt Enemy id="md1 CreepyHead" type="" from="lairOfShaitan" sha="198205e7" -->
+  <!--@exalt Enemy id="md1 Head of Shaitan" type="" from="lairOfShaitan" sha="122ff36b" -->
+  <!--@exalt Enemy id="md1 Left Hand of Shaitan" type="" from="lairOfShaitan" sha="648406cd" -->
+  <!--@exalt Enemy id="md1 Left Hand of Shaitan fake" type="" from="lairOfShaitan" sha="c6b15130" -->
+  <!--@exalt Enemy id="md1 Left Smashing Hand" type="" from="lairOfShaitan" sha="d51abbca" -->
+  <!--@exalt Enemy id="md1 Loot Balloon Shaitan" type="" from="lairOfShaitan" sha="0e7c1d36" -->
+  <!--@exalt Enemy id="md1 Right Hand of Shaitan" type="" from="lairOfShaitan" sha="6dab6518" -->
+  <!--@exalt Enemy id="md1 Right Hand of Shaitan fake" type="" from="lairOfShaitan" sha="1d577a73" -->
+  <!--@exalt Enemy id="md1 Right Smashing Hand" type="" from="lairOfShaitan" sha="996177c2" -->
+  <!--@exalt Enemy id="Medium Ghost" type="" from="heroes" sha="2d00d1c2" -->
+  <!--@exalt Enemy id="Medusa" type="" from="mountains" sha="baa00557" -->
+  <!--@exalt Enemy id="MegaRototo" type="" from="candyLand" sha="87c02a83" -->
+  <!--@exalt Enemy id="Metal Golem" type="" from="mid" sha="539b79bd" -->
+  <!--@exalt Enemy id="Mighty Quest Chest" type="" from="objects" sha="cff4674b" -->
+  <!--@exalt Enemy id="Mini Bot" type="" from="madLab" sha="8b9aec78" -->
+  <!--@exalt Enemy id="Mini Megamoth" type="" from="forestMaze" sha="c1fb9b08" -->
+  <!--@exalt Enemy id="Mini Yeti" type="" from="iceCitadelObjects" sha="c94235c5" -->
+  <!--@exalt Enemy id="Minion of Oryx" type="" from="oryxChamber" sha="876479d3" -->
+  <!--@exalt Enemy id="Minotaur" type="" from="high" sha="b8b39abd" -->
+  <!--@exalt Enemy id="Mixcoatl the Masked God" type="" from="forbiddenJungle" sha="5bc93ae0" -->
+  <!--@exalt Enemy id="Monstrosity of Oryx" type="" from="oryxWineCellar" sha="3dc91253" -->
+  <!--@exalt Enemy id="Monstrosity Scarab" type="" from="oryxWineCellar" sha="f40916dd" -->
+  <!--@exalt Enemy id="Moonlit Epic Quest Chest" type="" from="objects" sha="91bd5942" -->
+  <!--@exalt Enemy id="Mummy" type="" from="heroes" sha="9b0146b3" -->
+  <!--@exalt Enemy id="Mummy King" type="" from="heroes" sha="ef9124e4" -->
+  <!--@exalt Enemy id="Mummy Pharaoh" type="" from="heroes" sha="12ca4cf2" -->
+  <!--@exalt Enemy id="MW Darq" type="" from="magicWoodsObjects" sha="6bd8639a" -->
+  <!--@exalt Enemy id="MW Deyst" type="" from="magicWoodsObjects" sha="38f36c25" -->
+  <!--@exalt Enemy id="MW Drac" type="" from="magicWoodsObjects" sha="5343afad" -->
+  <!--@exalt Enemy id="MW Eango" type="" from="magicWoodsObjects" sha="50199801" -->
+  <!--@exalt Enemy id="MW Eashy" type="" from="magicWoodsObjects" sha="92862ea7" -->
+  <!--@exalt Enemy id="MW Eati" type="" from="magicWoodsObjects" sha="715a59ff" -->
+  <!--@exalt Enemy id="MW Eendi" type="" from="magicWoodsObjects" sha="2d4e3adf" -->
+  <!--@exalt Enemy id="MW Ehoni" type="" from="magicWoodsObjects" sha="ddf75071" -->
+  <!--@exalt Enemy id="MW Fountain Spirit" type="" from="magicWoodsObjects" sha="ac3dcf9c" -->
+  <!--@exalt Enemy id="MW Gharr" type="" from="magicWoodsObjects" sha="1b6bbef0" -->
+  <!--@exalt Enemy id="MW Iatho" type="" from="magicWoodsObjects" sha="6d4a2af4" -->
+  <!--@exalt Enemy id="MW Iawa" type="" from="magicWoodsObjects" sha="848e391c" -->
+  <!--@exalt Enemy id="MW Idrae" type="" from="magicWoodsObjects" sha="f3210b37" -->
+  <!--@exalt Enemy id="MW Iri" type="" from="magicWoodsObjects" sha="70f47505" -->
+  <!--@exalt Enemy id="MW Issz" type="" from="magicWoodsObjects" sha="f2460773" -->
+  <!--@exalt Enemy id="MW Itani" type="" from="magicWoodsObjects" sha="af9e7c6d" -->
+  <!--@exalt Enemy id="MW Laen" type="" from="magicWoodsObjects" sha="7163531f" -->
+  <!--@exalt Enemy id="MW Lauk" type="" from="magicWoodsObjects" sha="4e76253c" -->
+  <!--@exalt Enemy id="MW Lorz" type="" from="magicWoodsObjects" sha="27ddb66e" -->
+  <!--@exalt Enemy id="MW Oalei" type="" from="magicWoodsObjects" sha="fc3a14b3" -->
+  <!--@exalt Enemy id="MW Odaru" type="" from="magicWoodsObjects" sha="ecd02aa7" -->
+  <!--@exalt Enemy id="MW Oeti" type="" from="magicWoodsObjects" sha="67516c4a" -->
+  <!--@exalt Enemy id="MW Orothi" type="" from="magicWoodsObjects" sha="22811453" -->
+  <!--@exalt Enemy id="MW Oshyu" type="" from="magicWoodsObjects" sha="8eae8dd9" -->
+  <!--@exalt Enemy id="MW Queq" type="" from="magicWoodsObjects" sha="295bac0f" -->
+  <!--@exalt Enemy id="MW Radph" type="" from="magicWoodsObjects" sha="bdbcac64" -->
+  <!--@exalt Enemy id="MW Rayr" type="" from="magicWoodsObjects" sha="feaa6bae" -->
+  <!--@exalt Enemy id="MW Ril" type="" from="magicWoodsObjects" sha="ac6a6f33" -->
+  <!--@exalt Enemy id="MW Rilr" type="" from="magicWoodsObjects" sha="8f457a97" -->
+  <!--@exalt Enemy id="MW Risrr" type="" from="magicWoodsObjects" sha="46dade8d" -->
+  <!--@exalt Enemy id="MW SayIt" type="" from="magicWoodsObjects" sha="99b75f5d" -->
+  <!--@exalt Enemy id="MW Scheev" type="" from="magicWoodsObjects" sha="555c36c7" -->
+  <!--@exalt Enemy id="MW Sek" type="" from="magicWoodsObjects" sha="690c6e89" -->
+  <!--@exalt Enemy id="MW Serl" type="" from="magicWoodsObjects" sha="c322869d" -->
+  <!--@exalt Enemy id="MW Seus" type="" from="magicWoodsObjects" sha="cc71bd17" -->
+  <!--@exalt Enemy id="MW Tal" type="" from="magicWoodsObjects" sha="e36c31f9" -->
+  <!--@exalt Enemy id="MW Tiar" type="" from="magicWoodsObjects" sha="5ea43384" -->
+  <!--@exalt Enemy id="MW Uoro" type="" from="magicWoodsObjects" sha="27d44253" -->
+  <!--@exalt Enemy id="MW Urake" type="" from="magicWoodsObjects" sha="17ab54be" -->
+  <!--@exalt Enemy id="MW Utanu" type="" from="magicWoodsObjects" sha="bac654b4" -->
+  <!--@exalt Enemy id="MW Vorck" type="" from="magicWoodsObjects" sha="412c55cd" -->
+  <!--@exalt Enemy id="MW Vorv" type="" from="magicWoodsObjects" sha="650f78f4" -->
+  <!--@exalt Enemy id="MW Yangu" type="" from="magicWoodsObjects" sha="49c06b3e" -->
+  <!--@exalt Enemy id="MW Yimi" type="" from="magicWoodsObjects" sha="e137449c" -->
+  <!--@exalt Enemy id="MW Zhiar" type="" from="magicWoodsObjects" sha="1edb3349" -->
+  <!--@exalt Enemy id="Mysterious Crystal" type="" from="mountains" sha="4d7edd22" -->
+  <!--@exalt Enemy id="Native Craig" type="" from="spriteWorldObjects" sha="a79fa1a0" -->
+  <!--@exalt Enemy id="Native Darkness Sprite" type="" from="spriteWorldObjects" sha="80c2fe12" -->
+  <!--@exalt Enemy id="Native Fire Sprite" type="" from="spriteWorldObjects" sha="ffd7b5af" -->
+  <!--@exalt Enemy id="Native Greater Darkness Sprite" type="" from="spriteWorldObjects" sha="a7ac1405" -->
+  <!--@exalt Enemy id="Native Greater Fire Sprite" type="" from="spriteWorldObjects" sha="6efcaa24" -->
+  <!--@exalt Enemy id="Native Greater Ice Sprite" type="" from="spriteWorldObjects" sha="6fb190f4" -->
+  <!--@exalt Enemy id="Native Greater Magic Sprite" type="" from="spriteWorldObjects" sha="8e5e2117" -->
+  <!--@exalt Enemy id="Native Greater Nature Sprite" type="" from="spriteWorldObjects" sha="e858cbbb" -->
+  <!--@exalt Enemy id="Native Ice Sprite" type="" from="spriteWorldObjects" sha="9aa1bab1" -->
+  <!--@exalt Enemy id="Native Magic Sprite" type="" from="spriteWorldObjects" sha="d2b5ada1" -->
+  <!--@exalt Enemy id="Native Nature Sprite" type="" from="spriteWorldObjects" sha="0a2fe2c5" -->
+  <!--@exalt Enemy id="Native Sprite God" type="" from="spriteWorldObjects" sha="6947e64b" -->
+  <!--@exalt Enemy id="New Corsair Crab" type="" from="veteran" sha="5d8aa46b" -->
+  <!--@exalt Enemy id="New Crystal Prisoner" type="" from="adept" sha="7134d4da" -->
+  <!--@exalt Enemy id="New Crystal Prisoner Clone" type="" from="adept" sha="c851d4a3" -->
+  <!--@exalt Enemy id="New Crystal Prisoner Steed" type="" from="adept" sha="f8962e74" -->
+  <!--@exalt Enemy id="New Great Owl" type="" from="veteran" sha="6edc9f92" -->
+  <!--@exalt Enemy id="New Mysterious Crystal" type="" from="adept" sha="2d5e5de8" -->
+  <!--@exalt Enemy id="New Sting Spider" type="" from="veteran" sha="b38f1d58" -->
+  <!--@exalt Enemy id="Night Elf Archer" type="" from="high" sha="95fbd347" -->
+  <!--@exalt Enemy id="Night Elf King" type="" from="high" sha="288e4135" -->
+  <!--@exalt Enemy id="Night Elf Mage" type="" from="high" sha="7f04a635" -->
+  <!--@exalt Enemy id="Night Elf Veteran" type="" from="high" sha="96960e6d" -->
+  <!--@exalt Enemy id="Night Elf Warrior" type="" from="high" sha="8e913b90" -->
+  <!--@exalt Enemy id="Nile Artifact 1" type="" from="tombOfTheAncients" sha="4fc6f936" -->
+  <!--@exalt Enemy id="Nile Artifact 2" type="" from="tombOfTheAncients" sha="5a76e40c" -->
+  <!--@exalt Enemy id="Nile Artifact 3" type="" from="tombOfTheAncients" sha="68b00a5d" -->
+  <!--@exalt Enemy id="Nomadic Shaman" type="" from="mid" sha="bc1946c9" -->
+  <!--@exalt Enemy id="Nosferatu" type="" from="manorOfTheImmortals" sha="1f47b022" -->
+  <!--@exalt Enemy id="O3 Potion Chest" type="" from="oryxSanctuaryObjects" sha="441ea568" -->
+  <!--@exalt Enemy id="O3 Protector 1" type="" from="oryxSanctuaryObjects" sha="2dc5b8cd" -->
+  <!--@exalt Enemy id="O3 Protector 2" type="" from="oryxSanctuaryObjects" sha="272533fb" -->
+  <!--@exalt Enemy id="O3 Protector 3" type="" from="oryxSanctuaryObjects" sha="e30c9bb1" -->
+  <!--@exalt Enemy id="O3B Boss" type="" from="oryxSanctuaryUObjects" sha="0a04b6b4" -->
+  <!--@exalt Enemy id="O3C Boss" type="" from="oryxSanctuaryUObjects" sha="e29ff642" -->
+  <!--@exalt Enemy id="Oasis Creature" type="" from="heroes" sha="b9b41765" -->
+  <!--@exalt Enemy id="Oasis Giant" type="" from="heroes" sha="d0a2f918" -->
+  <!--@exalt Enemy id="Oasis Monster" type="" from="heroes" sha="7af68698" -->
+  <!--@exalt Enemy id="Oasis Ruler" type="" from="heroes" sha="bff9b89d" -->
+  <!--@exalt Enemy id="Oasis Soldier" type="" from="heroes" sha="856cf06d" -->
+  <!--@exalt Enemy id="Ogre King" type="" from="high" sha="d267422c" -->
+  <!--@exalt Enemy id="Ogre Mage" type="" from="high" sha="997994b6" -->
+  <!--@exalt Enemy id="Ogre Warrior" type="" from="high" sha="56d59906" -->
+  <!--@exalt Enemy id="Ogre Wizard" type="" from="high" sha="5a97408c" -->
+  <!--@exalt Enemy id="Orb of Chaos" type="" from="archbishopObjectsMen" sha="35adbd7c" -->
+  <!--@exalt Enemy id="Orb of Light" type="" from="archbishopObjectsMen" sha="67e61545" -->
+  <!--@exalt Enemy id="Orc King" type="" from="mid" sha="25ac77c7" -->
+  <!--@exalt Enemy id="Orc Mage" type="" from="mid" sha="b2b72004" -->
+  <!--@exalt Enemy id="Orc Queen" type="" from="mid" sha="154a32ea" -->
+  <!--@exalt Enemy id="Orc Warrior" type="" from="mid" sha="cf290f56" -->
+  <!--@exalt Enemy id="Oryx Ambassador" type="" from="oryxSanctuaryObjects" sha="ef3613c2" -->
+  <!--@exalt Enemy id="Oryx Aristocrat" type="" from="oryxSanctuaryObjects" sha="823725d9" -->
+  <!--@exalt Enemy id="Oryx Brute" type="" from="oryxCastle" sha="65db3bf3" -->
+  <!--@exalt Enemy id="Oryx Cardinal" type="" from="oryxSanctuaryObjects" sha="b4b7d725" -->
+  <!--@exalt Enemy id="Oryx Cleric" type="" from="oryxSanctuaryObjects" sha="3e3ff03a" -->
+  <!--@exalt Enemy id="Oryx Deacon" type="" from="oryxSanctuaryObjects" sha="e0f1f1c4" -->
+  <!--@exalt Enemy id="Oryx Eye Warrior" type="" from="oryxCastle" sha="8ecf5f6b" -->
+  <!--@exalt Enemy id="Oryx Guardian Sword" type="" from="oryxCastle" sha="f856c711" -->
+  <!--@exalt Enemy id="Oryx Guardian TaskMaster" type="" from="oryxCastle" sha="1314c38b" -->
+  <!--@exalt Enemy id="Oryx Insect Commander" type="" from="oryxCastle" sha="5a05507b" -->
+  <!--@exalt Enemy id="Oryx Insect Minion" type="" from="oryxCastle" sha="9cae038b" -->
+  <!--@exalt Enemy id="Oryx Judge" type="" from="oryxSanctuaryObjects" sha="d7416ad7" -->
+  <!--@exalt Enemy id="Oryx Knight" type="" from="oryxCastle" sha="4d58b48b" -->
+  <!--@exalt Enemy id="Oryx Major" type="" from="oryxSanctuaryObjects" sha="09962f31" -->
+  <!--@exalt Enemy id="Oryx Minister" type="" from="oryxSanctuaryObjects" sha="fe241e13" -->
+  <!--@exalt Enemy id="Oryx Noble" type="" from="oryxSanctuaryObjects" sha="a1e3a458" -->
+  <!--@exalt Enemy id="Oryx Officer" type="" from="oryxSanctuaryObjects" sha="ccb43e73" -->
+  <!--@exalt Enemy id="Oryx Patrician" type="" from="oryxSanctuaryObjects" sha="c0a41fca" -->
+  <!--@exalt Enemy id="Oryx Pet" type="" from="oryxCastle" sha="b7a3f92e" -->
+  <!--@exalt Enemy id="Oryx Sergeant" type="" from="oryxSanctuaryObjects" sha="11d7cda0" -->
+  <!--@exalt Enemy id="Oryx Stone Guardian Left" type="" from="oryxCastle" sha="30328827" -->
+  <!--@exalt Enemy id="Oryx Stone Guardian Right" type="" from="oryxCastle" sha="7edeceba" -->
+  <!--@exalt Enemy id="Oryx Suit of Armor" type="" from="oryxCastle" sha="cf148388" -->
+  <!--@exalt Enemy id="Oryx the Mad God 1" type="" from="oryxChamber" sha="fb10974a" -->
+  <!--@exalt Enemy id="Oryx the Mad God 2" type="" from="oryxWineCellar" sha="84b5f109" -->
+  <!--@exalt Enemy id="Oryx the Mad God 3" type="" from="oryxSanctuaryObjects" sha="f6c05b8f" -->
+  <!--@exalt Enemy id="Oryx's Living Floor" type="" from="oryxCastle" sha="a3ea3e85" -->
+  <!--@exalt Enemy id="Oryx's Living Floor Fire Down" type="" from="oryxCastle" sha="61cf0c26" -->
+  <!--@exalt Enemy id="Outer Guardian Element" type="" from="oryxChamber" sha="3c7c2a59" -->
+  <!--@exalt Enemy id="Paper Bot" type="" from="mountains" sha="13dc6083" -->
+  <!--@exalt Enemy id="Paper Golem" type="" from="mid" sha="de7bd40e" -->
+  <!--@exalt Enemy id="pD Blob" type="" from="parasiteDenObjects" sha="c1abd12c" -->
+  <!--@exalt Enemy id="pD Blob Colony" type="" from="parasiteDenObjects" sha="7f85c4cc" -->
+  <!--@exalt Enemy id="pD Blob Guardian" type="" from="parasiteDenObjects" sha="d29ef1ca" -->
+  <!--@exalt Enemy id="pD Blob Scout" type="" from="parasiteDenObjects" sha="4666793c" -->
+  <!--@exalt Enemy id="pD Blockade" type="" from="parasiteDenObjects" sha="6af72dc6" -->
+  <!--@exalt Enemy id="pD Blood Slurp" type="" from="parasiteDenObjects" sha="f8f3f090" -->
+  <!--@exalt Enemy id="pD Boss" type="" from="parasiteDenObjects" sha="2c3faa60" -->
+  <!--@exalt Enemy id="pD Bows" type="" from="parasiteDenObjects" sha="5719f3ed" -->
+  <!--@exalt Enemy id="pD Bows Scout" type="" from="parasiteDenObjects" sha="3fd53030" -->
+  <!--@exalt Enemy id="pD Daggers" type="" from="parasiteDenObjects" sha="fbd741fc" -->
+  <!--@exalt Enemy id="pD Daggers Scout" type="" from="parasiteDenObjects" sha="fcb67de1" -->
+  <!--@exalt Enemy id="pD Infested Chest" type="" from="parasiteDenObjects" sha="82e039bd" -->
+  <!--@exalt Enemy id="pD Katanas" type="" from="parasiteDenObjects" sha="58c4ba82" -->
+  <!--@exalt Enemy id="pD Katanas Scout" type="" from="parasiteDenObjects" sha="275a2215" -->
+  <!--@exalt Enemy id="pD Maw" type="" from="parasiteDenObjects" sha="12b58674" -->
+  <!--@exalt Enemy id="pD Maw Scout" type="" from="parasiteDenObjects" sha="06883255" -->
+  <!--@exalt Enemy id="pD Obstacle" type="" from="parasiteDenObjects" sha="ab01734e" -->
+  <!--@exalt Enemy id="pD Obstacle Explosion" type="" from="parasiteDenObjects" sha="2615d5a9" -->
+  <!--@exalt Enemy id="pD Painling" type="" from="parasiteDenObjects" sha="6457195d" -->
+  <!--@exalt Enemy id="pD Pterasite Colony" type="" from="parasiteDenObjects" sha="857b5998" -->
+  <!--@exalt Enemy id="pD Scout Colony" type="" from="parasiteDenObjects" sha="87619636" -->
+  <!--@exalt Enemy id="pD Skin Collector" type="" from="parasiteDenObjects" sha="208bac5a" -->
+  <!--@exalt Enemy id="pD Stalker" type="" from="parasiteDenObjects" sha="c15a4ac0" -->
+  <!--@exalt Enemy id="pD Stalker Scout" type="" from="parasiteDenObjects" sha="d3ab946b" -->
+  <!--@exalt Enemy id="pD Staves" type="" from="parasiteDenObjects" sha="1e6dff6d" -->
+  <!--@exalt Enemy id="pD Staves Scout" type="" from="parasiteDenObjects" sha="01d08ab1" -->
+  <!--@exalt Enemy id="pD Swarm Colony" type="" from="parasiteDenObjects" sha="112ff3d6" -->
+  <!--@exalt Enemy id="pD Swords" type="" from="parasiteDenObjects" sha="0e9762a2" -->
+  <!--@exalt Enemy id="pD Swords Scout" type="" from="parasiteDenObjects" sha="1b4a487d" -->
+  <!--@exalt Enemy id="pD Tongue" type="" from="parasiteDenObjects" sha="5feecef7" -->
+  <!--@exalt Enemy id="pD Tongue Scout" type="" from="parasiteDenObjects" sha="31f19adf" -->
+  <!--@exalt Enemy id="pD Walker" type="" from="parasiteDenObjects" sha="5aaca6ba" -->
+  <!--@exalt Enemy id="pD Wands" type="" from="parasiteDenObjects" sha="1f003f01" -->
+  <!--@exalt Enemy id="pD Wands Scout" type="" from="parasiteDenObjects" sha="c8d77953" -->
+  <!--@exalt Enemy id="Pentaract" type="" from="encounters" sha="25d589e2" -->
+  <!--@exalt Enemy id="Pentaract Eye" type="" from="encounters" sha="89720b23" -->
+  <!--@exalt Enemy id="Pentaract Tower" type="" from="encounters" sha="c21e9e5a" -->
+  <!--@exalt Enemy id="Pentaract Tower Corpse" type="" from="encounters" sha="0acebb5b" -->
+  <!--@exalt Enemy id="Pentaract Tower Ultra" type="" from="encounters" sha="4dd2ac6a" -->
+  <!--@exalt Enemy id="Phoenix Egg" type="" from="heroes" sha="55929d31" -->
+  <!--@exalt Enemy id="Phoenix Lord" type="" from="heroes" sha="75f58699" -->
+  <!--@exalt Enemy id="Phoenix Reborn" type="" from="heroes" sha="e3480f85" -->
+  <!--@exalt Enemy id="Phylactery Bearer" type="" from="heroes" sha="950e3eb1" -->
+  <!--@exalt Enemy id="Pink Blob" type="" from="mid" sha="86b9e6b0" -->
+  <!--@exalt Enemy id="Pirate" type="" from="oldShore" sha="5de37690" -->
+  <!--@exalt Enemy id="Pirate Admiral" type="" from="pirateCaveObjects" sha="4aee1d94" -->
+  <!--@exalt Enemy id="Pirate Captain" type="" from="pirateCaveObjects" sha="728d94d1" -->
+  <!--@exalt Enemy id="Pirate Commander" type="" from="pirateCaveObjects" sha="4b938786" -->
+  <!--@exalt Enemy id="Pirate Lieutenant" type="" from="pirateCaveObjects" sha="90beab66" -->
+  <!--@exalt Enemy id="Piratess" type="" from="oldShore" sha="dcd60286" -->
+  <!--@exalt Enemy id="Pit Snake" type="" from="snakePit" sha="9c4e9c90" -->
+  <!--@exalt Enemy id="Pit Viper" type="" from="snakePit" sha="2c2e1e41" -->
+  <!--@exalt Enemy id="Poison Scorpion" type="" from="oldShore" sha="e82d81b3" -->
+  <!--@exalt Enemy id="Protection Crystal" type="" from="encounters" sha="23e912ef" -->
+  <!--@exalt Enemy id="Purple Gelatinous Cube" type="" from="oldShore" sha="6caf3819" -->
+  <!--@exalt Enemy id="Purple Sprite Tree" type="" from="staticobjects" sha="0eff392c" -->
+  <!--@exalt Enemy id="Pyramid Artifact 1" type="" from="tombOfTheAncients" sha="e11598c4" -->
+  <!--@exalt Enemy id="Pyramid Artifact 2" type="" from="tombOfTheAncients" sha="91d67bfa" -->
+  <!--@exalt Enemy id="Pyramid Artifact 3" type="" from="tombOfTheAncients" sha="e57b73fc" -->
+  <!--@exalt Enemy id="Rampage Cyborg" type="" from="madLab" sha="99366fb3" -->
+  <!--@exalt Enemy id="Red Demon" type="" from="heroes" sha="1536d18b" -->
+  <!--@exalt Enemy id="Red Flaming Skull" type="" from="encounters" sha="a7fe701b" -->
+  <!--@exalt Enemy id="Red Gelatinous Cube" type="" from="oldShore" sha="3edc3ec4" -->
+  <!--@exalt Enemy id="Red Satellite" type="" from="mid" sha="f557c531" -->
+  <!--@exalt Enemy id="Red Spider" type="" from="mid" sha="3df77ce5" -->
+  <!--@exalt Enemy id="Red Spotted Den Spider" type="" from="spiderDenObjects" sha="53ed09c2" -->
+  <!--@exalt Enemy id="Red Sprite Tree" type="" from="staticobjects" sha="57661d1e" -->
+  <!--@exalt Enemy id="Red Swarm Masters" type="" from="tombOfTheAncients" sha="2d80d83c" -->
+  <!--@exalt Enemy id="Red Swarm Minions" type="" from="tombOfTheAncients" sha="b992c8ac" -->
+  <!--@exalt Enemy id="Reef Leviathan" type="" from="adept" sha="63aa5934" -->
+  <!--@exalt Enemy id="Reef Narwhal" type="" from="adept" sha="b35e19d7" -->
+  <!--@exalt Enemy id="Reef Octopus" type="" from="adept" sha="b122ece2" -->
+  <!--@exalt Enemy id="Reef Seahorse" type="" from="adept" sha="bc3e1c88" -->
+  <!--@exalt Enemy id="Reef Turtle" type="" from="adept" sha="d19a28eb" -->
+  <!--@exalt Enemy id="Reef Walrus" type="" from="adept" sha="bae98ef2" -->
+  <!--@exalt Enemy id="Ring Element" type="" from="oryxChamber" sha="27b697bb" -->
+  <!--@exalt Enemy id="Rock Bot" type="" from="mountains" sha="517cc0b7" -->
+  <!--@exalt Enemy id="RockBomb" type="" from="manorOfTheImmortals" sha="33a5a62d" -->
+  <!--@exalt Enemy id="Royal Epic Quest Chest" type="" from="objects" sha="0512422c" -->
+  <!--@exalt Enemy id="Sand Devil" type="" from="low" sha="aa9fd2e2" -->
+  <!--@exalt Enemy id="Sand Phantom" type="" from="mid" sha="584f1224" -->
+  <!--@exalt Enemy id="Sand Phantom Wisp" type="" from="mid" sha="c31da505" -->
+  <!--@exalt Enemy id="Sandsman Archer" type="" from="low" sha="058623f2" -->
+  <!--@exalt Enemy id="Sandsman King" type="" from="low" sha="20f373a4" -->
+  <!--@exalt Enemy id="Sandsman Sorcerer" type="" from="low" sha="d13916e6" -->
+  <!--@exalt Enemy id="Sanguine Archer" type="" from="veteran" sha="667c228a" -->
+  <!--@exalt Enemy id="Sanguine Ghoul" type="" from="veteran" sha="04ea7846" -->
+  <!--@exalt Enemy id="Sanguine Harpy" type="" from="veteran" sha="24a09015" -->
+  <!--@exalt Enemy id="Sanguine Hound" type="" from="veteran" sha="c2089483" -->
+  <!--@exalt Enemy id="Sanguine Ooze" type="" from="veteran" sha="5dfb434f" -->
+  <!--@exalt Enemy id="Sanguine Thorn" type="" from="veteran" sha="022290fa" -->
+  <!--@exalt Enemy id="Sanguine Treant" type="" from="veteran" sha="fbce9a41" -->
+  <!--@exalt Enemy id="Scarab" type="" from="tombOfTheAncients" sha="279390af" -->
+  <!--@exalt Enemy id="School of Ghostfish" type="" from="ghostShip" sha="b30128de" -->
+  <!--@exalt Enemy id="Scorpion Queen" type="" from="oldShore" sha="cbaecd40" -->
+  <!--@exalt Enemy id="Scout Bee" type="" from="mid" sha="e8d4b821" -->
+  <!--@exalt Enemy id="Sea Horse" type="" from="oceanTrench" sha="9e0ffe3e" -->
+  <!--@exalt Enemy id="Sea Mare" type="" from="oceanTrench" sha="ed22acd4" -->
+  <!--@exalt Enemy id="Sea Slurp Home" type="" from="oceanTrench" sha="d6b77572" -->
+  <!--@exalt Enemy id="Septavius the Ghost God" type="" from="undeadLairObjects" sha="eacd9b41" -->
+  <!--@exalt Enemy id="Shambling Sludge" type="" from="mid" sha="0c7e832f" -->
+  <!--@exalt Enemy id="Shield Orc Flooder" type="" from="high" sha="6f2f639e" -->
+  <!--@exalt Enemy id="Shield Orc Key" type="" from="high" sha="5cf8eb94" -->
+  <!--@exalt Enemy id="Shield Orc Shield" type="" from="high" sha="62ed6587" -->
+  <!--@exalt Enemy id="Shipwreck Elemental" type="" from="adept" sha="8cc5e643" -->
+  <!--@exalt Enemy id="Shipwreck Ghost" type="" from="adept" sha="5138be6d" -->
+  <!--@exalt Enemy id="Shipwreck Hag" type="" from="adept" sha="0d6105eb" -->
+  <!--@exalt Enemy id="Shipwreck Hag Whirlpool" type="" from="adept" sha="a3541187" -->
+  <!--@exalt Enemy id="Shipwreck Haunted Chest" type="" from="adept" sha="6cf78653" -->
+  <!--@exalt Enemy id="Shipwreck Pirate" type="" from="adept" sha="2602def9" -->
+  <!--@exalt Enemy id="Shipwreck Sailor" type="" from="adept" sha="fde6baba" -->
+  <!--@exalt Enemy id="shtrs Archmage of Flame" type="" from="theShattersObjects" sha="41d9e1dd" -->
+  <!--@exalt Enemy id="shtrs Blizzard" type="" from="theShattersObjects" sha="5bb26d5a" -->
+  <!--@exalt Enemy id="shtrs Blobomb" type="" from="theShattersObjects" sha="d31d287e" -->
+  <!--@exalt Enemy id="shtrs Bridge Obelisk A" type="" from="theShattersObjects" sha="1c193a32" -->
+  <!--@exalt Enemy id="shtrs Bridge Obelisk B" type="" from="theShattersObjects" sha="ffe79e94" -->
+  <!--@exalt Enemy id="shtrs Bridge Obelisk C" type="" from="theShattersObjects" sha="ae7f5ef8" -->
+  <!--@exalt Enemy id="shtrs Bridge Obelisk D" type="" from="theShattersObjects" sha="d9d77c47" -->
+  <!--@exalt Enemy id="shtrs Bridge Sentinel" type="" from="theShattersObjects" sha="6a64c38e" -->
+  <!--@exalt Enemy id="shtrs eyeswarmer" type="" from="encounters" sha="0375bef0" -->
+  <!--@exalt Enemy id="shtrs Fire Adept" type="" from="theShattersObjects" sha="03285bde" -->
+  <!--@exalt Enemy id="shtrs Fire Mage" type="" from="theShattersObjects" sha="5ef89d93" -->
+  <!--@exalt Enemy id="shtrs Fire Portal" type="" from="theShattersObjects" sha="f0d36fa4" -->
+  <!--@exalt Enemy id="shtrs Glassier Archmage" type="" from="theShattersObjects" sha="9d5eaec7" -->
+  <!--@exalt Enemy id="shtrs Ice Adept" type="" from="theShattersObjects" sha="76365863" -->
+  <!--@exalt Enemy id="shtrs Ice Mage" type="" from="theShattersObjects" sha="bac7a611" -->
+  <!--@exalt Enemy id="shtrs Ice Portal" type="" from="theShattersObjects" sha="813c9862" -->
+  <!--@exalt Enemy id="shtrs Ice Shield" type="" from="theShattersObjects" sha="a063f90b" -->
+  <!--@exalt Enemy id="shtrs Inferno" type="" from="theShattersObjects" sha="3fb39f24" -->
+  <!--@exalt Enemy id="shtrs Lava Souls" type="" from="theShattersObjects" sha="5d7ece39" -->
+  <!--@exalt Enemy id="shtrs Paladin Obelisk" type="" from="theShattersObjects" sha="d5806b06" -->
+  <!--@exalt Enemy id="shtrs Pillar 1" type="" from="encounters" sha="f427ecfd" -->
+  <!--@exalt Enemy id="shtrs Pillar 2" type="" from="encounters" sha="886f9e98" -->
+  <!--@exalt Enemy id="shtrs Pillar 3" type="" from="encounters" sha="74f69d4f" -->
+  <!--@exalt Enemy id="shtrs Pillar 4" type="" from="encounters" sha="0467c7dc" -->
+  <!--@exalt Enemy id="shtrs S Archmage of Flame" type="" from="theShattersObjects" sha="f140d8fc" -->
+  <!--@exalt Enemy id="shtrs S Glassier Archmage" type="" from="theShattersObjects" sha="20a25d97" -->
+  <!--@exalt Enemy id="shtrs shadowmans" type="" from="encounters" sha="101871d7" -->
+  <!--@exalt Enemy id="shtrs Stone Knight" type="" from="theShattersObjects" sha="70d21b0e" -->
+  <!--@exalt Enemy id="shtrs Stone Mage" type="" from="theShattersObjects" sha="b847f4b8" -->
+  <!--@exalt Enemy id="shtrs Stone Paladin" type="" from="theShattersObjects" sha="a1325603" -->
+  <!--@exalt Enemy id="shtrs The Forgotten King" type="" from="theShattersObjects" sha="ec888850" -->
+  <!--@exalt Enemy id="shtrs Titanum" type="" from="theShattersObjects" sha="3b61c970" -->
+  <!--@exalt Enemy id="shtrs Twilight Archmage" type="" from="theShattersObjects" sha="4269f5d6" -->
+  <!--@exalt Enemy id="Skeleton" type="" from="heroes" sha="0e906f3f" -->
+  <!--@exalt Enemy id="Skeleton King" type="" from="heroes" sha="309f098c" -->
+  <!--@exalt Enemy id="Skeleton Mage" type="" from="heroes" sha="093c878e" -->
+  <!--@exalt Enemy id="Skeleton Swordsman" type="" from="heroes" sha="a8197b2a" -->
+  <!--@exalt Enemy id="Skeleton Veteran" type="" from="heroes" sha="50b1a9cc" -->
+  <!--@exalt Enemy id="Skull Shrine" type="" from="encounters" sha="34ff90ca" -->
+  <!--@exalt Enemy id="Slime God" type="" from="mountains" sha="3e4619e2" -->
+  <!--@exalt Enemy id="Sludget" type="" from="mid" sha="bd33c6da" -->
+  <!--@exalt Enemy id="Small Ghost" type="" from="heroes" sha="f5905318" -->
+  <!--@exalt Enemy id="Snake" type="" from="oldShore" sha="c75b5d37" -->
+  <!--@exalt Enemy id="Snakepit Guard" type="" from="snakePit" sha="94aea5e3" -->
+  <!--@exalt Enemy id="Snow Bat" type="" from="iceCitadelObjects" sha="64b41eac" -->
+  <!--@exalt Enemy id="Snow Bat Mama" type="" from="iceCitadelObjects" sha="88d5c59e" -->
+  <!--@exalt Enemy id="Soulless Dwarf" type="" from="high" sha="d4500170" -->
+  <!--@exalt Enemy id="SP Destructible Wall" type="" from="snakePit" sha="2fdb7533" -->
+  <!--@exalt Enemy id="Special Chest A" type="" from="deadwaterDocksObjects" sha="5705217d" -->
+  <!--@exalt Enemy id="Special Chest B" type="" from="deadwaterDocksObjects" sha="38fa48cd" -->
+  <!--@exalt Enemy id="Special Chest C" type="" from="deadwaterDocksObjects" sha="c3c0b56a" -->
+  <!--@exalt Enemy id="SpecPen Jailer Spawner Carboniferous" type="" from="veteran" sha="6fedc0e6" -->
+  <!--@exalt Enemy id="SpecPen Jailer Spawner Deep Sea" type="" from="veteran" sha="291e2f37" -->
+  <!--@exalt Enemy id="SpecPen Jailer Spawner Floral" type="" from="veteran" sha="5c8340b2" -->
+  <!--@exalt Enemy id="SpecPen Jailer Spawner Sanguine" type="" from="veteran" sha="6d9a0719" -->
+  <!--@exalt Enemy id="SpecPen Jailer Spawner Tundra" type="" from="veteran" sha="bf7f7ee8" -->
+  <!--@exalt Enemy id="SpecPen Spectral Jailer" type="" from="veteran" sha="5c5f98c7" -->
+  <!--@exalt Enemy id="Specter Mine" type="" from="heroes" sha="7c7f36f9" -->
+  <!--@exalt Enemy id="Spectral Epic Quest Chest" type="" from="objects" sha="d6f51bbe" -->
+  <!--@exalt Enemy id="Sphinx Artifact 1" type="" from="tombOfTheAncients" sha="62ccbcc9" -->
+  <!--@exalt Enemy id="Sphinx Artifact 2" type="" from="tombOfTheAncients" sha="0ddf5d68" -->
+  <!--@exalt Enemy id="Sphinx Artifact 3" type="" from="tombOfTheAncients" sha="80eb2212" -->
+  <!--@exalt Enemy id="Spider Egg Sac" type="" from="spiderDenObjects" sha="47338fe3" -->
+  <!--@exalt Enemy id="Spider Webbed Chest" type="" from="spiderDenObjects" sha="234a68f8" -->
+  <!--@exalt Enemy id="Spoiled Creampuff" type="" from="candyLand" sha="66391c87" -->
+  <!--@exalt Enemy id="Sprite Child" type="" from="mountains" sha="10a752f1" -->
+  <!--@exalt Enemy id="Sprite Forest Child" type="" from="adept" sha="9faa18d9" -->
+  <!--@exalt Enemy id="Sprite Forest Dark God" type="" from="adept" sha="fbc11cef" -->
+  <!--@exalt Enemy id="Sprite Forest Dog" type="" from="adept" sha="dafc2481" -->
+  <!--@exalt Enemy id="Sprite Forest Electric God" type="" from="adept" sha="329e0f03" -->
+  <!--@exalt Enemy id="Sprite Forest Fire God" type="" from="adept" sha="86aad4e5" -->
+  <!--@exalt Enemy id="Sprite Forest God" type="" from="adept" sha="684eb563" -->
+  <!--@exalt Enemy id="Sprite Forest Nature God" type="" from="adept" sha="2a7673ef" -->
+  <!--@exalt Enemy id="Sprite Forest Poison God" type="" from="adept" sha="43d6bd30" -->
+  <!--@exalt Enemy id="Sprite God" type="" from="mountains" sha="91747abb" -->
+  <!--@exalt Enemy id="Sprite Tree" type="" from="spriteWorldObjects" sha="fb023b84" -->
+  <!--@exalt Enemy id="Standard Quest Chest" type="" from="objects" sha="01befddf" -->
+  <!--@exalt Enemy id="Steampunk Epic Quest Chest" type="" from="objects" sha="185b1dd0" -->
+  <!--@exalt Enemy id="Steel Bot" type="" from="mountains" sha="10dc3570" -->
+  <!--@exalt Enemy id="Stheno Pet" type="" from="snakePit" sha="97d9f154" -->
+  <!--@exalt Enemy id="Stheno Swarm" type="" from="snakePit" sha="37023876" -->
+  <!--@exalt Enemy id="Stheno the Snake Queen" type="" from="snakePit" sha="d451f159" -->
+  <!--@exalt Enemy id="Suit of Armor" type="" from="oryxCastle" sha="f210dde5" -->
+  <!--@exalt Enemy id="Suit of Armor Sm" type="" from="oryxCastle" sha="5397c783" -->
+  <!--@exalt Enemy id="Sumo Master" type="" from="low" sha="fcd4cfdd" -->
+  <!--@exalt Enemy id="Swarm" type="" from="mid" sha="90aed5d2" -->
+  <!--@exalt Enemy id="Swoll Fairy" type="" from="candyLand" sha="b8f73838" -->
+  <!--@exalt Enemy id="Tavern Barkeep Boss" type="" from="rollerRinkObjects" sha="546ff173" -->
+  <!--@exalt Enemy id="Tavern Controller" type="" from="rollerRinkObjects" sha="a7149899" -->
+  <!--@exalt Enemy id="Tavern Demon Brawler Brute" type="" from="rollerRinkObjects" sha="2e3691a9" -->
+  <!--@exalt Enemy id="Tavern Demon Brawler Mage" type="" from="rollerRinkObjects" sha="146e243c" -->
+  <!--@exalt Enemy id="Tavern Pirate Brawler" type="" from="rollerRinkObjects" sha="e0b16e3d" -->
+  <!--@exalt Enemy id="Tavern Pirate Cook" type="" from="rollerRinkObjects" sha="2f58e8e7" -->
+  <!--@exalt Enemy id="Tavern Pirate Sharpshooter" type="" from="rollerRinkObjects" sha="8ec2fa74" -->
+  <!--@exalt Enemy id="Tavern Robot Brawler" type="" from="rollerRinkObjects" sha="05a5a028" -->
+  <!--@exalt Enemy id="Tavern Skeleton Brawler" type="" from="rollerRinkObjects" sha="c37d572d" -->
+  <!--@exalt Enemy id="Tavern Snake Brawler" type="" from="rollerRinkObjects" sha="2ace7b79" -->
+  <!--@exalt Enemy id="Tavern Sprite Brawler" type="" from="rollerRinkObjects" sha="f7f06cb6" -->
+  <!--@exalt Enemy id="Tavern Table Candle" type="" from="rollerRinkObjects" sha="3d7f5e91" -->
+  <!--@exalt Enemy id="Tavern Table Food" type="" from="rollerRinkObjects" sha="78ef7811" -->
+  <!--@exalt Enemy id="Tavern Table Mug" type="" from="rollerRinkObjects" sha="b92b0d63" -->
+  <!--@exalt Enemy id="Tavern Table Plate" type="" from="rollerRinkObjects" sha="c7b953d7" -->
+  <!--@exalt Enemy id="Tavern Table Xuo" type="" from="rollerRinkObjects" sha="5ab6689d" -->
+  <!--@exalt Enemy id="Tawny Warg" type="" from="mid" sha="cb0a32ed" -->
+  <!--@exalt Enemy id="Tesla Coil" type="" from="madLab" sha="b04b0ec3" -->
+  <!--@exalt Enemy id="Test Chicken" type="" from="_helpers" sha="43cf927b" -->
+  <!--@exalt Enemy id="Test Chicken Minions" type="" from="_helpers" sha="60cd7fdb" -->
+  <!--@exalt Enemy id="TestChicken 2" type="" from="oryxChickenChamber" sha="22f33c62" -->
+  <!--@exalt Enemy id="TestChicken Small" type="" from="oryxChickenChamber" sha="fe26fed1" -->
+  <!--@exalt Enemy id="TH Fat Bees" type="" from="thehive" sha="37d87bf4" -->
+  <!--@exalt Enemy id="TH Fat Bees 2" type="" from="thehive" sha="c8c52482" -->
+  <!--@exalt Enemy id="TH Maggot Egg1" type="" from="thehive" sha="504ce443" -->
+  <!--@exalt Enemy id="TH Maggot Egg2" type="" from="thehive" sha="11409d41" -->
+  <!--@exalt Enemy id="TH Maggot Egg3" type="" from="thehive" sha="804c827f" -->
+  <!--@exalt Enemy id="TH Maggots" type="" from="thehive" sha="76701f13" -->
+  <!--@exalt Enemy id="TH Mini Hive" type="" from="thehive" sha="ee6f6511" -->
+  <!--@exalt Enemy id="TH Queen Bee" type="" from="thehive" sha="88b6efdb" -->
+  <!--@exalt Enemy id="TH Red Fat Bees" type="" from="thehive" sha="b4aed268" -->
+  <!--@exalt Enemy id="TH Red Fat Bees 2" type="" from="thehive" sha="742a3f2b" -->
+  <!--@exalt Enemy id="TH Small Bees" type="" from="thehive" sha="9426408b" -->
+  <!--@exalt Enemy id="Thessal the Mermaid Goddess" type="" from="oceanTrench" sha="1597e82c" -->
+  <!--@exalt Enemy id="Thessal the Mermaid Goddess Wounded" type="" from="oceanTrench" sha="b9c74107" -->
+  <!--@exalt Enemy id="Tomb Attacker" type="" from="tombOfTheAncients" sha="bde85fea" -->
+  <!--@exalt Enemy id="Tomb Attacker Statue" type="" from="tombOfTheAncients" sha="fcb18e0c" -->
+  <!--@exalt Enemy id="Tomb Boss Anchor" type="" from="tombOfTheAncients" sha="e150262a" -->
+  <!--@exalt Enemy id="Tomb Defender" type="" from="tombOfTheAncients" sha="1ddeb2e2" -->
+  <!--@exalt Enemy id="Tomb Defender Statue" type="" from="tombOfTheAncients" sha="602a7c7f" -->
+  <!--@exalt Enemy id="Tomb Fire Turret" type="" from="tombOfTheAncients" sha="a7f21b00" -->
+  <!--@exalt Enemy id="Tomb Frost Turret" type="" from="tombOfTheAncients" sha="b91f828d" -->
+  <!--@exalt Enemy id="Tomb Support" type="" from="tombOfTheAncients" sha="591bac0c" -->
+  <!--@exalt Enemy id="Tomb Support Statue" type="" from="tombOfTheAncients" sha="8c34381c" -->
+  <!--@exalt Enemy id="Tomb Thunder Turret" type="" from="tombOfTheAncients" sha="6a5b4d3e" -->
+  <!--@exalt Enemy id="Tombstone" type="" from="staticobjects" sha="ce293f7e" -->
+  <!--@exalt Enemy id="Top Vertical Trap" type="" from="high" sha="85125f3c" -->
+  <!--@exalt Enemy id="Totem Spirit" type="" from="forbiddenJungle" sha="323f851a" -->
+  <!--@exalt Enemy id="Treasure Artifact 1" type="" from="oryxSanctuaryObjects" sha="8aff4565" -->
+  <!--@exalt Enemy id="Treasure Artifact 2" type="" from="oryxSanctuaryObjects" sha="94538c04" -->
+  <!--@exalt Enemy id="Treasure Artifact 3" type="" from="oryxSanctuaryObjects" sha="3ce77a37" -->
+  <!--@exalt Enemy id="Treasure Dropper" type="" from="caveOfAThousandTreasures" sha="0e2b52ef" -->
+  <!--@exalt Enemy id="Treasure Enemy" type="" from="caveOfAThousandTreasures" sha="a2f1c022" -->
+  <!--@exalt Enemy id="Treasure Shuffle 1" type="" from="oryxSanctuaryObjects" sha="fd2e063c" -->
+  <!--@exalt Enemy id="Treasure Shuffle 2" type="" from="oryxSanctuaryObjects" sha="a09bd7ea" -->
+  <!--@exalt Enemy id="Treasure Shuffle 3" type="" from="oryxSanctuaryObjects" sha="b69904f2" -->
+  <!--@exalt Enemy id="Treasure Thief" type="" from="caveOfAThousandTreasures" sha="ea26641d" -->
+  <!--@exalt Enemy id="Treasurer Gemsbok" type="" from="oryxSanctuaryObjects" sha="196c1f3a" -->
+  <!--@exalt Enemy id="Tundra Archer" type="" from="veteran" sha="cf8255d9" -->
+  <!--@exalt Enemy id="Tundra Dragon" type="" from="veteran" sha="6900ea3b" -->
+  <!--@exalt Enemy id="Tundra Giant" type="" from="veteran" sha="62f6a192" -->
+  <!--@exalt Enemy id="Tundra Golem" type="" from="veteran" sha="dff454f9" -->
+  <!--@exalt Enemy id="Tundra Knight" type="" from="veteran" sha="90d9ffb4" -->
+  <!--@exalt Enemy id="Tundra Troll" type="" from="veteran" sha="7c1a9c23" -->
+  <!--@exalt Enemy id="Tundra Wizard" type="" from="veteran" sha="56323f07" -->
+  <!--@exalt Enemy id="Tundra Wolf" type="" from="veteran" sha="fee2552a" -->
+  <!--@exalt Enemy id="Tundra Yeti" type="" from="veteran" sha="7d936d4a" -->
+  <!--@exalt Enemy id="Turret Attack" type="" from="madLab" sha="1c45c9dd" -->
+  <!--@exalt Enemy id="UDL Living Skeleton" type="" from="undeadLairObjects" sha="4c18005b" -->
+  <!--@exalt Enemy id="Ultimate Squirrel" type="" from="forestMaze" sha="fa494cf5" -->
+  <!--@exalt Enemy id="Undead Dwarf Axebearer" type="" from="high" sha="125a6aff" -->
+  <!--@exalt Enemy id="Undead Dwarf God" type="" from="high" sha="60df8ec4" -->
+  <!--@exalt Enemy id="Undead Dwarf King" type="" from="high" sha="2008eae9" -->
+  <!--@exalt Enemy id="Undead Dwarf Mage" type="" from="high" sha="2ac90a42" -->
+  <!--@exalt Enemy id="Undead Dwarf Warrior" type="" from="high" sha="d1c9ded6" -->
+  <!--@exalt Enemy id="Undead Hobbit Archer" type="" from="low" sha="5f5080fb" -->
+  <!--@exalt Enemy id="Undead Hobbit Mage" type="" from="low" sha="006e9556" -->
+  <!--@exalt Enemy id="Undead Hobbit Rogue" type="" from="low" sha="bf2e90a0" -->
+  <!--@exalt Enemy id="Urgle" type="" from="high" sha="52a6870f" -->
+  <!--@exalt Enemy id="Vampire Bat Swarmer" type="" from="manorOfTheImmortals" sha="1037d603" -->
+  <!--@exalt Enemy id="Vengeful Spirit" type="" from="encounters" sha="77778573" -->
+  <!--@exalt Enemy id="Vintner of Oryx" type="" from="oryxWineCellar" sha="ffdf3ff1" -->
+  <!--@exalt Enemy id="Violent Spirit" type="" from="ghostShip" sha="f08cb7a4" -->
+  <!--@exalt Enemy id="Voided Epic Quest Chest" type="" from="objects" sha="aa2f53e7" -->
+  <!--@exalt Enemy id="Warrior Bee" type="" from="mid" sha="972bfef6" -->
+  <!--@exalt Enemy id="Warrior Wasp" type="" from="mid" sha="60562c6a" -->
+  <!--@exalt Enemy id="Wasp Queen" type="" from="mid" sha="eaa13510" -->
+  <!--@exalt Enemy id="Water Mine" type="" from="encounters" sha="3635bef9" -->
+  <!--@exalt Enemy id="Water Mine Path" type="" from="encounters" sha="0c396b76" -->
+  <!--@exalt Enemy id="Wereleopard" type="" from="mid" sha="51429e38" -->
+  <!--@exalt Enemy id="Werelion" type="" from="mid" sha="eb74ce84" -->
+  <!--@exalt Enemy id="Werepanther" type="" from="mid" sha="eadcf4da" -->
+  <!--@exalt Enemy id="Weretiger" type="" from="mid" sha="92dff42b" -->
+  <!--@exalt Enemy id="Whirlpool" type="" from="encounters" sha="fe003975" -->
+  <!--@exalt Enemy id="White Demon" type="" from="mountains" sha="0bc3df31" -->
+  <!--@exalt Enemy id="White Demon of the Abyss" type="" from="abyssOfDemonsObjects" sha="df8ee785" -->
+  <!--@exalt Enemy id="White Dragon Whelp" type="" from="high" sha="64c7181f" -->
+  <!--@exalt Enemy id="White Moon" type="" from="oryxChamber" sha="f7be9783" -->
+  <!--@exalt Enemy id="White Planet" type="" from="oryxChamber" sha="5718465c" -->
+  <!--@exalt Enemy id="White Sprite Tree" type="" from="staticobjects" sha="201a8d88" -->
+  <!--@exalt Enemy id="Wine Barrel" type="" from="oryxWineCellar" sha="39307eeb" -->
+  <!--@exalt Enemy id="Worker Wasp" type="" from="mid" sha="3a845d4e" -->
+  <!--@exalt Enemy id="X Treasure Chest" type="" from="rookie" sha="bb9e8274" -->
+  <!--@exalt Enemy id="X Treasure Crab" type="" from="rookie" sha="aaaaf086" -->
+  <!--@exalt Enemy id="Yellow Python" type="" from="snakePit" sha="5f26892f" -->
+  <!--@exalt Enemy id="Yellow Sprite Tree" type="" from="staticobjects" sha="d0c0df2c" -->
+  <!--@exalt Enemy id="Yellow Swarm Masters" type="" from="tombOfTheAncients" sha="f9dd7e3f" -->
+  <!--@exalt Enemy id="Yellow Swarm Minions" type="" from="tombOfTheAncients" sha="b69bcc20" -->
+  <!--@exalt Enemy id="Zombie Pirate Jr" type="" from="ghostShip" sha="e6fe7d1a" -->
+  <!--@exalt Enemy id="Zombie Pirate Sr" type="" from="ghostShip" sha="7709bf34" -->
+  <!--@exalt FameBonus id="Ancestor" type="" from="players" sha="53742db9" -->
+  <!--@exalt FameBonus id="Maxed_Life" type="" from="players" sha="77419526" -->
+  <!--@exalt FameBonus id="Maxed_Mana" type="" from="players" sha="8659d02b" -->
+  <!--@exalt FameBonus id="Maxed_Attack" type="" from="players" sha="a8595057" -->
+  <!--@exalt FameBonus id="Maxed_Defense" type="" from="players" sha="ac5ec8fa" -->
+  <!--@exalt FameBonus id="Maxed_Speed" type="" from="players" sha="4ff384af" -->
+  <!--@exalt FameBonus id="Maxed_Dexterity" type="" from="players" sha="811c40d1" -->
+  <!--@exalt FameBonus id="Maxed_Vitality" type="" from="players" sha="219c1fd7" -->
+  <!--@exalt FameBonus id="Maxed_Wisdom" type="" from="players" sha="a555a63b" -->
+  <!--@exalt FameBonus id="Traveler" type="" from="players" sha="f4c9f223" -->
+  <!--@exalt FameBonus id="Mapper" type="" from="players" sha="fe76b610" -->
+  <!--@exalt FameBonus id="Explorer" type="" from="players" sha="60895798" -->
+  <!--@exalt FameBonus id="Cartographer" type="" from="players" sha="07e9bdb8" -->
+  <!--@exalt FameBonus id="MapMaker" type="" from="players" sha="10dbdd38" -->
+  <!--@exalt FameBonus id="PursuerofDeeds" type="" from="players" sha="c203e5f0" -->
+  <!--@exalt FameBonus id="DoerofDeeds" type="" from="players" sha="d50d640a" -->
+  <!--@exalt FameBonus id="PerformerofDeeds" type="" from="players" sha="2733bb72" -->
+  <!--@exalt FameBonus id="AchieverofDeeds" type="" from="players" sha="fb0e248a" -->
+  <!--@exalt FameBonus id="MasterofDeeds" type="" from="players" sha="b64098d5" -->
+  <!--@exalt FameBonus id="CombatNovice" type="" from="players" sha="b4c378d5" -->
+  <!--@exalt FameBonus id="CombatBeginner" type="" from="players" sha="d72be27c" -->
+  <!--@exalt FameBonus id="CombatProficient" type="" from="players" sha="49592002" -->
+  <!--@exalt FameBonus id="CombatExpert" type="" from="players" sha="416d4b55" -->
+  <!--@exalt FameBonus id="CombatVeteran" type="" from="players" sha="d9c7e667" -->
+  <!--@exalt FameBonus id="Supporter" type="" from="players" sha="e9f572fe" -->
+  <!--@exalt FameBonus id="Collaborator" type="" from="players" sha="55421c7e" -->
+  <!--@exalt FameBonus id="TeamPlayer" type="" from="players" sha="9abc0f40" -->
+  <!--@exalt FameBonus id="LeaderofMen" type="" from="players" sha="5c4260f9" -->
+  <!--@exalt FameBonus id="BuilderofArmies" type="" from="players" sha="3d6fad66" -->
+  <!--@exalt FameBonus id="PotionDrinker" type="" from="players" sha="e992a925" -->
+  <!--@exalt FameBonus id="PotionEnthusiast" type="" from="players" sha="cec7f5e4" -->
+  <!--@exalt FameBonus id="PotionConnoisseur" type="" from="players" sha="fb4f8952" -->
+  <!--@exalt FameBonus id="PotionSage" type="" from="players" sha="a8e336aa" -->
+  <!--@exalt FameBonus id="PotionFanatic" type="" from="players" sha="a6132a71" -->
+  <!--@exalt FameBonus id="AbilityNeophyte" type="" from="players" sha="bd2f2987" -->
+  <!--@exalt FameBonus id="AbilityApprentice" type="" from="players" sha="b6df38f1" -->
+  <!--@exalt FameBonus id="AbilityAce" type="" from="players" sha="c3403d64" -->
+  <!--@exalt FameBonus id="AbilityExpert" type="" from="players" sha="e18a72b2" -->
+  <!--@exalt FameBonus id="AbilitySpecialist" type="" from="players" sha="b5dec57e" -->
+  <!--@exalt FameBonus id="TeleportNewcomer" type="" from="players" sha="1d0fba1b" -->
+  <!--@exalt FameBonus id="TeleportRookie" type="" from="players" sha="d9e53310" -->
+  <!--@exalt FameBonus id="TeleportAlumni" type="" from="players" sha="70965294" -->
+  <!--@exalt FameBonus id="TeleportZealot" type="" from="players" sha="0f544cc7" -->
+  <!--@exalt FameBonus id="TeleportManiac" type="" from="players" sha="b892fff1" -->
+  <!--@exalt FameBonus id="MonsterFoe" type="" from="players" sha="fa373e82" -->
+  <!--@exalt FameBonus id="MonsterAdversary" type="" from="players" sha="5a593dcb" -->
+  <!--@exalt FameBonus id="MonsterSlayer" type="" from="players" sha="6968b5ea" -->
+  <!--@exalt FameBonus id="MonsterSlaughterer" type="" from="players" sha="4ac96ccd" -->
+  <!--@exalt FameBonus id="MonsterNemesis" type="" from="players" sha="19d5ed8b" -->
+  <!--@exalt FameBonus id="GodFoe" type="" from="players" sha="44687b24" -->
+  <!--@exalt FameBonus id="GodAdversary" type="" from="players" sha="d4a48e7a" -->
+  <!--@exalt FameBonus id="GodSlayer" type="" from="players" sha="44c7e9d3" -->
+  <!--@exalt FameBonus id="GodSlaughterer" type="" from="players" sha="6f512340" -->
+  <!--@exalt FameBonus id="GodNemesis" type="" from="players" sha="9f9776f0" -->
+  <!--@exalt FameBonus id="LesserGodFoe" type="" from="players" sha="ea0931bb" -->
+  <!--@exalt FameBonus id="LesserGodAdversary" type="" from="players" sha="91714d1c" -->
+  <!--@exalt FameBonus id="LesserGodSlayer" type="" from="players" sha="3154696f" -->
+  <!--@exalt FameBonus id="LesserGodSlaughterer" type="" from="players" sha="d443157a" -->
+  <!--@exalt FameBonus id="LesserGodNemesis" type="" from="players" sha="f39d6147" -->
+  <!--@exalt FameBonus id="OryxFoe" type="" from="players" sha="06f1df85" -->
+  <!--@exalt FameBonus id="OryxAdversary" type="" from="players" sha="dee72edf" -->
+  <!--@exalt FameBonus id="OryxSlayer" type="" from="players" sha="220ab2a7" -->
+  <!--@exalt FameBonus id="OryxSlaughterer" type="" from="players" sha="cf233132" -->
+  <!--@exalt FameBonus id="OryxNemesis" type="" from="players" sha="0b60225e" -->
+  <!--@exalt FameBonus id="EncounterFoe" type="" from="players" sha="106b8a85" -->
+  <!--@exalt FameBonus id="EncounterAdversary" type="" from="players" sha="d6754012" -->
+  <!--@exalt FameBonus id="EncounterSlayer" type="" from="players" sha="760aab9e" -->
+  <!--@exalt FameBonus id="EncounterSlaughterer" type="" from="players" sha="5da34f56" -->
+  <!--@exalt FameBonus id="EncounterNemesis" type="" from="players" sha="79844993" -->
+  <!--@exalt FameBonus id="HeroFoe" type="" from="players" sha="53a92ba2" -->
+  <!--@exalt FameBonus id="HeroAdversary" type="" from="players" sha="9c1837c0" -->
+  <!--@exalt FameBonus id="HeroSlayer" type="" from="players" sha="1d041908" -->
+  <!--@exalt FameBonus id="HeroSlaughterer" type="" from="players" sha="397e58a8" -->
+  <!--@exalt FameBonus id="HeroNemesis" type="" from="players" sha="8b8ba43e" -->
+  <!--@exalt FameBonus id="CubeFoe" type="" from="players" sha="dfa2a384" -->
+  <!--@exalt FameBonus id="CubeAdversary" type="" from="players" sha="c7b7c94f" -->
+  <!--@exalt FameBonus id="CubeSlayer" type="" from="players" sha="8db6512c" -->
+  <!--@exalt FameBonus id="CubeSlaughterer" type="" from="players" sha="4a13af5c" -->
+  <!--@exalt FameBonus id="CubeNemesis" type="" from="players" sha="0b0f8c83" -->
+  <!--@exalt FameBonus id="CritterFoe" type="" from="players" sha="be5659f3" -->
+  <!--@exalt FameBonus id="CritterAdversary" type="" from="players" sha="4df5bde7" -->
+  <!--@exalt FameBonus id="CritterSlayer" type="" from="players" sha="85fd5b2f" -->
+  <!--@exalt FameBonus id="CritterSlaughterer" type="" from="players" sha="93dfd3d8" -->
+  <!--@exalt FameBonus id="CritterNemesis" type="" from="players" sha="7175c9fb" -->
+  <!--@exalt FameBonus id="BeastFoe" type="" from="players" sha="e0e0893d" -->
+  <!--@exalt FameBonus id="BeastAdversary" type="" from="players" sha="bab90cec" -->
+  <!--@exalt FameBonus id="BeastSlayer" type="" from="players" sha="e0dcc977" -->
+  <!--@exalt FameBonus id="BeastSlaughterer" type="" from="players" sha="9d96fd7a" -->
+  <!--@exalt FameBonus id="BeastNemesis" type="" from="players" sha="2111f45f" -->
+  <!--@exalt FameBonus id="HumanoidFoe" type="" from="players" sha="0c77dc1b" -->
+  <!--@exalt FameBonus id="HunamoidAdversary" type="" from="players" sha="9837a047" -->
+  <!--@exalt FameBonus id="HumanoidSlayer" type="" from="players" sha="372bce65" -->
+  <!--@exalt FameBonus id="HumanoidSlaughterer" type="" from="players" sha="83b5fb8b" -->
+  <!--@exalt FameBonus id="HumainoidNemesis" type="" from="players" sha="ade1a7da" -->
+  <!--@exalt FameBonus id="UndeadFoe" type="" from="players" sha="418edbee" -->
+  <!--@exalt FameBonus id="UndeadAdversary" type="" from="players" sha="54384766" -->
+  <!--@exalt FameBonus id="UndeadSlayer" type="" from="players" sha="cf815170" -->
+  <!--@exalt FameBonus id="UndeadSlaughterer" type="" from="players" sha="8b4914b8" -->
+  <!--@exalt FameBonus id="UndeadNemesis" type="" from="players" sha="00b1e652" -->
+  <!--@exalt FameBonus id="NatureFoe" type="" from="players" sha="787a2168" -->
+  <!--@exalt FameBonus id="NatureAdversary" type="" from="players" sha="77345d55" -->
+  <!--@exalt FameBonus id="NatureSlayer" type="" from="players" sha="370dfc99" -->
+  <!--@exalt FameBonus id="NatureSlaughterer" type="" from="players" sha="547e7ce0" -->
+  <!--@exalt FameBonus id="NatureNemesis" type="" from="players" sha="30670b67" -->
+  <!--@exalt FameBonus id="ConstructFoe" type="" from="players" sha="c89f5e0b" -->
+  <!--@exalt FameBonus id="ConstructAdversary" type="" from="players" sha="cd5d9296" -->
+  <!--@exalt FameBonus id="ConstructSlayer" type="" from="players" sha="2d3e0f63" -->
+  <!--@exalt FameBonus id="ConstructSlaughterer" type="" from="players" sha="fb2cf339" -->
+  <!--@exalt FameBonus id="ConstructNemesis" type="" from="players" sha="7bd19727" -->
+  <!--@exalt FameBonus id="GrotesqueFoe" type="" from="players" sha="8bd72881" -->
+  <!--@exalt FameBonus id="GrotesqueAdversary" type="" from="players" sha="4375efd5" -->
+  <!--@exalt FameBonus id="GrotesqueSlayer" type="" from="players" sha="9d99f538" -->
+  <!--@exalt FameBonus id="GrotesqueSlaughterer" type="" from="players" sha="5ec7ac60" -->
+  <!--@exalt FameBonus id="GrotesqueNemesis" type="" from="players" sha="ce99377f" -->
+  <!--@exalt FameBonus id="StructureFoe" type="" from="players" sha="c0707e04" -->
+  <!--@exalt FameBonus id="StructureAdversary" type="" from="players" sha="5619307a" -->
+  <!--@exalt FameBonus id="StructureSlayer" type="" from="players" sha="10dab3e5" -->
+  <!--@exalt FameBonus id="StructureSlaughterer" type="" from="players" sha="ba68cc9d" -->
+  <!--@exalt FameBonus id="StructureNemesis" type="" from="players" sha="b3348cd7" -->
+  <!--@exalt FameBonus id="TunnelRat" type="" from="players" sha="91d588fc" -->
+  <!--@exalt FameBonus id="ExplosiveJourney" type="" from="players" sha="ac201568" -->
+  <!--@exalt FameBonus id="TraveloftheDecade" type="" from="players" sha="13205cad" -->
+  <!--@exalt FameBonus id="FirstSteps" type="" from="players" sha="f1525010" -->
+  <!--@exalt FameBonus id="KingoftheMountains" type="" from="players" sha="6503399b" -->
+  <!--@exalt FameBonus id="ConqueroroftheRealm" type="" from="players" sha="2818ccc8" -->
+  <!--@exalt FameBonus id="EnemyoftheCourt" type="" from="players" sha="29d41451" -->
+  <!--@exalt FameBonus id="EpicBattles" type="" from="players" sha="d92aff5e" -->
+  <!--@exalt FameBonus id="FarOut" type="" from="players" sha="646941d2" -->
+  <!--@exalt FameBonus id="FartherOut" type="" from="players" sha="3f949c91" -->
+  <!--@exalt FameBonus id="HerooftheNexus" type="" from="players" sha="0aeed1e0" -->
+  <!--@exalt FameBonus id="SeasonsBeatins" type="" from="players" sha="b92aaa8a" -->
+  <!--@exalt FameBonus id="RealmoftheMadGod" type="" from="players" sha="e1eddfd6" -->
+  <!--@exalt FameBonus id="PirateCaveScout" type="" from="players" sha="91dc8ec7" -->
+  <!--@exalt FameBonus id="PirateCaveExplorer" type="" from="players" sha="a9b906a9" -->
+  <!--@exalt FameBonus id="PirateCaveAdventurer" type="" from="players" sha="469121ed" -->
+  <!--@exalt FameBonus id="PirateCaveConqueror" type="" from="players" sha="895c6a08" -->
+  <!--@exalt FameBonus id="PirateCaveMaster" type="" from="players" sha="209720a6" -->
+  <!--@exalt FameBonus id="ForestMazeScout" type="" from="players" sha="4b43e74a" -->
+  <!--@exalt FameBonus id="ForestMazeExplorer" type="" from="players" sha="b3d1269b" -->
+  <!--@exalt FameBonus id="ForestMazeAdventurer" type="" from="players" sha="1ee0f903" -->
+  <!--@exalt FameBonus id="ForestMazeConqueror" type="" from="players" sha="7f099a32" -->
+  <!--@exalt FameBonus id="ForestMazeMaster" type="" from="players" sha="a0942b8f" -->
+  <!--@exalt FameBonus id="ForbiddenJungleScout" type="" from="players" sha="b2067bbf" -->
+  <!--@exalt FameBonus id="ForbiddenJungleExplorer" type="" from="players" sha="f9de6e43" -->
+  <!--@exalt FameBonus id="ForbiddenJungleAdventurer" type="" from="players" sha="4c5d781b" -->
+  <!--@exalt FameBonus id="ForbiddenJungleConqueror" type="" from="players" sha="5dd69d6d" -->
+  <!--@exalt FameBonus id="ForbiddenJungleMaster" type="" from="players" sha="165ec6f0" -->
+  <!--@exalt FameBonus id="TheHiveScout" type="" from="players" sha="d07ad3f7" -->
+  <!--@exalt FameBonus id="TheHiveExplorer" type="" from="players" sha="816c3d4b" -->
+  <!--@exalt FameBonus id="TheHiveAdventurer" type="" from="players" sha="f6d6a8db" -->
+  <!--@exalt FameBonus id="TheHiveConqueror" type="" from="players" sha="f4a1e203" -->
+  <!--@exalt FameBonus id="TheHiveMaster" type="" from="players" sha="0c02b3f6" -->
+  <!--@exalt FameBonus id="SpiderDenScout" type="" from="players" sha="e0a37ac3" -->
+  <!--@exalt FameBonus id="SpiderDenExplorer" type="" from="players" sha="40f75e2c" -->
+  <!--@exalt FameBonus id="SpiderDenAdventurer" type="" from="players" sha="acba0fac" -->
+  <!--@exalt FameBonus id="SpiderDenConqueror" type="" from="players" sha="ab383656" -->
+  <!--@exalt FameBonus id="SpiderDenMaster" type="" from="players" sha="4cfd6ae7" -->
+  <!--@exalt FameBonus id="AncientRuinsScout" type="" from="players" sha="2d3fa816" -->
+  <!--@exalt FameBonus id="AncientRuinsExplorer" type="" from="players" sha="66ccae15" -->
+  <!--@exalt FameBonus id="AncientRuinsAdventurer" type="" from="players" sha="e24fce4b" -->
+  <!--@exalt FameBonus id="AncientRuinsConqueror" type="" from="players" sha="b5f287d5" -->
+  <!--@exalt FameBonus id="AncientRuinsMaster" type="" from="players" sha="1d905f82" -->
+  <!--@exalt FameBonus id="SnakePitScout" type="" from="players" sha="b631a0f1" -->
+  <!--@exalt FameBonus id="SnakePitExplorer" type="" from="players" sha="c533d4f1" -->
+  <!--@exalt FameBonus id="SnakePitAdventurer" type="" from="players" sha="b51224c9" -->
+  <!--@exalt FameBonus id="SnakePitConqueror" type="" from="players" sha="3b104045" -->
+  <!--@exalt FameBonus id="SnakePitMaster" type="" from="players" sha="41696eeb" -->
+  <!--@exalt FameBonus id="SpriteWorldScout" type="" from="players" sha="13cb5043" -->
+  <!--@exalt FameBonus id="SpriteWorldExplorer" type="" from="players" sha="de198d78" -->
+  <!--@exalt FameBonus id="SpriteWorldAdventurer" type="" from="players" sha="15e4a28d" -->
+  <!--@exalt FameBonus id="SpriteWorldConqueror" type="" from="players" sha="6fc189d2" -->
+  <!--@exalt FameBonus id="SpriteWorldMaster" type="" from="players" sha="c5dac302" -->
+  <!--@exalt FameBonus id="MagicWoodsScout" type="" from="players" sha="b094d644" -->
+  <!--@exalt FameBonus id="MagicWoodsExplorer" type="" from="players" sha="e2cdbb14" -->
+  <!--@exalt FameBonus id="MagicWoodsAdventurer" type="" from="players" sha="d045c2f4" -->
+  <!--@exalt FameBonus id="MagicWoodsConqueror" type="" from="players" sha="ed5b1418" -->
+  <!--@exalt FameBonus id="MagicWoodsMaster" type="" from="players" sha="0679c413" -->
+  <!--@exalt FameBonus id="UndeadLairScout" type="" from="players" sha="7cd771c2" -->
+  <!--@exalt FameBonus id="UndeadLairExplorer" type="" from="players" sha="02041af5" -->
+  <!--@exalt FameBonus id="UndeadLairAdventurer" type="" from="players" sha="52be27a0" -->
+  <!--@exalt FameBonus id="UndeadLairConqueror" type="" from="players" sha="a091968f" -->
+  <!--@exalt FameBonus id="UndeadLairMaster" type="" from="players" sha="bbf2fd3f" -->
+  <!--@exalt FameBonus id="AbyssofDemonsScout" type="" from="players" sha="2e907aba" -->
+  <!--@exalt FameBonus id="AbyssofDemonsExplorer" type="" from="players" sha="ac87d9cf" -->
+  <!--@exalt FameBonus id="AbyssofDemonsAdventurer" type="" from="players" sha="0e478c16" -->
+  <!--@exalt FameBonus id="AbyssofDemonsConqueror" type="" from="players" sha="fdada822" -->
+  <!--@exalt FameBonus id="AbyssofDemonsMaster" type="" from="players" sha="b58971a9" -->
+  <!--@exalt FameBonus id="CursedLibraryScout" type="" from="players" sha="2e31bb0a" -->
+  <!--@exalt FameBonus id="CursedLibraryExplorer" type="" from="players" sha="e54067db" -->
+  <!--@exalt FameBonus id="CursedLibraryAdventurer" type="" from="players" sha="2a7c6c13" -->
+  <!--@exalt FameBonus id="CursedLibraryConqueror" type="" from="players" sha="ccd33ee0" -->
+  <!--@exalt FameBonus id="CursedLibraryMaster" type="" from="players" sha="3c282bfd" -->
+  <!--@exalt FameBonus id="ToxicSewersScout" type="" from="players" sha="84be8f2a" -->
+  <!--@exalt FameBonus id="ToxicSewersExplorer" type="" from="players" sha="9ba5f247" -->
+  <!--@exalt FameBonus id="ToxicSewersAdventurer" type="" from="players" sha="c71678ad" -->
+  <!--@exalt FameBonus id="ToxicSewersConqueror" type="" from="players" sha="060e4065" -->
+  <!--@exalt FameBonus id="ToxicSewersMaster" type="" from="players" sha="570083a8" -->
+  <!--@exalt FameBonus id="MadLabScout" type="" from="players" sha="355f9215" -->
+  <!--@exalt FameBonus id="MadLabExplorer" type="" from="players" sha="df02c94b" -->
+  <!--@exalt FameBonus id="MadLabAdventurer" type="" from="players" sha="f21655e6" -->
+  <!--@exalt FameBonus id="MadLabConqueror" type="" from="players" sha="37362a09" -->
+  <!--@exalt FameBonus id="MadLabMaster" type="" from="players" sha="8b416466" -->
+  <!--@exalt FameBonus id="PuppetMaster'sTheatreScout" type="" from="players" sha="e364276c" -->
+  <!--@exalt FameBonus id="PuppetMaster'sTheatreExplorer" type="" from="players" sha="99fd71cd" -->
+  <!--@exalt FameBonus id="PuppetMaster'sTheatreAdventurer" type="" from="players" sha="1e561485" -->
+  <!--@exalt FameBonus id="PuppetMaster'sTheatreConqueror" type="" from="players" sha="3f69f3b4" -->
+  <!--@exalt FameBonus id="PuppetMaster'sTheatreMaster" type="" from="players" sha="5b08b504" -->
+  <!--@exalt FameBonus id="ManoroftheImmortalsScout" type="" from="players" sha="1aac551f" -->
+  <!--@exalt FameBonus id="ManoroftheImmortalsExplorer" type="" from="players" sha="73c72267" -->
+  <!--@exalt FameBonus id="ManoroftheImmortalsAdventurer" type="" from="players" sha="ff238179" -->
+  <!--@exalt FameBonus id="ManoroftheImmortalsConqueror" type="" from="players" sha="f8756f08" -->
+  <!--@exalt FameBonus id="ManoroftheImmortalsMaster" type="" from="players" sha="4263f818" -->
+  <!--@exalt FameBonus id="HauntedCemeteryScout" type="" from="players" sha="5eff3538" -->
+  <!--@exalt FameBonus id="HauntedCemeteryExplorer" type="" from="players" sha="a04cab8a" -->
+  <!--@exalt FameBonus id="HauntedCemeteryAdventurer" type="" from="players" sha="b6843dc1" -->
+  <!--@exalt FameBonus id="HauntedCemeteryConqueror" type="" from="players" sha="2cfec4a7" -->
+  <!--@exalt FameBonus id="HauntedCemeteryMaster" type="" from="players" sha="751de01a" -->
+  <!--@exalt FameBonus id="CaveofaThousandTreasuresScout" type="" from="players" sha="e34f3c7b" -->
+  <!--@exalt FameBonus id="CaveofaThousandTreasuresExplorer" type="" from="players" sha="6511f599" -->
+  <!--@exalt FameBonus id="CaveofaThousandTreasuresAdventurer" type="" from="players" sha="ad199c4d" -->
+  <!--@exalt FameBonus id="CaveofaThousandTreasuresConqueror" type="" from="players" sha="ff83eec9" -->
+  <!--@exalt FameBonus id="CaveofaThousandTreasuresMaster" type="" from="players" sha="905eec85" -->
+  <!--@exalt FameBonus id="CandylandHuntingGroundsScout" type="" from="players" sha="2fa05f63" -->
+  <!--@exalt FameBonus id="CandylandHuntingGroundsExplorer" type="" from="players" sha="77c0324c" -->
+  <!--@exalt FameBonus id="CandylandHuntingGroundsAdventurer" type="" from="players" sha="64fc4fcd" -->
+  <!--@exalt FameBonus id="CandylandHuntingGroundsConqueror" type="" from="players" sha="2d3003f4" -->
+  <!--@exalt FameBonus id="CandylandHuntingGroundsMaster" type="" from="players" sha="58e9f235" -->
+  <!--@exalt FameBonus id="ParasiteChambersScout" type="" from="players" sha="ca3b6616" -->
+  <!--@exalt FameBonus id="ParasiteChambersExplorer" type="" from="players" sha="4a0a353c" -->
+  <!--@exalt FameBonus id="ParasiteChambersAdventurer" type="" from="players" sha="cde9b455" -->
+  <!--@exalt FameBonus id="ParasiteChambersConqueror" type="" from="players" sha="cafc090a" -->
+  <!--@exalt FameBonus id="ParasiteChambersMaster" type="" from="players" sha="b0a1beed" -->
+  <!--@exalt FameBonus id="DeadwaterDocksScout" type="" from="players" sha="0fbecef4" -->
+  <!--@exalt FameBonus id="DeadwaterDocksExplorer" type="" from="players" sha="b8b9af3d" -->
+  <!--@exalt FameBonus id="DeadwaterDocksAdventurer" type="" from="players" sha="06989729" -->
+  <!--@exalt FameBonus id="DeadwaterDocksConqueror" type="" from="players" sha="1f4a9b7f" -->
+  <!--@exalt FameBonus id="DeadwaterDocksMaster" type="" from="players" sha="0ee77c69" -->
+  <!--@exalt FameBonus id="WoodlandLabyrinthScout" type="" from="players" sha="aa3cc45c" -->
+  <!--@exalt FameBonus id="WoodlandLabyrinthExplorer" type="" from="players" sha="62481b28" -->
+  <!--@exalt FameBonus id="WoodlandLabyrinthAdventurer" type="" from="players" sha="2c3a5836" -->
+  <!--@exalt FameBonus id="WoodlandLabyrinthConqueror" type="" from="players" sha="8eabaecd" -->
+  <!--@exalt FameBonus id="WoodlandLabyrinthMaster" type="" from="players" sha="77bc4982" -->
+  <!--@exalt FameBonus id="CrawlingDepthsScout" type="" from="players" sha="2ae7d437" -->
+  <!--@exalt FameBonus id="CrawlingDepthsExplorer" type="" from="players" sha="270d853a" -->
+  <!--@exalt FameBonus id="CrawlingDepthsAdventurer" type="" from="players" sha="6aab216c" -->
+  <!--@exalt FameBonus id="CrawlingDepthsConqueror" type="" from="players" sha="97c702ed" -->
+  <!--@exalt FameBonus id="CrawlingDepthsMaster" type="" from="players" sha="eb79342e" -->
+  <!--@exalt FameBonus id="SulfurousWetlandsScout" type="" from="players" sha="c10c2d62" -->
+  <!--@exalt FameBonus id="SulfurousWetlandsExplorer" type="" from="players" sha="e320557d" -->
+  <!--@exalt FameBonus id="SulfurousWetlandsAdventurer" type="" from="players" sha="3a409460" -->
+  <!--@exalt FameBonus id="SulfurousWetlandsConqueror" type="" from="players" sha="d4b23553" -->
+  <!--@exalt FameBonus id="SulfurousWetlandsMaster" type="" from="players" sha="b7050317" -->
+  <!--@exalt FameBonus id="DavyJonesLockerScout" type="" from="players" sha="f4444154" -->
+  <!--@exalt FameBonus id="DavyJonesLockerExplorer" type="" from="players" sha="63291665" -->
+  <!--@exalt FameBonus id="DavyJonesLockerAdventurer" type="" from="players" sha="92900ceb" -->
+  <!--@exalt FameBonus id="DavyJonesLockerConqueror" type="" from="players" sha="bddc920a" -->
+  <!--@exalt FameBonus id="DavyJonesLockerMaster" type="" from="players" sha="f74e49eb" -->
+  <!--@exalt FameBonus id="MountainTempleScout" type="" from="players" sha="e57bd7ae" -->
+  <!--@exalt FameBonus id="MountainTempleExplorer" type="" from="players" sha="16c34add" -->
+  <!--@exalt FameBonus id="MountainTempleAdventurer" type="" from="players" sha="687e2856" -->
+  <!--@exalt FameBonus id="MountainTempleConqueror" type="" from="players" sha="b445b80e" -->
+  <!--@exalt FameBonus id="MountainTempleMaster" type="" from="players" sha="2274fb6a" -->
+  <!--@exalt FameBonus id="LairofDraconisScout" type="" from="players" sha="706a5c3e" -->
+  <!--@exalt FameBonus id="LairofDraconisExplorer" type="" from="players" sha="a56696bf" -->
+  <!--@exalt FameBonus id="LairofDraconisAdventurer" type="" from="players" sha="7e1b2695" -->
+  <!--@exalt FameBonus id="LairofDraconisConqueror" type="" from="players" sha="fb73c747" -->
+  <!--@exalt FameBonus id="LairofDraconisMaster" type="" from="players" sha="4179e7c4" -->
+  <!--@exalt FameBonus id="TheThirdDimensionScout" type="" from="players" sha="a1c35e00" -->
+  <!--@exalt FameBonus id="TheThirdDimensionExplorer" type="" from="players" sha="2dee577b" -->
+  <!--@exalt FameBonus id="TheThirdDimensionAdventurer" type="" from="players" sha="f8da14aa" -->
+  <!--@exalt FameBonus id="TheThirdDimensionConqueror" type="" from="players" sha="0c6c25f3" -->
+  <!--@exalt FameBonus id="TheThirdDimensionMaster" type="" from="players" sha="dca5359c" -->
+  <!--@exalt FameBonus id="IceCaveScout" type="" from="players" sha="d9deca2c" -->
+  <!--@exalt FameBonus id="IceCaveExplorer" type="" from="players" sha="7f6db573" -->
+  <!--@exalt FameBonus id="IceCaveAdventurer" type="" from="players" sha="e9f10c91" -->
+  <!--@exalt FameBonus id="IceCaveConqueror" type="" from="players" sha="7e900502" -->
+  <!--@exalt FameBonus id="IceCaveMaster" type="" from="players" sha="ec816e8a" -->
+  <!--@exalt FameBonus id="OceanTrenchScout" type="" from="players" sha="f0a82066" -->
+  <!--@exalt FameBonus id="OceanTrenchExplorer" type="" from="players" sha="fd0eebe6" -->
+  <!--@exalt FameBonus id="OceanTrenchAdventurer" type="" from="players" sha="ad9efded" -->
+  <!--@exalt FameBonus id="OceanTrenchConqueror" type="" from="players" sha="e5d854d6" -->
+  <!--@exalt FameBonus id="OceanTrenchMaster" type="" from="players" sha="d254d628" -->
+  <!--@exalt FameBonus id="TomboftheAncientsScout" type="" from="players" sha="30059b25" -->
+  <!--@exalt FameBonus id="TomboftheAncientsExplorer" type="" from="players" sha="6deade92" -->
+  <!--@exalt FameBonus id="TomboftheAncientsAdventurer" type="" from="players" sha="7b4391c0" -->
+  <!--@exalt FameBonus id="TomboftheAncientsConqueror" type="" from="players" sha="4e352ae3" -->
+  <!--@exalt FameBonus id="TomboftheAncientsMaster" type="" from="players" sha="551cb6c7" -->
+  <!--@exalt FameBonus id="TheShattersScout" type="" from="players" sha="ee731cd6" -->
+  <!--@exalt FameBonus id="TheShattersExplorer" type="" from="players" sha="412df0cf" -->
+  <!--@exalt FameBonus id="TheShattersAdventurer" type="" from="players" sha="6bd6b94a" -->
+  <!--@exalt FameBonus id="TheShattersConqueror" type="" from="players" sha="865136ed" -->
+  <!--@exalt FameBonus id="TheShattersMaster" type="" from="players" sha="6e3404dd" -->
+  <!--@exalt FameBonus id="TheNestScout" type="" from="players" sha="02542ff5" -->
+  <!--@exalt FameBonus id="TheNestExplorer" type="" from="players" sha="b945d19e" -->
+  <!--@exalt FameBonus id="TheNestAdventurer" type="" from="players" sha="5cf4a679" -->
+  <!--@exalt FameBonus id="TheNestConqueror" type="" from="players" sha="c5f09c17" -->
+  <!--@exalt FameBonus id="TheNestMaster" type="" from="players" sha="beb8785a" -->
+  <!--@exalt FameBonus id="FungalCavernScout" type="" from="players" sha="fbd9d4f8" -->
+  <!--@exalt FameBonus id="FungalCavernExplorer" type="" from="players" sha="7f8313c4" -->
+  <!--@exalt FameBonus id="FungalCavernAdventurer" type="" from="players" sha="7e323cd2" -->
+  <!--@exalt FameBonus id="FungalCavernConqueror" type="" from="players" sha="99f0e17b" -->
+  <!--@exalt FameBonus id="FungalCavernMaster" type="" from="players" sha="baac4102" -->
+  <!--@exalt FameBonus id="CrystalCavernScout" type="" from="players" sha="6e0c8900" -->
+  <!--@exalt FameBonus id="CrystalCavernExplorer" type="" from="players" sha="0870cee2" -->
+  <!--@exalt FameBonus id="CrystalCavernAdventurer" type="" from="players" sha="9812ae92" -->
+  <!--@exalt FameBonus id="CrystalCavernConqueror" type="" from="players" sha="c7033182" -->
+  <!--@exalt FameBonus id="CrystalCavernMaster" type="" from="players" sha="df6937b2" -->
+  <!--@exalt FameBonus id="LostHallsScout" type="" from="players" sha="1a715d37" -->
+  <!--@exalt FameBonus id="LostHallsExplorer" type="" from="players" sha="e635846c" -->
+  <!--@exalt FameBonus id="LostHallsAdventurer" type="" from="players" sha="990f2fa6" -->
+  <!--@exalt FameBonus id="LostHallsConqueror" type="" from="players" sha="47246666" -->
+  <!--@exalt FameBonus id="LostHallsMaster" type="" from="players" sha="c4b55aac" -->
+  <!--@exalt FameBonus id="CultistHideoutScout" type="" from="players" sha="0664fca5" -->
+  <!--@exalt FameBonus id="CultistHideoutExplorer" type="" from="players" sha="a101b429" -->
+  <!--@exalt FameBonus id="CultistHideoutAdventurer" type="" from="players" sha="8be33ec3" -->
+  <!--@exalt FameBonus id="CultistHideoutConqueror" type="" from="players" sha="d313c4fc" -->
+  <!--@exalt FameBonus id="CultistHideoutMaster" type="" from="players" sha="af457c57" -->
+  <!--@exalt FameBonus id="TheVoidScout" type="" from="players" sha="1b06f104" -->
+  <!--@exalt FameBonus id="TheVoidExplorer" type="" from="players" sha="e5426ee2" -->
+  <!--@exalt FameBonus id="TheVoidAdventurer" type="" from="players" sha="7fd6a6fc" -->
+  <!--@exalt FameBonus id="TheVoidConqueror" type="" from="players" sha="1c65d1e7" -->
+  <!--@exalt FameBonus id="TheVoidMaster" type="" from="players" sha="35aacf84" -->
+  <!--@exalt FameBonus id="KogboldSteamworksScout" type="" from="players" sha="7836a34f" -->
+  <!--@exalt FameBonus id="KogboldSteamworksExplorer" type="" from="players" sha="f10c7c22" -->
+  <!--@exalt FameBonus id="KogboldSteamworksAdventurer" type="" from="players" sha="e7746437" -->
+  <!--@exalt FameBonus id="KogboldSteamworksConqueror" type="" from="players" sha="baaa38a2" -->
+  <!--@exalt FameBonus id="KogboldSteamworksMaster" type="" from="players" sha="31f9f9a2" -->
+  <!--@exalt FameBonus id="SpectralPenitentiaryScout" type="" from="players" sha="487238ad" -->
+  <!--@exalt FameBonus id="SpectralPenitentiaryExplorer" type="" from="players" sha="3e3aa17a" -->
+  <!--@exalt FameBonus id="SpectralPenitentiaryAdventurer" type="" from="players" sha="99662433" -->
+  <!--@exalt FameBonus id="SpectralPenitentiaryConqueror" type="" from="players" sha="c1199415" -->
+  <!--@exalt FameBonus id="SpectralPenitentiaryMaster" type="" from="players" sha="ffa670be" -->
+  <!--@exalt FameBonus id="MoonlightVillageScout" type="" from="players" sha="e169dedc" -->
+  <!--@exalt FameBonus id="moonlightVillageExplorer" type="" from="players" sha="41c787e9" -->
+  <!--@exalt FameBonus id="moonlightVillageAdventurer" type="" from="players" sha="9ef301a4" -->
+  <!--@exalt FameBonus id="moonlightVillageConqueror" type="" from="players" sha="e7d67fcd" -->
+  <!--@exalt FameBonus id="moonlightVillageMaster" type="" from="players" sha="18a0a8b6" -->
+  <!--@exalt FameBonus id="AdvancedKogboldSteamworksScout" type="" from="players" sha="b5c858f3" -->
+  <!--@exalt FameBonus id="AdvancedKogboldSteamworksExplorer" type="" from="players" sha="0d659141" -->
+  <!--@exalt FameBonus id="AdvancedKogboldSteamworksAdventurer" type="" from="players" sha="8982baae" -->
+  <!--@exalt FameBonus id="AdvancedKogboldSteamworksConqueror" type="" from="players" sha="f91d29aa" -->
+  <!--@exalt FameBonus id="AdvancedKogboldSteamworksMaster" type="" from="players" sha="4162ded2" -->
+  <!--@exalt FameBonus id="PlaguedNestScout" type="" from="players" sha="f4cca1e2" -->
+  <!--@exalt FameBonus id="PlaguedNestExplorer" type="" from="players" sha="100b0af6" -->
+  <!--@exalt FameBonus id="PlaguedNestAdventurer" type="" from="players" sha="aa52f005" -->
+  <!--@exalt FameBonus id="PlaguedNestConqueror" type="" from="players" sha="09a54807" -->
+  <!--@exalt FameBonus id="PlaguedNestMaster" type="" from="players" sha="fcdad78a" -->
+  <!--@exalt FameBonus id="TavernScout" type="" from="players" sha="ca81211c" -->
+  <!--@exalt FameBonus id="TavernExplorer" type="" from="players" sha="b738959f" -->
+  <!--@exalt FameBonus id="TavernAdventurer" type="" from="players" sha="59a7ceef" -->
+  <!--@exalt FameBonus id="TavernConqueror" type="" from="players" sha="5ed7f940" -->
+  <!--@exalt FameBonus id="TavernMaster" type="" from="players" sha="72de3b21" -->
+  <!--@exalt FameBonus id="Oryx'sCastleScout" type="" from="players" sha="2385ad9e" -->
+  <!--@exalt FameBonus id="Oryx'sCastleExplorer" type="" from="players" sha="c504f7d4" -->
+  <!--@exalt FameBonus id="Oryx'sCastleAdventurer" type="" from="players" sha="9e0090ef" -->
+  <!--@exalt FameBonus id="Oryx'sCastleConqueror" type="" from="players" sha="204a9de6" -->
+  <!--@exalt FameBonus id="Oryx'sCastleMaster" type="" from="players" sha="655be499" -->
+  <!--@exalt FameBonus id="LairofShaitanScout" type="" from="players" sha="84da873f" -->
+  <!--@exalt FameBonus id="LairofShaitanExplorer" type="" from="players" sha="cbf4284a" -->
+  <!--@exalt FameBonus id="LairofShaitanAdventurer" type="" from="players" sha="a0fba86a" -->
+  <!--@exalt FameBonus id="LairofShaitanConqueror" type="" from="players" sha="e102b961" -->
+  <!--@exalt FameBonus id="LairofShaitanMaster" type="" from="players" sha="f2a653d3" -->
+  <!--@exalt FameBonus id="PuppetMaster'sEncoreScout" type="" from="players" sha="394d87d5" -->
+  <!--@exalt FameBonus id="PuppetMaster'sEncoreExplorer" type="" from="players" sha="94d59bf9" -->
+  <!--@exalt FameBonus id="PuppetMaster'sEncoreAdventurer" type="" from="players" sha="65dae222" -->
+  <!--@exalt FameBonus id="PuppetMaster'sEncoreConqueror" type="" from="players" sha="3a4495b5" -->
+  <!--@exalt FameBonus id="PuppetMaster'sEncoreMaster" type="" from="players" sha="6d85a9c2" -->
+  <!--@exalt FameBonus id="CnidarianReefScout" type="" from="players" sha="f0298eb8" -->
+  <!--@exalt FameBonus id="CnidarianReefExplorer" type="" from="players" sha="a9aaedb7" -->
+  <!--@exalt FameBonus id="CnidarianReefAdventurer" type="" from="players" sha="41a59fce" -->
+  <!--@exalt FameBonus id="CnidarianReefConqueror" type="" from="players" sha="e378d10e" -->
+  <!--@exalt FameBonus id="CnidarianReefMaster" type="" from="players" sha="299352c5" -->
+  <!--@exalt FameBonus id="SecludedThicketScout" type="" from="players" sha="729491bb" -->
+  <!--@exalt FameBonus id="SecludedThicketExplorer" type="" from="players" sha="ee2848ef" -->
+  <!--@exalt FameBonus id="SecludedThicketAdventurer" type="" from="players" sha="fc7ac0c8" -->
+  <!--@exalt FameBonus id="SecludedThicketConqueror" type="" from="players" sha="e1d774b0" -->
+  <!--@exalt FameBonus id="SecludedThicketMaster" type="" from="players" sha="0450bc03" -->
+  <!--@exalt FameBonus id="HighTechTerrorScout" type="" from="players" sha="5267d5a2" -->
+  <!--@exalt FameBonus id="HighTechTerrorExplorer" type="" from="players" sha="90f3ade2" -->
+  <!--@exalt FameBonus id="HighTechTerrorAdventurer" type="" from="players" sha="0d18d6a2" -->
+  <!--@exalt FameBonus id="HighTechTerrorConqueror" type="" from="players" sha="30ec73ba" -->
+  <!--@exalt FameBonus id="HighTechTerrorMaster" type="" from="players" sha="eb7845d0" -->
+  <!--@exalt FameBonus id="Oryx'sChamberScout" type="" from="players" sha="f5328999" -->
+  <!--@exalt FameBonus id="Oryx'sChamberExplorer" type="" from="players" sha="0e3c0d7e" -->
+  <!--@exalt FameBonus id="Oryx'sChamberAdventurer" type="" from="players" sha="4011a16f" -->
+  <!--@exalt FameBonus id="Oryx'sChamberConqueror" type="" from="players" sha="89782d87" -->
+  <!--@exalt FameBonus id="Oryx'sChamberMaster" type="" from="players" sha="d684d24a" -->
+  <!--@exalt FameBonus id="WineCellarScout" type="" from="players" sha="52a4737a" -->
+  <!--@exalt FameBonus id="WineCellarExplorer" type="" from="players" sha="9efbb688" -->
+  <!--@exalt FameBonus id="WineCellarAdventurer" type="" from="players" sha="a38041a6" -->
+  <!--@exalt FameBonus id="WineCellarConqueror" type="" from="players" sha="23537b67" -->
+  <!--@exalt FameBonus id="WineCellarMaster" type="" from="players" sha="a66ad585" -->
+  <!--@exalt FameBonus id="Oryx'sSanctuaryScout" type="" from="players" sha="a6be7838" -->
+  <!--@exalt FameBonus id="Oryx'sSanctuaryExplorer" type="" from="players" sha="134c8f2e" -->
+  <!--@exalt FameBonus id="Oryx'sSanctuaryAdventurer" type="" from="players" sha="6c7eac76" -->
+  <!--@exalt FameBonus id="Oryx'sSanctuaryConqueror" type="" from="players" sha="682f46ce" -->
+  <!--@exalt FameBonus id="Oryx'sSanctuaryMaster" type="" from="players" sha="747f854e" -->
+  <!--@exalt FameBonus id="Belladonna'sGardenScout" type="" from="players" sha="d14524ab" -->
+  <!--@exalt FameBonus id="Belladonna'sGardenExplorer" type="" from="players" sha="0f0cd310" -->
+  <!--@exalt FameBonus id="Belladonna'sGardenAdventurer" type="" from="players" sha="78ca8488" -->
+  <!--@exalt FameBonus id="Belladonna'sGardenConqueror" type="" from="players" sha="e21322f2" -->
+  <!--@exalt FameBonus id="Belladonna'sGardenMaster" type="" from="players" sha="b963992a" -->
+  <!--@exalt FameBonus id="TheMachineScout" type="" from="players" sha="cb31524b" -->
+  <!--@exalt FameBonus id="TheMachineExplorer" type="" from="players" sha="e1be7ef3" -->
+  <!--@exalt FameBonus id="TheMachineAdventurer" type="" from="players" sha="59deb280" -->
+  <!--@exalt FameBonus id="TheMachineConqueror" type="" from="players" sha="a4fe2bc3" -->
+  <!--@exalt FameBonus id="TheMachineMaster" type="" from="players" sha="ad1d3fbb" -->
+  <!--@exalt FameBonus id="RainbowRoadScout" type="" from="players" sha="f137cfba" -->
+  <!--@exalt FameBonus id="RainbowRoadExplorer" type="" from="players" sha="6588df14" -->
+  <!--@exalt FameBonus id="RainbowRoadAdventurer" type="" from="players" sha="da98f59c" -->
+  <!--@exalt FameBonus id="RainbowRoadConqueror" type="" from="players" sha="7c618a3f" -->
+  <!--@exalt FameBonus id="RainbowRoadMaster" type="" from="players" sha="f72b3d80" -->
+  <!--@exalt FameBonus id="MadGodMayhemScout" type="" from="players" sha="13abb870" -->
+  <!--@exalt FameBonus id="MadGodMayhemExplorer" type="" from="players" sha="4f6b7c38" -->
+  <!--@exalt FameBonus id="MadGodMayhemAdventurer" type="" from="players" sha="c900aaff" -->
+  <!--@exalt FameBonus id="MadGodMayhemConqueror" type="" from="players" sha="e6a8ee6e" -->
+  <!--@exalt FameBonus id="MadGodMayhemMaster" type="" from="players" sha="b61fa1f1" -->
+  <!--@exalt FameBonus id="MalogiaScout" type="" from="players" sha="a72cfc1d" -->
+  <!--@exalt FameBonus id="MalogiaExplorer" type="" from="players" sha="eb14b621" -->
+  <!--@exalt FameBonus id="MalogiaAdventurer" type="" from="players" sha="72a7a68f" -->
+  <!--@exalt FameBonus id="MalogiaConqueror" type="" from="players" sha="951de312" -->
+  <!--@exalt FameBonus id="MalogiaMaster" type="" from="players" sha="2ffc010e" -->
+  <!--@exalt FameBonus id="UntarisScout" type="" from="players" sha="ba098b22" -->
+  <!--@exalt FameBonus id="UntarisExplorer" type="" from="players" sha="4ad75f1b" -->
+  <!--@exalt FameBonus id="UntarisAdventurer" type="" from="players" sha="b401dd63" -->
+  <!--@exalt FameBonus id="UntarisConqueror" type="" from="players" sha="50a256d0" -->
+  <!--@exalt FameBonus id="UntarisMaster" type="" from="players" sha="abfc05eb" -->
+  <!--@exalt FameBonus id="ForaxScout" type="" from="players" sha="1b7c2bcd" -->
+  <!--@exalt FameBonus id="ForaxExplorer" type="" from="players" sha="7084580b" -->
+  <!--@exalt FameBonus id="ForaxAdventurer" type="" from="players" sha="a92bb564" -->
+  <!--@exalt FameBonus id="ForaxConqueror" type="" from="players" sha="7b02bf4a" -->
+  <!--@exalt FameBonus id="ForaxMaster" type="" from="players" sha="8a9f0ace" -->
+  <!--@exalt FameBonus id="KatalundScout" type="" from="players" sha="1bbfed0a" -->
+  <!--@exalt FameBonus id="KatalundExplorer" type="" from="players" sha="5b5e29af" -->
+  <!--@exalt FameBonus id="KatalundAdventurer" type="" from="players" sha="25c11be4" -->
+  <!--@exalt FameBonus id="KatalundConqueror" type="" from="players" sha="fbb00edf" -->
+  <!--@exalt FameBonus id="KatalundMaster" type="" from="players" sha="f156d64b" -->
+  <!--@exalt FameBonus id="BattlefortheNexusScout" type="" from="players" sha="67d2d5db" -->
+  <!--@exalt FameBonus id="BattlefortheNexusExplorer" type="" from="players" sha="69cd3868" -->
+  <!--@exalt FameBonus id="BattlefortheNexusAdventurer" type="" from="players" sha="8428394a" -->
+  <!--@exalt FameBonus id="BattlefortheNexusConqueror" type="" from="players" sha="8cbecf0c" -->
+  <!--@exalt FameBonus id="BattlefortheNexusMaster" type="" from="players" sha="d502354f" -->
+  <!--@exalt FameBonus id="IceTombScout" type="" from="players" sha="c4d96457" -->
+  <!--@exalt FameBonus id="IceTombExplorer" type="" from="players" sha="b77cf521" -->
+  <!--@exalt FameBonus id="IceTombAdventurer" type="" from="players" sha="bd18418b" -->
+  <!--@exalt FameBonus id="IceTombConqueror" type="" from="players" sha="9a77d1fb" -->
+  <!--@exalt FameBonus id="IceTombMaster" type="" from="players" sha="65934b39" -->
+  <!--@exalt FameBonus id="Santa'sWorkshopScout" type="" from="players" sha="0d819684" -->
+  <!--@exalt FameBonus id="Santa'sWorkshopExplorer" type="" from="players" sha="c0052515" -->
+  <!--@exalt FameBonus id="Santa'sWorkshopAdventurer" type="" from="players" sha="42e29f83" -->
+  <!--@exalt FameBonus id="Santa'sWorkshopConqueror" type="" from="players" sha="95aa6db6" -->
+  <!--@exalt FameBonus id="Santa'sWorkshopMaster" type="" from="players" sha="fd75d828" -->
+  <!--@exalt FameBonus id="BeachzoneScout" type="" from="players" sha="a1400cbe" -->
+  <!--@exalt FameBonus id="BeachzoneExplorer" type="" from="players" sha="12e72d1f" -->
+  <!--@exalt FameBonus id="BeachzoneAdventurer" type="" from="players" sha="099b0926" -->
+  <!--@exalt FameBonus id="BeachzoneConqueror" type="" from="players" sha="69c023d2" -->
+  <!--@exalt FameBonus id="BeachzoneMaster" type="" from="players" sha="80c3bf66" -->
+  <!--@exalt FameBonus id="HiddenInterregnumScout" type="" from="players" sha="9d69e723" -->
+  <!--@exalt FameBonus id="HiddenInterregnumExplorer" type="" from="players" sha="fb300c86" -->
+  <!--@exalt FameBonus id="HiddenInterregnumAdventurer" type="" from="players" sha="1591a528" -->
+  <!--@exalt FameBonus id="HiddenInterregnumConqueror" type="" from="players" sha="d9a3fa3c" -->
+  <!--@exalt FameBonus id="HiddenInterregnumMaster" type="" from="players" sha="6c50e25e" -->
+  <!--@exalt FameBonus id="QueenBunnyScout" type="" from="players" sha="197ce728" -->
+  <!--@exalt FameBonus id="QueenBunnyExplorer" type="" from="players" sha="474fae9c" -->
+  <!--@exalt FameBonus id="QueenBunnyAdventurer" type="" from="players" sha="712d0959" -->
+  <!--@exalt FameBonus id="QueenBunnyConqueror" type="" from="players" sha="6adc72a1" -->
+  <!--@exalt FameBonus id="QueenBunnyMaster" type="" from="players" sha="afb628ea" -->
+  <!--@exalt FameBonus id="BeachFoe" type="" from="players" sha="7c08d506" -->
+  <!--@exalt FameBonus id="BeachAdversary" type="" from="players" sha="795760d8" -->
+  <!--@exalt FameBonus id="BeachSlayer" type="" from="players" sha="ebb22810" -->
+  <!--@exalt FameBonus id="BeachSlaughterer" type="" from="players" sha="94531acf" -->
+  <!--@exalt FameBonus id="BeachNemesis" type="" from="players" sha="559a00d8" -->
+  <!--@exalt FameBonus id="Undead ForestFoe" type="" from="players" sha="96aff076" -->
+  <!--@exalt FameBonus id="Undead ForestAdversary" type="" from="players" sha="fde14ea7" -->
+  <!--@exalt FameBonus id="Undead ForestSlayer" type="" from="players" sha="5cb54fc2" -->
+  <!--@exalt FameBonus id="Undead ForestSlaughterer" type="" from="players" sha="f58ba912" -->
+  <!--@exalt FameBonus id="Undead ForestNemesis" type="" from="players" sha="6d4663ba" -->
+  <!--@exalt FameBonus id="ForestFoe" type="" from="players" sha="cb36f668" -->
+  <!--@exalt FameBonus id="ForestAdversary" type="" from="players" sha="460f8523" -->
+  <!--@exalt FameBonus id="ForestSlayer" type="" from="players" sha="c05572b9" -->
+  <!--@exalt FameBonus id="ForestSlaughterer" type="" from="players" sha="b5007381" -->
+  <!--@exalt FameBonus id="ForestNemesis" type="" from="players" sha="482c92ca" -->
+  <!--@exalt FameBonus id="DesertFoe" type="" from="players" sha="386008ad" -->
+  <!--@exalt FameBonus id="DesertAdversary" type="" from="players" sha="ff570bf4" -->
+  <!--@exalt FameBonus id="DesertSlayer" type="" from="players" sha="f355e5ea" -->
+  <!--@exalt FameBonus id="DesertSlaughterer" type="" from="players" sha="c47edd67" -->
+  <!--@exalt FameBonus id="DesertNemesis" type="" from="players" sha="b280d350" -->
+  <!--@exalt FameBonus id="PlainsFoe" type="" from="players" sha="cd3b7587" -->
+  <!--@exalt FameBonus id="PlainsAdversary" type="" from="players" sha="c1381ebb" -->
+  <!--@exalt FameBonus id="PlainsSlayer" type="" from="players" sha="a94ea2c3" -->
+  <!--@exalt FameBonus id="PlainsSlaughterer" type="" from="players" sha="cf705b01" -->
+  <!--@exalt FameBonus id="PlainsNemesis" type="" from="players" sha="1eb60f22" -->
+  <!--@exalt FameBonus id="RuinsFoe" type="" from="players" sha="ed592816" -->
+  <!--@exalt FameBonus id="RuinsAdversary" type="" from="players" sha="58bd9ad5" -->
+  <!--@exalt FameBonus id="RuinsSlayer" type="" from="players" sha="cf2d4047" -->
+  <!--@exalt FameBonus id="RuinsSlaughterer" type="" from="players" sha="5fa46776" -->
+  <!--@exalt FameBonus id="RuinsNemesis" type="" from="players" sha="68df3ee2" -->
+  <!--@exalt FameBonus id="WitherFoe" type="" from="players" sha="69fb6f05" -->
+  <!--@exalt FameBonus id="WitherAdversary" type="" from="players" sha="0321c8cb" -->
+  <!--@exalt FameBonus id="WitherSlayer" type="" from="players" sha="b8f91a85" -->
+  <!--@exalt FameBonus id="WitherSlaughterer" type="" from="players" sha="ba724fff" -->
+  <!--@exalt FameBonus id="WitherNemesis" type="" from="players" sha="fbbdb07a" -->
+  <!--@exalt FameBonus id="Dark ForestFoe" type="" from="players" sha="3cd878d5" -->
+  <!--@exalt FameBonus id="Dark ForestAdversary" type="" from="players" sha="58158df4" -->
+  <!--@exalt FameBonus id="Dark ForestSlayer" type="" from="players" sha="e1ab8ab3" -->
+  <!--@exalt FameBonus id="Dark ForestSlaughterer" type="" from="players" sha="36077b84" -->
+  <!--@exalt FameBonus id="Dark ForestNemesis" type="" from="players" sha="7cc2059c" -->
+  <!--@exalt FameBonus id="Coral ReefsFoe" type="" from="players" sha="3b7445b6" -->
+  <!--@exalt FameBonus id="Coral ReefsAdversary" type="" from="players" sha="c7937d75" -->
+  <!--@exalt FameBonus id="Coral ReefsSlayer" type="" from="players" sha="29ddb9fa" -->
+  <!--@exalt FameBonus id="Coral ReefsSlaughterer" type="" from="players" sha="43fd24be" -->
+  <!--@exalt FameBonus id="Coral ReefsNemesis" type="" from="players" sha="ec3c3a5a" -->
+  <!--@exalt FameBonus id="Sprite ForestFoe" type="" from="players" sha="ee3c3efb" -->
+  <!--@exalt FameBonus id="Sprite ForestAdversary" type="" from="players" sha="e4294fe3" -->
+  <!--@exalt FameBonus id="Sprite ForestSlayer" type="" from="players" sha="d3f273e7" -->
+  <!--@exalt FameBonus id="Sprite ForestSlaughterer" type="" from="players" sha="24122e61" -->
+  <!--@exalt FameBonus id="Sprite ForestNemesis" type="" from="players" sha="49df584f" -->
+  <!--@exalt FameBonus id="Haunted HallowsFoe" type="" from="players" sha="527c7c24" -->
+  <!--@exalt FameBonus id="Haunted HallowsAdversary" type="" from="players" sha="a16b1ae9" -->
+  <!--@exalt FameBonus id="Haunted HallowsSlayer" type="" from="players" sha="499b8301" -->
+  <!--@exalt FameBonus id="Haunted HallowsSlaughterer" type="" from="players" sha="521680fa" -->
+  <!--@exalt FameBonus id="Haunted HallowsNemesis" type="" from="players" sha="3414ed88" -->
+  <!--@exalt FameBonus id="Shipwreck CoveFoe" type="" from="players" sha="208fe413" -->
+  <!--@exalt FameBonus id="Shipwreck CoveAdversary" type="" from="players" sha="d17e87d6" -->
+  <!--@exalt FameBonus id="Shipwreck CoveSlayer" type="" from="players" sha="a568a39c" -->
+  <!--@exalt FameBonus id="Shipwreck CoveSlaughterer" type="" from="players" sha="3e25e2ed" -->
+  <!--@exalt FameBonus id="Shipwreck CoveNemesis" type="" from="players" sha="01f9e7c0" -->
+  <!--@exalt FameBonus id="Dead ChurchFoe" type="" from="players" sha="4f57194c" -->
+  <!--@exalt FameBonus id="Dead ChurchAdversary" type="" from="players" sha="bfb50fe8" -->
+  <!--@exalt FameBonus id="Dead ChurchSlayer" type="" from="players" sha="7a35dfc4" -->
+  <!--@exalt FameBonus id="Dead ChurchSlaughterer" type="" from="players" sha="85b12f13" -->
+  <!--@exalt FameBonus id="Dead ChurchNemesis" type="" from="players" sha="baedc660" -->
+  <!--@exalt FameBonus id="Risen HellFoe" type="" from="players" sha="96575a98" -->
+  <!--@exalt FameBonus id="Risen HellAdversary" type="" from="players" sha="a00ee7d2" -->
+  <!--@exalt FameBonus id="Risen HellSlayer" type="" from="players" sha="4175c3d4" -->
+  <!--@exalt FameBonus id="Risen HellSlaughterer" type="" from="players" sha="d91ff9f2" -->
+  <!--@exalt FameBonus id="Risen HellNemesis" type="" from="players" sha="93bab9f6" -->
+  <!--@exalt FameBonus id="Abandoned CityFoe" type="" from="players" sha="46f36acf" -->
+  <!--@exalt FameBonus id="Abandoned CityAdversary" type="" from="players" sha="ecf11075" -->
+  <!--@exalt FameBonus id="Abandoned CitySlayer" type="" from="players" sha="86816e4b" -->
+  <!--@exalt FameBonus id="Abandoned CitySlaughterer" type="" from="players" sha="105381af" -->
+  <!--@exalt FameBonus id="Abandoned CityNemesis" type="" from="players" sha="e73f1dce" -->
+  <!--@exalt FameBonus id="Deep Sea AbyssFoe" type="" from="players" sha="dd359adc" -->
+  <!--@exalt FameBonus id="Deep Sea AbyssAdversary" type="" from="players" sha="7aa3fc17" -->
+  <!--@exalt FameBonus id="Deep Sea AbyssSlayer" type="" from="players" sha="e4868137" -->
+  <!--@exalt FameBonus id="Deep Sea AbyssSlaughterer" type="" from="players" sha="60ef2dc5" -->
+  <!--@exalt FameBonus id="Deep Sea AbyssNemesis" type="" from="players" sha="4e418ac8" -->
+  <!--@exalt FameBonus id="CarboniferousFoe" type="" from="players" sha="0ccacedf" -->
+  <!--@exalt FameBonus id="CarboniferousAdversary" type="" from="players" sha="a854b913" -->
+  <!--@exalt FameBonus id="CarboniferousSlayer" type="" from="players" sha="a05e6db6" -->
+  <!--@exalt FameBonus id="CarboniferousSlaughterer" type="" from="players" sha="544f86e8" -->
+  <!--@exalt FameBonus id="CarboniferousNemesis" type="" from="players" sha="6cb38f51" -->
+  <!--@exalt FameBonus id="Floral EscapeFoe" type="" from="players" sha="6f80a3ce" -->
+  <!--@exalt FameBonus id="Floral EscapeAdversary" type="" from="players" sha="939a7ca3" -->
+  <!--@exalt FameBonus id="Floral EscapeSlayer" type="" from="players" sha="27002a70" -->
+  <!--@exalt FameBonus id="Floral EscapeSlaughterer" type="" from="players" sha="5171adfa" -->
+  <!--@exalt FameBonus id="Floral EscapeNemesis" type="" from="players" sha="9ee436be" -->
+  <!--@exalt FameBonus id="Sanguine ForestFoe" type="" from="players" sha="5e54a75e" -->
+  <!--@exalt FameBonus id="Sanguine ForestAdversary" type="" from="players" sha="32335d40" -->
+  <!--@exalt FameBonus id="Sanguine ForestSlayer" type="" from="players" sha="f978b252" -->
+  <!--@exalt FameBonus id="Sanguine ForestSlaughterer" type="" from="players" sha="5bc2248e" -->
+  <!--@exalt FameBonus id="Sanguine ForestNemesis" type="" from="players" sha="ffc80b59" -->
+  <!--@exalt FameBonus id="Runic TundraFoe" type="" from="players" sha="b33905ff" -->
+  <!--@exalt FameBonus id="Runic TundraAdversary" type="" from="players" sha="70c6f2a4" -->
+  <!--@exalt FameBonus id="Runic TundraSlayer" type="" from="players" sha="ec6a3880" -->
+  <!--@exalt FameBonus id="Runic TundraSlaughterer" type="" from="players" sha="671d33a4" -->
+  <!--@exalt FameBonus id="Runic TundraNemesis" type="" from="players" sha="0c129b84" -->
+  <!--@exalt FameBonus id="HeroicUndeadLairScout" type="" from="players" sha="1ff0ec41" -->
+  <!--@exalt FameBonus id="HeroicUndeadLairExplorer" type="" from="players" sha="63bb5668" -->
+  <!--@exalt FameBonus id="HeroicUndeadLairAdventurer" type="" from="players" sha="6a13ce4b" -->
+  <!--@exalt FameBonus id="HeroicUndeadLairConqueror" type="" from="players" sha="1d6c694a" -->
+  <!--@exalt FameBonus id="HeroicUndeadLairMaster" type="" from="players" sha="e54a696e" -->
+  <!--@exalt FameBonus id="InfernalAbyssOfDemonsScout" type="" from="players" sha="43a878d9" -->
+  <!--@exalt FameBonus id="InfernalAbyssOfDemonsExplorer" type="" from="players" sha="a81bfa77" -->
+  <!--@exalt FameBonus id="InfernalAbyssOfDemonsAdventurer" type="" from="players" sha="802997e7" -->
+  <!--@exalt FameBonus id="InfernalAbyssOfDemonsConqueror" type="" from="players" sha="949acfd1" -->
+  <!--@exalt FameBonus id="InfernalAbyssOfDemonsMaster" type="" from="players" sha="e9b2a0e3" -->
+  <!--@exalt FameBonus id="StromwellsRiftIScout" type="" from="players" sha="2d240a48" -->
+  <!--@exalt FameBonus id="StromwellsRiftIExplorer" type="" from="players" sha="55522874" -->
+  <!--@exalt FameBonus id="StromwellsRiftIAdventurer" type="" from="players" sha="30ad93b8" -->
+  <!--@exalt FameBonus id="StromwellsRiftIConqueror" type="" from="players" sha="bcb50b7a" -->
+  <!--@exalt FameBonus id="StromwellsRiftIMaster" type="" from="players" sha="e37a9bba" -->
+  <!--@exalt FameBonus id="StromwellsRiftIIScout" type="" from="players" sha="b27b1a81" -->
+  <!--@exalt FameBonus id="StromwellsRiftIIScoutExplorer" type="" from="players" sha="860afa3a" -->
+  <!--@exalt FameBonus id="StromwellsRiftIIScoutAdventurer" type="" from="players" sha="e71ca0c6" -->
+  <!--@exalt FameBonus id="StromwellsRiftIIScoutConqueror" type="" from="players" sha="a3676e34" -->
+  <!--@exalt FameBonus id="StromwellsRiftIIScoutMaster" type="" from="players" sha="f7d963e3" -->
+  <!--@exalt FameBonus id="StromwellsRiftIIIScout" type="" from="players" sha="c29ca254" -->
+  <!--@exalt FameBonus id="StromwellsRiftIIIScoutExplorer" type="" from="players" sha="7763f9e9" -->
+  <!--@exalt FameBonus id="StromwellsRiftIIIScoutAdventurer" type="" from="players" sha="6e003b32" -->
+  <!--@exalt FameBonus id="StromwellsRiftIIIScoutConqueror" type="" from="players" sha="e8b86cf4" -->
+  <!--@exalt FameBonus id="StromwellsRiftIIIScoutMaster" type="" from="players" sha="2184bca4" -->
+  <!--@exalt FameBonus id="NeoMalogiaScout" type="" from="players" sha="27678667" -->
+  <!--@exalt FameBonus id="NeoMalogiaExplorer" type="" from="players" sha="9344704f" -->
+  <!--@exalt FameBonus id="NeoMalogiaAdventurer" type="" from="players" sha="67eab973" -->
+  <!--@exalt FameBonus id="NeoMalogiaConqueror" type="" from="players" sha="76ad47e2" -->
+  <!--@exalt FameBonus id="NeoMalogiaMaster" type="" from="players" sha="a372feef" -->
+  <!--@exalt FameBonus id="NeoUntarisScout" type="" from="players" sha="9051b2eb" -->
+  <!--@exalt FameBonus id="NeoUntarisExplorer" type="" from="players" sha="c578150b" -->
+  <!--@exalt FameBonus id="NeoUntarisAdventurer" type="" from="players" sha="fe7dd9d6" -->
+  <!--@exalt FameBonus id="NeoUntarisConqueror" type="" from="players" sha="13f8bdcf" -->
+  <!--@exalt FameBonus id="NeoUntarisMaster" type="" from="players" sha="4ff2423c" -->
+  <!--@exalt FameBonus id="NeoForaxScout" type="" from="players" sha="2818b46e" -->
+  <!--@exalt FameBonus id="NeoForaxExplorer" type="" from="players" sha="83ce5822" -->
+  <!--@exalt FameBonus id="NeoForaxAdventurer" type="" from="players" sha="03afd3cf" -->
+  <!--@exalt FameBonus id="NeoForaxConqueror" type="" from="players" sha="bb0b51e6" -->
+  <!--@exalt FameBonus id="NeoForaxMaster" type="" from="players" sha="50c5b95f" -->
+  <!--@exalt FameBonus id="NeoKatalundScout" type="" from="players" sha="739f6f51" -->
+  <!--@exalt FameBonus id="NeoKatalundExplorer" type="" from="players" sha="3eaf6d0e" -->
+  <!--@exalt FameBonus id="NeoKatalundAdventurer" type="" from="players" sha="63d05e60" -->
+  <!--@exalt FameBonus id="NeoKatalundConqueror" type="" from="players" sha="1685dbbf" -->
+  <!--@exalt FameBonus id="NeoKatalundMaster" type="" from="players" sha="b30730c8" -->
+</PlayerStats>
+<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->

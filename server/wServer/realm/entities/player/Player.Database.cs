@@ -1,0 +1,125 @@
+using System;
+using System.Collections.Generic;
+using db;
+using ExaltedSanctum.Protocol;
+
+namespace wServer.realm.entities
+{
+    public partial class Player
+    {
+        private int databaseSteps;
+        private Queue<Action> afterDatabase;
+
+        internal bool AwaitingDatabase { get { return databaseSteps > 0; } }
+
+        internal void DatabaseStep<T>(Func<Database, T> work, Action<T, Exception> apply)
+        {
+            databaseSteps++;
+            client.DatabaseThen(work, (result, error) =>
+            {
+                try { apply(result, error); }
+                catch (Exception e) { log.Error("Database step of " + client.Describe() + " failed on the logic thread", e); }
+                finally
+                {
+                    databaseSteps--;
+                    RunAfterDatabase();
+                }
+            });
+        }
+
+        internal void WhenIdle(Action request)
+        {
+            if (databaseSteps == 0 && (afterDatabase == null || afterDatabase.Count == 0)) { request(); return; }
+            if (afterDatabase == null) afterDatabase = new Queue<Action>();
+            afterDatabase.Enqueue(request);
+        }
+
+        private void RunAfterDatabase()
+        {
+            while (databaseSteps == 0 && afterDatabase != null && afterDatabase.Count > 0)
+            {
+                var next = afterDatabase.Dequeue();
+                try { next(); }
+                catch (Exception e) { log.Error("Request of " + client.Describe() + " that waited for the database failed", e); }
+            }
+        }
+
+        internal Char SavedNow()
+        {
+            SaveToCharacter();
+            return client.Character.Snapshot();
+        }
+
+        internal void SaveAgain(Account acc, Char before)
+        {
+            log.WarnFormat("{0} left while a change waited for the database and it failed; saving the character as before it", client.Describe());
+            client.QueueDatabaseOperation(db => db.SaveCharacter(acc, before));
+        }
+
+        internal void GiveOrGift(Item item, ItemData data, int slot = -1)
+        {
+            if (Owner != null && slot >= 0 && slot < Inventory.Length && Inventory[slot] == null && this.AuditItem(item, slot))
+            {
+                Inventory[slot] = item;
+                Inventory.Data[slot] = data;
+                UpdateCount++;
+                return;
+            }
+            if (Owner != null)
+                for (int i = 4; i < Inventory.Length; i++)
+                    if (Inventory[i] == null && this.AuditItem(item, i))
+                    {
+                        Inventory[i] = item;
+                        Inventory.Data[i] = data;
+                        UpdateCount++;
+                        return;
+                    }
+            int accId = AccountId;
+            string json = data == null ? null : data.GetJson();
+            log.WarnFormat("{0}: no room for {1}, sent to the Gift Chest", client.Describe(), item.ObjectId);
+            client.QueueDatabaseOperation(db => db.AddGift(accId, item.ObjectType, json));
+        }
+    }
+
+    internal sealed class PlayerPreload
+    {
+        public List<int> Locked, Ignored;
+        public ExaltationProgress Exaltations;
+        public Dictionary<int, int[]> ClassExaltations;
+        public HashSet<int> OwnedPetSkins;
+        public HashSet<int> OwnedEmotes;
+        public string EmotePresets;
+        public string Accelerators;
+        public int Gifts = -1;
+        public ForgeState Forge;
+        public string ForgeError;
+        public Database.WardrobeTabsRow WardrobeTabs;
+        public Dictionary<int, long> AccountCounters;
+        public DustState Dust;
+        public string DustError;
+
+        public static PlayerPreload Read(Database db, Account acc, int classType, ForgeSettings forge, int charId = 0)
+        {
+            var p = new PlayerPreload();
+            int accId = acc.AccountId;
+            try { p.Locked = db.GetLockeds(accId); p.Ignored = db.GetIgnoreds(accId); } catch { }
+            try
+            {
+                p.Exaltations = db.ReadExaltations(accId, classType);
+                p.ClassExaltations = db.ReadExaltationLevels(accId);
+                p.OwnedPetSkins = db.ReadOwnedPetSkins(accId);
+                db.ReadOwnedSkins(acc);
+            }
+            catch (Exception) { p.Exaltations = null; }
+            try { p.Gifts = db.CountGifts(accId); } catch { }
+            try { p.OwnedEmotes = db.ReadOwnedEmotes(accId); p.EmotePresets = db.ReadEmotePresets(accId); } catch { }
+            try { p.Accelerators = db.ReadAccelerators(accId); } catch { }
+            try { p.Forge = db.ReadForge(accId, forge); } catch (Exception e) { p.ForgeError = e.GetType().Name + ": " + e.Message; }
+            try { p.WardrobeTabs = db.ReadWardrobeTabs(accId); } catch { }
+            try { p.Dust = db.ReadDust(accId); } catch (Exception e) { p.DustError = e.GetType().Name + ": " + e.Message; }
+            try { p.AccountCounters = db.ReadAccountCounters(accId, charId); } catch { }
+            return p;
+        }
+    }
+}
+// Last modified by raymond at 12:52 AM EST December 6th, 2026

@@ -1,0 +1,3478 @@
+{
+ "about": "The Realm events' spots and grounds (#1665, #1212), written by tools/PcapDecode/realm_events.py --export from the captures: do not edit. spots: per biome, where an event stood the tick Oryx announced it (any of the biome's events takes any of its spots); grounds: the tiles laid round a standing event, the square of 2 half + 1 round its middle, '.' the Realm's own ground; objects: what stood on it, [name, x, y] from the square's corner.",
+ "spots": {
+  "Abandoned City": [
+   {
+    "x": 1139,
+    "y": 1159,
+    "seen": [
+     "New Grand Sphinx",
+     "Maze Minotaur",
+     "New LOD Rock Dragon Head"
+    ]
+   },
+   {
+    "x": 1056,
+    "y": 1228,
+    "seen": [
+     "Legion General",
+     "Maze Minotaur",
+     "Goblin Patriarch",
+     "New Grand Sphinx",
+     "New LOD Rock Dragon Head"
+    ]
+   },
+   {
+    "x": 1002,
+    "y": 1269,
+    "seen": [
+     "New LOD Rock Dragon Head",
+     "Goblin Patriarch",
+     "Maze Minotaur",
+     "New Grand Sphinx"
+    ]
+   }
+  ],
+  "Carboniferous": [
+   {
+    "x": 1071,
+    "y": 688,
+    "seen": [
+     "New MV Event Shrine"
+    ]
+   },
+   {
+    "x": 610,
+    "y": 700,
+    "seen": [
+     "New GC Encounter Gauntlet Controller"
+    ]
+   },
+   {
+    "x": 1573,
+    "y": 986,
+    "seen": [
+     "New GC Encounter Gauntlet Controller"
+    ]
+   }
+  ],
+  "Coral Reefs": [
+   {
+    "x": 1968,
+    "y": 971,
+    "seen": [
+     "World's Oyster",
+     "New Hermit God"
+    ]
+   },
+   {
+    "x": 1929,
+    "y": 1763,
+    "seen": [
+     "World's Oyster",
+     "New Hermit God"
+    ]
+   }
+  ],
+  "Dead Church": [
+   {
+    "x": 1029,
+    "y": 1108,
+    "seen": [
+     "Well of Souls"
+    ]
+   },
+   {
+    "x": 996,
+    "y": 1128,
+    "seen": [
+     "New Pentaract",
+     "The Plague Doctor",
+     "Well of Souls"
+    ]
+   },
+   {
+    "x": 1231,
+    "y": 1254,
+    "seen": [
+     "The Plague Doctor",
+     "The Lich King",
+     "Well of Souls",
+     "New Pentaract"
+    ]
+   },
+   {
+    "x": 1660,
+    "y": 1257,
+    "seen": [
+     "New Pentaract"
+    ]
+   },
+   {
+    "x": 1341,
+    "y": 1290,
+    "seen": [
+     "New Pentaract"
+    ]
+   },
+   {
+    "x": 1329,
+    "y": 1340,
+    "seen": [
+     "The Plague Doctor"
+    ]
+   }
+  ],
+  "Deep Sea Abyss": [
+   {
+    "x": 1794,
+    "y": 243,
+    "seen": [
+     "Cube Deity",
+     "Adult Baneserpent"
+    ]
+   },
+   {
+    "x": 1623,
+    "y": 297,
+    "seen": [
+     "Cube Deity",
+     "Adult Baneserpent"
+    ]
+   },
+   {
+    "x": 1759,
+    "y": 356,
+    "seen": [
+     "Cube Deity",
+     "Adult Baneserpent"
+    ]
+   }
+  ],
+  "Floral Escape": [
+   {
+    "x": 749,
+    "y": 572,
+    "seen": [
+     "Corrupted Bramblethorn"
+    ]
+   }
+  ],
+  "Haunted Hallows": [
+   {
+    "x": 783,
+    "y": 1048,
+    "seen": [
+     "Skull Knight",
+     "Sigma Werewolf",
+     "Possessed Pumpkin"
+    ]
+   },
+   {
+    "x": 1516,
+    "y": 1287,
+    "seen": [
+     "Sigma Werewolf"
+    ]
+   },
+   {
+    "x": 1231,
+    "y": 1366,
+    "seen": [
+     "Possessed Pumpkin",
+     "Skull Knight"
+    ]
+   },
+   {
+    "x": 1119,
+    "y": 1367,
+    "seen": [
+     "Sigma Werewolf",
+     "Artificial Slop"
+    ]
+   },
+   {
+    "x": 1791,
+    "y": 1413,
+    "seen": [
+     "Sigma Werewolf"
+    ]
+   },
+   {
+    "x": 1159,
+    "y": 1443,
+    "seen": [
+     "Artificial Slop",
+     "Possessed Pumpkin"
+    ]
+   },
+   {
+    "x": 1789,
+    "y": 1462,
+    "seen": [
+     "Skull Knight",
+     "Sigma Werewolf"
+    ]
+   },
+   {
+    "x": 1551,
+    "y": 1517,
+    "seen": [
+     "Skull Knight"
+    ]
+   },
+   {
+    "x": 1516,
+    "y": 1577,
+    "seen": [
+     "Sigma Werewolf",
+     "Skull Knight"
+    ]
+   }
+  ],
+  "Risen Hell": [
+   {
+    "x": 1505,
+    "y": 1175,
+    "seen": [
+     "Stygian Mirror"
+    ]
+   },
+   {
+    "x": 1405,
+    "y": 1232,
+    "seen": [
+     "New Skull Shrine",
+     "Stygian Mirror"
+    ]
+   }
+  ],
+  "Runic Tundra": [
+   {
+    "x": 907,
+    "y": 241,
+    "seen": [
+     "Aerial Warship"
+    ]
+   },
+   {
+    "x": 798,
+    "y": 257,
+    "seen": [
+     "Aerial Warship"
+    ]
+   },
+   {
+    "x": 1247,
+    "y": 258,
+    "seen": [
+     "New GC Encounter Gauntlet Controller"
+    ]
+   },
+   {
+    "x": 1303,
+    "y": 281,
+    "seen": [
+     "Aerial Warship"
+    ]
+   },
+   {
+    "x": 1041,
+    "y": 304,
+    "seen": [
+     "New LH Lost Sentry",
+     "Sentient Monolith"
+    ]
+   },
+   {
+    "x": 879,
+    "y": 341,
+    "seen": [
+     "Sentient Monolith"
+    ]
+   },
+   {
+    "x": 1227,
+    "y": 348,
+    "seen": [
+     "New Lord of the Lost Lands"
+    ]
+   }
+  ],
+  "Sanguine Forest": [
+   {
+    "x": 904,
+    "y": 418,
+    "seen": [
+     "Skeletal Centipede",
+     "New LH Lost Sentry",
+     "Bloodroot Heart"
+    ]
+   },
+   {
+    "x": 1669,
+    "y": 695,
+    "seen": [
+     "Skeletal Centipede",
+     "Bloodroot Heart"
+    ]
+   },
+   {
+    "x": 1563,
+    "y": 720,
+    "seen": [
+     "New shtrs Defense System",
+     "Skeletal Centipede"
+    ]
+   },
+   {
+    "x": 497,
+    "y": 911,
+    "seen": [
+     "Ravenous Rot"
+    ]
+   }
+  ],
+  "Shipwreck Cove": [
+   {
+    "x": 1027,
+    "y": 901,
+    "seen": [
+     "Bilgewater's Galleon"
+    ]
+   }
+  ],
+  "Sprite Forest": [
+   {
+    "x": 1739,
+    "y": 1018,
+    "seen": [
+     "Towering Perfection"
+    ]
+   },
+   {
+    "x": 1754,
+    "y": 1122,
+    "seen": [
+     "Towering Perfection",
+     "Daughter of Limon"
+    ]
+   },
+   {
+    "x": 1395,
+    "y": 1525,
+    "seen": [
+     "New Cube God"
+    ]
+   },
+   {
+    "x": 1707,
+    "y": 1534,
+    "seen": [
+     "Daughter of Limon",
+     "New Cube God"
+    ]
+   },
+   {
+    "x": 1635,
+    "y": 1572,
+    "seen": [
+     "New Cube God",
+     "Towering Perfection",
+     "Daughter of Limon"
+    ]
+   },
+   {
+    "x": 1366,
+    "y": 1582,
+    "seen": [
+     "New Cube God"
+    ]
+   }
+  ]
+ },
+ "grounds": {
+  "Ghost Ship": {
+   "from": "realmclose-to-oryx3-and-i-died.pcapng at 1889,1615",
+   "half": 20,
+   "key": {
+    "a": "Ghost Water Beach",
+    "b": "GhostWater"
+   },
+   "rows": [
+    ".................aa........aa............",
+    "...............a.aa....a...aa.aa.........",
+    ".......aa.....aaaa...a..a.aa..aaa........",
+    "......aaa.a..aaaaa..aaaaaaaa.aaaa........",
+    "......aaaaaaaaaaaaaaaaaaaaaaaaa...a......",
+    "....a...aaaaaaaaaaaaaaaaaaaaaaaaaaaa.....",
+    "....aa.aaaaaaaaaaaaaaaaaaaaaaaaa.aaa.a...",
+    "...aaa.aaaaaaaaaaaaaaaaaaaaaaaaa..aaa....",
+    "...aaaaaaaaaaaabbbbbbbbbbaaaaaaaaaa......",
+    ".aa.aaaaaaaabbbbbbbbbbbbbbbbaaaaaaa......",
+    ".aa.aaaaaaabbbbbbbbbbbbbbbbbbaaaaaaa.....",
+    "...a.aaaaabbbbbbbbbbbbbbbbbbbbaaaaaa.....",
+    "..aaaaaaabbbbbbbbbbbbbbbbbbbbbbaaaaa.a...",
+    "...aaaaaabbbbbbbbbbbbbbbbbbbbbbaaaaaaa...",
+    "....aaaaabbbbbbbbbbbbbbbbbbbbbbaaaaaaa...",
+    "aa.aaaaabbbbbbbbbbbbbbbbbbbbbbbbaaaa.aaa.",
+    "aa.aaaaabbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaa.",
+    ".aaaaaaabbbbbbbbbbbbbbbbbbbbbbbbaaaaaa...",
+    "..aaaaaabbbbbbbbbbbbbbbbbbbbbbbbaaaaaaa..",
+    ".aaaaaaabbbbbbbbbbbbbbbbbbbbbbbbaaaaaa...",
+    "aaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbaaaaaa...",
+    ".aaaaaaabbbbbbbbbbbbbbbbbbbbbbbbaaaaa.aa.",
+    "...aaaaabbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaa.",
+    "..aaaaaabbbbbbbbbbbbbbbbbbbbbbbbaaaaaa...",
+    "..aaaaaabbbbbbbbbbbbbbbbbbbbbbbbaaaa.aa..",
+    "..aaaaaaabbbbbbbbbbbbbbbbbbbbbbaaaaaaa...",
+    "...aaaaaabbbbbbbbbbbbbbbbbbbbbbaaaaaaa...",
+    "....aaaaabbbbbbbbbbbbbbbbbbbbbbaaaaa.....",
+    "....aaaaaabbbbbbbbbbbbbbbbbbbbaaaaaaa....",
+    "..aaaaaaaaabbbbbbbbbbbbbbbbbbaaaaaaaaa...",
+    ".aaa.aaaaaaabbbbbbbbbbbbbbbbaaaaaaaaaa...",
+    ".aaaaaaaaaaaaaabbbbbbbbbbaaaaaaaaaa.a....",
+    "...aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa......",
+    "....a.aaaaaaaaaaaaaaaaaaaaaaaaaaaa.......",
+    "....a..aaaaaaaaaaaaaaaaaaaaaaaaaa........",
+    "....aaaaaaaaaaaaaa.aaaaaaaaaaaaaa........",
+    ".....aaa....aaa.aaaaaaa...aaa.aaaa.......",
+    "......a....aaaa..a.a..aa.aaaaa.aa........",
+    ".............a...aa.......aaa............",
+    "...................a.....................",
+    "........................................."
+   ],
+   "objects": [
+    [
+     "Palm Tree",
+     4.5,
+     19.5
+    ],
+    [
+     "Palm Tree",
+     5.5,
+     9.5
+    ],
+    [
+     "Palm Tree",
+     6.5,
+     26.5
+    ],
+    [
+     "Palm Tree",
+     9.5,
+     8.5
+    ],
+    [
+     "Palm Tree",
+     10.5,
+     5.5
+    ],
+    [
+     "Palm Tree",
+     16.5,
+     5.5
+    ],
+    [
+     "Palm Tree",
+     5.5,
+     28.5
+    ],
+    [
+     "Palm Tree",
+     9.5,
+     31.5
+    ],
+    [
+     "Palm Tree",
+     25.5,
+     5.5
+    ],
+    [
+     "Palm Tree",
+     26.5,
+     3.5
+    ],
+    [
+     "Palm Tree",
+     13.5,
+     35.5
+    ],
+    [
+     "Palm Tree",
+     21.5,
+     34.5
+    ],
+    [
+     "Palm Tree",
+     30.5,
+     5.5
+    ],
+    [
+     "Palm Tree",
+     32.5,
+     9.5
+    ],
+    [
+     "Palm Tree",
+     28.5,
+     33.5
+    ],
+    [
+     "Palm Tree",
+     27.5,
+     37.5
+    ],
+    [
+     "Palm Tree",
+     29.5,
+     34.5
+    ],
+    [
+     "Palm Tree",
+     35.5,
+     16.5
+    ],
+    [
+     "Palm Tree",
+     35.5,
+     22.5
+    ],
+    [
+     "Palm Tree",
+     33.5,
+     31.5
+    ],
+    [
+     "Palm Tree",
+     36.5,
+     18.5
+    ],
+    [
+     "Palm Tree",
+     39.5,
+     21.5
+    ],
+    [
+     "Palm Tree",
+     37.5,
+     29.5
+    ]
+   ]
+  },
+  "New shtrs Defense System": {
+   "from": "realmwalk-mega2.pcapng at 1563,720",
+   "half": 16,
+   "key": {
+    "a": "Shatters Bridge Decor",
+    "b": "Shatters Bridge Rim H",
+    "c": "Shatters Gravel",
+    "d": "Shatters Bridge Rim V",
+    "e": "Shatters Castle Brick Damaged",
+    "f": "Shatters Bookshelf Floor",
+    "g": "Shatters Keep Floor",
+    "h": "Shatters Pure Evil",
+    "i": "Shatters Cobble",
+    "j": "Shatters Castle Brick Floor",
+    "k": "Shatters Bridge Gate Tile"
+   },
+   "rows": [
+    ".................................",
+    ".abbbbbbbbccccbbbbbbbbbbbbbbbba..",
+    ".deeeeeeeeeeccceeeeeeeeeeeccfed..",
+    ".degccgcgggcccgcegcccccgcgggcfd..",
+    ".dcghhhhhhhhhhcgechhhhhhhhhhcfd..",
+    ".dechhhhhhhhcggefgcghhhhhhhhgfd..",
+    ".dechhhhhhhcgeefffecghhhhhhhged..",
+    ".dechhhhhhgcfecfefiegchhhhhhccd..",
+    ".dechhhhhcgffeciieieecchhhhhggg..",
+    ".deghhhhcceffccccicceegghhhhgec..",
+    ".deghhhcgeeefececeicceegchhhgec..",
+    ".deghhcgeeeeceecffeeceffgghhced..",
+    ".dechgggeecefccfcfeefffffcghced..",
+    ".deghgeeeccffeefcffeeceefechced..",
+    ".degcgcceeeeeeeeceeffceeeeggced..",
+    ".deececcceffefffeffefeccieeceed..",
+    ".dcceecfcfffefeceegffeecicccecd..",
+    ".dcgcccfcccccfecccfffeecciggccc..",
+    ".deghceeeeccefffeceffgccceghcec..",
+    ".dechgceeecgccefeefecgeeecchged..",
+    ".dcchhcgceeggeeefffgeeeecchhced..",
+    ".ccchhhgceeegeeeeeeggeegghhhced..",
+    ".ceghhhhggeefgeceeegeecghhhhced..",
+    ".dechhhhhcgjeeeeccegegchhhhhced..",
+    ".deghhhhhhgcfcggfffccghhhhhhced..",
+    ".dechhhhhhhcgccffeegchhhhhhhged..",
+    ".dechhhhhhhhgcceegcghhhhhhhhggd..",
+    ".deghhhhhhhhhhgcfchhhhhhhhhhced..",
+    ".decggccgcgcccgeecccgggcggggced..",
+    ".deeeeeeeeeffeeeeeeeeeecceeeeff..",
+    ".kbbbbbbbbbbbbbbbbbbbbccbbbbbbc..",
+    ".................................",
+    "................................."
+   ],
+   "objects": [
+    [
+     "New Blobomb Grave",
+     21.5,
+     26.5
+    ],
+    [
+     "New Blobomb Grave",
+     10.5,
+     26.5
+    ],
+    [
+     "New Blobomb Grave",
+     23.5,
+     23.5
+    ],
+    [
+     "New Blobomb Grave",
+     8.5,
+     23.5
+    ],
+    [
+     "New Blobomb Grave",
+     26.5,
+     21.5
+    ],
+    [
+     "Shatters Discarded Weapon",
+     20.5,
+     15.5
+    ],
+    [
+     "Shatters Discarded Weapon",
+     10.5,
+     18.5
+    ],
+    [
+     "New Blobomb Grave",
+     5.5,
+     21.5
+    ],
+    [
+     "New Blobomb Grave",
+     26.5,
+     10.5
+    ],
+    [
+     "New Blobomb Grave",
+     23.5,
+     8.5
+    ],
+    [
+     "New Blobomb Grave",
+     5.5,
+     10.5
+    ],
+    [
+     "New Blobomb Grave",
+     8.5,
+     8.5
+    ],
+    [
+     "New Blobomb Grave",
+     21.5,
+     5.5
+    ],
+    [
+     "New Blobomb Grave",
+     10.5,
+     5.5
+    ]
+   ]
+  },
+  "New shtrs Defense System cleansed": {
+   "from": "realmwalk-mega2.pcapng at 1563,720",
+   "half": 16,
+   "key": {
+    "a": "Shatters Gravel",
+    "b": "Shatters Keep Floor",
+    "c": "Shatters Cobble",
+    "d": "Shatters Cobble Corrupt",
+    "e": "Shatters Castle Brick Damaged",
+    "f": "Shatters Grate TL",
+    "g": "Shatters Grate TR",
+    "h": "Shatters Grate BL",
+    "i": "Shatters Grate BR"
+   },
+   "rows": [
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    "....abcacadacc....cacecabdcb.....",
+    "....cdabeabc........bdceccac.....",
+    "....ecfgdbc..........cecfgea.....",
+    "....eahicb............cahibc.....",
+    "....bcaac..............dbdcb.....",
+    "....bdeb................acae.....",
+    "....abc..................cdb.....",
+    "....cc....................ac.....",
+    "....c......................a.....",
+    "....a......................c.....",
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    "....b......................c.....",
+    "....c......................b.....",
+    "....ca....................cc.....",
+    "....eea..................aed.....",
+    "....bdca................cabb.....",
+    "....cabec..............cbedc.....",
+    "....aefgbd............cafgca.....",
+    "....abhiace..........acchibb.....",
+    "....ecdbbecc........ebedadac.....",
+    "....cacacccabc....cbbaccaeda.....",
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    "................................."
+   ]
+  },
+  "New Hermit God": {
+   "from": "realmwalk-mega2.pcapng at 1968,971",
+   "half": 18,
+   "key": {
+    "a": "Dark Grass",
+    "b": "Yellow Grass",
+    "c": "Grass",
+    "d": "Undergrowth",
+    "e": "Dark Sand",
+    "f": "Light Sand",
+    "g": "Shallow Water",
+    "h": "Dark Water Walkable",
+    "i": "Low Ocean Water",
+    "j": "Dark Cobblestone"
+   },
+   "rows": [
+    "..................a..................",
+    "..........................b..........",
+    "...............a.......bb............",
+    "......a...........aa...bbb...........",
+    ".....aaa.bb.aaa..aaaa..b.....a.......",
+    "....aaaacbbcaac..aaaaac..cc.aaaaa....",
+    "....cadaccccccc.ccaaccccccc..aaa.....",
+    "...cccaccccccccccccccccccccccc.......",
+    "..bbcccccccceeffefeeeecefcccfcc.bb...",
+    "..bbcccccfeeeefeeeeeffffeefcccccb....",
+    "..bcccceffeeeeeeeeeeeeefeeeecccc.....",
+    "..ccccceeeeeggggggggggggeeffeccb.....",
+    "..ccfccfeeggghgggggggghgggfeeccbbb...",
+    "...cccefeeggggggggggggggggeeecccbb...",
+    "....ccfeeggggggggggggggggggeecccbb...",
+    "...cceeeeggggggghhhhgggggggefccc.....",
+    "...cceffegggggghhhhhhggggggefecc.....",
+    ".a.aceffeggggghhhhhhhhgggggeeeccc.bb.",
+    ".aaaccfeeghggghhhhhhhhggghgeeeccccbb.",
+    "..aacceefggggghhhhhhhhgggggefecccc...",
+    "..ccccfeegggggghhhhhhggggggeffccc....",
+    "...cccfeeggggggghhhhgggggggeefccaaa..",
+    "....bcefeggggggggggggggggggeecccaaa..",
+    "...bbcefeeggggggggggggggggfeeccaaaa..",
+    "a..bbcceeeggghgggggggghgggeeeccaaa...",
+    "....cccceeeeggggggggggggeeeeecccc....",
+    "..aaccceefeeffeggggggeeeefeecccca....",
+    ".aaaccccceefeeeeefffeeeeffecccccc....",
+    "ii.aacccccccceceeefeeeecccccccccc....",
+    "iiiaacccccfcccjjcceecjcccccccccc.....",
+    "iiiiacccccccccjccjccceccbbccaaa..a...",
+    ".iiii..ccccccccccccjjc.cb..aaaa......",
+    "..iii...cbbcc.jjcjcjaa.bbb..a........",
+    "...ii...bb....ccjjcaadabbb.....aaa...",
+    "...ii..........cjjjcjabbb......aa....",
+    "..iii.........jajja.jjb..............",
+    "..iii.........j.aj...j..............."
+   ],
+   "objects": [
+    [
+     "OceanRock",
+     7.5,
+     30.5
+    ],
+    [
+     "OceanRock",
+     8.5,
+     29.5
+    ],
+    [
+     "OceanRock",
+     10.5,
+     7.5
+    ],
+    [
+     "Grey Pillar",
+     10.5,
+     18.5
+    ],
+    [
+     "OceanRock",
+     11.5,
+     6.5
+    ],
+    [
+     "Grey Pillar",
+     13.5,
+     12.5
+    ],
+    [
+     "Broken Grey Pillar",
+     13.5,
+     24.5
+    ],
+    [
+     "Player Barrier",
+     14.5,
+     17.5
+    ],
+    [
+     "Player Barrier",
+     14.5,
+     18.5
+    ],
+    [
+     "Player Barrier",
+     14.5,
+     19.5
+    ],
+    [
+     "Grey Pillar",
+     14.5,
+     28.5
+    ],
+    [
+     "Broken Grey Pillar",
+     14.5,
+     33.5
+    ],
+    [
+     "Player Barrier",
+     15.5,
+     16.5
+    ],
+    [
+     "Player Barrier",
+     15.5,
+     17.5
+    ],
+    [
+     "Player Barrier",
+     15.5,
+     18.5
+    ],
+    [
+     "Player Barrier",
+     15.5,
+     19.5
+    ],
+    [
+     "Player Barrier",
+     15.5,
+     20.5
+    ],
+    [
+     "Player Barrier",
+     16.5,
+     15.5
+    ],
+    [
+     "Player Barrier",
+     16.5,
+     16.5
+    ],
+    [
+     "Player Barrier",
+     16.5,
+     17.5
+    ],
+    [
+     "Player Barrier",
+     16.5,
+     18.5
+    ],
+    [
+     "Player Barrier",
+     16.5,
+     19.5
+    ],
+    [
+     "Player Barrier",
+     16.5,
+     20.5
+    ],
+    [
+     "Player Barrier",
+     16.5,
+     21.5
+    ],
+    [
+     "OceanRock",
+     16.5,
+     30.5
+    ],
+    [
+     "OceanRock",
+     17.5,
+     5.5
+    ],
+    [
+     "Player Barrier",
+     17.5,
+     15.5
+    ],
+    [
+     "Player Barrier",
+     17.5,
+     16.5
+    ],
+    [
+     "Player Barrier",
+     17.5,
+     17.5
+    ],
+    [
+     "Player Barrier",
+     17.5,
+     18.5
+    ],
+    [
+     "Player Barrier",
+     17.5,
+     19.5
+    ],
+    [
+     "Player Barrier",
+     17.5,
+     20.5
+    ],
+    [
+     "Player Barrier",
+     17.5,
+     21.5
+    ],
+    [
+     "Player Barrier",
+     18.5,
+     15.5
+    ],
+    [
+     "Player Barrier",
+     18.5,
+     16.5
+    ],
+    [
+     "Player Barrier",
+     18.5,
+     17.5
+    ],
+    [
+     "Player Barrier",
+     18.5,
+     18.5
+    ],
+    [
+     "Player Barrier",
+     18.5,
+     19.5
+    ],
+    [
+     "Player Barrier",
+     18.5,
+     20.5
+    ],
+    [
+     "Player Barrier",
+     18.5,
+     21.5
+    ],
+    [
+     "Player Barrier",
+     19.5,
+     15.5
+    ],
+    [
+     "Player Barrier",
+     19.5,
+     16.5
+    ],
+    [
+     "Player Barrier",
+     19.5,
+     17.5
+    ],
+    [
+     "Player Barrier",
+     19.5,
+     18.5
+    ],
+    [
+     "Player Barrier",
+     19.5,
+     19.5
+    ],
+    [
+     "Player Barrier",
+     19.5,
+     20.5
+    ],
+    [
+     "Player Barrier",
+     19.5,
+     21.5
+    ],
+    [
+     "Player Barrier",
+     20.5,
+     16.5
+    ],
+    [
+     "Player Barrier",
+     20.5,
+     17.5
+    ],
+    [
+     "Player Barrier",
+     20.5,
+     18.5
+    ],
+    [
+     "Player Barrier",
+     20.5,
+     19.5
+    ],
+    [
+     "Player Barrier",
+     20.5,
+     20.5
+    ],
+    [
+     "Player Barrier",
+     21.5,
+     17.5
+    ],
+    [
+     "Player Barrier",
+     21.5,
+     18.5
+    ],
+    [
+     "Player Barrier",
+     21.5,
+     19.5
+    ],
+    [
+     "Broken Grey Pillar",
+     21.5,
+     28.5
+    ],
+    [
+     "Grey Pillar",
+     21.5,
+     33.5
+    ],
+    [
+     "Grey Pillar",
+     22.5,
+     12.5
+    ],
+    [
+     "Grey Pillar",
+     22.5,
+     24.5
+    ],
+    [
+     "OceanRock",
+     25.5,
+     6.5
+    ],
+    [
+     "Broken Grey Pillar",
+     25.5,
+     18.5
+    ],
+    [
+     "OceanRock",
+     29.5,
+     4.5
+    ],
+    [
+     "OceanRock",
+     30.5,
+     28.5
+    ],
+    [
+     "OceanRock",
+     31.5,
+     10.5
+    ],
+    [
+     "OceanRock",
+     31.5,
+     27.5
+    ],
+    [
+     "OceanRock",
+     33.5,
+     33.5
+    ]
+   ]
+  },
+  "New Hermit God drained": {
+   "from": "realmwalk-mega2.pcapng at 1968,971",
+   "half": 18,
+   "key": {
+    "a": "Shallow Water",
+    "b": "Grey Open"
+   },
+   "rows": [
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    "................aaaa.................",
+    "...............aaaaaa................",
+    "..............aaaaaaaa...............",
+    "..............aaaaaaaa...............",
+    "..............aaaaaaaa...............",
+    "...............aaaaaa................",
+    "................aaaa.................",
+    ".....................................",
+    "..................b..................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    "....................................."
+   ]
+  },
+  "New LOD Rock Dragon Head": {
+   "from": "realmwalk-mega2.pcapng at 1056,1228",
+   "half": 25,
+   "key": {
+    "a": "Japanese Moss No Edge",
+    "b": "Dragon Tile Cream",
+    "c": "Dragon Tile Cream 2"
+   },
+   "rows": [
+    "...................................................",
+    "...................................................",
+    "...................................................",
+    ".....a..aa..aa...aa....aa..aa...........aa.........",
+    "...aaaa.aaaaaaa..aaaa..aa..aa....a......aa.........",
+    "a..aaa...aaa.aaa...aaaaa.aaaaa.aaaa...........a....",
+    "aa.aaaa.aaaaaaaaa..aaaaa...aaaaaaaaaaaa....aa...a..",
+    ".....aa..aaaaaaaa.aaaaaaa..aaaaaaaaaaaaaaa.aaa..aa.",
+    "..aa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a......",
+    "..aa..aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a...a...",
+    "....aaaaaaaabbbaaaaaaaaaaaaaaaaaaaaabbbaaaaaa.aaa..",
+    ".a...aaaaaaabbbaaaaaaaaaaaaaaaaaaaaababaaaaaa..a...",
+    "aaa.aaaaaabbbbbaaaaaaaaaaaaaaaaaaaaabbbbbaaaaa.....",
+    "aa.aaaaaaabbbaaaaaaabbbaaaaabbbaaaaaaabbbaaaaaaa...",
+    ".a.aaaaabbbbbaaaaaaabbbaaabababaaaaaaabbbbbaaaaaa..",
+    "...aaaaabbbaaaaaaaaabbbbaaaabbbaaaaaaaaababaaaa.aa.",
+    "...aaaaabbbaaaaaabbbaabaaaabaaabbbaaaaaabbbaaaaaaa.",
+    "..aaaaaaaaaaaaaaabbbbbbbbabbbbabbbaaaaaaaaaaaaaaaa.",
+    "..a.aaaaaaaaaaaaabbbbbbbbbbbbabbbbaaaaaaaaaaaaaaaaa",
+    "..aaaaaaaaaaaabbbbabbbcbbbbcbbbbbabbbaaaaaaaaaaa.aa",
+    "..a..aaaaaaaaababbbbcccccbbccccbbababaaaaaaaaaa....",
+    "...aaaaaaaaaaabbbabbbcbcbbbcbbbbbabbbaaaaaaaaaaa...",
+    "..aaaaaaaaabbbabaabbbcbcbbbccccbbbbaabbbaaaaaa.aa..",
+    "aa.aaaaaaaababaaabbbcccccbbbbbcbbbbaabbbaaaaaa.aa..",
+    "aaaa.aaaaaabbbaabbbbbbbbbbbccccbbbababbbaaaaaa.....",
+    "aaaaaaaaaaaaaaabbabbcccccbbcbbbbbbbbaaaaaaaaa..aa..",
+    ".aaaaaaaaaaaaaaababbcbbbcbbccccbbbaaaaaaaaaaaa.aa..",
+    "..a.aaaaaaabbbaabbbbccbbcbbcbbbbbbaaaabbaaaaaaaaa..",
+    "....aaaaaaababaaabbbcbbccbbccccbbbabababaaaaaaaa.aa",
+    "..aaaaaaaaabbbaabbbbcbcbcbbcbbbbbbaaabbbaaaaaaaaaaa",
+    "..aaaaaaaaaaaabbbbbbcbbbcbbccccbbbbbbaaaaaaaaaa..aa",
+    ".aaa..aaaaaaaabbbabbcbbbcbbcbbbbaababaaaaaaaaa.....",
+    ".aaa..aaaaaaaabbbbbbcbbbcbbbcccbbabbbaaaaaaaaaaa...",
+    "aaaaaaaaaaaaaaaaabbbbbbabbbbbbbbbbaaaaaaaaaaaaaaa..",
+    "aa.aaaaaaaaaaaaaabbbbbababbbabbbbbaaaaaaaaaaaaaaa..",
+    "...aaaaabbbaaaaaabbbaaaaaaaaaaabbbaaaaaabbbaaaa....",
+    "...aaaaabbbaaaaaaaaabbbaabaabbbaaaaaaaaabbbaaaaa...",
+    "..aaaaaabbbbbaaaaaaababaabbabbbaaaaaaabbbbbaaaaa...",
+    "..aaaaaaaabbbaaaaaaabbbaaaaabbbaaaaaaabbbaaaaaaaa..",
+    "..aaaa.aaabbbbbaaaaaaaaaaaaaaaaaaaaabbbbbaaaaa.aa..",
+    "....aa..aaaabbbaaaaaaaaaaaaaaaaaaaaabbbaaaaaaaaaa..",
+    ".....aaaaaaabbbaaaaaaaaaaaaaaaaaaaaabbbaaaaaa.aaa..",
+    "...aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..aa...",
+    "...aa..aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aa....aa",
+    "......aa..aaaaaaaaaaaaaaaaaaaaa.aaaaaaaa...aaaaa..a",
+    "....aaaaa..aaaa.aa.aa.aaaaaaaa..aaaaa.aaa....aaa...",
+    ".....a.aa........aaaa..aaaaaaaaaa.....aaaa...aa....",
+    ".........a...............aa...........aa..a........",
+    "...................................................",
+    "...................................................",
+    "..................................................."
+   ]
+  },
+  "Possessed Pumpkin": {
+   "from": "realmwalk-mega2.pcapng at 1231,1366",
+   "half": 8,
+   "key": {
+    "a": "SulfW RandomReed1",
+    "b": "SulfW reedground1",
+    "c": "SulfW mud1"
+   },
+   "rows": [
+    ".................",
+    ".................",
+    ".................",
+    "...aaaaaaaaaaa...",
+    "..bbbbbbbbbbbaa..",
+    ".abcccbcccbcccaa.",
+    ".abcccbcccbcccaa.",
+    ".abcccbcccbcccaa.",
+    ".abbbbbbbbbbbaaa.",
+    ".abcccbcccbcccaa.",
+    ".abcccbcccbcccaa.",
+    ".abcccbcccbcccaa.",
+    "..bbbbbbbbbbbaa..",
+    "...aaaaaaaaaaa...",
+    ".................",
+    ".................",
+    "................."
+   ]
+  },
+  "Well of Souls": {
+   "from": "realmwalk-mega2.pcapng at 1029,1108",
+   "half": 3,
+   "key": {
+    "a": "Japanese Rock Dark",
+    "b": "Japanese Rock"
+   },
+   "rows": [
+    ".......",
+    ".aaaaa.",
+    ".abbba.",
+    ".abbba.",
+    ".abbba.",
+    ".aaaaa.",
+    "......."
+   ],
+   "objects": [
+    [
+     "DS Bones",
+     1.5,
+     4.5
+    ],
+    [
+     "DS Bones",
+     4.5,
+     5.5
+    ],
+    [
+     "DS Bones",
+     2.5,
+     1.5
+    ],
+    [
+     "DS Bones",
+     5.5,
+     2.5
+    ]
+   ]
+  },
+  "Towering Perfection": {
+   "from": "realmwalk-mega2.pcapng at 1739,1018",
+   "half": 13,
+   "key": {
+    "a": "Encounter Down",
+    "b": "Encounter Left",
+    "c": "Encounter Right",
+    "d": "Encounter Retro",
+    "e": "Encounter Shape 5",
+    "f": "Encounter Up"
+   },
+   "rows": [
+    "aaaaaaaaaaaaaaaaaaaaaaaabbb",
+    "aaaaaaaaaaaaaaaaaaaaaaaabbb",
+    "aaaaaaaaaaaaaaaaaaaaaaaabbb",
+    "ccc..........d..........bbb",
+    "ccc........ddddd........bbb",
+    "ccc......ededddede......bbb",
+    "ccc....eeeedddddeeee....bbb",
+    "ccc..eeeeededddedeeeee..bbb",
+    "ccceeeeeeeedddddeeeeeeeebbb",
+    "ccceeeeeeededddedeeeeeeebbb",
+    "cccdededededddddededededbbb",
+    "cccedededededddededededebbb",
+    "cccdddddddddddddddddddddbbb",
+    "cccdddddddddddddddddddddbbb",
+    "cccdddddddddddddddddddddbbb",
+    "cccedededededddededededebbb",
+    "cccdededededddddededededbbb",
+    "ccceeeeeeededddedeeeeeeebbb",
+    "ccceeeeeeeedddddeeeeeeeebbb",
+    "ccc..eeeeededddedeeeee..bbb",
+    "ccc....eeeedddddeeee....bbb",
+    "ccc......ededddede......bbb",
+    "ccc........ddddd........bbb",
+    "ccc..........d..........bbb",
+    "cccffffffffffffffffffffffff",
+    "cccffffffffffffffffffffffff",
+    "cccffffffffffffffffffffffff"
+   ],
+   "objects": [
+    [
+     "Tower Obstacle Large",
+     5.5,
+     18.5
+    ],
+    [
+     "Tower Obstacle Large",
+     9.5,
+     21.5
+    ],
+    [
+     "Tower Obstacle Small",
+     9.5,
+     15.5
+    ],
+    [
+     "Tower Obstacle Large",
+     4.5,
+     9.5
+    ],
+    [
+     "Tower Obstacle Small",
+     8.5,
+     8.5
+    ],
+    [
+     "Tower Obstacle Large",
+     17.5,
+     19.5
+    ],
+    [
+     "Tower Obstacle Large",
+     10.5,
+     6.5
+    ],
+    [
+     "Tower Obstacle Large",
+     16.5,
+     10.5
+    ],
+    [
+     "Tower Obstacle Small",
+     18.5,
+     16.5
+    ],
+    [
+     "Tower Obstacle Large",
+     23.5,
+     17.5
+    ],
+    [
+     "Tower Obstacle Large",
+     19.5,
+     7.5
+    ],
+    [
+     "Tower Obstacle Small",
+     22.5,
+     9.5
+    ]
+   ]
+  },
+  "The Plague Doctor": {
+   "from": "realmwalk-mega2.pcapng at 1660,1257",
+   "half": 26,
+   "key": {
+    "a": "Zombie Grass",
+    "b": "Grey Dirt"
+   },
+   "rows": [
+    ".....................................................",
+    ".....................................................",
+    "......................aaa.a.aaa......................",
+    "..................aa.a.aaaaaa.aaa.a..................",
+    "................aaa.aaaaaaaaaaa.aaa..................",
+    "...............aaaaaaaaaaaaaaaaaaaaa.a...............",
+    ".............aaaaaaaaaaaaaaaaaaaaaaaaaaa.............",
+    "...........aaa.aaaaaaaaaaaaaaaaaaaaaa.aaaa...........",
+    "..........aa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaa...........",
+    ".........a.aaaaaaaaaaaaaaaabaaaaaaaaaaaaa.aa.........",
+    "........aaaaaaaaaaaaaaababaaaaaaaaaaaaaaaaaa.........",
+    "........a.aaaaaaaabbaabaababaabaaabaaaaaaaaaaa.......",
+    "......aaaaaaaaaaaaabaaabbbbbbaaabaaaaaaaaaaa.aa......",
+    "........aaaaaaaabaabbababbbbbbbbbaaaaaaaaaaaaaa......",
+    ".....a.aaaaaaabbabbbbbbbabbbbabbbbbaaaabaaaaaaa......",
+    ".....a.aaaaaaaabbbbbbbbbbbbbbbbbbbbbbabaaaaaaaaa.....",
+    "....aaaaaaaaaaaababbbbbbbbbbbbbbbbbbaaaaaaaaaaa.a....",
+    "....a.aaaaaaababbbbbbbbbbbbbbbbbbbbabbbaaaaaaa.aa....",
+    "....aaaaaaabbabbabbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaa...",
+    "...aaaaaaaaabaabbbbbbbbbbbbbbbbbbbbbbbbaabaaaaaaaa...",
+    "...a.aaaaaaaababbbbbbbbbbbbbbbbbbbbbbbababaaaaaaa....",
+    "....aaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaa...",
+    "...aaaaaaaababbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaa..",
+    "..a.aaaaabaababbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaa...",
+    "...aaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbababaaaaa.a..",
+    "..aaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbabaaaaaaaaaa..",
+    "...aaaaaaaaababbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaa..",
+    "..aaaaaaaabaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaa...",
+    "..aa.aaaaabaabbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaaaaaaaa..",
+    "..aaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbabaaaaaa.a..",
+    "...aaaaaaabababbbbbbbbbbbbbbbbbbbbbbbbbabaaaaaaaaaa..",
+    "...a.aaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbabaa.........",
+    "...aaaaaaabbababbbbbbbbbbbbbbbbbbbbbbbabaaaa.........",
+    ".....aaaaaabbabbabbbbbbbbbbbbbbbbbbbbbbaaaaa.........",
+    "...aaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaa.........",
+    "....aaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbaaaaaa.........",
+    "....a.aaaaaaaababbbbbbbbbbbbbbbbbabbbabaaaaa.........",
+    ".....aaaaaaaaabaababbbbbbbbbbbbbbbbbabbaaaaa.........",
+    "......aaaaaaaabababbbbbbbbbbbbbbbbaaabaaaaaa.........",
+    ".......aaaaaaaaaaabaabbbbbabbbaababaaaaaaaaa.........",
+    "......aa.aaaaaaaaaaaabbabbabbbbaaaaaaaaaaaaa.........",
+    ".......aaaaaaaaaaaabaaaabaabaaaaabaaaaaaaaaa.........",
+    "..........aaaaaaaaaaaaababbabaaaaaaaaaaaaaaa.........",
+    ".........aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.a.........",
+    "..........a.aaaaaaaaaaaaaaaaaaaaaaaaaaa.aaa..........",
+    "...........a.aaaaaaaaaaaaaaaaaaaaaaaaaaaa............",
+    "..............aaaaaaaaaaaaaaaaaaaaaaaaa.a............",
+    "...............aa.aaaaaaaaaaaaaaaaaa..a..............",
+    ".................aaaaaaaaaaaaaaaaaaaa................",
+    "..................aa.aaa.aaaaa.aa.a..................",
+    "......................a.aaa..aa......................",
+    ".....................................................",
+    "....................................................."
+   ],
+   "objects": [
+    [
+     "UDL Skull",
+     32.5,
+     47.5
+    ],
+    [
+     "UDL Skull",
+     36.5,
+     44.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     36.5,
+     46.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     41.5,
+     40.5
+    ],
+    [
+     "UDL Skull",
+     41.5,
+     42.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     42.5,
+     29.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     42.5,
+     30.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     42.5,
+     31.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     42.5,
+     32.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     42.5,
+     33.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     42.5,
+     34.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     42.5,
+     35.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     42.5,
+     36.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     42.5,
+     37.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     42.5,
+     38.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     42.5,
+     39.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     42.5,
+     40.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     42.5,
+     41.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     42.5,
+     42.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     42.5,
+     44.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     43.5,
+     29.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     43.5,
+     30.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     43.5,
+     31.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     43.5,
+     32.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     43.5,
+     33.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     43.5,
+     34.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     43.5,
+     35.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     43.5,
+     36.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     43.5,
+     37.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     43.5,
+     38.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     43.5,
+     39.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     43.5,
+     40.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     43.5,
+     41.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     43.5,
+     42.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     43.5,
+     43.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     44.5,
+     29.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     44.5,
+     30.5
+    ],
+    [
+     "UDL Skull",
+     45.5,
+     23.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     45.5,
+     29.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     45.5,
+     30.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     46.5,
+     25.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     46.5,
+     29.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     46.5,
+     30.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     47.5,
+     29.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     47.5,
+     30.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     48.5,
+     22.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     48.5,
+     29.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     48.5,
+     30.5
+    ],
+    [
+     "UDL Skull",
+     49.5,
+     28.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     49.5,
+     30.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     50.5,
+     29.5
+    ],
+    [
+     "Realm Enemy Barrier",
+     50.5,
+     30.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     28.5,
+     44.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     26.5,
+     48.5
+    ],
+    [
+     "UDL Skull",
+     47.5,
+     19.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     43.5,
+     18.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     47.5,
+     17.5
+    ],
+    [
+     "UDL Skull",
+     42.5,
+     16.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     18.5,
+     45.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     15.5,
+     40.5
+    ],
+    [
+     "UDL Skull",
+     14.5,
+     43.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     43.5,
+     12.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     37.5,
+     11.5
+    ],
+    [
+     "UDL Skull",
+     41.5,
+     11.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     14.5,
+     46.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     30.5,
+     9.5
+    ],
+    [
+     "UDL Skull",
+     10.5,
+     39.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     11.5,
+     41.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     8.5,
+     34.5
+    ],
+    [
+     "UDL Skull",
+     8.5,
+     28.5
+    ],
+    [
+     "UDL Skull",
+     7.5,
+     37.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     8.5,
+     25.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     10.5,
+     20.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     4.5,
+     29.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     4.5,
+     23.5
+    ],
+    [
+     "UDL Skull",
+     6.5,
+     20.5
+    ],
+    [
+     "UDL Skull",
+     9.5,
+     16.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     6.5,
+     16.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     10.5,
+     14.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     15.5,
+     11.5
+    ],
+    [
+     "UDL Skull",
+     8.5,
+     11.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     11.5,
+     10.5
+    ],
+    [
+     "UDL Skull",
+     18.5,
+     8.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     22.5,
+     8.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     15.5,
+     7.5
+    ],
+    [
+     "UDL Skull",
+     17.5,
+     5.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     20.5,
+     5.5
+    ],
+    [
+     "UDL Skull",
+     24.5,
+     3.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     26.5,
+     5.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     31.5,
+     6.5
+    ],
+    [
+     "UDL Skull",
+     33.5,
+     4.5
+    ],
+    [
+     "UDL Skull",
+     36.5,
+     8.5
+    ],
+    [
+     "UDL Big Skull Pile",
+     38.5,
+     7.5
+    ]
+   ]
+  },
+  "Sentient Monolith": {
+   "from": "sentient-monolith1.pcapng at 1041,304",
+   "half": 16,
+   "key": {
+    "a": "DN CSq 2",
+    "b": "DN Sq 2 dk"
+   },
+   "rows": [
+    ".......aaaaaaaaaaaaaaaaaaa.......",
+    "......aaaaaaaaaaaaaaaaaaaaa......",
+    "....aaaaaaaaabbbbbbbaaaaaaaaa....",
+    "...aaaaaaabbbbbbbbbbbbbaaaaaaa...",
+    "..aaaaaabbbbbaaaaaaabbbbbaaaaaa..",
+    "..aaaaabbbbaaaaaaaaaaabbbbaaaaa..",
+    ".aaaaabbbaaaaaaaaaaaaaaabbbaaaaa.",
+    "aaaaabbbaaaaaaaaaaaaaaaaabbbaaaaa",
+    "aaaabbbaaaaaaaaaaaaaaaaaaabbbaaaa",
+    "aaaabbaaaaaaaaaaaaaaaaaaaaabbaaaa",
+    "aaabbbaaaaaaaaaaaaaaaaaaaaabbbaaa",
+    "aaabbaaaaaaaaaaaaaaaaaaaaaaabbaaa",
+    "aaabbaaaaaaaaabbbbbaaaaaaaaabbaaa",
+    "aabbaaaaaaaaabbbbbbbaaaaaaaaabbaa",
+    "aabbaaaaaaaabbbbbbbbbaaaaaaaabbaa",
+    "aabbaaaaaaaabbbbbbbbbaaaaaaaabbaa",
+    "aabbaaaaaaaabbbbbbbbbaaaaaaaabbaa",
+    "aabbaaaaaaaabbbbbbbbbaaaaaaaabbaa",
+    "aabbaaaaaaaabbbbbbbbbaaaaaaaabbaa",
+    "aabbaaaaaaaaabbbbbbbaaaaaaaaabbaa",
+    "aaabbaaaaaaaaabbbbbaaaaaaaaabbaaa",
+    "aaabbaaaaaaaaaaaaaaaaaaaaaaabbaaa",
+    "aaabbbaaaaaaaaaaaaaaaaaaaaabbbaaa",
+    "aaaabbaaaaaaaaaaaaaaaaaaaaabbaaaa",
+    "aaaabbbaaaaaaaaaaaaaaaaaaabbbaaaa",
+    "aaaaabbbaaaaaaaaaaaaaaaaabbbaaaaa",
+    ".aaaaabbbaaaaaaaaaaaaaaabbbaaaaa.",
+    "..aaaaabbbbaaaaaaaaaaabbbbaaaaa..",
+    "..aaaaaabbbbbaaaaaaabbbbbaaaaaa..",
+    "...aaaaaaabbbbbbbbbbbbbaaaaaaa...",
+    "....aaaaaaaaabbbbbbbaaaaaaaaa....",
+    "......aaaaaaaaaaaaaaaaaaaaa......",
+    ".......aaaaaaaaaaaaaaaaaaa......."
+   ]
+  },
+  "Flying Behemoth": {
+   "from": "realm-events.pcapng at 610,700",
+   "half": 17,
+   "key": {
+    "a": "SN Dry Gs",
+    "b": "SN Dry Gs 2"
+   },
+   "rows": [
+    "...................................",
+    ".............aaaaaaaaa.............",
+    "...........aaaaaaaaaaaaa...........",
+    ".........aaaaabbbbbbbaaaaa.........",
+    ".......aaaabbbbbbbbbbbbbaaaa.......",
+    "......aaabbbbbbbbbbbbbbbbbaaa......",
+    ".....aaabbbbbbbbbbbbbbbbbbbaaa.....",
+    "....aaabbbbbbbbbbbbbbbbbbbbbaaa....",
+    "....aabbbbbbbbbbbbbbbbbbbbbbbaa....",
+    "...aabbbbbbbbbbbbbbbbbbbbbbbbbaa...",
+    "...aabbbbbbbbbbbbbbbbbbbbbbbbbaa...",
+    "..aabbbbbbbbbbbbbbbbbbbbbbbbbbbaa..",
+    "..aabbbbbbbbbbbbbbbbbbbbbbbbbbbaa..",
+    ".aaabbbbbbbbbbbbbbbbbbbbbbbbbbbaaa.",
+    ".aabbbbbbbbbbbbbbbbbbbbbbbbbbbbbaa.",
+    ".aabbbbbbbbbbbbbbbbbbbbbbbbbbbbbaa.",
+    ".aabbbbbbbbbbbbbbbbbbbbbbbbbbbbbaa.",
+    ".aabbbbbbbbbbbbbbbbbbbbbbbbbbbbbaa.",
+    ".aabbbbbbbbbbbbbbbbbbbbbbbbbbbbbaa.",
+    ".aabbbbbbbbbbbbbbbbbbbbbbbbbbbbbaa.",
+    ".aabbbbbbbbbbbbbbbbbbbbbbbbbbbbbaa.",
+    ".aaabbbbbbbbbbbbbbbbbbbbbbbbbbbaaa.",
+    "..aabbbbbbbbbbbbbbbbbbbbbbbbbbbaa..",
+    "..aabbbbbbbbbbbbbbbbbbbbbbbbbbbaa..",
+    "...aabbbbbbbbbbbbbbbbbbbbbbbbbaa...",
+    "...aabbbbbbbbbbbbbbbbbbbbbbbbbaa...",
+    "....aabbbbbbbbbbbbbbbbbbbbbbbaa....",
+    "....aaabbbbbbbbbbbbbbbbbbbbbaaa....",
+    ".....aaabbbbbbbbbbbbbbbbbbbaaa.....",
+    "......aaabbbbbbbbbbbbbbbbbaaa......",
+    ".......aaaabbbbbbbbbbbbbaaaa.......",
+    ".........aaaaabbbbbbbaaaaa.........",
+    "...........aaaaaaaaaaaaa...........",
+    ".............aaaaaaaaa.............",
+    "..................................."
+   ]
+  },
+  "Bilgewater's Galleon": {
+   "from": "realm-events.pcapng at 1027,901",
+   "half": 18,
+   "key": {
+    "a": "DWD Vertical Wood Edge L",
+    "b": "DWD Vertical Wood",
+    "c": "DWD Vertical Wood Edge R"
+   },
+   "rows": [
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc..",
+    "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc..",
+    "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc..",
+    "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc..",
+    "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc..",
+    "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc..",
+    "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc..",
+    "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc..",
+    "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc..",
+    ".....................................",
+    ".....................................",
+    "....................................."
+   ],
+   "objects": [
+    [
+     "PC Large Sail",
+     5.5,
+     32.5
+    ],
+    [
+     "PC Large Rolled Sail",
+     12.5,
+     32.5
+    ],
+    [
+     "PC Large Rolled Sail",
+     22.5,
+     32.5
+    ],
+    [
+     "PC Large Sail",
+     29.5,
+     32.5
+    ]
+   ]
+  },
+  "Goblin Patriarch": {
+   "from": "realm-events.pcapng at 1002,1269",
+   "half": 15,
+   "key": {
+    "a": "Cemetery Dirt Pile",
+    "b": "Forest Dirt"
+   },
+   "rows": [
+    "...............................",
+    "............aaaaaaa............",
+    ".........aaaaaaaaaaaaa.........",
+    ".......aaaaaaaaaaaaaaaaa.......",
+    "......aaaaaaaaaaaaaaaaaaa......",
+    ".....aaaaaaabbbbbbbaaaaaaa.....",
+    "....aaaaaabbbbbbbbbbbaaaaaa....",
+    "...aaaaaabbbbbbbbbbbbbaaaaaa...",
+    "...aaaaabbbbbbbbbbbbbbbaaaaa...",
+    "..aaaaabbbbbbbbbbbbbbbbbaaaaa..",
+    "..aaaabbbbbbbbbbbbbbbbbbbaaaa..",
+    "..aaaabbbbbbbbbbbbbbbbbbbaaaa..",
+    ".aaaabbbbbbbbbbbbbbbbbbbbbaaaa.",
+    ".aaaabbbbbbbbbbbbbbbbbbbbbaaaa.",
+    ".aaaabbbbbbbbbbbbbbbbbbbbbaaaa.",
+    ".aaaabbbbbbbbbbbbbbbbbbbbbaaaa.",
+    ".aaaabbbbbbbbbbbbbbbbbbbbbaaaa.",
+    ".aaaabbbbbbbbbbbbbbbbbbbbbaaaa.",
+    ".aaaabbbbbbbbbbbbbbbbbbbbbaaaa.",
+    "..aaaabbbbbbbbbbbbbbbbbbbaaaa..",
+    "..aaaabbbbbbbbbbbbbbbbbbbaaaa..",
+    "..aaaaabbbbbbbbbbbbbbbbbaaaaa..",
+    "...aaaaabbbbbbbbbbbbbbbaaaaa...",
+    "...aaaaaabbbbbbbbbbbbbaaaaaa...",
+    "....aaaaaabbbbbbbbbbbaaaaaa....",
+    ".....aaaaaaabbbbbbbaaaaaaa.....",
+    "......aaaaaaaaaaaaaaaaaaa......",
+    ".......aaaaaaaaaaaaaaaaa.......",
+    ".........aaaaaaaaaaaaa.........",
+    "............aaaaaaa............",
+    "..............................."
+   ]
+  },
+  "New Temple Encounter": {
+   "from": "realm-events.pcapng at 1140,1160",
+   "half": 16,
+   "key": {
+    "a": "Hanami Grass 1 Light",
+    "b": "Japanese Stone Path",
+    "c": "Hanami Grass 2 Dark",
+    "d": "Hanami Grass 3 Dark",
+    "e": "Dirt",
+    "f": "Japanese Pebbles Black",
+    "g": "Japanese Rock"
+   },
+   "rows": [
+    "...........aaaaaaaaaa............",
+    "..........aaaaaaaaaaaa...........",
+    ".........aaaaaaaaaaaaaa..........",
+    ".........aaaaaaaaaaaaaa..........",
+    "....aaaaaaaaaaaaaaaaaaaaaaaaaa...",
+    "...aaaaaaaaaaaaaaaaaaaaaaaaaaa...",
+    "..aaaaaaaaaabbbbbbbbaaaaaaaaaaa..",
+    ".aaaaaaaaaaabbbbbbbbaaaaaaaaaaaa.",
+    ".aaaaaaaaaaaabbbbbbaaaaaaaaaaaaa.",
+    ".aaaaaaaaaaaaabbbbaaaaaaaaaaaaaa.",
+    ".aaaaaaaaaaaaaababccccaaaaaaaaaa.",
+    ".aaaaaaaaaccccacccccccccaaaaaaaa.",
+    ".aaaaaaaacdddcccbcccdddcaaaaaaaa.",
+    ".aaaaaaaccdedcaabaacdedcaaaaaaaa.",
+    ".aaaaaaaccdddcaaabacdddcaaaaaaaa.",
+    ".aaaaaaaccccccabaabcccccaaaaaaaa.",
+    ".aaaaaaacccaaabbbbbaaacaaaaaaaaa.",
+    ".baaaaaacccabbbfffbbbaccaaaaaaab.",
+    ".bbbabbaaccabgbfgfbgbbbbaaaaabbb.",
+    ".bbaaaaaabcbbbbfffbbbacccbabaabb.",
+    ".baaaaaaaacaaabbbbbaaacccaaaaaab.",
+    ".aaaaaaaacccccabbabccccccaaaaaaa.",
+    ".aaaaaaaacdddcaabaacdddccaaaaaaa.",
+    ".aaaaaaaacdedcaabaacdedccaaaaaaa.",
+    ".aaaaaaaacdddcccccccdddcaaaaaaaa.",
+    ".aaaaaaaaaccccccccacccccaaaaaaaa.",
+    ".aaaaaaaaaaaacccabaaaaaaaaaaaaaa.",
+    ".aaaaaaaaaaaaaaabbaaaaaaaaaaaaaa.",
+    ".aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.",
+    ".aaaaaaaaaaaaaaabaaaaaaaaaaaaaaa.",
+    "..aaaaaaaaaaaaaabaaaaaaaaaaaaaa..",
+    "...aaaaaaaaaaaabbaaaaaaaaaaaaa...",
+    "....aaaaaaaaaabbbbaaaaaaaaaaa...."
+   ],
+   "objects": [
+    [
+     "Japanese Prayer Tree",
+     11.5,
+     23.5
+    ],
+    [
+     "Japanese Prayer Tree",
+     21.5,
+     23.5
+    ],
+    [
+     "Japanese Prayer Tree",
+     11.5,
+     13.5
+    ],
+    [
+     "Japanese Prayer Tree",
+     21.5,
+     13.5
+    ],
+    [
+     "Japanese Trees Pink",
+     10.5,
+     5.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     10.5,
+     4.5
+    ],
+    [
+     "Japanese Trees Pink",
+     11.5,
+     5.5
+    ],
+    [
+     "Japanese Temple Gate 1",
+     12.5,
+     5.5
+    ],
+    [
+     "Japanese Temple Gate 2",
+     13.5,
+     5.5
+    ],
+    [
+     "Japanese Temple Gate 3",
+     14.5,
+     5.5
+    ],
+    [
+     "Japanese Temple Gate 3",
+     15.5,
+     5.5
+    ],
+    [
+     "Japanese Temple Gate 4",
+     16.5,
+     5.5
+    ],
+    [
+     "Japanese Temple Gate 4",
+     17.5,
+     5.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     9.5,
+     3.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     9.5,
+     4.5
+    ],
+    [
+     "Japanese Tree Mini Pink",
+     10.5,
+     2.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     10.5,
+     3.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     11.5,
+     3.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     11.5,
+     4.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     12.5,
+     3.5
+    ],
+    [
+     "Japanese Wall Outside 2",
+     12.5,
+     4.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     13.5,
+     3.5
+    ],
+    [
+     "Japanese Wall Outside 2",
+     13.5,
+     4.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     14.5,
+     3.5
+    ],
+    [
+     "Japanese Wall Outside 2",
+     14.5,
+     4.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     15.5,
+     3.5
+    ],
+    [
+     "Japanese Wall Outside 2",
+     15.5,
+     4.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     16.5,
+     3.5
+    ],
+    [
+     "Japanese Wall Outside 2",
+     16.5,
+     4.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     17.5,
+     3.5
+    ],
+    [
+     "Japanese Wall Outside 2",
+     17.5,
+     4.5
+    ],
+    [
+     "Japanese Wall Outside 2",
+     18.5,
+     4.5
+    ],
+    [
+     "Japanese Temple Gate 5",
+     18.5,
+     5.5
+    ],
+    [
+     "Japanese Wall Outside 2",
+     19.5,
+     4.5
+    ],
+    [
+     "Japanese Temple Gate 6",
+     19.5,
+     5.5
+    ],
+    [
+     "Japanese Trees Pink",
+     20.5,
+     5.5
+    ],
+    [
+     "Japanese Trees Pink",
+     21.5,
+     5.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     9.5,
+     2.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     10.5,
+     1.5
+    ],
+    [
+     "Japanese Trees Pink",
+     11.5,
+     1.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     11.5,
+     2.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     12.5,
+     1.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     12.5,
+     2.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     13.5,
+     1.5
+    ],
+    [
+     "Japanese Trees Pink",
+     13.5,
+     2.5
+    ],
+    [
+     "Japanese Trees Pink",
+     14.5,
+     1.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     14.5,
+     2.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     15.5,
+     1.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     15.5,
+     2.5
+    ],
+    [
+     "Japanese Trees Pink",
+     16.5,
+     1.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     16.5,
+     2.5
+    ],
+    [
+     "Japanese Trees Pink",
+     17.5,
+     1.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     17.5,
+     2.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     18.5,
+     2.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     18.5,
+     3.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     19.5,
+     2.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     19.5,
+     3.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     20.5,
+     3.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     20.5,
+     4.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     21.5,
+     3.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     21.5,
+     4.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     22.5,
+     4.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     11.5,
+     0.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     12.5,
+     0.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     13.5,
+     0.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     14.5,
+     0.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     15.5,
+     0.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     16.5,
+     0.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     17.5,
+     0.5
+    ],
+    [
+     "Japanese Trees Pink",
+     18.5,
+     1.5
+    ],
+    [
+     "Japanese Trees Pink",
+     19.5,
+     1.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     20.5,
+     2.5
+    ],
+    [
+     "Japanese Tree Mini Pink",
+     21.5,
+     2.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     22.5,
+     3.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     18.5,
+     0.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     19.5,
+     0.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     20.5,
+     0.5
+    ],
+    [
+     "Japanese Trees Pink",
+     20.5,
+     1.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     21.5,
+     1.5
+    ],
+    [
+     "Japanese Tree Mini Red",
+     22.5,
+     2.5
+    ]
+   ]
+  },
+  "New MV Event Shrine": {
+   "from": "realm-events.pcapng at 1071,688",
+   "half": 23,
+   "key": {
+    "a": "MV Leafy Ground",
+    "b": "MV Still Water",
+    "c": "MV No Walk Leafy Ground",
+    "d": "MV Dirt",
+    "e": "MV Less Gravel 2",
+    "f": "MV Less Gravel 3",
+    "g": "MV Less Gravel 1",
+    "h": "MV Gravel Dark"
+   },
+   "rows": [
+    "......................aa.......................",
+    ".....................aaaa......................",
+    ".....................abaa......................",
+    ".....................abbaa.....................",
+    ".....................aabba.....................",
+    "......................abba.....................",
+    ".....................abbba.....................",
+    ".....................abbaa.....................",
+    ".....................cbccc.....................",
+    "...................aacbbbcaa...................",
+    ".................aacccccbcccaa.................",
+    "...............aaccccaaaaaccccaa...............",
+    "..............accccaadddddaacccca..............",
+    ".............acccaadddddddddaaccca.............",
+    "............acccadddddddddddddaccca............",
+    "...........acccadddedddfdddddddaccca...........",
+    "...........accaddgdddddddddddgddacca...........",
+    "..........accadddddddddddddddddddacca..........",
+    "..........accaddddfdgdfdgdefdddedacca..........",
+    ".........accadddddddfhfgegddddddddacca.........",
+    ".........accadddgdehgghghfhdddddddacca.........",
+    "........accaddedddgfehghhegfdddgdddacca........",
+    "........accaddddeddghfhfghgfgddddfdacca........",
+    "........accaddddddghfhghhhggdddddddacca........",
+    "........accaddddfdfdhgfhghffeddddddacca........",
+    "........accaddgdddehgfhhgggfdddedddacca........",
+    ".........accadddddedfdhghghdfdddddacca.........",
+    ".........accaddedddfdhghefdeddgdddacca.........",
+    "..........accaddddddddfdgddddddedacca..........",
+    "..........accaddddddddddddgddddddacca..........",
+    "...........accaddgddfddddddfddddacca...........",
+    "...........acccadddddddgdddddddaccca...........",
+    "............acccadddddddddddddaccca............",
+    ".............acccaaddddeddddaaccca.............",
+    "..............accccaadddddaacccca..............",
+    "...............aaccccaaaaaccccaa...............",
+    ".................aacccbcccccaa.................",
+    "...................aacbbbcaa...................",
+    ".....................cccbc.....................",
+    ".....................aabba.....................",
+    ".....................abba......................",
+    ".....................abbaa.....................",
+    ".....................aabba.....................",
+    "......................aaba.....................",
+    "......................aaaa.....................",
+    ".......................aa......................",
+    "..............................................."
+   ],
+   "objects": [
+    [
+     "MV Tree",
+     23.5,
+     38.5
+    ],
+    [
+     "MV Bamboo",
+     22.5,
+     38.5
+    ],
+    [
+     "MV Bamboo",
+     21.5,
+     37.5
+    ],
+    [
+     "MV Grass",
+     11.5,
+     31.5
+    ],
+    [
+     "MV Bamboo",
+     20.5,
+     36.5
+    ],
+    [
+     "MV Bamboo",
+     11.5,
+     29.5
+    ],
+    [
+     "MV Tall Grass",
+     18.5,
+     36.5
+    ],
+    [
+     "MV Tree",
+     13.5,
+     32.5
+    ],
+    [
+     "MV Bamboo",
+     15.5,
+     33.5
+    ],
+    [
+     "MV Tall Grass",
+     15.5,
+     35.5
+    ],
+    [
+     "MV Bamboo",
+     17.5,
+     35.5
+    ],
+    [
+     "MV Bamboo",
+     18.5,
+     34.5
+    ],
+    [
+     "MV Tall Grass",
+     12.5,
+     26.5
+    ],
+    [
+     "MV Bamboo",
+     12.5,
+     29.5
+    ],
+    [
+     "MV Bamboo",
+     23.5,
+     36.5
+    ],
+    [
+     "MV Bamboo",
+     12.5,
+     31.5
+    ],
+    [
+     "MV Tall Grass",
+     13.5,
+     29.5
+    ],
+    [
+     "MV Tall Grass",
+     21.5,
+     35.5
+    ],
+    [
+     "MV Tall Grass",
+     16.5,
+     32.5
+    ],
+    [
+     "MV Bamboo",
+     13.5,
+     30.5
+    ],
+    [
+     "MV Tall Grass",
+     13.5,
+     33.5
+    ],
+    [
+     "MV Small Tree",
+     11.5,
+     28.5
+    ],
+    [
+     "MV Bamboo",
+     20.5,
+     35.5
+    ],
+    [
+     "MV Bamboo",
+     14.5,
+     32.5
+    ],
+    [
+     "MV Small Tree",
+     19.5,
+     36.5
+    ],
+    [
+     "MV Bamboo",
+     18.5,
+     35.5
+    ],
+    [
+     "MV Tree",
+     15.5,
+     34.5
+    ],
+    [
+     "MV Bamboo",
+     16.5,
+     33.5
+    ],
+    [
+     "MV Tall Grass",
+     20.5,
+     34.5
+    ],
+    [
+     "MV Tall Grass",
+     21.5,
+     40.5
+    ],
+    [
+     "MV Tall Grass",
+     22.5,
+     43.5
+    ],
+    [
+     "MV Bamboo",
+     37.5,
+     21.5
+    ],
+    [
+     "MV Bamboo",
+     35.5,
+     17.5
+    ],
+    [
+     "MV Bamboo",
+     36.5,
+     20.5
+    ],
+    [
+     "MV Grass",
+     38.5,
+     22.5
+    ],
+    [
+     "MV Grass",
+     33.5,
+     18.5
+    ],
+    [
+     "MV Bamboo",
+     34.5,
+     16.5
+    ],
+    [
+     "MV Tall Grass",
+     32.5,
+     16.5
+    ],
+    [
+     "MV Tree",
+     32.5,
+     15.5
+    ],
+    [
+     "MV Bamboo",
+     34.5,
+     18.5
+    ],
+    [
+     "MV Tall Grass",
+     34.5,
+     20.5
+    ],
+    [
+     "MV Grass",
+     37.5,
+     19.5
+    ],
+    [
+     "MV Tall Grass",
+     35.5,
+     16.5
+    ],
+    [
+     "MV Bamboo",
+     36.5,
+     22.5
+    ],
+    [
+     "MV Small Tree",
+     35.5,
+     18.5
+    ],
+    [
+     "MV Bamboo",
+     35.5,
+     19.5
+    ],
+    [
+     "MV Bamboo",
+     37.5,
+     24.5
+    ],
+    [
+     "MV Bamboo",
+     36.5,
+     27.5
+    ],
+    [
+     "MV Small Tree",
+     36.5,
+     26.5
+    ],
+    [
+     "MV Bamboo",
+     36.5,
+     25.5
+    ],
+    [
+     "MV Tree",
+     36.5,
+     23.5
+    ],
+    [
+     "MV Tall Grass",
+     29.5,
+     36.5
+    ],
+    [
+     "MV Bamboo",
+     33.5,
+     32.5
+    ],
+    [
+     "MV Tree",
+     34.5,
+     28.5
+    ],
+    [
+     "MV Small Tree",
+     29.5,
+     35.5
+    ],
+    [
+     "MV Bamboo",
+     26.5,
+     36.5
+    ],
+    [
+     "MV Bamboo",
+     35.5,
+     28.5
+    ],
+    [
+     "MV Small Tree",
+     27.5,
+     35.5
+    ],
+    [
+     "MV Bamboo",
+     31.5,
+     34.5
+    ],
+    [
+     "MV Bamboo",
+     25.5,
+     37.5
+    ],
+    [
+     "MV Grass",
+     28.5,
+     36.5
+    ],
+    [
+     "MV Bamboo",
+     25.5,
+     36.5
+    ],
+    [
+     "MV Bamboo",
+     25.5,
+     38.5
+    ],
+    [
+     "MV Grass",
+     24.5,
+     35.5
+    ],
+    [
+     "MV Bamboo",
+     29.5,
+     34.5
+    ],
+    [
+     "MV Tall Grass",
+     38.5,
+     24.5
+    ],
+    [
+     "MV Bamboo",
+     31.5,
+     32.5
+    ],
+    [
+     "MV Grass",
+     26.5,
+     34.5
+    ],
+    [
+     "MV Bamboo",
+     37.5,
+     25.5
+    ],
+    [
+     "MV Tall Grass",
+     34.5,
+     32.5
+    ],
+    [
+     "MV Tree",
+     31.5,
+     33.5
+    ],
+    [
+     "MV Grass",
+     35.5,
+     31.5
+    ],
+    [
+     "MV Bamboo",
+     34.5,
+     29.5
+    ],
+    [
+     "MV Bamboo",
+     34.5,
+     31.5
+    ],
+    [
+     "MV Tall Grass",
+     30.5,
+     32.5
+    ],
+    [
+     "MV Tall Grass",
+     35.5,
+     23.5
+    ],
+    [
+     "MV Tall Grass",
+     36.5,
+     28.5
+    ],
+    [
+     "MV Bamboo",
+     32.5,
+     31.5
+    ],
+    [
+     "MV Tall Grass",
+     33.5,
+     28.5
+    ],
+    [
+     "MV Bamboo",
+     32.5,
+     33.5
+    ],
+    [
+     "MV Tall Grass",
+     28.5,
+     33.5
+    ],
+    [
+     "MV Grass",
+     33.5,
+     29.5
+    ],
+    [
+     "MV Grass",
+     32.5,
+     34.5
+    ],
+    [
+     "MV Bamboo",
+     28.5,
+     35.5
+    ],
+    [
+     "MV Bamboo",
+     35.5,
+     26.5
+    ],
+    [
+     "MV Tall Grass",
+     34.5,
+     26.5
+    ],
+    [
+     "MV Bamboo",
+     30.5,
+     33.5
+    ],
+    [
+     "MV Bamboo",
+     34.5,
+     30.5
+    ],
+    [
+     "MV Grass",
+     35.5,
+     24.5
+    ],
+    [
+     "MV Grass",
+     25.5,
+     42.5
+    ],
+    [
+     "MV Grass",
+     24.5,
+     40.5
+    ],
+    [
+     "MV Tall Grass",
+     24.5,
+     44.5
+    ],
+    [
+     "MV Bamboo",
+     11.5,
+     26.5
+    ],
+    [
+     "MV Bamboo",
+     10.5,
+     27.5
+    ],
+    [
+     "MV Bamboo",
+     10.5,
+     25.5
+    ],
+    [
+     "MV Tree",
+     9.5,
+     25.5
+    ],
+    [
+     "MV Bamboo",
+     10.5,
+     23.5
+    ],
+    [
+     "MV Tall Grass",
+     9.5,
+     27.5
+    ],
+    [
+     "MV Tall Grass",
+     11.5,
+     24.5
+    ],
+    [
+     "MV Bamboo",
+     34.5,
+     15.5
+    ],
+    [
+     "MV Grass",
+     11.5,
+     21.5
+    ],
+    [
+     "MV Tall Grass",
+     12.5,
+     20.5
+    ],
+    [
+     "MV Bamboo",
+     11.5,
+     20.5
+    ],
+    [
+     "MV Tree",
+     10.5,
+     21.5
+    ],
+    [
+     "MV Bamboo",
+     10.5,
+     22.5
+    ],
+    [
+     "MV Bamboo",
+     9.5,
+     24.5
+    ],
+    [
+     "MV Grass",
+     8.5,
+     24.5
+    ],
+    [
+     "MV Bamboo",
+     31.5,
+     14.5
+    ],
+    [
+     "MV Grass",
+     35.5,
+     15.5
+    ],
+    [
+     "MV Tall Grass",
+     30.5,
+     14.5
+    ],
+    [
+     "MV Bamboo",
+     33.5,
+     14.5
+    ],
+    [
+     "MV Tree",
+     12.5,
+     18.5
+    ],
+    [
+     "MV Tall Grass",
+     13.5,
+     17.5
+    ],
+    [
+     "MV Bamboo",
+     9.5,
+     21.5
+    ],
+    [
+     "MV Tall Grass",
+     8.5,
+     21.5
+    ],
+    [
+     "MV Bamboo",
+     10.5,
+     19.5
+    ],
+    [
+     "MV Small Tree",
+     11.5,
+     19.5
+    ],
+    [
+     "MV Bamboo",
+     12.5,
+     17.5
+    ],
+    [
+     "MV Tall Grass",
+     9.5,
+     19.5
+    ],
+    [
+     "MV Bamboo",
+     11.5,
+     17.5
+    ],
+    [
+     "MV Bamboo",
+     13.5,
+     16.5
+    ],
+    [
+     "MV Grass",
+     15.5,
+     15.5
+    ],
+    [
+     "MV Bamboo",
+     12.5,
+     15.5
+    ],
+    [
+     "MV Grass",
+     11.5,
+     16.5
+    ],
+    [
+     "MV Bamboo",
+     15.5,
+     14.5
+    ],
+    [
+     "MV Grass",
+     17.5,
+     13.5
+    ],
+    [
+     "MV Grass",
+     11.5,
+     15.5
+    ],
+    [
+     "MV Tree",
+     13.5,
+     14.5
+    ],
+    [
+     "MV Bamboo",
+     16.5,
+     13.5
+    ],
+    [
+     "MV Tall Grass",
+     19.5,
+     12.5
+    ],
+    [
+     "MV Tree",
+     17.5,
+     12.5
+    ],
+    [
+     "MV Bamboo",
+     14.5,
+     13.5
+    ],
+    [
+     "MV Bamboo",
+     15.5,
+     12.5
+    ],
+    [
+     "MV Grass",
+     13.5,
+     13.5
+    ],
+    [
+     "MV Bamboo",
+     28.5,
+     12.5
+    ],
+    [
+     "MV Tall Grass",
+     27.5,
+     12.5
+    ],
+    [
+     "MV Small Tree",
+     22.5,
+     10.5
+    ],
+    [
+     "MV Bamboo",
+     17.5,
+     11.5
+    ],
+    [
+     "MV Tall Grass",
+     23.5,
+     11.5
+    ],
+    [
+     "MV Tall Grass",
+     21.5,
+     11.5
+    ],
+    [
+     "MV Bamboo",
+     18.5,
+     11.5
+    ],
+    [
+     "MV Grass",
+     15.5,
+     11.5
+    ],
+    [
+     "MV Bamboo",
+     20.5,
+     11.5
+    ],
+    [
+     "MV Tree",
+     30.5,
+     12.5
+    ],
+    [
+     "MV Bamboo",
+     29.5,
+     11.5
+    ],
+    [
+     "MV Bamboo",
+     31.5,
+     12.5
+    ],
+    [
+     "MV Small Tree",
+     27.5,
+     11.5
+    ],
+    [
+     "MV Bamboo",
+     32.5,
+     13.5
+    ],
+    [
+     "MV Bamboo",
+     23.5,
+     10.5
+    ],
+    [
+     "MV Tall Grass",
+     18.5,
+     10.5
+    ],
+    [
+     "MV Bamboo",
+     20.5,
+     10.5
+    ],
+    [
+     "MV Tree",
+     19.5,
+     10.5
+    ],
+    [
+     "MV Tall Grass",
+     28.5,
+     10.5
+    ],
+    [
+     "MV Tall Grass",
+     32.5,
+     12.5
+    ],
+    [
+     "MV Grass",
+     31.5,
+     11.5
+    ],
+    [
+     "MV Bamboo",
+     27.5,
+     10.5
+    ],
+    [
+     "MV Small Tree",
+     26.5,
+     10.5
+    ],
+    [
+     "MV Bamboo",
+     25.5,
+     9.5
+    ],
+    [
+     "MV Tree",
+     23.5,
+     8.5
+    ],
+    [
+     "MV Bamboo",
+     21.5,
+     8.5
+    ],
+    [
+     "MV Bamboo",
+     24.5,
+     8.5
+    ],
+    [
+     "MV Tall Grass",
+     21.5,
+     6.5
+    ],
+    [
+     "MV Grass",
+     25.5,
+     5.5
+    ],
+    [
+     "MV Tall Grass",
+     25.5,
+     6.5
+    ],
+    [
+     "MV Grass",
+     21.5,
+     3.5
+    ],
+    [
+     "MV Tall Grass",
+     22.5,
+     0.5
+    ]
+   ]
+  }
+ }
+}

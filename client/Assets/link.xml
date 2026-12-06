@@ -1,0 +1,9 @@
+<linker>
+  <assembly fullname="UnityEngine.IMGUIModule">
+    <type fullname="UnityEngine.GUIClip" preserve="all" />
+    <type fullname="UnityEngine.GUI">
+      <property name="blendMaterial" />
+    </type>
+  </assembly>
+</linker>
+<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->

@@ -1,0 +1,39 @@
+# DropdownOptionSlot, from Exalt resources.assets (export_ui_layout.py)
+N	0	-1	DropdownOptionSlot	1	0,0,0,0	0.5,0.5	700,32	0,0	1,1	0
+C	Image	Color=#8d8d8d00	RaycastTarget=1	Sprite=sprite:pixel	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+C	LayoutElement	IgnoreLayout=0	MinWidth=-1	MinHeight=-1	PreferredWidth=-1	PreferredHeight=40	FlexibleWidth=-1	FlexibleHeight=-1	LayoutPriority=1
+B	UI.Slots.Options.DropdownOptionSlot	optionName=@2:TextMeshProUGUI	dropdownList=@3:TMP_Dropdown
+N	1	0	Name Background	1	0,0,0.57,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:options_field_01	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	2	0	Name	1	0,0,0.57,1	0,0.5	-16,0	16,0	1,1	0
+C	TextMeshProUGUI	RaycastTarget=0	text=Window Mode	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#a0a0a0ff	fontSize=24	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=1	VerticalAlignment=4096	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=-0.169,0,0.27,0
+N	3	0	Dropdown	1	0.575,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:options_field_02	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+C	TMP_Dropdown
+N	4	3	Label	1	0,0,1,1	0.5,0.5	-48,0	-8,0	1,1	0
+C	TextMeshProUGUI	RaycastTarget=1	text=Option A	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#ffffffff	fontSize=24	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=1	VerticalAlignment=4096	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0,0,0,0
+N	5	3	Arrow	1	1,0.5,1,0.5	0.5,0.5	12,21	-21,0	1,1	90
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:options_arrow	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	6	3	Template	0	0,0,1,0	0.5,1	0,280	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:options_field_01	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+C	ScrollRect	Content=@8:RectTransform	Horizontal=0	Vertical=1	MovementType=2	Elasticity=0.1	Inertia=1	DecelerationRate=0.135	ScrollSensitivity=1	Viewport=@7:RectTransform	VerticalScrollbar=@13:Scrollbar	HorizontalScrollbarVisibility=0	VerticalScrollbarVisibility=2	HorizontalScrollbarSpacing=0	VerticalScrollbarSpacing=0
+N	7	6	Viewport	1	0,0,1,1	0,1	-5,0	0,0	1,1	0
+C	Mask	ShowMaskGraphic=0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:UIMask	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	8	7	Content	1	0,1,1,1	0.5,1	-8,44	0,0	1,1	0
+C	VerticalLayoutGroup	Padding=0,0,4,4	ChildAlignment=0	Spacing=0	ChildForceExpandWidth=1	ChildForceExpandHeight=1	ChildControlWidth=1	ChildControlHeight=0	ChildScaleWidth=0	ChildScaleHeight=0	ReverseArrangement=0
+C	ContentSizeFitter	HorizontalFit=0	VerticalFit=2
+N	9	8	DropdownSlotItem	1	0,1,0,1	0.5,0.5	284.5,36	142.25,-22	1,1	0
+C	Toggle	Transition=1	Colors.NormalColor=#ffffff00	Colors.HighlightedColor=#ffffff80	Colors.PressedColor=#c8c8c880	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#c8c8c880	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=1	TargetGraphic=@10:Image	toggleTransition=1	graphic=@11:Image	IsOn=1
+N	10	9	Item Background	1	0,0,1,1	0.5,0.5	0,-4	0,0	1,1	0
+C	Image	Color=#f5f5f5ff	RaycastTarget=1	Sprite=sprite:options_field_02	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	11	9	Item Checkmark	1	0,0,1,1	0.5,0.5	0,-4	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:options_field_02	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	12	9	Item Label	1	0,0,1,1	0.5,0.5	-12,0	6,0	1,1	0
+C	TextMeshProUGUI	RaycastTarget=1	text=Option A	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#ffffffff	fontSize=24	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=1	VerticalAlignment=4096	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0,0,0,0
+N	13	6	Scrollbar Vertical	1	1,0,1,1	1,1	5,-12	0,-6	1,1	0
+C	Image	Color=#ffffff00	RaycastTarget=1	Sprite=sprite:pixel	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+C	Scrollbar	Transition=1	Colors.NormalColor=#666666ff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#c8c8c880	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=1	TargetGraphic=@15:Image	HandleRect=@15:RectTransform	Direction=2	Value=0	Size=1	NumberOfSteps=0
+N	14	13	Sliding Area	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+N	15	14	Handle	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:pixel	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1

@@ -1,0 +1,14 @@
+<Objects>
+  <Object type="0xe5f0" id="Nexus Crier">
+    <DisplayId>Crier</DisplayId>
+    <Class>GameObject</Class>
+    <Crier />
+    <ShadowSize>50</ShadowSize>
+    <Size>80</Size>
+    <Texture>
+      <File>exaltLofiObjBig</File>
+      <Index>0x153</Index>
+    </Texture>
+  </Object>
+</Objects>
+<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->

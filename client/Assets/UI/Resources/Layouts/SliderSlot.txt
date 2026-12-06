@@ -1,0 +1,22 @@
+# SliderSlot, from Exalt resources.assets (export_ui_layout.py)
+N	0	-1	SliderSlot	1	0,0,0,0	0.5,0.5	868.62,40.45	0,0	1,1	0
+C	Image	Color=#8d8d8d00	RaycastTarget=1	Sprite=sprite:pixel	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+C	LayoutElement	IgnoreLayout=0	MinWidth=-1	MinHeight=-1	PreferredWidth=-1	PreferredHeight=40	FlexibleWidth=-1	FlexibleHeight=-1	LayoutPriority=1
+B	UI.Slots.Options.ValueSliderSlot	optionName=@9:TextMeshProUGUI	slider=@2:Slider	currentValueLabel=@1:TextMeshProUGUI
+N	1	0	Current Value	1	1,0,1,1	0.5,0.5	48,0	-24,0	1,1	0
+C	TextMeshProUGUI	RaycastTarget=0	text=1	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#ffffffff	fontSize=24	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=2	VerticalAlignment=4096	characterSpacing=0	lineSpacing=0	TextWrappingMode=0	overflowMode=0	margin=0,0,0,0
+N	2	0	Value Slider	1	0.575,0,1,1	0.5,0.5	-62,-20	-23,0	1,1	0
+C	Slider	Transition=0	Colors.NormalColor=#ffffffff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#c8c8c880	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=1	TargetGraphic=@7:Image	FillRect=@5:RectTransform	HandleRect=@7:RectTransform	Direction=0	MinValue=80	MaxValue=200	WholeNumbers=1	Value=80
+N	3	2	Background	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:options_volume	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	4	2	Fill Area	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+N	5	4	Fill	0	0,0,0,0	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:options_volume_bar	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	6	2	Handle Slide Area	1	0,0,1,1	0.5,0.5	-20,0	0,0	1,1	0
+N	7	6	Handle	1	0,0,0,0	0.5,0.5	20,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:options_volume_slider	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	8	0	Name Background	1	0,0,0.57,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:options_field_01	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	9	0	Name	1	0,0,0.57,1	0,0.5	-58.63,-2	16,-1	1,1	0
+C	TextMeshProUGUI	RaycastTarget=0	text=Camera Rotation Speed	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#a0a0a0ff	fontSize=24	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=1	VerticalAlignment=4096	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0.333,-1.823,-43.251,0
+B	I2.Loc.Localize	mTerm=Options.MasterVolume	mTermSecondary=	PrimaryTermModifier=0	SecondaryTermModifier=0	TermPrefix=	TermSuffix=	LocalizeOnAwake=1	IgnoreRTL=0	MaxCharactersInRTL=0	IgnoreNumbersInRTL=1	CorrectAlignmentForRTL=1	AddSpacesToJoinedLanguages=0	AllowLocalizedParameters=1	AllowParameters=1	AlwaysForceLocalize=0	LocalizeCallBack.MethodName=	mGUI_ShowReferences=0	mGUI_ShowTems=1	mGUI_ShowCallback=0	mLocalizeTargetName=I2.Loc.LocalizeTarget_TextMeshPro_UGUI

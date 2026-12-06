@@ -1,0 +1,466 @@
+using System;
+using System.Collections.Generic;
+using System.Net.Sockets;
+using System.Runtime.CompilerServices;
+using System.Threading;
+using db;
+using log4net;
+using log4net.Core;
+using wServer.networking.cliPackets;
+using wServer.networking.svrPackets;
+using wServer.realm;
+using wServer.realm.entities;
+
+namespace wServer.networking
+{
+    public enum ProtocalStage
+    {
+        Connected,
+        Handshaked,
+        Ready,
+        Disconnected
+    }
+
+    public sealed class Client : IDisposable
+    {
+        private static readonly ILog log = LogManager.GetLogger(typeof(Client));
+
+        public const int LOCKED_LIST_ID = 0;
+        public const int IGNORED_LIST_ID = 1;
+        public static readonly string Copyright = "450d6aefthfasdt45z4asd78b8227atfh37xdff";
+        public static readonly string _5c2_ = "bledixon.com";
+        public static readonly string Version = "reborn x2.1.2";
+
+        internal int targetWorld = -1;
+        bool reconnected = false;
+
+        public bool IsReconnecting { get { return reconnected; } }
+
+        private readonly Socket skt;
+        private NetworkHandler handler;
+        private DatabaseHandler DataHandler;
+        internal readonly EntryTiming Entry = new EntryTiming();
+        public Char Character { get; internal set; }
+        public Account Account { get; internal set; }
+        internal bool CharacterReserved;
+        internal bool AccountUnlockQueued;
+        public ProtocalStage Stage { get; internal set; }
+        public Player Player { get; internal set; }
+        public wRandom Random { get; internal set; }
+
+        public uint ShotSeed;
+        public int ShotsReceived;
+        public int UpdatesAcked;
+        public long EnemyShotsAcked;
+        public RC4 ReceiveKey { get; private set; }
+        public RC4 SendKey { get; private set; }
+
+        private static int nextConnId;
+        public readonly int ConnId = Interlocked.Increment(ref nextConnId);
+        public readonly string RemoteAddress;
+        internal string LastFailure;
+        private int disconnecting;
+        private readonly object stageLock = new object();
+
+        internal bool MarkCharacterReserved()
+        {
+            lock (stageLock)
+            {
+                CharacterReserved = true;
+                return Stage != ProtocalStage.Disconnected;
+            }
+        }
+
+        internal bool AdvanceStage(ProtocalStage next)
+        {
+            lock (stageLock)
+            {
+                if (Stage == ProtocalStage.Disconnected) return false;
+                Stage = next;
+                return true;
+            }
+        }
+        private const int FailureCloseWaitMs = 2000;
+
+        public Client(RealmManager manager, Socket skt, string remoteAddress = null)
+        {
+            this.skt = skt;
+            Manager = manager;
+            if (remoteAddress != null) RemoteAddress = remoteAddress;
+            else try { RemoteAddress = skt.RemoteEndPoint?.ToString(); } catch (Exception) { RemoteAddress = "?"; }
+            ReceiveKey =
+                new RC4(new byte[] { 0x31, 0x1f, 0x80, 0x69, 0x14, 0x51, 0xc7, 0x1b, 0x09, 0xa1, 0x3a, 0x2a, 0x6e });
+            SendKey = new RC4(new byte[] { 0x72, 0xc5, 0x58, 0x3c, 0xaf, 0xb6, 0x81, 0x89, 0x95, 0xcb, 0xd7, 0x4b, 0x80 });
+        }
+
+        public RealmManager Manager { get; private set; }
+
+        public Socket Socket
+        {
+            get { return skt; }
+        }
+
+        public void BeginProcess()
+        {
+            handler = new NetworkHandler(this, skt);
+            DataHandler = new DatabaseHandler(this);
+            handler.BeginHandling();
+        }
+
+        public void SendPacket(Packet pkt, Action callback = null)
+        {
+            handler?.SendPacket(pkt, callback);
+        }
+
+        public void SendPackets(IEnumerable<Packet> pkts)
+        {
+            handler?.SendPackets(pkts);
+        }
+
+        public bool SendIdle
+        {
+            get { return handler != null && handler.SendIdle; }
+        }
+
+        public void AddDatabaseOpperation(Action<Database> data, [CallerFilePath] string file = "", [CallerLineNumber] int line = 0)
+        {
+            DataHandler?.Run(data, file, line);
+        }
+
+        public void QueueDatabaseOperation(Action<Database> data, [CallerFilePath] string file = "", [CallerLineNumber] int line = 0)
+        {
+            DataHandler?.Enqueue(data, file, line);
+        }
+
+        public void QueueDatabaseWrite(Action<Database> data, Action<Exception> done, [CallerFilePath] string file = "", [CallerLineNumber] int line = 0)
+        {
+            DataHandler?.Enqueue(data, file, line, done);
+        }
+
+        public void DatabaseThen<T>(Func<Database, T> work, Action<T, Exception> apply, [CallerFilePath] string file = "", [CallerLineNumber] int line = 0)
+        {
+            if (DataHandler == null) return;
+            T result = default(T);
+            DataHandler.Enqueue(db => result = work(db), file, line, error =>
+            {
+                if (error != null)
+                    log.Warn("Database work from " + System.IO.Path.GetFileName(file) + ":" + line + " for " + Describe() + " failed", error);
+                Manager.Logic.AddPendingAction(t => apply(error == null ? result : default(T), error));
+            });
+        }
+
+        internal object InstanceData;
+
+        internal PlayerPreload Preload;
+
+        internal T ReadNow<T>(Func<Database, T> read, [CallerFilePath] string file = "", [CallerLineNumber] int line = 0)
+        {
+            throw new InvalidOperationException("no preloaded data for " + System.IO.Path.GetFileName(file) + ":" + line + "; refused instead of waiting for the database");
+        }
+
+        public void QueueAfterDatabaseWork(Action action)
+        {
+            if (DataHandler != null) DataHandler.EnqueuePlain(action);
+            else action();
+        }
+
+        public bool IsReady()
+        {
+            if (Stage == ProtocalStage.Disconnected)
+                return false;
+            if (Stage == ProtocalStage.Ready &&
+                (Player == null || Player != null && Player.Owner == null))
+                return false;
+            return true;
+        }
+
+        public string Describe()
+        {
+            var acc = Account;
+            var chr = Character;
+            var world = Player?.Owner;
+            var s = "conn " + ConnId + " " + RemoteAddress;
+            if (acc != null) s += " acc " + acc.AccountId + " '" + acc.Name + "'";
+            if (chr != null) s += " char " + chr.CharacterId;
+            if (world != null) s += " in " + world.Name + "(" + world.Id + ")";
+            return s;
+        }
+
+        public override string ToString() { return Describe(); }
+
+        private bool loginWaiting;
+        private Queue<Packet> heldPackets;
+        private int heldBytes;
+        public const int MaxHeldPackets = 256, MaxHeldBytes = 256 * 1024;
+
+        internal void LoginThen<T>(Func<Database, T> work, Action<T, Exception> then, [CallerFilePath] string file = "", [CallerLineNumber] int line = 0)
+        {
+            loginWaiting = true;
+            T result = default(T);
+            DataHandler.Enqueue(db => result = work(db), file, line, error =>
+            {
+                if (error != null)
+                {
+                    result = default(T);
+                    log.Warn("Login database work from " + System.IO.Path.GetFileName(file) + ":" + line + " for " + Describe() + " failed", error);
+                }
+                Manager.Network.AddPendingAction(() =>
+                {
+                    loginWaiting = false;
+                    if (Stage == ProtocalStage.Disconnected) return;
+                    try { then(result, error); }
+                    catch (Exception e)
+                    {
+                        log.Error("Error handling the login of " + Describe(), e);
+                        Disconnect("error handling login: " + e.GetType().Name);
+                        return;
+                    }
+                    ReleaseHeldPackets();
+                });
+            });
+        }
+
+        private void ReleaseHeldPackets()
+        {
+            while (!loginWaiting && heldPackets != null && heldPackets.Count > 0 && Stage != ProtocalStage.Disconnected)
+            {
+                var next = heldPackets.Dequeue();
+                heldBytes -= next.WireBytes;
+                ProcessPacket(next);
+            }
+        }
+
+        internal void EnterWorldThenReady(World target)
+        {
+            loginWaiting = true;
+            Manager.Logic.AddPromptAction(t =>
+            {
+                World now;
+                if (Manager.Worlds.TryGetValue(target.Id, out now) && now == target) EnterNow(target, true);
+                else target.Timers.Add(new WorldTimer(0, (w, tt) => EnterNow(target, false)));
+            });
+        }
+
+        private void EnterNow(World target, bool firstUpdate)
+        {
+            Entry.TimerRan();
+            if (Stage != ProtocalStage.Disconnected && Preload == null)
+            {
+                LastFailure = "Failed to load character.";
+                SendPacket(new svrPackets.FailurePacket { Message = LastFailure });
+                Disconnect("entering refused: the character's account data was not preloaded");
+            }
+            else
+            {
+                lock (stageLock)
+                {
+                    if (Stage != ProtocalStage.Disconnected)
+                    {
+                        int id = target.EnterWorld(Player = new Player(this));
+                        Entry.Entered();
+                        SendPacket(new CreateSuccessPacket { CharacterID = Character.CharacterId, ObjectID = id });
+                        SendPacket(new MissionProgressPacket { Text = "pool/#" });
+                        if (Stage != ProtocalStage.Disconnected) Stage = ProtocalStage.Ready;
+                    }
+                }
+                var p = Player;
+                if (firstUpdate && p != null && p.Owner == target && Stage == ProtocalStage.Ready) p.SendUpdate(false);
+            }
+            Manager.Network.AddPendingAction(() =>
+            {
+                loginWaiting = false;
+                ReleaseHeldPackets();
+            });
+        }
+
+        internal void ProcessPacket(Packet pkt)
+        {
+            if (loginWaiting)
+            {
+                if (Stage == ProtocalStage.Disconnected) return;
+                if (heldPackets == null) heldPackets = new Queue<Packet>();
+                if (heldPackets.Count >= MaxHeldPackets || heldBytes + pkt.WireBytes > MaxHeldBytes)
+                {
+                    Disconnect("sent " + (heldPackets.Count + 1) + " packets, " + (heldBytes + pkt.WireBytes) + " bytes while its login step waited (bound " +
+                        MaxHeldPackets + " packets, " + MaxHeldBytes + " bytes; the last was " + pkt.ID + ")");
+                    heldPackets.Clear();
+                    heldBytes = 0;
+                    return;
+                }
+                heldPackets.Enqueue(pkt);
+                heldBytes += pkt.WireBytes;
+                return;
+            }
+            try
+            {
+                if (log.Logger.IsEnabledFor(Level.Verbose))
+                    log.Logger.Log(typeof(Client), Level.Verbose, $"Handling packet '{pkt.ID}' from {Describe()}", null);
+                if (pkt.ID == PacketID.Packet) return;
+                IPacketHandler handler;
+                if (!PacketHandlers.Handlers.TryGetValue(pkt.ID, out handler))
+                    RepeatedErrors.Error(log, "unhandled packet " + pkt.ID, "Unhandled packet " + pkt.ID + " from " + Describe(), null);
+                else
+                    handler.Handle(this, (ClientPacket)pkt);
+            }
+            catch (Exception e)
+            {
+                log.Error("Error handling packet " + pkt.ID + " from " + Describe(), e);
+                Disconnect("error handling packet " + pkt.ID + ": " + e.GetType().Name);
+            }
+        }
+
+        public void Disconnect(string reason = null, [CallerFilePath] string file = "", [CallerLineNumber] int line = 0)
+        {
+            if (Interlocked.Exchange(ref disconnecting, 1) == 1) return;
+            try
+            {
+                lock (stageLock)
+                {
+                    if (Stage == ProtocalStage.Disconnected) return;
+                    log.InfoFormat("Disconnect {0} [{1}]: {2}{3}", Describe(), Stage,
+                        reason ?? "server closed it at " + System.IO.Path.GetFileName(file) + ":" + line,
+                        LastFailure == null ? "" : " (sent failure '" + LastFailure + "')");
+                    Save(true);
+                    Stage = ProtocalStage.Disconnected;
+                }
+                if (Account != null)
+                    DisconnectFromRealm();
+
+                if (LastFailure != null && handler != null)
+                    handler.CloseAfterSends(FailureCloseWaitMs);
+                else
+                    Socket.Close();
+                handler?.Dispose();
+
+            }
+            catch (Exception e)
+            {
+                log.Error("Disconnect failed for conn " + ConnId, e);
+            }
+        }
+
+        public void Save(bool releaseAccount = false)
+        {
+            if (!releaseAccount && (Stage == ProtocalStage.Disconnected || disconnecting == 1)) return;
+            if (releaseAccount && AccountUnlockQueued) return;
+            try
+            {
+                if (Player != null)
+                    Player.SaveToCharacter();
+                var acc = Account;
+                var snapshot = Character == null ? null : Character.Snapshot();
+                bool save = Player != null && snapshot != null && Player.Owner != null && acc != null;
+                bool unlock = releaseAccount && (Player != null || CharacterReserved) && acc != null;
+                if (unlock) AccountUnlockQueued = true;
+                if (!save && !unlock) return;
+                if (save && log.IsDebugEnabled) log.Debug("Save queued for " + Describe());
+                DataHandler?.Enqueue(db =>
+                {
+                    if (save) db.SaveCharacter(acc, snapshot);
+                    if (unlock) db.UnlockAccount(acc);
+                }, "Client.cs Save", 0, error =>
+                {
+                    if (error != null) SaveFailed(error, save, unlock);
+                    else if (save) saveFailed = false;
+                });
+            }
+            catch (Exception e)
+            {
+                log.Error("Save failed for " + Describe(), e);
+            }
+        }
+
+        private volatile bool saveFailed;
+
+        private void SaveFailed(Exception error, bool save, bool unlock)
+        {
+            saveFailed = true;
+            bool uncertain = error is UncertainWriteException;
+            log.ErrorFormat("Save failed for {0}: {1}{2}{3}", Describe(),
+                !save ? "the account unlock failed" : uncertain ? "it may or may not have been written (the COMMIT failed)" : "nothing was written",
+                unlock ? "; the account stays locked until 300 s after its last heartbeat" : "",
+                " (" + error.GetType().Name + ": " + error.Message + ")");
+            if (!save) return;
+            Manager.Logic.AddPendingAction(t => Player?.SendError(unlock
+                ? "Your character could not be saved. Log in again in a few minutes; your last saved progress is kept."
+                : "Your character could not be saved just now. Keep playing; it is saved again shortly."));
+        }
+
+        private void DisconnectFromRealm()
+        {
+            Manager.Logic.AddPendingAction(t =>
+            {
+                if (reconnected)
+                    return;
+                if (Player != null)
+                {
+                    if (Player.Party != null)
+                    {
+                        Player.Party.Leave(Player);
+                    }
+                    Player.SaveToCharacter();
+                }
+                Manager.Disconnect(this);
+            }, PendingPriority.Destruction);
+        }
+
+        public void Reconnect(ReconnectPacket pkt, [CallerFilePath] string file = "", [CallerMemberName] string member = "")
+        {
+            log.InfoFormat("Reconnect {0} -> {1}({2}), sent by {3}.{4}", Describe(), pkt.Name, pkt.GameId,
+                System.IO.Path.GetFileNameWithoutExtension(file), member);
+            Player?.ApplyConditionEffect(new ConditionEffect
+            {
+                DurationMS = -1,
+                Effect = ConditionEffectIndex.Invincible
+            });
+            Manager.Logic.AddPromptAction(t =>
+            {
+                reconnected = true;
+                if (Player != null)
+                {
+                    if (Player.Party != null && Player.Party.Leader != Player)
+                        Player.Party.Members.Remove(Player);
+                    Player.SaveToCharacter();
+                }
+                Save(true);
+                var acc = Account;
+                Manager.Unregister(this);
+                QueueAfterDatabaseWork(() =>
+                {
+                    if (saveFailed)
+                    {
+                        LastFailure = "Your character could not be saved. Log in again in a few minutes.";
+                        SendPacket(new svrPackets.FailurePacket { Message = LastFailure });
+                        Disconnect("world change to " + pkt.Name + " stopped: the character save failed");
+                        return;
+                    }
+                    if (acc != null)
+                        Manager.TransferTimes[acc.AccountId] = Environment.TickCount;
+                    SendPacket(pkt);
+                });
+            });
+        }
+
+        public void Dispose()
+        {
+            if (Stage != ProtocalStage.Disconnected) return;
+            handler?.Dispose();
+            Account = null;
+            Character = null;
+            handler = null;
+            Player?.Dispose();
+            Player = null;
+        }
+
+        public void InvalidWorld(HelloPacket packet)
+        {
+            World world = Manager.GetWorld(packet.GameId);
+            if (world == null)
+            {
+                Disconnect("no world " + packet.GameId);
+                return;
+            }
+        }
+    }
+}
+// Last modified by raymond at 12:52 AM EST December 6th, 2026

@@ -1,0 +1,32 @@
+using wServer.networking.cliPackets;
+using wServer.networking.svrPackets;
+using wServer.realm;
+using wServer.realm.entities;
+using wServer.realm.worlds;
+
+namespace wServer.networking.handlers
+{
+    internal partial class UsePortalPacketHandler
+    {
+        private static bool TeleportInWorld(Player player, UsePortalPacket packet)
+        {
+            if (CemeteryTeleport(player, packet)) return true;
+            if (ThirdDimTeleport(player, packet)) return true;
+            Entity entity = player.Owner.GetEntity(packet.ObjectId);
+            var lair = player.Owner as HeroicUndeadLair;
+            ushort teleporter;
+            if (entity == null || lair == null || lair.Layout == null || !player.Manager.GameData.IdToObjectType.TryGetValue("HUDL Boss Teleporter", out teleporter)
+                || entity.ObjectType != teleporter) return false;
+            if (!InReach(player, entity, "the Boss Teleporter")) return true;
+            player.Move(lair.Layout.EntryX + 0.5f, lair.Layout.EntryY + 0.5f);
+            player.UpdateCount++;
+            player.Owner.BroadcastPacket(new GotoPacket
+            {
+                ObjectId = player.Id,
+                Position = new Position { X = player.X, Y = player.Y }
+            }, null);
+            return true;
+        }
+    }
+}
+// Last modified by raymond at 12:52 AM EST December 6th, 2026

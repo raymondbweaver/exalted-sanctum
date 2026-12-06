@@ -1,0 +1,330 @@
+using System;
+using System.Collections.Generic;
+using ExaltedSanctum.Protocol;
+using UnityEngine;
+
+namespace ExaltedSanctum.Game
+{
+    public sealed partial class Sidebar
+    {
+        public const string TradeFriendsOption = "tradeFriendsOnly";
+        public const string WhisperFriendsOption = "chatFriend";
+
+        private const float SocialW = 295f, SocialTop = 100f, SocialBottom = 40f, InviteH = 38f, FriendH = 32f;
+        private static readonly Color SocialOff = new Color32(0x7B, 0x7C, 0x7D, 255);
+        private static readonly string[] SocialTabs = { "Playing Now", "Friends", "Guild" };
+        private static readonly Color FriendOffline = new Color32(0xCC, 0xCC, 0xCC, 255), FriendOnline = new Color32(0x00, 0xFF, 0x00, 255),
+            FriendInParty = new Color32(0xE6, 0xCD, 0xFF, 255);
+
+        private bool socialOpen, friendFilterFocus, friendsBusy;
+        private int socialTab = 1;
+        private List<FriendInfo> friends = new List<FriendInfo>(), friendInvites = new List<FriendInfo>();
+        private string friendFilter = "", friendsError = "";
+        private float friendsPollAt, friendsScroll;
+        private int friendOptionsSent = -1;
+
+        public bool SocialOpen { get { return socialOpen; } }
+        public bool HasFriendInvites { get { return friendInvites.Count > 0; } }
+
+        public void ToggleSocial()
+        {
+            socialOpen = !socialOpen;
+            friendFilterFocus = false;
+            if (!socialOpen) return;
+            partyOpen = false;
+            socialTab = 1;
+            friendsPollAt = 0f;
+        }
+
+        private static Rect SocialRect { get { return new Rect(-(UnityEngine.Screen.width - PixelWidth) / Scale + 4f, SocialTop, SocialW, Height - SocialTop - SocialBottom); } }
+
+        private void FriendsTick()
+        {
+            if (CallApi == null || friendsBusy || Time.unscaledTime < friendsPollAt) return;
+            friendsBusy = true;
+            bool list = socialOpen;
+            CallApi((api, guid, pw) => new object[] { list ? api.GetFriends(guid, pw) : null, api.GetFriendRequests(guid, pw) }, (result, error) =>
+            {
+                friendsBusy = false;
+                friendsPollAt = Time.unscaledTime + (socialOpen ? 10f : 30f);
+                if (error != null) { friendsError = error; return; }
+                var r = (object[])result;
+                if (r[0] != null) friends = (List<FriendInfo>)r[0];
+                friendInvites = (List<FriendInfo>)r[1];
+                friendsError = "";
+            });
+        }
+
+        private void FriendCall(string action, string name, string done)
+        {
+            if (CallApi == null) return;
+            CallApi((api, guid, pw) => api.FriendAction(guid, pw, action, name), (result, error) =>
+            {
+                string failed = error ?? (string)result;
+                if (failed != null) Hud.AddToast(failed, new Color32(0xE0, 0x40, 0x40, 255));
+                else if (done != null) Hud.AddToast(done, new Color32(0x62, 0xE0, 0x30, 255));
+                friendsPollAt = 0f;
+            });
+        }
+
+        internal void AddFriend(string name)
+        {
+            FriendCall("requestFriend", name, "Friend invitation sent to " + name + ".");
+        }
+
+        private void SyncFriendOptions()
+        {
+            bool trade = Options.Bool(TradeFriendsOption, false), whisper = Options.Bool(WhisperFriendsOption, false);
+            int now = (trade ? 1 : 0) | (whisper ? 2 : 0);
+            if (now == friendOptionsSent) return;
+            friendOptionsSent = now;
+            host.Send(new FriendOptionsPacket { TradeFriendsOnly = trade, WhisperFriendsOnly = whisper });
+        }
+
+        private bool FriendPartyInvite(string myName)
+        {
+            if (partyInfo == null || partyInfo.Mine == null) return false;
+            return partyInfo.AllowInvites || partyInfo.Members.Exists(m => m.Leader && string.Equals(m.Name, myName, StringComparison.OrdinalIgnoreCase));
+        }
+
+        private PartyPerson FriendInMyParty(string name)
+        {
+            if (partyInfo == null || partyInfo.Mine == null) return null;
+            return partyInfo.Members.Find(m => string.Equals(m.Name, name, StringComparison.OrdinalIgnoreCase));
+        }
+
+        private string socialMe = "";
+
+        private bool FriendMatches(FriendInfo f)
+        {
+            return friendFilter.Length == 0 || f.Name.IndexOf(friendFilter, StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        private void DrawSocialPanel(WorldObject me, GUIStyle text, Vector2 mouse, Event e)
+        {
+            SyncFriendOptions();
+            FriendsTick();
+            if (!socialOpen) return;
+            socialMe = me != null ? me.Name ?? "" : "";
+            var p = SocialRect;
+            bool over = p.Contains(mouse);
+            if (over) KeyboardMouseInput.Dragging = true;
+            string tip = null;
+            FriendInfo tipFriend = null;
+            if (e.type == EventType.Repaint) PfSlice(p, "side_back", 43, 66, 43, 17, Color.white);
+            HudArt.Text(new Rect(p.x + (SocialW - 240f) / 2f, p.y + 8f, 240f, 36f), "Social", 28f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
+
+            float tabW = (SocialW - 16f - 4f) / 3f;
+            for (int i = 0; i < SocialTabs.Length; i++)
+            {
+                var tab = new Rect(p.x + 8f + i * (tabW + 2f), p.y + 48f, tabW, 32f);
+                if (e.type == EventType.Repaint) PfSlice(tab, i == socialTab ? "tab_on" : "tab_off", 4, 4, 4, 9, Color.white);
+                HudArt.Text(new Rect(tab.x, tab.y - 1f, tab.width, tab.height), SocialTabs[i], 18f, i == socialTab ? Color.white : SocialOff, TextAnchor.MiddleCenter, HudArt.Look.Plain, 12f);
+                if (e.type == EventType.MouseDown && e.button == 0 && tab.Contains(mouse)) { socialTab = i; friendFilterFocus = false; e.Use(); }
+            }
+            var back = new Rect(p.x + 8f, p.y + 80f, SocialW - 16f, p.height - 88f);
+            if (e.type == EventType.Repaint) PfSlice(back, "side_list_back", 5, 1, 5, 5, Color.white);
+            if (socialTab != 1)
+            {
+                HudArt.Text(new Rect(back.x + 10f, back.y + 10f, back.width - 20f, 60f), "Not in the game yet.", 16f, SocialOff, TextAnchor.UpperCenter, HudArt.Look.Plain, 12f, FontStyle.Normal, true);
+            }
+            else DrawFriendsTab(p, mouse, e, ref tip, ref tipFriend);
+
+            if (tipFriend != null) DrawFriendTooltip(tipFriend, mouse);
+            else if (tip != null) DrawTip(tip, mouse, text);
+            if (e.type == EventType.MouseDown && !over && mouse.x < 0f && !ModalOpen && menuFor == null && !menuBox.Contains(mouse))
+            {
+                socialOpen = false; friendFilterFocus = false;
+                KeyboardMouseInput.Dragging = true;
+                e.Use();
+            }
+        }
+
+        private void DrawFriendsTab(Rect p, Vector2 mouse, Event e, ref string tip, ref FriendInfo tipFriend)
+        {
+            var filter = new Rect(p.x + SocialW / 2f - 128f, p.y + 84f, 256f, 32f);
+            var add = new Rect(filter.x + 2f, filter.y + 2f, 28f, 30f);
+            bool overAdd = add.Contains(mouse);
+            if (e.type == EventType.Repaint)
+            {
+                PfSlice(add, "button_primary", 4, 4, 4, 8, Color.white);
+                if (overAdd) PfSlice(add, "button_hover", 4, 4, 4, 8, Color.white);
+            }
+            HudArt.Draw(new Rect(add.center.x - 8f, add.center.y - 9f, 16f, 16f), "button_add_icon");
+            if (overAdd) tip = "Add Friend";
+            if (overAdd && e.type == EventType.MouseDown && e.button == 0)
+            {
+                e.Use(); AudioManager.Click(); friendFilterFocus = false;
+                AskText("Enter Name", 10, char.IsLetter, name => { inputDone = null; AddFriend(name); });
+            }
+            var input = new Rect(filter.x + 34f, filter.y, 222f, 32f);
+            if (e.type == EventType.Repaint) ExaltUi.Slice(input, "Menus/shop_competition_back", 5, 5, 5, 5, PfScale, new Color32(0x80, 0x80, 0x80, 255));
+            HudArt.Draw(new Rect(input.x + 5f, input.y + 6f, 20f, 20f), "icon_search");
+            string shown = friendFilterFocus ? WithCaret(friendFilter) : friendFilter;
+            HudArt.Text(new Rect(input.x + 26f, input.y + 1f, input.width - 36f, input.height - 2f), shown.Length == 0 ? "Filter" : shown, 16f,
+                shown.Length == 0 ? new Color(1f, 1f, 1f, 0.5f) : Color.white, TextAnchor.MiddleLeft, HudArt.Look.Plain, 10f);
+            if (e.type == EventType.MouseDown && e.button == 0)
+            {
+                if (input.Contains(mouse)) { friendFilterFocus = true; e.Use(); }
+                else friendFilterFocus = false;
+            }
+            if (friendFilterFocus && e.type == EventType.KeyDown)
+            {
+                if (e.keyCode == KeyCode.Escape || e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter) { friendFilterFocus = false; e.Use(); }
+                else TypeInto(e, ref friendFilter, 10, char.IsLetter, false);
+            }
+
+            var view = new Rect(p.x + 8f, p.y + 120f, SocialW - 16f, p.height - 128f);
+            if (view.Contains(mouse) && e.type == EventType.ScrollWheel) { friendsScroll += e.delta.y * 12f; e.Use(); }
+            var invites = friendInvites.FindAll(FriendMatches);
+            var list = friends.FindAll(FriendMatches);
+            list.Sort((a, b) => a.Online != b.Online ? (a.Online ? -1 : 1) : string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase));
+            float rowW = view.width - 10f - 10f;
+            float content = 5f + 16f + 2f + Math.Max(1, invites.Count) * (InviteH + 2f) + 5f + 16f + 2f + Math.Max(1, list.Count) * (FriendH + 2f) + 5f;
+            friendsScroll = Mathf.Clamp(friendsScroll, 0f, Mathf.Max(0f, content - view.height));
+            float y = view.y + 5f - friendsScroll, x = view.x + 5f;
+
+            SectionLabel(view, x, ref y, "Invitations (" + friendInvites.Count + ")");
+            if (invites.Count == 0) EmptyLine(view, x, ref y, InviteH, friendsError.Length > 0 ? friendsError : "No invitations.");
+            foreach (var f in invites)
+            {
+                var row = new Rect(x, y, rowW, InviteH);
+                y += InviteH + 2f;
+                if (row.y < view.y || row.yMax > view.yMax) continue;
+                DrawInviteSlot(row, f, mouse, e, ref tip, ref tipFriend);
+            }
+            y += 5f - 2f;
+            SectionLabel(view, x, ref y, "Friends (" + friends.Count + ")");
+            if (list.Count == 0) EmptyLine(view, x, ref y, FriendH, "No friends. Invite people to your friends list!");
+            foreach (var f in list)
+            {
+                var row = new Rect(x, y, rowW, FriendH);
+                y += FriendH + 2f;
+                if (row.y < view.y || row.yMax > view.yMax) continue;
+                DrawFriendSlot(row, f, mouse, e, ref tip, ref tipFriend);
+            }
+            if (e.type == EventType.Repaint) ExaltUi.Draw(new Rect(view.x, view.yMax - 16f, view.width, 16f), "Menus/scrollView_gradient_bottom", Color.white);
+        }
+
+        private static void SectionLabel(Rect view, float x, ref float y, string label)
+        {
+            if (y >= view.y && y + 16f <= view.yMax) HudArt.Text(new Rect(x, y, 250f, 16f), label, 16f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Plain);
+            y += 16f + 2f;
+        }
+
+        private static void EmptyLine(Rect view, float x, ref float y, float h, string line)
+        {
+            if (y >= view.y && y + h <= view.yMax)
+                HudArt.Text(new Rect(x, y, view.width - 20f, h), line, 16f, SocialOff, TextAnchor.MiddleLeft, HudArt.Look.Plain, 11f, FontStyle.Normal, true);
+            y += h + 2f;
+        }
+
+        private void FriendHead(Rect row, FriendInfo f)
+        {
+            ObjectInfo cls;
+            if (f.ObjectType != 0 && data.Objects.TryGetValue(f.ObjectType, out cls))
+            {
+                var sp = CharAnim.PortraitFor(sheets, data, cls, -1, 0, 0);
+                if (sp != null) GuiBatch.DrawTexture(new Rect(row.x + 4f, row.center.y - 16f, 32f, 32f), sp.texture, ScaleMode.ScaleToFit);
+            }
+            Color nameColor = !f.Online ? FriendOffline : FriendInMyParty(f.Name) != null ? FriendInParty : FriendOnline;
+            HudArt.Text(new Rect(row.x + 48f, row.center.y - 15f + 2f, 120f, 30f), f.Name, 18f, nameColor, TextAnchor.MiddleLeft, HudArt.Look.Plain, 12f);
+        }
+
+        private static Rect SlotButton(Rect row, int fromRight, int count)
+        {
+            return new Rect(row.xMax - 5f - (count - fromRight) * 22f, row.center.y - 11f, 22f, 22f);
+        }
+
+        private void DrawInviteSlot(Rect row, FriendInfo f, Vector2 mouse, Event e, ref string tip, ref FriendInfo tipFriend)
+        {
+            bool over = row.Contains(mouse);
+            if (e.type == EventType.Repaint) PfSlice(row, over ? "characters_list_invite_active" : "characters_list_invite", 15, 4, 7, 4, Color.white);
+            FriendHead(row, f);
+            string name = f.Name;
+            bool party = FriendPartyInvite(socialMe);
+            int count = party ? 4 : 3, at = 0;
+            var shown = new List<string>();
+            if (party)
+            {
+                shown.Add("Party");
+                if (GuildButton(SlotButton(row, at++, count), "icon_heart", false, mouse, e, "Invite player to your party", ref tip)) host.Send(new PartyInvitePacket { Name = name });
+            }
+            shown.Add("Accept");
+            if (GuildButton(SlotButton(row, at++, count), "icon_accept", false, mouse, e, "Accept", ref tip)) FriendCall("acceptRequest", name, null);
+            shown.Add("Remove");
+            if (GuildButton(SlotButton(row, at++, count), "icon_remove", false, mouse, e, "Reject", ref tip)) FriendCall("rejectRequest", name, null);
+            shown.Add("Block");
+            if (GuildButton(SlotButton(row, at, count), "icon_ignore", false, mouse, e, "Block", ref tip))
+                Confirm("Are you sure you want to block this person forever?", "Block", () => FriendCall("blockRequest", name, "Invitations and messages from this player are now blocked."));
+            if (over && tip == null && mouse.x < row.xMax - 5f - count * 22f) tipFriend = f;
+        }
+
+        private void DrawFriendSlot(Rect row, FriendInfo f, Vector2 mouse, Event e, ref string tip, ref FriendInfo tipFriend)
+        {
+            bool over = row.Contains(mouse);
+            if (e.type == EventType.Repaint) PfSlice(row, "characters_list_normal", 64, 4, 4, 4, Color.white);
+            FriendHead(row, f);
+            string name = f.Name;
+            bool party = FriendPartyInvite(socialMe);
+            var member = f.Online ? FriendInMyParty(name) : null;
+            int count = 1 + (f.Online ? 1 : 0) + (member != null ? 1 : 0) + (party ? 1 : 0), at = 0;
+            var shown = new List<string>();
+            if (f.Online)
+            {
+                shown.Add("Whisper");
+                if (GuildButton(SlotButton(row, at++, count), "icon_whisper", false, mouse, e, "Whisper", ref tip) && PrefillChat != null) PrefillChat("/tell " + name + " ");
+            }
+            if (member != null)
+            {
+                shown.Add("Join");
+                JoinMemberButton(SlotButton(row, at++, count), member, mouse, e);
+            }
+            if (party)
+            {
+                shown.Add("Party");
+                if (GuildButton(SlotButton(row, at++, count), "icon_heart", false, mouse, e, "Invite player to your party", ref tip)) host.Send(new PartyInvitePacket { Name = name });
+            }
+            shown.Add("Remove");
+            if (GuildButton(SlotButton(row, at, count), "icon_remove", false, mouse, e, "Remove friend", ref tip))
+                Confirm(string.Format("Are you sure you want to remove {0} from your friend list?", name), "Remove", () => FriendCall("removeFriend", name, null));
+            if (over && tip == null && mouse.x < row.xMax - 5f - count * 22f) tipFriend = f;
+        }
+
+        private void DrawFriendTooltip(FriendInfo f, Vector2 mouse)
+        {
+            string line = FriendLastSeen(f, DateTime.UtcNow);
+            var r = new Rect(mouse.x + 10f, mouse.y + 20f, 234f, 36f + (line.Length > 0 ? 32f : 0f));
+            if (r.yMax > Height - 4f) r.y = Height - 4f - r.height;
+            Fill(r, new Color32(0x2D, 0x2D, 0x2D, 255));
+            Fill(new Rect(r.x, r.y, r.width, 36f), new Color32(0x22, 0x22, 0x24, 255));
+            HudArt.Text(new Rect(r.x + 16f, r.y + 8f, r.width - 32f, 22f), f.Name, 18f, new Color32(0xCC, 0xCC, 0xCC, 255), TextAnchor.MiddleLeft, HudArt.Look.Plain, 12f);
+            if (line.Length > 0)
+                HudArt.Text(new Rect(r.x + 16f, r.y + 42f, r.width - 32f, 20f), line, 16f, new Color32(0x6C, 0x6C, 0x6C, 255), TextAnchor.MiddleLeft, HudArt.Look.Plain, 12f);
+            HudArt.Sliced(new Rect(r.x - 5f, r.y - 5f, r.width + 13f, r.height + 16f), "tooltip_shadow");
+            HudArt.Sliced(new Rect(r.x - 2f, r.y - 5f, r.width + 6f, r.height + 10f), "tooltip_small_normal");
+        }
+
+        internal static string FriendLastSeen(FriendInfo f, DateTime nowUtc)
+        {
+            if (f.Online || f.LastLogin == DateTime.MinValue) return "";
+            return "Last Seen: " + FriendAgo(nowUtc - f.LastLogin) + " ago!";
+        }
+
+        internal static string FriendAgo(TimeSpan t)
+        {
+            int total = (int)t.TotalSeconds, d = t.Days, h = t.Hours, m = t.Minutes;
+            Func<int, string, string, string> n = (v, one, many) => v + (v > 1 ? many : one);
+            if (total < 86400)
+            {
+                if (total < 3600) return total < 60 ? "less than a minute" : n(m, " minute", " minutes");
+                return m == 0 ? n(h, " hour", " hours") : n(h, " hour", " hours") + " and " + n(m, " minute", " minutes");
+            }
+            if (h == 0 && m == 0) return n(d, " day", " days");
+            if (m == 0) return n(d, " day", " days") + ", " + n(h, " hour", " hours");
+            return n(d, " day", " days") + ", " + n(h, " hour", " hours") + " and " + n(m, " minute", " minutes");
+        }
+
+    }
+}
+// Last modified by raymond at 12:52 AM EST December 6th, 2026

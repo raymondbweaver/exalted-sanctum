@@ -1,0 +1,2040 @@
+<Objects>
+  <Object type="0xe610" id="Sanctum SW Brick Wall">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x18</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe611" id="Sanctum XN GB Pretzel Fence WE M">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x19</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Rotation>90</Rotation>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe612" id="Sanctum XN GB Biscuit Fence N_S">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x1a</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe613" id="Sanctum XN GB Biscuit Fence W_E">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x1a</Index>
+    </Texture>
+    <Static />
+    <Rotation>90</Rotation>
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe614" id="Sanctum XN GB Pretzel Fence NS M">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x19</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe615" id="Sanctum XN Gift Small">
+    <Class>GameObject</Class>
+    <RandomTexture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x1f</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x20</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x21</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x22</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x23</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x24</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x25</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x26</Index>
+      </Texture>
+    </RandomTexture>
+    <Static />
+    <ShadowSize>0</ShadowSize>
+    <Size>90</Size>
+  </Object>
+  <Object type="0xe616" id="Sanctum XN Gift Medium">
+    <Class>GameObject</Class>
+    <RandomTexture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x27</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x28</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x29</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x2a</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x2b</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x2c</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x2d</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x2e</Index>
+      </Texture>
+    </RandomTexture>
+    <Static />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+  </Object>
+  <Object type="0xe617" id="Sanctum XN GB Dark Fence WE 02">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x1b</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <Rotation>90</Rotation>
+    <ShadowSize>0</ShadowSize>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe618" id="Sanctum XN GB Dark Fence NS 01">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x1c</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe619" id="Sanctum XN GB Dark Fence NS 02">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x1b</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe61a" id="Sanctum XN Ccane Pillar">
+    <Class>GameObject</Class>
+    <Model>Pillar</Model>
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0x2f</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+  </Object>
+  <Object type="0xe61b" id="Sanctum XN GB Dark Fence WE 01">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x1c</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <Rotation>90</Rotation>
+    <ShadowSize>0</ShadowSize>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe61c" id="Sanctum XN GBhouse S">
+    <Class>GameObject</Class>
+    <RandomTexture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x30</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x31</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x32</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x33</Index>
+      </Texture>
+    </RandomTexture>
+    <Static />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+  </Object>
+  <Object type="0xe61d" id="Sanctum XN Chair Tall">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x1d</Index>
+    </Texture>
+    <Static />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+  </Object>
+  <Object type="0xe61e" id="Sanctum XN Chair">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0x34</Index>
+    </Texture>
+    <Static />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+  </Object>
+  <Object type="0xe61f" id="Sanctum XN Roof Green R">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x1e</Index>
+    </Texture>
+    <Static />
+    <Rotation>90</Rotation>
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe620" id="Sanctum SW Fancy Column">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x1f</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe621" id="Sanctum XN GB Red">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x20</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe622" id="Sanctum XN Ginger Fence Pillar">
+    <Class>ConnectedWall</Class>
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0x35</Index>
+    </Texture>
+    <BaseIndent>0.4</BaseIndent>
+    <TopIndent>0.4</TopIndent>
+    <Height>1</Height>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <Connects />
+    <DisplayId>XN Ginger Fence Pillar</DisplayId>
+  </Object>
+  <Object type="0xe623" id="Sanctum XN Lantern Outdoor R2">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x21</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>100</ShadowSize>
+    <Size>100</Size>
+    <NoMiniMap />
+    <ShadowColor>0xFFEF96</ShadowColor>
+  </Object>
+  <Object type="0xe624" id="Sanctum XN Wall Icicle R">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x22</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe625" id="Sanctum XN Wall Icicle L">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x23</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe626" id="Sanctum XN Gift Big 04">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x24</Index>
+    </Texture>
+    <Static />
+    <ShadowSize>0</ShadowSize>
+    <Size>90</Size>
+  </Object>
+  <Object type="0xe627" id="Sanctum XN GB Ccane White S">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0x36</Index>
+    </Texture>
+    <Static />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+  </Object>
+  <Object type="0xe628" id="Sanctum XN Lantern Red">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x25</Index>
+    </Texture>
+    <Static />
+    <Animation sync="true" prob="1" period=".4">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x26</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x25</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>80</ShadowSize>
+    <Size>80</Size>
+    <NoMiniMap />
+    <ShadowColor>0xFFEF96</ShadowColor>
+  </Object>
+  <Object type="0xe629" id="Sanctum XN GB Smore">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x27</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe62a" id="Sanctum AN BFoRpl UM">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0x37</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x37</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x38</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x39</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x3a</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe62b" id="Sanctum SW Pillar Bow">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x28</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <Size>90</Size>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe62c" id="Sanctum SW Candy Canes">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x29</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <Size>90</Size>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe62d" id="Sanctum XN GB CCane White">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x2a</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe62e" id="Sanctum XN Lantern Outdoor R">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x2b</Index>
+    </Texture>
+    <Static />
+    <Animation sync="true" prob="1" period=".6">
+      <Frame time="0.3">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x2b</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.3">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x2c</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>100</ShadowSize>
+    <Size>100</Size>
+    <NoMiniMap />
+    <ShadowColor>0xFFEF96</ShadowColor>
+  </Object>
+  <Object type="0xe62f" id="Sanctum SW Toy Present">
+    <Class>GameObject</Class>
+    <RandomTexture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x3b</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x3c</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x3d</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x3e</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x3f</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x40</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x41</Index>
+      </Texture>
+      <Texture>
+        <File>sanctumWinter8x8</File>
+        <Index>0x42</Index>
+      </Texture>
+    </RandomTexture>
+    <Static />
+    <OccupySquare />
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe630" id="Sanctum XN GB Cookie">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x2d</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe631" id="Sanctum XN Roof Green">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x1e</Index>
+    </Texture>
+    <Static />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe632" id="Sanctum AN BFoRpl ML">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0x43</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x43</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x44</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x45</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x46</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe633" id="Sanctum XN GB Biscuit">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x2e</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe634" id="Sanctum XN Gate Door NS L">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x2f</Index>
+    </Texture>
+    <Static />
+    <NoMiniMap />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe635" id="Sanctum XN Gate Door NS R">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x30</Index>
+    </Texture>
+    <Static />
+    <NoMiniMap />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe636" id="Sanctum XN Bow Small">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x31</Index>
+    </Texture>
+    <Static />
+    <ShadowSize>0</ShadowSize>
+    <NoMiniMap />
+    <Flying />
+    <Z>0.4</Z>
+  </Object>
+  <Object type="0xe637" id="Sanctum XN Wall Snowflake">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x32</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe638" id="Sanctum AN BrB Rt M">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x33</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Rotation>90</Rotation>
+  </Object>
+  <Object type="0xe639" id="Sanctum XN Bar Stool">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0x47</Index>
+    </Texture>
+    <Static />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+  </Object>
+  <Object type="0xe63a" id="Sanctum XN GB CCane Red Double">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x34</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe63b" id="Sanctum XN GB Lolipop">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x35</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe63c" id="Sanctum AN BFoRpl DM">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0x48</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period="0.8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x48</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x49</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x4a</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x4b</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe63d" id="Sanctum XN Gift Black">
+    <DisplayId>White Gift</DisplayId>
+    <Enemy />
+    <NoMiniMap />
+    <Class>GameObject</Class>
+    <Static />
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x36</Index>
+    </Texture>
+    <ShadowSize>0</ShadowSize>
+    <Size>80</Size>
+    <MaxHitPoints>3000</MaxHitPoints>
+    <Defense>0</Defense>
+    <Exp>25</Exp>
+    <HitSound>monster/default_hit</HitSound>
+    <DeathSound>monster/default_death</DeathSound>
+    <KillStat stat="StructureKills" />
+    <Labels>ENEMY,MINION</Labels>
+  </Object>
+  <Object type="0xe63e" id="Sanctum SW Brick Wall Wreath L">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x37</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe63f" id="Sanctum SW Brick Wall Wreath R">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x38</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe640" id="Sanctum SW Pillar Star">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x39</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <Size>90</Size>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe641" id="Sanctum XN Bow L NS">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x3a</Index>
+    </Texture>
+    <Static />
+    <ShadowSize>0</ShadowSize>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe642" id="Sanctum XN Bow L WE">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x3a</Index>
+    </Texture>
+    <Static />
+    <Rotation>90</Rotation>
+    <ShadowSize>0</ShadowSize>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe643" id="Sanctum XN Bow R NS">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x3b</Index>
+    </Texture>
+    <Static />
+    <ShadowSize>0</ShadowSize>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe644" id="Sanctum XN Bow R WE">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x3b</Index>
+    </Texture>
+    <Static />
+    <Rotation>90</Rotation>
+    <ShadowSize>0</ShadowSize>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe645" id="Sanctum XN Gate Decorated WE L">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x3c</Index>
+    </Texture>
+    <Static />
+    <Rotation>90</Rotation>
+    <NoMiniMap />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe646" id="Sanctum XN Gate Decorated WE R">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x3d</Index>
+    </Texture>
+    <Static />
+    <Rotation>90</Rotation>
+    <NoMiniMap />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe647" id="Sanctum XN Gift White">
+    <DisplayId>White Gift</DisplayId>
+    <Enemy />
+    <NoMiniMap />
+    <Class>GameObject</Class>
+    <Static />
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x3e</Index>
+    </Texture>
+    <ShadowSize>0</ShadowSize>
+    <Size>80</Size>
+    <MaxHitPoints>3000</MaxHitPoints>
+    <Defense>0</Defense>
+    <Exp>25</Exp>
+    <HitSound>monster/default_hit</HitSound>
+    <DeathSound>monster/default_death</DeathSound>
+    <KillStat stat="StructureKills" />
+    <Labels>ENEMY,MINION</Labels>
+  </Object>
+  <Object type="0xe648" id="Sanctum XN Market Shop 01">
+    <Class>GameObject</Class>
+    <Model>Large Monument 1</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x3f</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+  </Object>
+  <Object type="0xe649" id="Sanctum XN Market Shop 02">
+    <Class>GameObject</Class>
+    <Model>Large Monument 1</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x40</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+  </Object>
+  <Object type="0xe64a" id="Sanctum XN Market Shop 03">
+    <Class>GameObject</Class>
+    <Model>Large Monument 1</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x41</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+  </Object>
+  <Object type="0xe64b" id="Sanctum XN Market Shop 04">
+    <Class>GameObject</Class>
+    <Model>Large Monument 1</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x42</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+  </Object>
+  <Object type="0xe64c" id="Sanctum SW Rocking Chair">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x43</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>100</ShadowSize>
+    <Size>100</Size>
+  </Object>
+  <Object type="0xe64d" id="Sanctum XN GB CCane Sign">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x44</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe64e" id="Sanctum XN GB House 02">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x45</Index>
+    </Texture>
+    <Static />
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x45</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x46</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>120</Size>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe64f" id="Sanctum XN GB House 03">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x47</Index>
+    </Texture>
+    <Static />
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x47</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x48</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>120</Size>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe650" id="Sanctum XN Gate Decorated NS L">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x3c</Index>
+    </Texture>
+    <Static />
+    <NoMiniMap />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe651" id="Sanctum XN Gate Decorated NS R">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x3d</Index>
+    </Texture>
+    <Static />
+    <NoMiniMap />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe652" id="Sanctum XN Gift Big 06">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x49</Index>
+    </Texture>
+    <Static />
+    <ShadowSize>0</ShadowSize>
+    <Size>90</Size>
+  </Object>
+  <Object type="0xe653" id="Sanctum XN GiftFair">
+    <DisplayId>Gift Fair</DisplayId>
+    <Enemy />
+    <NoMiniMap />
+    <Class>GameObject</Class>
+    <Static />
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x4a</Index>
+    </Texture>
+    <ShadowSize>0</ShadowSize>
+    <Size>80</Size>
+    <MaxHitPoints>3000</MaxHitPoints>
+    <Defense>0</Defense>
+    <Exp>25</Exp>
+    <HitSound>monster/default_hit</HitSound>
+    <DeathSound>monster/default_death</DeathSound>
+    <KillStat stat="StructureKills" />
+    <Labels>ENEMY,MINION</Labels>
+  </Object>
+  <Object type="0xe654" id="Sanctum XN Market Shop 05">
+    <Class>GameObject</Class>
+    <Model>Large Monument 1</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x4b</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+  </Object>
+  <Object type="0xe655" id="Sanctum XN Market Shop 06">
+    <Class>GameObject</Class>
+    <Model>Large Monument 1</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x4c</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+  </Object>
+  <Object type="0xe656" id="Sanctum XN Market Shop 09">
+    <Class>GameObject</Class>
+    <Model>Large Monument 1</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x4d</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <Size>100</Size>
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe657" id="Sanctum XN Market Shop 10">
+    <Class>GameObject</Class>
+    <Model>Large Monument 1</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x4e</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <Size>100</Size>
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe658" id="Sanctum XN Roof Red R">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x4f</Index>
+    </Texture>
+    <Static />
+    <Rotation>90</Rotation>
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe659" id="Sanctum AN BrB Rt L">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x50</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Rotation>90</Rotation>
+  </Object>
+  <Object type="0xe65a" id="Sanctum AN BrB Rt R">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x51</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Rotation>90</Rotation>
+  </Object>
+  <Object type="0xe65b" id="Sanctum XN CandyBox">
+    <DisplayId>Box of Candy</DisplayId>
+    <Enemy />
+    <NoMiniMap />
+    <Class>GameObject</Class>
+    <Static />
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x52</Index>
+    </Texture>
+    <ShadowSize>0</ShadowSize>
+    <Size>80</Size>
+    <MaxHitPoints>3000</MaxHitPoints>
+    <Defense>0</Defense>
+    <Exp>25</Exp>
+    <HitSound>monster/default_hit</HitSound>
+    <DeathSound>monster/default_death</DeathSound>
+    <KillStat stat="StructureKills" />
+    <Labels>ENEMY,MINION</Labels>
+  </Object>
+  <Object type="0xe65c" id="Sanctum XN Decor Ball R">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x53</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>60</Size>
+    <Flying />
+    <Z>0.5</Z>
+  </Object>
+  <Object type="0xe65d" id="Sanctum XN GB Deer Small">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x54</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe65e" id="Sanctum XN GB House 01">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x55</Index>
+    </Texture>
+    <Static />
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x55</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x56</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>120</Size>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe65f" id="Sanctum XN GB House 04">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x57</Index>
+    </Texture>
+    <Static />
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x57</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x58</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>120</Size>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe660" id="Sanctum XN GB House 07">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x59</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>120</Size>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe661" id="Sanctum XN GB House 08">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x5a</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>120</Size>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe662" id="Sanctum XN GB House 09">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x5b</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>120</Size>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe663" id="Sanctum XN Market Shop 07">
+    <Class>GameObject</Class>
+    <Model>Large Monument 1</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x5c</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+  </Object>
+  <Object type="0xe664" id="Sanctum XN Market Shop 08">
+    <Class>GameObject</Class>
+    <Model>Large Monument 1</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x5d</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <Size>100</Size>
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe665" id="Sanctum XN Ribbon L NS">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x5e</Index>
+    </Texture>
+    <Static />
+    <ShadowSize>0</ShadowSize>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe666" id="Sanctum XN Ribbon L WE">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x5e</Index>
+    </Texture>
+    <Static />
+    <Rotation>90</Rotation>
+    <ShadowSize>0</ShadowSize>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe667" id="Sanctum XN Wall Curtain L">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x5f</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe668" id="Sanctum XN Wall Curtain R">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x60</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe669" id="Sanctum XN Wall Painting 1 L">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x61</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe66a" id="Sanctum XN Wall Painting 1 R">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x62</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe66b" id="Sanctum XN Wall Painting 2 L">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x63</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe66c" id="Sanctum XN Wall Painting 2 R">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x64</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe66d" id="Sanctum XN Wall Wreath L">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x65</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe66e" id="Sanctum XN Wall Wreath R">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x66</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe66f" id="Sanctum SW Brick Col L">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x67</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x67</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x68</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x69</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x68</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe670" id="Sanctum SW Brick Col R">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x6a</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x6a</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x6b</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x6c</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x6b</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe671" id="Sanctum SW Brick Wall Clock L">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x6d</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe672" id="Sanctum SW Brick Wall Clock R">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x6e</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe673" id="Sanctum SW Dark Wood FP1">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0x4c</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x4c</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x4d</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x4e</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe674" id="Sanctum SW Dark Wood FP2">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0x4f</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x4f</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x50</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x51</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe675" id="Sanctum SW Dark Wood FP3">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0x52</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x52</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x53</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x54</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe676" id="Sanctum SW Dark Wood FP4">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0x55</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x55</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x56</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x57</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe677" id="Sanctum SW Dark Wood FP5">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0x58</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x58</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x59</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x5a</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe678" id="Sanctum SW Dark Wood FP6">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Texture>
+      <File>sanctumWinter8x8</File>
+      <Index>0x5b</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x5b</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x5c</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter8x8</File>
+          <Index>0x5d</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+  </Object>
+  <Object type="0xe679" id="Sanctum SW Decorated Col L">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x6f</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe67a" id="Sanctum SW Decorated Col R">
+    <Class>GameObject</Class>
+    <Model>Candy Col Whole</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x70</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe67b" id="Sanctum XN Bow Ccane">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x71</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>60</Size>
+    <Flying />
+    <Z>1.2</Z>
+  </Object>
+  <Object type="0xe67c" id="Sanctum XN Carousel">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x72</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".4">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x72</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x73</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x74</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x75</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x76</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x77</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x78</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x79</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x7a</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x7b</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+  </Object>
+  <Object type="0xe67d" id="Sanctum XN Ccane Heart">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x7c</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>60</Size>
+    <Flying />
+    <Z>1.2</Z>
+  </Object>
+  <Object type="0xe67e" id="Sanctum XN GB Deer Big">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x7d</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe67f" id="Sanctum XN GB Gate L">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x7e</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <Rotation>45</Rotation>
+    <ShadowSize>0</ShadowSize>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe680" id="Sanctum XN GB Gate R">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x7f</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <Rotation>135</Rotation>
+    <ShadowSize>0</ShadowSize>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe681" id="Sanctum XN GB House 06">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x80</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <FullOccupy />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>120</Size>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe682" id="Sanctum XN GB Sign">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x81</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".8">
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x81</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>sanctumWinter16x16</File>
+          <Index>0x82</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+    <NoMiniMap />
+  </Object>
+  <Object type="0xe683" id="Sanctum XN Gate Bow NS L">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x83</Index>
+    </Texture>
+    <Static />
+    <NoMiniMap />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe684" id="Sanctum XN Gate Bow NS R">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x84</Index>
+    </Texture>
+    <Static />
+    <NoMiniMap />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe685" id="Sanctum XN Gate Bow WE L">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x83</Index>
+    </Texture>
+    <Static />
+    <Rotation>90</Rotation>
+    <NoMiniMap />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe686" id="Sanctum XN Gate Bow WE R">
+    <Class>GameObject</Class>
+    <Model>Gate</Model>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x84</Index>
+    </Texture>
+    <Static />
+    <Rotation>90</Rotation>
+    <NoMiniMap />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+  <Object type="0xe687" id="Sanctum XN Gift Big 01">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x85</Index>
+    </Texture>
+    <Static />
+    <ShadowSize>0</ShadowSize>
+    <Size>90</Size>
+  </Object>
+  <Object type="0xe688" id="Sanctum XN Gift Big 03">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x86</Index>
+    </Texture>
+    <Static />
+    <ShadowSize>0</ShadowSize>
+    <Size>90</Size>
+  </Object>
+  <Object type="0xe689" id="Sanctum XN Tent">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>sanctumWinter16x16</File>
+      <Index>0x87</Index>
+    </Texture>
+    <Static />
+    <OccupySquare />
+    <EnemyOccupySquare />
+    <ShadowSize>0</ShadowSize>
+    <Size>100</Size>
+    <NoMiniMap />
+  </Object>
+</Objects>
+<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->

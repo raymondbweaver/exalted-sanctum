@@ -1,0 +1,26 @@
+main.wide { width: min(760px, calc(100vw - 40px)); }
+h2 { font-size: 18px; margin-top: 32px; color: #e8b838; }
+textarea { box-sizing: border-box; width: 100%; border-radius: 4px; padding: 12px; font: inherit; background: #170e26; border: 1px solid #3d2a5e; color: #ece6f5; resize: vertical; }
+textarea:focus-visible { outline: 2px solid #f6d65a; outline-offset: 3px; }
+#current { margin-top: 10px; }
+#current img, #list img.picture { display: block; width: 240px; max-width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; border: 1px solid #3d2a5e; }
+label.check { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 400; }
+label.check input { width: auto; margin: 0; }
+#list img.picture { margin: 8px 0; }
+.hint { font-size: 13px; color: #a99cc0; margin: 4px 0 0; }
+.who { display: flex; align-items: center; gap: 12px; color: #a99cc0; }
+.buttons { display: flex; gap: 12px; }
+button.secondary { background: #3d2a5e; border-color: #3d2a5e; color: #ece6f5; }
+button.link { width: auto; margin: 0; padding: 4px 10px; background: #3d2a5e; border-color: #3d2a5e; color: #ece6f5; font-weight: 400; }
+button.danger { background: #c24a5a; border-color: #8a2f3a; color: #fff; }
+#list { list-style: none; padding: 0; margin: 12px 0 0; }
+#list li { border: 1px solid #3d2a5e; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; background: #1c1130; }
+#list li.shown { border-left: 4px solid #e8b838; }
+#list .head { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; }
+#list .title { font-weight: 700; overflow-wrap: anywhere; }
+#list .date { font-size: 13px; color: #a99cc0; white-space: nowrap; }
+#list .text { margin: 6px 0; overflow-wrap: anywhere; }
+#list .meta { font-size: 13px; color: #a99cc0; overflow-wrap: anywhere; }
+#list .actions { display: flex; gap: 8px; margin-top: 8px; }
+#list .actions button { width: auto; margin: 0; padding: 6px 14px; }
+/* Last modified by raymond at 12:52 AM EST December 6th, 2026 */

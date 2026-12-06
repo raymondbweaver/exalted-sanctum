@@ -1,0 +1,10 @@
+CREATE DATABASE IF NOT EXISTS `rotmg` DEFAULT CHARACTER SET utf8;
+
+CREATE USER IF NOT EXISTS 'exaltedsanctum'@'localhost' IDENTIFIED BY 'CHANGE_ME';
+CREATE USER IF NOT EXISTS 'exaltedsanctum'@'127.0.0.1' IDENTIFIED BY 'CHANGE_ME';
+GRANT ALL PRIVILEGES ON `rotmg`.* TO 'exaltedsanctum'@'localhost';
+GRANT ALL PRIVILEGES ON `rotmg`.* TO 'exaltedsanctum'@'127.0.0.1';
+FLUSH PRIVILEGES;
+
+SET GLOBAL sql_mode = '';
+-- Last modified by raymond at 12:52 AM EST December 6th, 2026

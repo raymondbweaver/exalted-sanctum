@@ -1,0 +1,963 @@
+﻿<Objects>
+
+  <Object type="0x023b" id="Test Chicken">
+    <Group>Test Chickens</Group>
+    <Enemy />
+    <Class>Character</Class>
+    <Texture>
+      <File>lofiChar8x8</File><Index>0xcd</Index>
+    </Texture>
+    <HitSound>monster/chicken_hit</HitSound>
+    <DeathSound>monster/chicken_death</DeathSound>
+    <Sound id="0">monster/chicken_hit</Sound>
+    <MaxHitPoints>300</MaxHitPoints>
+    <Projectile id="0">
+      <ObjectId>Cyan Magic</ObjectId>
+      <Speed>120</Speed>
+      <Damage>1</Damage>
+      <LifetimeMS>2000</LifetimeMS>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Green Star</ObjectId>
+      <Speed>80</Speed>
+      <Damage>1</Damage>
+      <ConditionEffect duration="3">Slowed</ConditionEffect>
+      <LifetimeMS>2000</LifetimeMS>
+    </Projectile>
+    <Size>100</Size>
+    <Defense>0</Defense>
+    <XpMult>0.0</XpMult>
+
+  </Object>
+
+  <Object type="0x023c" id="Test Chicken Minions">
+    <Group>Test Chickens</Group>
+    <Enemy />
+    <Class>Character</Class>
+    <Texture>
+      <File>lofiChar8x8</File><Index>0xcd</Index>
+    </Texture>
+    <HitSound>monster/chicken_hit</HitSound>
+    <DeathSound>monster/chicken_death</DeathSound>
+    <MaxHitPoints>300</MaxHitPoints>
+    <Projectile id="0">
+      <ObjectId>Cyan Magic</ObjectId>
+      <Speed>120</Speed>
+      <Damage>1</Damage>
+      <LifetimeMS>2000</LifetimeMS>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Green Star</ObjectId>
+      <Speed>80</Speed>
+      <Damage>1</Damage>
+      <ConditionEffect duration="3">Slowed</ConditionEffect>
+      <LifetimeMS>2000</LifetimeMS>
+    </Projectile>
+    <Size>60</Size>
+    <Defense>0</Defense>
+    <XpMult>0.0</XpMult>
+
+  </Object>
+
+  <Object type="0x01ff" id="Sheep">
+    <Group>Sheep</Group>
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>chars8x8rBeach</File><Index>0</Index>
+    </AnimatedTexture>
+    <Size>100</Size>
+    <XpMult>0.0</XpMult>
+  </Object>
+
+  <Object type="0x0500" id="Loot Bag 0">
+    <DisplayId>Loot Bag</DisplayId>
+    <Class>Container</Class>
+    <Container />
+    <CanPutNormalObjects />
+    <Loot />
+    <Texture>
+      <File>exaltLofiObj4</File><Index>0xd0</Index>
+    </Texture>
+    <Size>80</Size>
+    <SlotTypes>0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+  </Object>
+  <Object type="0x0501" id="Treasure Chest">
+    <Class>Container</Class>
+    <Container />
+    <CanPutNormalObjects />
+    <Texture>
+      <File>lofiObj</File><Index>0x02</Index>
+    </Texture>
+    <SlotTypes>0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+  </Object>
+  <Object type="0x0502" id="Gravestone">
+    <Class>Container</Class>
+    <Container />
+    <ShowName />
+    <CanPutNormalObjects />
+    <Texture>
+      <File>lofiObj</File><Index>0x13</Index>
+    </Texture>
+    <SlotTypes>0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+  </Object>
+  <Object type="0x0503" id="Soulbound Loot Bag">
+    <Class>Container</Class>
+    <Container />
+    <CanPutNormalObjects />
+    <CanPutSoulboundObjects />
+    <Loot />
+    <Texture>
+      <File>exaltLofiObj4</File><Index>0xd2</Index>
+    </Texture>
+    <Size>80</Size>
+    <SlotTypes>0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+  </Object>
+  <Object type="0x0504" id="Vault Chest">
+    <Class>VaultContainer</Class>
+    <Container />
+    <CanPutNormalObjects />
+    <CanPutSoulboundObjects />
+    <Texture>
+      <File>exaltLofiObj2</File><Index>0x0e</Index>
+    </Texture>
+    <SlotTypes>0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+  </Object>
+  <Object type="0x0506" id="Loot Bag 1">
+    <DisplayId>Loot Bag</DisplayId>
+    <Class>Container</Class>
+    <Container />
+    <CanPutNormalObjects />
+    <Loot />
+    <Texture>
+      <File>exaltLofiObj4</File><Index>0xd1</Index>
+    </Texture>
+    <Size>80</Size>
+    <SlotTypes>0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+  </Object>
+  <Object type="0x0507" id="Loot Bag 2">
+    <DisplayId>Loot Bag</DisplayId>
+    <Class>Container</Class>
+    <Container />
+    <CanPutNormalObjects />
+    <CanPutSoulboundObjects />
+    <Loot />
+    <Texture>
+      <File>exaltLofiObj4</File><Index>0xd2</Index>
+    </Texture>
+    <Size>80</Size>
+    <SlotTypes>0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+  </Object>
+  <Object type="0x0508" id="Loot Bag 3">
+    <DisplayId>Loot Bag</DisplayId>
+    <Class>Container</Class>
+    <Container />
+    <CanPutNormalObjects />
+    <CanPutSoulboundObjects />
+    <Loot />
+    <Texture>
+      <File>exaltLofiObj4</File><Index>0xd3</Index>
+    </Texture>
+    <Size>80</Size>
+    <SlotTypes>0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+  </Object>
+  <Object type="0x0509" id="Loot Bag 4">
+    <DisplayId>Loot Bag</DisplayId>
+    <Class>Container</Class>
+    <Container />
+    <CanPutNormalObjects />
+    <CanPutSoulboundObjects />
+    <Loot />
+    <Texture>
+      <File>exaltLofiObj4</File><Index>0xd5</Index>
+    </Texture>
+    <Size>80</Size>
+    <SlotTypes>0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+  </Object>
+  <Object type="0x050B" id="Loot Bag 5">
+    <DisplayId>Loot Bag</DisplayId>
+    <Class>Container</Class>
+    <Container />
+    <CanPutNormalObjects />
+    <CanPutSoulboundObjects />
+    <Loot />
+    <Texture>
+      <File>exaltLofiObj4</File><Index>0xd6</Index>
+    </Texture>
+    <Size>80</Size>
+    <SlotTypes>0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+  </Object>
+  <Object type="0x050C" id="Loot Bag 6">
+    <DisplayId>Loot Bag</DisplayId>
+    <Class>Container</Class>
+    <Container />
+    <CanPutNormalObjects />
+    <CanPutSoulboundObjects />
+    <Loot />
+    <MinimapIcon color="0xFFFFFF" piece="LootBag" />
+    <Texture>
+      <File>exaltLofiObj4</File><Index>0xd9</Index>
+    </Texture>
+    <Size>80</Size>
+    <SlotTypes>0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+  </Object>
+  <Object type="0x050E" id="Loot Bag 7">
+    <DisplayId>Loot Bag</DisplayId>
+    <Class>Container</Class>
+    <Container />
+    <CanPutNormalObjects />
+    <CanPutSoulboundObjects />
+    <Loot />
+    <Texture>
+      <File>exaltLofiObj4</File><Index>0xd4</Index>
+    </Texture>
+    <Size>80</Size>
+    <SlotTypes>0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+  </Object>
+  <Object type="0x050F" id="Loot Bag 8">
+    <DisplayId>Loot Bag</DisplayId>
+    <Class>Container</Class>
+    <Container />
+    <CanPutNormalObjects />
+    <CanPutSoulboundObjects />
+    <Loot />
+    <Texture>
+      <File>exaltLofiObj4</File><Index>0xd7</Index>
+    </Texture>
+    <Size>80</Size>
+    <SlotTypes>0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+  </Object>
+  <Object type="0x06AC" id="Loot Bag 9">
+    <DisplayId>Loot Bag</DisplayId>
+    <Class>Container</Class>
+    <Container />
+    <CanPutNormalObjects />
+    <CanPutSoulboundObjects />
+    <Loot />
+    <Texture>
+      <File>exaltLofiObj4</File><Index>0xd8</Index>
+    </Texture>
+    <Size>80</Size>
+    <SlotTypes>0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+  </Object>
+
+  <Object type="0x0700" id="Dungeon Portal">
+    <Class>Portal</Class>
+    <IntergamePortal />
+    <Texture>
+      <File>lofiEnvironment</File><Index>0x7c</Index>
+    </Texture>
+  </Object>
+  <Object type="0x0703" id="Portal of Cowardice">
+    <Class>Portal</Class>
+    <IntergamePortal />
+    <Texture>
+      <File>lofiEnvironment</File><Index>0x7c</Index>
+    </Texture>
+    <SpawnPoint />
+  </Object>
+  <Object type="0x0704" id="Realm Portal">
+    <Class>Portal</Class>
+    <IntergamePortal />
+    <Texture>
+      <File>lofiEnvironment</File><Index>0x7c</Index>
+    </Texture>
+  </Object>
+  <Object type="0x070d" id="Glowing Portal of Cowardice">
+    <Class>Portal</Class>
+    <IntergamePortal />
+    <Texture>
+      <File>exaltLofiEnvironment2</File><Index>0x36</Index>
+    </Texture>
+    <SpawnPoint />
+  </Object>
+  <Object type="0x070e" id="Glowing Realm Portal">
+    <Class>Portal</Class>
+    <IntergamePortal />
+    <Texture>
+      <File>exaltLofiEnvironment2</File><Index>0x36</Index>
+    </Texture>
+  </Object>
+  <Object type="0x070f" id="Invisible Placeholder">
+    <Class>Character</Class>
+    <Texture>
+      <File>lofiChar8x8</File><Index>0xb5</Index>
+    </Texture>
+    <NoMiniMap />
+    <Size>0</Size>
+  </Object>
+  <Object type="0x0711" id="Trap">
+    <Class>Character</Class>
+    <Texture>
+      <File>lofiEnvironment</File><Index>0xff</Index>
+    </Texture>
+    <Size>0</Size>
+    <Z>-0.2</Z>
+    <NoMiniMap />
+  </Object>
+  <Object type="0x0712" id="Nexus Portal">
+    <DisplayId>Nexus</DisplayId>
+    <Class>Portal</Class>
+    <Size>80</Size>
+    <IntergamePortal />
+    <NexusPortal />
+    <HelperDialog title="The Realm">Enter the Realm and begin your adventure. Defeat monsters, conquer Dungeons, teleport to other players, and claim valuable loot. Death is permanent, but you can return to safety at any time using your Escape to Nexus key ({0} by default). Clear enough enemies to close the portal and you may earn a one-way ticket to the almighty Oryx castle.</HelperDialog>
+    <Texture>
+      <File>exaltLofiChar216x16</File><Index>0x3f</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x0715" id="Decoy">
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>exaltPlayers</File><Index>11</Index>
+    </AnimatedTexture>
+    <Friendly />
+    <CanUseTexes />
+    <NoMiniMap />
+  </Object>
+
+  <Object type="0x0717" id="Pirate Cave Portal">
+    <DisplayId>Pirate Cave</DisplayId>
+    <Class>Portal</Class>
+    <IntergamePortal />
+    <DungeonName>Pirate Cave</DungeonName>
+    <Texture>
+      <File>lofiEnvironment</File><Index>0x7c</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x0718" id="Snake Pit Portal">
+    <DisplayId>Snake Pit</DisplayId>
+    <Class>Portal</Class>
+    <IntergamePortal />
+    <DungeonName>Snake Pit</DungeonName>
+
+    <Texture>
+      <File>spiderDenObjects8x8</File>
+      <Index>0xb2</Index>
+    </Texture>
+    <Animation prob="1" period="0">
+      <Frame time="1.2">
+        <Texture>
+          <File>spiderDenObjects8x8</File>
+          <Index>0xb2</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.3">
+        <Texture>
+          <File>spiderDenObjects8x8</File>
+          <Index>0xb3</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.3">
+        <Texture>
+          <File>spiderDenObjects8x8</File>
+          <Index>0xb4</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.3">
+        <Texture>
+          <File>spiderDenObjects8x8</File>
+          <Index>0xb5</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.3">
+        <Texture>
+          <File>spiderDenObjects8x8</File>
+          <Index>0xb4</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.3">
+        <Texture>
+          <File>spiderDenObjects8x8</File>
+          <Index>0xb5</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.3">
+        <Texture>
+          <File>spiderDenObjects8x8</File>
+          <Index>0xb6</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+
+  </Object>
+
+  <Object type="0x0719" id="Spider Den Portal">
+    <DisplayId>Spider Den</DisplayId>
+    <Class>Portal</Class>
+    <IntergamePortal />
+    <DungeonName>Spider Den</DungeonName>
+    <Texture>
+      <File>spiderDenObjects8x8</File><Index>0xb1</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x071a" id="Undead Lair Portal">
+    <DisplayId>Undead Lair</DisplayId>
+    <Class>Portal</Class>
+    <IntergamePortal />
+    <DungeonName>Undead Lair</DungeonName>
+
+    <Texture>
+      <File>spiderDenObjects8x8</File>
+      <Index>0xb7</Index>
+    </Texture>
+    <Animation prob="1" period="0">
+      <Frame time="0.1">
+        <Texture>
+          <File>spiderDenObjects8x8</File>
+          <Index>0xb7</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.1">
+        <Texture>
+          <File>spiderDenObjects8x8</File>
+          <Index>0xb8</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.1">
+        <Texture>
+          <File>spiderDenObjects8x8</File>
+          <Index>0xb9</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.1">
+        <Texture>
+          <File>spiderDenObjects8x8</File>
+          <Index>0xba</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+  </Object>
+
+  <Object type="0x071b" id="Abyss of Demons Portal">
+    <DisplayId>Abyss of Demons</DisplayId>
+    <Class>Portal</Class>
+    <IntergamePortal />
+    <DungeonName>Abyss of Demons</DungeonName>
+    <Texture>
+      <File>spiderDenObjects8x8</File><Index>0xbb</Index>
+    </Texture>
+    <Animation prob="1" period="0">
+      <Frame time="1.5">
+        <Texture>
+          <File>spiderDenObjects8x8</File><Index>0xbb</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.1">
+        <Texture>
+          <File>spiderDenObjects8x8</File><Index>0xbc</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.1">
+        <Texture>
+          <File>spiderDenObjects8x8</File><Index>0xbd</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.1">
+        <Texture>
+          <File>spiderDenObjects8x8</File><Index>0xbe</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.1">
+        <Texture>
+          <File>spiderDenObjects8x8</File><Index>0xbf</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+  </Object>
+
+  <Object type="0x071c" id="Random Realm Portal" ext="true">
+    <Class>Portal</Class>
+    <IntergamePortal />
+    <DungeonName>Random Realm</DungeonName>
+    <Texture>
+      <File>exaltLofiEnvironment2</File><Index>0x36</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x071d" id="Portal to Nexus">
+    <Class>Portal</Class>
+    <IntergamePortal />
+    <DungeonName>Nexus</DungeonName>
+    <Texture>
+      <File>exaltLofiEnvironment2</File><Index>0x36</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x071e" id="Kitchen Portal">
+    <DisplayId>Kitchen</DisplayId>
+    <Class>Portal</Class>
+    <IntergamePortal />
+    <DungeonName>Kitchen</DungeonName>
+    <Texture>
+      <File>lofiEnvironment</File><Index>0x7c</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x0720" id="Vault Portal">
+    <DisplayId>Vault</DisplayId>
+    <Class>Portal</Class>
+    <IntergamePortal />
+    <DungeonName>Vault</DungeonName>
+    <Texture>
+      <File>exaltLofiEnvironment3</File><Index>0xf8</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x0721" id="Locked Wine Cellar Portal">
+    <DisplayId>Locked Wine Cellar</DisplayId>
+    <Class>Portal</Class>
+    <LockedPortal />
+    <Texture>
+      <File>exaltLofiEnvironment</File><Index>0x7d</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x0723" id="Gravestone 1">
+    <Class>GameObject</Class>
+    <ShowName />
+    <Texture>
+      <File>lofiChar28x8</File><Index>0x6c</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x0724" id="Gravestone 2">
+    <Class>GameObject</Class>
+    <ShowName />
+    <Texture>
+      <File>lofiChar28x8</File><Index>0x6d</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x0725" id="Gravestone 3">
+    <Class>GameObject</Class>
+    <ShowName />
+    <Texture>
+      <File>lofiChar28x8</File><Index>0x6e</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x0726" id="Gravestone 4">
+    <Class>GameObject</Class>
+    <ShowName />
+    <Texture>
+      <File>lofiChar28x8</File><Index>0x6f</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x0727" id="Gravestone 5">
+    <Class>GameObject</Class>
+    <ShowName />
+    <Texture>
+      <File>lofiChar216x16</File><Index>0x13</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x0728" id="Gravestone 6">
+    <Class>GameObject</Class>
+    <ShowName />
+    <Texture>
+      <File>lofiChar216x16</File><Index>0x14</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x0729" id="Gravestone 7">
+    <Class>GameObject</Class>
+    <ShowName />
+    <Texture>
+      <File>lofiChar216x16</File><Index>0x15</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x072a" id="Gravestone 8">
+    <Class>GameObject</Class>
+    <ShowName />
+    <Texture>
+      <File>lofiChar216x16</File><Index>0x16</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x072b" id="Gravestone 9">
+    <Class>GameObject</Class>
+    <ShowName />
+    <Texture>
+      <File>lofiChar216x16</File><Index>0x17</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x072c" id="Gravestone 10">
+    <Class>GameObject</Class>
+    <ShowName />
+    <Texture>
+      <File>lofiChar216x16</File><Index>0x27</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x072d" id="Gravestone 11">
+    <Class>GameObject</Class>
+    <ShowName />
+    <Texture>
+      <File>lofiChar216x16</File><Index>0x3d</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x0734" id="Tomb of the Ancients Portal">
+    <DisplayId>Tomb of the Ancients</DisplayId>
+    <Class>Portal</Class>
+    <IntergamePortal />
+    <DungeonName>Tomb of the Ancients</DungeonName>
+    <Texture>
+      <File>exaltLofiEnvironment2</File>
+      <Index>0x9e</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x0735" id="Dreamscape Labyrinth Portal">
+    <Class>Portal</Class>
+    <IntergamePortal />
+    <DungeonName>Dreamscape Labyrinth</DungeonName>
+    <Texture>
+      <File>lofiEnvironment</File><Index>0x7c</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x01ca" id="Merchant">
+    <Class>Merchant</Class>
+    <Texture>
+      <File>exaltLofiObj2</File><Index>0x77</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x01c7" id="White Fountain">
+    <Class>GameObject</Class>
+    <Model>Tower</Model>
+    <Effect>Fountain</Effect>
+    <Texture>
+      <File>exaltLofiEnvironment2</File><Index>0x96</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x072f" id="Guild Hall Portal">
+    <DisplayId>Guild Hall</DisplayId>
+    <Class>GuildHallPortal</Class>
+    <IntergamePortal />
+    <DungeonName>Guild Hall</DungeonName>
+    <Texture>
+      <File>exaltLofiEnvironment2</File><Index>0x54</Index>
+    </Texture>
+    <ShadowSize>0</ShadowSize>
+  </Object>
+
+  <Object type="0x0730" id="Ocean Trench Portal">
+    <DisplayId>Ocean Trench</DisplayId>
+    <Class>Portal</Class>
+    <IntergamePortal />
+    <DungeonName>Ocean Trench</DungeonName>
+    <Texture>
+      <File>oceanTrenchObjects8x8</File>
+      <Index>418</Index>
+    </Texture>
+    <Size>100</Size>
+    <Animation period="0" prob="1">
+      <Frame time="1.0">
+        <Texture>
+          <File>oceanTrenchObjects8x8</File>
+          <Index>418</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.075">
+        <Texture>
+          <File>oceanTrenchObjects8x8</File>
+          <Index>508</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.075">
+        <Texture>
+          <File>oceanTrenchObjects8x8</File>
+          <Index>509</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.075">
+        <Texture>
+          <File>oceanTrenchObjects8x8</File>
+          <Index>510</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.075">
+        <Texture>
+          <File>oceanTrenchObjects8x8</File>
+          <Index>511</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.075">
+        <Texture>
+          <File>oceanTrenchObjects8x8</File>
+          <Index>512</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.075">
+        <Texture>
+          <File>oceanTrenchObjects8x8</File>
+          <Index>513</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.075">
+        <Texture>
+          <File>oceanTrenchObjects8x8</File>
+          <Index>514</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.075">
+        <Texture>
+          <File>oceanTrenchObjects8x8</File>
+          <Index>515</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.075">
+        <Texture>
+          <File>oceanTrenchObjects8x8</File>
+          <Index>516</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.075">
+        <Texture>
+          <File>oceanTrenchObjects8x8</File>
+          <Index>517</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.075">
+        <Texture>
+          <File>oceanTrenchObjects8x8</File>
+          <Index>518</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.075">
+        <Texture>
+          <File>oceanTrenchObjects8x8</File>
+          <Index>519</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.075">
+        <Texture>
+          <File>oceanTrenchObjects8x8</File>
+          <Index>520</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.075">
+        <Texture>
+          <File>oceanTrenchObjects8x8</File>
+          <Index>521</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.075">
+        <Texture>
+          <File>oceanTrenchObjects8x8</File>
+          <Index>522</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.075">
+        <Texture>
+          <File>oceanTrenchObjects8x8</File>
+          <Index>523</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.075">
+        <Texture>
+          <File>oceanTrenchObjects8x8</File>
+          <Index>524</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.075">
+        <Texture>
+          <File>oceanTrenchObjects8x8</File>
+          <Index>525</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.075">
+        <Texture>
+          <File>oceanTrenchObjects8x8</File>
+          <Index>526</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.075">
+        <Texture>
+          <File>oceanTrenchObjects8x8</File>
+          <Index>527</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+
+  </Object>
+
+  <Object type="0x0731" id="Ocean Vent">
+    <Class>GameObject</Class>
+    <DrawOnGround />
+    <Effect>Vent</Effect>
+    <Texture>
+      <File>exaltLofiEnvironment2</File><Index>0x26</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x0732" id="Spider Web">
+    <Class>SpiderWeb</Class>
+    <Model>Web</Model>
+    <RandomTexture>
+      <Texture>
+        <File>exaltLofiEnvironment2</File><Index>0xa4</Index>
+      </Texture>
+      <Texture>
+        <File>exaltLofiEnvironment2</File><Index>0xa5</Index>
+      </Texture>
+      <Texture>
+        <File>exaltLofiEnvironment2</File><Index>0xa6</Index>
+      </Texture>
+      <Texture>
+        <File>exaltLofiEnvironment2</File><Index>0xa7</Index>
+      </Texture>
+    </RandomTexture>
+    <Static />
+    <ShadowSize>0</ShadowSize>
+  </Object>
+
+  <Object type="0x0733" id="Forbidden Jungle Portal">
+    <DisplayId>Forbidden Jungle</DisplayId>
+    <Class>Portal</Class>
+    <IntergamePortal />
+    <DungeonName>Forbidden Jungle</DungeonName>
+    <Texture>
+      <File>exaltLofiEnvironment2</File><Index>0xa8</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x0736" id="Guild Hall Upgrade 1">
+    <DisplayId>Guild Hall Upgrade</DisplayId>
+    <Class>GuildMerchant</Class>
+    <Price>10000</Price>
+    <GuildItem>GuildHallUpgrade</GuildItem>
+    <GuildItemParam>Guild Hall 2</GuildItemParam>
+    <Description>This will make your Guild Hall larger and more attractive.  Note that this will take effect after the Guild Hall is empty for a few minutes.</Description>
+    <Texture>
+      <File>exaltLofiEnvironment3</File><Index>0x98</Index>
+    </Texture>
+    <OccupySquare />
+  </Object>
+
+  <Object type="0x0737" id="Guild Hall Upgrade 2">
+    <DisplayId>Guild Hall Upgrade</DisplayId>
+    <Class>GuildMerchant</Class>
+    <Price>100000</Price>
+    <GuildItem>GuildHallUpgrade</GuildItem>
+    <GuildItemParam>Guild Hall 3</GuildItemParam>
+    <Description>This will make your Guild Hall larger and more attractive.  Note that this will take effect after the Guild Hall is empty for a few minutes.</Description>
+    <Texture>
+      <File>exaltLofiEnvironment3</File><Index>0x98</Index>
+    </Texture>
+    <OccupySquare />
+  </Object>
+
+  <Object type="0x0738" id="Guild Hall Upgrade 3">
+    <DisplayId>Guild Hall Upgrade</DisplayId>
+    <Class>GuildMerchant</Class>
+    <Price>250000</Price>
+    <GuildItem>GuildHallUpgrade</GuildItem>
+    <GuildItemParam>Guild Hall 4</GuildItemParam>
+    <Description>This will make your Guild Hall larger and more attractive.  Note that this will take effect after the Guild Hall is empty for a few minutes.</Description>
+    <Texture>
+      <File>exaltLofiEnvironment3</File><Index>0x98</Index>
+    </Texture>
+    <OccupySquare />
+  </Object>
+
+  <Object type="0x0739" id="Manor of the Immortals Portal">
+    <DisplayId>Manor of the Immortals</DisplayId>
+    <Class>Portal</Class>
+    <IntergamePortal />
+    <DungeonName>Manor of the Immortals</DungeonName>
+    <Texture>
+      <File>exaltLofiEnvironment2</File><Index>0x4c</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0x073a" id="Cube">
+    <Class>GameObject</Class>
+    <Model>Cube</Model>
+  </Object>
+  <Object type="0x073b" id="Big Cube">
+    <Class>GameObject</Class>
+    <Model>Big Cube</Model>
+  </Object>
+  <Object type="0x073c" id="Ico">
+    <Class>GameObject</Class>
+    <Model>Ico</Model>
+  </Object>
+  <Object type="0x073d" id="Octa">
+    <Class>GameObject</Class>
+    <Model>Octa</Model>
+  </Object>
+  <Object type="0x073e" id="Pyramid">
+    <Class>GameObject</Class>
+    <Model>Pyramid</Model>
+  </Object>
+  <Object type="0x073f" id="Tetra">
+    <Class>GameObject</Class>
+    <Model>Tetra</Model>
+  </Object>
+  <Object type="0x0740" id="Dodec">
+    <Class>GameObject</Class>
+    <Model>Dodec</Model>
+  </Object>
+
+  <Object type="0x0741" id="Davy Jones' Locker Portal">
+    <DisplayId>Davy Jones' Locker</DisplayId>
+    <Class>Portal</Class>
+    <IntergamePortal />
+    <DungeonName>Davy Jones' Locker</DungeonName>
+    <Texture>
+      <File>exaltLofiObj3</File><Index>0x151</Index>
+    </Texture>
+    <Animation prob="1" period="2">
+
+      <Frame time="0.4">
+        <Texture>
+          <File>exaltLofiObj3</File><Index>0x151</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.4">
+        <Texture>
+          <File>exaltLofiObj3</File><Index>0x157</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.4">
+        <Texture>
+          <File>exaltLofiObj3</File><Index>0x158</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.4">
+        <Texture>
+          <File>exaltLofiObj3</File><Index>0x159</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.4">
+        <Texture>
+          <File>exaltLofiObj3</File><Index>0x15a</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+  </Object>
+
+  <Object type="0x0742" id="Beachzone Portal">
+    <DisplayId>Beachzone</DisplayId>
+    <Class>Portal</Class>
+    <IntergamePortal />
+    <DungeonName>Beachzone</DungeonName>
+    <Texture>
+      <File>lofiObj3</File><Index>0x192</Index>
+    </Texture>
+  </Object>
+
+  
+  
+</Objects>
+<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->

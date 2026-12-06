@@ -1,0 +1,1163 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{D791B2A2-F79D-4872-B6FF-EF5B4FE52ADA}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>wServer</RootNamespace>
+    <AssemblyName>wServer</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <TargetFrameworkProfile />
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <Prefer32Bit>false</Prefer32Bit>
+    <LangVersion>8.0</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\bin\Release\</OutputPath>
+    <DefineConstants>TRACE$(ExaltedSanctumTestDefine)</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+    <LangVersion>8.0</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Crypto, Version=1.7.4137.9688, Culture=neutral, PublicKeyToken=a4292a325f69b123, processorArchitecture=MSIL">
+      <HintPath>..\packages\BouncyCastle.1.7.0\lib\Net40-Client\BouncyCastle.Crypto.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Ionic.Zlib">
+      <HintPath>..\Ionic.Zlib.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=2.0.8.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\packages\log4net.2.0.8\lib\net45-full\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="MySql.Data, Version=6.9.8.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
+      <HintPath>..\packages\MySql.Data.6.9.8\lib\net45\MySql.Data.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=8.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.8.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.3\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Cors, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Cors.5.2.3\lib\net45\System.Web.Cors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.3\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.Cors, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Cors.5.2.3\lib\net45\System.Web.Http.Cors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="logic\behaviors\Allies.cs" />
+    <Compile Include="logic\behaviors\Followers.cs" />
+    <Compile Include="logic\behaviors\ApplySetpieces.cs" />
+    <Compile Include="logic\behaviors\ChangeGroundOnDeath.cs" />
+    <Compile Include="logic\behaviors\ChooseRandom.cs" />
+    <Compile Include="logic\behaviors\CopyDamageOnDeath.cs" />
+    <Compile Include="logic\behaviors\CrystalPrisoner.cs" />
+    <Compile Include="logic\behaviors\PassDamageOnDeath.cs" />
+    <Compile Include="logic\behaviors\InvisiToss.cs" />
+    <Compile Include="logic\behaviors\MoveTo.cs" />
+    <Compile Include="logic\behaviors\NexusHealHp.cs" />
+    <Compile Include="logic\behaviors\OceanTrench.cs" />
+    <Compile Include="logic\behaviors\OceanTrenchEnemies.cs" />
+    <Compile Include="logic\behaviors\OceanTrenchRooms.cs" />
+    <Compile Include="logic\behaviors\ThessalFight.cs" />
+    <Compile Include="logic\behaviors\TheVoid.cs" />
+    <Compile Include="logic\behaviors\TheNest.cs" />
+    <Compile Include="logic\behaviors\TombFight.cs" />
+    <Compile Include="logic\behaviors\FungalCavern.cs" />
+    <Compile Include="logic\behaviors\InfernalAbyss.cs" />
+    <Compile Include="logic\behaviors\ParasiteChambers.cs" />
+    <Compile Include="logic\behaviors\OnDeathBehavior.cs" />
+    <Compile Include="logic\behaviors\PlayerScale.cs" />
+    <Compile Include="logic\behaviors\EntityCount.cs" />
+    <Compile Include="logic\behaviors\If.cs" />
+    <Compile Include="logic\behaviors\HpRules.cs" />
+    <Compile Include="logic\behaviors\RemoveEntity.cs" />
+    <Compile Include="logic\behaviors\ReturnToSpawn.cs" />
+    <Compile Include="logic\behaviors\SwitchMusic.cs" />
+    <Compile Include="logic\behaviors\PlaySound.cs" />
+    <Compile Include="logic\behaviors\OnDeath.cs" />
+    <Compile Include="logic\behaviors\SpawnOnDeath.cs" />
+    <Compile Include="logic\behaviors\ToxicSewers.cs" />
+    <Compile Include="logic\ConditionalBehavior.cs" />
+    <Compile Include="logic\db\BehaviorDb.ShattersBlobombs.cs" />
+    <Compile Include="logic\db\BehaviorDb.Candyland.cs" />
+    <Compile Include="logic\db\BehaviorDb.Manor.cs" />
+    <Compile Include="logic\db\BehaviorDb.LostHalls.cs" />
+    <Compile Include="logic\db\BehaviorDb.MarbleColossus.cs" />
+    <Compile Include="logic\db\BehaviorDb.ToxicSewers.cs" />
+    <Compile Include="logic\db\BehaviorDb.IceCave.cs" />
+    <Compile Include="logic\db\BehaviorDb.Ocean.cs" />
+    <Compile Include="logic\db\BehaviorDb.OceanTrench.cs" />
+    <Compile Include="logic\db\BehaviorDb.Shaitan.cs" />
+    <Compile Include="logic\db\BehaviorDb.TheVoid.cs" />
+    <Compile Include="logic\db\BehaviorDb.Shatters.cs" />
+    <Compile Include="logic\db\BehaviorDb.SpriteWorld.cs" />
+    <Compile Include="logic\db\BehaviorDb.UndeadLair.cs" />
+    <Compile Include="logic\db\BehaviorDb.PuppetTheatre.cs" />
+    <Compile Include="logic\db\BehaviorDb.HauntedCemetery.cs" />
+    <Compile Include="logic\db\BehaviorDb.PuppetEncore.cs" />
+    <Compile Include="logic\db\BehaviorDb.SecludedThicket.cs" />
+    <Compile Include="logic\db\BehaviorDb.MoonlightVillage.cs" />
+    <Compile Include="logic\db\BehaviorDb.OryxmaniaArena.cs" />
+    <Compile Include="logic\db\BehaviorDb.OryxmaniaArena.Thessal.cs" />
+    <Compile Include="logic\db\BehaviorDb.OryxmaniaArena.Puppet.cs" />
+    <Compile Include="logic\db\BehaviorDb.OryxmaniaArena.O3.cs" />
+    <Compile Include="logic\db\BehaviorDb.OryxmaniaArena.Crab.cs" />
+    <Compile Include="logic\db\BehaviorDb.OryxmaniaArena.Cnidaria.cs" />
+    <Compile Include="logic\db\BehaviorDb.TheTavern.cs" />
+    <Compile Include="logic\db\BehaviorDb.Abyss.cs" />
+    <Compile Include="logic\db\BehaviorDb.DeadwaterDocks.cs" />
+    <Compile Include="logic\db\BehaviorDb.SpiderDen.cs" />
+    <Compile Include="logic\db\BehaviorDb.ForestMaze.cs" />
+    <Compile Include="logic\db\BehaviorDb.ThirdDimension.cs" />
+    <Compile Include="logic\db\BehaviorDb.WoodlandLabyrinth.cs" />
+    <Compile Include="logic\db\BehaviorDb.AncientRuins.cs" />
+    <Compile Include="logic\db\BehaviorDb.SnakePit.cs" />
+    <Compile Include="logic\db\BehaviorDb.IceSculptor.cs" />
+    <Compile Include="logic\db\BehaviorDb.Hive.cs" />
+    <Compile Include="logic\db\BehaviorDb.HeroicUndeadLair.cs" />
+    <Compile Include="logic\db\BehaviorDb.CursedLibrary.cs" />
+    <Compile Include="logic\db\BehaviorDb.CursedLibraryBosses.cs" />
+    <Compile Include="logic\db\BehaviorDb.CultistHideout.cs" />
+    <Compile Include="logic\db\BehaviorDb.MadLab.cs" />
+    <Compile Include="logic\db\BehaviorDb.LootDungeonsA.cs" />
+    <Compile Include="logic\db\BehaviorDb.InfestedLoot.cs" />
+    <Compile Include="logic\db\BehaviorDb.InfestedLootWiki.cs" />
+    <Compile Include="logic\db\BehaviorDb.JungleLootWiki.cs" />
+    <Compile Include="logic\db\BehaviorDb.LibraryLootWiki.cs" />
+    <Compile Include="logic\db\BehaviorDb.EncountersLootWiki.cs" />
+    <Compile Include="logic\db\BehaviorDb.CaveTreasures.cs" />
+    <Compile Include="logic\db\BehaviorDb.MagicWoods.cs" />
+    <Compile Include="logic\db\BehaviorDb.Allies.cs" />
+    <Compile Include="logic\db\BehaviorDb.PetFollowers.cs" />
+    <Compile Include="logic\db\BehaviorDb.DavyJones.cs" />
+    <Compile Include="logic\behaviors\DavyJones.cs" />
+    <Compile Include="logic\db\BehaviorDb.Events.cs" />
+    <Compile Include="logic\db\BehaviorDb.Misc.cs" />
+    <Compile Include="logic\db\BehaviorDb.GuildHall.cs" />
+    <Compile Include="logic\db\BehaviorDb.Oryx.cs" />
+    <Compile Include="logic\db\BehaviorDb.OryxSanctuary.cs" />
+    <Compile Include="logic\db\BehaviorDb.OryxSanctuaryO3.cs" />
+    <Compile Include="logic\db\BehaviorDb.OryxSanctuaryWing.cs" />
+    <Compile Include="logic\db\BehaviorDb.OryxSanctuaryDammah.cs" />
+    <Compile Include="logic\db\BehaviorDb.OryxSanctuaryLeucoryx.cs" />
+    <Compile Include="logic\db\BehaviorDb.OryxSanctuaryGemsbok.cs" />
+    <Compile Include="logic\db\BehaviorDb.OryxSanctuaryLoot.cs" />
+    <Compile Include="logic\db\BehaviorDb.OryxInfested.cs" />
+    <Compile Include="logic\db\BehaviorDb.OryxEyeballs.cs" />
+    <Compile Include="logic\db\BehaviorDb.OryxInfestedGuardians.cs" />
+    <Compile Include="logic\db\BehaviorDb.OryxInfestedHosts.cs" />
+    <Compile Include="logic\db\BehaviorDb.Tomb.cs" />
+    <Compile Include="logic\db\BehaviorDb.TheNest.cs" />
+    <Compile Include="logic\db\BehaviorDb.FungalCavern.cs" />
+    <Compile Include="logic\db\BehaviorDb.InfernalAbyss.cs" />
+    <Compile Include="logic\db\BehaviorDb.ParasiteChambers.cs" />
+    <Compile Include="logic\Transition.cs" />
+    <Compile Include="logic\transitions\ConditionalTransition.cs" />
+    <Compile Include="logic\transitions\EntitiesNotExistsTransition.cs" />
+    <Compile Include="logic\transitions\EntityExistsTransition.cs" />
+    <Compile Include="logic\transitions\EntityNotExistsTransition2.cs" />
+    <Compile Include="networking\Client.cs" />
+    <Compile Include="networking\cliPackets\AcceptTradePacket.cs" />
+    <Compile Include="networking\cliPackets\ChangeGuildRankPacket.cs" />
+    <Compile Include="networking\cliPackets\ClientPacket.cs" />
+    <Compile Include="networking\cliPackets\ChooseNamePacket.cs" />
+    <Compile Include="networking\cliPackets\ActivateCruciblePacket.cs" />
+    <Compile Include="networking\cliPackets\ChestConfirmPacket.cs" />
+    <Compile Include="networking\cliPackets\ChestContentsRequestPacket.cs" />
+    <Compile Include="networking\cliPackets\ClaimExaltationRewardPacket.cs" />
+    <Compile Include="networking\cliPackets\EnchantRequestPacket.cs" />
+    <Compile Include="networking\cliPackets\ForgeRequestPacket.cs" />
+    <Compile Include="networking\cliPackets\QuestFetchAskPacket.cs" />
+    <Compile Include="networking\cliPackets\QuestRedeemPacket.cs" />
+    <Compile Include="networking\cliPackets\LoginCalendarRequestPacket.cs" />
+    <Compile Include="networking\cliPackets\ActivePetUpdateRequestPacket.cs" />
+    <Compile Include="networking\svrPackets\HatchPetPacket.cs" />
+    <Compile Include="networking\svrPackets\ActivePetPacket.cs" />
+    <Compile Include="networking\cliPackets\PetUpgradeRequestPacket.cs" />
+    <Compile Include="networking\svrPackets\PetYardUpdatePacket.cs" />
+    <Compile Include="networking\svrPackets\EvolvedPetPacket.cs" />
+    <Compile Include="networking\svrPackets\DeletePetPacket.cs" />
+    <Compile Include="networking\svrPackets\NewAbilityPacket.cs" />
+    <Compile Include="networking\svrPackets\PetUpgradeResultPacket.cs" />
+    <Compile Include="networking\cliPackets\BuyPacket.cs" />
+    <Compile Include="networking\cliPackets\CancelTradePacket.cs" />
+    <Compile Include="networking\cliPackets\AOEAckPacket.cs" />
+    <Compile Include="networking\cliPackets\CheckCreditsPacket.cs" />
+    <Compile Include="networking\cliPackets\GiveItemPacket.cs" />
+    <Compile Include="networking\cliPackets\CreateGuildPacket.cs" />
+    <Compile Include="networking\cliPackets\GroundDamagePacket.cs" />
+    <Compile Include="networking\cliPackets\EditAccountListPacket.cs" />
+    <Compile Include="networking\cliPackets\GotoAckPacket.cs" />
+    <Compile Include="networking\cliPackets\JoinPartyPacket.cs" />
+    <Compile Include="networking\cliPackets\MarketCreatePacket.cs" />
+    <Compile Include="networking\cliPackets\MarketTradePacket.cs" />
+    <Compile Include="networking\cliPackets\PartyInvitePacket.cs" />
+    <Compile Include="networking\cliPackets\PartyActionPacket.cs" />
+    <Compile Include="networking\svrPackets\PartyInfoPacket.cs" />
+    <Compile Include="networking\handlers\PartyActionPacketHandler.cs" />
+    <Compile Include="networking\cliPackets\GuildInvitePacket.cs" />
+    <Compile Include="networking\cliPackets\GuildRemovePacket.cs" />
+    <Compile Include="networking\cliPackets\JoinGuildPacket.cs" />
+    <Compile Include="networking\cliPackets\PlayerCheatPacket.cs" />
+    <Compile Include="networking\cliPackets\TextInputResultPacket.cs" />
+    <Compile Include="networking\cliPackets\TeleportPacket.cs" />
+    <Compile Include="networking\cliPackets\PlayerTextPacket.cs" />
+    <Compile Include="networking\cliPackets\TextBoxButtonPacket.cs" />
+    <Compile Include="networking\cliPackets\UsePortalPacket.cs" />
+    <Compile Include="networking\cliPackets\PlayerHitPacket.cs" />
+    <Compile Include="networking\cliPackets\OtherHitPacket.cs" />
+    <Compile Include="networking\cliPackets\SquareHitPacket.cs" />
+    <Compile Include="networking\cliPackets\ShootAckPacket.cs" />
+    <Compile Include="networking\cliPackets\UpdateAckPacket.cs" />
+    <Compile Include="networking\cliPackets\ShotCountPacket.cs" />
+    <Compile Include="networking\cliPackets\UseItemPacket.cs" />
+    <Compile Include="networking\cliPackets\InvDropPacket.cs" />
+    <Compile Include="networking\cliPackets\InvSwapPacket.cs" />
+    <Compile Include="networking\cliPackets\EnemyHitPacket.cs" />
+    <Compile Include="networking\cliPackets\PlayerShootPacket.cs" />
+    <Compile Include="networking\cliPackets\MovePacket.cs" />
+    <Compile Include="networking\cliPackets\FailurePacket.cs" />
+    <Compile Include="networking\cliPackets\LoadPacket.cs" />
+    <Compile Include="networking\cliPackets\CreatePacket.cs" />
+    <Compile Include="networking\cliPackets\HelloPacket.cs" />
+    <Compile Include="networking\cliPackets\PongPacket.cs" />
+    <Compile Include="Empty.cs" />
+    <Compile Include="logic\Behavior.cs" />
+    <Compile Include="logic\behaviors\BackAndForth.cs" />
+    <Compile Include="logic\behaviors\Buzz.cs" />
+    <Compile Include="logic\behaviors\ChangeSize.cs" />
+    <Compile Include="logic\behaviors\Charge.cs" />
+    <Compile Include="logic\behaviors\ConditionalEffect.cs" />
+    <Compile Include="logic\behaviors\Timed.cs" />
+    <Compile Include="logic\behaviors\Suicide.cs" />
+    <Compile Include="logic\behaviors\Swirl.cs" />
+    <Compile Include="logic\behaviors\Hallows.cs" />
+    <Compile Include="logic\behaviors\StayCloseToSpawn.cs" />
+    <Compile Include="logic\behaviors\Transform.cs" />
+    <Compile Include="logic\behaviors\SpawnGroup.cs" />
+    <Compile Include="logic\behaviors\Decay.cs" />
+    <Compile Include="logic\behaviors\DamageEnemy.cs" />
+    <Compile Include="logic\behaviors\BilgewaterGalleon.cs" />
+    <Compile Include="logic\behaviors\Heal.cs" />
+    <Compile Include="logic\behaviors\Orbit.cs" />
+    <Compile Include="logic\behaviors\OrbitSlots.cs" />
+    <Compile Include="logic\behaviors\Order.cs" />
+    <Compile Include="logic\behaviors\OryxEyeballs.cs" />
+    <Compile Include="logic\behaviors\GoblinPatriarch.cs" />
+    <Compile Include="logic\behaviors\FlyingBehemoth.cs" />
+    <Compile Include="logic\behaviors\Grenade.cs" />
+    <Compile Include="logic\behaviors\StayAbove.cs" />
+    <Compile Include="logic\behaviors\Spawn.cs" />
+    <Compile Include="logic\behaviors\StayBack.cs" />
+    <Compile Include="logic\behaviors\Flash.cs" />
+    <Compile Include="logic\behaviors\Shoot.cs" />
+    <Compile Include="logic\behaviors\Sequence.cs" />
+    <Compile Include="logic\behaviors\Taunt.cs" />
+    <Compile Include="logic\behaviors\Protect.cs" />
+    <Compile Include="logic\behaviors\Follow.cs" />
+    <Compile Include="logic\behaviors\Prioritize.cs" />
+    <Compile Include="logic\behaviors\Reproduce.cs" />
+    <Compile Include="logic\behaviors\SetAltTexture.cs" />
+    <Compile Include="logic\BehaviorDb.cs" />
+    <Compile Include="logic\behaviors\TossObject.cs" />
+    <Compile Include="logic\behaviors\TowerAttacks.cs" />
+    <Compile Include="logic\behaviors\TossGift.cs" />
+    <Compile Include="logic\behaviors\TransformOnDeath.cs" />
+    <Compile Include="logic\behaviors\Wander.cs" />
+    <Compile Include="networking\cliPackets\VisibulletPacket.cs" />
+    <Compile Include="networking\DatabaseHandler.cs" />
+    <Compile Include="networking\EntryTiming.cs" />
+    <Compile Include="networking\handlers\ChangeGuildRankPacketHandler.cs" />
+    <Compile Include="networking\handlers\ChooseNamePacketHandler.cs" />
+    <Compile Include="networking\handlers\ActivateCruciblePacketHandler.cs" />
+    <Compile Include="networking\handlers\ChestConfirmPacketHandler.cs" />
+    <Compile Include="networking\handlers\ChestContentsRequestPacketHandler.cs" />
+    <Compile Include="networking\handlers\ClaimExaltationRewardPacketHandler.cs" />
+    <Compile Include="networking\handlers\EnchantRequestPacketHandler.cs" />
+    <Compile Include="networking\handlers\CustomizeRequestPacketHandler.cs" />
+    <Compile Include="networking\cliPackets\CustomizeRequestPacket.cs" />
+    <Compile Include="networking\svrPackets\CustomizeResultPacket.cs" />
+    <Compile Include="realm\entities\player\Player.Dyes.cs" />
+    <Compile Include="realm\entities\player\Player.Beacons.cs" />
+    <Compile Include="networking\handlers\ForgeRequestPacketHandler.cs" />
+    <Compile Include="networking\handlers\QuestFetchAskPacketHandler.cs" />
+    <Compile Include="networking\handlers\QuestRedeemPacketHandler.cs" />
+    <Compile Include="networking\handlers\LoginCalendarRequestPacketHandler.cs" />
+    <Compile Include="networking\handlers\ActivePetUpdateRequestPacketHandler.cs" />
+    <Compile Include="networking\handlers\PetUpgradeRequestPacketHandler.cs" />
+    <Compile Include="networking\handlers\ReskinPetPacketHandler.cs" />
+    <Compile Include="networking\cliPackets\ReskinPetPacket.cs" />
+    <Compile Include="networking\cliPackets\ReskinPacket.cs" />
+    <Compile Include="networking\cliPackets\BuySkinPacket.cs" />
+    <Compile Include="networking\svrPackets\SkinResultPacket.cs" />
+    <Compile Include="networking\handlers\WardrobePacketHandlers.cs" />
+    <Compile Include="realm\entities\player\Player.Wardrobe.cs" />
+    <Compile Include="realm\entities\player\Player.WardrobeTabs.cs" />
+    <Compile Include="networking\cliPackets\WardrobeTabsRequestPacket.cs" />
+    <Compile Include="networking\svrPackets\WardrobeTabsStatePacket.cs" />
+    <Compile Include="networking\handlers\WardrobeTabsPacketHandler.cs" />
+    <Compile Include="realm\entities\player\Player.Entrance.cs" />
+    <Compile Include="realm\entities\player\Player.Unlockers.cs" />
+    <Compile Include="realm\entities\player\Player.TitleStats.cs" />
+    <Compile Include="realm\entities\player\Player.ChangeObject.cs" />
+    <Compile Include="realm\entities\player\Player.Consumables.cs" />
+    <Compile Include="realm\entities\player\Player.Chests.cs" />
+    <Compile Include="networking\handlers\EntranceRequestPacketHandler.cs" />
+    <Compile Include="networking\cliPackets\EntranceRequestPacket.cs" />
+    <Compile Include="networking\svrPackets\EntranceResultPacket.cs" />
+    <Compile Include="networking\handlers\BuyPacketHandler.cs" />
+    <Compile Include="networking\handlers\CheckCreditsPacketHandler.cs" />
+    <Compile Include="networking\handlers\AOEPacketHandler.cs" />
+    <Compile Include="networking\handlers\GiveItemPacketHandler.cs" />
+    <Compile Include="networking\handlers\MarketCreatePacketHandler.cs" />
+    <Compile Include="networking\handlers\MarketTradePacketHandler.cs" />
+    <Compile Include="networking\handlers\PlayerCheatEngineHandler.cs" />
+    <Compile Include="networking\handlers\StatHandler.cs" />
+    <Compile Include="networking\handlers\TextInputResultPacketHandler.cs" />
+    <Compile Include="networking\handlers\CreateGuildPacketHandler.cs" />
+    <Compile Include="networking\handlers\GotoAckPacketHandler.cs" />
+    <Compile Include="networking\handlers\PartyInvitePacketHandler.cs" />
+    <Compile Include="networking\handlers\GuildInvitePacketHandler.cs" />
+    <Compile Include="networking\handlers\GuildRemovePacketHandler.cs" />
+    <Compile Include="networking\handlers\JoinPartyPacketHandler.cs" />
+    <Compile Include="networking\handlers\JoinGuildPacketHandler.cs" />
+    <Compile Include="networking\handlers\TeleportPacketHandler.cs" />
+    <Compile Include="networking\handlers\TextBoxButtonPacketHandler.cs" />
+    <Compile Include="networking\handlers\UsePortalPacketHandler.cs" />
+    <Compile Include="networking\handlers\UsePortalPacketHandler.Dungeons.cs" />
+    <Compile Include="networking\handlers\UsePortalPacketHandler.Cemetery.cs" />
+    <Compile Include="networking\handlers\UsePortalPacketHandler.HeroicUdl.cs" />
+    <Compile Include="networking\handlers\UsePortalPacketHandler.ThirdDimension.cs" />
+    <Compile Include="networking\handlers\UsePortalPacketHandler.Reach.cs" />
+    <Compile Include="networking\handlers\UsePortalPacketHandler.Exit.cs" />
+    <Compile Include="networking\handlers\UsePortalPacketHandler.Source.cs" />
+    <Compile Include="networking\handlers\MovePacketHandler.cs" />
+    <Compile Include="networking\handlers\UseItemPacketHandler.cs" />
+    <Compile Include="networking\handlers\SwitchAbilityPacketHandler.cs" />
+    <Compile Include="networking\handlers\FriendOptionsPacketHandler.cs" />
+    <Compile Include="networking\handlers\DashPacketHandlers.cs" />
+    <Compile Include="networking\handlers\CreepMovePacketHandler.cs" />
+    <Compile Include="networking\handlers\TradeHandler.cs" />
+    <Compile Include="networking\handlers\ShootAckPacketHandler.cs" />
+    <Compile Include="networking\handlers\UpdateAckPacketHandler.cs" />
+    <Compile Include="networking\handlers\ShotCountPacketHandler.cs" />
+    <Compile Include="networking\handlers\PlayerHitPacketHandler.cs" />
+    <Compile Include="networking\handlers\SquareHitPacketHandler.cs" />
+    <Compile Include="networking\handlers\OtherHitPacketHandler.cs" />
+    <Compile Include="networking\handlers\EnemyHitPacketHandler.cs" />
+    <Compile Include="networking\handlers\PlayerShootPacketHandler.cs" />
+    <Compile Include="networking\handlers\EditAccountListPacketHandler.cs" />
+    <Compile Include="networking\handlers\PongPacketHandler.cs" />
+    <Compile Include="networking\handlers\InvDropPacketHandler.cs" />
+    <Compile Include="networking\handlers\InvSwapPacketHandler.cs" />
+    <Compile Include="networking\handlers\GroundDamagePacketHandler.cs" />
+    <Compile Include="networking\handlers\PlayerTextPacketHandler.cs" />
+    <Compile Include="networking\handlers\EscapePacketHandler.cs" />
+    <Compile Include="networking\handlers\LoadPacketHandler.cs" />
+    <Compile Include="networking\handlers\CreatePacketHandler.cs" />
+    <Compile Include="networking\handlers\HelloPacketHandler.cs" />
+    <Compile Include="networking\handlers\VisibulletPacketHandler.cs" />
+    <Compile Include="networking\IPacketHandler.cs" />
+    <Compile Include="networking\svrPackets\InvitedToPartyPacket.cs" />
+    <Compile Include="networking\svrPackets\GetTextInputPacket.cs" />
+    <Compile Include="networking\svrPackets\MarketTradeResultPacket.cs" />
+    <Compile Include="networking\svrPackets\SwitchMusicPacket.cs" />
+    <Compile Include="networking\svrPackets\PlaySoundPacket.cs" />
+    <Compile Include="networking\svrPackets\CreateGuildResultPacket.cs" />
+    <Compile Include="networking\svrPackets\InvitedToGuildPacket.cs" />
+    <Compile Include="networking\svrPackets\ItemResultPacket.cs" />
+    <Compile Include="networking\svrPackets\TextBoxPacket.cs" />
+    <Compile Include="realm\AutoSave.cs" />
+    <Compile Include="realm\ChatManager.cs" />
+    <Compile Include="realm\commands\GuildCommands.cs" />
+    <Compile Include="realm\commands\QuestCommands.cs" />
+    <Compile Include="realm\entities\GuildMerchant.cs" />
+    <Compile Include="realm\entities\Merchant.cs" />
+    <Compile Include="realm\entities\player\GlobalPlayerData.cs" />
+    <Compile Include="realm\entities\player\Player.Party.cs" />
+    <Compile Include="realm\entities\player\PlayerDataList.cs" />
+    <Compile Include="realm\GuildManager.cs" />
+    <Compile Include="realm\Inventory.cs" />
+    <Compile Include="realm\setpieces\ArchMage.cs" />
+    <Compile Include="realm\setpieces\ElderLostLands.cs" />
+    <Compile Include="realm\setpieces\Gauntlet.cs" />
+    <Compile Include="realm\TradeManager.cs" />
+    <Compile Include="realm\Utils.cs" />
+    <Compile Include="logic\Cooldown.cs" />
+    <Compile Include="logic\BehaviorMath.cs" />
+    <Compile Include="logic\DamageCounter.cs" />
+    <Compile Include="logic\db\BehaviorDb.Cyclops.cs" />
+    <Compile Include="logic\db\BehaviorDb.Deathmage.cs" />
+    <Compile Include="logic\db\BehaviorDb.EntAncient.cs" />
+    <Compile Include="logic\db\BehaviorDb.ForbiddenJungle.cs" />
+    <Compile Include="logic\db\BehaviorDb.GhostKing.cs" />
+    <Compile Include="logic\db\BehaviorDb.Highland.cs" />
+    <Compile Include="logic\db\BehaviorDb.Lich.cs" />
+    <Compile Include="logic\db\BehaviorDb.Lowland.cs" />
+    <Compile Include="logic\db\BehaviorDb.Midland.cs" />
+    <Compile Include="logic\db\BehaviorDb.Golems.cs" />
+    <Compile Include="logic\db\BehaviorDb.Mountain.cs" />
+    <Compile Include="logic\db\BehaviorDb.Oasis.cs" />
+    <Compile Include="logic\db\BehaviorDb.Phoenix.cs" />
+    <Compile Include="logic\db\BehaviorDb.RedDemon.cs" />
+    <Compile Include="logic\db\BehaviorDb.Shore.cs" />
+    <Compile Include="logic\db\BehaviorDb.Tutorial.cs" />
+    <Compile Include="logic\CycleBehavior.cs" />
+    <Compile Include="logic\db\BehaviorDb.Crystal.cs" />
+    <Compile Include="logic\loot\LootDefs.cs" />
+    <Compile Include="logic\loot\Loots.cs" />
+    <Compile Include="logic\loot\LootBagPolicy.cs" />
+    <Compile Include="logic\loot\GuaranteedLoot.cs" />
+    <Compile Include="realm\commands\RealmDecorCommand.cs" />
+    <Compile Include="realm\KeyStars.cs" />
+    <Compile Include="realm\commands\EventSpotsCommand.cs" />
+    <Compile Include="realm\commands\FightReturnCommand.cs" />
+    <Compile Include="realm\commands\TheNestCommands.cs" />
+    <Compile Include="realm\commands\FungalCavernCommands.cs" />
+    <Compile Include="realm\commands\InfernalAbyssCommands.cs" />
+    <Compile Include="realm\commands\CursedLibraryCommands.cs" />
+    <Compile Include="realm\commands\CultistCommands.cs" />
+    <Compile Include="realm\commands\MadLabCommands.cs" />
+    <Compile Include="realm\commands\ManorCommands.cs" />
+    <Compile Include="realm\commands\LostHallsCommands.cs" />
+    <Compile Include="realm\commands\MarbleColossusCommands.cs" />
+    <Compile Include="realm\commands\ThirdDimensionCommands.cs" />
+    <Compile Include="realm\commands\WoodlandLabyrinthCommands.cs" />
+    <Compile Include="realm\commands\ParasiteChambersCommands.cs" />
+    <Compile Include="realm\commands\OceanTrenchCommands.cs" />
+    <Compile Include="logic\loot\PetEggLoot.cs" />
+    <Compile Include="logic\loot\MarkLoot.cs" />
+    <Compile Include="logic\loot\OneTierLoot.cs" />
+    <Compile Include="logic\loot\OneOfLoot.cs" />
+    <Compile Include="logic\loot\QuestChestLoot.cs" />
+    <Compile Include="logic\State.cs" />
+    <Compile Include="logic\transitions\NoPlayerWithinTransition.cs" />
+    <Compile Include="logic\behaviors\CaveTreasures.cs" />
+    <Compile Include="logic\transitions\EntityNotExistsTransition.cs" />
+    <Compile Include="logic\transitions\PlayerWithinTransition.cs" />
+    <Compile Include="logic\transitions\ChatTransition.cs" />
+    <Compile Include="logic\transitions\HpLessTransition.cs" />
+    <Compile Include="logic\transitions\DamageTakenTransition.cs" />
+    <Compile Include="logic\transitions\AnyHitTransition.cs" />
+    <Compile Include="logic\transitions\TimedTransition.cs" />
+    <Compile Include="logic\transitions\RandomTransition.cs" />
+    <Compile Include="logic\transitions\PickUnusedTransition.cs" />
+    <Compile Include="networking\NetPath.cs" />
+    <Compile Include="networking\NetworkHandler.cs" />
+    <Compile Include="networking\PacketIds.cs" />
+    <Compile Include="realm\entities\player\Player.Networking.cs" />
+    <Compile Include="realm\worlds\Abyss.cs" />
+    <Compile Include="realm\worlds\AbyssMapGenerator.cs" />
+    <Compile Include="realm\worlds\AbyssPrefabs.cs" />
+    <Compile Include="realm\worlds\DeadwaterDocks.cs" />
+    <Compile Include="realm\worlds\DeadwaterDocksMapGenerator.cs" />
+    <Compile Include="realm\worlds\DeadwaterDocksPrefabs.cs" />
+    <Compile Include="realm\worlds\SpiderDen.cs" />
+    <Compile Include="realm\worlds\SpiderDenMapGenerator.cs" />
+    <Compile Include="realm\worlds\SpiderDenPrefabs.cs" />
+    <Compile Include="realm\worlds\Candyland.cs" />
+    <Compile Include="realm\worlds\SewerPrefab.cs" />
+    <Compile Include="realm\worlds\ToxicSewers.cs" />
+    <Compile Include="realm\worlds\ToxicSewersMapGenerator.cs" />
+    <Compile Include="realm\worlds\ToxicSewersPrefabs.cs" />
+    <Compile Include="realm\worlds\Hive.cs" />
+    <Compile Include="realm\worlds\HiveMapGenerator.cs" />
+    <Compile Include="realm\worlds\HivePrefabs.cs" />
+    <Compile Include="realm\worlds\MagicWoods.cs" />
+    <Compile Include="realm\worlds\MagicWoodsMapGenerator.cs" />
+    <Compile Include="realm\worlds\MagicWoodsPrefabs.cs" />
+    <Compile Include="realm\worlds\Manor.cs" />
+    <Compile Include="realm\worlds\ManorMapGenerator.cs" />
+    <Compile Include="realm\worlds\MarbleColossusRoom.cs" />
+    <Compile Include="realm\worlds\ManorPrefabs.cs" />
+    <Compile Include="realm\worlds\LostHalls.cs" />
+    <Compile Include="realm\worlds\LostHallsMapGenerator.cs" />
+    <Compile Include="realm\worlds\LostHallsPrefabs.cs" />
+    <Compile Include="realm\worlds\market.cs" />
+    <Compile Include="realm\worlds\DavyJonesLocker.cs" />
+    <Compile Include="realm\worlds\DavyJonesMapGenerator.cs" />
+    <Compile Include="realm\worlds\DavyJonesPrefabs.cs" />
+    <Compile Include="realm\worlds\DavyPrefab.cs" />
+    <Compile Include="realm\commands\DavyJonesCommands.cs" />
+    <Compile Include="realm\worlds\OceanTrench.cs" />
+    <Compile Include="realm\worlds\OceanTrenchMapGenerator.cs" />
+    <Compile Include="realm\worlds\OceanTrenchPrefabs.cs" />
+    <Compile Include="realm\worlds\PirateCave.cs" />
+    <Compile Include="realm\worlds\PirateCaveMapGenerator.cs" />
+    <Compile Include="realm\worlds\PirateCavePrefabs.cs" />
+    <Compile Include="realm\worlds\AncientRuins.cs" />
+    <Compile Include="realm\worlds\AncientRuinsMapGenerator.cs" />
+    <Compile Include="realm\worlds\AncientRuinsPrefabs.cs" />
+    <Compile Include="realm\worlds\Shaitan.cs" />
+    <Compile Include="realm\worlds\TheVoid.cs" />
+    <Compile Include="realm\worlds\TheVoidFloors.cs" />
+    <Compile Include="realm\worlds\Shatters.cs" />
+    <Compile Include="realm\worlds\ForestMaze.cs" />
+    <Compile Include="realm\worlds\ForestMazeMapGenerator.cs" />
+    <Compile Include="realm\worlds\ForestMazePrefabs.cs" />
+    <Compile Include="realm\worlds\ThirdDimension.cs" />
+    <Compile Include="realm\worlds\ThirdDimensionMapGenerator.cs" />
+    <Compile Include="realm\worlds\ThirdDimensionPrefabs.cs" />
+    <Compile Include="realm\worlds\WoodlandLabyrinth.cs" />
+    <Compile Include="realm\worlds\WoodlandLabyrinthMapGenerator.cs" />
+    <Compile Include="realm\worlds\WoodlandLabyrinthPrefabs.cs" />
+    <Compile Include="realm\worlds\ParasiteChambers.cs" />
+    <Compile Include="realm\worlds\ParasiteChambersMapGenerator.cs" />
+    <Compile Include="realm\worlds\ParasiteChambersPrefabs.cs" />
+    <Compile Include="realm\worlds\ForbiddenJungle.cs" />
+    <Compile Include="realm\worlds\ForbiddenJungleMapGenerator.cs" />
+    <Compile Include="realm\worlds\ForbiddenJunglePrefabs.cs" />
+    <Compile Include="realm\worlds\SnakePit.cs" />
+    <Compile Include="realm\worlds\SnakePitMapGenerator.cs" />
+    <Compile Include="realm\worlds\SnakePitPrefabs.cs" />
+    <Compile Include="realm\worlds\PuppetTheatre.cs" />
+    <Compile Include="realm\worlds\PuppetTheatreMapGenerator.cs" />
+    <Compile Include="realm\worlds\PuppetTheatrePrefabs.cs" />
+    <Compile Include="realm\worlds\HauntedCemetery.cs" />
+    <Compile Include="realm\worlds\WinterNexus.cs" />
+    <Compile Include="realm\worlds\PuppetEncore.cs" />
+    <Compile Include="realm\worlds\SecludedThicket.cs" />
+    <Compile Include="realm\worlds\MoonlightVillage.cs" />
+    <Compile Include="realm\worlds\XolotlArena.cs" />
+    <Compile Include="realm\worlds\XolotlRoom.cs" />
+    <Compile Include="realm\worlds\OryxmaniaRumble.cs" />
+    <Compile Include="realm\worlds\CnidariaArena.cs" />
+    <Compile Include="realm\worlds\CrabArena.cs" />
+    <Compile Include="realm\worlds\IUnderwater.cs" />
+    <Compile Include="realm\worlds\ThessalArena.cs" />
+    <Compile Include="realm\worlds\PuppetArena.cs" />
+    <Compile Include="realm\worlds\OryxmaniaSanctuary.cs" />
+    <Compile Include="realm\worlds\TheTavern.cs" />
+    <Compile Include="realm\worlds\HeroicUndeadLair.cs" />
+    <Compile Include="realm\worlds\HeroicUndeadLairMapGenerator.cs" />
+    <Compile Include="realm\worlds\HeroicUndeadLairPrefabs.cs" />
+    <Compile Include="realm\worlds\RoomDungeon.cs" />
+    <Compile Include="realm\worlds\RoomPrefab.cs" />
+    <Compile Include="realm\worlds\UndeadLairMapGenerator.cs" />
+    <Compile Include="realm\worlds\UndeadLairPrefabs.cs" />
+    <Compile Include="realm\worlds\CursedLibrary.cs" />
+    <Compile Include="realm\worlds\CursedLibraryMapGenerator.cs" />
+    <Compile Include="realm\worlds\CursedLibraryPrefabs.cs" />
+    <Compile Include="realm\worlds\CultistHideout.cs" />
+    <Compile Include="realm\worlds\CultistHideoutMapGenerator.cs" />
+    <Compile Include="realm\worlds\CultistHideoutPrefabs.cs" />
+    <Compile Include="realm\worlds\MadLab.cs" />
+    <Compile Include="realm\worlds\MadLabMapGenerator.cs" />
+    <Compile Include="realm\worlds\MadLabPrefabs.cs" />
+    <Compile Include="realm\worlds\RealmEyeLore.cs" />
+    <Compile Include="realm\worlds\SpriteWorld.cs" />
+    <Compile Include="realm\worlds\SpriteWorldMapGenerator.cs" />
+    <Compile Include="realm\worlds\SpriteWorldPrefabs.cs" />
+    <Compile Include="realm\worlds\TombAncients.cs" />
+    <Compile Include="realm\worlds\TombAncients.Spawns.cs" />
+    <Compile Include="realm\worlds\TombAncientsMapGenerator.cs" />
+    <Compile Include="realm\worlds\TombAncientsPrefabs.cs" />
+    <Compile Include="realm\worlds\TheNest.cs" />
+    <Compile Include="realm\worlds\TheNestMapGenerator.cs" />
+    <Compile Include="realm\worlds\TheNestPrefabs.cs" />
+    <Compile Include="realm\worlds\FungalCavern.cs" />
+    <Compile Include="realm\worlds\FungalCavernMapGenerator.cs" />
+    <Compile Include="realm\worlds\FungalCavernPrefabs.cs" />
+    <Compile Include="realm\worlds\InfernalAbyss.cs" />
+    <Compile Include="realm\worlds\InfernalAbyssMapGenerator.cs" />
+    <Compile Include="realm\worlds\InfernalAbyssPrefabs.cs" />
+    <Compile Include="realm\worlds\UndeadLair.cs" />
+    <Compile Include="realm\worlds\WineCellar.cs" />
+    <Compile Include="realm\worlds\CaveTreasures.cs" />
+    <Compile Include="realm\worlds\CaveTreasuresMapGenerator.cs" />
+    <Compile Include="realm\worlds\CandylandMapGenerator.cs" />
+    <Compile Include="realm\worlds\CandylandPrefabs.cs" />
+    <Compile Include="logic\behaviors\Candyland.cs" />
+    <Compile Include="realm\worlds\CaveTreasuresPrefabs.cs" />
+    <Compile Include="realm\worlds\GuildHall.cs" />
+    <Compile Include="References.cs" />
+    <Compile Include="RepeatedErrors.cs" />
+    <Compile Include="Server.cs" />
+    <Compile Include="networking\TlsFront.cs" />
+    <Compile Include="networking\TransportLimits.cs" />
+    <Compile Include="networking\UpdateOrder.cs" />
+    <Compile Include="..\..\shared\Transport\ServerCertificate.cs">
+      <Link>networking\ServerCertificate.cs</Link>
+    </Compile>
+    <Compile Include="..\..\client\Assets\Scripts\Protocol\PrivateNetwork.cs">
+      <Link>networking\PrivateNetwork.cs</Link>
+    </Compile>
+    <Compile Include="realm\Collision.cs" />
+    <Compile Include="realm\entities\Character.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="realm\entities\Container.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="realm\entities\ConnectedObject.cs" />
+    <Compile Include="realm\entities\Placeholder.cs" />
+    <Compile Include="realm\entities\Creep.cs" />
+    <Compile Include="realm\entities\Follower.cs" />
+    <Compile Include="realm\entities\Decoy.cs" />
+    <Compile Include="realm\entities\Pet.cs" />
+    <Compile Include="realm\PetData.cs" />
+    <Compile Include="realm\commands\Command.cs" />
+    <Compile Include="realm\commands\WorldCommand.cs" />
+    <Compile Include="realm\entities\player\Player.Ground.cs" />
+    <Compile Include="realm\entities\player\Player.Walk.cs" />
+    <Compile Include="realm\entities\player\Player.WorldPlayers.cs" />
+    <Compile Include="realm\entities\player\Player.Chat.cs" />
+    <Compile Include="realm\entities\player\Player.Effects.cs" />
+    <Compile Include="realm\entities\player\Player.Exit.cs" />
+    <Compile Include="realm\entities\player\Player.Trade.cs" />
+    <Compile Include="realm\entities\SellableObject.cs" />
+    <Compile Include="realm\entities\player\Player.Leveling.cs" />
+    <Compile Include="realm\entities\player\Player.List.cs" />
+    <Compile Include="realm\entities\Portal.cs" />
+    <Compile Include="realm\entities\player\Player.Abilities.cs" />
+    <Compile Include="realm\entities\player\Player.Decoys.cs" />
+    <Compile Include="realm\entities\player\Player.HitProcs.cs" />
+    <Compile Include="realm\entities\player\Player.Novas.cs" />
+    <Compile Include="realm\entities\player\Player.Throws.cs" />
+    <Compile Include="realm\entities\player\Player.Summons.cs" />
+    <Compile Include="realm\entities\player\Player.PetActivate.cs" />
+    <Compile Include="realm\entities\player\Player.ProcKinds.cs" />
+    <Compile Include="realm\entities\player\Player.AbilityKinds.cs" />
+    <Compile Include="realm\entities\player\Player.Meters.cs" />
+    <Compile Include="realm\entities\player\Player.Sneak.cs" />
+    <Compile Include="realm\entities\player\Player.Dash.cs" />
+    <Compile Include="realm\entities\player\Player.Shuriken.cs" />
+    <Compile Include="realm\entities\player\Player.UseItem.cs" />
+    <Compile Include="realm\entities\player\Player.Procs.cs" />
+    <Compile Include="realm\entities\Sign.cs" />
+    <Compile Include="realm\entities\Crier.cs" />
+    <Compile Include="realm\entities\player\Player.Projectiles.cs" />
+    <Compile Include="realm\entities\player\Player.Update.cs" />
+    <Compile Include="realm\entities\player\SentTiles.cs" />
+    <Compile Include="realm\entities\Enemy.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="realm\entities\player\Player.cs" />
+    <Compile Include="realm\entities\player\Player.Equip.cs" />
+    <Compile Include="realm\entities\player\Player.Boosts.cs" />
+    <Compile Include="realm\entities\player\Player.Backpack.cs" />
+    <Compile Include="realm\entities\player\Player.BloodRitual.cs" />
+    <Compile Include="realm\entities\player\Player.Exaltations.cs" />
+    <Compile Include="realm\entities\player\Player.Gifts.cs" />
+    <Compile Include="realm\entities\player\Player.Emotes.cs" />
+    <Compile Include="realm\entities\player\Player.Shop.cs" />
+    <Compile Include="realm\entities\player\Player.Accelerators.cs" />
+    <Compile Include="realm\entities\player\Player.Database.cs" />
+    <Compile Include="realm\entities\player\Player.Enchant.cs" />
+    <Compile Include="realm\entities\player\Player.EnchantWeapon.cs" />
+    <Compile Include="realm\entities\player\Player.Forge.cs" />
+    <Compile Include="realm\entities\player\Player.Friends.cs" />
+    <Compile Include="realm\entities\player\Player.DailyQuests.cs" />
+    <Compile Include="realm\entities\player\Player.QuestChests.cs" />
+    <Compile Include="realm\entities\player\Player.LoginCalendar.cs" />
+    <Compile Include="realm\entities\player\Player.Pets.cs" />
+    <Compile Include="realm\entities\player\Player.PetUpgrade.cs" />
+    <Compile Include="realm\entities\player\Player.PetSaddlebag.cs" />
+    <Compile Include="realm\entities\player\Player.PetStyle.cs" />
+    <Compile Include="realm\entities\PetAbilities.cs" />
+    <Compile Include="realm\commands\PetSetCommand.cs" />
+    <Compile Include="realm\entities\player\Player.QuickSlots.cs" />
+    <Compile Include="realm\entities\Projectile.cs" />
+    <Compile Include="realm\entities\StaticObject.cs" />
+    <Compile Include="realm\entities\TeleportBeacon.cs" />
+    <Compile Include="realm\entities\Trap.cs" />
+    <Compile Include="realm\entities\Wall.cs" />
+    <Compile Include="realm\LogicTicker.cs" />
+    <Compile Include="realm\LogicWatchdog.cs" />
+    <Compile Include="realm\TickProfile.cs" />
+    <Compile Include="realm\TickJitter.cs" />
+    <Compile Include="networking\handlers\UsePortalPacketHandler.Build.cs" />
+    <Compile Include="realm\NetworkTicker.cs" />
+    <Compile Include="realm\setpieces\Building.cs" />
+    <Compile Include="realm\setpieces\Castle.cs" />
+    <Compile Include="realm\setpieces\CapturedSetPiece.cs" />
+    <Compile Include="realm\setpieces\EncounterSetPiece.cs" />
+    <Compile Include="realm\setpieces\CapturedGroundSetPiece.cs" />
+    <Compile Include="realm\setpieces\MazeMinotaurSetPiece.cs" />
+    <Compile Include="realm\setpieces\Pentaract.cs" />
+    <Compile Include="..\terrain\Noise.cs">
+      <Link>realm\setpieces\Noise.cs</Link>
+    </Compile>
+    <Compile Include="realm\setpieces\ElderSkullShrine.cs" />
+    <Compile Include="realm\setpieces\LavaFissure.cs" />
+    <Compile Include="realm\setpieces\Pyre.cs" />
+    <Compile Include="realm\setpieces\Oasis.cs" />
+    <Compile Include="realm\setpieces\Graveyard.cs" />
+    <Compile Include="realm\setpieces\Grove.cs" />
+    <Compile Include="realm\setpieces\ElderLichyTemple.cs" />
+    <Compile Include="realm\setpieces\TempleB.cs" />
+    <Compile Include="realm\setpieces\Temple.cs" />
+    <Compile Include="realm\setpieces\TempleA.cs" />
+    <Compile Include="realm\setpieces\ISetPiece.cs" />
+    <Compile Include="realm\setpieces\SetPieces.cs" />
+    <Compile Include="realm\setpieces\Tower.cs" />
+    <Compile Include="realm\MapStore.cs" />
+    <Compile Include="..\..\client\Assets\Scripts\Protocol\JmMap.cs">
+      <Link>realm\terrain\JmMap.cs</Link>
+    </Compile>
+    <Compile Include="realm\terrain\Json2Wmap.cs" />
+    <Compile Include="realm\terrain\JsonMapExporter.cs" />
+    <Compile Include="realm\terrain\TerrainTile.cs" />
+    <Compile Include="realm\terrain\WorldMapExporter.cs" />
+    <Compile Include="realm\worlds\RandomRealm.cs" />
+    <Compile Include="realm\WorldTimer.cs" />
+    <Compile Include="realm\BirthEffects.cs" />
+    <Compile Include="realm\Entity.cs" />
+    <Compile Include="logic\FameCounter.cs" />
+    <Compile Include="realm\Oryx.cs" />
+    <Compile Include="realm\Oryx.Encounters.cs" />
+    <Compile Include="realm\Oryx.Events.cs" />
+    <Compile Include="realm\RealmPortalMonitor.cs" />
+    <Compile Include="realm\Sight.cs" />
+    <Compile Include="realm\SpatialStorage.cs" />
+    <Compile Include="realm\RealmManager.cs" />
+    <Compile Include="realm\Stats.cs" />
+    <Compile Include="realm\StatsManager.cs" />
+    <Compile Include="realm\terrain\Tile.cs" />
+    <Compile Include="realm\terrain\Wmap.cs" />
+    <Compile Include="realm\Passability.cs" />
+    <Compile Include="realm\MoveBlockers.cs" />
+    <Compile Include="..\..\client\Assets\Scripts\Protocol\PlayerMove.cs">
+      <Link>realm\PlayerMove.cs</Link>
+    </Compile>
+    <Compile Include="..\..\client\Assets\Scripts\Protocol\MoveCheck.cs">
+      <Link>realm\MoveCheck.cs</Link>
+    </Compile>
+    <Compile Include="..\..\client\Assets\Scripts\Protocol\ShotRoll.cs">
+      <Link>realm\ShotRoll.cs</Link>
+    </Compile>
+    <Compile Include="..\..\client\Assets\Scripts\Protocol\BloodRitual.cs">
+      <Link>realm\BloodRitual.cs</Link>
+    </Compile>
+    <Compile Include="..\..\client\Assets\Scripts\Protocol\AccountLevels.cs">
+      <Link>realm\AccountLevels.cs</Link>
+    </Compile>
+    <Compile Include="realm\World.cs" />
+    <Compile Include="realm\WorldLimits.cs" />
+    <Compile Include="realm\worlds\Vault.cs" />
+    <Compile Include="realm\worlds\PetYard.cs" />
+    <Compile Include="realm\worlds\DailyQuestRoom.cs" />
+    <Compile Include="realm\worlds\GameWorld.cs" />
+    <Compile Include="realm\worlds\OryxCastle.cs" />
+    <Compile Include="realm\worlds\OryxSanctuary.cs" />
+    <Compile Include="realm\worlds\OryxSanctuaryArena.cs" />
+    <Compile Include="realm\worlds\OryxSanctuaryWing.cs" />
+    <Compile Include="realm\worlds\OryxSanctuaryNorth.cs" />
+    <Compile Include="realm\worlds\OryxSanctuarySouth.cs" />
+    <Compile Include="realm\worlds\OryxSanctuaryEast.cs" />
+    <Compile Include="realm\worlds\OryxSanctuaryBenefactor.cs" />
+    <Compile Include="realm\worlds\RealmMap.cs" />
+    <Compile Include="realm\worlds\RealmMap.Decor.cs" />
+    <Compile Include="realm\worlds\RealmMap.Layer.cs" />
+    <Compile Include="realm\worlds\RealmSetpieces.cs" />
+    <Compile Include="realm\worlds\RealmSetpieces.Beacons.cs" />
+    <Compile Include="realm\worlds\RealmSetpieces.Footprints.cs" />
+    <Compile Include="realm\worlds\RealmSetpieces.Heroes.cs" />
+    <Compile Include="realm\worlds\RealmSetpieces.Prefabs.cs" />
+    <Compile Include="realm\worlds\RealmSetpieces.Spawners.cs" />
+    <Compile Include="realm\worlds\RealmBeacons.cs" />
+    <Compile Include="realm\worlds\NexusLimbo.cs" />
+    <Compile Include="realm\worlds\Kitchen.cs" />
+    <Compile Include="realm\worlds\Tutorial.cs" />
+    <Compile Include="realm\worlds\Test.cs" />
+    <Compile Include="realm\worlds\Nexus.cs" />
+    <Compile Include="Structures.cs" />
+    <Compile Include="networking\cliPackets\EscapePacket.cs" />
+    <Compile Include="networking\cliPackets\SwitchAbilityPacket.cs" />
+    <Compile Include="networking\cliPackets\FriendOptionsPacket.cs" />
+    <Compile Include="networking\cliPackets\DashPackets.cs" />
+    <Compile Include="networking\cliPackets\CreepMovePacket.cs" />
+    <Compile Include="networking\svrPackets\AOEPacket.cs" />
+    <Compile Include="networking\svrPackets\RawPacket.cs" />
+    <Compile Include="networking\svrPackets\DeathPacket.cs" />
+    <Compile Include="networking\svrPackets\TradeDonePacket.cs" />
+    <Compile Include="networking\svrPackets\TradeAcceptedPacket.cs" />
+    <Compile Include="networking\svrPackets\AccountListPacket.cs" />
+    <Compile Include="networking\svrPackets\BuyResultPacket.cs" />
+    <Compile Include="networking\svrPackets\VaultContentPacket.cs" />
+    <Compile Include="networking\svrPackets\PotionContentPacket.cs" />
+    <Compile Include="networking\svrPackets\GiftContentPacket.cs" />
+    <Compile Include="networking\svrPackets\OwnedEmotesPacket.cs" />
+    <Compile Include="networking\svrPackets\AcceleratorsPacket.cs" />
+    <Compile Include="networking\svrPackets\EmotePackets.cs" />
+    <Compile Include="networking\svrPackets\ShopPackets.cs" />
+    <Compile Include="networking\svrPackets\EnchantResultPacket.cs" />
+    <Compile Include="networking\svrPackets\EnchantStatePacket.cs" />
+    <Compile Include="networking\svrPackets\QuestFetchResponsePacket.cs" />
+    <Compile Include="networking\svrPackets\QuestRedeemResponsePacket.cs" />
+    <Compile Include="networking\svrPackets\LoginCalendarPacket.cs" />
+    <Compile Include="networking\svrPackets\ChestContentsPacket.cs" />
+    <Compile Include="networking\svrPackets\ChestResultPacket.cs" />
+    <Compile Include="networking\svrPackets\MissionProgressPacket.cs" />
+    <Compile Include="networking\svrPackets\ForgeChestContentPacket.cs" />
+    <Compile Include="networking\svrPackets\ForgeResultPacket.cs" />
+    <Compile Include="networking\svrPackets\ForgeStatePacket.cs" />
+    <Compile Include="networking\svrPackets\ForgeUnlockedBlueprintsPacket.cs" />
+    <Compile Include="networking\cliPackets\ChangeTradePacket.cs" />
+    <Compile Include="networking\cliPackets\RequestTradePacket.cs" />
+    <Compile Include="networking\svrPackets\TradeChangedPacket.cs" />
+    <Compile Include="networking\svrPackets\TradeRequestedPacket.cs" />
+    <Compile Include="networking\svrPackets\TradeStartPacket.cs" />
+    <Compile Include="networking\svrPackets\GotoPacket.cs" />
+    <Compile Include="networking\svrPackets\NameResultPacket.cs" />
+    <Compile Include="networking\svrPackets\QuestObjIdPacket.cs" />
+    <Compile Include="networking\svrPackets\TypedNotificationPacket.cs" />
+    <Compile Include="networking\svrPackets\NotificationPacket.cs" />
+    <Compile Include="networking\svrPackets\TextPacket.cs" />
+    <Compile Include="networking\svrPackets\ShowEffectPacket.cs" />
+    <Compile Include="networking\svrPackets\MultiShootPacket.cs" />
+    <Compile Include="networking\svrPackets\ShootPacket.cs" />
+    <Compile Include="networking\svrPackets\DamagePacket.cs" />
+    <Compile Include="networking\svrPackets\InvResultPacket.cs" />
+    <Compile Include="networking\svrPackets\AllyShootPacket.cs" />
+    <Compile Include="networking\svrPackets\ReconnectPacket.cs" />
+    <Compile Include="networking\svrPackets\NewTickPacket.cs" />
+    <Compile Include="networking\svrPackets\PingPacket.cs" />
+    <Compile Include="networking\svrPackets\MapInfoPacket.cs" />
+    <Compile Include="networking\svrPackets\CreateSuccessPacket.cs" />
+    <Compile Include="networking\svrPackets\FailurePacket.cs" />
+    <Compile Include="networking\svrPackets\ServerPacket.cs" />
+    <Compile Include="networking\svrPackets\UpdatePacket.cs" />
+    <Compile Include="networking\Packet.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Warmup.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="networking\RC4.cs" />
+    <Compile Include="networking\RSA.cs" />
+    <Compile Include="TaskFactoryExtensions.cs" />
+    <Compile Include="Utils.cs" />
+    <Compile Include="..\terrain\Vector2.cs">
+      <Link>Vector2.cs</Link>
+    </Compile>
+    <Compile Include="wRandom.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="realm\commands\AdminCommands.cs" />
+    <Compile Include="realm\commands\DailyQuestCommands.cs" />
+    <Compile Include="realm\commands\LoginCalendarCommands.cs" />
+    <Compile Include="realm\commands\LootTableCommand.cs" />
+    <Compile Include="realm\commands\ToxicSewersCommands.cs" />
+    <Compile Include="realm\commands\TestingCommands.cs" />
+    <Compile Include="realm\commands\EnchantCommands.cs" />
+    <Compile Include="realm\commands\AccountLevelCommand.cs" />
+    <Compile Include="realm\commands\ActiveBandCommand.cs" />
+    <Compile Include="realm\entities\player\Player.AccountLevel.cs" />
+    <Compile Include="realm\commands\SpoilsCommand.cs" />
+    <Compile Include="realm\commands\EmoteCommands.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\db\db.csproj">
+      <Project>{D5D0743E-5120-4D35-8EBE-9B063C7A73CE}</Project>
+      <Name>db</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="realm\entities\player\Player.KeepAlive.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="log4net.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </None>
+    <Compile Include="logic\db\BehaviorDb.PirateCave.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmRework.cs" />
+    <Compile Include="logic\db\BehaviorDb.RookieMissing.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmSetpieces.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmSetpiecesHeroes.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmHallows.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmHeroesCity.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmHeroesHallows.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmSetpiecesHearths.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmSetpiecesLegion.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmHeroesMega2.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmHeroesMega2Bosses.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmAdeptVeteran.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmJailers.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmDroppers.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmBeacons.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmEncountersVeteran.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmEncountersCubes.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmEncountersLegion.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmEncountersDark.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmEncountersChurch.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmEncountersCove.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmEncountersReefs.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmEncountersHell.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmEncountersTundra.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmEncountersCarbon.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmEncountersCity.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmEncountersShatters.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmLootMega2.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmEncountersFloral.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmEncountersGauntlet.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmEncountersMega2A.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmEncountersMega2B.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmEncountersCityRat.cs" />
+    <Compile Include="realm\worlds\RealmCityRat.cs" />
+    <Compile Include="realm\commands\CityRatCommand.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmAlienInvasion.cs" />
+    <Compile Include="realm\Oryx.AlienInvasion.cs" />
+    <Compile Include="realm\commands\AlienInvasionCommand.cs" />
+    <Compile Include="logic\behaviors\AimedLaser.cs" />
+    <Compile Include="logic\behaviors\FloralEncounters.cs" />
+    <Compile Include="logic\behaviors\CornerHop.cs" />
+    <Compile Include="logic\behaviors\LayGroundOnDeath.cs" />
+    <Compile Include="logic\behaviors\BombPattern.cs" />
+    <Compile Include="logic\db\BehaviorDb.RealmLootWiki.cs" />
+    <Compile Include="logic\behaviors\ShootTurning.cs" />
+    <Compile Include="logic\behaviors\ShootVolleys.cs" />
+    <Compile Include="logic\behaviors\ShootToward.cs" />
+    <Compile Include="logic\behaviors\RealmBeaconAttacks.cs" />
+    <Compile Include="logic\behaviors\RealmJailer.cs" />
+    <Compile Include="logic\behaviors\RealmVeteranTundra.cs" />
+    <Compile Include="logic\behaviors\SentientMonolith.cs" />
+    <Compile Include="logic\behaviors\Pentaract.cs" />
+    <Compile Include="logic\behaviors\RealmVeteranSanguine.cs" />
+    <Compile Include="logic\behaviors\RealmVeteranCarbonBoss.cs" />
+    <Compile Include="logic\behaviors\RealmVeteranFloral.cs" />
+    <Compile Include="logic\behaviors\RealmVeteranSanguineBoss.cs" />
+    <Compile Include="logic\behaviors\ShotStart.cs" />
+    <Compile Include="logic\behaviors\FlashRepeat.cs" />
+    <Compile Include="logic\behaviors\IceSculptor.cs" />
+    <Compile Include="logic\behaviors\SpawnPack.cs" />
+    <Compile Include="logic\behaviors\LavaBomb.cs" />
+    <Compile Include="logic\behaviors\AbyssTreasureSeal.cs" />
+    <Compile Include="logic\behaviors\DeadwaterDocks.cs" />
+    <Compile Include="logic\behaviors\SpiderDen.cs" />
+    <Compile Include="logic\behaviors\ForestMazeAttacks.cs" />
+    <Compile Include="logic\behaviors\ThirdDimension.cs" />
+    <Compile Include="logic\behaviors\WoodlandLabyrinth.cs" />
+    <Compile Include="logic\behaviors\ForbiddenJungle.cs" />
+    <Compile Include="logic\behaviors\SnakePitAttacks.cs" />
+    <Compile Include="logic\behaviors\HiveAttacks.cs" />
+    <Compile Include="logic\behaviors\SanctuaryAttacks.cs" />
+    <Compile Include="logic\behaviors\SanctuaryAttacks2.cs" />
+    <Compile Include="logic\behaviors\SanctuaryBeisa.cs" />
+    <Compile Include="logic\behaviors\SanctuaryEffects.cs" />
+    <Compile Include="logic\behaviors\SanctuaryTelegraphs.cs" />
+    <Compile Include="logic\behaviors\AncientRuins.cs" />
+    <Compile Include="logic\behaviors\SanctuaryWing.cs" />
+    <Compile Include="logic\behaviors\O3EndAttacks.cs" />
+    <Compile Include="logic\behaviors\O3PhaseAttacks.cs" />
+    <Compile Include="logic\behaviors\DammahAttacks.cs" />
+    <Compile Include="logic\behaviors\LeucoryxAttacks.cs" />
+    <Compile Include="logic\behaviors\GemsbokAttacks.cs" />
+    <Compile Include="logic\behaviors\SanctuaryWings2.cs" />
+    <Compile Include="logic\behaviors\InfestedAttacks.cs" />
+    <Compile Include="logic\behaviors\InfestedOryxAttacks.cs" />
+    <Compile Include="logic\behaviors\Oryx2Moves.cs" />
+    <Compile Include="logic\behaviors\SpriteWorldAttacks.cs" />
+    <Compile Include="logic\behaviors\HeroicUndeadLair.cs" />
+    <Compile Include="logic\behaviors\UndeadLair.cs" />
+    <Compile Include="logic\behaviors\PuppetTheatre.cs" />
+    <Compile Include="logic\behaviors\HauntedCemetery.cs" />
+    <Compile Include="logic\behaviors\PuppetEncore.cs" />
+    <Compile Include="logic\behaviors\SecludedThicket.cs" />
+    <Compile Include="logic\behaviors\MoonlightVillage.cs" />
+    <Compile Include="logic\behaviors\MoonlightVillage.Festival.cs" />
+    <Compile Include="logic\behaviors\OryxmaniaArena.cs" />
+    <Compile Include="logic\behaviors\OryxmaniaArena.Thessal.cs" />
+    <Compile Include="logic\behaviors\OryxmaniaArena.Puppet.cs" />
+    <Compile Include="logic\behaviors\OryxmaniaArena.O3.cs" />
+    <Compile Include="logic\behaviors\OryxmaniaArena.Crab.cs" />
+    <Compile Include="logic\behaviors\TheTavern.cs" />
+    <Compile Include="logic\behaviors\CursedLibrary.cs" />
+    <Compile Include="logic\behaviors\CursedLibraryMinions.cs" />
+    <Compile Include="logic\behaviors\CultistHideout.cs" />
+    <Compile Include="logic\behaviors\MadLab.cs" />
+    <Compile Include="logic\behaviors\Manor.cs" />
+    <Compile Include="logic\behaviors\LostHalls.cs" />
+    <Compile Include="logic\behaviors\MarbleColossus.cs" />
+    <Compile Include="logic\behaviors\CubeDeityAttacks.cs" />
+    <Compile Include="logic\behaviors\MagicWoodsAttacks.cs" />
+    <Compile Include="realm\commands\BeaconCommands.cs" />
+    <Compile Include="realm\commands\WhereCommand.cs" />
+    <Compile Include="realm\commands\PuppetTheatreCommands.cs" />
+    <Compile Include="realm\commands\HauntedCemeteryCommands.cs" />
+    <Compile Include="realm\commands\WinterNexusCommand.cs" />
+    <Compile Include="realm\commands\PuppetEncoreCommands.cs" />
+    <Compile Include="realm\commands\TheVoidCommands.cs" />
+    <Compile Include="realm\commands\SecludedThicketCommands.cs" />
+    <Compile Include="realm\commands\MoonlightVillageCommands.cs" />
+    <Compile Include="realm\commands\OryxmaniaRumbleCommands.cs" />
+    <Compile Include="realm\worlds\HiddenInterregnum.cs" />
+    <Compile Include="logic\behaviors\HiddenInterregnum.cs" />
+    <Compile Include="logic\db\BehaviorDb.HiddenInterregnum.cs" />
+    <Compile Include="realm\commands\HiddenInterregnumCommands.cs" />
+    <Compile Include="realm\worlds\InnerWorkings.cs" />
+    <Compile Include="realm\worlds\InnerWorkings.Panel.cs" />
+    <Compile Include="realm\worlds\InnerWorkings.Run.cs" />
+    <Compile Include="realm\worlds\InnerWorkings.Scenery.cs" />
+    <Compile Include="logic\behaviors\InnerWorkings.cs" />
+    <Compile Include="logic\db\BehaviorDb.InnerWorkings.cs" />
+    <Compile Include="realm\commands\InnerWorkingsCommands.cs" />
+    <Compile Include="realm\worlds\KogboldSteamworks.cs" />
+    <Compile Include="realm\worlds\KogboldSteamworks.Core.cs" />
+    <Compile Include="realm\worlds\KogboldSteamworks.Spawns.cs" />
+    <Compile Include="logic\behaviors\Kogbold.cs" />
+    <Compile Include="logic\db\BehaviorDb.Kogbold.cs" />
+    <Compile Include="realm\commands\KogboldCommands.cs" />
+    <Compile Include="realm\worlds\TheMachine.cs" />
+    <Compile Include="logic\behaviors\TheMachine.cs" />
+    <Compile Include="logic\db\BehaviorDb.TheMachine.cs" />
+    <Compile Include="realm\commands\TheMachineCommands.cs" />
+    <Compile Include="realm\commands\TheTavernCommands.cs" />
+    <Compile Include="realm\worlds\CnidarianReef.cs" />
+    <Compile Include="logic\behaviors\CnidarianReef.cs" />
+    <Compile Include="logic\db\BehaviorDb.CnidarianReef.cs" />
+    <Compile Include="realm\commands\CnidarianReefCommands.cs" />
+    <Compile Include="realm\worlds\CrawlingDepths.cs" />
+    <Compile Include="realm\worlds\CrawlingDepthsSpots.cs" />
+    <Compile Include="logic\behaviors\CrawlingDepths.cs" />
+    <Compile Include="logic\db\BehaviorDb.CrawlingDepths.cs" />
+    <Compile Include="realm\commands\CrawlingDepthsCommands.cs" />
+    <Compile Include="logic\behaviors\SetStyle.cs" />
+    <Compile Include="realm\commands\RealmCloseCommands.cs" />
+    <Compile Include="realm\commands\RealmEncounterCommands.cs" />
+    <Compile Include="realm\commands\DumpWorldCommand.cs" />
+    <Compile Include="realm\commands\CastleCommands.cs" />
+    <Compile Include="realm\commands\TombCommands.cs" />
+    <Compile Include="realm\commands\SanctuaryWingCommand.cs" />
+    <Compile Include="realm\commands\RealmsCommands.cs" />
+    <Compile Include="logic\db\BehaviorDb.BossGods.cs" />
+    <None Include="packages.config" />
+    <EmbeddedResource Include="realm\worlds\Kitchen.wmap" />
+    <EmbeddedResource Include="realm\worlds\NexusLimbo.wmap" />
+    <EmbeddedResource Include="realm\worlds\Tutorial.wmap" />
+    <EmbeddedResource Include="realm\worlds\world1.wmap" />
+    <Compile Include="realm\entities\player\Player.Guild.cs" />
+    <EmbeddedResource Include="realm\worlds\tomb1.jm" />
+    <EmbeddedResource Include="realm\worlds\tomb2.jm" />
+    <EmbeddedResource Include="realm\worlds\tomb.fight.txt" />
+    <EmbeddedResource Include="realm\worlds\oryxchamber.jm" />
+    <EmbeddedResource Include="realm\worlds\sanctuary.jm" />
+    <EmbeddedResource Include="realm\worlds\sanctuary_north.jm" />
+    <EmbeddedResource Include="realm\worlds\sanctuary_south.jm" />
+    <EmbeddedResource Include="realm\worlds\sanctuary_east.jm" />
+    <EmbeddedResource Include="realm\worlds\sanctuary_south_chaos.txt" />
+    <EmbeddedResource Include="realm\worlds\castle_infested.jm" />
+    <EmbeddedResource Include="realm\worlds\chamber_infested.jm" />
+    <EmbeddedResource Include="realm\worlds\cellar_infested.jm" />
+    <EmbeddedResource Include="realm\worlds\vault.jm" />
+    <EmbeddedResource Include="realm\worlds\petyard.jm" />
+    <EmbeddedResource Include="realm\worlds\petyard4.jm" />
+    <EmbeddedResource Include="realm\worlds\dailyquest.jm" />
+    <EmbeddedResource Include="realm\worlds\hauntedcemetery.jm" />
+    <EmbeddedResource Include="realm\worlds\puppetencore.jm" />
+    <EmbeddedResource Include="realm\worlds\secludedthicket.jm" />
+    <EmbeddedResource Include="realm\worlds\moonlightvillage.jm" />
+    <EmbeddedResource Include="realm\worlds\xolotlarena.jm" />
+    <EmbeddedResource Include="realm\worlds\thessalarena.jm" />
+    <EmbeddedResource Include="realm\worlds\crabarena.jm" />
+    <EmbeddedResource Include="realm\worlds\cnidariaarena.jm" />
+    <EmbeddedResource Include="realm\worlds\puppetarena.jm" />
+    <EmbeddedResource Include="realm\worlds\innerworkings.jm" />
+    <EmbeddedResource Include="realm\worlds\kogbold.jm" />
+    <EmbeddedResource Include="realm\worlds\kogbold.show.txt" />
+    <EmbeddedResource Include="realm\worlds\oryxmaniasanctuary.jm" />
+    <EmbeddedResource Include="realm\worlds\interregnum.jm" />
+    <EmbeddedResource Include="realm\worlds\themachine.jm" />
+    <EmbeddedResource Include="realm\worlds\thetavern.jm" />
+    <EmbeddedResource Include="realm\worlds\ghall1.jm" />
+    <EmbeddedResource Include="realm\worlds\ghall2.jm" />
+    <EmbeddedResource Include="realm\worlds\ghall3.jm" />
+    <EmbeddedResource Include="realm\worlds\ghall4.jm" />
+    <EmbeddedResource Include="realm\worlds\shaitan.jm" />
+    <EmbeddedResource Include="realm\worlds\thevoid.jm" />
+    <EmbeddedResource Include="realm\worlds\Shatters.jm" />
+    <EmbeddedResource Include="realm\worlds\OryxCastle.jm" />
+    <EmbeddedResource Include="realm\worlds\exaltnexus.jm" />
+    <EmbeddedResource Include="realm\worlds\winternexus.jm" />
+    <EmbeddedResource Include="realm\worlds\grandbazaar.jm" />
+    <EmbeddedResource Include="realm\worlds\cnidarianreef.jm" />
+    <EmbeddedResource Include="realm\worlds\crawlingdepths.jm" />
+    <None Include="wServer.cfg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" />
+</Project>

@@ -1,0 +1,294 @@
+using System;
+using System.Linq;
+using System.Text.RegularExpressions;
+using wServer.networking.cliPackets;
+using wServer.networking.svrPackets;
+using wServer.realm;
+using wServer.realm.worlds;
+using db;
+
+namespace wServer.networking.handlers
+{
+    internal class HelloPacketHandler : PacketHandlerBase<HelloPacket>
+    {
+
+        public override PacketID ID
+        {
+            get { return PacketID.Hello; }
+        }
+
+        private static readonly log4net.ILog hlog = log4net.LogManager.GetLogger(typeof(HelloPacketHandler));
+
+        private static string Who(Account acc) { return "acc " + acc.AccountId + " '" + acc.Name + "'"; }
+
+        internal static string NeededClientVersion()
+        {
+            string configured = Program.Settings.GetValue<string>("minClientVersion", "").Trim();
+            Version parsed;
+            if (configured.Length > 0 && Version.TryParse(configured, out parsed)) return configured;
+            string own = Program.ReleaseVersion();
+            return Version.TryParse(own, out parsed) ? own : null;
+        }
+
+        internal static bool RecentEnough(string have, string needed)
+        {
+            if (needed == null) return true;
+            Version client;
+            return !string.IsNullOrEmpty(have) && Version.TryParse(have, out client) && client >= Version.Parse(needed);
+        }
+
+        internal static string UpdateText(string needed, string have)
+        {
+            return "This server needs v" + (needed ?? Program.ReleaseVersion()) + ", you have " + (string.IsNullOrEmpty(have) ? "an older version" : "v" + have) +
+                ". You need to use the launcher to update (exaltedsanctum.com).";
+        }
+
+        protected override void HandlePacket(Client client, HelloPacket packet)
+        {
+            if (client.Stage != ProtocalStage.Connected)
+            {
+                client.Disconnect("Hello sent twice");
+                return;
+            }
+            string needed = NeededClientVersion();
+            if (packet.BuildVersion != Client.Version || !RecentEnough(packet.ReleaseVersion, needed))
+            {
+                SendFailure(client, UpdateText(needed, packet.ReleaseVersion), 4);
+                client.Disconnect("Hello rejected: client v" + (string.IsNullOrEmpty(packet.ReleaseVersion) ? "?" : packet.ReleaseVersion) + " protocol '" + packet.BuildVersion +
+                    "', server wants v" + needed + " protocol '" + Client.Version + "'");
+                return;
+            }
+            bool legacy = string.IsNullOrEmpty(packet.Secret) && Program.Settings.GetValue<bool>("allowLegacyWorldLogin", "false");
+            client.LoginThen(db =>
+            {
+                string why = null;
+                Account found = null;
+                if (!string.IsNullOrEmpty(packet.Secret))
+                    found = db.ConsumeWorldTicket(packet.Secret, packet.GUID, packet.BuildVersion, packet.GameId, out why);
+                else if (legacy)
+                {
+                    found = db.Verify(packet.GUID, packet.Password);
+                    if (found == null) why = "wrong name or password (legacy login)";
+                }
+                else
+                    why = "no world ticket, and password login is off";
+                return Tuple.Create(found, why);
+            }, (ticket, error) =>
+            {
+                if (error != null)
+                {
+                    SendFailure(client, "The server is busy, please try again.");
+                    client.Disconnect("Hello failed for world " + packet.GameId + ": the account could not be read (" + error.Message + ")");
+                    return;
+                }
+                Verified(client, packet, ticket.Item1, ticket.Item2);
+            });
+        }
+
+        private void Verified(Client client, HelloPacket packet, Account acc, string refused)
+        {
+            if (acc != null && (acc.isBanned || acc.isGuest)) { refused = Who(acc) + (acc.isBanned ? " is banned" : " is a guest"); acc = null; }
+            if (acc == null)
+            {
+                SendFailure(client, "Invalid account.");
+                client.Disconnect("Hello rejected for world " + packet.GameId + ": " + refused);
+                return;
+            }
+            if (client.Manager.Clients.Count >= 100 && acc.Rank < 6)
+            {
+                SendFailure(client, "Server Full!");
+                client.Disconnect("Hello rejected: " + Who(acc) + ", server full (" + client.Manager.Clients.Count + " clients)");
+                return;
+            }
+            if (acc.Name.Length > 10 || acc.Name.Length < 1 || acc.Name == null || acc.Name.Any(char.IsWhiteSpace) || !Regex.IsMatch(acc.Name, @"^[a-zA-Z]+$"))
+                if (acc.Rank < 6)
+                {
+                    SendFailure(client, "Invalid account name.");
+                    client.Disconnect("Hello rejected: " + Who(acc) + ", name not allowed");
+                    return;
+                }
+            if (acc.Rank > 7)
+            {
+                SendFailure(client, "Invalid account.");
+                client.Disconnect("Hello rejected: " + Who(acc) + ", rank " + acc.Rank + " above 7");
+                return;
+            }
+            if (!acc.NameChosen)
+            {
+                SendFailure(client, "Please choose a name!");
+                client.Disconnect("Hello rejected: " + Who(acc) + ", no name chosen");
+                return;
+            }
+            if (acc.Name == "$Bledixon$" && acc.AccountId != 1 && acc.Email != "swag@gmail.com")
+            {
+                SendFailure(client, "Invalid account name.");
+                client.Disconnect("Hello rejected: " + Who(acc) + ", reserved name");
+                return;
+            }
+            if (acc == null)
+            {
+                SendFailure(client, "Invalid account.");
+                client.Disconnect("Hello rejected: no account");
+            }
+            else
+            {
+                if (acc.isGuest)
+                {
+                    SendFailure(client, "Guests have been disabled, Please register in order to play.", 7);
+                    client.Disconnect("Hello rejected: " + Who(acc) + " is a guest");
+                    return;
+                }
+                client.LoginThen(db =>
+                {
+                    int? timeout = null;
+                    return db.CheckAccountInUse(acc, ref timeout) ? timeout ?? -1 : (int?)null;
+                }, (inUse, error) =>
+                {
+                    if (error != null)
+                    {
+                        SendFailure(client, "The server is busy, please try again.");
+                        client.Disconnect("Hello failed: " + Who(acc) + ", the account lock could not be read (" + error.Message + ")");
+                        return;
+                    }
+                    if (inUse != null)
+                    {
+                        int? timeout = inUse < 0 ? null : inUse;
+                        if (timeout == null)
+                        {
+                            SendFailure(client, "Account in use.");
+                        }
+                        else
+                        {
+                            SendFailure(client, "Account in use. (" + timeout + " seconds until timeout.)");
+                        }
+                        client.Disconnect("Hello rejected: " + Who(acc) + " in use or locked (timeout " + (timeout?.ToString() ?? "none") + ")");
+                        return;
+                    }
+                    NotInUse(client, packet, acc);
+                });
+            }
+        }
+
+        private void NotInUse(Client client, HelloPacket packet, Account acc)
+        {
+            if (packet.Copyright != Client.Copyright || packet._5c2_ != Client._5c2_)
+            {
+                SendFailure(client, "Invalid Game Client.");
+                client.Disconnect("Hello rejected: " + Who(acc) + ", wrong client strings");
+                return;
+            }
+            client.Account = acc;
+            if (!client.Manager.TryConnect(client))
+            {
+                Client old;
+                client.Manager.Clients.TryGetValue(acc.AccountId, out old);
+                client.Account = null;
+                SendFailure(client, "Failed to Connect.");
+                client.Disconnect("Hello rejected: " + Who(acc) + " already online here" + (old == null ? "" : " as conn " + old.ConnId));
+            }
+            else
+            {
+                World world = client.Manager.GetWorld(packet.GameId);
+                if (world == null)
+                {
+                    SendFailure(client, "Invalid world.");
+                    client.Disconnect("Hello rejected: no world " + packet.GameId);
+                    return;
+                }
+
+                if (world is GameWorld && ((GameWorld)world).Closed)
+                    world = GameWorld.Live(world, client.Manager);
+
+                if (world is Test)
+                {
+                    if (client.Account.Rank != 7)
+                    {
+                        SendFailure(client, "Account is not a Mapper!");
+                        client.Disconnect("Hello rejected: test world needs rank 7, account has " + client.Account.Rank);
+                        return;
+                    }
+                    if (world.Id == World.TEST_ID)
+                    {
+                        string error;
+                        byte[] wmap = MapStore.Prepare(client.Manager, packet.MapInfo, out error);
+                        world = wmap == null ? null : MapStore.OpenTestWorld(client.Manager, wmap);
+                        if (world == null)
+                        {
+                            SendFailure(client, error ?? "The map could not be opened.");
+                            client.Disconnect("Hello rejected: test map could not be opened");
+                            return;
+                        }
+                    }
+                }
+                else if (world.IsLimbo)
+                {
+                    var limbo = world;
+                    client.LoginThen(db => limbo.ReadInstance(db, client), (rows, error) =>
+                    {
+                        if (error != null)
+                        {
+                            SendFailure(client, "The server is busy, please try again.");
+                            client.Disconnect("Hello failed: " + Who(acc) + ", " + limbo.Name + " could not be read (" + error.Message + ")");
+                            return;
+                        }
+                        client.InstanceData = rows;
+                        Enter(client, packet, acc, limbo.GetInstance(client));
+                    });
+                    return;
+                }
+                Enter(client, packet, acc, world);
+            }
+        }
+
+        private void Enter(Client client, HelloPacket packet, Account acc, World world)
+        {
+            if (world is GameWorld && ((GameWorld)world).Full)
+            {
+                hlog.InfoFormat("Hello: {0} is full ({1} players), {2} goes to the Nexus", world.Name, world.Players.Count, Who(acc));
+                world = client.Manager.GetWorld(World.NEXUS_ID);
+            }
+            uint seed = (uint)((long)Environment.TickCount * packet.GUID.GetHashCode()) % uint.MaxValue;
+            client.Random = new wRandom(seed);
+            client.ShotSeed = seed; client.ShotsReceived = 0;
+            client.targetWorld = world.Id;
+            hlog.InfoFormat("Hello accepted: {0} rank {1} -> {2}({3})", client.Describe(), acc.Rank, world.Name, world.Id);
+            int wait = 0, handoffAt;
+            if (client.Manager.TransferTimes.TryRemove(acc.AccountId, out handoffAt))
+                wait = Program.Settings.GetValue<int>("transitionDelayMs", "800") - (Environment.TickCount - handoffAt);
+
+            Action sendMapInfo = () =>
+            {
+            client.SendPacket(new MapInfoPacket
+            {
+                Width = world.Map.Width,
+                Height = world.Map.Height,
+                Name = world.Name,
+                ConMessage = world.ConMessage,
+                Seed = seed,
+                Background = world.Background,
+                Difficulty = WorldLimits.DifficultyThousandths(world),
+                AllowTeleport = world.AllowTeleport,
+                ShowDisplays = world.ShowDisplays,
+                Weatherx = world.Weather,
+                Music = world.GetMusic(client.Random),
+                ClientXML = client.Manager.GameData.AdditionXml,
+                ExtraXML = world.ExtraXML,
+                MaxPlayers = WorldLimits.MaxPlayers(world),
+                KeyStars = wServer.realm.KeyStars.Configured
+            });
+            client.AdvanceStage(ProtocalStage.Handshaked);
+            client.Entry.MapInfoSent();
+            };
+
+            if (wait > 0)
+                System.Threading.Tasks.Task.Delay(wait).ContinueWith(_ =>
+                {
+                    try { sendMapInfo(); }
+                    catch (Exception ex) { hlog.Error("Delayed MapInfo failed for " + client.Describe(), ex); }
+                });
+            else
+                sendMapInfo();
+        }
+    }
+}
+// Last modified by raymond at 12:52 AM EST December 6th, 2026

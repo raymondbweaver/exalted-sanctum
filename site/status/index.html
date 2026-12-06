@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server status · Exalted Sanctum</title>
+<meta name="theme-color" content="#120b1c">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="inner">
+    <a class="home" href="/"><img src="/crest.png" alt="" width="30" height="30"><span>EXALTED SANCTUM</span></a>
+    <nav>
+      <a href="/">Download</a>
+      <a href="/status/" aria-current="page">Status</a>
+      <a href="/" data-news-link hidden>News</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>Server status</h1>
+  <p class="status" data-status><span class="dot"></span><span data-status-text>Checking the server…</span></p>
+  <section class="panel">
+    <dl class="facts">
+      <div><dt>Players online</dt><dd data-field="players">–</dd></div>
+      <div><dt>Game version</dt><dd data-field="version">–</dd></div>
+      <div><dt>World server</dt><dd data-field="world">–</dd></div>
+      <div><dt>Account server</dt><dd data-field="account">–</dd></div>
+      <div><dt>Checked</dt><dd data-field="checked">–</dd></div>
+    </dl>
+    <p class="small">Updates every 30 seconds.</p>
+  </section>
+  <footer>
+    <p class="small"><a href="/">Back to the download</a></p>
+  </footer>
+</main>
+</body>
+</html>
+<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->

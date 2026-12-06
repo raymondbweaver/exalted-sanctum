@@ -1,0 +1,604 @@
+<Objects>
+  <Object type="0x0300" id="Rogue">
+    <Class>Player</Class>
+    <UnlockLevel level="5">Archer</UnlockLevel>
+    <Description>The rogue relies on his speed to deal damage at medium range while avoiding attacks.</Description>
+    <AnimatedTexture>
+      <File>exaltPlayers</File>
+      <Index>0</Index>
+    </AnimatedTexture>
+    <HitSound>player/rogue_hit</HitSound>
+    <DeathSound>player/rogue_death</DeathSound>
+    <Player />
+    <BloodProb>1.0</BloodProb>
+    <SlotTypes>2, 13, 6, 9, 0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+    <Equipment>0xa14, 0xa56, 0xa78, 0xffff, 0xa22, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff</Equipment>
+    <MaxHitPoints max="750">150</MaxHitPoints>
+    <MaxMagicPoints max="300">100</MaxMagicPoints>
+    <Attack max="55">16</Attack>
+    <Defense max="25">0</Defense>
+    <Speed max="65">26</Speed>
+    <Dexterity max="75">17</Dexterity>
+    <HpRegen max="40">5</HpRegen>
+    <MpRegen max="50">15</MpRegen>
+    <LevelIncrease min="25" max="25">MaxHitPoints</LevelIncrease>
+    <LevelIncrease min="5" max="5">MaxMagicPoints</LevelIncrease>
+    <LevelIncrease min="1" max="1">Attack</LevelIncrease>
+    <LevelIncrease min="0" max="1">Defense</LevelIncrease>
+    <LevelIncrease min="1" max="1">Speed</LevelIncrease>
+    <LevelIncrease min="2" max="2">Dexterity</LevelIncrease>
+    <LevelIncrease min="1" max="1">HpRegen</LevelIncrease>
+    <LevelIncrease min="1" max="1">MpRegen</LevelIncrease>
+  </Object>
+  <Object type="0x0307" id="Archer">
+    <Class>Player</Class>
+    <UnlockLevel level="5">Priest</UnlockLevel>
+    <Description>The archer has a long-range attack and can acquire very powerful weapons.</Description>
+    <AnimatedTexture>
+      <File>exaltPlayers</File>
+      <Index>1</Index>
+    </AnimatedTexture>
+    <HitSound>player/archer_hit</HitSound>
+    <DeathSound>player/archer_death</DeathSound>
+    <Player />
+    <BloodProb>1.0</BloodProb>
+    <SlotTypes>3, 15, 6, 9, 0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+    <Equipment>0xa1a, 0xa61, 0xa78, 0xffff, 0xa22, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff</Equipment>
+    <MaxHitPoints max="750">150</MaxHitPoints>
+    <MaxMagicPoints max="300">100</MaxMagicPoints>
+    <Attack max="75">17</Attack>
+    <Defense max="25">0</Defense>
+    <Speed max="55">22</Speed>
+    <Dexterity max="50">15</Dexterity>
+    <HpRegen max="40">5</HpRegen>
+    <MpRegen max="50">15</MpRegen>
+    <LevelIncrease min="25" max="25">MaxHitPoints</LevelIncrease>
+    <LevelIncrease min="5" max="5">MaxMagicPoints</LevelIncrease>
+    <LevelIncrease min="2" max="2">Attack</LevelIncrease>
+    <LevelIncrease min="0" max="1">Defense</LevelIncrease>
+    <LevelIncrease min="1" max="1">Speed</LevelIncrease>
+    <LevelIncrease min="1" max="1">Dexterity</LevelIncrease>
+    <LevelIncrease min="1" max="1">HpRegen</LevelIncrease>
+    <LevelIncrease min="1" max="1">MpRegen</LevelIncrease>
+  </Object>
+  <Object type="0x030e" id="Wizard">
+    <Class>Player</Class>
+    <Description>The wizard deals damage from a long distance and blasts enemies with powerful spells.</Description>
+    <AnimatedTexture>
+      <File>exaltPlayers</File>
+      <Index>2</Index>
+    </AnimatedTexture>
+    <HitSound>player/wizard_hit</HitSound>
+    <DeathSound>player/wizard_death</DeathSound>
+    <Player />
+    <BloodProb>1.0</BloodProb>
+    <SlotTypes>17, 11, 14, 9, 0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+    <Equipment>0xa97, 0xa2e, 0xa5c, 0xffff, 0xa22, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff</Equipment>
+    <MaxHitPoints max="700">100</MaxHitPoints>
+    <MaxMagicPoints max="400">150</MaxMagicPoints>
+    <Attack max="60">23</Attack>
+    <Defense max="25">0</Defense>
+    <Speed max="50">17</Speed>
+    <Dexterity max="75">17</Dexterity>
+    <HpRegen max="40">5</HpRegen>
+    <MpRegen max="60">23</MpRegen>
+    <LevelIncrease min="25" max="25">MaxHitPoints</LevelIncrease>
+    <LevelIncrease min="7" max="7">MaxMagicPoints</LevelIncrease>
+    <LevelIncrease min="1" max="1">Attack</LevelIncrease>
+    <LevelIncrease min="0" max="1">Defense</LevelIncrease>
+    <LevelIncrease min="1" max="1">Speed</LevelIncrease>
+    <LevelIncrease min="2" max="2">Dexterity</LevelIncrease>
+    <LevelIncrease min="1" max="1">HpRegen</LevelIncrease>
+    <LevelIncrease min="1" max="1">MpRegen</LevelIncrease>
+  </Object>
+  <Object type="0x0310" id="Priest">
+    <Class>Player</Class>
+    <UnlockLevel level="5">Wizard</UnlockLevel>
+    <Description>The priest attacks at long range and can heal himself and his allies.</Description>
+    <AnimatedTexture>
+      <File>exaltPlayers</File>
+      <Index>3</Index>
+    </AnimatedTexture>
+    <HitSound>player/priest_hit</HitSound>
+    <DeathSound>player/priest_death</DeathSound>
+    <Player />
+    <BloodProb>1.0</BloodProb>
+    <SlotTypes>8, 4, 14, 9, 0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+    <Equipment>0xa04, 0xa31, 0xa5c, 0xffff, 0xa22, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff</Equipment>
+    <MaxHitPoints max="700">100</MaxHitPoints>
+    <MaxMagicPoints max="400">150</MaxMagicPoints>
+    <Attack max="65">26</Attack>
+    <Defense max="25">0</Defense>
+    <Speed max="55">22</Speed>
+    <Dexterity max="60">23</Dexterity>
+    <HpRegen max="40">5</HpRegen>
+    <MpRegen max="75">17</MpRegen>
+    <LevelIncrease min="25" max="25">MaxHitPoints</LevelIncrease>
+    <LevelIncrease min="7" max="7">MaxMagicPoints</LevelIncrease>
+    <LevelIncrease min="1" max="1">Attack</LevelIncrease>
+    <LevelIncrease min="0" max="1">Defense</LevelIncrease>
+    <LevelIncrease min="1" max="1">Speed</LevelIncrease>
+    <LevelIncrease min="1" max="1">Dexterity</LevelIncrease>
+    <LevelIncrease min="1" max="1">HpRegen</LevelIncrease>
+    <LevelIncrease min="2" max="2">MpRegen</LevelIncrease>
+  </Object>
+  <Object type="0x031d" id="Warrior">
+    <Class>Player</Class>
+    <UnlockLevel level="5">Rogue</UnlockLevel>
+    <Description>The warrior wears strong armor and uses his magic helmet to inspire his allies in battle.</Description>
+    <AnimatedTexture>
+      <File>exaltPlayers</File>
+      <Index>4</Index>
+    </AnimatedTexture>
+    <HitSound>player/warrior_hit</HitSound>
+    <DeathSound>player/warrior_death</DeathSound>
+    <Player />
+    <BloodProb>1.0</BloodProb>
+    <SlotTypes>1, 16, 7, 9, 0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+    <Equipment>0xa00, 0x0a66, 0xa7b, 0xffff, 0xa22, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff</Equipment>
+    <MaxHitPoints max="800">200</MaxHitPoints>
+    <MaxMagicPoints max="300">100</MaxMagicPoints>
+    <Attack max="75">17</Attack>
+    <Defense max="25">0</Defense>
+    <Speed max="50">17</Speed>
+    <Dexterity max="50">15</Dexterity>
+    <HpRegen max="75">17</HpRegen>
+    <MpRegen max="50">15</MpRegen>
+    <LevelIncrease min="25" max="25">MaxHitPoints</LevelIncrease>
+    <LevelIncrease min="5" max="5">MaxMagicPoints</LevelIncrease>
+    <LevelIncrease min="2" max="2">Attack</LevelIncrease>
+    <LevelIncrease min="0" max="1">Defense</LevelIncrease>
+    <LevelIncrease min="1" max="1">Speed</LevelIncrease>
+    <LevelIncrease min="1" max="1">Dexterity</LevelIncrease>
+    <LevelIncrease min="2" max="2">HpRegen</LevelIncrease>
+    <LevelIncrease min="1" max="1">MpRegen</LevelIncrease>
+  </Object>
+  <Object type="0x031e" id="Knight">
+    <Class>Player</Class>
+    <UnlockLevel level="20">Warrior</UnlockLevel>
+    <Description>The knight fights at close range, wears very heavy armor, and uses his shield to stun enemies.</Description>
+    <AnimatedTexture>
+      <File>exaltPlayers</File>
+      <Index>5</Index>
+    </AnimatedTexture>
+    <HitSound>player/knight_hit</HitSound>
+    <DeathSound>player/knight_death</DeathSound>
+    <Player />
+    <BloodProb>1.0</BloodProb>
+    <SlotTypes>1, 5, 7, 9, 0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+    <Equipment>0xa00, 0x0a08, 0xa7b, 0xffff, 0xa22, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff</Equipment>
+    <MaxHitPoints max="800">200</MaxHitPoints>
+    <MaxMagicPoints max="300">100</MaxMagicPoints>
+    <Attack max="50">15</Attack>
+    <Defense max="40">1</Defense>
+    <Speed max="50">17</Speed>
+    <Dexterity max="50">15</Dexterity>
+    <HpRegen max="75">17</HpRegen>
+    <MpRegen max="50">15</MpRegen>
+    <LevelIncrease min="25" max="25">MaxHitPoints</LevelIncrease>
+    <LevelIncrease min="5" max="5">MaxMagicPoints</LevelIncrease>
+    <LevelIncrease min="1" max="1">Attack</LevelIncrease>
+    <LevelIncrease min="1" max="1">Defense</LevelIncrease>
+    <LevelIncrease min="1" max="1">Speed</LevelIncrease>
+    <LevelIncrease min="1" max="1">Dexterity</LevelIncrease>
+    <LevelIncrease min="2" max="2">HpRegen</LevelIncrease>
+    <LevelIncrease min="1" max="1">MpRegen</LevelIncrease>
+  </Object>
+  <Object type="0x031f" id="Paladin">
+    <Class>Player</Class>
+    <UnlockLevel level="20">Priest</UnlockLevel>
+    <UnlockLevel level="20">Knight</UnlockLevel>
+    <Description>The paladin can deal damage at close range, wear armor and heal himself and his allies.</Description>
+    <AnimatedTexture>
+      <File>exaltPlayers</File>
+      <Index>6</Index>
+    </AnimatedTexture>
+    <HitSound>player/paladin_hit</HitSound>
+    <DeathSound>player/paladin_death</DeathSound>
+    <Player />
+    <BloodProb>1.0</BloodProb>
+    <SlotTypes>1, 12, 7, 9, 0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+    <Equipment>0xa00, 0xa52, 0xa7b, 0xffff, 0xa22, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff</Equipment>
+    <MaxHitPoints max="800">200</MaxHitPoints>
+    <MaxMagicPoints max="300">100</MaxMagicPoints>
+    <Attack max="55">16</Attack>
+    <Defense max="30">1</Defense>
+    <Speed max="55">22</Speed>
+    <Dexterity max="55">18</Dexterity>
+    <HpRegen max="60">23</HpRegen>
+    <MpRegen max="75">17</MpRegen>
+    <LevelIncrease min="25" max="25">MaxHitPoints</LevelIncrease>
+    <LevelIncrease min="5" max="5">MaxMagicPoints</LevelIncrease>
+    <LevelIncrease min="1" max="1">Attack</LevelIncrease>
+    <LevelIncrease min="0" max="1">Defense</LevelIncrease>
+    <LevelIncrease min="1" max="1">Speed</LevelIncrease>
+    <LevelIncrease min="1" max="1">Dexterity</LevelIncrease>
+    <LevelIncrease min="1" max="1">HpRegen</LevelIncrease>
+    <LevelIncrease min="2" max="2">MpRegen</LevelIncrease>
+  </Object>
+  <Object type="0x0320" id="Assassin">
+    <Class>Player</Class>
+    <UnlockLevel level="20">Rogue</UnlockLevel>
+    <UnlockLevel level="20">Wizard</UnlockLevel>
+    <Description>The assassin fights from medium range and uses poison to damage his enemies over time.</Description>
+    <AnimatedTexture>
+      <File>exaltPlayers</File>
+      <Index>7</Index>
+    </AnimatedTexture>
+    <HitSound>player/rogue_hit</HitSound>
+    <DeathSound>player/rogue_death</DeathSound>
+    <Player />
+    <BloodProb>1.0</BloodProb>
+    <SlotTypes>2, 18, 6, 9, 0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+    <Equipment>0xa14, 0xaa3, 0xa78, 0xffff, 0xa22, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff</Equipment>
+    <MaxHitPoints max="750">150</MaxHitPoints>
+    <MaxMagicPoints max="350">125</MaxMagicPoints>
+    <Attack max="65">26</Attack>
+    <Defense max="25">0</Defense>
+    <Speed max="65">26</Speed>
+    <Dexterity max="75">17</Dexterity>
+    <HpRegen max="40">5</HpRegen>
+    <MpRegen max="60">23</MpRegen>
+    <LevelIncrease min="25" max="25">MaxHitPoints</LevelIncrease>
+    <LevelIncrease min="6" max="6">MaxMagicPoints</LevelIncrease>
+    <LevelIncrease min="1" max="1">Attack</LevelIncrease>
+    <LevelIncrease min="0" max="1">Defense</LevelIncrease>
+    <LevelIncrease min="1" max="1">Speed</LevelIncrease>
+    <LevelIncrease min="2" max="2">Dexterity</LevelIncrease>
+    <LevelIncrease min="1" max="1">HpRegen</LevelIncrease>
+    <LevelIncrease min="1" max="1">MpRegen</LevelIncrease>
+  </Object>
+  <Object type="0x0321" id="Necromancer">
+    <Class>Player</Class>
+    <UnlockLevel level="20">Wizard</UnlockLevel>
+    <UnlockLevel level="20">Priest</UnlockLevel>
+    <Description>The necromancer drains life from his enemies to heal himself and his allies.</Description>
+    <AnimatedTexture>
+      <File>exaltPlayers</File>
+      <Index>8</Index>
+    </AnimatedTexture>
+    <HitSound>player/wizard_hit</HitSound>
+    <DeathSound>player/wizard_death</DeathSound>
+    <Player />
+    <BloodProb>1.0</BloodProb>
+    <SlotTypes>17, 19, 14, 9, 0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+    <Equipment>0xa97, 0xaaa, 0xa5c, 0xffff, 0xa22, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff</Equipment>
+    <MaxHitPoints max="700">100</MaxHitPoints>
+    <MaxMagicPoints max="400">150</MaxMagicPoints>
+    <Attack max="75">17</Attack>
+    <Defense max="25">0</Defense>
+    <Speed max="50">17</Speed>
+    <Dexterity max="60">23</Dexterity>
+    <HpRegen max="40">5</HpRegen>
+    <MpRegen max="75">17</MpRegen>
+    <LevelIncrease min="25" max="25">MaxHitPoints</LevelIncrease>
+    <LevelIncrease min="7" max="7">MaxMagicPoints</LevelIncrease>
+    <LevelIncrease min="2" max="2">Attack</LevelIncrease>
+    <LevelIncrease min="0" max="1">Defense</LevelIncrease>
+    <LevelIncrease min="1" max="1">Speed</LevelIncrease>
+    <LevelIncrease min="1" max="1">Dexterity</LevelIncrease>
+    <LevelIncrease min="1" max="1">HpRegen</LevelIncrease>
+    <LevelIncrease min="2" max="2">MpRegen</LevelIncrease>
+  </Object>
+  <Object type="0x0322" id="Huntress">
+    <Class>Player</Class>
+    <UnlockLevel level="20">Rogue</UnlockLevel>
+    <UnlockLevel level="20">Archer</UnlockLevel>
+    <Description>The huntress uses arrows and traps to defeat her enemies.</Description>
+    <AnimatedTexture>
+      <File>exaltPlayers</File>
+      <Index>9</Index>
+    </AnimatedTexture>
+    <HitSound>player/archer_hit</HitSound>
+    <DeathSound>player/archer_death</DeathSound>
+    <Player />
+    <BloodProb>1.0</BloodProb>
+    <SlotTypes>3, 20, 6, 9, 0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+    <Equipment>0xa1a, 0xab1, 0xa78, 0xffff, 0xa22, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff</Equipment>
+    <MaxHitPoints max="750">150</MaxHitPoints>
+    <MaxMagicPoints max="350">125</MaxMagicPoints>
+    <Attack max="65">26</Attack>
+    <Defense max="25">0</Defense>
+    <Speed max="50">17</Speed>
+    <Dexterity max="60">23</Dexterity>
+    <HpRegen max="40">5</HpRegen>
+    <MpRegen max="60">23</MpRegen>
+    <LevelIncrease min="25" max="25">MaxHitPoints</LevelIncrease>
+    <LevelIncrease min="6" max="6">MaxMagicPoints</LevelIncrease>
+    <LevelIncrease min="1" max="1">Attack</LevelIncrease>
+    <LevelIncrease min="0" max="1">Defense</LevelIncrease>
+    <LevelIncrease min="1" max="1">Speed</LevelIncrease>
+    <LevelIncrease min="1" max="1">Dexterity</LevelIncrease>
+    <LevelIncrease min="1" max="1">HpRegen</LevelIncrease>
+    <LevelIncrease min="1" max="1">MpRegen</LevelIncrease>
+  </Object>
+  <Object type="0x0323" id="Mystic">
+    <Class>Player</Class>
+    <UnlockLevel level="20">Necromancer</UnlockLevel>
+    <UnlockLevel level="20">Huntress</UnlockLevel>
+    <Description>The mystic fights with a staff and uses her crystal orb to bind enemies to a distant plane. </Description>
+    <AnimatedTexture>
+      <File>exaltPlayers</File>
+      <Index>10</Index>
+    </AnimatedTexture>
+    <HitSound>player/wizard_hit</HitSound>
+    <DeathSound>player/wizard_death</DeathSound>
+    <Player />
+    <BloodProb>1.0</BloodProb>
+    <SlotTypes>17, 21, 14, 9, 0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+    <Equipment>0xa97, 0xae4, 0xa5c, 0xffff, 0xa22, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff</Equipment>
+    <MaxHitPoints max="700">100</MaxHitPoints>
+    <MaxMagicPoints max="400">150</MaxMagicPoints>
+    <Attack max="65">26</Attack>
+    <Defense max="25">0</Defense>
+    <Speed max="60">27</Speed>
+    <Dexterity max="65">26</Dexterity>
+    <HpRegen max="40">5</HpRegen>
+    <MpRegen max="75">17</MpRegen>
+    <LevelIncrease min="25" max="25">MaxHitPoints</LevelIncrease>
+    <LevelIncrease min="7" max="7">MaxMagicPoints</LevelIncrease>
+    <LevelIncrease min="1" max="1">Attack</LevelIncrease>
+    <LevelIncrease min="0" max="1">Defense</LevelIncrease>
+    <LevelIncrease min="1" max="1">Speed</LevelIncrease>
+    <LevelIncrease min="1" max="1">Dexterity</LevelIncrease>
+    <LevelIncrease min="1" max="1">HpRegen</LevelIncrease>
+    <LevelIncrease min="2" max="2">MpRegen</LevelIncrease>
+  </Object>
+  <Object type="0x0324" id="Trickster">
+    <Class>Player</Class>
+    <UnlockLevel level="20">Paladin</UnlockLevel>
+    <UnlockLevel level="20">Assassin</UnlockLevel>
+    <Description>The trickster fights with a dagger while using her magical prism to distract enemies.</Description>
+    <AnimatedTexture>
+      <File>exaltPlayers</File>
+      <Index>11</Index>
+    </AnimatedTexture>
+    <HitSound>player/rogue_hit</HitSound>
+    <DeathSound>player/rogue_death</DeathSound>
+    <Player />
+    <BloodProb>1.0</BloodProb>
+    <SlotTypes>2, 22, 6, 9, 0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+    <Equipment>0xa14, 0xae3, 0xa78, 0xffff, 0xa22, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff</Equipment>
+    <MaxHitPoints max="750">150</MaxHitPoints>
+    <MaxMagicPoints max="300">100</MaxMagicPoints>
+    <Attack max="65">26</Attack>
+    <Defense max="25">0</Defense>
+    <Speed max="75">23</Speed>
+    <Dexterity max="75">17</Dexterity>
+    <HpRegen max="40">5</HpRegen>
+    <MpRegen max="60">23</MpRegen>
+    <LevelIncrease min="25" max="25">MaxHitPoints</LevelIncrease>
+    <LevelIncrease min="5" max="5">MaxMagicPoints</LevelIncrease>
+    <LevelIncrease min="1" max="1">Attack</LevelIncrease>
+    <LevelIncrease min="0" max="1">Defense</LevelIncrease>
+    <LevelIncrease min="2" max="2">Speed</LevelIncrease>
+    <LevelIncrease min="2" max="2">Dexterity</LevelIncrease>
+    <LevelIncrease min="1" max="1">HpRegen</LevelIncrease>
+    <LevelIncrease min="1" max="1">MpRegen</LevelIncrease>
+  </Object>
+  <Object type="0x0325" id="Sorcerer">
+    <Class>Player</Class>
+    <UnlockLevel level="20">Assassin</UnlockLevel>
+    <UnlockLevel level="20">Necromancer</UnlockLevel>
+    <Description>The sorcerer uses his scepter to fire blasts of chain lightning at his enemies.</Description>
+    <AnimatedTexture>
+      <File>exaltPlayers</File>
+      <Index>12</Index>
+    </AnimatedTexture>
+    <HitSound>player/priest_hit</HitSound>
+    <DeathSound>player/priest_death</DeathSound>
+    <Player />
+    <BloodProb>1.0</BloodProb>
+    <SlotTypes>8, 23, 14, 9, 0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+    <Equipment>0xa04, 0xae5, 0xa5c, 0xffff, 0xa22, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff</Equipment>
+    <MaxHitPoints max="700">100</MaxHitPoints>
+    <MaxMagicPoints max="400">150</MaxMagicPoints>
+    <Attack max="70">17</Attack>
+    <Defense max="25">0</Defense>
+    <Speed max="60">27</Speed>
+    <Dexterity max="60">23</Dexterity>
+    <HpRegen max="75">17</HpRegen>
+    <MpRegen max="60">23</MpRegen>
+    <LevelIncrease min="25" max="25">MaxHitPoints</LevelIncrease>
+    <LevelIncrease min="7" max="7">MaxMagicPoints</LevelIncrease>
+    <LevelIncrease min="2" max="2">Attack</LevelIncrease>
+    <LevelIncrease min="0" max="1">Defense</LevelIncrease>
+    <LevelIncrease min="1" max="1">Speed</LevelIncrease>
+    <LevelIncrease min="1" max="1">Dexterity</LevelIncrease>
+    <LevelIncrease min="2" max="2">HpRegen</LevelIncrease>
+    <LevelIncrease min="1" max="1">MpRegen</LevelIncrease>
+  </Object>
+  <Object type="0x0326" id="Ninja">
+    <Class>Player</Class>
+    <UnlockLevel level="20">Rogue</UnlockLevel>
+    <UnlockLevel level="20">Warrior</UnlockLevel>
+    <Description>The ninja relies on speed and skill, using katanas and ninja stars.</Description>
+    <AnimatedTexture>
+      <File>exaltPlayers</File>
+      <Index>13</Index>
+    </AnimatedTexture>
+    <HitSound>player/rogue_hit</HitSound>
+    <DeathSound>player/rogue_death</DeathSound>
+    <Player />
+    <BloodProb>1.0</BloodProb>
+    <SlotTypes>24, 25, 6, 9, 0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+    <Equipment>0xc44, 0xc53, 0xa78, 0xffff, 0xa22, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff</Equipment>
+    <MaxHitPoints max="800">200</MaxHitPoints>
+    <MaxMagicPoints max="300">100</MaxMagicPoints>
+    <Attack max="70">12</Attack>
+    <Defense max="25">0</Defense>
+    <Speed max="60">27</Speed>
+    <Dexterity max="70">12</Dexterity>
+    <HpRegen max="60">23</HpRegen>
+    <MpRegen max="70">12</MpRegen>
+    <LevelIncrease min="25" max="25">MaxHitPoints</LevelIncrease>
+    <LevelIncrease min="5" max="5">MaxMagicPoints</LevelIncrease>
+    <LevelIncrease min="2" max="2">Attack</LevelIncrease>
+    <LevelIncrease min="0" max="1">Defense</LevelIncrease>
+    <LevelIncrease min="1" max="1">Speed</LevelIncrease>
+    <LevelIncrease min="2" max="2">Dexterity</LevelIncrease>
+    <LevelIncrease min="1" max="1">HpRegen</LevelIncrease>
+    <LevelIncrease min="2" max="2">MpRegen</LevelIncrease>
+  </Object>
+  <Object type="0x0311" id="Samurai">
+    <Class>Player</Class>
+    <UnlockLevel level="20">Knight</UnlockLevel>
+    <UnlockLevel level="20">Ninja</UnlockLevel>
+    <Description>The samurai fights with a katana and uses his wakizashi sidearm to expose enemy weak points.</Description>
+    <AnimatedTexture>
+      <File>exaltPlayers</File>
+      <Index>14</Index>
+    </AnimatedTexture>
+    <HitSound>player/warrior_hit</HitSound>
+    <DeathSound>player/warrior_death</DeathSound>
+    <Player />
+    <BloodProb>1.0</BloodProb>
+    <SlotTypes>24, 27, 7, 9, 0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+    <Equipment>0xc44, 0x1aaa, 0xa7b, 0xffff, 0xa22, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff</Equipment>
+    <MaxHitPoints max="800">200</MaxHitPoints>
+    <MaxMagicPoints max="300">100</MaxMagicPoints>
+    <Attack max="75">17</Attack>
+    <Defense max="30">1</Defense>
+    <Speed max="55">22</Speed>
+    <Dexterity max="55">16</Dexterity>
+    <HpRegen max="60">23</HpRegen>
+    <MpRegen max="60">23</MpRegen>
+    <LevelIncrease min="25" max="25">MaxHitPoints</LevelIncrease>
+    <LevelIncrease min="5" max="5">MaxMagicPoints</LevelIncrease>
+    <LevelIncrease min="2" max="2">Attack</LevelIncrease>
+    <LevelIncrease min="0" max="1">Defense</LevelIncrease>
+    <LevelIncrease min="1" max="1">Speed</LevelIncrease>
+    <LevelIncrease min="1" max="1">Dexterity</LevelIncrease>
+    <LevelIncrease min="1" max="1">HpRegen</LevelIncrease>
+    <LevelIncrease min="1" max="1">MpRegen</LevelIncrease>
+  </Object>
+  <Object type="0x031c" id="Bard">
+    <Class>Player</Class>
+    <UnlockLevel level="20">Huntress</UnlockLevel>
+    <UnlockLevel level="20">Paladin</UnlockLevel>
+    <Description>The bard uses his lute to inspire allies and enhance their combat capabilities.</Description>
+    <AnimatedTexture>
+      <File>exaltPlayers</File>
+      <Index>15</Index>
+    </AnimatedTexture>
+    <HitSound>player/archer_hit</HitSound>
+    <DeathSound>player/archer_death</DeathSound>
+    <Player />
+    <BloodProb>1.0</BloodProb>
+    <SlotTypes>3, 28, 14, 9, 0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+    <Equipment>0xa1a, 0xcff1, 0xa5c, 0xffff, 0xa22, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff</Equipment>
+    <MaxHitPoints max="750">150</MaxHitPoints>
+    <MaxMagicPoints max="400">150</MaxMagicPoints>
+    <Attack max="55">20</Attack>
+    <Defense max="25">0</Defense>
+    <Speed max="55">22</Speed>
+    <Dexterity max="70">12</Dexterity>
+    <HpRegen max="45">10</HpRegen>
+    <MpRegen max="75">17</MpRegen>
+    <LevelIncrease min="25" max="25">MaxHitPoints</LevelIncrease>
+    <LevelIncrease min="7" max="7">MaxMagicPoints</LevelIncrease>
+    <LevelIncrease min="1" max="1">Attack</LevelIncrease>
+    <LevelIncrease min="0" max="1">Defense</LevelIncrease>
+    <LevelIncrease min="1" max="1">Speed</LevelIncrease>
+    <LevelIncrease min="2" max="2">Dexterity</LevelIncrease>
+    <LevelIncrease min="1" max="1">HpRegen</LevelIncrease>
+    <LevelIncrease min="2" max="2">MpRegen</LevelIncrease>
+  </Object>
+  <Object type="0x0331" id="Summoner">
+    <Class>Player</Class>
+    <UnlockLevel level="20">Sorcerer</UnlockLevel>
+    <UnlockLevel level="20">Mystic</UnlockLevel>
+    <Description>The summoner spawns monsters to fight for her and boost her damage output.</Description>
+    <AnimatedTexture>
+      <File>exaltPlayers</File>
+      <Index>16</Index>
+    </AnimatedTexture>
+    <HitSound>player/priest_hit</HitSound>
+    <DeathSound>player/priest_death</DeathSound>
+    <Player />
+    <BloodProb>1.0</BloodProb>
+    <SlotTypes>8, 29, 14, 9, 0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+    <Equipment>0xa04, 0x3843, 0xa5c, 0xffff, 0xa22, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff</Equipment>
+    <MaxHitPoints max="700">100</MaxHitPoints>
+    <MaxMagicPoints max="400">150</MaxMagicPoints>
+    <Attack max="60">23</Attack>
+    <Defense max="25">0</Defense>
+    <Speed max="60">27</Speed>
+    <Dexterity max="75">17</Dexterity>
+    <HpRegen max="40">5</HpRegen>
+    <MpRegen max="75">17</MpRegen>
+    <LevelIncrease min="25" max="25">MaxHitPoints</LevelIncrease>
+    <LevelIncrease min="7" max="7">MaxMagicPoints</LevelIncrease>
+    <LevelIncrease min="1" max="1">Attack</LevelIncrease>
+    <LevelIncrease min="0" max="1">Defense</LevelIncrease>
+    <LevelIncrease min="1" max="1">Speed</LevelIncrease>
+    <LevelIncrease min="2" max="2">Dexterity</LevelIncrease>
+    <LevelIncrease min="1" max="1">HpRegen</LevelIncrease>
+    <LevelIncrease min="2" max="2">MpRegen</LevelIncrease>
+  </Object>
+  <Object type="0x0332" id="Kensei">
+    <Class>Player</Class>
+    <UnlockLevel level="20">Trickster</UnlockLevel>
+    <UnlockLevel level="20">Ninja</UnlockLevel>
+    <Description>The kensei dashes and slashes enemies at close range to bolster his combat effectiveness.</Description>
+    <AnimatedTexture>
+      <File>exaltPlayers</File>
+      <Index>17</Index>
+    </AnimatedTexture>
+    <HitSound>player/rogue_hit</HitSound>
+    <DeathSound>player/rogue_death</DeathSound>
+    <Player />
+    <BloodProb>1.0</BloodProb>
+    <SlotTypes>24, 30, 7, 9, 0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+    <Equipment>0xc44, 0x3910, 0xa7b, 0xffff, 0xa22, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff</Equipment>
+    <MaxHitPoints max="800">200</MaxHitPoints>
+    <MaxMagicPoints max="300">100</MaxMagicPoints>
+    <Attack max="65">26</Attack>
+    <Defense max="25">0</Defense>
+    <Speed max="60">27</Speed>
+    <Dexterity max="65">26</Dexterity>
+    <HpRegen max="60">23</HpRegen>
+    <MpRegen max="50">15</MpRegen>
+    <LevelIncrease min="25" max="25">MaxHitPoints</LevelIncrease>
+    <LevelIncrease min="5" max="5">MaxMagicPoints</LevelIncrease>
+    <LevelIncrease min="1" max="1">Attack</LevelIncrease>
+    <LevelIncrease min="0" max="1">Defense</LevelIncrease>
+    <LevelIncrease min="1" max="1">Speed</LevelIncrease>
+    <LevelIncrease min="1" max="1">Dexterity</LevelIncrease>
+    <LevelIncrease min="1" max="1">HpRegen</LevelIncrease>
+    <LevelIncrease min="1" max="1">MpRegen</LevelIncrease>
+  </Object>
+  <Object type="0x0333" id="Druid">
+    <Class>Player</Class>
+    <UnlockLevel level="20">Sorcerer</UnlockLevel>
+    <UnlockLevel level="20">Mystic</UnlockLevel>
+    <Description>The druid shapeshifts between forms to adapt to any battle.</Description>
+    <AnimatedTexture>
+      <File>exaltPlayers</File>
+      <Index>18</Index>
+    </AnimatedTexture>
+    <HitSound>player/priest_hit</HitSound>
+    <DeathSound>player/priest_death</DeathSound>
+    <Player />
+    <BloodProb>1.0</BloodProb>
+    <SlotTypes>8, 31, 6, 9, 0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
+    <Equipment>0xa04, 0x7b6a, 0xa78, 0xffff, 0xa22, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff</Equipment>
+    <MaxHitPoints max="750">150</MaxHitPoints>
+    <MaxMagicPoints max="350">125</MaxMagicPoints>
+    <Attack max="60">20</Attack>
+    <Defense max="25">0</Defense>
+    <Speed max="60">23</Speed>
+    <Dexterity max="65">17</Dexterity>
+    <HpRegen max="40">5</HpRegen>
+    <MpRegen max="75">17</MpRegen>
+    <LevelIncrease min="25" max="25">MaxHitPoints</LevelIncrease>
+    <LevelIncrease min="6" max="6">MaxMagicPoints</LevelIncrease>
+    <LevelIncrease min="1" max="1">Attack</LevelIncrease>
+    <LevelIncrease min="0" max="1">Defense</LevelIncrease>
+    <LevelIncrease min="1" max="1">Speed</LevelIncrease>
+    <LevelIncrease min="2" max="2">Dexterity</LevelIncrease>
+    <LevelIncrease min="1" max="1">HpRegen</LevelIncrease>
+    <LevelIncrease min="2" max="2">MpRegen</LevelIncrease>
+  </Object>
+</Objects>
+<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->

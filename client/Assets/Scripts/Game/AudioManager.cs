@@ -1,0 +1,304 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+using UnityEngine.Networking;
+
+namespace ExaltedSanctum.Game
+{
+    public sealed class AudioManager : MonoBehaviour
+    {
+        public const float DefaultMaster = 100f, DefaultMusic = 100f, DefaultSfx = 100f;
+        private const float MusicLevel = 0.65f, FadeSeconds = 1.2f, FadePerSecond = MusicLevel / FadeSeconds;
+        private const float SilenceLevel = 0.01f;
+        private const int VoicesEach = 3;
+
+        private static readonly Dictionary<string, string> Aliases = new Dictionary<string, string>
+        {
+            { "monster/tress_death", "monster/trees_death" }, { "weapon/long", "weapon/long_sword" }, { "weapon/long sword", "weapon/long_sword" }
+        };
+
+        private static readonly Dictionary<string, int> Voices = new Dictionary<string, int>
+        {
+            { "daggerswing", 6 }, { "other_warp_done", 5 }, { "item_forge/forge_success", 1 }, { "fanfare_alert", 1 }, { "fanfare_death", 1 },
+            { "fanfare_melody", 1 }, { "reroll_mods", 1 }, { "key_open", 1 }, { "keymod_reroll", 1 }, { "keymod_upgrade", 1 }, { "keymod_working", 1 },
+            { "keyslot_lock", 1 }, { "keyslot_unlock", 1 }
+        };
+
+        public static readonly string[] InterfaceSounds =
+        {
+            "button_click", "error", "no_mana", "inventory_move_item", "use_potion", "loot_appears", "level_up", "death_screen", "char_select",
+            "other_warp_done", "monster/default_hit", "monster/default_death"
+        };
+
+        public const float EntranceSoundDelay = 0.33f;
+
+        public const float MapEntrySoundDelay = 0.20f;
+
+        private static AudioManager instance;
+
+        public static bool QuietClick;
+        private static int clickFrame = -1;
+
+        public static void Click()
+        {
+            if (!QuietClick) Play("button_click");
+        }
+
+        public static void PlayAfter(string name, float seconds, float volume = 1f)
+        {
+            if (instance != null) instance.StartCoroutine(instance.Later(name, seconds, volume));
+        }
+
+        private IEnumerator Later(string name, float seconds, float volume)
+        {
+            float until = Time.unscaledTime + seconds;
+            while (Time.unscaledTime < until) yield return null;
+            Play(name, volume);
+        }
+
+        public static void PlayAfterFrame(string name, float seconds)
+        {
+            if (instance != null) instance.StartCoroutine(instance.AfterFrame(name, seconds));
+        }
+
+        private IEnumerator AfterFrame(string name, float seconds)
+        {
+            yield return new WaitForEndOfFrame();
+            float until = Time.realtimeSinceStartup + seconds;
+            while (Time.realtimeSinceStartup < until) yield return null;
+            Play(name);
+        }
+
+        private readonly Dictionary<string, string> sfxFiles = new Dictionary<string, string>();
+        private readonly Dictionary<string, AudioClip> sfx = new Dictionary<string, AudioClip>();
+        private readonly Dictionary<string, int> sfxStart = new Dictionary<string, int>();
+        private readonly HashSet<string> reported = new HashSet<string>();
+        private readonly Dictionary<string, string> musicFiles = new Dictionary<string, string>();
+        private readonly Dictionary<string, string[]> musicMap = new Dictionary<string, string[]>();
+        private readonly Dictionary<string, AudioSource[]> voices = new Dictionary<string, AudioSource[]>();
+
+        private AudioSource musicIn, musicOut;
+        private float levelIn, levelOut;
+        private string musicKey;
+        private string musicTrack = "";
+        private int musicTicket;
+
+        private void Awake()
+        {
+            instance = this;
+            musicIn = NewSource(true); musicOut = NewSource(true);
+            ScanFiles("Audio/sfx", sfxFiles);
+            ScanFiles("Audio/music", musicFiles);
+            ReadMusicMap("Audio/music-map.txt");
+            StartCoroutine(LoadEffects());
+        }
+
+        private AudioSource NewSource(bool loop)
+        {
+            var s = gameObject.AddComponent<AudioSource>();
+            s.playOnAwake = false; s.loop = loop; s.spatialBlend = 0f;
+            return s;
+        }
+
+        private static void ScanFiles(string folder, Dictionary<string, string> into)
+        {
+            var files = AssetFiles.List(folder, "", true);
+            if (files.Length == 0) { Debug.LogWarning("No audio folder: " + folder); return; }
+            foreach (var file in files)
+            {
+                if (TypeOf(file) == AudioType.UNKNOWN) continue;
+                var name = file.Substring(folder.Length + 1).Replace('\\', '/');
+                into[name.Substring(0, name.Length - Path.GetExtension(name).Length).ToLowerInvariant()] = file;
+            }
+        }
+
+        private static AudioType TypeOf(string file)
+        {
+            switch (Path.GetExtension(file).ToLowerInvariant())
+            {
+                case ".wav": return AudioType.WAV;
+                case ".ogg": return AudioType.OGGVORBIS;
+                case ".mp3": return AudioType.MPEG;
+            }
+            return AudioType.UNKNOWN;
+        }
+
+        private void ReadMusicMap(string file)
+        {
+            if (!AssetFiles.Exists(file)) return;
+            foreach (var raw in AssetFiles.ReadLines(file))
+            {
+                var line = raw.Trim();
+                int eq = line.IndexOf('=');
+                if (line.Length == 0 || line[0] == '#' || eq <= 0) continue;
+                var tracks = line.Substring(eq + 1).Split('|');
+                for (int i = 0; i < tracks.Length; i++) tracks[i] = tracks[i].Trim();
+                musicMap[line.Substring(0, eq).Trim().ToLowerInvariant()] = tracks;
+            }
+        }
+
+        private IEnumerator LoadEffects()
+        {
+            var names = new List<string>(sfxFiles.Keys);
+            names.Sort((a, b) => (a.Contains("/") ? 1 : 0).CompareTo(b.Contains("/") ? 1 : 0));
+            foreach (var name in names)
+            {
+                var file = sfxFiles[name];
+                AudioClip clip = null; string error = null;
+                yield return AssetFiles.LoadAudio(file, false, (c, e) => { clip = c; error = e; });
+                if (clip == null) { Debug.LogWarning("Could not load " + file + ": " + error); continue; }
+                sfx[name] = clip;
+                sfxStart[name] = FirstSound(clip);
+            }
+            Debug.Log("Audio: " + sfx.Count + " of " + sfxFiles.Count + " sounds loaded, " + musicFiles.Count + " music tracks, from " + AssetFiles.Source + ".");
+        }
+
+        private static int FirstSound(AudioClip clip)
+        {
+            var samples = new float[clip.samples * clip.channels];
+            if (!clip.GetData(samples, 0)) return 0;
+            for (int i = 0; i < samples.Length; i++) if (Mathf.Abs(samples[i]) > SilenceLevel) return i / clip.channels;
+            return 0;
+        }
+
+        public static bool Play(string name, float volume = 1f, bool weapon = false)
+        {
+            return instance != null && instance.StartVoice(name, volume, weapon);
+        }
+
+        public static string FileFor(string name)
+        {
+            if (instance == null || string.IsNullOrEmpty(name)) return null;
+            var key = Key(name);
+            return instance.sfxFiles.ContainsKey(key) ? key : null;
+        }
+
+        private static string Key(string name)
+        {
+            var key = name.Trim().ToLowerInvariant();
+            string alias;
+            return Aliases.TryGetValue(key, out alias) ? alias : key;
+        }
+
+        private static int VoicesFor(string key) { int n; return Voices.TryGetValue(key, out n) ? n : VoicesEach; }
+
+        private bool StartVoice(string name, float volume, bool weapon)
+        {
+            if (string.IsNullOrEmpty(name)) return false;
+            if (!Options.Bool("playSfx", true) || (weapon && !Options.Bool("weaponSounds", true))) return false;
+            var key = Key(name);
+            AudioClip clip;
+            if (!sfx.TryGetValue(key, out clip))
+            {
+                if (!sfxFiles.ContainsKey(key) && reported.Add(key)) Debug.LogWarning("No sound file for \"" + name + "\"");
+                return false;
+            }
+            if (key == "button_click")
+            {
+                if (clickFrame == Time.frameCount) return false;
+                clickFrame = Time.frameCount;
+            }
+
+            AudioSource[] own;
+            if (!voices.TryGetValue(key, out own))
+            {
+                own = new AudioSource[VoicesFor(key)];
+                for (int i = 0; i < own.Length; i++) own[i] = NewSource(false);
+                voices[key] = own;
+            }
+            AudioSource v = null;
+            foreach (var s in own) if (!s.isPlaying) { v = s; break; }
+            if (v == null) return false;
+            v.clip = clip;
+            v.timeSamples = sfxStart[key];
+            v.volume = volume * Options.Float("sfx", DefaultSfx) / 100f;
+            v.Play();
+            return true;
+        }
+
+        public static bool PlayMusic(string name, string world = null)
+        {
+            return instance != null && instance.ChangeMusic(name, world);
+        }
+
+        public static void StopMusic()
+        {
+            if (instance == null || instance.musicKey == "") return;
+            instance.musicKey = ""; instance.musicTrack = ""; instance.musicTicket++;
+            instance.Crossfade(null);
+        }
+
+        private bool ChangeMusic(string name, string world)
+        {
+            var key = name + "|" + world;
+            if (string.IsNullOrEmpty(name) || key == musicKey) return true;
+            var track = Resolve(name, world);
+            string file;
+            if (!musicFiles.TryGetValue(track.ToLowerInvariant(), out file))
+            {
+                if (reported.Add("music:" + name)) Debug.LogWarning("No music file for \"" + name + "\"");
+                return false;
+            }
+            musicKey = key;
+            if (track.Equals(musicTrack, StringComparison.OrdinalIgnoreCase)) return true;
+            musicTrack = track;
+            StartCoroutine(LoadMusic(file, ++musicTicket));
+            return true;
+        }
+
+        private string Resolve(string name, string world)
+        {
+            string[] tracks;
+            if (!string.IsNullOrEmpty(world) && musicMap.TryGetValue("world:" + world.ToLowerInvariant(), out tracks)) return Pick(tracks);
+            name = name.Substring(name.LastIndexOf('/') + 1);
+            return musicMap.TryGetValue(name.ToLowerInvariant(), out tracks) ? Pick(tracks) : name;
+        }
+
+        private static string Pick(string[] tracks) { return tracks[UnityEngine.Random.Range(0, tracks.Length)]; }
+
+        private IEnumerator LoadMusic(string file, int ticket)
+        {
+            AudioClip clip = null; string error = null;
+            yield return AssetFiles.LoadAudio(file, true, (c, e) => { clip = c; error = e; });
+            if (clip == null || clip.length < 1f) { Debug.LogWarning("Could not load " + file + ": " + error); yield break; }
+            if (ticket == musicTicket) Crossfade(clip); else AssetFiles.Release(clip);
+        }
+
+        private void Crossfade(AudioClip clip)
+        {
+            Release(musicOut);
+            var old = musicOut; musicOut = musicIn; musicIn = old;
+            levelOut = levelIn; levelIn = 0f;
+            if (clip != null) { musicIn.clip = clip; musicIn.volume = 0f; musicIn.Play(); }
+        }
+
+        private static void Release(AudioSource s)
+        {
+            s.Stop();
+            if (s.clip != null) { AssetFiles.Release(s.clip); s.clip = null; }
+        }
+
+        private void Update()
+        {
+            float step = FadePerSecond * Time.unscaledDeltaTime;
+            levelIn = Mathf.Min(MusicLevel, levelIn + step);
+            levelOut = Mathf.Max(0f, levelOut - step);
+            if (levelOut <= 0f && musicOut.clip != null) Release(musicOut);
+            float music = Options.Bool("playMusic", true) ? Options.Float("music", DefaultMusic) / 100f : 0f;
+            musicIn.volume = levelIn * music;
+            musicOut.volume = levelOut * music;
+        }
+
+        public static string Status()
+        {
+            if (instance == null) return "No audio.";
+            int busy = 0;
+            foreach (var own in instance.voices.Values) foreach (var v in own) if (v.isPlaying) busy++;
+            return instance.sfx.Count + "/" + instance.sfxFiles.Count + " sounds loaded, " + busy + " playing; " + instance.musicFiles.Count + " tracks, now \"" + instance.musicTrack
+                + "\" (" + (instance.musicIn.isPlaying ? "playing" : "not playing") + ", level " + instance.levelIn.ToString("0.00") + ")";
+        }
+    }
+}
+// Last modified by raymond at 12:52 AM EST December 6th, 2026

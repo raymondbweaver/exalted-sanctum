@@ -1,0 +1,1025 @@
+{
+ "Loader": {
+  "w": 30,
+  "h": 30,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 100.0
+ },
+ "Logo": {
+  "w": 644,
+  "h": 584,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 100.0
+ },
+ "TitleBackground": {
+  "w": 1920,
+  "h": 1105,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 100.0
+ },
+ "TitleForeground": {
+  "w": 1920,
+  "h": 927,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 100.0
+ },
+ "TitleMiddleground": {
+  "w": 1920,
+  "h": 1105,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 100.0
+ },
+ "attributes_stats_list": {
+  "w": 22,
+  "h": 38,
+  "border": [
+   4,
+   4,
+   4,
+   4
+  ],
+  "ppu": 150.0
+ },
+ "attributes_stats_list_button_white": {
+  "w": 22,
+  "h": 38,
+  "border": [
+   4,
+   4,
+   4,
+   4
+  ],
+  "ppu": 150.0
+ },
+ "background_element_bottom": {
+  "w": 16,
+  "h": 36,
+  "border": [
+   4,
+   4,
+   4,
+   0
+  ],
+  "ppu": 150.0
+ },
+ "background_element_top": {
+  "w": 16,
+  "h": 36,
+  "border": [
+   4,
+   0,
+   4,
+   4
+  ],
+  "ppu": 150.0
+ },
+ "blood_drop": {
+  "w": 16,
+  "h": 16,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 100.0
+ },
+ "button_buy": {
+  "w": 20,
+  "h": 39,
+  "border": [
+   4,
+   8,
+   4,
+   4
+  ],
+  "ppu": 150.0
+ },
+ "button_hover": {
+  "w": 20,
+  "h": 55,
+  "border": [
+   4,
+   8,
+   4,
+   4
+  ],
+  "ppu": 150.0
+ },
+ "button_primary": {
+  "w": 20,
+  "h": 55,
+  "border": [
+   4,
+   8,
+   4,
+   4
+  ],
+  "ppu": 150.0
+ },
+ "button_red": {
+  "w": 20,
+  "h": 55,
+  "border": [
+   4,
+   8,
+   4,
+   4
+  ],
+  "ppu": 150.0
+ },
+ "button_secondary": {
+  "w": 20,
+  "h": 55,
+  "border": [
+   4,
+   8,
+   4,
+   4
+  ],
+  "ppu": 150.0
+ },
+ "character_charSelect": {
+  "w": 56,
+  "h": 56,
+  "border": [
+   5,
+   5,
+   5,
+   5
+  ],
+  "ppu": 150.0
+ },
+ "character_charSelect_selected": {
+  "w": 56,
+  "h": 56,
+  "border": [
+   25,
+   26,
+   25,
+   26
+  ],
+  "ppu": 150.0
+ },
+ "character_characterBack": {
+  "w": 186,
+  "h": 186,
+  "border": [
+   50,
+   50,
+   50,
+   50
+  ],
+  "ppu": 150.0
+ },
+ "character_classQuest_progress": {
+  "w": 8,
+  "h": 19,
+  "border": [
+   2,
+   0,
+   2,
+   0
+  ],
+  "ppu": 100.0
+ },
+ "character_classQuest_progress_bar": {
+  "w": 8,
+  "h": 19,
+  "border": [
+   2,
+   0,
+   2,
+   0
+  ],
+  "ppu": 100.0
+ },
+ "character_classQuest_starOff": {
+  "w": 28,
+  "h": 27,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 150.0
+ },
+ "character_classQuest_starOn": {
+  "w": 28,
+  "h": 27,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 150.0
+ },
+ "character_classRank_star": {
+  "w": 32,
+  "h": 32,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 150.0
+ },
+ "characters_list_active": {
+  "w": 76,
+  "h": 55,
+  "border": [
+   65,
+   4,
+   7,
+   4
+  ],
+  "ppu": 150.0
+ },
+ "characters_list_normal": {
+  "w": 76,
+  "h": 55,
+  "border": [
+   64,
+   4,
+   4,
+   4
+  ],
+  "ppu": 150.0
+ },
+ "characters_newChar_icon": {
+  "w": 32,
+  "h": 32,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 100.0
+ },
+ "characters_newSlot_icon": {
+  "w": 28,
+  "h": 28,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 110.0
+ },
+ "check": {
+  "w": 120,
+  "h": 120,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 100.0
+ },
+ "circle8": {
+  "w": 8,
+  "h": 8,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 100.0
+ },
+ "fullscreen_deco": {
+  "w": 47,
+  "h": 106,
+  "border": [
+   44,
+   50,
+   1,
+   49
+  ],
+  "ppu": 150.0
+ },
+ "gui_container_equipment": {
+  "w": 20,
+  "h": 20,
+  "border": [
+   6,
+   6,
+   6,
+   6
+  ],
+  "ppu": 150.0
+ },
+ "gui_equipment": {
+  "w": 71,
+  "h": 71,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 100.0
+ },
+ "icon_delete": {
+  "w": 48,
+  "h": 48,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 48.0
+ },
+ "icon_lock": {
+  "w": 48,
+  "h": 48,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 48.0
+ },
+ "line": {
+  "w": 86,
+  "h": 13,
+  "border": [
+   5,
+   0,
+   5,
+   0
+  ],
+  "ppu": 150.0
+ },
+ "line_detail": {
+  "w": 46,
+  "h": 13,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 150.0
+ },
+ "options_arrow": {
+  "w": 12,
+  "h": 21,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 125.0
+ },
+ "options_field_01": {
+  "w": 17,
+  "h": 57,
+  "border": [
+   4,
+   4,
+   4,
+   4
+  ],
+  "ppu": 150.0
+ },
+ "options_field_02": {
+  "w": 17,
+  "h": 57,
+  "border": [
+   4,
+   4,
+   4,
+   4
+  ],
+  "ppu": 150.0
+ },
+ "options_volume_slider": {
+  "w": 16,
+  "h": 40,
+  "border": [
+   4,
+   4,
+   4,
+   4
+  ],
+  "ppu": 150.0
+ },
+ "popup frame_mask": {
+  "w": 97,
+  "h": 85,
+  "border": [
+   10,
+   11,
+   10,
+   10
+  ],
+  "ppu": 150.0
+ },
+ "popup frame": {
+  "w": 97,
+  "h": 85,
+  "border": [
+   10,
+   11,
+   10,
+   10
+  ],
+  "ppu": 150.0
+ },
+ "popup_back_bottom": {
+  "w": 37,
+  "h": 38,
+  "border": [
+   7,
+   7,
+   7,
+   0
+  ],
+  "ppu": 150.0
+ },
+ "popup_back_top": {
+  "w": 37,
+  "h": 38,
+  "border": [
+   7,
+   0,
+   7,
+   7
+  ],
+  "ppu": 150.0
+ },
+ "popup_deco": {
+  "w": 47,
+  "h": 54,
+  "border": [
+   4,
+   45,
+   4,
+   3
+  ],
+  "ppu": 150.0
+ },
+ "popup_mask": {
+  "w": 37,
+  "h": 38,
+  "border": [
+   7,
+   7,
+   7,
+   7
+  ],
+  "ppu": 150.0
+ },
+ "scrollView_gradient_bottom": {
+  "w": 32,
+  "h": 32,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 150.0
+ },
+ "scrollView_gradient_left": {
+  "w": 32,
+  "h": 32,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 150.0
+ },
+ "scrollView_gradient_right": {
+  "w": 32,
+  "h": 32,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 150.0
+ },
+ "side_back": {
+  "w": 97,
+  "h": 85,
+  "border": [
+   43,
+   17,
+   43,
+   66
+  ],
+  "ppu": 150.0
+ },
+ "side_list_back": {
+  "w": 24,
+  "h": 27,
+  "border": [
+   5,
+   5,
+   5,
+   1
+  ],
+  "ppu": 150.0
+ },
+ "tab_off": {
+  "w": 34,
+  "h": 69,
+  "border": [
+   4,
+   9,
+   4,
+   4
+  ],
+  "ppu": 150.0
+ },
+ "tab_on": {
+  "w": 34,
+  "h": 69,
+  "border": [
+   4,
+   9,
+   4,
+   4
+  ],
+  "ppu": 150.0
+ },
+ "toggle_bg": {
+  "w": 22,
+  "h": 38,
+  "border": [
+   4,
+   4,
+   4,
+   4
+  ],
+  "ppu": 150.0
+ },
+ "tooltip_character_statFrame": {
+  "w": 161,
+  "h": 58,
+  "border": [
+   9,
+   8,
+   8,
+   8
+  ],
+  "ppu": 150.0
+ },
+ "tooltip_normal": {
+  "w": 60,
+  "h": 60,
+  "border": [
+   17,
+   17,
+   17,
+   17
+  ],
+  "ppu": 150.0
+ },
+ "tooltip_shadow": {
+  "w": 74,
+  "h": 104,
+  "border": [
+   12,
+   17,
+   12,
+   7
+  ],
+  "ppu": 150.0
+ },
+ "shop_competition_back": {
+  "w": 42,
+  "h": 42,
+  "border": [
+   5,
+   5,
+   5,
+   5
+  ],
+  "ppu": 150.0
+ },
+ "shop_rewardBox_rare": {
+  "w": 89,
+  "h": 117,
+  "border": [
+   30,
+   14,
+   30,
+   30
+  ],
+  "ppu": 150.0
+ },
+ "shop_rewardBox_legendary": {
+  "w": 89,
+  "h": 117,
+  "border": [
+   30,
+   14,
+   30,
+   30
+  ],
+  "ppu": 150.0
+ },
+ "gold_icon": {
+  "w": 32,
+  "h": 32,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 100.0
+ },
+ "attributes_stats_list_button": {
+  "w": 22,
+  "h": 38,
+  "border": [
+   4,
+   4,
+   4,
+   4
+  ],
+  "ppu": 150.0
+ },
+ "attributes_stats_list_button_golden": {
+  "w": 22,
+  "h": 38,
+  "border": [
+   4,
+   4,
+   4,
+   4
+  ],
+  "ppu": 150.0
+ },
+ "titleLabel": {
+  "w": 152,
+  "h": 28,
+  "border": [
+   30,
+   0,
+   30,
+   0
+  ],
+  "ppu": 150.0
+ },
+ "characters_list_invite": {
+  "w": 30,
+  "h": 55,
+  "border": [
+   15,
+   4,
+   7,
+   4
+  ],
+  "ppu": 150.0
+ },
+ "characters_list_invite_active": {
+  "w": 30,
+  "h": 55,
+  "border": [
+   15,
+   4,
+   7,
+   4
+  ],
+  "ppu": 150.0
+ },
+ "button_green": {
+  "w": 18,
+  "h": 25,
+  "border": [
+   3,
+   7,
+   3,
+   3
+  ],
+  "ppu": 150.0
+ },
+ "mbox_closed": {
+  "w": 128,
+  "h": 110,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 100.0
+ },
+ "mbox_open_1": {
+  "w": 128,
+  "h": 110,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 100.0
+ },
+ "mbox_open_2": {
+  "w": 128,
+  "h": 110,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 100.0
+ },
+ "mbox_open_full": {
+  "w": 128,
+  "h": 110,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 100.0
+ },
+ "shop_button_info": {
+  "w": 35,
+  "h": 35,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 150.0
+ },
+ "shop_button_scrollSide": {
+  "w": 43,
+  "h": 105,
+  "border": [
+   5,
+   5,
+   5,
+   5
+  ],
+  "ppu": 150.0
+ },
+ "shop_content_box": {
+  "w": 42,
+  "h": 96,
+  "border": [
+   4,
+   4,
+   4,
+   55
+  ],
+  "ppu": 150.0
+ },
+ "shop_content_box_0": {
+  "w": 42,
+  "h": 49,
+  "border": [
+   10,
+   10,
+   10,
+   10
+  ],
+  "ppu": 150.0
+ },
+ "shop_content_box_1": {
+  "w": 42,
+  "h": 49,
+  "border": [
+   10,
+   10,
+   10,
+   10
+  ],
+  "ppu": 150.0
+ },
+ "shop_content_box_2": {
+  "w": 42,
+  "h": 49,
+  "border": [
+   10,
+   10,
+   10,
+   10
+  ],
+  "ppu": 150.0
+ },
+ "shop_content_box_3": {
+  "w": 42,
+  "h": 49,
+  "border": [
+   10,
+   10,
+   10,
+   10
+  ],
+  "ppu": 150.0
+ },
+ "shop_content_box_4": {
+  "w": 42,
+  "h": 49,
+  "border": [
+   10,
+   10,
+   10,
+   10
+  ],
+  "ppu": 150.0
+ },
+ "shop_content_box_5": {
+  "w": 42,
+  "h": 49,
+  "border": [
+   10,
+   10,
+   10,
+   10
+  ],
+  "ppu": 150.0
+ },
+ "shop_content_box_border": {
+  "w": 42,
+  "h": 49,
+  "border": [
+   10,
+   10,
+   10,
+   10
+  ],
+  "ppu": 150.0
+ },
+ "shop_content_box_border2": {
+  "w": 42,
+  "h": 49,
+  "border": [
+   10,
+   10,
+   10,
+   10
+  ],
+  "ppu": 150.0
+ },
+ "shop_content_box_single_border": {
+  "w": 42,
+  "h": 49,
+  "border": [
+   12,
+   12,
+   12,
+   12
+  ],
+  "ppu": 150.0
+ },
+ "shop_content_package": {
+  "w": 39,
+  "h": 87,
+  "border": [
+   16,
+   4,
+   16,
+   46
+  ],
+  "ppu": 150.0
+ },
+ "shop_content_package_mask": {
+  "w": 39,
+  "h": 87,
+  "border": [
+   16,
+   4,
+   16,
+   46
+  ],
+  "ppu": 150.0
+ },
+ "shop_label": {
+  "w": 87,
+  "h": 30,
+  "border": [
+   2,
+   0,
+   14,
+   0
+  ],
+  "ppu": 150.0
+ },
+ "shop_package_item": {
+  "w": 29,
+  "h": 35,
+  "border": [
+   5,
+   5,
+   5,
+   5
+  ],
+  "ppu": 150.0
+ },
+ "shop_reducedPrice_back": {
+  "w": 29,
+  "h": 35,
+  "border": [
+   5,
+   5,
+   5,
+   5
+  ],
+  "ppu": 150.0
+ },
+ "shop_reducedPrice_cross": {
+  "w": 11,
+  "h": 3,
+  "border": [
+   2,
+   1,
+   2,
+   1
+  ],
+  "ppu": 150.0
+ },
+ "shop_rewardBox_epic": {
+  "w": 89,
+  "h": 117,
+  "border": [
+   30,
+   14,
+   30,
+   30
+  ],
+  "ppu": 150.0
+ },
+ "shop_rewardBox_item": {
+  "w": 38,
+  "h": 72,
+  "border": [
+   4,
+   4,
+   4,
+   4
+  ],
+  "ppu": 150.0
+ },
+ "button_add_icon": {
+  "w": 30,
+  "h": 30,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 100.0
+ },
+ "button_muted": {
+  "w": 20,
+  "h": 55,
+  "border": [
+   4,
+   8,
+   4,
+   4
+  ],
+  "ppu": 150.0
+ }
+}

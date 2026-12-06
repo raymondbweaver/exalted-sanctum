@@ -1,0 +1,337 @@
+# OptionsScreen, from Exalt resources.assets (export_ui_layout.py)
+N	0	-1	OptionsScreen	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+B	UI.Popups.OptionsPopup	Priority=2	forceCloseAllPopups=0	blockInteraction=1	dynamicPosition=0	fullScreenPopup=1	activeFade=1	closesOnDeath=0	closeButton=@16:BaseButton	allowChat=0	resetToDefaultsButton=@9:BaseButton	changeKeyBackground=@129	changeKeyLabel=@131:TextMeshProUGUI	controlsToggleButton=@109:Toggle	gamePlayToggleButton=@114:Toggle	videoToggleButton=@119:Toggle	soundToggleButton=@124:Toggle	controlsView=@33	gamePlayView=@42	videoView=@51	soundView=@60	controlsContainer=@35:RectTransform	gamePlayContainer=@44:RectTransform	videoContainer=@53:RectTransform	soundContainer=@62:RectTransform	optionSlot=OptionSlot	toggleOptionSlot=ToggleOptionSlot	dropdownOptionSlot=DropdownOptionSlot	cursorListOptionSlot=CursorListOptionSlot	sliderOptionSlot=SliderSlot	popupButtonSlot=OpenPopupSlot	categorySlot=Category Slot	masterVolumeSlot=@63:NumberSliderSlot	musicVolumeSlot=@73:NumberSliderSlot	soundsEffectsSlot=@83:NumberSliderSlot	weaponSoundsSlot=@93:ToggleOptionSlot
+N	1	0	FullScreenPanelBase	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#2d2d2dff	RaycastTarget=1	Sprite=sprite:pixel	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+C	Gradient	_gradientMode=1	_gradientDir=1	_overwriteAllColor=0	_vertex1=#ffffffff	_vertex2=#545454ff
+N	2	1	BG_Image	0	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	3	1	Particles	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+N	4	3	Outward	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	ParticleSystem
+C	ParticleSystemRenderer
+B	Coffee.UIExtensions.UIParticle	Color=#ffffffff	RaycastTarget=1	ParticleSystem=@4:ParticleSystem	TrailParticle=@5:UIParticle	IsTrail=0	Scale=1	IgnoreParent=0
+N	5	4	[UIParticle] Trail	1	0.5,0.5,0.5,0.5	0.5,0.5	100,100	0,0	1,1	0
+B	Coffee.UIExtensions.UIParticle	Color=#ffffffff	RaycastTarget=1	ParticleSystem=@4:ParticleSystem	IsTrail=1	Scale=1	IgnoreParent=0
+N	6	3	Inward	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	ParticleSystem
+C	ParticleSystemRenderer
+B	Coffee.UIExtensions.UIParticle	Color=#ffffffff	RaycastTarget=1	ParticleSystem=@6:ParticleSystem	IsTrail=0	Scale=1	IgnoreParent=0
+N	7	1	Loader	0	0,1,0,1	0.5,0.5	32,32	60,-42	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:Loader	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+B	UI.GUI.RotationLoader	_loaderIcon=@7:RectTransform	_timeStep=0.125	_angleStep=-90
+N	8	1	Title	1	0,1,0,1	0,0.5	0,34	80,-41	1,1	0
+C	TextMeshProUGUI	RaycastTarget=1	text=Options	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#ffffffff	fontSize=40	enableAutoSizing=1	fontSizeMin=18	fontSizeMax=40	fontStyle=0	HorizontalAlignment=1	VerticalAlignment=512	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0,0,0,0
+B	I2.Loc.Localize	mTerm=CharacterDetailsView.Options	mTermSecondary=	PrimaryTermModifier=0	SecondaryTermModifier=0	TermPrefix=	TermSuffix=	LocalizeOnAwake=1	IgnoreRTL=0	MaxCharactersInRTL=0	IgnoreNumbersInRTL=1	CorrectAlignmentForRTL=1	AddSpacesToJoinedLanguages=0	AllowLocalizedParameters=1	AllowParameters=1	AlwaysForceLocalize=0	LocalizeCallBack.MethodName=	mGUI_ShowReferences=0	mGUI_ShowTems=1	mGUI_ShowCallback=0	mLocalizeTargetName=I2.Loc.LocalizeTarget_TextMeshPro_UGUI
+C	ContentSizeFitter	HorizontalFit=2	VerticalFit=0
+N	9	8	Reset Changes Button	1	1,0.5,1,0.5	0,0.5	160,34	8,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:button_red	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+B	UI.Buttons.BaseButton	Transition=1	Colors.NormalColor=#ffffffff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#c8c8c880	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=1	TargetGraphic=@9:Image
+C	EventTrigger
+C	Animator
+N	10	9	Hover	0	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:button_hover	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	11	9	Title	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	TextMeshProUGUI	RaycastTarget=1	text=reset to defaults	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#ffffffff	fontSize=18	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=2	VerticalAlignment=512	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0,0,0,0
+N	12	11	TMP SubMeshUI [Text_Normal + DisposableDroidBB_bld SDF Atlas]	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+N	13	1	Placeholder_Icon	0	0,1,0,1	0,1	40,40	80,-20	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:pixel	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	14	1	Decor Left	1	0,0,0,1	0.5,0.5	32,-20	24,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:fullscreen_deco	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	15	1	Decor Right	1	1,0,1,1	0.5,0.5	32,-20	-24,0	-1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:fullscreen_deco	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	16	1	Panel_Close_Button	1	1,1,1,1	0.5,0.5	100,34	-130,-41	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:button_red	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+B	UI.Buttons.BaseButton	Transition=1	Colors.NormalColor=#ffffffff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#c8c8c880	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=1	TargetGraphic=@16:Image
+C	EventTrigger
+C	Animator
+N	17	16	Hover	0	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:button_hover	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	18	16	Title	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	TextMeshProUGUI	RaycastTarget=1	text=Close	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#ffffffff	fontSize=18	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=2	VerticalAlignment=512	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0,0,0,0
+B	I2.Loc.Localize	mTerm=Button.Close	mTermSecondary=	PrimaryTermModifier=0	SecondaryTermModifier=0	TermPrefix=	TermSuffix=	LocalizeOnAwake=1	IgnoreRTL=0	MaxCharactersInRTL=0	IgnoreNumbersInRTL=1	CorrectAlignmentForRTL=1	AddSpacesToJoinedLanguages=0	AllowLocalizedParameters=1	AllowParameters=1	AlwaysForceLocalize=0	LocalizeCallBack.MethodName=	mGUI_ShowReferences=0	mGUI_ShowTems=1	mGUI_ShowCallback=0	mLocalizeTargetName=I2.Loc.LocalizeTarget_TextMeshPro_UGUI
+N	19	18	TMP SubMeshUI [Text_Normal + DisposableDroidBB_bld SDF Atlas]	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+N	20	1	Resources	0	1,1,1,1	1,0.5	340,24	-180,-40	1,1	0
+C	HorizontalLayoutGroup	Padding=0,32,0,0	ChildAlignment=5	Spacing=32	ChildForceExpandWidth=0	ChildForceExpandHeight=0	ChildControlWidth=1	ChildControlHeight=0	ChildScaleWidth=0	ChildScaleHeight=0	ReverseArrangement=0
+N	21	20	Fame	1	0,1,0,1	1,0.5	11.38,24	251.62,-12	1,1	0
+C	TextMeshProUGUI	RaycastTarget=0	text=0	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType GUI Numbers	fontColor=#ffffffff	fontSize=26	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=4	VerticalAlignment=4096	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0,0,0,0
+C	ContentSizeFitter	HorizontalFit=2	VerticalFit=0
+N	22	21	Icon	1	1,0.5,1,0.5	1,0.5	24,24	22,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+B	Tools.UI.AutoScaleObject
+B	UI.Helpers.UIIconLoader	iconType=0	materialType=1	spriteSheetName=lofiObj3	index=0xE0	objectType=	useUiMaterial=1	withAlpha=1
+N	23	20	Gold	1	0,1,0,1	1,0.5	24.38,24	308,-12	1,1	0
+C	TextMeshProUGUI	RaycastTarget=0	text=40	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType GUI Numbers	fontColor=#ffffffff	fontSize=26	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=4	VerticalAlignment=4096	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0,0,0,0
+C	ContentSizeFitter	HorizontalFit=2	VerticalFit=0
+N	24	23	External_Shop_Button	0	1,0.5,1,0.5	0.5,0.5	24,26	40,-1.5	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:button_primary	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+B	UI.Buttons.BaseButton	Transition=1	Colors.NormalColor=#ffffffff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#c8c8c880	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=1	TargetGraphic=@24:Image
+C	EventTrigger
+C	Animator
+C	LayoutElement	IgnoreLayout=0	MinWidth=24	MinHeight=-1	PreferredWidth=-1	PreferredHeight=-1	FlexibleWidth=-1	FlexibleHeight=-1	LayoutPriority=1
+B	UI.Slots.InfoTooltipSlot	headText=Gold.Buy	descriptionText=Gold.Buy_Tooltip
+N	25	24	Hover	0	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:button_hover	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	26	24	Title	0	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	TextMeshProUGUI	RaycastTarget=0	text=?	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#ffffffff	fontSize=18	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=2	VerticalAlignment=512	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0,0,0,0
+B	I2.Loc.Localize	mTerm=Screens.play	mTermSecondary=	PrimaryTermModifier=0	SecondaryTermModifier=0	TermPrefix=	TermSuffix=	LocalizeOnAwake=1	IgnoreRTL=0	MaxCharactersInRTL=0	IgnoreNumbersInRTL=1	CorrectAlignmentForRTL=1	AddSpacesToJoinedLanguages=0	AllowLocalizedParameters=1	AllowParameters=1	AlwaysForceLocalize=0	LocalizeCallBack.MethodName=	mGUI_ShowReferences=0	mGUI_ShowTems=1	mGUI_ShowCallback=0	mLocalizeTargetName=I2.Loc.LocalizeTarget_TextMeshPro_UGUI
+N	27	26	TMP SubMeshUI [Text_Normal + DisposableDroidBB_bld SDF Atlas]	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	TMP_SubMeshUI	RaycastTarget=0
+N	28	24	Icon	1	0.5,0.5,0.5,0.5	0.5,0.5	16,16	0,1	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:button_add_icon	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	29	23	Icon	1	1,0.5,1,0.5	1,0.5	24,24	22,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+B	Tools.UI.AutoScaleObject
+B	UI.Helpers.UIIconLoader	iconType=0	materialType=1	spriteSheetName=lofiObj3	index=0xE1	objectType=	useUiMaterial=1	withAlpha=1
+N	30	20	Forgefire	0	0,1,0,1	1,0.5	24.38,24	308,-12	1,1	0
+C	TextMeshProUGUI	RaycastTarget=0	text=40	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType GUI Numbers	fontColor=#ffffffff	fontSize=26	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=4	VerticalAlignment=4096	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0,0,0,0
+C	ContentSizeFitter	HorizontalFit=2	VerticalFit=0
+N	31	30	Icon	1	1,0.5,1,0.5	1,0.5	40,40	32,1	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:fireforge-points	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	32	0	Options_Content	1	0,0.08,1,0.83	0.5,0.5	-160,0	0,0	1,1	0
+C	Animator
+N	33	32	Controls Scroll View	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	ScrollRect	Content=@35:RectTransform	Horizontal=0	Vertical=1	MovementType=1	Elasticity=0.1	Inertia=1	DecelerationRate=0.135	ScrollSensitivity=1	Viewport=@34:RectTransform	VerticalScrollbar=@37:Scrollbar	HorizontalScrollbarVisibility=1	VerticalScrollbarVisibility=0	HorizontalScrollbarSpacing=-3	VerticalScrollbarSpacing=-3
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:side_list_back	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+C	Animator
+N	34	33	Viewport	1	0,0,1,1	0,1	-36,-10	10,-10	1,1	0
+C	Image	Color=#ffffff00	RaycastTarget=1	Sprite=sprite:pixel	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+C	RectMask2D	Padding=0,0,0,0	Softness=0,0
+N	35	34	Content	1	0,1,1,1	0,1	0,0	0,0	1,1	0
+C	VerticalLayoutGroup	Padding=0,0,0,16	ChildAlignment=0	Spacing=2	ChildForceExpandWidth=1	ChildForceExpandHeight=1	ChildControlWidth=1	ChildControlHeight=1	ChildScaleWidth=0	ChildScaleHeight=0	ReverseArrangement=0
+C	ContentSizeFitter	HorizontalFit=0	VerticalFit=2
+C	CanvasGroup	Alpha=1	Interactable=1	BlocksRaycasts=1	IgnoreParentGroups=0
+N	36	34	Gradient	1	0,0,1,0	0.5,0	0,16	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:scrollView_gradient_bottom	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	37	33	Scrollbar_Vertical_Screens	1	1,0,1,1	1,1	16,-48	-5,-24	1,1	0
+C	Image	Color=#323232ff	RaycastTarget=1	Sprite=sprite:attributes_stats_list_dynamic	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+C	Scrollbar	Transition=1	Colors.NormalColor=#666666ff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#c8c8c880	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=1	TargetGraphic=@39:Image	HandleRect=@39:RectTransform	Direction=2	Value=0	Size=1	NumberOfSteps=0
+N	38	37	Sliding Area	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+N	39	38	Handle	1	0,0,0,0	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#b3b3b3ff	RaycastTarget=1	Sprite=sprite:attributes_stats_list_dynamic	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	40	37	Arrow Top	1	0.5,1,0.5,1	0.5,0.5	16,16	0,10	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:scroll_up	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+B	UI.Buttons.BaseButton	Transition=1	Colors.NormalColor=#ffffffff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#c8c8c880	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=1	TargetGraphic=@40:Image
+N	41	37	Arrow Bottom	1	0.5,0,0.5,0	0.5,0.5	16,16	0,-10	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:scroll_down	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+B	UI.Buttons.BaseButton	Transition=1	Colors.NormalColor=#ffffffff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#c8c8c880	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=1	TargetGraphic=@41:Image
+N	42	32	Gameplay Scroll View	0	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	ScrollRect	Content=@44:RectTransform	Horizontal=0	Vertical=1	MovementType=1	Elasticity=0.1	Inertia=1	DecelerationRate=0.135	ScrollSensitivity=1	Viewport=@43:RectTransform	VerticalScrollbar=@46:Scrollbar	HorizontalScrollbarVisibility=1	VerticalScrollbarVisibility=0	HorizontalScrollbarSpacing=-3	VerticalScrollbarSpacing=-3
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:side_list_back	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+C	Animator
+N	43	42	Viewport	1	0,0,1,1	0,1	-36,-10	10,-10	1,1	0
+C	Mask	ShowMaskGraphic=0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:pixel	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	44	43	Content	1	0,1,1,1	0,1	0,16	0,0	1,1	0
+C	VerticalLayoutGroup	Padding=0,0,0,16	ChildAlignment=0	Spacing=2	ChildForceExpandWidth=1	ChildForceExpandHeight=1	ChildControlWidth=1	ChildControlHeight=1	ChildScaleWidth=0	ChildScaleHeight=0	ReverseArrangement=0
+C	ContentSizeFitter	HorizontalFit=0	VerticalFit=2
+C	CanvasGroup	Alpha=1	Interactable=1	BlocksRaycasts=1	IgnoreParentGroups=0
+N	45	43	Gradient	1	0,0,1,0	0.5,0	0,16	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:scrollView_gradient_bottom	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	46	42	Scrollbar_Vertical_Screens	1	1,0,1,1	1,1	16,-48	-5,-24	1,1	0
+C	Image	Color=#323232ff	RaycastTarget=1	Sprite=sprite:attributes_stats_list_dynamic	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+C	Scrollbar	Transition=1	Colors.NormalColor=#666666ff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#c8c8c880	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=1	TargetGraphic=@48:Image	HandleRect=@48:RectTransform	Direction=2	Value=0	Size=1	NumberOfSteps=0
+N	47	46	Sliding Area	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+N	48	47	Handle	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#b3b3b3ff	RaycastTarget=1	Sprite=sprite:attributes_stats_list_dynamic	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	49	46	Arrow Top	1	0.5,1,0.5,1	0.5,0.5	16,16	0,10	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:scroll_up	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+B	UI.Buttons.BaseButton	Transition=1	Colors.NormalColor=#ffffffff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#c8c8c880	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=1	TargetGraphic=@49:Image
+N	50	46	Arrow Bottom	1	0.5,0,0.5,0	0.5,0.5	16,16	0,-10	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:scroll_down	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+B	UI.Buttons.BaseButton	Transition=1	Colors.NormalColor=#ffffffff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#c8c8c880	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=1	TargetGraphic=@50:Image
+N	51	32	Video Scroll View	0	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	ScrollRect	Content=@53:RectTransform	Horizontal=0	Vertical=1	MovementType=1	Elasticity=0.1	Inertia=1	DecelerationRate=0.135	ScrollSensitivity=1	Viewport=@52:RectTransform	VerticalScrollbar=@55:Scrollbar	HorizontalScrollbarVisibility=1	VerticalScrollbarVisibility=0	HorizontalScrollbarSpacing=-3	VerticalScrollbarSpacing=-3
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:side_list_back	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+C	Animator
+N	52	51	Viewport	1	0,0,1,1	0,1	-36,-10	10,-10	1,1	0
+C	Mask	ShowMaskGraphic=0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:pixel	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	53	52	Content	1	0,1,1,1	0,1	0,16	0,0	1,1	0
+C	VerticalLayoutGroup	Padding=0,0,0,16	ChildAlignment=0	Spacing=2	ChildForceExpandWidth=1	ChildForceExpandHeight=1	ChildControlWidth=1	ChildControlHeight=1	ChildScaleWidth=0	ChildScaleHeight=0	ReverseArrangement=0
+C	ContentSizeFitter	HorizontalFit=0	VerticalFit=2
+C	CanvasGroup	Alpha=1	Interactable=1	BlocksRaycasts=1	IgnoreParentGroups=0
+N	54	52	Gradient	1	0,0,1,0	0.5,0	0,16	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:scrollView_gradient_bottom	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	55	51	Scrollbar_Vertical_Screens	1	1,0,1,1	1,1	16,-48	-5,-24	1,1	0
+C	Image	Color=#323232ff	RaycastTarget=1	Sprite=sprite:attributes_stats_list_dynamic	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+C	Scrollbar	Transition=1	Colors.NormalColor=#666666ff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#c8c8c880	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=1	TargetGraphic=@57:Image	HandleRect=@57:RectTransform	Direction=2	Value=0	Size=1	NumberOfSteps=0
+N	56	55	Sliding Area	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+N	57	56	Handle	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#b3b3b3ff	RaycastTarget=1	Sprite=sprite:attributes_stats_list_dynamic	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	58	55	Arrow Top	1	0.5,1,0.5,1	0.5,0.5	16,16	0,10	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:scroll_up	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+B	UI.Buttons.BaseButton	Transition=1	Colors.NormalColor=#ffffffff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#c8c8c880	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=1	TargetGraphic=@58:Image
+N	59	55	Arrow Bottom	1	0.5,0,0.5,0	0.5,0.5	16,16	0,-10	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:scroll_down	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+B	UI.Buttons.BaseButton	Transition=1	Colors.NormalColor=#ffffffff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#c8c8c880	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=1	TargetGraphic=@59:Image
+N	60	32	Sound Scroll View	0	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	ScrollRect	Content=@62:RectTransform	Horizontal=0	Vertical=1	MovementType=1	Elasticity=0.1	Inertia=1	DecelerationRate=0.135	ScrollSensitivity=1	Viewport=@61:RectTransform	VerticalScrollbar=@103:Scrollbar	HorizontalScrollbarVisibility=1	VerticalScrollbarVisibility=0	HorizontalScrollbarSpacing=-3	VerticalScrollbarSpacing=-3
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:side_list_back	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+C	Animator
+N	61	60	Viewport	1	0,0,1,1	0,1	-36,-10	10,-10	1,1	0
+C	Mask	ShowMaskGraphic=0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:pixel	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	62	61	Content	1	0,1,1,1	0,1	0,182	0,0	1,1	0
+C	VerticalLayoutGroup	Padding=0,0,0,16	ChildAlignment=0	Spacing=2	ChildForceExpandWidth=1	ChildForceExpandHeight=1	ChildControlWidth=1	ChildControlHeight=1	ChildScaleWidth=0	ChildScaleHeight=0	ReverseArrangement=0
+C	ContentSizeFitter	HorizontalFit=0	VerticalFit=2
+C	CanvasGroup	Alpha=1	Interactable=1	BlocksRaycasts=1	IgnoreParentGroups=0
+N	63	62	Master Volume	1	0,1,0,1	0.5,0.5	1844,40	922,-20	1,1	0
+C	Image	Color=#8d8d8d00	RaycastTarget=1	Sprite=sprite:pixel	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+C	LayoutElement	IgnoreLayout=0	MinWidth=-1	MinHeight=-1	PreferredWidth=-1	PreferredHeight=40	FlexibleWidth=-1	FlexibleHeight=-1	LayoutPriority=1
+B	UI.Slots.Options.NumberSliderSlot	slider=@65:Slider	currentValueLabel=@64:TextMeshProUGUI
+B	UI.Slots.InfoTooltipSlot	headText=Options.MasterVolume	descriptionText=Options.MasterVolume
+N	64	63	Current Value	1	1,0,1,1	0.5,0.5	40,0	-20,0	1,1	0
+C	TextMeshProUGUI	RaycastTarget=0	text=100	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#ffffffff	fontSize=24	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=2	VerticalAlignment=4096	characterSpacing=0	lineSpacing=0	TextWrappingMode=0	overflowMode=0	margin=0,0,0,0
+N	65	63	Value Slider	1	0.575,0,1,1	0.5,0.5	-48,-20	-16,0	1,1	0
+C	Slider	Transition=0	Colors.NormalColor=#ffffffff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#c8c8c880	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=1	TargetGraphic=@70:Image	FillRect=@68:RectTransform	HandleRect=@70:RectTransform	Direction=0	MinValue=0	MaxValue=100	WholeNumbers=1	Value=50
+N	66	65	Background	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:options_volume	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	67	65	Fill Area	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+N	68	67	Fill	1	0,0,0.5,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:options_volume_bar	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	69	65	Handle Slide Area	1	0,0,1,1	0.5,0.5	-20,0	0,0	1,1	0
+N	70	69	Handle	1	0.5,0,0.5,1	0.5,0.5	20,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:options_volume_slider	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	71	63	Name Background	1	0,0,0.57,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:options_field_01	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	72	63	Name	1	0,0,0.57,1	0,0.5	-58.63,-2	16,-1	1,1	0
+C	TextMeshProUGUI	RaycastTarget=0	text=Master Volume	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#a0a0a0ff	fontSize=24	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=1	VerticalAlignment=4096	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0.333,-1.823,-43.251,0
+B	I2.Loc.Localize	mTerm=Options.MasterVolume	mTermSecondary=	PrimaryTermModifier=0	SecondaryTermModifier=0	TermPrefix=	TermSuffix=	LocalizeOnAwake=1	IgnoreRTL=0	MaxCharactersInRTL=0	IgnoreNumbersInRTL=1	CorrectAlignmentForRTL=1	AddSpacesToJoinedLanguages=0	AllowLocalizedParameters=1	AllowParameters=1	AlwaysForceLocalize=0	LocalizeCallBack.MethodName=	mGUI_ShowReferences=0	mGUI_ShowTems=1	mGUI_ShowCallback=0	mLocalizeTargetName=I2.Loc.LocalizeTarget_TextMeshPro_UGUI
+N	73	62	Music Volume	1	0,1,0,1	0.5,0.5	1844,40	922,-62	1,1	0
+C	Image	Color=#8d8d8d00	RaycastTarget=1	Sprite=sprite:pixel	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+C	LayoutElement	IgnoreLayout=0	MinWidth=-1	MinHeight=-1	PreferredWidth=-1	PreferredHeight=40	FlexibleWidth=-1	FlexibleHeight=-1	LayoutPriority=1
+B	UI.Slots.Options.NumberSliderSlot	slider=@75:Slider	currentValueLabel=@74:TextMeshProUGUI
+B	UI.Slots.InfoTooltipSlot	headText=Options.PlayMusic	descriptionText=Options.PlayMusicDesc
+N	74	73	Current Value	1	1,0,1,1	0.5,0.5	40,0	-20,0	1,1	0
+C	TextMeshProUGUI	RaycastTarget=0	text=100	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#ffffffff	fontSize=24	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=2	VerticalAlignment=4096	characterSpacing=0	lineSpacing=0	TextWrappingMode=0	overflowMode=0	margin=0,0,0,0
+N	75	73	Value Slider	1	0.575,0,1,1	0.5,0.5	-48,-20	-16,0	1,1	0
+C	Slider	Transition=0	Colors.NormalColor=#ffffffff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#c8c8c880	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=1	TargetGraphic=@80:Image	FillRect=@78:RectTransform	HandleRect=@80:RectTransform	Direction=0	MinValue=0	MaxValue=100	WholeNumbers=1	Value=50
+N	76	75	Background	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:options_volume	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	77	75	Fill Area	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+N	78	77	Fill	1	0,0,0.5,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:options_volume_bar	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	79	75	Handle Slide Area	1	0,0,1,1	0.5,0.5	-20,0	0,0	1,1	0
+N	80	79	Handle	1	0.5,0,0.5,1	0.5,0.5	20,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:options_volume_slider	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	81	73	Name Background	1	0,0,0.57,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:options_field_01	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	82	73	Name	1	0,0,0.57,1	0,0.5	-58.63,-2	16,-1	1,1	0
+C	TextMeshProUGUI	RaycastTarget=0	text=Music Volume	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#a0a0a0ff	fontSize=24	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=1	VerticalAlignment=4096	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0.333,-1.823,-43.251,0
+B	I2.Loc.Localize	mTerm=Options.MusicVolume	mTermSecondary=	PrimaryTermModifier=0	SecondaryTermModifier=0	TermPrefix=	TermSuffix=	LocalizeOnAwake=1	IgnoreRTL=0	MaxCharactersInRTL=0	IgnoreNumbersInRTL=1	CorrectAlignmentForRTL=1	AddSpacesToJoinedLanguages=0	AllowLocalizedParameters=1	AllowParameters=1	AlwaysForceLocalize=0	LocalizeCallBack.MethodName=	mGUI_ShowReferences=0	mGUI_ShowTems=1	mGUI_ShowCallback=0	mLocalizeTargetName=I2.Loc.LocalizeTarget_TextMeshPro_UGUI
+N	83	62	Sound Effects Volume	1	0,1,0,1	0.5,0.5	1844,40	922,-104	1,1	0
+C	Image	Color=#8d8d8d00	RaycastTarget=1	Sprite=sprite:pixel	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+C	LayoutElement	IgnoreLayout=0	MinWidth=-1	MinHeight=-1	PreferredWidth=-1	PreferredHeight=40	FlexibleWidth=-1	FlexibleHeight=-1	LayoutPriority=1
+B	UI.Slots.Options.NumberSliderSlot	slider=@85:Slider	currentValueLabel=@84:TextMeshProUGUI
+B	UI.Slots.InfoTooltipSlot	headText=Options.SoundEffectsVolume	descriptionText=Options.PlaySoundEffectsDesc
+N	84	83	Current Value	1	1,0,1,1	0.5,0.5	40,0	-20,0	1,1	0
+C	TextMeshProUGUI	RaycastTarget=0	text=100	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#ffffffff	fontSize=24	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=2	VerticalAlignment=4096	characterSpacing=0	lineSpacing=0	TextWrappingMode=0	overflowMode=0	margin=0,0,0,0
+N	85	83	Value Slider	1	0.575,0,1,1	0.5,0.5	-48,-20	-16,0	1,1	0
+C	Slider	Transition=0	Colors.NormalColor=#ffffffff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#c8c8c880	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=1	TargetGraphic=@90:Image	FillRect=@88:RectTransform	HandleRect=@90:RectTransform	Direction=0	MinValue=0	MaxValue=100	WholeNumbers=1	Value=50
+N	86	85	Background	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:options_volume	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	87	85	Fill Area	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+N	88	87	Fill	1	0,0,0.5,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:options_volume_bar	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	89	85	Handle Slide Area	1	0,0,1,1	0.5,0.5	-20,0	0,0	1,1	0
+N	90	89	Handle	1	0.5,0,0.5,1	0.5,0.5	20,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:options_volume_slider	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	91	83	Name Background	1	0,0,0.57,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:options_field_01	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	92	83	Name	1	0,0,0.57,1	0,0.5	-58.63,-2	16,-1	1,1	0
+C	TextMeshProUGUI	RaycastTarget=0	text=Sound Effects Volume	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#a0a0a0ff	fontSize=24	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=1	VerticalAlignment=4096	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0.333,-1.823,-43.251,0
+B	I2.Loc.Localize	mTerm=Options.SoundEffectsVolume	mTermSecondary=	PrimaryTermModifier=0	SecondaryTermModifier=0	TermPrefix=	TermSuffix=	LocalizeOnAwake=1	IgnoreRTL=0	MaxCharactersInRTL=0	IgnoreNumbersInRTL=1	CorrectAlignmentForRTL=1	AddSpacesToJoinedLanguages=0	AllowLocalizedParameters=1	AllowParameters=1	AlwaysForceLocalize=0	LocalizeCallBack.MethodName=	mGUI_ShowReferences=0	mGUI_ShowTems=1	mGUI_ShowCallback=0	mLocalizeTargetName=I2.Loc.LocalizeTarget_TextMeshPro_UGUI
+N	93	62	Weapon Sounds	1	0,1,0,1	0.5,0.5	1844,40	922,-146	1,1	0
+C	Image	Color=#8d8d8d00	RaycastTarget=1	Sprite=sprite:pixel	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+C	Button	Transition=1	Colors.NormalColor=#ffffffff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#c8c8c880	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=1	TargetGraphic=@93:Image
+C	LayoutElement	IgnoreLayout=0	MinWidth=-1	MinHeight=-1	PreferredWidth=-1	PreferredHeight=40	FlexibleWidth=-1	FlexibleHeight=-1	LayoutPriority=1
+B	UI.Slots.Options.ToggleOptionSlot	optionName=@101:TextMeshProUGUI	optionButton=@93:Button	toggleButton=@96:Toggle	toggleLabel=@100:TextMeshProUGUI	offToggle=@97
+N	94	93	Name Background	1	0,0,0.571,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:options_field_01	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	95	93	Input Value Background	1	0.575,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:options_field_02	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	96	95	Toggle	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Toggle	Transition=1	Colors.NormalColor=#ffffffff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#ffffffff	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=0	TargetGraphic=@97:Image	toggleTransition=1	graphic=@99:Image	IsOn=1
+N	97	96	Background	1	0.5,0.5,0.5,0.5	0.5,0.5	114.667,30	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:options_off	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	98	97	OFF	1	0.5,0.5,0.5,0.5	0.5,0.5	32,24	-25,0	1,1	0
+C	TextMeshProUGUI	RaycastTarget=0	text=OFF	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#521515ff	fontSize=24	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=2	VerticalAlignment=4096	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0,0,0,0
+B	I2.Loc.Localize	mTerm=Options.Off	mTermSecondary=	PrimaryTermModifier=0	SecondaryTermModifier=0	TermPrefix=	TermSuffix=	LocalizeOnAwake=1	IgnoreRTL=0	MaxCharactersInRTL=0	IgnoreNumbersInRTL=1	CorrectAlignmentForRTL=1	AddSpacesToJoinedLanguages=0	AllowLocalizedParameters=1	AllowParameters=1	AlwaysForceLocalize=0	LocalizeCallBack.MethodName=	mGUI_ShowReferences=0	mGUI_ShowTems=1	mGUI_ShowCallback=0	mLocalizeTargetName=I2.Loc.LocalizeTarget_TextMeshPro_UGUI
+N	99	96	Checkmark	1	0.5,0.5,0.5,0.5	0.5,0.5	114.667,30	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=0	Sprite=sprite:options_on	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	100	99	ON	1	0.5,0.5,0.5,0.5	0.5,0.5	32,24	28,0	1,1	0
+C	TextMeshProUGUI	RaycastTarget=0	text=ON	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#ffffffff	fontSize=24	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=2	VerticalAlignment=4096	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0,0,0,0
+B	I2.Loc.Localize	mTerm=Options.On	mTermSecondary=	PrimaryTermModifier=0	SecondaryTermModifier=0	TermPrefix=	TermSuffix=	LocalizeOnAwake=1	IgnoreRTL=0	MaxCharactersInRTL=0	IgnoreNumbersInRTL=1	CorrectAlignmentForRTL=1	AddSpacesToJoinedLanguages=0	AllowLocalizedParameters=1	AllowParameters=1	AlwaysForceLocalize=0	LocalizeCallBack.MethodName=	mGUI_ShowReferences=0	mGUI_ShowTems=1	mGUI_ShowCallback=0	mLocalizeTargetName=I2.Loc.LocalizeTarget_TextMeshPro_UGUI
+N	101	93	Name	1	0,0,0.571,1	0,0.5	-16,0	16,0	1,1	0
+C	TextMeshProUGUI	RaycastTarget=0	text=Weapon Sounds	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#a0a0a0ff	fontSize=24	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=1	VerticalAlignment=4096	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0,0,-0.014,0
+N	102	61	Gradient	1	0,0,1,0	0.5,0	0,16	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:scrollView_gradient_bottom	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	103	60	Scrollbar_Vertical_Screens	1	1,0,1,1	1,1	16,-48	-5,-24	1,1	0
+C	Image	Color=#323232ff	RaycastTarget=1	Sprite=sprite:attributes_stats_list_dynamic	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+C	Scrollbar	Transition=1	Colors.NormalColor=#666666ff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#c8c8c880	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=1	TargetGraphic=@105:Image	HandleRect=@105:RectTransform	Direction=2	Value=0	Size=1	NumberOfSteps=0
+N	104	103	Sliding Area	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+N	105	104	Handle	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#b3b3b3ff	RaycastTarget=1	Sprite=sprite:attributes_stats_list_dynamic	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	106	103	Arrow Top	1	0.5,1,0.5,1	0.5,0.5	16,16	0,10	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:scroll_up	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+B	UI.Buttons.BaseButton	Transition=1	Colors.NormalColor=#ffffffff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#c8c8c880	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=1	TargetGraphic=@106:Image
+N	107	103	Arrow Bottom	1	0.5,0,0.5,0	0.5,0.5	16,16	0,-10	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:scroll_down	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+B	UI.Buttons.BaseButton	Transition=1	Colors.NormalColor=#ffffffff	Colors.HighlightedColor=#f5f5f5ff	Colors.PressedColor=#c8c8c8ff	Colors.SelectedColor=#f5f5f5ff	Colors.DisabledColor=#c8c8c880	Colors.ColorMultiplier=1	Colors.FadeDuration=0.1	Interactable=1	TargetGraphic=@107:Image
+N	108	0	Tabs	1	0,1,1,1	0.5,1	-160,32	0,-70	1,1	0
+C	HorizontalLayoutGroup	Padding=0,0,0,0	ChildAlignment=0	Spacing=4	ChildForceExpandWidth=1	ChildForceExpandHeight=0	ChildControlWidth=1	ChildControlHeight=0	ChildScaleWidth=0	ChildScaleHeight=0	ReverseArrangement=0
+C	ToggleGroup	AllowSwitchOff=0
+N	109	108	Controls_Tab_Toggle	1	0,0,0,0	0.5,0.5	0,32	0,0	1,1	0
+C	Toggle	Transition=1	Colors.NormalColor=#ffffff80	Colors.HighlightedColor=#ffffff80	Colors.PressedColor=#ffffffff	Colors.SelectedColor=#ffffff80	Colors.DisabledColor=#ffffff80	Colors.ColorMultiplier=1	Colors.FadeDuration=0.2	Interactable=1	TargetGraphic=@110:Image	toggleTransition=1	graphic=@111:Image	Group=@108:ToggleGroup	IsOn=1
+B	UI.Buttons.ChangeLabelColorInToggle	turnOffColor=#7b7c7dff	turnOnColor=#ffffffff	label=@112:TextMeshProUGUI
+N	110	109	Background	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:tab_off	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	111	110	Selected	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:tab_on	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	112	109	Title	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	TextMeshProUGUI	RaycastTarget=1	text=Controls	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#ffffffff	fontSize=18	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=2	VerticalAlignment=512	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0,0,0,0
+N	113	112	TMP SubMeshUI [Text_Normal + DisposableDroidBB_bld SDF Atlas]	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+N	114	108	Gameplay_Tab_Toggle	1	0,0,0,0	0.5,0.5	0,32	0,0	1,1	0
+C	Toggle	Transition=1	Colors.NormalColor=#ffffff80	Colors.HighlightedColor=#ffffff80	Colors.PressedColor=#ffffffff	Colors.SelectedColor=#ffffff80	Colors.DisabledColor=#ffffff80	Colors.ColorMultiplier=1	Colors.FadeDuration=0.2	Interactable=1	TargetGraphic=@115:Image	toggleTransition=1	graphic=@116:Image	Group=@108:ToggleGroup	IsOn=0
+B	UI.Buttons.ChangeLabelColorInToggle	turnOffColor=#7b7c7dff	turnOnColor=#ffffffff	label=@117:TextMeshProUGUI
+N	115	114	Background	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:tab_off	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	116	115	Selected	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:tab_on	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	117	114	Title	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	TextMeshProUGUI	RaycastTarget=1	text=Gameplay	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#ffffffff	fontSize=18	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=2	VerticalAlignment=512	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0,0,0,0
+N	118	117	TMP SubMeshUI [Text_Normal + DisposableDroidBB_bld SDF Atlas]	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+N	119	108	Video_Tab_Toggle	1	0,0,0,0	0.5,0.5	0,32	0,0	1,1	0
+C	Toggle	Transition=1	Colors.NormalColor=#ffffff80	Colors.HighlightedColor=#ffffff80	Colors.PressedColor=#ffffffff	Colors.SelectedColor=#ffffff80	Colors.DisabledColor=#ffffff80	Colors.ColorMultiplier=1	Colors.FadeDuration=0.2	Interactable=1	TargetGraphic=@120:Image	toggleTransition=1	graphic=@121:Image	Group=@108:ToggleGroup	IsOn=0
+B	UI.Buttons.ChangeLabelColorInToggle	turnOffColor=#7b7c7dff	turnOnColor=#ffffffff	label=@122:TextMeshProUGUI
+N	120	119	Background	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:tab_off	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	121	120	Selected	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:tab_on	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	122	119	Title	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	TextMeshProUGUI	RaycastTarget=1	text=Video	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#ffffffff	fontSize=18	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=2	VerticalAlignment=512	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0,0,0,0
+N	123	122	TMP SubMeshUI [Text_Normal + DisposableDroidBB_bld SDF Atlas]	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+N	124	108	Sound_Tab_Toggle	1	0,0,0,0	0.5,0.5	0,32	0,0	1,1	0
+C	Toggle	Transition=1	Colors.NormalColor=#ffffff80	Colors.HighlightedColor=#ffffff80	Colors.PressedColor=#ffffffff	Colors.SelectedColor=#ffffff80	Colors.DisabledColor=#ffffff80	Colors.ColorMultiplier=1	Colors.FadeDuration=0.2	Interactable=1	TargetGraphic=@125:Image	toggleTransition=1	graphic=@126:Image	Group=@108:ToggleGroup	IsOn=0
+B	UI.Buttons.ChangeLabelColorInToggle	turnOffColor=#7b7c7dff	turnOnColor=#ffffffff	label=@127:TextMeshProUGUI
+N	125	124	Background	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:tab_off	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	126	125	Selected	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:tab_on	Type=1	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	127	124	Title	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	TextMeshProUGUI	RaycastTarget=1	text=Sound	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#ffffffff	fontSize=18	enableAutoSizing=0	fontSizeMin=18	fontSizeMax=72	fontStyle=0	HorizontalAlignment=2	VerticalAlignment=512	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0,0,0,0
+N	128	127	TMP SubMeshUI [Text_Normal + DisposableDroidBB_bld SDF Atlas]	1	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+N	129	0	Keybind Overlay	0	0,0,1,1	0.5,0.5	0,0	0,0	1,1	0
+C	Image	Color=#000000a0	RaycastTarget=1	Sprite=sprite:pixel	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	130	129	Background	1	0,0.5,1,0.5	0.5,0.5	0,110	0,0	1,1	0
+C	Image	Color=#ffffffff	RaycastTarget=1	Sprite=sprite:options_bindBar	Type=0	PreserveAspect=0	FillCenter=1	FillMethod=4	FillAmount=1	FillClockwise=1	FillOrigin=0	UseSpriteMesh=0	PixelsPerUnitMultiplier=1
+N	131	130	Title	1	0,0.5,1,0.5	0,1	0,34	0,30	1,1	0
+C	TextMeshProUGUI	RaycastTarget=1	text=Options	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#ffffffff	fontSize=40	enableAutoSizing=1	fontSizeMin=18	fontSizeMax=40	fontStyle=0	HorizontalAlignment=2	VerticalAlignment=512	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0,0,0,0
+N	132	131	TMP SubMeshUI [DisposableDroidBB SDF Material + DisposableDroidBB_bld SDF Atlas]	1	0,0,1,1	0,1	0,0	0,0	1,1	0
+C	TMP_SubMeshUI	RaycastTarget=1
+N	133	130	Press any key label	1	0,0.5,1,0.5	0,1	0,34	0,0	1,1	0
+C	TextMeshProUGUI	RaycastTarget=1	text=Press any key now 	fontAsset=tmp_fontasset:ChronoType SDF	sharedMaterial=material:ChronoType SDF Material	fontColor=#7b7c7dff	fontSize=30	enableAutoSizing=1	fontSizeMin=18	fontSizeMax=30	fontStyle=0	HorizontalAlignment=2	VerticalAlignment=512	characterSpacing=0	lineSpacing=0	TextWrappingMode=1	overflowMode=0	margin=0,0,0,0
+B	I2.Loc.Localize	mTerm=PressAnyKey	mTermSecondary=	PrimaryTermModifier=0	SecondaryTermModifier=0	TermPrefix=	TermSuffix=	LocalizeOnAwake=1	IgnoreRTL=0	MaxCharactersInRTL=0	IgnoreNumbersInRTL=1	CorrectAlignmentForRTL=1	AddSpacesToJoinedLanguages=0	AllowLocalizedParameters=1	AllowParameters=1	AlwaysForceLocalize=0	LocalizeCallBack.MethodName=	mGUI_ShowReferences=0	mGUI_ShowTems=1	mGUI_ShowCallback=0	mLocalizeTargetName=I2.Loc.LocalizeTarget_TextMeshPro_UGUI
+N	134	133	TMP SubMeshUI [DisposableDroidBB SDF Material + DisposableDroidBB_bld SDF Atlas]	1	0,0,1,1	0,1	0,0	0,0	1,1	0
+C	TMP_SubMeshUI	RaycastTarget=1

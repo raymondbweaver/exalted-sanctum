@@ -1,0 +1,32 @@
+port:8080
+conn:Server=127.0.0.1;Database=rotmg;uid=exaltedsanctum;password=CHANGE_ME;SslMode=None;Convert Zero Datetime=True;max pool size=30
+webUrl:
+svrNum:1
+svr0Name:Exalted Sanctum
+svr0Adr:127.0.0.1
+svr0Port:2050
+svr0Admin:false
+bindHost:127.0.0.1
+platformHost:
+mapsFolder:maps
+editorMapsFolder:editor
+publicHost:
+httpsPort:0
+certificate:
+certificateKey:
+certificatePassword:
+requireHttps:false
+passwordSignIn:loopback
+sitePort:0
+siteHttpPort:0
+trustedProxy:
+mailMode:LocalOutbox
+smtpHost:
+smtpPort:587
+smtpUser:
+smtpPassword:CHANGE_ME
+mailFrom:noreply@exaltedsanctum.com
+mailFromName:Exalted Sanctum
+smtpCertificateSha256:
+newAccountFame:0
+newAccountClasses:exalt

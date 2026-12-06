@@ -1,0 +1,233 @@
+403 340 Wall Leucoryx column tall skull A
+403 342 Wall Leucoryx column tall skull A
+403 344 Wall Leucoryx column tall skull A
+403 346 Wall Lx side long window B
+403 347 Wall Lx side long window C
+403 348 Wall Lx side long window D
+403 349 Wall Lx Right side crosses A
+403 350 Wall Lx Right side crosses B
+403 351 Wall Lx Right side crosses C
+403 352 Wall Lx Right side crosses D
+403 353 Wall Lx Right side crosses E
+403 354 Wall Lx Right side crosses F
+403 355 Wall Lx Right side crosses G
+403 356 Wall Leucoryx column tall skull B
+403 357 Wall Lx side rosace A
+403 358 Wall Lx side rosace B
+403 359 Wall Lx side rosace C
+403 360 Wall Lx side rosace D
+403 361 Wall Lx side rosace E
+403 362 Wall Leucoryx column tall skull B
+403 363 Wall Lx Right side crosses A
+403 364 Wall Lx Right side crosses B
+403 365 Wall Lx Right side crosses C
+403 366 Wall Lx Right side crosses D
+403 367 Wall Lx Right side crosses E
+404 339 Wall Leucoryx column tall skull B
+405 339 Wall Leucoryx column light A
+406 339 Wall Leucoryx column small skull A
+406 346 LX Reflection Tall Window East 0x1
+406 347 LX Reflection Tall Window East 0x4
+406 350 LX Reflection Wide Window East 0x1
+406 351 LX Reflection Wide Window East 0x4
+406 352 LX Reflection Wide Window East 0x7
+406 353 LX Reflection Wide Window East 0xA
+406 354 LX Reflection Wide Window East 0xD
+406 358 LX Reflection Round Window East 0x1
+406 359 LX Reflection Round Window East 0x4
+406 360 LX Reflection Round Window East 0x7
+406 364 LX Reflection Wide Window East 0x1
+406 365 LX Reflection Wide Window East 0x4
+406 366 LX Reflection Wide Window East 0x7
+406 367 LX Reflection Wide Window East 0xA
+406 368 LX Reflection Wide Window East 0xD
+406 371 LX Reflection Tall Window East 0x1
+406 372 LX Reflection Tall Window East 0x4
+407 339 Leucoryx Left Window A
+407 343 Left Window light A
+407 344 Left Window light F
+407 346 LX Reflection Tall Window East 0x2
+407 347 LX Reflection Tall Window East 0x5
+407 350 LX Reflection Wide Window East 0x2
+407 351 LX Reflection Wide Window East 0x5
+407 352 LX Reflection Wide Window East 0x8
+407 353 LX Reflection Wide Window East 0xB
+407 354 LX Reflection Wide Window East 0xE
+407 358 LX Reflection Round Window East 0x2
+407 359 LX Reflection Round Window East 0x5
+407 360 LX Reflection Round Window East 0x8
+407 364 LX Reflection Wide Window East 0x2
+407 365 LX Reflection Wide Window East 0x5
+407 366 LX Reflection Wide Window East 0x8
+407 367 LX Reflection Wide Window East 0xB
+407 368 LX Reflection Wide Window East 0xE
+407 371 LX Reflection Tall Window East 0x2
+407 372 LX Reflection Tall Window East 0x5
+408 339 Leucoryx Left Window B
+408 343 Left Window light B
+408 344 Left Window light G
+408 346 LX Reflection Tall Window East 0x3
+408 347 LX Reflection Tall Window East 0x6
+408 350 LX Reflection Wide Window East 0x3
+408 351 LX Reflection Wide Window East 0x6
+408 352 LX Reflection Wide Window East 0x9
+408 353 LX Reflection Wide Window East 0xC
+408 354 LX Reflection Wide Window East 0xF
+408 358 LX Reflection Round Window East 0x3
+408 359 LX Reflection Round Window East 0x6
+408 360 LX Reflection Round Window East 0x9
+408 364 LX Reflection Wide Window East 0x3
+408 365 LX Reflection Wide Window East 0x6
+408 366 LX Reflection Wide Window East 0x9
+408 367 LX Reflection Wide Window East 0xC
+408 368 LX Reflection Wide Window East 0xF
+408 371 LX Reflection Tall Window East 0x3
+408 372 LX Reflection Tall Window East 0x6
+408 375 LX Banner Right Dark
+409 339 Leucoryx Left Window C
+409 343 Left Window light C
+409 344 Left Window light H
+409 375 LX Banner Left Dark
+410 339 Leucoryx Left Window D
+410 343 Left Window light D
+410 344 Left Window light I
+410 375 LX Bricks 1 Dark
+411 339 Leucoryx Left Window E
+411 343 Left Window light E
+411 344 Left Window light J
+411 375 Wall Leucoryx column dark
+412 339 Wall Leucoryx column small skull B
+412 375 Wall Leucoryx column tall skull A
+413 339 Wall Leucoryx column light B
+413 375 Wall Leucoryx column dark
+415 341 Wall Leucoryx column light A
+416 341 Leucoryx Main Window A
+416 342 Left Rosace light A
+416 343 Left Rosace light B
+416 344 Left Rosace light C
+416 345 Left Rosace light D
+417 341 Leucoryx Main Window B
+417 344 Rosace light A
+417 345 Rosace light D
+417 346 Rosace light G
+418 341 Leucoryx Main Window C
+418 344 Rosace light B
+418 345 Rosace light E
+418 346 Rosace light H
+419 341 Leucoryx Main Window D
+419 344 Rosace light C
+419 345 Rosace light F
+419 346 Rosace light I
+420 341 Leucoryx Main Window E
+420 342 Right Rosace light A
+420 343 Right Rosace light B
+420 344 Right Rosace light C
+420 345 Right Rosace light D
+421 341 Wall Leucoryx column light B
+423 339 Wall Leucoryx column light A
+423 375 Wall Leucoryx column dark
+424 339 Wall Leucoryx column small skull A
+424 375 Wall Leucoryx column tall skull A
+425 339 Leucoryx Right Window E
+425 343 Right Window light A
+425 344 Right Window light F
+425 375 Wall Leucoryx column dark
+426 339 Leucoryx Right Window D
+426 343 Right Window light B
+426 344 Right Window light G
+426 375 LX Bricks 1 Dark
+427 339 Leucoryx Right Window C
+427 343 Right Window light C
+427 344 Right Window light H
+427 375 LX Banner Right Dark
+428 339 Leucoryx Right Window B
+428 343 Right Window light D
+428 344 Right Window light I
+428 346 LX Reflection Tall Window West 0x1
+428 347 LX Reflection Tall Window West 0x4
+428 350 LX Reflection Wide Window West 0x1
+428 351 LX Reflection Wide Window West 0x4
+428 352 LX Reflection Wide Window West 0x7
+428 353 LX Reflection Wide Window West 0xA
+428 354 LX Reflection Wide Window West 0xD
+428 358 LX Reflection Round Window West 0x1
+428 359 LX Reflection Round Window West 0x4
+428 360 LX Reflection Round Window West 0x7
+428 364 LX Reflection Wide Window West 0x1
+428 365 LX Reflection Wide Window West 0x4
+428 366 LX Reflection Wide Window West 0x7
+428 367 LX Reflection Wide Window West 0xA
+428 368 LX Reflection Wide Window West 0xD
+428 371 LX Reflection Tall Window West 0x1
+428 372 LX Reflection Tall Window West 0x4
+428 375 LX Banner Left Dark
+429 339 Leucoryx Right Window A
+429 343 Right Window light E
+429 344 Right Window light J
+429 346 LX Reflection Tall Window West 0x2
+429 347 LX Reflection Tall Window West 0x5
+429 350 LX Reflection Wide Window West 0x2
+429 351 LX Reflection Wide Window West 0x5
+429 352 LX Reflection Wide Window West 0x8
+429 353 LX Reflection Wide Window West 0xB
+429 354 LX Reflection Wide Window West 0xE
+429 358 LX Reflection Round Window West 0x2
+429 359 LX Reflection Round Window West 0x5
+429 360 LX Reflection Round Window West 0x8
+429 364 LX Reflection Wide Window West 0x2
+429 365 LX Reflection Wide Window West 0x5
+429 366 LX Reflection Wide Window West 0x8
+429 367 LX Reflection Wide Window West 0xB
+429 368 LX Reflection Wide Window West 0xE
+429 371 LX Reflection Tall Window West 0x2
+429 372 LX Reflection Tall Window West 0x5
+429 375 LX Bricks 2 Dark
+430 339 Wall Leucoryx column small skull B
+430 346 LX Reflection Tall Window West 0x3
+430 347 LX Reflection Tall Window West 0x6
+430 350 LX Reflection Wide Window West 0x3
+430 351 LX Reflection Wide Window West 0x6
+430 352 LX Reflection Wide Window West 0x9
+430 353 LX Reflection Wide Window West 0xC
+430 354 LX Reflection Wide Window West 0xF
+430 358 LX Reflection Round Window West 0x3
+430 359 LX Reflection Round Window West 0x6
+430 360 LX Reflection Round Window West 0x9
+430 364 LX Reflection Wide Window West 0x3
+430 365 LX Reflection Wide Window West 0x6
+430 366 LX Reflection Wide Window West 0x9
+430 367 LX Reflection Wide Window West 0xC
+430 368 LX Reflection Wide Window West 0xF
+430 371 LX Reflection Tall Window West 0x3
+430 372 LX Reflection Tall Window West 0x6
+430 375 Wall Leucoryx column dark
+431 339 Wall Leucoryx column light B
+431 375 Wall Leucoryx column tall skull A
+433 347 Wall Lx side long window B
+433 348 Wall Lx side long window A
+433 349 Wall Lx Right side crosses G
+433 350 Wall Lx Right side crosses F
+433 351 Wall Lx Right side crosses E
+433 352 Wall Lx Right side crosses D
+433 353 Wall Lx Right side crosses C
+433 354 Wall Lx Right side crosses B
+433 355 Wall Lx Right side crosses A
+433 356 Wall Leucoryx column tall skull B
+433 357 Wall Lx side rosace E
+433 358 Wall Lx side rosace D
+433 359 Wall Lx side rosace C
+433 360 Wall Lx side rosace B
+433 361 Wall Lx side rosace A
+433 362 Wall Leucoryx column tall skull B
+433 363 Wall Lx Right side crosses G
+433 364 Wall Lx Right side crosses F
+433 365 Wall Lx Right side crosses E
+433 366 Wall Lx Right side crosses D
+433 367 Wall Lx Right side crosses C
+433 368 Wall Lx Right side crosses B
+433 369 Wall Lx Right side crosses A
+433 370 Wall Lx side long window D
+433 371 Wall Lx side long window C
+433 372 Wall Lx side long window B
+433 373 Wall Lx side long window A
+# Last modified by raymond at 12:52 AM EST December 6th, 2026

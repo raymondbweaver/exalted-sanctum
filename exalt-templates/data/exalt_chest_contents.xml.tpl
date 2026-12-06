@@ -1,0 +1,2076 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ChestContents>
+  <Chest id="2-Bit Skin Collection Chest" kind="choose" wiki="2-bit-skin-collection-chest">
+    <Item>2-Bit Archer Skin</Item>
+    <Item>2-Bit Rogue Skin</Item>
+    <Item>2-Bit Wizard Skin</Item>
+    <Item>2-Bit Priest Skin</Item>
+    <Item>2-Bit Warrior Skin</Item>
+    <Item>2-Bit Knight Skin</Item>
+    <Item>2-Bit Paladin Skin</Item>
+    <Item>2-Bit Assassin Skin</Item>
+    <Item>2-Bit Necromancer Skin</Item>
+    <Item>2-Bit Huntress Skin</Item>
+    <Item>2-Bit Mystic Skin</Item>
+    <Item>2-Bit Trickster Skin</Item>
+    <Item>2-Bit Sorcerer Skin</Item>
+    <Item>2-Bit Ninja Skin</Item>
+    <Item>2-Bit Samurai Skin</Item>
+    <Item>2-Bit Bard Skin</Item>
+    <Item>2-Bit Summoner Skin</Item>
+    <Item>2-Bit Kensei Skin</Item>
+    <Item>2-Bit Druid Skin</Item>
+  </Chest>
+  <Chest id="3STMysteryChest" kind="random" wiki="mythical-st-chest" odds="unknown">
+    <Item>3STToken</Item>
+    <Item>Mystery ST Chest</Item>
+    <Missing>Mythical ST Shard</Missing>
+    <Missing>Mystery ST Shard</Missing>
+  </Chest>
+  <Chest id="Advanced Ability Selection Chest" kind="choose" wiki="advanced-ability-selection-chest">
+    <Missing>Tier 5 Abilities (SB)</Missing>
+  </Chest>
+  <Chest id="Advanced Armor Selection Chest" kind="choose" wiki="advanced-armor-selection-chest">
+    <Missing>Tier 12 Armor (SB)</Missing>
+  </Chest>
+  <Chest id="Advanced Ring Chest" kind="random" wiki="advanced-ring-chest" odds="unknown">
+    <Item>Ring of Exalted Health (SB)</Item>
+  </Chest>
+  <Chest id="Advanced Weapon Selection Chest" kind="choose" wiki="advanced-weapon-selection-chest" source="choicechestopening capture, 19 November 2026 (#1331)">
+    <Item>Dagger of Foul Malevolence (SB)</Item>
+    <Item>Bow of Covert Havens (SB)</Item>
+    <Item>Staff of the Cosmic Whole (SB)</Item>
+    <Item>Wand of Recompense (SB)</Item>
+    <Item>Sword of Acclaim (SB)</Item>
+    <Item>Masamune (SB)</Item>
+  </Chest>
+  <Chest id="Adventurers' Arsenal" kind="random" wiki="adventurers-arsenal" odds="unknown">
+    <Item>Potion of Max Level 1</Item>
+    <Item>Mystery Stat Pot</Item>
+    <Item>Loot Tier Potion</Item>
+    <Item>Loot Drop Potion</Item>
+    <Item>Adventurer's Belt</Item>
+    <Item>Lucky Clover</Item>
+    <Item>Backpack</Item>
+    <Item>Golden Lucky Clover</Item>
+    <Item>Backpack Extender</Item>
+  </Chest>
+  <Chest id="Alien Weapon Cache" kind="random" wiki="alien-weapon-cache" odds="unknown">
+    <Item>Sun's Judgement Shiny</Item>
+    <Item>Fire Blade</Item>
+    <Item>Comet of Calamity Shiny</Item>
+    <Item>Moonbeam Blade Shiny</Item>
+    <Item>Dueling Daggers</Item>
+    <Item>Snowblind Wand Shiny</Item>
+    <Item>Foramite Staff</Item>
+    <Item>Acidic Slasher Shiny</Item>
+    <Item>Corrosion Cutter Shiny</Item>
+    <Item>Warlord Wand Shiny</Item>
+    <Item>Gaseous Glaive Shiny</Item>
+    <Item>Blazon Bow</Item>
+  </Chest>
+  <Chest id="Antinomy Collection Chest" kind="choose" wiki="antinomy-collection-chest">
+    <Item>Antinomy Rogue Skin</Item>
+    <Item>Antinomy Archer Skin</Item>
+    <Item>Antinomy Wizard Skin</Item>
+    <Item>Antinomy Priest Skin</Item>
+    <Item>Antinomy Warrior Skin</Item>
+    <Item>Antinomy Knight Skin</Item>
+    <Item>Antinomy Paladin Skin</Item>
+    <Item>Antinomy Assassin Skin</Item>
+    <Item>Antinomy Necromancer Skin</Item>
+    <Item>Antinomy Huntress Skin</Item>
+    <Item>Antinomy Mystic Skin</Item>
+    <Item>Antinomy Trickster Skin</Item>
+    <Item>Antinomy Sorcerer Skin</Item>
+    <Item>Antinomy Ninja Skin</Item>
+    <Item>Antinomy Samurai Skin</Item>
+    <Item>Antinomy Bard Skin</Item>
+    <Item>Antinomy Summoner Skin</Item>
+    <Item>Antinomy Kensei Skin</Item>
+    <Item>Antinomy Druid Skin</Item>
+  </Chest>
+  <Chest id="Beginner Ability Selection Chest" kind="choose" wiki="beginner-ability-selection-chest">
+    <Missing>Tier 3 Abilities (SB)</Missing>
+  </Chest>
+  <Chest id="Beginner Armor Selection Chest" kind="choose" wiki="beginner-armor-selection-chest">
+    <Missing>Tier 9 Armors (SB)</Missing>
+  </Chest>
+  <Chest id="Beginner Ring Chest" kind="random" wiki="beginner-ring-chest" odds="unknown">
+    <Item>Ring of Superior Health (SB)</Item>
+  </Chest>
+  <Chest id="Beginner Weapon Selection Chest" kind="choose" wiki="beginner-weapon-selection-chest">
+    <Missing>Tier 9 Weapons (SB)</Missing>
+    <Missing>Tier 9 Alternate Weapons (SB)</Missing>
+  </Chest>
+  <Chest id="Buried Treasure" kind="random" wiki="buried-treasure" odds="unknown">
+    <Item>Mystery ST Chest</Item>
+    <Item>Ambrosia</Item>
+    <Item>Mystery Stat Pot</Item>
+    <Item>Shard of the Intern x3</Item>
+    <Item>Shard of the Mad God x5</Item>
+    <Item>Shard of the Advisor x7</Item>
+    <Item>Shard of the Doorwarden x7</Item>
+  </Chest>
+  <Chest id="Chocolate Bunny Summoner ST Chest" kind="choose" wiki="chocolate-bunny-summoner-st-chest">
+    <Item>E2SummonerST0</Item>
+    <Item>E2SummonerST1</Item>
+    <Item>E2SummonerST2</Item>
+    <Item>E2SummonerST3</Item>
+  </Chest>
+  <Chest id="Chocolate Mystery Chest" kind="random" wiki="chocolate-mystery-chest" odds="unknown">
+    <Item>Ambrosia</Item>
+    <Item>E2ArcherST0</Item>
+    <Item>E2ArcherST1</Item>
+    <Item>E2ArcherST2</Item>
+    <Item>E2ArcherST3</Item>
+    <Item>E2PaladinST0</Item>
+    <Item>E2PaladinST1</Item>
+    <Item>E2PaladinST2</Item>
+    <Item>E2PaladinST3</Item>
+    <Item>E2SummonerST0</Item>
+    <Item>E2SummonerST1</Item>
+    <Item>E2SummonerST2</Item>
+    <Item>E2SummonerST3</Item>
+    <Item>Easter Mystery ST Shard x5</Item>
+    <Item>Potion of Max Level 1</Item>
+    <Item>Legendary Mystery Key</Item>
+    <Item>Hot Cross Buns</Item>
+    <Item>Roast Biff</Item>
+    <Item>Shard of the Intern x5</Item>
+    <Item>Shard of the Doorwarden x7</Item>
+    <Item>Shard of the Mad God x7</Item>
+    <Item>Shard of the Advisor x9</Item>
+    <Item>Mystery Stat Pot</Item>
+    <Item>Loot Tier Potion</Item>
+    <Item>Loot Drop Potion</Item>
+    <Item>Lucky Clover</Item>
+    <Item>Adventurer's Belt</Item>
+    <Item>Backpack</Item>
+    <Missing>Furious Bunny (emote)</Missing>
+    <Missing>Evil Bunny (emote)</Missing>
+  </Chest>
+  <Chest id="Class Mystery Skin Chest" kind="choose" wiki="class-mystery-skin-chest">
+    <Item>Rogue Mystery Skin</Item>
+    <Item>Archer Mystery Skin</Item>
+    <Item>Wizard Mystery Skin</Item>
+    <Item>Priest Mystery Skin</Item>
+    <Item>Warrior Mystery Skin</Item>
+    <Item>Knight Mystery Skin</Item>
+    <Item>Paladin Mystery Skin</Item>
+    <Item>Assassin Mystery Skin</Item>
+    <Item>Necromancer Mystery Skin</Item>
+    <Item>Huntress Mystery Skin</Item>
+    <Item>Mystic Mystery Skin</Item>
+    <Item>Trickster Mystery Skin</Item>
+    <Item>Sorcerer Mystery Skin</Item>
+    <Item>Ninja Mystery Skin</Item>
+    <Item>Samurai Mystery Skin</Item>
+    <Item>Bard Mystery Skin</Item>
+    <Item>Summoner Mystery Skin</Item>
+    <Item>Kensei Mystery Skin</Item>
+    <Item>Druid Mystery Skin</Item>
+  </Chest>
+  <Chest id="Common Mystery Key" kind="random" wiki="common-mystery-key" odds="unknown">
+    <Item>Pirate Cave Key</Item>
+    <Item>Forest Maze Key</Item>
+    <Item>Spider Den Key</Item>
+    <Item>The Hive Key</Item>
+    <Missing>Forbidden Jungle Key</Missing>
+  </Chest>
+  <Chest id="Construction Goodie Bag" kind="random" wiki="construction-goodie-bag" odds="unknown">
+    <Item>Backpack</Item>
+    <Item>Chaos Cake</Item>
+    <Item>Epic Mystery Key</Item>
+    <Item>Fitted Construction Vest</Item>
+    <Item>Golden Lucky Clover</Item>
+    <Item>Hammer Sword</Item>
+    <Item>Heavy Construction Vest</Item>
+    <Item>Large Cone Cloth</Item>
+    <Item>Large Construction Cloth</Item>
+    <Item>Legendary Mystery Key</Item>
+    <Item>Loot Drop Potion</Item>
+    <Item>Loot Tier Potion</Item>
+    <Item>Lucky Clover</Item>
+    <Item>Magic Construction Vest</Item>
+    <Item>Measuring Wand</Item>
+    <Item>Mystery ST Shard x1</Item>
+    <Item>Mystery Stat Pot</Item>
+    <Item>Nail Gun Bow</Item>
+    <Item>Potion of Max Level 1</Item>
+    <Item>Power Pizza</Item>
+    <Item>Rare Mystery Key</Item>
+    <Item>Sawblade Katana</Item>
+    <Item>Screwdriver Staff</Item>
+    <Item>Shard of the Intern x1</Item>
+    <Item>Small Cone Cloth</Item>
+    <Item>Small Construction Cloth</Item>
+    <Item>Spatula Dagger</Item>
+  </Chest>
+  <Chest id="Cozy Collection Chest" kind="choose" wiki="cozy-collection-chest">
+    <Item>Cozy Rogue Skin</Item>
+    <Item>Cozy Archer Skin</Item>
+    <Item>Cozy Wizard Skin</Item>
+    <Item>Cozy Priest Skin</Item>
+    <Item>Cozy Warrior Skin</Item>
+    <Item>Cozy Knight Skin</Item>
+    <Item>Cozy Paladin Skin</Item>
+    <Item>Cozy Assassin Skin</Item>
+    <Item>Cozy Necromancer Skin</Item>
+    <Item>Cozy Huntress Skin</Item>
+    <Item>Cozy Mystic Skin</Item>
+    <Item>Cozy Trickster Skin</Item>
+    <Item>Cozy Sorcerer Skin</Item>
+    <Item>Cozy Ninja Skin</Item>
+    <Item>Cozy Samurai Skin</Item>
+    <Item>Cozy Bard Skin</Item>
+    <Item>Cozy Summoner Skin</Item>
+    <Item>Cozy Kensei Skin</Item>
+    <Item>Cozy Druid Skin</Item>
+  </Chest>
+  <Chest id="Cursed Grimoire" kind="random" wiki="cursed-grimoire" odds="unknown">
+    <Item>HPriestST0</Item>
+    <Item>HPriestST1</Item>
+    <Item>HPriestST2</Item>
+    <Item>HPriestST3</Item>
+    <Item>HHuntressST0</Item>
+    <Item>HHuntressST1</Item>
+    <Item>HHuntressST2</Item>
+    <Item>HHuntressST3</Item>
+  </Chest>
+  <Chest id="Cursed Mystery ST Chest" kind="random" wiki="cursed-mystery-st-chest" odds="unknown">
+    <Item>2HKnightST0</Item>
+    <Item>2HKnightST1</Item>
+    <Item>2HKnightST2</Item>
+    <Item>2HKnightST3</Item>
+    <Item>2HNecroST0</Item>
+    <Item>2HNecroST1</Item>
+    <Item>2HNecroST2</Item>
+    <Item>2HNecroST3</Item>
+  </Chest>
+  <Chest id="Demon Pumpkin" kind="random" wiki="demon-pumpkin" odds="unknown">
+    <Item>HTricksterST0</Item>
+    <Item>HTricksterST1</Item>
+    <Item>HTricksterST2</Item>
+    <Item>HTricksterST3</Item>
+    <Item>HPaladinST0</Item>
+    <Item>HPaladinST1</Item>
+    <Item>HPaladinST2</Item>
+    <Item>HPaladinST3</Item>
+  </Chest>
+  <Chest id="Double Green Dust Gem Pack" kind="all" wiki="double-green-dust-gem-pack" note='"grant two units of Green Dust Gem"'>
+    <Item>Green Dust Gem</Item>
+    <Item>Green Dust Gem</Item>
+  </Chest>
+  <Chest id="Double Red Dust Gem Pack" kind="all" wiki="double-red-dust-gem-pack" note='"two units of Red Dust Gem"'>
+    <Item>Red Dust Gem</Item>
+    <Item>Red Dust Gem</Item>
+  </Chest>
+  <Chest id="Easter Archer ST Chest" kind="random" wiki="easter-archer-st-chest" odds="unknown">
+    <Item>E2ArcherST0</Item>
+    <Item>E2ArcherST1</Item>
+    <Item>E2ArcherST2</Item>
+    <Item>E2ArcherST3</Item>
+  </Chest>
+  <Chest id="Easter Armor Chest" kind="choose" wiki="easter-armor-chest">
+    <Item>Carrotroot Vestments</Item>
+    <Item>Eggsposing Shot Holder</Item>
+    <Item>Fudgeclad Armor</Item>
+  </Chest>
+  <Chest id="Easter Mystery ST Chest" kind="random" wiki="easter-mystery-st-chest" odds="unknown">
+    <Item>E2ArcherST0</Item>
+    <Item>E2ArcherST1</Item>
+    <Item>E2ArcherST2</Item>
+    <Item>E2ArcherST3</Item>
+    <Item>E2PaladinST0</Item>
+    <Item>E2PaladinST1</Item>
+    <Item>E2PaladinST2</Item>
+    <Item>E2PaladinST3</Item>
+    <Item>E2SummonerST0</Item>
+    <Item>E2SummonerST1</Item>
+    <Item>E2SummonerST2</Item>
+    <Item>E2SummonerST3</Item>
+  </Chest>
+  <Chest id="Easter Paladin ST Chest" kind="random" wiki="easter-paladin-st-chest" odds="unknown">
+    <Item>E2PaladinST0</Item>
+    <Item>E2PaladinST1</Item>
+    <Item>E2PaladinST2</Item>
+    <Item>E2PaladinST3</Item>
+  </Chest>
+  <Chest id="Easter ST Chest" kind="choose" wiki="easter-st-chest">
+    <Item>E2ArcherST0</Item>
+    <Item>E2ArcherST1</Item>
+    <Item>E2ArcherST2</Item>
+    <Item>E2ArcherST3</Item>
+    <Item>E2PaladinST0</Item>
+    <Item>E2PaladinST1</Item>
+    <Item>E2PaladinST2</Item>
+    <Item>E2PaladinST3</Item>
+    <Item>E2SummonerST0</Item>
+    <Item>E2SummonerST1</Item>
+    <Item>E2SummonerST2</Item>
+    <Item>E2SummonerST3</Item>
+  </Chest>
+  <Chest id="Easter Summoner ST Chest" kind="random" wiki="easter-summoner-st-chest" odds="unknown">
+    <Item>E2SummonerST0</Item>
+    <Item>E2SummonerST1</Item>
+    <Item>E2SummonerST2</Item>
+    <Item>E2SummonerST3</Item>
+  </Chest>
+  <Chest id="Easter Treasure 2025" kind="choose" wiki="biff-s-secrets">
+    <Item>Backup Stash</Item>
+    <Item>Key to Oryx's Armory</Item>
+    <Item>Mirror of Vanity</Item>
+    <Item>Secret Hoard</Item>
+  </Chest>
+  <Chest id="Easter Weapon Chest" kind="choose" wiki="easter-weapon-chest">
+    <Item>Caramel Spellblade</Item>
+    <Item>Shard Launcher</Item>
+    <Item>Egg Basher</Item>
+    <Item>Chocolate Ovipositor</Item>
+    <Item>Hatchling Blades</Item>
+    <Item>Bunny Ear Tachi</Item>
+  </Chest>
+  <Chest id="Eerie Music Box" kind="random" wiki="eerie-music-box" odds="unknown">
+    <Item>HSorcererST0</Item>
+    <Item>HSorcererST1</Item>
+    <Item>HSorcererST2</Item>
+    <Item>HSorcererST3</Item>
+    <Item>HNinjaST0</Item>
+    <Item>HNinjaST1</Item>
+    <Item>HNinjaST2</Item>
+    <Item>HNinjaST3</Item>
+  </Chest>
+  <Chest id="Epic Mystery Key" kind="random" wiki="epic-mystery-key" odds="unknown">
+    <Item>Heroic Undead Lair Key</Item>
+    <Item>Infernal Abyss of Demons Key</Item>
+    <Item>Shaitan's Key</Item>
+    <Item>Reef Key</Item>
+    <Item>Deadwater Docks Key</Item>
+    <Item>Woodland Labyrinth Key</Item>
+    <Item>The Crawling Depths Key</Item>
+    <Item>Davy's Key</Item>
+    <Item>Tomb of the Ancients Key</Item>
+    <Item>Mountain Temple Key</Item>
+    <Item>Ice Cave Key</Item>
+    <Item>Puppet Master's Encore Key</Item>
+    <Item>Ocean Trench Key</Item>
+    <Item>Sulfurous Wetlands Key</Item>
+    <Item>The Third Dimension Key</Item>
+    <Item>High Tech Terror Key</Item>
+    <Item>Secluded Thicket Key</Item>
+    <Item>Parasite Chambers Key</Item>
+    <Item>Draconis Key</Item>
+    <Item>The Tavern Key</Item>
+  </Chest>
+  <Chest id="Exalted Mystery Key" kind="random" wiki="exalted-mystery-key" odds="unknown">
+    <Item>Moonlight Village Key</Item>
+    <Item>Advanced Kogbold Steamworks Key</Item>
+    <Item>Shatters Key</Item>
+    <Item>Advanced Nest Key</Item>
+  </Chest>
+  <Chest id="Expert Ability Selection Chest" kind="choose" wiki="expert-ability-selection-chest">
+    <Missing>Tier 6 Abilities (SB)</Missing>
+  </Chest>
+  <Chest id="Expert Armor Selection Chest" kind="choose" wiki="expert-armor-selection-chest" source="choicechestopening capture, 19 November 2026 (#1331)">
+    <Item>Wyrmhide Armor (SB)</Item>
+    <Item>Robe of the Star Mother (SB)</Item>
+    <Item>Dominion Armor (SB)</Item>
+  </Chest>
+  <Chest id="Expert Ring Chest" kind="random" wiki="expert-ring-chest" odds="unknown">
+    <Missing>Ring of Unbound Health (UB)</Missing>
+  </Chest>
+  <Chest id="Expert Weapon Selection Chest" kind="choose" wiki="expert-weapon-selection-chest">
+    <Missing>Tier 13 Weapons (SB)</Missing>
+    <Missing>Tier 13 Alternate Weapons (SB)</Missing>
+  </Chest>
+  <Chest id="Forax Weapon Cache" kind="random" wiki="forax-weapon-cache" odds="unknown">
+    <Item>Foramite Staff</Item>
+    <Item>Acidic Slasher Shiny</Item>
+    <Item>Corrosion Cutter Shiny</Item>
+  </Chest>
+  <Chest id="Fresh Carrot Paladin ST Chest" kind="choose" wiki="fresh-carrot-paladin-st-chest">
+    <Item>E2PaladinST0</Item>
+    <Item>E2PaladinST1</Item>
+    <Item>E2PaladinST2</Item>
+    <Item>E2PaladinST3</Item>
+  </Chest>
+  <Chest id="Frozen Cache" kind="random" wiki="frozen-cache" odds="unknown">
+    <Item>Ice Crown</Item>
+    <Item>Arctic Bow</Item>
+    <Item>Freezing Quiver</Item>
+    <Item>Ring of the Northern Light</Item>
+    <Item>Tome of Frigid Protection</Item>
+    <Item>Enchanted Ice Shard</Item>
+    <Item>Frimarra</Item>
+    <Item>Esben's Shaman Attire Shiny</Item>
+    <Item>Esben's Wedding Ring Shiny</Item>
+    <Item>Staff of Esben</Item>
+    <Item>Skullish Remains of Esben</Item>
+    <Item>Ambrosia</Item>
+    <Item>Mystery Stat Pot</Item>
+    <Item>Shard of the Intern x3</Item>
+    <Item>Shard of the Mad God x5</Item>
+    <Item>Shard of the Advisor x7</Item>
+    <Item>Shard of the Doorwarden x7</Item>
+  </Chest>
+  <Chest id="Gen 3 Mystery Archer ST Crate" kind="random" wiki="kogbold-turretsmith-archer-set" odds="unknown" note="the crate names its set; the pieces are the set page's">
+    <Item>3ArcherST0</Item>
+    <Item>3ArcherST1</Item>
+    <Item>3ArcherST2</Item>
+    <Item>3ArcherST3</Item>
+  </Chest>
+  <Chest id="Gen 3 Mystery Assassin ST Crate" kind="random" wiki="alchemist-assassin-set" odds="unknown" note="the crate names its set; the pieces are the set page's">
+    <Item>3AssassinST0</Item>
+    <Item>3AssassinST1</Item>
+    <Item>3AssassinST2</Item>
+    <Item>3AssassinST3</Item>
+  </Chest>
+  <Chest id="Gen 3 Mystery Bard ST Crate" kind="random" wiki="ancestral-shaman-set" odds="unknown" note="the crate names its set; the pieces are the set page's">
+    <Item>3BardST0</Item>
+    <Item>3BardST1</Item>
+    <Item>3BardST2</Item>
+    <Item>3BardST3</Item>
+  </Chest>
+  <Chest id="Gen 3 Mystery Huntress ST Crate" kind="random" wiki="resurrected-huntress-set" odds="unknown" note="the crate names its set; the pieces are the set page's">
+    <Item>3HuntressST0</Item>
+    <Item>3HuntressST1</Item>
+    <Item>3HuntressST2</Item>
+    <Item>3HuntressST3</Item>
+  </Chest>
+  <Chest id="Gen 3 Mystery Knight ST Crate" kind="random" wiki="mad-minotaur-set" odds="unknown" note="the crate names its set; the pieces are the set page's">
+    <Item>3KnightST0</Item>
+    <Item>3KnightST1</Item>
+    <Item>3KnightST2</Item>
+    <Item>3KnightST3</Item>
+  </Chest>
+  <Chest id="Gen 3 Mystery Mystic ST Crate" kind="random" wiki="astral-arcanist-set" odds="unknown" note="the crate names its set; the pieces are the set page's">
+    <Item>3MysticST0</Item>
+    <Item>3MysticST1</Item>
+    <Item>3MysticST2</Item>
+    <Item>3MysticST3</Item>
+  </Chest>
+  <Chest id="Gen 3 Mystery Necro ST Crate" kind="random" wiki="shaman-necromancer-set" odds="unknown" note="the crate names its set; the pieces are the set page's">
+    <Item>3NecroST0</Item>
+    <Item>3NecroST1</Item>
+    <Item>3NecroST2</Item>
+    <Item>3NecroST3</Item>
+    <Item>3NecroST4</Item>
+  </Chest>
+  <Chest id="Gen 3 Mystery Ninja ST Crate" kind="random" wiki="onmyoji-ninja-set" odds="unknown" note="the crate names its set; the pieces are the set page's">
+    <Item>3NinjaST0</Item>
+    <Item>3NinjaST1</Item>
+    <Item>3NinjaST2</Item>
+    <Item>3NinjaST3</Item>
+  </Chest>
+  <Chest id="Gen 3 Mystery Paladin ST Crate" kind="random" wiki="frost-harbinger-set" odds="unknown" note="the crate names its set; the pieces are the set page's">
+    <Item>3PaladinST0</Item>
+    <Item>3PaladinST1</Item>
+    <Item>3PaladinST2</Item>
+    <Item>3PaladinST3</Item>
+  </Chest>
+  <Chest id="Gen 3 Mystery Priest ST Crate" kind="random" wiki="plague-doctor-priest-set" odds="unknown" note="the crate names its set; the pieces are the set page's">
+    <Item>3PriestST0</Item>
+    <Item>3PriestST1</Item>
+    <Item>3PriestST2</Item>
+    <Item>3PriestST3</Item>
+  </Chest>
+  <Chest id="Gen 3 Mystery Rogue ST Crate" kind="random" wiki="spectral-sentry-rogue-set" odds="unknown" note="the crate names its set; the pieces are the set page's">
+    <Item>3RogueST0</Item>
+    <Item>3RogueST1</Item>
+    <Item>3RogueST2</Item>
+    <Item>3RogueST3</Item>
+  </Chest>
+  <Chest id="Gen 3 Mystery Samurai ST Crate" kind="random" wiki="frost-advisor-set" odds="unknown" note="the crate names its set; the pieces are the set page's">
+    <Item>3SamuraiST0</Item>
+    <Item>3SamuraiST1</Item>
+    <Item>3SamuraiST2</Item>
+    <Item>3SamuraiST3</Item>
+  </Chest>
+  <Chest id="Gen 3 Mystery Sorcerer ST Crate" kind="random" wiki="storm-shaman-set" odds="unknown" note="the crate names its set; the pieces are the set page's">
+    <Item>3SorcererST0</Item>
+    <Item>3SorcererST1</Item>
+    <Item>3SorcererST2</Item>
+    <Item>3SorcererST3</Item>
+  </Chest>
+  <Chest id="Gen 3 Mystery Trickster ST Crate" kind="random" wiki="spellbound-soulthief-set" odds="unknown" note="the crate names its set; the pieces are the set page's">
+    <Item>3TricksterST0</Item>
+    <Item>3TricksterST1</Item>
+    <Item>3TricksterST2</Item>
+    <Item>3TricksterST3</Item>
+  </Chest>
+  <Chest id="Gen 3 Mystery Warrior ST Crate" kind="random" wiki="killbilly-warrior-set" odds="unknown" note="the crate names its set; the pieces are the set page's">
+    <Item>3WarriorST0</Item>
+    <Item>3WarriorST1</Item>
+    <Item>3WarriorST2</Item>
+    <Item>3WarriorST3</Item>
+  </Chest>
+  <Chest id="Gen 3 Mystery Wizard ST Crate" kind="random" wiki="kogbold-pyrotechnician-wizard-set" odds="unknown" note="the crate names its set; the pieces are the set page's">
+    <Item>3WizardST0</Item>
+    <Item>3WizardST1</Item>
+    <Item>3WizardST2</Item>
+    <Item>3WizardST3</Item>
+  </Chest>
+  <Chest id="Gift of the Daeva" kind="random" wiki="gift-of-the-daeva" odds="unknown">
+    <Item>Staff of MotMG</Item>
+    <Item>Bow of MotMG</Item>
+    <Item>Masamune of MotMG</Item>
+    <Item>Sword of MotMG</Item>
+    <Item>Dagger of MotMG</Item>
+    <Item>Wand of MotMG</Item>
+    <Item>Hide Armor of MotMG</Item>
+    <Item>Robe of MotMG</Item>
+    <Item>Armor of MotMG</Item>
+    <Item>Legendary Mystery Key</Item>
+    <Item>Epic Mystery Key</Item>
+    <Item>Sanctified Ambrosia</Item>
+    <Item>Daeva Elixir</Item>
+    <Item>Potion of Max Level 1</Item>
+    <Item>Backpack</Item>
+    <Item>Golden Lucky Clover</Item>
+    <Item>Lucky Clover</Item>
+    <Item>Loot Drop Potion</Item>
+    <Item>Loot Tier Potion</Item>
+    <Item>Shard of the Intern x1</Item>
+    <Item>Shard of the Advisor x1</Item>
+    <Item>Shard of the Mad God x1</Item>
+    <Item>Shard of the Doorwarden x1</Item>
+    <Item>Mystery ST Shard x1</Item>
+    <Item>Mystery Dye (Accessory)</Item>
+    <Item>Mystery Dye (Clothing)</Item>
+    <Item>Mystery Cloth (Small)</Item>
+    <Item>Mystery Cloth (Large)</Item>
+    <Item>Mystery Stat Pot</Item>
+    <Item>Basic Sulphur</Item>
+    <Item>Greater Sulphur</Item>
+    <Item>Basic Ore</Item>
+    <Item>Greater Ore</Item>
+    <Item>Weapons of Duality</Item>
+    <Item>Garments of Duality</Item>
+  </Chest>
+  <Chest id="Gift of the Void" kind="random" wiki="gift-of-the-void" odds="unknown">
+    <Item>Staff of MotMG</Item>
+    <Item>Bow of MotMG</Item>
+    <Item>Masamune of MotMG</Item>
+    <Item>Sword of MotMG</Item>
+    <Item>Dagger of MotMG</Item>
+    <Item>Wand of MotMG</Item>
+    <Item>Hide Armor of MotMG</Item>
+    <Item>Robe of MotMG</Item>
+    <Item>Armor of MotMG</Item>
+    <Item>Legendary Mystery Key</Item>
+    <Item>Epic Mystery Key</Item>
+    <Item>Dark Ambrosia</Item>
+    <Item>Void Venom</Item>
+    <Item>Potion of Max Level 1</Item>
+    <Item>Backpack</Item>
+    <Item>Golden Lucky Clover</Item>
+    <Item>Lucky Clover</Item>
+    <Item>Loot Drop Potion</Item>
+    <Item>Loot Tier Potion</Item>
+    <Item>Shard of the Intern x1</Item>
+    <Item>Shard of the Advisor x1</Item>
+    <Item>Shard of the Mad God x1</Item>
+    <Item>Shard of the Doorwarden x1</Item>
+    <Item>Mystery ST Shard x1</Item>
+    <Item>Mystery Dye (Accessory)</Item>
+    <Item>Mystery Dye (Clothing)</Item>
+    <Item>Mystery Cloth (Small)</Item>
+    <Item>Mystery Cloth (Large)</Item>
+    <Item>Mystery Stat Pot</Item>
+    <Item>Basic Sulphur</Item>
+    <Item>Greater Sulphur</Item>
+    <Item>Basic Ore</Item>
+    <Item>Greater Ore</Item>
+    <Item>Weapons of Duality</Item>
+    <Item>Garments of Duality</Item>
+  </Chest>
+  <Chest id="Gigantic Dust Chest" kind="choose" wiki="gigantic-dust-chest">
+    <Item>Purple Dust Gem</Item>
+    <Item>Double Red Dust Gem Pack</Item>
+    <Item>Quadruple Green Dust Gem Pack</Item>
+  </Chest>
+  <Chest id="Glacial Cache" kind="random" wiki="glacial-cache" odds="unknown">
+    <Item>Mystery ST Chest</Item>
+    <Item>Ambrosia</Item>
+    <Item>Mystery Stat Pot</Item>
+    <Item>Shard of the Intern x3</Item>
+    <Item>Shard of the Mad God x5</Item>
+    <Item>Shard of the Advisor x7</Item>
+    <Item>Shard of the Doorwarden x7</Item>
+  </Chest>
+  <Chest id="Golden Zodiac Mystery Chest" kind="random" wiki="golden-zodiac-mystery-chest" odds="unknown">
+    <Item>Joker Timbrel</Item>
+    <Item>Dragon Mace</Item>
+    <Item>Tome of the Dragon</Item>
+    <Item>Dragon Slayer</Item>
+    <Item>The Heart of the Dragon</Item>
+    <Item>Superior Mystery Skin</Item>
+    <Item>Superior Mystery Pet Skin</Item>
+    <Item>Mystery ST Shard x5</Item>
+    <Item>Legendary Mystery Key</Item>
+    <Item>Ambrosia</Item>
+    <Item>Candy of Extreme Life</Item>
+    <Item>Candy of Extreme Mana</Item>
+    <Item>Candy of Extreme Attack</Item>
+    <Item>Candy of Extreme Defense</Item>
+    <Item>Candy of Extreme Speed</Item>
+    <Item>Candy of Extreme Dexterity</Item>
+    <Item>Candy of Extreme Vitality</Item>
+    <Item>Candy of Extreme Wisdom</Item>
+  </Chest>
+  <Chest id="Halloween Mystery Bag" kind="random" wiki="halloween-mystery-bag" odds="unknown">
+    <Item>Demon Pumpkin</Item>
+    <Item>Witch's Skull</Item>
+    <Item>Haunted Tombstone</Item>
+    <Item>Cursed Grimoire</Item>
+    <Item>Eerie Music Box</Item>
+    <Item>Silver Urn</Item>
+    <Item>Halloween 2024 Robe A</Item>
+    <Item>Halloween 2024 Robe B</Item>
+    <Item>Halloween 2024 Leather A</Item>
+    <Item>Halloween 2024 Leather B</Item>
+    <Item>Halloween 2024 Heavy B</Item>
+    <Item>Halloween 2024 Heavy A</Item>
+    <Item>Legendary Mystery Key</Item>
+    <Item>Epic Mystery Key</Item>
+    <Item>Bloody Ambrosia</Item>
+    <Item>Pumpkin Spice Latte</Item>
+    <Item>Backpack</Item>
+    <Item>Adventurer's Belt</Item>
+    <Item>Potion of Max Level 1</Item>
+    <Item>Golden Lucky Clover</Item>
+    <Item>Lucky Clover</Item>
+    <Item>Loot Tier Potion</Item>
+    <Item>Loot Drop Potion</Item>
+    <Item>Agents of Oryx Shard x5</Item>
+    <Item>Mystery Cloth (Large)</Item>
+    <Item>Mystery Cloth (Small)</Item>
+    <Item>Mystery Dye (Clothing)</Item>
+    <Item>Mystery Dye (Accessory)</Item>
+    <Item>Mystery Stat Pot</Item>
+    <Item>Basic Sulphur</Item>
+    <Item>Greater Sulphur</Item>
+    <Item>Basic Ore</Item>
+    <Item>Greater Ore</Item>
+    <Missing>Halloween Mystery ST Shard</Missing>
+  </Chest>
+  <Chest id="Halloween Mystery Pet Skin" kind="random" wiki="halloween-mystery-pet-skin" odds="unknown">
+    <Item>Mini Ghost King Pet Stone</Item>
+    <Item>Pumpking's Head Pet Stone</Item>
+    <Item>Hungry Pumpkin Pet Stone</Item>
+    <Item>Spooky Boi Pet Stone</Item>
+    <Item>Lil' Mummy Pet Stone</Item>
+    <Item>Mini Ghost Ship Pet Stone</Item>
+    <Item>Doom's Steed Pet Stone</Item>
+    <Item>Lichwyrm Pet Stone</Item>
+    <Item>Twilight Angler Pet Stone</Item>
+    <Item>Mini Ghost God Pet Skin</Item>
+    <Item>Skelly Penguin Pet Skin</Item>
+    <Item>Skelephant Pet Skin</Item>
+    <Item>Phantom Tea Set Pet Skin</Item>
+    <Item>Phantom Ghost Pet Skin</Item>
+    <Item>UFO Bot Pet Skin</Item>
+    <Item>Blue Flaming Pumpkin Pet Skin</Item>
+    <Item>Orange Flaming Pumpkin Pet Skin</Item>
+    <Item>Void Hound Pet Stone</Item>
+    <Item>Autumn Guide Pet Skin</Item>
+    <Item>Demon Cat Pet Skin</Item>
+    <Item>Giant Zombie Feet Pet Skin</Item>
+    <Item>Skeleton Drake Pet Skin</Item>
+    <Item>Zombie Drake Pet Skin</Item>
+    <Item>Nightray Pegasus Pet Skin</Item>
+    <Item>Infernal Archdragon Pet Stone</Item>
+    <Item>Garlic Buddy Pet Skin</Item>
+    <Item>Ghastly Penguin Pet Skin</Item>
+    <Item>Cursed Portrait Pet Stone</Item>
+    <Item>Bloodthirsty Penguin Pet Skin</Item>
+    <Item>Eldritch Clown Pet Stone</Item>
+    <Item>Autumn Ent Pet Skin</Item>
+    <Item>Reaper Pet Stone</Item>
+  </Chest>
+  <Chest id="Halloween Mystery ST Chest" kind="random" wiki="halloween-mystery-st-chest" odds="unknown">
+    <Item>HTricksterST0</Item>
+    <Item>HTricksterST1</Item>
+    <Item>HTricksterST2</Item>
+    <Item>HTricksterST3</Item>
+    <Item>HArcherST0</Item>
+    <Item>HArcherST1</Item>
+    <Item>HArcherST2</Item>
+    <Item>HArcherST3</Item>
+    <Item>HPaladinST0</Item>
+    <Item>HPaladinST1</Item>
+    <Item>HPaladinST2</Item>
+    <Item>HPaladinST3</Item>
+    <Item>HMysticST0</Item>
+    <Item>HMysticST1</Item>
+    <Item>HMysticST2</Item>
+    <Item>HMysticST3</Item>
+    <Item>HWizardST0</Item>
+    <Item>HWizardST1</Item>
+    <Item>HWizardST2</Item>
+    <Item>HWizardST3</Item>
+    <Item>HNecroST0</Item>
+    <Item>HNecroST1</Item>
+    <Item>HNecroST2</Item>
+    <Item>HNecroST3</Item>
+    <Item>HWarriorST0</Item>
+    <Item>HWarriorST1</Item>
+    <Item>HWarriorST2</Item>
+    <Item>HWarriorST3</Item>
+    <Item>HSummonerST0</Item>
+    <Item>HSummonerST1</Item>
+    <Item>HSummonerST2</Item>
+    <Item>HSummonerST3</Item>
+    <Item>HPriestST0</Item>
+    <Item>HPriestST1</Item>
+    <Item>HPriestST2</Item>
+    <Item>HPriestST3</Item>
+    <Item>HHuntressST0</Item>
+    <Item>HHuntressST1</Item>
+    <Item>HHuntressST2</Item>
+    <Item>HHuntressST3</Item>
+    <Item>HSorcererST0</Item>
+    <Item>HSorcererST1</Item>
+    <Item>HSorcererST2</Item>
+    <Item>HSorcererST3</Item>
+    <Item>HNinjaST0</Item>
+    <Item>HNinjaST1</Item>
+    <Item>HNinjaST2</Item>
+    <Item>HNinjaST3</Item>
+    <Item>HBardST0</Item>
+    <Item>HBardST1</Item>
+    <Item>HBardST2</Item>
+    <Item>HBardST3</Item>
+    <Item>2HNecroST0</Item>
+    <Item>2HNecroST1</Item>
+    <Item>2HNecroST2</Item>
+    <Item>2HNecroST3</Item>
+    <Item>2HKnightST0</Item>
+    <Item>2HKnightST1</Item>
+    <Item>2HKnightST2</Item>
+    <Item>2HKnightST3</Item>
+    <Item>HDruidST0</Item>
+    <Item>HDruidST1</Item>
+    <Item>HDruidST2</Item>
+    <Item>HDruidST3</Item>
+  </Chest>
+  <Chest id="Halloween Selection ST Chest" kind="choose" wiki="halloween-selection-st-chest">
+    <Item>HTricksterST0</Item>
+    <Item>HTricksterST1</Item>
+    <Item>HTricksterST2</Item>
+    <Item>HTricksterST3</Item>
+    <Item>HArcherST0</Item>
+    <Item>HArcherST1</Item>
+    <Item>HArcherST2</Item>
+    <Item>HArcherST3</Item>
+    <Item>HPaladinST0</Item>
+    <Item>HPaladinST1</Item>
+    <Item>HPaladinST2</Item>
+    <Item>HPaladinST3</Item>
+    <Item>HMysticST0</Item>
+    <Item>HMysticST1</Item>
+    <Item>HMysticST2</Item>
+    <Item>HMysticST3</Item>
+    <Item>HWizardST0</Item>
+    <Item>HWizardST1</Item>
+    <Item>HWizardST2</Item>
+    <Item>HWizardST3</Item>
+    <Item>HNecroST0</Item>
+    <Item>HNecroST1</Item>
+    <Item>HNecroST2</Item>
+    <Item>HNecroST3</Item>
+    <Item>HWarriorST0</Item>
+    <Item>HWarriorST1</Item>
+    <Item>HWarriorST2</Item>
+    <Item>HWarriorST3</Item>
+    <Item>HSummonerST0</Item>
+    <Item>HSummonerST1</Item>
+    <Item>HSummonerST2</Item>
+    <Item>HSummonerST3</Item>
+    <Item>HPriestST0</Item>
+    <Item>HPriestST1</Item>
+    <Item>HPriestST2</Item>
+    <Item>HPriestST3</Item>
+    <Item>HHuntressST0</Item>
+    <Item>HHuntressST1</Item>
+    <Item>HHuntressST2</Item>
+    <Item>HHuntressST3</Item>
+    <Item>HSorcererST0</Item>
+    <Item>HSorcererST1</Item>
+    <Item>HSorcererST2</Item>
+    <Item>HSorcererST3</Item>
+    <Item>HNinjaST0</Item>
+    <Item>HNinjaST1</Item>
+    <Item>HNinjaST2</Item>
+    <Item>HNinjaST3</Item>
+    <Item>HBardST0</Item>
+    <Item>HBardST1</Item>
+    <Item>HBardST2</Item>
+    <Item>HBardST3</Item>
+    <Item>2HNecroST0</Item>
+    <Item>2HNecroST1</Item>
+    <Item>2HNecroST2</Item>
+    <Item>2HNecroST3</Item>
+    <Item>2HKnightST0</Item>
+    <Item>2HKnightST1</Item>
+    <Item>2HKnightST2</Item>
+    <Item>2HKnightST3</Item>
+    <Item>HDruidST0</Item>
+    <Item>HDruidST1</Item>
+    <Item>HDruidST2</Item>
+    <Item>HDruidST3</Item>
+  </Chest>
+  <Chest id="Haunted Halloween Mystery Chest" kind="random" wiki="haunted-halloween-mystery-chest" odds="unknown">
+    <Item>Lucky Clover</Item>
+    <Item>Loot Tier Potion</Item>
+    <Item>Loot Drop Potion</Item>
+    <Item>Potion of Max Level 1</Item>
+    <Item>Backpack</Item>
+    <Item>Adventurer's Belt</Item>
+    <Item>Greater Sulphur</Item>
+    <Item>Halloween Mystery ST Shard x3</Item>
+    <Item>Halloween Mystery ST Shard x5</Item>
+    <Item>Agents of Oryx Shard x5</Item>
+    <Item>Mystery Stat Pot</Item>
+    <Item>Bloody Ambrosia</Item>
+    <Item>Grapes of Wrath</Item>
+    <Item>Power Pizza</Item>
+    <Item>Possessed Halloween Mystery Chest</Item>
+    <Item>Halloween Mystery Skin</Item>
+    <Item>Halloween Mystery Pet Skin</Item>
+  </Chest>
+  <Chest id="Haunted Tombstone" kind="random" wiki="haunted-tombstone" odds="unknown">
+    <Item>HWizardST0</Item>
+    <Item>HWizardST1</Item>
+    <Item>HWizardST2</Item>
+    <Item>HWizardST3</Item>
+    <Item>HNecroST0</Item>
+    <Item>HNecroST1</Item>
+    <Item>HNecroST2</Item>
+    <Item>HNecroST3</Item>
+  </Chest>
+  <Chest id="Hydroflow Ability Selection Chest" kind="choose" wiki="hydroflow-ability-selection-chest">
+    <Item>Hydroflow Cloak</Item>
+    <Item>Hydroflow Quiver</Item>
+    <Item>Hydroflow Spell</Item>
+    <Item>Hydroflow Tome</Item>
+    <Item>Hydroflow Helm</Item>
+    <Item>Hydroflow Shield</Item>
+    <Item>Hydroflow Seal</Item>
+    <Item>Hydroflow Poison</Item>
+    <Item>Hydroflow Skull</Item>
+    <Item>Hydroflow Scepter</Item>
+    <Item>Hydroflow Star</Item>
+    <Item>Hydroflow Wakizashi</Item>
+    <Item>Hydroflow Sheath</Item>
+    <Item>Hydroflow Trap</Item>
+    <Item>Hydroflow Singing Glass</Item>
+    <Item>Hydroflow Orb</Item>
+    <Item>Hydroflow Prism</Item>
+    <Item>Hydroflow Mace</Item>
+    <Item>Hydroflow Sigil</Item>
+  </Chest>
+  <Chest id="Immense Dust Chest" kind="choose" wiki="immense-dust-chest">
+    <Item>Green Dust Philosophers Geode</Item>
+    <Item>Red Dust Philosophers Geode</Item>
+    <Item>Purple Dust Philosophers Geode</Item>
+  </Chest>
+  <Chest id="Intermediate Ability Selection Chest" kind="choose" wiki="intermediate-ability-selection-chest">
+    <Missing>Tier 4 Abilities (SB)</Missing>
+  </Chest>
+  <Chest id="Intermediate Armor Selection Chest" kind="choose" wiki="intermediate-armor-selection-chest">
+    <Missing>Tier 11 Armor (SB)</Missing>
+  </Chest>
+  <Chest id="Intermediate Ring Chest" kind="choose" wiki="intermediate-ring-chest" source="choicechestwithonechoice capture, 19 November 2026 (#1331)">
+    <Item>Ring of Paramount Health (SB)</Item>
+  </Chest>
+  <Chest id="Intermediate Weapon Selection Chest" kind="choose" wiki="intermediate-weapon-selection-chest">
+    <Missing>Tier 11 Weapons (SB)</Missing>
+    <Missing>Tier 11 Alternate Weapons (SB)</Missing>
+  </Chest>
+  <Chest id="Katalund Weapon Cache" kind="random" wiki="katalund-weapon-cache" odds="unknown">
+    <Item>Warlord Wand Shiny</Item>
+    <Item>Gaseous Glaive Shiny</Item>
+    <Item>Blazon Bow</Item>
+  </Chest>
+  <Chest id="Kingdom Collection Chest" kind="choose" wiki="kingdom-collection-chest">
+    <Item>King of Thieves Rogue Skin</Item>
+    <Item>Kings Bowman Archer Skin</Item>
+    <Item>Court Wizard Skin</Item>
+    <Item>Carthusian Monk Priest Skin</Item>
+    <Item>Kingsman Cavalry Warrior Skin</Item>
+    <Item>Kingsman Guard Knight Skin</Item>
+    <Item>Kingsman Armorbearer Paladin Skin</Item>
+    <Item>Blackguard Mercenary Assassin Skin</Item>
+    <Item>Demon Summoner Necromancer Skin</Item>
+    <Item>Forest Tracker Huntress Skin</Item>
+    <Item>Wandering Gypsy Mystic Skin</Item>
+    <Item>Village Peasant Trickster Skin</Item>
+    <Item>Royal Sorcerer Skin</Item>
+    <Item>Sensei Ninja Skin</Item>
+    <Item>Foreign General Samurai Skin</Item>
+    <Item>Traveling Songster Bard Skin</Item>
+    <Item>Menagerie Master Summoner Skin</Item>
+    <Item>Emergent Sage Kensei Skin</Item>
+    <Item>Court Druid Skin</Item>
+  </Chest>
+  <Chest id="Kogbold Collection Chest" kind="choose" wiki="kogbold-collection-chest">
+    <Item>Kogbold Rogue Skin</Item>
+    <Item>Kogbold Archer Skin</Item>
+    <Item>Kogbold Wizard Skin</Item>
+    <Item>Kogbold Priest Skin</Item>
+    <Item>Kogbold Warrior Skin</Item>
+    <Item>Kogbold Knight Skin</Item>
+    <Item>Kogbold Paladin Skin</Item>
+    <Item>Kogbold Assassin Skin</Item>
+    <Item>Kogbold Necromancer Skin</Item>
+    <Item>Kogbold Huntress Skin</Item>
+    <Item>Kogbold Mystic Skin</Item>
+    <Item>Kogbold Trickster Skin</Item>
+    <Item>Kogbold Sorcerer Skin</Item>
+    <Item>Kogbold Ninja Skin</Item>
+    <Item>Kogbold Samurai Skin</Item>
+    <Item>Kogbold Bard Skin</Item>
+    <Item>Kogbold Summoner Skin</Item>
+    <Item>Kogbold Kensei Skin</Item>
+    <Item>Kogbold Druid Skin</Item>
+  </Chest>
+  <Chest id="Large Dust Chest" kind="choose" wiki="large-dust-chest">
+    <Item>Purple Dust Essence</Item>
+    <Item>Red Dust Gem</Item>
+    <Item>Double Green Dust Gem Pack</Item>
+  </Chest>
+  <Chest id="Legend of the White Snake Mystery Chest" kind="random" wiki="legend-of-the-white-snake-mystery-chest" odds="unknown">
+    <Item>Glazed Apple</Item>
+    <Item>Mystery Stat Pot</Item>
+    <Item>Agents of Oryx Shard x15</Item>
+    <Item>Demon Blade</Item>
+    <Item>Volcanic Sheath Shiny</Item>
+    <Item>Coral Bow</Item>
+    <Item>Coral Venom Trap</Item>
+    <Item>Coral Silk Armor Shiny</Item>
+    <Item>Coral Ring</Item>
+    <Item>Ring of the Pyramid</Item>
+    <Item>Ring of the Sphinx</Item>
+    <Item>Ring of the Nile</Item>
+    <Item>Tome of Holy Protection</Item>
+    <Item>Pharaoh's Requiem</Item>
+    <Item>Leaf Bow Shiny</Item>
+    <Item>Wakizashi of Eastern Winds Shiny</Item>
+    <Item>Labyrinth Dweller's Sheath Shiny</Item>
+    <Item>Midnight Star Shiny</Item>
+    <Item>Leaf Dragon Hide Armor</Item>
+    <Item>Water Dragon Silk Robe Shiny</Item>
+    <Item>Fire Dragon Battle Armor Shiny</Item>
+    <Item>Celestial Blade Shiny</Item>
+  </Chest>
+  <Chest id="Legendary Mystery Key" kind="random" wiki="aspirant-exalted-mystery-key" odds="unknown" source="mysterykeyopening capture, 19 November 2026 (#1331)">
+    <Item>The Nest Key</Item>
+    <Item>Fungal Cavern Key</Item>
+    <Item>Lost Halls Key</Item>
+    <Item>Kogbold Steamworks Key</Item>
+    <Item>Spectral Penitentiary Key</Item>
+    <Item>Ice Citadel Key</Item>
+  </Chest>
+  <Chest id="Legion Treasure" kind="random" wiki="legion-treasure" odds="unknown">
+    <Item>Agents of Oryx Shard x5</Item>
+    <Item>The Legion's Armaments</Item>
+    <Item>The Legion's Armory</Item>
+    <Item>The Legion's Reliquary</Item>
+    <Item>Nightmatter Core x1</Item>
+    <Item>Legion of Oryx Collection Chest</Item>
+    <Item>Mystery Stat Pot</Item>
+    <Item>Golden Lucky Clover</Item>
+    <Item>Lucky Clover</Item>
+    <Item>Loot Drop Potion</Item>
+    <Item>Backpack Extender</Item>
+    <Item>Backpack</Item>
+    <Item>Potion of Max Level 1</Item>
+    <Item>Superior Sulphur</Item>
+    <Item>Cheese x1</Item>
+    <Item>Acc Dust Chance Day</Item>
+    <Item>Medium Dust Chest</Item>
+    <Missing>Shady Craig (emote)</Missing>
+    <Missing>Vagrant Thumbs Up (emote)</Missing>
+    <Missing>Unfazed Graveyard Guardian (emote)</Missing>
+    <Missing>Fired Up Hell Guardian (emote)</Missing>
+    <Missing>Stoic Colonel (emote)</Missing>
+    <Missing>Big Crown Commissioner (emote)</Missing>
+    <Missing>Upset Missionary (emote)</Missing>
+    <Missing>Smirking Principal (emote)</Missing>
+  </Chest>
+  <Chest id="Love Witch Necromancer ST Chest" kind="choose" wiki="love-witch-necromancer-st-chest">
+    <Item>3VNecroST0</Item>
+    <Item>3VNecroST1</Item>
+    <Item>3VNecroST2</Item>
+    <Item>3VNecroST3</Item>
+    <Item>3VNecroST4</Item>
+  </Chest>
+  <Chest id="Malogia Weapon Cache" kind="random" wiki="malogia-weapon-cache" odds="unknown">
+    <Item>Sun's Judgement Shiny</Item>
+    <Item>Fire Blade</Item>
+    <Item>Comet of Calamity Shiny</Item>
+  </Chest>
+  <Chest id="Mechanical Raptor Druid Mystery ST Crate" kind="random" wiki="mechanical-raptor-druid-mystery-st-crate" odds="unknown">
+    <Item>DruidST0</Item>
+    <Item>DruidST1</Item>
+    <Item>DruidST2</Item>
+    <Item>DruidST3</Item>
+  </Chest>
+  <Chest id="Mechanical Raptor Druid ST Selection Chest" kind="choose" wiki="mechanical-raptor-druid-st-selection-chest">
+    <Item>DruidST0</Item>
+    <Item>DruidST1</Item>
+    <Item>DruidST2</Item>
+    <Item>DruidST3</Item>
+  </Chest>
+  <Chest id="Medium Dust Chest" kind="choose" wiki="medium-dust-chest">
+    <Item>Purple Dust Shard</Item>
+    <Item>Red Dust Essence</Item>
+    <Item>Green Dust Gem</Item>
+  </Chest>
+  <Chest id="Mystery Archer ST Crate" kind="random" wiki="mystery-archer-st-crate" odds="unknown">
+    <Item>2ArcherST0</Item>
+    <Item>2ArcherST1</Item>
+    <Item>2ArcherST2</Item>
+    <Item>2ArcherST3</Item>
+    <Item>Mini Treasure Hunter Archer Skin</Item>
+    <Item>Char Slot Unlocker</Item>
+    <Item>Vault Chest Unlocker</Item>
+    <Item>Ambrosia</Item>
+    <Item>Mystery ST Shard x5</Item>
+    <Item>Golden Lucky Clover</Item>
+  </Chest>
+  <Chest id="Mystery Assassin ST Crate" kind="random" wiki="mystery-assassin-st-crate" odds="unknown">
+    <Item>2AssassinST0</Item>
+    <Item>2AssassinST1</Item>
+    <Item>2AssassinST2</Item>
+    <Item>2AssassinST3</Item>
+    <Item>Mini Acidified Assassin Skin</Item>
+    <Item>Char Slot Unlocker</Item>
+    <Item>Vault Chest Unlocker</Item>
+    <Item>Ambrosia</Item>
+    <Item>Mystery ST Shard x5</Item>
+    <Item>Golden Lucky Clover</Item>
+  </Chest>
+  <Chest id="Mystery Bard ST Crate" kind="random" wiki="mystery-bard-st-crate" odds="unknown">
+    <Item>2BardST0</Item>
+    <Item>2BardST1</Item>
+    <Item>2BardST2</Item>
+    <Item>2BardST3</Item>
+    <Item>Mini Storm Caller Bard Skin</Item>
+    <Item>Char Slot Unlocker</Item>
+    <Item>Vault Chest Unlocker</Item>
+    <Item>Ambrosia</Item>
+    <Item>Mystery ST Shard x5</Item>
+    <Item>Golden Lucky Clover</Item>
+  </Chest>
+  <Chest id="Mystery Epic Quest Chest" kind="random" wiki="mystery-quest-chest" odds="unknown">
+    <Item>Citadel Quest Chest Item</Item>
+    <Item>Crystallized Quest Chest Item</Item>
+    <Item>Cultish Quest Chest Item</Item>
+    <Item>Honeyed Quest Chest Item</Item>
+    <Item>Marble Quest Chest Item</Item>
+    <Item>Moonlit Quest Chest Item</Item>
+    <Item>Royal Quest Chest Item</Item>
+    <Item>Spectral Quest Chest Item</Item>
+    <Item>Steampunk Quest Chest Item</Item>
+    <Item>Voided Quest Chest Item</Item>
+  </Chest>
+  <Chest id="Mystery Huntress ST Crate" kind="random" wiki="mystery-huntress-st-crate" odds="unknown">
+    <Item>2HuntressST0</Item>
+    <Item>2HuntressST1</Item>
+    <Item>2HuntressST2</Item>
+    <Item>2HuntressST3</Item>
+    <Item>Mini Horticultural Huntress Skin</Item>
+    <Item>Char Slot Unlocker</Item>
+    <Item>Vault Chest Unlocker</Item>
+    <Item>Ambrosia</Item>
+    <Item>Mystery ST Shard x5</Item>
+    <Item>Golden Lucky Clover</Item>
+  </Chest>
+  <Chest id="Mystery Kensei ST Crate" kind="random" wiki="mystery-kensei-st-crate" odds="unknown">
+    <Item>2KenseiST0</Item>
+    <Item>2KenseiST1</Item>
+    <Item>2KenseiST2</Item>
+    <Item>2KenseiST3</Item>
+    <Item>Mini Fiery Kensei Skin</Item>
+    <Item>Char Slot Unlocker</Item>
+    <Item>Vault Chest Unlocker</Item>
+    <Item>Ambrosia</Item>
+    <Item>Mystery ST Shard x5</Item>
+    <Item>Golden Lucky Clover</Item>
+  </Chest>
+  <Chest id="Mystery Knight ST Crate" kind="random" wiki="mystery-knight-st-crate" odds="unknown">
+    <Item>2KnightST0</Item>
+    <Item>2KnightST1</Item>
+    <Item>2KnightST2</Item>
+    <Item>2KnightST3</Item>
+    <Item>Mini Nordic Knight Skin</Item>
+    <Item>Char Slot Unlocker</Item>
+    <Item>Vault Chest Unlocker</Item>
+    <Item>Ambrosia</Item>
+    <Item>Mystery ST Shard x5</Item>
+    <Item>Golden Lucky Clover</Item>
+  </Chest>
+  <Chest id="Mystery Mystic ST Crate" kind="random" wiki="mystery-mystic-st-crate" odds="unknown">
+    <Item>2MysticST0</Item>
+    <Item>2MysticST1</Item>
+    <Item>2MysticST2</Item>
+    <Item>2MysticST3</Item>
+    <Item>Mini Magmatic Mystic Skin</Item>
+    <Item>Char Slot Unlocker</Item>
+    <Item>Vault Chest Unlocker</Item>
+    <Item>Ambrosia</Item>
+    <Item>Mystery ST Shard x5</Item>
+    <Item>Golden Lucky Clover</Item>
+  </Chest>
+  <Chest id="Mystery Necromancer ST Crate" kind="random" wiki="mystery-necromancer-st-crate" odds="unknown">
+    <Item>2NecroST0</Item>
+    <Item>2NecroST1</Item>
+    <Item>2NecroST2</Item>
+    <Item>2NecroST3</Item>
+    <Item>Mini Cuboid Necromancer Skin</Item>
+    <Item>Char Slot Unlocker</Item>
+    <Item>Vault Chest Unlocker</Item>
+    <Item>Ambrosia</Item>
+    <Item>Mystery ST Shard x5</Item>
+    <Item>Golden Lucky Clover</Item>
+  </Chest>
+  <Chest id="Mystery Ninja ST Crate" kind="random" wiki="mystery-ninja-st-crate" odds="unknown">
+    <Item>2NinjaST0</Item>
+    <Item>2NinjaST1</Item>
+    <Item>2NinjaST2</Item>
+    <Item>2NinjaST3</Item>
+    <Item>Mini Crystal Kunoichi Skin</Item>
+    <Item>Char Slot Unlocker</Item>
+    <Item>Vault Chest Unlocker</Item>
+    <Item>Ambrosia</Item>
+    <Item>Mystery ST Shard x5</Item>
+    <Item>Golden Lucky Clover</Item>
+  </Chest>
+  <Chest id="Mystery Paladin ST Crate" kind="random" wiki="mystery-paladin-st-crate" odds="unknown">
+    <Item>2PaladinST0</Item>
+    <Item>2PaladinST1</Item>
+    <Item>2PaladinST2</Item>
+    <Item>2PaladinST3</Item>
+    <Item>Mini Corrupted Paladin Skin</Item>
+    <Item>Char Slot Unlocker</Item>
+    <Item>Vault Chest Unlocker</Item>
+    <Item>Ambrosia</Item>
+    <Item>Mystery ST Shard x5</Item>
+    <Item>Golden Lucky Clover</Item>
+  </Chest>
+  <Chest id="Mystery Priest ST Crate" kind="random" wiki="mystery-priest-st-crate" odds="unknown">
+    <Item>2PriestST0</Item>
+    <Item>2PriestST1</Item>
+    <Item>2PriestST2</Item>
+    <Item>2PriestST3</Item>
+    <Item>Mini Messenger Priest Skin</Item>
+    <Item>Char Slot Unlocker</Item>
+    <Item>Vault Chest Unlocker</Item>
+    <Item>Ambrosia</Item>
+    <Item>Mystery ST Shard x5</Item>
+    <Item>Golden Lucky Clover</Item>
+  </Chest>
+  <Chest id="Mystery Rogue ST Crate" kind="random" wiki="mystery-rogue-st-crate" odds="unknown">
+    <Item>2RogueST0</Item>
+    <Item>2RogueST1</Item>
+    <Item>2RogueST2</Item>
+    <Item>2RogueST3</Item>
+    <Item>Mini Vampire Rogue Skin</Item>
+    <Item>Char Slot Unlocker</Item>
+    <Item>Vault Chest Unlocker</Item>
+    <Item>Ambrosia</Item>
+    <Item>Mystery ST Shard x5</Item>
+    <Item>Golden Lucky Clover</Item>
+  </Chest>
+  <Chest id="Mystery Samurai ST Crate" kind="random" wiki="mystery-samurai-st-crate" odds="unknown">
+    <Item>2SamuraiST0</Item>
+    <Item>2SamuraiST1</Item>
+    <Item>2SamuraiST2</Item>
+    <Item>2SamuraiST3</Item>
+    <Item>Mini Discoverer Samurai Skin</Item>
+    <Item>Char Slot Unlocker</Item>
+    <Item>Vault Chest Unlocker</Item>
+    <Item>Ambrosia</Item>
+    <Item>Mystery ST Shard x5</Item>
+    <Item>Golden Lucky Clover</Item>
+  </Chest>
+  <Chest id="Mystery Skin (Bronze)" kind="random" wiki="mystery-skin-bronze" odds="unknown">
+    <Item>Mini Rosen Skin</Item>
+    <Item>Agent Skin</Item>
+    <Item>Nun Skin</Item>
+    <Item>Deadly Vixen Skin</Item>
+    <Item>Sorceress Skin</Item>
+    <Item>Lil Red Skin</Item>
+    <Item>Tiny Avatar Skin</Item>
+    <Item>Holy Avenger Skin</Item>
+    <Item>Artemis Skin</Item>
+    <Item>Brigand Skin</Item>
+    <Item>Shoveguy Skin</Item>
+    <Item>Iceman Skin</Item>
+    <Item>Ranger Skin</Item>
+    <Item>Witch Skin</Item>
+  </Chest>
+  <Chest id="Mystery Skin (Gold)" kind="random" wiki="mystery-skin-gold" odds="unknown">
+    <Item>Baby Djinja Skin</Item>
+    <Item>Arms Merchant Assassin Skin</Item>
+    <Item>Sheep Priest Skin</Item>
+    <Item>Mad Hatter Trickster Skin</Item>
+    <Item>Nameless Sorcerer Skin</Item>
+    <Item>Icicle Dial Mystic Skin</Item>
+    <Item>Lady Violetta Necromancer Skin</Item>
+    <Item>Iron Maiden Skin</Item>
+    <Item>Nerd Paladin Skin</Item>
+    <Item>Woodland Huntress Skin</Item>
+    <Item>Snowcloaked Rogue Skin</Item>
+    <Item>Sheep Rogue Skin</Item>
+    <Item>Sheep Warrior Skin</Item>
+    <Item>Lodestar Warrior Skin</Item>
+    <Item>Frimar Knight Skin</Item>
+    <Item>Shield Maiden Skin</Item>
+    <Item>Sheep Archer Skin</Item>
+    <Item>Inuit Skin</Item>
+    <Item>Wizard Supreme Skin</Item>
+    <Item>Sheep Wizard Skin</Item>
+  </Chest>
+  <Chest id="Mystery Skin (Silver)" kind="random" wiki="mystery-skin-silver" odds="unknown">
+    <Item>Silver Ninja Skin</Item>
+    <Item>Dark Elf Assassin Skin</Item>
+    <Item>Ice King Priest Skin</Item>
+    <Item>Drow Trickster Skin</Item>
+    <Item>Ascended Sorcerer Skin</Item>
+    <Item>Yuki Onna Mystic Skin</Item>
+    <Item>Voodoo Magus Necromancer Skin</Item>
+    <Item>Decorated Paladin Skin</Item>
+    <Item>Dark Elf Huntress Skin</Item>
+    <Item>Platinum Rogue Skin</Item>
+    <Item>Platinum Knight Skin</Item>
+    <Item>Huntsman Skin</Item>
+    <Item>The Flamingo Wizard Skin</Item>
+    <Missing>Platinum Skin</Missing>
+  </Chest>
+  <Chest id="Mystery Sorcerer ST Crate" kind="random" wiki="mystery-sorcerer-st-crate" odds="unknown">
+    <Item>2SorcererST0</Item>
+    <Item>2SorcererST1</Item>
+    <Item>2SorcererST2</Item>
+    <Item>2SorcererST3</Item>
+    <Item>Mini Court Magician Sorcerer Skin</Item>
+    <Item>Char Slot Unlocker</Item>
+    <Item>Vault Chest Unlocker</Item>
+    <Item>Ambrosia</Item>
+    <Item>Mystery ST Shard x5</Item>
+    <Item>Golden Lucky Clover</Item>
+  </Chest>
+  <Chest id="Mystery ST Chest" kind="random" wiki="mystery-st-chest" odds="unknown">
+    <Item>2RogueST0</Item>
+    <Item>2RogueST1</Item>
+    <Item>2RogueST2</Item>
+    <Item>2RogueST3</Item>
+    <Item>2ArcherST0</Item>
+    <Item>2ArcherST1</Item>
+    <Item>2ArcherST2</Item>
+    <Item>2ArcherST3</Item>
+    <Item>2WizardST0</Item>
+    <Item>2WizardST1</Item>
+    <Item>2WizardST2</Item>
+    <Item>2WizardST3</Item>
+    <Item>2PriestST0</Item>
+    <Item>2PriestST1</Item>
+    <Item>2PriestST2</Item>
+    <Item>2PriestST3</Item>
+    <Item>2WarriorST0</Item>
+    <Item>2WarriorST1</Item>
+    <Item>2WarriorST2</Item>
+    <Item>2WarriorST3</Item>
+    <Item>2KnightST0</Item>
+    <Item>2KnightST1</Item>
+    <Item>2KnightST2</Item>
+    <Item>2KnightST3</Item>
+    <Item>2AssassinST0</Item>
+    <Item>2AssassinST1</Item>
+    <Item>2AssassinST2</Item>
+    <Item>2AssassinST3</Item>
+    <Item>2NecroST0</Item>
+    <Item>2NecroST1</Item>
+    <Item>2NecroST2</Item>
+    <Item>2NecroST3</Item>
+    <Item>2HuntressST0</Item>
+    <Item>2HuntressST1</Item>
+    <Item>2HuntressST2</Item>
+    <Item>2HuntressST3</Item>
+    <Item>2MysticST0</Item>
+    <Item>2MysticST1</Item>
+    <Item>2MysticST2</Item>
+    <Item>2MysticST3</Item>
+    <Item>2SorcererST0</Item>
+    <Item>2SorcererST1</Item>
+    <Item>2SorcererST2</Item>
+    <Item>2SorcererST3</Item>
+    <Item>2NinjaST0</Item>
+    <Item>2NinjaST1</Item>
+    <Item>2NinjaST2</Item>
+    <Item>2NinjaST3</Item>
+    <Item>2SamuraiST0</Item>
+    <Item>2SamuraiST1</Item>
+    <Item>2SamuraiST2</Item>
+    <Item>2SamuraiST3</Item>
+    <Item>2BardST0</Item>
+    <Item>2BardST1</Item>
+    <Item>2BardST2</Item>
+    <Item>2BardST3</Item>
+    <Item>2TricksterST0</Item>
+    <Item>2TricksterST1</Item>
+    <Item>2TricksterST2</Item>
+    <Item>2TricksterST3</Item>
+    <Item>2PaladinST0</Item>
+    <Item>2PaladinST1</Item>
+    <Item>2PaladinST2</Item>
+    <Item>2PaladinST3</Item>
+  </Chest>
+  <Chest id="Mystery ST Crate" kind="random" wiki="mystery-st-crate" odds="unknown">
+    <Item>2KnightST0</Item>
+    <Item>2KnightST1</Item>
+    <Item>2KnightST2</Item>
+    <Item>2KnightST3</Item>
+    <Item>2NecroST0</Item>
+    <Item>2NecroST1</Item>
+    <Item>2NecroST2</Item>
+    <Item>2NecroST3</Item>
+    <Item>Char Slot Unlocker</Item>
+    <Item>Ambrosia</Item>
+    <Item>Vault Chest Unlocker</Item>
+    <Item>Mystery ST Shard x5</Item>
+    <Item>Superburger</Item>
+    <Item>Golden Lucky Clover</Item>
+    <Item>Mystery ST Shard x3</Item>
+    <Item>Mystery ST Shard x2</Item>
+    <Item>Mystery ST Shard x1</Item>
+    <Item>Lucky Clover</Item>
+    <Item>Loot Drop Potion</Item>
+    <Item>Loot Tier Potion</Item>
+  </Chest>
+  <Chest id="Mystery Stat Pot" kind="random" wiki="mystery-stat-pot" odds="unknown" note='"converted to a random Stat Increase Potion (SB)"'>
+    <Item>Potion of Life (SB)</Item>
+    <Item>Potion of Mana (SB)</Item>
+    <Item>Potion of Attack (SB)</Item>
+    <Item>Potion of Defense (SB)</Item>
+    <Item>Potion of Speed (SB)</Item>
+    <Item>Potion of Dexterity (SB)</Item>
+    <Item>Potion of Vitality (SB)</Item>
+    <Item>Potion of Wisdom (SB)</Item>
+  </Chest>
+  <Chest id="Mystery Summoner ST Crate" kind="random" wiki="mystery-summoner-st-crate" odds="unknown">
+    <Item>2SummonerST0</Item>
+    <Item>2SummonerST1</Item>
+    <Item>2SummonerST2</Item>
+    <Item>2SummonerST3</Item>
+    <Item>Mini Earthen Bulwark Summoner Skin</Item>
+    <Item>Char Slot Unlocker</Item>
+    <Item>Vault Chest Unlocker</Item>
+    <Item>Ambrosia</Item>
+    <Item>Mystery ST Shard x5</Item>
+    <Item>Golden Lucky Clover</Item>
+  </Chest>
+  <Chest id="Mystery Trickster ST Crate" kind="random" wiki="mystery-trickster-st-crate" odds="unknown">
+    <Item>2TricksterST0</Item>
+    <Item>2TricksterST1</Item>
+    <Item>2TricksterST2</Item>
+    <Item>2TricksterST3</Item>
+    <Item>Mini Daeva Trickster Skin</Item>
+    <Item>Char Slot Unlocker</Item>
+    <Item>Vault Chest Unlocker</Item>
+    <Item>Ambrosia</Item>
+    <Item>Mystery ST Shard x5</Item>
+    <Item>Golden Lucky Clover</Item>
+  </Chest>
+  <Chest id="Mystery Warrior ST Crate" kind="random" wiki="mystery-warrior-st-crate" odds="unknown">
+    <Item>2WarriorST0</Item>
+    <Item>2WarriorST1</Item>
+    <Item>2WarriorST2</Item>
+    <Item>2WarriorST3</Item>
+    <Item>Mini Pirate King Warrior Skin</Item>
+    <Item>Char Slot Unlocker</Item>
+    <Item>Vault Chest Unlocker</Item>
+    <Item>Ambrosia</Item>
+    <Item>Mystery ST Shard x5</Item>
+    <Item>Golden Lucky Clover</Item>
+  </Chest>
+  <Chest id="Mystery Wizard ST Crate" kind="random" wiki="mystery-wizard-st-crate" odds="unknown">
+    <Item>2WizardST0</Item>
+    <Item>2WizardST1</Item>
+    <Item>2WizardST2</Item>
+    <Item>2WizardST3</Item>
+    <Item>Mini Slurp Scion Wizard Skin</Item>
+    <Item>Char Slot Unlocker</Item>
+    <Item>Vault Chest Unlocker</Item>
+    <Item>Ambrosia</Item>
+    <Item>Mystery ST Shard x5</Item>
+    <Item>Golden Lucky Clover</Item>
+  </Chest>
+  <Chest id="Nest Engraving Chest" kind="choose" wiki="nest-engraving-chest">
+    <Item>Buzzing Bullets Engraving</Item>
+    <Item>Living Hive Engraving</Item>
+    <Item>Might of the Bumblebees Engraving</Item>
+  </Chest>
+  <Chest id="Oryxmas Ability Chest" kind="choose" wiki="oryxmas-ability-chest">
+    <Item>Cloak of Winter</Item>
+    <Item>Coalbearing Quiver</Item>
+    <Item>Vigil Spell</Item>
+    <Item>Nativity Tome</Item>
+    <Item>Pathfinder's Helm</Item>
+    <Item>Resounding Shield</Item>
+    <Item>Advent Seal</Item>
+    <Item>Holly Poison</Item>
+    <Item>Skull of Krampus</Item>
+    <Item>Greedsnatcher Trap</Item>
+    <Item>Snowbound Orb</Item>
+    <Item>Ornamental Prism</Item>
+    <Item>Scepter of Sainthood</Item>
+    <Item>Ilex Star</Item>
+    <Item>Peppermint Wakizashi</Item>
+    <Item>Oryxmas Carol</Item>
+    <Item>Mace of the North Pole</Item>
+    <Item>Snowman's Sheath</Item>
+    <Item>Sigil of the Reindeer</Item>
+  </Chest>
+  <Chest id="Oryxmas Armor Chest" kind="choose" wiki="oryxmas-armor-chest">
+    <Item>Frost Drake Hide Armor</Item>
+    <Item>Frost Elementalist Robe</Item>
+    <Item>Frost Citadel Armor</Item>
+  </Chest>
+  <Chest id="Oryxmas Collection Chest" kind="choose" wiki="oryxmas-collection-chest">
+    <Item>Oryxmas Rogue Skin</Item>
+    <Item>Oryxmas Archer Skin</Item>
+    <Item>Oryxmas Wizard Skin</Item>
+    <Item>Oryxmas Priest Skin</Item>
+    <Item>Oryxmas Warrior Skin</Item>
+    <Item>Oryxmas Knight Skin</Item>
+    <Item>Oryxmas Paladin Skin</Item>
+    <Item>Oryxmas Assassin Skin</Item>
+    <Item>Oryxmas Necromancer Skin</Item>
+    <Item>Oryxmas Huntress Skin</Item>
+    <Item>Oryxmas Mystic Skin</Item>
+    <Item>Oryxmas Trickster Skin</Item>
+    <Item>Oryxmas Sorcerer Skin</Item>
+    <Item>Oryxmas Ninja Skin</Item>
+    <Item>Oryxmas Samurai Skin</Item>
+    <Item>Oryxmas Bard Skin</Item>
+    <Item>Oryxmas Summoner Skin</Item>
+    <Item>Oryxmas Kensei Skin</Item>
+    <Item>Oryxmas Druid Skin</Item>
+  </Chest>
+  <Chest id="Oryxmas Ice Weapons Chest" kind="choose" wiki="oryxmas-ice-weapons-chest">
+    <Item>Frost Lich's Finger</Item>
+    <Item>Icicle Launcher</Item>
+    <Item>Frosty's Walking Stick</Item>
+    <Item>Winter's Breath Wand</Item>
+    <Item>Saint Nicolas' Blade</Item>
+    <Item>Yuki</Item>
+  </Chest>
+  <Chest id="Oryxmas Mystery Ability" kind="random" wiki="oryxmas-mystery-ability" odds="unknown">
+    <Item>Cloak of Winter</Item>
+    <Item>Coalbearing Quiver</Item>
+    <Item>Vigil Spell</Item>
+    <Item>Nativity Tome</Item>
+    <Item>Pathfinder's Helm</Item>
+    <Item>Resounding Shield</Item>
+    <Item>Advent Seal</Item>
+    <Item>Holly Poison</Item>
+    <Item>Skull of Krampus</Item>
+    <Item>Greedsnatcher Trap</Item>
+    <Item>Snowbound Orb</Item>
+    <Item>Ornamental Prism</Item>
+    <Item>Scepter of Sainthood</Item>
+    <Item>Ilex Star</Item>
+    <Item>Peppermint Wakizashi</Item>
+    <Item>Oryxmas Carol</Item>
+    <Item>Mace of the North Pole</Item>
+    <Item>Snowman's Sheath</Item>
+    <Item>Sigil of the Reindeer</Item>
+  </Chest>
+  <Chest id="Oryxmas Mystery Gift" kind="random" wiki="oryxmas-mystery-gift" odds="unknown">
+    <Item>Rare Mystery Skin</Item>
+    <Item>Shard of the Advisor x1</Item>
+    <Item>Golden Lucky Clover</Item>
+    <Item>Legendary Mystery Key</Item>
+    <Item>Mystery ST Shard x1</Item>
+    <Item>Oryxmas Archer Skin</Item>
+    <Item>Oryxmas Assassin Skin</Item>
+    <Item>Oryxmas Bard Skin</Item>
+    <Item>Oryxmas Huntress Skin</Item>
+    <Item>Oryxmas Knight Skin</Item>
+    <Item>Oryxmas Mystic Skin</Item>
+    <Item>Oryxmas Necromancer Skin</Item>
+    <Item>Oryxmas Ninja Skin</Item>
+    <Item>Oryxmas Paladin Skin</Item>
+    <Item>Oryxmas Priest Skin</Item>
+    <Item>Oryxmas Rogue Skin</Item>
+    <Item>Oryxmas Samurai Skin</Item>
+    <Item>Oryxmas Sorcerer Skin</Item>
+    <Item>Oryxmas Trickster Skin</Item>
+    <Item>Oryxmas Warrior Skin</Item>
+    <Item>Oryxmas Wizard Skin</Item>
+    <Item>Santa's Bag</Item>
+    <Item>Gingerbread House</Item>
+    <Item>Epic Mystery Key</Item>
+    <Item>Lucky Clover</Item>
+    <Item>Shard of the Mad God x1</Item>
+    <Item>Santa Workshop Key</Item>
+    <Item>Loot Drop Potion</Item>
+    <Item>Loot Tier Potion</Item>
+    <Item>Mystery Stat Pot</Item>
+    <Item>Rare Mystery Key</Item>
+    <Item>Mystery Cloth (Large)</Item>
+    <Item>Mystery Cloth (Small)</Item>
+  </Chest>
+  <Chest id="Oryxmas Mystery Pet Skin" kind="random" wiki="oryxmas-mystery-pet-skin" odds="unknown">
+    <Item>Red Nose Skin</Item>
+    <Item>Helper Bagston Pet Stone</Item>
+    <Item>Red Helper Bagston Pet Stone</Item>
+    <Item>Gingerbread Man Skin</Item>
+    <Item>Festive Slurp Skin</Item>
+    <Item>Holiday Penguin Skin</Item>
+    <Item>Young Elk Skin</Item>
+    <Item>Krampus Skin</Item>
+    <Item>Christmas Tree Pet Stone</Item>
+    <Missing>Mini Polaris</Missing>
+  </Chest>
+  <Chest id="Painted Egg Archer ST Chest" kind="choose" wiki="painted-egg-archer-st-chest">
+    <Item>E2ArcherST0</Item>
+    <Item>E2ArcherST1</Item>
+    <Item>E2ArcherST2</Item>
+    <Item>E2ArcherST3</Item>
+  </Chest>
+  <Chest id="Pet Takeout" kind="random" wiki="pet-takeout" odds="unknown">
+    <Item>Fries</Item>
+    <Item>Great Taco</Item>
+    <Item>Power Pizza</Item>
+    <Item>Mead</Item>
+    <Item>Chocolate Cream Sandwich Cookie</Item>
+    <Item>Broccoli</Item>
+    <Item>Grapes of Wrath</Item>
+    <Item>French Toast</Item>
+    <Item>Superburger</Item>
+    <Item>Pumpkin Spice Latte</Item>
+    <Item>Deadly Dapperling</Item>
+    <Item>Ice Cream</Item>
+    <Item>Banana</Item>
+    <Item>The Appetizer's Spicy Superburger</Item>
+    <Item>Ambrosia</Item>
+  </Chest>
+  <Chest id="Phoenix Blaze" kind="random" wiki="phoenix-blaze" odds="unknown">
+    <Item>Lucky Clover</Item>
+    <Item>Loot Tier Potion</Item>
+    <Item>Loot Drop Potion</Item>
+    <Item>Potion of Max Level 1</Item>
+    <Item>Backpack</Item>
+    <Item>Adventurer's Belt</Item>
+    <Item>Legendary Mystery Key</Item>
+    <Item>Mystery Stat Pot</Item>
+    <Item>Greater Mystery Skin</Item>
+    <Item>Greater Mystery Pet Skin</Item>
+    <Item>Solar Flare Igniter</Item>
+    <Item>Crest of the Rising Sun</Item>
+    <Item>Bloom-Fire Scepter</Item>
+    <Item>Ashen Talon Dagger</Item>
+    <Item>Sovereign Cinder-Blade</Item>
+    <Item>Blade of Eternal Rebirth</Item>
+    <Item>Heart of the Eternal Pyre</Item>
+    <Missing>Mystery ST Shard</Missing>
+    <Missing>Agents of Oryx Shard</Missing>
+  </Chest>
+  <Chest id="Phoenix Embers" kind="random" wiki="phoenix-embers" odds="unknown">
+    <Item>Mystery Dye (Accessory)</Item>
+    <Item>Lucky Clover</Item>
+    <Item>Loot Tier Potion</Item>
+    <Item>Loot Drop Potion</Item>
+    <Item>Potion of Max Level 1</Item>
+    <Item>Backpack</Item>
+    <Item>Adventurer's Belt</Item>
+    <Item>Epic Mystery Key</Item>
+    <Item>Mystery Stat Pot</Item>
+    <Item>Greater Mystery Skin</Item>
+    <Item>Greater Mystery Pet Skin</Item>
+    <Item>Phoenix Blaze</Item>
+    <Item>Solar Flare Igniter</Item>
+    <Item>Crest of the Rising Sun</Item>
+    <Item>Bloom-Fire Scepter</Item>
+    <Item>Ashen Talon Dagger</Item>
+    <Item>Sovereign Cinder-Blade</Item>
+    <Item>Blade of Eternal Rebirth</Item>
+  </Chest>
+  <Chest id="Phytomancer Summoner ST Selection Chest" kind="choose" wiki="phytomancer-summoner-st-selection-chest">
+    <Item>3SummonerST0</Item>
+    <Item>3SummonerST1</Item>
+    <Item>3SummonerST2</Item>
+    <Item>3SummonerST3</Item>
+  </Chest>
+  <Chest id="Possessed Halloween Mystery Chest" kind="random" wiki="possessed-halloween-mystery-chest" odds="unknown">
+    <Item>Candy of Extreme Attack</Item>
+    <Item>Candy of Extreme Defense</Item>
+    <Item>Candy of Extreme Speed</Item>
+    <Item>Candy of Extreme Dexterity</Item>
+    <Item>Candy of Extreme Vitality</Item>
+    <Item>Candy of Extreme Wisdom</Item>
+    <Item>Candy of Extreme Life</Item>
+    <Item>Candy of Extreme Mana</Item>
+    <Item>Phantasm Dirk</Item>
+    <Item>Orb of Terror</Item>
+    <Item>Trap of the Blood Spirit</Item>
+    <Item>Helm of the Jack-o'-naut</Item>
+    <Item>Spooky Smasher</Item>
+    <Item>Cloak of Eerie Trepidation</Item>
+    <Item>Bloody Ambrosia</Item>
+    <Item>Halloween Mystery Skin</Item>
+    <Item>Halloween Mystery Pet Skin</Item>
+  </Chest>
+  <Chest id="Pyre-Forged Arsenal" kind="choose" wiki="pyre-forged-arsenal">
+    <Item>Solar Flare Igniter</Item>
+    <Item>Crest of the Rising Sun</Item>
+    <Item>Bloom-Fire Scepter</Item>
+    <Item>Ashen Talon Dagger</Item>
+    <Item>Sovereign Cinder-Blade</Item>
+    <Item>Blade of Eternal Rebirth</Item>
+    <Item>Heart of the Eternal Pyre</Item>
+  </Chest>
+  <Chest id="Quadruple Green Dust Gem Pack" kind="all" wiki="quadruple-green-dust-gem-pack" note='"four units of Green Dust Gem"'>
+    <Item>Green Dust Gem</Item>
+    <Item>Green Dust Gem</Item>
+    <Item>Green Dust Gem</Item>
+    <Item>Green Dust Gem</Item>
+  </Chest>
+  <Chest id="Rare Mystery Key" kind="random" wiki="rare-mystery-key" odds="unknown">
+    <Item>Sprite World Key</Item>
+    <Item>Abyss of Demons Key</Item>
+    <Item>Theatre Key</Item>
+    <Item>Toxic Sewers Key</Item>
+    <Item>Candy Key</Item>
+    <Item>Snake Pit Key</Item>
+    <Item>Manor Key</Item>
+    <Item>Undead Lair Key</Item>
+    <Item>Magic Woods Key</Item>
+    <Item>Ancient Ruins Key</Item>
+    <Item>Cursed Library Key</Item>
+    <Item>Lab Key</Item>
+    <Item>The Machine Key</Item>
+    <Missing>Cemetery Key Key</Missing>
+  </Chest>
+  <Chest id="Reindeer Mystery Bag" kind="random" wiki="reindeer-mystery-bag" odds="unknown">
+    <Item>Vixen's Reins</Item>
+    <Item>Cupid's Reins</Item>
+    <Item>Comet's Reins</Item>
+    <Item>Rudolph's Reins</Item>
+    <Item>Dasher's Reins</Item>
+    <Item>Dancer's Reins</Item>
+    <Item>Donner's Reins</Item>
+    <Item>Prancer's Reins</Item>
+  </Chest>
+  <Chest id="Retrowinds Armor Selection Chest" kind="choose" wiki="retrowinds-armor-selection-chest">
+    <Item>Retrowinds Robe</Item>
+    <Item>Retrowinds Leather Armor</Item>
+    <Item>Retrowinds Heavy Armor</Item>
+  </Chest>
+  <Chest id="Retrowinds Weapon Selection Chest" kind="choose" wiki="retrowinds-weapon-selection-chest">
+    <Item>Retrowinds Dagger</Item>
+    <Item>Retrowinds Bow</Item>
+    <Item>Retrowinds Staff</Item>
+    <Item>Retrowinds Wand</Item>
+    <Item>Retrowinds Sword</Item>
+    <Item>Retrowinds Katana</Item>
+  </Chest>
+  <Chest id="Reward Ticket" kind="choose" wiki="reward-ticket">
+    <Item>Shatters A20</Item>
+    <Item>Bracer of the Guardian</Item>
+    <Item>The Twilight Gemstone</Item>
+    <Item>The Forgotten Crown</Item>
+    <Item>Royal Guard's Cuirass Shiny</Item>
+    <Item>Vest of Abandoned Shadows Shiny</Item>
+    <Item>Mantle of the Monarchy</Item>
+    <Item>Valor</Item>
+    <Item>Vanguard's Visage Shiny</Item>
+    <Item>Sentinel's Sidearm Shiny</Item>
+    <Item>Dusky Catalyst Shiny</Item>
+    <Item>Primal Arcana Shiny</Item>
+    <Item>Polarity Poison Shiny</Item>
+    <Item>Warmonger</Item>
+    <Item>Peacekeeper Shiny</Item>
+    <Item>Noble Mandolin Shiny</Item>
+    <Item>Superior</Item>
+    <Item>Genesis Spell</Item>
+    <Item>Diplomatic Robe Shiny</Item>
+    <Item>Chancellor's Cranium Shiny</Item>
+    <Item>Avarice</Item>
+    <Item>Gambler's Fate</Item>
+    <Item>Turncoat Cape Shiny</Item>
+    <Item>Collector's Monocle Shiny</Item>
+    <Item>Lumiaire</Item>
+    <Item>Chaotic Scripture</Item>
+    <Item>Vesture of Duality Shiny</Item>
+    <Item>Divine Coronation Shiny</Item>
+    <Item>Enforcer</Item>
+    <Item>Ballistic Star</Item>
+    <Item>Centaur's Shielding Shiny</Item>
+    <Item>Battalion Banner Shiny</Item>
+    <Item>Divinity</Item>
+    <Item>Oryx's Escutcheon</Item>
+    <Item>Gladiator Guard Shiny</Item>
+    <Item>Exalted God's Horn Shiny</Item>
+    <Item>Sage's Wakibiki Shiny</Item>
+    <Item>Flowering Kimono Shiny</Item>
+    <Item>Ethereal Happi Shiny</Item>
+    <Item>Rain Maker</Item>
+    <Item>Elegant Parasol</Item>
+    <Item>Taiko Drums</Item>
+    <Item>Makakoyumi</Item>
+    <Item>Tezutsu Hanabi</Item>
+    <Item>Kagenohikari</Item>
+    <Item>Vigor</Item>
+    <Item>Fortitude</Item>
+    <Item>Mischief</Item>
+    <Item>Adventurer's Scarf</Item>
+    <Item>Torrential Staff</Item>
+    <Item>Celestial Recurve</Item>
+    <Item>Mace of the Pumpkin Effigy</Item>
+    <Item>Pirate's Artillery</Item>
+    <Item>Skull of Restless Souls</Item>
+    <Item>Doom's Emblem</Item>
+    <Item>Cavalry Lance 2</Item>
+    <Item>Cloak of the Deep</Item>
+    <Item>Evolutionary Records</Item>
+    <Item>Pollen Incendiary</Item>
+    <Item>Bloodbath Blade</Item>
+    <Item>Runes of Knowledge</Item>
+    <Item>Barnacle Basher</Item>
+    <Item>Cloak of Bloody Surprises</Item>
+    <Item>Crystallised Fang's Venom</Item>
+    <Item>Dirk of Cronus Shiny</Item>
+    <Item>Longbow of the Guardian Shiny</Item>
+    <Item>Helm of the Juggernaut</Item>
+    <Item>Jailer's Scythe Shiny</Item>
+    <Item>Kageboshi</Item>
+    <Item>Kogbold Multitool Shiny</Item>
+    <Item>Orb of Conflict</Item>
+    <Item>Quiver of Thunder</Item>
+    <Item>Ray Katana</Item>
+    <Item>Seal of Blasphemous Prayer Shiny</Item>
+    <Item>Shield of Ogmur</Item>
+    <Item>Tablet of the King's Avatar</Item>
+    <Item>Token of Warmth</Item>
+    <Item>Token of Happiness</Item>
+    <Item>Trap of the Vile Spirit</Item>
+    <Item>Staff of Esben</Item>
+    <Item>Skullish Remains of Esben</Item>
+    <Item>Esben's Shaman Attire Shiny</Item>
+    <Item>Esben's Wedding Ring Shiny</Item>
+    <Item>Esben's Vows Shiny</Item>
+    <Item>Ase's Echo</Item>
+    <Item>Esben's Shattered Heart</Item>
+    <Item>EH Queen's Stinger Dagger</Item>
+    <Item>Combcutter Kunai Proc A</Item>
+    <Item>EH Hivemaster Helm</Item>
+    <Item>Hivemind Mace</Item>
+    <Item>Beekeeper's Flamethrower Shiny</Item>
+    <Item>Fungal Breastplate</Item>
+    <Item>Crystallized Worm Spellblade Shiny</Item>
+    <Item>Cave Dweller Trap</Item>
+    <Item>Crystal Shield</Item>
+    <Item>Sporous Spray Spell</Item>
+    <Item>Tome of the Mushroom Tribes</Item>
+    <Item>Irradiance Sheath Shiny</Item>
+    <Item>Fractal Blades</Item>
+    <Item>Refraction Cloak</Item>
+    <Item>Echoes Prism</Item>
+    <Item>Fractured Gemstone Wakizashi</Item>
+    <Item>Star of Enlightenment</Item>
+    <Item>Crystallised Mist</Item>
+    <Item>Burial Blades Shiny</Item>
+    <Item>Staff of Unholy Sacrifice</Item>
+    <Item>Skull of Corrupted Souls</Item>
+    <Item>Ritual Robe</Item>
+    <Item>Bloodshed Ring</Item>
+    <Item>Sword of the Colossus</Item>
+    <Item>Marble Seal</Item>
+    <Item>Breastplate of New Life</Item>
+    <Item>Magical Lodestone</Item>
+    <Item>Bow of the Void</Item>
+    <Item>Quiver of the Shadows</Item>
+    <Item>Armor of Nil</Item>
+    <Item>Sourcestone</Item>
+    <Item>Omnipotence Ring</Item>
+    <Item>Tools of the Tarnished Shiny</Item>
+    <Item>Wretched Rags Shiny</Item>
+    <Item>Sinister Syringes</Item>
+    <Item>Cackling Straitjacket Shiny</Item>
+    <Item>Command Cornea</Item>
+    <Item>Ocular Entrapment Shiny</Item>
+    <Item>Overwhelming Axehead Shiny</Item>
+    <Item>Motivational Megaphone</Item>
+    <Item>Damnation Shiny</Item>
+    <Item>Deliverance Shiny</Item>
+    <Item>Pandemic Poison Shiny</Item>
+    <Item>Boundless Vessel Shiny</Item>
+    <Item>Amulet of Restoration Shiny</Item>
+    <Item>Overclocking Amulet Shiny</Item>
+    <Item>Steam Pipe</Item>
+    <Item>Chain Dagger Shiny</Item>
+    <Item>Laser Pointer</Item>
+    <Item>Kogbold Cower Shield</Item>
+    <Item>Scepter of Rust Shiny</Item>
+    <Item>Brain Cube Shiny</Item>
+    <Item>Clockwork Repeater</Item>
+    <Item>Mechanical Kogbold Limb</Item>
+    <Item>Atavistic Soul Sabre</Item>
+    <Item>Socket Blade</Item>
+    <Missing>Green Beehemoth Quiver</Missing>
+  </Chest>
+  <Chest id="Rose Keeper Necromancer ST Chest" kind="choose" wiki="rose-keeper-necromancer-st-chest">
+    <Item>Spring Rose</Item>
+    <Item>Ever Green Skull</Item>
+    <Item>Floral Corset</Item>
+    <Item>Rose Brooch</Item>
+  </Chest>
+  <Chest id="Serpent Pet Skin Collection Chest" kind="choose" wiki="serpent-pet-skin-collection-chest">
+    <Item>Blue Serpent Pet Skin</Item>
+    <Item>Green Serpent Pet Skin</Item>
+    <Item>Orange Serpent Pet Skin</Item>
+    <Item>Pink Serpent Pet Skin</Item>
+    <Item>Purple Serpent Pet Skin</Item>
+    <Item>Red Serpent Pet Skin</Item>
+    <Item>White Serpent Pet Skin</Item>
+    <Item>Yellow Serpent Pet Skin</Item>
+  </Chest>
+  <Chest id="Shards of Destiny" kind="random" wiki="shards-of-destiny" odds="unknown">
+    <Item>Agents of Oryx Shard x2</Item>
+    <Item>Agents of Oryx Shard x3</Item>
+    <Item>Agents of Oryx Shard x4</Item>
+    <Item>Agents of Oryx Shard x5</Item>
+    <Item>Agents of Oryx Shard x6</Item>
+    <Item>Agents of Oryx Shard x7</Item>
+    <Item>Agents of Oryx Shard x8</Item>
+    <Item>Agents of Oryx Shard x9</Item>
+    <Item>Agents of Oryx Shard x10</Item>
+    <Item>Agents of Oryx Shard x11</Item>
+    <Item>Agents of Oryx Shard x12</Item>
+    <Item>Agents of Oryx Shard x13</Item>
+    <Item>Agents of Oryx Shard x14</Item>
+    <Item>Agents of Oryx Shard x15</Item>
+    <Missing>Agents of Oryx Shard</Missing>
+  </Chest>
+  <Chest id="Silver Urn" kind="random" wiki="silver-urn" odds="unknown">
+    <Item>HWarriorST0</Item>
+    <Item>HWarriorST1</Item>
+    <Item>HWarriorST2</Item>
+    <Item>HWarriorST3</Item>
+    <Item>HSummonerST0</Item>
+    <Item>HSummonerST1</Item>
+    <Item>HSummonerST2</Item>
+    <Item>HSummonerST3</Item>
+  </Chest>
+  <Chest id="Spring Gift" kind="random" wiki="spring-gift" odds="unknown">
+    <Item>Spring Treasure</Item>
+    <Item>Solar Energy Drink</Item>
+    <Item>Paramount Ore</Item>
+    <Item>Heart-shaped Chocolate Box</Item>
+    <Item>Legendary Mystery Skin</Item>
+    <Item>Epic Mystery Skin</Item>
+    <Item>Mystery ST Chest</Item>
+    <Item>Chocolate Bonbon x3</Item>
+    <Item>Char Slot Unlocker</Item>
+    <Item>Ambrosia</Item>
+    <Item>Mystery ST Shard x10</Item>
+    <Item>Rare Mystery Skin</Item>
+    <Item>Crystal of Extreme Fortune x20</Item>
+    <Item>Superior Ore</Item>
+    <Item>Chalice of Ambrosia</Item>
+    <Item>Crystal of Fortune x20</Item>
+    <Item>Exalted Sulphur</Item>
+    <Item>Vault Chest Unlocker</Item>
+    <Item>Vial of Pure Ambrosia</Item>
+    <Item>Force Nildrop</Item>
+    <Item>Cinder Nildrop</Item>
+    <Item>Blood Nildrop</Item>
+    <Item>Moon Nildrop</Item>
+    <Item>Golden Lucky Clover</Item>
+    <Item>Paramount Sulphur</Item>
+    <Item>Droplet of Ambrosia</Item>
+    <Item>Adventurer's Belt</Item>
+    <Item>Greater Ore</Item>
+    <Item>Char Slot Coupon x 1</Item>
+    <Item>Legendary Mystery Key</Item>
+    <Item>Superior Sulphur</Item>
+    <Item>Lucky Clover</Item>
+    <Item>Teal Nildrop</Item>
+    <Item>Hazel Nildrop</Item>
+    <Item>Onyx Nildrop</Item>
+    <Item>Amaranth Nildrop</Item>
+    <Item>Azure Nildrop</Item>
+    <Item>Crimson Nildrop</Item>
+    <Item>Scarlet Nildrop</Item>
+    <Item>Beryl Nildrop</Item>
+    <Item>Chest Coupon x 1</Item>
+    <Item>Loot Tier Potion</Item>
+    <Item>Loot Drop Potion</Item>
+    <Item>Backpack</Item>
+    <Item>Epic Mystery Key</Item>
+    <Item>Greater Sulphur</Item>
+    <Item>Basic Ore</Item>
+    <Item>Rare Mystery Key</Item>
+    <Item>Minor Teal Nildrop</Item>
+    <Item>Minor Hazel Nildrop</Item>
+    <Item>Minor Azure Nildrop</Item>
+    <Item>Minor Crimson Nildrop</Item>
+    <Item>Minor Scarlet Nildrop</Item>
+    <Item>Minor Beryl Nildrop</Item>
+    <Item>Minor Onyx Nildrop</Item>
+    <Item>Minor Amaranth Nildrop</Item>
+    <Item>Basic Sulphur</Item>
+    <Missing>Mystery Pet Skin (Legendary)</Missing>
+    <Missing>Mystery Pet Skin (Epic)</Missing>
+    <Missing>Mystery Pet Skin (Rare)</Missing>
+  </Chest>
+  <Chest id="Spring Treasure" kind="random" wiki="spring-treasure" odds="unknown">
+    <Item>Secret Hoard</Item>
+    <Item>Backup Stash</Item>
+    <Item>Key to Oryx's Armory</Item>
+    <Item>Mirror of Vanity</Item>
+  </Chest>
+  <Chest id="Stat Potion Choice Chest" kind="choose" wiki="stat-potion-choice-chest">
+    <Item>Potion of Attack (SB)</Item>
+    <Item>Potion of Defense (SB)</Item>
+    <Item>Potion of Speed (SB)</Item>
+    <Item>Potion of Dexterity (SB)</Item>
+    <Item>Potion of Vitality (SB)</Item>
+    <Item>Potion of Wisdom (SB)</Item>
+    <Item>Potion of Life (SB)</Item>
+    <Item>Potion of Mana (SB)</Item>
+  </Chest>
+  <Chest id="Steamworks Engraving Chest" kind="choose" wiki="steamworks-engraving-chest">
+    <Item>Gatling Shots Engraving</Item>
+    <Item>Heavy Hitter Engraving</Item>
+    <Item>Iron Plating Engraving</Item>
+    <Item>Kogbold Spirit Engraving</Item>
+  </Chest>
+  <Chest id="Stone Collection Chest" kind="choose" wiki="stone-collection-chest">
+    <Item>Stone Rogue</Item>
+    <Item>Stone Archer</Item>
+    <Item>Stone Wizard</Item>
+    <Item>Stone Priest</Item>
+    <Item>Stone Warrior</Item>
+    <Item>Stone Knight</Item>
+    <Item>Stone Paladin</Item>
+    <Item>Stone Assassin</Item>
+    <Item>Stone Necromancer</Item>
+    <Item>Stone Huntress</Item>
+    <Item>Stone Mystic</Item>
+    <Item>Stone Trickster</Item>
+    <Item>Stone Sorcerer</Item>
+    <Item>Stone Ninja</Item>
+    <Item>Stone Summoner</Item>
+    <Item>Stone Kensei</Item>
+    <Item>Stone Druid</Item>
+    <Missing>Stone Samurai</Missing>
+    <Missing>Stone Bard</Missing>
+  </Chest>
+  <Chest id="Swamp Hermit Druid 2ST Mystery Crate" kind="random" wiki="swamp-hermit-druid-2st-mystery-crate" odds="unknown">
+    <Item>2DruidST0</Item>
+    <Item>2DruidST1</Item>
+    <Item>2DruidST2</Item>
+    <Item>2DruidST3</Item>
+    <Item>2DruidSTShard x10</Item>
+    <Item>2DruidSTShard x8</Item>
+    <Item>2DruidSTShard x7</Item>
+    <Item>2DruidSTShard x5</Item>
+    <Item>2DruidSTShard x4</Item>
+    <Item>2DruidSTShard x3</Item>
+    <Item>2DruidSTShard x2</Item>
+  </Chest>
+  <Chest id="Swamp Hermit Druid 2ST Selection Chest" kind="choose" wiki="swamp-hermit-druid-2st-selection-chest">
+    <Item>2DruidST0</Item>
+    <Item>2DruidST1</Item>
+    <Item>2DruidST2</Item>
+    <Item>2DruidST3</Item>
+  </Chest>
+  <Chest id="Tarot Card Pack" kind="random" wiki="tarot-card-pack" odds="unknown">
+    <Item>The Tower Tarot Card x1</Item>
+    <Item>The Moon Tarot Card x1</Item>
+    <Item>The Devil Tarot Card x1</Item>
+    <Item>Death Tarot Card x1</Item>
+    <Item>The Chariot Tarot Card x1</Item>
+    <Item>The Sun Tarot Card x1</Item>
+    <Item>The World Tarot Card x1</Item>
+    <Item>The Magician Tarot Card x1</Item>
+    <Item>The Fool Tarot Card x1</Item>
+    <Item>The Wheel of Fortune Tarot Card x1</Item>
+  </Chest>
+  <Chest id="The Mystery Chest" kind="choose" wiki="the-mystery-chest">
+    <Item>Adventurers' Arsenal</Item>
+    <Item>Enchantment's Secrets</Item>
+    <Item>Pet Takeout</Item>
+    <Item>Shards of Destiny</Item>
+  </Chest>
+  <Chest id="Timekeeper Mystic ST Chest" kind="choose" wiki="timekeeper-mystic-st-chest">
+    <Item>RWMysticST0</Item>
+    <Item>RWMysticST1</Item>
+    <Item>RWMysticST2</Item>
+    <Item>RWMysticST3</Item>
+    <Item>Mini Timekeeper Mystic Skin</Item>
+  </Chest>
+  <Chest id="Twisted Fates Mystery Chest" kind="random" wiki="twisted-fates-mystery-chest" odds="unknown">
+    <Item>Superior Mask of Anubis</Item>
+    <Item>Superior Mask of Cnidaria</Item>
+    <Item>Superior Mask of Lightning</Item>
+    <Item>Superior Mask of Mucus</Item>
+  </Chest>
+  <Chest id="Untaris Weapon Cache" kind="random" wiki="untaris-weapon-cache" odds="unknown">
+    <Item>Moonbeam Blade Shiny</Item>
+    <Item>Dueling Daggers</Item>
+    <Item>Snowblind Wand Shiny</Item>
+  </Chest>
+  <Chest id="Valentine Artifact Selection Chest" kind="choose" wiki="heart-bound-artifact">
+    <Item>Adonis' Shot Engraving</Item>
+    <Item>Aphrodite's Shot Engraving</Item>
+    <Item>Rose Thorns Engraving</Item>
+  </Chest>
+  <Chest id="Vindication Collection Chest" kind="choose" wiki="vindication-collection-chest">
+    <Item>Syndicate Henchman Rogue Skin</Item>
+    <Item>Syndicate Henchman Archer Skin</Item>
+    <Item>Syndicate Henchman Wizard Skin</Item>
+    <Item>Syndicate Henchman Priest Skin</Item>
+    <Item>Syndicate Henchman Warrior Skin</Item>
+    <Item>Syndicate Henchman Knight Skin</Item>
+    <Item>Syndicate Henchman Paladin Skin</Item>
+    <Item>Syndicate Henchman Assassin Skin</Item>
+    <Item>Syndicate Henchman Necromancer Skin</Item>
+    <Item>Syndicate Henchman Huntress Skin</Item>
+    <Item>Syndicate Henchman Mystic Skin</Item>
+    <Item>Syndicate Henchman Trickster Skin</Item>
+    <Item>Syndicate Henchman Sorcerer Skin</Item>
+    <Item>Syndicate Henchman Ninja Skin</Item>
+    <Item>Syndicate Henchman Samurai Skin</Item>
+    <Item>Syndicate Henchman Bard Skin</Item>
+    <Item>Syndicate Henchman Summoner Skin</Item>
+    <Item>Syndicate Henchman Kensei Skin</Item>
+    <Item>Syndicate Henchman Druid Skin</Item>
+  </Chest>
+  <Chest id="Wooden Zodiac Mystery Chest" kind="random" wiki="wooden-zodiac-mystery-chest" odds="unknown">
+    <Item>Superior Mystery Skin</Item>
+    <Item>Superior Mystery Pet Skin</Item>
+    <Item>Golden Zodiac Mystery Chest</Item>
+    <Item>Agents of Oryx Shard x2</Item>
+    <Item>Agents of Oryx Shard x3</Item>
+    <Item>Legendary Mystery Key</Item>
+    <Item>Grapes of Wrath</Item>
+    <Item>Ambrosia</Item>
+    <Item>Potion of Max Level 1</Item>
+    <Item>Lucky Clover</Item>
+    <Item>Loot Tier Potion</Item>
+    <Item>Loot Drop Potion</Item>
+    <Item>Mystery Stat Pot</Item>
+    <Item>Backpack</Item>
+    <Item>Adventurer's Belt</Item>
+    <Missing>Agents of Oryx Shard</Missing>
+  </Chest>
+</ChestContents>
+<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->

@@ -1,0 +1,860 @@
+{
+ "Beacon": {
+  "w": 16,
+  "h": 16,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 8.0
+ },
+ "Bishop": {
+  "w": 24,
+  "h": 24,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 8.0
+ },
+ "Boss": {
+  "w": 16,
+  "h": 16,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 8.0
+ },
+ "Circus": {
+  "w": 8,
+  "h": 8,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 3.5
+ },
+ "DangerLarge": {
+  "w": 32,
+  "h": 32,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 8.0
+ },
+ "DangerSmall": {
+  "w": 16,
+  "h": 16,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 8.0
+ },
+ "GhostLarge": {
+  "w": 32,
+  "h": 32,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 8.0
+ },
+ "GhostMedium": {
+  "w": 32,
+  "h": 32,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 8.0
+ },
+ "GhostSmall": {
+  "w": 16,
+  "h": 16,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 8.0
+ },
+ "GreenLock": {
+  "w": 24,
+  "h": 24,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 4.0
+ },
+ "King": {
+  "w": 24,
+  "h": 24,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 8.0
+ },
+ "Knight": {
+  "w": 24,
+  "h": 24,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 8.0
+ },
+ "LootBag": {
+  "w": 40,
+  "h": 40,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 8.0
+ },
+ "Miniboss": {
+  "w": 18,
+  "h": 18,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 8.0
+ },
+ "Pawn": {
+  "w": 24,
+  "h": 24,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 8.0
+ },
+ "Present": {
+  "w": 30,
+  "h": 30,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 8.0
+ },
+ "PurpleLock": {
+  "w": 24,
+  "h": 24,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 4.0
+ },
+ "Queen": {
+  "w": 24,
+  "h": 24,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 8.0
+ },
+ "RedLock": {
+  "w": 24,
+  "h": 24,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 4.0
+ },
+ "Rook": {
+  "w": 24,
+  "h": 24,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 8.0
+ },
+ "UFO": {
+  "w": 32,
+  "h": 32,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 8.0
+ },
+ "YellowLock": {
+  "w": 24,
+  "h": 24,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 4.0
+ },
+ "arrow_enemy": {
+  "w": 26,
+  "h": 28,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 50.0
+ },
+ "arrow_guild": {
+  "w": 26,
+  "h": 28,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 50.0
+ },
+ "arrow_merchant_green": {
+  "w": 26,
+  "h": 28,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 50.0
+ },
+ "arrow_merchant_red": {
+  "w": 26,
+  "h": 28,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 50.0
+ },
+ "arrow_normal": {
+  "w": 26,
+  "h": 28,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 50.0
+ },
+ "arrow_party": {
+  "w": 26,
+  "h": 28,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 50.0
+ },
+ "arrow_tell": {
+  "w": 26,
+  "h": 28,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 50.0
+ },
+ "button_refresh_icon": {
+  "w": 30,
+  "h": 30,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 150.0
+ },
+ "difficulty_filled": {
+  "w": 18,
+  "h": 21,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 50.0
+ },
+ "fullscreen_deco_rotate": {
+  "w": 106,
+  "h": 47,
+  "border": [
+   48,
+   0,
+   49,
+   0
+  ],
+  "ppu": 150.0
+ },
+ "gui_inventory_cl": {
+  "w": 79,
+  "h": 79,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 150.0
+ },
+ "gui_inventory_cr": {
+  "w": 79,
+  "h": 79,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 150.0
+ },
+ "gui_inventory_selected": {
+  "w": 79,
+  "h": 79,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 150.0
+ },
+ "gui_inventory_selected_bl": {
+  "w": 79,
+  "h": 79,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 150.0
+ },
+ "gui_inventory_selected_br": {
+  "w": 79,
+  "h": 79,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 150.0
+ },
+ "gui_inventory_selected_tl": {
+  "w": 79,
+  "h": 79,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 150.0
+ },
+ "gui_inventory_selected_tr": {
+  "w": 79,
+  "h": 79,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 150.0
+ },
+ "icon_accept": {
+  "w": 48,
+  "h": 48,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 48.0
+ },
+ "icon_bxp": {
+  "w": 46,
+  "h": 30,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 48.0
+ },
+ "icon_decline": {
+  "w": 48,
+  "h": 48,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 48.0
+ },
+ "icon_drop_loot_accl": {
+  "w": 48,
+  "h": 48,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 48.0
+ },
+ "icon_dust_drop_chance_accl": {
+  "w": 48,
+  "h": 48,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 48.0
+ },
+ "icon_dust_drop_volume_accl": {
+  "w": 48,
+  "h": 48,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 48.0
+ },
+ "icon_ench_drop_chance_accl": {
+  "w": 48,
+  "h": 48,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 48.0
+ },
+ "icon_filter_accessory": {
+  "w": 48,
+  "h": 48,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 48.0
+ },
+ "icon_ignore": {
+  "w": 48,
+  "h": 48,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 48.0
+ },
+ "icon_invite": {
+  "w": 48,
+  "h": 48,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 48.0
+ },
+ "icon_kick": {
+  "w": 48,
+  "h": 48,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 48.0
+ },
+ "icon_lock": {
+  "w": 48,
+  "h": 48,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 48.0
+ },
+ "icon_mute": {
+  "w": 48,
+  "h": 48,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 48.0
+ },
+ "icon_search": {
+  "w": 48,
+  "h": 48,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 48.0
+ },
+ "icon_sort": {
+  "w": 48,
+  "h": 48,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 48.0
+ },
+ "icon_teleport": {
+  "w": 48,
+  "h": 48,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 48.0
+ },
+ "icon_tier_loot_accl": {
+  "w": 48,
+  "h": 48,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 48.0
+ },
+ "icon_trade": {
+  "w": 48,
+  "h": 48,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 48.0
+ },
+ "icon_unignore": {
+  "w": 48,
+  "h": 48,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 48.0
+ },
+ "icon_unlock": {
+  "w": 48,
+  "h": 48,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 48.0
+ },
+ "icon_unmute": {
+  "w": 48,
+  "h": 48,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 48.0
+ },
+ "icon_whisper": {
+  "w": 48,
+  "h": 48,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 48.0
+ },
+ "miniMapTile": {
+  "w": 24,
+  "h": 24,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 8.0
+ },
+ "miniMapTile_Player": {
+  "w": 24,
+  "h": 24,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 8.0
+ },
+ "miniMapTile_Portal": {
+  "w": 24,
+  "h": 24,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 8.0
+ },
+ "player_discovery_title": {
+  "w": 76,
+  "h": 55,
+  "border": [
+   10,
+   0,
+   10,
+   0
+  ],
+  "ppu": 150.0
+ },
+ "shop_competition_back": {
+  "w": 42,
+  "h": 42,
+  "border": [
+   5,
+   5,
+   5,
+   5
+  ],
+  "ppu": 150.0
+ },
+ "slot_drop": {
+  "w": 60,
+  "h": 60,
+  "border": [
+   22,
+   22,
+   22,
+   22
+  ],
+  "ppu": 150.0
+ },
+ "slot_drop_arrow": {
+  "w": 20,
+  "h": 24,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 100.0
+ },
+ "slot_drop_full": {
+  "w": 20,
+  "h": 24,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 100.0
+ },
+ "slot_inUse": {
+  "w": 66,
+  "h": 66,
+  "border": [
+   17,
+   17,
+   17,
+   17
+  ],
+  "ppu": 150.0
+ },
+ "slot_mask": {
+  "w": 66,
+  "h": 66,
+  "border": [
+   4,
+   4,
+   4,
+   4
+  ],
+  "ppu": 150.0
+ },
+ "speech_enemy": {
+  "w": 183,
+  "h": 67,
+  "border": [
+   13,
+   33,
+   33,
+   12
+  ],
+  "ppu": 50.0
+ },
+ "speech_guild": {
+  "w": 183,
+  "h": 67,
+  "border": [
+   13,
+   33,
+   33,
+   12
+  ],
+  "ppu": 50.0
+ },
+ "speech_merchant_green": {
+  "w": 183,
+  "h": 67,
+  "border": [
+   13,
+   33,
+   33,
+   12
+  ],
+  "ppu": 50.0
+ },
+ "speech_merchant_red": {
+  "w": 183,
+  "h": 67,
+  "border": [
+   13,
+   33,
+   33,
+   12
+  ],
+  "ppu": 50.0
+ },
+ "speech_normal": {
+  "w": 183,
+  "h": 67,
+  "border": [
+   16,
+   32,
+   16,
+   12
+  ],
+  "ppu": 50.0
+ },
+ "speech_party": {
+  "w": 183,
+  "h": 67,
+  "border": [
+   13,
+   33,
+   33,
+   12
+  ],
+  "ppu": 50.0
+ },
+ "speech_tell": {
+  "w": 183,
+  "h": 67,
+  "border": [
+   13,
+   33,
+   33,
+   12
+  ],
+  "ppu": 50.0
+ }
+}
