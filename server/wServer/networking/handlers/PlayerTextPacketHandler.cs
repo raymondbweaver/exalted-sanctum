@@ -16,9 +16,23 @@ namespace wServer.networking.handlers
             client.Manager.Logic.AddPendingAction(t => Handle(client.Player, t, packet.Text));
         }
 
+        internal const int MaxChatCharacters = 128;
+
+        private static bool HasControl(string text)
+        {
+            foreach (char c in text)
+                if (char.IsControl(c)) return true;
+            return false;
+        }
+
         private void Handle(Player player, RealmTime time, string text)
         {
             if (player == null || player.Owner == null || string.IsNullOrEmpty(text)) return;
+            if (text[0] != '/' && (text.Length > MaxChatCharacters || HasControl(text)))
+            {
+                player.Client.Disconnect(text.Length > MaxChatCharacters ? "chat line of " + text.Length + " characters (at most " + MaxChatCharacters + ")" : "chat line with a control character");
+                return;
+            }
             if ((!player.Client.Account.NameChosen) && (text[0] != '/'))
             {
                 player.SendInfo("Only named accounts may use chat");
@@ -41,4 +55,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

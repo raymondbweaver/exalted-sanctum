@@ -46,7 +46,7 @@ namespace wServer.networking.handlers
                 return;
             }
 
-            if (obj.Name != player.Name)
+            if (obj != player)
                 return;
 
             IContainer con = (obj as IContainer);
@@ -118,4 +118,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

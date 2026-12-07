@@ -139,7 +139,9 @@ CREATE TABLE `market` (
   `offerData` longtext NOT NULL,
   `requestItems` text NOT NULL,
   `requestData` longtext NOT NULL,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  KEY `idx_market_status_id` (`status`,`id`),
+  KEY `idx_market_acc_id` (`accId`,`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8;
 
 DROP TABLE IF EXISTS `news`;
@@ -200,4 +202,4 @@ INSERT INTO `type_id_moves` VALUES
   ('class', 781, 806, 0, UTC_TIMESTAMP()),
   ('grave', 1844, 1836, 0, UTC_TIMESTAMP()),
   ('grave', 1845, 1837, 0, UTC_TIMESTAMP());
--- Last modified by raymond at 12:52 AM EST December 6th, 2026
+-- Last modified by raymond at 9:47 PM EST December 6th, 2026

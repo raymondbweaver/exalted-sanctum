@@ -13,7 +13,7 @@ Three programs make a server:
 |---|---|---|
 | `wServer.exe` (the world server) | The game itself: the Nexus, the Realm, every dungeon, every enemy. .NET Framework 4.7.2. | TCP 2050 |
 | `server.exe` (the account server) | Accounts, characters, guilds and the market over HTTP. .NET Framework 4.7.2. | HTTP 8080 |
-| `platform\Platform.Api.dll` (the platform) | Sign-in, sessions, password reset mail, the launcher's news, the website. .NET 10. | HTTP 8090 |
+| `platform\Platform.Api.dll` (the platform) | Sign-in, sessions, password reset mail, the launcher's news, the website. .NET 11. | HTTP 8090 |
 
 All three read one MariaDB database, `rotmg`.
 
@@ -25,13 +25,16 @@ Windows 10 or 11, 64-bit. Install, in this order:
 2. **Visual Studio 2026** (Community is free, Build Tools is enough): <https://visualstudio.microsoft.com/downloads/>. In the installer
    pick the workload **.NET desktop development**, and under *Individual components* make sure **.NET Framework 4.7.2 targeting pack**
    and **.NET Framework 4.8 targeting pack** are ticked. The build script finds MSBuild through `vswhere`, so the edition does not matter.
-3. **.NET SDK 10.0** (x64): <https://dotnet.microsoft.com/download/dotnet/10.0>. It brings the ASP.NET Core runtime the platform runs on.
-   `dotnet --list-sdks` should print a 10.0 line afterwards.
+3. **.NET SDK 11.0** (x64): <https://dotnet.microsoft.com/download/dotnet/11.0>. It brings the ASP.NET Core runtime the platform runs on.
+   `dotnet --list-sdks` should print an 11.0 line afterwards. A PC that only runs a server built elsewhere needs the smaller
+   **ASP.NET Core Runtime 11.0** (x64, same page) instead; `dotnet --list-runtimes` must show `Microsoft.AspNetCore.App 11.`
+   or the platform does not start and nobody can sign in. The platform's own packages (MailKit 5, MySqlConnector 3) are
+   restored by the build; nothing else to install.
 4. **MariaDB 11.4 or newer** (13 is what the server runs on): <https://mariadb.org/download/>. Take the MSI. In the setup pick a root
    password and remember it, leave *Enable access from remote machines* unticked, keep the default port 3306, install as a service.
    The `Modify password for database user 'root'` page is the only one that matters; the defaults do for the rest.
-5. **Unity 6000.6.7f1**, only to build the client: install [Unity Hub](https://unity.com/download), sign in (a free Personal licence
-   is enough), then in Hub go to *Installs*, *Install Editor*, *Archive*, and pick exactly **6000.6.7f1** (the version in
+5. **Unity 6000.6.12f1**, only to build the client: install [Unity Hub](https://unity.com/download), sign in (a free Personal licence
+   is enough), then in Hub go to *Installs*, *Install Editor*, *Archive*, and pick exactly **6000.6.12f1** (the version in
    `client\ProjectSettings\ProjectVersion.txt`; another version re-imports the project and may not build). Tick the module
    **Windows Build Support (Mono)**. **Windows Build Support (IL2CPP)** is optional: it makes the players' build native code (step 8).
 6. **Python 3.10 or newer**: <https://www.python.org/downloads/windows/> (tick *Add python.exe to PATH*), or in PowerShell
@@ -181,7 +184,9 @@ where `host` is set to `"127.0.0.1"`, and build again. The website link on its m
 `client\Assets\Scripts\Game\GameClient.Menus.cs`.
 
 The client speaks plain HTTP and TCP to a private address (a LAN address, or localhost) and HTTPS and TLS to a public name, and it
-refuses a certificate that does not match the name; the server side of that is in step 10.
+refuses a certificate that does not match the name; the server side of that is in step 10. The game stream has no cipher of its
+own: TLS is its only protection, so a server on the internet runs with `tls:true` (step 10). The client and the server must be
+built from the same source: the server turns an older client away at login with an "update required" message.
 
 To make yourself staff, set your account's `rank` in the database (7 is the highest; it unlocks the map editor and every command):
 
@@ -240,6 +245,12 @@ certificate:cert\play.example.com-chain.pem
 certificateKey:cert\play.example.com-key.pem
 ```
 
+`certificate` is the PEM chain (your certificate first, the issuer's after it, as Let's Encrypt's `fullchain.pem`) and
+`certificateKey` an unencrypted PEM private key: PKCS#8 (`BEGIN PRIVATE KEY`) or PKCS#1 RSA (`BEGIN RSA PRIVATE KEY`), RSA or
+ECDSA. win-acme's PEM files work as they are. An encrypted key, or a SEC1 EC key (`BEGIN EC PRIVATE KEY`), is refused with a
+message that says how to convert it (`openssl pkcs8 -topk8 -nocrypt`). Windows itself loads the key; there is no crypto library
+to install.
+
 Players start the client with `-host play.example.com`; it speaks HTTPS and TLS to a public name. `requireHttps` and `requireTls`
 stay `false` while anyone still plays plain from your home network; `true` refuses plain connections from everyone.
 
@@ -248,21 +259,41 @@ stay `false` while anyone still plays plain from your home network; `true` refus
 `server\bin\Release\install-service.ps1`, run once elevated in that folder, installs the three programs as the Windows service
 `ExaltedSanctum`, started at boot. `-Uninstall` removes it again.
 
+## 11. Keeping it safe
+
+The server is written to be played over the internet, and these are the rules it is built around; keep them when you run one.
+
+- **Only three ports face the world:** the game (2050, TLS) and HTTPS (8443). Never forward 8080 or 8090; they are the plain
+  ports for your own network, and the servers refuse public callers on them anyway.
+- **MariaDB listens on `127.0.0.1` only.** The servers connect locally; nothing outside needs the database. Keep its root
+  password and the `exaltedsanctum` user's password out of git (steps 4 and 5 put them in ignored files).
+- **The server decides everything.** The client only reports what the player did: the server rolls damage, checks reach and
+  ownership on every inventory move, caps a chat line at 128 characters, disconnects a client whose packet it cannot read, and
+  slows down a streak of wrong passwords on an account (five misses are free, then each try waits longer, up to five minutes).
+  A modified client can change only what its own screen shows.
+- **Rank is the permission.** A command only ever targets an account of a lower rank; rank 7 is yours alone. Give staff the
+  lowest rank that does their job (`/help` in the game lists the commands the player's own rank allows).
+- **Keep clients current.** A server update may change the game protocol; an old client is told to update at login, so give
+  players the new build together with the new server (the `Updating` section).
+- **Mail.** Password-reset mail is sent at most once per address every ten minutes, and only when a mail provider is set up:
+  the `smtpHost`, `smtpPort`, `smtpUser`, `smtpPassword` and `mailFrom` keys of `server\server\server.cfg` (listed in its
+  `.example`), which git already ignores. `platform\appsettings.json` is tracked, so no password goes there.
+
 ## Layout
 
 | Folder | What it is |
 |---|---|
-| `server\ExaltedSanctum.sln` | The .NET Framework solution: `wServer\` (the game), `server\` (accounts over HTTP), `db\` (database and game data), `terrain\` and `Json2Wmap\` (map tools). |
+| `server\ExaltedSanctum.sln` | The .NET Framework solution: `wServer\` (the game), `server\` (accounts over HTTP), `db\` (database and game data), `terrain\` (the Realm's terrain generation) and `Json2Wmap\` (map conversion). |
 | `get-exalt-assets.py` | Step 3: fills the clone with Exalt's pictures, sounds and data from your installed Exalt client. |
 | `exalt-templates\` | What that script works from: the recipes (`assets.json`) and the game data templates (`data\*.xml.tpl`: this project's edits, with a marker where an entry comes from the client as it is). |
 | `server\db\data\` | The game data (`*.xml`): this project's own files, plus the `exalt_*.xml` that step 3 writes. `scripts\sync-data.ps1` copies it next to the built servers. |
 | `server\db\rotmg.sql` | The empty database to import once. |
 | `server\db\schema\` | Tables and columns the world server adds at start. |
 | `server\maps\` | The Realm and the dungeon maps. |
-| `server\packages\` | The NuGet packages, checked in because the old projects cannot restore them. |
+| `server\packages\` | The NuGet packages of the .NET Framework projects (Newtonsoft.Json 13, log4net 3.6, MySql.Data, DotNetZip, zlib.net), checked in because the old projects cannot restore them. The platform restores its own. |
 | `server\deploy\` | `start.ps1`, `stop.ps1`, `run-server.cmd` and `install-service.ps1`, copied beside the exes by the build. |
 | `server\ServiceHost\` | The Windows service. |
-| `platform\Platform.Api\` | The platform (.NET 10). |
+| `platform\Platform.Api\` | The platform (.NET 11). |
 | `shared\` | Code the platform and the servers both compile. |
 | `site\` | The website the platform serves when `sitePort` is set. |
 | `client\` | The Unity project. The code is in `Assets\Scripts` (`Game`: the client; `Protocol`: the rules and packet code the server compiles too; `UI`); `Assets\StreamingAssets` holds the data, sprite sheets, pictures and audio; `Assets\Editor\BuildScript.cs` is the headless build. |
@@ -281,6 +312,9 @@ Your cfg files are skipped by git (step 5), so a pull keeps your password and ad
 columns at its next start. A pull that changed anything under `exalt-templates\` needs `python get-exalt-assets.py` again before the
 build; one that changed anything under `client\` needs `.\scripts\build-client.ps1` again; after a change to the game data
 (`server\db\data`) run `.\scripts\sync-data.ps1` before building the client, so its copy of the data matches the server's.
+When a pull changes the game protocol (the version string in `server\wServer\networking\Client.cs` and
+`client\Assets\Scripts\Protocol`), the old client is told to update at login: build the client again and hand players the new
+build with the new server.
 
 ## Licence and credits
 

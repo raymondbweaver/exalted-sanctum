@@ -203,9 +203,11 @@ namespace wServer.realm
             return Music[rand.Next(0, Music.Length)];
         }
 
+        private readonly object deleteLock = new object();
+
         public bool Delete()
         {
-            lock (this)
+            lock (deleteLock)
             {
                 if (Players.Count > 0) return false;
                 Id = 0;
@@ -743,7 +745,7 @@ namespace wServer.realm
             if (embeddedResource == null) return;
             if (MapName == null) MapName = embeddedResource.Replace("wServer.realm.worlds.", "");
             var stream = typeof(RealmManager).Assembly.GetManifestResourceStream(embeddedResource);
-            if (stream == null) throw new ArgumentException("Resource not found", nameof(embeddedResource));
+            if (stream == null) throw new InvalidOperationException(string.Format("{0}: map resource {1} not found in the wServer assembly (not embedded or misnamed)", Name, embeddedResource));
 
             switch (type)
             {
@@ -769,4 +771,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

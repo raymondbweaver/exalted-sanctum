@@ -12,37 +12,23 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.Guild.IsDefault)
-                try
-                {
-                    string saytext = string.Join(" ", args);
-                    foreach (var w in player.Manager.Worlds)
-                    {
-                        World world = w.Value;
-                        if (w.Key != 0)
-                            foreach (var i in world.Players)
-                                if (i.Value.Guild == player.Guild)
-                                    if (saytext.Equals(" ") || saytext == string.Empty || saytext == null)
-                                    {
-                                        player.SendHelp("Usage: /guild <text>");
-                                        return false;
-                                    }
-                                    else
-                                    {
-                                        player.Manager.Chat.SayGuild(player, saytext.ToSafeText());
-                                        return true;
-                                    }
-                    }
-                }
-                catch(Exception e)
-                {
-                    player.SendError(e.ToString());
-                    player.SendInfo("Cannot guild chat!");
-                    return false;
-                }
-            else
+            return Say(player, args, CommandName);
+        }
+
+        internal static bool Say(Player player, string args, string name)
+        {
+            if (player.Guild.IsDefault)
+            {
                 player.SendInfo("You need to be in a guild to use guild chat!");
-            return false;
+                return false;
+            }
+            if (string.IsNullOrWhiteSpace(args))
+            {
+                player.SendHelp("Usage: /" + name + " <text>");
+                return false;
+            }
+            player.Manager.Chat.SayGuild(player, args.ToSafeText());
+            return true;
         }
     }
 
@@ -54,37 +40,7 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.Guild.IsDefault)
-                try
-                {
-                    string saytext = string.Join(" ", args);
-                    foreach (var w in player.Manager.Worlds)
-                    {
-                        World world = w.Value;
-                        if (w.Key != 0)
-                            foreach (var i in world.Players)
-                                if (i.Value.Guild == player.Guild)
-                                    if (saytext.Equals(" ") || saytext == string.Empty || saytext == null)
-                                    {
-                                        player.SendHelp("Usage: /g <text>");
-                                        return false;
-                                    }
-                                    else
-                                    {
-                                        player.Manager.Chat.SayGuild(player, saytext.ToSafeText());
-                                        return true;
-                                    }
-                    }
-                }
-                catch (Exception e)
-                {
-                    player.SendError(e.ToString());
-                    player.SendInfo("Cannot guild chat!");
-                    return false;
-                }
-            else
-                player.SendInfo("You need to be in a guild to use guild chat!");
-            return false;
+            return GuildChatCommand.Say(player, args, CommandName);
         }
     }
 
@@ -121,4 +77,4 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

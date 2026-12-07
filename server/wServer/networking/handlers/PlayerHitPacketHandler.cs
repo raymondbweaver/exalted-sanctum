@@ -14,7 +14,6 @@ namespace wServer.networking.handlers
 
         Entity entity;
 
-        public int LogCountHit = 0;
         protected override void HandlePacket(Client client, PlayerHitPacket packet)
         {
             client.Manager.Logic.AddPendingAction(t => Handle(client, packet));
@@ -46,13 +45,14 @@ namespace wServer.networking.handlers
                     else
                     if (packet.BulletId == 0)
                     {
-                        LogCountHit++;
-                        client.Player.Owner.Timers.Add(new WorldTimer(2000, (world, RealmTime) =>
+                        var player = client.Player;
+                        player.UnknownHits++;
+                        player.Owner.Timers.Add(new WorldTimer(2000, (world, RealmTime) =>
                         {
-                            LogCountHit--;
+                            player.UnknownHits--;
                         }));
                     }
-                    if (LogCountHit > 15)
+                    if (client.Player.UnknownHits > 15)
                     {
                         client.Player.SendError("Error Code 1015! Please contact a staff member!");
                         client.Save();
@@ -60,7 +60,7 @@ namespace wServer.networking.handlers
                         {
                             client.Disconnect("hit check: error 1015");
                         }));
-                        LogCountHit = 0;
+                        client.Player.UnknownHits = 0;
                         return;
                     }
 
@@ -72,4 +72,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

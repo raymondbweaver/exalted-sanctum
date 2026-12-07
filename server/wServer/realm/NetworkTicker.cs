@@ -70,16 +70,30 @@ namespace wServer.realm
                         catch (Exception ex) { log.Error("Unregister failed for " + work.Client.Describe(), ex); }
                         continue;
                     }
+                    bool parsed = false;
                     try
                     {
                         var packet = Packet.Packets[work.Id].CreateInstance();
                         packet.Read(work.Client, work.Body, 0, work.Body.Length);
+                        parsed = true;
                         work.Client.ProcessPacket(packet);
                     }
                     catch (Exception ex)
                     {
+                        if (!parsed && work.Id == PacketID.Hello && work.Client.Stage == ProtocalStage.Connected)
+                        {
+                            log.WarnFormat("Unreadable Hello ({0} bytes) from {1}: {2}", work.Body.Length, work.Client.Describe(), ex.Message);
+                            work.Client.Disconnect("unreadable Hello (a client older than protocol " + Client.Version + "?)");
+                            continue;
+                        }
+                        if (!parsed)
+                        {
+                            log.WarnFormat("Unreadable packet {0} ({1} bytes) from {2}: {3}: {4}", work.Id, work.Body.Length, work.Client.Describe(), ex.GetType().Name, ex.Message);
+                            work.Client.Disconnect("unreadable packet " + work.Id + " (" + work.Body.Length + " bytes)");
+                            continue;
+                        }
                         RepeatedErrors.Error(log, "packet " + work.Id + "|" + ex.GetType().Name + "|" + ex.Message,
-                            "Error reading packet " + work.Id + " (" + work.Body.Length + " bytes) from " + work.Client.Describe(), ex);
+                            "Error handling packet " + work.Id + " (" + work.Body.Length + " bytes) from " + work.Client.Describe(), ex);
                     }
                 }
                 if (handled >= budget && !pendings.IsEmpty) TransportLimits.NetworkDrainsCut++;
@@ -90,4 +104,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

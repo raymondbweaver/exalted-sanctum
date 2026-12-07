@@ -21,6 +21,11 @@ namespace wServer.networking.handlers
         {
             int received = Environment.TickCount, arrivedMs = LogicTicker.ServerMs;
             int shot = ++client.ShotsReceived;
+            if (!packet.Position.Finite || !Position.Number(packet.Angle))
+            {
+                client.Disconnect("shot from " + packet.Position + " at angle " + packet.Angle);
+                return;
+            }
             client.Manager.Logic.AddPendingAction(t =>
             {
                 Player player = client.Player;
@@ -98,4 +103,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

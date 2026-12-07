@@ -100,6 +100,8 @@ namespace wServer.realm.entities
             if (container == null || slot < 0 || slot >= container.Inventory.Length) return;
             if (container != this && (container is Player || !wServer.networking.handlers.UsePortalPacketHandler.InReach(this, (Entity)container, "UseItem from " + ((Entity)container).Name)))
                 return;
+            var owners = (container as Container)?.BagOwners;
+            if (owners?.Length > 0 && Array.IndexOf(owners, AccountId) == -1) return;
             Item item = container.Inventory[slot];
             if (item == null) return;
             if (container is worlds.Vault.GiftStorage)
@@ -1382,4 +1384,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

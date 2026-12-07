@@ -25,17 +25,10 @@ namespace server.account
                 }
                 else
                 {
-                    var serializer = new XmlSerializer(acc.GetType(),
-                        new XmlRootAttribute(acc.GetType().Name) { Namespace = "" });
-
-                    var xws = new XmlWriterSettings();
-                    xws.OmitXmlDeclaration = true;
-                    xws.Encoding = Encoding.UTF8;
-                    XmlWriter xtw = XmlWriter.Create(Output, xws);
-                    serializer.Serialize(xtw, acc, acc.Namespaces);
+                    XmlResponse.Write(Output, acc, acc.GetType().Name, acc.Namespaces);
                 }
             }
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

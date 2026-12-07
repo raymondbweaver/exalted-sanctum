@@ -26,14 +26,11 @@ namespace wServer.networking
         public abstract PacketID ID { get; }
         public abstract Packet CreateInstance();
 
-        public abstract void Crypt(Client client, byte[] dat, int offset, int len);
-
         public int WireBytes;
 
         public void Read(Client client, byte[] body, int offset, int len)
         {
             WireBytes = len;
-            Crypt(client, body, offset, len);
             Read(new NReader(new MemoryStream(body)));
         }
 
@@ -50,7 +47,6 @@ namespace wServer.networking
 
             var len = (int) s.Position - offset - 5;
             var buff = pb.Array;
-            Crypt(client, buff, offset + 5, len);
             int total = len + 5;
             buff[offset] = (byte) (total >> 24);
             buff[offset + 1] = (byte) (total >> 16);
@@ -103,10 +99,6 @@ namespace wServer.networking
             return new NopPacket();
         }
 
-        public override void Crypt(Client client, byte[] dat, int offset, int len)
-        {
-        }
-
         protected override void Read(NReader rdr)
         {
         }
@@ -116,4 +108,4 @@ namespace wServer.networking
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

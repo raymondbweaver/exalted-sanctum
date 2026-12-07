@@ -345,17 +345,6 @@ accessKey = @accessKey;";
                 }
                 if (ret != null)
                 {
-                    if (ExaltedSanctum.Authentication.PasswordHash.IsLegacy(storedHash))
-                    {
-                        using (var upgrade = CreateQuery())
-                        {
-                            upgrade.CommandText = "UPDATE accounts SET password=@new WHERE id=@id AND BINARY password=BINARY @old";
-                            upgrade.Parameters.AddWithValue("@new", ExaltedSanctum.Authentication.PasswordHash.Create(password));
-                            upgrade.Parameters.AddWithValue("@id", ret.AccountId);
-                            upgrade.Parameters.AddWithValue("@old", storedHash);
-                            if (upgrade.ExecuteNonQuery() != 1) return null;
-                        }
-                    }
                     ReadStats(ret);
                     ReadOwnedSkins(ret);
                     ret.Guild.Name = GetGuildName(ret.Guild.Id);
@@ -1395,10 +1384,16 @@ SELECT MAX(chestId) FROM vaults WHERE accId = @accId;UPDATE accounts SET vaultCo
             new System.Text.RegularExpressions.Regex(@"^\s*ALTER\s+TABLE\s+`?(\w+)`?\s+ADD\s+COLUMN\s+(?:IF\s+NOT\s+EXISTS\s+)?`?(\w+)`?", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
         private static readonly System.Text.RegularExpressions.Regex CreateTableRx =
             new System.Text.RegularExpressions.Regex(@"^\s*CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?`?(\w+)`?", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        private static readonly System.Text.RegularExpressions.Regex CreateIndexRx =
+            new System.Text.RegularExpressions.Regex(@"^\s*CREATE\s+INDEX\s+(?:IF\s+NOT\s+EXISTS\s+)?`?(\w+)`?\s+ON\s+`?(\w+)`?", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
         private static void ApplySchemaFolder(MySqlCommand cmd, Dictionary<string, string> columns, HashSet<string> tables, Action<string, Action> step)
         {
             var dir = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "schema");
             if (!System.IO.Directory.Exists(dir)) return;
+            var indexes = new HashSet<string>();
+            cmd.CommandText = "SELECT TABLE_NAME, INDEX_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE();";
+            using (var rdr = cmd.ExecuteReader())
+                while (rdr.Read()) indexes.Add(rdr.GetString(0) + "." + rdr.GetString(1));
             foreach (var file in System.IO.Directory.GetFiles(dir, "*.sql").OrderBy(f => f, StringComparer.OrdinalIgnoreCase))
                 foreach (var raw in System.IO.File.ReadAllText(file).Split(';'))
                 {
@@ -1407,10 +1402,11 @@ SELECT MAX(chestId) FROM vaults WHERE accId = @accId;UPDATE accounts SET vaultCo
                     var name = System.IO.Path.GetFileName(file);
                     var m = AddColumnRx.Match(stmt);
                     if (m.Success) { if (columns.ContainsKey(m.Groups[1].Value + "." + m.Groups[2].Value)) continue; }
+                    else if ((m = CreateIndexRx.Match(stmt)).Success) { if (indexes.Contains(m.Groups[2].Value + "." + m.Groups[1].Value)) continue; }
                     else
                     {
                         m = CreateTableRx.Match(stmt);
-                        if (!m.Success) { log.WarnFormat("schema/{0}: only ADD COLUMN and CREATE TABLE are applied, skipped: {1}", name, stmt.Length > 70 ? stmt.Substring(0, 70) : stmt); continue; }
+                        if (!m.Success) { log.WarnFormat("schema/{0}: only ADD COLUMN, CREATE TABLE and CREATE INDEX are applied, skipped: {1}", name, stmt.Length > 70 ? stmt.Substring(0, 70) : stmt); continue; }
                         if (tables.Contains(m.Groups[1].Value)) continue;
                     }
                     var applied = m.Value.Trim();
@@ -2151,4 +2147,4 @@ VALUES(@accId, 0, @offerItems, @offerData, @requestItems, @requestData);";
         public UncertainWriteException(string message, Exception inner) : base(message, inner) { }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

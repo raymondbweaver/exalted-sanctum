@@ -20,7 +20,7 @@ namespace wServer.networking.cliPackets
         {
             QuestId = rdr.ReadUTF();
             Item = rdr.ReadInt32();
-            Slots = new ObjectSlot[rdr.ReadInt16()];
+            Slots = new ObjectSlot[rdr.ReadCount16(7)];
             for (int i = 0; i < Slots.Length; i++) Slots[i] = ObjectSlot.Read(rdr);
         }
 
@@ -33,4 +33,4 @@ namespace wServer.networking.cliPackets
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

@@ -13,6 +13,9 @@ namespace ExaltedSanctum.Platform
         private sealed class Streak { public int Misses; public DateTime Last; }
         private readonly ConcurrentDictionary<string, Streak> streaks = new ConcurrentDictionary<string, Streak>(StringComparer.OrdinalIgnoreCase);
         private readonly Func<DateTime> now;
+        private static readonly TimeSpan PruneEvery = TimeSpan.FromMinutes(1);
+        private readonly object pruneLock = new object();
+        private DateTime lastPrune = DateTime.MinValue;
 
         public LoginThrottle() : this(() => DateTime.UtcNow) { }
         public LoginThrottle(Func<DateTime> clock) { now = clock; }
@@ -32,7 +35,7 @@ namespace ExaltedSanctum.Platform
 
         public void Miss(string username)
         {
-            if (streaks.Count >= MaxTracked) Prune();
+            if (streaks.Count >= MaxTracked && !streaks.ContainsKey(username)) MakeRoom();
             var streak = streaks.GetOrAdd(username, _ => new Streak());
             lock (streak)
             {
@@ -44,12 +47,24 @@ namespace ExaltedSanctum.Platform
 
         public void Success(string username) => streaks.TryRemove(username, out _);
 
+        private void MakeRoom()
+        {
+            lock (pruneLock)
+            {
+                if (now() - lastPrune >= PruneEvery) { lastPrune = now(); Prune(); }
+                if (streaks.Count < MaxTracked) return;
+                foreach (var pair in streaks) { streaks.TryRemove(pair.Key, out _); break; }
+            }
+        }
+
         private void Prune()
         {
             var cutoff = now() - Forget;
             foreach (var pair in streaks)
                 if (pair.Value.Last < cutoff) streaks.TryRemove(pair.Key, out _);
         }
+
+        public int Tracked => streaks.Count;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

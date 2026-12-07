@@ -13,11 +13,14 @@ namespace server.@char
     {
         protected override void HandleRequest()
         {
+            int accountId, charId;
+            if (!int.TryParse(NameValueCollection["accountId"], out accountId) || accountId <= 0 || !int.TryParse(NameValueCollection["charId"], out charId) || charId <= 0)
+            { WriteError("Invalid character reference."); return; }
             using (var db = new Database(Program.Settings.GetValue("conn")))
             {
-                Account acc = db.GetAccount(int.Parse(NameValueCollection["accountId"]));
+                Account acc = db.GetAccount(accountId);
                 if (acc == null) { WriteError("Account not found."); return; }
-                Char chr = db.LoadCharacter(acc, int.Parse(NameValueCollection["charId"]));
+                Char chr = db.LoadCharacter(acc, charId);
                 if (chr != null && !chr.Dead) { WriteError("Death record not found."); return; }
 
                 int time, creditedTotal, baseFame;
@@ -25,8 +28,8 @@ namespace server.@char
                 using (var cmd = db.CreateQuery())
                 {
                     cmd.CommandText = @"SELECT time, killer, totalFame, fame, bonuses FROM death WHERE accId=@accId AND chrId=@charId;";
-                    cmd.Parameters.AddWithValue("@accId", NameValueCollection["accountId"]);
-                    cmd.Parameters.AddWithValue("@charId", NameValueCollection["charId"]);
+                    cmd.Parameters.AddWithValue("@accId", accountId);
+                    cmd.Parameters.AddWithValue("@charId", charId);
                     
                     using (MySqlDataReader rdr = cmd.ExecuteReader())
                     {
@@ -57,4 +60,4 @@ namespace server.@char
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

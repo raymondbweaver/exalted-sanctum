@@ -62,25 +62,6 @@ namespace wServer.realm.commands
             return true;
         }
     }
-	internal class AutoTradeCommand : Command
-	{
-		public AutoTradeCommand() : base("autotrade", 6) { }
-
-		protected override bool Process(Player player, RealmTime time, string args)
-		{
-			if (!player.IsServerHighStaff())
-				return false;
-
-			Player plr = player.Manager.FindPlayer(args);
-			if (plr != null && plr.Owner == player.Owner)
-			{
-				player.RequestTrade(time, new networking.cliPackets.RequestTradePacket { Name = plr.Name });
-				plr.RequestTrade(time, new networking.cliPackets.RequestTradePacket { Name = player.Name });
-				return true;
-			}
-			return true;
-		}
-	}
     internal class CleanseCommand : Command
     {
         public CleanseCommand() : base("cleanse", 7) { }
@@ -261,7 +242,6 @@ namespace wServer.realm.commands
             if (args.IndexOf("{") >= 0 && args.EndsWith("}"))
             {
                 item = args.Remove(args.IndexOf("{")).TrimEnd();
-                Console.WriteLine(item);
                 data = args.Substring(args.IndexOf("{"));
             }
             ushort objType;
@@ -610,7 +590,7 @@ namespace wServer.realm.commands
 
     internal class SetpieceCommand : Command
     {
-        public SetpieceCommand() : base("setpiece", 6)
+        public SetpieceCommand() : base("setpiece", 7)
         {
         }
 
@@ -772,7 +752,8 @@ namespace wServer.realm.commands
                 return false;
             }
 
-            foreach (Client i in player.Manager.Clients.Values.Where(_ => _.Account.Name.EqualsIgnoreCase(args)))
+            int maxRank = MaxTargetRank(player);
+            foreach (Client i in player.Manager.Clients.Values.Where(_ => _.Account.Name.EqualsIgnoreCase(args) && _.Account.Rank <= maxRank))
             {
                 i.Disconnect("kicked by " + player.Name);
                 i.Save();
@@ -822,7 +803,7 @@ namespace wServer.realm.commands
 
     internal class AnnounceCommand : Command
     {
-        public AnnounceCommand() : base("announce", 6)
+        public AnnounceCommand() : base("announce", 7)
         {
         }
 
@@ -1134,7 +1115,7 @@ namespace wServer.realm.commands
 
     internal class DevChatCommand : Command
     {
-        public DevChatCommand() : base("d", 6)
+        public DevChatCommand() : base("d", 7)
         {
         }
 
@@ -1146,7 +1127,7 @@ namespace wServer.realm.commands
                 return false;
             }
             foreach (Client client in player.Manager.Clients.Values)
-                if (client.Account.Rank > 5)
+                if (client.Account.Rank > 5 && client.Player != null)
                     client.Player.SendText("@[DEV] - " + player.Name + "", args);
             return true;
         }
@@ -1191,6 +1172,12 @@ namespace wServer.realm.commands
             if (index <= 0 || !int.TryParse(args.Trim().Substring(index).Trim(), out num) || !StatNames.TryGetValue(args.Trim().Substring(0, index), out stat))
             {
                 player.SendHelp(Usage);
+                return false;
+            }
+
+            if ((stat == "gold" || stat == "fame" || stat == "cfame" || stat == "lvl") && player.Client.Account.Rank < 7)
+            {
+                player.SendError("Only an admin can set that.");
                 return false;
             }
 
@@ -1314,7 +1301,7 @@ namespace wServer.realm.commands
 
     internal class TeamCommand : Command
     {
-        public TeamCommand() : base("team", 6)
+        public TeamCommand() : base("team", 7)
         {
         }
 
@@ -1355,12 +1342,14 @@ namespace wServer.realm.commands
             
             if (name != "")
             {
+                int maxRank = MaxTargetRank(player);
                 player.DatabaseStep(db =>
                 {
                     using (var cmd = db.CreateQuery())
                     {
-                        cmd.CommandText = "UPDATE accounts SET banned=1 WHERE name=@name LIMIT 1";
+                        cmd.CommandText = "UPDATE accounts SET banned=1 WHERE name=@name AND rank<=@maxRank LIMIT 1";
                         cmd.Parameters.AddWithValue("@name", name);
+                        cmd.Parameters.AddWithValue("@maxRank", maxRank);
                         return cmd.ExecuteNonQuery() > 0;
                     }
                 }, (banned, error) =>
@@ -1437,14 +1426,16 @@ namespace wServer.realm.commands
 
             if (name != "")
             {
-                var users = player.Owner.Players.Values.Where(p => p.Name != "$Bledixon$" && p.Name != "Thessal" && p.Name != "Lunar" && p.Name != "Antidote" && p.Name != "Jade" && p.Name != "Quest").ToList();
+                var users = player.Owner.Players.Values.ToList();
+                int maxRank = MaxTargetRank(player);
                 player.DatabaseStep(db =>
                 {
                     bool muted;
                     using (var cmd = db.CreateQuery())
                     {
-                        cmd.CommandText = "UPDATE accounts SET muted=1 WHERE name=@name LIMIT 1";
+                        cmd.CommandText = "UPDATE accounts SET muted=1 WHERE name=@name AND rank<=@maxRank LIMIT 1";
                         cmd.Parameters.AddWithValue("@name", name);
+                        cmd.Parameters.AddWithValue("@maxRank", maxRank);
                         muted = cmd.ExecuteNonQuery() > 0;
                     }
                     return new KeyValuePair<bool, List<KeyValuePair<Player, Account>>>(muted, !muted ? null :
@@ -1721,4 +1712,4 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

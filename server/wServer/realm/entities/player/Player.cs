@@ -31,6 +31,7 @@ namespace wServer.realm.entities
         private SentTiles tiles;
         public bool usingShuriken = false;
         public int cheatCount = 0;
+        internal int UnknownHits;
         public const int TransferDelayMS = 0;
 
         public void CancelTransfer()
@@ -688,6 +689,10 @@ namespace wServer.realm.entities
             var beacon = target as TeleportBeacon;
             if (target == null || !(target is Player || beacon != null)) return;
             if (beacon != null && BeaconTeleportRefused(beacon)) return;
+            var other = target as Player;
+            if (other != null && !Owner.AllowTeleport) { SendError("You are not allowed to teleport in this area!"); return; }
+            if (other != null && (other.isNotVisible || other == this)) return;
+            if (other != null && other.HasConditionEffect(ConditionEffects.Invisible)) { SendError("Can not teleport to " + other.Name + " while they are invisible"); return; }
             if (!TPCooledDown())
             {
                 SendNotice(NoticeType.TeleportationError, "You need to wait at least " + (int)System.Math.Ceiling(TPCooldownLeft / 1000.0) + " seconds between teleports");
@@ -982,4 +987,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

@@ -26,6 +26,7 @@ namespace wServer.networking.handlers
                 Projectile prj = (player as IProjectileOwner).Projectiles[bulletId];
                 if (prj == null) { player.ResendHp(entity); return; }
                 if (prj.HasHit(entity)) return;
+                if (prj.Spent) { player.ResendHp(entity); return; }
                 int serverDamage = prj.Damage;
                 float reach = (float)prj.Path.Reach + 8f;
                 reach += prj.Descriptor.LaserDistance + 0.5f * prj.Descriptor.CollisionMult * (entity.ObjectDesc != null ? entity.ObjectDesc.HitboxScale : 1f);
@@ -49,4 +50,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

@@ -5,12 +5,10 @@ using System.Net;
 using System.Net.Sockets;
 using System.Threading;
 using log4net;
-using System.Web.Http.Cors;
 using db;
 
 namespace wServer.networking
 {
-    [EnableCors(origins: "http://yoursite.com", headers: "*", methods: "*")]
     internal class NetworkHandler : IDisposable
     {
         public const int BUFFER_SIZE = 0x10000;
@@ -761,4 +759,4 @@ namespace wServer.networking
         private int disposedOnce;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

@@ -11,7 +11,8 @@ namespace server.map
         public const int Rank = 7;
         public const int MaxBytes = 32 * 1024 * 1024;
         public const long MaxUploadBytes = 3L * MaxBytes + 4096;
-        private static readonly Regex ValidName = new Regex(@"^[A-Za-z0-9_-]{1,40}$");
+        private static readonly Regex ValidName = new Regex(@"^[A-Za-z0-9_-]{1,40}\z");
+        private static readonly Regex DeviceName = new Regex(@"^(CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9])\z", RegexOptions.IgnoreCase);
 
         public static string Folder
         {
@@ -23,11 +24,24 @@ namespace server.map
             get { return Path.GetFullPath(Path.Combine(Folder, Program.Settings.GetValue("editorMapsFolder", "editor"))); }
         }
 
-        public static bool IsValidName(string name) { return name != null && ValidName.IsMatch(name); }
+        public const string NameRule = "A map name has only letters, digits, - and _ (up to 40), and is not a Windows device name such as CON or NUL";
 
-        public static string EditorPathOf(string name) { return Path.Combine(EditorFolder, name + ".jm"); }
+        public static bool IsValidName(string name) { return name != null && ValidName.IsMatch(name) && !DeviceName.IsMatch(name); }
 
-        public static string ShippedPathOf(string name) { return Path.Combine(Folder, name + ".jm"); }
+        public static string EditorPathOf(string name) { return Inside(EditorFolder, name); }
+
+        public static string ShippedPathOf(string name) { return Inside(Folder, name); }
+
+        public static bool EditorIsShipped => string.Equals(EditorFolder.TrimEnd('\\', '/'), Folder.TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase);
+
+        private static string Inside(string folder, string name)
+        {
+            if (!IsValidName(name)) throw new ArgumentException("not a map name");
+            string path = Path.GetFullPath(Path.Combine(folder, name + ".jm"));
+            if (!string.Equals(Path.GetDirectoryName(path), folder.TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase))
+                throw new ArgumentException("a map name left its folder");
+            return path;
+        }
 
         public static string PathOf(string name)
         {
@@ -55,4 +69,4 @@ namespace server.map
         public static string Escape(string text) { return System.Security.SecurityElement.Escape(text ?? ""); }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

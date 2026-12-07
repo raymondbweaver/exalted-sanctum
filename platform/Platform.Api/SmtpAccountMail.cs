@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Security;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
+using MailKit;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using MimeKit;
@@ -53,7 +54,7 @@ public sealed class SmtpAccountMail : IAccountMail
         {
             await client.ConnectAsync(settings.Host, settings.Port, SecureSocketOptions.StartTls);
             await client.AuthenticateAsync(settings.User, settings.Password);
-            var reply = await client.SendAsync(message);
+            var reply = (await client.SendAsync(message)).ResponseText;
             await client.DisconnectAsync(true);
             logger.LogInformation("Account mail ({Purpose}) sent through {Host}: {Reply}", purpose, settings.Host, reply);
             return reply;
@@ -99,4 +100,4 @@ public sealed class SmtpAccountMail : IAccountMail
         return builder.ToMessageBody();
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

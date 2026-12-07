@@ -79,7 +79,7 @@ namespace wServer.networking.handlers
             offer.OfferItems = offerItems.ToArray();
             offer.OfferData = offerDatas.ToArray();
             offer.RequestItems = requestItemList.ToArray();
-            offer.RequestData = datas.Length == items.Length ? datas : new ItemData[items.Length];
+            offer.RequestData = new ItemData[items.Length];
 
             player.SaveToCharacter();
             var snapshot = player.Client.Character.Snapshot();
@@ -118,4 +118,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

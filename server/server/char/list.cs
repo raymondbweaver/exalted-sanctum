@@ -182,7 +182,7 @@ namespace server.@char
                             AdminOnly = Program.Settings.GetValue<bool>("svr" + i + "Admin", "true")
                         });
                     }
-                    if (!isAdmin && (Program.Settings.GetValue<bool>("svr" + i + "Admin") == false))
+                    if (!isAdmin && (Program.Settings.GetValue<bool>("svr" + i + "Admin", "false") == false))
                     {
                         ret.Add(new ServerItem
                         {
@@ -243,17 +243,9 @@ namespace server.@char
 
                 chrs.ClassAvailabilityList = GetClassAvailability(chrs.Account, db);
 
-                var ms = new MemoryStream();
-                var serializer = new XmlSerializer(chrs.GetType(),
-                    new XmlRootAttribute(chrs.GetType().Name) { Namespace = "" });
-
-                    var xws = new XmlWriterSettings();
-                    xws.OmitXmlDeclaration = true;
-                    xws.Encoding = Encoding.UTF8;
-                    XmlWriter xtw = XmlWriter.Create(Output, xws);
-                    serializer.Serialize(xtw, chrs, chrs.Namespaces);
+                XmlResponse.Write(Output, chrs, chrs.GetType().Name, chrs.Namespaces);
             }
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

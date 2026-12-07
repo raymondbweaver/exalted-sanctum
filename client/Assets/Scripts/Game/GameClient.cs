@@ -650,6 +650,7 @@ namespace ExaltedSanctum.Game
                 catch (Exception ex)
                 {
                     if (dead != null) { Disconnect(); return; }
+                    if (ex.InnerException is System.IO.InternalBufferOverflowException) { Fail("Disconnected: " + Short(ex)); return; }
                     Fail(screen == Screen.Playing ? "Disconnected: " + Short(ex) : "Server closed the connection (is the display name chosen?)"); return;
                 }
                 if (p == null) return;
@@ -2353,4 +2354,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

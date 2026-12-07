@@ -98,7 +98,7 @@ public sealed partial class SiteServer
                 var now = await Status();
                 if (!now.Online) { response.StatusCode = StatusCodes.Status503ServiceUnavailable; return; }
                 response.ContentType = "text/plain; charset=utf-8";
-                await response.WriteAsync((now.PlayersOnline ?? 0).ToString(System.Globalization.CultureInfo.InvariantCulture));
+                await response.WriteAsync((now.PlayersOnline ?? 0).ToString(System.Globalization.CultureInfo.InvariantCulture), context.RequestAborted);
                 return;
             }
             if (path == "/site.json")
@@ -125,7 +125,7 @@ public sealed partial class SiteServer
         if (!ChallengeToken().IsMatch(token) || !File.Exists(file)) { context.Response.StatusCode = StatusCodes.Status404NotFound; return; }
         context.Response.ContentType = "text/plain";
         context.Response.Headers.CacheControl = "no-store";
-        await context.Response.SendFileAsync(file);
+        await context.Response.SendFileAsync(file, context.RequestAborted);
     }
 
     private string? PublishedVersion()
@@ -173,4 +173,4 @@ public sealed partial class SiteServer
     private static bool Listening(int port) =>
         System.Net.NetworkInformation.IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners().Any(listener => listener.Port == port);
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

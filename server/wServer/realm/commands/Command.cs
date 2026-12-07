@@ -25,6 +25,12 @@ namespace wServer.realm.commands
             return player.Client.Account.Rank;
         }
 
+        public static int MaxTargetRank(Player player)
+        {
+            int rank = GetPermissionLevel(player);
+            return rank >= 7 ? 7 : rank - 1;
+        }
+
         public bool HasPermission(Player player)
         {
             if (GetPermissionLevel(player) < PermissionLevel)
@@ -81,8 +87,21 @@ namespace wServer.realm.commands
             get { return cmds; }
         }
 
+        private static string Printable(string s, int max)
+        {
+            var sb = new System.Text.StringBuilder(Math.Min(s.Length, max));
+            foreach (char c in s)
+            {
+                if (sb.Length >= max) { sb.Append("..."); break; }
+                sb.Append(char.IsControl(c) ? ' ' : c);
+            }
+            return sb.ToString();
+        }
+
         public bool Execute(Player player, RealmTime time, string text)
         {
+            if (player == null || player.Owner == null || player.Client == null || string.IsNullOrEmpty(text) || text[0] != '/')
+                return false;
             int index = text.IndexOf(' ');
             string cmd = text.Substring(1, index == -1 ? text.Length - 1 : index - 1);
             string args = index == -1 ? "" : text.Substring(index + 1);
@@ -90,12 +109,12 @@ namespace wServer.realm.commands
             Command command;
             if (!cmds.TryGetValue(cmd, out command))
             {
-                player.SendError("Unrecognized command: " + cmd);
+                player.SendError("Unrecognized command: " + Printable(cmd, 32));
                 return false;
             }
-            log.InfoFormat("[Command] <{0}> {1}", player.Name, text);
+            log.InfoFormat("[Command] <{0}> {1}", Printable(player.Name ?? "", 40), command.PermissionLevel > 0 ? Printable(text, 300) : "/" + command.CommandName);
             return command.Execute(player, time, args);
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

@@ -245,6 +245,8 @@ namespace wServer.realm.entities
 
         public bool HasHit(Entity entity) { return Hitted(entity); }
 
+        internal bool Spent;
+
         public void ForceHit(Entity entity, RealmTime time)
         {
             bool penetrateObsta = Descriptor.PassesCover;
@@ -256,10 +258,13 @@ namespace wServer.realm.entities
                     (entity is StaticObject && (entity as StaticObject).Static && !(entity is Wall) && penetrateObsta))
                     AddHit(entity);
                 else
+                {
+                    Spent = true;
                     Destroy(true);
+                }
                 ProjectileOwner.Self.ProjectileHit(this, entity);
             }
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

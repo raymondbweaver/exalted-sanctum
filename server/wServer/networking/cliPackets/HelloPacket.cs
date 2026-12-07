@@ -34,9 +34,9 @@
             _5c2_ = rdr.ReadUTF();
             BuildVersion = rdr.ReadUTF();
             GameId = rdr.ReadInt32();
-            GUID = RSA.Instance.Decrypt(rdr.ReadUTF());
-            Password = RSA.Instance.Decrypt(rdr.ReadUTF());
-            Secret = RSA.Instance.Decrypt(rdr.ReadUTF());
+            GUID = rdr.ReadUTF();
+            Password = rdr.ReadUTF();
+            Secret = rdr.ReadUTF();
             KeyTime = rdr.ReadInt32();
             Key = rdr.ReadBytes(rdr.ReadInt16());
             MapInfo = rdr.Read32UTF();
@@ -53,9 +53,9 @@
             wtr.WriteUTF(_5c2_);
             wtr.WriteUTF(BuildVersion);
             wtr.Write(GameId);
-            wtr.WriteUTF(RSA.Instance.Encrypt(GUID));
-            wtr.WriteUTF(RSA.Instance.Encrypt(Password));
-            wtr.WriteUTF(RSA.Instance.Encrypt(Secret));
+            wtr.WriteUTF(GUID ?? "");
+            wtr.WriteUTF(Password ?? "");
+            wtr.WriteUTF(Secret ?? "");
             wtr.Write(KeyTime);
             wtr.Write((short) Key.Length);
             wtr.Write(Key);
@@ -68,4 +68,4 @@
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

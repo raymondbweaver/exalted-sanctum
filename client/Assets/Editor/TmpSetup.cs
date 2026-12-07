@@ -17,7 +17,7 @@ public static class TmpSetup
         string pkg = Path.Combine(ugui.resolvedPath, "Package Resources", "TMP Essential Resources.unitypackage");
         AssetDatabase.importPackageCompleted += name => { Debug.Log("TMP essentials imported from " + pkg); if (Application.isBatchMode) EditorApplication.Exit(0); };
         AssetDatabase.importPackageFailed += (name, error) => { Debug.LogError("TMP essentials import failed: " + error); if (Application.isBatchMode) EditorApplication.Exit(1); };
-        AssetDatabase.ImportPackage(pkg, false);
+        UnityEditor.AssetPackage.Package.Import(pkg, false);
     }
 
     [MenuItem("Exalted Sanctum/TMP 2 - Make ChronoType SDF")]
@@ -59,4 +59,4 @@ public static class TmpSetup
         if (Application.isBatchMode) EditorApplication.Exit(0);
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

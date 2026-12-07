@@ -194,6 +194,10 @@ namespace wServer
             wtr.Write(Y);
         }
 
+        public bool Finite { get { return Number(X) && Number(Y); } }
+
+        public static bool Number(float f) { return !float.IsNaN(f) && !float.IsInfinity(f); }
+
         public override string ToString()
         {
             return string.Format("{{X: {0}, Y: {1}}}", X, Y);
@@ -276,4 +280,4 @@ namespace wServer
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

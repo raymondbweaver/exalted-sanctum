@@ -86,6 +86,7 @@ namespace wServer.realm.entities
 
         private void WarnExpiring()
         {
+            if (Owner == null) return;
             while (warned < 5 + 5 && HP <= (warned < 5 ? 5000 - 1000 * warned : 1000 - 200 * (warned - 5)))
             {
                 float period = warned < 5 ? 1f : 0.2f;
@@ -130,4 +131,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

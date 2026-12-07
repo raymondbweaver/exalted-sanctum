@@ -15,8 +15,9 @@ public sealed record ChangePasswordRequest(string? Username, string? CurrentPass
 
 public sealed class AccountSessions(PlatformDatabase database)
 {
-    private readonly PasswordHasher<string> hasher = new(Options.Create(new PasswordHasherOptions { IterationCount = 210000 }));
-    private readonly string dummyHash = new PasswordHasher<string>().HashPassword("", "timing-placeholder");
+    private static readonly IOptions<PasswordHasherOptions> HasherOptions = Options.Create(new PasswordHasherOptions { IterationCount = 210000 });
+    private readonly PasswordHasher<string> hasher = new(HasherOptions);
+    private readonly string dummyHash = new PasswordHasher<string>(HasherOptions).HashPassword("", "timing-placeholder");
 
     private static string Hash(string value) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value))).ToLowerInvariant();
     private static string Secret() => Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
@@ -100,7 +101,6 @@ public sealed class AccountSessions(PlatformDatabase database)
 
     private PasswordVerificationResult Check(string stored, string username, string password)
     {
-        if (PasswordHash.IsLegacy(stored)) return PasswordHash.Verify(stored, password) ? PasswordVerificationResult.SuccessRehashNeeded : PasswordVerificationResult.Failed;
         return PasswordHash.IsModern(stored) ? hasher.VerifyHashedPassword(username, stored, password) : PasswordVerificationResult.Failed;
     }
 
@@ -219,4 +219,4 @@ public sealed class AccountSessions(PlatformDatabase database)
         return account;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

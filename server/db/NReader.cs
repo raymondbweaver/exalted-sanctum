@@ -83,6 +83,26 @@ public class NReader : BinaryReader
         return ReadBytes((int) length);
     }
 
+    public int ReadCount16(int elementBytes)
+    {
+        return CheckCount(ReadInt16(), elementBytes);
+    }
+
+    public int ReadCount32(int elementBytes)
+    {
+        return CheckCount(ReadInt32(), elementBytes);
+    }
+
+    private int CheckCount(long count, int elementBytes)
+    {
+        if (count < 0)
+            throw new InvalidDataException("negative count " + count);
+        long room = BaseStream.CanSeek ? BaseStream.Length - BaseStream.Position : MaxStringBytes;
+        if (count * elementBytes > room)
+            throw new InvalidDataException("count " + count + " of " + elementBytes + " bytes is more than the " + room + " bytes left");
+        return (int) count;
+    }
+
     public string ReadUTF()
     {
         return Encoding.UTF8.GetString(ReadStringBytes(ReadUInt16()));
@@ -93,4 +113,4 @@ public class NReader : BinaryReader
         return Encoding.UTF8.GetString(ReadStringBytes(ReadInt32()));
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

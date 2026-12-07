@@ -7,10 +7,9 @@ using ExaltedSanctum.Protocol;
 using ExaltedSanctum.Transport;
 
 var migrate = args.Contains("--migrate");
-var upgradeCredentials = args.Contains("--upgrade-credentials");
 var mailTestIndex = Array.IndexOf(args, "--mail-test");
 string? mailTest = mailTestIndex >= 0 && mailTestIndex + 1 < args.Length ? args[mailTestIndex + 1] : null;
-var builder = WebApplication.CreateBuilder(args.Where((arg, index) => arg != "--migrate" && arg != "--upgrade-credentials" && (mailTestIndex < 0 || (index != mailTestIndex && index != mailTestIndex + 1))).ToArray());
+var builder = WebApplication.CreateBuilder(args.Where((arg, index) => arg != "--migrate" && (mailTestIndex < 0 || (index != mailTestIndex && index != mailTestIndex + 1))).ToArray());
 builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = LegacyProxy.BodyLimit);
 builder.Logging.AddSimpleConsole(options => { options.SingleLine = true; options.TimestampFormat = "yyyy-MM-dd HH:mm:ss "; });
 builder.Logging.AddFilter("Microsoft.AspNetCore", LogLevel.Warning);
@@ -130,17 +129,12 @@ if (mailTest != null)
     }
     return;
 }
-if (migrate || upgradeCredentials)
+if (migrate)
 {
     try
     {
         await app.Services.GetRequiredService<PlatformDatabase>().Migrate(Path.Combine(AppContext.BaseDirectory, "AuthSchema.sql"));
         Console.WriteLine("Platform account/session schema is ready.");
-        if (upgradeCredentials)
-        {
-            var result = await new CredentialMigration(app.Services.GetRequiredService<PlatformDatabase>()).PromoteKnownHashes();
-            Console.WriteLine($"Credentials upgraded: {result.Upgraded}; legacy rows awaiting login/reset: {result.Remaining}.");
-        }
     }
     catch (Exception error)
     {
@@ -392,4 +386,4 @@ partial class Program
 {
     const string ClientUpdateMessage = "This client is out of date. You need to use the launcher to update (exaltedsanctum.com).";
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

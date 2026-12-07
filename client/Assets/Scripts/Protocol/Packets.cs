@@ -90,7 +90,7 @@ namespace ExaltedSanctum.Protocol
     {
         public const string Copyright = "450d6aefthfasdt45z4asd78b8227atfh37xdff";
         public const string ClientTag = "bledixon.com";
-        public const string BuildVersion = "reborn x2.1.2";
+        public const string BuildVersion = "reborn x2.2.0";
 
         public int GameId;
         public string Guid = "", Password = "", Secret = "";
@@ -125,9 +125,9 @@ namespace ExaltedSanctum.Protocol
             w.WriteUTF(ClientTag);
             w.WriteUTF(BuildVersion);
             w.Write(GameId);
-            w.WriteUTF(CredentialCrypto.Encrypt(Guid));
-            w.WriteUTF(CredentialCrypto.Encrypt(Password));
-            w.WriteUTF(CredentialCrypto.Encrypt(Secret));
+            w.WriteUTF(Guid ?? "");
+            w.WriteUTF(Password ?? "");
+            w.WriteUTF(Secret ?? "");
             w.Write(KeyTime);
             w.Write((short)Key.Length);
             w.Write(Key);
@@ -1253,4 +1253,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

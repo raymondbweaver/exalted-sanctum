@@ -12,7 +12,8 @@ namespace server.map
             using (var db = new Database(Program.Settings.GetValue("conn")))
                 if ((acc = MapFolder.Mapper(db, ResolveAccount, Output)) == null) return;
             string name = NameValueCollection["name"];
-            if (!MapFolder.IsValidName(name)) { MapFolder.Write(Output, "<Error>A map name has only letters, digits, - and _</Error>"); return; }
+            if (!MapFolder.IsValidName(name)) { MapFolder.Write(Output, "<Error>" + MapFolder.NameRule + "</Error>"); return; }
+            if (MapFolder.EditorIsShipped) { MapFolder.Write(Output, "<Error>editorMapsFolder is the maps folder itself: a delete would remove a shipped map</Error>"); return; }
             string path = MapFolder.EditorPathOf(name);
             if (!File.Exists(path))
             {
@@ -26,4 +27,4 @@ namespace server.map
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

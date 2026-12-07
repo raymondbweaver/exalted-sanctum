@@ -88,7 +88,7 @@ namespace server
             {
                 if (!AdmitsCaller(context.Request.RemoteEndPoint))
                 {
-                    log.WarnFormat("{0} {1} from {2} -> 403, {3}", context.Request.HttpMethod, context.Request.Url.LocalPath, context.Request.RemoteEndPoint,
+                    log.WarnFormat("{0} {1} from {2} -> 403, {3}", context.Request.HttpMethod, RequestHandler.LogSafe(context.Request.Url.LocalPath), context.Request.RemoteEndPoint,
                         RequireHttps ? "not loopback (requireHttps: the platform's HTTPS proxy is the only way in)" : "not a home-network address");
                     context.Response.StatusCode = 403;
                     context.Response.StatusDescription = "Forbidden";
@@ -100,7 +100,7 @@ namespace server
                     handler.HandleASync();
                 else
                 {
-                    log.WarnFormat("{0} {1} from {2} -> 400, no handler for this route", context.Request.HttpMethod, context.Request.Url.LocalPath, context.Request.RemoteEndPoint);
+                    log.WarnFormat("{0} {1} from {2} -> 400, no handler for this route", context.Request.HttpMethod, RequestHandler.LogSafe(context.Request.Url.LocalPath), context.Request.RemoteEndPoint);
                     context.Response.StatusCode = 400;
                     context.Response.StatusDescription = "Bad request";
                     using (var wtr = new StreamWriter(context.Response.OutputStream))
@@ -111,7 +111,7 @@ namespace server
             catch (Exception ex)
             {
                 var id = RequestHandler.NewErrorRef();
-                log.Error("Dispatch failed for " + context.Request.HttpMethod + " " + context.Request.Url.LocalPath + " from " + context.Request.RemoteEndPoint + " (ref " + id + ")", ex);
+                log.Error("Dispatch failed for " + context.Request.HttpMethod + " " + RequestHandler.LogSafe(context.Request.Url.LocalPath) + " from " + context.Request.RemoteEndPoint + " (ref " + id + ")", ex);
                 try
                 {
                     using (var wtr = new StreamWriter(context.Response.OutputStream))
@@ -123,4 +123,4 @@ namespace server
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

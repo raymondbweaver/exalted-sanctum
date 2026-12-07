@@ -26,7 +26,7 @@ namespace wServer.networking.cliPackets
             PidTwo = rdr.ReadInt32();
             ObjectId = rdr.ReadInt32();
             PaymentTransType = rdr.ReadByte();
-            Items = new ObjectSlot[rdr.ReadInt16()];
+            Items = new ObjectSlot[rdr.ReadCount16(7)];
             for (int i = 0; i < Items.Length; i++) Items[i] = ObjectSlot.Read(rdr);
         }
 
@@ -42,4 +42,4 @@ namespace wServer.networking.cliPackets
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

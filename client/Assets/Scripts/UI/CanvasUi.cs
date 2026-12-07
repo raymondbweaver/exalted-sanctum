@@ -54,7 +54,7 @@ namespace ExaltedSanctum.UI
         private void Awake()
         {
             Instance = this;
-            if (FindFirstObjectByType<EventSystem>() == null)
+            if (FindAnyObjectByType<EventSystem>() == null)
             {
                 var es = new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
                 es.transform.SetParent(transform, false);
@@ -142,4 +142,4 @@ namespace ExaltedSanctum.UI
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

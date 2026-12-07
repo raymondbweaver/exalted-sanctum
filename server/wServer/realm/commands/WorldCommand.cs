@@ -12,66 +12,27 @@ using db;
 
 namespace wServer.realm.commands
 {
-    internal class MarketCommand : Command
-    {
-        public MarketCommand() : base("market") { }
-
-        protected override bool Process(Player player, RealmTime time, string args)
-        {
-            return true;
-        }
-    }
-
-    internal class MscaleCommand : Command
-    {
-        public MscaleCommand() : base("mscale") { }
-
-        protected override bool Process(Player player, RealmTime time, string args)
-        {
-            return true;
-        }
-    }
-
     internal class FindCommand : Command
     {
-        public FindCommand() : base("find") { }
+        public FindCommand() : base("find", 6) { }
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
             foreach (Client x in player.Manager.Clients.Values)
             {
-                if (x.Account.Name == args && x != null)
-                    if (player.IsServerHighStaff())
-                    {
-                        player.SendInfo("Found player!");
-                        player.SendInfo("World: " + x.Player.Owner.Name);
-                        player.SendInfo("Level: " + x.Player.Level);
-                        player.SendInfo("Fame: " + x.Player.Fame);
-                        player.SendInfo("Gold: " + x.Player.Credits);
-                        player.SendInfo("AccountID: " + x.Player.AccountId);
-                        return true;
-                    }
-                    else
-                    {
-                        player.SendInfo("Found player!");
-                        player.SendInfo("World: " + x.Player.Owner.Name);
-                        player.SendInfo("Level: " + x.Player.Level);
-                        return true;
-                    }
+                if (x != null && x.Player != null && x.Player.Owner != null && x.Account.Name == args)
+                {
+                    player.SendInfo("Found player!");
+                    player.SendInfo("World: " + x.Player.Owner.Name);
+                    player.SendInfo("Level: " + x.Player.Level);
+                    player.SendInfo("Fame: " + x.Player.Fame);
+                    player.SendInfo("Gold: " + x.Player.Credits);
+                    player.SendInfo("AccountID: " + x.Player.AccountId);
+                    return true;
+                }
             }
             player.SendInfo("Player not online!");
             return false;
-        }
-    }
-
-    internal class SetCommand : Command
-    {
-        public SetCommand() : base("set") { }
-
-        protected override bool Process(Player player, RealmTime time, string args)
-        {
-            player.SendError("This command is currently disabled.");
-            return true;
         }
     }
 
@@ -233,7 +194,7 @@ namespace wServer.realm.commands
         protected override bool Process(Player player, RealmTime time, string args)
         {
             foreach (Client i in player.Manager.Clients.Values)
-                if (i.Player.Guild == player.Guild && player.Guild != null)
+                if (i.Player != null && i.Player.Guild == player.Guild && player.Guild != null)
                 {
                     player.SendInfo(i.Player.Name);
                     return true;
@@ -437,37 +398,6 @@ namespace wServer.realm.commands
         }
     }
     
-    internal class ServerChatCommand : Command
-    {
-        public ServerChatCommand() : base("sc") { }
-
-        protected override bool Process(Player player, RealmTime time, string args)
-        {
-            int x = 0;
-            Regex rgx = new Regex("[^a-zA-Z0-9 -,.]");
-            args = rgx.Replace(args, "");
-
-            if (player.Client.Account.Muted)
-                return false;
-
-            if (args == string.Empty)
-            {
-                player.SendInfo("Usage: /sc <Your text>");
-                return false;
-            }
-
-            foreach (var i in player.Manager.Clients.Values)
-            {
-                if (i.Player != null && i != null && i.Player.Owner != null && args != "" && !i.Player.Ignored.Contains(player.Client.Account.AccountId))
-                  if (x < 4)
-                    i.Player.SendHelp("[Server Chat] " + player.Name + ": " + args);
-            }
-            x++;
-            player.Owner.Timers.Add(new WorldTimer(Player.TransferDelayMS, (world, RealmTime) => x--));
-            return true;
-        }
-    }
-
     internal class PauseCommand : Command
     {
         public PauseCommand() : base("pause") { }
@@ -540,8 +470,14 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            string saytext = string.Join(" ", args);
+            args = (args ?? "").Trim();
             int index = args.IndexOf(' ');
+            if (index <= 0)
+            {
+                player.SendError("Usage: /tell <player name> <text>");
+                return false;
+            }
+            string saytext = args;
             string playername = args.Substring(0, index);
             string msg = args.Substring(index + 1);
 
@@ -812,4 +748,4 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

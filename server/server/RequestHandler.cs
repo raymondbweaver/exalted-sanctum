@@ -135,9 +135,20 @@ namespace server
         private RecordingStream output;
         protected Stream Output => output ?? (output = new RecordingStream(ListenerContext.Response.OutputStream));
 
+        internal static string LogSafe(string s)
+        {
+            if (s == null) return "";
+            const int Max = 200;
+            var sb = new System.Text.StringBuilder(Math.Min(s.Length, Max) + 3);
+            for (int i = 0; i < s.Length && i < Max; i++)
+                sb.Append(char.IsControl(s[i]) || s[i] == '\u2028' || s[i] == '\u2029' ? '?' : s[i]);
+            if (s.Length > Max) sb.Append("...");
+            return sb.ToString();
+        }
+
         private string Describe()
         {
-            var s = ListenerContext.Request.HttpMethod + " " + ListenerContext.Request.Url.LocalPath + " from " + ListenerContext.Request.RemoteEndPoint;
+            var s = ListenerContext.Request.HttpMethod + " " + LogSafe(ListenerContext.Request.Url.LocalPath) + " from " + ListenerContext.Request.RemoteEndPoint;
             if (Forwarded) s += " for " + forwardedFor + " via " + forwardedProto;
             if (account != null) s += " acc " + account.AccountId + " '" + account.Name + "'";
             else if (auth != null) s += " (" + auth + " sign-in refused)";
@@ -344,4 +355,4 @@ namespace server
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

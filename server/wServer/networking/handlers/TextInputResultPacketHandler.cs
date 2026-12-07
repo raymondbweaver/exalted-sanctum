@@ -22,6 +22,7 @@ namespace wServer.networking.handlers
 
         private void Handle(Player player, RealmTime time, bool success, string action, string input)
         {
+            if (player == null || player.Owner == null) return;
             if (action == "sendCommand")
             {
                 player.Manager.Commands.Execute(player, time, input);
@@ -31,4 +32,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

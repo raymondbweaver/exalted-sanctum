@@ -16,8 +16,16 @@ namespace wServer.networking.handlers
 
         private static readonly log4net.ILog log = log4net.LogManager.GetLogger(typeof(LoadPacketHandler));
 
+        internal static bool OutOfOrder(Client client, string what)
+        {
+            if (client.Stage == ProtocalStage.Handshaked && client.Character == null && !client.CharacterReserved && client.Player == null) return false;
+            client.Disconnect(what + " out of order (stage " + client.Stage + (client.Character != null ? ", a character already loaded" : "") + ")");
+            return true;
+        }
+
         protected override void HandlePacket(Client client, LoadPacket packet)
         {
+            if (OutOfOrder(client, "Load")) return;
             client.Entry.LoadReceived();
             var acc = client.Account;
             int charId = packet.CharacterId;
@@ -80,4 +88,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

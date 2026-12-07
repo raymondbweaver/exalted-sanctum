@@ -60,6 +60,17 @@ namespace wServer.networking.handlers
                     return;
                 }
 
+                if ((en1 is Player && en1 != client.Player) || (en2 is Player && en2 != client.Player))
+                {
+                    client.Disconnect("inventory swap with another player's inventory");
+                    return;
+                }
+                if (!MayOpen(client.Player, en1) || !MayOpen(client.Player, en2))
+                {
+                    Refused(client, en1, en2);
+                    return;
+                }
+
                 Item item1 = con1.Inventory[packet.Obj1.SlotId];
                 Item item2 = con2.Inventory[packet.Obj2.SlotId];
 
@@ -169,6 +180,15 @@ namespace wServer.networking.handlers
         }
 
         private static bool HasSlot(IContainer con, int slot) { return slot >= 0 && slot < con.Inventory.Length; }
+
+        private static bool MayOpen(Player player, Entity en)
+        {
+            if (en == player) return true;
+            var bag = en as Container;
+            if (bag == null) return false;
+            if (bag.BagOwners?.Length > 0 && Array.IndexOf(bag.BagOwners, player.AccountId) < 0) return false;
+            return UsePortalPacketHandler.InReach(player, en, "InvSwap with " + en.Name);
+        }
 
         private static bool Merge(XmlData data, IContainer con1, int slot1, IContainer con2, int slot2)
         {
@@ -292,4 +312,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

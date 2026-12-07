@@ -15,8 +15,9 @@ public sealed record ActionTokenRequest(string? Token);
 public sealed record AccountProfile(string Username, string Email, bool EmailVerified, string? PendingEmail, int VerificationRetryAfterSeconds);
 public enum VerificationResult { Accepted, Unauthorized, InvalidEmail, CurrentPasswordRequired }
 
-public sealed class AccountRecovery(PlatformDatabase database, IAccountMail mail)
+public sealed class AccountRecovery(PlatformDatabase database, IAccountMail mail, ILogger<AccountRecovery>? log = null)
 {
+    private const int AddressCooldownSeconds = 600;
     private readonly PasswordHasher<string> hasher = new(Options.Create(new PasswordHasherOptions { IterationCount = PasswordHash.Iterations }));
     private readonly AccountSessions sessions = new(database);
     private static string Hash(string value) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value))).ToLowerInvariant();
@@ -44,13 +45,21 @@ public sealed class AccountRecovery(PlatformDatabase database, IAccountMail mail
         var account = await sessions.Authenticate(accessToken);
         if (account == null) return null;
         await using var connection = await database.Open();
-        await using var command = new MySqlCommand("SELECT a.uuid,a.email,a.verified, IF(t.consumed=FALSE AND t.expires_at>UTC_TIMESTAMP(6),t.email_target,NULL), GREATEST(0,60-TIMESTAMPDIFF(SECOND,t.created_at,UTC_TIMESTAMP(6))) FROM accounts a LEFT JOIN platform_account_actions t ON t.token_hash=(SELECT token_hash FROM platform_account_actions WHERE account_id=a.id AND purpose='verify' ORDER BY created_at DESC LIMIT 1) WHERE a.id=@id", connection);
+        await using var command = new MySqlCommand("SELECT a.uuid,a.email,a.verified, IF(t.consumed=FALSE AND t.expires_at>UTC_TIMESTAMP(6),t.email_target,NULL), GREATEST(0," + AddressCooldownSeconds + "-TIMESTAMPDIFF(SECOND,t.created_at,UTC_TIMESTAMP(6))) FROM accounts a LEFT JOIN platform_account_actions t ON t.token_hash=(SELECT token_hash FROM platform_account_actions WHERE account_id=a.id AND purpose='verify' ORDER BY created_at DESC LIMIT 1) WHERE a.id=@id", connection);
         command.Parameters.AddWithValue("@id", account.AccountId);
         await using var reader = await command.ExecuteReaderAsync();
         return await reader.ReadAsync() ? new AccountProfile(reader.GetString(0), reader.GetString(1), reader.GetBoolean(2), reader.IsDBNull(3) ? null : reader.GetString(3), reader.IsDBNull(4) ? 0 : reader.GetInt32(4)) : null;
     }
 
     public async Task RequestReset(string? username, string? email)
+    {
+        var work = IssueReset(username, email);
+        if (await Task.WhenAny(work, Task.Delay(200)) == work) { await work; return; }
+        _ = work.ContinueWith(failed => log?.LogWarning("Late recovery mail failed ({ErrorType})", failed.Exception!.GetBaseException().GetType().Name),
+            TaskContinuationOptions.OnlyOnFaulted);
+    }
+
+    private async Task IssueReset(string? username, string? email)
     {
         var address = Email(email);
         if (string.IsNullOrWhiteSpace(username) || username.Length > 21 || address == null) return;
@@ -104,6 +113,10 @@ public sealed class AccountRecovery(PlatformDatabase database, IAccountMail mail
             "SELECT token_hash FROM platform_account_actions WHERE account_id=@id AND purpose=@purpose AND created_at>UTC_TIMESTAMP(6)-INTERVAL 60 SECOND LIMIT 1",
             ("@id", account), ("@purpose", purpose)))
             if (await cooldown.ExecuteScalarAsync() != null) return;
+        await using (var flood = Command(connection, transaction,
+            "SELECT token_hash FROM platform_account_actions WHERE email_target=@target AND purpose=@purpose AND created_at>UTC_TIMESTAMP(6)-INTERVAL " + AddressCooldownSeconds + " SECOND LIMIT 1",
+            ("@target", target), ("@purpose", purpose)))
+            if (await flood.ExecuteScalarAsync() != null) return;
         var token = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
         var expires = purpose == "reset" ? DateTime.UtcNow.AddMinutes(15) : DateTime.UtcNow.AddHours(24);
         await using (var consume = Command(connection, transaction,
@@ -181,4 +194,4 @@ public sealed class AccountRecovery(PlatformDatabase database, IAccountMail mail
         return true;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

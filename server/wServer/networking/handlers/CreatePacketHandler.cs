@@ -26,6 +26,7 @@ namespace wServer.networking.handlers
 
         protected override void HandlePacket(Client client, CreatePacket packet)
         {
+            if (LoadPacketHandler.OutOfOrder(client, "Create")) return;
             var acc = client.Account;
             var data = client.Manager.GameData;
             client.LoginThen(db => Create(db, data, acc, packet, client), (made, error) =>
@@ -125,4 +126,4 @@ IFNULL((SELECT p.id FROM pets p JOIN accounts a ON a.favoritePet = p.id WHERE a.
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

@@ -16,7 +16,7 @@
 
         protected override void Read(NReader rdr)
         {
-            Offers = new bool[rdr.ReadInt16()];
+            Offers = new bool[rdr.ReadCount16(1)];
             for (int i = 0; i < Offers.Length; i++)
                 Offers[i] = rdr.ReadBoolean();
         }
@@ -29,4 +29,4 @@
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

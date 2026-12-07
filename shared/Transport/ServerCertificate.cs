@@ -93,14 +93,13 @@ namespace ExaltedSanctum.Transport
 #else
         private static byte[] Pkcs12Of(byte[] certDer, byte[] pkcs8)
         {
-            var key = Org.BouncyCastle.Security.PrivateKeyFactory.CreateKey(pkcs8);
-            var leaf = new Org.BouncyCastle.Pkcs.X509CertificateEntry(new Org.BouncyCastle.X509.X509CertificateParser().ReadCertificate(certDer));
-            var store = new Org.BouncyCastle.Pkcs.Pkcs12Store();
-            store.SetKeyEntry("server", new Org.BouncyCastle.Pkcs.AsymmetricKeyEntry(key), new[] { leaf });
-            using (var buffer = new MemoryStream())
+            using (var cert = new X509Certificate2(certDer))
+            using (var key = CngKey.Import(pkcs8, CngKeyBlobFormat.Pkcs8PrivateBlob))
             {
-                store.Save(buffer, new char[0], new Org.BouncyCastle.Security.SecureRandom());
-                return buffer.ToArray();
+                key.SetProperty(new CngProperty("Export Policy", BitConverter.GetBytes((int)(CngExportPolicies.AllowExport | CngExportPolicies.AllowPlaintextExport)), CngPropertyOptions.None));
+                if (key.AlgorithmGroup == CngAlgorithmGroup.Rsa)
+                    using (var rsa = new RSACng(key)) using (var withKey = cert.CopyWithPrivateKey(rsa)) return withKey.Export(X509ContentType.Pkcs12, "");
+                using (var ecdsa = new ECDsaCng(key)) using (var withKey = cert.CopyWithPrivateKey(ecdsa)) return withKey.Export(X509ContentType.Pkcs12, "");
             }
         }
 #endif
@@ -155,4 +154,4 @@ namespace ExaltedSanctum.Transport
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

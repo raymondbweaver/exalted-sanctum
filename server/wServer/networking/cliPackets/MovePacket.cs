@@ -22,7 +22,7 @@
             TickId = rdr.ReadInt32();
             Time = rdr.ReadInt32();
             Position = Position.Read(rdr);
-            Records = new TimedPosition[rdr.ReadInt16()];
+            Records = new TimedPosition[rdr.ReadCount16(12)];
             for (int i = 0; i < Records.Length; i++)
                 Records[i] = TimedPosition.Read(rdr);
         }
@@ -38,4 +38,4 @@
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

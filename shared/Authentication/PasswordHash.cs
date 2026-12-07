@@ -14,13 +14,6 @@ namespace ExaltedSanctum.Authentication
             return password != null && password.Length >= 8 && password.Length <= 128;
         }
 
-        public static bool IsLegacy(string value)
-        {
-            if (value == null || value.Length != 40) return false;
-            foreach (char character in value) if (!Uri.IsHexDigit(character)) return false;
-            return true;
-        }
-
         private static uint Read(byte[] bytes, int offset)
         {
             return ((uint)bytes[offset] << 24) | ((uint)bytes[offset + 1] << 16) | ((uint)bytes[offset + 2] << 8) | bytes[offset + 3];
@@ -89,16 +82,10 @@ namespace ExaltedSanctum.Authentication
         public static bool Verify(string stored, string password)
         {
             if (password == null || password.Length > 256) return false;
-            if (IsLegacy(stored))
-            {
-                var expected = new byte[20];
-                for (int index = 0; index < expected.Length; index++) expected[index] = Convert.ToByte(stored.Substring(index * 2, 2), 16);
-                using (var sha = SHA1.Create()) return Equal(expected, sha.ComputeHash(Encoding.UTF8.GetBytes(password)));
-            }
             byte[] salt, key;
             int iterations;
             return ReadModern(stored, out salt, out key, out iterations) && Equal(key, Derive(password, salt, iterations));
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

@@ -29,7 +29,7 @@ namespace wServer.networking
         public const int IGNORED_LIST_ID = 1;
         public static readonly string Copyright = "450d6aefthfasdt45z4asd78b8227atfh37xdff";
         public static readonly string _5c2_ = "bledixon.com";
-        public static readonly string Version = "reborn x2.1.2";
+        public static readonly string Version = "reborn x2.2.0";
 
         internal int targetWorld = -1;
         bool reconnected = false;
@@ -52,8 +52,6 @@ namespace wServer.networking
         public int ShotsReceived;
         public int UpdatesAcked;
         public long EnemyShotsAcked;
-        public RC4 ReceiveKey { get; private set; }
-        public RC4 SendKey { get; private set; }
 
         private static int nextConnId;
         public readonly int ConnId = Interlocked.Increment(ref nextConnId);
@@ -88,9 +86,6 @@ namespace wServer.networking
             Manager = manager;
             if (remoteAddress != null) RemoteAddress = remoteAddress;
             else try { RemoteAddress = skt.RemoteEndPoint?.ToString(); } catch (Exception) { RemoteAddress = "?"; }
-            ReceiveKey =
-                new RC4(new byte[] { 0x31, 0x1f, 0x80, 0x69, 0x14, 0x51, 0xc7, 0x1b, 0x09, 0xa1, 0x3a, 0x2a, 0x6e });
-            SendKey = new RC4(new byte[] { 0x72, 0xc5, 0x58, 0x3c, 0xaf, 0xb6, 0x81, 0x89, 0x95, 0xcb, 0xd7, 0x4b, 0x80 });
         }
 
         public RealmManager Manager { get; private set; }
@@ -463,4 +458,4 @@ namespace wServer.networking
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

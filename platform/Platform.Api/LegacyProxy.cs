@@ -63,17 +63,26 @@ public sealed class LegacyProxy
             await TooLarge(context);
             return;
         }
+        catch (OperationCanceledException) when (!context.RequestAborted.IsCancellationRequested)
+        {
+            context.Response.StatusCode = StatusCodes.Status504GatewayTimeout;
+            return;
+        }
         catch (HttpRequestException)
         {
             context.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
-            await context.Response.WriteAsync("<Error>The account server is not running</Error>");
+            await context.Response.WriteAsync("<Error>The account server is not running</Error>", context.RequestAborted);
             return;
         }
         using (reply)
         {
             context.Response.StatusCode = (int)reply.StatusCode;
             if (reply.Content.Headers.ContentType != null) context.Response.ContentType = reply.Content.Headers.ContentType.ToString();
-            await reply.Content.CopyToAsync(context.Response.Body, context.RequestAborted);
+            try { await reply.Content.CopyToAsync(context.Response.Body, deadline.Token); }
+            catch (OperationCanceledException) when (!context.RequestAborted.IsCancellationRequested)
+            {
+                context.Abort();
+            }
         }
     }
 
@@ -88,7 +97,7 @@ public sealed class LegacyProxy
     {
         if (context.Response.HasStarted) return;
         context.Response.StatusCode = StatusCodes.Status413PayloadTooLarge;
-        await context.Response.WriteAsync("<Error>The request is too large</Error>");
+        await context.Response.WriteAsync("<Error>The request is too large</Error>", context.RequestAborted);
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026

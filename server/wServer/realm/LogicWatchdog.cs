@@ -52,7 +52,7 @@ namespace wServer.realm
             try
             {
                 string exe = FindStackDump();
-                if (exe == null) { log.Info(@"No stack dump: tools\StackDump\bin\Release\net10.0\StackDump.exe is not built"); return; }
+                if (exe == null) { log.Info(@"No stack dump: tools\StackDump\bin\Release\net11.0\StackDump.exe is not built"); return; }
                 Directory.CreateDirectory("logs");
                 string file = Path.GetFullPath(Path.Combine("logs", "stall-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".txt"));
                 var p = Process.Start(new ProcessStartInfo(exe, Process.GetCurrentProcess().Id + " \"" + file + "\"")
@@ -79,11 +79,11 @@ namespace wServer.realm
             var dir = new DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory);
             for (int i = 0; i < 6 && dir != null; i++, dir = dir.Parent)
             {
-                string exe = Path.Combine(dir.FullName, "tools", "StackDump", "bin", "Release", "net10.0", "StackDump.exe");
+                string exe = Path.Combine(dir.FullName, "tools", "StackDump", "bin", "Release", "net11.0", "StackDump.exe");
                 if (File.Exists(exe)) return exe;
             }
             return null;
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:47 PM EST December 6th, 2026
