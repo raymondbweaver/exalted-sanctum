@@ -100,11 +100,14 @@ namespace wServer.realm
         private int playerCount;
         public int PlayerCount { get { return Volatile.Read(ref playerCount); } }
         public ConcurrentDictionary<int, Enemy> Enemies { get; private set; }
+        public int HeroesOfOryx { get { return Volatile.Read(ref heroesOfOryx); } }
+        private int heroesOfOryx;
         public ConcurrentDictionary<int, Entity> Pets { get; private set; }
         public ConcurrentDictionary<long, Projectile> Projectiles { get; private set; }
         public static long ShotKey(int ownerId, byte bulletId) { return (long)ownerId << 8 | bulletId; }
         public ConcurrentDictionary<int, StaticObject> StaticObjects { get; private set; }
         public ConcurrentDictionary<int, StaticObject> AgingBags { get; } = new ConcurrentDictionary<int, StaticObject>();
+        internal readonly ConcurrentDictionary<int, StaticObject> PlayerSideStatics = new ConcurrentDictionary<int, StaticObject>();
         public readonly ConcurrentDictionary<int, TeleportBeacon> Beacons = new ConcurrentDictionary<int, TeleportBeacon>();
         public TeleportBeacon[] BeaconArray { get { return beaconArray; } }
         private volatile TeleportBeacon[] beaconArray = new TeleportBeacon[0];
@@ -242,8 +245,10 @@ namespace wServer.realm
 
             Projectiles.Clear();
             StaticObjects.Clear();
+            PlayerSideStatics.Clear();
             Blockers.Clear();
             Enemies.Clear();
+            heroesOfOryx = 0;
             Players.Clear();
             PlayersVersion++;
             playerCount = 0;
@@ -301,7 +306,7 @@ namespace wServer.realm
             {
                 entity.Id = GetNextEntityId();
                 entity.Init(this);
-                Enemies.TryAdd(entity.Id, entity as Enemy);
+                if (Enemies.TryAdd(entity.Id, entity as Enemy) && Oryx.IsHeroOfOryx(entity.ObjectDesc)) Interlocked.Increment(ref heroesOfOryx);
                 EnemiesCollision.Insert(entity);
                 BlockSight(entity, 1);
                 if (entity.ObjectDesc.Quest)
@@ -329,7 +334,10 @@ namespace wServer.realm
                 Blockers.Add(entity);
                 BlockSight(entity, 1);
                 if (OnPlayerSide(entity))
+                {
                     PlayersCollision.Insert(entity);
+                    PlayerSideStatics.TryAdd(entity.Id, (StaticObject)entity);
+                }
                 else
                     EnemiesCollision.Insert(entity);
             }
@@ -369,7 +377,11 @@ namespace wServer.realm
             else if (entity is Enemy)
             {
                 Enemy dummy;
-                if (Enemies.TryRemove(entity.Id, out dummy)) BlockSight(entity, -1);
+                if (Enemies.TryRemove(entity.Id, out dummy))
+                {
+                    BlockSight(entity, -1);
+                    if (Oryx.IsHeroOfOryx(entity.ObjectDesc)) Interlocked.Decrement(ref heroesOfOryx);
+                }
                 EnemiesCollision.Remove(entity);
                 if (entity.ObjectDesc.Quest)
                     Quests.TryRemove(entity.Id, out dummy);
@@ -391,7 +403,10 @@ namespace wServer.realm
                 TeleportBeacon beacon;
                 if (Beacons.TryRemove(entity.Id, out beacon)) beaconArray = Beacons.Values.ToArray();
                 if (OnPlayerSide(entity))
+                {
                     PlayersCollision.Remove(entity);
+                    PlayerSideStatics.TryRemove(entity.Id, out dummy);
+                }
                 else
                     EnemiesCollision.Remove(entity);
             }
@@ -404,10 +419,12 @@ namespace wServer.realm
             PlayersVersion++;
             playerCount = 0;
             Enemies.Clear();
+            heroesOfOryx = 0;
             Quests.Clear();
             Pets.Clear();
             Projectiles.Clear();
             StaticObjects.Clear();
+            PlayerSideStatics.Clear();
             Blockers.Clear();
             Timers.Clear();
         }
@@ -585,7 +602,7 @@ namespace wServer.realm
 
             if (disposable)
             {
-                if (Players.Count <= 0 && !isDisposing)
+                if (PlayerCount <= 0 && !isDisposing)
                 {
                     isDisposing = true;
                     if  (RemovalMS < 25000)
@@ -598,7 +615,7 @@ namespace wServer.realm
                     });
                     Timers.Add(timer);
                 }
-                else if (isDisposing && Players.Count >= 1)
+                else if (isDisposing && PlayerCount >= 1)
                 {
                     isDisposing = false;
                 }
@@ -634,6 +651,7 @@ namespace wServer.realm
             {
                 long t0 = System.Diagnostics.Stopwatch.GetTimestamp(), a0 = TickJitter.Allocated();
                 lastTimers = t0 - tTimers;
+                if (PlayerCount > 0)
                 foreach (var i in Players)
                 {
                     long p0 = System.Diagnostics.Stopwatch.GetTimestamp();
@@ -682,7 +700,7 @@ namespace wServer.realm
                         lastTicked++;
                         TickedEntities++;
                     }
-                    foreach (var i in StaticObjects.Where(x => OnPlayerSide(x.Value)))
+                    foreach (var i in PlayerSideStatics)
                         if (!Unborn(i.Value)) TickEntity(i.Value, time);
                 }
                 else
@@ -715,6 +733,7 @@ namespace wServer.realm
             finally
             {
                 long s0 = System.Diagnostics.Stopwatch.GetTimestamp();
+                if (PlayerCount > 0)
                 foreach (var i in Players)
                 {
                     try { i.Value.Flush(); }
@@ -724,6 +743,7 @@ namespace wServer.realm
                             "Sending the tick's broadcasts failed in " + Name + "(" + Id + ")", e);
                     }
                 }
+                if (PlayerCount > 0)
                 foreach (var i in Players)
                 {
                     try { i.Value.SendTickEnd(); }
@@ -771,4 +791,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

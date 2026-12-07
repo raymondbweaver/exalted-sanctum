@@ -10,6 +10,9 @@ namespace wServer.realm
         public CollisionNode<T> Next;
         public ICollidable<T> Parent;
         public CollisionNode<T> Previous;
+        internal ushort TypeKey;
+        internal int TypeSlot;
+        internal bool NotPlayer;
 
         public void InsertAfter(CollisionNode<T> node)
         {
@@ -50,6 +53,7 @@ namespace wServer.realm
         CollisionNode<T> CollisionNode { get; set; }
         float X { get; }
         float Y { get; }
+        ushort ObjectType { get; }
     }
 
     public class CollisionMap<T> where T : ICollidable<T>
@@ -62,6 +66,9 @@ namespace wServer.realm
         private readonly int h;
         private readonly byte type;
         private readonly int w;
+        private readonly Dictionary<ushort, List<CollisionNode<T>>> byType = new Dictionary<ushort, List<CollisionNode<T>>>();
+
+        public int NotPlayers { get; private set; }
 
         public CollisionMap(byte type, int w, int h)
         {
@@ -88,9 +95,16 @@ namespace wServer.realm
             obj.CollisionNode = new CollisionNode<T>
             {
                 Data = GetData(x, y),
-                Parent = obj
+                Parent = obj,
+                TypeKey = obj.ObjectType,
+                NotPlayer = !(obj is entities.Player)
             };
+            if (obj.CollisionNode.NotPlayer) NotPlayers++;
             obj.Parent = this;
+            List<CollisionNode<T>> same;
+            if (!byType.TryGetValue(obj.ObjectType, out same)) byType[obj.ObjectType] = same = new List<CollisionNode<T>>();
+            obj.CollisionNode.TypeSlot = same.Count;
+            same.Add(obj.CollisionNode);
 
             if (chunks[x, y] == null)
                 chunks[x, y] = obj.CollisionNode;
@@ -141,7 +155,32 @@ namespace wServer.realm
                 chunks[x, y] = obj.CollisionNode.Remove();
             else
                 obj.CollisionNode.Remove();
+            UnlistType(obj.CollisionNode);
             obj.CollisionNode = null;
+        }
+
+        private void UnlistType(CollisionNode<T> node)
+        {
+            List<CollisionNode<T>> same;
+            if (!byType.TryGetValue(node.TypeKey, out same)) return;
+            int i = node.TypeSlot, last = same.Count - 1;
+            if (i > last || same[i] != node) return;
+            if (node.NotPlayer) NotPlayers--;
+            if (i != last) { same[i] = same[last]; same[i].TypeSlot = i; }
+            same.RemoveAt(last);
+        }
+
+        public List<CollisionNode<T>> OfType(ushort objType)
+        {
+            List<CollisionNode<T>> same;
+            return byType.TryGetValue(objType, out same) && same.Count > 0 ? same : null;
+        }
+
+        public int ChunksWithin(double _x, double _y, double radius)
+        {
+            int xl = Math.Max(0, (int) (_x - radius)/CHUNK_SIZE), xh = Math.Min(cW - 1, (int) (_x + radius)/CHUNK_SIZE);
+            int yl = Math.Max(0, (int) (_y - radius)/CHUNK_SIZE), yh = Math.Min(cH - 1, (int) (_y + radius)/CHUNK_SIZE);
+            return Math.Max(0, xh - xl + 1) * Math.Max(0, yh - yl + 1);
         }
 
         public Nearby HitTest(Position pos, double radius)
@@ -221,6 +260,7 @@ namespace wServer.realm
         private const int INNER_RADIUS = 1;
         private const int OUTER_RADIUS = 2;
         private byte[,] activeMark;
+        private readonly List<int> marked = new List<int>();
 
         private float NearestSq(float x, float y, float range)
         {
@@ -258,34 +298,38 @@ namespace wServer.realm
             if (from.w != w || from.h != h)
                 throw new ArgumentException("from");
             if (activeMark == null) activeMark = new byte[cW, cH];
-            else Array.Clear(activeMark, 0, activeMark.Length);
+            foreach (int k in marked) activeMark[k % cW, k / cW] = 0;
+            marked.Clear();
 
-            for (int y = 0; y < cH; y++)
-                for (int x = 0; x < cW; x++)
-                    if (from.chunks[x, y] != null)
-                        for (int i = -OUTER_RADIUS; i <= OUTER_RADIUS; i++)
-                            for (int j = -OUTER_RADIUS; j <= OUTER_RADIUS; j++)
-                            {
-                                int xx = x + j, yy = y + i;
-                                if (xx < 0 || xx >= cW || yy < 0 || yy >= cH) continue;
-                                byte level = (byte) (Math.Max(Math.Abs(i), Math.Abs(j)) <= INNER_RADIUS ? 2 : 1);
-                                if (activeMark[xx, yy] < level) activeMark[xx, yy] = level;
-                            }
+            foreach (var same in from.byType.Values)
+                for (int n = 0; n < same.Count; n++)
+                {
+                    int x = same[n].Data & 0xff, y = (same[n].Data >> 8) & 0xff;
+                    for (int i = -OUTER_RADIUS; i <= OUTER_RADIUS; i++)
+                        for (int j = -OUTER_RADIUS; j <= OUTER_RADIUS; j++)
+                        {
+                            int xx = x + j, yy = y + i;
+                            if (xx < 0 || xx >= cW || yy < 0 || yy >= cH) continue;
+                            byte level = (byte) (Math.Max(Math.Abs(i), Math.Abs(j)) <= INNER_RADIUS ? 2 : 1);
+                            if (activeMark[xx, yy] == 0) marked.Add(yy * cW + xx);
+                            if (activeMark[xx, yy] < level) activeMark[xx, yy] = level;
+                        }
+                }
+            marked.Sort();
 
             float nearSq = nearRange*nearRange, farSq = farRange*farRange, range = Math.Max(nearRange, farRange);
-            for (int y = 0; y < cH; y++)
-                for (int x = 0; x < cW; x++)
+            foreach (int k in marked)
+            {
+                int x = k % cW, y = k / cW;
+                byte level = activeMark[x, y];
+                CollisionNode<T> node = chunks[x, y];
+                while (node != null)
                 {
-                    byte level = activeMark[x, y];
-                    if (level == 0) continue;
-                    CollisionNode<T> node = chunks[x, y];
-                    while (node != null)
-                    {
-                        float d = from.NearestSq(node.Parent.X, node.Parent.Y, range);
-                        (d <= nearSq || (level == 2 && d <= farSq) ? inner : outer).Add((T) node.Parent);
-                        node = node.Next;
-                    }
+                    float d = from.NearestSq(node.Parent.X, node.Parent.Y, range);
+                    (d <= nearSq || (level == 2 && d <= farSq) ? inner : outer).Add((T) node.Parent);
+                    node = node.Next;
                 }
+            }
         }
 
         public IEnumerable<T> GetActiveChunks(CollisionMap<T> from)
@@ -316,4 +360,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

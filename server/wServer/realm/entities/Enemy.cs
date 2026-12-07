@@ -429,7 +429,8 @@ namespace wServer.realm.entities
         }
 
         private int hexShown;
+        internal Player.HexStacks Hex;
         private bool hexSent;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

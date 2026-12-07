@@ -29,7 +29,7 @@ namespace wServer.networking
         public const int IGNORED_LIST_ID = 1;
         public static readonly string Copyright = "450d6aefthfasdt45z4asd78b8227atfh37xdff";
         public static readonly string _5c2_ = "bledixon.com";
-        public static readonly string Version = "reborn x2.2.0";
+        public static readonly string Version = "reborn x2.3.0";
 
         internal int targetWorld = -1;
         bool reconnected = false;
@@ -37,6 +37,7 @@ namespace wServer.networking
         public bool IsReconnecting { get { return reconnected; } }
 
         private readonly Socket skt;
+        private readonly System.Net.Security.SslStream ssl;
         private NetworkHandler handler;
         private DatabaseHandler DataHandler;
         internal readonly EntryTiming Entry = new EntryTiming();
@@ -80,9 +81,10 @@ namespace wServer.networking
         }
         private const int FailureCloseWaitMs = 2000;
 
-        public Client(RealmManager manager, Socket skt, string remoteAddress = null)
+        public Client(RealmManager manager, Socket skt, string remoteAddress = null, System.Net.Security.SslStream ssl = null)
         {
             this.skt = skt;
+            this.ssl = ssl;
             Manager = manager;
             if (remoteAddress != null) RemoteAddress = remoteAddress;
             else try { RemoteAddress = skt.RemoteEndPoint?.ToString(); } catch (Exception) { RemoteAddress = "?"; }
@@ -97,7 +99,7 @@ namespace wServer.networking
 
         public void BeginProcess()
         {
-            handler = new NetworkHandler(this, skt);
+            handler = new NetworkHandler(this, skt, ssl);
             DataHandler = new DatabaseHandler(this);
             handler.BeginHandling();
         }
@@ -349,15 +351,21 @@ namespace wServer.networking
                 if (unlock) AccountUnlockQueued = true;
                 if (!save && !unlock) return;
                 if (save && log.IsDebugEnabled) log.Debug("Save queued for " + Describe());
+                Action<Exception> done = error =>
+                {
+                    if (error != null) SaveFailed(error, save, unlock);
+                    else if (save) saveFailed = false;
+                };
+                if (save && !unlock)
+                {
+                    DataHandler?.EnqueueFoldable(snapshot, (db, fold) => db.SaveCharacter(acc, (Char)fold.Take()), "Client.cs Save", 0, done);
+                    return;
+                }
                 DataHandler?.Enqueue(db =>
                 {
                     if (save) db.SaveCharacter(acc, snapshot);
                     if (unlock) db.UnlockAccount(acc);
-                }, "Client.cs Save", 0, error =>
-                {
-                    if (error != null) SaveFailed(error, save, unlock);
-                    else if (save) saveFailed = false;
-                });
+                }, "Client.cs Save", 0, done);
             }
             catch (Exception e)
             {
@@ -458,4 +466,4 @@ namespace wServer.networking
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

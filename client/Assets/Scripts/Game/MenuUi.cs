@@ -22,7 +22,8 @@ namespace ExaltedSanctum.Game
         public static readonly Color GoalOrange = new Color32(0xFC, 0x86, 0x42, 255);
         public static readonly Color UnlockGreen = new Color32(0x3C, 0xD4, 0x3C, 255);
 
-        private sealed class Piece { public Texture2D Tex; public Vector4 Border; public float Ppu = 100f; }
+        private sealed class Piece { public Texture2D Tex; public Vector4 Border; public float Ppu = 100f; public string Png; }
+        private const int AtlasSide = 256;
         private static Dictionary<string, Piece> pieces;
         private static Font font;
         private static readonly Dictionary<int, GUIStyle> styles = new Dictionary<int, GUIStyle>();
@@ -46,10 +47,7 @@ namespace ExaltedSanctum.Game
                     float.Parse(b[2], CultureInfo.InvariantCulture), float.Parse(b[3], CultureInfo.InvariantCulture));
                 string png = folder + "/" + m.Groups[1].Value + ".png";
                 if (!AssetFiles.Exists(png)) continue;
-                piece.Tex = new Texture2D(2, 2, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
-                piece.Tex.LoadImage(AssetFiles.ReadBytes(png));
-                piece.Tex.name = m.Groups[1].Value;
-                GuiAtlas.Allow(piece.Tex);
+                piece.Png = png;
                 pieces[m.Groups[1].Value] = piece;
             }
         }
@@ -57,7 +55,28 @@ namespace ExaltedSanctum.Game
         private static Piece Get(string name)
         {
             if (pieces == null) Load();
-            Piece p; return pieces.TryGetValue(name, out p) ? p : null;
+            Piece p;
+            if (!pieces.TryGetValue(name, out p)) return null;
+            if (p.Tex == null) Decode(p, name);
+            return p;
+        }
+
+        private static void Decode(Piece p, string name)
+        {
+            var bytes = AssetFiles.ReadBytes(p.Png);
+            int w, h;
+            bool big = PngPixels.Size(bytes, out w, out h) && (w > AtlasSide || h > AtlasSide);
+            p.Tex = new Texture2D(2, 2, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            p.Tex.LoadImage(bytes, big);
+            p.Tex.name = name;
+            if (!big) GuiAtlas.Allow(p.Tex);
+        }
+
+        public static void ReleaseBig()
+        {
+            if (pieces == null) return;
+            foreach (var p in pieces.Values)
+                if (p.Tex != null && (p.Tex.width > AtlasSide || p.Tex.height > AtlasSide)) { UnityEngine.Object.Destroy(p.Tex); p.Tex = null; }
         }
 
         public static Texture2D Tex(string name) { var p = Get(name); return p != null ? p.Tex : null; }
@@ -241,4 +260,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

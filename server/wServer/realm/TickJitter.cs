@@ -74,11 +74,34 @@ namespace wServer.realm
         private static int longCount;
         public static volatile int InducedGen2 = -1;
 
+        [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+        private struct PowerThrottlingState { public uint Version, ControlMask, StateMask; }
+        [System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError = true)]
+        private static extern bool SetProcessInformation(IntPtr process, int infoClass, ref PowerThrottlingState info, int size);
+        private const int ProcessPowerThrottling = 4;
+        private const uint ThrottleExecutionSpeed = 0x1, ThrottleIgnoreTimerResolution = 0x4;
+        private static string throttling = "not asked";
+
+        public static void KeepTimerResolution()
+        {
+            try
+            {
+                var state = new PowerThrottlingState { Version = 1, ControlMask = ThrottleExecutionSpeed | ThrottleIgnoreTimerResolution, StateMask = 0 };
+                throttling = SetProcessInformation(Process.GetCurrentProcess().Handle, ProcessPowerThrottling, ref state, System.Runtime.InteropServices.Marshal.SizeOf(typeof(PowerThrottlingState)))
+                    ? "off (timer resolution kept, no EcoQoS)" : "unchanged (error " + System.Runtime.InteropServices.Marshal.GetLastWin32Error() + ")";
+            }
+            catch (Exception e) { throttling = "unchanged (" + e.GetType().Name + ")"; }
+        }
+
         public static void Start()
         {
-            log.InfoFormat("GC: {0}, concurrent {1}, latency {2}; logic thread allocations {3}",
+            int minWorkers, minIo, maxWorkers, maxIo;
+            ThreadPool.GetMinThreads(out minWorkers, out minIo);
+            ThreadPool.GetMaxThreads(out maxWorkers, out maxIo);
+            log.InfoFormat("GC: {0}, concurrent {1}, latency {2}; logic thread allocations {3}; thread pool min {4}/{5} max {6}/{7} (worker/IO); {8} processors; runtime {9}; power throttling {10}{11}",
                 GCSettings.IsServerGC ? "server" : "workstation", ConcurrentGc() ? "on" : "off", GCSettings.LatencyMode,
-                threadAllocated == null ? "not measured (runtime before 4.8)" : "measured");
+                threadAllocated == null ? "not measured (runtime before 4.8)" : "measured", minWorkers, minIo, maxWorkers, maxIo,
+                Environment.ProcessorCount, Environment.Version, throttling, RuntimeOverrides());
             if (sleeper != null) return;
             sleeper = new Thread(Sleep) { Name = "GC pause watch", IsBackground = true, Priority = ThreadPriority.Highest };
             sleeper.Start();
@@ -86,13 +109,24 @@ namespace wServer.realm
 
         private static bool ConcurrentGc()
         {
-            try
+            string env = Environment.GetEnvironmentVariable("DOTNET_gcConcurrent") ?? Environment.GetEnvironmentVariable("COMPlus_gcConcurrent");
+            if (env != null) return env.Trim() != "0";
+            var v = AppContext.GetData("System.GC.Concurrent");
+            return v == null || !string.Equals(v.ToString(), "false", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static string RuntimeOverrides()
+        {
+            var set = new List<string>();
+            foreach (System.Collections.DictionaryEntry e in Environment.GetEnvironmentVariables())
             {
-                var doc = System.Xml.Linq.XDocument.Load(AppDomain.CurrentDomain.SetupInformation.ConfigurationFile);
-                var e = doc.Root.Element("runtime")?.Element("gcConcurrent");
-                return e == null || !string.Equals((string)e.Attribute("enabled"), "false", StringComparison.OrdinalIgnoreCase);
+                string k = (string)e.Key;
+                if (k.StartsWith("COMPlus_", StringComparison.OrdinalIgnoreCase) || k.StartsWith("DOTNET_gc", StringComparison.OrdinalIgnoreCase) ||
+                    k.StartsWith("DOTNET_ThreadPool", StringComparison.OrdinalIgnoreCase))
+                    set.Add(k + "=" + e.Value);
             }
-            catch (Exception) { return true; }
+            set.Sort(StringComparer.OrdinalIgnoreCase);
+            return set.Count == 0 ? "" : "; overrides " + string.Join(" ", set);
         }
 
         private static void Sleep()
@@ -203,4 +237,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

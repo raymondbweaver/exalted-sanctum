@@ -170,14 +170,7 @@ namespace ExaltedSanctum.Game
 
         public Func<bool> CanGiveItems;
 
-        private static int normalQuality = -1;
-
-        public static void ApplyQuality()
-        {
-            if (normalQuality < 0) normalQuality = QualitySettings.GetQualityLevel();
-            QualitySettings.SetQualityLevel(Options.Bool("lowQuality", false) ? 0 : normalQuality, true);
-            VideoSettings.ApplyFrameRate();
-        }
+        public static void ApplyQuality() { GraphicsPreset.Apply(); }
 
         public static Texture2D LoadGui(string file)
         {
@@ -552,4 +545,4 @@ namespace ExaltedSanctum.Game
         private static void Apply(string name) { OptionRows.Apply(name); }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

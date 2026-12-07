@@ -40,12 +40,14 @@ namespace wServer.networking.svrPackets
         protected override void Write(NWriter wtr)
         {
             wtr.Write(TargetId);
-            var eff = new List<byte>();
+            byte count = 0;
             for (byte i = 1; i < 64; i++)
                 if ((Effects & ConditionEffect.Flag(i)) != 0)
-                    eff.Add(i);
-            wtr.Write((byte) eff.Count);
-            foreach (byte i in eff) wtr.Write(i);
+                    count++;
+            wtr.Write(count);
+            for (byte i = 1; i < 64; i++)
+                if ((Effects & ConditionEffect.Flag(i)) != 0)
+                    wtr.Write(i);
             wtr.Write(Damage);
             wtr.Write((byte) ((Killed ? 1 : 0) | (ArmorPierce ? 2 : 0)));
             wtr.Write(BulletId);
@@ -53,4 +55,4 @@ namespace wServer.networking.svrPackets
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

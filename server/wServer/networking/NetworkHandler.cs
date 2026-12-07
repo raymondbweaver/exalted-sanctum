@@ -2,6 +2,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Net;
+using System.Net.Security;
 using System.Net.Sockets;
 using System.Threading;
 using log4net;
@@ -13,16 +14,18 @@ namespace wServer.networking
     {
         public const int BUFFER_SIZE = 0x10000;
         public const int SEND_BUFFER_SIZE = 0x40000;
+        const int RECEIVE_SIZE = 5 + BUFFER_SIZE + 0x4000;
         const int MAX_SEND_SIZE = 0x1000000;
         private static readonly ILog log = LogManager.GetLogger(typeof(NetworkHandler));
         private readonly Client parent;
         private readonly SendQueue pendingPackets = new SendQueue();
         private readonly object sendLock = new object();
         private Socket skt;
+        private readonly SslStream ssl;
 
         private SocketAsyncEventArgs receive;
         private byte[] receiveBuff;
-        private ReceiveState receiveState = ReceiveState.Awaiting;
+        private int rStart, rEnd;
 
         private SocketAsyncEventArgs send;
         private byte[] sendBuff;
@@ -109,16 +112,16 @@ namespace wServer.networking
 
         private static readonly ConcurrentDictionary<NetworkHandler, byte> live = new ConcurrentDictionary<NetworkHandler, byte>();
 
-        public NetworkHandler(Client parent, Socket skt)
+        public NetworkHandler(Client parent, Socket skt, SslStream ssl = null)
         {
             this.parent = parent;
             this.skt = skt;
+            this.ssl = ssl;
         }
 
         public void BeginHandling()
         {
             skt.NoDelay = true;
-            skt.UseOnlyOverlappedIO = true;
             live[this] = 0;
 
             send = new SocketAsyncEventArgs();
@@ -128,29 +131,54 @@ namespace wServer.networking
 
             receive = new SocketAsyncEventArgs();
             receive.Completed += ReceiveCompleted;
-            receive.UserToken = new ReceiveToken();
-            receive.SetBuffer(receiveBuff = new byte[BUFFER_SIZE], 0, BUFFER_SIZE);
+            receiveBuff = new byte[RECEIVE_SIZE];
 
             helloTimer = new Timer(_ =>
             {
                 if (!helloSeen && !disposeCalled) parent.Disconnect("no Hello within " + HelloTimeoutMs + " ms");
             }, null, HelloTimeoutMs, Timeout.Infinite);
 
-            receiveState = ReceiveState.ReceivingHdr;
-            receive.SetBuffer(0, 5);
-            if (!skt.ReceiveAsync(receive))
-                ReceiveCompleted(this, receive);
+            receive.SetBuffer(receiveBuff, 0, receiveBuff.Length);
+            try
+            {
+                int got = 0;
+                if (ssl == null ? !skt.ReceiveAsync(receive) : TlsRead(out got))
+                    Received(ssl == null ? receive.SocketError : SocketError.Success, ssl == null ? receive.BytesTransferred : got);
+            }
+            catch (Exception ex) { OnError(ex, "receive"); }
+        }
+
+        private bool TlsRead(out int got)
+        {
+            got = 0;
+            var ar = ssl.BeginRead(receiveBuff, rEnd, receiveBuff.Length - rEnd, TlsReadDone, null);
+            if (!ar.CompletedSynchronously) return false;
+            got = ssl.EndRead(ar);
+            return true;
+        }
+
+        private void TlsReadDone(IAsyncResult ar)
+        {
+            if (ar.CompletedSynchronously) return;
+            int got;
+            try { got = ssl.EndRead(ar); }
+            catch (Exception ex) { OnError(ex, "receive"); return; }
+            Received(SocketError.Success, got);
         }
 
         private void ReceiveCompleted(object sender, SocketAsyncEventArgs e)
         {
-            var token = (ReceiveToken) e.UserToken;
+            Received(e.SocketError, e.BytesTransferred);
+        }
+
+        private void Received(SocketError error, int transferred)
+        {
+            var e = receive;
             while (true)
             {
                 if (disposeCalled)
                     Dispose();
 
-                bool readMore = false;
                 try
                 {
                     if (!skt.Connected)
@@ -161,87 +189,53 @@ namespace wServer.networking
                         return;
                     }
 
-                    if (e.SocketError != SocketError.Success)
-                        throw new SocketException((int) e.SocketError);
+                    if (error != SocketError.Success)
+                        throw new SocketException((int) error);
 
-                    switch (receiveState)
+                    if (transferred <= 0)
                     {
-                        case ReceiveState.ReceivingHdr:
-                            if (e.BytesTransferred <= 0)
-                            {
-                                if (closeRequested) CloseNow();
-                                ReleaseQueue();
-                                parent.Disconnect("client closed the connection");
-                                return;
-                            }
-                            token.Got += e.BytesTransferred;
-                            if (token.Got < 5)
-                            {
-                                e.SetBuffer(token.Got, 5 - token.Got);
-                                readMore = true;
-                                break;
-                            }
-                            token.Got = 0;
-
-                            int len = token.Length = IPAddress.NetworkToHostOrder(BitConverter.ToInt32(e.Buffer, 0)) - 5;
-                            if (len < 0 || len > BUFFER_SIZE)
-                            {
-                                log.WarnFormat("Bad packet size {0} (id {1}) from {2}", len, e.Buffer[4], parent.Describe());
-                                parent.Disconnect("bad packet size " + len);
-                                return;
-                            }
-                            token.PacketBody = new byte[len];
-                            token.ID = (PacketID) e.Buffer[4];
-
-                            receiveState = ReceiveState.ReceivingBody;
-                            if (len == 0)
-                                continue;
-                            e.SetBuffer(0, len);
-                            readMore = true;
-                            break;
-
-                        case ReceiveState.ReceivingBody:
-                            if (token.Length > 0)
-                            {
-                                if (e.BytesTransferred <= 0)
-                                {
-                                    if (closeRequested) CloseNow();
-                                    ReleaseQueue();
-                                    parent.Disconnect("client closed the connection mid-packet");
-                                    return;
-                                }
-                                token.Got += e.BytesTransferred;
-                                if (token.Got < token.Length)
-                                {
-                                    e.SetBuffer(token.Got, token.Length - token.Got);
-                                    readMore = true;
-                                    break;
-                                }
-                            }
-                            token.Got = 0;
-
-                            byte[] body = token.PacketBody;
-                            PacketID id = token.ID;
-                            Buffer.BlockCopy(e.Buffer, 0, body, 0, body.Length);
-
-                            receiveState = ReceiveState.Processing;
-                            bool cont = OnPacketReceived(id, body);
-
-                            if (cont && skt.Connected)
-                            {
-                                receiveState = ReceiveState.ReceivingHdr;
-                                e.SetBuffer(0, 5);
-                                readMore = true;
-                            }
-                            break;
-                        default:
-                            throw new InvalidOperationException(e.LastOperation.ToString());
-                    }
-
-                    if (!readMore)
+                        if (closeRequested) CloseNow();
+                        ReleaseQueue();
+                        parent.Disconnect(rEnd > rStart ? "client closed the connection mid-packet" : "client closed the connection");
                         return;
+                    }
+                    rEnd += transferred;
+
+                    while (rEnd - rStart >= 5)
+                    {
+                        int len = IPAddress.NetworkToHostOrder(BitConverter.ToInt32(receiveBuff, rStart)) - 5;
+                        if (len < 0 || len > BUFFER_SIZE)
+                        {
+                            log.WarnFormat("Bad packet size {0} (id {1}) from {2}", len, receiveBuff[rStart + 4], parent.Describe());
+                            parent.Disconnect("bad packet size " + len);
+                            return;
+                        }
+                        if (rEnd - rStart - 5 < len) break;
+                        var body = new byte[len];
+                        Buffer.BlockCopy(receiveBuff, rStart + 5, body, 0, len);
+                        var id = (PacketID) receiveBuff[rStart + 4];
+                        rStart += 5 + len;
+                        if (!OnPacketReceived(id, body) || !skt.Connected)
+                            return;
+                    }
+                    if (rStart == rEnd) rStart = rEnd = 0;
+                    else if (receiveBuff.Length - rStart < 5 + BUFFER_SIZE)
+                    {
+                        Buffer.BlockCopy(receiveBuff, rStart, receiveBuff, 0, rEnd - rStart);
+                        rEnd -= rStart;
+                        rStart = 0;
+                    }
+                    if (ssl != null)
+                    {
+                        if (!TlsRead(out transferred)) return;
+                        error = SocketError.Success;
+                        continue;
+                    }
+                    e.SetBuffer(rEnd, receiveBuff.Length - rEnd);
                     if (skt.ReceiveAsync(e))
                         return;
+                    error = e.SocketError;
+                    transferred = e.BytesTransferred;
                 }
                 catch (Exception ex)
                 {
@@ -290,7 +284,7 @@ namespace wServer.networking
 
                     if (!again)
                         return;
-                    if (skt.SendAsync(e))
+                    if (IssueSend(e))
                         return;
                 }
                 catch (Exception ex)
@@ -300,12 +294,31 @@ namespace wServer.networking
                 }
             }
         }
+        private bool IssueSend(SocketAsyncEventArgs e)
+        {
+            if (ssl == null) return skt.SendAsync(e);
+            var ar = ssl.BeginWrite(e.Buffer, e.Offset, e.Count, TlsWriteDone, e);
+            if (!ar.CompletedSynchronously) return true;
+            ssl.EndWrite(ar);
+            return false;
+        }
+
+        private void TlsWriteDone(IAsyncResult ar)
+        {
+            if (ar.CompletedSynchronously) return;
+            try { ssl.EndWrite(ar); }
+            catch (Exception ex) { OnError(ex, "send"); return; }
+            SendCompleted(this, (SocketAsyncEventArgs)ar.AsyncState);
+        }
+
         private void OnError(Exception ex, string during)
         {
             if (closeRequested) CloseNow();
             ReleaseQueue();
-            var se = ex as SocketException;
-            if (se != null)
+            var se = ex as SocketException ?? ex.InnerException as SocketException;
+            if (se == null && ssl != null && ex is System.IO.IOException)
+                parent.Disconnect("TLS stream ended during " + during + ": " + ex.Message);
+            else if (se != null)
                 parent.Disconnect("socket error " + se.SocketErrorCode + " during " + during);
             else if (ex is ObjectDisposedException)
                 parent.Disconnect("socket already closed during " + during);
@@ -455,7 +468,15 @@ namespace wServer.networking
         private void ShutdownSend()
         {
             if (Interlocked.Exchange(ref sendShutDown, 1) == 1) return;
-            try { skt?.Shutdown(SocketShutdown.Send); }
+            try
+            {
+                if (ssl != null)
+                {
+                    ssl.ShutdownAsync().ContinueWith(t => { try { skt?.Shutdown(SocketShutdown.Send); } catch (Exception) { CloseNow(); } });
+                    return;
+                }
+                skt?.Shutdown(SocketShutdown.Send);
+            }
             catch (Exception) { CloseNow(); }
         }
 
@@ -464,6 +485,7 @@ namespace wServer.networking
             if (Interlocked.Exchange(ref closed, 1) == 1) return;
             closeTimer?.Dispose();
             ReleaseQueue();
+            try { ssl?.Dispose(); } catch (Exception) { }
             try { skt?.Close(); } catch (Exception) { }
             if (disposeCalled) Dispose();
         }
@@ -514,11 +536,12 @@ namespace wServer.networking
                     if (closeRequested) ShutdownSend();
                     return;
                 }
-                if (!skt.SendAsync(send))
+                if (!IssueSend(send))
                     SendCompleted(this, send);
             }
             catch (ObjectDisposedException ex) { OnError(ex, "send"); }
             catch (SocketException ex) { OnError(ex, "send"); }
+            catch (System.IO.IOException ex) { OnError(ex, "send"); }
         }
 
         private bool PrepareSend(SocketAsyncEventArgs e)
@@ -531,6 +554,7 @@ namespace wServer.networking
                 if (len > 0)
                 {
                     Written(first.Packet);
+                    NetPath.WroteId(first.Packet.ID, len);
                     sentCallbacks.Clear();
                     if (first.Callback != null) sentCallbacks.Add(first.Callback);
                     long now = TransportLimits.Now;
@@ -567,6 +591,7 @@ namespace wServer.networking
                 pendingPackets.TryDequeue(out next);
                 if (next.Callback != null) sentCallbacks.Add(next.Callback);
                 Written(next.Packet);
+                NetPath.WroteId(next.Packet.ID, more);
                 NetPath.Waited(next.At, now);
                 count++;
                 len += more;
@@ -675,22 +700,6 @@ namespace wServer.networking
             if (onLogic) wServer.realm.TickProfile.SendOnLogic += System.Diagnostics.Stopwatch.GetTimestamp() - s0;
         }
 
-        private enum ReceiveState
-        {
-            Awaiting,
-            ReceivingHdr,
-            ReceivingBody,
-            Processing
-        }
-
-        private class ReceiveToken
-        {
-            public PacketID ID;
-            public int Length;
-            public int Got;
-            public byte[] PacketBody;
-        }
-
         private enum SendState
         {
             Awaiting,
@@ -752,6 +761,7 @@ namespace wServer.networking
             if (Interlocked.Exchange(ref disposedOnce, 1) == 1) return;
             disposed = true;
             closeTimer?.Dispose();
+            try { ssl?.Dispose(); } catch (Exception) { }
             try { skt?.Close(); } catch (Exception) { }
             send?.Dispose();
             receive?.Dispose();
@@ -759,4 +769,4 @@ namespace wServer.networking
         private int disposedOnce;
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

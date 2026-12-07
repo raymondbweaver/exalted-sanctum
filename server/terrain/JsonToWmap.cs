@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using Ionic.Zlib;
 using Newtonsoft.Json;
 
 namespace terrain
@@ -17,7 +16,7 @@ namespace terrain
         public static byte[] Convert(XmlData data, string json)
         {
             var obj = JsonConvert.DeserializeObject<json_dat>(json);
-            byte[] dat = ZlibStream.UncompressBuffer(obj.data);
+            byte[] dat = Zlib.Decompress(obj.data);
 
             var tileDict = new Dictionary<short, TerrainTile>();
             for (int i = 0; i < obj.dict.Length; i++)
@@ -68,4 +67,4 @@ namespace terrain
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

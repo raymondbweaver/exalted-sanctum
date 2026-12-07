@@ -749,7 +749,14 @@ namespace ExaltedSanctum.Game
 
         private static bool IsInteractive(ObjectInfo i)
         {
-            return i != null && (i.Class == "Portal" || i.Class == "GuildHallPortal" || i.Class == "Container" || i.Class == "Merchant" || i.Class == "GuildMerchant" || i.Class == "VaultContainer" || i.Class == "PremiumVaultContainer" || i.Class == "VaultGiftContainer" || i.Class == "TemporaryGiftContainer" || i.Class == "VaultForgeContainer"
+            if (i == null) return false;
+            if (i.InteractiveKnown == 0) i.InteractiveKnown = (sbyte)(InteractiveKind(i) ? 1 : -1);
+            return i.InteractiveKnown > 0;
+        }
+
+        private static bool InteractiveKind(ObjectInfo i)
+        {
+            return (i.Class == "Portal" || i.Class == "GuildHallPortal" || i.Class == "Container" || i.Class == "Merchant" || i.Class == "GuildMerchant" || i.Class == "VaultContainer" || i.Class == "PremiumVaultContainer" || i.Class == "VaultGiftContainer" || i.Class == "TemporaryGiftContainer" || i.Class == "VaultForgeContainer"
                 || i.Class == "GuildRegister" || i.Class == "GuildBoard" || i.Class == "GuildChronicle" || i.Class == "NameChanger" || i.Class == "MarketplaceGround" || i.Class == "BloodRitualSwitcher"
                 || i.Class == "InteractiveInfoObject" || i.Id == ForgeObject || i.Id == EnchanterObject || i.Class == "Pet" || i.Class == "YardUpgrader" || i.Class == "ReskinVendor" || i.Class == "PetUpgrader" || i.Class == "QuestRewards" || i.Class == "DailyLoginRewards" || i.Class == "InformationBoard" || i.Class == "MysteryBoxGround");
         }
@@ -1170,4 +1177,4 @@ namespace ExaltedSanctum.Game
         public void Reset() { spent.Clear(); server = -1; }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

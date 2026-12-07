@@ -89,12 +89,21 @@ public class XmlData : IDisposable
         string basePath = Path.Combine(AssemblyDirectory, path);
         log.InfoFormat("Loading game data from '{0}'...", basePath);
         string[] xmls = Directory.EnumerateFiles(basePath, "*.xml", SearchOption.AllDirectories).ToArray();
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        var parsed = new XElement[xmls.Length];
+        System.Threading.Tasks.Parallel.For(0, xmls.Length, i =>
+        {
+            using (Stream stream = File.OpenRead(xmls[i]))
+                parsed[i] = XElement.Load(stream);
+        });
+        long parseMs = watch.ElapsedMilliseconds;
         for (int i = 0; i < xmls.Length; i++)
         {
             log.InfoFormat("Loading '{0}'({1}/{2})...", xmls[i], i + 1, xmls.Length);
-            using (Stream stream = File.OpenRead(xmls[i]))
-                ProcessXml(XElement.Load(stream));
+            ProcessXml(parsed[i]);
+            parsed[i] = null;
         }
+        log.InfoFormat("{0} data files parsed in {1} ms, applied in {2} ms", xmls.Length, parseMs, watch.ElapsedMilliseconds - parseMs);
         DailyQuests = DailyQuestList.Parse(dailyQuestsXml, IdToObjectType);
         LoginCalendar = LoginCalendarList.Parse(loginCalendarXml, IdToObjectType);
         ApplyEnemyExp();
@@ -248,7 +257,7 @@ public class XmlData : IDisposable
 
     public void AddObjects(XElement root)
     {
-        foreach (XElement elem in root.XPathSelectElements("//Object"))
+        foreach (XElement elem in root.Descendants("Object"))
         {
             if (elem.Element("Class") == null) continue;
             string cls = elem.Element("Class").Value;
@@ -321,7 +330,7 @@ public class XmlData : IDisposable
 
     public void AddGrounds(XElement root)
     {
-        foreach (XElement elem in root.XPathSelectElements("//Ground"))
+        foreach (XElement elem in root.Descendants("Ground"))
         {
             string id = elem.Attribute("id").Value;
 
@@ -686,4 +695,4 @@ public class FameBonusDesc
     public bool FirstCharacter;
     public int[] Stats, Thresholds;
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

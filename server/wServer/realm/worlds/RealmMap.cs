@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
-using Ionic.Zlib;
 using log4net;
 using Newtonsoft.Json;
 using wServer.realm.terrain;
@@ -82,7 +81,7 @@ namespace wServer.realm.worlds
                     loadedName = name;
                     log.InfoFormat("Realm map {0} read and converted in {1} ms", path, watch.ElapsedMilliseconds);
                 }
-                return new MemoryStream(wmap, false);
+                return new MemoryStream(wmap, 0, wmap.Length, false, true);
             }
         }
 
@@ -94,8 +93,8 @@ namespace wServer.realm.worlds
                 return null;
             }
             var read = JsonConvert.DeserializeObject<Biomes>(File.ReadAllText(path));
-            read.biome = ZlibStream.UncompressBuffer(read.biome);
-            if (read.own != null) read.own = ZlibStream.UncompressBuffer(read.own);
+            read.biome = Zlib.Decompress(read.biome);
+            if (read.own != null) read.own = Zlib.Decompress(read.own);
             return read;
         }
 
@@ -147,4 +146,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

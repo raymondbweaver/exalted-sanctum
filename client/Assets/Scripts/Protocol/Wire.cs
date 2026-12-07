@@ -49,6 +49,30 @@ namespace ExaltedSanctum.Protocol
         }
         public uint ReadUInt32() { return (uint)ReadInt32(); }
 
+        public int ReadCompressed()
+        {
+            int b = ReadByte();
+            bool negative = (b & 0x40) != 0;
+            long v = b & 0x3F;
+            int shift = 6;
+            while ((b & 0x80) != 0)
+            {
+                if (shift > 27) throw new InvalidDataException("a compressed int longer than 5 bytes");
+                b = ReadByte();
+                v |= (long)(b & 0x7F) << shift;
+                shift += 7;
+            }
+            if (negative) v = -v;
+            if (v < int.MinValue || v > int.MaxValue) throw new InvalidDataException("a compressed int past 32 bits");
+            return (int)v;
+        }
+
+        public int ReadCount(int count, int elementBytes)
+        {
+            if (count < 0 || (long)count * elementBytes > end - pos) throw new InvalidDataException("count " + count + " is more than the packet holds");
+            return count;
+        }
+
         public float ReadSingle()
         {
             return new Bits { I = ReadInt32() }.F;
@@ -102,6 +126,20 @@ namespace ExaltedSanctum.Protocol
         }
         public void Write(uint v) { Write((int)v); }
 
+        public void WriteCompressed(int v)
+        {
+            uint m = v < 0 ? (uint)(-(long)v) : (uint)v;
+            int b = (int)(m & 0x3F) | (v < 0 ? 0x40 : 0);
+            m >>= 6;
+            while (m != 0)
+            {
+                ms.WriteByte((byte)(b | 0x80));
+                b = (int)(m & 0x7F);
+                m >>= 7;
+            }
+            ms.WriteByte((byte)b);
+        }
+
         public void Write(float v) { Write(new FloatBits { F = v }.I); }
 
         [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Explicit)]
@@ -130,4 +168,4 @@ namespace ExaltedSanctum.Protocol
         public byte[] ToArray() { return ms.ToArray(); }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

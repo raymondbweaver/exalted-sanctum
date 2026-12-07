@@ -49,9 +49,9 @@ namespace wServer
                 TlsFront.Accept(Manager, cliSkt);
         }
 
-        internal static void Start(RealmManager manager, Socket skt, string remoteAddress)
+        internal static void Start(RealmManager manager, Socket skt, string remoteAddress, System.Net.Security.SslStream ssl = null)
         {
-            var client = new Client(manager, skt, remoteAddress);
+            var client = new Client(manager, skt, remoteAddress, ssl);
             log.InfoFormat("Accepted conn {0} from {1}{2}", client.ConnId, client.RemoteAddress, remoteAddress != null ? " (TLS)" : "");
             client.BeginProcess();
         }
@@ -65,4 +65,4 @@ namespace wServer
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

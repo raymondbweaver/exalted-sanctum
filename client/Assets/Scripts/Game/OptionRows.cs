@@ -98,6 +98,7 @@ namespace ExaltedSanctum.Game
             v.Add(C("HP Bars", "hpBars", HpBars));
             v.Add(T("Performance Readout", GameClient.PerfReadoutOption, false));
             v.Add(H("Quality"));
+            v.Add(C("Graphics Quality", GraphicsPreset.Option, GraphicsPreset.Names, GraphicsPreset.Default));
             v.Add(T("Extended Field of View", WorldView.WideViewOption, true));
             v.Add(H("Particles"));
             v.Add(TI("Particles Master", "noParticles"));
@@ -118,9 +119,9 @@ namespace ExaltedSanctum.Game
             if (name == "master") AudioListener.volume = Options.Float("master", AudioManager.DefaultMaster) / 100f;
             else if (name == VideoSettings.WindowOption || name == "res" || name == VideoSettings.FrameCapOption || name == VideoSettings.VSyncOption) VideoSettings.OptionChanged(name);
             else if (name == "camPreset") WorldView.Yaw = Options.DefaultYaw;
-            else if (name == "lowQuality") GameMenu.ApplyQuality();
+            else if (name == "lowQuality" || name == GraphicsPreset.Option) GameMenu.ApplyQuality();
             else if (name == WorldView.SetSkinsOption && WorldView.Current != null) WorldView.Current.RefreshLooks();
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

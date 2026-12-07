@@ -17,7 +17,13 @@ namespace server
     {
         protected static readonly ILog log = LogManager.GetLogger(typeof(RequestHandler));
         
-        private static readonly Dictionary<UriTemplate, Type> handlers = new Dictionary<UriTemplate, Type>();
+        private static readonly Dictionary<string, Type> handlers = new Dictionary<string, Type>(StringComparer.OrdinalIgnoreCase);
+
+        private static string RoutePath(string path)
+        {
+            path = path.TrimEnd('/');
+            return path.Length == 0 ? "/" : path;
+        }
 
         internal static void LoadHandlers()
         {
@@ -36,7 +42,7 @@ namespace server
                         log.Warn($"Not supported handler found: {t.Name}");
                         continue;
                     }
-                    handlers.Add((attr as HttpUrlRequestAttribute).Uri, t);
+                    handlers.Add(RoutePath((attr as HttpUrlRequestAttribute).Uri), t);
                     if (log.IsDebugEnabled) log.Debug($"Handler registered: {t.Name} - URL: {(attr as HttpUrlRequestAttribute).Uri}");
                 }
             }
@@ -45,12 +51,12 @@ namespace server
 
         public static Type GetHandlerType(HttpListenerRequest request)
         {
-            return handlers.Where(kvp => kvp.Key.Match(new Uri(request.Url.GetLeftPart(UriPartial.Authority)), request.Url) != null).Select(kvp => kvp.Value).FirstOrDefault();
+            return handlers.TryGetValue(RoutePath(Uri.UnescapeDataString(request.Url.AbsolutePath)), out var type) ? type : null;
         }
 
         public static RequestHandler GetHandler(HttpListenerContext context)
         {
-            var handlerType = handlers.Where(kvp => kvp.Key.Match(new Uri(context.Request.Url.GetLeftPart(UriPartial.Authority)), context.Request.Url) != null).Select(kvp => kvp.Value).FirstOrDefault();
+            var handlerType = GetHandlerType(context.Request);
             if (handlerType == null) return null;
             var handler = (RequestHandler)Activator.CreateInstance(handlerType);
             handler.Init(context);
@@ -345,14 +351,14 @@ namespace server
     [AttributeUsage(AttributeTargets.Class, AllowMultiple = true)]
     public class HttpUrlRequestAttribute : Attribute
     {
-        public UriTemplate Uri { get; }
+        public string Uri { get; }
         public bool RequiresAuth { get; }
 
         public HttpUrlRequestAttribute(string requestUrl, bool requiresAuth = false)
         {
-            Uri = new UriTemplate(requestUrl);
+            Uri = requestUrl;
             RequiresAuth = requiresAuth;
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

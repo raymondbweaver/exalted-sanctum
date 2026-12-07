@@ -9,7 +9,7 @@ using System.Web;
 using System.Xml;
 using System.Xml.Serialization;
 using db;
-using MySql.Data.MySqlClient;
+using MySqlConnector;
 
 namespace server.@char
 {
@@ -111,7 +111,7 @@ namespace server.@char
                         if (open) unrestricted.Add(s);
                     }
                 }
-                history = db.ReadClassStates(acc);
+                history = acc.Stats?.ClassStates ?? db.ReadClassStates(acc);
             }
             ret.RemoveAll(c => Array.IndexOf(classes, c.Class) < 0);
             foreach (string s in classes)
@@ -248,4 +248,4 @@ namespace server.@char
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

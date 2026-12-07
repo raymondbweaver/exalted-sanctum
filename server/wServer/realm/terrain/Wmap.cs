@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using Ionic.Zlib;
 using wServer.realm.entities;
 
 namespace wServer.realm.terrain
@@ -46,16 +45,15 @@ namespace wServer.realm.terrain
 
     public struct WmapTile
     {
-        public byte Elevation;
         public int ObjId;
+        private int nameIndex;
         public ushort ObjType;
+        public ushort TileId;
+        private ushort descType;
+        public byte Elevation;
         public TileRegion Region;
         public WmapTerrain Terrain;
-        public ushort TileId;
         public byte UpdateCount;
-
-        private int nameIndex;
-        private ushort descType;
         private static readonly ObjectDesc[] descs = new ObjectDesc[ushort.MaxValue + 1];
         private static string[] names = { null };
         private static readonly Dictionary<string, int> nameIndices = new Dictionary<string, int>();
@@ -181,7 +179,7 @@ namespace wServer.realm.terrain
         public Dictionary<TileRegion, List<IntPoint>> Regions = new Dictionary<TileRegion, List<IntPoint>>();
 
         private Tuple<IntPoint, ushort, string>[] entities;
-        private WmapTile[,] tiles;
+        private WmapTile[] tiles;
 
         public Wmap(XmlData dat)
         {
@@ -193,14 +191,21 @@ namespace wServer.realm.terrain
 
         public WmapTile this[int x, int y]
         {
-            get { return tiles[x, y]; }
+            get { return tiles[Index(x, y)]; }
             set
             {
-                ushort was = tiles[x, y].TileId;
+                int i = Index(x, y);
+                ushort was = tiles[i].TileId;
                 if (was != value.TileId) Changed(x, y, was);
-                tiles[x, y] = value;
+                tiles[i] = value;
                 Version++;
             }
+        }
+
+        private int Index(int x, int y)
+        {
+            if ((uint)x >= (uint)Width || (uint)y >= (uint)Height) throw new IndexOutOfRangeException();
+            return x + y * Width;
         }
 
         public int Version { get; private set; }
@@ -253,168 +258,88 @@ namespace wServer.realm.terrain
         public int Load(Stream stream, int idBase)
         {
             int ver = stream.ReadByte();
-            using (var rdr = new BinaryReader(new ZlibStream(stream, CompressionMode.Decompress)))
+            if (ver < 0 || ver > 3) throw new NotSupportedException("WMap version " + ver);
+            byte[] buf;
+            int pos, end;
+            if (ver == 3)
             {
-                if (ver == 0) return LoadV0(rdr, idBase);
-                if (ver == 1) return LoadV1(rdr, idBase);
-                if (ver == 2) return LoadV2(rdr, idBase);
-                throw new NotSupportedException("WMap version " + ver);
-            }
-        }
-
-        private int LoadV0(BinaryReader reader, int idBase)
-        {
-            var dict = new List<WmapTile>();
-            short c = reader.ReadInt16();
-            for (short i = 0; i < c; i++)
-            {
-                var tile = new WmapTile();
-                tile.TileId = reader.ReadUInt16();
-                string obj = reader.ReadString();
-                tile.ObjType = ObjTypeOf(obj);
-                tile.Name = reader.ReadString();
-                tile.Terrain = (WmapTerrain) reader.ReadByte();
-                tile.Region = (TileRegion) reader.ReadByte();
-                ObjectDesc od;
-                dat.ObjectDescs.TryGetValue(tile.ObjType, out od);
-                tile.ObjectDesc = od;
-                dict.Add(tile);
-            }
-            Width = reader.ReadInt32();
-            Height = reader.ReadInt32();
-            tiles = new WmapTile[Width, Height];
-            Version++;
-            int enCount = 0;
-            var entities = new List<Tuple<IntPoint, ushort, string>>();
-            for (int y = 0; y < Height; y++)
-                for (int x = 0; x < Width; x++)
+                var ms = stream as MemoryStream;
+                ArraySegment<byte> seg;
+                if (ms != null && ms.TryGetBuffer(out seg)) { buf = seg.Array; pos = seg.Offset + (int)ms.Position; end = seg.Offset + seg.Count; }
+                else
                 {
-                    WmapTile tile = dict[reader.ReadInt16()];
-                    tile.UpdateCount = 1;
-
-                    var desc = tile.ObjectDesc;
-                    if (tile.ObjType != 0 &&
-                        (!dat.ObjectDescs.TryGetValue(tile.ObjType, out desc) ||
-                         !desc.Static || desc.Enemy))
-                    {
-                        entities.Add(new Tuple<IntPoint, ushort, string>(new IntPoint(x, y), tile.ObjType, tile.Name));
-                        tile.ObjType = 0;
-                    }
-
-                    if (tile.ObjType != 0)
-                    {
-                        enCount++;
-                        tile.ObjId = idBase + enCount;
-                    }
-
-                    tiles[x, y] = tile;
-                    AddRegion(tile.Region, x, y);
+                    var copy = new MemoryStream();
+                    stream.CopyTo(copy);
+                    buf = copy.GetBuffer(); pos = 0; end = (int)copy.Length;
                 }
-            this.entities = entities.ToArray();
-            return enCount;
-        }
-
-        private int LoadV1(BinaryReader reader, int idBase)
-        {
-            var dict = new List<WmapTile>();
-            short c = reader.ReadInt16();
-            for (short i = 0; i < c; i++)
-            {
-                var tile = new WmapTile();
-                tile.TileId = reader.ReadUInt16();
-                string obj = reader.ReadString();
-                tile.ObjType = ObjTypeOf(obj);
-                tile.Name = reader.ReadString();
-                tile.Terrain = (WmapTerrain) reader.ReadByte();
-                tile.Region = (TileRegion) reader.ReadByte();
-                tile.Elevation = reader.ReadByte();
-                ObjectDesc od;
-                dat.ObjectDescs.TryGetValue(tile.ObjType, out od);
-                tile.ObjectDesc = od;
-                dict.Add(tile);
             }
-            Width = reader.ReadInt32();
-            Height = reader.ReadInt32();
-            tiles = new WmapTile[Width, Height];
-            Version++;
-            int enCount = 0;
-            var entities = new List<Tuple<IntPoint, ushort, string>>();
-            for (int y = 0; y < Height; y++)
-                for (int x = 0; x < Width; x++)
+            else
+            {
+                var raw = new MemoryStream();
+                using (var z = new System.IO.Compression.ZLibStream(stream, System.IO.Compression.CompressionMode.Decompress)) z.CopyTo(raw, 1 << 16);
+                buf = raw.GetBuffer(); pos = 0; end = (int)raw.Length;
+            }
+            using (var reader = new BinaryReader(new MemoryStream(buf, pos, end - pos, false)))
+            {
+                var dict = new List<WmapTile>();
+                short c = reader.ReadInt16();
+                for (short i = 0; i < c; i++)
                 {
-                    WmapTile tile = dict[reader.ReadInt16()];
-                    tile.UpdateCount = 1;
-
-                    var desc = tile.ObjectDesc;
-                    if (tile.ObjType != 0 &&
-                        (!dat.ObjectDescs.TryGetValue(tile.ObjType, out desc) ||
-                         !desc.Static || desc.Enemy))
-                    {
-                        entities.Add(new Tuple<IntPoint, ushort, string>(new IntPoint(x, y), tile.ObjType, tile.Name));
-                        tile.ObjType = 0;
-                    }
-
-                    if (tile.ObjType != 0)
-                    {
-                        enCount++;
-                        tile.ObjId = idBase + enCount;
-                    }
-
-                    tiles[x, y] = tile;
-                    AddRegion(tile.Region, x, y);
+                    var tile = new WmapTile();
+                    tile.TileId = reader.ReadUInt16();
+                    string obj = reader.ReadString();
+                    tile.ObjType = ObjTypeOf(obj);
+                    tile.Name = reader.ReadString();
+                    tile.Terrain = (WmapTerrain) reader.ReadByte();
+                    tile.Region = (TileRegion) reader.ReadByte();
+                    if (ver == 1) tile.Elevation = reader.ReadByte();
+                    ObjectDesc od;
+                    dat.ObjectDescs.TryGetValue(tile.ObjType, out od);
+                    tile.ObjectDesc = od;
+                    dict.Add(tile);
                 }
-            this.entities = entities.ToArray();
-            return enCount;
+                Width = reader.ReadInt32();
+                Height = reader.ReadInt32();
+                return ReadTiles(buf, pos + (int)reader.BaseStream.Position, end, dict, ver >= 2, idBase);
+            }
         }
 
-        private int LoadV2(BinaryReader reader, int idBase)
+        private int ReadTiles(byte[] buf, int pos, int end, List<WmapTile> dict, bool elevation, int idBase)
         {
-            var dict = new List<WmapTile>();
-            short c = reader.ReadInt16();
-            for (short i = 0; i < c; i++)
+            int stride = elevation ? 3 : 2;
+            if ((long)Width * Height * stride > end - pos) throw new EndOfStreamException("WMap: the squares end early");
+            int n = dict.Count;
+            var entry = new WmapTile[n];
+            var isEntity = new bool[n];
+            var visit = new bool[n];
+            for (int i = 0; i < n; i++)
             {
-                var tile = new WmapTile();
-                tile.TileId = reader.ReadUInt16();
-                string obj = reader.ReadString();
-                tile.ObjType = ObjTypeOf(obj);
-                tile.Name = reader.ReadString();
-                tile.Terrain = (WmapTerrain) reader.ReadByte();
-                tile.Region = (TileRegion) reader.ReadByte();
-                ObjectDesc od;
-                dat.ObjectDescs.TryGetValue(tile.ObjType, out od);
-                tile.ObjectDesc = od;
-                dict.Add(tile);
+                WmapTile t = dict[i];
+                ObjectDesc desc;
+                isEntity[i] = t.ObjType != 0 && (!dat.ObjectDescs.TryGetValue(t.ObjType, out desc) || !desc.Static || desc.Enemy);
+                visit[i] = t.ObjType != 0 || t.Region != TileRegion.None;
+                t.UpdateCount = 1;
+                if (isEntity[i]) t.ObjType = 0;
+                entry[i] = t;
             }
-            Width = reader.ReadInt32();
-            Height = reader.ReadInt32();
-            tiles = new WmapTile[Width, Height];
+            int w = Width, h = Height;
+            tiles = new WmapTile[w * h];
             Version++;
             int enCount = 0;
             var entities = new List<Tuple<IntPoint, ushort, string>>();
-            for (int y = 0; y < Height; y++)
-                for (int x = 0; x < Width; x++)
+            for (int y = 0, k = 0, p = pos; y < h; y++)
+                for (int x = 0; x < w; x++, k++, p += stride)
                 {
-                    WmapTile tile = dict[reader.ReadInt16()];
-                    tile.UpdateCount = 1;
-                    tile.Elevation = reader.ReadByte();
-
-                    var desc = tile.ObjectDesc;
-                    if (tile.ObjType != 0 &&
-                        (!dat.ObjectDescs.TryGetValue(tile.ObjType, out desc) ||
-                         !desc.Static || desc.Enemy))
+                    int i = (short)(buf[p] | (buf[p + 1] << 8));
+                    WmapTile t = entry[i];
+                    if (elevation) t.Elevation = buf[p + 2];
+                    if (visit[i])
                     {
-                        entities.Add(new Tuple<IntPoint, ushort, string>(new IntPoint(x, y), tile.ObjType, tile.Name));
-                        tile.ObjType = 0;
+                        if (isEntity[i]) entities.Add(new Tuple<IntPoint, ushort, string>(new IntPoint(x, y), dict[i].ObjType, t.Name));
+                        else if (t.ObjType != 0) t.ObjId = idBase + ++enCount;
+                        AddRegion(t.Region, x, y);
                     }
-
-                    if (tile.ObjType != 0)
-                    {
-                        enCount++;
-                        tile.ObjId = idBase + enCount;
-                    }
-
-                    tiles[x, y] = tile;
-                    AddRegion(tile.Region, x, y);
+                    tiles[k] = t;
                 }
             this.entities = entities.ToArray();
             return enCount;
@@ -488,4 +413,4 @@ namespace wServer.realm.terrain
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

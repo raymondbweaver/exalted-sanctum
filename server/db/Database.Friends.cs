@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Security;
 using System.Text;
-using MySql.Data.MySqlClient;
+using MySqlConnector;
 
 #endregion
 
@@ -156,7 +156,7 @@ namespace db
                         int seen = rdr.GetOrdinal("lastSeen");
                         DateTime last;
                         try { last = rdr.IsDBNull(seen) ? DateTime.MinValue : rdr.GetDateTime(seen); }
-                        catch (MySql.Data.Types.MySqlConversionException) { last = DateTime.MinValue; }
+                        catch (InvalidCastException) { last = DateTime.MinValue; }
                         if (last > DateTime.MinValue)
                             xml.Append("<LastLogin>").Append(last.ToString("yyyy-MM-dd HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture)).Append("</LastLogin>");
                         AppendCharacter(xml, rdr);
@@ -199,4 +199,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

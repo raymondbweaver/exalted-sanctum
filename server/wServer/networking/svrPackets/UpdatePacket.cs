@@ -20,44 +20,45 @@ namespace wServer.networking.svrPackets
 
         protected override void Read(NReader rdr)
         {
-            Tiles = new TileData[rdr.ReadInt16()];
+            Tiles = new TileData[rdr.ReadCountCompressed(4)];
+            int x = 0, y = 0;
             for (int i = 0; i < Tiles.Length; i++)
             {
-                Tiles[i] = new TileData
-                {
-                    X = rdr.ReadInt16(),
-                    Y = rdr.ReadInt16(),
-                    Tile = (Tile) rdr.ReadUInt16()
-                };
+                x += rdr.ReadCompressed();
+                y += rdr.ReadCompressed();
+                Tiles[i] = new TileData { X = (short) x, Y = (short) y, Tile = (Tile) rdr.ReadUInt16() };
             }
 
-            NewObjects = new ObjectDef[rdr.ReadInt16()];
+            NewObjects = new ObjectDef[rdr.ReadCountCompressed(12)];
             for (int i = 0; i < NewObjects.Length; i++)
                 NewObjects[i] = ObjectDef.Read(rdr);
 
-            RemovedObjectIds = new int[rdr.ReadInt16()];
+            RemovedObjectIds = new int[rdr.ReadCountCompressed(1)];
             for (int i = 0; i < RemovedObjectIds.Length; i++)
-                RemovedObjectIds[i] = rdr.ReadInt32();
+                RemovedObjectIds[i] = rdr.ReadCompressed();
         }
 
         protected override void Write(NWriter wtr)
         {
-            wtr.Write((short) Tiles.Length);
+            wtr.WriteCompressed(Tiles.Length);
+            int x = 0, y = 0;
             foreach (TileData i in Tiles)
             {
-                wtr.Write(i.X);
-                wtr.Write(i.Y);
+                wtr.WriteCompressed(i.X - x);
+                wtr.WriteCompressed(i.Y - y);
                 wtr.Write((ushort) i.Tile);
+                x = i.X;
+                y = i.Y;
             }
-            wtr.Write((short) NewObjects.Length);
+            wtr.WriteCompressed(NewObjects.Length);
             foreach (ObjectDef i in NewObjects)
             {
                 i.Write(wtr);
             }
-            wtr.Write((short) RemovedObjectIds.Length);
+            wtr.WriteCompressed(RemovedObjectIds.Length);
             foreach (int i in RemovedObjectIds)
             {
-                wtr.Write(i);
+                wtr.WriteCompressed(i);
             }
         }
 
@@ -69,4 +70,4 @@ namespace wServer.networking.svrPackets
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

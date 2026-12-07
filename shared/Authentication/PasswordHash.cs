@@ -53,10 +53,47 @@ namespace ExaltedSanctum.Authentication
 #if NET8_0_OR_GREATER
             return Rfc2898DeriveBytes.Pbkdf2(Encoding.UTF8.GetBytes(password), salt, iterations, HashAlgorithmName.SHA512, 32);
 #else
+            byte[] key = Cng.Pbkdf2(Encoding.UTF8.GetBytes(password), salt, iterations);
+            if (key != null) return key;
             using (var derive = new Rfc2898DeriveBytes(password, salt, iterations, HashAlgorithmName.SHA512))
                 return derive.GetBytes(32);
 #endif
         }
+
+#if !NET8_0_OR_GREATER
+        private static class Cng
+        {
+            [System.Runtime.InteropServices.DllImport("bcrypt.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+            private static extern int BCryptOpenAlgorithmProvider(out IntPtr algorithm, string algId, string implementation, uint flags);
+
+            [System.Runtime.InteropServices.DllImport("bcrypt.dll")]
+            private static extern int BCryptDeriveKeyPBKDF2(IntPtr prf, byte[] password, int passwordLength, byte[] salt, int saltLength,
+                ulong iterations, byte[] derivedKey, int derivedKeyLength, uint flags);
+
+            private const uint HmacFlag = 0x8;
+            private static readonly object gate = new object();
+            private static IntPtr sha512;
+            private static bool failed;
+
+            public static byte[] Pbkdf2(byte[] password, byte[] salt, int iterations)
+            {
+                IntPtr prf;
+                lock (gate)
+                {
+                    if (failed) return null;
+                    if (sha512 == IntPtr.Zero)
+                    {
+                        try { if (BCryptOpenAlgorithmProvider(out sha512, "SHA512", null, HmacFlag) != 0) sha512 = IntPtr.Zero; }
+                        catch (Exception) { sha512 = IntPtr.Zero; }
+                        if (sha512 == IntPtr.Zero) { failed = true; return null; }
+                    }
+                    prf = sha512;
+                }
+                var key = new byte[32];
+                return BCryptDeriveKeyPBKDF2(prf, password.Length == 0 ? new byte[1] : password, password.Length, salt, salt.Length, (ulong)iterations, key, key.Length, 0) == 0 ? key : null;
+            }
+        }
+#endif
 
         [MethodImpl(MethodImplOptions.NoInlining | MethodImplOptions.NoOptimization)]
         private static bool Equal(byte[] left, byte[] right)
@@ -88,4 +125,4 @@ namespace ExaltedSanctum.Authentication
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

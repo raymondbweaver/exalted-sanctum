@@ -92,10 +92,7 @@ namespace wServer.realm
 
         private void CountHeroes()
         {
-            int n = 0;
-            foreach (var kv in world.Enemies)
-                if (IsHeroOfOryx(kv.Value.ObjectDesc)) n++;
-            HeroesLeft = n;
+            HeroesLeft = world.HeroesOfOryx;
         }
 
         public Oryx(GameWorld world)
@@ -1453,4 +1450,4 @@ namespace wServer.realm
         #endregion
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

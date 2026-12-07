@@ -32,6 +32,13 @@ namespace ExaltedSanctum.Game
             return string.Format(CultureInfo.InvariantCulture, "{0}|{1}|{2:x16}|{3}", Format, stamp, h, names.Length);
         }
 
+        public static string KeyOfBuild(string[] names, string stamp)
+        {
+            ulong h = 14695981039346656037UL;
+            for (int i = 0; i < names.Length; i++) h = Mix(h, StableHash(names[i]));
+            return string.Format(CultureInfo.InvariantCulture, "{0}|{1}|packs {2:x16}|{3}", Format, stamp, h, names.Length);
+        }
+
         private static ulong Mix(ulong h, ulong v)
         {
             h ^= v; h *= 0x100000001B3UL;
@@ -794,4 +801,4 @@ namespace ExaltedSanctum.Game
         private static string Show(object v) { return v == null ? "null" : v is string ? "\"" + v + "\"" : Convert.ToString(v, CultureInfo.InvariantCulture); }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

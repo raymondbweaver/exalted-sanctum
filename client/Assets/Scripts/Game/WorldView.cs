@@ -425,8 +425,11 @@ namespace ExaltedSanctum.Game
             cam.projectionMatrix = ortho * shear;
             priorityStep = 8f * PriorityPixels / (UnityEngine.Screen.height / (2f * size));
             Shader.SetGlobalFloat("_SpriteOutlinePixels", Mathf.Round(UnityEngine.Screen.height / (2f * size) / 47.06f));
-            if (Options.Bool("drawShadows", true)) Shader.DisableKeyword("ROTMG_NO_SHADOW"); else Shader.EnableKeyword("ROTMG_NO_SHADOW");
+            bool halos = GraphicsPreset.Halos;
+            if (halos != halosShown || !halosSet) { halosShown = halos; halosSet = true; if (halos) Shader.DisableKeyword("ROTMG_NO_SHADOW"); else Shader.EnableKeyword("ROTMG_NO_SHADOW"); }
         }
+
+        private static bool halosShown, halosSet;
 
         public static void AimSmall(Camera cam, Vector3 target, float w, float h)
         {
@@ -1660,6 +1663,7 @@ namespace ExaltedSanctum.Game
                 o.Go.transform.localScale = Vector3.one * ObjectScale(o);
                 o.Renderer.sprite = sp;
                 o.BaseSprite = sp;
+                o.Renderer.forceRenderingOff = Blank(sp);
                 o.Renderer.sortingOrder = FloorOrder + o.Info.DrawOnGroundOrder;
             }
             else if (sp != null && o.Info != null && !string.IsNullOrEmpty(o.Info.Model) && ModelData.Get(o.Info.Model) != null)
@@ -1994,7 +1998,7 @@ namespace ExaltedSanctum.Game
                 case 3: b.Text = left + " left!"; b.Sprite = "speech_merchant_red"; b.Ink = Hex(0xFC8642); break;
                 default: b.Text = off + "% off!"; b.Sprite = "speech_merchant_green"; b.Ink = Hex(0xFFFF8F); break;
             }
-            Balloons.RemoveAll(x => x.Owner == shop);
+            for (int i = Balloons.Count - 1; i >= 0; i--) if (Balloons[i].Owner == shop) Balloons.RemoveAt(i);
             Balloons.Add(b);
         }
 
@@ -2208,6 +2212,7 @@ namespace ExaltedSanctum.Game
             var drawn = Padded(sprite);
             if (sunkRows > 0) drawn = Sunk(drawn, sunkRows + Pad * TexelScale(sprite));
             o.Renderer.sprite = drawn;
+            o.Renderer.forceRenderingOff = Blank(sprite);
             if (o.StyleShown != 0) o.LookApplied = false;
             var m = SpriteMaterial(sprite);
             if (o.Renderer.sharedMaterial != m) o.Renderer.sharedMaterial = m;
@@ -2231,6 +2236,33 @@ namespace ExaltedSanctum.Game
             m.SetFloat("_FlashAmount", 0f);
             spriteMaterials[key] = m;
             return m;
+        }
+
+        private static readonly Dictionary<Sprite, bool> blank = new Dictionary<Sprite, bool>();
+
+        internal static bool Blank(Sprite sp)
+        {
+            if (sp == null) return false;
+            bool b;
+            if (blank.TryGetValue(sp, out b)) return b;
+            b = false;
+            try
+            {
+                var t = sp.texture;
+                var r = sp.textureRect;
+                int w = t.width, x0 = Mathf.FloorToInt(r.x), y0 = Mathf.FloorToInt(r.y), x1 = Mathf.CeilToInt(r.xMax), y1 = Mathf.CeilToInt(r.yMax);
+                if (t.format == TextureFormat.RGBA32 && t.isReadable)
+                {
+                    var px = t.GetPixelData<Color32>(0);
+                    b = true;
+                    for (int y = y0; y < y1 && b; y++)
+                        for (int x = x0; x < x1; x++)
+                            if (px[y * w + x].a != 0) { b = false; break; }
+                }
+            }
+            catch (System.Exception) { b = false; }
+            blank[sp] = b;
+            return b;
         }
 
         private static readonly Dictionary<Sprite, Sprite> outlined = new Dictionary<Sprite, Sprite>();
@@ -2564,4 +2596,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

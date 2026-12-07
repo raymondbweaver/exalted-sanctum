@@ -27,18 +27,16 @@ namespace wServer.logic
 
         public bool Tick(Entity host, RealmTime time)
         {
+            var storage = host.StateStorage;
             object state;
-            if (!host.StateStorage.TryGetValue(this, out state))
-                state = null;
+            bool had = storage.TryGetValue(this, out state);
+            object before = state;
 
             bool ret = TickCore(host, time, ref state);
             if (ret)
                 host.SwitchTo(Next());
 
-            if (state == null)
-                host.StateStorage.Remove(this);
-            else
-                host.StateStorage[this] = state;
+            Behavior.Store(storage, this, had, before, state);
             return ret;
         }
 
@@ -46,16 +44,14 @@ namespace wServer.logic
 
         public void OnStateEntry(Entity host, RealmTime time)
         {
+            var storage = host.StateStorage;
             object state;
-            if (!host.StateStorage.TryGetValue(this, out state))
-                state = null;
+            bool had = storage.TryGetValue(this, out state);
+            object before = state;
 
             OnStateEntry(host, time, ref state);
 
-            if (state == null)
-                host.StateStorage.Remove(this);
-            else
-                host.StateStorage[this] = state;
+            Behavior.Store(storage, this, had, before, state);
         }
 
         protected internal virtual void OnStateEntry(Entity host, RealmTime time, ref object state)
@@ -70,4 +66,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

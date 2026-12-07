@@ -32,6 +32,17 @@ namespace wServer.networking
             Interlocked.Add(ref Packets, packets);
         }
 
+        private static readonly long[] idBytes = new long[256];
+        private static readonly int[] idCount = new int[256];
+
+        public static void WroteId(PacketID id, int bytes)
+        {
+            Interlocked.Add(ref idBytes[(byte)id], bytes);
+            Interlocked.Increment(ref idCount[(byte)id]);
+        }
+
+        private static TimeSpan cpuAt = Process.GetCurrentProcess().TotalProcessorTime;
+
         public static void Waited(long queuedAt, long now)
         {
             long ms = (now - queuedAt) * 1000 / Stopwatch.Frequency;
@@ -51,6 +62,28 @@ namespace wServer.networking
             long qh = Interlocked.Exchange(ref held, 0), ql = Interlocked.Exchange(ref logicNow, 0), qo = Interlocked.Exchange(ref otherThread, 0);
             var ids = new int[notHeld.Length];
             for (int i = 0; i < ids.Length; i++) ids[i] = Interlocked.Exchange(ref notHeld[i], 0);
+            var byId = new long[idBytes.Length];
+            var nById = new int[idCount.Length];
+            for (int i = 0; i < byId.Length; i++) { byId[i] = Interlocked.Exchange(ref idBytes[i], 0); nById[i] = Interlocked.Exchange(ref idCount[i], 0); }
+            var cpuNow = Process.GetCurrentProcess().TotalProcessorTime;
+            double cpuMs = (cpuNow - cpuAt).TotalMilliseconds, windowS = (now - windowStart) / (double)Stopwatch.Frequency;
+            cpuAt = cpuNow;
+            if (connTicks > 0 && w > 0)
+            {
+                double conns = connTicks / (double)Math.Max(1, ticks);
+                var kinds = new System.Text.StringBuilder();
+                for (int k = 0; k < 8; k++)
+                {
+                    int best = -1;
+                    for (int i = 0; i < byId.Length; i++) if (byId[i] > 0 && (best < 0 || byId[i] > byId[best])) best = i;
+                    if (best < 0) break;
+                    kinds.Append(kinds.Length > 0 ? ", " : "").Append((PacketID)best).Append(' ').Append((byId[best] / (double)connTicks).ToString("F0"))
+                        .Append(" (").Append((nById[best] / (double)connTicks).ToString("F2")).Append(')');
+                    byId[best] = 0;
+                }
+                log.InfoFormat("[perf] net bytes by id: per tick per connection {0} (bytes, packets); {1:F0} bytes a second per connection; process CPU {2:F1} ms a second, {3:F2} ms a second per connection",
+                    kinds, b / Math.Max(0.001, windowS) / Math.Max(1, conns), cpuMs / Math.Max(0.001, windowS), cpuMs / Math.Max(0.001, windowS) / Math.Max(1, conns));
+            }
             if (connTicks > 0 && w > 0)
             {
                 double ct = connTicks, q = Math.Max(1, qh + ql + qo);
@@ -83,4 +116,4 @@ namespace wServer.networking
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

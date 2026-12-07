@@ -298,7 +298,7 @@ namespace wServer.realm
                     int realms = Manager.Monitor.OpenRealms().Length;
                     log.InfoFormat("[perf] logic thread busy per tick: avg {0:F1} ms, median {1} ms, 95th {2} ms, max {3} ms of {4} ms | realms open: {5} | memory: GC heap {6} MB, working set {7} MB",
                         perfBusy.Average(), perfBusy[perfBusy.Count / 2], perfBusy[(perfBusy.Count * 95) / 100], perfBusy[perfBusy.Count - 1], MsPT, realms,
-                        GC.GetTotalMemory(false) >> 20, Process.GetCurrentProcess().WorkingSet64 >> 20);
+                        GC.GetTotalMemory(false) >> 20, Environment.WorkingSet >> 20);
                 }
                 log.Info("[perf] world ticks per tick: " + string.Join(", ", perfWorldTicks.OrderByDescending(kv => kv.Value).Take(6)
                     .Select(kv => string.Format("{0}({1}) {2:F2}ms", kv.Key.Name, kv.Key.Id, kv.Value * f))));
@@ -345,4 +345,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

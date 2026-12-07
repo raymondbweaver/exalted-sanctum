@@ -1,6 +1,7 @@
 port:2050
 conn:Server=127.0.0.1;Database=rotmg;uid=exaltedsanctum;password=CHANGE_ME;SslMode=None;Convert Zero Datetime=True;max pool size=30
 tickMs:100
+tickTimer:true
 hasRealm:true
 realms:2
 transitionDelayMs:800

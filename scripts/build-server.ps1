@@ -2,9 +2,6 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $s    = "$root\server"
 if ((Test-Path "$root\exalt-templates\data") -and -not (Test-Path "$s\db\data\exalt_items_weapons.xml")) { throw "The game data from Exalt is not here yet: run 'python get-exalt-assets.py' at the repository root first (README.md, step 3)." }
-$vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
-$ms = if (Test-Path $vswhere) { & $vswhere -latest -products * -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\MSBuild.exe' | Select-Object -First 1 }
-if (-not $ms) { throw 'MSBuild not found: install Visual Studio 2026 (Community or Build Tools) with the .NET desktop build tools and the .NET Framework 4.7.2 and 4.8 targeting packs' }
 $madeCfg = $false
 foreach ($cfg in 'server\server.cfg', 'wServer\wServer.cfg') {
     if (-not (Test-Path "$s\$cfg")) { Copy-Item "$s\$cfg.example" "$s\$cfg"; $madeCfg = $true; Write-Host "Created $s\$cfg from its .example" }
@@ -12,13 +9,19 @@ foreach ($cfg in 'server\server.cfg', 'wServer\wServer.cfg') {
 if ($madeCfg) {
     Write-Warning "The new cfg files hold CHANGE_ME as the database password. Set the real password in server\server\server.cfg and server\wServer\wServer.cfg before you start the servers. See README.md."
 }
-& $ms "$s\ExaltedSanctum.sln" /t:Build /p:Configuration=Release /p:RestorePackages=false /p:DownloadNuGetExe=false `
-      /v:minimal /nologo /m
-if ($LASTEXITCODE -ne 0) { throw 'Server build failed' }
-& $ms "$s\ServiceHost\ServiceHost.csproj" /t:Build /p:Configuration=Release /v:minimal /nologo
-if ($LASTEXITCODE -ne 0) { throw 'Service build failed' }
-& "$PSScriptRoot\sync-data.ps1"
 $rel = "$s\bin\Release"
+if (Test-Path $rel) { Get-ChildItem -Path "$rel\*", "$rel\platform\*" -File -Include *.dll, *.pdb -ErrorAction SilentlyContinue | Remove-Item -Force }
+foreach ($proj in 'server\AppEngine.csproj', 'wServer\World Server.csproj', 'ServiceHost\ServiceHost.csproj') {
+    & dotnet publish "$s\$proj" -c Release -o $rel --nologo -v q
+    if ($LASTEXITCODE -ne 0) { throw "Server build failed: $proj" }
+}
+& dotnet build "$s\Json2Wmap\JSON Map Converter.csproj" -c Release --nologo -v q
+if ($LASTEXITCODE -ne 0) { throw 'Map tools build failed' }
+foreach ($old in 'server.exe.config', 'wServer.exe.config', 'ExaltedSanctumService.exe.config', 'MySql.Data.dll', 'Ionic.Zlib.dll',
+                 'Simplify.Resources.dll', 'Simplify.Windows.Forms.dll', 'Newtonsoft.Json.xml', 'log4net.xml') {
+    Remove-Item -LiteralPath "$rel\$old" -ErrorAction SilentlyContinue
+}
+& "$PSScriptRoot\sync-data.ps1"
 & dotnet publish "$root\platform\Platform.Api" -c Release -o "$rel\platform" --nologo -v q
 if ($LASTEXITCODE -ne 0) { throw 'Platform build failed' }
 robocopy "$s\maps" "$rel\maps" /E /NFL /NDL /NJH /NJS /NP | Out-Null
@@ -33,4 +36,4 @@ $global:LASTEXITCODE = 0
 Copy-Item "$s\deploy\*" $rel -Force
 Copy-Item "$root\VERSION" $rel -Force
 Write-Host "Built to $rel (servers, platform, site, maps, start.ps1 and stop.ps1)"
-# Last modified by raymond at 12:52 AM EST December 6th, 2026
+# Last modified by raymond at 6:56 AM EST December 7th, 2026

@@ -251,6 +251,7 @@ namespace ExaltedSanctum.Game
         public bool IsPortal { get { return Class == "Portal"; } }
         public bool IsPlayer { get { return Class == "Player"; } }
         public bool IsEnemy;
+        internal sbyte InteractiveKnown;
         public bool InRealm;
         public float MinSize, MaxSize, SizeStep = 5f;
         public float ShadowSize = 100f;
@@ -418,16 +419,20 @@ namespace ExaltedSanctum.Game
             public double ReadMs;
             public string Stamp, CachePath;
             public int Skipped;
+            public bool ByBuild;
+            public bool Unread;
         }
 
-        public static DataFiles ReadDataFiles()
+        public static DataFiles ReadDataFiles(bool lazy = false)
         {
             double t = LoadTimes.Now;
             var files = AssetFiles.List("Data", ".xml", false);
             var d = new DataFiles { Names = files, Bytes = new byte[files.Length][], Errors = new Exception[files.Length] };
-            for (int i = 0; i < files.Length; i++)
-                try { d.Bytes[i] = AssetFiles.ReadBytes(files[i]); }
-                catch (Exception ex) { d.Errors[i] = ex; }
+#if EXALTEDSANCTUM_DEPLOY
+            d.ByBuild = true;
+            d.Unread = lazy;
+#endif
+            if (!d.Unread) ReadBytes(d);
             d.ReadMs = LoadTimes.Now - t;
             string module = "";
             try { module = typeof(GameData).Module.ModuleVersionId.ToString("N"); } catch (Exception) { }
@@ -436,13 +441,23 @@ namespace ExaltedSanctum.Game
             return d;
         }
 
+        public static void ReadBytes(DataFiles d)
+        {
+            double t = LoadTimes.Now;
+            for (int i = 0; i < d.Names.Length; i++)
+                try { d.Bytes[i] = AssetFiles.ReadBytes(d.Names[i]); }
+                catch (Exception ex) { d.Errors[i] = ex; }
+            d.Unread = false;
+            d.ReadMs += LoadTimes.Now - t;
+        }
+
         public static string LastSource = "";
 
         public static GameData Load(DataFiles d)
         {
-            if (d.CachePath == null) { LastSource = "xml (no cache)"; return FromFiles(d); }
+            if (d.CachePath == null) { LastSource = "xml (no cache)"; if (d.Unread) return null; return FromFiles(d); }
             double t = LoadTimes.Now;
-            string key = DataCache.KeyOf(d.Names, d.Bytes, d.Stamp), why;
+            string key = d.ByBuild ? DataCache.KeyOfBuild(d.Names, d.Stamp) : DataCache.KeyOf(d.Names, d.Bytes, d.Stamp), why;
             double hash = LoadTimes.Now - t;
             t = LoadTimes.Now;
             var cached = DataCache.TryRead(d.CachePath, key, out why);
@@ -455,6 +470,7 @@ namespace ExaltedSanctum.Game
             }
             Debug.Log("[load] data cache not used: " + why);
             LastSource = "xml (" + why + ")";
+            if (d.Unread) return null;
             var data = FromFiles(d);
             if (d.Skipped > 0) { Debug.Log("[load] data cache not written: " + d.Skipped + " files skipped"); return data; }
             t = LoadTimes.Now;
@@ -1282,4 +1298,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

@@ -373,6 +373,11 @@ namespace ExaltedSanctum.Game
         {
             if (!forgeOpen) return;
             if (me == null || !AtForge(interactive)) { CloseForge(); return; }
+            DrawForgeOpen(me);
+        }
+
+        private void DrawForgeOpen(WorldObject me)
+        {
             var e = Event.current;
             if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape)
             {
@@ -990,4 +995,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

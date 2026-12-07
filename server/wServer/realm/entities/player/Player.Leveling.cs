@@ -98,8 +98,9 @@ namespace wServer.realm.entities
         {
             Entity ret = null, other = null;
             double best = double.MaxValue, otherScore = double.MaxValue;
-            foreach (Enemy i in Owner.Quests.Values)
+            foreach (var kv in Owner.Quests)
             {
+                Enemy i = kv.Value;
                 var q = QuestRange(i.ObjectDesc);
                 if (q == null) continue;
                 double dist = this.DistSqr(i);
@@ -145,8 +146,9 @@ namespace wServer.realm.entities
             var quest = questEntity as Enemy;
             bool offeredOnly = quest != null && quest.Owner != null && QuestOffered(quest);
             bool sent = false;
-            foreach (Enemy i in Owner.Quests.Values)
+            foreach (var kv in Owner.Quests)
             {
+                Enemy i = kv.Value;
                 if (announcedQuests.Count >= 5) break;
                 if (i.ObjectDesc == null || !i.ObjectDesc.Quest || announcedQuests.Contains(i.Id)) continue;
                 if (MathsUtils.DistSqr(i.X, i.Y, X, Y) > 30 * 30) continue;
@@ -288,4 +290,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

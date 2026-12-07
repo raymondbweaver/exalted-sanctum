@@ -1322,7 +1322,7 @@ namespace ExaltedSanctum.Game
                 Options.SetInt("zoomIdx", Mathf.Clamp(Options.ZoomIndex + controls.ZoomStep, 0, Options.ZoomLevels.Length - 1));
             }
             WorldView.Zoom = Options.ZoomFactor(Options.ZoomIndex);
-            motionBlur.enabled = Options.Bool("motionBlur", false) && !Options.Bool("lowQuality", false);
+            motionBlur.enabled = Options.Bool("motionBlur", false) && GraphicsPreset.Current == GraphicsPreset.High;
             if (controls.ResetViewPressed) WorldView.Yaw = Options.DefaultYaw;
 
             int frameMs = WorldObject.FrameMs, dtMs = lastFrameMs < 0 ? 0 : Math.Min(1000, frameMs - lastFrameMs);
@@ -1456,16 +1456,21 @@ namespace ExaltedSanctum.Game
 
         private void OnGUI()
         {
+            if (SkipsPass(Event.current)) { FrameLog.GuiSkipped((int)Event.current.rawType); return; }
             FrameLog.Begin(FrameLog.Gui);
             FrameLog.SiteStart();
             try { DrawGui(); }
             finally { GuiBatch.Flush(); }
+            if (Event.current.isMouse) NotePress(Event.current);
             if (firstWorldFrame && Event.current.type == EventType.Repaint) { firstWorldFrame = false; LoadTimes.End("first frame drawn"); }
             FrameLog.End(FrameLog.Gui);
+            FrameLog.GuiEvent((int)Event.current.rawType);
+            InputPassesForCheck();
         }
 
         partial void LayoutForCheck();
         partial void PacketSite(ServerPacket p);
+        partial void InputPassesForCheck();
 
         private void DrawGui()
         {
@@ -2120,7 +2125,7 @@ namespace ExaltedSanctum.Game
             bool overGame = Input.mousePosition.x < UnityEngine.Screen.width - Sidebar.PixelWidth && Input.mousePosition.x >= 0 && Input.mousePosition.y >= 0
                 && Input.mousePosition.y <= UnityEngine.Screen.height && screen == Screen.Playing;
             overGame |= everywhere;
-            Cursor.visible = !overGame;
+            if (Cursor.visible == overGame) Cursor.visible = !overGame;
             if (!overGame) return;
             float size = 22f * Options.Float("cursorSize", 8f) / 8f;
             var m = Event.current.mousePosition;
@@ -2354,4 +2359,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

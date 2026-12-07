@@ -12,7 +12,7 @@ namespace wServer.logic.behaviors
         public const int Leash = 10;
         public const float Crowd = 0.3f;
         private class Step { public long Tick = -1, PickedAt = -1000000; public int Sx, Sy; public float FromX, FromY; }
-        private static readonly ConditionalWeakTable<Entity, Step> stepped = new ConditionalWeakTable<Entity, Step>();
+        private static readonly object StepKey = new object();
         private readonly float speed;
         private readonly bool stayDry;
         private readonly bool stayWet;
@@ -43,7 +43,9 @@ namespace wServer.logic.behaviors
             if (host.HasConditionEffect(ConditionEffects.Paralyzed)) return;
 
             Status = CycleStatus.Completed;
-            var last = stepped.GetOrCreateValue(host);
+            object held;
+            var last = host.StateStorage.TryGetValue(StepKey, out held) ? (Step) held : null;
+            if (last == null) host.StateStorage[StepKey] = last = new Step();
             if (last.Tick == time.tickCount) return;
             last.Tick = time.tickCount;
             if (time.tickTimes - last.PickedAt < LogicTicker.ExaltTickMs)
@@ -89,4 +91,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

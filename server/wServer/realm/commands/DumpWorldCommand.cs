@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
-using Ionic.Zlib;
 using Newtonsoft.Json;
 using wServer.realm.entities;
 using wServer.realm.terrain;
@@ -51,7 +50,7 @@ namespace wServer.realm.commands
                 }
             Directory.CreateDirectory("logs");
             string jmPath = Path.GetFullPath(Path.Combine("logs", name + ".jm"));
-            File.WriteAllText(jmPath, JsonConvert.SerializeObject(new { width = w, height = h, dict, data = ZlibStream.CompressBuffer(data) }));
+            File.WriteAllText(jmPath, JsonConvert.SerializeObject(new { width = w, height = h, dict, data = Zlib.Compress(data) }));
             var enemies = world.Enemies.Values.Select(e => new
             {
                 x = Math.Round(e.X, 2), y = Math.Round(e.Y, 2), id = e.ObjectDesc?.ObjectId ?? ("0x" + e.ObjectType.ToString("x")),
@@ -64,4 +63,4 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

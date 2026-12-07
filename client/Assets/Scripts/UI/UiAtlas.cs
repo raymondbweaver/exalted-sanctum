@@ -37,7 +37,7 @@ namespace ExaltedSanctum.UI
             try
             {
                 page = new Texture2D(2, 2, TextureFormat.RGBA32, false) { name = "Exalt GUI Atlas" };
-                page.LoadImage(ExaltedSanctum.Game.AssetFiles.ReadBytes(folder + "/ExaltGuiAtlas.png"));
+                page.LoadImage(ExaltedSanctum.Game.AssetFiles.ReadBytes(folder + "/ExaltGuiAtlas.png"), true);
                 page.filterMode = FilterMode.Point;
                 page.wrapMode = TextureWrapMode.Clamp;
                 foreach (var line in ExaltedSanctum.Game.AssetFiles.ReadLines(folder + "/ExaltGuiAtlas.txt"))
@@ -51,4 +51,4 @@ namespace ExaltedSanctum.UI
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

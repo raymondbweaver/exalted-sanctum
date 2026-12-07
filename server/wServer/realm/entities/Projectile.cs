@@ -212,6 +212,7 @@ namespace wServer.realm.entities
 
             var self = ProjectileOwner.Self;
             if (!(self is Enemy)) return true;
+            if (collisionMap.NotPlayers == 0) return true;
             double nearestRadius = double.MaxValue;
             Entity entity = null;
             double shotHalf = 0.5 * Descriptor.CollisionMult;
@@ -267,4 +268,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

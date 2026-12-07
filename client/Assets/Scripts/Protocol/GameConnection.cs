@@ -27,9 +27,15 @@ namespace ExaltedSanctum.Protocol
 
         public long InboxBytes { get { return Interlocked.Read(ref inboxBytes); } }
         public int InboxPackets { get { return Volatile.Read(ref inboxPackets); } }
+        private long bytesOut;
+        public long BytesOut { get { return Interlocked.Read(ref bytesOut); } }
         public bool ReadPaused { get { return readPaused; } }
 
         public bool IsConnected { get { var t = tcp; return t != null && !closed && t.Connected; } }
+
+        public long BytesIn, PacketsIn;
+        public readonly long[] BytesById = new long[256];
+        public readonly int[] PacketsById = new int[256];
 
         private static readonly System.Diagnostics.Stopwatch clock = System.Diagnostics.Stopwatch.StartNew();
         public static int ClockMs { get { return (int)clock.ElapsedMilliseconds; } }
@@ -59,7 +65,8 @@ namespace ExaltedSanctum.Protocol
                     if (wait.WaitOne(1000)) { try { client.EndConnect(ar); } catch { } wait.Dispose(); }
                     throw new TimeoutException("Could not connect to " + host + ":" + port);
                 }
-                using (wait) client.EndConnect(ar);
+                client.EndConnect(ar);
+                if (!ar.CompletedSynchronously) wait.Dispose();
                 if (secure)
                 {
                     var ssl = new System.Net.Security.SslStream(client.GetStream(), false, validator);
@@ -99,6 +106,7 @@ namespace ExaltedSanctum.Protocol
                 frame[4] = (byte)packet.Id;
                 if (HoldSends) held.Write(frame, 0, total);
                 else Writable().Write(frame, 0, total);
+                Interlocked.Add(ref bytesOut, total);
             }
         }
 
@@ -167,7 +175,7 @@ namespace ExaltedSanctum.Protocol
         {
             try
             {
-                var stream = Writable();
+                var stream = new System.IO.BufferedStream(Writable(), 0x10000);
                 var header = new byte[5];
                 var body = new byte[0x4000];
                 while (!closed)
@@ -179,6 +187,10 @@ namespace ExaltedSanctum.Protocol
                     if (bodyLen < 0 || bodyLen > 1 << 22) throw new System.IO.InvalidDataException("Bad packet length " + len);
                     if (bodyLen > body.Length) body = new byte[Math.Max(bodyLen, body.Length * 2)];
                     ReadFully(stream, body, bodyLen);
+                    Interlocked.Add(ref BytesIn, len);
+                    Interlocked.Increment(ref PacketsIn);
+                    BytesById[header[4]] += len;
+                    PacketsById[header[4]]++;
 
                     var packet = ServerPackets.Create(id);
                     if (packet == null) continue;
@@ -237,4 +249,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

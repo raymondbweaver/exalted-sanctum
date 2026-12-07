@@ -1089,6 +1089,10 @@ public class PortalDesc
 
 public class Item
 {
+    private const string StarRule = "only be used once you have ";
+    private static readonly System.Text.RegularExpressions.Regex StarPattern =
+        new System.Text.RegularExpressions.Regex(@"[^.!\n]*only be used once you have (\d+) or more stars!?");
+
     public Item(ushort type, XElement elem)
     {
         XElement n;
@@ -1114,7 +1118,8 @@ public class Item
         Description = (n = elem.Element("Description")) != null ? n.Value : "";
         foreach (var text in new[] { Description }.Concat(elem.Elements("ExtraTooltipData").Elements("EffectInfo").Select(e => (string)e.Attribute("description") ?? "")))
         {
-            var stars = System.Text.RegularExpressions.Regex.Match(text.Replace("\\n", "\n"), @"[^.!\n]*only be used once you have (\d+) or more stars!?");
+            if (text.IndexOf(StarRule, StringComparison.Ordinal) < 0) continue;
+            var stars = StarPattern.Match(text.Replace("\\n", "\n"));
             if (stars.Success) { MinStars = int.Parse(stars.Groups[1].Value); MinStarsText = stars.Value.Trim(); break; }
         }
         var inv = System.Globalization.CultureInfo.InvariantCulture;
@@ -1627,7 +1632,10 @@ public class ObjectDesc
 
     public ProjectileDesc ProjectileById(int id)
     {
-        return Array.Find(Projectiles, p => p.BulletType == id);
+        var all = Projectiles;
+        for (int i = 0; i < all.Length; i++)
+            if (all[i].BulletType == id) return all[i];
+        return null;
     }
 
     public int MaxHP { get; private set; }
@@ -1761,4 +1769,4 @@ public class SkinDesc
     public int UnlockLevel { get; private set; }
     public bool NoSkinSelect { get; private set; }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

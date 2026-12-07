@@ -346,7 +346,7 @@ foreach (var purpose in new[] { "world", "launch" })
 {
     tickets.MapPost("/" + purpose, async (TicketRequest request, HttpContext context, AdmissionTickets service) =>
     {
-        if (!string.Equals(request.ProtocolVersion, protocol, StringComparison.Ordinal))
+        if (purpose == "world" && !string.Equals(request.ProtocolVersion, protocol, StringComparison.Ordinal))
             return Results.BadRequest(new { code = "client_update_required", message = ClientUpdateMessage });
         var ticket = await service.Issue(Bearer(context), purpose, protocol, request.GameId);
         return ticket == null ? Results.Unauthorized() : Results.Ok(ticket);
@@ -386,4 +386,4 @@ partial class Program
 {
     const string ClientUpdateMessage = "This client is out of date. You need to use the launcher to update (exaltedsanctum.com).";
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

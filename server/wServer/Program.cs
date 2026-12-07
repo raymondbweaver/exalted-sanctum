@@ -39,6 +39,11 @@ namespace wServer
             GlobalContext.Properties["LogName"] = "wserver";
             XmlConfigurator.ConfigureAndWatch(new FileInfo("log4net.config"));
 
+            System.Runtime.ExceptionServices.ExceptionHandling.SetUnhandledExceptionHandler(ex =>
+            {
+                log.Fatal("Unhandled exception:", ex);
+                return true;
+            });
             AppDomain.CurrentDomain.UnhandledException += (s, e) => log.Fatal("Unhandled exception:", e.ExceptionObject as Exception);
             System.Threading.Tasks.TaskScheduler.UnobservedTaskException += (s, e) =>
             {
@@ -47,6 +52,7 @@ namespace wServer
             };
 
             try { timeBeginPeriod(1); } catch { }
+            wServer.realm.TickJitter.KeepTimerResolution();
 
             System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.SustainedLowLatency;
             wServer.realm.TickProfile.Start();
@@ -144,4 +150,4 @@ namespace wServer
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

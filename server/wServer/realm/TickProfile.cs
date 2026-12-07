@@ -43,14 +43,16 @@ namespace wServer.realm
             v[0] += ticks; v[1]++;
         }
 
-        private static readonly Dictionary<System.Reflection.MethodInfo, long[]> handled = new Dictionary<System.Reflection.MethodInfo, long[]>();
+        private static readonly Dictionary<object, HandledEntry> handled = new Dictionary<object, HandledEntry>();
         public static void Handled(Delegate d, long ticks)
         {
-            long[] v;
-            var m = d.Method;
-            if (!handled.TryGetValue(m, out v)) handled[m] = v = new long[2];
-            v[0] += ticks; v[1]++;
+            object key = d.Target != null ? (object)d.Target.GetType() : d.Method;
+            HandledEntry v;
+            if (!handled.TryGetValue(key, out v)) handled[key] = v = new HandledEntry { First = d };
+            v.Ticks += ticks; v.Count++;
         }
+
+        private sealed class HandledEntry { public long Ticks, Count; public Delegate First; }
 
         public static long PromptMax;
         public static string PromptMaxWhat;
@@ -161,8 +163,11 @@ namespace wServer.realm
                     log.InfoFormat("[perf] database queues: oldest item waited {0} ms (conn {1}); deepest client queue {2} items (conn {3}); drain slots ({4}) waited for {5} times, avg {6:F0} ms, longest {7} ms",
                         DbQueueMsMax, DbOldestConn, DbDepthMax, DbDepthConn, wServer.networking.DatabaseHandler.MaxDrains, DbSlots, DbSlots > 0 ? DbSlotMsSum / (double)DbSlots : 0, DbSlotMsMax);
                 if (handled.Count > 0)
-                    log.Info("[perf] handlers a tick: " + string.Join(", ", handled.OrderByDescending(kv => kv.Value[0]).Take(6).Select(kv =>
-                        string.Format("{0} {1:F2} ms ({2:F1})", (kv.Key.DeclaringType != null && kv.Key.DeclaringType.DeclaringType != null ? kv.Key.DeclaringType.DeclaringType.Name : kv.Key.DeclaringType == null ? "?" : kv.Key.DeclaringType.Name) + "." + kv.Key.Name, Ms(kv.Value[0]) / n, kv.Value[1] / n))));
+                    log.Info("[perf] handlers a tick: " + string.Join(", ", handled.Values.OrderByDescending(e => e.Ticks).Take(6).Select(e =>
+                    {
+                        var m = e.First.Method;
+                        return string.Format("{0} {1:F2} ms ({2:F1})", (m.DeclaringType != null && m.DeclaringType.DeclaringType != null ? m.DeclaringType.DeclaringType.Name : m.DeclaringType == null ? "?" : m.DeclaringType.Name) + "." + m.Name, Ms(e.Ticks) / n, e.Count / n);
+                    })));
                 foreach (var kv in worlds.OrderByDescending(kv => kv.Value.Ticks.Sum()).Take(6))
                 {
                     var t = kv.Value.Ticks;
@@ -190,4 +195,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

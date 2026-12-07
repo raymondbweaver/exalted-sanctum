@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using Ionic.Zlib;
 
 namespace terrain
 {
@@ -52,7 +51,7 @@ namespace terrain
                 wtr.Write(h);
                 wtr.Write(dat);
             }
-            byte[] buff = ZlibStream.CompressBuffer(ms.ToArray());
+            byte[] buff = Zlib.Compress(ms.ToArray());
             var ret = new byte[buff.Length + 1];
             Buffer.BlockCopy(buff, 0, ret, 1, buff.Length);
             ret[0] = 2;
@@ -60,4 +59,4 @@ namespace terrain
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

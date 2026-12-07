@@ -60,6 +60,7 @@ namespace ExaltedSanctum.Protocol
         private readonly object gate = new object();
         private Tokens tokens;
         public string Username { get; private set; }
+        public string ForwardedFor;
         public bool Secure { get { return baseUrl.StartsWith("https:"); } }
 
         public PlatformSession(string host, int port = 8090)
@@ -99,6 +100,7 @@ namespace ExaltedSanctum.Protocol
             request.Method = body == null ? "GET" : "POST";
             request.Timeout = request.ReadWriteTimeout = 10000;
             if (bearer != null) request.Headers[HttpRequestHeader.Authorization] = "Bearer " + bearer;
+            if (ForwardedFor != null) request.Headers["X-Forwarded-For"] = ForwardedFor;
             if (body != null)
             {
                 request.ContentType = "application/json";
@@ -244,4 +246,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

@@ -24,7 +24,7 @@ namespace ExaltedSanctum.Game
                 if ((!splashSkipped || forCheck) && AssetFiles.Exists("UI/Menus/Splash.png"))
                 {
                     splashTex = new Texture2D(2, 2, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
-                    splashTex.LoadImage(AssetFiles.ReadBytes("UI/Menus/Splash.png"));
+                    splashTex.LoadImage(AssetFiles.ReadBytes("UI/Menus/Splash.png"), !forCheck);
                 }
             }
             catch (Exception e) { Debug.LogWarning("Splash: " + e.Message); splashTex = null; }
@@ -36,15 +36,24 @@ namespace ExaltedSanctum.Game
             yield return null;
             double t = LoadTimes.Now;
             Debug.Log(string.Format(System.Globalization.CultureInfo.InvariantCulture, "[load] data starts {0:0} ms after the process", Time.realtimeSinceStartup * 1000f));
-            var files = GameData.ReadDataFiles();
+            var files = GameData.ReadDataFiles(true);
             splashPictureFrom = Time.frameCount + 3;
-            var load = System.Threading.Tasks.Task.Run(() => GameData.Load(files));
             int cap = Application.targetFrameRate, vsync = QualitySettings.vSyncCount, frames = 0;
             QualitySettings.vSyncCount = 0; Application.targetFrameRate = 30;
-            while (!load.IsCompleted)
+            System.Threading.Tasks.Task<GameData> load = null;
+            for (int pass = 0; pass < 2; pass++)
             {
-                frames++;
-                yield return null;
+                if (pass == 1)
+                {
+                    if (load.IsFaulted || load.Result != null || !files.Unread) break;
+                    GameData.ReadBytes(files);
+                }
+                load = System.Threading.Tasks.Task.Run(() => GameData.Load(files));
+                while (!load.IsCompleted)
+                {
+                    frames++;
+                    yield return null;
+                }
             }
             QualitySettings.vSyncCount = vsync; Application.targetFrameRate = cap;
             if (load.IsFaulted) Debug.LogWarning("The data did not load on a worker (" + load.Exception.GetBaseException().Message + "); loading it here");
@@ -56,6 +65,12 @@ namespace ExaltedSanctum.Game
         private GameData bootData;
 
         internal bool SplashOver;
+
+        private void ReleaseSplash()
+        {
+            if (splashTex != null) { Destroy(splashTex); splashTex = null; }
+            splashReleasedAt = -1f; splashSkipped = true;
+        }
 
         private void BootDone()
         {
@@ -94,4 +109,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

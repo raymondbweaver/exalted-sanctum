@@ -5,7 +5,7 @@ using System.Net;
 using System.Text;
 using System.Web;
 using db;
-using MySql.Data.MySqlClient;
+using MySqlConnector;
 
 namespace server.account
 {
@@ -64,4 +64,4 @@ namespace server.account
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

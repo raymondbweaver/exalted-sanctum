@@ -20,7 +20,6 @@ namespace ExaltedSanctum.Game
     public sealed class SheetLibrary
     {
         private readonly Dictionary<string, SheetDef> defs = new Dictionary<string, SheetDef>();
-        private readonly Dictionary<string, Texture2D> textures = new Dictionary<string, Texture2D>();
         private readonly Dictionary<string, Sprite> sprites = new Dictionary<string, Sprite>();
         private readonly string folder;
 
@@ -78,6 +77,25 @@ namespace ExaltedSanctum.Game
 
         public Texture2D ShinyBadge { get { return GetTexture("shiny_item_icon.png"); } }
 
+        private sealed class Pixels
+        {
+            public int W, H;
+            public byte[] Px;
+
+            public Color[] GetPixels(int x, int y, int w, int h)
+            {
+                var c = new Color[w * h];
+                for (int r = 0; r < h; r++)
+                    for (int k = 0, at = ((y + r) * W + x) * 4, to = r * w; k < w; k++, at += 4, to++)
+                        c[to] = new Color32(Px[at], Px[at + 1], Px[at + 2], Px[at + 3]);
+                return c;
+            }
+        }
+        private readonly Dictionary<string, Pixels> decoded = new Dictionary<string, Pixels>();
+        private readonly Dictionary<string, Texture2D> wholes = new Dictionary<string, Texture2D>();
+
+        internal static readonly bool OldSheets = false;
+
         private readonly System.Collections.Concurrent.ConcurrentDictionary<string, byte[]> prefetched = new System.Collections.Concurrent.ConcurrentDictionary<string, byte[]>();
         private readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> loadedFiles = new System.Collections.Concurrent.ConcurrentDictionary<string, bool>();
 
@@ -107,6 +125,11 @@ namespace ExaltedSanctum.Game
         private readonly Queue<string> ahead = new Queue<string>();
         private readonly HashSet<string> aheadQueued = new HashSet<string>();
         private const int AheadMaxTexels = 1024 * 1024;
+        private readonly System.Collections.Concurrent.ConcurrentQueue<KeyValuePair<string, byte[]>> toDecode = new System.Collections.Concurrent.ConcurrentQueue<KeyValuePair<string, byte[]>>();
+        private readonly System.Collections.Concurrent.ConcurrentDictionary<string, Pixels> decodedAhead = new System.Collections.Concurrent.ConcurrentDictionary<string, Pixels>();
+        private readonly System.Threading.AutoResetEvent decodeWake = new System.Threading.AutoResetEvent(false);
+        private System.Threading.Thread decoder;
+        private int decoding;
         internal static readonly bool NoAhead = false;
 
         public void DecodeAhead(string sheet)
@@ -119,7 +142,7 @@ namespace ExaltedSanctum.Game
 
         public void DecodeFileAhead(string file)
         {
-            if (NoAhead || string.IsNullOrEmpty(file) || textures.ContainsKey(file) || !sheetFiles.Contains(file)) return;
+            if (NoAhead || string.IsNullOrEmpty(file) || decoded.ContainsKey(file) || !sheetFiles.Contains(file)) return;
             if (aheadQueued.Add(file)) ahead.Enqueue(file);
         }
 
@@ -140,48 +163,131 @@ namespace ExaltedSanctum.Game
 
         public void DecodeAheadStep(long budget)
         {
+            TakeDecoded();
             if (ahead.Count == 0) return;
             long began = System.Diagnostics.Stopwatch.GetTimestamp();
             while (ahead.Count > 0)
             {
                 var f = ahead.Dequeue();
-                if (textures.ContainsKey(f) || TooBigAhead(f)) continue;
-                decodingAhead = true;
-                try { GetTexture(f); }
-                finally { decodingAhead = false; }
+                if (decoded.ContainsKey(f) || loadedFiles.ContainsKey(f)) continue;
+                byte[] bytes;
+                if (!prefetched.TryGetValue(f, out bytes) || bytes == null)
+                {
+                    bytes = AssetFiles.ReadBytes(folder + "/" + f);
+                    if (bytes != null) prefetched[f] = bytes;
+                }
+                if (OldSheets || !PngPixels.Readable(bytes))
+                {
+                    if (TooBig(bytes)) continue;
+                    decodingAhead = true;
+                    try { GetPixels(f); }
+                    finally { decodingAhead = false; }
+                }
+                else
+                {
+                    prefetched.TryRemove(f, out bytes);
+                    StartDecoder();
+                    System.Threading.Interlocked.Increment(ref decoding);
+                    toDecode.Enqueue(new KeyValuePair<string, byte[]>(f, bytes));
+                    decodeWake.Set();
+                }
                 if (System.Diagnostics.Stopwatch.GetTimestamp() - began > budget) return;
             }
         }
 
-        public bool DecodingAhead { get { return ahead.Count > 0; } }
+        public bool DecodingAhead { get { return ahead.Count > 0 || decoding > 0; } }
 
-        private bool TooBigAhead(string file)
+        private void StartDecoder()
         {
-            byte[] bytes;
-            if (!prefetched.TryGetValue(file, out bytes) || bytes == null)
+            if (decoder != null) return;
+            decoder = new System.Threading.Thread(() =>
             {
-                bytes = AssetFiles.ReadBytes(folder + "/" + file);
-                if (bytes != null) prefetched[file] = bytes;
-            }
-            if (bytes == null || bytes.Length < 24) return false;
-            long w = (bytes[16] << 24) | (bytes[17] << 16) | (bytes[18] << 8) | bytes[19], h = (bytes[20] << 24) | (bytes[21] << 16) | (bytes[22] << 8) | bytes[23];
-            return w * h > AheadMaxTexels;
+                while (true)
+                {
+                    KeyValuePair<string, byte[]> job;
+                    if (!toDecode.TryDequeue(out job)) { decodeWake.WaitOne(); continue; }
+                    try
+                    {
+                        if (!loadedFiles.ContainsKey(job.Key))
+                        {
+                            int w, h;
+                            var px = PngPixels.Decode(job.Value, out w, out h);
+                            if (px != null) decodedAhead[job.Key] = new Pixels { W = w, H = h, Px = px };
+                            else prefetched[job.Key] = job.Value;
+                        }
+                    }
+                    catch (Exception) { prefetched[job.Key] = job.Value; }
+                    finally { System.Threading.Interlocked.Decrement(ref decoding); }
+                }
+            }) { IsBackground = true, Priority = System.Threading.ThreadPriority.BelowNormal, Name = "Sheet decode" };
+            decoder.Start();
         }
 
-        private Texture2D GetTexture(string file)
+        private void TakeDecoded()
         {
-            Texture2D tex;
-            if (textures.TryGetValue(file, out tex)) return tex;
+            if (decodedAhead.IsEmpty) return;
+            foreach (var k in new List<string>(decodedAhead.Keys))
+            {
+                Pixels p;
+                if (!decodedAhead.TryRemove(k, out p) || decoded.ContainsKey(k)) continue;
+                decoded[k] = p;
+                loadedFiles[k] = true;
+            }
+        }
+
+        private static bool TooBig(byte[] bytes)
+        {
+            int w, h;
+            return PngPixels.Size(bytes, out w, out h) && (long)w * h > AheadMaxTexels;
+        }
+
+        private Pixels GetPixels(string file)
+        {
+            Pixels p;
+            if (decoded.TryGetValue(file, out p)) return p;
+            if (decodedAhead.TryRemove(file, out p))
+            {
+                decoded[file] = p; loadedFiles[file] = true;
+                if (NeededFiles != null && !decodingAhead) NeededFiles.Add(file);
+                return p;
+            }
             loadedFiles[file] = true;
             if (NeededFiles != null && !decodingAhead) NeededFiles.Add(file);
             byte[] bytes;
             bool early = prefetched.TryRemove(file, out bytes);
             if (!early) bytes = AssetFiles.ReadBytes(folder + "/" + file);
-            tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-            tex.LoadImage(bytes, false);
-            tex.filterMode = FilterMode.Point;
-            tex.wrapMode = TextureWrapMode.Clamp;
-            textures[file] = tex;
+            int w = 0, h = 0;
+            byte[] px = OldSheets ? null : PngPixels.Decode(bytes, out w, out h);
+            if (px == null) px = UnityDecode(bytes, out w, out h);
+            p = new Pixels { W = w, H = h, Px = px };
+            decoded[file] = p;
+            return p;
+        }
+
+        internal static byte[] UnityDecode(byte[] bytes, out int w, out int h)
+        {
+            var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            try
+            {
+                tex.LoadImage(bytes, false);
+                w = tex.width; h = tex.height;
+                var c = tex.GetPixels32();
+                var px = new byte[c.Length * 4];
+                for (int i = 0, o = 0; i < c.Length; i++, o += 4) { px[o] = c[i].r; px[o + 1] = c[i].g; px[o + 2] = c[i].b; px[o + 3] = c[i].a; }
+                return px;
+            }
+            finally { UnityEngine.Object.Destroy(tex); }
+        }
+
+        private Texture2D GetTexture(string file)
+        {
+            Texture2D tex;
+            if (wholes.TryGetValue(file, out tex)) return tex;
+            var p = GetPixels(file);
+            tex = new Texture2D(p.W, p.H, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp, name = file };
+            tex.SetPixelData(p.Px, 0);
+            tex.Apply(false, false);
+            wholes[file] = tex;
             return tex;
         }
 
@@ -191,7 +297,7 @@ namespace ExaltedSanctum.Game
             SheetDef def;
             if (!defs.TryGetValue(sheet, out def) || def.kind != "char" || def.sheetW <= 0) return null;
             cellW = def.cellW; cellH = def.cellH; downFirst = def.facing == "down"; threeSteps = def.walkFrames >= 3;
-            return CutCells(GetTexture(def.file), def, index);
+            return CutCells(GetPixels(def.file), def, index);
         }
 
         public bool StandFirst(string sheet, int index, int row)
@@ -204,7 +310,7 @@ namespace ExaltedSanctum.Game
         {
             SheetDef def;
             if (!defs.TryGetValue(sheet, out def) || def.kind != "char" || def.sheetW <= 0 || string.IsNullOrEmpty(def.mask)) return null;
-            return CutCells(GetTexture(def.mask), def, index);
+            return CutCells(GetPixels(def.mask), def, index);
         }
 
         public Texture2D GetSheet(string sheet, out int cellW, out int cellH)
@@ -216,18 +322,18 @@ namespace ExaltedSanctum.Game
             return GetTexture(def.file);
         }
 
-        private static Color[][] CutCells(Texture2D tex, SheetDef def, int index)
+        private static Color[][] CutCells(Pixels tex, SheetDef def, int index)
         {
             int cellW = def.cellW, cellH = def.cellH;
-            int perRow = Math.Max(1, tex.width / def.sheetW);
+            int perRow = Math.Max(1, tex.W / def.sheetW);
             int left = (index % perRow) * def.sheetW, top = (index / perRow) * def.sheetH;
             int cols = def.sheetW / cellW, rows = def.sheetH / cellH;
             var cells = new Color[cols * rows][];
             for (int r = 0; r < rows; r++)
                 for (int c = 0; c < cols; c++)
                 {
-                    int x = left + c * cellW, y = tex.height - (top + (r + 1) * cellH);
-                    if (x < 0 || y < 0 || x + cellW > tex.width || y + cellH > tex.height) return null;
+                    int x = left + c * cellW, y = tex.H - (top + (r + 1) * cellH);
+                    if (x < 0 || y < 0 || x + cellW > tex.W || y + cellH > tex.H) return null;
                     cells[r * cols + c] = tex.GetPixels(x, y, cellW, cellH);
                 }
             return cells;
@@ -347,25 +453,25 @@ namespace ExaltedSanctum.Game
 
             SheetDef def;
             if (!defs.TryGetValue(sheet, out def)) { sprites[key] = null; return null; }
-            var tex = GetTexture(def.file);
+            var tex = GetPixels(def.file);
 
             int cellW = def.cellW, cellH = def.cellH, col, row;
             if (def.kind == "char" && def.sheetW > 0)
             {
-                int perRow = Math.Max(1, tex.width / def.sheetW);
+                int perRow = Math.Max(1, tex.W / def.sheetW);
                 col = (index % perRow) * (def.sheetW / cellW);
                 row = (index / perRow) * (def.sheetH / cellH);
             }
             else
             {
-                int perRow = Math.Max(1, tex.width / cellW);
+                int perRow = Math.Max(1, tex.W / cellW);
                 col = index % perRow;
                 row = index / perRow;
             }
 
-            float x = col * cellW, y = tex.height - (row + 1) * cellH;
-            if (x < 0 || y < 0 || x + cellW > tex.width || y + cellH > tex.height) { sprites[key] = null; return null; }
-            if (!OldCells && (tex.format == TextureFormat.RGBA32 || tex.format == TextureFormat.ARGB32)) return CutBytes(sheet, index, key, tex, (int)x, (int)y, cellW, cellH);
+            float x = col * cellW, y = tex.H - (row + 1) * cellH;
+            if (x < 0 || y < 0 || x + cellW > tex.W || y + cellH > tex.H) { sprites[key] = null; return null; }
+            if (!OldCells) return CutBytes(sheet, index, key, tex, (int)x, (int)y, cellW, cellH);
             var pixels = tex.GetPixels((int)x, (int)y, cellW, cellH);
             if (!sheet.EndsWith("Big16") && !sheet.EndsWith("Big32") && Array.TrueForAll(pixels, c => c.a == 0f))
                 foreach (var twin in new[] { sheet + "Big16", sheet + "Big32" })
@@ -386,14 +492,13 @@ namespace ExaltedSanctum.Game
 
         internal static readonly bool OldCells = false;
 
-        private Sprite CutBytes(string sheet, int index, string key, Texture2D tex, int x, int y, int cellW, int cellH)
+        private Sprite CutBytes(string sheet, int index, string key, Pixels tex, int x, int y, int cellW, int cellH)
         {
-            var src = tex.GetPixelData<Color32>(0);
-            bool argb = tex.format == TextureFormat.ARGB32;
-            int texW = tex.width;
+            var src = tex.Px;
+            int texW = tex.W;
             bool empty = true;
             for (int r = 0; r < cellH && empty; r++)
-                for (int c = 0, at = (y + r) * texW + x; c < cellW; c++, at++) if ((argb ? src[at].r : src[at].a) != 0) { empty = false; break; }
+                for (int c = 0, at = ((y + r) * texW + x) * 4 + 3; c < cellW; c++, at += 4) if (src[at] != 0) { empty = false; break; }
             if (empty && !sheet.EndsWith("Big16") && !sheet.EndsWith("Big32"))
                 for (int k = 0; k < 2; k++)
                 {
@@ -402,15 +507,8 @@ namespace ExaltedSanctum.Game
                     if (big != null && Drawn(big.texture)) { sprites[key] = big; return big; }
                 }
             var cell = new Texture2D(cellW, cellH, TextureFormat.RGBA32, false, false, true);
-            var dst = cell.GetPixelData<Color32>(0);
-            if (!argb) for (int r = 0; r < cellH; r++) Unity.Collections.NativeArray<Color32>.Copy(src, (y + r) * texW + x, dst, r * cellW, cellW);
-            else
-                for (int r = 0; r < cellH; r++)
-                    for (int c = 0, at = (y + r) * texW + x, to = r * cellW; c < cellW; c++, at++, to++)
-                    {
-                        var v = src[at];
-                        dst[to] = new Color32(v.g, v.b, v.a, v.r);
-                    }
+            var dst = cell.GetPixelData<byte>(0);
+            for (int r = 0; r < cellH; r++) Unity.Collections.NativeArray<byte>.Copy(src, ((y + r) * texW + x) * 4, dst, r * cellW * 4, cellW * 4);
             cell.Apply(false, false);
             cell.filterMode = FilterMode.Point;
             cell.wrapMode = TextureWrapMode.Clamp;
@@ -429,4 +527,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

@@ -67,11 +67,14 @@ namespace wServer.realm.worlds
                     if (Manager.GameData.IdToObjectType.TryGetValue(k[0], out type)) fountainColours[type] = 0xff000000 | Convert.ToUInt32(k[1], 16);
                 }
             }
-            foreach (var f in StaticObjects.Values.Where(o => fountainColours.ContainsKey(o.ObjectType)))
+            foreach (var kv in StaticObjects)
             {
+                var f = kv.Value;
+                if (!fountainColours.ContainsKey(f.ObjectType)) continue;
                 Player best = null; double bestD = FountainRadius * FountainRadius;
-                foreach (var p in Players.Values)
+                foreach (var pk in Players)
                 {
+                    var p = pk.Value;
                     if ((p.HP >= p.Stats[0] + p.Boost[0] || !p.CanBeHealed) && (p.MP >= p.Stats[1] + p.Boost[1] || !p.CanGainMp)) continue;
                     double dx = p.X - f.X, dy = p.Y - f.Y, d = dx * dx + dy * dy;
                     if (d <= bestD) { best = p; bestD = d; }
@@ -89,18 +92,25 @@ namespace wServer.realm.worlds
             }
         }
 
+        private readonly System.Collections.Generic.Dictionary<int, Player> dupeSeen = new System.Collections.Generic.Dictionary<int, Player>();
+
         private void CheckDupers()
         {
+            dupeSeen.Clear();
             foreach (var w in Manager.Worlds)
-                foreach (var x in Manager.Worlds)
-                    foreach (var y in w.Value.Players)
-                        foreach (var z in x.Value.Players)
-                            if (y.Value.AccountId == z.Value.AccountId && y.Value != z.Value
-                                && !y.Value.Client.IsReconnecting && !z.Value.Client.IsReconnecting)
-                            {
-                                y.Value.Client.Disconnect("dupe check: same character as conn " + z.Value.Client.ConnId);
-                                z.Value.Client.Disconnect("dupe check: same character as conn " + y.Value.Client.ConnId);
-                            }
+            {
+                if (w.Key == 0) continue;
+                foreach (var y in w.Value.Players)
+                {
+                    var p = y.Value;
+                    if (p.Client == null || p.Client.IsReconnecting) continue;
+                    Player first;
+                    if (!dupeSeen.TryGetValue(p.AccountId, out first)) { dupeSeen[p.AccountId] = p; continue; }
+                    if (first == p) continue;
+                    p.Client.Disconnect("dupe check: same character as conn " + first.Client.ConnId);
+                    first.Client.Disconnect("dupe check: same character as conn " + p.Client.ConnId);
+                }
+            }
         }
 
         private void UpdatePortals()
@@ -109,11 +119,11 @@ namespace wServer.realm.worlds
             {
                 if (i.Key is GameWorld)
                 {
-                    string label = i.Key.Name + " (" + i.Key.Players.Count + "/" + RealmManager.MaxInRealm + ")";
+                    string label = i.Key.Name + " (" + i.Key.PlayerCount + "/" + RealmManager.MaxInRealm + ")";
                     if (i.Value.Name != label) { i.Value.Name = label; i.Value.UpdateCount++; }
                 }
             }
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

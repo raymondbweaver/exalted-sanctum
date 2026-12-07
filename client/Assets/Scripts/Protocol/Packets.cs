@@ -44,8 +44,8 @@ namespace ExaltedSanctum.Protocol
 
         public static ObjectStats Read(PacketReader r)
         {
-            var o = new ObjectStats { Id = r.ReadInt32(), Position = Position.Read(r) };
-            o.Stats = new StatValue[r.ReadInt16()];
+            var o = new ObjectStats { Id = r.ReadCompressed(), Position = Position.Read(r) };
+            o.Stats = new StatValue[r.ReadCount(r.ReadCompressed(), 2)];
             for (int i = 0; i < o.Stats.Length; i++)
             {
                 var type = (StatsType)r.ReadByte();
@@ -54,8 +54,8 @@ namespace ExaltedSanctum.Protocol
                     v.Str = r.ReadUTF();
                 else
                 {
-                    v.Int = r.ReadInt32();
-                    if (StatValue.IsQuickSlot(type)) v.Second = r.ReadInt32();
+                    v.Int = r.ReadCompressed();
+                    if (StatValue.IsQuickSlot(type)) v.Second = r.ReadCompressed();
                 }
                 o.Stats[i] = v;
             }
@@ -90,7 +90,7 @@ namespace ExaltedSanctum.Protocol
     {
         public const string Copyright = "450d6aefthfasdt45z4asd78b8227atfh37xdff";
         public const string ClientTag = "bledixon.com";
-        public const string BuildVersion = "reborn x2.2.0";
+        public const string BuildVersion = "reborn x2.3.0";
 
         public int GameId;
         public string Guid = "", Password = "", Secret = "";
@@ -1067,13 +1067,18 @@ namespace ExaltedSanctum.Protocol
         public override PacketId Id { get { return PacketId.Update; } }
         public override void Read(PacketReader r)
         {
-            Tiles = new TileData[r.ReadInt16()];
+            Tiles = new TileData[r.ReadCount(r.ReadCompressed(), 4)];
+            int x = 0, y = 0;
             for (int i = 0; i < Tiles.Length; i++)
-                Tiles[i] = new TileData { X = r.ReadInt16(), Y = r.ReadInt16(), Tile = r.ReadUInt16() };
-            NewObjects = new ObjectDef[r.ReadInt16()];
+            {
+                x += r.ReadCompressed();
+                y += r.ReadCompressed();
+                Tiles[i] = new TileData { X = (short)x, Y = (short)y, Tile = r.ReadUInt16() };
+            }
+            NewObjects = new ObjectDef[r.ReadCount(r.ReadCompressed(), 12)];
             for (int i = 0; i < NewObjects.Length; i++) NewObjects[i] = ObjectDef.Read(r);
-            RemovedObjectIds = new int[r.ReadInt16()];
-            for (int i = 0; i < RemovedObjectIds.Length; i++) RemovedObjectIds[i] = r.ReadInt32();
+            RemovedObjectIds = new int[r.ReadCount(r.ReadCompressed(), 1)];
+            for (int i = 0; i < RemovedObjectIds.Length; i++) RemovedObjectIds[i] = r.ReadCompressed();
         }
     }
 
@@ -1253,4 +1258,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

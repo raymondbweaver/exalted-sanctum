@@ -126,6 +126,11 @@ namespace ExaltedSanctum.Game
         {
             var c = OpenGifts;
             if (c == null) { giftDrag = -1; DrawGiftChestHover(me, mouse); return; }
+            DrawGiftChestOpen(c, me, myPos, mouse, e, text);
+        }
+
+        private void DrawGiftChestOpen(GiftChest c, WorldObject me, Vector2 myPos, Vector2 mouse, Event e, GUIStyle text)
+        {
             bool spoils = SpoilsOpen;
             var w = VaultWindow;
             Fill(new Rect(w.x + 4f, w.y + 4f, w.width - 8f, w.height - 8f), new Color32(0x33, 0x33, 0x33, 255));
@@ -266,4 +271,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

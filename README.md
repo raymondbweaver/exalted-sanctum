@@ -11,8 +11,8 @@ Three programs make a server:
 
 | Program | What it does | Port |
 |---|---|---|
-| `wServer.exe` (the world server) | The game itself: the Nexus, the Realm, every dungeon, every enemy. .NET Framework 4.7.2. | TCP 2050 |
-| `server.exe` (the account server) | Accounts, characters, guilds and the market over HTTP. .NET Framework 4.7.2. | HTTP 8080 |
+| `wServer.exe` (the world server) | The game itself: the Nexus, the Realm, every dungeon, every enemy. .NET 11. | TCP 2050 |
+| `server.exe` (the account server) | Accounts, characters, guilds and the market over HTTP. .NET 11. | HTTP 8080 |
 | `platform\Platform.Api.dll` (the platform) | Sign-in, sessions, password reset mail, the launcher's news, the website. .NET 11. | HTTP 8090 |
 
 All three read one MariaDB database, `rotmg`.
@@ -22,26 +22,24 @@ All three read one MariaDB database, `rotmg`.
 Windows 10 or 11, 64-bit. Install, in this order:
 
 1. **Git**: <https://git-scm.com/download/win>.
-2. **Visual Studio 2026** (Community is free, Build Tools is enough): <https://visualstudio.microsoft.com/downloads/>. In the installer
-   pick the workload **.NET desktop development**, and under *Individual components* make sure **.NET Framework 4.7.2 targeting pack**
-   and **.NET Framework 4.8 targeting pack** are ticked. The build script finds MSBuild through `vswhere`, so the edition does not matter.
-3. **.NET SDK 11.0** (x64): <https://dotnet.microsoft.com/download/dotnet/11.0>. It brings the ASP.NET Core runtime the platform runs on.
+2. **.NET SDK 11.0** (x64): <https://dotnet.microsoft.com/download/dotnet/11.0>. It builds the servers and brings the runtimes they and the platform run on.
+   `dotnet --list-sdks` should print an 11.0 line afterwards.
    `dotnet --list-sdks` should print an 11.0 line afterwards. A PC that only runs a server built elsewhere needs the smaller
    **ASP.NET Core Runtime 11.0** (x64, same page) instead; `dotnet --list-runtimes` must show `Microsoft.AspNetCore.App 11.`
    or the platform does not start and nobody can sign in. The platform's own packages (MailKit 5, MySqlConnector 3) are
    restored by the build; nothing else to install.
-4. **MariaDB 11.4 or newer** (13 is what the server runs on): <https://mariadb.org/download/>. Take the MSI. In the setup pick a root
+3. **MariaDB 11.4 or newer** (13 is what the server runs on): <https://mariadb.org/download/>. Take the MSI. In the setup pick a root
    password and remember it, leave *Enable access from remote machines* unticked, keep the default port 3306, install as a service.
    The `Modify password for database user 'root'` page is the only one that matters; the defaults do for the rest.
-5. **Unity 6000.6.12f1**, only to build the client: install [Unity Hub](https://unity.com/download), sign in (a free Personal licence
+4. **Unity 6000.6.12f1**, only to build the client: install [Unity Hub](https://unity.com/download), sign in (a free Personal licence
    is enough), then in Hub go to *Installs*, *Install Editor*, *Archive*, and pick exactly **6000.6.12f1** (the version in
    `client\ProjectSettings\ProjectVersion.txt`; another version re-imports the project and may not build). Tick the module
    **Windows Build Support (Mono)**. **Windows Build Support (IL2CPP)** is optional: it makes the players' build native code (step 8).
-6. **Python 3.10 or newer**: <https://www.python.org/downloads/windows/> (tick *Add python.exe to PATH*), or in PowerShell
+5. **Python 3.10 or newer**: <https://www.python.org/downloads/windows/> (tick *Add python.exe to PATH*), or in PowerShell
    `winget install Python.Python.3.12`. `python --version` should answer afterwards. Step 3's script installs the packages it
    needs into a private folder beside itself; nothing else of yours changes.
-7. **FFmpeg**, for the music: `winget install Gyan.FFmpeg`, then open a new PowerShell so `ffmpeg -version` answers.
-8. **Realm of the Mad God Exalt** itself, installed through its own launcher and started once, so the game's files are on your PC
+6. **FFmpeg**, for the music: `winget install Gyan.FFmpeg`, then open a new PowerShell so `ffmpeg -version` answers.
+7. **Realm of the Mad God Exalt** itself, installed through its own launcher and started once, so the game's files are on your PC
    (the launcher puts them under `%LOCALAPPDATA%\RealmOfTheMadGod\Production`). Step 3 reads them and changes nothing there.
 
 ## 2. Download the source
@@ -122,8 +120,8 @@ With the servers stopped (and step 3 done: the build refuses to run without the 
 .\scripts\build-server.ps1
 ```
 
-This builds the solution with MSBuild, publishes the platform, copies the game data, the maps, the website and the run scripts, and
-leaves everything the servers need in one folder, `server\bin\Release`. The first build takes a few minutes. A build prints a few
+This publishes the servers and the platform with `dotnet publish`, copies the game data, the maps, the website and the run scripts, and
+leaves everything the servers need in one folder, `server\bin\Release`. The first build takes a few minutes (it downloads the NuGet packages). A build prints a few
 warnings from the old projects; an error stops it.
 
 ## 7. Start your server
@@ -283,14 +281,13 @@ The server is written to be played over the internet, and these are the rules it
 
 | Folder | What it is |
 |---|---|
-| `server\ExaltedSanctum.sln` | The .NET Framework solution: `wServer\` (the game), `server\` (accounts over HTTP), `db\` (database and game data), `terrain\` (the Realm's terrain generation) and `Json2Wmap\` (map conversion). |
+| `server\ExaltedSanctum.sln` | The servers' solution (.NET 11): `wServer\` (the game), `server\` (accounts over HTTP), `db\` (database and game data), `terrain\` and `Json2Wmap\` (map tools). |
 | `get-exalt-assets.py` | Step 3: fills the clone with Exalt's pictures, sounds and data from your installed Exalt client. |
 | `exalt-templates\` | What that script works from: the recipes (`assets.json`) and the game data templates (`data\*.xml.tpl`: this project's edits, with a marker where an entry comes from the client as it is). |
 | `server\db\data\` | The game data (`*.xml`): this project's own files, plus the `exalt_*.xml` that step 3 writes. `scripts\sync-data.ps1` copies it next to the built servers. |
 | `server\db\rotmg.sql` | The empty database to import once. |
 | `server\db\schema\` | Tables and columns the world server adds at start. |
 | `server\maps\` | The Realm and the dungeon maps. |
-| `server\packages\` | The NuGet packages of the .NET Framework projects (Newtonsoft.Json 13, log4net 3.6, MySql.Data, DotNetZip, zlib.net), checked in because the old projects cannot restore them. The platform restores its own. |
 | `server\deploy\` | `start.ps1`, `stop.ps1`, `run-server.cmd` and `install-service.ps1`, copied beside the exes by the build. |
 | `server\ServiceHost\` | The Windows service. |
 | `platform\Platform.Api\` | The platform (.NET 11). |

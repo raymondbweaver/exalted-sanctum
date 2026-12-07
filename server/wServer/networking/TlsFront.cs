@@ -15,12 +15,9 @@ namespace wServer.networking
     {
         private static readonly ILog log = LogManager.GetLogger(typeof(TlsFront));
         private const int PeekTimeoutMs = 5000;
-        private const int PumpBuffer = 0x4000;
 
         private static ServerCertificate certificate;
         private static bool requireTls;
-        private static TcpListener pairs;
-        private static readonly object pairLock = new object();
 
         private static int handshakeMs = 10000, maxHandshakes = 64, maxPerAddress = 8;
         private static int inProgress;
@@ -49,8 +46,6 @@ namespace wServer.networking
                 settings.GetValue<string>("certificateKey", ""), settings.GetValue<string>("certificatePassword", ""));
             if (loaded == null) throw new InvalidOperationException("wServer.cfg says tls:true but names no certificate");
             if (!loaded.Certificate.HasPrivateKey) throw new InvalidOperationException("the certificate " + loaded.Source + " has no private key");
-            pairs = new TcpListener(IPAddress.Loopback, 0);
-            pairs.Start();
             certificate = loaded;
             log.InfoFormat("TLS on the game port with {0}; plain connections {1}; a handshake gets {2} ms, {3} at once, {4} per address", loaded.Describe(),
                 requireTls ? "refused (requireTls:true)" : "allowed from loopback and the home network only", handshakeMs, maxHandshakes, maxPerAddress);
@@ -73,7 +68,6 @@ namespace wServer.networking
             var peek = new Peek { Manager = manager, Socket = skt, Remote = RemoteOf(skt), Address = AddressOf(skt) };
             try
             {
-                skt.UseOnlyOverlappedIO = true;
                 peek.Timer = new Timer(_ => peek.TimedOut(), null, PeekTimeoutMs, Timeout.Infinite);
                 skt.BeginReceive(peek.Buffer, 0, 1, SocketFlags.Peek, PeekDone, peek);
             }
@@ -231,11 +225,8 @@ namespace wServer.networking
         {
             public Peek Peek;
             public SslStream Ssl;
-            public Socket Inner;
-            public NetworkStream Plain;
-            public byte[] FromPlayer, ToPlayer;
             public Timer Deadline;
-            private int ends, closed, handshakeOver;
+            private int closed, handshakeOver;
 
             public bool ClaimHandshake()
             {
@@ -251,18 +242,11 @@ namespace wServer.networking
                 Close();
             }
 
-            public void OneDirectionDone()
-            {
-                if (Interlocked.Increment(ref ends) >= 2) Close();
-            }
-
             public void Close()
             {
                 if (Interlocked.Exchange(ref closed, 1) == 1) return;
                 Peek.ReleasePermit();
                 try { Ssl.Dispose(); } catch (Exception) { }
-                try { Plain?.Dispose(); } catch (Exception) { }
-                try { Inner?.Close(); } catch (Exception) { }
             }
         }
 
@@ -281,72 +265,8 @@ namespace wServer.networking
             }
             if (!link.ClaimHandshake()) return;
             link.Peek.ReleasePermit();
-            link.FromPlayer = new byte[PumpBuffer];
-            link.ToPlayer = new byte[PumpBuffer];
-            Socket playerEnd;
-            try { MakePair(out link.Inner, out playerEnd); }
-            catch (Exception ex)
-            {
-                log.Error("Could not make the loopback pair for " + link.Peek.Remote, ex);
-                link.Close();
-                return;
-            }
-            link.Plain = new NetworkStream(link.Inner, true);
-            Server.Start(link.Peek.Manager, playerEnd, link.Peek.Remote);
-            Pump(link, link.Ssl, link.Plain, link.FromPlayer, true);
-            Pump(link, link.Plain, link.Ssl, link.ToPlayer, false);
-        }
-
-        private static void MakePair(out Socket ours, out Socket theirs)
-        {
-            lock (pairLock)
-            {
-                ours = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp) { NoDelay = true };
-                ours.Connect((IPEndPoint)pairs.LocalEndpoint);
-                theirs = pairs.AcceptSocket();
-                theirs.NoDelay = true;
-            }
-        }
-
-        private static void Pump(Link link, Stream from, Stream to, byte[] buffer, bool fromPlayer)
-        {
-            try
-            {
-                from.BeginRead(buffer, 0, buffer.Length, ar =>
-                {
-                    int n;
-                    try { n = from.EndRead(ar); }
-                    catch (Exception) { n = 0; }
-                    if (n <= 0) { EndOf(link, fromPlayer); return; }
-                    try
-                    {
-                        to.BeginWrite(buffer, 0, n, war =>
-                        {
-                            try { to.EndWrite(war); }
-                            catch (Exception) { EndOf(link, fromPlayer); return; }
-                            Pump(link, from, to, buffer, fromPlayer);
-                        }, null);
-                    }
-                    catch (Exception) { EndOf(link, fromPlayer); }
-                }, null);
-            }
-            catch (Exception) { EndOf(link, fromPlayer); }
-        }
-
-        private static void EndOf(Link link, bool fromPlayer)
-        {
-            try
-            {
-                if (fromPlayer) link.Inner.Shutdown(SocketShutdown.Send);
-                else
-                {
-                    try { link.Ssl.ShutdownAsync().Wait(2000); } catch (Exception) { }
-                    link.Peek.Socket.Shutdown(SocketShutdown.Send);
-                }
-            }
-            catch (Exception) { }
-            link.OneDirectionDone();
+            Server.Start(link.Peek.Manager, link.Peek.Socket, link.Peek.Remote, link.Ssl);
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

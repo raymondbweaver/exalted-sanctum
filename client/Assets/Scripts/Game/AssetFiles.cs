@@ -209,7 +209,7 @@ namespace ExaltedSanctum.Game
         {
             lock (gate)
             {
-                file.Position = position;
+                if (file.Position != position) file.Position = position;
                 int n = file.Read(buffer, offset, count);
                 PackCipher.Apply(buffer, offset, n, position);
                 position += n;
@@ -232,4 +232,4 @@ namespace ExaltedSanctum.Game
     }
 #endif
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

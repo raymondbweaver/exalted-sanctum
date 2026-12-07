@@ -22,6 +22,16 @@ namespace wServer.networking
             public int Line;
             public int State;
             public int QueuedAt = Environment.TickCount;
+            public Foldable Fold;
+        }
+
+        public sealed class Foldable
+        {
+            private object state;
+            private bool taken;
+            public Foldable(object state) { this.state = state; }
+            public object Take() { lock (this) { taken = true; return state; } }
+            internal bool Replace(object newer) { lock (this) { if (taken) return false; state = newer; return true; } }
         }
 
         private const int Queued = 0, Started = 1, Abandoned = 2;
@@ -53,6 +63,18 @@ namespace wServer.networking
         public void EnqueuePlain(Action work, Action<Exception> done = null)
         {
             Add(new Item { Plain = work, Done = done });
+        }
+
+        public bool EnqueueFoldable(object state, Action<Database, Foldable> work, string file, int line, Action<Exception> done)
+        {
+            lock (addGate)
+            {
+                Item tail = last;
+                if (tail != null && tail.Fold != null && tail.State == Queued && tail.Fold.Replace(state)) return false;
+                var fold = new Foldable(state);
+                Add(new Item { Db = db => work(db, fold), Done = done, File = file, Line = line, Fold = fold });
+                return true;
+            }
         }
 
         public void Run(Action<Database> work, string file = null, int line = 0)
@@ -123,11 +145,18 @@ namespace wServer.networking
             return new Database(Program.Settings.GetValue<string>("conn"));
         }
 
+        private readonly object addGate = new object();
+        private Item last;
+
         private void Add(Item item)
         {
             Interlocked.Increment(ref pendingTotal);
             TickProfile.DbDepth(Interlocked.Increment(ref depth), parent.ConnId);
-            queue.Enqueue(item);
+            lock (addGate)
+            {
+                queue.Enqueue(item);
+                last = item;
+            }
             Schedule();
         }
 
@@ -218,4 +247,4 @@ namespace wServer.networking
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using Ionic.Zlib;
 using Newtonsoft.Json;
 
 namespace terrain
@@ -49,7 +48,7 @@ namespace terrain
                 }
             var ret = new json_dat
             {
-                data = ZlibStream.CompressBuffer(dat),
+                data = Zlib.Compress(dat),
                 width = w,
                 height = h,
                 dict = dict.ToArray()
@@ -93,4 +92,4 @@ namespace terrain
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

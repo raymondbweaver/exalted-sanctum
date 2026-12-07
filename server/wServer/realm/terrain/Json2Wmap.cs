@@ -3,7 +3,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Ionic.Zlib;
 using Newtonsoft.Json;
 
 #endregion
@@ -21,7 +20,7 @@ namespace wServer.realm.terrain
         public static byte[] Convert(RealmManager manager, string json)
         {
             json_dat obj = JsonConvert.DeserializeObject<json_dat>(json);
-            byte[] dat = ZlibStream.UncompressBuffer(obj.data);
+            byte[] dat = Zlib.Decompress(obj.data);
 
             Dictionary<ushort, TerrainTile> tileDict = new Dictionary<ushort, TerrainTile>();
             for (int i = 0; i < obj.dict.Length; i++)
@@ -40,20 +39,38 @@ namespace wServer.realm.terrain
                 };
             }
 
-            TerrainTile[,] tiles = new TerrainTile[obj.width, obj.height];
-            using (NReader rdr = new NReader(new MemoryStream(dat)))
-                for (int y = 0; y < obj.height; y++)
-                    for (int x = 0; x < obj.width; x++)
+            int w = obj.width, h = obj.height;
+            if ((long)w * h * 2 > dat.Length) throw new EndOfStreamException("map data: " + dat.Length + " bytes for " + w + "x" + h);
+            var remap = new short[65536];
+            for (int i = 0; i < remap.Length; i++) remap[i] = -1;
+            var order = new List<TerrainTile>();
+            var index = new Dictionary<TerrainTile, short>(WorldMapExporter.SameTile);
+            var squares = new byte[w * h * 3];
+            for (int k = 0, o = 0; k < w * h; k++, o += 3)
+            {
+                int j = (dat[2 * k] << 8) | dat[2 * k + 1];
+                short e = remap[j];
+                if (e < 0)
+                {
+                    TerrainTile tile = tileDict[(ushort)j];
+                    if (!index.TryGetValue(tile, out e))
                     {
-                        tiles[x, y] = tileDict[(ushort)rdr.ReadInt16()];
+                        e = (short)order.Count;
+                        order.Add(tile);
+                        index.Add(tile, e);
                     }
-            return WorldMapExporter.Export(tiles);
+                    remap[j] = e;
+                }
+                squares[o] = (byte)(e & 0xff);
+                squares[o + 1] = (byte)(e >> 8);
+            }
+            return WorldMapExporter.Write(order, w, h, squares, false);
         }
 
         public static byte[] ConvertMakeWalls(RealmManager manager, string json)
         {
             json_dat obj = JsonConvert.DeserializeObject<json_dat>(json);
-            byte[] dat = ZlibStream.UncompressBuffer(obj.data);
+            byte[] dat = Zlib.Decompress(obj.data);
 
             Dictionary<ushort, TerrainTile> tileDict = new Dictionary<ushort, TerrainTile>();
             for (int i = 0; i < obj.dict.Length; i++)
@@ -102,13 +119,13 @@ namespace wServer.realm.terrain
                 }
             }
 
-            return WorldMapExporter.Export(tiles);
+            return WorldMapExporter.Export(tiles, false);
         }
 
         public static byte[] ConvertUDL(RealmManager manager, string json)
         {
             json_dat obj = JsonConvert.DeserializeObject<json_dat>(json);
-            byte[] dat = ZlibStream.UncompressBuffer(obj.data);
+            byte[] dat = Zlib.Decompress(obj.data);
 
             Random rand = new Random();
 
@@ -164,7 +181,7 @@ namespace wServer.realm.terrain
                 }
             }
 
-            return WorldMapExporter.Export(tiles);
+            return WorldMapExporter.Export(tiles, false);
         }
 
         private struct json_dat
@@ -189,4 +206,4 @@ namespace wServer.realm.terrain
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

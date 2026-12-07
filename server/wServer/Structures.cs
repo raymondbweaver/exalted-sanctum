@@ -242,18 +242,18 @@ namespace wServer
         public static ObjectStats Read(NReader rdr)
         {
             var ret = new ObjectStats();
-            ret.Id = rdr.ReadInt32();
+            ret.Id = rdr.ReadCompressed();
             ret.Position = Position.Read(rdr);
-            ret.Stats = new KeyValuePair<StatsType, object>[rdr.ReadInt16()];
+            ret.Stats = new KeyValuePair<StatsType, object>[rdr.ReadCountCompressed(2)];
             for (int i = 0; i < ret.Stats.Length; i++)
             {
                 var type = (StatsType) rdr.ReadByte();
                 if (type == StatsType.Guild || type == StatsType.Name || type == StatsType.BackpackData || (type >= StatsType.InvData0 && type <= StatsType.InvData11) )
                     ret.Stats[i] = new KeyValuePair<StatsType, object>(type, rdr.ReadUTF());
                 else if (IsQuickSlot(type))
-                    ret.Stats[i] = new KeyValuePair<StatsType, object>(type, new QuickSlotStat(rdr.ReadInt32(), rdr.ReadInt32()));
+                    ret.Stats[i] = new KeyValuePair<StatsType, object>(type, new QuickSlotStat(rdr.ReadCompressed(), rdr.ReadCompressed()));
                 else
-                    ret.Stats[i] = new KeyValuePair<StatsType, object>(type, rdr.ReadInt32());
+                    ret.Stats[i] = new KeyValuePair<StatsType, object>(type, rdr.ReadCompressed());
             }
 
             return ret;
@@ -261,10 +261,10 @@ namespace wServer
 
         public void Write(NWriter wtr)
         {
-            wtr.Write(Id);
+            wtr.WriteCompressed(Id);
             Position.Write(wtr);
 
-            wtr.Write((short) Stats.Length);
+            wtr.WriteCompressed(Stats.Length);
             foreach (var i in Stats)
             {
                 wtr.Write((byte) i.Key);
@@ -272,12 +272,12 @@ namespace wServer
                 else if (i.Value is QuickSlotStat)
                 {
                     var q = (QuickSlotStat) i.Value;
-                    wtr.Write(q.ItemType);
-                    wtr.Write(q.Count);
+                    wtr.WriteCompressed(q.ItemType);
+                    wtr.WriteCompressed(q.Count);
                 }
-                else wtr.Write((int) i.Value);
+                else wtr.WriteCompressed((int) i.Value);
             }
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

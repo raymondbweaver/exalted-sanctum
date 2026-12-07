@@ -3,8 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Xml.Linq;
 using log4net;
-using MySql.Data.MySqlClient;
-using Ionic.Zlib;
+using MySqlConnector;
 using System.Data;
 using System.Threading.Tasks;
 
@@ -64,6 +63,7 @@ namespace db
                     b.MaximumPoolSize = MaxPoolSize;
                 }
                 if (b.MinimumPoolSize > b.MaximumPoolSize) b.MinimumPoolSize = 0;
+                b.IgnoreCommandTransaction = true;
                 return b.ConnectionString;
             });
         }
@@ -356,53 +356,63 @@ accessKey = @accessKey;";
 
         public Account Register(string uuid, string password, string email, bool isGuest)
         {
-            var cmd = CreateQuery();
-            cmd.CommandText = "SELECT COUNT(id) FROM accounts WHERE uuid=@uuid;";
-            cmd.Parameters.AddWithValue("@uuid", uuid);
-            if ((int)(long)cmd.ExecuteScalar() > 0)
+            using (var check = CreateQuery())
             {
-                cmd.Dispose();
-                return null;
+                check.CommandText = "SELECT COUNT(id) FROM accounts WHERE uuid=@uuid;";
+                check.Parameters.AddWithValue("@uuid", uuid);
+                if ((int)(long)check.ExecuteScalar() > 0) return null;
             }
+            string hash = ExaltedSanctum.Authentication.PasswordHash.Create(password);
 
-            cmd = CreateQuery();
-            cmd.CommandText =
-            "INSERT INTO accounts(uuid, password, name, email, guest, maxCharSlot, regTime) VALUES(@uuid, @password, @name, @email, @guest, 1, now());";
-            cmd.Parameters.AddWithValue("@uuid", uuid);
-            cmd.Parameters.AddWithValue("@password", ExaltedSanctum.Authentication.PasswordHash.Create(password));
-            cmd.Parameters.AddWithValue("@name", names[(uint)uuid.GetHashCode() % names.Length]);
-            cmd.Parameters.AddWithValue("@email", email);
-            cmd.Parameters.AddWithValue("@guest", isGuest);
-            int v;
-            try { v = cmd.ExecuteNonQuery(); }
-            catch (MySqlException e) when (e.Number == 1062)
+            using (var tx = BeginTransaction())
             {
-                cmd.Dispose();
-                return null;
+                try
+                {
+                    int accId;
+                    using (var cmd = CreateQuery())
+                    {
+                        cmd.Transaction = tx;
+                        cmd.CommandText =
+                            "INSERT INTO accounts(uuid, password, name, email, guest, maxCharSlot, regTime) VALUES(@uuid, @password, @name, @email, @guest, 1, now());";
+                        cmd.Parameters.AddWithValue("@uuid", uuid);
+                        cmd.Parameters.AddWithValue("@password", hash);
+                        cmd.Parameters.AddWithValue("@name", names[(uint)uuid.GetHashCode() % names.Length]);
+                        cmd.Parameters.AddWithValue("@email", email);
+                        cmd.Parameters.AddWithValue("@guest", isGuest);
+                        if (cmd.ExecuteNonQuery() <= 0) { tx.Rollback(); return null; }
+                        accId = (int)cmd.LastInsertedId;
+                    }
+                    using (var cmd = CreateQuery())
+                    {
+                        cmd.Transaction = tx;
+                        cmd.CommandText =
+                            "INSERT INTO stats(accId, fame, totalFame, credits, totalCredits, souls, totalSouls) VALUES(@accId, @fame, @fame, 49, 49, 0, 0);";
+                        cmd.Parameters.AddWithValue("@accId", accId);
+                        cmd.Parameters.AddWithValue("@fame", NewAccountFame);
+                        cmd.ExecuteNonQuery();
+                    }
+                    using (var cmd = CreateQuery())
+                    {
+                        cmd.Transaction = tx;
+                        cmd.CommandText =
+                            "INSERT INTO vaults(accId, items, itemDatas) VALUES(@accId, '65535, 65535, 65535, 65535, 65535, 65535, 65535, 65535', @datas);";
+                        cmd.Parameters.AddWithValue("@accId", accId);
+                        cmd.Parameters.AddWithValue("@datas", ItemDataList.GetJson(new ItemData[8]));
+                        cmd.ExecuteNonQuery();
+                    }
+                    tx.Commit();
+                }
+                catch (MySqlException e) when (e.Number == 1062)
+                {
+                    tx.Rollback();
+                    return null;
+                }
+                catch
+                {
+                    try { tx.Rollback(); } catch (Exception) { }
+                    throw;
+                }
             }
-            bool ret = v > 0;
-
-            if (ret)
-            {
-                cmd = CreateQuery();
-                cmd.CommandText = "SELECT last_insert_id();";
-                int accId = Convert.ToInt32(cmd.ExecuteScalar());
-
-                cmd = CreateQuery();
-                cmd.CommandText =
-                    "INSERT INTO stats(accId, fame, totalFame, credits, totalCredits, souls, totalSouls) VALUES(@accId, @fame, @fame, 49, 49, 0, 0);";
-                cmd.Parameters.AddWithValue("@accId", accId);
-                cmd.Parameters.AddWithValue("@fame", NewAccountFame);
-                cmd.ExecuteNonQuery();
-
-                cmd = CreateQuery();
-                cmd.CommandText =
-                    "INSERT INTO vaults(accId, items, itemDatas) VALUES(@accId, '65535, 65535, 65535, 65535, 65535, 65535, 65535, 65535', @datas);";
-                cmd.Parameters.AddWithValue("@accId", accId);
-                cmd.Parameters.AddWithValue("@datas", ItemDataList.GetJson(new ItemData[8]));
-                cmd.ExecuteNonQuery();
-            }
-            cmd.Dispose();
 
             return Verify(uuid, password);
         }
@@ -430,7 +440,7 @@ accessKey = @accessKey;";
             {
                 if (!rdr.HasRows) return null;
                 rdr.Read();
-                accId = rdr.GetString("id");
+                accId = rdr.GetInt32("id").ToString();
             }
             return GetAccount(int.Parse(accId));
         }
@@ -984,8 +994,10 @@ SELECT souls FROM stats WHERE accId=@accId;";
             {
                 cmd.CommandText = "SELECT fame, totalFame, credits, souls FROM stats WHERE accId=@accId;";
                 cmd.Parameters.AddWithValue("@accId", acc.AccountId);
+                bool missing;
                 using (MySqlDataReader rdr = cmd.ExecuteReader())
                 {
+                    missing = !rdr.HasRows;
                     if (rdr.HasRows)
                     {
                         rdr.Read();
@@ -1010,12 +1022,30 @@ SELECT souls FROM stats WHERE accId=@accId;";
                         acc.Keys = 0;
                     }
                 }
+                if (missing && acc.AccountId > 0 && HealStats(acc.AccountId))
+                {
+                    acc.Credits = 49;
+                    acc.Stats.Fame = acc.Stats.TotalFame = NewAccountFame;
+                }
                 acc.Stats.ClassStates = ReadClassStates(acc);
                 if (acc.Stats.ClassStates.Count > 0)
                     acc.Stats.BestCharFame = acc.Stats.ClassStates.Max(_ => _.BestFame);
                 acc.Vault = ReadVault(acc);
             }
             return;
+        }
+
+        private bool HealStats(int accId)
+        {
+            using (var cmd = CreateQuery())
+            {
+                cmd.CommandText = "INSERT IGNORE INTO stats(accId, fame, totalFame, credits, totalCredits, souls, totalSouls) VALUES(@accId, @fame, @fame, 49, 49, 0, 0);";
+                cmd.Parameters.AddWithValue("@accId", accId);
+                cmd.Parameters.AddWithValue("@fame", NewAccountFame);
+                if (cmd.ExecuteNonQuery() <= 0) return false;
+            }
+            log.WarnFormat("Account {0} had no stats row; the default row was written (#2151)", accId);
+            return true;
         }
 
         public List<ClassStats> ReadClassStates(Account acc)
@@ -1763,7 +1793,7 @@ SELECT MAX(chestId) FROM vaults WHERE accId = @accId;UPDATE accounts SET vaultCo
                         ret.FameStats = new FameStats();
                         if (!string.IsNullOrEmpty(ret.PCStats))
                             ret.FameStats.Read(
-                                ZlibStream.UncompressBuffer(
+                                Zlib.Decompress(
                                     Convert.FromBase64String(ret.PCStats.Replace('-', '+').Replace('_', '/'))));
                     }
                 }
@@ -1847,7 +1877,7 @@ WHERE accId=@accId AND charId=@charId;";
                     chr.FameStats.BeatBestLevel = 1;
             }
             chr.PCStats =
-                Convert.ToBase64String(ZlibStream.CompressBuffer(chr.FameStats.Write()))
+                Convert.ToBase64String(Zlib.Compress(chr.FameStats.Write()))
                     .Replace('+', '-')
                     .Replace('/', '_');
             cmd.Parameters.AddWithValue("@fameStats", chr.PCStats);
@@ -1888,7 +1918,7 @@ bestFame = GREATEST(bestFame, @bestFame);";
             }
             int finalFame = chr.FameStats.CalculateTotal(dat, chr, chr.CurrentFame);
             chr.PCStats =
-                Convert.ToBase64String(ZlibStream.CompressBuffer(chr.FameStats.Write()))
+                Convert.ToBase64String(Zlib.Compress(chr.FameStats.Write()))
                     .Replace('+', '-')
                     .Replace('/', '_');
             var cmd = CreateQuery();
@@ -2147,4 +2177,4 @@ VALUES(@accId, 0, @offerItems, @offerData, @requestItems, @requestData);";
         public UncertainWriteException(string message, Exception inner) : base(message, inner) { }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

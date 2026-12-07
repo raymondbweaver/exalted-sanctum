@@ -44,10 +44,16 @@ public static class BuildScript
             if (deploy)
             {
                 if (!BuildPacks(packs)) { EditorApplication.Exit(1); return; }
-                if (Il2CppInstalled()) PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, ScriptingImplementation.IL2CPP);
+                if (Il2CppInstalled())
+                {
+                    PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, ScriptingImplementation.IL2CPP);
+                    PlayerSettings.SetIl2CppCompilerConfiguration(NamedBuildTarget.Standalone, Il2CppCompilerConfiguration.Master);
+                    PlayerSettings.SetIl2CppCodeGeneration(NamedBuildTarget.Standalone, Il2CppCodeGeneration.OptimizeSpeed);
+                }
                 else Debug.LogWarning("Deploy build: Unity's Windows IL2CPP module is not installed, so the code stays Mono (Assembly-CSharp.dll can be decompiled). "
                     + "Unity Hub, Installs, 6000.6.12f1, Add modules: Windows Build Support (IL2CPP).");
-                Debug.Log("Deploy build: scripting backend " + PlayerSettings.GetScriptingBackend(NamedBuildTarget.Standalone));
+                Debug.Log("Deploy build: scripting backend " + PlayerSettings.GetScriptingBackend(NamedBuildTarget.Standalone) + ", IL2CPP "
+                    + PlayerSettings.GetIl2CppCompilerConfiguration(NamedBuildTarget.Standalone) + ", " + PlayerSettings.GetIl2CppCodeGeneration(NamedBuildTarget.Standalone));
             }
 
             Directory.CreateDirectory(Path.GetDirectoryName(OutputExe));
@@ -246,4 +252,4 @@ public sealed class DeployPackImport : AssetPostprocessor
         importer.loadInBackground = false;
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

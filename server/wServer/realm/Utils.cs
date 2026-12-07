@@ -54,13 +54,35 @@ namespace wServer
                     best = d; ret = i;
                 }
             else
-                foreach (Entity i in entity.Owner.EnemiesCollision.HitTest(ex, ey, dist))
+            {
+                var map = entity.Owner.EnemiesCollision;
+                List<CollisionNode<Entity>> same;
+                if (FewerOfType(map, ex, ey, dist, objType.Value, out same))
+                {
+                    if (same == null) return null;
+                    for (int k = 0; k < same.Count; k++)
+                    {
+                        var i = (Entity) same[k].Parent;
+                        double dx = i.X - ex, dy = i.Y - ey, d = dx * dx + dy * dy;
+                        if (d >= best || !i.IsValid()) continue;
+                        best = d; ret = i;
+                    }
+                    return ret;
+                }
+                foreach (Entity i in map.HitTest(ex, ey, dist))
                 {
                     double dx = i.X - ex, dy = i.Y - ey, d = dx * dx + dy * dy;
                     if (d >= best || !i.IsValid() || i.ObjectType != objType.Value) continue;
                     best = d; ret = i;
                 }
+            }
             return ret;
+        }
+
+        private static bool FewerOfType(CollisionMap<Entity> map, double x, double y, double dist, ushort objType, out List<CollisionNode<Entity>> same)
+        {
+            same = map.OfType(objType);
+            return (same == null ? 0 : same.Count) < map.ChunksWithin(x, y, dist);
         }
 
         public static IEnumerable<Entity> GetNearestEntities(this Entity entity, double dist, ushort? objType)
@@ -145,12 +167,26 @@ namespace wServer
                         ret++;
                 }
             else
-                foreach (Entity i in entity.Owner.EnemiesCollision.HitTest(entity.X, entity.Y, dist))
+            {
+                var map = entity.Owner.EnemiesCollision;
+                List<CollisionNode<Entity>> same;
+                if (FewerOfType(map, entity.X, entity.Y, dist, objType.Value, out same))
+                {
+                    if (same != null)
+                        for (int k = 0; k < same.Count; k++)
+                        {
+                            var i = (Entity) same[k].Parent;
+                            if (i.IsValid() && i.Dist(entity) < dist) ret++;
+                        }
+                    return ret;
+                }
+                foreach (Entity i in map.HitTest(entity.X, entity.Y, dist))
                 {
                     if (!i.IsValid() || i.ObjectType != objType.Value) continue;
                     if (i.Dist(entity) < dist)
                         ret++;
                 }
+            }
             return ret;
         }
 
@@ -174,13 +210,20 @@ namespace wServer
 
         public static bool ValidateAndMove(this Entity entity, float x, float y)
         {
-            float nx, ny;
-            int cx = (int) entity.X, cy = (int) entity.Y;
-            Func<float, float, bool> valid = (vx, vy) => entity.Validate(vx, vy) ||
-                (int) vx == cx && (int) vy == cy && entity.IsValid() && !entity.HasConditionEffect(ConditionEffects.Paralyzed);
-            if (!Passability.Step(valid, entity.X, entity.Y, x, y, out nx, out ny)) return false;
+            float ex = entity.X, ey = entity.Y, nx, ny;
+            int cx = (int) ex, cy = (int) ey;
+            if (StepValid(entity, x, y, cx, cy)) { nx = x; ny = y; }
+            else if (StepValid(entity, ex, y, cx, cy)) { nx = ex; ny = y; }
+            else if (StepValid(entity, x, ey, cx, cy)) { nx = x; ny = ey; }
+            else return false;
             entity.Move(nx, ny);
             return true;
+        }
+
+        private static bool StepValid(Entity entity, float vx, float vy, int cx, int cy)
+        {
+            return entity.Validate(vx, vy) ||
+                (int) vx == cx && (int) vy == cy && entity.IsValid() && !entity.HasConditionEffect(ConditionEffects.Paralyzed);
         }
 
         public static bool Validate(this Entity entity, float x, float y)
@@ -269,4 +312,4 @@ namespace wServer
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

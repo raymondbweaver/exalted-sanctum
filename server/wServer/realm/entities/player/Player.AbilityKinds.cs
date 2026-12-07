@@ -13,8 +13,7 @@ namespace wServer.realm.entities
         private const float PurifyRange = 4f;
         private const uint HexColor = 0x651fff;
 
-        private class HexStacks { public int Count; public int Until; }
-        private static readonly ConditionalWeakTable<Enemy, HexStacks> hexes = new ConditionalWeakTable<Enemy, HexStacks>();
+        internal sealed class HexStacks { public int Count; public int Until; }
 
         private int procHex = -1;
 
@@ -111,7 +110,12 @@ namespace wServer.realm.entities
 
         internal static void AddHex(Enemy enemy, int durationMS)
         {
-            var h = hexes.GetOrCreateValue(enemy);
+            var h = enemy.Hex;
+            if (h == null)
+            {
+                System.Threading.Interlocked.CompareExchange(ref enemy.Hex, new HexStacks(), null);
+                h = enemy.Hex;
+            }
             lock (h)
             {
                 int now = Environment.TickCount;
@@ -123,15 +127,15 @@ namespace wServer.realm.entities
 
         internal static int HexOn(Enemy enemy)
         {
-            HexStacks h;
-            if (!hexes.TryGetValue(enemy, out h)) return 0;
+            var h = enemy.Hex;
+            if (h == null) return 0;
             lock (h) return Environment.TickCount - h.Until < 0 ? h.Count : 0;
         }
 
         private static int TakeHex(Enemy enemy)
         {
-            HexStacks h;
-            if (!hexes.TryGetValue(enemy, out h)) return 0;
+            var h = enemy.Hex;
+            if (h == null) return 0;
             lock (h)
             {
                 int n = Environment.TickCount - h.Until < 0 ? h.Count : 0;
@@ -311,4 +315,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

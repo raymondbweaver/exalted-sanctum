@@ -103,6 +103,29 @@ public class NReader : BinaryReader
         return (int) count;
     }
 
+    public int ReadCompressed()
+    {
+        int b = ReadByte();
+        bool negative = (b & 0x40) != 0;
+        long v = b & 0x3F;
+        int shift = 6;
+        while ((b & 0x80) != 0)
+        {
+            if (shift > 27) throw new InvalidDataException("a compressed int longer than 5 bytes");
+            b = ReadByte();
+            v |= (long)(b & 0x7F) << shift;
+            shift += 7;
+        }
+        if (negative) v = -v;
+        if (v < int.MinValue || v > int.MaxValue) throw new InvalidDataException("a compressed int past 32 bits");
+        return (int)v;
+    }
+
+    public int ReadCountCompressed(int elementBytes)
+    {
+        return CheckCount(ReadCompressed(), elementBytes);
+    }
+
     public string ReadUTF()
     {
         return Encoding.UTF8.GetString(ReadStringBytes(ReadUInt16()));
@@ -113,4 +136,4 @@ public class NReader : BinaryReader
         return Encoding.UTF8.GetString(ReadStringBytes(ReadInt32()));
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

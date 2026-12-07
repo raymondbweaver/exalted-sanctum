@@ -68,6 +68,20 @@ public class NWriter : BinaryWriter
         Write(new Bits { D = value }.L);
     }
 
+    public void WriteCompressed(int value)
+    {
+        uint m = value < 0 ? (uint)(-(long)value) : (uint)value;
+        int b = (int)(m & 0x3F) | (value < 0 ? 0x40 : 0);
+        m >>= 6;
+        while (m != 0)
+        {
+            Write((byte)(b | 0x80));
+            b = (int)(m & 0x7F);
+            m >>= 7;
+        }
+        Write((byte)b);
+    }
+
     public void WriteNullTerminatedString(string str)
     {
         Write(utf, 0, Utf8(str));
@@ -98,4 +112,4 @@ public class NWriter : BinaryWriter
         Write(utf, 0, length);
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026

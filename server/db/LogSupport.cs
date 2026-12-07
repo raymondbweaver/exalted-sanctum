@@ -33,6 +33,7 @@ namespace db
         public override FilterDecision Decide(LoggingEvent e)
         {
             if (!PerfLog.IsPerf(e)) return Target == "perf" ? FilterDecision.Deny : FilterDecision.Neutral;
+            if (Target == "console") return FilterDecision.Deny;
             var wanted = Target == "perf" ? PerfLog.Mode == PerfLog.Modes.File : PerfLog.Mode == PerfLog.Modes.On;
             return wanted ? FilterDecision.Neutral : FilterDecision.Deny;
         }
@@ -62,4 +63,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 6:56 AM EST December 7th, 2026
