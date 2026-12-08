@@ -28,7 +28,7 @@ namespace wServer.realm.worlds
             public string Cell(int x, int y) { return Cells[Alphabet.IndexOf(Rows[y][x])]; }
         }
 
-        private const string Alphabet = ".ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-*/=<>()[]{}:;,!?@#$%^&_~";
+        internal const string Alphabet = ".ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-*/=<>()[]{}:;,!?@#$%^&_~";
 
         public static readonly Prefab Boss = new Prefab
         {
@@ -431,4 +431,4 @@ namespace wServer.realm.worlds
         public static readonly Prefab[] Forts = { FortQuad, FortHall, FortL, FortPlus };
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

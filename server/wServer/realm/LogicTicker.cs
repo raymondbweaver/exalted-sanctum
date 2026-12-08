@@ -16,9 +16,17 @@ namespace wServer.realm
         private struct Pending
         {
             public Action<RealmTime> Callback;
+            public LogicWork Work;
+            public object A, B;
+            public long N;
+            public int M;
             public long At;
-            public Pending(Action<RealmTime> callback) { Callback = callback; At = Stopwatch.GetTimestamp(); }
+            public Pending(Action<RealmTime> callback) { Callback = callback; Work = null; A = B = null; N = 0; M = 0; At = Stopwatch.GetTimestamp(); }
+            public Pending(LogicWork work, object a, object b, long n, int m) { Callback = null; Work = work; A = a; B = b; N = n; M = m; At = Stopwatch.GetTimestamp(); }
+            public Delegate Run { get { return (Delegate)Work ?? Callback; } }
         }
+
+        public delegate void LogicWork(RealmTime time, object a, object b, long n, int m);
 
         public int MsPT;
         public int TPS;
@@ -68,11 +76,21 @@ namespace wServer.realm
             pendings[(int)priority].Enqueue(new Pending(callback));
         }
 
+        public void AddPendingAction(LogicWork work, object a, object b, long n = 0, int m = 0, PendingPriority priority = PendingPriority.Normal)
+        {
+            pendings[(int)priority].Enqueue(new Pending(work, a, b, n, m));
+        }
+
         private readonly ConcurrentQueue<Pending> arrivals = new ConcurrentQueue<Pending>();
 
         public void AddArrivalAction(Action<RealmTime> callback)
         {
             arrivals.Enqueue(new Pending(callback));
+        }
+
+        public void AddArrivalAction(LogicWork work, object a, object b, long n = 0, int m = 0)
+        {
+            arrivals.Enqueue(new Pending(work, a, b, n, m));
         }
 
         private readonly ConcurrentQueue<Pending> prompts = new ConcurrentQueue<Pending>();
@@ -112,9 +130,10 @@ namespace wServer.realm
                 if (waited > networking.TransportLimits.LogicOldestMax) networking.TransportLimits.LogicOldestMax = waited;
                 try
                 {
-                    item.Callback(globalTime);
-                    if (prompted) TickProfile.Prompted(item.Callback, Stopwatch.GetTimestamp() - h0);
-                    else TickProfile.Handled(item.Callback, Stopwatch.GetTimestamp() - h0);
+                    if (item.Work != null) item.Work(globalTime, item.A, item.B, item.N, item.M);
+                    else item.Callback(globalTime);
+                    if (prompted) TickProfile.Prompted(item.Run, Stopwatch.GetTimestamp() - h0);
+                    else TickProfile.Handled(item.Run, Stopwatch.GetTimestamp() - h0);
                 }
                 catch (Exception ex)
                 {
@@ -182,6 +201,8 @@ namespace wServer.realm
                 long until = DrainUntil();
                 foreach (var i in pendings)
                     if (Drain(i, until, "pending action", false)) break;
+                Manager.Drain.Tick(count);
+                WorldSlot.Current?.Tick(count);
                 TickProfile.PreTick += Stopwatch.GetTimestamp() - preTick;
                 long allocWorlds = TickJitter.Allocated();
                 TickJitter.AllocHandlers += allocWorlds - alloc;
@@ -234,6 +255,7 @@ namespace wServer.realm
         {
             foreach (var i in Manager.Worlds.Where(_ => _.Key != 0))
             {
+                if (i.Value.Quarantined) continue;
                 foreach (var player in i.Value.Players.Values)
                 {
                     try
@@ -330,6 +352,7 @@ namespace wServer.realm
                 try
                 {
                     TickingWorld = i.Value;
+                    if (i.Value.Quarantined) { i.Value.QuarantineStep(); continue; }
                     i.Value.Tick(globalTime);
                 }
                 catch (Exception ex)
@@ -345,4 +368,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

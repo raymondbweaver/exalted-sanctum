@@ -281,7 +281,11 @@ namespace server
                 if (task.IsFaulted)
                 {
                     var id = NewErrorRef();
-                    log.Error("Unhandled exception in " + Describe() + " (ref " + id + ")", task.Exception?.InnerException);
+                    var thrown = task.Exception?.InnerException;
+                    if (global::db.Database.IsDuplicateKey(thrown))
+                        log.Error("Unhandled duplicate-key error (MariaDB 1062) in " + Describe() + " (ref " + id + ")");
+                    else
+                        log.Error("Unhandled exception in " + Describe() + " (ref " + id + ")", thrown);
                     result = "internal error, ref " + id;
                     try { WriteError("Internal Error (ref " + id + ")"); }
                     catch (Exception ex) { result += ", and the error reply failed: " + ex.GetType().Name; }
@@ -361,4 +365,4 @@ namespace server
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

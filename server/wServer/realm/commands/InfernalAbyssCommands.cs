@@ -5,6 +5,7 @@ using wServer.logic.behaviors;
 using wServer.realm.entities;
 using wServer.realm.worlds;
 
+#if EXALTEDSANCTUM_TEST
 namespace wServer.realm.commands
 {
     internal class InfernalCommand : Command
@@ -34,7 +35,7 @@ namespace wServer.realm.commands
             }
             var s = abyss.Layout;
             var b = new StringBuilder("INFERNAL");
-            b.AppendFormat(" rooms={0} corridors={1} way={2} branches={3}", s.Rooms, s.Corridors, s.WayRooms, string.Join("/", s.BranchDepths));
+            b.AppendFormat(" rooms={0} corridors={1} way={2} forts={3} crowds={4}", s.Rooms, s.Corridors, s.WayRooms, s.Forts, string.Join("/", s.BranchDepths));
             b.AppendFormat(" spawn={0},{1} boss={2},{3} bossbox={4} hardened={5}", s.SpawnX, s.SpawnY, s.BossX, s.BossY,
                 s.BossBox == null ? "none" : string.Join(",", s.BossBox), abyss.Hardened ? 1 : 0);
             var m = abyss.Enemies.Values.FirstOrDefault(e => e.ObjectDesc != null && e.ObjectDesc.ObjectId == MalphasFight.Name);
@@ -62,4 +63,5 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+#endif
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

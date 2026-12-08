@@ -25,7 +25,10 @@ namespace ExaltedSanctum.Protocol
 
         public static int XpPercent(int[] levels)
         {
-            return levels == null ? 0 : 5 * Math.Min(4, levels.Take(StatCount).Sum() / 8);
+            if (levels == null) return 0;
+            int sum = 0, n = Math.Min(StatCount, levels.Length);
+            for (int i = 0; i < n; i++) sum += levels[i];
+            return 5 * Math.Min(4, sum / 8);
         }
 
         public static readonly string[] Ids = { "LIFE", "MANA", "ATT", "DEF", "SPD", "VIT", "WIS", "DEX" };
@@ -53,7 +56,10 @@ namespace ExaltedSanctum.Protocol
 
         public static int AllStats(int[] levels)
         {
-            return levels == null || levels.Length < StatCount ? 0 : Math.Max(0, Math.Min(MaxLevel, levels.Take(StatCount).Min()));
+            if (levels == null || levels.Length < StatCount) return 0;
+            int min = levels[0];
+            for (int i = 1; i < StatCount; i++) if (levels[i] < min) min = levels[i];
+            return Math.Max(0, Math.Min(MaxLevel, min));
         }
 
         public static int GroupLevel(IEnumerable<int[]> classesOfGroup)
@@ -199,4 +205,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

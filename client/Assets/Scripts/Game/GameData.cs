@@ -61,7 +61,7 @@ namespace ExaltedSanctum.Game
                 return Path;
             }
         }
-        public float TrailIntensity = 1f;
+        public float TrailIntensity = -1f;
     }
 
     public sealed class AnimFrameDef
@@ -237,6 +237,7 @@ namespace ExaltedSanctum.Game
         public bool Encounter;
         public bool BgObject;
         public bool Invincible;
+        public bool StasisImmune, StunImmune, DazedImmune, ParalyzeImmune, SlowImmune;
         public bool Immune { get { return Invincible && Array.IndexOf(Labels, "ENEMY") >= 0; } }
         public float InfoDistance;
         public string InfoTitle = "", InfoText = "", InfoImage = "";
@@ -335,7 +336,7 @@ namespace ExaltedSanctum.Game
         public float BurstDelay = 1f, BurstMinDelay = 0.6f;
         public float AngleCorrection, Rotation;
         public string HitSound = "monster/default_hit", DeathSound = "monster/default_death", OldSound;
-        public readonly Dictionary<int, string> Sounds = new Dictionary<int, string>();
+        public Dictionary<int, string> Sounds = new Dictionary<int, string>();
         public bool Loot;
         public bool NexusPortal;
         public bool TeleportingPortal;
@@ -383,7 +384,7 @@ namespace ExaltedSanctum.Game
         public string DismantleRarity;
     }
 
-    public sealed class GameData
+    public sealed partial class GameData
     {
         public int KeyStars = ExaltedSanctum.Protocol.StarRule.FromData;
         public readonly Dictionary<int, ObjectInfo> Objects = new Dictionary<int, ObjectInfo>();
@@ -501,6 +502,7 @@ namespace ExaltedSanctum.Game
             data.AddShopSkins();
             Debug.Log(string.Format(CultureInfo.InvariantCulture, "[load] data: {0} files, read {1:0} ms, parse {2:0} ms, apply {3:0} ms, shop {4:0} ms; {5} objects, {6} grounds",
                 files, d.ReadMs, parse, apply, LoadTimes.Now - t, data.Objects.Count, data.Grounds.Count));
+            data.Compact();
             return data;
         }
 
@@ -756,6 +758,9 @@ namespace ExaltedSanctum.Game
                 info.NoMiniMap = o.Element("NoMiniMap") != null;
                 info.BgObject = o.Element("BgObject") != null;
                 info.Invincible = o.Element("Invincible") != null;
+                info.StasisImmune = o.Element("StasisImmune") != null; info.StunImmune = o.Element("StunImmune") != null;
+                info.DazedImmune = o.Element("DazedImmune") != null; info.ParalyzeImmune = o.Element("ParalyzeImmune") != null;
+                info.SlowImmune = o.Element("SlowImmune") != null;
                 info.FollowMouse = o.Element("FollowMouse") != null;
                 var infoBox = o.Element("InteractInfo");
                 if (infoBox != null)
@@ -1150,7 +1155,7 @@ namespace ExaltedSanctum.Game
                 if ((TryHex(trail.Value, out rgb) || (attr != null && int.TryParse(attr.Trim().Replace("0x", ""), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out rgb))) && rgb != 0)
                     p.TrailColor = Rgb(rgb);
                 p.TrailLifetimeMS = (int)ReadFloatAttr(trail, "lifetimeMS", 600f);
-                p.TrailIntensity = ReadFloatAttr(trail, "intensity", 1f);
+                p.TrailIntensity = ReadFloatAttr(trail, "intensity", -1f);
             }
             foreach (var c in e.Elements("ConditionEffect")) p.Effects.Add(new KeyValuePair<string, float>(c.Value.Trim(), ReadFloatAttr(c, "duration", 0f)));
             if (e.Element("Damage") != null) p.MinDamage = p.MaxDamage = (int)ReadFloat(e.Element("Damage"), 0f);
@@ -1298,4 +1303,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

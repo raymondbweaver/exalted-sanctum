@@ -296,9 +296,14 @@ namespace wServer
         public static void FoesAOE(this World world, Position pos, float radius, Action<IPlayer> callback)
         {
             var hit = new List<IPlayer>();
-            foreach (Entity i in world.PlayersCollision.HitTest(pos.X, pos.Y, radius))
-                if (i.IsValid() && i is IPlayer && MathsUtils.Dist(i.X, i.Y, pos.X, pos.Y) < radius)
-                    hit.Add((IPlayer)i);
+            float near = radius + Player.AoeCandidateSlack;
+            foreach (Entity i in world.PlayersCollision.HitTest(pos.X, pos.Y, near))
+            {
+                if (!i.IsValid() || !(i is IPlayer)) continue;
+                double d = MathsUtils.Dist(i.X, i.Y, pos.X, pos.Y);
+                if (d < near && i is Player && ((Player)i).HoldAoe(pos, radius, callback)) continue;
+                if (d < radius) hit.Add((IPlayer)i);
+            }
             foreach (var i in hit)
                 callback(i);
         }
@@ -312,4 +317,4 @@ namespace wServer
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

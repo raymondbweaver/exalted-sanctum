@@ -53,7 +53,8 @@ namespace wServer.logic.behaviors
                 return;
             }
             if (f.Phase == Phase.Dead) return;
-            if (f.Phase != Phase.Dying && enemy.HP <= 1)
+            enemy.HpFloor = f.Phase == Phase.Opening || f.Phase == Phase.Corners ? enemy.MaxHP / 2 : 0;
+            if (f.Phase == Phase.Circling && enemy.HP <= 1)
             {
                 LabFight.Effect(host, (EffectType) 25, 0.5f, 2.5f);
                 StartFlight(host, f, now, f.CX, f.CY);
@@ -285,19 +286,19 @@ namespace wServer.logic.behaviors
             {
                 case 0:
                     LibraryShots.Fire(host, Dagger, host.X, host.Y, aim, time);
-                    LibraryShots.Fire(host, Dagger, host.X, host.Y, aim - 50, time, 4, 15, aimed: true);
-                    LibraryShots.Fire(host, Dagger, host.X, host.Y, aim + 50, time, 4, 15, aimed: true);
+                    LibraryShots.Fire(host, Dagger, host.X, host.Y, aim - 50, time, 4, 15);
+                    LibraryShots.Fire(host, Dagger, host.X, host.Y, aim + 50, time, 4, 15);
                     break;
                 case 1:
-                    foreach (int a in new[] { -80, 0, 80 }) LibraryShots.Fire(host, Dagger, host.X, host.Y, aim + a, time, 3, 15, aimed: true);
+                    foreach (int a in new[] { -80, 0, 80 }) LibraryShots.Fire(host, Dagger, host.X, host.Y, aim + a, time, 3, 15);
                     break;
                 case 2:
-                    LibraryShots.Fire(host, Dagger, host.X, host.Y, aim - 80, time, 2, 15, aimed: true);
-                    LibraryShots.Fire(host, Dagger, host.X, host.Y, aim + 20, time, 6, 15, aimed: true);
+                    LibraryShots.Fire(host, Dagger, host.X, host.Y, aim - 80, time, 2, 15);
+                    LibraryShots.Fire(host, Dagger, host.X, host.Y, aim + 20, time, 6, 15);
                     break;
                 default:
-                    LibraryShots.Fire(host, Dagger, host.X, host.Y, aim + 80, time, 2, 15, aimed: true);
-                    LibraryShots.Fire(host, Dagger, host.X, host.Y, aim - 20, time, 6, 15, aimed: true);
+                    LibraryShots.Fire(host, Dagger, host.X, host.Y, aim + 80, time, 2, 15);
+                    LibraryShots.Fire(host, Dagger, host.X, host.Y, aim - 20, time, 6, 15);
                     break;
             }
         }
@@ -468,4 +469,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

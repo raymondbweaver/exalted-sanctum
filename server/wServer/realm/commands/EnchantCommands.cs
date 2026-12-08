@@ -4,6 +4,7 @@ using db;
 using ExaltedSanctum.Protocol;
 using wServer.realm.entities;
 
+#if EXALTEDSANCTUM_TEST
 namespace wServer.realm.commands
 {
 
@@ -147,4 +148,5 @@ namespace wServer.realm.commands
     }
 
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+#endif
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

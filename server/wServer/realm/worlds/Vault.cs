@@ -242,11 +242,12 @@ namespace wServer.realm.worlds
                     plr.Client.Disconnect("same account twice in one vault");
                     continue;
                 }
+                bool chestSaved = false;
                 if (potions != null && potions.UpdateCount != potionsSent)
                 {
                     potionsSent = potions.UpdateCount;
                     var now = potions.Types();
-                    if (potions.TakeChanged(now)) plr.Client.QueueDatabaseOperation(db => db.SavePotions(account, now));
+                    if (potions.TakeChanged(now)) { plr.Client.QueueDatabaseOperation(db => db.SavePotions(account, now)); chestSaved = true; }
                     plr.Client.SendPacket(potions.Content());
                 }
                 if (forgeChest != null && forgeChest.UpdateCount != forgeSent)
@@ -254,7 +255,10 @@ namespace wServer.realm.worlds
                     forgeSent = forgeChest.UpdateCount;
                     int[] types; ItemData[] datas;
                     if (forgeChest.TakeChanged(out types, out datas))
+                    {
                         plr.Client.QueueDatabaseOperation(db => db.SaveForgeChest(account.AccountId, types, datas));
+                        chestSaved = true;
+                    }
                     plr.Client.SendPacket(forgeChest.Content());
                 }
                 if (gifts != null && gifts.UpdateCount != giftsSent)
@@ -263,14 +267,18 @@ namespace wServer.realm.worlds
                     plr.Client.SendPacket(gifts.Content());
                 }
                 if (spoils != null) TickSpoils(plr);
-                if (storage.UpdateCount == sentCount) continue;
-                sentCount = storage.UpdateCount;
-                foreach (var chest in storage.TakeChanged())
+                if (storage.UpdateCount != sentCount)
                 {
-                    var row = new VaultChest { ChestId = chest.ChestId, _Items = chest._Items, _Datas = chest._Datas };
-                    plr.Client.QueueDatabaseOperation(db => db.SaveChest(account, row));
+                    sentCount = storage.UpdateCount;
+                    foreach (var chest in storage.TakeChanged())
+                    {
+                        var row = new VaultChest { ChestId = chest.ChestId, _Items = chest._Items, _Datas = chest._Datas };
+                        plr.Client.QueueDatabaseOperation(db => db.SaveChest(account, row));
+                        chestSaved = true;
+                    }
+                    plr.Client.SendPacket(storage.Content());
                 }
-                plr.Client.SendPacket(storage.Content());
+                if (chestSaved) plr.Client.Save();
             }
         }
 
@@ -570,4 +578,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -16,6 +16,7 @@ namespace wServer.realm.entities
 
         private readonly Item[] quickItems = new Item[QuickSlotCount];
         private readonly int[] quickCounts = new int[QuickSlotCount];
+        private readonly object[] quickBoxes = new object[QuickSlotCount];
 
         public static bool IsQuickSlot(int slotId) { return slotId >= QuickSlotBase && slotId < QuickSlotBase + QuickSlotCount; }
 
@@ -64,8 +65,12 @@ namespace wServer.realm.entities
         protected override void ExportOwnStats(IDictionary<StatsType, object> stats)
         {
             for (int k = 0; k < QuickSlotsOpen; k++)
-                stats[(StatsType)((int)StatsType.QuickSlot0 + k)] =
-                    new QuickSlotStat(quickItems[k] != null ? quickItems[k].ObjectType : -1, quickCounts[k]);
+            {
+                var q = new QuickSlotStat(quickItems[k] != null ? quickItems[k].ObjectType : -1, quickCounts[k]);
+                var box = quickBoxes[k];
+                if (box == null || ((QuickSlotStat) box).ItemType != q.ItemType || ((QuickSlotStat) box).Count != q.Count) quickBoxes[k] = box = q;
+                stats[(StatsType)((int)StatsType.QuickSlot0 + k)] = box;
+            }
             ExportBackpackStats(stats);
             ExportOwnExaltationStats(stats);
             ExportEnchantStats(stats);
@@ -177,4 +182,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

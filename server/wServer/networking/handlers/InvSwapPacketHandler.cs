@@ -176,7 +176,6 @@ namespace wServer.networking.handlers
                     var con = en2 as Container;
                 }
             }); });
-            client.Save();
         }
 
         private static bool HasSlot(IContainer con, int slot) { return slot >= 0 && slot < con.Inventory.Length; }
@@ -312,4 +311,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

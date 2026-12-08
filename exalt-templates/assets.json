@@ -1,6 +1,6 @@
 {
  "build": "62f17777a",
- "made": "2026-12-07",
+ "made": "2026-12-08",
  "pictures": {
   "files": {
    "client/Assets/StreamingAssets/Sheets/RRProjectiles8x8Embed_.png": {
@@ -1857,8 +1857,8 @@
     "part": null,
     "centre": false,
     "grid": [
-     16,
-     16
+     18,
+     18
     ],
     "match": "bytes",
     "sha1": "2f3c63bdd7be427e32de768affb40629b4b4b9c2"
@@ -4037,7 +4037,7 @@
     "bottom": false,
     "grid": [
      16,
-     16
+     48
     ],
     "match": "bytes",
     "sha1": "396127cde5d84e129a77d051999d74000789ff22"
@@ -6257,6 +6257,12 @@
     "match": "bytes",
     "sha1": "fc54dd2e27e3eda2e393b4297e8881baeafbf2e3"
    },
+   "client/Assets/StreamingAssets/UI/quests_checkbox_done_mask.png": {
+    "kind": "sprite",
+    "name": "quests_checkbox_done_mask",
+    "match": "bytes",
+    "sha1": "40dddc52d53e2a55998c51e5e4e580723582d0c8"
+   },
    "client/Assets/StreamingAssets/UI/radialProgress_4.png": {
     "kind": "sprite",
     "name": "radialProgress_4",
@@ -7666,6 +7672,114 @@
     "name": "Pillar",
     "match": "geometry",
     "sha1": "10151fce068fda24ee654af4cd491ae1464683f9"
+   },
+   "client/Assets/StreamingAssets/Models/Pipe_2_Hor.obj": {
+    "kind": "model",
+    "name": "Pipe_2_Hor",
+    "match": "text",
+    "sha1": "f40c1bb30828d9fbd6d6c4b04d24e000f45f226a"
+   },
+   "client/Assets/StreamingAssets/Models/Pipe_2_Hor_High.obj": {
+    "kind": "model",
+    "name": "Pipe_2_Hor_High",
+    "match": "text",
+    "sha1": "d6de56a6eb66284a0442be9c03e4f4f96521161e"
+   },
+   "client/Assets/StreamingAssets/Models/Pipe_2_Ver.obj": {
+    "kind": "model",
+    "name": "Pipe_2_Ver",
+    "match": "text",
+    "sha1": "f3d119b5490c0fcae52c563d6b4794389636561b"
+   },
+   "client/Assets/StreamingAssets/Models/Pipe_2_Ver_High.obj": {
+    "kind": "model",
+    "name": "Pipe_2_Ver_High",
+    "match": "text",
+    "sha1": "b54cac35245ad4d31a6a12212786f670fb4d2a57"
+   },
+   "client/Assets/StreamingAssets/Models/Pipe_3_Hor.obj": {
+    "kind": "model",
+    "name": "Pipe_3_Hor",
+    "match": "text",
+    "sha1": "920329b45d5c607c09336332b537bbd64ca31f70"
+   },
+   "client/Assets/StreamingAssets/Models/Pipe_3_Hor_High.obj": {
+    "kind": "model",
+    "name": "Pipe_3_Hor_High",
+    "match": "text",
+    "sha1": "90f8b40630ce800a51eed63f452087da672f1995"
+   },
+   "client/Assets/StreamingAssets/Models/Pipe_3_Ver.obj": {
+    "kind": "model",
+    "name": "Pipe_3_Ver",
+    "match": "text",
+    "sha1": "3064b9702d72f7d7c6be5a937e549e3aed3d0728"
+   },
+   "client/Assets/StreamingAssets/Models/Pipe_3_Ver_High.obj": {
+    "kind": "model",
+    "name": "Pipe_3_Ver_High",
+    "match": "text",
+    "sha1": "e4545286ed1d91e1615585ea95cbb9db4f0b7a7e"
+   },
+   "client/Assets/StreamingAssets/Models/Pipe_Curve_2_Hor.obj": {
+    "kind": "model",
+    "name": "Pipe_Curve_2_Hor",
+    "match": "text",
+    "sha1": "5aed92daeaf64ef0cd2acc56b989ef5d40388710"
+   },
+   "client/Assets/StreamingAssets/Models/Pipe_Curve_2_Hor_High.obj": {
+    "kind": "model",
+    "name": "Pipe_Curve_2_Hor_High",
+    "match": "text",
+    "sha1": "5df5840ca578e481d6fd5084c7fa2f998ea04d32"
+   },
+   "client/Assets/StreamingAssets/Models/Pipe_Curve_Hor.obj": {
+    "kind": "model",
+    "name": "Pipe_Curve_Hor",
+    "match": "text",
+    "sha1": "b42525ce9d4eacb2bfb733e0547e8625f4c229a1"
+   },
+   "client/Assets/StreamingAssets/Models/Pipe_Curve_Hor_High.obj": {
+    "kind": "model",
+    "name": "Pipe_Curve_Hor_High",
+    "match": "text",
+    "sha1": "cafc8552e82595350254efa783baa614372dd4c3"
+   },
+   "client/Assets/StreamingAssets/Models/Pipe_Curve_Ver.obj": {
+    "kind": "model",
+    "name": "Pipe_Curve_Ver",
+    "match": "text",
+    "sha1": "329d9f7b1a51443bac2a82ccb6d570e497d899ed"
+   },
+   "client/Assets/StreamingAssets/Models/Pipe_Curve_Ver_High.obj": {
+    "kind": "model",
+    "name": "Pipe_Curve_Ver_High",
+    "match": "text",
+    "sha1": "8c690cf6d220bb24a354dcf1eb20cbbfa82d4a09"
+   },
+   "client/Assets/StreamingAssets/Models/Pipe_Hor.obj": {
+    "kind": "model",
+    "name": "Pipe_Hor",
+    "match": "text",
+    "sha1": "0baf58aeb39a3ed1ee32a118e577b85943f2adbd"
+   },
+   "client/Assets/StreamingAssets/Models/Pipe_Hor_High.obj": {
+    "kind": "model",
+    "name": "Pipe_Hor_High",
+    "match": "text",
+    "sha1": "0f6b7cb0a930c48f7fd901621c0396e86f323c5f"
+   },
+   "client/Assets/StreamingAssets/Models/Pipe_Ver.obj": {
+    "kind": "model",
+    "name": "Pipe_Ver",
+    "match": "text",
+    "sha1": "29ddced6ea14c334f702a1481640a09c9bf820f0"
+   },
+   "client/Assets/StreamingAssets/Models/Pipe_Ver_High.obj": {
+    "kind": "model",
+    "name": "Pipe_Ver_High",
+    "match": "text",
+    "sha1": "7b2c24e83d650b4649b629c6a761df6d1f085da9"
    },
    "client/Assets/StreamingAssets/Models/Pyramid.obj": {
     "kind": "model",
@@ -10035,10 +10149,10 @@
   ]
  },
  "data": {
-  "entries": 42957,
-  "from_client": 42263,
+  "entries": 42962,
+  "from_client": 42268,
   "overrides": 694,
-  "lines_from_client": 607543,
+  "lines_from_client": 607811,
   "lines_override": 10922,
   "files": [
    {
@@ -10808,7 +10922,7 @@
    },
    {
     "name": "exalt_infernal_abyss_objects.xml",
-    "profile": "data/tails/norename",
+    "profile": "data/tails",
     "entries": 59,
     "from_client": 57,
     "overrides": 2,
@@ -11601,10 +11715,10 @@
    {
     "name": "exalt_realm_b26_setpieces.xml",
     "profile": "data/tails",
-    "entries": 33,
-    "from_client": 33,
+    "entries": 34,
+    "from_client": 34,
     "overrides": 0,
-    "lines_from_client": 352,
+    "lines_from_client": 359,
     "lines_override": 0
    },
    {
@@ -11614,6 +11728,15 @@
     "from_client": 15,
     "overrides": 0,
     "lines_from_client": 281,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_realm_b37_heroes_objects.xml",
+    "profile": "data/tails",
+    "entries": 4,
+    "from_client": 4,
+    "overrides": 0,
+    "lines_from_client": 261,
     "lines_override": 0
    },
    {

@@ -126,7 +126,7 @@ namespace wServer.realm.entities
                 bool isStatic = i is StaticObject && (i as StaticObject).Static;
                 if (isStatic && i != questEntity && !Owner.SeenEverywhere.Contains(i) && MathsUtils.DistSqr(i.X, i.Y, X, Y) > (Radius + 3) * (Radius + 3))
                     Drop(i.Id);
-                else if (!isStatic && i != questEntity && LeftSight(i) && !SeesFromAfar(i) && !Owner.SeenEverywhere.Contains(i))
+                else if (!isStatic && i != questEntity && LeftSight(i) && !SeesFromAfar(i) && !Owner.SeenEverywhere.Contains(i) && !KeptForShot(i))
                     Drop(i.Id);
                 else if (i.Owner == null)
                     Drop(i.Id);
@@ -136,7 +136,7 @@ namespace wServer.realm.entities
             }
         }
 
-        void GetNewStatics(IEnumerable<IntPoint> area, List<ObjectDef> ret)
+        void GetNewStatics(List<IntPoint> area, List<ObjectDef> ret)
         {
             foreach (var i in area)
             {
@@ -277,7 +277,7 @@ namespace wServer.realm.entities
             {
                 foreach (var e in sendEntities)
                     if (dropIds.Contains(e.Id)) networking.UpdateOrder.Count(ref networking.UpdateOrder.AddedAndRemoved);
-                foreach (var e in clientEntities) if (dropIds.Contains(e.Id)) { ForgetRecord(e); if (e is Player) playerDropped = true; }
+                foreach (var e in clientEntities) if (dropIds.Contains(e.Id)) { ForgetRecord(e); shotKept.Remove(e); if (e is Player) playerDropped = true; }
                 clientEntities.RemoveWhere(droppedMatch ?? (droppedMatch = e => dropIds.Contains(e.Id)));
             }
 
@@ -320,7 +320,8 @@ namespace wServer.realm.entities
             broughtThisUpdate = sendEntities;
             TickProfile.UpdPacket += System.Diagnostics.Stopwatch.GetTimestamp() - t0;
             TickProfile.AllocUpdPacket += TickJitter.Allocated() - pa0;
-            if (newTick) SendNewTick();
+            if (newTick && DeferNewTick) { newTickDue = true; SightTiles.Clear(); }
+            else if (newTick) SendNewTick();
             else SightTiles.Clear();
         }
 
@@ -354,6 +355,7 @@ namespace wServer.realm.entities
             clientEntities.Clear();
             clientStatic.Clear();
             oldStats.Clear();
+            shotKept.Clear();
             freeRecords.Clear();
             broughtThisUpdate = null;
             tiles = null;
@@ -376,7 +378,24 @@ namespace wServer.realm.entities
 
         private void SendNewTickCore()
         {
-            long t0 = System.Diagnostics.Stopwatch.GetTimestamp(), t1;
+            BuildNewTick(true);
+            SendBuiltNewTick(true);
+        }
+
+        internal bool DeferNewTick;
+        private bool newTickDue;
+        private NewTickPacket builtTick;
+
+        internal void BuildDueNewTick()
+        {
+            if (!newTickDue) return;
+            newTickDue = false;
+            BuildNewTick(false);
+        }
+
+        private void BuildNewTick(bool timed)
+        {
+            long t0 = timed ? System.Diagnostics.Stopwatch.GetTimestamp() : 0, t1;
             var sendEntities = tickSent;
             var records = tickRecords;
             sendEntities.Clear();
@@ -387,6 +406,7 @@ namespace wServer.realm.entities
                 if (oldStats.TryGetValue(i, out rec))
                 {
                     if (i.UpdateCount <= rec.SentUpdate) continue;
+                    if (FarStatusWaits(i, tickId + 1)) continue;
                     rec.SentUpdate = i.UpdateCount;
                 }
                 sendEntities.Add(i);
@@ -403,20 +423,32 @@ namespace wServer.realm.entities
             p.TickTime = Manager.Logic.globalTime.thisTickTimes;
             p.ServerRealTimeMs = LogicTicker.ServerMs;
             p.ServerLastRttMs = (ushort)Math.Min(ushort.MaxValue, Math.Max(0, LastRttMs));
-            t1 = System.Diagnostics.Stopwatch.GetTimestamp(); TickProfile.NtLoop += t1 - t0; t0 = t1;
-            long a0 = TickJitter.Allocated(), a1;
-            var statuses = new ObjectStats[sendEntities.Count];
-            for (int k = 0; k < statuses.Length; k++) statuses[k] = sendEntities[k].ExportStats(this, records[k]);
-            p.UpdateStatuses = statuses;
-            t1 = System.Diagnostics.Stopwatch.GetTimestamp(); TickProfile.NtExport += t1 - t0; t0 = t1;
-            a1 = TickJitter.Allocated(); TickProfile.AllocNtExport += a1 - a0;
-            TickSent(tickId, p.ServerRealTimeMs);
+            long a0 = 0;
+            if (timed) { t1 = System.Diagnostics.Stopwatch.GetTimestamp(); TickProfile.NtLoop += t1 - t0; t0 = t1; a0 = TickJitter.Allocated(); }
+            int count = sendEntities.Count;
+            var statuses = System.Buffers.ArrayPool<ObjectStats>.Shared.Rent(Math.Max(1, count));
+            for (int k = 0; k < count; k++) statuses[k] = sendEntities[k].ExportStats(this, records[k]);
+            p.SetPooled(statuses, count);
+            if (timed) { TickProfile.NtExport += System.Diagnostics.Stopwatch.GetTimestamp() - t0; TickProfile.AllocNtExport += TickJitter.Allocated() - a0; }
+            builtTick = p;
+        }
+
+        internal long NtFull, NtChanged, NtSame, NtCompared;
+
+        internal void SendBuiltNewTick(bool timed)
+        {
+            var p = builtTick;
+            builtTick = null;
+            TickProfile.StatusesFull += NtFull; TickProfile.StatusesChanged += NtChanged; TickProfile.StatusesSame += NtSame; TickProfile.StatsCompared += NtCompared;
+            NtFull = NtChanged = NtSame = NtCompared = 0;
+            if (p == null) return;
+            long t0 = timed ? System.Diagnostics.Stopwatch.GetTimestamp() : 0, a1 = timed ? TickJitter.Allocated() : 0;
+            TickSent(p.TickId, p.ServerRealTimeMs);
             Client.SendPacket(p);
-            TickProfile.NtSend += System.Diagnostics.Stopwatch.GetTimestamp() - t0;
-            TickProfile.AllocNtSend += TickJitter.Allocated() - a1;
+            if (timed) { TickProfile.NtSend += System.Diagnostics.Stopwatch.GetTimestamp() - t0; TickProfile.AllocNtSend += TickJitter.Allocated() - a1; }
 
             SightTiles.Clear();
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

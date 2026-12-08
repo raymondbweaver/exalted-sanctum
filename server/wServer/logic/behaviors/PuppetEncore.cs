@@ -93,24 +93,7 @@ namespace wServer.logic.behaviors
                 double first = v.First != null
                     ? (v.First.Value + turn) * Math.PI / 180
                     : Math.Atan2(player.Y - pos.Y, player.X - pos.X) + v.AimOffset * Math.PI / 180 - gap * (v.Count - 1) / 2;
-                byte id = 0;
-                for (int i = 0; i < v.Count; i++)
-                {
-                    Projectile prj = host.CreateProjectile(desc, host.ObjectType, dmg, time.tickTimes, pos, (float)(first + gap * i));
-                    host.Owner.EnterWorld(prj);
-                    if (i == 0) id = prj.ProjectileId;
-                }
-                host.Owner.BroadcastPacket(new MultiShootPacket
-                {
-                    BulletId = id,
-                    OwnerId = host.Id,
-                    Position = pos,
-                    Angle = (float)first,
-                    Damage = (short)dmg,
-                    BulletType = (byte)desc.BulletType,
-                    AngleIncrement = (float)gap,
-                    NumShots = (byte)v.Count
-                }, null);
+                DazedVolley.Send(host, desc, dmg, time, pos, first, gap, v.Count, v.First != null && turn != 0);
             });
         }
     }
@@ -191,7 +174,7 @@ namespace wServer.logic.behaviors
                     {
                         EffectType = EffectType.Throw,
                         Color = new ARGB(0xffff0000),
-                        TargetId = host.Id,
+                        TargetId = host.Id, PosB = new Position { X = host.X, Y = host.Y },
                         PosA = at,
                         Duration = 1.6f
                     }, null);
@@ -224,4 +207,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

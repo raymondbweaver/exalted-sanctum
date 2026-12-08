@@ -370,7 +370,7 @@ namespace ExaltedSanctum.Game
             {
                 var o = i < n ? world.Objects[i] : far[i - n];
                 if (i >= n && world.Find(o.Id) != o) continue;
-                if (o == me || o == quest || o.Info == null || o.Info.IsPlayer || o.Info.NoMiniMap || o.Dead) continue;
+                if (o == me || o == quest || o.Info == null || o.Info.IsPlayer || o.Info.NoMiniMap || o.Dead || o.StyleOffMap) continue;
                 if (o.Info.Class == "Beacon") continue;
                 if (o.Info.MiniIcon.Length > 0 && (!o.Info.IsEnemy || !dark) && DrawIcon(o, panel, cx, cy, s)) continue;
                 if (IsWall(o.Info)) continue;
@@ -382,7 +382,7 @@ namespace ExaltedSanctum.Game
                 Dot(o, c, panel, cx, cy, s, o.Info.IsEnemy);
             }
             QuestDrawnAt = Vector2.zero;
-            if (quest != null && quest.Info != null && !quest.Dead && !quest.Info.NoMiniMap && (!quest.Info.IsEnemy || !dark))
+            if (quest != null && quest.Info != null && !quest.Dead && !quest.Info.NoMiniMap && !quest.StyleOffMap && (!quest.Info.IsEnemy || !dark))
             {
                 Vector2 q;
                 if (quest.Info.MiniIcon.Length > 0 && DrawIcon(quest, panel, cx, cy, s, out q, true)) QuestDrawnAt = q;
@@ -437,4 +437,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

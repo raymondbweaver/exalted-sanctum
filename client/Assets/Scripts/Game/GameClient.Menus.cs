@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 using ExaltedSanctum.Protocol;
 using UnityEngine;
 
@@ -85,7 +84,9 @@ namespace ExaltedSanctum.Game
             if (busy) { DrawConnecting("Connecting"); return; }
             GUI.enabled = !popup;
             if (MenuUi.Button(new Rect(20f, 20f, 180f, 32f), "Register", "button_secondary")) OpenRegister();
+#if !(UNITY_WEBGL && !UNITY_EDITOR)
             if (MenuUi.Button(new Rect(W - 20f - 180f, H - 20f - 32f, 180f, 32f), "Quit", "button_secondary")) Application.Quit();
+#endif
             MenuUi.Text(new Rect(20f, H - 20f - 32f, 180f, 32f), "v" + Application.version, 14f, Color.white, TextAnchor.MiddleLeft);
 
             float cx = W / 2f, bottom = H / 2f + 150f + 75f;
@@ -189,7 +190,11 @@ namespace ExaltedSanctum.Game
                 if (MenuUi.Button(new Rect(20f, 177f, 180f, 32f), "Set name", "button_primary", 18f, newName.Length > 0)) { statusTitle = "choose name"; ChooseName(); }
             }
             if (MenuUi.Button(new Rect(W - 200f, H - 20f - 32f - 37f, 180f, 32f), "Legends", "button_secondary")) OpenLegends();
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if (MenuUi.Button(new Rect(W - 200f, H - 20f - 32f, 180f, 32f), "Logout", "button_secondary")) Logout();
+#else
             if (MenuUi.Button(new Rect(W - 200f, H - 20f - 32f, 180f, 32f), "Quit", "button_secondary")) Application.Quit();
+#endif
             DrawFameAmount(new Rect(W - 20f - 300f, 20f, 300f, 26f), account.Fame);
 
             var panel = new Rect(W / 2f - 155.5f, 36f, 311f, H - 36f - 86f);
@@ -309,7 +314,7 @@ namespace ExaltedSanctum.Game
                 else if (MenuUi.Button(action, "View fame earned", "button_secondary", 16f, !busy))
                 {
                     busy = true; var id = account.AccountId; var hostName = host; var port = apiPort;
-                    Task.Run(() =>
+                    Offload.Run(() =>
                     {
                         FameDetails details = null; string error = null;
                         try { details = new AccountApi(hostName, port).GetFame(id, charId); } catch (Exception ex) { error = Short(ex); }
@@ -703,4 +708,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

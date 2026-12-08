@@ -95,8 +95,8 @@ namespace wServer.logic.behaviors
                 return;
             }
             double a = s.Angle;
-            ShootVolleys.Fire(host, time, p => a + Math.PI / 2, fast, 2, 180, aimed: false);
-            ShootVolleys.Fire(host, time, p => a + Math.PI / 2, slow, 2, 180, aimed: false);
+            ShootVolleys.Fire(host, time, p => a + Math.PI / 2, fast, 2, 180);
+            ShootVolleys.Fire(host, time, p => a + Math.PI / 2, slow, 2, 180);
             s.Angle -= 132 * Math.PI / 180;
             s.Cool += coolDownMs;
         }
@@ -120,4 +120,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

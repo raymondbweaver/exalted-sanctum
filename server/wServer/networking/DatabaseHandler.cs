@@ -27,11 +27,12 @@ namespace wServer.networking
 
         public sealed class Foldable
         {
+            private readonly object gate = new object();
             private object state;
             private bool taken;
             public Foldable(object state) { this.state = state; }
-            public object Take() { lock (this) { taken = true; return state; } }
-            internal bool Replace(object newer) { lock (this) { if (taken) return false; state = newer; return true; } }
+            public object Take() { lock (gate) { taken = true; return state; } }
+            internal bool Replace(object newer) { lock (gate) { if (taken) return false; state = newer; return true; } }
         }
 
         private const int Queued = 0, Started = 1, Abandoned = 2;
@@ -45,6 +46,10 @@ namespace wServer.networking
         private readonly ConcurrentQueue<Item> queue = new ConcurrentQueue<Item>();
         private int draining;
         private int depth;
+        private int overflowed;
+        private int queuedEver;
+        internal int Depth { get { return Volatile.Read(ref depth); } }
+        internal int QueuedEver { get { return Volatile.Read(ref queuedEver); } }
         [ThreadStatic] private static bool onWorker;
 
         private static int pendingTotal;
@@ -151,13 +156,22 @@ namespace wServer.networking
         private void Add(Item item)
         {
             Interlocked.Increment(ref pendingTotal);
-            TickProfile.DbDepth(Interlocked.Increment(ref depth), parent.ConnId);
+            int now = Interlocked.Increment(ref depth);
+            Interlocked.Increment(ref queuedEver);
+            int bound = TransportLimits.DatabaseQueue;
+            TickProfile.DbDepth(now, parent.ConnId);
             lock (addGate)
             {
                 queue.Enqueue(item);
                 last = item;
             }
             Schedule();
+            if (now > bound && Interlocked.Exchange(ref overflowed, 1) == 0)
+            {
+                log.WarnFormat("Database queue of {0} passed {1} items (databaseQueue), the newest from {2}: disconnecting", parent.Describe(), bound, Origin(item));
+                TransportLimits.Floods++;
+                parent.Manager.Logic.AddPendingAction(t => parent.Disconnect("database queue over " + bound + " items"));
+            }
         }
 
         private void Schedule()
@@ -247,4 +261,4 @@ namespace wServer.networking
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

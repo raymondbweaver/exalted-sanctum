@@ -29,6 +29,7 @@ namespace ExaltedSanctum.Game
         public int ShownStyle;
         public int StyleAlt = -1;
         public string StyleArcane;
+        public bool StyleOffMap;
         public AnimDef StyleAnim;
         public int StyleAnimPlays;
         public int StyleAnimPeriodMs, StyleAnimStartMs;
@@ -543,9 +544,10 @@ namespace ExaltedSanctum.Game
 
         public Texture2D MiniTex;
         public int MapW, MapH;
-        private Color32[] mini;
-        private Color32[] miniFull;
-        private bool[] miniSeen;
+        private Unity.Collections.NativeArray<Color32> mini;
+        private bool hasMini;
+        private const byte MiniSeenBit = 0x80, MiniSentBit = 0x40;
+        private byte[] miniState;
         private bool miniDirty;
         private float miniApplied;
         private readonly Dictionary<int, Color32> groundColors = new Dictionary<int, Color32>();
@@ -555,11 +557,11 @@ namespace ExaltedSanctum.Game
         {
             if (MiniTex != null) Object.Destroy(MiniTex);
             MapW = width; MapH = height;
-            mini = new Color32[width * height];
-            miniFull = new Color32[width * height];
-            miniSeen = new bool[width * height];
+            miniState = new byte[width * height];
             MiniTex = new Texture2D(width, height, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
-            MiniTex.SetPixels32(mini);
+            mini = MiniTex.GetPixelData<Color32>(0);
+            hasMini = true;
+            for (int i = 0; i < mini.Length; i++) mini[i] = default(Color32);
             MiniTex.Apply();
             miniDirty = false;
             miniBlocksX = (width + MiniBlock - 1) / MiniBlock;
@@ -585,11 +587,12 @@ namespace ExaltedSanctum.Game
 
         private void SetMini(int x, int y, Color32 c)
         {
-            if (mini == null || x < 0 || y < 0 || x >= MapW || y >= MapH) return;
+            if (!hasMini || x < 0 || y < 0 || x >= MapW || y >= MapH) return;
             c.a = 255;
             int i = (MapH - 1 - y) * MapW + x;
-            miniFull[i] = c;
-            mini[i] = miniSeen[i] ? c : Undiscovered(c);
+            byte s = miniState[i];
+            miniState[i] = (byte)((s & MiniSeenBit) | MiniSentBit | (c.r & 3) | (c.g & 3) << 2 | (c.b & 3) << 4);
+            mini[i] = (s & MiniSeenBit) != 0 ? c : Undiscovered(c);
             MiniChanged(i);
         }
 
@@ -600,12 +603,14 @@ namespace ExaltedSanctum.Game
 
         private void MarkMiniSeen(int x, int y)
         {
-            if (mini == null || x < 0 || y < 0 || x >= MapW || y >= MapH) return;
+            if (!hasMini || x < 0 || y < 0 || x >= MapW || y >= MapH) return;
             int i = (MapH - 1 - y) * MapW + x;
-            if (miniSeen[i]) return;
-            miniSeen[i] = true;
-            if (miniFull[i].a == 0) return;
-            mini[i] = miniFull[i];
+            byte s = miniState[i];
+            if ((s & MiniSeenBit) != 0) return;
+            miniState[i] = (byte)(s | MiniSeenBit);
+            if ((s & MiniSentBit) == 0) return;
+            var q = mini[i];
+            mini[i] = new Color32((byte)(q.r * 4 | s & 3), (byte)(q.g * 4 | s >> 2 & 3), (byte)(q.b * 4 | s >> 4 & 3), 255);
             MiniChanged(i);
         }
 
@@ -649,7 +654,6 @@ namespace ExaltedSanctum.Game
             int n = blocks && !MiniHalfSecond ? Mathf.Min(MiniBlocksAFrame, miniDirtyBlocks.Count) : miniDirtyBlocks.Count;
             if (!blocks)
             {
-                MiniTex.SetPixels32(mini);
                 MiniTex.Apply();
             }
             else
@@ -660,7 +664,7 @@ namespace ExaltedSanctum.Game
                     int b = miniDirtyBlocks[k];
                     int x0 = b % miniBlocksX * MiniBlock, row0 = b / miniBlocksX * MiniBlock;
                     int w = Mathf.Min(MiniBlock, MapW - x0), h = Mathf.Min(MiniBlock, MapH - row0);
-                    for (int r = 0; r < h; r++) System.Array.Copy(mini, (row0 + r) * MapW + x0, miniStagingPixels, r * MiniBlock, w);
+                    for (int r = 0; r < h; r++) Unity.Collections.NativeArray<Color32>.Copy(mini, (row0 + r) * MapW + x0, miniStagingPixels, r * MiniBlock, w);
                     miniStaging.SetPixels32(miniStagingPixels);
                     miniStaging.Apply(false);
                     Graphics.CopyTexture(miniStaging, 0, 0, 0, 0, w, h, MiniTex, 0, 0, x0, row0);
@@ -1038,9 +1042,9 @@ namespace ExaltedSanctum.Game
             private readonly ulong a, b, c;
             public BlendKey(int[] t, int[] v)
             {
-                a = (ulong)(t[0] & 0xffff) | (ulong)(t[1] & 0xffff) << 16 | (ulong)(t[2] & 0xffff) << 32 | (ulong)(t[3] & 0xffff) << 48;
-                b = (ulong)(t[4] & 0xffff) | (ulong)(t[5] & 0xffff) << 16 | (ulong)(t[6] & 0xffff) << 32 | (ulong)(t[7] & 0xffff) << 48;
-                c = (ulong)(t[8] & 0xffff) | (ulong)(v[0] | v[1] << 2 | v[2] << 4 | v[3] << 6) << 16;
+                a = (ulong)(uint)(t[0] & 0xffff) | (ulong)(uint)(t[1] & 0xffff) << 16 | (ulong)(uint)(t[2] & 0xffff) << 32 | (ulong)(uint)(t[3] & 0xffff) << 48;
+                b = (ulong)(uint)(t[4] & 0xffff) | (ulong)(uint)(t[5] & 0xffff) << 16 | (ulong)(uint)(t[6] & 0xffff) << 32 | (ulong)(uint)(t[7] & 0xffff) << 48;
+                c = (ulong)(uint)(t[8] & 0xffff) | (ulong)(uint)(v[0] | v[1] << 2 | v[2] << 4 | v[3] << 6) << 16;
             }
             public bool Equals(BlendKey o) { return a == o.a && b == o.b && c == o.c; }
             public override bool Equals(object o) { return o is BlendKey && Equals((BlendKey)o); }
@@ -1831,7 +1835,7 @@ namespace ExaltedSanctum.Game
 
         private static void RunStyle(WorldObject o, int style)
         {
-            o.StyleAlt = -1; o.StyleAnim = null; o.StyleArcane = null;
+            o.StyleAlt = -1; o.StyleAnim = null; o.StyleArcane = null; o.StyleOffMap = false;
             StyleDef sd;
             if (style == 0 || o.Info.Styles == null || !o.Info.Styles.TryGetValue(style, out sd)) return;
             foreach (var step in sd.Steps)
@@ -1839,6 +1843,7 @@ namespace ExaltedSanctum.Game
                 AnimDef anim;
                 string arcane;
                 if (step.Action == "SetAltTexture") o.StyleAlt = step.AltTextureId;
+                else if (step.Action == "SetHud") o.StyleOffMap = !step.Visible;
                 else if (step.Action == "SetArcaneStyle" && step.AnimId != null && o.Info.ArcaneStyleIds != null && o.Info.ArcaneStyleIds.TryGetValue(step.AnimId, out arcane))
                     o.StyleArcane = arcane;
                 else if (step.Action == "SetAnimation" && step.AnimId != null && o.Info.NamedAnimations != null && o.Info.NamedAnimations.TryGetValue(step.AnimId, out anim))
@@ -2596,4 +2601,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

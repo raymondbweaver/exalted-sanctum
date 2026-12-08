@@ -43,6 +43,7 @@ namespace wServer.realm.entities
         public int SlotId { get; set; }
 
         public long BeginTime { get; set; }
+        internal long FlownMs;
         public Position BeginPos { get; set; }
         public float Angle { get; set; }
 
@@ -56,6 +57,7 @@ namespace wServer.realm.entities
             {
                 if (ProjectileOwner is Player)
                     (ProjectileOwner as Player).FameCounter.RemoveProjectile(this);
+                if (ProjectileOwner != null && ProjectileOwner.Self is Enemy) Player.EnemyShotEnded(this);
                 Owner.LeaveWorld(this);
                 RetireShot(this);
             }
@@ -171,6 +173,7 @@ namespace wServer.realm.entities
             long elapsedTicks = Math.Max(0, time.tickTimes - BeginTime);
             if (elapsedTicks > LifetimeMS)
             {
+                FlownMs = (long)LifetimeMS;
                 Destroy(true);
                 return;
             }
@@ -207,6 +210,7 @@ namespace wServer.realm.entities
                 Destroy(true);
                 return false;
             }
+            FlownMs = elapsedTicks;
             bool penetrateObsta = Descriptor.PassesCover;
             bool penetrateEnemy = Descriptor.MultiHit;
 
@@ -246,6 +250,59 @@ namespace wServer.realm.entities
 
         public bool HasHit(Entity entity) { return Hitted(entity); }
 
+        public const float HitPathSlack = 0.5f;
+        private const int HitLagMs = 1500;
+
+        public double PathMiss(Entity target, long nowTicks)
+        {
+            double half = 0.5 * Descriptor.CollisionMult * (target.ObjectDesc != null ? target.ObjectDesc.HitboxScale : 1f);
+            var spots = new List<Position>(8) { new Position { X = target.X, Y = target.Y } };
+            int msPT = Math.Max(1, (Manager ?? target.Manager).Logic.MsPT);
+            long back = Math.Max(0, nowTicks - BeginTime) + HitLagMs;
+            var last = spots[0];
+            for (long ago = msPT; ago <= back; ago += msPT)
+            {
+                var h = target.TryGetHistory(ago);
+                if (h == null) break;
+                var p = h.Value;
+                float dx = p.X - last.X, dy = p.Y - last.Y;
+                int n = Math.Min(16, (int)Math.Ceiling(Math.Max(Math.Abs(dx), Math.Abs(dy)) / 0.25f));
+                for (int i = 1; i < n; i++) spots.Add(new Position { X = last.X + dx * i / n, Y = last.Y + dy * i / n });
+                spots.Add(p);
+                last = p;
+            }
+            double best = double.MaxValue;
+            Func<double, double, bool> near = (x, y) =>
+            {
+                foreach (var s in spots)
+                {
+                    double d = Math.Max(Math.Abs(s.X - x), Math.Abs(s.Y - y)) - half;
+                    if (d < best) best = d;
+                }
+                return best <= HitPathSlack;
+            };
+            if (Descriptor.LaserDistance > 0)
+            {
+                double cos = Math.Cos(Angle), sin = Math.Sin(Angle);
+                for (double along = 0; along <= Descriptor.LaserDistance + 0.125; along += 0.25)
+                    if (near(BeginPos.X + cos * along, BeginPos.Y + sin * along)) return best;
+            }
+            var prev = BeginPos;
+            if (near(prev.X, prev.Y)) return best;
+            const int StepMs = 25;
+            for (long t = StepMs; t < LifetimeMS + StepMs; t += StepMs)
+            {
+                var p = GetPosition(Math.Min(t, (long)LifetimeMS));
+                if (float.IsNaN(p.X) || float.IsNaN(p.Y)) break;
+                float dx = p.X - prev.X, dy = p.Y - prev.Y;
+                int n = Math.Max(1, Math.Min(64, (int)Math.Ceiling(Math.Max(Math.Abs(dx), Math.Abs(dy)) / 0.25f)));
+                for (int i = 1; i <= n; i++)
+                    if (near(prev.X + dx * i / n, prev.Y + dy * i / n)) return best;
+                prev = p;
+            }
+            return best;
+        }
+
         internal bool Spent;
 
         public void ForceHit(Entity entity, RealmTime time)
@@ -268,4 +325,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

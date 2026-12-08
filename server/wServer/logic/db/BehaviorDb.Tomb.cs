@@ -122,54 +122,7 @@ namespace wServer.logic
                  )
             )
            .Init("Beam Priestess",
-                new State(
-                    new State("State1",
-                        new Prioritize(
-                            new Orbit(0.6, 5, 10, "Active Sarcophagus")
-                        ),
-                        new Shoot(12, count: 1, shootAngle: 12, coolDown: 1100, projectileIndex: 0),
-                        new Shoot(14, count: 1, shootAngle: 12, coolDown: 2000, projectileIndex: 1),
-                        new Heal(10, "Active Sarcophagus", coolDown: 1000),
-                        new HpLessTransition(0.3, "State2"),
-                        new EntityNotExistsTransition("Active Sarcophagus", 10, "Free")
-                    ),
-                    new State("State2",
-                        new ConditionalEffect(ConditionEffectIndex.Armored),
-                        new Prioritize(
-                            new Protect(0.6, "Active Sarcophagus", protectionRange: 0, reprotectRange: 0)
-                        ),
-                        new EntityExistsTransition("Active Sarcophagus", 1, "Heal")
-                    ),
-                    new State("Heal",
-                        new Flash(0xFF0000, 1, 100),
-                        new Heal(1, "Beam Priestess", coolDown: 800),
-                        new TimedTransition(5000, "State3")
-                    ),
-                    new State("State3",
-                        new ChangeSize(10, 120),
-                        new Prioritize(
-                            new Orbit(1, 5, 10, "Active Sarcophagus")
-                        ),
-                        new Shoot(12, count: 1, shootAngle: 12, coolDown: 700, projectileIndex: 0),
-                        new Shoot(14, count: 1, shootAngle: 12, coolDown: 1400, projectileIndex: 1),
-                        new Heal(10, "Active Sarcophagus", coolDown: 1000),
-                        new HpLessTransition(0.1, "Explode")
-                    ),
-                    new State("Free",
-                        new Prioritize(
-                            new Wander(0.6),
-                            new StayCloseToSpawn(1.6, 10)
-                        ),
-                        new Shoot(12, count: 1, shootAngle: 12, coolDown: 1100, projectileIndex: 0),
-                        new Shoot(14, count: 1, shootAngle: 12, coolDown: 2000, projectileIndex: 1),
-                        new HpLessTransition(0.1, "Explode")
-                    ),
-                    new State("Explode",
-                        new Flash(0xFF0000, 1, 1000),
-                        new Shoot(12, count: 9, shootAngle: 360 / 9, coolDown: 1100, projectileIndex: 0),
-                        new Suicide()
-                    )
-                         ),
+                TombPriest(5),
         new Threshold(0.0001,
                 new ItemLoot("Magic Potion", 0.2),
             new ItemLoot("Health Potion", 0.2),
@@ -177,54 +130,7 @@ namespace wServer.logic
                    )
                    )
             .Init("Beam Priest",
-                new State(
-                    new State("State1",
-                    new Prioritize(
-                        new Orbit(0.6, 3, 10, "Active Sarcophagus")
-                        ),
-                    new Shoot(12, count: 1, shootAngle: 12, coolDown: 1100, projectileIndex: 0),
-                    new Shoot(14, count: 1, shootAngle: 12, coolDown: 2000, projectileIndex: 1),
-                    new Heal(10, "Active Sarcophagus", coolDown: 1000),
-                    new HpLessTransition(0.3, "State2"),
-                    new EntityNotExistsTransition("Active Sarcophagus", 10, "Free")
-                        ),
-                        new State("State2",
-                        new ConditionalEffect(ConditionEffectIndex.Armored),
-                        new Prioritize(
-                            new Protect(0.6, "Active Sarcophagus", protectionRange: 0, reprotectRange: 0)
-                        ),
-                        new EntityExistsTransition("Active Sarcophagus", 1, "Heal")
-                    ),
-                    new State("Heal",
-                        new Flash(0xFF0000, 1, 100),
-                        new Heal(1, "Beam Priest", coolDown: 800),
-                        new TimedTransition(5000, "State3")
-                    ),
-                    new State("State3",
-                        new ChangeSize(10, 120),
-                        new Prioritize(
-                            new Orbit(1, 3, 10, "Active Sarcophagus")
-                        ),
-                        new Shoot(12, count: 1, shootAngle: 12, coolDown: 700, projectileIndex: 0),
-                        new Shoot(14, count: 1, shootAngle: 12, coolDown: 1400, projectileIndex: 1),
-                        new Heal(10, "Active Sarcophagus", coolDown: 1000),
-                        new HpLessTransition(0.1, "Explode")
-                    ),
-                    new State("Free",
-                        new Prioritize(
-                            new Wander(0.6),
-                            new StayCloseToSpawn(1.6, 10)
-                        ),
-                        new Shoot(12, count: 1, shootAngle: 12, coolDown: 1100, projectileIndex: 0),
-                        new Shoot(14, count: 1, shootAngle: 12, coolDown: 2000, projectileIndex: 1),
-                        new HpLessTransition(0.1, "Explode")
-                    ),
-                    new State("Explode",
-                        new Flash(0xFF0000, 1, 1000),
-                        new Shoot(12, count: 9, shootAngle: 360 / 9, coolDown: 1100, projectileIndex: 0),
-                        new Suicide()
-                )
-                ),
+                TombPriest(3),
         new Threshold(0.0001,
                 new ItemLoot("Magic Potion", 0.2),
             new ItemLoot("Health Potion", 0.2),
@@ -422,42 +328,41 @@ namespace wServer.logic
                         )
             .Init("Tomb Bomb Trap",
                 new State(
-                    new State("Normal",
-                        new EntityNotExistsTransition("Tomb Bomb Trap Switch", 10, "Death")
+                    new State("Armed",
+                        new Grenade(4.2, 120, range: TombTraps.BlastOffset, fixedAngle: 0, coolDown: TombTraps.Every, flightMs: TombTraps.Flight)
                         ),
-                    new State("Death",
-                        new TransformOnDeath("Deactivated Tomb Bomb Trap", 1, 1, 1),
-                        new Suicide()
+                    new State("Broken",
+                        new Transform("Deactivated Tomb Bomb Trap")
                         )
                         )
                         )
             .Init("Tomb Bomb Trap Switch",
                 new State(
-                    new State("Normal",
-                        new PlayerWithinTransition(1, "5")
+                    new State("Waiting",
+                        new PlayerWithinTransition(TombTraps.OnSwitch, "1", inGrace: true)
                         ),
-                    new State("5",
-                        new Taunt(0.99, "5"),
-                        new TimedTransition(1000, "4")
-                    ),
-                    new State("4",
-                        new Taunt(0.99, "4"),
-                        new TimedTransition(1000, "3")
-                    ),
-                    new State("3",
-                        new Taunt(0.99, "3"),
-                        new TimedTransition(1000, "2")
+                    new State("1",
+                        new Taunt("1"),
+                        new TimedTransition(TombTraps.Count, "2"),
+                        new NoPlayerWithinTransition(TombTraps.OnSwitch, "Waiting", inGrace: true)
                     ),
                     new State("2",
-                        new Taunt(0.99, "2"),
-                        new TimedTransition(1000, "1")
+                        new Taunt("2"),
+                        new TimedTransition(TombTraps.Count, "3"),
+                        new NoPlayerWithinTransition(TombTraps.OnSwitch, "Waiting", inGrace: true)
                     ),
-                    new State("1",
-                        new Taunt(0.99, "1"),
-                        new TimedTransition(1000, "Suicide")
+                    new State("3",
+                        new Taunt("3"),
+                        new TimedTransition(TombTraps.Count, "Click"),
+                        new NoPlayerWithinTransition(TombTraps.OnSwitch, "Waiting", inGrace: true)
+                    ),
+                    new State("Click",
+                        new Taunt("*click*"),
+                        new Order(TombTraps.Room, "Tomb Bomb Trap", "Broken"),
+                        new TimedTransition(TombTraps.SwitchTurns, "Off")
                         ),
-                    new State("Suicide",
-                        new Suicide()
+                    new State("Off",
+                        new Transform("Deactivated Tomb Bomb Trap Switch")
                         )
                         )
                         )
@@ -766,6 +671,50 @@ namespace wServer.logic
                     )
                 )
             ;
+
+        private static State TombPriest(double orbit)
+        {
+            return new State(
+                new State("Ceremony",
+                    new Prioritize(
+                        new Orbit(0.6, orbit, 10, "Active Sarcophagus")
+                    ),
+                    new Shoot(12, count: 1, shootAngle: 12, coolDown: 1100, projectileIndex: 0),
+                    new Shoot(14, count: 1, shootAngle: 12, coolDown: 2000, projectileIndex: 1),
+                    new Heal(TombPriests.HealRange, "Support Beam", coolDown: TombPriests.HealEvery, amount: TombPriests.HealAmount),
+                    new HpLessTransition(TombPriests.ExplodeUnder, "Flash"),
+                    new EntityNotExistsTransition("Active Sarcophagus", TombPriests.HealRange, "Free")
+                ),
+                new State("Free",
+                    new Prioritize(
+                        new Follow(TombPriests.Chase, 15, 0)
+                    ),
+                    new Shoot(12, count: 1, shootAngle: 12, coolDown: 1100, projectileIndex: 0),
+                    new Shoot(14, count: 1, shootAngle: 12, coolDown: 2000, projectileIndex: 1),
+                    new HpLessTransition(TombPriests.ExplodeUnder, "Flash")
+                ),
+                new State("Flash",
+                    new Flash(0xFF0000, 0.3, 3),
+                    new Shoot(12, count: 6, shootAngle: 60, fixedAngle: 270 + 150, projectileIndex: 0, coolDown: 10000),
+                    new TimedTransition(TombPriests.InvulnerableAt, "Charge")
+                ),
+                new State("Charge",
+                    new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                    new Prioritize(
+                        new Follow(TombPriests.Chase, 15, 0)
+                    ),
+                    new TimedTransition(TombPriests.BurstAt - TombPriests.InvulnerableAt, "Burst")
+                ),
+                new State("Burst",
+                    new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                    new Shoot(12, count: 12, shootAngle: 30, fixedAngle: 165, projectileIndex: 0, coolDown: 10000),
+                    new TimedTransition(TombPriests.GoneAt - TombPriests.BurstAt, "Gone")
+                ),
+                new State("Gone",
+                    new Suicide()
+                )
+            );
+        }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

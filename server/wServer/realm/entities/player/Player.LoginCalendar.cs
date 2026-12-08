@@ -10,16 +10,11 @@ namespace wServer.realm.entities
     public partial class Player
     {
         private bool calendarBusy;
+        private bool calendarFetching;
 
         public void FetchLoginCalendar()
         {
-            var today = LoginCalendarList.Today;
-            int acc = AccountId;
-            Client.DatabaseThen(db => db.LoadLoginCalendar(acc, today), (row, err) =>
-            {
-                if (err != null || row == null || Client?.Player != this) return;
-                SendLoginCalendar(row, today, 0, "");
-            });
+            FetchLoginCalendarWith("");
         }
 
         private void SendLoginCalendar(LoginCalendarRow row, DateTime today, int claimedNow, string message)
@@ -45,10 +40,13 @@ namespace wServer.realm.entities
 
         private void FetchLoginCalendarWith(string message)
         {
+            if (calendarFetching) return;
+            calendarFetching = true;
             var today = LoginCalendarList.Today;
             int acc = AccountId;
             Client.DatabaseThen(db => db.LoadLoginCalendar(acc, today), (row, err) =>
             {
+                calendarFetching = false;
                 if (err != null || row == null || Client?.Player != this) return;
                 SendLoginCalendar(row, today, 0, message);
             });
@@ -117,4 +115,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -95,6 +95,7 @@ namespace ExaltedSanctum.Protocol
 
         private T Request<T>(string path, object body, string bearer = null)
         {
+            if (HttpHook.Send != null) return HookedRequest<T>(path, body, bearer);
             var request = (HttpWebRequest)WebRequest.Create(baseUrl + path);
             if (validator != null) request.ServerCertificateValidationCallback = validator;
             request.Method = body == null ? "GET" : "POST";
@@ -139,17 +140,57 @@ namespace ExaltedSanctum.Protocol
                     catch { }
                 }
                 if (response != null) response.Dispose();
-                if (code == 401) throw new AuthenticationRequiredException();
-                if (reason == "client_update_required") throw new ClientUpdateRequiredException(message);
-                if (error.Status == WebExceptionStatus.TrustFailure || error.Status == WebExceptionStatus.SecureChannelFailure || CertificateFailure(error))
-                    throw new InvalidOperationException("The server's certificate could not be verified (" + error.Status + "). Check the server name, or that the server has a valid certificate.");
-                throw new InvalidOperationException(code == 400 && !string.IsNullOrEmpty(message) ? message.Substring(0, Math.Min(220, message.Length))
-                    : code == 403 && Secure ? "The server refused the request (403)."
-                    : code == 403 ? "The server wants HTTPS; start the game with the server's public name (-host name)."
-                    : code == 429 ? "Too many account requests. Please try again shortly."
-                    : Secure ? "The account service at " + baseUrl + " did not answer. Please check the server name and your connection."
-                    : "The local account service is unavailable. Please check that it is running.");
+                bool certificate = error.Status == WebExceptionStatus.TrustFailure || error.Status == WebExceptionStatus.SecureChannelFailure || CertificateFailure(error);
+                throw Failure(code, reason, message, certificate ? error.Status.ToString() : null);
             }
+        }
+
+        private Exception Failure(int code, string reason, string message, string certificate)
+        {
+            if (code == 401) return new AuthenticationRequiredException();
+            if (reason == "client_update_required") return new ClientUpdateRequiredException(message);
+            if (certificate != null)
+                return new InvalidOperationException("The server's certificate could not be verified (" + certificate + "). Check the server name, or that the server has a valid certificate.");
+            return new InvalidOperationException(code == 400 && !string.IsNullOrEmpty(message) ? message.Substring(0, Math.Min(220, message.Length))
+                : code == 403 && Secure ? "The server refused the request (403)."
+                : code == 403 ? "The server wants HTTPS; start the game with the server's public name (-host name)."
+                : code == 429 ? "Too many account requests. Please try again shortly."
+                : Secure ? "The account service at " + baseUrl + " did not answer. Please check the server name and your connection."
+                : "The local account service is unavailable. Please check that it is running.");
+        }
+
+        private T HookedRequest<T>(string path, object body, string bearer)
+        {
+            var call = new HttpCall { Method = body == null ? "GET" : "POST", Url = baseUrl + path, Bearer = bearer, TimeoutMs = 10000 };
+            if (body != null)
+            {
+                call.ContentType = "application/json";
+                using (var buffer = new MemoryStream())
+                {
+                    new DataContractJsonSerializer(body.GetType()).WriteObject(buffer, body);
+                    call.Body = buffer.ToArray();
+                }
+            }
+            var reply = HttpHook.Send(call);
+            if (reply.Status >= 200 && reply.Status < 300)
+            {
+                if (reply.Status == (int)HttpStatusCode.NoContent || reply.Body == null || reply.Body.Length == 0) return default(T);
+                using (var stream = new MemoryStream(reply.Body)) return (T)new DataContractJsonSerializer(typeof(T)).ReadObject(stream);
+            }
+            string message = null, reason = null;
+            if (reply.Status == 400 && reply.Body != null && reply.Body.Length > 0)
+            {
+                try
+                {
+                    using (var stream = new MemoryStream(reply.Body))
+                    {
+                        var error = (ErrorReply)new DataContractJsonSerializer(typeof(ErrorReply)).ReadObject(stream);
+                        message = error.Message; reason = error.Code;
+                    }
+                }
+                catch { }
+            }
+            throw Failure(reply.Status, reason, message, null);
         }
 
         private static bool CertificateFailure(Exception error)
@@ -246,4 +287,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

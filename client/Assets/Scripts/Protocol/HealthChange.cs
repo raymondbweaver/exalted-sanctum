@@ -9,6 +9,13 @@ namespace ExaltedSanctum.Protocol
             int baseline = newMaximum < oldMaximum ? Math.Min(before, newMaximum) : before;
             return Math.Max(0, baseline - after - reportedDamage);
         }
+
+        public const float OtherHitSoundTiles = 15f;
+
+        public static bool HitSoundHeard(bool mine, bool player, float dx, float dy)
+        {
+            return mine || !player || dx * dx + dy * dy <= OtherHitSoundTiles * OtherHitSoundTiles;
+        }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

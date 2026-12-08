@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Threading.Tasks;
 using ExaltedSanctum.Protocol;
 using UnityEngine;
 
@@ -13,12 +12,13 @@ namespace ExaltedSanctum.Game
         public Action LeaveWorld;
         public bool InWorld;
         private AccountClient client;
-        private bool signedIn, busy, verified, loaded, showPassword, error;
+        private bool signedIn, busy, verified, loaded, error;
         private int generation;
         private float retryAt;
         private Vector2 scroll;
         private string page = "overview", username = "", email = "", registeredEmail = "", pendingEmail = "";
         private string current = "", next = "", confirm = "", status = "";
+        private const int RecoveryRetrySeconds = 600;
         private int RetrySeconds { get { return Mathf.Max(0, Mathf.CeilToInt(retryAt - Time.realtimeSinceStartup)); } }
 
         public AccountPanel(Action<Action> enqueue, Action back, Action<string> finished)
@@ -26,7 +26,7 @@ namespace ExaltedSanctum.Game
             this.enqueue = enqueue; this.back = back; this.finished = finished;
         }
 
-        public void Open(string host, string username, PlatformSession session)
+        public void Open(string host, int platformPort, string username, PlatformSession session)
         {
             generation++; ClearSecrets(); busy = false; status = ""; error = false; loaded = false;
             page = "overview"; retryAt = 0;
@@ -35,10 +35,10 @@ namespace ExaltedSanctum.Game
             client = null;
             if (signedIn) { client = new AccountClient(session); Refresh(); return; }
             busy = true; var ticket = generation;
-            Task.Run(() =>
+            Offload.Run(() =>
             {
                 AccountClient created = null;
-                try { created = new AccountClient(host); } catch { }
+                try { created = new AccountClient(host, platformPort); } catch { }
                 enqueue(() =>
                 {
                     if (ticket != generation) return;
@@ -48,7 +48,7 @@ namespace ExaltedSanctum.Game
             });
         }
 
-        private void ClearSecrets() { current = next = confirm = ""; showPassword = false; }
+        private void ClearSecrets() { current = next = confirm = ""; }
         private void Error(string text) { status = text; error = true; }
         private void Navigate(string destination) { ClearSecrets(); status = ""; error = false; page = destination; GUI.FocusControl(null); }
         private void Back()
@@ -63,7 +63,7 @@ namespace ExaltedSanctum.Game
             if (client == null) { Error("The account service is unavailable. Please return to sign in."); return; }
             busy = true; status = ""; error = false;
             var request = client; var ticket = generation;
-            Task.Run(() =>
+            Offload.Run(() =>
             {
                 string failure = null; bool expired = false;
                 try { action(request); }
@@ -117,7 +117,7 @@ namespace ExaltedSanctum.Game
             if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(email) || !email.Contains("@"))
             { Error("Enter your account name and verified email address."); return; }
             var name = username; var address = email.Trim();
-            Work(api => api.RequestRecovery(name, address), () => { page = "sent"; retryAt = Time.realtimeSinceStartup + 60; });
+            Work(api => api.RequestRecovery(name, address), () => { page = "sent"; retryAt = Time.realtimeSinceStartup + RecoveryRetrySeconds; });
         }
 
         private static readonly Color ErrorRed = new Color32(0xFF, 0x50, 0x50, 255);
@@ -256,7 +256,7 @@ namespace ExaltedSanctum.Game
         private void DrawSent(float W, float H)
         {
             string line = signedIn ? pendingEmail : "If these details match an account with a verified email, you will receive a reset link.";
-            string more = signedIn ? "Open the confirmation link, then return to sign in. Your current email stays active until confirmed." : "Open the link to choose a new password, then return to sign in.";
+            string more = signedIn ? "Open the confirmation link, then return to sign in. Your current email stays active until confirmed." : "Open the link to choose a new password. No mail? Check your spam folder; you can ask again in 10 minutes.";
             var r = Centred(W, H, 300f);
             MenuUi.Popup(r, "Check your email");
             MenuUi.Text(new Rect(r.x + 30f, r.y + 60f, r.width - 60f, 60f), line, 18f, Color.white, TextAnchor.UpperCenter, true);
@@ -267,7 +267,8 @@ namespace ExaltedSanctum.Game
             bool enabled = GUI.enabled;
             if (MenuUi.Button(new Rect(cx - 80f - 45f, by, 90f, 32f), signedIn ? "Back" : "Edit", "button_secondary")) { if (signedIn) Back(); else Navigate("overview"); }
             GUI.enabled = enabled && seconds == 0;
-            if (MenuUi.Button(new Rect(cx + 54f - 80f, by, 160f, 32f), seconds > 0 ? "Resend in " + seconds + "s" : "Resend link"))
+            string wait = seconds >= 60 ? (seconds + 59) / 60 + " min" : seconds + "s";
+            if (MenuUi.Button(new Rect(cx + 54f - 80f, by, 160f, 32f), seconds > 0 ? "Resend in " + wait : "Resend link"))
             {
                 if (!signedIn) SendRecovery();
                 else if (!string.Equals(pendingEmail, registeredEmail, StringComparison.OrdinalIgnoreCase)) { email = pendingEmail; Navigate("email"); status = "Confirm your current password to resend to this address."; }
@@ -277,4 +278,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -1008,7 +1008,7 @@
   "exalt_infernal_abyss_objects.xml": {
    "profile": "data",
    "layout": "tails",
-   "rename": false
+   "rename": true
   },
   "exalt_inner_workings_ground.xml": {
    "profile": "data",
@@ -1426,6 +1426,11 @@
    "rename": true
   },
   "exalt_realm_b26_temple.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_b37_heroes_objects.xml": {
    "profile": "data",
    "layout": "tails",
    "rename": true

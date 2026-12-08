@@ -296,9 +296,7 @@ namespace wServer.realm.worlds
 
         private void Bring(Player p, float x, float y)
         {
-            p.Move(x, y);
-            p.UpdateCount++;
-            BroadcastPacket(new GotoPacket { ObjectId = p.Id, Position = new Position { X = x, Y = y } }, null);
+            p.ServerTeleport(x, y);
         }
 
         private bool listening;
@@ -359,4 +357,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

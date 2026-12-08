@@ -35,6 +35,7 @@ namespace wServer.logic.behaviors
             if (!perm)
             {
                 if (host.KeepsIntoEntry(effect, ignoreImmunity)) return;
+                if (host.HeldByStayingState(effect, ignoreImmunity)) return;
                 TakeOff(host, effect, ignoreImmunity);
             }
         }
@@ -63,4 +64,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -12,11 +12,14 @@ namespace wServer.networking.handlers
             get { return PacketID.Move; }
         }
 
+        private readonly LogicTicker.LogicWork work;
+        public MovePacketHandler() { work = (t, c, p, n, m) => Handle(((Client)c).Player, (MovePacket)p, m); }
+
         protected override void HandlePacket(Client client, MovePacket packet)
         {
             int arrived = LogicTicker.ServerMs;
             client.Player?.MoveArrived(packet.TickId, arrived);
-            client.Manager.Logic.AddArrivalAction(t => Handle(client.Player, packet, arrived));
+            client.Manager.Logic.AddArrivalAction(work, client, packet, 0, arrived);
         }
 
         private void Handle(Player player, MovePacket packet, int arrived)
@@ -28,6 +31,7 @@ namespace wServer.networking.handlers
 
             float newX, newY;
             player.AcceptWalk(packet, out newX, out newY);
+            player.NoteMoveForHits(packet, arrived);
             if (newX != player.X || newY != player.Y) player.UpdateCount++;
 
             player.Move(newX, newY);
@@ -36,4 +40,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -14,6 +14,7 @@ namespace wServer.realm.entities
         {
             var list = listId == Client.LOCKED_LIST_ID ? Locked : listId == Client.IGNORED_LIST_ID ? Ignored : null;
             if (list == null) return;
+            if (list.Contains(accountId) == add) { SendAccountList(list, listId); return; }
             list.Remove(accountId);
             if (add) list.Add(accountId);
             UpdateCount++;
@@ -43,4 +44,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -117,7 +117,7 @@ namespace wServer.logic
                     if (host.GetNearestEntity(Mega2AReach, null) != null)
                     {
                         double a = Random.NextDouble() * 2 * Math.PI;
-                        ShootVolleys.Fire(host, time, p => a, 0, 6, 60, aimed: false);
+                        ShootVolleys.Fire(host, time, p => a, 0, 6, 60);
                     }
                 }
                 state = cool;
@@ -434,4 +434,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

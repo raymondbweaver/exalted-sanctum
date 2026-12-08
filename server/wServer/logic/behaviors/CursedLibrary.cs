@@ -10,7 +10,8 @@ namespace wServer.logic.behaviors
 
     internal static class LibraryShots
     {
-        internal static void Fire(Entity host, int id, double x, double y, double angle, RealmTime time, int count = 1, double gap = 0, bool aimed = false)
+        internal static void Fire(Entity host, int id, double x, double y, double angle, RealmTime time, int count = 1, double gap = 0,
+            bool turning = false)
         {
             ProjectileDesc desc = host.ObjectDesc.ProjectileById(id);
             if (desc == null || host.Owner == null) return;
@@ -20,7 +21,7 @@ namespace wServer.logic.behaviors
             ShotStart.Fire(host, desc, x, y, at =>
             {
                 double from = start;
-                int shots = DazedVolley.Cut(host, count, step, aimed, ref from);
+                int shots = DazedVolley.Cut(host, count, step, turning, ref from);
                 byte first = 0;
                 for (int i = 0; i < shots; i++)
                 {
@@ -473,7 +474,7 @@ namespace wServer.logic.behaviors
                 else
                 {
                     f.Spiral += 10 * Math.Sign(f.Turn);
-                    LibraryShots.Fire(host, Bolt, host.X, host.Y, f.Spiral, time, 4, 90);
+                    LibraryShots.Fire(host, Bolt, host.X, host.Y, f.Spiral, time, 4, 90, turning: true);
                 }
             }
 
@@ -550,7 +551,7 @@ namespace wServer.logic.behaviors
                     var me = host;
                     host.Owner.BroadcastPacket(new ShowEffectPacket
                     {
-                        EffectType = EffectType.Throw, TargetId = host.Id, PosA = at, Color = new ARGB(0xFF8B0000), Duration = 1.0f
+                        EffectType = EffectType.Throw, TargetId = host.Id, PosB = new Position { X = host.X, Y = host.Y }, PosA = at, Color = new ARGB(0xFF8B0000), Duration = 1.0f
                     }, null);
                     host.Owner.Timers.Add(new WorldTimer(1000, (w, t) =>
                     {
@@ -581,4 +582,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

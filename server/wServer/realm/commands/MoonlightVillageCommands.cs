@@ -3,6 +3,7 @@ using System.Text;
 using wServer.realm.entities;
 using wServer.realm.worlds;
 
+#if EXALTEDSANCTUM_TEST
 namespace wServer.realm.commands
 {
     internal class MoonlightVillageCommand : Command
@@ -33,7 +34,7 @@ namespace wServer.realm.commands
         {
             "MV Kitsune Umi", "MV Tutorial Lantern", "MV Tutorial Helper", "MV Lantern System", "MV Pattern Helper 1", "MV Pattern Helper 2",
             "MV Pattern Helper 3", "MV Pattern Helper 4", "MV Pattern Helper A", "MV Pattern Helper B", "MV Pattern Helper C", "MV Pattern Helper D", "MV Total Counter",
-            "MV Telegraph 1", "MV Arena Boundary", "Realm Portal"
+            "MV Telegraph 1", "MV Arena Boundary", "MV Festival Wisp", "Realm Portal"
         };
 
         protected override bool Process(Player player, RealmTime time, string args)
@@ -49,6 +50,7 @@ namespace wServer.realm.commands
                 w.TutorialPart, w.TutorialDone ? "done" : "on", w.StreetOpen ? "open" : "shut", w.StairsOpen ? "open" : "shut",
                 w.Stage.Replace(' ', '_'), w.Dancer.Replace(' ', '_'), string.Join(",", w.Order).Replace(' ', '_'),
                 (w.BarTitle ?? "-").Replace(' ', '_'), w.BarValue, w.BarMax, w.Spirits, w.LootTier);
+            b.AppendFormat(" floor={0} gates={1}", w.FloorState, w.Gates());
             foreach (var id in Dancers)
             {
                 var e = w.Find(id);
@@ -72,4 +74,5 @@ namespace wServer.realm.commands
     }
 
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+#endif
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

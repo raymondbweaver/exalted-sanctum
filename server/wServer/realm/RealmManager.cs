@@ -81,9 +81,14 @@ namespace wServer.realm
         {
             MaxClient = maxClient;
             TPS = tps;
+            Drain = new WorldDrain(this);
         }
 
-        public int MaxClient { get; private set; }
+        public void SetWorldIdBase(int start) { nextWorldId = start; }
+
+        public WorldDrain Drain { get; private set; }
+
+        public int MaxClient { get; internal set; }
         public int TPS { get; private set; }
 
         public RealmPortalMonitor Monitor { get; private set; }
@@ -218,7 +223,7 @@ namespace wServer.realm
         {
             World ret;
             if (!Worlds.TryGetValue(id, out ret)) return null;
-            if (ret.Id == 0) return null;
+            if (ret.Id == 0 || ret.Quarantined) return null;
             return ret;
         }
 
@@ -348,4 +353,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

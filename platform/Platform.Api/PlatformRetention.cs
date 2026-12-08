@@ -9,7 +9,7 @@ public sealed class PlatformRetention(PlatformDatabase database, ILogger<Platfor
     private const int Batch = 1000;
     private const int MaxBatches = 100;
 
-    public sealed record Deleted(int Tickets, int Sessions, int Families);
+    public sealed record Deleted(int Tickets, int Sessions, int Families, int Actions);
 
     protected override async Task ExecuteAsync(CancellationToken stopping)
     {
@@ -19,8 +19,8 @@ public sealed class PlatformRetention(PlatformDatabase database, ILogger<Platfor
             try
             {
                 var deleted = await RunOnce(DateTime.UtcNow, stopping);
-                if (deleted.Tickets + deleted.Sessions + deleted.Families > 0)
-                    logger.LogInformation("Retention: deleted {Tickets} tickets, {Sessions} sessions, {Families} session families", deleted.Tickets, deleted.Sessions, deleted.Families);
+                if (deleted.Tickets + deleted.Sessions + deleted.Families + deleted.Actions > 0)
+                    logger.LogInformation("Retention: deleted {Tickets} tickets, {Sessions} sessions, {Families} session families, {Actions} mail tokens", deleted.Tickets, deleted.Sessions, deleted.Families, deleted.Actions);
             }
             catch (OperationCanceledException) { return; }
             catch (Exception error) { logger.LogWarning("Retention run failed ({ErrorType})", error.GetType().Name); }
@@ -37,7 +37,8 @@ public sealed class PlatformRetention(PlatformDatabase database, ILogger<Platfor
             "DELETE FROM platform_sessions WHERE refresh_expires<@cut AND NOT EXISTS (SELECT 1 FROM platform_admission_tickets t WHERE t.session_id=platform_sessions.id) LIMIT " + Batch, cut, cancellation);
         var families = await Sweep(connection,
             "DELETE FROM platform_session_families WHERE created_at<@cut AND NOT EXISTS (SELECT 1 FROM platform_sessions s WHERE s.family_id=platform_session_families.id) LIMIT " + Batch, cut, cancellation);
-        return new Deleted(tickets, sessions, families);
+        var actions = await Sweep(connection, "DELETE FROM platform_account_actions WHERE expires_at<@cut LIMIT " + Batch, cut, cancellation);
+        return new Deleted(tickets, sessions, families, actions);
     }
 
     private static async Task<int> Sweep(MySqlConnection connection, string sql, DateTime cut, CancellationToken cancellation)
@@ -54,4 +55,4 @@ public sealed class PlatformRetention(PlatformDatabase database, ILogger<Platfor
         return total;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

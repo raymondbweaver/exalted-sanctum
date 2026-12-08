@@ -29,6 +29,7 @@ namespace server
         private static void Main(string[] args)
         {
             GlobalContext.Properties["LogName"] = "server";
+            GlobalContext.Properties["PerfName"] = "perf";
             XmlConfigurator.ConfigureAndWatch(new FileInfo("log4net.config"));
 
             Thread.CurrentThread.CurrentCulture = CultureInfo.InvariantCulture;
@@ -36,10 +37,17 @@ namespace server
 
             using (Settings = new SimpleSettings("server"))
             {
+                if (!Database.MigrateAtStart(Settings.GetValue("conn"), Settings.GetValue<bool>("schemaAhead", "false"), ReleaseVersion()))
+                {
+                    LogManager.Shutdown();
+                    Environment.Exit(1);
+                }
+                if (Array.IndexOf(args, "--migrate") >= 0) return;
                 GameData = new XmlData();
                 var port = Settings.GetValue<int>("port", "8080");
 
                 RequestHandler.LoadHandlers();
+                clientError.add.StartSweeps();
 
                 listener = new HttpListener();
                 var bindHost = Settings.GetValue<string>("bindHost", "+");
@@ -122,4 +130,4 @@ namespace server
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -248,8 +248,9 @@ namespace wServer.logic
                 new ShootTurning(16, 3, 120, 0, startAngle: 0, turn: -6, coolDown: 800),
                 new ShootTurning(16, 3, 120, 0, startAngle: 60, turn: -6, coolDown: 800),
                 new Shoot(16, 4, 90, 1, coolDown: 2000),
-                new Shoot(16, 6, 60, 2, fixedAngle: 0, coolDown: 3000));
+                new Shoot(16, 6, 60, 2, fixedAngle: 0, coolDown: 3000),
+                new NestSlbbBombs());
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -7,6 +7,27 @@
         public int ServerRealTimeMs { get; set; }
         public ushort ServerLastRttMs { get; set; }
         public ObjectStats[] UpdateStatuses { get; set; }
+        public int StatusCount = -1;
+        public int Count { get { return StatusCount >= 0 ? StatusCount : UpdateStatuses.Length; } }
+
+        internal void SetPooled(ObjectStats[] statuses, int count)
+        {
+            UpdateStatuses = statuses;
+            StatusCount = count;
+            pooled = true;
+        }
+
+        private bool pooled;
+
+        internal void ReleaseStatuses()
+        {
+            if (!pooled) return;
+            pooled = false;
+            var a = UpdateStatuses;
+            UpdateStatuses = System.Array.Empty<ObjectStats>();
+            StatusCount = -1;
+            System.Buffers.ArrayPool<ObjectStats>.Shared.Return(a, true);
+        }
 
         public override PacketID ID
         {
@@ -37,10 +58,11 @@
             wtr.Write(ServerRealTimeMs);
             wtr.Write(ServerLastRttMs);
 
-            wtr.Write((short) UpdateStatuses.Length);
-            foreach (ObjectStats i in UpdateStatuses)
-                i.Write(wtr);
+            int n = Count;
+            wtr.Write((short) n);
+            for (int k = 0; k < n; k++)
+                UpdateStatuses[k].Write(wtr);
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

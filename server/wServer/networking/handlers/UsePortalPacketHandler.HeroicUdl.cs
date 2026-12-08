@@ -18,15 +18,14 @@ namespace wServer.networking.handlers
             if (entity == null || lair == null || lair.Layout == null || !player.Manager.GameData.IdToObjectType.TryGetValue("HUDL Boss Teleporter", out teleporter)
                 || entity.ObjectType != teleporter) return false;
             if (!InReach(player, entity, "the Boss Teleporter")) return true;
-            player.Move(lair.Layout.EntryX + 0.5f, lair.Layout.EntryY + 0.5f);
-            player.UpdateCount++;
-            player.Owner.BroadcastPacket(new GotoPacket
-            {
-                ObjectId = player.Id,
-                Position = new Position { X = player.X, Y = player.Y }
-            }, null);
+            player.ServerTeleport(lair.Layout.EntryX + 0.5f, lair.Layout.EntryY + 0.5f);
             return true;
+        }
+
+        private static bool HasTeleporters(World world)
+        {
+            return world is HauntedCemetery || world is ThirdDimension || world is HeroicUndeadLair;
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

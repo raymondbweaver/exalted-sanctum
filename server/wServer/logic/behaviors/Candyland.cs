@@ -1,5 +1,6 @@
 using System;
 using wServer.realm;
+using wServer.realm.entities;
 using wServer.realm.worlds;
 
 namespace wServer.logic.behaviors
@@ -17,6 +18,8 @@ namespace wServer.logic.behaviors
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
+            var e = host as Enemy;
+            if (e != null && e.Owner != null && e.ObjectDesc.AlwaysPositiveHealth && e.HP <= 1) e.Death(time);
         }
     }
 
@@ -51,7 +54,7 @@ namespace wServer.logic.behaviors
                     double u = 1 - Random.NextDouble(), v = Random.NextDouble();
                     double off = sigma * Math.Sqrt(-2 * Math.Log(u)) * Math.Cos(2 * Math.PI * v);
                     double aim = Math.Atan2(player.Y - host.Y, player.X - host.X) * 180 / Math.PI;
-                    LibraryShots.Fire(host, id, host.X, host.Y, aim + off, time, count, gap, true);
+                    LibraryShots.Fire(host, id, host.X, host.Y, aim + off, time, count, gap);
                     cool += coolDown;
                     if (cool <= 0) cool = coolDown;
                 }
@@ -110,8 +113,8 @@ namespace wServer.logic.behaviors
                     double aim = Math.Atan2(player.Y - host.Y, player.X - host.X) * 180 / Math.PI, step = 360.0 / arms;
                     for (int i = 0; i < arms; i++)
                     {
-                        LibraryShots.Fire(host, idOn, host.X, host.Y, aim + step * i, time, count, gap, true);
-                        LibraryShots.Fire(host, idBetween, host.X, host.Y, aim + step * i + step / 2, time, count, gap, true);
+                        LibraryShots.Fire(host, idOn, host.X, host.Y, aim + step * i, time, count, gap);
+                        LibraryShots.Fire(host, idBetween, host.X, host.Y, aim + step * i + step / 2, time, count, gap);
                     }
                     cool += coolDown;
                     if (cool <= 0) cool = coolDown;
@@ -211,4 +214,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

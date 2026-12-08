@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Concurrent;
+using System.Threading;
 using log4net.Appender;
 using log4net.Core;
 using log4net.Filter;
@@ -62,5 +64,68 @@ namespace db
             }
         }
     }
+
+    public sealed class QueuedForwardingAppender : ForwardingAppender
+    {
+        private BlockingCollection<LoggingEvent> queue;
+        private Thread writer;
+        private readonly object drained = new object();
+        private long queued, written;
+
+        public int Capacity { get; set; } = 50000;
+
+        public override void ActivateOptions()
+        {
+            base.ActivateOptions();
+            queue = new BlockingCollection<LoggingEvent>(new ConcurrentQueue<LoggingEvent>(), Capacity);
+            writer = new Thread(Write) { IsBackground = true, Name = "log writer" };
+            writer.Start();
+        }
+
+        protected override void Append(LoggingEvent e)
+        {
+            var q = queue;
+            if (q == null || q.IsAddingCompleted) { base.Append(e); return; }
+            e.Fix = FixFlags.Partial;
+            long mine = Interlocked.Increment(ref queued);
+            try { q.Add(e); }
+            catch (InvalidOperationException) { Interlocked.Decrement(ref queued); base.Append(e); return; }
+            if (e.Level >= Level.Error) WaitWritten(mine, 5000);
+        }
+
+        private void WaitWritten(long upTo, int ms)
+        {
+            var until = Environment.TickCount64 + ms;
+            lock (drained)
+                while (Interlocked.Read(ref written) < upTo)
+                {
+                    long left = until - Environment.TickCount64;
+                    if (left <= 0 || !writer.IsAlive) return;
+                    Monitor.Wait(drained, (int) Math.Min(left, 100));
+                }
+        }
+
+        private void Write()
+        {
+            foreach (var e in queue.GetConsumingEnumerable())
+            {
+                try { base.Append(e); }
+                catch (Exception) { }
+                Interlocked.Increment(ref written);
+                lock (drained) Monitor.PulseAll(drained);
+            }
+        }
+
+        protected override void OnClose()
+        {
+            var q = queue;
+            if (q != null)
+            {
+                q.CompleteAdding();
+                writer?.Join(10000);
+            }
+            base.OnClose();
+        }
+    }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

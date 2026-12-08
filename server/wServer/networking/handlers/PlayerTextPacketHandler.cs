@@ -25,14 +25,31 @@ namespace wServer.networking.handlers
             return false;
         }
 
+        static readonly string[] chatCommands = { "tell", "g", "guild", "p" };
+
+        internal static bool CarriesChat(string text)
+        {
+            if (text.Length < 2 || text[0] != '/') return false;
+            int end = 1;
+            while (end < text.Length && !char.IsWhiteSpace(text[end])) end++;
+            string cmd = text.Substring(1, end - 1);
+            foreach (var c in chatCommands)
+                if (cmd.Equals(c, System.StringComparison.OrdinalIgnoreCase)) return true;
+            if (!cmd.Equals("party", System.StringComparison.OrdinalIgnoreCase)) return false;
+            string rest = text.Substring(end).TrimStart();
+            return rest.StartsWith("chat", System.StringComparison.OrdinalIgnoreCase) && (rest.Length == 4 || char.IsWhiteSpace(rest[4]));
+        }
+
         private void Handle(Player player, RealmTime time, string text)
         {
             if (player == null || player.Owner == null || string.IsNullOrEmpty(text)) return;
-            if (text[0] != '/' && (text.Length > MaxChatCharacters || HasControl(text)))
+            bool chat = text[0] != '/' || CarriesChat(text);
+            if (chat && (text.Length > MaxChatCharacters || HasControl(text)))
             {
                 player.Client.Disconnect(text.Length > MaxChatCharacters ? "chat line of " + text.Length + " characters (at most " + MaxChatCharacters + ")" : "chat line with a control character");
                 return;
             }
+            if (chat && !ChatLimits.TakeLine(player)) return;
             if ((!player.Client.Account.NameChosen) && (text[0] != '/'))
             {
                 player.SendInfo("Only named accounts may use chat");
@@ -55,4 +72,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

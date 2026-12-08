@@ -61,6 +61,9 @@ h2 { font-size: 1.15rem; }
 .button:hover, .button:focus-visible { background: linear-gradient(#fff0a8, var(--gold-2)); color: #2a1608; text-decoration: none; }
 .button:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--gold-dark), 0 3px 10px rgba(0, 0, 0, 0.45); }
 .under { margin: 12px 0 0; }
+.button.second { margin-left: 12px; background: transparent; color: var(--gold-2); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+.button.second:hover, .button.second:focus-visible { background: rgba(255, 220, 120, 0.12); color: #fff0a8; }
+.button[hidden] { display: none; }
 
 .status { display: inline-flex; align-items: center; gap: 8px; margin: 18px 0 0; color: var(--dim); }
 .status .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--dim); }
@@ -81,7 +84,8 @@ footer p { margin: 6px 0; }
 @media (max-width: 480px) {
   h1 { font-size: 1.8rem; }
   .button { display: block; }
+  .button.second { margin: 12px 0 0; }
   .bar nav { gap: 14px; }
   .bar .home span { display: none; }
 }
-/* Last modified by raymond at 12:52 AM EST December 6th, 2026 */
+/* Last modified by raymond at 11:41 AM EST December 8th, 2026 */

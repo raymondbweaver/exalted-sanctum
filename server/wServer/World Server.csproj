@@ -16,6 +16,7 @@
   <ItemGroup>
     <Compile Include="..\..\shared\Transport\ServerCertificate.cs" Link="networking\ServerCertificate.cs" />
     <Compile Include="..\..\client\Assets\Scripts\Protocol\PrivateNetwork.cs" Link="networking\PrivateNetwork.cs" />
+    <Compile Include="..\..\client\Assets\Scripts\Protocol\WebSocketGameStream.cs" Link="networking\WebSocketGameStream.cs" />
     <Compile Include="..\terrain\Noise.cs" Link="realm\setpieces\Noise.cs" />
     <Compile Include="..\..\client\Assets\Scripts\Protocol\JmMap.cs" Link="realm\terrain\JmMap.cs" />
     <Compile Include="..\..\client\Assets\Scripts\Protocol\PlayerMove.cs" Link="realm\PlayerMove.cs" />
@@ -50,6 +51,7 @@
     <EmbeddedResource Include="realm\worlds\puppetencore.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\secludedthicket.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\moonlightvillage.jm" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\moonlightvillage.floor.txt" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\xolotlarena.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\thessalarena.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\crabarena.jm" WithCulture="false" />

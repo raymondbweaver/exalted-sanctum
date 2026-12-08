@@ -12,8 +12,8 @@ namespace wServer.realm.entities
         protected override void ExportStats(IDictionary<StatsType, object> stats)
         {
             base.ExportStats(stats);
-            if (ObjectDesc != null && ObjectDesc.Class == "PlayerSpawnedObject") stats[StatsType.PetOwner] = Master.Id;
+            if (ObjectDesc != null && ObjectDesc.Class == "PlayerSpawnedObject") stats[StatsType.PetOwner] = StatBox.Int(Master.Id);
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

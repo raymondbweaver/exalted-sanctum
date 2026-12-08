@@ -238,7 +238,7 @@ namespace wServer.logic.behaviors
             {
                 var c = Reef.Centre(host);
                 double a = Math.Atan2(c.Y - host.Y, c.X - host.X) * 180 / Math.PI;
-                LibraryShots.Fire(host, id, host.X, host.Y, a, time, count, gap, aimed: true);
+                LibraryShots.Fire(host, id, host.X, host.Y, a, time, count, gap);
                 cool += coolDown;
             }
             state = cool;
@@ -465,4 +465,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

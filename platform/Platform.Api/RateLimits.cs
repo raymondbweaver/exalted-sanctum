@@ -16,7 +16,14 @@ public sealed class RateLimits
         ["downloads"] = new(3000, 30000),
     };
 
+    public static readonly TimeSpan SlowDelay = TimeSpan.FromSeconds(1);
+
     private readonly HashSet<IPAddress> trustedProxies;
+    private readonly Dictionary<string, FixedWindowRateLimiter> ceilings = Buckets.ToDictionary(b => b.Key, b =>
+        new FixedWindowRateLimiter(new FixedWindowRateLimiterOptions { PermitLimit = b.Value.Ceiling, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
+
+    public long Slowed => Interlocked.Read(ref slowed);
+    private long slowed;
 
     public RateLimits(string? trustedProxy)
     {
@@ -68,11 +75,23 @@ public sealed class RateLimits
         options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
         foreach (var name in Buckets.Keys)
             options.AddPolicy(name, _ => RateLimitPartition.GetNoLimiter(""));
-        var perAddress = PartitionedRateLimiter.Create<HttpContext, string>(context =>
+        options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(context =>
             BucketOf(context) is { } name && Buckets.TryGetValue(name, out var bucket) ? Window(name + " " + CallerKey(context), bucket.PerAddress) : RateLimitPartition.GetNoLimiter(""));
-        var ceiling = PartitionedRateLimiter.Create<HttpContext, string>(context =>
-            BucketOf(context) is { } name && Buckets.TryGetValue(name, out var bucket) ? Window(name, bucket.Ceiling) : RateLimitPartition.GetNoLimiter(""));
-        options.GlobalLimiter = PartitionedRateLimiter.CreateChained(perAddress, ceiling);
+    }
+
+    public async Task Slow(HttpContext context, Func<Task> next)
+    {
+        if (BucketOf(context) is { } name && ceilings.TryGetValue(name, out var ceiling))
+        {
+            using var lease = ceiling.AttemptAcquire();
+            if (!lease.IsAcquired)
+            {
+                Interlocked.Increment(ref slowed);
+                try { await Task.Delay(SlowDelay, context.RequestAborted); }
+                catch (OperationCanceledException) { return; }
+            }
+        }
+        await next();
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

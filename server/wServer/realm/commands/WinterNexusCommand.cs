@@ -1,3 +1,4 @@
+using wServer.networking.svrPackets;
 using wServer.realm.entities;
 using wServer.realm.worlds;
 
@@ -9,9 +10,10 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            CastleCommand.Go(player, player.Manager.AddWorld(new WinterNexus()));
+            var world = player.Manager.AddWorld(new WinterNexus());
+            player.Client.Reconnect(new ReconnectPacket { Host = "", Port = Program.Port, GameId = world.Id, Name = world.Name, Key = Empty<byte>.Array });
             return true;
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

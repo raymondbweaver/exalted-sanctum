@@ -67,8 +67,8 @@ namespace wServer.realm.entities
         {
             if (IsDouble)
             {
-                stats[StatsType.Texture1] = player.Texture1;
-                stats[StatsType.Texture2] = player.Texture2;
+                stats[StatsType.Texture1] = StatBox.Int(player.Texture1);
+                stats[StatsType.Texture2] = StatBox.Int(player.Texture2);
             }
             base.ExportStats(stats);
         }
@@ -103,4 +103,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

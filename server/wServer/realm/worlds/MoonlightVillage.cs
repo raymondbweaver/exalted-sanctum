@@ -110,6 +110,13 @@ namespace wServer.realm.worlds
             });
         }
 
+        internal void Behavior(string text, int objectId, int rgb)
+        {
+            foreach (var p in Players.Values)
+                if (p.Client != null)
+                    p.Client.SendPacket(new TypedNotificationPacket { Type = NoticeType.Behavior, Flag = 0x1a, Text = text, Extra = "", A = objectId, B = rgb });
+        }
+
         public override int EnterWorld(Entity entity)
         {
             int id = base.EnterWorld(entity);
@@ -168,6 +175,58 @@ namespace wServer.realm.worlds
             RemoveAll("MV No Walk Festival");
         }
 
+        private static List<KeyValuePair<IntPoint, string[]>> floor;
+        private static readonly object floorLock = new object();
+
+        private static List<KeyValuePair<IntPoint, string[]>> FloorTiles()
+        {
+            lock (floorLock)
+            {
+                if (floor != null) return floor;
+                var all = new List<KeyValuePair<IntPoint, string[]>>();
+                using (var s = typeof(MoonlightVillage).Assembly.GetManifestResourceStream("wServer.realm.worlds.moonlightvillage.floor.txt"))
+                using (var r = new System.IO.StreamReader(s))
+                {
+                    string line;
+                    while ((line = r.ReadLine()) != null)
+                    {
+                        if (line.Length == 0 || line[0] == '#') continue;
+                        var p = line.Split(new[] { ' ' }, 3);
+                        all.Add(new KeyValuePair<IntPoint, string[]>(new IntPoint(int.Parse(p[0]), int.Parse(p[1])), p[2].Split('|')));
+                    }
+                }
+                return floor = all;
+            }
+        }
+
+        internal int FloorState { get; private set; }
+
+        internal void Floor(int state)
+        {
+            FloorState = state;
+            foreach (var t in FloorTiles())
+            {
+                ushort type;
+                int x = t.Key.X, y = t.Key.Y;
+                if (x < 0 || y < 0 || x >= Map.Width || y >= Map.Height) continue;
+                if (!Manager.GameData.IdToTileType.TryGetValue(t.Value[state], out type) || Map[x, y].TileId == type) continue;
+                var tile = Map[x, y].Clone();
+                tile.TileId = type;
+                Map[x, y] = tile;
+            }
+        }
+
+        internal int Gates()
+        {
+            ushort type;
+            if (!Manager.GameData.IdToObjectType.TryGetValue("MV No Walk Festival", out type)) return -1;
+            int n = 0;
+            for (int x = 0; x < Map.Width; x++)
+                for (int y = 0; y < Map.Height; y++)
+                    if (Map[x, y].ObjType == type) n++;
+            return n;
+        }
+
         private void RemoveAll(string id)
         {
             ushort type;
@@ -208,4 +267,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

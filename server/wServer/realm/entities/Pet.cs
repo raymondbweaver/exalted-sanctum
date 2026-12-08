@@ -46,25 +46,25 @@ namespace wServer.realm.entities
         {
             base.ExportStats(stats);
             stats.Remove(StatsType.Name);
-            stats[StatsType.PetSkin] = Record.Skin;
+            stats[StatsType.PetSkin] = StatBox.Int(Record.Skin);
             stats[StatsType.InvData9] = Record.Name;
-            stats[StatsType.PetAbilityPoints1] = Record.Points[0];
-            stats[StatsType.PetAbilityPoints2] = Record.Points[1];
-            stats[StatsType.PetAbilityPoints3] = Record.Points[2];
-            stats[StatsType.PetAbilityLevel1] = Record.Levels[0];
-            stats[StatsType.PetAbilityLevel2] = Record.Levels[1];
-            stats[StatsType.PetAbilityLevel3] = Record.Levels[2];
-            stats[StatsType.PetAbilityType1] = Record.Abilities[0];
-            stats[StatsType.PetAbilityType2] = Record.Abilities[1];
-            stats[StatsType.PetAbilityType3] = Record.Abilities[2];
-            stats[StatsType.PetOwner] = Following != null ? Following.Id : -1;
-            stats[StatsType.PetInstanceId] = Record.Id;
-            stats[StatsType.PetRarity] = Record.Rarity;
-            stats[StatsType.PetInvSlots] = Record.InvSlots;
+            stats[StatsType.PetAbilityPoints1] = StatBox.Int(Record.Points[0]);
+            stats[StatsType.PetAbilityPoints2] = StatBox.Int(Record.Points[1]);
+            stats[StatsType.PetAbilityPoints3] = StatBox.Int(Record.Points[2]);
+            stats[StatsType.PetAbilityLevel1] = StatBox.Int(Record.Levels[0]);
+            stats[StatsType.PetAbilityLevel2] = StatBox.Int(Record.Levels[1]);
+            stats[StatsType.PetAbilityLevel3] = StatBox.Int(Record.Levels[2]);
+            stats[StatsType.PetAbilityType1] = StatBox.Int(Record.Abilities[0]);
+            stats[StatsType.PetAbilityType2] = StatBox.Int(Record.Abilities[1]);
+            stats[StatsType.PetAbilityType3] = StatBox.Int(Record.Abilities[2]);
+            stats[StatsType.PetOwner] = StatBox.Int(Following != null ? Following.Id : -1);
+            stats[StatsType.PetInstanceId] = StatBox.Int(Record.Id);
+            stats[StatsType.PetRarity] = StatBox.Int(Record.Rarity);
+            stats[StatsType.PetInvSlots] = StatBox.Int(Record.InvSlots);
             if (Record.InvSlots > 0)
                 for (int i = 0; i < Record.Items.Length; i++) stats[(StatsType)((int)StatsType.Inventory0 + i)] = Record.Items[i];
-            stats[StatsType.PetMaxLevel] = Record.MaxLevel;
-            stats[StatsType.ArcaneStyle] = Record.Style;
+            stats[StatsType.PetMaxLevel] = StatBox.Int(Record.MaxLevel);
+            stats[StatsType.ArcaneStyle] = StatBox.Int(Record.Style);
         }
 
         public override void Tick(RealmTime time)
@@ -132,4 +132,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

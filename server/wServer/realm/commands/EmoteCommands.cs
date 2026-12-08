@@ -7,7 +7,7 @@ namespace wServer.realm.commands
 {
     internal class EmoteCommand : Command
     {
-        public EmoteCommand() : base("emote", 6) { }
+        public EmoteCommand() : base("emote", 7) { }
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
@@ -51,4 +51,4 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -242,13 +242,16 @@ namespace wServer.realm.worlds
         {
             DoorShut = shut;
             ushort wall = Manager.GameData.IdToObjectType["KSW Steel Wall"];
-            for (int y = DoorTop; y <= DoorBottom; y++) PutObject(DoorX, y, shut ? wall : (ushort)0);
+            for (int y = DoorTop; y <= DoorBottom; y++)
+            {
+                if (shut) SetGround(DoorX, y, Ground("KSW Void No Walk"));
+                PutObject(DoorX, y, shut ? wall : (ushort)0);
+            }
         }
 
         private void Finish(RealmTime time)
         {
             finished = true;
-            if (DoorShut) Door(false);
             ClearHelpers(false);
             float x = core.X, y = core.Y;
             var c = core as Enemy;
@@ -349,7 +352,7 @@ namespace wServer.realm.worlds
                         var p = Nearest(e, 30);
                         if (p != null) middle = Math.Atan2(p.Y - e.Y, p.X - e.X) * 180 / Math.PI;
                     }
-                    LibraryShots.Fire(e, id, e.X, e.Y, middle, time, count, gap, aimed);
+                    LibraryShots.Fire(e, id, e.X, e.Y, middle, time, count, gap);
                     break;
                 }
                 case 'A':
@@ -378,4 +381,4 @@ namespace wServer.realm.worlds
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

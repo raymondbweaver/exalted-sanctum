@@ -313,7 +313,7 @@ namespace wServer.logic.behaviors
                 s.StepCool -= time.thisTickTimes;
                 if (s.StepCool <= 0)
                 {
-                    LibraryShots.Fire(host, id, host.X, host.Y, s.Angle, time, count, gap, aimed: true);
+                    LibraryShots.Fire(host, id, host.X, host.Y, s.Angle, time, count, gap);
                     s.Angle += s.Turn;
                     s.Left--;
                     s.StepCool += stepMs;
@@ -357,7 +357,7 @@ namespace wServer.logic.behaviors
             var p = host.GetNearestEntity(range, null);
             if (p == null || host.HasConditionEffect(ConditionEffects.Stunned)) return;
             double gap = gaps[s[1]++ % gaps.Length];
-            LibraryShots.Fire(host, id, host.X, host.Y, FungalFire.Bearing(host, p.X, p.Y), time, gap <= 0 ? 1 : count, gap, aimed: true);
+            LibraryShots.Fire(host, id, host.X, host.Y, FungalFire.Bearing(host, p.X, p.Y), time, gap <= 0 ? 1 : count, gap);
         }
     }
 
@@ -545,19 +545,19 @@ namespace wServer.logic.behaviors
                         else fired = false;
                         break;
                     case Colour.Blue:
-                        if (!s.Alone) { LibraryShots.Fire(host, 0, host.X, host.Y, s.Awake ? s.Heading : 0, time, 5, 50, aimed: s.Awake); s.HeadCool += 1200; }
-                        else if (p != null) { LibraryShots.Fire(host, 1, host.X, host.Y, aim, time, s.Ring++ % 2 == 0 ? 7 : 6, 50, aimed: true); s.HeadCool += 400; }
+                        if (!s.Alone) { LibraryShots.Fire(host, 0, host.X, host.Y, s.Awake ? s.Heading : 0, time, 5, 50); s.HeadCool += 1200; }
+                        else if (p != null) { LibraryShots.Fire(host, 1, host.X, host.Y, aim, time, s.Ring++ % 2 == 0 ? 7 : 6, 50); s.HeadCool += 400; }
                         else fired = false;
                         break;
                     default:
                         if (!s.Alone)
                         {
-                            LibraryShots.Fire(host, 0, host.X, host.Y, s.Awake && p != null ? aim : 0, time, 5, 15, aimed: s.Awake && p != null);
+                            LibraryShots.Fire(host, 0, host.X, host.Y, s.Awake && p != null ? aim : 0, time, 5, 15);
                             s.HeadCool += p != null && FungalFire.Distance(host, p.X, p.Y) < 3 ? 400 : 1000;
                         }
                         else if (p != null)
                         {
-                            for (int k = 0; k < 3; k++) LibraryShots.Fire(host, 0, host.X, host.Y, aim + 120 * k, time, 5, 15, aimed: true);
+                            for (int k = 0; k < 3; k++) LibraryShots.Fire(host, 0, host.X, host.Y, aim + 120 * k, time, 5, 15);
                             s.HeadCool += 1200;
                         }
                         else fired = false;
@@ -572,20 +572,24 @@ namespace wServer.logic.behaviors
             {
                 case Colour.Red:
                     s.PieceCool += 200;
-                    for (int i = 0; i < alive.Count; i++)
-                        if (i % 4 == s.Slot % 4 && p != null) LibraryShots.Fire(alive[i], 0, alive[i].X, alive[i].Y, FungalFire.Bearing(alive[i], p.X, p.Y), time);
-                    s.Slot++;
+                    if (p != null)
+                    {
+                        var set = new List<Entity>();
+                        for (int i = 0; i < alive.Count; i += 2) set.Add(alive[i]);
+                        var e = set[s.Slot++ % set.Count];
+                        LibraryShots.Fire(e, 0, e.X, e.Y, FungalFire.Bearing(e, p.X, p.Y), time);
+                    }
                     break;
                 case Colour.Blue:
                     s.PieceCool += 400;
                     {
                         var e = alive[s.Slot++ % alive.Count];
-                        LibraryShots.Fire(e, 0, e.X, e.Y, s.Chain.HeadingOf(e) + 90, time, 2, 180, aimed: true);
+                        LibraryShots.Fire(e, 0, e.X, e.Y, s.Chain.HeadingOf(e), time, 2, 180);
                     }
                     break;
                 default:
                     s.PieceCool += 600;
-                    foreach (var e in alive) LibraryShots.Fire(e, 0, e.X, e.Y, s.Chain.HeadingOf(e) + 90, time, 2, 180, aimed: true);
+                    foreach (var e in alive) LibraryShots.Fire(e, 0, e.X, e.Y, s.Chain.HeadingOf(e), time, 2, 180);
                     break;
             }
         }
@@ -939,11 +943,11 @@ namespace wServer.logic.behaviors
             if (f.HeadCool <= 0 && ph != Phase.Idle)
             {
                 f.HeadCool += 600;
-                if (chase && !f.Dashing) LibraryShots.Fire(host, 0, host.X, host.Y, f.Heading, time, 7, 30, aimed: true);
+                if (chase && !f.Dashing) LibraryShots.Fire(host, 0, host.X, host.Y, f.Heading, time, 7, 30);
                 else if (!chase && ph != Phase.Tail && ph != Phase.Last && ph != Phase.Rush)
                 {
                     int n = ph == Phase.Bodies1 ? 1 : ph == Phase.Father || ph == Phase.Bodies2 ? 2 : 3;
-                    LibraryShots.Fire(host, 1, host.X, host.Y, FungalFire.Bearing(host, f.CX, f.CY) + CentreOffsets[f.Offset++ % 4], time, n, 20, aimed: true);
+                    LibraryShots.Fire(host, 1, host.X, host.Y, FungalFire.Bearing(host, f.CX, f.CY) + CentreOffsets[f.Offset++ % 4], time, n, 20);
                 }
                 else if (ph == Phase.Rush)
                 {
@@ -971,20 +975,20 @@ namespace wServer.logic.behaviors
                 case Phase.HeadOpen3:
                 case Phase.HeadOpen4:
                 case Phase.Rush:
-                    LibraryShots.Fire(e, 0, e.X, e.Y, h + 45, time, 4, 90, aimed: true);
+                    LibraryShots.Fire(e, 0, e.X, e.Y, h, time, 4, 90);
                     break;
                 case Phase.Bodies1:
-                    LibraryShots.Fire(e, 0, e.X, e.Y, centre, time, 5, 40, aimed: true);
-                    LibraryShots.Fire(e, 0, e.X, e.Y, centre + 180, time, 5, 40, aimed: true);
+                    LibraryShots.Fire(e, 0, e.X, e.Y, centre, time, 5, 40);
+                    LibraryShots.Fire(e, 0, e.X, e.Y, centre + 180, time, 5, 40);
                     break;
                 case Phase.Bodies2:
                 case Phase.Bodies3:
-                    LibraryShots.Fire(e, 1, e.X, e.Y, centre, time, 5, 40, aimed: true);
-                    LibraryShots.Fire(e, 1, e.X, e.Y, centre + 180, time, 5, 40, aimed: true);
+                    LibraryShots.Fire(e, 1, e.X, e.Y, centre, time, 5, 40);
+                    LibraryShots.Fire(e, 1, e.X, e.Y, centre + 180, time, 5, 40);
                     break;
                 case Phase.Father:
                 case Phase.Child:
-                    if (!f.Weak.Contains(e)) LibraryShots.Fire(e, 2, e.X, e.Y, centre + 180, time, 5, 40, aimed: true);
+                    if (!f.Weak.Contains(e)) LibraryShots.Fire(e, 2, e.X, e.Y, centre + 180, time, 5, 40);
                     break;
             }
         }
@@ -1002,9 +1006,9 @@ namespace wServer.logic.behaviors
             if (f.RedCool <= 0)
             {
                 f.RedCool += 1200;
-                for (int id = 3; id <= 5; id++) LibraryShots.Fire(host, id, host.X, host.Y, aim, time, 3, 20, aimed: true);
+                for (int id = 3; id <= 5; id++) LibraryShots.Fire(host, id, host.X, host.Y, aim, time, 3, 20);
             }
-            if (f.Phase == Phase.Last && f.BlueCool <= 0) { f.BlueCool += 400; LibraryShots.Fire(host, 0, host.X, host.Y, aim, time, 5, 15, aimed: true); }
+            if (f.Phase == Phase.Last && f.BlueCool <= 0) { f.BlueCool += 400; LibraryShots.Fire(host, 0, host.X, host.Y, aim, time, 5, 15); }
         }
 
         private static void TailShots(Fight f, RealmTime time)
@@ -1014,7 +1018,7 @@ namespace wServer.logic.behaviors
             int dt = time.thisTickTimes;
             f.TailCool -= dt;
             f.TailAoe -= dt;
-            if (f.TailCool <= 0) { f.TailCool += 800; LibraryShots.Fire(t, 0, t.X, t.Y, f.Chain.HeadingOf(t) + 180, time, 3, 25, aimed: true); }
+            if (f.TailCool <= 0) { f.TailCool += 800; LibraryShots.Fire(t, 0, t.X, t.Y, f.Chain.HeadingOf(t) + 180, time, 3, 25); }
             if (f.TailAoe <= 0) { f.TailAoe += 600; FungalFire.Aoe(t, t.X, t.Y, 3, 150, 0xFF0000); }
         }
     }
@@ -1068,14 +1072,14 @@ namespace wServer.logic.behaviors
             s.BodyCool -= dt;
             if (!s.Alone)
             {
-                if (s.HeadCool <= 0 && p != null) { s.HeadCool += 900; LibraryShots.Fire(host, 0, host.X, host.Y, FungalFire.Bearing(host, p.X, p.Y), time, 3, 30, aimed: true); }
+                if (s.HeadCool <= 0 && p != null) { s.HeadCool += 900; LibraryShots.Fire(host, 0, host.X, host.Y, FungalFire.Bearing(host, p.X, p.Y), time, 3, 30); }
                 if (s.BodyCool <= 0)
                 {
                     s.BodyCool += 800;
                     var set = new List<Entity>();
                     for (int i = 0; i < alive.Count; i += 2) set.Add(alive[i]);
                     var e = set[s.Slot++ % set.Count];
-                    LibraryShots.Fire(e, 0, e.X, e.Y, s.Chain.HeadingOf(e) + 45, time, 4, 90, aimed: true);
+                    LibraryShots.Fire(e, 0, e.X, e.Y, s.Chain.HeadingOf(e), time, 4, 90);
                 }
                 return;
             }
@@ -1093,7 +1097,7 @@ namespace wServer.logic.behaviors
                 if (s.BurstStep <= 0)
                 {
                     s.BurstStep += 200;
-                    LibraryShots.Fire(host, 1, host.X, host.Y, s.BurstAngle + 150, time, 6, 60);
+                    LibraryShots.Fire(host, 1, host.X, host.Y, s.BurstAngle + 150, time, 6, 60, turning: true);
                     s.BurstAngle += 10;
                     s.BurstLeft--;
                 }
@@ -1115,4 +1119,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

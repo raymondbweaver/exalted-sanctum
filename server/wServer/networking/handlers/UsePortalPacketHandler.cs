@@ -16,7 +16,21 @@ namespace wServer.networking.handlers
         protected override void HandlePacket(Client client, UsePortalPacket packet)
         {
             if (client.Player == null || client.Player.Owner == null || client.Player.connecting_Paused == 1) return;
-            if (TeleportInWorld(client.Player, packet)) return;
+            if (HasTeleporters(client.Player.Owner))
+            {
+                client.Manager.Logic.AddPromptAction(t =>
+                {
+                    var player = client.Player;
+                    if (player == null || player.Owner == null || player.connecting_Paused == 1) return;
+                    if (!TeleportInWorld(player, packet)) Use(client, packet);
+                });
+                return;
+            }
+            Use(client, packet);
+        }
+
+        private void Use(Client client, UsePortalPacket packet)
+        {
             client.Player.connecting_Paused = 1;
             if (ExitAcceptable(client.Player, packet)) client.Player.AcceptExit();
             client.Save();
@@ -314,4 +328,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

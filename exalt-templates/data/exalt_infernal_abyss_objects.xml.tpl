@@ -4,7 +4,7 @@
   <!--@exalt Object id="Infernal Magus" type="0x3993" from="abyssOfDemonsObjects" sha="7e370acc" -->
   <!--@exalt Object id="Infernal Sorceress" type="0x3995" from="abyssOfDemonsObjects" sha="885ca2d6" -->
   <!--@exalt Object id="Infernal Demon Warrior" type="0x3996" from="abyssOfDemonsObjects" sha="54c898e9" -->
-  <!--@exalt Object id="Infernal Red Demon" type="0x3a0f" from="abyssOfDemonsObjects" sha="caad4b02" -->
+  <!--@exalt Object id="Infernal Red Demon" type="0x3a0f" from="abyssOfDemonsObjects" sha="1f22b57d" -->
   <!--@exalt Object id="Infernal Archdemon Summoner" type="0x397d" from="abyssOfDemonsObjects" sha="9f9b141a" -->
   <!--@exalt Object id="Infernal Archdemon Malphas" type="0x397e" from="abyssOfDemonsObjects" sha="66f7fd63" -->
   <!--@exalt Object id="Infernal Malphas Protector" type="0x3a1e" from="abyssOfDemonsObjects" sha="acab3fc9" -->
@@ -73,4 +73,4 @@
     <AngleCorrection>1</AngleCorrection>
   </Object>
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 11:41 AM EST December 8th, 2026 -->

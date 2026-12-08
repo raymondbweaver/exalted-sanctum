@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS gifts (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  accId INT NOT NULL,
+  itemType INT NOT NULL,
+  itemData TEXT NOT NULL,
+  given DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY accId (accId)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+-- Last modified by raymond at 11:41 AM EST December 8th, 2026

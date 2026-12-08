@@ -77,6 +77,13 @@ namespace wServer.realm
         }
 
         public bool Occupied(int x, int y) { lock (sync) return occupied.ContainsKey(Key(x, y)); }
+        public List<int> On(int x, int y)
+        {
+            long key = Key(x, y);
+            var ids = new List<int>();
+            lock (sync) foreach (var kv in keyOf) if (kv.Value == key) ids.Add(kv.Key);
+            return ids;
+        }
         public bool Full(int x, int y) { lock (sync) return full.ContainsKey(Key(x, y)); }
         public bool EnemyOccupied(int x, int y) { lock (sync) return enemyOccupied.Count != 0 && enemyOccupied.ContainsKey(Key(x, y)); }
         public bool StopsShot(int x, int y, bool playersShot, bool passesCover)
@@ -153,4 +160,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

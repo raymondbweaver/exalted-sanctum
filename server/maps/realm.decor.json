@@ -482,6 +482,12 @@
    1495
   ],
   [
+   1264,
+   1533,
+   1270,
+   1539
+  ],
+  [
    1284,
    1191,
    1308,
@@ -986,10 +992,22 @@
    1545
   ],
   [
+   1385,
+   1532,
+   1391,
+   1538
+  ],
+  [
    1687,
    1604,
    1705,
    1626
+  ],
+  [
+   1694,
+   1617,
+   1700,
+   1623
   ],
   [
    837,
@@ -1268,6 +1286,30 @@
    881
   ],
   [
+   1739,
+   978,
+   1745,
+   984
+  ],
+  [
+   1691,
+   1113,
+   1697,
+   1119
+  ],
+  [
+   1319,
+   1499,
+   1325,
+   1505
+  ],
+  [
+   1597,
+   1553,
+   1603,
+   1559
+  ],
+  [
    1016,
    1236,
    1039,
@@ -1532,6 +1574,18 @@
    304
   ],
   [
+   1743,
+   1538,
+   1749,
+   1544
+  ],
+  [
+   1596,
+   1609,
+   1602,
+   1615
+  ],
+  [
    1248,
    1238,
    1278,
@@ -1614,6 +1668,12 @@
    611,
    1018,
    635
+  ],
+  [
+   1642,
+   1521,
+   1648,
+   1527
   ],
   [
    1057,
@@ -1794,6 +1854,12 @@
    1004,
    1383,
    1019
+  ],
+  [
+   771,
+   1003,
+   799,
+   1028
   ],
   [
    1327,
@@ -1995,9 +2061,9 @@
   ],
   [
    1058,
-   1095,
+   1081,
    1088,
-   1133
+   1119
   ],
   [
    1259,
@@ -3489,7 +3555,7 @@
     "per_tile": {}
    },
    "Ancient City Dirt": {
-    "tiles": 117432,
+    "tiles": 118644,
     "per_tile": {}
    },
    "Ancient City Dirt Grass": {
@@ -3606,7 +3672,8 @@
      "Coral Reef Jumbo Red Coral": 6.3e-05,
      "CR Big Blue Coral": 4.2e-05,
      "CR Big Green Coral": 4.2e-05,
-     "CR Big Red Coral": 3.1e-05
+     "CR Big Red Coral": 3.1e-05,
+     "CR Big Yellow Coral": 3.1e-05
     }
    },
    "Low Ocean Water": {
@@ -3644,19 +3711,19 @@
     }
    },
    "Dead Church Dirt Rough": {
-    "tiles": 555,
+    "tiles": 493,
     "per_tile": {
-     "Dead Church Tree Black": 0.032432,
-     "Dead Church Bones": 0.009009,
-     "Dead Church Skulls": 0.007207,
-     "Dead Church Large Plants Purple": 0.005405
+     "Dead Church Tree Black": 0.028398,
+     "Dead Church Skulls": 0.008114,
+     "Dead Church Bones": 0.006085,
+     "Dead Church Large Plants Purple": 0.006085
     }
    },
    "Dead Church Grass Dark": {
-    "tiles": 86724,
+    "tiles": 85414,
     "per_tile": {
-     "Dead Church Large Plants Yellow": 0.000726,
-     "Dead Church Grass Yellow": 0.000184
+     "Dead Church Large Plants Yellow": 0.000738,
+     "Dead Church Grass Yellow": 0.000187
     }
    },
    "Dead Church Grass Light": {
@@ -3786,13 +3853,13 @@
   },
   "Haunted Hallows": {
    "Haunted Hallows Darkish Dirt": {
-    "tiles": 192838,
+    "tiles": 191651,
     "per_tile": {
-     "Haunted Hallows Rock": 0.018907,
-     "Haunted Hallows Large Pumpkins": 0.013929,
-     "Haunted Hallows Bones": 0.009713,
-     "Haunted Hallows Mossy Rock": 0.009054,
-     "Haunted Hallows Green Vines": 7.3e-05,
+     "Haunted Hallows Rock": 0.018899,
+     "Haunted Hallows Large Pumpkins": 0.013911,
+     "Haunted Hallows Bones": 0.009726,
+     "Haunted Hallows Mossy Rock": 0.009058,
+     "Haunted Hallows Green Vines": 6.8e-05,
      "Haunted Hallows Large Dead Mushroom": 2.6e-05
     }
    },
@@ -4189,17 +4256,17 @@
     "per_tile": {}
    },
    "Sprite Forest Grass": {
-    "tiles": 95172,
+    "tiles": 94976,
     "per_tile": {
-     "Sprite Forest Blue Glow Flower": 0.028822,
-     "Sprite Forest Pink Glow Flower": 0.028181,
-     "Sprite Forest Mushroom": 0.027056,
-     "Sprite Forest Medium Blue Tree": 0.007586,
-     "Sprite Forest Medium Pink Tree": 0.006777,
-     "Sprite Forest Rocks": 0.003005,
-     "Sprite Forest Greenery": 0.002679,
-     "Sprite Forest Medium Glow Rocks": 0.000935,
-     "Sprite Forest Medium Jeweled Tree": 0.000914,
+     "Sprite Forest Blue Glow Flower": 0.028881,
+     "Sprite Forest Pink Glow Flower": 0.028239,
+     "Sprite Forest Mushroom": 0.027112,
+     "Sprite Forest Medium Blue Tree": 0.007602,
+     "Sprite Forest Medium Pink Tree": 0.006791,
+     "Sprite Forest Rocks": 0.003011,
+     "Sprite Forest Greenery": 0.002685,
+     "Sprite Forest Medium Glow Rocks": 0.000937,
+     "Sprite Forest Medium Jeweled Tree": 0.000916,
      "Sprite Forest Large Tree 1": 0.000116
     }
    }
@@ -4235,7 +4302,7 @@
    "per_tile": {}
   },
   "Ancient City Dirt": {
-   "tiles": 117551,
+   "tiles": 118763,
    "per_tile": {}
   },
   "Ancient City Dirt Grass": {
@@ -4298,7 +4365,8 @@
     "Coral Reef Jumbo Red Coral": 6.2e-05,
     "CR Big Blue Coral": 4.1e-05,
     "CR Big Green Coral": 4.1e-05,
-    "CR Big Red Coral": 3.1e-05
+    "CR Big Red Coral": 3.1e-05,
+    "CR Big Yellow Coral": 3.1e-05
    }
   },
   "Dark Grass": {
@@ -4349,19 +4417,19 @@
    }
   },
   "Dead Church Dirt Rough": {
-   "tiles": 564,
+   "tiles": 502,
    "per_tile": {
-    "Dead Church Tree Black": 0.031915,
-    "Dead Church Bones": 0.008865,
-    "Dead Church Skulls": 0.007092,
-    "Dead Church Large Plants Purple": 0.005319
+    "Dead Church Tree Black": 0.027888,
+    "Dead Church Skulls": 0.007968,
+    "Dead Church Bones": 0.005976,
+    "Dead Church Large Plants Purple": 0.005976
    }
   },
   "Dead Church Grass Dark": {
-   "tiles": 87087,
+   "tiles": 85777,
    "per_tile": {
-    "Dead Church Large Plants Yellow": 0.000723,
-    "Dead Church Grass Yellow": 0.000184
+    "Dead Church Large Plants Yellow": 0.000734,
+    "Dead Church Grass Yellow": 0.000187
    }
   },
   "Dead Church Grass Light": {
@@ -4447,13 +4515,13 @@
    "per_tile": {}
   },
   "Haunted Hallows Darkish Dirt": {
-   "tiles": 194706,
+   "tiles": 193519,
    "per_tile": {
-    "Haunted Hallows Rock": 0.018957,
-    "Haunted Hallows Large Pumpkins": 0.013954,
-    "Haunted Hallows Bones": 0.009686,
-    "Haunted Hallows Mossy Rock": 0.00907,
-    "Haunted Hallows Green Vines": 7.2e-05,
+    "Haunted Hallows Rock": 0.018949,
+    "Haunted Hallows Large Pumpkins": 0.013937,
+    "Haunted Hallows Bones": 0.009699,
+    "Haunted Hallows Mossy Rock": 0.009074,
+    "Haunted Hallows Green Vines": 6.7e-05,
     "Haunted Hallows Large Dead Mushroom": 2.6e-05
    }
   },
@@ -4645,17 +4713,17 @@
    }
   },
   "Sprite Forest Grass": {
-   "tiles": 96435,
+   "tiles": 96239,
    "per_tile": {
-    "Sprite Forest Blue Glow Flower": 0.028724,
-    "Sprite Forest Pink Glow Flower": 0.028247,
-    "Sprite Forest Mushroom": 0.027075,
-    "Sprite Forest Medium Blue Tree": 0.007559,
-    "Sprite Forest Medium Pink Tree": 0.006834,
-    "Sprite Forest Rocks": 0.002986,
-    "Sprite Forest Greenery": 0.002675,
-    "Sprite Forest Medium Glow Rocks": 0.000944,
-    "Sprite Forest Medium Jeweled Tree": 0.000913,
+    "Sprite Forest Blue Glow Flower": 0.028783,
+    "Sprite Forest Pink Glow Flower": 0.028305,
+    "Sprite Forest Mushroom": 0.02713,
+    "Sprite Forest Medium Blue Tree": 0.007575,
+    "Sprite Forest Medium Pink Tree": 0.006848,
+    "Sprite Forest Rocks": 0.002993,
+    "Sprite Forest Greenery": 0.002681,
+    "Sprite Forest Medium Glow Rocks": 0.000946,
+    "Sprite Forest Medium Jeweled Tree": 0.000914,
     "Sprite Forest Large Tree 1": 0.000114
    }
   },

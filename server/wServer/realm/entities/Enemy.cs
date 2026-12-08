@@ -119,7 +119,7 @@ namespace wServer.realm.entities
 
         public void Death(RealmTime time)
         {
-            if (isDead) return;
+            if (isDead || Owner == null) return;
             isDead = true;
             var world = Owner;
             try
@@ -319,7 +319,7 @@ namespace wServer.realm.entities
 
         public int AdminKill(Player from, RealmTime time)
         {
-            if (nonDamage || isDead) return 0;
+            if (nonDamage || isDead || Owner == null) return 0;
 
             if (from.IsValid()) counter.HitBy(from, time, null, MaxHP + 1);
             KilledByAdmin = true;
@@ -433,4 +433,4 @@ namespace wServer.realm.entities
         private bool hexSent;
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

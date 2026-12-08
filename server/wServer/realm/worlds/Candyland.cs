@@ -170,8 +170,7 @@ namespace wServer.realm.worlds
         {
             r.Groups.RemoveAll(g => g.Members.All(m => m.Owner != this));
             bool near = players.Any(p => Dist(p, r.Room.X + 0.5, r.Room.Y + 0.5) <= ActiveRange);
-            bool inside = players.Any(p => r.Room.Inside((int)p.X, (int)p.Y));
-            if (!near || inside) { r.SinceMs = 0; return; }
+            if (!near) { r.SinceMs = 0; return; }
             r.SinceMs += dt;
             if (r.SinceMs < RefillMs) return;
             r.SinceMs = 0;
@@ -324,8 +323,9 @@ namespace wServer.realm.worlds
                 var st = rooms.FirstOrDefault(s => s.Room == r);
                 return string.Format("{0}:{1}:{3},{4},{5}:{2}:spots={6}{7}{8}{9}{10}", i, r.Kind, r.Prefab, r.X, r.Y, r.Reach, r.Spots.Count,
                     r.Pond ? ":pond" : "", r.HasWafer ? ":wafer" : "", Players.Values.Any(p => r.Inside((int)p.X, (int)p.Y)) ? ":in" : "",
-                    st == null ? "" : string.Format(":groups={0}/{1}:made={2}:replaced={3}:{4}", st.Groups.Count, st.Cap, st.Made, st.Replaced,
-                        string.Join(",", st.Groups.Select(g => g.Kind.Replace(' ', '_') + "x" + g.Members.Count(m => m.Owner == this)))));
+                    st == null ? "" : string.Format(":groups={0}/{1}:made={2}:replaced={3}:hidden={5}:{4}", st.Groups.Count, st.Cap, st.Made, st.Replaced,
+                        string.Join(",", st.Groups.Select(g => g.Kind.Replace(' ', '_') + "x" + g.Members.Count(m => m.Owner == this))),
+                        r.Spots.Count(sp => !InSight(sp, Players.Values.Cast<Player>().ToList()))));
             }));
             return string.Format("CANDY seed={0} attempt={1} fallback={2} spawn={3},{4} boss={5},{6} cowardice={7},{8} ponds={9} wafers={10} " +
                 "obstacles={11} chance={12} clock={13} current={14} calling={15} reserve={16} brought={17} calls={18} killed={19} cupcake={20} " +
@@ -342,7 +342,6 @@ namespace wServer.realm.worlds
             var seen = Players.Values.Where(p => !p.HasConditionEffect(ConditionEffects.Invisible)).ToList();
             foreach (var r in rooms)
             {
-                if (seen.Any(p => r.Room.Inside((int)p.X, (int)p.Y))) continue;
                 int before = r.Made;
                 r.SinceMs = RefillMs;
                 StepRoom(r, seen, 0);
@@ -352,4 +351,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

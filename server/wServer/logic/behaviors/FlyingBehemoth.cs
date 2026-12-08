@@ -86,8 +86,8 @@ namespace wServer.logic.behaviors
                 foreach (int id in ids)
                 {
                     double o = off;
-                    ShootVolleys.Fire(host, time, p => (along(p) + o) * Math.PI / 180, id, count, gap, aimed: aimedAt);
-                    if (bothWays) ShootVolleys.Fire(host, time, p => (along(p) + o + 180) * Math.PI / 180, id, count, gap, aimed: aimedAt);
+                    ShootVolleys.Fire(host, time, p => (along(p) + o) * Math.PI / 180, id, count, gap);
+                    if (bothWays) ShootVolleys.Fire(host, time, p => (along(p) + o + 180) * Math.PI / 180, id, count, gap);
                 }
         }
     }
@@ -360,4 +360,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

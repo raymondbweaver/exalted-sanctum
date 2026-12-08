@@ -136,7 +136,7 @@ namespace wServer.logic.behaviors
                         NestFire.Say(host, "The Ice Sculptor", "You need to be taught a lesson in proper technique!", 4);
                     }
                     if (f.PhaseMs >= RingFrom && f.Ring == null)
-                        f.Ring = new NestRhythm(0, 1000, k => NestFire.Fan(host, time, 0, 90 + 45 * k, 4, 90));
+                        f.Ring = new NestRhythm(0, 1000, k => NestFire.Fan(host, time, 0, 90 + 45 * k, 4, 90, turning: true));
                     f.Ring?.Run(f.PhaseMs - RingFrom);
                     if (f.PhaseMs >= OpenAt)
                     {
@@ -484,4 +484,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

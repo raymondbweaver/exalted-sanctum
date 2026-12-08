@@ -103,14 +103,7 @@ namespace wServer.networking.handlers
                         if (mine != null && !mine.MayInvite(player)) { player.SendInfo("You are not allowed to invite players to this party"); return; }
                         var target = player.Manager.FindPlayer(p.Name ?? "");
                         if (target == null) { player.SendError("Unable to find player: " + p.Name); return; }
-                        DateTime last;
-                        if (limits.InvitedAt.TryGetValue(target.Name ?? "", out last) && (DateTime.UtcNow - last).TotalSeconds < PartyLimits.InviteSamePerson)
-                        { player.SendInfo("You invited this player just a moment ago"); return; }
-                        if (!limits.Invite.Ready || !limits.InviteBurst.Ready) { player.SendInfo("Wait before inviting more people"); return; }
-                        if (mine == null) { mine = new Party(player); player.Party = mine; player.UpdateCount++; }
-                        if (!mine.Invite(player, target)) return;
-                        limits.Invite.Use(); limits.InviteBurst.Use();
-                        limits.InvitedAt[target.Name ?? ""] = DateTime.UtcNow;
+                        PartyLimits.TryInvite(player, target);
                         break;
                     }
                 case PartyActions.CancelInvite:
@@ -162,4 +155,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

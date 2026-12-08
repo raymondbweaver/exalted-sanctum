@@ -21,6 +21,12 @@ namespace wServer.logic.behaviors
                     if (e.ObjectDesc != null && e.ObjectDesc.ObjectId == name && e.HP > 0) yield return e;
         }
 
+        internal static string Webbed(World w)
+        {
+            var cd = w as CrawlingDepths;
+            return cd != null ? cd.Webbed : CrawlingDepths.Sacs[3];
+        }
+
         internal static void Set(Entity e, ConditionEffectIndex c, bool on)
         {
             bool has = e.HasConditionEffect((ConditionEffects)(1 << ((int)c - 1)));
@@ -67,7 +73,7 @@ namespace wServer.logic.behaviors
         private sealed class Progress
         {
             public int Ms;
-            public bool Closed;
+            public Enemy Target;
         }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
@@ -86,21 +92,23 @@ namespace wServer.logic.behaviors
                 foreach (var s in sacs) Arachna.Set(s, ConditionEffectIndex.Invulnerable, true);
                 return;
             }
-            var target = sacs.FirstOrDefault(s => s.ObjectDesc.ObjectId != CrawlingDepths.Sacs[3]) ?? sacs.FirstOrDefault();
-            if (target != null && !p.Closed && target.HP < target.MaxHP / 2)
+            string webbed = Arachna.Webbed(host.Owner);
+            bool webbedLast = sacs.Count == 1;
+            if (p.Target == null)
             {
-                p.Closed = true;
-                foreach (var s in sacs.Where(s => s != target))
-                {
-                    Arachna.Flash(s, 0xFFFFFF, 0.2, 5);
-                    s.HP = s.MaxHP;
-                    s.UpdateCount++;
-                }
+                p.Target = sacs.Where(s => (s.ObjectDesc.ObjectId != webbed || webbedLast) && s.HP < s.MaxHP / 2)
+                    .OrderBy(s => (double)s.HP / s.MaxHP).FirstOrDefault();
+                if (p.Target != null)
+                    foreach (var s in sacs.Where(s => s != p.Target))
+                    {
+                        Arachna.Flash(s, 0xFFFFFF, 0.2, 5);
+                        s.HP = s.MaxHP;
+                        s.UpdateCount++;
+                    }
             }
             foreach (var s in sacs)
             {
-                bool blue = s.ObjectDesc.ObjectId == CrawlingDepths.Sacs[3];
-                bool vulnerable = s == target ? (!blue || p.Ms >= 1000) : !blue && !p.Closed;
+                bool vulnerable = s.ObjectDesc.ObjectId == webbed ? webbedLast && p.Ms >= 1000 : p.Target == null || s == p.Target;
                 Arachna.Set(s, ConditionEffectIndex.Invulnerable, !vulnerable);
             }
         }
@@ -343,7 +351,8 @@ namespace wServer.logic.behaviors
             if (left > 0) return;
             state = null;
             var e = Entity.Resolve(host.Manager, name);
-            e.Move(x, y);
+            var cd = host.Owner as CrawlingDepths;
+            e.Move(x + (cd?.ShiftX ?? 0), y + (cd?.ShiftY ?? 0));
             host.Owner.EnterWorld(e);
         }
     }
@@ -391,6 +400,32 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 
+    internal class GlowingEggBreak : Behavior
+    {
+        internal const double HatchlingChance = 0.1;
+
+        protected internal override void Resolve(State parent)
+        {
+            parent.Death += (sender, e) =>
+            {
+                var host = e.Host;
+                if (host.Owner == null) return;
+                string id = host.ObjectDesc.ObjectId;
+                Spawn(host, "Crawling Spider Broken Sac Yellow" + (id.EndsWith(" 2") ? " 2" : id.EndsWith(" 3") ? " 3" : ""));
+                if (Arachna.Rand.NextDouble() < HatchlingChance) Spawn(host, "Crawling Spider Hatchling");
+            };
+        }
+
+        private static void Spawn(Entity host, string name)
+        {
+            var e = Entity.Resolve(host.Manager, name);
+            e.Move(host.X, host.Y);
+            host.Owner.EnterWorld(e);
+        }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state) { }
+    }
+
     internal class StalkerTrail : Behavior
     {
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -415,4 +450,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

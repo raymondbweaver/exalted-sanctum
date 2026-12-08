@@ -1091,7 +1091,7 @@ public class Item
 {
     private const string StarRule = "only be used once you have ";
     private static readonly System.Text.RegularExpressions.Regex StarPattern =
-        new System.Text.RegularExpressions.Regex(@"[^.!\n]*only be used once you have (\d+) or more stars!?");
+        new System.Text.RegularExpressions.Regex(@"[^.!\n]*only be used once you have (\d+) or more stars!?", System.Text.RegularExpressions.RegexOptions.None, System.TimeSpan.FromSeconds(1));
 
     public Item(ushort type, XElement elem)
     {
@@ -1769,4 +1769,4 @@ public class SkinDesc
     public int UnlockLevel { get; private set; }
     public bool NoSkinSelect { get; private set; }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

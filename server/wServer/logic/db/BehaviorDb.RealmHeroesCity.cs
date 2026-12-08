@@ -84,21 +84,7 @@ namespace wServer.logic
                     {
                         int dmg = Enemy.ScaleShot(host, Random.Next(desc.MinDamage, desc.MaxDamage));
                         double first = Random.NextDouble() * gap;
-                        ShotStart.Fire(host, desc, pos =>
-                        {
-                            byte prjId = 0;
-                            for (int i = 0; i < count; i++)
-                            {
-                                Projectile prj = host.CreateProjectile(desc, host.ObjectType, dmg, time.tickTimes, pos, (float) (first + gap * i));
-                                host.Owner.EnterWorld(prj);
-                                if (i == 0) prjId = prj.ProjectileId;
-                            }
-                            host.Owner.BroadcastPacket(new MultiShootPacket
-                            {
-                                BulletId = prjId, OwnerId = host.Id, Position = pos, Angle = (float) first, Damage = (short) dmg,
-                                BulletType = (byte) desc.BulletType, AngleIncrement = (float) gap, NumShots = (byte) count,
-                            }, null);
-                        });
+                        ShotStart.Fire(host, desc, pos => DazedVolley.Send(host, desc, dmg, time, pos, first, gap, count));
                         cool = Cooldown.Rearm(cool, period, time);
                         Status = CycleStatus.Completed;
                     }
@@ -340,4 +326,4 @@ namespace wServer.logic
                     new ItemLoot("Rock Candy", 0.1)));
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -1,24 +1,46 @@
 namespace ExaltedSanctum.Platform;
 
-public sealed class ReadyCheck(PlatformDatabase database)
+public sealed class ReadyCheck(PlatformDatabase database, IServiceProvider services, ILogger<ReadyCheck> log)
 {
+    public sealed record Answer(bool Ready, string Status, string? Detail);
+
     private static readonly TimeSpan Keep = TimeSpan.FromSeconds(3);
     private readonly SemaphoreSlim gate = new(1, 1);
-    private (bool Ready, DateTime At)? last;
+    private (Answer Answer, DateTime At)? last;
+    private string? logged;
 
     public static bool Admits(System.Net.IPAddress? caller) => caller != null && ExaltedSanctum.Protocol.PrivateNetwork.IsPrivate(caller);
 
-    public async Task<bool> Ready()
+    public async Task<Answer> Ready()
     {
         await gate.WaitAsync();
         try
         {
-            if (last is { } kept && DateTime.UtcNow - kept.At < Keep) return kept.Ready;
-            last = (await Query(), DateTime.UtcNow);
-            return last.Value.Ready;
+            if (last is { } kept && DateTime.UtcNow - kept.At < Keep) return kept.Answer;
+            var answer = await Check();
+            last = (answer, DateTime.UtcNow);
+            var said = answer.Status + " " + answer.Detail;
+            if (said != logged)
+            {
+                if (answer.Ready) { if (logged != null) log.LogInformation("Ready again"); }
+                else log.LogError("Not ready ({Status}): {Detail}", answer.Status, answer.Detail);
+                logged = said;
+            }
+            return answer;
         }
         finally { gate.Release(); }
     }
+
+    private async Task<Answer> Check()
+    {
+        try { services.GetRequiredService<IAccountMail>(); }
+        catch (Exception error) { return new Answer(false, "mail_unavailable", Describe(error)); }
+        try { return await Query() ? new Answer(true, "ready", null) : new Answer(false, "migration_required", "the platform's tables or triggers are missing"); }
+        catch (Exception error) { return new Answer(false, "database_unavailable", Describe(error)); }
+    }
+
+    private static string Describe(Exception error) =>
+        error is IOException or UnauthorizedAccessException or InvalidOperationException ? error.GetType().Name + ": " + error.Message : error.GetType().Name;
 
     private async Task<bool> Query()
     {
@@ -32,4 +54,4 @@ public sealed class ReadyCheck(PlatformDatabase database)
         return Convert.ToInt32(await command.ExecuteScalarAsync()) == 2;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

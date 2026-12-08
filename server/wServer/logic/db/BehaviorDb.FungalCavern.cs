@@ -52,16 +52,16 @@ namespace wServer.logic
                     new HeroicHealthScale(FungalShare),
                     new State("Calm",
                         new Prioritize(new StayCloseToSpawn(NestTps(1.25), 1), new Wander(NestTps(1.25))),
-                        new ShootTurning(26, 4, 90, 1, turn: 22.5, coolDown: 600),
+                        new ShootTurning(26, 4, 90, 1, startAngle: 7.5, turn: 22.5, coolDown: 600),
                         new ShootTurning(26, 5, 72, 3, turn: -36, coolDown: 800),
                         new Shoot(12, 5, 40, 2, coolDown: 1200),
                         new HpLessTransition(0.5, "Shift")
                         ),
-                    FungalShift(400, "Rage"),
+                    FungalShift(400, "Rage", new Shoot(14, 3, 18, 0, coolDownOffset: 200, coolDown: 9999)),
                     new State("Rage",
                         new Prioritize(new Follow(NestTps(4.0), 14, 0.5), new Wander(NestTps(1.0))),
-                        new State("Three", new Shoot(14, 3, 18, 0, coolDownOffset: 0, coolDown: 9999), new TimedTransition(400, "Four")),
-                        new State("Four", new Shoot(14, 4, 18, 0, coolDown: 9999), new TimedTransition(400, "Five")),
+                        new State("Four", new Shoot(14, 4, 18, 0, coolDownOffset: 200, coolDown: 9999), new TimedTransition(600, "Five")),
+                        new State("Three", new Shoot(14, 3, 18, 0, coolDown: 9999), new TimedTransition(200, "Four")),
                         new State("Five", new Shoot(14, 5, 18, 0, coolDown: 9999), new TimedTransition(800, "Slams")),
                         new State("Slams",
                             new FungalSlam(2, 300, FungalOrange, 9999),
@@ -105,12 +105,13 @@ namespace wServer.logic
                     new State("Calm",
                         new Follow(NestTps(0.75), 16, 1),
                         new FungalSwing(0, 4, new double[] { 56, 56, 48, 40, 32, 24, 16, 8, 0, 0, 8, 16, 24, 32, 40, 48 }, 400),
-                        new ShootTurning(27, 3, 120, 1, turn: 40, coolDown: 1600),
+                        new ShootTurning(27, 3, 120, 1, startAngle: 130, turn: 40, coolDown: 1600),
                         new HpLessTransition(0.6001, "Shift")
                         ),
-                    FungalShift(2000, "Charge"),
-                    new State("Charge",
-                        new ShootTurning(27, 3, 120, 1, turn: 40, coolDown: 1600),
+                    new State("Angry",
+                        new ShootTurning(27, 3, 120, 1, startAngle: 130, turn: 40, coolDown: 1600),
+                        FungalShift(2000, "First", new Follow(NestTps(8.0), 16, 0.7)),
+                        new State("First", new Follow(NestTps(8.0), 16, 0.7), new TimedTransition(800, "Blast")),
                         new State("Run", new Follow(NestTps(8.0), 16, 0.7), new TimedTransition(2600, "Blast")),
                         new State("Blast",
                             new FungalFlash(FungalRed, 0.4, 1, 9999),
@@ -163,7 +164,7 @@ namespace wServer.logic
             .Init("GC Mushroom Coward Melee",
                 new State(
                     new HeroicHealthScale(FungalShare),
-                    new State("In", new Follow(NestTps(4.0), 12, 4), new PlayerWithinTransition(5, "Burst")),
+                    new State("In", new Follow(NestTps(4.0), 12, 4), new PlayerWithinTransition(7.5, "Burst")),
                     new State("Burst",
                         new Shoot(8, 6, 12, 2, coolDown: 9999),
                         new Shoot(8, 4, 15, 1, coolDownOffset: 400, coolDown: 9999),
@@ -342,14 +343,14 @@ namespace wServer.logic
                         ),
                     new State("Crosses",
                         new ConditionalEffect(ConditionEffectIndex.Armored),
-                        new ShootTurning(30, 4, 90, 0, startAngle: 210, turn: 30, coolDown: 800),
-                        new ShootTurning(30, 4, 90, 2, startAngle: 165, turn: -30, coolDown: 600),
+                        new ShootTurning(30, 4, 90, 0, startAngle: 345, turn: 30, coolDown: 800),
+                        new ShootTurning(30, 4, 90, 2, startAngle: 300, turn: -30, coolDown: 600),
                         new HpLessTransition(0.5, "Angry")
                         ),
                     new State("Angry",
                         new ConditionalEffect(ConditionEffectIndex.Armored),
-                        new ShootTurning(30, 4, 90, 0, startAngle: 210, turn: 30, coolDown: 800),
-                        new ShootTurning(30, 4, 90, 2, startAngle: 165, turn: -30, coolDown: 600),
+                        new ShootTurning(30, 4, 90, 0, startAngle: 345, turn: 30, coolDown: 800),
+                        new ShootTurning(30, 4, 90, 2, startAngle: 300, turn: -30, coolDown: 600),
                         new Shoot(30, 3, 25, 1, coolDown: 800),
                         new HpLessTransition(0.0495, "Retreat")
                         ),
@@ -369,4 +370,4 @@ namespace wServer.logic
         private const string FungalCavernDrill = "GC Drill";
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

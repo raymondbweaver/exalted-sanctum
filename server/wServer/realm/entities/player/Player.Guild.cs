@@ -7,6 +7,13 @@ namespace wServer.realm.entities
     {
         public string InvitedGuild { get; set; }
         internal bool GuildWorkPending;
+        internal bool GuildMemberBusy { get; private set; }
+
+        internal void GuildMemberStep<T>(Func<db.Database, T> work, Action<T, Exception> apply)
+        {
+            GuildMemberBusy = true;
+            Client.DatabaseThen(work, (result, error) => { GuildMemberBusy = false; apply(result, error); });
+        }
 
         public string ResolveGuildChatName()
         {
@@ -78,6 +85,7 @@ namespace wServer.realm.entities
                 SendError(target.Name + " is already a member of a guild");
                 return;
             }
+            if (!ChatLimits.TakeRequest(this, target.Name)) return;
             if (target.Ignored.Contains(AccountId))
                 return;
             target.Invited = true;
@@ -126,4 +134,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -34,9 +34,9 @@ namespace wServer.realm.entities
         {
             base.ExportStats(stats);
             if (!ForSale) return;
-            stats[StatsType.MerchantMerchandiseType] = mType;
-            stats[StatsType.MerchantRemainingCount] = mRemaining;
-            stats[StatsType.MerchantRemainingMinute] = mTime;
+            stats[StatsType.MerchantMerchandiseType] = StatBox.Int(mType);
+            stats[StatsType.MerchantRemainingCount] = StatBox.Int(mRemaining);
+            stats[StatsType.MerchantRemainingMinute] = StatBox.Int(mTime);
         }
 
         public override void Buy(Player player)
@@ -136,4 +136,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

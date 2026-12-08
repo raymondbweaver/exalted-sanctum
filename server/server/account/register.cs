@@ -27,6 +27,7 @@ namespace server.account
             using (var db = new Database(Program.Settings.GetValue("conn")))
             {
                 byte[] status;
+                string email = (NameValueCollection["email"] ?? "").Trim();
                 if (!ExaltedSanctum.Authentication.PasswordHash.Acceptable(NameValueCollection["newPassword"]))
                     status = Encoding.UTF8.GetBytes("<Error>Password must contain 8 to 128 characters</Error>");
                 else if (!IsUsername(NameValueCollection["newGUID"]))
@@ -38,7 +39,7 @@ namespace server.account
                     {
                         if (db.HasUuid(NameValueCollection["newGUID"]))
                             status = Encoding.UTF8.GetBytes("<Error>Duplicate username</Error>");
-                        else if (db.HasEmail(NameValueCollection["email"]))
+                        else if (email != "" && db.HasEmail(email))
                             status = Encoding.UTF8.GetBytes("<Error>Duplicate email</Error>");
                         else
                         {
@@ -49,11 +50,18 @@ namespace server.account
                                 cmd.Parameters.AddWithValue("@uuid", GUID);
                                 cmd.Parameters.AddWithValue("@newUuid", NameValueCollection["newGUID"]);
                                 cmd.Parameters.AddWithValue("@password", ExaltedSanctum.Authentication.PasswordHash.Create(NameValueCollection["newPassword"]));
-                                cmd.Parameters.AddWithValue("@email", NameValueCollection["email"]);
-                                if (cmd.ExecuteNonQuery() > 0)
-                                    status = Encoding.UTF8.GetBytes("<Success />");
-                                else
-                                    status = Encoding.UTF8.GetBytes("<Error>Internal Error</Error>");
+                                cmd.Parameters.AddWithValue("@email", email);
+                                try
+                                {
+                                    if (cmd.ExecuteNonQuery() > 0)
+                                        status = Encoding.UTF8.GetBytes("<Success />");
+                                    else
+                                        status = Encoding.UTF8.GetBytes("<Error>Internal Error</Error>");
+                                }
+                                catch (MySqlException e) when (Database.IsDuplicateKey(e))
+                                {
+                                    status = Encoding.UTF8.GetBytes("<Error>Duplicate username</Error>");
+                                }
                             }
                         }
                     }
@@ -63,13 +71,13 @@ namespace server.account
                         {
                             status = Encoding.UTF8.GetBytes("<Error>Duplicate username</Error>");
                         }
-                        else if (db.HasEmail(NameValueCollection["email"]))
+                        else if (email != "" && db.HasEmail(email))
                         {
                             status = Encoding.UTF8.GetBytes("<Error>Duplicate email</Error>");
                         }
                         else
                         {
-                            if (db.Register(NameValueCollection["newGUID"], NameValueCollection["newPassword"], NameValueCollection["email"], false) != null)
+                            if (db.Register(NameValueCollection["newGUID"], NameValueCollection["newPassword"], email, false) != null)
                                 status = Encoding.UTF8.GetBytes("<Success />");
                             else if (db.HasUuid(NameValueCollection["newGUID"]))
                                 status = Encoding.UTF8.GetBytes("<Error>Duplicate username</Error>");
@@ -83,4 +91,4 @@ namespace server.account
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

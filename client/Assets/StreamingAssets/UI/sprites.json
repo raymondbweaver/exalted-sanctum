@@ -714,6 +714,17 @@
   ],
   "ppu": 150.0
  },
+ "quests_checkbox_done_mask": {
+  "w": 21,
+  "h": 21,
+  "border": [
+   3,
+   3,
+   3,
+   3
+  ],
+  "ppu": 100.0
+ },
  "shop_competition_back": {
   "w": 42,
   "h": 42,

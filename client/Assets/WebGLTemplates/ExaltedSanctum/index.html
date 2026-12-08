@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no">
+  <title>{{{ PRODUCT_NAME }}}</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #1f0a2e; }
+    #unity-canvas { display: block; width: 100%; height: 100%; background: #1f0a2e; outline: none; }
+    #loading { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 320px; color: #e8dcff; font: 16px sans-serif; text-align: center; }
+    #bar { margin-top: 10px; height: 8px; background: #3c2357; border-radius: 4px; overflow: hidden; }
+    #fill { width: 0; height: 100%; background: #b38cff; }
+    #failed { display: none; position: absolute; left: 0; right: 0; top: 40%; color: #ffb0b0; font: 18px sans-serif; text-align: center; padding: 0 20px; }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="loading">Loading {{{ PRODUCT_NAME }}} {{{ PRODUCT_VERSION }}}<div id="bar"><div id="fill"></div></div></div>
+  <div id="failed"></div>
+  <script>
+    // Unity's audio asks a clip's length and metadata as it creates it, before the browser has decoded it, and logs these two lines for
+    // every sound (about 400 at start, #2204); it plays the clip once the decode is done, so they say nothing
+    (function () {
+      var log = console.log, quiet = { "Trying to get length of sound which is not loaded yet.": 1, "Trying to get metadata of sound which is not loaded.": 1 };
+      console.log = function (m) { if (arguments.length === 1 && quiet[m]) return; return log.apply(console, arguments); };
+    })();
+    var canvas = document.querySelector("#unity-canvas");
+    // The canvas's own pixels (#2217). Drawn at CSS pixels, a scaled screen (Windows at 150 or 200%) has the browser stretch the
+    // picture with filtering: the pixel art blurs, and smears while walking. So each canvas pixel covers a whole number k of the
+    // screen's pixels, stretched nearest-neighbour. The game picks the mode in Options > Video (VideoSettings.RenderScale, through
+    // Plugins/WebGL/EsPage.jslib): 0 Sharp, k the screen's scale rounded up, so never more pixels than the CSS size (the cheapest,
+    // for weak GPUs); 1 Full Detail, k = 1, the screen's own pixels (2.25 times the CSS size at 150%); 2 Smooth, the CSS size
+    // stretched with filtering, as the build drew before.
+    var renderMode = 0;
+    window.esCanvasScale = 1;
+    function fitCanvas() {
+      var ratio = window.devicePixelRatio || 1;
+      var cssW = document.documentElement.clientWidth, cssH = document.documentElement.clientHeight;
+      var w, h, k;
+      if (renderMode == 2) {
+        w = Math.max(1, Math.round(cssW)); h = Math.max(1, Math.round(cssH)); k = ratio;
+        canvas.style.width = "100%"; canvas.style.height = "100%"; canvas.style.imageRendering = "auto";
+      } else {
+        k = renderMode == 1 || ratio <= 1 ? 1 : Math.ceil(ratio - 0.001);
+        // rounded down: clientWidth is whole CSS pixels, so 1707 at 150% would ask 2561 of a 2560-pixel screen
+        var devW = Math.floor(cssW * ratio + 0.01), devH = Math.floor(cssH * ratio + 0.01);
+        w = Math.max(1, Math.floor(devW / k)); h = Math.max(1, Math.floor(devH / k));
+        canvas.style.width = (w * k / ratio) + "px"; canvas.style.height = (h * k / ratio) + "px";
+        canvas.style.imageRendering = k > 1 ? "pixelated" : "auto";
+      }
+      if (canvas.width != w) canvas.width = w;
+      if (canvas.height != h) canvas.height = h;
+      window.esCanvasScale = k;
+    }
+    // a window moved to a screen with another scale, or the page zoomed, changes the ratio without always resizing the page
+    var ratioQuery = null;
+    function watchRatio() {
+      if (ratioQuery) ratioQuery.removeEventListener("change", ratioChanged);
+      ratioQuery = window.matchMedia("(resolution: " + (window.devicePixelRatio || 1) + "dppx)");
+      ratioQuery.addEventListener("change", ratioChanged);
+    }
+    function ratioChanged() { watchRatio(); fitCanvas(); }
+    window.esRenderScale = function (mode) { renderMode = mode; fitCanvas(); };
+    window.addEventListener("resize", fitCanvas);
+    watchRatio();
+    fitCanvas();
+    var config = {
+      dataUrl: "Build/{{{ DATA_FILENAME }}}",
+      frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+      codeUrl: "Build/{{{ CODE_FILENAME }}}",
+#if MEMORY_FILENAME
+      memoryUrl: "Build/{{{ MEMORY_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+      symbolsUrl: "Build/{{{ SYMBOLS_FILENAME }}}",
+#endif
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      matchWebGLToCanvasSize: false, // the page sizes the canvas's pixels itself (fitCanvas)
+      autoSyncPersistentDataPath: true, // the data cache and the options are kept in the browser as they change
+      // the hashed Build files may be kept; StreamingAssets (the web archive) is asked again, so a new build is never mixed with an old one
+      cacheControl: function (url) { return url.indexOf("/Build/") >= 0 ? "immutable" : "must-revalidate"; }
+    };
+    var script = document.createElement("script");
+    script.src = "Build/{{{ LOADER_FILENAME }}}";
+    script.onload = function () {
+      createUnityInstance(canvas, config, function (progress) {
+        document.querySelector("#fill").style.width = Math.round(100 * progress) + "%";
+      }).then(function (instance) {
+        document.querySelector("#loading").style.display = "none";
+        canvas.focus();
+      }).catch(function (message) {
+        document.querySelector("#loading").style.display = "none";
+        var failed = document.querySelector("#failed");
+        failed.textContent = "The game could not start: " + message;
+        failed.style.display = "block";
+      });
+    };
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
+<!-- Last modified by raymond at 11:41 AM EST December 8th, 2026 -->

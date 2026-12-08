@@ -46,11 +46,11 @@ namespace wServer.logic.behaviors
         }
 
         public static void Shape(Entity host, int id, double[][] pts, double turn, double aim, int count, double gap, RealmTime time,
-            double ox, double oy, bool aimed = false)
+            double ox, double oy, bool turning = false)
         {
             double r = turn * Math.PI / 180, c = Math.Cos(r), s = Math.Sin(r);
             foreach (double[] p in pts)
-                LibraryShots.Fire(host, id, ox + p[0] * c - p[1] * s, oy + p[0] * s + p[1] * c, aim, time, count, gap, aimed);
+                LibraryShots.Fire(host, id, ox + p[0] * c - p[1] * s, oy + p[0] * s + p[1] * c, aim, time, count, gap, turning: turning);
         }
 
         public static void Say(Entity host, string text, int bubble)
@@ -446,7 +446,7 @@ namespace wServer.logic.behaviors
                     if (now >= c.NextShot && !host.HasConditionEffect(ConditionEffects.Stunned))
                     {
                         double aim = Cult.Aim(host, 30, host.X, host.Y);
-                        Cult.Shape(host, 0, shape, aim, aim, c.Shapes, gap, time, host.X, host.Y, aimed: true);
+                        Cult.Shape(host, 0, shape, aim, aim, c.Shapes, gap, time, host.X, host.Y);
                         c.NextShot = long.MaxValue;
                         c.At = now;
                     }
@@ -594,12 +594,12 @@ namespace wServer.logic.behaviors
                 if (now >= s.NextSpread)
                 {
                     s.NextSpread += SecondSpreadMs;
-                    LibraryShots.Fire(host, 2, host.X, host.Y, Cult.Aim(host, 30, host.X, host.Y), time, 4, 20, aimed: true);
+                    LibraryShots.Fire(host, 2, host.X, host.Y, Cult.Aim(host, 30, host.X, host.Y), time, 4, 20);
                 }
                 if (now >= s.NextBig)
                 {
                     s.NextBig += BigRingMs;
-                    LibraryShots.Fire(host, 0, host.X, host.Y, Cult.Aim(host, 30, host.X, host.Y), time, 10, 36, aimed: true);
+                    LibraryShots.Fire(host, 0, host.X, host.Y, Cult.Aim(host, 30, host.X, host.Y), time, 10, 36);
                 }
                 Entity target = Cult.Nearest(host, 30);
                 if (now - s.Start >= ChaseAt && target != null)
@@ -613,12 +613,12 @@ namespace wServer.logic.behaviors
                 if (now >= s.NextRing)
                 {
                     s.NextRing += 2800;
-                    LibraryShots.Fire(host, 0, host.X, host.Y, Cult.Aim(host, 30, host.X, host.Y), time, 24, 15, aimed: true);
+                    LibraryShots.Fire(host, 0, host.X, host.Y, Cult.Aim(host, 30, host.X, host.Y), time, 24, 15);
                 }
                 if (now >= s.NextSpread)
                 {
                     s.NextSpread += 600;
-                    LibraryShots.Fire(host, 2, host.X, host.Y, Cult.Aim(host, 30, host.X, host.Y), time, s.Spreads++ % 2 == 0 ? 3 : 2, 40, aimed: true);
+                    LibraryShots.Fire(host, 2, host.X, host.Y, Cult.Aim(host, 30, host.X, host.Y), time, s.Spreads++ % 2 == 0 ? 3 : 2, 40);
                 }
             }
             if (now >= s.NextThrow)
@@ -658,8 +658,8 @@ namespace wServer.logic.behaviors
             var s = state as S;
             if (s == null || host.Owner == null || time.tickTimes < s.Next) return;
             double aim = Cult.Aim(host, 30, host.X, host.Y);
-            if (s.Red) LibraryShots.Fire(host, 2, host.X, host.Y, aim, time, 3, 144, aimed: true);
-            else LibraryShots.Fire(host, 1, host.X, host.Y, aim, time, 5, 28, aimed: true);
+            if (s.Red) LibraryShots.Fire(host, 2, host.X, host.Y, aim, time, 3, 144);
+            else LibraryShots.Fire(host, 1, host.X, host.Y, aim, time, 5, 28);
             s.Next += s.Red ? 1400 : 800;
         }
     }
@@ -935,7 +935,7 @@ namespace wServer.logic.behaviors
                 switch (s.Colour)
                 {
                     case Red:
-                        LibraryShots.Fire(host, 5, host.X, host.Y, aim, time, s.Volleys % 2 == 0 ? 8 : 7, 20, aimed: true);
+                        LibraryShots.Fire(host, 5, host.X, host.Y, aim, time, s.Volleys % 2 == 0 ? 8 : 7, 20);
                         s.Next += 400;
                         break;
                     case Purple:
@@ -949,9 +949,9 @@ namespace wServer.logic.behaviors
                         s.Next += 200;
                         break;
                     case Yellow:
-                        LibraryShots.Fire(host, 7, host.X, host.Y, aim, time, 1, 0, aimed: true);
-                        LibraryShots.Fire(host, 7, host.X, host.Y, aim, time, 1, 0, aimed: true);
-                        LibraryShots.Fire(host, 7, host.X, host.Y, aim - 25, time, 1, 0, aimed: true);
+                        LibraryShots.Fire(host, 7, host.X, host.Y, aim, time, 1, 0);
+                        LibraryShots.Fire(host, 7, host.X, host.Y, aim, time, 1, 0);
+                        LibraryShots.Fire(host, 7, host.X, host.Y, aim - 25, time, 1, 0);
                         NextAt(s, EarlyYellowAt);
                         break;
                     default:
@@ -965,7 +965,7 @@ namespace wServer.logic.behaviors
             {
                 case Yellow:
                     if (s.Volleys >= 6) { s.Next = long.MaxValue; return; }
-                    Cult.Shape(host, 2, Cult.Pentagon, aim, aim, 3, 30, time, host.X, host.Y, aimed: true);
+                    Cult.Shape(host, 2, Cult.Pentagon, aim, aim, 3, 30, time, host.X, host.Y);
                     s.Next += 600;
                     break;
                 case Blue:
@@ -980,11 +980,11 @@ namespace wServer.logic.behaviors
                     s.Next += 1200;
                     break;
                 case Purple:
-                    Cult.Shape(host, 1, Cult.Cross, aim, aim, 5, 40, time, host.X, host.Y, aimed: true);
+                    Cult.Shape(host, 1, Cult.Cross, aim, aim, 5, 40, time, host.X, host.Y);
                     NextAt(s, LatePurpleAt);
                     break;
                 case White:
-                    Cult.Shape(host, 4, Cult.Square, 45 * s.Volleys, 45 * s.Volleys + 135, 4, 90, time, host.X, host.Y);
+                    Cult.Shape(host, 4, Cult.Square, 45 * s.Volleys, 45 * s.Volleys + 135, 4, 90, time, host.X, host.Y, turning: true);
                     NextAt(s, LateWhiteAt);
                     break;
             }
@@ -1091,4 +1091,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -138,21 +138,12 @@ namespace wServer.logic.behaviors
             ShotStart.Fire(host, desc, pos =>
             {
                 double reach = desc.Speed / 10.0 * desc.LifetimeMS / 1000.0;
-                byte prjId = 0;
+                double from = first;
+                int shots = DazedVolley.Cut(host, count, step, turn != 0, ref from);
+                DazedVolley.Send(host, desc, dmg, time, pos, first, step, count, turn != 0);
                 var ends = new List<Position>();
-                for (int i = 0; i < count; i++)
-                {
-                    double a = first + step * i;
-                    Projectile prj = host.CreateProjectile(desc, host.ObjectType, dmg, time.tickTimes, pos, (float) a);
-                    host.Owner.EnterWorld(prj);
-                    if (i == 0) prjId = prj.ProjectileId;
-                    ends.Add(new Position { X = pos.X + (float) (reach * Math.Cos(a)), Y = pos.Y + (float) (reach * Math.Sin(a)) });
-                }
-                host.Owner.BroadcastPacket(new MultiShootPacket
-                {
-                    BulletId = prjId, OwnerId = host.Id, Position = pos, Angle = (float) first, Damage = (short) dmg,
-                    BulletType = (byte) desc.BulletType, AngleIncrement = (float) step, NumShots = (byte) count,
-                }, null);
+                for (int i = 0; i < shots; i++)
+                    ends.Add(new Position { X = pos.X + (float) (reach * Math.Cos(from + step * i)), Y = pos.Y + (float) (reach * Math.Sin(from + step * i)) });
                 ushort type = child;
                 host.Owner.Timers.Add(new WorldTimer(desc.LifetimeMS, (w, t) =>
                 {
@@ -196,18 +187,7 @@ namespace wServer.logic.behaviors
             ShotStart.Fire(host, desc, pos =>
             {
                 double first = Random.NextDouble() * 2 * Math.PI, step = 2 * Math.PI / count;
-                byte prjId = 0;
-                for (int i = 0; i < count; i++)
-                {
-                    Projectile prj = host.CreateProjectile(desc, host.ObjectType, dmg, time.tickTimes, pos, (float) (first + step * i));
-                    host.Owner.EnterWorld(prj);
-                    if (i == 0) prjId = prj.ProjectileId;
-                }
-                host.Owner.BroadcastPacket(new MultiShootPacket
-                {
-                    BulletId = prjId, OwnerId = host.Id, Position = pos, Angle = (float) first, Damage = (short) dmg,
-                    BulletType = (byte) desc.BulletType, AngleIncrement = (float) step, NumShots = (byte) count,
-                }, null);
+                DazedVolley.Send(host, desc, dmg, time, pos, first, step, count);
             });
         }
     }
@@ -304,7 +284,7 @@ namespace wServer.logic.behaviors
             state = -1;
             host.Owner?.BroadcastPacket(new ShowEffectPacket
             {
-                EffectType = EffectType.Throw, Color = new ARGB(0xffffc600), TargetId = host.Id,
+                EffectType = EffectType.Throw, Color = new ARGB(0xffffc600), TargetId = host.Id, PosB = new Position { X = host.X, Y = host.Y },
                 PosA = new Position { X = host.X + (float) (range * Math.Cos(angle)), Y = host.Y + (float) (range * Math.Sin(angle)) }
             }, null);
         }
@@ -355,18 +335,7 @@ namespace wServer.logic.behaviors
             ShotStart.Fire(host, desc, pos =>
             {
                 double first = deg * Math.PI / 180, inc = 2 * Math.PI / count;
-                byte prjId = 0;
-                for (int i = 0; i < count; i++)
-                {
-                    Projectile prj = host.CreateProjectile(desc, host.ObjectType, dmg, time.tickTimes, pos, (float) (first + inc * i));
-                    host.Owner.EnterWorld(prj);
-                    if (i == 0) prjId = prj.ProjectileId;
-                }
-                host.Owner.BroadcastPacket(new MultiShootPacket
-                {
-                    BulletId = prjId, OwnerId = host.Id, Position = pos, Angle = (float) first, Damage = (short) dmg,
-                    BulletType = (byte) desc.BulletType, AngleIncrement = (float) inc, NumShots = (byte) count,
-                }, null);
+                DazedVolley.Send(host, desc, dmg, time, pos, first, inc, count);
             });
         }
     }
@@ -427,4 +396,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

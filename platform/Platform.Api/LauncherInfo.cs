@@ -54,7 +54,24 @@ public sealed class LauncherInfo
         return new LauncherInit(version, build, new LauncherVersion(launcher?.Version, launcherUrl), servers, links, await News());
     }
 
+    private static readonly TimeSpan NewsFor = TimeSpan.FromSeconds(60);
+    private static int newsVersion;
+    private sealed record CachedNews(LauncherNews[] News, DateTime At, int Version);
+    private CachedNews? cachedNews;
+
+    public static void NewsChanged() => Interlocked.Increment(ref newsVersion);
+
     private async Task<LauncherNews[]> News()
+    {
+        var cached = cachedNews;
+        int version = Volatile.Read(ref newsVersion);
+        if (cached != null && cached.Version == version && DateTime.UtcNow - cached.At < NewsFor) return cached.News;
+        var news = await ReadNews();
+        if (news != null) cachedNews = new CachedNews(news, DateTime.UtcNow, version);
+        return news ?? [];
+    }
+
+    private async Task<LauncherNews[]?> ReadNews()
     {
         var news = new List<LauncherNews>();
         try
@@ -70,7 +87,7 @@ public sealed class LauncherInfo
                     image.Length > 0 ? image : reader.GetString(0), reader.GetString(3)));
             }
         }
-        catch (MySqlException) { }
+        catch (MySqlException) { return null; }
         return news.ToArray();
     }
 
@@ -85,4 +102,4 @@ public sealed class LauncherInfo
         return Results.File(file, file.EndsWith(".json", StringComparison.OrdinalIgnoreCase) ? "application/json" : "application/octet-stream");
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

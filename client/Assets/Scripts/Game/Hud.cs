@@ -20,7 +20,7 @@ namespace ExaltedSanctum.Game
         public int QuestObjectId = -1;
         public const int MaxQuest = 5;
         public const float HidingQuestTime = 5f;
-        private sealed class QuestBar { public int Id; public float LastInRange = float.NegativeInfinity; public float Shown; public string Text; public int TextHp, TextMax; }
+        private sealed partial class QuestBar { public int Id; public float LastInRange = float.NegativeInfinity; public string Text; public int TextHp, TextMax; }
         private readonly List<QuestBar> questBars = new List<QuestBar>();
 
         public void AddQuest(int id)
@@ -65,56 +65,6 @@ namespace ExaltedSanctum.Game
         public Rect LogHeader;
 
         private void DrawToasts(float y) { Notices.Draw(y, NoticeCover); }
-
-        internal static bool BossBarShows(WorldObject boss, WorldObject me)
-        {
-            return boss != null && boss.Info != null && me != null && Stat(boss, StatsType.MaximumHP) > 0
-                && Vector2.Distance(boss.Position, me.Position) <= boss.Info.BossRadius;
-        }
-
-        public void DrawBossBars(Func<int, WorldObject> find, WorldObject me, float gameW)
-        {
-            int row = 0;
-            for (int i = 0; i < questBars.Count; i++)
-            {
-                var q = questBars[i];
-                var boss = find(q.Id);
-                if (boss == null || boss.Info == null) { questBars.RemoveAt(i--); continue; }
-                bool inRange = BossBarShows(boss, me);
-                if (inRange) q.LastInRange = Time.time;
-                if (!BarVisible(inRange, q.LastInRange, Time.time) || Stat(boss, StatsType.MaximumHP) <= 0) continue;
-                DrawBossBar(boss, q, gameW, row++ * 36f);
-            }
-        }
-
-        private static readonly Color PortraitTint = new Color(1f, 0.75f, 0f, 1f);
-
-        private void DrawBossBar(WorldObject boss, QuestBar q, float gameW, float dy)
-        {
-            int hp = Stat(boss, StatsType.HP), max = Stat(boss, StatsType.MaximumHP);
-            float f = Mathf.Clamp01(hp / (float)max);
-            var bar = new Rect(gameW - 215, 34 + dy, 170, 18);
-            Fill(new Rect(bar.x - 1, bar.y - 1, bar.width + 2, bar.height + 2), new Color(0f, 0f, 0f, 0.8f));
-            Fill(bar, new Color(0.14f, 0.14f, 0.14f));
-            var fill = f > 0.5f ? new Color32(0x6F, 0xBF, 0x1F, 255) : f > 0.2f ? new Color32(0xE5, 0x7A, 0x1E, 255) : new Color32(0xD0, 0x30, 0x30, 255);
-            FrameLog.Site("bossbar:back");
-            float shown = q.Shown;
-            if (shown > f) Fill(new Rect(bar.x + bar.width * f, bar.y, bar.width * (shown - f), bar.height), new Color(1f, 1f, 1f, 0.9f));
-            Fill(new Rect(bar.x, bar.y, bar.width * f, bar.height), fill);
-            q.Shown = Mathf.MoveTowards(shown < f ? f : shown, f, 0.25f * Time.deltaTime);
-            if (q.Text == null || q.TextHp != hp || q.TextMax != max) { q.TextHp = hp; q.TextMax = max; q.Text = UiNumbers.Of(hp) + "/" + UiNumbers.Of(max); }
-            FrameLog.Site("bossbar:fill");
-            HudArt.Text(bar, q.Text, 18f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Numbers, 12f);
-            FrameLog.Site("bossbar:hp");
-            var c = new Vector2(gameW - 28 + boss.Info.BossX, 43 + dy - boss.Info.BossY);
-            var oldColor = GUI.color; GUI.color = oldColor * PortraitTint;
-            AtlasIcon(new Rect(c.x - 21, c.y - 21, 42, 42), "gui_bar_portrait");
-            GUI.color = oldColor;
-            FrameLog.Site("bossbar:diamond");
-            Portrait(new Rect(c.x - 12, c.y - 12, 24, 24), boss);
-            FrameLog.Site("bossbar:portrait");
-            HudArt.Text(new Rect(gameW - 215, 53 + dy, 190, 14), !string.IsNullOrEmpty(boss.Info.DisplayId) ? boss.Info.DisplayId : boss.Info.Id, 20f, Color.white, TextAnchor.MiddleRight, HudArt.Look.Numbers, 14f);
-        }
 
         public static void TurnAbout(float degrees, Vector2 pivot)
         {
@@ -203,8 +153,22 @@ namespace ExaltedSanctum.Game
             DrawAccelerators(vm);
 
             float y = 64f;
-            bool step = levelNow > 0 && levelNow < 20, lines = (realm || step) && !logClosed;
-            if (lines)
+            bool castle = CastleState(mapName, realm);
+            if (Event.current.type == EventType.Repaint) CastleLineShown = "";
+            bool step = levelNow > 0 && levelNow < 20, lines = (realm || step || castle) && !logClosed;
+            if (lines && castle)
+            {
+                y = DrawCastleLines(y);
+                if (step)
+                {
+                    y += 6f;
+                    HudArt.Sliced(new Rect(10, y - 1f, 18, 18), "quests_checkbox");
+                    HudArt.Text(new Rect(34, y - 2.5f, 300, 21), "Reach <color=#A862F4>Level 20</color> and become stronger.", 14f, white, TextAnchor.MiddleLeft, HudArt.Look.Numbers);
+                    y += 16f;
+                }
+                y += 2f;
+            }
+            else if (lines)
             {
                 if (realm && realmLineFor != mapName) { realmLineFor = mapName; realmLine = "Free \"" + mapName + "\" from Oryx's Minions!"; }
                 if (realm) { HudArt.Text(new Rect(4, y + 12f, 300, 14), realmLine, 14f, new Color32(0xFF, 0xC0, 0x00, 255), TextAnchor.MiddleLeft, HudArt.Look.Numbers); y += 18f; }
@@ -224,13 +188,11 @@ namespace ExaltedSanctum.Game
 
             var header = new Rect(4, y, 230, 28);
             var arrow = new Rect(header.x, header.y, 28, 28);
-            var m = GUI.matrix;
-            if (logClosed) TurnAbout(180f, arrow.center);
-            HudArt.Draw(new Rect(arrow.center.x - 18f, arrow.center.y - 18f, 36, 36), "quests_arrow_bordered");
-            GUI.matrix = m;
-            if (realm || step) HudArt.Text(new Rect(header.x + 30.1f, header.y + 4.2f, 195, 24), "Log", 20f, white, TextAnchor.MiddleLeft, HudArt.Look.Numbers);
+            var arrowArt = HudArt.Texture("quests_arrow_bordered");
+            if (arrowArt != null) GuiBatch.DrawTextureWithTexCoords(new Rect(arrow.center.x - 18f, arrow.center.y - 18f, 36, 36), arrowArt, logClosed ? new Rect(1f, 1f, -1f, -1f) : new Rect(0f, 0f, 1f, 1f));
+            if (realm || step || castle) HudArt.Text(new Rect(header.x + 30.1f, header.y + 4.2f, 195, 24), "Log", 20f, white, TextAnchor.MiddleLeft, HudArt.Look.Numbers);
             else HudArt.Sliced(new Rect(header.x + 29.6f, header.y + 13.8f, 196.2f, 2f), "tooltip_separateLine", new Color32(0x7B, 0x7C, 0x7D, 255));
-            if ((realm || step) && arrow.Contains(vm) && Event.current.type == EventType.MouseDown && Event.current.button == 0) { logClosed = !logClosed; Event.current.Use(); }
+            if ((realm || step || castle) && arrow.Contains(vm) && Event.current.type == EventType.MouseDown && Event.current.button == 0) { logClosed = !logClosed; Event.current.Use(); }
             LogHeader = header;
             float keys = DrawDavyKeys(header.yMax + 4f);
             keys += DrawDungeonProgress(header.yMax + 4f + keys);
@@ -304,6 +266,7 @@ namespace ExaltedSanctum.Game
                     triangle.SetPixel(x, y, inside ? Color.white : new Color(1, 1, 1, 0));
                 }
             triangle.Apply();
+            GuiAtlas.Allow(triangle);
             return triangle;
         }
 
@@ -335,12 +298,10 @@ namespace ExaltedSanctum.Game
 
             var dir = (target - centre); if (dir.sqrMagnitude < 1f) dir = Vector2.up * -1f; dir.Normalize();
             var tip = pos + dir * (half + 9f * k);
-            var matrix = GUI.matrix;
-            GUIUtility.RotateAroundPivot(Mathf.Atan2(dir.x, -dir.y) * Mathf.Rad2Deg, tip);
             var oldColor = GUI.color; GUI.color = new Color32(0xE0, 0x30, 0x20, 255);
-            GuiBatch.DrawTexture(new Rect(tip.x - 7f * k, tip.y - 7f * k, 14f * k, 14f * k), Triangle());
+            GuiBatch.DrawTextureRotated(new Rect(tip.x - 7f * k, tip.y - 7f * k, 14f * k, 14f * k), Triangle(), Mathf.Atan2(dir.x, -dir.y) * Mathf.Rad2Deg, tip);
             GUI.color = oldColor;
-            GUI.matrix = matrix;
+            QuestHover(box, quest, k, gameW, H);
         }
 
         private sealed class PartyArrow { public Vector2 At, Dir; public readonly List<WorldObject> Players = new List<WorldObject>(); }
@@ -382,11 +343,10 @@ namespace ExaltedSanctum.Game
                 bool over = (mouse - a.At).sqrMagnitude <= 121f * k * k;
                 float size = (over ? 11f : 8f) * k * 2f;
                 var matrix = GUI.matrix;
-                GUIUtility.RotateAroundPivot(Mathf.Atan2(a.Dir.x, -a.Dir.y) * Mathf.Rad2Deg, a.At);
-                GUI.color = Color.white; GuiBatch.DrawTexture(new Rect(a.At.x - size / 2f, a.At.y - size / 2f, size, size), Triangle());
+                float turn = Mathf.Atan2(a.Dir.x, -a.Dir.y) * Mathf.Rad2Deg;
+                GUI.color = Color.white; GuiBatch.DrawTextureRotated(new Rect(a.At.x - size / 2f, a.At.y - size / 2f, size, size), Triangle(), turn, a.At);
                 float inner = size - 5f * k;
-                GUI.color = new Color32(0x3F, 0xC4, 0xD2, 255); GuiBatch.DrawTexture(new Rect(a.At.x - inner / 2f, a.At.y - inner / 2f, inner, inner), Triangle());
-                GUI.matrix = matrix;
+                GUI.color = new Color32(0x3F, 0xC4, 0xD2, 255); GuiBatch.DrawTextureRotated(new Rect(a.At.x - inner / 2f, a.At.y - inner / 2f, inner, inner), Triangle(), turn, a.At);
                 GUI.color = oldColor;
                 if (!over) continue;
                 if (Event.current.type == EventType.MouseDown && Event.current.button == 0 && OpenPlayerMenu != null) { OpenPlayerMenu(a.Players[0]); Event.current.Use(); }
@@ -400,4 +360,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

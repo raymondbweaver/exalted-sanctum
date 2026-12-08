@@ -13,16 +13,10 @@ namespace wServer.realm.commands
 {
     internal class SpawnCommand : Command
     {
-        public SpawnCommand() : base("spawn", 6) { }
+        public SpawnCommand() : base("spawn", 7) { }
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerGM())
-            {
-                player.SendError("Unknown entity!");
-                return false;
-            }
-
             int index = args.IndexOf(' ');
             int num;
             string name = args;
@@ -62,6 +56,7 @@ namespace wServer.realm.commands
             return true;
         }
     }
+#if EXALTEDSANCTUM_TEST
     internal class CleanseCommand : Command
     {
         public CleanseCommand() : base("cleanse", 7) { }
@@ -74,6 +69,7 @@ namespace wServer.realm.commands
             return true;
         }
     }
+#endif
 
     internal class ToggleEffCommand : Command
     {
@@ -81,11 +77,6 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerDev())
-            {
-                player.SendError("Invalid effect!");
-                return false;
-            }
             string who = null;
             int space = (args ?? "").Trim().IndexOf(' ');
             if (space > 0) { who = args.Trim().Substring(space + 1).Trim(); args = args.Trim().Substring(0, space); }
@@ -126,6 +117,7 @@ namespace wServer.realm.commands
         }
     }
 
+#if EXALTEDSANCTUM_TEST
     internal class EnemyEffCommand : Command
     {
         public EnemyEffCommand() : base("enemyeff", 7) { }
@@ -156,10 +148,11 @@ namespace wServer.realm.commands
             return true;
         }
     }
+#endif
 
     internal class SkinCommand : Command
     {
-        public SkinCommand() : base("skin", 6) { }
+        public SkinCommand() : base("skin", 7) { }
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
@@ -205,6 +198,7 @@ namespace wServer.realm.commands
         }
     }
 
+#if EXALTEDSANCTUM_TEST
     internal class ExaltCommand : Command
     {
         public ExaltCommand() : base("exalt", 7) { }
@@ -225,18 +219,14 @@ namespace wServer.realm.commands
             return true;
         }
     }
+#endif
 
     internal class GiveCommand : Command
     {
-        public GiveCommand() : base("give", 6) { }
+        public GiveCommand() : base("give", 7) { }
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerEligible())
-            {
-                player.SendError("Unknown item type!");
-                return false;
-            }
             string item = args;
             string data = "";
             if (args.IndexOf("{") >= 0 && args.EndsWith("}"))
@@ -413,16 +403,10 @@ namespace wServer.realm.commands
 
     internal class TpPosCommand : Command
     {
-        public TpPosCommand() : base("tpPos", 6) { }
+        public TpPosCommand() : base("tpPos", 7) { }
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerHighStaff())
-            {
-                player.SendError("Invalid coordinates!");
-                return false;
-            }
-
             string[] coordinates = args.Split(' ');
             if (coordinates.Length != 2)
             {
@@ -464,12 +448,6 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerHighStaff())
-            {
-                player.SendError("error...");
-                return false;
-            }
-
             if (player.Quest == null)
                 return false;
 
@@ -507,12 +485,6 @@ namespace wServer.realm.commands
             if (data.Length != 2)
             {
                 player.SendError("Usage: /rank <player name> <rank 0, 6 or 7>");
-                return false;
-            }
-
-            if (!player.IsServerHighStaff())
-            {
-                player.SendError("Unable to find player");
                 return false;
             }
 
@@ -554,12 +526,6 @@ namespace wServer.realm.commands
                 return false;
             }
 
-            if (!player.IsServerHighStaff())
-            {
-                player.SendError("Unable to find player");
-                return false;
-            }
-
             string name = data[0];
             if (name != "")
             {
@@ -596,11 +562,6 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerDev())
-            {
-                player.SendError("Unknown error!");
-                return false;
-            }
             var piece = (ISetPiece) Activator.CreateInstance(Type.GetType(
                 "wServer.realm.setpieces." + args, true, true));
             piece.RenderSetPiece(player.Owner, new IntPoint((int) player.X + 1, (int) player.Y + 1));
@@ -608,6 +569,7 @@ namespace wServer.realm.commands
         }
     }
 
+#if EXALTEDSANCTUM_TEST
     internal class DebugCommand : Command
     {
         public DebugCommand() : base("debug", 7)
@@ -616,11 +578,6 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerDev())
-            {
-                player.SendError("Unknown error!");
-                return false;
-            }
             player.Owner.EnterWorld(new Locater(player));
             return true;
         }
@@ -648,6 +605,7 @@ namespace wServer.realm.commands
             }
         }
     }
+#endif
 
     internal class AllOnlineCommand : Command
     {
@@ -657,11 +615,6 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerDev())
-            {
-                player.SendError("Unknown error!");
-                return false;
-            }
             var sb = new StringBuilder("Users online: \r\n");
             foreach (Client i in player.Manager.Clients.Values)
             {
@@ -685,12 +638,6 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerDev())
-            {
-                player.SendError("Unknown error!");
-                return false;
-            }
-
             int count = 0;
             foreach (var i in player.Owner.Enemies.Values.Where(_ => _.ObjectDesc?.ObjectId?.ContainsIgnoreCase(args) == true))
             {
@@ -710,12 +657,6 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerDev())
-            {
-                player.SendError("Unknown error!");
-                return false;
-            }
-
             int count = 0;
             double radius = double.MaxValue;
             int r;
@@ -746,12 +687,6 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerHighStaff())
-            {
-                player.SendError("Unable to find player: " + args);
-                return false;
-            }
-
             int maxRank = MaxTargetRank(player);
             foreach (Client i in player.Manager.Clients.Values.Where(_ => _.Account.Name.EqualsIgnoreCase(args) && _.Account.Rank <= maxRank))
             {
@@ -785,17 +720,12 @@ namespace wServer.realm.commands
 
     internal class OryxSayCommand : Command
     {
-        public OryxSayCommand() : base("oryxSay", 6)
+        public OryxSayCommand() : base("oryxSay", 7)
         {
         }
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerHighStaff())
-            {
-                player.SendError("Unknown error!");
-                return false;
-            }
             player.Manager.Chat.Oryx(player.Owner, args);
             return true;
         }
@@ -809,11 +739,6 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerDev())
-            {
-                player.SendError("Unknown error!");
-                return false;
-            }
             player.Manager.Chat.Announce(args);
             return true;
         }
@@ -827,12 +752,6 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerHighStaff())
-            {
-                player.SendError("Unable to find player");
-                return false;
-            }
-
             var target = player.Manager.Clients.Values.FirstOrDefault(_ => _.Player != null && _.Player.Name.EqualsIgnoreCase(args));
 
             if (target == null || !target.Player.IsValid())
@@ -880,11 +799,6 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerDev())
-            {
-                player.SendError("Unknown error!");
-                return false;
-            }
             foreach (var i in player.Manager.Clients.Values)
             {
                 if (i.Player != null && i != null && i.Player.Owner != null && (player.Owner != i.Player.Owner))
@@ -912,12 +826,6 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerDev())
-            {
-                player.SendError("Unable to find player");
-                return false;
-            }
-
             foreach (var i in player.Manager.Clients.Values.Where(_ => _.Account.Name.EqualsIgnoreCase(args)))
             {
                 i.Player.HP = 0;
@@ -954,17 +862,12 @@ namespace wServer.realm.commands
 
     internal class SaveCommand : Command
     {
-        public SaveCommand() : base("save", 6)
+        public SaveCommand() : base("save", 7)
         {
         }
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerHighStaff())
-            {
-                player.SendError("Unknown error!");
-                return false;
-            }
             foreach (Client i in player.Manager.Clients.Values)
                 if (i?.Player?.Owner != null)
                 i.Save();
@@ -976,26 +879,26 @@ namespace wServer.realm.commands
 
     internal class RestartCommand : Command
     {
-        public RestartCommand() : base("restart", 6) { }
+        public RestartCommand() : base("restart", 7) { }
+
+        private static int started;
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerHighStaff())
+            if (System.Threading.Interlocked.Exchange(ref started, 1) == 1)
             {
-                player.SendError("Unknown error!");
+                player.SendError("The server is already restarting.");
                 return false;
             }
-            var timer = new System.Timers.Timer(10000);
+            var timer = new System.Timers.Timer(10000) { AutoReset = false };
             timer.Elapsed += Program.AutoRestartc;
-            
+
             foreach (Client i in player.Manager.Clients.Values)
             {
                 if (i?.Player?.Owner != null)
                 {
                     i.Save();
-                    i.Player.SendText("-------------------------", args);
-                    i.Player.SendText("Server will restart in 10 seconds!", args);
-                    i.Player.SendText("-------------------------", args);
+                    i.Player.SendError("The server restarts in 10 seconds.");
                     i.QueueDatabaseOperation(db => db.UnlockAccount(i.Account));
                 }
             }
@@ -1007,34 +910,23 @@ namespace wServer.realm.commands
 
     internal class CleanMRCommand : Command
     {
-        public CleanMRCommand() : base("cleanMR", 6) { }
+        public CleanMRCommand() : base("cleanMR", 7) { }
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerHighStaff())
-            {
-                player.SendError("Unknown error!");
-                return false;
-            }
-
             GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced);
             GC.WaitForPendingFinalizers();
             return true;
         }
     }
 
+#if EXALTEDSANCTUM_TEST
     internal class PlayerSizeCommand : Command
     {
         public PlayerSizeCommand(): base("size", 7) { }
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerDev())
-            {
-                player.SendError("Unknown error!");
-                return false;
-            }
-
             if (args.Length < 1)
             {
                 player.SendHelp("Use /size <Size>");
@@ -1050,6 +942,7 @@ namespace wServer.realm.commands
             return true;
         }
     }
+#endif
 
     internal class VisitCommand : Command
     {
@@ -1057,11 +950,6 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerHighStaff())
-            {
-                player.SendError("Unknown error!");
-                return false;
-            }
             if (args.Length < 1)
             {
                 player.SendHelp("Usage: /visit <playername>");
@@ -1115,17 +1003,12 @@ namespace wServer.realm.commands
 
     internal class DevChatCommand : Command
     {
-        public DevChatCommand() : base("d", 7)
+        public DevChatCommand() : base("d", 6)
         {
         }
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerDev())
-            {
-                player.SendError("Unknown error!");
-                return false;
-            }
             foreach (Client client in player.Manager.Clients.Values)
                 if (client.Account.Rank > 5 && client.Player != null)
                     client.Player.SendText("@[DEV] - " + player.Name + "", args);
@@ -1137,7 +1020,7 @@ namespace wServer.realm.commands
     {
         public RealmManager Manager { get; private set; }
 
-        public StatCommand() : base("stats", 6)
+        public StatCommand() : base("stats", 7)
         {
         }
 
@@ -1160,12 +1043,6 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerHighStaff())
-            {
-                player.SendError("Unknown error!");
-                return false;
-            }
-
             int index = args.Trim().IndexOf(' ');
             int num;
             string stat;
@@ -1175,23 +1052,11 @@ namespace wServer.realm.commands
                 return false;
             }
 
-            if ((stat == "gold" || stat == "fame" || stat == "cfame" || stat == "lvl") && player.Client.Account.Rank < 7)
+            if (num <= 0)
             {
-                player.SendError("Only an admin can set that.");
+                player.SendError("The amount must be above 0.");
                 return false;
             }
-
-            if (player.Owner.Players.Count != 1 && player.Client.Account.Rank <= 6)
-            {
-            player.SendHelp("Be alone!");
-            return false;
-            }
-            
-            if (player.Client.Account.Rank <= 6 && num >= 100 || num <= 0)
-                    {
-                    	player.SendError("Has to be smaller then 100 and higher then 0!");
-                    	return false;
-                    }
 
             switch (stat)
             {
@@ -1264,18 +1129,12 @@ namespace wServer.realm.commands
 
     internal class UpdateCommand : Command
     {
-        public UpdateCommand() : base("update", 6)
+        public UpdateCommand() : base("update", 7)
         {
         }
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerHighStaff())
-            {
-                player.SendError("Unknown error!");
-                return false;
-            }
-
             var users = player.Owner.Players.Values.ToList();
             player.DatabaseStep(db => users.Select(u => new KeyValuePair<Player, Account>(u, db.GetAccount(u.AccountId))).ToList(), (read, error) =>
             {
@@ -1299,6 +1158,7 @@ namespace wServer.realm.commands
         }
     }
 
+#if EXALTEDSANCTUM_TEST
     internal class TeamCommand : Command
     {
         public TeamCommand() : base("team", 7)
@@ -1307,11 +1167,6 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerDev())
-            {
-                player.SendError("Unknown error!");
-                return false;
-            }
             try
             {
                 player.Team = Convert.ToInt32(args);
@@ -1324,6 +1179,47 @@ namespace wServer.realm.commands
             }
         }
     }
+#endif
+
+    internal class StaffTarget
+    {
+        public int Id;
+        public bool Several;
+        public bool Changed;
+
+        public static StaffTarget Set(Database db, string name, string column, int value, int maxRank)
+        {
+            var r = new StaffTarget();
+            using (var cmd = db.CreateQuery())
+            {
+                cmd.CommandText = "SELECT id FROM accounts WHERE name=@name LIMIT 2";
+                cmd.Parameters.AddWithValue("@name", name);
+                using (var rdr = cmd.ExecuteReader())
+                    while (rdr.Read())
+                    {
+                        if (r.Id != 0) { r.Several = true; return r; }
+                        r.Id = rdr.GetInt32(0);
+                    }
+            }
+            if (r.Id == 0) return r;
+            using (var cmd = db.CreateQuery())
+            {
+                cmd.CommandText = "UPDATE accounts SET " + column + "=@value WHERE id=@id AND rank<=@maxRank";
+                cmd.Parameters.AddWithValue("@value", value);
+                cmd.Parameters.AddWithValue("@id", r.Id);
+                cmd.Parameters.AddWithValue("@maxRank", maxRank);
+                r.Changed = cmd.ExecuteNonQuery() > 0;
+            }
+            return r;
+        }
+
+        public static bool Refused(Player player, StaffTarget r, string name)
+        {
+            if (r.Several) { player.SendError("More than one account is named " + name + "; nothing was changed."); return true; }
+            if (r.Id == 0) { player.SendError("Unable to find player: " + name); return true; }
+            return false;
+        }
+    }
 
     internal class BanCommand : Command
     {
@@ -1333,34 +1229,21 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerHighStaff())
-            {
-                player.SendError("Unknown error!");
-                return false;
-            }
             string name = args;
             
             if (name != "")
             {
                 int maxRank = MaxTargetRank(player);
-                player.DatabaseStep(db =>
-                {
-                    using (var cmd = db.CreateQuery())
-                    {
-                        cmd.CommandText = "UPDATE accounts SET banned=1 WHERE name=@name AND rank<=@maxRank LIMIT 1";
-                        cmd.Parameters.AddWithValue("@name", name);
-                        cmd.Parameters.AddWithValue("@maxRank", maxRank);
-                        return cmd.ExecuteNonQuery() > 0;
-                    }
-                }, (banned, error) =>
+                player.DatabaseStep(db => StaffTarget.Set(db, name, "banned", 1, maxRank), (r, error) =>
                 {
                     if (error != null) { player.SendError("The ban failed: the database failed."); return; }
-                    if (banned)
+                    if (StaffTarget.Refused(player, r, name)) return;
+                    if (r.Changed)
                     {
                         player.SendInfo("User was successfully banned");
                         foreach (Client i in player.Manager.Clients.Values)
                         {
-                            if (i.Account.Name.EqualsIgnoreCase(name))
+                            if (i.Account.AccountId == r.Id)
                                 i.Disconnect("banned by " + player.Name);
                         }
                         return;
@@ -1381,27 +1264,14 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerHighStaff())
-            {
-                player.SendError("Unknown error!");
-                return false;
-            }
             string name = args;
             
             if (name != "")
             {
-                player.DatabaseStep(db =>
-                {
-                    using (var cmd = db.CreateQuery())
-                    {
-                        cmd.CommandText = "UPDATE accounts SET banned=0 WHERE name=@name LIMIT 1";
-                        cmd.Parameters.AddWithValue("@name", name);
-                        return cmd.ExecuteNonQuery() > 0;
-                    }
-                }, (unbanned, error) =>
+                player.DatabaseStep(db => StaffTarget.Set(db, name, "banned", 0, 7), (r, error) =>
                 {
                     if (error != null) player.SendError("The unban failed: the database failed.");
-                    else if (unbanned) player.SendInfo("User was successfully unbanned");
+                    else if (!StaffTarget.Refused(player, r, name) && r.Changed) player.SendInfo("User was successfully unbanned");
                 });
                 return true;
             }
@@ -1411,17 +1281,12 @@ namespace wServer.realm.commands
 
     internal class MuteCommand : Command
     {
-        public MuteCommand() : base ("mute", 6)
+        public MuteCommand() : base("mute", 6)
         {
         }
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerHighStaff())
-            {
-                player.SendError("Unknown error!");
-                return false;
-            }
             string name = args;
 
             if (name != "")
@@ -1430,20 +1295,15 @@ namespace wServer.realm.commands
                 int maxRank = MaxTargetRank(player);
                 player.DatabaseStep(db =>
                 {
-                    bool muted;
-                    using (var cmd = db.CreateQuery())
-                    {
-                        cmd.CommandText = "UPDATE accounts SET muted=1 WHERE name=@name AND rank<=@maxRank LIMIT 1";
-                        cmd.Parameters.AddWithValue("@name", name);
-                        cmd.Parameters.AddWithValue("@maxRank", maxRank);
-                        muted = cmd.ExecuteNonQuery() > 0;
-                    }
-                    return new KeyValuePair<bool, List<KeyValuePair<Player, Account>>>(muted, !muted ? null :
-                        users.Select(u => new KeyValuePair<Player, Account>(u, db.GetAccount(u.AccountId))).ToList());
+                    var r = StaffTarget.Set(db, name, "muted", 1, maxRank);
+                    bool muted = r.Changed;
+                    return new KeyValuePair<StaffTarget, List<KeyValuePair<Player, Account>>>(r, !muted ? null :
+                        users.Where(u => u.AccountId == r.Id).Select(u => new KeyValuePair<Player, Account>(u, db.GetAccount(u.AccountId))).ToList());
                 }, (result, error) =>
                 {
                     if (error != null) { player.SendError("The mute failed: the database failed."); return; }
-                    if (!result.Key) { player.SendInfo("You can't mute him/her, he/she's cool!"); return; }
+                    if (StaffTarget.Refused(player, result.Key, name)) return;
+                    if (!result.Key.Changed) { player.SendInfo("You can't mute him/her, he/she's cool!"); return; }
                     foreach (var pair in result.Value)
                     {
                         pair.Key.Client.Account.Muted = pair.Value.Muted;
@@ -1465,11 +1325,6 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerHighStaff())
-            {
-                player.SendError("Unknown error!");
-                return false;
-            }
             string name = args;
 
             if (name != "")
@@ -1477,19 +1332,14 @@ namespace wServer.realm.commands
                 var users = player.Owner.Players.Values.ToList();
                 player.DatabaseStep(db =>
                 {
-                    bool unmuted;
-                    using (var cmd = db.CreateQuery())
-                    {
-                        cmd.CommandText = "UPDATE accounts SET muted=0 WHERE name=@name LIMIT 1";
-                        cmd.Parameters.AddWithValue("@name", name);
-                        unmuted = cmd.ExecuteNonQuery() > 0;
-                    }
-                    return new KeyValuePair<bool, List<KeyValuePair<Player, Account>>>(unmuted, !unmuted ? null :
-                        users.Select(u => new KeyValuePair<Player, Account>(u, db.GetAccount(u.AccountId))).ToList());
+                    var r = StaffTarget.Set(db, name, "muted", 0, 7);
+                    bool unmuted = r.Changed;
+                    return new KeyValuePair<StaffTarget, List<KeyValuePair<Player, Account>>>(r, !unmuted ? null :
+                        users.Where(u => u.AccountId == r.Id).Select(u => new KeyValuePair<Player, Account>(u, db.GetAccount(u.AccountId))).ToList());
                 }, (result, error) =>
                 {
                     if (error != null) { player.SendError("The unmute failed: the database failed."); return; }
-                    if (!result.Key) return;
+                    if (StaffTarget.Refused(player, result.Key, name) || !result.Key.Changed) return;
                     player.SendInfo("User was successfully unmuted");
                     foreach (var pair in result.Value)
                     {
@@ -1511,11 +1361,6 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerDev())
-            {
-                player.SendError("Unknown error!");
-                return false;
-            }
             player.Client.SendPacket(new GetTextInputPacket
             {
                 Action = "sendCommand",
@@ -1528,15 +1373,10 @@ namespace wServer.realm.commands
     
     class GodCommand : Command
     {
-        public GodCommand() : base("god", permLevel: 6) { }
+        public GodCommand() : base("god", 7) { }
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerHighStaff())
-            {
-                player.SendError("Godmode is now enabled");
-                return false;
-            }
             if (player.HasConditionEffect(ConditionEffects.Invincible))
             {
                 player.ApplyConditionEffect(new ConditionEffect()
@@ -1562,17 +1402,11 @@ namespace wServer.realm.commands
     
     internal class ClearInv : Command
     {
-        public ClearInv() :base("clear", 6)
+        public ClearInv() :base("clear", 7)
         {
         }
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!player.IsServerEligible())
-            {
-                player.SendError("Unknown error!");
-                return false;
-            }
-
             for (int i = 4; i < player.Inventory.Length; i++)
             {
                 player.Inventory[i] = null;
@@ -1584,6 +1418,7 @@ namespace wServer.realm.commands
         }
     }
 
+#if EXALTEDSANCTUM_TEST
     internal class WalkCheckCommand : Command
     {
         public WalkCheckCommand() : base("walkcheck", 7) { }
@@ -1594,7 +1429,9 @@ namespace wServer.realm.commands
             return true;
         }
     }
+#endif
 
+#if EXALTEDSANCTUM_TEST
     internal class SummonHpCommand : Command
     {
         public SummonHpCommand() : base("summonhp", 7) { }
@@ -1611,7 +1448,9 @@ namespace wServer.realm.commands
             return true;
         }
     }
+#endif
 
+#if EXALTEDSANCTUM_TEST
     internal class PstatCommand : Command
     {
         public PstatCommand() : base("pstat", 7) { }
@@ -1622,12 +1461,6 @@ namespace wServer.realm.commands
             if (data.Length != 3)
             {
                 player.SendError("Usage: /pstat <player name> <stat> <num>");
-                return false;
-            }
-
-            if (!player.IsServerHighStaff())
-            {
-                player.SendError("Unable to find player");
                 return false;
             }
 
@@ -1669,6 +1502,7 @@ namespace wServer.realm.commands
             return false;
         }
     }
+#endif
 
     internal class RealmEventCommand : Command
     {
@@ -1695,6 +1529,7 @@ namespace wServer.realm.commands
         }
     }
 
+#if EXALTEDSANCTUM_TEST
     internal class BiomesCommand : Command
     {
         public BiomesCommand() : base("biomes", 7) { }
@@ -1711,5 +1546,6 @@ namespace wServer.realm.commands
             return true;
         }
     }
+#endif
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

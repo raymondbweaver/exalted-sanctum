@@ -31,6 +31,17 @@ namespace wServer.realm.entities
         {
             if (databaseSteps == 0 && (afterDatabase == null || afterDatabase.Count == 0)) { request(); return; }
             if (afterDatabase == null) afterDatabase = new Queue<Action>();
+            if (afterDatabase.Count >= networking.TransportLimits.AfterDatabase)
+            {
+                if (afterDatabase.Count == networking.TransportLimits.AfterDatabase)
+                {
+                    log.WarnFormat("{0} has {1} requests waiting for the database (afterDatabase): disconnecting", client.Describe(), afterDatabase.Count);
+                    networking.TransportLimits.Floods++;
+                    afterDatabase.Enqueue(null);
+                    client.Disconnect("requests waiting for the database over " + networking.TransportLimits.AfterDatabase);
+                }
+                return;
+            }
             afterDatabase.Enqueue(request);
         }
 
@@ -39,6 +50,7 @@ namespace wServer.realm.entities
             while (databaseSteps == 0 && afterDatabase != null && afterDatabase.Count > 0)
             {
                 var next = afterDatabase.Dequeue();
+                if (next == null) continue;
                 try { next(); }
                 catch (Exception e) { log.Error("Request of " + client.Describe() + " that waited for the database failed", e); }
             }
@@ -122,4 +134,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

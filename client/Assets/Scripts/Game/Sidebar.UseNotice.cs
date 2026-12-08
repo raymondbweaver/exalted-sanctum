@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ExaltedSanctum.Protocol;
 using UnityEngine;
 
 namespace ExaltedSanctum.Game
@@ -37,7 +38,30 @@ namespace ExaltedSanctum.Game
             string why = data.Objects.TryGetValue(type, out item) ? KeyRefusal(item, interactive, AreaName) : null;
             if (why == null) return false;
             if (why == CantDoThatHere) { Notices.Add(why, Notices.Kind.Error); AudioManager.Play("error"); }
-            else Notices.Add(why, Notices.Kind.Default);
+            else Notices.Add(why, Notices.Kind.Plain);
+            return true;
+        }
+
+        internal const string CannotHealSick = "Cannot heal while Sickened!";
+        internal const int FxSick = 1 << 4;
+
+        internal static bool SickRefuses(ObjectInfo item, int effects)
+        {
+            if (item == null || !item.Consumable || (effects & FxSick) == 0) return false;
+            bool heals = false, purifies = false;
+            foreach (var a in item.Activates)
+            {
+                if (a.Kind == "Heal" || a.Kind == "HealNova") heals = true;
+                if (a.Kind == "RemoveNegativeConditions" || a.Kind == "RemoveNegativeConditionsSelf") purifies = true;
+            }
+            return heals && !purifies;
+        }
+
+        private bool RefusesSickHeal(int type)
+        {
+            ObjectInfo item;
+            if (!data.Objects.TryGetValue(type, out item) || !SickRefuses(item, Stat(host.Me, StatsType.Effects))) return false;
+            Notices.Add(CannotHealSick, Notices.Kind.Plain);
             return true;
         }
 
@@ -76,4 +100,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

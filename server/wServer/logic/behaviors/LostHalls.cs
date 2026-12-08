@@ -21,9 +21,9 @@ namespace wServer.logic.behaviors
             return e;
         }
 
-        internal static void Ring(Entity host, int id, double first, RealmTime time, int count, double gap)
+        internal static void Ring(Entity host, int id, double first, RealmTime time, int count, double gap, bool turning = false)
         {
-            LibraryShots.Fire(host, id, host.X, host.Y, first + gap * (count - 1) / 2, time, count, gap);
+            LibraryShots.Fire(host, id, host.X, host.Y, first + gap * (count - 1) / 2, time, count, gap, turning: turning);
         }
     }
 
@@ -189,7 +189,7 @@ namespace wServer.logic.behaviors
             }
             if (now >= f.NextRing)
             {
-                Halls.Ring(host, Bullet, First + Turn * (f.Volley % Steps), time, Rings, 360.0 / Rings);
+                Halls.Ring(host, Bullet, First + Turn * (f.Volley % Steps), time, Rings, 360.0 / Rings, true);
                 if (f.Volley % Steps == StatusAt)
                     Halls.Ring(host, 1 + Random.Next(7), First, time, StatusShots, StatusGap);
                 f.Volley++;
@@ -338,8 +338,8 @@ namespace wServer.logic.behaviors
             if (target == null) return;
             if (b.Step == 0) b.CycleStart = time.tickTimes;
             double a = Math.Atan2(target.Y - host.Y, target.X - host.X) * 180 / Math.PI;
-            LibraryShots.Fire(host, 0, host.X, host.Y, a, time, Counts[b.Step], 10, aimed: true);
-            LibraryShots.Fire(host, 0, host.X, host.Y, a + 180, time, Counts[b.Step], 10, aimed: true);
+            LibraryShots.Fire(host, 0, host.X, host.Y, a, time, Counts[b.Step], 10);
+            LibraryShots.Fire(host, 0, host.X, host.Y, a + 180, time, Counts[b.Step], 10);
             b.Step = (b.Step + 1) % Counts.Length;
             b.Next = b.Step == 0 ? b.CycleStart + CycleMs : time.tickTimes + StepMs;
         }
@@ -347,7 +347,7 @@ namespace wServer.logic.behaviors
 
     internal class SelfArmorBreak : Behavior
     {
-        private const int Every = 5000, For = 1000;
+        private const int Every = 7000, For = 1000;
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
@@ -464,4 +464,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

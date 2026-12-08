@@ -16,7 +16,7 @@ namespace ExaltedSanctum.Game
             }
         }
 
-        public static int Default { get { return Options.Bool("lowQuality", false) || Integrated ? Low : High; } }
+        public static int Default { get { return Options.Bool("lowQuality", false) || Integrated || Offload.NoThreads ? Low : High; } }
 
         public static string Name(int preset) { return Names[Mathf.Clamp(preset, Low, High)]; }
 
@@ -36,7 +36,7 @@ namespace ExaltedSanctum.Game
         {
             string n = (name ?? "").ToLowerInvariant();
             if (n.Contains("basic render") || n.Contains("llvmpipe") || n.Contains("swiftshader")) return true;
-            if (vendor == 0x8086) return !System.Text.RegularExpressions.Regex.IsMatch(n, @"\barc\b.*\b[ab]\d{3}");
+            if (vendor == 0x8086) return !System.Text.RegularExpressions.Regex.IsMatch(n, @"\barc\b.*\b[ab]\d{3}", System.Text.RegularExpressions.RegexOptions.None, System.TimeSpan.FromMilliseconds(100));
             if (vendor == 0x1002) return n.Contains("graphics") && !n.Contains(" rx ") && !n.Contains("radeon pro") || n.Contains("vega") && !n.Contains("rx vega") && !n.Contains("vega 56") && !n.Contains("vega 64");
             if (vendor == 0x10DE) return memoryMb > 0 && memoryMb < 1024;
             if (n.Contains("adreno") || n.Contains("mali") || n.Contains("apple")) return true;
@@ -54,4 +54,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

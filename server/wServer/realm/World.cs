@@ -14,7 +14,7 @@ using static wServer.networking.svrPackets.MapInfoPacket;
 
 namespace wServer.realm
 {
-    public abstract class World: IDisposable
+    public abstract partial class World: IDisposable
     {
         public const int TUT_ID = -1;
         public const int NEXUS_ID = -2;
@@ -42,6 +42,7 @@ namespace wServer.realm
         public int SightRadius = 15;
         public const int ExtendedSightRadius = 25;
         public const int ActiveRadius = 30;
+        protected virtual float ActiveReach { get { return ActiveRadius; } }
         private const int LargeWorld = 1024;
         internal float ActiveNear;
         internal int ActiveFull, ActiveSlow;
@@ -113,6 +114,8 @@ namespace wServer.realm
         private volatile TeleportBeacon[] beaconArray = new TeleportBeacon[0];
         internal object RealmPlatforms;
         public readonly MoveBlockers Blockers = new MoveBlockers();
+        private WorldMoveMap moveMap;
+        public WorldMoveMap MoveMap { get { return moveMap ?? (moveMap = new WorldMoveMap(this)); } }
         public List<WorldTimer> Timers { get; private set; }
         public int Background { get; protected set; }
         public int Difficulty { get; protected set; }
@@ -482,6 +485,8 @@ namespace wServer.realm
 
         public void BroadcastPacket(Packet pkt, Player exclude)
         {
+            var volley = pkt as MultiShootPacket;
+            if (volley != null) { BroadcastShot(volley, exclude); return; }
             foreach (var i in Players)
                 if (i.Value != exclude)
                     i.Value.Client.SendPacket(pkt);
@@ -492,33 +497,6 @@ namespace wServer.realm
             foreach (var i in Players)
                 if (i.Value != exclude)
                     i.Value.Client.SendPackets(pkts);
-        }
-
-        public void TileTeleport(Player player, float X, float Y)
-        {
-            BroadcastPacket(new GotoPacket
-            {
-                ObjectId = player.Id,
-                Position = new Position
-                {
-                    X = X,
-                    Y = Y
-                }
-            }, null);
-            BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Trail,
-                TargetId = player.Id,
-                PosA = new Position {X = player.X, Y = player.Y},
-                Color = new ARGB(0xffffffff)
-            }, null);
-            BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.AreaBlast,
-                Color = new ARGB(0xff416B2B),
-                TargetId = player.Id,
-                PosA = new Position {X = 2}
-            }, null);
         }
 
         public void CheckDisposable()
@@ -566,6 +544,7 @@ namespace wServer.realm
 
         private void TickEntity(Entity e, RealmTime time)
         {
+            TickingEntity = e;
             try { e.Tick(time); }
             catch (Exception ex)
             {
@@ -573,6 +552,7 @@ namespace wServer.realm
                 RepeatedErrors.Error(log, "tick " + n + " in " + Name + "(" + Id + ")|" + ex.GetType().Name + "|" + ex.Message,
                     "Tick failed for " + n + " (object " + e.Id + ") in " + Name + "(" + Id + ")", ex);
             }
+            TickingEntity = null;
         }
         public static long PerfPlayersMs, PerfEnemiesMs, PerfProjectilesMs, PerfProjectileCount;
 
@@ -593,7 +573,7 @@ namespace wServer.realm
 
         public virtual void Tick(RealmTime time)
         {
-            if (IsLimbo) return;
+            if (IsLimbo || Quarantined) return;
             long tTimers = System.Diagnostics.Stopwatch.GetTimestamp();
             lastTimers = lastPlayers = lastEnemies = lastProjectiles = lastTopTicks = lastTopTimerTicks = 0;
             lastTicked = lastProjectileCount = 0;
@@ -672,11 +652,12 @@ namespace wServer.realm
                 if (EnemiesCollision != null)
                 {
                     activeInner.Clear(); activeOuter.Clear();
-                    float near = Map != null && Math.Max(Map.Width, Map.Height) >= LargeWorld ? SightRadius + 2 : Math.Max(SightRadius + 2, ActiveRadius);
+                    float near = Map != null && Math.Max(Map.Width, Map.Height) >= LargeWorld ? SightRadius + 2 : Math.Max(SightRadius + 2, ActiveReach);
                     EnemiesCollision.CollectActive(PlayersCollision, activeInner, activeOuter, near, ExtendedSightRadius + 3);
-                    ActiveNear = near; ActiveFull = activeInner.Count; ActiveSlow = activeOuter.Count;
+                    int stillInner = 0, stillOuter = 0;
                     for (int k = 0; k < activeInner.Count; k++)
                     {
+                        if (activeInner[k].Still) { stillInner++; continue; }
                         if (Unborn(activeInner[k])) continue;
                         long q0 = System.Diagnostics.Stopwatch.GetTimestamp();
                         TickEntity(activeInner[k], time);
@@ -691,6 +672,7 @@ namespace wServer.realm
                     for (int k = 0; k < activeOuter.Count; k++)
                     {
                         var e = activeOuter[k];
+                        if (e.Still) { stillOuter++; continue; }
                         if (((e.Id + time.tickCount) & 1) != 0 || Unborn(e)) continue;
                         long q1 = System.Diagnostics.Stopwatch.GetTimestamp();
                         TickEntity(e, slow);
@@ -702,6 +684,7 @@ namespace wServer.realm
                     }
                     foreach (var i in PlayerSideStatics)
                         if (!Unborn(i.Value)) TickEntity(i.Value, time);
+                    ActiveNear = near; ActiveFull = activeInner.Count - stillInner; ActiveSlow = activeOuter.Count - stillOuter;
                 }
                 else
                 {
@@ -727,8 +710,11 @@ namespace wServer.realm
             }
             catch (Exception e)
             {
-                RepeatedErrors.Error(log, "world tick " + Name + "(" + Id + ")|" + e.GetType().Name + "|" + e.Message,
-                    "World tick failed in " + Name + "(" + Id + ")", e);
+                if (this is Nexus)
+                    RepeatedErrors.Error(log, "world tick " + Name + "(" + Id + ")|" + e.GetType().Name + "|" + e.Message,
+                        "World tick failed in " + Name + "(" + Id + ")", e);
+                else
+                    Quarantine(time, e);
             }
             finally
             {
@@ -743,9 +729,11 @@ namespace wServer.realm
                             "Sending the tick's broadcasts failed in " + Name + "(" + Id + ")", e);
                     }
                 }
+                bool parallel = ParallelNewTick.Use(this);
                 if (PlayerCount > 0)
                 foreach (var i in Players)
                 {
+                    i.Value.DeferNewTick = parallel;
                     try { i.Value.SendTickEnd(); }
                     catch (Exception e)
                     {
@@ -753,6 +741,7 @@ namespace wServer.realm
                             "Sending the tick failed in " + Name + "(" + Id + ")", e);
                     }
                 }
+                if (parallel) ParallelNewTick.Run(this);
                 networking.NetworkHandler.WorldTickSent();
                 long sd = System.Diagnostics.Stopwatch.GetTimestamp() - s0;
                 PerfPlayersMs += sd;
@@ -791,4 +780,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -46,6 +46,14 @@ namespace ExaltedSanctum.Game
         private readonly HashSet<int> forgePicked = new HashSet<int>();
         private ForgeStatePacket forgeState;
         private readonly HashSet<int> forgeBlueprints = new HashSet<int>();
+        private bool forgeListCame;
+
+        private void BlueprintNotice(int type)
+        {
+            ObjectInfo info;
+            if (!data.Objects.TryGetValue(type, out info)) return;
+            Notices.Blueprint(!string.IsNullOrEmpty(info.DisplayId) ? info.DisplayId : info.Id, world != null ? world.PictureOfInfo(info) : null);
+        }
         private string forgeMessage = "";
         private bool forgeMessageOk;
         private float forgeMessageAt = -100f;
@@ -139,6 +147,10 @@ namespace ExaltedSanctum.Game
 
         public void SetForgeBlueprints(ForgeUnlockedBlueprintsPacket p)
         {
+            if (forgeListCame)
+                foreach (int t in p.Types)
+                    if (!forgeBlueprints.Contains(t)) BlueprintNotice(t);
+            forgeListCame = true;
             forgeBlueprints.Clear();
             foreach (int t in p.Types) forgeBlueprints.Add(t);
             if (forgeSeen == null)
@@ -995,4 +1007,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

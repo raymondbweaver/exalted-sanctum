@@ -84,8 +84,9 @@ namespace wServer.logic
             Ally("SpecPen Vanity Chain 1", () => new State(new AllyLife(55 * Second), new AllyFollow(8)));
 
             var data = InitDb.Manager.GameData;
-            foreach (var id in data.ObjectTypeToElement.Values
-                .SelectMany(e => e.Descendants().Where(t => t.Value == "Pet" && !t.HasElements && t.Attribute("objectId") != null))
+            var store = data.ObjectTypeToElement as XmlStore;
+            foreach (var id in (store != null ? store.ValuesContaining(">Pet</") : (System.Collections.Generic.IEnumerable<System.Xml.Linq.XElement>)data.ObjectTypeToElement.Values)
+                .SelectMany(e => e.Descendants().Where(t => t.Attribute("objectId") != null && !t.HasElements && t.Value == "Pet"))
                 .Select(t => t.Attribute("objectId").Value).Distinct().ToArray())
                 Ally(id, () => new State(new AllyFollow(8)));
             return Behav();
@@ -105,4 +106,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

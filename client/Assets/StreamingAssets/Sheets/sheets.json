@@ -4644,17 +4644,6 @@
         "facing": "right"
     },
     {
-        "name": "sorcEncountersObjects16x16",
-        "file": "sorcEncountersObjects16x16Embed_.png",
-        "mask": null,
-        "cellW": 16,
-        "cellH": 16,
-        "kind": "static",
-        "sheetW": 0,
-        "sheetH": 0,
-        "facing": "right"
-    },
-    {
         "name": "specPenObjects16x16",
         "file": "specPenObjects16x16Embed_.png",
         "mask": null,
@@ -9529,11 +9518,11 @@
         "name": "fungalCavernChars16x16",
         "file": "fungalCavernChars16x16Embed_.png",
         "mask": null,
-        "cellW": 16,
-        "cellH": 16,
+        "cellW": 18,
+        "cellH": 18,
         "kind": "char",
-        "sheetW": 112,
-        "sheetH": 16,
+        "sheetW": 126,
+        "sheetH": 54,
         "facing": "right",
         "walkFrames": 3,
         "standSteps": [
@@ -9541,7 +9530,8 @@
             4,
             8,
             12,
-            40
+            40,
+            88
         ]
     },
     {
@@ -10683,18 +10673,6 @@
         "sheetW": 0,
         "sheetH": 0,
         "facing": "right"
-    },
-    {
-        "name":  "sorcEncountersChars16x16",
-        "file":  "sorcEncountersChars16x16Embed_.png",
-        "mask":  null,
-        "cellW":  16,
-        "cellH":  16,
-        "kind":  "char",
-        "sheetW":  112,
-        "sheetH":  16,
-        "facing":  "right",
-        "walkFrames":  3
     },
     {
         "name":  "sorcEncountersObjects16x16",

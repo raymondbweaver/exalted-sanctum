@@ -98,6 +98,7 @@ public static class NewsAdmin
             await using var command = Command(connection, "INSERT INTO news(icon,title,text,link,date) VALUES(@icon,@title,@text,@link,COALESCE(@date,NOW())); SELECT LAST_INSERT_ID();",
                 Values(edit).Append(("@date", (object?)edit.Date ?? DBNull.Value)).ToArray()!);
             var id = Convert.ToInt32(await command.ExecuteScalarAsync());
+            LauncherInfo.NewsChanged();
             app.Logger.LogInformation("News {Id} added by {Account}", id, account!.Username);
             return Results.Ok(new { id });
         });
@@ -113,6 +114,7 @@ public static class NewsAdmin
             await using var command = Command(connection, "UPDATE news SET icon=@icon,title=@title,text=@text,link=@link,date=COALESCE(@date,date) WHERE id=@id",
                 Values(edit).Append(("@date", (object?)edit.Date ?? DBNull.Value)).Append(("@id", id)).ToArray()!);
             if (await command.ExecuteNonQueryAsync() == 0) return Results.NotFound();
+            LauncherInfo.NewsChanged();
             app.Logger.LogInformation("News {Id} edited by {Account}", id, account!.Username);
             return Results.NoContent();
         });
@@ -129,6 +131,7 @@ public static class NewsAdmin
             await using var command = Command(connection, "DELETE FROM news WHERE id=@id", ("@id", id));
             if (await command.ExecuteNonQueryAsync() == 0) return Results.NotFound();
             RemoveFile(ImageFile(siteFolder, image), app.Logger);
+            LauncherInfo.NewsChanged();
             app.Logger.LogInformation("News {Id} removed by {Account}", id, account!.Username);
             return Results.NoContent();
         });
@@ -167,6 +170,7 @@ public static class NewsAdmin
             await using (var update = Command(connection, "UPDATE news SET image=@image WHERE id=@id", ("@image", "/news-images/" + name), ("@id", id)))
                 await update.ExecuteNonQueryAsync();
             RemoveFile(ImageFile(siteFolder, old), app.Logger);
+            LauncherInfo.NewsChanged();
             app.Logger.LogInformation("News {Id} picture set by {Account} ({Bytes} bytes)", id, account!.Username, data.Length);
             return Results.Ok(new { image = "/news-images/" + name });
         });
@@ -187,6 +191,7 @@ public static class NewsAdmin
             await using (var update = Command(connection, "UPDATE news SET image='' WHERE id=@id", ("@id", id)))
                 await update.ExecuteNonQueryAsync();
             RemoveFile(ImageFile(siteFolder, old), app.Logger);
+            LauncherInfo.NewsChanged();
             app.Logger.LogInformation("News {Id} picture removed by {Account}", id, account!.Username);
             return Results.NoContent();
         });
@@ -232,4 +237,4 @@ public static class NewsSchema
         finally { Lock.Release(); }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

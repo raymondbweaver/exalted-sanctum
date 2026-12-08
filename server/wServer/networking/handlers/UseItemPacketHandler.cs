@@ -13,17 +13,18 @@ namespace wServer.networking.handlers
 
         protected override void HandlePacket(Client client, UseItemPacket packet)
         {
+            int arrivedMs = LogicTicker.ServerMs;
             client.Manager.Logic.AddArrivalAction(t =>
             {
                 var player = client.Player;
                 if (player == null) return;
                 bool ability = packet.Slot.ObjectId == player.Id && packet.Slot.SlotId == 1;
-                if (ability || Player.IsQuickSlot(packet.Slot.SlotId)) Handle(player, t, packet);
-                else player.WhenIdle(() => Handle(player, t, packet));
+                if (ability || Player.IsQuickSlot(packet.Slot.SlotId)) Handle(player, t, packet, arrivedMs);
+                else player.WhenIdle(() => Handle(player, t, packet, arrivedMs));
             });
         }
 
-        private void Handle(Player player, RealmTime time, UseItemPacket packet)
+        private void Handle(Player player, RealmTime time, UseItemPacket packet, int arrivedMs)
         {
             if (player.Owner == null) return;
             if (Player.IsQuickSlot(packet.Slot.SlotId))
@@ -39,8 +40,8 @@ namespace wServer.networking.handlers
                 return;
             }
 
-            player.UseItem(time, packet.Slot.ObjectId, packet.Slot.SlotId, packet.Position);
+            player.UseItem(time, packet.Slot.ObjectId, packet.Slot.SlotId, packet.Position, arrivedMs);
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

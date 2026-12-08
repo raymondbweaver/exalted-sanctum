@@ -1,7 +1,5 @@
 using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using ExaltedSanctum.Protocol;
 using UnityEngine;
 
@@ -75,7 +73,7 @@ namespace ExaltedSanctum.Game
         internal static int NowMs { get { return (int)(Time.realtimeSinceStartupAsDouble * 1000.0); } }
         private const int SinkMax = 18;
 
-        private readonly ConcurrentQueue<Action> mainThread = new ConcurrentQueue<Action>();
+        private readonly Offload.Queue mainThread = new Offload.Queue();
 
         private IGameInput controls = new KeyboardMouseInput();
         private GameMenu menu;
@@ -142,7 +140,7 @@ namespace ExaltedSanctum.Game
             if (account == null || busy) return;
             busy = true;
             var h = host; var p = apiPort; var u = user; var pw = pass;
-            Task.Run(() =>
+            Offload.Run(() =>
             {
                 string err;
                 try { err = new AccountApi(h, p, platform).PurchaseCharSlot(u, pw); }
@@ -160,7 +158,7 @@ namespace ExaltedSanctum.Game
         private void CallApi(Func<AccountApi, string, string, object> call, Action<object, string> done)
         {
             var h = host; var p = apiPort; var u = user; var pw = pass;
-            Task.Run(() =>
+            Offload.Run(() =>
             {
                 object result = null; string error = null;
                 try { result = call(new AccountApi(h, p, platform), u, pw); }
@@ -233,6 +231,13 @@ namespace ExaltedSanctum.Game
             if (VideoSettings.CheckRun) { Application.targetFrameRate = 120; UnityEngine.Screen.SetResolution(2560, 1600, FullScreenMode.FullScreenWindow); }
             BeginSplash();
             StartCoroutine(BootAfterFirstFrame());
+            Notices.DeathIcon = DeathNoticeIcon;
+        }
+
+        private Sprite DeathNoticeIcon()
+        {
+            ObjectInfo grave;
+            return data != null && WorldView.Current != null && data.ObjectsById.TryGetValue("Gravestone 11", out grave) ? WorldView.Current.PictureOfInfo(grave) : null;
         }
 
         private void Boot()
@@ -252,6 +257,7 @@ namespace ExaltedSanctum.Game
             drunk = camGo.AddComponent<DrunkBlur>(); drunk.enabled = false;
             motionBlur = camGo.AddComponent<MotionBlur>(); motionBlur.enabled = false;
             cam.orthographic = true;
+            cam.allowHDR = false; cam.allowMSAA = false;
             cam.nearClipPlane = 0.3f; cam.farClipPlane = 500f;
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = Color.black;
@@ -277,7 +283,7 @@ namespace ExaltedSanctum.Game
             legends = new LegendsPanel(data, sheets, action => mainThread.Enqueue(action)) { ItemTooltip = (type, mouse, w, h) => sidebar.DrawInspectionTooltip(type, mouse, w, h) };
             LoadTimes.Phase("camera, world and panels", t); t = LoadTimes.Now;
             MakeMapEditor();
-            menu = new GameMenu { Notify = text => AddChat(text), CanGiveItems = () => CanGiveItems, OpenAccount = OpenAccount, OpenLegends = OpenLegends };
+            menu = new GameMenu { Notify = text => AddChat(text), CanGiveItems = () => CanGiveItems, OpenAccount = OpenAccount, OpenLegends = OpenLegends, LeaveWorld = () => Fail("") };
             accountPanel = new AccountPanel(action => mainThread.Enqueue(action),
                 () => { accountOpen = false; KeyboardMouseInput.Typing = false; if (screen != Screen.Playing) { screen = account != null ? Screen.Characters : Screen.Login; if (account != null) RefreshAccount(); } },
                 message =>
@@ -314,6 +320,10 @@ namespace ExaltedSanctum.Game
             }
             for (int i = 0; i < a.Length - 1; i++)
                 if (a[i] == "-host") host = a[i + 1];
+#if UNITY_WEBGL && !UNITY_EDITOR
+            WebPlayer.Apply(ref host, ref apiPort, ref gamePort, ref platformPort);
+            WebPlayer.KeepAnswering(HiddenStep);
+#endif
             PlayerPrefs.DeleteKey("pass");
             PlayerPrefs.Save();
             for (int i = 0; i < a.Length - 1; i++)
@@ -330,7 +340,7 @@ namespace ExaltedSanctum.Game
             accountOpen = screen == Screen.Playing && dead == null;
             accountPanel.InWorld = accountOpen;
             status = "";
-            accountPanel.Open(host, user, platform);
+            accountPanel.Open(host, platformPort, user, platform);
             if (accountOpen) { chatOpen = false; KeyboardMouseInput.Typing = true; }
             else screen = Screen.Account;
         }
@@ -344,7 +354,7 @@ namespace ExaltedSanctum.Game
             if (busy) return;
             busy = true; status = "Signing in...";
             var h = host; var p = apiPort;
-            Task.Run(() =>
+            Offload.Run(() =>
             {
                 try
                 {
@@ -370,7 +380,7 @@ namespace ExaltedSanctum.Game
             if (busy) return;
             busy = true; status = "Logging in...";
             var h = host; var p = apiPort; var u = user; var pw = pass;
-            Task.Run(() =>
+            Offload.Run(() =>
             {
                 try
                 {
@@ -406,7 +416,7 @@ namespace ExaltedSanctum.Game
             platform = null; account = null; pass = "";
             Disconnect(); screen = Screen.Login; statusTitle = "Logout";
             busy = true; status = "Signing out...";
-            Task.Run(() =>
+            Offload.Run(() =>
             {
                 var message = "";
                 try { if (session != null) session.Logout(); }
@@ -420,7 +430,7 @@ namespace ExaltedSanctum.Game
             if (busy) return;
             busy = true; status = "Registering...";
             var h = host; var p = apiPort; var u = user; var pw = pass; var em = email;
-            Task.Run(() =>
+            Offload.Run(() =>
             {
                 try
                 {
@@ -436,7 +446,7 @@ namespace ExaltedSanctum.Game
             if (busy || string.IsNullOrEmpty(newName)) return;
             busy = true; status = "Setting name...";
             var h = host; var p = apiPort; var u = user; var pw = pass; var nn = newName;
-            Task.Run(() =>
+            Offload.Run(() =>
             {
                 try
                 {
@@ -488,7 +498,7 @@ namespace ExaltedSanctum.Game
             var h = host; var p = apiPort; var u = user; var pw = pass; var session = platform;
             int ticket = ++refreshTicket;
             charsPanel.Refreshing = true;
-            Task.Run(() =>
+            Offload.Run(() =>
             {
                 AccountInfo refreshed = null; string error = null;
                 try { refreshed = new AccountApi(h, p, session).ListCharacters(u, pw); }
@@ -541,7 +551,7 @@ namespace ExaltedSanctum.Game
             var gameId = pendingGameId;
             var session = platform;
             var generation = connectionGeneration;
-            Task.Run(() =>
+            Offload.Run(() =>
             {
                 GameConnection c = null;
                 try
@@ -550,7 +560,11 @@ namespace ExaltedSanctum.Game
                     var hello = session.WorldHello(gameId);
                     LoadTimes.Mark("ticket came");
                     c = new GameConnection();
+#if UNITY_WEBGL && !UNITY_EDITOR
+                    c.Connect(WebPlayer.GameAddress(gameHost, port), port);
+#else
                     c.Connect(gameHost, port);
+#endif
                     c.Send(hello);
                     LoadTimes.Mark("Hello sent");
                     var connected = c;
@@ -612,6 +626,13 @@ namespace ExaltedSanctum.Game
             return moveArrays[n] ?? (moveArrays[n] = new TimedPosition[n]);
         }
         private readonly int[] levelStatsBefore = new int[LevelStats.Length];
+
+        private void HiddenStep()
+        {
+            if (booting || con == null || NowMs - updateRanMs < 700) return;
+            HandlePackets();
+        }
+        private int updateRanMs, lastRecordMs;
 
         private void HandlePackets()
         {
@@ -679,6 +700,7 @@ namespace ExaltedSanctum.Game
                     KeyboardMouseInput.Typing = false;
                     sidebar.AllowTeleport = m.AllowTeleport;
                     sidebar.AreaMaxPlayers = m.MaxPlayers; sidebar.AreaDifficulty = m.Difficulty;
+                    loadDifficulty = m.Difficulty; loadDifficultyAt = Time.time;
                     data.KeyStars = m.KeyStars;
                     hud.ClearQuests(); hud.EnteredAt = Time.time;
                     sidebar.ResetSocial();
@@ -791,7 +813,7 @@ namespace ExaltedSanctum.Game
                             if (damage > 0)
                             {
                                 combat.ShowDamage(o, damage, hpAfter);
-                                if (o.Info != null && Time.time - combat.LastHitMe > 0.4f) AudioManager.Play(o.Info.HitSound);
+                                if (o.Info != null && Time.time - combat.LastHitMe > 0.4f && HealthChange.HitSoundHeard(o == me, o.Info.IsPlayer, s.Position.X - myPos.x, s.Position.Y - myPos.y)) AudioManager.Play(o.Info.HitSound);
                             }
                         }
                         if (o != me) o.OnTick(new Vector2(s.Position.X, s.Position.Y), t.TickTime, t.TickId, lastTickId, prevFrameMs);
@@ -803,6 +825,8 @@ namespace ExaltedSanctum.Game
                     StepSink(t.TickTime);
                     {
                         int now = NowMs, at = lastFrameMs < 0 ? now : lastFrameMs;
+                        if (at < lastRecordMs) at = lastRecordMs;
+                        lastRecordMs = at;
                         var recs = moveRecords.Records;
                         var walked = MoveArray(recs.Count + 1);
                         for (int i = 0; i < recs.Count; i++) walked[i] = new TimedPosition { Time = recs[i].Time, Position = new Position(recs[i].X, recs[i].Y) };
@@ -855,6 +879,7 @@ namespace ExaltedSanctum.Game
 
                 case AOEPacket aoe:
                     combat.OnAoe(aoe);
+                    con.Send(new AOEAckPacket { Time = NowMs, Position = new Position(myPos.x, myPos.y) });
                     break;
 
                 case DamagePacket dm:
@@ -867,8 +892,8 @@ namespace ExaltedSanctum.Game
                     break;
 
                 case TypedNotificationPacket tn:
-                    Notices.OnTyped(tn, name => { foreach (var o in world.Objects) if (o.Info != null && o.Info.IsPlayer && o.Name == name && WorldView.Current != null) return WorldView.Current.PictureOf(o); return null; });
-                    if (tn.Type == NoticeType.Victory) SendVictoryEmote();
+                    Notices.OnTyped(tn);
+                    if (tn.Type == NoticeType.Victory) { SendVictoryEmote(); hud.OnVictory(tn.Text, mapName); }
                     break;
 
                 case NotificationPacket nt:
@@ -877,6 +902,7 @@ namespace ExaltedSanctum.Game
 
                 case TextPacket tx:
                     LeaveRefused(tx.Name, tx.Stars, tx.Text);
+                    FrameLog.Site("packets:text:leave");
                     if (tx.ObjectId > 0 && sidebar.IsIgnored(tx.ObjectId)) break;
                     if (ChatFromStranger(tx) && (tx.Stars < Options.ChatStars || !Options.Bool("chatAll", true))) break;
                     if (tx.ObjectId != myObjectId && !string.IsNullOrEmpty(tx.Name) && "*#@!".IndexOf(tx.Name[0]) < 0 && !string.IsNullOrEmpty(tx.Recipient))
@@ -884,7 +910,11 @@ namespace ExaltedSanctum.Game
                         if (tx.Recipient == "*Guild*" ? !Options.Bool("chatGuild", true) : tx.Recipient != "*Party*" && !Options.Bool("chatWhisper", true)) break;
                     }
                     if (Options.Bool("filterLanguage", true) && !string.IsNullOrEmpty(tx.CleanText) && tx.ObjectId != myObjectId) tx.Text = tx.CleanText;
-                    AddChat(tx.Name, tx.Text, tx.Recipient, tx.Stars, SpeakerTitle(tx));
+                    FrameLog.Site("packets:text:filters");
+                    string speakerTitle = SpeakerTitle(tx);
+                    FrameLog.Site("packets:text:title");
+                    AddChat(tx.Name, tx.Text, tx.Recipient, tx.Stars, speakerTitle);
+                    FrameLog.Site("packets:text:add");
                     mapEditor.ServerText(tx.Name, tx.Text);
                     if (tx.ObjectId > 0 && tx.BubbleTime > 0 && !string.IsNullOrEmpty(string.IsNullOrEmpty(tx.CleanText) ? tx.Text : tx.CleanText))
                     {
@@ -1241,9 +1271,19 @@ namespace ExaltedSanctum.Game
             }
         }
 
+        private void LateUpdate()
+        {
+            if (cam == null) return;
+            bool sidebarDue = Sidebar.PaintedFrame >= Time.frameCount - 1 && screen == Screen.Playing && me != null && dead == null && !accountOpen
+                && deleteCharacter == null && graveyardCharacter == null && !creating && !mapEditor.Open && !legends.Open && (!menu.Open || menu.Paused)
+                && !ExaltedSanctum.UI.CanvasUi.HidesImmediateUi;
+            WorldView.CutAtSidebar(cam, sidebarDue && !(drunk != null && drunk.enabled) && !(motionBlur != null && motionBlur.enabled));
+        }
+
         private void Update()
         {
             if (booting) return;
+            updateRanMs = NowMs;
             if (Options.Down(Act.Fullscreen) && !KeyboardMouseInput.Typing) VideoSettings.ToggleFullscreen();
 
             prevFrameMs = WorldObject.FrameMs;
@@ -1520,6 +1560,7 @@ namespace ExaltedSanctum.Game
             loadTitle = string.IsNullOrEmpty(title) ? "Exalted Sanctum" : title;
             loadTip = Tips[UnityEngine.Random.Range(0, Tips.Length)];
             loadStarted = Time.time; loadTextHeld = 0f;
+            loadDifficulty = -1;
             mapLoad.Reset();
         }
 
@@ -1579,18 +1620,12 @@ namespace ExaltedSanctum.Game
                 float titleA, titleDy, tipA, tipDy;
                 LoadTextRise(shown, H, out titleA, out titleDy, out tipA, out tipDy);
                 UiText.Flat(new Rect(0, H * 0.59f - 30f * u + titleDy, W, 60f * u), loadTitle, title, new Color(0xFC / 255f, 0xC2 / 255f, 0f, alpha * titleA));
-                bool dungeon = !(loadTitle == "Nexus" || loadTitle == "Vault" || loadTitle == "Exalted Sanctum" || Hud.IsRealm(loadTitle) || loadTitle.StartsWith("Guild"));
                 float tipY = H * 0.654f - 20f * u;
-                if (dungeon)
+                if (loadDifficulty > 0)
                 {
-                    int filled = Mathf.Min(10, (int)((elapsed - textDelay) * 2.5f));
-                    for (int i = 0; i < 10; i++)
-                    {
-                        GUI.color = i < filled ? new Color(0.85f, 0.85f, 0.85f, alpha) : new Color(0.2f, 0.2f, 0.2f, alpha);
-                        GuiBatch.DrawTexture(new Rect(W / 2f - 110f + i * 22f, tipY + 2f, 16f, 16f), white);
-                    }
-                    GUI.color = old;
-                    tipY += 28f;
+                    float rowY = H * 0.59f + titleDy + LoadRowBelowTitle * cu;
+                    LoadDifficultyRow(new Vector2(W / 2f, rowY), cu, loadDifficulty / 1000f, Time.time - Mathf.Max(loadDifficultyAt, loadStarted + textDelay), alpha);
+                    tipY = rowY + LoadTipBelowRow * cu - 20f * u;
                 }
                 if (Options.Bool("protips", true)) UiText.Flat(new Rect(0, tipY + tipDy, W, 40f * u), loadTip, tip, new Color(0.773f, 0.773f, 0.773f, alpha * tipA));
             }
@@ -1625,11 +1660,11 @@ namespace ExaltedSanctum.Game
         private void FetchFameDetails(DeathInfo info, int accountId, int charId)
         {
             var h = host; var p = apiPort;
-            Task.Run(() =>
+            Offload.Run(() =>
             {
                 for (int attempt = 0; attempt < 6; attempt++)
                 {
-                    System.Threading.Thread.Sleep(attempt == 0 ? 400 : 900);
+                    Offload.Sleep(attempt == 0 ? 400 : 900);
                     try
                     {
                         var d = new AccountApi(h, p).GetFame(accountId, charId);
@@ -1787,7 +1822,7 @@ namespace ExaltedSanctum.Game
             }
             busy = true; status = ""; refreshTicket++;
             var charId = deleteCharacter.Id; var name = user; var session = platform; var serverHost = host; var port = apiPort;
-            Task.Run(() =>
+            Offload.Run(() =>
             {
                 string error = null; AccountInfo refreshed = null; bool deleted = false;
                 try
@@ -1796,10 +1831,11 @@ namespace ExaltedSanctum.Game
                     if (currentDelete)
                     {
                         var timeout = System.Diagnostics.Stopwatch.StartNew();
+                        int polls = 0;
                         while (api.ListCharacters(name, null).ActiveCharacterId != 0)
                         {
-                            if (timeout.ElapsedMilliseconds > 5000) throw new InvalidOperationException("The character is still leaving the world. Please try again.");
-                            System.Threading.Thread.Sleep(100);
+                            if (timeout.ElapsedMilliseconds > 5000 || ++polls > 50) throw new InvalidOperationException("The character is still leaving the world. Please try again.");
+                            Offload.Sleep(100);
                         }
                     }
                     error = api.DeleteCharacter(name, charId); deleted = error == null;
@@ -1832,7 +1868,7 @@ namespace ExaltedSanctum.Game
             graveyardCharacter = character; graveyardExpanded = false; graveyardDetails = null; graveyardLoading = true; graveyardError = ""; graveyardScroll = Vector2.zero;
             KeyboardMouseInput.Typing = true;
             var accountId = account.AccountId; var serverHost = host; var port = apiPort;
-            Task.Run(() =>
+            Offload.Run(() =>
             {
                 FameDetails details = null; string error = null;
                 try { details = new AccountApi(serverHost, port).GetFame(accountId, character.Id); }
@@ -1981,6 +2017,8 @@ namespace ExaltedSanctum.Game
             DeathUi.Fill(new Rect(0, 0, UnityEngine.Screen.width, UnityEngine.Screen.height), new Color(0.42f, 0.42f, 0.42f, 0.55f * tint));
         }
 
+        private Material screenTintMat;
+
         private void DrawHud(bool frozen = false)
         {
             var lbl = GUI.skin.label;
@@ -1990,10 +2028,21 @@ namespace ExaltedSanctum.Game
             FrameLog.Site("hud:goldinput");
             if (Time.time < Particles.ScreenTintEnd && Event.current.type == EventType.Repaint)
             {
-                var old = GUI.color;
-                GUI.color = Particles.ScreenTint;
-                GuiBatch.DrawTexture(new Rect(0, 0, UnityEngine.Screen.width - Sidebar.PixelWidth, UnityEngine.Screen.height), Texture2D.whiteTexture);
-                GUI.color = old;
+                var view = new Rect(0, 0, UnityEngine.Screen.width - Sidebar.PixelWidth, UnityEngine.Screen.height);
+                if (screenTintMat == null) { var sh = Shader.Find("ExaltedSanctum/GUI Multiply"); if (sh != null) screenTintMat = new Material(sh); }
+                if (screenTintMat != null)
+                {
+                    GuiBatch.Flush();
+                    screenTintMat.SetColor("_Color", Particles.ScreenMultiplier);
+                    Graphics.DrawTexture(view, Texture2D.whiteTexture, screenTintMat);
+                }
+                else
+                {
+                    var old = GUI.color;
+                    GUI.color = Particles.ScreenTint;
+                    GuiBatch.DrawTexture(view, Texture2D.whiteTexture);
+                    GUI.color = old;
+                }
             }
             FrameLog.Begin(FrameLog.GuiHud);
             var oldMatrix = GUI.matrix;
@@ -2018,6 +2067,7 @@ namespace ExaltedSanctum.Game
             FrameLog.Site("hud:stats");
             hud.DrawQuestMarker(cam, questObj);
             FrameLog.Site("hud:quest");
+            hud.DrawStrangerArrows(cam, world.Players, me);
             hud.DrawPartyArrows(cam, sidebar.PartyMembers());
             FrameLog.Site("hud:party");
             FrameLog.End(FrameLog.GuiHud);
@@ -2359,4 +2409,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

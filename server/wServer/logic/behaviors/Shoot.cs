@@ -22,11 +22,30 @@ namespace wServer.logic.behaviors
             return host.HasConditionEffect(ConditionEffects.Dazed) ? (count + 1) / 2 : count;
         }
 
-        public static int Cut(Entity host, int count, double gap, bool aimed, ref double first)
+        public static int Cut(Entity host, int count, double gap, bool turning, ref double first)
         {
             int left = Shots(host, count);
-            if (aimed) first += gap*(count - left)/2;
+            if (left < count) first += gap*(turning ? count/2 - left + 1 : (count - left)/2.0);
             return left;
+        }
+
+        public static void Send(Entity host, ProjectileDesc desc, int dmg, RealmTime time, Position pos, double first, double gap, int count,
+            bool turning = false)
+        {
+            if (host.Owner == null) return;
+            int shots = Cut(host, count, gap, turning, ref first);
+            byte prjId = 0;
+            for (int i = 0; i < shots; i++)
+            {
+                Projectile prj = host.CreateProjectile(desc, host.ObjectType, dmg, time.tickTimes, pos, (float)(first + gap*i));
+                host.Owner.EnterWorld(prj);
+                if (i == 0) prjId = prj.ProjectileId;
+            }
+            host.Owner.BroadcastPacket(new MultiShootPacket
+            {
+                BulletId = prjId, OwnerId = host.Id, Position = pos, Angle = (float)first, Damage = (short)dmg,
+                BulletType = (byte)desc.BulletType, AngleIncrement = (float)gap, NumShots = (byte)shots,
+            }, null);
         }
     }
 
@@ -175,7 +194,8 @@ namespace wServer.logic.behaviors
                 ProjectileDesc desc = host.ObjectDesc.ProjectileById(projectileIndex);
                 if (desc != null && (player != null || defaultAngle != null || fixedAngle != null))
                 {
-                    ShotStart.Fire(host, desc, prjPos => Emit(host, time, desc, player, prjPos));
+                    if (ShotStart.Deferred(host, desc)) FireAfterMove(host, time, desc, player);
+                    else Emit(host, time, desc, player, host.ShotOrigin);
                     Fired(host, player);
                 }
                 int next = coolDown.Next(Random);
@@ -184,6 +204,11 @@ namespace wServer.logic.behaviors
             }
 
             ss.Cool = cool;
+        }
+
+        private void FireAfterMove(Entity host, RealmTime time, ProjectileDesc desc, Entity player)
+        {
+            ShotStart.Fire(host, desc, prjPos => Emit(host, time, desc, player, prjPos));
         }
 
         private void Emit(Entity host, RealmTime time, ProjectileDesc desc, Entity player, Position prjPos)
@@ -202,7 +227,7 @@ namespace wServer.logic.behaviors
             dmg = Enemy.ScaleShot(host, dmg);
 
             double startAngle = a - shootAngle*(count - 1)/2;
-            int shots = DazedVolley.Cut(host, count, shootAngle, fixedAngle == null && player != null, ref startAngle);
+            int shots = DazedVolley.Cut(host, count, shootAngle, false, ref startAngle);
             byte prjId = 0;
             for (int i = 0; i < shots; i++)
             {
@@ -315,4 +340,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

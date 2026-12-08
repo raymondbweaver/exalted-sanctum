@@ -31,7 +31,26 @@ namespace wServer.networking
         public void Read(Client client, byte[] body, int offset, int len)
         {
             WireBytes = len;
-            Read(new NReader(new MemoryStream(body)));
+            var r = bodyReader;
+            if (r == null || r.Busy) { Read(new NReader(new MemoryStream(body, offset, len))); return; }
+            r.Busy = true;
+            try
+            {
+                r.Body.Reset(body, offset, len);
+                Read(r.Reader);
+            }
+            finally { r.Body.Reset(null, 0, 0); r.Busy = false; }
+        }
+
+        [ThreadStatic] private static BodyReader bodyReaderOfThread;
+        private static BodyReader bodyReader { get { return bodyReaderOfThread ?? (bodyReaderOfThread = new BodyReader()); } }
+
+        private sealed class BodyReader
+        {
+            public readonly BodyStream Body = new BodyStream();
+            public readonly NReader Reader;
+            public bool Busy;
+            public BodyReader() { Reader = new NReader(Body); }
         }
 
         public int Write(Client client, byte[] buff, int offset)
@@ -73,6 +92,63 @@ namespace wServer.networking
         }
     }
 
+    internal sealed class BodyStream : Stream
+    {
+        private byte[] buf;
+        private int start, end, pos;
+
+        public void Reset(byte[] array, int offset, int count)
+        {
+            buf = array;
+            start = pos = offset;
+            end = offset + count;
+        }
+
+        public override bool CanRead { get { return true; } }
+        public override bool CanSeek { get { return true; } }
+        public override bool CanWrite { get { return false; } }
+        public override long Length { get { return end - start; } }
+        public override long Position
+        {
+            get { return pos - start; }
+            set { if (value < 0) throw new ArgumentOutOfRangeException("value"); pos = (int) Math.Min(end, start + value); }
+        }
+
+        public override int Read(byte[] buffer, int offset, int count)
+        {
+            int n = Math.Min(count, end - pos);
+            if (n <= 0) return 0;
+            Buffer.BlockCopy(buf, pos, buffer, offset, n);
+            pos += n;
+            return n;
+        }
+
+        public override int Read(Span<byte> buffer)
+        {
+            int n = Math.Min(buffer.Length, end - pos);
+            if (n <= 0) return 0;
+            new ReadOnlySpan<byte>(buf, pos, n).CopyTo(buffer);
+            pos += n;
+            return n;
+        }
+
+        public override int ReadByte()
+        {
+            return pos < end ? buf[pos++] : -1;
+        }
+
+        public override long Seek(long offset, SeekOrigin origin)
+        {
+            long at = origin == SeekOrigin.Begin ? offset : origin == SeekOrigin.Current ? Position + offset : Length + offset;
+            Position = at;
+            return Position;
+        }
+
+        public override void Flush() { }
+        public override void SetLength(long value) { throw new NotSupportedException(); }
+        public override void Write(byte[] buffer, int offset, int count) { throw new NotSupportedException(); }
+    }
+
     public sealed class PacketBuffer
     {
         public readonly byte[] Array;
@@ -108,4 +184,4 @@ namespace wServer.networking
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

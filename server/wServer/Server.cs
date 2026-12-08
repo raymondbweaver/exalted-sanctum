@@ -12,24 +12,45 @@ namespace wServer
     {
         private static readonly ILog log = LogManager.GetLogger(typeof (Server));
 
-        public Server(RealmManager manager, int port)
+        public Server(RealmManager manager, int port, bool webSocket = false)
         {
             this.port = port;
+            this.webSocket = webSocket;
             Socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
             Manager = manager;
         }
 
         readonly int port;
+        private volatile bool closed;
+        readonly bool webSocket;
 
         public Socket Socket { get; private set; }
         public RealmManager Manager { get; private set; }
 
         public void Start()
         {
-            log.Info("Starting server...");
+            log.Info(webSocket ? "Starting the WebSocket listener on port " + port + "..." : "Starting server...");
             Socket.Bind(new IPEndPoint(IPAddress.Any, port));
             Socket.Listen(0xff);
             Socket.BeginAccept(Listen, null);
+        }
+
+        public bool TryStart()
+        {
+            try
+            {
+                Socket.Bind(new IPEndPoint(IPAddress.Any, port));
+                Socket.Listen(0xff);
+                Socket.BeginAccept(Listen, null);
+                return true;
+            }
+            catch (SocketException) { Socket.Close(); return false; }
+        }
+
+        public void StopListening()
+        {
+            closed = true;
+            Socket.Close();
         }
 
         private void Listen(IAsyncResult ar)
@@ -45,14 +66,18 @@ namespace wServer
             {
                 return;
             }
+            catch (SocketException) when (closed)
+            {
+                return;
+            }
             if (cliSkt != null)
-                TlsFront.Accept(Manager, cliSkt);
+                TlsFront.Accept(Manager, cliSkt, webSocket);
         }
 
-        internal static void Start(RealmManager manager, Socket skt, string remoteAddress, System.Net.Security.SslStream ssl = null)
+        internal static void Start(RealmManager manager, Socket skt, string remoteAddress, System.IO.Stream ssl = null, string how = null)
         {
             var client = new Client(manager, skt, remoteAddress, ssl);
-            log.InfoFormat("Accepted conn {0} from {1}{2}", client.ConnId, client.RemoteAddress, remoteAddress != null ? " (TLS)" : "");
+            log.InfoFormat("Accepted conn {0} from {1}{2}", client.ConnId, client.RemoteAddress, how != null ? " (" + how + ")" : remoteAddress != null ? " (TLS)" : "");
             client.BeginProcess();
         }
 
@@ -61,8 +86,9 @@ namespace wServer
             log.Info("Stoping server...");
             foreach (Client i in Manager.Clients.Values.ToArray())
                 i.Disconnect("server stopping");
+            closed = true;
             Socket.Close();
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

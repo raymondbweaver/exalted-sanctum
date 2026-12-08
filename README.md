@@ -77,15 +77,11 @@ The server's database user is `exaltedsanctum`; you choose its password. Pick on
 
 1. Copy `server\setup\01-create-db-and-user.sql.example` to `server\setup\01-create-db-and-user.sql` (same folder, without `.example`)
    and replace `CHANGE_ME` in it with your password. That file is ignored by git, so your password stays on your PC.
-2. Run it as root, then import the empty game database. The `mariadb.exe` client is in MariaDB's `bin` folder; adjust the version in
-   the path if yours differs. Each command asks for the root password you chose at install:
+2. Run it as root. It makes the empty game database and the user, and it is the only SQL you run by hand. The `mariadb.exe` client is
+   in MariaDB's `bin` folder; adjust the version in the path if yours differs. It asks for the root password you chose at install:
 
 ```powershell
 & "C:\Program Files\MariaDB 13.0\bin\mariadb.exe" -u root -p < server\setup\01-create-db-and-user.sql
-```
-
-```powershell
-& "C:\Program Files\MariaDB 13.0\bin\mariadb.exe" -u root -p rotmg < server\db\rotmg.sql
 ```
 
 3. Turn SQL strict mode off, permanently. The server inserts rows without every column, which strict mode refuses. Open
@@ -96,8 +92,8 @@ The server's database user is `exaltedsanctum`; you choose its password. Pick on
 sql_mode=
 ```
 
-The world server adds the newer tables and columns itself the first time it starts, so an import of `rotmg.sql` is all the schema you
-need. Keep MariaDB listening on `127.0.0.1` only (the install default); the servers connect locally.
+The servers make every table and column themselves the first time they start (the numbered files in `server\db\migrations`, each
+applied once and recorded in the `schema_version` table), so there is nothing to import. Keep MariaDB listening on `127.0.0.1` only (the install default); the servers connect locally.
 
 ## 5. Put your password in the two cfg files
 
@@ -285,8 +281,7 @@ The server is written to be played over the internet, and these are the rules it
 | `get-exalt-assets.py` | Step 3: fills the clone with Exalt's pictures, sounds and data from your installed Exalt client. |
 | `exalt-templates\` | What that script works from: the recipes (`assets.json`) and the game data templates (`data\*.xml.tpl`: this project's edits, with a marker where an entry comes from the client as it is). |
 | `server\db\data\` | The game data (`*.xml`): this project's own files, plus the `exalt_*.xml` that step 3 writes. `scripts\sync-data.ps1` copies it next to the built servers. |
-| `server\db\rotmg.sql` | The empty database to import once. |
-| `server\db\schema\` | Tables and columns the world server adds at start. |
+| `server\db\migrations\` | Every table and column, as numbered files the servers apply once each at start (`schema_version` records them). |
 | `server\maps\` | The Realm and the dungeon maps. |
 | `server\deploy\` | `start.ps1`, `stop.ps1`, `run-server.cmd` and `install-service.ps1`, copied beside the exes by the build. |
 | `server\ServiceHost\` | The Windows service. |

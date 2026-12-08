@@ -166,12 +166,20 @@ namespace ExaltedSanctum.Game
 
         private List<MarketOffer> MarketShown()
         {
+            int filters = 0;
+            for (int i = 0; i < marketFilter.Length; i++) if (marketFilter[i]) filters |= 1 << i;
+            if (shownCache != null && ReferenceEquals(shownFrom, marketOffers) && shownSort == marketSort && shownFilters == filters) return shownCache;
             var shown = marketOffers.Where(MarketShows).ToList();
             if (marketSort == 1) shown.Sort((a, b) => a.Id.CompareTo(b.Id));
             else if (marketSort == 2) shown.Sort((a, b) => { int c = string.Compare(FirstName(a), FirstName(b), StringComparison.OrdinalIgnoreCase); return c != 0 ? c : b.Id.CompareTo(a.Id); });
             else shown.Sort((a, b) => b.Id.CompareTo(a.Id));
-            return shown;
+            shownFrom = marketOffers; shownSort = marketSort; shownFilters = filters; shownPages = null;
+            return shownCache = shown;
         }
+        private List<MarketOffer> shownCache, shownFrom;
+        private int shownSort, shownFilters;
+        private List<int> shownPages;
+        private float shownRoom;
 
         private static int MarketLines(MarketOffer o) { return Mathf.Max(1, (Mathf.Min(o.OfferItems.Length, Market.MaxItems) + 3) / 4, (Mathf.Min(o.RequestItems.Length, Market.MaxItems) + 3) / 4); }
         private static float MarketRowHeight(MarketOffer o) { return 10f + MarketLines(o) * MarketCell; }
@@ -371,7 +379,9 @@ namespace ExaltedSanctum.Game
             float top = list.y + 6f;
             if (marketTab == 2) { DrawMarketSearchRow(new Rect(list.x + 8f, top, list.width - 16f, 30f), mouse, e); top += MarketSearchRow; }
             var shown = MarketShown();
-            var pages = MarketPages(shown, list.yMax - 6f - top);
+            float room = list.yMax - 6f - top;
+            if (shownPages == null || shownRoom != room) { shownPages = MarketPages(shown, room); shownRoom = room; }
+            var pages = shownPages;
             if (list.Contains(mouse) && e.type == EventType.ScrollWheel) { marketPage += e.delta.y > 0 ? 1 : -1; e.Use(); }
             marketPageCount = pages.Count;
             marketPage = Mathf.Clamp(marketPage, 0, pages.Count - 1);
@@ -633,4 +643,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

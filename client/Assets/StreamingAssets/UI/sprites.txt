@@ -42,6 +42,7 @@ difficulty_filled	50	0 0 0 0
 character_classRank_star	150	0 0 0 0
 clock_icon	100	0 0 0 0
 quests_checkbox	100	3 3 3 3
+quests_checkbox_done_mask	100	3 3 3 3
 quests_arrow_bordered	40	0 0 0 0
 tooltip_separateLine	150	2 0 2 0
 tooltip_character_statFrame	150	9 8 8 8

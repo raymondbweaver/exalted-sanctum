@@ -151,6 +151,7 @@ namespace ExaltedSanctum.Protocol
         {
             if (session != null) form = form.Where(kv => kv.Key != "password").ToDictionary(kv => kv.Key, kv => kv.Value);
             var body = Encoding.UTF8.GetBytes(string.Join("&", form.Select(kv => Uri.EscapeDataString(kv.Key) + "=" + Uri.EscapeDataString(kv.Value ?? ""))));
+            if (HttpHook.Send != null) return HookedPost(path, body);
             var req = (HttpWebRequest)WebRequest.Create(baseUrl + path);
             if (validator != null) req.ServerCertificateValidationCallback = validator;
             req.Method = "POST";
@@ -183,6 +184,26 @@ namespace ExaltedSanctum.Protocol
                     ? "The upload stalled after " + sent / 1024 + " of " + body.Length / 1024 + " KB (no progress for " + timeout / 1000 + " s). Check the connection and save again."
                     : "The server did not answer within " + timeout / 1000 + " s after the upload (" + body.Length / 1024 + " KB). The map may or may not have been saved; open the list to see.", ex);
             }
+        }
+
+        private string HookedPost(string path, byte[] body)
+        {
+            int timeout = TimeoutFor(TimeoutMs, body.Length, MinBytesPerSecond);
+            var reply = HttpHook.Send(new HttpCall
+            {
+                Method = "POST", Url = baseUrl + path, ContentType = "application/x-www-form-urlencoded", Body = body, TimeoutMs = timeout,
+                Bearer = session != null ? session.AccessToken : null
+            });
+            if (reply.Status == 200)
+            {
+                if (Progress != null) Progress(body.Length, body.Length);
+                if (reply.Body == null) return "";
+                using (var rdr = new StreamReader(new MemoryStream(reply.Body), Encoding.UTF8)) return rdr.ReadToEnd();
+            }
+            if (reply.TimedOut)
+                throw new IOException("The server did not answer within " + timeout / 1000 + " s (" + body.Length / 1024 + " KB sent or being sent). If this was a map save, open the list to see whether it was saved.");
+            throw new IOException(reply.Status == 0 ? "The account service at " + baseUrl + " did not answer (" + (reply.Error ?? "no reply") + ")."
+                : "The account service answered " + reply.Status + " for " + path + ".");
         }
 
         public string Register(string guid, string newName, string newPassword, string email)
@@ -472,4 +493,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

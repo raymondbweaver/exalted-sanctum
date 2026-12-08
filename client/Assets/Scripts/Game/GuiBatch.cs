@@ -8,6 +8,7 @@ namespace ExaltedSanctum.Game
         private struct Quad
         {
             public float X0, Y0, X1, Y1, U0, V0, U1, V1, Z; public Color C;
+            public bool Turned; public float X2, Y2, X3, Y3;
         }
 
         private sealed class Run
@@ -101,6 +102,44 @@ namespace ExaltedSanctum.Game
         }
 
         public static void DrawTextureWithTexCoords(Rect r, Texture t, Rect uv) { Add(r, t, uv); }
+
+        private static readonly Vector2[] corners = new Vector2[4];
+        public static void DrawTextureRotated(Rect r, Texture t, float angle, Vector2 pivot)
+        {
+            if (t == null || Event.current == null || Event.current.type != EventType.Repaint) return;
+            Stale();
+            var m = GUI.matrix;
+            bool keep = Keeping && m.m01 == 0f && m.m10 == 0f && m.m00 > 0f && m.m11 > 0f && r.width >= 0f && r.height >= 0f && GUI.enabled && ClipDepth() == 0 && Material() != null
+                && !NoCamera();
+            float rad = angle * Mathf.Deg2Rad, cos = Mathf.Cos(rad), sin = Mathf.Sin(rad);
+            var c = corners;
+            float xMin = float.MaxValue, yMin = float.MaxValue, xMax = float.MinValue, yMax = float.MinValue;
+            for (int i = 0; i < 4; i++)
+            {
+                float lx = i == 0 || i == 3 ? r.xMin : r.xMax, ly = i < 2 ? r.yMin : r.yMax;
+                float sx = m.m00 * lx + m.m03 - pivot.x, sy = m.m11 * ly + m.m13 - pivot.y;
+                c[i] = new Vector2(pivot.x + sx * cos - sy * sin, pivot.y + sx * sin + sy * cos);
+                xMin = Mathf.Min(xMin, c[i].x); yMin = Mathf.Min(yMin, c[i].y); xMax = Mathf.Max(xMax, c[i].x); yMax = Mathf.Max(yMax, c[i].y);
+            }
+            float sw = UnityEngine.Screen.width, sh = UnityEngine.Screen.height;
+            if (keep && (xMax <= 0f || yMax <= 0f || xMin >= sw || yMin >= sh)) { Skipped++; return; }
+            if (!keep || xMin < 0f || yMin < 0f || xMax > sw || yMax > sh)
+            {
+                Flush();
+                GUIUtility.RotateAroundPivot(angle, pivot);
+                GUI.DrawTexture(r, t);
+                GUI.matrix = m;
+                Direct++;
+                return;
+            }
+            var q = new Quad { Turned = true, X0 = c[0].x, Y0 = c[0].y, X1 = c[1].x, Y1 = c[1].y, X2 = c[2].x, Y2 = c[2].y, X3 = c[3].x, Y3 = c[3].y,
+                U0 = 0f, U1 = 1f, V0 = 0f, V1 = 1f, C = Bytes(GUI.color) };
+            var array = GuiAtlas.Map(t, LastTexture(), out q.Z);
+            if (array != null) t = array;
+            refs.Add(quads.Count);
+            quads.Add(q);
+            if (Place(Rect.MinMaxRect(Mathf.Floor(xMin), Mathf.Floor(yMin), Mathf.Ceil(xMax), Mathf.Ceil(yMax)), false, t, 0, false)) Batched++;
+        }
 
         private static void Add(Rect r, Texture t, Rect uv)
         {
@@ -249,6 +288,22 @@ namespace ExaltedSanctum.Game
         private static void Emit(Quad q, float H, bool slice)
         {
             GL.Color(q.C);
+            if (q.Turned)
+            {
+                if (slice)
+                {
+                    GL.TexCoord3(q.U0, q.V1, q.Z); GL.Vertex3(q.X0, H - q.Y0, 0f);
+                    GL.TexCoord3(q.U1, q.V1, q.Z); GL.Vertex3(q.X1, H - q.Y1, 0f);
+                    GL.TexCoord3(q.U1, q.V0, q.Z); GL.Vertex3(q.X2, H - q.Y2, 0f);
+                    GL.TexCoord3(q.U0, q.V0, q.Z); GL.Vertex3(q.X3, H - q.Y3, 0f);
+                    return;
+                }
+                GL.TexCoord2(q.U0, q.V1); GL.Vertex3(q.X0, H - q.Y0, 0f);
+                GL.TexCoord2(q.U1, q.V1); GL.Vertex3(q.X1, H - q.Y1, 0f);
+                GL.TexCoord2(q.U1, q.V0); GL.Vertex3(q.X2, H - q.Y2, 0f);
+                GL.TexCoord2(q.U0, q.V0); GL.Vertex3(q.X3, H - q.Y3, 0f);
+                return;
+            }
             if (slice)
             {
                 GL.TexCoord3(q.U0, q.V1, q.Z); GL.Vertex3(q.X0, H - q.Y0, 0f);
@@ -442,4 +497,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

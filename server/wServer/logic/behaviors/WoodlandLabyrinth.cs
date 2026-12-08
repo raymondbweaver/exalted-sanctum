@@ -54,7 +54,7 @@ namespace wServer.logic.behaviors
                 {
                     EffectType = EffectType.Throw,
                     Color = new ARGB(ThrowColour),
-                    TargetId = host.Id,
+                    TargetId = host.Id, PosB = new Position { X = host.X, Y = host.Y },
                     PosA = new Position { X = x + 0.5f, Y = y + 0.5f },
                     Duration = Landing / 1000f
                 }, null);
@@ -276,7 +276,7 @@ namespace wServer.logic.behaviors
             {
                 EffectType = EffectType.Throw,
                 Color = new ARGB(0xff008000),
-                TargetId = host.Id,
+                TargetId = host.Id, PosB = new Position { X = host.X, Y = host.Y },
                 PosA = target,
                 Duration = Flight / 1000f
             }, null);
@@ -393,4 +393,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

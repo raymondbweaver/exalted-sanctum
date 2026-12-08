@@ -33,15 +33,15 @@ namespace wServer.networking
             NetworkHandler.HelloTimeoutMs = Math.Max(1000, settings.GetValue<int>("helloTimeoutMs", "15000"));
             TransportLimits.Configure(settings);
             requireTls = settings.GetValue<bool>("requireTls", "false");
+            handshakeMs = Math.Max(1000, settings.GetValue<int>("tlsHandshakeMs", "10000"));
+            maxHandshakes = Math.Max(1, settings.GetValue<int>("maxHandshakes", "64"));
+            maxPerAddress = Math.Max(1, settings.GetValue<int>("maxHandshakesPerAddress", "8"));
             if (!settings.GetValue<bool>("tls", "false"))
             {
                 if (requireTls) throw new InvalidOperationException("wServer.cfg says requireTls:true but tls:false: nobody could connect; turn tls on or requireTls off");
                 log.Info("TLS off (wServer.cfg tls:false): the game port takes plain connections from loopback and the home network only");
                 return;
             }
-            handshakeMs = Math.Max(1000, settings.GetValue<int>("tlsHandshakeMs", "10000"));
-            maxHandshakes = Math.Max(1, settings.GetValue<int>("maxHandshakes", "64"));
-            maxPerAddress = Math.Max(1, settings.GetValue<int>("maxHandshakesPerAddress", "8"));
             var loaded = ServerCertificate.Load(Environment.CurrentDirectory, settings.GetValue<string>("certificate", ""),
                 settings.GetValue<string>("certificateKey", ""), settings.GetValue<string>("certificatePassword", ""));
             if (loaded == null) throw new InvalidOperationException("wServer.cfg says tls:true but names no certificate");
@@ -51,7 +51,7 @@ namespace wServer.networking
                 requireTls ? "refused (requireTls:true)" : "allowed from loopback and the home network only", handshakeMs, maxHandshakes, maxPerAddress);
         }
 
-        public static void Accept(RealmManager manager, Socket skt)
+        public static void Accept(RealmManager manager, Socket skt, bool webSocket = false)
         {
             if (!Enabled)
             {
@@ -62,10 +62,11 @@ namespace wServer.networking
                     try { skt.Close(); } catch (Exception) { }
                     return;
                 }
+                if (webSocket) { PlainWebSocket(new Peek { Manager = manager, Socket = skt, Remote = RemoteOf(skt), Address = address, WebSocket = true }); return; }
                 Server.Start(manager, skt, null);
                 return;
             }
-            var peek = new Peek { Manager = manager, Socket = skt, Remote = RemoteOf(skt), Address = AddressOf(skt) };
+            var peek = new Peek { Manager = manager, Socket = skt, Remote = RemoteOf(skt), Address = AddressOf(skt), WebSocket = webSocket };
             try
             {
                 peek.Timer = new Timer(_ => peek.TimedOut(), null, PeekTimeoutMs, Timeout.Infinite);
@@ -116,7 +117,7 @@ namespace wServer.networking
         private static long refusedLogAt = long.MinValue / 2;
         private static int refusedQuiet;
 
-        private static void LogRefused(string line)
+        internal static void LogRefused(string line)
         {
             lock (refusedLock)
             {
@@ -134,6 +135,7 @@ namespace wServer.networking
             public Socket Socket;
             public string Remote;
             public IPAddress Address;
+            public bool WebSocket;
             public readonly byte[] Buffer = new byte[1];
             public Timer Timer;
             private int done, permit;
@@ -199,7 +201,14 @@ namespace wServer.networking
                 peek.Close();
                 return;
             }
+            if (peek.WebSocket) { PlainWebSocket(peek); return; }
             Server.Start(peek.Manager, peek.Socket, null);
+        }
+
+        private static void PlainWebSocket(Peek peek)
+        {
+            if (!peek.TakePermit()) { peek.Close(); return; }
+            WebSocketFront.Upgrade(peek.Manager, peek.Socket, peek.Remote, new NetworkStream(peek.Socket, true), false, peek.ReleasePermit, handshakeMs);
         }
 
         private static void Handshake(Peek peek)
@@ -264,9 +273,14 @@ namespace wServer.networking
                 return;
             }
             if (!link.ClaimHandshake()) return;
+            if (link.Peek.WebSocket)
+            {
+                WebSocketFront.Upgrade(link.Peek.Manager, link.Peek.Socket, link.Peek.Remote, link.Ssl, true, link.Peek.ReleasePermit, handshakeMs);
+                return;
+            }
             link.Peek.ReleasePermit();
             Server.Start(link.Peek.Manager, link.Peek.Socket, link.Peek.Remote, link.Ssl);
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

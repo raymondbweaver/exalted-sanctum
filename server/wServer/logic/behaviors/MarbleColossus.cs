@@ -80,16 +80,16 @@ namespace wServer.logic.behaviors
 
         public static void Flash(Entity host, float period, float cycles, uint colour) { LibraryShots.Flash(host, period, cycles, colour); }
 
-        public static void FireFrom(Entity host, RealmTime time, int id, double x, double y, double startDeg, int count, double gapDeg, bool aimed = false)
+        public static void FireFrom(Entity host, RealmTime time, int id, double x, double y, double startDeg, int count, double gapDeg)
         {
             if (host.Owner == null) return;
             double centre = startDeg + gapDeg * (count - 1) / 2;
-            ShootVolleys.Fire(host, time, new Position { X = (float) x, Y = (float) y }, centre * Math.PI / 180, id, count, gapDeg, aimed);
+            ShootVolleys.Fire(host, time, new Position { X = (float) x, Y = (float) y }, centre * Math.PI / 180, id, count, gapDeg);
         }
 
-        public static void Fire(Entity host, RealmTime time, int id, double startDeg, int count, double gapDeg, bool aimed = false)
+        public static void Fire(Entity host, RealmTime time, int id, double startDeg, int count, double gapDeg)
         {
-            FireFrom(host, time, id, host.X, host.Y, startDeg, count, gapDeg, aimed);
+            FireFrom(host, time, id, host.X, host.Y, startDeg, count, gapDeg);
         }
 
         public static bool Aimed(Entity host, RealmTime time, int id, int count, double gapDeg, double offsetDeg = 0)
@@ -97,7 +97,7 @@ namespace wServer.logic.behaviors
             Entity p = host.GetNearestEntity(Range, null);
             if (p == null) return false;
             double a = Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI + offsetDeg;
-            Fire(host, time, id, a - gapDeg * (count - 1) / 2, count, gapDeg, true);
+            Fire(host, time, id, a - gapDeg * (count - 1) / 2, count, gapDeg);
             return true;
         }
 
@@ -1118,4 +1118,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -40,11 +40,12 @@ int sitePort = int.TryParse(Cfg("sitePort"), out var parsedSite) ? parsedSite : 
 int siteHttpPort = int.TryParse(Cfg("siteHttpPort"), out var parsedSiteHttp) && sitePort > 0 ? parsedSiteHttp : 0;
 int worldPort = int.TryParse(Cfg("svr0Port"), out var parsedWorld) ? parsedWorld : 2050;
 var siteFolder = Path.GetFullPath(builder.Configuration["Site:Folder"] ?? Path.Combine(Path.GetDirectoryName(serverConfig)!, "site"), builder.Environment.ContentRootPath);
+var play = new PlayServer(siteFolder, builder.Configuration, publicHost);
 SiteServer? site = null;
 if (sitePort > 0)
 {
     site = new SiteServer(sitePort, siteHttpPort, serverCertificate != null, siteFolder, publicHost, accountPort, worldPort, httpsPort,
-        new Uri((builder.Configuration["Urls"] ?? "http://127.0.0.1:8090").Split(';')[0]).Port);
+        new Uri((builder.Configuration["Urls"] ?? "http://127.0.0.1:8090").Split(';')[0]).Port, play);
 }
 if (lanAddress != null || serverCertificate != null || site != null)
 {
@@ -92,7 +93,7 @@ builder.Services.AddSingleton<IAccountMail>(services =>
         throw new InvalidOperationException("mailMode must be LocalOutbox or Smtp.");
     var localRoot = Path.GetFullPath(deployed ? "../" : "../../_local/", builder.Environment.ContentRootPath);
     var outbox = Path.GetFullPath(builder.Configuration["Mail:OutboxPath"] ?? (deployed ? "../outbox" : "../../_local/platform/outbox"), builder.Environment.ContentRootPath);
-    if (!outbox.StartsWith(localRoot, StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("The local outbox must stay under " + localRoot + ".");
+    if (!outbox.StartsWith(localRoot, StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("The local outbox " + outbox + " must stay under " + localRoot + ".");
     return new LocalAccountMail(outbox, actionUrl);
 });
 builder.Services.AddSingleton<AccountRecovery>();
@@ -227,7 +228,10 @@ app.Use(async (context, next) =>
     }
 });
 app.UseRateLimiter();
+app.Use(rateLimits.Slow);
 app.UseStaticFiles();
+play.MapFiles(app);
+app.MapGet("/api/v1/play/config", (HttpContext context) => Results.Ok(play.Config(context))).RequireRateLimiting("tickets");
 
 var legacy = new LegacyProxy(accountPort);
 foreach (var route in LegacyProxy.Routes)
@@ -235,10 +239,11 @@ foreach (var route in LegacyProxy.Routes)
         .RequireRateLimiting(route == "/account/register" ? "auth" : "tickets");
 
 app.MapGet("/health/live", () => Results.Ok(new { status = "ok" }));
-app.MapGet("/health/ready", async (HttpContext context, ReadyCheck check, IAccountMail mail) =>
+app.MapGet("/health/ready", async (HttpContext context, ReadyCheck check) =>
 {
     if (!ReadyCheck.Admits(context.Connection.RemoteIpAddress)) return Results.NotFound();
-    return await check.Ready() ? Results.Ok(new { status = "ready" }) : Results.Json(new { status = "migration_required" }, statusCode: 503);
+    var answer = await check.Ready();
+    return answer.Ready ? Results.Ok(new { status = "ready" }) : Results.Json(new { status = answer.Status, detail = answer.Detail }, statusCode: 503);
 });
 
 static string Clean(string? text, int max)
@@ -386,4 +391,4 @@ partial class Program
 {
     const string ClientUpdateMessage = "This client is out of date. You need to use the launcher to update (exaltedsanctum.com).";
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

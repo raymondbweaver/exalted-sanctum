@@ -84,6 +84,24 @@ namespace wServer.logic
             };
         }
 
+        private static ILootDef[] GlowingEggLoot()
+        {
+            return new ILootDef[]
+            {
+                new Threshold(0.001,
+                    new ItemLoot("Healing Ichor", 0.05),
+                    new ItemLoot("Potion of Wisdom", 0.02),
+                    new ItemLoot("Potion of Speed", 0.02),
+                    new ItemLoot("Potion of Vitality", 0.02),
+                    new ItemLoot("Potion of Defense", 0.02),
+                    new ItemLoot("Blueprint_283", 0.001),
+                    new ItemLoot("Spider Silk Bow", 0.001),
+                    new ItemLoot("Doku No Ken", 0.001),
+                    new ItemLoot("Mace of the Depths", 0.001),
+                    new ItemLoot("Silken Sigil", 0.001))
+            };
+        }
+
         private static ILootDef[] CrawlingSpiderLoot(double ichor)
         {
             return new ILootDef[] { new Threshold(0.001, new ItemLoot("Healing Ichor", ichor)) };
@@ -106,7 +124,7 @@ namespace wServer.logic
                         new ArachnaBuffs(),
                         new State("Eggs1", Kids(new ConditionalEffect(ConditionEffectIndex.Invulnerable), new ArachnaSacs(true), new ArachnaMode(1),
                             ArachnaStill(), new ArachnaSacGone("Boss1")).Concat(ArachnaSetA()).ToArray()),
-                        new State("Boss1", Kids(new ArachnaSacs(false), ArachnaStill(), new HpLessTransition(0.75, "Eggs2")).Concat(ArachnaSetA()).ToArray()),
+                        new State("Boss1", Kids(new ArachnaSacs(false), ArachnaStill(), new PhaseFloor(0.75), new HpLessTransition(0.75, "Eggs2")).Concat(ArachnaSetA()).ToArray()),
                         new State("Eggs2",
                             new ConditionalEffect(ConditionEffectIndex.Invulnerable), new ArachnaSacs(true), new ArachnaMode(2), ArachnaRoams(),
                             new ArachnaJoin("Crawling Goliath Spider", 4800, 26.6, 45.6),
@@ -127,7 +145,7 @@ namespace wServer.logic
                             new ArachnaScatter(1, 2, 180, false, 1600, 800),
                             ArachnaAimed(2, 1, 0, 3000, 2400),
                             new EncoreVolleys(new[] { new EncoreVolley(0, 4, 12, 30, 270) }, firstMs: 200, loop: false),
-                            new HpLessTransition(0.5, "Eggs3")
+                            new PhaseFloor(0.5), new HpLessTransition(0.5, "Eggs3")
                             ),
                         new State("Eggs3",
                             new ConditionalEffect(ConditionEffectIndex.Invulnerable), new ArachnaSacs(true), new ArachnaMode(3),
@@ -137,7 +155,7 @@ namespace wServer.logic
                         new State("Boss3",
                             new ArachnaSacs(false),
                             new ArachnaJoin("Crawling Stalker Spider", 3400, 17.3, 64.8),
-                            new HpLessTransition(0.25, "Eggs4"),
+                            new PhaseFloor(0.25), new HpLessTransition(0.25, "Eggs4"),
                             ArachnaStars("B3")
                             ),
                         new State("Eggs4",
@@ -185,6 +203,9 @@ namespace wServer.logic
             .Init("Epic Arachna Web Spoke 8", new State(new ArachnaSpoke()))
             .Init("Epic Arachna Web Spoke 9", new State(new ArachnaSpoke()))
             .Init("Crawling Depths Egg Sac", new State(new CrawlingEggBreak()))
+            .Init("Glowing Egg", new State(new GlowingEggBreak()), GlowingEggLoot())
+            .Init("Glowing Egg 2", new State(new GlowingEggBreak()), GlowingEggLoot())
+            .Init("Glowing Egg 3", new State(new GlowingEggBreak()), GlowingEggLoot())
             .Init("Crawling Spider Hatchling",
                 new State(new Prioritize(new Follow(0.37, 10, 4), new Wander(0.2)), new Shoot(9, 1, 0, 0, coolDown: 600)))
             .Init("Crawling Green Spider",
@@ -233,4 +254,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

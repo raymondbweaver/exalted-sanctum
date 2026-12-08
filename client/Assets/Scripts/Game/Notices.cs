@@ -5,11 +5,11 @@ using UnityEngine;
 
 namespace ExaltedSanctum.Game
 {
-    public static class Notices
+    public static partial class Notices
     {
-        public enum Kind { Default, Error, Death, LevelUp, Good, Fame, Plain, RealmThreshold }
+        public enum Kind { Default, Error, Death, LevelUp, Good, Fame, Plain, RealmThreshold, Behavior, Blueprint }
 
-        private struct Notice { public string Text; public Kind Kind; public float Born, Until; public Sprite Icon; }
+        private struct Notice { public string Text; public Kind Kind; public float Born, Until; public Sprite Icon; public Color Tint; }
 
         public const int MaxSlots = 8;
         public const float Width = 220f, Gap = 3f;
@@ -39,28 +39,31 @@ namespace ExaltedSanctum.Game
         private static readonly List<Notice> list = new List<Notice>();
         public static readonly List<Rect> Drawn = new List<Rect>();
 
-        public static void Add(string text, Kind kind, float seconds = ShowSeconds, Sprite icon = null)
+        public static void Add(string text, Kind kind, float seconds = ShowSeconds, Sprite icon = null, Color tint = default(Color))
         {
             if (string.IsNullOrEmpty(text)) return;
             for (int i = 0; i < list.Count; i++)
                 if (list[i].Text == text && list[i].Kind == kind) { var n = list[i]; n.Until = Time.time + seconds; list[i] = n; return; }
-            list.Insert(0, new Notice { Text = text, Kind = kind, Born = Time.time, Until = Time.time + seconds, Icon = icon });
+            list.Insert(0, new Notice { Text = text, Kind = kind, Born = Time.time, Until = Time.time + seconds, Icon = icon, Tint = tint });
             if (list.Count > MaxSlots) list.RemoveAt(list.Count - 1);
         }
 
-        public static void OnTyped(TypedNotificationPacket n, Func<string, Sprite> playerPicture = null)
+        public static void OnTyped(TypedNotificationPacket n)
         {
             switch (n.Type)
             {
-                case NoticeType.Player: case NoticeType.System: case NoticeType.RealmQueue: case NoticeType.PlayerCallout: case NoticeType.WithIcon: case NoticeType.BloodRitualDataRefresh:
+                case NoticeType.Player: case NoticeType.RealmQueue: case NoticeType.PlayerCallout: case NoticeType.WithIcon: case NoticeType.BloodRitualDataRefresh:
                     Add(NoticeKeys.Resolve(n.Text), Kind.Default); break;
+                case NoticeType.System: Add(NoticeKeys.Resolve(n.Text), Kind.Plain); break;
                 case NoticeType.Sticky: Add(n.Text, Kind.Default, 30f); break;
                 case NoticeType.Error: case NoticeType.TeleportationError: Add(n.Text, Kind.Error); break;
                 case NoticeType.Global: if (!DavyKeys.OnNotice(n.Text, n.Flag)) Banner(n.Text); break;
-                case NoticeType.PlayerDeath: Add(n.Text + " died at level " + n.A + ", killed by " + n.Extra, Kind.Death, 8f, playerPicture != null ? playerPicture(n.Text) : null); break;
+                case NoticeType.PlayerDeath: Add(n.Text + " died at level " + n.A + ", killed by " + n.Extra, Kind.Death, 8f, DeathIcon != null ? DeathIcon() : null); break;
                 case NoticeType.PortalOpened: Add(n.Extra + " opened " + n.Text, Kind.Default); break;
                 case NoticeType.FameBonus: Add(n.Text, Kind.Fame); break;
                 case NoticeType.ProgressBar: DungeonProgress.OnNotice(n); break;
+                case NoticeType.Behavior:
+                    Add(n.Text, Kind.Behavior, ShowSeconds, null, new Color32((byte)(n.B >> 16), (byte)(n.B >> 8), (byte)n.B, 255)); break;
             }
         }
 
@@ -108,17 +111,19 @@ namespace ExaltedSanctum.Game
         public static void Clear() { list.Clear(); bannerUntil = 0f; }
         public static int Count { get { return list.Count; } }
 
-        private static void Colours(Kind k, out Color back, out Color edge, out Color ink, out bool outline)
+        private static void Colours(Kind k, Color tint, out Color back, out Color edge, out Color ink, out bool outline)
         {
             outline = true;
             switch (k)
             {
-                case Kind.Error: back = new Color(0.07f, 0.09f, 0.05f, 0.82f); edge = new Color(0.1f, 0.12f, 0.08f, 0.9f); ink = new Color32(0xE8, 0x1C, 0x14, 255); break;
-                case Kind.Death: back = new Color(0.07f, 0.09f, 0.05f, 0.82f); edge = new Color(0.1f, 0.12f, 0.08f, 0.9f); ink = new Color32(0xE8, 0x1C, 0x14, 255); break;
+                case Kind.Behavior: back = edge = tint; ink = Color.white; break;
+                case Kind.Error: back = edge = Color.clear; ink = ExaltRed; break;
+                case Kind.Death: back = new Color(0.089f, 0.088f, 0.087f, 0.8f); edge = new Color(0.104f, 0.104f, 0.104f, 0.8f); ink = ExaltRed; break;
+                case Kind.Blueprint: back = new Color(0f, 0.312f, 0.686f, 0.8f); edge = new Color(0f, 0.365f, 0.802f, 0.8f); ink = Color.white; break;
                 case Kind.LevelUp: back = new Color32(0xE8, 0xC0, 0x28, 255); edge = new Color32(0xB8, 0x90, 0x10, 255); ink = new Color(0.1f, 0.07f, 0f); outline = false; break;
                 case Kind.Good: back = new Color32(0x3E, 0x7A, 0x2A, 235); edge = new Color32(0x2C, 0x5A, 0x1C, 255); ink = Color.white; break;
                 case Kind.Fame: back = new Color32(0x90, 0x80, 0x68, 235); edge = new Color32(0x80, 0x68, 0x48, 255); ink = new Color32(0xFF, 0xA0, 0x20, 255); break;
-                case Kind.Plain: back = edge = Color.clear; ink = new Color32(0xF7, 0xC6, 0x08, 255); break;
+                case Kind.Plain: back = edge = Color.clear; ink = ExaltGold; break;
                 default: back = new Color32(0x90, 0x80, 0x68, 240); edge = new Color32(0x80, 0x68, 0x48, 255); ink = Color.white; break;
             }
         }
@@ -152,41 +157,60 @@ namespace ExaltedSanctum.Game
             float y = Top;
             foreach (var n in list)
             {
-                bool plain = n.Kind == Kind.Plain;
-                float inT = plain ? 1f : Mathf.Clamp01((Time.time - n.Born) / SlideSeconds);
-                float outT = Time.time > n.Until ? Mathf.Clamp01(1f - (Time.time - n.Until) / (plain ? 0.1f : FadeSeconds)) : 1f;
-                float a = inT * outT;
+                bool bare = n.Kind == Kind.Plain || n.Kind == Kind.Error;
+                float age = Time.time - n.Born;
+                var arrive = Arrival(n.Kind, age);
+                float outT = Time.time > n.Until ? Mathf.Clamp01(1f - (Time.time - n.Until) / (n.Kind == Kind.Plain ? 0.1f : FadeSeconds)) : 1f;
+                float a = arrive.Alpha * outT;
                 Color back, edge, ink; bool outline;
-                Colours(n.Kind, out back, out edge, out ink, out outline);
+                Colours(n.Kind, n.Tint, out back, out edge, out ink, out outline);
                 bool icon = n.Icon != null;
-                bool realm = n.Kind == Kind.RealmThreshold;
-                float pad = icon ? PadIconLeft : PadLeft;
-                var lines = LinesOf(n.Text, realm, Width - pad - PadRight);
-                float h = realm ? RealmSlotHeight : Mathf.Max(MinHeight, PadTop + PadBottom + lines.Count * LineHeight);
-                float x = Left - (1f - inT) * 24f;
-                var r = new Rect(x, y, Width, h);
+                bool realm = n.Kind == Kind.RealmThreshold, blueprint = n.Kind == Kind.Blueprint;
+                float pad = blueprint ? BlueprintLabelX : icon ? PadIconLeft : PadLeft;
+                var lines = blueprint ? BlueprintLines(n.Text) : LinesOf(n.Text, realm, Width - pad - PadRight);
+                float full = blueprint ? BlueprintHeight : realm ? RealmSlotHeight : Mathf.Max(MinHeight, PadTop + PadBottom + lines.Count * LineHeight);
+                float h = full * arrive.Height;
+                var r = new Rect(Left, y, Width, h);
                 y += h + Gap;
-                if (cover.width > 0f && cover.Overlaps(new Rect(Left, r.y, Width, h))) continue;
-                if (Event.current.type == EventType.Repaint) Drawn.Add(new Rect(Left, r.y, Width, h));
-                if (!plain)
+                if (cover.width > 0f && cover.Overlaps(r)) continue;
+                if (Event.current.type == EventType.Repaint) Drawn.Add(r);
+                if (h < 0.5f || arrive.Scale < 0.05f) continue;
+                var view = new Slot { Centre = r.center, Scale = arrive.Scale, Top = r.y + (h - full) / 2f };
+                var box = view.Map(0f, 0f, Width, full);
+                if (!bare)
                 {
-                    Fill(r, new Color(edge.r, edge.g, edge.b, edge.a * a));
-                    Fill(new Rect(r.x + 1, r.y + 1, r.width - 2, r.height - 2), new Color(back.r, back.g, back.b, back.a * a));
+                    Fill(box, new Color(edge.r, edge.g, edge.b, edge.a * a));
+                    Fill(view.Map(1f, 1f, Width - 2f, full - 2f), new Color(back.r, back.g, back.b, back.a * a));
                 }
-                if (icon) { var old2 = GUI.color; GUI.color = new Color(1f, 1f, 1f, a); GuiBatch.DrawTexture(new Rect(r.x + 4f, r.y + (h - 24f) / 2f, 24f, 24f), n.Icon.texture, ScaleMode.ScaleToFit); GUI.color = old2; }
-                float textTop = r.y + Mathf.Max(PadTop - 1f, (h - lines.Count * LineHeight) / 2f);
-                var colour = new Color(ink.r, ink.g, ink.b, a);
-                if (realm)
+                if (blueprint) BlueprintGrid(view, full, a);
+                bool iconOver = n.Kind == Kind.Death;
+                if (!iconOver) DrawIcon(n, view, full, blueprint, a);
+                float textTop = Mathf.Max(PadTop - 1f, (full - lines.Count * LineHeight) / 2f);
+                float labelScale = arrive.Scale * arrive.LabelWidth;
+                if (labelScale > 0.05f)
                 {
-                    HudArt.Draw(new Rect(r.x + 30.5f - 25.03f, r.y + 14.45f - 18.48f, 50.05f, 36.95f), "oryxHeader", new Color(1f, 1f, 1f, a));
-                    for (int i = 0; i < lines.Count; i++)
-                        HudArt.Text(new Rect(r.x + RealmLabelX - RealmLabelWidth / 2f, textTop + i * LineHeight, RealmLabelWidth, LineHeight), lines[i], TextSize, colour, TextAnchor.MiddleCenter, HudArt.Look.Shadows);
-                    continue;
+                    if (realm)
+                    {
+                        HudArt.Draw(view.Map(30.5f - 25.03f, 14.45f - 18.48f, 50.05f, 36.95f), "oryxHeader", new Color(1f, 1f, 1f, a));
+                        var colourR = new Color(ink.r, ink.g, ink.b, a);
+                        for (int i = 0; i < lines.Count; i++)
+                            HudArt.Text(view.Map(RealmLabelX - RealmLabelWidth / 2f, textTop + i * LineHeight, RealmLabelWidth, LineHeight), lines[i], TextSize * arrive.Scale, colourR, TextAnchor.MiddleCenter, HudArt.Look.Shadows);
+                    }
+                    else
+                        for (int i = 0; i < lines.Count; i++)
+                        {
+                            Color lineInk = blueprint && i == 0 ? ExaltGold : ink;
+                            float ly = blueprint ? BlueprintLineY[i] - LineHeight / 2f : textTop + i * LineHeight;
+                            HudArt.Text(view.Map(pad, ly, (Width - pad - PadRight) * arrive.LabelWidth, LineHeight), lines[i], TextSize * labelScale,
+                                new Color(lineInk.r, lineInk.g, lineInk.b, a), TextAnchor.MiddleLeft, outline ? HudArt.Look.Shadows : HudArt.Look.Plain);
+                        }
                 }
-                for (int i = 0; i < lines.Count; i++)
-                    HudArt.Text(new Rect(r.x + pad, textTop + i * LineHeight, Width - pad - PadRight, LineHeight), lines[i], TextSize, colour, TextAnchor.MiddleLeft, outline ? HudArt.Look.Shadows : HudArt.Look.Plain);
+                if (n.Kind == Kind.Death) DeathSweep(view, full, age, a);
+                if (blueprint) BlueprintRim(view, full, a);
+                if (arrive.Flash > 0f) Fill(box, new Color(arrive.FlashColour.r, arrive.FlashColour.g, arrive.FlashColour.b, arrive.Flash * outT));
+                if (iconOver) DrawIcon(n, view, full, blueprint, a);
             }
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

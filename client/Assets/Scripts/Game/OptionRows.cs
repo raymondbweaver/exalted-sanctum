@@ -91,12 +91,13 @@ namespace ExaltedSanctum.Game
             v.Add(C("Window Mode", VideoSettings.WindowOption, VideoSettings.WindowModes));
             v.Add(C("Resolution", "res", Resolutions));
             var cap = C("Frame Rate Cap", VideoSettings.FrameCapOption, VideoSettings.FrameCapNames, VideoSettings.FrameCapDefault); cap.Greyed = () => VideoSettings.VSync; v.Add(cap);
-            v.Add(T("VSync", VideoSettings.VSyncOption, VideoSettings.VSyncDefault));
+            v.Add(C("VSync", VideoSettings.VSyncOption, VideoSettings.VSyncNames, VideoSettings.VSyncDefault ? 1 : 0));
+            if (Application.platform == RuntimePlatform.WebGLPlayer) v.Add(C("Render Scale", VideoSettings.RenderScaleOption, VideoSettings.RenderScaleNames));
             v.Add(C("Default Camera Angle", "camPreset", CameraAngles));
             v.Add(H("Interface"));
             v.Add(T("Toggle HP/MP Text", "barText", true));
             v.Add(C("HP Bars", "hpBars", HpBars));
-            v.Add(T("Performance Readout", GameClient.PerfReadoutOption, false));
+            v.Add(T("Performance Readout", GameClient.PerfReadoutOption, GameClient.PerfReadoutDefault));
             v.Add(H("Quality"));
             v.Add(C("Graphics Quality", GraphicsPreset.Option, GraphicsPreset.Names, GraphicsPreset.Default));
             v.Add(T("Extended Field of View", WorldView.WideViewOption, true));
@@ -117,11 +118,11 @@ namespace ExaltedSanctum.Game
         public static void Apply(string name)
         {
             if (name == "master") AudioListener.volume = Options.Float("master", AudioManager.DefaultMaster) / 100f;
-            else if (name == VideoSettings.WindowOption || name == "res" || name == VideoSettings.FrameCapOption || name == VideoSettings.VSyncOption) VideoSettings.OptionChanged(name);
+            else if (name == VideoSettings.WindowOption || name == "res" || name == VideoSettings.FrameCapOption || name == VideoSettings.VSyncOption || name == VideoSettings.RenderScaleOption) VideoSettings.OptionChanged(name);
             else if (name == "camPreset") WorldView.Yaw = Options.DefaultYaw;
             else if (name == "lowQuality" || name == GraphicsPreset.Option) GameMenu.ApplyQuality();
             else if (name == WorldView.SetSkinsOption && WorldView.Current != null) WorldView.Current.RefreshLooks();
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

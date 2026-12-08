@@ -104,9 +104,7 @@ namespace wServer.realm.entities
             r.Items[petSide.SlotId] = mine != null ? mine.ObjectType : -1;
             datas[petSide.SlotId] = mine != null ? myData : null;
             r.ItemDatas = ItemDataList.GetJson(datas);
-            var saved = r;
-            Client.QueueDatabaseOperation(db => db.SavePet(saved));
-            Client.Save();
+            Client.SaveWithPet(r);
             ActivePet.Refresh(r);
             UpdateCount++;
             CalculateBoost();
@@ -137,4 +135,4 @@ namespace wServer.realm.entities
         private static int Shown(int type) { type &= 0xffff; return type == 0 || type == 0xffff ? -1 : type; }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

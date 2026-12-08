@@ -159,7 +159,7 @@ namespace ExaltedSanctum.Game
         }
 
         public HashSet<string> NeededFiles;
-        private bool decodingAhead;
+        private bool unityDecodingAhead;
 
         public void DecodeAheadStep(long budget)
         {
@@ -179,9 +179,21 @@ namespace ExaltedSanctum.Game
                 if (OldSheets || !PngPixels.Readable(bytes))
                 {
                     if (TooBig(bytes)) continue;
-                    decodingAhead = true;
+                    unityDecodingAhead = true;
                     try { GetPixels(f); }
-                    finally { decodingAhead = false; }
+                    finally { unityDecodingAhead = false; }
+                }
+                else if (Offload.NoThreads)
+                {
+                    prefetched.TryRemove(f, out bytes);
+                    try
+                    {
+                        int w, h;
+                        var px = PngPixels.Decode(bytes, out w, out h);
+                        if (px != null) { decoded[f] = new Pixels { W = w, H = h, Px = px }; loadedFiles[f] = true; }
+                        else prefetched[f] = bytes;
+                    }
+                    catch (Exception) { prefetched[f] = bytes; }
                 }
                 else
                 {
@@ -194,8 +206,6 @@ namespace ExaltedSanctum.Game
                 if (System.Diagnostics.Stopwatch.GetTimestamp() - began > budget) return;
             }
         }
-
-        public bool DecodingAhead { get { return ahead.Count > 0 || decoding > 0; } }
 
         private void StartDecoder()
         {
@@ -248,11 +258,11 @@ namespace ExaltedSanctum.Game
             if (decodedAhead.TryRemove(file, out p))
             {
                 decoded[file] = p; loadedFiles[file] = true;
-                if (NeededFiles != null && !decodingAhead) NeededFiles.Add(file);
+                if (NeededFiles != null && !unityDecodingAhead) NeededFiles.Add(file);
                 return p;
             }
             loadedFiles[file] = true;
-            if (NeededFiles != null && !decodingAhead) NeededFiles.Add(file);
+            if (NeededFiles != null && !unityDecodingAhead) NeededFiles.Add(file);
             byte[] bytes;
             bool early = prefetched.TryRemove(file, out bytes);
             if (!early) bytes = AssetFiles.ReadBytes(folder + "/" + file);
@@ -446,7 +456,7 @@ namespace ExaltedSanctum.Game
             if (standing)
             {
                 var centred = Get(sheet, index);
-                if (centred != null) sp = Sprite.Create(centred.texture, centred.rect, new Vector2(0.5f, 0f), centred.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+                if (centred != null) sp = Sprite.Create(centred.texture, ExaltRect(sheet, index, centred), new Vector2(0.5f, 0f), centred.pixelsPerUnit, 0, SpriteMeshType.FullRect);
                 sprites[key] = sp;
                 return sp;
             }
@@ -518,6 +528,33 @@ namespace ExaltedSanctum.Game
             return sp;
         }
 
+        private Rect ExaltRect(string sheet, int index, Sprite cut)
+        {
+            var r = cut.rect;
+            int cellH = (int)r.height, h = 0;
+            SheetDef def;
+            foreach (var name in new[] { sheet, sheet + "Big16", sheet + "Big32" })
+                if (defs.TryGetValue(name, out def) && def.cellH == cellH && heights.TryGetValue(name + "#" + index, out h)) break;
+            if (h <= 0 || h >= cellH || !cut.texture.isReadable) return r;
+            int below = cellH - h - (cellH - h) / 2;
+            if (!ClearOutside(cut, below, h)) below = ClearOutside(cut, 0, h) ? 0 : -1;
+            return below < 0 ? r : new Rect(r.x, r.y + below, r.width, h);
+        }
+
+        private static bool ClearOutside(Sprite cut, int below, int h)
+        {
+            var r = cut.rect;
+            int w = (int)r.width, cellH = (int)r.height;
+            var px = cut.texture.GetPixels32();
+            int texW = cut.texture.width, x0 = (int)r.x, y0 = (int)r.y;
+            for (int y = 0; y < cellH; y++)
+            {
+                if (y >= below && y < below + h) continue;
+                for (int x = 0, at = (y0 + y) * texW + x0; x < w; x++, at++) if (px[at].a != 0) return false;
+            }
+            return true;
+        }
+
         private static bool Drawn(Texture2D t)
         {
             if (t.format != TextureFormat.RGBA32) return Array.Exists(t.GetPixels(), c => c.a > 0f);
@@ -527,4 +564,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

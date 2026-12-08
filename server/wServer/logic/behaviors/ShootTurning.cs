@@ -53,6 +53,8 @@ namespace wServer.logic.behaviors
 
         public IEnumerable<int> ProjectileIds { get { yield return projectileIndex; } }
 
+        private bool Turning { get { return turn != 0 && !randomEach; } }
+
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
             state = new TurnState { Cool = Cooldown.OnEntry(coolDownOffset, time), Angle = startAngle };
@@ -106,7 +108,7 @@ namespace wServer.logic.behaviors
             else if (abreast > 1)
             {
                 double first = angle - shootAngle * (count - 1) / 2;
-                int shots = DazedVolley.Shots(host, count);
+                int shots = DazedVolley.Cut(host, count, shootAngle, turn != 0, ref first);
                 for (int i = 0; i < shots; i++)
                 {
                     double a = first + shootAngle * i;
@@ -119,22 +121,7 @@ namespace wServer.logic.behaviors
                 }
             }
             else
-            {
-                double first = angle - shootAngle * (count - 1) / 2;
-                int shots = DazedVolley.Shots(host, count);
-                byte prjId = 0;
-                for (int i = 0; i < shots; i++)
-                {
-                    Projectile prj = host.CreateProjectile(desc, host.ObjectType, dmg, time.tickTimes, pos, (float)(first + shootAngle * i));
-                    host.Owner.EnterWorld(prj);
-                    if (i == 0) prjId = prj.ProjectileId;
-                }
-                host.Owner.BroadcastPacket(new MultiShootPacket
-                {
-                    BulletId = prjId, OwnerId = host.Id, Position = pos, Angle = (float)first, Damage = (short)dmg,
-                    BulletType = (byte)desc.BulletType, AngleIncrement = (float)shootAngle, NumShots = (byte)shots,
-                }, null);
-            }
+                DazedVolley.Send(host, desc, dmg, time, pos, angle - shootAngle * (count - 1) / 2, shootAngle, count, Turning);
         }
 
         private static void Single(Entity host, RealmTime time, ProjectileDesc desc, int dmg, Position pos, float a)
@@ -149,4 +136,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

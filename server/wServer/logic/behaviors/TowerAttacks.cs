@@ -244,7 +244,7 @@ namespace wServer.logic.behaviors
                     {
                         double a = centre + (k < 4 ? Math.PI / 4 : 0) + (k % 4) * Math.PI / 2, r = k < 4 ? Math.Sqrt(2) : 1;
                         var from = new Position { X = p.X + (float)(r * Math.Cos(a)), Y = p.Y + (float)(r * Math.Sin(a)) };
-                        ShootVolleys.Fire(host, time, from, centre, projectileIndex, count, gap, aimed: true);
+                        ShootVolleys.Fire(host, time, from, centre, projectileIndex, count, gap);
                     }
                 });
             }
@@ -252,4 +252,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

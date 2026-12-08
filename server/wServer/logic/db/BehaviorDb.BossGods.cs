@@ -188,23 +188,9 @@ namespace wServer.logic.behaviors
             double aim = Math.Atan2(player.Y - host.Y, player.X - host.X), first = aim - gap * (count - 1) / 2;
             double at = Random.NextDouble() * 2 * Math.PI, off = spread * Math.Sqrt(Random.NextDouble());
             int dmg = Enemy.ScaleShot(host, Random.Next(desc.MinDamage, desc.MaxDamage));
-            ShotStart.FireOffset(host, desc, Math.Cos(at) * off, Math.Sin(at) * off, pos =>
-            {
-                byte firstId = 0;
-                for (int i = 0; i < count; i++)
-                {
-                    Projectile prj = host.CreateProjectile(desc, host.ObjectType, dmg, time.tickTimes, pos, (float) (first + gap * i));
-                    host.Owner.EnterWorld(prj);
-                    if (i == 0) firstId = prj.ProjectileId;
-                }
-                host.Owner.BroadcastPacket(new MultiShootPacket
-                {
-                    BulletId = firstId, OwnerId = host.Id, Position = pos, Angle = (float) first, Damage = (short) dmg,
-                    BulletType = (byte) desc.BulletType, AngleIncrement = (float) gap, NumShots = (byte) count,
-                }, null);
-            });
+            ShotStart.FireOffset(host, desc, Math.Cos(at) * off, Math.Sin(at) * off, pos => DazedVolley.Send(host, desc, dmg, time, pos, first, gap, count));
             state = Cooldown.Rearm(left, coolDown, time);
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

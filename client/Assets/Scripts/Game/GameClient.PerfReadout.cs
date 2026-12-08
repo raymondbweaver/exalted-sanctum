@@ -5,9 +5,15 @@ namespace ExaltedSanctum.Game
     public sealed partial class GameClient
     {
         internal const string PerfReadoutOption = "perfReadout";
-        private const float PerfW = 168f, PerfLine = 14f, PerfPad = 5f, PerfMargin = 8f;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        internal const bool PerfReadoutDefault = true;
+        private static readonly string[] PerfLabels = { "FPS", "Tick", "Objects", "Memory", "Canvas" };
+#else
+        internal const bool PerfReadoutDefault = false;
         private static readonly string[] PerfLabels = { "FPS", "Tick", "Objects", "Memory" };
-        private readonly string[] perfValues = { "", "", "", "" };
+#endif
+        private const float PerfW = 168f, PerfLine = 14f, PerfPad = 5f, PerfMargin = 8f;
+        private readonly string[] perfValues = new string[PerfLabels.Length];
         private float perfAt;
 
         internal Rect PerfReadoutDrawn;
@@ -17,8 +23,8 @@ namespace ExaltedSanctum.Game
         private void DrawPerfReadout()
         {
             PerfReadoutDrawn = new Rect();
-            if (!Options.Bool(PerfReadoutOption, false)) return;
-            if (Time.unscaledTime >= perfAt || perfValues[0].Length == 0)
+            if (!Options.Bool(PerfReadoutOption, PerfReadoutDefault)) return;
+            if (Time.unscaledTime >= perfAt || string.IsNullOrEmpty(perfValues[0]))
             {
                 perfAt = Time.unscaledTime + 0.25f;
                 float dt = Mathf.Max(0.0001f, Time.smoothDeltaTime);
@@ -26,6 +32,7 @@ namespace ExaltedSanctum.Game
                 perfValues[1] = Mono(Mathf.RoundToInt(tickSeconds * 1000f).ToString()) + " ms   rtt " + Mono(lastRttMs >= 0 ? lastRttMs.ToString() : "-") + " ms";
                 perfValues[2] = Mono(world.ObjectCount.ToString()) + "   bullets " + Mono(combat.BulletCount.ToString());
                 perfValues[3] = Mono((System.GC.GetTotalMemory(false) / 1048576).ToString()) + " / " + Mono((UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong() / 1048576).ToString()) + " MB";
+                if (perfValues.Length > 4) perfValues[4] = Mono(UnityEngine.Screen.width + "x" + UnityEngine.Screen.height) + "   x" + Mono(VideoSettings.CanvasScale().ToString("0.##", System.Globalization.CultureInfo.InvariantCulture));
             }
             var oldMatrix = GUI.matrix;
             float k = Sidebar.Scale;
@@ -46,4 +53,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

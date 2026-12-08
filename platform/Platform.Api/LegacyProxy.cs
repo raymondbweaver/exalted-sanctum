@@ -8,7 +8,7 @@ public sealed class LegacyProxy
     public static readonly string[] Routes =
     {
         "/account/register", "/account/setName", "/account/purchaseCharSlot",
-        "/char/list", "/char/delete", "/char/fame", "/char/stats",
+        "/char/list", "/char/delete", "/char/fame", "/char/stats", "/char/exaltations",
         "/fame/list",
         "/guild/getBoard", "/guild/setBoard", "/guild/listMembers",
         "/friends/getList", "/friends/getRequests", "/friends/requestFriend", "/friends/acceptRequest", "/friends/rejectRequest",
@@ -100,4 +100,4 @@ public sealed class LegacyProxy
         await context.Response.WriteAsync("<Error>The request is too large</Error>", context.RequestAborted);
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

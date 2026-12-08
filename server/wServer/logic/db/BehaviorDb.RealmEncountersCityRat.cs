@@ -26,9 +26,9 @@ namespace wServer.logic
             return p == null ? fallback : Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
         }
 
-        private static void CityRatFan(Entity host, RealmTime time, int id, int count, double gap, double centre, bool aimed = false)
+        private static void CityRatFan(Entity host, RealmTime time, int id, int count, double gap, double centre)
         {
-            Interregnum.Volley(host, time, id, count, gap, centre - gap * (count - 1) / 2.0, aimed: aimed);
+            Interregnum.Volley(host, time, id, count, gap, centre - gap * (count - 1) / 2.0);
         }
 
         private static void CityRatFlash(Entity host, uint rgb, float period, float cycles)
@@ -344,7 +344,7 @@ namespace wServer.logic
                         case 2:
                             if (Due(s, 800, ref k)) CityRatCond(host, ConditionEffectIndex.Armored, 2000);
                             for (int f = 0; f < 5; f++)
-                                if (Due(s, 1000 + 400 * f, ref k)) Interregnum.Volley(host, time, 9, 6, 60, 120, aimed: false);
+                                if (Due(s, 1000 + 400 * f, ref k)) Interregnum.Volley(host, time, 9, 6, 60, 120);
                             if (Due(s, 2800, ref k)) Finish(s);
                             break;
                         case 3:
@@ -354,14 +354,14 @@ namespace wServer.logic
                                 {
                                     double a = Aim(host, s);
                                     CityRatFan(host, time, 0, 1, 0, a);
-                                    CityRatFan(host, time, 1, 2, 9, a, aimed: true);
-                                    CityRatFan(host, time, 2, 2, 18, a, aimed: true);
+                                    CityRatFan(host, time, 1, 2, 9, a);
+                                    CityRatFan(host, time, 2, 2, 18, a);
                                 }
                                 if (Due(s, 1000, ref k)) Finish(s);
                             }
                             else
                             {
-                                if (Due(s, 1600, ref k)) CityRatFan(host, time, 2, 4, 13, Aim(host, s), aimed: true);
+                                if (Due(s, 1600, ref k)) CityRatFan(host, time, 2, 4, 13, Aim(host, s));
                                 if (Due(s, 1800, ref k)) Finish(s);
                             }
                             break;
@@ -550,12 +550,12 @@ namespace wServer.logic
                     new ConditionalEffect(ConditionEffectIndex.StunImmune),
                     new CityRatWalk(0.64, 1),
                     new IntTimeline(0, new[] { 0, 1 },
-                        IntStep.At(600, (h, t) => CityRatFan(h, t, 0, 12, 30, CityRatAim(h), aimed: true)),
+                        IntStep.At(600, (h, t) => CityRatFan(h, t, 0, 12, 30, CityRatAim(h))),
                         IntStep.At(800, (h, t) =>
                         {
                             double a = CityRatAim(h);
-                            CityRatFan(h, t, 1, 4, 9, a - 22, aimed: true);
-                            CityRatFan(h, t, 1, 4, 9, a + 22, aimed: true);
+                            CityRatFan(h, t, 1, 4, 9, a - 22);
+                            CityRatFan(h, t, 1, 4, 9, a + 22);
                         }),
                         IntStep.At(1400, (h, t) => CityRatFlash(h, 0xD7011D, 0.6f, 3))),
                     new TimedTransition(1600, "Volleys" + sfx)
@@ -567,8 +567,8 @@ namespace wServer.logic
                         IntStep.Every(1200, 1200, 2, (h, t, n) =>
                         {
                             double a = CityRatAim(h);
-                            CityRatFan(h, t, 1, 9, 11, a, aimed: true);
-                            CityRatFan(h, t, 12, 5, 17, a + 10, aimed: true);
+                            CityRatFan(h, t, 1, 9, 11, a);
+                            CityRatFan(h, t, 12, 5, 17, a + 10);
                         })),
                     new TimedTransition(3000, "Pause" + sfx)
                     ),
@@ -591,12 +591,12 @@ namespace wServer.logic
                             double a = CityRatAim(h);
                             for (int k = 0; k < 4; k++)
                             {
-                                CityRatFan(h, t, 1, 4, 11, a + 90 * k, aimed: true);
-                                CityRatFan(h, t, 12, 3, 11, a + 6 + 90 * k, aimed: true);
+                                CityRatFan(h, t, 1, 4, 11, a + 90 * k);
+                                CityRatFan(h, t, 12, 3, 11, a + 6 + 90 * k);
                             }
                         }),
-                        IntStep.Every(3600, 1400, 3, (h, t, n) => CityRatFan(h, t, 0, 12, 30, CityRatAim(h), aimed: true)),
-                        IntStep.Every(4000, 400, 8, (h, t, n) => CityRatFan(h, t, 2, 4 + n / 2 + 2 * (n % 2), 9, CityRatAim(h), aimed: true))),
+                        IntStep.Every(3600, 1400, 3, (h, t, n) => CityRatFan(h, t, 0, 12, 30, CityRatAim(h))),
+                        IntStep.Every(4000, 400, 8, (h, t, n) => CityRatFan(h, t, 2, 4 + n / 2 + 2 * (n % 2), 9, CityRatAim(h)))),
                     new TimedTransition(7000, "Opening" + sfx)
                     )
             };
@@ -697,7 +697,7 @@ namespace wServer.logic
                         ),
                     new State("Dying",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
-                        new IntTimeline(0, new[] { 1 }, IntStep.At(0, (h, t) => Interregnum.Volley(h, t, 1, 8, 45, 0, aimed: false))),
+                        new IntTimeline(0, new[] { 1 }, IntStep.At(0, (h, t) => Interregnum.Volley(h, t, 1, 8, 45, 0))),
                         new SpawnAt("Mammoth City Rat Anchor", 0, 0),
                         new State("Mammoth fading", new TimedTransition(200, "Mammoth dead")),
                         new State("Mammoth dead", new Suicide())
@@ -742,4 +742,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

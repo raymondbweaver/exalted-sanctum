@@ -31,16 +31,8 @@ namespace wServer.networking.handlers
             }
             if (invited.Client == null)
                 return;
-            if (player.Party == null)
-            {
-                player.Party = new Party(player);
-                player.UpdateCount++;
-            }
-            if (player.Party.MayInvite(player))
-                player.Party.Invite(player, invited);
-            else
-                player.SendInfo("You are not allowed to invite players to this party");
+            PartyLimits.TryInvite(player, invited);
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

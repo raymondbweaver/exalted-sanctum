@@ -6,6 +6,7 @@ using wServer.logic.behaviors;
 using wServer.realm.entities;
 using wServer.realm.worlds;
 
+#if EXALTEDSANCTUM_TEST
 namespace wServer.realm.commands
 {
     internal class CrawlingDepthsCommand : Command
@@ -14,7 +15,14 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            CastleCommand.Go(player, player.Manager.AddWorld(new CrawlingDepths()));
+            var w = new CrawlingDepths();
+            foreach (var word in (args ?? "").Split(new[] { ' ', ',' }, System.StringSplitOptions.RemoveEmptyEntries))
+            {
+                if (word == "walk") w.Walk = true;
+                else if (word.StartsWith("seed=") && int.TryParse(word.Substring(5), out var s)) w.Seed = s;
+                else if (word.StartsWith("treasure=") && int.TryParse(word.Substring(9), out var t) && t >= 0 && t <= 2) w.Treasures = t;
+            }
+            CastleCommand.Go(player, player.Manager.AddWorld(w));
             return true;
         }
     }
@@ -40,6 +48,11 @@ namespace wServer.realm.commands
             if (arg[0] == "sac" && hasPct)
                 foreach (var s in Arachna.Sacs(w).ToList())
                     s.Damage(player, time, (int)(s.MaxHP * pct / 100) + 1, true, false, null);
+            if (arg[0] == "webbed" && arg.Length > 1)
+            {
+                var named = CrawlingDepths.Sacs.FirstOrDefault(n => n.StartsWith(arg[1] + " ", System.StringComparison.OrdinalIgnoreCase));
+                if (named != null) w.Webbed = named;
+            }
             if (arg[0] == "gate")
                 foreach (var g in w.StaticObjects.Values.Where(e => e.ObjectDesc != null && e.ObjectDesc.ObjectId == "Spider Web Wall").ToList())
                 {
@@ -58,6 +71,9 @@ namespace wServer.realm.commands
             }
 
             var b = new StringBuilder("CRAWL");
+            b.Append(w.Generated == null ? " layout=walk" : " layout=gen " + w.Generated.Line());
+            b.AppendFormat(CultureInfo.InvariantCulture, " arrive={0:0.0},{1:0.0} bossspot={2:0.0},{3:0.0}", w.ArriveX, w.ArriveY, w.BossX, w.BossY);
+            b.AppendFormat(" glowingalive={0}", CrawlingDepthsMapGenerator.Glowing.Sum(n => Count(w, n)));
             if (boss == null)
                 b.Append(" boss=none");
             else
@@ -78,13 +94,15 @@ namespace wServer.realm.commands
                 var s = sacs.FirstOrDefault(e => e.ObjectDesc.ObjectId == name);
                 b.Append(s == null ? '0' : s.HasConditionEffect(ConditionEffects.Invulnerable) ? '2' : '1');
             }
+            b.AppendFormat(" webbed={0}", w.Webbed.Substring(0, w.Webbed.IndexOf(' ')));
             b.AppendFormat(" spokes={0} mode={1}", w.Enemies.Values.Count(CrawlingDepths.IsSpoke), w.SpokeMode);
             b.AppendFormat(" eggs={0}", Count(w, "Crawling Depths Egg Sac"));
             b.AppendFormat(" goliaths={0} stalkers={1} creepers={2}", Count(w, "Crawling Goliath Spider"), Count(w, "Crawling Stalker Spider"),
                 Count(w, "Crawling Creeper Spider"));
             b.AppendFormat(" gate={0}", w.StaticObjects.Values.Count(e => e.ObjectDesc != null && e.ObjectDesc.ObjectId == "Spider Web Wall"));
             int floor;
-            b.AppendFormat(" path={0} floor={1}", Reaches(w, player, out floor) ? 1 : 0, floor);
+            b.AppendFormat(" path={0} floor={1}", Reaches(w, player, out floor, out var rooms) ? 1 : 0, floor);
+            if (w.Generated != null) b.AppendFormat(" roomsreached={0}/{1}", rooms, w.Generated.Chain.Count);
             b.AppendFormat(" dead={0}", w.BossDead ? 1 : 0);
             ushort realmPortal;
             w.Manager.GameData.IdToObjectType.TryGetValue("Realm Portal", out realmPortal);
@@ -96,11 +114,11 @@ namespace wServer.realm.commands
 
         private static readonly int[] Steps = { 1, 0, -1, 0, 0, 1, 0, -1 };
 
-        private static bool Reaches(World w, Player player, out int floor)
+        private static bool Reaches(CrawlingDepths w, Player player, out int floor, out int rooms)
         {
             var seen = new HashSet<int>();
             var todo = new Queue<int>();
-            int sx = (int)CrawlingDepths.CowardiceX, sy = (int)CrawlingDepths.CowardiceY;
+            int sx = (int)w.ArriveX, sy = (int)w.ArriveY;
             todo.Enqueue(sx << 16 | sy);
             seen.Add(sx << 16 | sy);
             while (todo.Count > 0)
@@ -116,7 +134,14 @@ namespace wServer.realm.commands
                 }
             }
             floor = seen.Count;
-            return seen.Contains((int)CrawlingDepths.BossX << 16 | (int)CrawlingDepths.BossY);
+            rooms = w.Generated == null ? 0 : w.Generated.Chain.Count(c =>
+            {
+                for (int dy = -1; dy <= 1; dy++)
+                    for (int dx = -1; dx <= 1; dx++)
+                        if (seen.Contains((c.X + dx) << 16 | (c.Y + dy))) return true;
+                return false;
+            });
+            return seen.Contains((int)w.BossX << 16 | (int)w.BossY);
         }
 
         private static int Count(World w, string name)
@@ -125,4 +150,5 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+#endif
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

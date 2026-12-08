@@ -16,16 +16,9 @@ namespace wServer.networking.handlers
             float x, y;
             if (entity == null || !world.Teleport(entity, out x, out y)) return false;
             if (!InReach(player, entity, "the portal")) return true;
-            player.Move(x, y);
-            player.WalkTeleported();
-            player.UpdateCount++;
-            player.Owner.BroadcastPacket(new GotoPacket
-            {
-                ObjectId = player.Id,
-                Position = new Position { X = player.X, Y = player.Y }
-            }, null);
+            player.ServerTeleport(x, y);
             return true;
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -192,6 +192,14 @@ namespace ExaltedSanctum.Protocol
         public override void Write(PacketWriter w) { w.Write(Time); }
     }
 
+    public sealed class AOEAckPacket : ClientPacket
+    {
+        public int Time;
+        public Position Position;
+        public override PacketId Id { get { return PacketId.AOEAck; } }
+        public override void Write(PacketWriter w) { w.Write(Time); Position.Write(w); }
+    }
+
     public sealed class UpdateAckPacket : ClientPacket
     {
         public override PacketId Id { get { return PacketId.UpdateAck; } }
@@ -1258,4 +1266,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

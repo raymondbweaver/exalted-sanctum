@@ -173,37 +173,7 @@ namespace wServer.realm.commands
         }
     }
 
-    internal class PlayersCommand : Command
-    {
-        public PlayersCommand() : base("players") { }
-
-        protected override bool Process(Player player, RealmTime time, string args)
-        {
-            int a = 0;
-            foreach (Client i in player.Manager.Clients.Values)
-                a++;
-            player.SendInfo("Total Players Online: " + a);
-            return true;
-        }
-    }
-
-    internal class GOnlineCommand : Command
-    {
-        public GOnlineCommand() : base("gmates") { }
-
-        protected override bool Process(Player player, RealmTime time, string args)
-        {
-            foreach (Client i in player.Manager.Clients.Values)
-                if (i.Player != null && i.Player.Guild == player.Guild && player.Guild != null)
-                {
-                    player.SendInfo(i.Player.Name);
-                    return true;
-                }
-            player.SendError("You don't have a Guild!");
-            return false;
-        }
-    }
-
+#if EXALTEDSANCTUM_TEST
     internal class NexusCommand : Command
     {
         public NexusCommand() : base("nexus") { }
@@ -254,48 +224,6 @@ namespace wServer.realm.commands
         }
     }
 
-    internal class UpdatesCommand : Command
-    {
-        public UpdatesCommand() : base("updates") { }
-
-        protected override bool Process(Player player, RealmTime time, string args)
-        {
-            player.Client.SendPacket(new TextBoxPacket
-            {
-                Title = "Updates",
-                Message = "No news.",
-                Button1 = "Exit",
-                Type = "Exit"
-            });
-            return true;
-        }
-    }
-
-    internal class ShopCommand : Command
-    {
-    public ShopCommand() : base("shop") { }
-
-        protected override bool Process(Player player, RealmTime time, string args)
-        {
-            if (player.connecting_Paused == 1) return false;
-            player.connecting_Paused = 1;
-            player.Client.Save();
-            player.Owner.Timers.Add(new WorldTimer(Player.TransferDelayMS, (world, RealmTime) =>
-            {
-                player.Client.Save();
-                player.Client.Reconnect(new ReconnectPacket
-                {
-                    Host = "",
-                    Port = Program.Port,
-                    GameId = World.MARKET_ID,
-                    Name = "Cloth Bazaar",
-                    Key = Empty<byte>.Array,
-                });
-            }));
-            return true;
-        }
-    }
-
     internal class RealmCommand : Command
     {
         public RealmCommand() : base("realm") { }
@@ -321,6 +249,7 @@ namespace wServer.realm.commands
             return true;
         }
     } 
+#endif
 
     internal class TradeCommand : Command
     {
@@ -381,19 +310,6 @@ namespace wServer.realm.commands
         protected override bool Process(Player player, RealmTime time, string args)
         {
             player.SendInfo(player.Owner.Name); 
-            return true;
-        }
-    }
-    
-    internal class CFameCommand : Command
-    {
-        public CFameCommand() : base("myfame") { }
-        
-
-        protected override bool Process(Player player, RealmTime time, string args)
-        {
-        	int Fame = player.Client.Character.CurrentFame;
-            player.SendInfo("You currently have " + Fame + " Fame.");
             return true;
         }
     }
@@ -629,12 +545,6 @@ namespace wServer.realm.commands
                             player.SendInfo("You must be the leader of a party to invite others.");
                             return false;
                         }
-                        if(!inParty)
-                        {
-                            player.Party = new Party(player);
-                            player.UpdateCount++;
-                            inParty = true;
-                        }
                         Player target2 = player.Owner.GetUniqueNamedPlayer(left);
                         if (target2 == null)
                         {
@@ -646,12 +556,12 @@ namespace wServer.realm.commands
                             player.SendError("Player no longer exists!");
                             return false;
                         }
-                        if(target2.Party == player.Party)
+                        if(player.Party != null && target2.Party == player.Party)
                         {
                             player.SendInfo("Player is already in your party.");
                             return false;
                         }
-                        player.Party.Invite(player, target2);
+                        PartyLimits.TryInvite(player, target2);
                         break;
                     case "kick":
                         if(left == string.Empty)
@@ -748,4 +658,4 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

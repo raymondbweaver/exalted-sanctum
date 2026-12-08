@@ -13,13 +13,13 @@ namespace ExaltedSanctum.UI
 
         public const int PopupOrder = 100, TooltipOrder = 201;
 
-        private static bool? enabled;
+        private static bool? canvasEnabled;
         public static bool Enabled
         {
             get
             {
-                if (enabled == null) enabled = Array.IndexOf(Environment.GetCommandLineArgs(), "-canvasui") >= 0;
-                return enabled.Value;
+                if (canvasEnabled == null) canvasEnabled = Array.IndexOf(Environment.GetCommandLineArgs(), "-canvasui") >= 0;
+                return canvasEnabled.Value;
             }
         }
 
@@ -142,4 +142,4 @@ namespace ExaltedSanctum.UI
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -10,14 +10,16 @@ public sealed partial class SiteServer
     private readonly bool https;
     private readonly string folder;
     private readonly string? publicHost;
+    private readonly PlayServer play;
     private PlatformDatabase database = null!;
     private ILogger logger = null!;
     private readonly SemaphoreSlim statusLock = new(1, 1);
     private SiteStatus? status;
     private DateTime statusTime;
 
-    public SiteServer(int sitePort, int httpPort, bool https, string folder, string? publicHost, int accountPort, int worldPort, int apiHttpsPort, int apiPlainPort)
+    public SiteServer(int sitePort, int httpPort, bool https, string folder, string? publicHost, int accountPort, int worldPort, int apiHttpsPort, int apiPlainPort, PlayServer play)
     {
+        this.play = play;
         this.sitePort = sitePort; this.httpPort = httpPort; this.https = https; this.folder = folder;
         this.publicHost = string.IsNullOrWhiteSpace(publicHost) ? null : publicHost.Trim();
         this.accountPort = accountPort; this.worldPort = worldPort;
@@ -29,7 +31,10 @@ public sealed partial class SiteServer
         : "http://127.0.0.1:" + apiPlainPort + "/news-admin.html";
 
     public bool Handles(HttpContext context) =>
-        context.Connection.LocalPort == sitePort || (httpPort > 0 && context.Connection.LocalPort == httpPort);
+        (context.Connection.LocalPort == sitePort && !GameApi(context.Request.Path)) || (httpPort > 0 && context.Connection.LocalPort == httpPort);
+
+    public static bool GameApi(PathString path) =>
+        path.StartsWithSegments("/api") || (path.HasValue && System.Array.IndexOf(LegacyProxy.Routes, path.Value) >= 0);
 
     public void Listen(Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerOptions options, Action<Microsoft.AspNetCore.Server.Kestrel.Core.ListenOptions> useHttps)
     {
@@ -104,12 +109,14 @@ public sealed partial class SiteServer
             if (path == "/site.json")
             {
                 response.Headers.CacheControl = "no-store";
-                await response.WriteAsJsonAsync(new { newsAdmin = NewsAdminUrl(context), version = PublishedVersion() });
+                await response.WriteAsJsonAsync(new { newsAdmin = NewsAdminUrl(context), version = PublishedVersion(), play = play.Published });
                 return;
             }
+
             response.Headers.CacheControl = "no-cache";
             await next(context);
         });
+        play.MapFiles(site);
         var files = new PhysicalFileProvider(folder);
         site.UseDefaultFiles(new DefaultFilesOptions { FileProvider = files });
         site.UseStaticFiles(new StaticFileOptions { FileProvider = files });
@@ -173,4 +180,4 @@ public sealed partial class SiteServer
     private static bool Listening(int port) =>
         System.Net.NetworkInformation.IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners().Any(listener => listener.Port == port);
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

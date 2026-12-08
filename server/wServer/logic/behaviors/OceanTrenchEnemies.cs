@@ -64,7 +64,7 @@ namespace wServer.logic.behaviors
             if (p == null) return double.NaN;
             double a = Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
             double x = host.X + fromAhead * Math.Cos(a * Math.PI / 180), y = host.Y + fromAhead * Math.Sin(a * Math.PI / 180);
-            LibraryShots.Fire(host, id, x, y, a, time, count, gap, aimed: true);
+            LibraryShots.Fire(host, id, x, y, a, time, count, gap);
             return a;
         }
 
@@ -468,4 +468,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

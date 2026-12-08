@@ -1,4 +1,7 @@
 port:2050
+slotPortA:
+slotPortB:
+serviceSlots:false
 conn:Server=127.0.0.1;Database=rotmg;uid=exaltedsanctum;password=CHANGE_ME;SslMode=None;Convert Zero Datetime=True;max pool size=30
 tickMs:100
 tickTimer:true
@@ -23,6 +26,8 @@ minClientVersion:
 tlsHandshakeMs:10000
 maxHandshakes:64
 maxHandshakesPerAddress:8
+wsPort:0
+wsOrigins:
 helloTimeoutMs:15000
 inboundPackets:2000
 inboundBytes:1048576
@@ -33,4 +38,9 @@ outboundStallMs:30000
 outboundGlobalPackets:200000
 networkDrainPackets:1000
 logicDrainMs:200
+databaseQueue:1000
+afterDatabase:256
+maxClient:100
 winterNexus:false
+schemaAhead:false
+parallelNewTick:true

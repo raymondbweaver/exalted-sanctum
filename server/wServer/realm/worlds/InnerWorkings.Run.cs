@@ -385,8 +385,9 @@ namespace wServer.realm.worlds
                     later.RemoveAt(i--);
                     act();
                 }
-            foreach (var s in stages.ToArray())
+            for (int k = 0, open = stages.Count; k < open; k++)
             {
+                var s = stages[k];
                 if (!s.Proceeded)
                 {
                     if (!AnyPlayerNear(s.X, s.Y, s.R)) continue;
@@ -395,7 +396,7 @@ namespace wServer.realm.worlds
                 }
                 else if (s.Clock >= s.Length || !s.HasBorder || AnyPlayerInside(s.Border)) s.Clock += step;
                 while (s.Next < s.Events.Count && s.Events[s.Next].Key <= s.Clock) s.Events[s.Next++].Value();
-                if (s.Next >= s.Events.Count) stages.Remove(s);
+                if (s.Next >= s.Events.Count) { stages.RemoveAt(k--); open--; }
             }
             for (int i = 0; i < resetDots.Count; i++)
             {
@@ -417,4 +418,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

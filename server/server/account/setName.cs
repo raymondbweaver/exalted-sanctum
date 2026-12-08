@@ -42,8 +42,15 @@ namespace server.account
                         cmd.CommandText = "UPDATE accounts SET name=@name, namechosen=TRUE WHERE id=@accId;";
                         cmd.Parameters.AddWithValue("@accId", acc.AccountId);
                         cmd.Parameters.AddWithValue("@name", NameValueCollection["name"]);
-                        if (cmd.ExecuteNonQuery() > 0)
-                            status = Encoding.UTF8.GetBytes("<Success />");
+                        try
+                        {
+                            if (cmd.ExecuteNonQuery() > 0)
+                                status = Encoding.UTF8.GetBytes("<Success />");
+                        }
+                        catch (MySqlException e) when (Database.IsDuplicateKey(e))
+                        {
+                            status = Encoding.UTF8.GetBytes("<Error>Duplicate username</Error>");
+                        }
                     }
                     
                 }
@@ -52,4 +59,4 @@ namespace server.account
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

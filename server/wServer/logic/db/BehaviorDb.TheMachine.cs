@@ -302,7 +302,7 @@ namespace wServer.logic
                             IntStep.At(400, (h, t) => { var w = MachWorld(h); if (w != null) w.Exposed(true); }),
                             IntStep.At(600, (h, t) => MachFirewalls(h, "fire", t))
                             ),
-                        new IntEvery(1200, 1200, new[] { 7 }, (h, t, k) => Interregnum.Volley(h, t, 7, 3, 120, 20 + 50 * k)),
+                        new IntEvery(1200, 1200, new[] { 7 }, (h, t, k) => Interregnum.Volley(h, t, 7, 3, 120, 20 + 50 * k, turning: true)),
                         new IntEvery(3610, 6000, null, (h, t, k) => { var w = MachWorld(h); if (w != null) w.Disconnect(true); }),
                         new MachineOrbit(1.7, 4, 600),
                         new IntWhen(h => Interregnum.HpShare(h) <= 0.2, "servers4")
@@ -317,7 +317,7 @@ namespace wServer.logic
                         new IntEvery(1600, 200, new[] { 8 }, (h, t, k) =>
                         {
                             int tri = k % 32 <= 16 ? k % 32 : 32 - k % 32;
-                            Interregnum.Volley(h, t, 8, 5, 72, 8 + 8 * tri);
+                            Interregnum.Volley(h, t, 8, 5, 72, 8 + 8 * tri, turning: true);
                         }),
                         new IntWhen(h => Interregnum.HpShare(h) <= 0.1, "reboot")
                         ),
@@ -424,6 +424,15 @@ namespace wServer.logic
             .Init("Dimensional Rift", new State(new State("rest")))
             .Init("Rift Spawn", new State(new MachineRiftWalk()))
             .Init("Disconnector", new State(new State("rest")))
+            .Init("The Inner Workings Portal",
+                new State(
+                    new State("SetAlt1", new SetStyle("SetAlt1"), new TimedTransition(400, "SetAlt2")),
+                    new State("SetAlt2", new SetStyle("SetAlt2"), new TimedTransition(400, "SetAlt3")),
+                    new State("SetAlt3", new SetStyle("SetAlt3"), new TimedTransition(400, "SetAlt4")),
+                    new State("SetAlt4", new SetStyle("SetAlt4"), new TimedTransition(400, "SetAlt5")),
+                    new State("SetAlt5", new SetStyle("SetAlt5"))
+                    )
+            )
 
             .Init("TM InnerWorkings Access Point",
                 new State(
@@ -487,7 +496,7 @@ namespace wServer.logic
                 new IntGuard(ConditionEffectIndex.Invulnerable, h => Machine.Server(h, "USSouth") != null)), MachAbilityLoot())
             .Init("USSouth3", MachServer("USSouth3", MachP(32.5f, 32.5f), 4000, 0,
                 new MachineOrbit(1.3, 4, 200),
-                new IntEvery(0, 2200, new[] { 0 }, (h, t, k) => Interregnum.Volley(h, t, 0, 6, 60, 270, null, false)),
+                new IntEvery(0, 2200, new[] { 0 }, (h, t, k) => Interregnum.Volley(h, t, 0, 6, 60, 270, null)),
                 new IntGuard(ConditionEffectIndex.Invulnerable, h => Machine.Server(h, "USSouth2") != null)), MachAbilityLoot())
 
             .Init("EUWest", MachServer("EUWest", MachP(35.5f, 32.5f), 4000, 0,
@@ -512,10 +521,10 @@ namespace wServer.logic
             .Init("EUNorth", MachServer("EUNorth", MachP(32.5f, 32.5f), 4000, 0,
                 new IntEvery(0, 200, new[] { 0 }, (h, t, k) =>
                 {
-                    Interregnum.Volley(h, t, 0, 1, 0, 103 + 14 * k, null, false);
-                    Interregnum.Volley(h, t, 0, 1, 0, 257 - 14 * k, null, false);
-                    Interregnum.Volley(h, t, 0, 1, 0, 77 - 14 * k, null, false);
-                    Interregnum.Volley(h, t, 0, 1, 0, 283 + 14 * k, null, false);
+                    Interregnum.Volley(h, t, 0, 1, 0, 103 + 14 * k, null);
+                    Interregnum.Volley(h, t, 0, 1, 0, 257 - 14 * k, null);
+                    Interregnum.Volley(h, t, 0, 1, 0, 77 - 14 * k, null);
+                    Interregnum.Volley(h, t, 0, 1, 0, 283 + 14 * k, null);
                 }),
                 new IntGuard(ConditionEffectIndex.Invulnerable, h => Machine.Server(h, "EUNorth2") != null)), MachAbilityLoot())
             .Init("EUNorth2", MachServer("EUNorth2", MachP(32.5f, 25.5f), 4000, 0,
@@ -524,7 +533,7 @@ namespace wServer.logic
 
             .Init("Australia", MachServer("Australia", MachP(32.5f, 32.5f), 4000, 0,
                 new MachineSpin(1.365, 0.565, 4000, 280, 8, 200),
-                new IntEvery(200, 800, new[] { 0 }, (h, t, k) => Interregnum.Volley(h, t, 0, 15, 24, 282, null, false)),
+                new IntEvery(200, 800, new[] { 0 }, (h, t, k) => Interregnum.Volley(h, t, 0, 15, 24, 282, null)),
                 new IntEvery(0, 1000, null, (h, t, k) => MachGrenade(h, k))),
                 new Threshold(0.0001,
                     new ItemLoot("Cheater Light Armor", 0.01), new ItemLoot("Cheater Robe", 0.01), new ItemLoot("Cheater Heavy Armor", 0.01),
@@ -552,8 +561,6 @@ namespace wServer.logic
                 return;
             }
             var e = Entity.Resolve(h.Manager, MachInnerPortalType);
-            var so = e as StaticObject;
-            if (so != null) so.AltTextureIndex = 1;
             e.Move(Machine.Centre.X, Machine.Centre.Y - 3);
             h.Owner.EnterWorld(e);
         }
@@ -675,7 +682,7 @@ namespace wServer.logic
             return new IStateChildren[]
             {
                 new IntTimeline(8000, new[] { 0 },
-                    IntStep.Every(turn, 200, 20, (h, t, k) => Interregnum.Volley(h, t, 0, 4, 90, 180 + 30 * (k % 3)))),
+                    IntStep.Every(turn, 200, 20, (h, t, k) => Interregnum.Volley(h, t, 0, 4, 90, 180 + 30 * (k % 3), turning: true))),
                 new MachineWander(5, 3, (h, ms) => { int m = ms % 8000; return m < turn || m >= turn + 4000; })
             };
         }
@@ -706,10 +713,10 @@ namespace wServer.logic
             {
                 new MachineOrbit(8, 4.5, 200),
                 new IntTimeline(6000, new[] { 0, 1 },
-                    IntStep.At(lag, (h, t) => Interregnum.Volley(h, t, 0, 12, 30, 270, null, false)),
-                    IntStep.At(lag + 600, (h, t) => Interregnum.Volley(h, t, 1, 12, 30, 270, null, false)),
-                    IntStep.At(lag + 1000, (h, t) => Interregnum.Volley(h, t, 0, 12, 30, 225, null, false)),
-                    IntStep.At(lag + 1600, (h, t) => Interregnum.Volley(h, t, 1, 12, 30, 225, null, false)))
+                    IntStep.At(lag, (h, t) => Interregnum.Volley(h, t, 0, 12, 30, 270, null)),
+                    IntStep.At(lag + 600, (h, t) => Interregnum.Volley(h, t, 1, 12, 30, 270, null)),
+                    IntStep.At(lag + 1000, (h, t) => Interregnum.Volley(h, t, 0, 12, 30, 225, null)),
+                    IntStep.At(lag + 1600, (h, t) => Interregnum.Volley(h, t, 1, 12, 30, 225, null)))
             };
         }
 
@@ -733,4 +740,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

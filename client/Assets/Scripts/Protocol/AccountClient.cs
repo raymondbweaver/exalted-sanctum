@@ -40,7 +40,7 @@ namespace ExaltedSanctum.Protocol
         }
         private readonly PlatformSession session;
         public AccountClient(PlatformSession session) { this.session = session; }
-        public AccountClient(string host) { session = new PlatformSession(host); }
+        public AccountClient(string host, int port) { session = new PlatformSession(host, port); }
         public AccountProfile Profile() { return session.AccountRequest<AccountProfile>("/api/v1/account/profile", null, true); }
         public void RequestVerification(string email, string currentPassword)
         {
@@ -64,4 +64,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

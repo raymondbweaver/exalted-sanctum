@@ -35,7 +35,78 @@ namespace ExaltedSanctum.Game
             return AudioType.UNKNOWN;
         }
 
-#if !EXALTEDSANCTUM_DEPLOY
+#if UNITY_WEBGL && !UNITY_EDITOR
+        public const string Source = "the web archive";
+
+        private static System.Collections.Generic.Dictionary<string, byte[]> files;
+        private static List<string> index;
+
+        private static string Key(string path) { return path.Replace('\\', '/').TrimStart('/').ToLowerInvariant(); }
+        private static string Url(string path) { return Application.streamingAssetsPath + "/" + path.Replace('\\', '/').TrimStart('/'); }
+
+        public static string LoadError;
+
+        public static IEnumerator Load(Action<float> progress)
+        {
+            if (files != null) yield break;
+            using (var req = UnityWebRequest.Get(Url(WebArchive.FileName)))
+            {
+                var op = req.SendWebRequest();
+                while (!op.isDone) { progress(req.downloadProgress); yield return null; }
+                List<KeyValuePair<string, byte[]>> list = null;
+                try
+                {
+                    if (req.result != UnityWebRequest.Result.Success) throw new IOException(req.error);
+                    list = WebArchive.Read(req.downloadHandler.data);
+                }
+                catch (Exception e) { LoadError = "Could not download the game's files (" + req.url + "): " + e.Message; Debug.LogError(LoadError); yield break; }
+                files = new System.Collections.Generic.Dictionary<string, byte[]>(list.Count);
+                index = new List<string>(list.Count);
+                foreach (var f in list) if (!files.ContainsKey(Key(f.Key))) { files[Key(f.Key)] = f.Value; index.Add(f.Key); }
+                Debug.Log("Assets: " + index.Count + " files from " + req.url + " (" + req.downloadedBytes / 1024 / 1024 + " MB)");
+            }
+        }
+
+        public static bool Exists(string path) { return files != null && files.ContainsKey(Key(path)); }
+
+        public static byte[] ReadBytes(string path)
+        {
+            byte[] bytes;
+            if (files == null || !files.TryGetValue(Key(path), out bytes) || bytes == null) throw new FileNotFoundException("Not in the web archive: " + path, path);
+            return bytes;
+        }
+
+        public static string PlainPath(string path) { return null; }
+
+        public static string[] List(string folder, string extension, bool recursive)
+        {
+            if (index == null) return new string[0];
+            var start = Key(folder) + "/";
+            var found = new List<string>();
+            foreach (var p in index)
+            {
+                var key = Key(p);
+                if (!key.StartsWith(start) || !key.EndsWith(extension.ToLowerInvariant())) continue;
+                if (!recursive && key.IndexOf('/', start.Length) >= 0) continue;
+                found.Add(folder + p.Substring(folder.Length));
+            }
+            return found.ToArray();
+        }
+
+        public static IEnumerator LoadAudio(string path, bool stream, Action<AudioClip, string> done)
+        {
+            var type = TypeOf(path);
+            if (type == AudioType.OGGVORBIS) type = AudioType.MPEG;
+            using (var req = UnityWebRequestMultimedia.GetAudioClip(Url(path), type))
+            {
+                yield return req.SendWebRequest();
+                var clip = req.result == UnityWebRequest.Result.Success ? DownloadHandlerAudioClip.GetContent(req) : null;
+                done(clip, req.error);
+            }
+        }
+
+        public static void Release(AudioClip clip) { if (clip != null) UnityEngine.Object.Destroy(clip); }
+#elif !EXALTEDSANCTUM_DEPLOY
         public const string Source = "StreamingAssets";
 
         private static string Full(string path) { return Path.Combine(Application.streamingAssetsPath, path); }
@@ -59,7 +130,7 @@ namespace ExaltedSanctum.Game
         {
             using (var req = UnityWebRequestMultimedia.GetAudioClip(new Uri(Full(path)).AbsoluteUri, TypeOf(path)))
             {
-                if (stream) ((DownloadHandlerAudioClip)req.downloadHandler).compressed = true;
+                if (stream) ((DownloadHandlerAudioClip)req.downloadHandler).streamAudio = true;
                 yield return req.SendWebRequest();
                 var clip = req.result == UnityWebRequest.Result.Success ? DownloadHandlerAudioClip.GetContent(req) : null;
                 done(clip, req.error);
@@ -151,6 +222,45 @@ namespace ExaltedSanctum.Game
 #endif
     }
 
+    public static class WebArchive
+    {
+        public const string FileName = "web-files.bin.gz";
+        private const string Magic = "ESWEB1";
+
+        public static void Write(Stream output, IList<KeyValuePair<string, byte[]>> entries)
+        {
+            var w = new BinaryWriter(output, Encoding.UTF8);
+            w.Write(Encoding.ASCII.GetBytes(Magic));
+            w.Write(entries.Count);
+            foreach (var e in entries)
+            {
+                var name = Encoding.UTF8.GetBytes(e.Key);
+                w.Write(name.Length); w.Write(name);
+                w.Write(e.Value == null ? -1 : e.Value.Length);
+                if (e.Value != null) w.Write(e.Value);
+            }
+            w.Flush();
+        }
+
+        public static List<KeyValuePair<string, byte[]>> Read(byte[] data)
+        {
+            if (data == null || data.Length < 10 || Encoding.ASCII.GetString(data, 0, Magic.Length) != Magic)
+                throw new InvalidDataException(data != null && data.Length > 1 && data[0] == 0x1f && data[1] == 0x8b
+                    ? "The web archive came gzip-compressed without Content-Encoding: the server must send .gz files with Content-Encoding: gzip"
+                    : "Not a web archive (" + (data == null ? 0 : data.Length) + " bytes)");
+            var r = new BinaryReader(new MemoryStream(data, Magic.Length, data.Length - Magic.Length, false), Encoding.UTF8);
+            int count = r.ReadInt32();
+            var list = new List<KeyValuePair<string, byte[]>>(count);
+            for (int i = 0; i < count; i++)
+            {
+                var name = Encoding.UTF8.GetString(r.ReadBytes(r.ReadInt32()));
+                int length = r.ReadInt32();
+                list.Add(new KeyValuePair<string, byte[]>(name, length < 0 ? null : r.ReadBytes(length)));
+            }
+            return list;
+        }
+    }
+
     public static class PackCipher
     {
         public const string IndexName = "index";
@@ -232,4 +342,4 @@ namespace ExaltedSanctum.Game
     }
 #endif
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

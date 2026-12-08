@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using ExaltedSanctum.Protocol;
 using UnityEngine;
 
@@ -37,7 +36,7 @@ namespace ExaltedSanctum.Game
             int request = ++generation; string key = Keys[tab]; selected = null; error = ""; scroll = Vector2.zero; centerOwn = true;
             loading = true;
             var server = host; int apiPort = port, own = accountId;
-            Task.Run(() =>
+            Offload.Run(() =>
             {
                 List<LegendInfo> rows = null; string failure = "";
                 try { rows = new AccountApi(server, apiPort).GetLegends(key, own); } catch (Exception ex) { failure = ex.Message; }
@@ -48,7 +47,7 @@ namespace ExaltedSanctum.Game
         {
             int request = ++generation; selected = row; view.Expanded = false; view.Scroll = Vector2.zero; details = null; loading = true; error = ""; detailScroll = Vector2.zero;
             var server = host; int apiPort = port;
-            Task.Run(() =>
+            Offload.Run(() =>
             {
                 FameDetails result = null; string failure = "";
                 try { result = new AccountApi(server, apiPort).GetFame(row.AccountId, row.CharId); } catch (Exception ex) { failure = ex.Message; }
@@ -176,4 +175,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

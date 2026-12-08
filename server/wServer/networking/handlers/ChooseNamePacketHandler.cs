@@ -23,6 +23,7 @@ namespace wServer.networking.handlers
             }
             var acc = client.Account;
             string name = packet.Name;
+            if (acc == null || !client.BeginDbRequest(Client.DbRequest.Name)) return;
             client.DatabaseThen(db =>
             {
                 using (var cmd = db.CreateQuery())
@@ -37,8 +38,12 @@ namespace wServer.networking.handlers
                         return "Not enough credits";
                     cmd.CommandText = "UPDATE accounts SET name=@name, namechosen=TRUE WHERE id=@accId;";
                     cmd.Parameters.AddWithValue("@accId", acc.AccountId);
-                    if (cmd.ExecuteNonQuery() <= 0)
-                        return "Internal Error";
+                    try
+                    {
+                        if (cmd.ExecuteNonQuery() <= 0)
+                            return "Internal Error";
+                    }
+                    catch (System.Exception e) when (global::db.Database.IsDuplicateKey(e)) { return "Duplicated name"; }
                     if (renaming)
                         acc.Credits = db.UpdateCredit(acc, -RenameCredits);
                     acc.Name = name;
@@ -46,6 +51,7 @@ namespace wServer.networking.handlers
                 }
             }, (failure, error) =>
             {
+                client.EndDbRequest(Client.DbRequest.Name);
                 if (error != null) failure = "Internal Error";
                 if (failure != null)
                 {
@@ -75,4 +81,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

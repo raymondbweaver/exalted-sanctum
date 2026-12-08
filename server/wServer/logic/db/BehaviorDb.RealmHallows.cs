@@ -163,7 +163,7 @@ namespace wServer.logic
                     return;
                 }
                 state = null;
-                ShootVolleys.Fire(host, time, p => 0.0, projectile, count, gap, aimed: false);
+                ShootVolleys.Fire(host, time, p => 0.0, projectile, count, gap);
             }
         }
 
@@ -366,4 +366,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

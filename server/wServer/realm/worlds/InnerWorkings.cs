@@ -71,9 +71,15 @@ namespace wServer.realm.worlds
             return laid.TryGetValue(name, out at) && at.TryGetValue(Key(x, y), out e) ? e : null;
         }
 
+        private readonly List<Player> here = new List<Player>();
+
         internal Entity Add(string name, float x, float y)
         {
-            Entity e = Entity.Resolve(Manager, name);
+            ushort type = Manager.GameData.IdToObjectType[name];
+            var node = Manager.GameData.ObjectTypeToElement[type];
+            Entity e = node.Element("Class")?.Value == "Character" && node.Element("Enemy") == null && !Manager.Behaviors.Definitions.ContainsKey(type)
+                ? new StaticObject(Manager, type, null, false, false, false) { Still = true }
+                : Entity.Resolve(Manager, type);
             e.Move(x, y);
             EnterWorld(e);
             return e;
@@ -101,21 +107,24 @@ namespace wServer.realm.worlds
 
         internal bool AnyPlayerNear(float x, float y, double r)
         {
-            return Players.Values.Any(p => p.Owner == this && Near(p, x, y, r));
+            for (int i = 0; i < here.Count; i++) if (Near(here[i], x, y, r)) return true;
+            return false;
         }
 
         internal bool AnyPlayerInside(Rect r)
         {
-            return Players.Values.Any(p => p.Owner == this && p.X >= r.X0 - 0.5f && p.X <= r.X1 + 0.5f && p.Y >= r.Y0 - 0.5f && p.Y <= r.Y1 + 0.5f);
+            for (int i = 0; i < here.Count; i++)
+            {
+                var p = here[i];
+                if (p.X >= r.X0 - 0.5f && p.X <= r.X1 + 0.5f && p.Y >= r.Y0 - 0.5f && p.Y <= r.Y1 + 0.5f) return true;
+            }
+            return false;
         }
 
         internal static void Goto(Player p, float x, float y)
         {
-            p.Move(x, y);
-            p.WalkTeleported();
+            p.ServerTeleport(x, y);
             p.ArrivalGrace(800);
-            p.UpdateCount++;
-            p.Owner.BroadcastPacket(new GotoPacket { ObjectId = p.Id, Position = new Position { X = x, Y = y } }, null);
             p.Owner.BroadcastPacket(new ShowEffectPacket
             {
                 EffectType = EffectType.Teleport, TargetId = p.Id, PosA = new Position { X = x, Y = y }, Color = new ARGB(0xFFFFFFFF)
@@ -139,6 +148,8 @@ namespace wServer.realm.worlds
             if (IsLimbo || Players.Count == 0) return;
             try
             {
+                here.Clear();
+                foreach (var kv in Players) if (kv.Value.Owner == this) here.Add(kv.Value);
                 StepCraig(time.thisTickTimes);
                 StepPanel(time);
                 StepRun(time.thisTickTimes);
@@ -199,12 +210,14 @@ namespace wServer.realm.worlds
             }
             else if (craigLine >= CraigLines.Length && craigClock >= CraigLines[CraigLines.Length - 1].Key + CraigRepeatMs)
             {
-                if (Players.Values.Any(InCraigsRoom)) { craigClock = CraigLines[0].Key - 1; craigLine = 0; }
+                bool inRoom = false;
+                for (int i = 0; i < here.Count && !inRoom; i++) inRoom = InCraigsRoom(here[i]);
+                if (inRoom) { craigClock = CraigLines[0].Key - 1; craigLine = 0; }
                 else craigClock = CraigLines[CraigLines.Length - 1].Key;
             }
             if (teleporter != null)
-                foreach (var p in Players.Values.ToArray())
-                    if (p.Owner == this && Near(p, TeleporterX, TeleporterY, 1.0)) Goto(p, HallX, HallY);
+                for (int i = 0; i < here.Count; i++)
+                    if (Near(here[i], TeleporterX, TeleporterY, 1.0)) Goto(here[i], HallX, HallY);
         }
 
         private void OpenTeleporter()
@@ -231,4 +244,4 @@ namespace wServer.realm.worlds
         public Rect(float x0, float y0, float x1, float y1) { X0 = x0; Y0 = y0; X1 = x1; Y1 = y1; }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -35,7 +35,8 @@ namespace wServer.logic.behaviors
             return host.Owner as HiddenInterregnum;
         }
 
-        public static void Volley(Entity host, RealmTime time, int id, int count, double gap, double first, Position? from = null, bool aimed = true)
+        public static void Volley(Entity host, RealmTime time, int id, int count, double gap, double first, Position? from = null,
+            bool turning = false)
         {
             var desc = host.ObjectDesc.ProjectileById(id);
             if (desc == null || host.Owner == null) return;
@@ -44,7 +45,7 @@ namespace wServer.logic.behaviors
             {
                 if (host.Owner == null) return;
                 double a = first * Math.PI / 180, g = gap * Math.PI / 180;
-                int shots = DazedVolley.Cut(host, count, g, aimed, ref a);
+                int shots = DazedVolley.Cut(host, count, g, turning, ref a);
                 byte bullet = 0;
                 for (int i = 0; i < shots; i++)
                 {
@@ -62,9 +63,9 @@ namespace wServer.logic.behaviors
             else ShotStart.Fire(host, desc, fire);
         }
 
-        public static void VolleyHere(Entity host, RealmTime time, int id, int count, double gap, double first, bool aimed = true)
+        public static void VolleyHere(Entity host, RealmTime time, int id, int count, double gap, double first, bool turning = false)
         {
-            Volley(host, time, id, count, gap, first, new Position { X = host.X, Y = host.Y }, aimed);
+            Volley(host, time, id, count, gap, first, new Position { X = host.X, Y = host.Y }, turning: turning);
         }
 
         public static double AngleTo(Entity from, Entity to)
@@ -549,7 +550,7 @@ namespace wServer.logic.behaviors
             }
             if (s.Ms >= swordMs && (s.Ms - swordMs) / 200 >= s.Volleys)
             {
-                Interregnum.VolleyHere(host, time, id, 4, 90, Interregnum.Polar(host) + 50 + 5 * s.Volleys);
+                Interregnum.VolleyHere(host, time, id, 4, 90, Interregnum.Polar(host) + 50 + 5 * s.Volleys, turning: true);
                 s.Volleys++;
             }
         }
@@ -732,7 +733,7 @@ namespace wServer.logic.behaviors
                 double a = Interregnum.Rand.NextDouble() * 360;
                 for (int i = 0; i < 4; i++)
                     foreach (var id in new[] { 21, 30, 31 }) Interregnum.VolleyHere(host, time, id, 1, 0, a);
-                Interregnum.VolleyHere(host, time, 32, 10, 36, Interregnum.Rand.NextDouble() * 360, aimed: false);
+                Interregnum.VolleyHere(host, time, 32, 10, 36, Interregnum.Rand.NextDouble() * 360);
             }
         }
     }
@@ -870,7 +871,7 @@ namespace wServer.logic.behaviors
             if (before < flash && s.Ms >= flash) Interregnum.Flash(host, 0.2f, 2);
             if (s.Ms >= shot)
             {
-                Interregnum.VolleyHere(host, time, 1, 4, 90, start + 45 * s.Volleys, aimed: false);
+                Interregnum.VolleyHere(host, time, 1, 4, 90, start + 45 * s.Volleys, turning: true);
                 if (atMiddle) Interregnum.VolleyHere(host, time, 3, 1, 0, Interregnum.Polar(host) + 180);
                 s.Volleys++;
             }
@@ -916,4 +917,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

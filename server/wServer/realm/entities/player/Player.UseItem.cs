@@ -94,7 +94,7 @@ namespace wServer.realm.entities
             }
         };
 
-        public void UseItem(RealmTime time, int objId, int slot, Position pos)
+        public void UseItem(RealmTime time, int objId, int slot, Position pos, int arrivedMs)
         {
             var container = Owner.GetEntity(objId) as IContainer;
             if (container == null || slot < 0 || slot >= container.Inventory.Length) return;
@@ -110,6 +110,18 @@ namespace wServer.realm.entities
                 return;
             }
             if (container is worlds.Vault.PotionStorage && this.Dist(container as Entity) > worlds.Vault.VaultStorage.Range) return;
+            bool abilitySlot = container == this && slot == 1;
+            if (!item.Consumable && item.SlotType != 10 && !(abilitySlot && item.SlotType == SlotTypes[1]))
+            {
+                RefuseUse(UseRefusedSlot, item.ObjectId + " is not in the ability slot (slot " + slot + (container == this ? "" : " of " + ((Entity)container).Name) + ")");
+                return;
+            }
+            int earlyMs = 0;
+            if (abilitySlot && !item.Consumable && !AbilityReady(arrivedMs, out earlyMs))
+            {
+                RefuseUse(UseRefusedCooldown, item.ObjectId + " used " + earlyMs + " ms before its cooldown ended");
+                return;
+            }
             ItemData itemData = container.Inventory.Data[slot];
             int packSlots = item.BackpackSlots > 0 ? (container == this ? BackpackGrant(item) : -1) : 0;
             if (packSlots < 0)
@@ -158,6 +170,7 @@ namespace wServer.realm.entities
             }
             else if (use && container == this && slot == 1)
                 fames.UseAbility();
+            if (use && abilitySlot && !item.Consumable) AbilityUsed(item, arrivedMs);
             if (use && container == this && slot == 1)
                 RunAbilityProcs(time, pos);
         }
@@ -436,7 +449,7 @@ namespace wServer.realm.entities
                 }
 
                 tmr.Reset();
-                Manager.Logic.AddPendingAction(_ => w.Timers.Add(tmr), PendingPriority.Creation);
+                w.Manager.Logic.AddPendingAction(_ => w.Timers.Add(tmr), PendingPriority.Creation);
             });
             Owner.Timers.Add(tmr);
         }
@@ -800,17 +813,7 @@ namespace wServer.realm.entities
                                 SendError("Teleporting is disabled.");
                                 break;
                             }
-                            Move(target.X, target.Y);
-                            UpdateCount++;
-                            Owner.BroadcastPacket(new GotoPacket
-                            {
-                                ObjectId = Id,
-                                Position = new Position
-                                {
-                                    X = X,
-                                    Y = Y
-                                }
-                            }, null);
+                            ServerTeleport(target.X, target.Y);
                             foreach (Player i in Owner.Players.Values)
                                 if (this.Dist(i) < 25)
                                     if ((PvP && i.Team != 0 && i.Team == Team) || !PvP)
@@ -1384,4 +1387,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

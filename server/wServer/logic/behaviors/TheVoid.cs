@@ -43,14 +43,14 @@ namespace wServer.logic.behaviors
             return Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
         }
 
-        internal static void From(Entity host, RealmTime time, int id, double first, int count = 1, double gap = 0)
+        internal static void From(Entity host, RealmTime time, int id, double first, int count = 1, double gap = 0, bool turning = false)
         {
-            LibraryShots.Fire(host, id, host.X, host.Y, first + gap * (count - 1) / 2, time, count, gap);
+            LibraryShots.Fire(host, id, host.X, host.Y, first + gap * (count - 1) / 2, time, count, gap, turning: turning);
         }
 
-        internal static void Round(Entity host, RealmTime time, int id, double centre, int count = 1, double gap = 0, bool aimed = true)
+        internal static void Round(Entity host, RealmTime time, int id, double centre, int count = 1, double gap = 0)
         {
-            LibraryShots.Fire(host, id, host.X, host.Y, centre, time, count, gap, aimed);
+            LibraryShots.Fire(host, id, host.X, host.Y, centre, time, count, gap);
         }
 
         internal static void Throw(Entity host, string name, double x, double y)
@@ -608,7 +608,7 @@ namespace wServer.logic.behaviors
                 int every = f.Attack == 0 ? 200 : 400, count = f.Attack == 0 ? 16 : 8;
                 while (f.Volley < count && f.AttackMs >= every * f.Volley + dt)
                 {
-                    if (f.Attack == 0) VoidShots.From(host, time, 20, 180 + 10 * (f.Blue++ % 6), 6, 60);
+                    if (f.Attack == 0) VoidShots.From(host, time, 20, 180 + 10 * (f.Blue++ % 6), 6, 60, true);
                     else if (f.Attack == 1) VoidShots.From(host, time, 19, 180 + 5 * f.R.Next(9), 8, 45);
                     else VoidShots.From(host, time, 18, f.Volley % 2 == 0 ? 270 : 202.5, 8, 45);
                     f.Volley++;
@@ -692,7 +692,7 @@ namespace wServer.logic.behaviors
                 {
                     double? a = VoidShots.Aim(host, f.R);
                     double first = a ?? f.R.Next(360);
-                    for (int q = 0; q < 4; q++) VoidShots.Round(host, time, 21, first + 90 * q, 4, 20, aimed: a.HasValue);
+                    for (int q = 0; q < 4; q++) VoidShots.Round(host, time, 21, first + 90 * q, 4, 20);
                 }
             if (at(9430)) VoidShots.On(host, ConditionEffectIndex.Invulnerable, false);
             if (c >= 9430 && e.HP <= e.MaxHP * 0.10) StartDying(host, f, w, time);
@@ -846,7 +846,7 @@ namespace wServer.logic.behaviors
             switch (c.Block)
             {
                 case 0:
-                    VoidShots.From(host, time, 2, 180 + 10 * (c.Step++ % 6), 6, 60);
+                    VoidShots.From(host, time, 2, 180 + 10 * (c.Step++ % 6), 6, 60, true);
                     c.C0 += 1000;
                     return;
                 case 1:
@@ -890,4 +890,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

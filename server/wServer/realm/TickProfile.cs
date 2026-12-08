@@ -19,6 +19,7 @@ namespace wServer.realm
         public static long PacketsOnLogic;
         public static long PreTick;
         public static long StatusesFull, StatusesChanged, StatusesSame, StatsCompared;
+        public static long ParallelNewTicks;
         public static long DbWaits, DbWaitTicks, DbWaitMax;
         public static long DbQueued, DbQueueMsSum, DbQueueMsMax;
         public static long DbOldestConn;
@@ -29,6 +30,15 @@ namespace wServer.realm
         public static long TilesScanned, EntitiesVisited, PlayerTicks;
         public static long ShotSteps, ShotCandidates, ShotSweeps;
         public static long HitTests, HitTestNodes;
+        public static long Volleys, VolleysSent, VolleysFar, VolleyOwnersBrought, FarStatusesHeld;
+        public static long MissedHitShots, MissedHitReplays, MissedHitTicks;
+        private static readonly Dictionary<string, int[]> missedHitsBy = new Dictionary<string, int[]>();
+        public static void MissedHit(string player, int inWorld)
+        {
+            int[] n;
+            if (!missedHitsBy.TryGetValue(player, out n)) missedHitsBy[player] = n = new int[2];
+            n[0]++; n[1] = inWorld;
+        }
         public static readonly long[] AllocUpd = new long[5];
         private static long allocMark;
         public static void AllocStage(int k) { long now = TickJitter.Allocated(); if (k >= 0) AllocUpd[k] += now - allocMark; allocMark = now; }
@@ -153,12 +163,19 @@ namespace wServer.realm
                 if (ShotSteps + HitTests > 0)
                     log.InfoFormat("[perf] collision (server-100): {0:F0} HitTests a tick walked {1:F0} nodes; projectiles {2:F0} path samples, {3:F0} candidates tested, {4:F0} wall sweep steps",
                         HitTests / n, HitTestNodes / n, ShotSteps / n, ShotCandidates / n, ShotSweeps / n);
+                if (MissedHitShots > 0 || missedHitsBy.Count > 0)
+                    log.InfoFormat("[perf] missed hits (#2190): {0} ended enemy shots judged, {1} replayed against the spots, {2:F3} ms a tick | missed: {3}",
+                        MissedHitShots, MissedHitReplays, Ms(MissedHitTicks) / n,
+                        missedHitsBy.Count == 0 ? "none" : string.Join(", ", missedHitsBy.Select(kv => kv.Key + " " + kv.Value[0] + " (" + kv.Value[1] + " in its world)")));
+                if (Volleys + FarStatusesHeld > 0)
+                    log.InfoFormat("[perf] sight sends (#1957 #2159): {0:F1} volleys a tick, {1:F1} sent, {2:F1} not sent (over 30 tiles from their start), {3} shooters brought into a view for a volley; {4:F1} far players' statuses held back a tick",
+                        Volleys / n, VolleysSent / n, VolleysFar / n, VolleyOwnersBrought, FarStatusesHeld / n);
                 if (behaviourTypes.Count > 0)
                     log.Info("[perf] behaviour classes a tick: " + string.Join(", ", behaviourTypes.OrderByDescending(kv => kv.Value[0]).Take(10).Select(kv =>
                         string.Format("{0} {1:F2} ms ({2:F0})", kv.Key.Name, Ms(kv.Value[0]) / n, kv.Value[1] / n))));
                 if (StatusesFull + StatusesChanged + StatusesSame > 0)
-                    log.InfoFormat("[perf] NewTick statuses (#1420): {0:F0} a tick, {1:F0} compared in full, {2:F0} from the changed list, {3:F0} unchanged since the viewer's last; {4:F0} stats compared a tick",
-                        (StatusesFull + StatusesChanged + StatusesSame) / n, StatusesFull / n, StatusesChanged / n, StatusesSame / n, StatsCompared / n);
+                    log.InfoFormat("[perf] NewTick statuses (#1420): {0:F0} a tick, {1:F0} compared in full, {2:F0} from the changed list, {3:F0} unchanged since the viewer's last; {4:F0} stats compared a tick; {5:F1} worlds a tick built them on several threads (#2168)",
+                        (StatusesFull + StatusesChanged + StatusesSame) / n, StatusesFull / n, StatusesChanged / n, StatusesSame / n, StatsCompared / n, ParallelNewTicks / n);
                 if (DbQueued > 0)
                     log.InfoFormat("[perf] database queues: oldest item waited {0} ms (conn {1}); deepest client queue {2} items (conn {3}); drain slots ({4}) waited for {5} times, avg {6:F0} ms, longest {7} ms",
                         DbQueueMsMax, DbOldestConn, DbDepthMax, DbDepthConn, wServer.networking.DatabaseHandler.MaxDrains, DbSlots, DbSlots > 0 ? DbSlotMsSum / (double)DbSlots : 0, DbSlotMsMax);
@@ -178,13 +195,15 @@ namespace wServer.realm
             }
             worlds.Clear();
             handled.Clear();
+            missedHitsBy.Clear(); MissedHitShots = MissedHitReplays = MissedHitTicks = 0;
+            Volleys = VolleysSent = VolleysFar = VolleyOwnersBrought = FarStatusesHeld = 0;
             behaviourTypes.Clear();
             UpdSight = UpdNew = UpdTiles = UpdRemoved = UpdStatics = UpdPacket = NtLoop = NtExport = NtSend = 0;
             Array.Clear(AllocUpd, 0, AllocUpd.Length);
             AllocUpdate = AllocUpdPacket = AllocNewTick = AllocNtExport = AllocNtSend = AllocPlayers = AllocEnemies = AllocShots = 0;
             TilesScanned = EntitiesVisited = PlayerTicks =ShotSteps = ShotCandidates = ShotSweeps = HitTests = HitTestNodes = 0;
             Behaviours =UpdateTotal = NewTickTotal = SendOnLogic = SerializeOnLogic = PacketsOnLogic = PreTick = 0;
-            StatusesFull = StatusesChanged = StatusesSame = StatsCompared = 0;
+            StatusesFull = StatusesChanged = StatusesSame = StatsCompared = ParallelNewTicks = 0;
             DbWaits = DbWaitTicks = DbWaitMax = 0;
             PromptMax = 0; PromptMaxWhat = null;
             Interlocked.Exchange(ref DbQueued, 0); Interlocked.Exchange(ref DbQueueMsSum, 0); Interlocked.Exchange(ref DbQueueMsMax, 0);
@@ -195,4 +214,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

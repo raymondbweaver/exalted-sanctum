@@ -29,9 +29,9 @@ namespace wServer.realm.entities
         {
             if (ForSale)
             {
-                stats[StatsType.SellablePrice] = Price;
-                stats[StatsType.SellablePriceCurrency] = (int) Currency;
-                stats[StatsType.SellableRankRequirement] = RankReq;
+                stats[StatsType.SellablePrice] = StatBox.Int(Price);
+                stats[StatsType.SellablePriceCurrency] = StatBox.Int((int) Currency);
+                stats[StatsType.SellableRankRequirement] = StatBox.Int(RankReq);
             }
             base.ExportStats(stats);
         }
@@ -49,4 +49,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

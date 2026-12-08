@@ -87,6 +87,7 @@ namespace ExaltedSanctum.Game
                 if (data.Objects.TryGetValue(ItemAt(slot), out ab)) { abilityUntil = Time.time + Mathf.Max(0.3f, ab.Cooldown); abilityLength = Mathf.Max(0.3f, ab.Cooldown); }
             }
             if (slot != 1 && RefusesKey(ItemAt(slot))) return;
+            if (slot != 1 && RefusesSickHeal(ItemAt(slot))) return;
             host.SendNow(new UseItemPacket { Time = host.NowMs, Slot = MakeSlot(slot), Position = new Position(at.x, at.y), UseType = slot == 1 ? UseItemPacket.UseStart : (byte)0 });
             ObjectInfo used;
             if (slot == 1 && Combat != null && data.Objects.TryGetValue(ItemAt(slot), out used)) Combat.PredictAbility(ItemAt(slot), used, at);
@@ -632,10 +633,13 @@ namespace ExaltedSanctum.Game
         private static readonly string[] ThemeFiles = { null, "GUI.png", "GUI_Dark.png", "GUI_Dark_Pink.png", "GUI_Darker_Pink.png" };
         private static readonly Texture2D[] themeTextures = new Texture2D[ThemeFiles.Length];
 
+        public static int PaintedFrame = -10;
+
         private static void DrawTheme()
         {
             var panel = new Rect(0, 0, Width, Height);
             Fill(panel, PanelColor);
+            if (Event.current.type == EventType.Repaint) PaintedFrame = Time.frameCount;
             int i = Mathf.Clamp(Options.Int("guiTheme", 0), 0, ThemeFiles.Length - 1);
             if (i == 0) return;
             if (themeTextures[i] == null) themeTextures[i] = GameMenu.LoadGui(ThemeFiles[i]);
@@ -801,6 +805,7 @@ namespace ExaltedSanctum.Game
             if (type <= 0 || me.QuickCounts[k] <= 0 || !data.Objects.TryGetValue(type, out item)) return;
             if (item.ForbidMaxHp && Stat(me, StatsType.HP) >= Stat(me, StatsType.MaximumHP)) return;
             if (item.ForbidMaxMp && Stat(me, StatsType.MP) >= Stat(me, StatsType.MaximumMP)) return;
+            if (RefusesSickHeal(type)) return;
             host.Send(new UseItemPacket { Time = host.NowMs, Slot = QuickRef(me, k), Position = new Position(myPos.x, myPos.y) });
             if (--me.QuickCounts[k] <= 0) { me.QuickCounts[k] = 0; me.Stats[(StatsType)((int)StatsType.QuickSlot0 + k)] = -1; }
             NoteUsed(item);
@@ -951,7 +956,7 @@ namespace ExaltedSanctum.Game
             {
                 string name = !string.IsNullOrEmpty(o.Name) ? o.Name : !string.IsNullOrEmpty(o.Info.DisplayId) ? o.Info.DisplayId : o.Info.Id;
                 if (o.Info.Locked && name.StartsWith("Locked ")) name = name.Substring(7);
-                HudArt.Text(new Rect(4, Height - 78f - 22f, 192, 44), string.IsNullOrEmpty(name) ? "Portal" : name, 22f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain, 14f, FontStyle.Normal, true);
+                DrawPortalName(o, string.IsNullOrEmpty(name) ? "Portal" : name, mouse);
                 var button = new Rect(16, Height - 21f - 32f, 168, 32);
                 string realmTime = RealmPortalTime(o);
                 if (realmTime != null)
@@ -1177,4 +1182,4 @@ namespace ExaltedSanctum.Game
         public void Reset() { spent.Clear(); server = -1; }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

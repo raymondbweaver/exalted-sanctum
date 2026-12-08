@@ -73,8 +73,9 @@ namespace wServer.logic
 
         public static int DungeonStat(Enemy enemy)
         {
+            if (enemy.Owner == null || enemy.Manager == null) return -1;
             var data = enemy.Manager.GameData;
-            if (enemy.Owner == null || !data.DungeonBosses.Contains(enemy.ObjectDesc.ObjectId)) return -1;
+            if (!data.DungeonBosses.Contains(enemy.ObjectDesc.ObjectId)) return -1;
             return data.DungeonStat(enemy.Owner.Name);
         }
 
@@ -120,4 +121,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

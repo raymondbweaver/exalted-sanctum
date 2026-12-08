@@ -303,10 +303,12 @@ namespace wServer.realm.entities
             return c;
         }
 
+        private string accountKey;
+
         protected override void ExportStats(IDictionary<StatsType, object> stats)
         {
             base.ExportStats(stats);
-            if (Paused) stats[StatsType.Effects] = (int) stats[StatsType.Effects] | (int) ConditionEffects.Stasis;
+            if (Paused) stats[StatsType.Effects] = StatBox.Int((int) stats[StatsType.Effects] | (int) ConditionEffects.Stasis);
             stats[StatsType.AccountId] = StatBox.Int(AccountId);
             stats[StatsType.SinkOffset] = StatBox.Int(SinkLevel);
             var realm = Owner as worlds.GameWorld;
@@ -321,8 +323,9 @@ namespace wServer.realm.entities
             stats[StatsType.FameGoal] = StatBox.Int(FameGoal);
             stats[StatsType.Stars] = StatBox.Int(Stars);
 
-            stats[StatsType.Guild] = Guild[AccountId].Name;
-            stats[StatsType.GuildRank] = Guild[AccountId].Rank;
+            var guild = Guild.Of(accountKey ?? (accountKey = AccountId.ToString()));
+            stats[StatsType.Guild] = guild.Name;
+            stats[StatsType.GuildRank] = StatBox.Int(guild.Rank);
 
             stats[StatsType.Credits] = StatBox.Int(Credits);
             stats[StatsType.Keys] = StatBox.Int(Keys);
@@ -545,7 +548,7 @@ namespace wServer.realm.entities
             Client.QueueDatabaseOperation(db =>
             {
                 db.UpdateLastSeen(initAcc.AccountId, initCharId, initWorldName);
-                db.LockAccount(initAcc);
+                if (!db.LockAccount(initAcc)) accountLockLost = true;
             });
 
             SendAccountList(Locked, Client.LOCKED_LIST_ID);
@@ -558,7 +561,8 @@ namespace wServer.realm.entities
             if (Party != null) Party.BroadcastInfo();
         }
 
-        private int accountHeartbeat;
+        private int accountHeartbeat, lockRenew;
+        private volatile bool accountLockLost;
         public override void Tick(RealmTime time)
         {
             if (client.Stage == ProtocalStage.Disconnected)
@@ -574,6 +578,18 @@ namespace wServer.realm.entities
                 return;
             }
 
+            if (accountLockLost)
+            {
+                accountLockLost = false;
+                Client.Disconnect("account lock is held by another server");
+                return;
+            }
+            if (++lockRenew >= Manager.Logic.TicksFor(30000))
+            {
+                lockRenew = 0;
+                var lockAcc = Client.Account;
+                Client.QueueDatabaseOperation(db => { if (!db.RenewAccountLock(lockAcc)) accountLockLost = true; });
+            }
             if (++accountHeartbeat >= Manager.Logic.TicksFor(60000))
             {
                 accountHeartbeat = 0;
@@ -584,6 +600,8 @@ namespace wServer.realm.entities
             }
             if (!KeepAlive(time)) return;
             AbilityTick(time);
+            MissedHitTick();
+            AoeTick();
 
             if (cheatCount > 10)
             {
@@ -609,6 +627,7 @@ namespace wServer.realm.entities
             HandleRegen(time);
             HandleQuest(time);
             HandleGround(time);
+            if (Owner == null || isDead) return;
             HandleEffects(time);
             TickWorldPlayers();
             fames.Tick(time);
@@ -699,19 +718,9 @@ namespace wServer.realm.entities
                 return;
             }
             SetTPDisabledPeriod();
-            Move(target.X, target.Y);
+            ServerTeleport(target.X, target.Y);
             fames.Teleport();
             ArrivalGrace(Owner is worlds.GameWorld ? 3000 : 2000);
-            UpdateCount++;
-            Owner.BroadcastPacket(new GotoPacket
-            {
-                ObjectId = Id,
-                Position = new Position
-                {
-                    X = X,
-                    Y = Y
-                }
-            }, null);
             if (!isNotVisible)
                 Owner.BroadcastPacket(new ShowEffectPacket
                 {
@@ -987,4 +996,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

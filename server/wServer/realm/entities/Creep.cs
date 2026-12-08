@@ -275,7 +275,7 @@ namespace wServer.realm.entities
             health = Math.Max(0, health - lost);
             if (effs != null) ApplyConditionEffect(effs);
             UpdateCount++;
-            Owner.BroadcastPacket(new DamagePacket
+            Owner.BroadcastNear(new DamagePacket
             {
                 TargetId = Id,
                 Effects = 0,
@@ -284,7 +284,7 @@ namespace wServer.realm.entities
                 ArmorPierce = StatsManager.Pierces(this, noDef),
                 BulletId = bulletId,
                 ObjectId = by != null ? by.Id : -1
-            }, null);
+            }, X, Y);
             if (health <= 0)
             {
                 dead = true;
@@ -300,9 +300,9 @@ namespace wServer.realm.entities
         {
             base.ExportStats(stats);
             if (MaxHealth <= 0) return;
-            stats[StatsType.MaximumHP] = MaxHealth;
-            stats[StatsType.HP] = health;
-            stats[StatsType.Defense] = Defense;
+            stats[StatsType.MaximumHP] = StatBox.Int(MaxHealth);
+            stats[StatsType.HP] = StatBox.Int(health);
+            stats[StatsType.Defense] = StatBox.Int(Defense);
         }
 
         public ProjectileDesc Projectile(int kind)
@@ -392,7 +392,7 @@ namespace wServer.realm.entities
             if (desc == null || Owner == null) return 0;
             byte id = nextBullet++;
             float x = from.HasValue ? from.Value.X : X, y = from.HasValue ? from.Value.Y : Y;
-            Owner.BroadcastPacket(new AllyShootPacket
+            Owner.BroadcastNear(new AllyShootPacket
             {
                 BulletId = id,
                 OwnerId = Id,
@@ -401,7 +401,7 @@ namespace wServer.realm.entities
                 Damage = dmg,
                 Kind = (byte)desc.BulletType,
                 Position = new Position { X = x, Y = y }
-            }, null);
+            }, x, y);
             if (!dealHits) return id;
 
             float range = Math.Max(reach, Range(desc)), c = (float)Math.Cos(angle), s = (float)Math.Sin(angle);
@@ -438,13 +438,13 @@ namespace wServer.realm.entities
                 Fire(time, shot.BulletType, (float)Math.Atan2(target.Y - Y, target.X - X), dmg, target, (float)this.Dist(target));
                 return;
             }
-            Owner.BroadcastPacket(new ShowEffectPacket
+            Owner.BroadcastNear(new ShowEffectPacket
             {
                 EffectType = EffectType.Trail,
                 TargetId = Id,
                 Color = new ARGB(0xffadd8ff),
                 PosA = new Position { X = target.X, Y = target.Y }
-            }, null);
+            }, X, Y);
             target.Damage(master, time, dmg, false, false, null);
         }
 
@@ -501,4 +501,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

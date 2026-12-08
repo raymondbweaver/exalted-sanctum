@@ -6,6 +6,7 @@ namespace ExaltedSanctum.Protocol
     {
         public const float SpeedSlack = 1.02f;
         public const float DistanceSlack = 0.02f;
+        public const int SlackRefillMs = 100;
         public const int ClockSlackMs = 1500;
 
         public interface IMap
@@ -29,6 +30,7 @@ namespace ExaltedSanctum.Protocol
         public long ResetAt;
         private bool anchored;
         private long skew, skewSince;
+        private double slackLeft = DistanceSlack;
 
         public const float MeasureMin = 0.05f;
         public int Steps;
@@ -36,7 +38,7 @@ namespace ExaltedSanctum.Protocol
 
         public void Reset(float x, float y, long serverMs)
         {
-            X = x; Y = y; HasTime = false; ResetAt = serverMs;
+            X = x; Y = y; HasTime = false; ResetAt = serverMs; slackLeft = DistanceSlack;
         }
 
         public const float DashLineSlack = 0.15f;
@@ -75,9 +77,19 @@ namespace ExaltedSanctum.Protocol
 
         public string Check(IMap map, Record[] records, float tilesPerMs, long serverMs)
         {
-            Func<int, int, bool> walkable = map.Walkable, full = map.FullOccupy;
-            foreach (var r in records)
+            return Check(map, records, records.Length, tilesPerMs, serverMs);
+        }
+
+        private IMap lastMap;
+        private Func<int, int, bool> lastWalkable, lastFull;
+
+        public string Check(IMap map, Record[] records, int count, float tilesPerMs, long serverMs)
+        {
+            if (!ReferenceEquals(map, lastMap)) { lastMap = map; lastWalkable = map.Walkable; lastFull = map.FullOccupy; }
+            Func<int, int, bool> walkable = lastWalkable, full = lastFull;
+            for (int k = 0; k < count; k++)
             {
+                var r = records[k];
                 float x = r.X, y = r.Y;
                 if (float.IsNaN(x) || float.IsNaN(y) || float.IsInfinity(x) || float.IsInfinity(y)) return "not a number";
                 long s = serverMs - r.Time;
@@ -95,7 +107,9 @@ namespace ExaltedSanctum.Protocol
                 float ground, push;
                 LineGround(map, X, Y, x, y, out ground, out push);
                 if (tilesPerMs <= 0) push = 0f;
-                double allowed = (tilesPerMs * ground + push) * ms * SpeedSlack + DistanceSlack;
+                double walked = (tilesPerMs * ground + push) * ms * SpeedSlack;
+                double slack = Math.Min(DistanceSlack, slackLeft + DistanceSlack * ms / SlackRefillMs);
+                double allowed = walked + slack;
                 double dx = x - X, dy = y - Y, dist = Math.Sqrt(dx * dx + dy * dy);
                 if (dist > allowed && DashStep(walkable, full, x, y, serverMs)) { X = x; Y = y; Time = r.Time; HasTime = true; continue; }
                 if (dist > allowed) return string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0:0.000} tiles in {1} ms, {2:0.000} allowed (ground {3:0.00})", dist, ms, allowed, ground);
@@ -116,8 +130,29 @@ namespace ExaltedSanctum.Protocol
                             return string.Format("{0:0.00},{1:0.00} is through a wall", x, y);
                     }
                 }
+                slackLeft = Math.Min(DistanceSlack, allowed - dist);
                 X = x; Y = y; Time = r.Time; HasTime = true;
             }
+            return null;
+        }
+
+        public string Reaches(IMap map, Record r, float tilesPerMs) { return Reaches(map, r, tilesPerMs, Time); }
+        public const int ReachBackMs = 500;
+
+        public string Reaches(IMap map, Record r, float tilesPerMs, int stoodUntil)
+        {
+            if (float.IsNaN(r.X) || float.IsNaN(r.Y) || float.IsInfinity(r.X) || float.IsInfinity(r.Y)) return "not a number";
+            if (!HasTime) return "no walk to measure from";
+            long ms = r.Time < Time ? (long)Time - r.Time : r.Time > stoodUntil ? (long)r.Time - Math.Max(Time, stoodUntil) : 0;
+            if (r.Time < Time && ms > ReachBackMs) return ms + " ms before the walk's last record";
+            if (ms > ClockSlackMs) return ms + " ms from the walk";
+            float ground, push;
+            LineGround(map, X, Y, r.X, r.Y, out ground, out push);
+            if (tilesPerMs <= 0) push = 0f;
+            double allowed = (tilesPerMs * ground + push) * ms * SpeedSlack + DistanceSlack;
+            double dx = r.X - X, dy = r.Y - Y, dist = Math.Sqrt(dx * dx + dy * dy);
+            if (dist > allowed) return string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0:0.000} tiles from the walk in {1} ms, {2:0.000} allowed", dist, ms, allowed);
+            if (dist > 0 && !PlayerMove.Valid(map.Walkable, map.FullOccupy, (int)Math.Floor(X), (int)Math.Floor(Y), r.X, r.Y)) return "not a place to stand";
             return null;
         }
 
@@ -194,4 +229,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

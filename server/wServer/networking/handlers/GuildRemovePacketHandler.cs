@@ -22,6 +22,7 @@ namespace wServer.networking.handlers
         {
             Player me = client.Player;
             if (me == null) return;
+            if (me.GuildMemberBusy) { Result(client, "Your last guild change is still being saved."); return; }
             int myRank;
             string guildName;
             Player p;
@@ -48,7 +49,7 @@ namespace wServer.networking.handlers
                 var guild = me.Guild;
                 long guildId = pAcc.Guild.Id;
                 int rank = p.Guild[p.AccountId].Rank, fame = pAcc.Guild.Fame;
-                client.DatabaseThen(db => db.ChangeGuild(pAcc, guildId, rank, fame, true), (g, error) =>
+                me.GuildMemberStep(db => db.ChangeGuild(pAcc, guildId, rank, fame, true), (g, error) =>
                 {
                     if (error != null) { Result(client, error.Message); return; }
                     pAcc.Guild = g;
@@ -57,7 +58,7 @@ namespace wServer.networking.handlers
                 });
                 return;
             }
-            client.DatabaseThen(db =>
+            me.GuildMemberStep(db =>
             {
                 Account acc = db.GetAccountByName(packet.Name, gameData);
                 if (acc == null || !acc.NameChosen || acc.Guild.Name != guildName)
@@ -89,4 +90,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

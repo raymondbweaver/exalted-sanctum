@@ -34,6 +34,24 @@ namespace wServer.realm.worlds
         public const string Wall = "Abyss Volcanic Wall", Composite = "Composite";
         public const string Boss = "Archdemon Malphas", Idol = "Abyss Idol", WhiteDemon = "White Demon of the Abyss";
 
+        public sealed class Variant
+        {
+            public AbyssPrefabs.Prefab Spawn;
+            public AbyssPrefabs.Prefab BossRoom = AbyssPrefabs.Boss;
+            public string BossName = Boss;
+            public AbyssPrefabs.Prefab[] Forts = AbyssPrefabs.Forts;
+            public int[][] FortChances = FortOdds;
+            public int MinForts, MaxForts = 4;
+            public bool Treasure = true;
+            public bool Turn = true;
+            public bool SpawnBelowPortal;
+            public Func<AbyssPrefabs.Prefab, IEnumerable<KeyValuePair<string, int[]>>> Placed;
+            public string[] CrowdNames;
+            public int[][] Crowd;
+        }
+
+        public static readonly Variant AbyssOfDemons = new Variant();
+
         public enum RoomKind
         {
             Spawn,
@@ -56,6 +74,10 @@ namespace wServer.realm.worlds
             public readonly List<string> FortCrews = new List<string>();
             public readonly List<int[]> PlainSizes = new List<int[]>();
             public bool[] Plain;
+            public readonly List<int[]> RoomBoxes = new List<int[]>();
+            public readonly List<string> RoomNames = new List<string>();
+            public readonly List<int[]> CorridorMiddles = new List<int[]>();
+            public int[] BossBox;
         }
 
         private sealed class Rect
@@ -216,16 +238,21 @@ namespace wServer.realm.worlds
 
         public static JmMap Generate(int seed, out Summary summary)
         {
+            return Generate(seed, out summary, AbyssOfDemons);
+        }
+
+        public static JmMap Generate(int seed, out Summary summary, Variant v)
+        {
             for (int attempt = 0; attempt < 200; attempt++)
             {
                 var random = new Random(unchecked(seed + attempt * 7919));
-                Layout layout = BuildLayout(random);
-                if (layout != null) return Paint(layout, random, out summary);
+                Layout layout = BuildLayout(random, v);
+                if (layout != null) return Paint(layout, random, out summary, v);
             }
             throw new InvalidOperationException("The Abyss found no layout for seed " + seed + ".");
         }
 
-        private static Layout BuildLayout(Random random)
+        private static Layout BuildLayout(Random random, Variant v)
         {
             var layout = new Layout();
             int sx = Width / 2 - SpawnSize / 2 + random.Next(-20, 21), sy = Height / 2 - SpawnSize / 2 + random.Next(-20, 21);
@@ -236,6 +263,12 @@ namespace wServer.realm.worlds
                 else spawnW -= 2;
             }
             layout.Spawn = new Room { Area = new Rect(sx, sy, spawnW, spawnH), Kind = RoomKind.Spawn };
+            if (v.Spawn != null)
+            {
+                layout.Spawn.Piece = new Piece(v.Spawn, 0);
+                layout.Spawn.Area = new Rect(sx, sy, v.Spawn.Width, v.Spawn.Height);
+                layout.Spawn.FreeDoors.AddRange(layout.Spawn.Piece.Doors);
+            }
             layout.Rooms.Add(layout.Spawn);
             layout.Count = 1;
 
@@ -250,12 +283,12 @@ namespace wServer.realm.worlds
                 parent = next;
             }
             for (int attempt = 0; attempt < 60 && layout.Boss == null; attempt++)
-                layout.Boss = Attach(layout, parent, RoomKind.Boss, new Piece(AbyssPrefabs.Boss, random.Next(4)), random);
+                layout.Boss = Attach(layout, parent, RoomKind.Boss, new Piece(v.BossRoom, Turned(random, v)), random);
             if (layout.Boss == null) return null;
 
-            int fortsWanted = random.Next(0, 5);
+            int fortsWanted = random.Next(v.MinForts, v.MaxForts + 1);
             int plainWanted = random.Next(MinimumPlain, MaximumPlain + 1);
-            bool treasure = random.Next(TreasureOdds) == 0;
+            bool treasure = random.Next(TreasureOdds) == 0 && v.Treasure;
             for (int attempt = 0; attempt < 800 && (layout.Plain < plainWanted || layout.Forts < fortsWanted || (treasure && layout.Treasure == null)); attempt++)
             {
                 Room from = layout.Rooms[random.Next(layout.Rooms.Count)];
@@ -267,12 +300,12 @@ namespace wServer.realm.worlds
                 }
                 if (layout.Forts < fortsWanted && (layout.Plain >= plainWanted || random.Next(3) == 0))
                 {
-                    var fort = AbyssPrefabs.Forts[Pick(random, FortOdds)];
+                    var fort = v.Forts[Pick(random, v.FortChances)];
                     for (int tries = 0; tries < 12; tries++)
                     {
                         Room at = layout.Rooms[random.Next(layout.Rooms.Count)];
                         if (at == layout.Boss || at == layout.Treasure) continue;
-                        if (Attach(layout, at, RoomKind.Fort, new Piece(fort, random.Next(4)), random) == null) continue;
+                        if (Attach(layout, at, RoomKind.Fort, new Piece(fort, Turned(random, v)), random) == null) continue;
                         layout.Forts++;
                         break;
                     }
@@ -283,6 +316,12 @@ namespace wServer.realm.worlds
             if (layout.Plain < plainWanted || layout.Count < MinimumRooms || layout.Count > MaximumRooms) return null;
             if (treasure && layout.Treasure == null) return null;
             return layout;
+        }
+
+        private static int Turned(Random random, Variant v)
+        {
+            int turns = random.Next(4);
+            return v.Turn ? turns : 0;
         }
 
         private static RoomKind NormalKind(Random random)
@@ -382,7 +421,7 @@ namespace wServer.realm.worlds
             return room;
         }
 
-        private static JmMap Paint(Layout layout, Random random, out Summary summary)
+        private static JmMap Paint(Layout layout, Random random, out Summary summary, Variant v)
         {
             var ground = new string[Width, Height];
             var objects = new string[Width, Height];
@@ -402,14 +441,15 @@ namespace wServer.realm.worlds
                 for (int y = s.Y; y < s.Y + s.H; y++)
                     for (int x = s.X; x < s.X + s.W; x++)
                         if (field.IsLava(x, y)) hot++;
-                if (hot * 100 >= s.W * s.H * 20 && hot * 100 <= s.W * s.H * 42) break;
+                if (layout.Spawn.Piece != null || (hot * 100 >= s.W * s.H * 20 && hot * 100 <= s.W * s.H * 42)) break;
             }
             for (int y = 0; y < Height; y++)
                 for (int x = 0; x < Width; x++)
                     if (plain[x, y] && field.IsLava(x, y)) ground[x, y] = Lava;
-            for (int y = -1; y <= 1; y++)
-                for (int x = -1; x <= 1; x++)
-                    ground[s.X + s.W / 2 + x, s.Y + s.H / 2 + y] = Volcanic;
+            if (layout.Spawn.Piece == null)
+                for (int y = -1; y <= 1; y++)
+                    for (int x = -1; x <= 1; x++)
+                        ground[s.X + s.W / 2 + x, s.Y + s.H / 2 + y] = Volcanic;
             foreach (Corridor corridor in layout.Corridors)
                 CrossCorridor(ground, corridor, random);
             foreach (Room room in layout.Rooms)
@@ -448,10 +488,20 @@ namespace wServer.realm.worlds
                 if (room.Piece == null && room.Kind != RoomKind.Spawn)
                     summary.PlainSizes.Add(new[] { room.Area.W, room.Area.H, room.Kind == RoomKind.Round ? 1 : 0 });
             Rect spawn = layout.Spawn.Area;
-            summary.SpawnX = spawn.X + spawn.W / 2;
-            summary.SpawnY = spawn.Y + spawn.H / 2;
-            PaintEntity(map, summary.SpawnX, summary.SpawnY, "Portal of Cowardice", "Spawn");
-            summary.Enemies = AddEnemies(map, layout, random, summary);
+            summary.SpawnX = layout.Spawn.Piece != null ? spawn.X + layout.Spawn.Piece.SpotX : spawn.X + spawn.W / 2;
+            summary.SpawnY = layout.Spawn.Piece != null ? spawn.Y + layout.Spawn.Piece.SpotY : spawn.Y + spawn.H / 2;
+            PaintEntity(map, summary.SpawnX, summary.SpawnY, "Portal of Cowardice", v.SpawnBelowPortal ? null : "Spawn");
+            if (v.SpawnBelowPortal) map.Region[map.Index(summary.SpawnX, summary.SpawnY + 1)] = "Spawn";
+            foreach (Room room in layout.Rooms)
+            {
+                summary.RoomBoxes.Add(new[] { room.Area.X, room.Area.Y, room.Area.W, room.Area.H });
+                summary.RoomNames.Add(room.Piece != null ? room.Piece.Prefab.Name : room.Kind.ToString());
+            }
+            foreach (Corridor corridor in layout.Corridors)
+                summary.CorridorMiddles.Add(new[] { corridor.Area.X + corridor.Area.W / 2, corridor.Area.Y + corridor.Area.H / 2 });
+            Rect b = layout.Boss.Area;
+            summary.BossBox = new[] { b.X + 1, b.Y + 1, b.X + b.W - 2, b.Y + b.H - 2 };
+            summary.Enemies = AddEnemies(map, layout, random, summary, v);
             return map;
         }
 
@@ -761,12 +811,19 @@ namespace wServer.realm.worlds
                 "Demon Mage of the Abyss", "Demon Mage of the Abyss", "Demon Warrior of the Abyss", "Demon Warrior of the Abyss", "Imp of the Abyss", WhiteDemon };
         }
 
-        private static int AddEnemies(JmMap map, Layout layout, Random random, Summary summary)
+        private static int AddEnemies(JmMap map, Layout layout, Random random, Summary summary, Variant v)
         {
             int placed = 0;
             foreach (Room room in layout.Rooms)
             {
                 if (room.Kind == RoomKind.Spawn || room.Kind == RoomKind.Boss || room.Kind == RoomKind.Treasure) continue;
+                if (room.Piece != null && v.Placed != null)
+                {
+                    int cut = PlaceCut(map, room, v);
+                    placed += cut;
+                    summary.FortCrews.Add(room.Piece.Prefab.Name + ": " + cut);
+                    continue;
+                }
                 if (room.Piece != null)
                 {
                     string[] crew = FortCrew(room.Piece.Prefab);
@@ -787,7 +844,7 @@ namespace wServer.realm.worlds
                 }
                 int count = RoomCrowd[Pick(random, RoomCrowd)][0], roomPlaced = 0;
                 for (int i = 0; i < count; i++)
-                    if (Place(map, room.Area, CrowdNames[Pick(random, Crowd)], random)) roomPlaced++;
+                    if (Place(map, room.Area, (v.CrowdNames ?? CrowdNames)[Pick(random, v.Crowd ?? Crowd)], random)) roomPlaced++;
                 placed += roomPlaced;
                 summary.RoomCrowds.Add(roomPlaced);
             }
@@ -795,8 +852,9 @@ namespace wServer.realm.worlds
             Room boss = layout.Boss;
             summary.BossX = boss.Area.X + boss.Piece.SpotX;
             summary.BossY = boss.Area.Y + boss.Piece.SpotY;
-            PaintEntity(map, summary.BossX, summary.BossY, Boss, null);
-            for (int i = 0; i < 6; i++)
+            PaintEntity(map, summary.BossX, summary.BossY, v.BossName, null);
+            if (v.Placed != null) placed += PlaceCut(map, boss, v);
+            else for (int i = 0; i < 6; i++)
             {
                 double angle = Math.PI / 3 * i + Math.PI / 6;
                 if (PlaceNear(map, summary.BossX + (int)Math.Round(Math.Cos(angle) * 13), summary.BossY + (int)Math.Round(Math.Sin(angle) * 13), WhiteDemon)) placed++;
@@ -816,7 +874,7 @@ namespace wServer.realm.worlds
             {
                 int count = CorridorCrowd[Pick(random, CorridorCrowd)][0], corridorPlaced = 0;
                 for (int i = 0; i < count; i++)
-                    if (Place(map, corridor.Area, CrowdNames[Pick(random, Crowd)], random)) corridorPlaced++;
+                    if (Place(map, corridor.Area, (v.CrowdNames ?? CrowdNames)[Pick(random, v.Crowd ?? Crowd)], random)) corridorPlaced++;
                 placed += corridorPlaced;
                 summary.CorridorCrowds.Add(corridorPlaced);
             }
@@ -860,6 +918,16 @@ namespace wServer.realm.worlds
             return true;
         }
 
+        private static int PlaceCut(JmMap map, Room room, Variant v)
+        {
+            int count = 0;
+            foreach (var thing in v.Placed(room.Piece.Prefab))
+            {
+                if (PlaceNear(map, room.Area.X + thing.Value[0], room.Area.Y + thing.Value[1], thing.Key)) count++;
+            }
+            return count;
+        }
+
         private static bool PlaceNear(JmMap map, int x, int y, string id)
         {
             for (int r = 0; r < 6; r++)
@@ -882,4 +950,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

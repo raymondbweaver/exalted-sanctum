@@ -67,5 +67,6 @@ ALTER TABLE accounts ADD COLUMN IF NOT EXISTS activeCharacterId INT NULL;
 CREATE INDEX IF NOT EXISTS idx_admission_expires ON platform_admission_tickets(expires_at);
 CREATE INDEX IF NOT EXISTS idx_session_refresh_expires ON platform_sessions(refresh_expires);
 CREATE INDEX IF NOT EXISTS idx_family_created ON platform_session_families(created_at);
+CREATE INDEX IF NOT EXISTS idx_account_actions_expires ON platform_account_actions(expires_at);
 CREATE INDEX IF NOT EXISTS idx_account_actions_target ON platform_account_actions(email_target, purpose, created_at);
--- Last modified by raymond at 9:47 PM EST December 6th, 2026
+-- Last modified by raymond at 11:41 AM EST December 8th, 2026

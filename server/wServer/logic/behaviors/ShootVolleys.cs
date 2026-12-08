@@ -65,21 +65,23 @@ namespace wServer.logic.behaviors
             state = cool + coolDown.Next(Random);
         }
 
-        internal static void Fire(Entity host, RealmTime time, Position pos, double angle, int projectile, int count, double gap, bool aimed = false)
+        internal static void Fire(Entity host, RealmTime time, Position pos, double angle, int projectile, int count, double gap,
+            bool turning = false)
         {
             ProjectileDesc desc = host.ObjectDesc.ProjectileById(projectile);
             if (desc == null) return;
-            ShotStart.Fire(host, desc, pos.X, pos.Y, p => Emit(host, time, desc, p, angle, count, gap, aimed));
+            ShotStart.Fire(host, desc, pos.X, pos.Y, p => Emit(host, time, desc, p, angle, count, gap, turning));
         }
 
-        internal static void Fire(Entity host, RealmTime time, Func<Position, double> aim, int projectile, int count, double gap, bool aimed = true)
+        internal static void Fire(Entity host, RealmTime time, Func<Position, double> aim, int projectile, int count, double gap,
+            bool turning = false)
         {
             ProjectileDesc desc = host.ObjectDesc.ProjectileById(projectile);
             if (desc == null) return;
-            ShotStart.Fire(host, desc, p => Emit(host, time, desc, p, aim(p), count, gap, aimed));
+            ShotStart.Fire(host, desc, p => Emit(host, time, desc, p, aim(p), count, gap, turning));
         }
 
-        private static void Emit(Entity host, RealmTime time, ProjectileDesc desc, Position pos, double angle, int count, double gap, bool aimed)
+        private static void Emit(Entity host, RealmTime time, ProjectileDesc desc, Position pos, double angle, int count, double gap, bool turning)
         {
             int dmg = host is Character
                 ? (host as Character).Random.Next(desc.MinDamage, desc.MaxDamage)
@@ -87,7 +89,7 @@ namespace wServer.logic.behaviors
             dmg = Enemy.ScaleShot(host, dmg);
             double step = count == 1 ? 0 : gap*Math.PI/180;
             double start = angle - step*(count - 1)/2;
-            int shots = DazedVolley.Cut(host, count, step, aimed, ref start);
+            int shots = DazedVolley.Cut(host, count, step, turning, ref start);
             byte first = 0;
             for (int i = 0; i < shots; i++)
             {
@@ -109,4 +111,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

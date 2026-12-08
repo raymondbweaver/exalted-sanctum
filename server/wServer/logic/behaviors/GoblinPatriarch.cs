@@ -253,20 +253,9 @@ namespace wServer.logic.behaviors
             {
                 double a = (pointStartDeg + 360.0 * k / points) * Math.PI / 180;
                 var pos = new Position { X = host.X + (float)(pointRadius * Math.Cos(a)), Y = host.Y + (float)(pointRadius * Math.Sin(a)) };
-                byte bullet = 0;
-                for (int i = 0; i < count; i++)
-                {
-                    Projectile prj = host.CreateProjectile(desc, host.ObjectType, dmg, time.tickTimes, pos, (float)(first + gap * i));
-                    host.Owner.EnterWorld(prj);
-                    if (i == 0) bullet = prj.ProjectileId;
-                }
-                host.Owner.BroadcastPacket(new MultiShootPacket
-                {
-                    BulletId = bullet, OwnerId = host.Id, Position = pos, Angle = (float)first, Damage = (short)dmg,
-                    BulletType = (byte)desc.BulletType, AngleIncrement = (float)gap, NumShots = (byte)count
-                }, null);
+                DazedVolley.Send(host, desc, dmg, time, pos, first, gap, count);
             }
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -1,11 +1,13 @@
 (function () {
   var links = document.querySelectorAll('[data-news-link]');
+  var play = document.querySelectorAll('[data-play-link]');
   var version = document.querySelector('[data-field="version"]');
   fetch('/site.json', { cache: 'no-store' })
     .then(function (reply) { if (!reply.ok) throw new Error(); return reply.json(); })
     .then(function (s) {
       if (s.newsAdmin) links.forEach(function (a) { a.href = s.newsAdmin; a.hidden = false; });
       if (s.version && version) version.textContent = s.version;
+      if (s.play) play.forEach(function (a) { a.hidden = false; });
     })
     .catch(function () { });
 })();
@@ -41,4 +43,4 @@
   refresh();
   setInterval(refresh, 30000);
 })();
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

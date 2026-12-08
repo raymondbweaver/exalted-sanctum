@@ -1410,52 +1410,13 @@ SELECT MAX(chestId) FROM vaults WHERE accId = @accId;UPDATE accounts SET vaultCo
             return ret;
         }
 
-        private static readonly System.Text.RegularExpressions.Regex AddColumnRx =
-            new System.Text.RegularExpressions.Regex(@"^\s*ALTER\s+TABLE\s+`?(\w+)`?\s+ADD\s+COLUMN\s+(?:IF\s+NOT\s+EXISTS\s+)?`?(\w+)`?", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
-        private static readonly System.Text.RegularExpressions.Regex CreateTableRx =
-            new System.Text.RegularExpressions.Regex(@"^\s*CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?`?(\w+)`?", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
-        private static readonly System.Text.RegularExpressions.Regex CreateIndexRx =
-            new System.Text.RegularExpressions.Regex(@"^\s*CREATE\s+INDEX\s+(?:IF\s+NOT\s+EXISTS\s+)?`?(\w+)`?\s+ON\s+`?(\w+)`?", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
-        private static void ApplySchemaFolder(MySqlCommand cmd, Dictionary<string, string> columns, HashSet<string> tables, Action<string, Action> step)
-        {
-            var dir = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "schema");
-            if (!System.IO.Directory.Exists(dir)) return;
-            var indexes = new HashSet<string>();
-            cmd.CommandText = "SELECT TABLE_NAME, INDEX_NAME FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE();";
-            using (var rdr = cmd.ExecuteReader())
-                while (rdr.Read()) indexes.Add(rdr.GetString(0) + "." + rdr.GetString(1));
-            foreach (var file in System.IO.Directory.GetFiles(dir, "*.sql").OrderBy(f => f, StringComparer.OrdinalIgnoreCase))
-                foreach (var raw in System.IO.File.ReadAllText(file).Split(';'))
-                {
-                    var stmt = string.Join("\n", raw.Replace("\r\n", "\n").Split('\n').Where(l => !l.TrimStart().StartsWith("--"))).Trim();
-                    if (stmt.Length == 0) continue;
-                    var name = System.IO.Path.GetFileName(file);
-                    var m = AddColumnRx.Match(stmt);
-                    if (m.Success) { if (columns.ContainsKey(m.Groups[1].Value + "." + m.Groups[2].Value)) continue; }
-                    else if ((m = CreateIndexRx.Match(stmt)).Success) { if (indexes.Contains(m.Groups[2].Value + "." + m.Groups[1].Value)) continue; }
-                    else
-                    {
-                        m = CreateTableRx.Match(stmt);
-                        if (!m.Success) { log.WarnFormat("schema/{0}: only ADD COLUMN, CREATE TABLE and CREATE INDEX are applied, skipped: {1}", name, stmt.Length > 70 ? stmt.Substring(0, 70) : stmt); continue; }
-                        if (tables.Contains(m.Groups[1].Value)) continue;
-                    }
-                    var applied = m.Value.Trim();
-                    step("schema/" + name + ": " + applied, () =>
-                    {
-                        cmd.CommandText = stmt + ";";
-                        cmd.ExecuteNonQuery();
-                        log.InfoFormat("schema/{0}: applied {1}", name, applied);
-                    });
-                }
-        }
-
         public void EnsureSchema()
         {
             LimitLockWaits(3);
             var columns = new Dictionary<string, string>();
             using (var cmd = CreateQuery())
             {
-                cmd.CommandText = "SELECT TABLE_NAME, COLUMN_NAME, COLUMN_DEFAULT FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE();";
+                cmd.CommandText = "SELECT TABLE_NAME, COLUMN_NAME, COLUMN_DEFAULT FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE()" + NotLeftoverTable + ";";
                 using (var rdr = cmd.ExecuteReader())
                     while (rdr.Read())
                         columns[rdr.GetString(0) + "." + rdr.GetString(1)] = rdr.IsDBNull(2) ? "NULL" : rdr.GetString(2);
@@ -1541,7 +1502,6 @@ SELECT MAX(chestId) FROM vaults WHERE accId = @accId;UPDATE accounts SET vaultCo
                 addColumn("pets", "itemDatas", "text NULL");
                 addTable("dailyquests", DailyQuestsTable);
                 addTable("logincalendar", LoginCalendarTable);
-                ApplySchemaFolder(cmd, columns, tables, step);
                 foreach (var d in ColumnDefaults)
                 {
                     string now;
@@ -2042,7 +2002,7 @@ VALUES(@accId, 0, @offerItems, @offerData, @requestItems, @requestData);";
             }
         }
 
-        public bool BuyOffer(int tradeId, Account buyer, Char chr)
+        public bool BuyOffer(int tradeId, Account buyer, Char chr, string paidData)
         {
             using (var tx = BeginTransaction())
             {
@@ -2052,7 +2012,8 @@ VALUES(@accId, 0, @offerItems, @offerData, @requestItems, @requestData);";
                     using (var cmd = CreateQuery())
                     {
                         cmd.Transaction = tx;
-                        cmd.CommandText = "UPDATE market SET status=2 WHERE id=@id AND status=0 AND accId<>@buyer";
+                        cmd.CommandText = "UPDATE market SET status=2, requestData=@paid WHERE id=@id AND status=0 AND accId<>@buyer";
+                        cmd.Parameters.AddWithValue("@paid", paidData);
                         cmd.Parameters.AddWithValue("@id", tradeId);
                         cmd.Parameters.AddWithValue("@buyer", buyer.AccountId);
                         changed = cmd.ExecuteNonQuery();
@@ -2120,54 +2081,94 @@ VALUES(@accId, 0, @offerItems, @offerData, @requestItems, @requestData);";
             cmd.ExecuteScalar();
         }
 
+        public static string LockOwner;
+        public const int LockTimeoutSeconds = 300;
+
         public bool CheckAccountInUse(Account acc, ref int? timeout)
         {
             MySqlCommand cmd = CreateQuery();
-            cmd.CommandText = "SELECT lastSeen, accountInUse FROM accounts WHERE id=@accId;";
+            cmd.CommandText = "SELECT accountInUse, TIMESTAMPDIFF(SECOND, lockHeartbeat, NOW()) FROM accounts WHERE id=@accId;";
             cmd.Parameters.AddWithValue("@accId", acc.AccountId);
+            bool locked = false;
             using (MySqlDataReader rdr = cmd.ExecuteReader())
             {
                 while (rdr.Read())
                 {
-                    DateTime lastSeen = rdr.GetDateTime("lastSeen");
-                    if (lastSeen == DateTime.MinValue)
-                        return false;
-
-                    int timeInSec = 300 - (int)(DateTime.UtcNow - lastSeen).TotalSeconds;
-                    bool accInUse = rdr.GetInt32("accountInUse") == 1;
-                    if (accInUse && timeInSec > 0)
+                    locked = rdr.GetInt32(0) == 1;
+                    if (!locked) continue;
+                    if (!rdr.IsDBNull(1))
                     {
-                        timeout = timeInSec;
-                        return true;
+                        int left = LockTimeoutSeconds - rdr.GetInt32(1);
+                        if (left > 0)
+                        {
+                            timeout = left;
+                            return true;
+                        }
                     }
                 }
             }
-            UnlockAccount(acc);
+            if (locked) ReleaseStaleLock(acc);
             return false;
         }
 
-        public void LockAccount(Account acc)
+        void ReleaseStaleLock(Account acc)
         {
-            if (acc == null) return;
             MySqlCommand cmd = CreateQuery();
-            cmd.CommandText = "UPDATE accounts SET accountInUse=1 WHERE id=@accId;";
+            cmd.CommandText = "UPDATE accounts SET accountInUse=0, activeCharacterId=NULL, lockOwner=NULL, lockHeartbeat=NULL WHERE id=@accId AND accountInUse=1 " +
+                "AND (lockHeartbeat IS NULL OR lockHeartbeat < NOW() - INTERVAL @timeout SECOND);";
             cmd.Parameters.AddWithValue("@accId", acc.AccountId);
-            cmd.ExecuteScalar();
+            cmd.Parameters.AddWithValue("@timeout", LockTimeoutSeconds);
+            cmd.ExecuteNonQuery();
+        }
+
+        public bool LockAccount(Account acc)
+        {
+            if (acc == null) return false;
+            string owner = LockOwner ?? "unknown";
+            MySqlCommand cmd = CreateQuery();
+            cmd.CommandText = "UPDATE accounts SET accountInUse=1, lockOwner=@owner, lockHeartbeat=NOW() WHERE id=@accId AND " +
+                "(accountInUse=0 OR lockOwner=@owner OR lockHeartbeat IS NULL OR lockHeartbeat < NOW() - INTERVAL @timeout SECOND);";
+            cmd.Parameters.AddWithValue("@owner", owner);
+            cmd.Parameters.AddWithValue("@accId", acc.AccountId);
+            cmd.Parameters.AddWithValue("@timeout", LockTimeoutSeconds);
+            if (cmd.ExecuteNonQuery() > 0) return true;
+            return HoldsLock(acc);
+        }
+
+        bool HoldsLock(Account acc)
+        {
+            MySqlCommand cmd = CreateQuery();
+            cmd.CommandText = "SELECT 1 FROM accounts WHERE id=@accId AND accountInUse=1 AND lockOwner=@owner;";
+            cmd.Parameters.AddWithValue("@accId", acc.AccountId);
+            cmd.Parameters.AddWithValue("@owner", LockOwner ?? "unknown");
+            return cmd.ExecuteScalar() != null;
+        }
+
+        public bool RenewAccountLock(Account acc)
+        {
+            if (acc == null) return false;
+            MySqlCommand cmd = CreateQuery();
+            cmd.CommandText = "UPDATE accounts SET lockHeartbeat=NOW() WHERE id=@accId AND accountInUse=1 AND lockOwner=@owner;";
+            cmd.Parameters.AddWithValue("@accId", acc.AccountId);
+            cmd.Parameters.AddWithValue("@owner", LockOwner ?? "unknown");
+            if (cmd.ExecuteNonQuery() > 0 || HoldsLock(acc)) return true;
+            return LockAccount(acc);
         }
 
         public void UnlockAccount(Account acc)
         {
             if (acc == null) return;
             MySqlCommand cmd = CreateQuery();
-            cmd.CommandText = "UPDATE accounts SET accountInUse=0,activeCharacterId=NULL WHERE id=@accId;";
+            cmd.CommandText = "UPDATE accounts SET accountInUse=0, activeCharacterId=NULL, lockOwner=NULL, lockHeartbeat=NULL WHERE id=@accId" +
+                (LockOwner == null ? ";" : " AND (lockOwner IS NULL OR lockOwner=@owner);");
             cmd.Parameters.AddWithValue("@accId", acc.AccountId);
+            if (LockOwner != null) cmd.Parameters.AddWithValue("@owner", LockOwner);
             cmd.ExecuteScalar();
         }
-
         public void UnlockAllAccounts()
         {
             MySqlCommand cmd = CreateQuery();
-            cmd.CommandText = "UPDATE accounts SET accountInUse=0,activeCharacterId=NULL WHERE accountInUse=1";
+            cmd.CommandText = "UPDATE accounts SET accountInUse=0,activeCharacterId=NULL,lockOwner=NULL,lockHeartbeat=NULL WHERE accountInUse=1";
             cmd.ExecuteScalar();
         }
     }
@@ -2177,4 +2178,4 @@ VALUES(@accId, 0, @offerItems, @offerData, @requestItems, @requestData);";
         public UncertainWriteException(string message, Exception inner) : base(message, inner) { }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -2,6 +2,7 @@
 <Objects>
   <!--@exalt Ground id="Dead Church Wooden Square R" type="0x6415" from="biomeGround" sha="7b7e47f7" -->
   <!--@exalt Ground id="Dead Church Steps UL" type="0x6416" from="biomeGround" sha="5d53cdb0" -->
+  <!--@exalt Ground id="Dead Church Steps UR" type="0x6418" from="biomeGround" sha="5474604e" -->
   <!--@exalt Ground id="Dead Church Steps Inner 1" type="0x641e" from="biomeGround" sha="cbb269e0" -->
   <!--@exalt Ground id="Dead Church Brick Floor Dark Slab H1" type="0x6424" from="biomeGround" sha="2951f9e3" -->
   <!--@exalt Ground id="Dead Church Brick Floor Dark Slab H3" type="0x589f" from="biomeGround" sha="54a8a05f" -->
@@ -34,4 +35,4 @@
   <!--@exalt Object id="Dead Church Big Tree 2" type="0x3f7" from="adeptStatic" sha="b9fcaebe" -->
   <!--@exalt Object id="Dead Church Big Tree 5" type="0x3fa" from="adeptStatic" sha="0c8c2706" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 11:41 AM EST December 8th, 2026 -->

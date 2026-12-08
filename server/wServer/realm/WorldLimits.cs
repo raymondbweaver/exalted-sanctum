@@ -22,6 +22,7 @@ namespace wServer.realm
             { "The Third Dimension", 6000 },
             { "The Inner Workings", 5000 },
             { "Kogbold Steamworks", 8000 },
+            { "Oryx's Castle", 4500 }, { "Oryx's Chamber", 4500 },
             { "Forest Maze", 1000 }, { "Sprite World", 2500 }, { "Glowing Portal", 2500 }, { "Cave of A Thousand Treasures", 2500 },
             { "Undead Lair", 3500 }, { "Candyland Hunting Grounds", 3500 }, { "Candyland", 3500 }, { "Manor of the Immortals", 4000 },
             { "Mad Lab", 4000 }, { "Cursed Library", 4000 }, { "Haunted Cemetery", 4500 }, { "Ocean Trench", 5000 }, { "Ice Cave", 5000 },
@@ -37,6 +38,12 @@ namespace wServer.realm
             var arena = w as OryxmaniaArenaWorld;
             if (arena != null) return OryxmaniaRumble.Difficulty.TryGetValue(arena.Arena, out d) ? d : -1;
             return w != null && w.Name != null && Difficulties.TryGetValue(w.Name, out d) ? d : -1;
+        }
+
+        public static int DifficultyOfName(string worldName)
+        {
+            int d;
+            return worldName != null && Difficulties.TryGetValue(worldName, out d) ? d : -1;
         }
 
         public static int MaxPlayers(World w)
@@ -57,4 +64,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

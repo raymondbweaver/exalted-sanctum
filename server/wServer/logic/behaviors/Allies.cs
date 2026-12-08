@@ -359,7 +359,7 @@ namespace wServer.logic.behaviors
                 e.Damage(creep.Master, time, dmg, armorPierce, false, null);
                 Condition(e, cond, condMS);
             }
-            creep.Owner.BroadcastPackets(pkts, null);
+            creep.Owner.BroadcastNear(pkts, creep.X, creep.Y);
             if (count > 0 && t.Done >= count) creep.Owner.LeaveWorld(creep);
         }
     }
@@ -396,7 +396,7 @@ namespace wServer.logic.behaviors
                 if (enemies ? Hittable(e) : e is Player) Condition(e, cond, condMS);
             });
             if (coolMS >= 1000 || count > 0)
-                creep.Owner.BroadcastPacket(Nova(creep, radius, color), null);
+                creep.Owner.BroadcastNear(Nova(creep, radius, color), creep.X, creep.Y);
             if (count > 0 && t.Done >= count) creep.Owner.LeaveWorld(creep);
         }
     }
@@ -645,7 +645,7 @@ namespace wServer.logic.behaviors
                 Color = new ARGB(0xff000000 | color),
                 PosA = new Position { X = Math.Max(radius, healRadius) }
             });
-            creep.Owner.BroadcastPackets(pkts, null);
+            creep.Owner.BroadcastNear(pkts, creep.X, creep.Y);
             if (maxDamage > 0)
             {
                 var hit = new List<Enemy>();
@@ -706,7 +706,7 @@ namespace wServer.logic.behaviors
             var target = creep.GetNearestEntity(range, false, Hittable) as Enemy;
             if (target == null) return;
             t.Next = Wait(coolMS);
-            creep.Owner.BroadcastPacket(Zap(creep, target, color), null);
+            creep.Owner.BroadcastNear(Zap(creep, target, color), creep.X, creep.Y);
             int took = target.Damage(creep.Master, time, dmg + creep.BonusFor(0), false, false, null);
             if (took <= 0) return;
             if (healZap <= 0)
@@ -1065,9 +1065,9 @@ namespace wServer.logic.behaviors
             last.Value = time.tickTimes;
             var hit = new List<Enemy>();
             old.AOE(Radius, false, e => { if (Hittable(e)) hit.Add((Enemy)e); });
-            old.Owner.BroadcastPacket(Nova(old, Radius, 0xff3030), null);
+            old.Owner.BroadcastNear(Nova(old, Radius, 0xff3030), old.X, old.Y);
             foreach (var e in hit) e.Damage(creep.Master, time, Damage, false, false, null);
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

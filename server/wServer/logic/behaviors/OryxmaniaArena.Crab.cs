@@ -30,27 +30,7 @@ namespace wServer.logic.behaviors
             if (desc == null || host.Owner == null) return;
             int dmg = Enemy.ScaleShot(host, Random.Next(desc.MinDamage, desc.MaxDamage));
             double first = Random.NextDouble() * Math.PI / 2, gap = Math.PI / 2;
-            ShotStart.Fire(host, desc, pos =>
-            {
-                byte id = 0;
-                for (int i = 0; i < 4; i++)
-                {
-                    Projectile prj = host.CreateProjectile(desc, host.ObjectType, dmg, time.tickTimes, pos, (float)(first + gap * i));
-                    host.Owner.EnterWorld(prj);
-                    if (i == 0) id = prj.ProjectileId;
-                }
-                host.Owner.BroadcastPacket(new MultiShootPacket
-                {
-                    BulletId = id,
-                    OwnerId = host.Id,
-                    Position = pos,
-                    Angle = (float)first,
-                    Damage = (short)dmg,
-                    BulletType = (byte)desc.BulletType,
-                    AngleIncrement = (float)gap,
-                    NumShots = 4
-                }, null);
-            });
+            ShotStart.Fire(host, desc, pos => DazedVolley.Send(host, desc, dmg, time, pos, first, gap, 4));
         }
     }
 
@@ -68,4 +48,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

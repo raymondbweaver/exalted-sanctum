@@ -284,7 +284,7 @@ namespace wServer.logic.behaviors
                 foreach (var v in volleys)
                 {
                     double offset = spoke + v.AngleOffset * Math.PI / 180;
-                    if (mark == null) ShootVolleys.Fire(host, time, p => fixedAngle + offset, v.Projectile, v.Count, v.Gap, aimed: false);
+                    if (mark == null) ShootVolleys.Fire(host, time, p => fixedAngle + offset, v.Projectile, v.Count, v.Gap);
                     else ShootVolleys.Fire(host, time, p => Math.Atan2(mark.Y - p.Y, mark.X - p.X) + offset, v.Projectile, v.Count, v.Gap);
                 }
             }
@@ -418,4 +418,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

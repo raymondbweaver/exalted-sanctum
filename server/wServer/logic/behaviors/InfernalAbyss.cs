@@ -138,8 +138,8 @@ namespace wServer.logic.behaviors
                 {
                     double a = NestFire.Aimed(host, time, BashFast, 4, 20);
                     if (double.IsNaN(a)) return;
-                    NestFire.Fan(host, time, BashSlow, a, 4, 20, aimed: true);
-                    NestFire.Fan(host, time, BashMid, a, 4, 20, aimed: true);
+                    NestFire.Fan(host, time, BashSlow, a, 4, 20);
+                    NestFire.Fan(host, time, BashMid, a, 4, 20);
                 }));
             else
             {
@@ -165,7 +165,7 @@ namespace wServer.logic.behaviors
                 {
                     var p = NestFire.Nearest(host, 20);
                     double a = p == null ? NestFire.Rand.NextDouble() * 360 : Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
-                    for (int k = 0; k < 4; k++) NestFire.Fan(host, time, Spear, a + 90 * k, k % 2 == 0 ? 5 : 2, 15, aimed: p != null);
+                    for (int k = 0; k < 4; k++) NestFire.Fan(host, time, Spear, a + 90 * k, k % 2 == 0 ? 5 : 2, 15);
                 }));
                 return;
             }
@@ -219,7 +219,7 @@ namespace wServer.logic.behaviors
                 if (at < before || at >= f.DashMs && !(at == 0 && before == 0)) continue;
                 int k = at / 200;
                 if (k < 10) NestFire.Fan(host, time, LastSpear - k, f.DashDir + (k % 2 == 0 ? 90 : -90), 1, 0);
-                if (k % 2 == 0) NestFire.Fan(host, time, BashMid, f.DashDir, 2, 180, aimed: true);
+                if (k % 2 == 0) NestFire.Fan(host, time, BashMid, f.DashDir, 2, 180);
             }
             double s = Math.Min(1, f.DashMs / 2000.0);
             double x = f.DashFromX + (f.DashToX - f.DashFromX) * s, y = f.DashFromY + (f.DashToY - f.DashFromY) * s;
@@ -376,4 +376,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

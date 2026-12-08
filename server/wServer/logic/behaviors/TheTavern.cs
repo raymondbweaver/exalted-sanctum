@@ -233,18 +233,7 @@ namespace wServer.logic.behaviors
 
         private static void Send(Entity host, ProjectileDesc desc, int dmg, RealmTime time, Position pos, double first, int count, double gap)
         {
-            byte id = 0;
-            for (int i = 0; i < count; i++)
-            {
-                Projectile prj = host.CreateProjectile(desc, host.ObjectType, dmg, time.tickTimes, pos, (float)(first + gap * i));
-                host.Owner.EnterWorld(prj);
-                if (i == 0) id = prj.ProjectileId;
-            }
-            host.Owner.BroadcastPacket(new MultiShootPacket
-            {
-                BulletId = id, OwnerId = host.Id, Position = pos, Angle = (float)first, Damage = (short)dmg,
-                BulletType = (byte)desc.BulletType, AngleIncrement = (float)gap, NumShots = (byte)count
-            }, null);
+            DazedVolley.Send(host, desc, dmg, time, pos, first, gap, count);
         }
     }
 
@@ -263,7 +252,7 @@ namespace wServer.logic.behaviors
             foreach (var d in new[] { new[] { dist, 0 }, new[] { 0, dist }, new[] { -dist, 0 }, new[] { 0, -dist } })
             {
                 if (inward) Tavern.Effect(host, EffectType.Throw, colour, cx + d[0], cy + d[1], cx, cy, duration);
-                else Tavern.Effect(host, EffectType.Throw, colour, cx + d[0], cy + d[1], 0, 0, duration);
+                else Tavern.Effect(host, EffectType.Throw, colour, cx + d[0], cy + d[1], host.X, host.Y, duration);
             }
         }
 
@@ -574,4 +563,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

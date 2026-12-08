@@ -231,8 +231,20 @@ namespace ExaltedSanctum.Game
 
         internal static bool EmoteOnly(string text)
         {
-            return !string.IsNullOrEmpty(text) && EmoteTag.IsMatch(text) && EmoteTag.Replace(text, "").Trim().Length == 0;
+            if (string.IsNullOrEmpty(text)) return false;
+            int tags = 0;
+            for (int i = 0; i < text.Length;)
+            {
+                if (char.IsWhiteSpace(text[i])) { i++; continue; }
+                if (string.CompareOrdinal(text, i, EmoteTagStart, 0, EmoteTagStart.Length) != 0) return false;
+                int end = text.IndexOf('>', i + EmoteTagStart.Length);
+                if (end < 0) return false;
+                tags++;
+                i = end + 1;
+            }
+            return tags > 0;
         }
+        private const string EmoteTagStart = "<sprite name=";
 
         private string WithEmoteGaps(string text) { return Options.Bool(HideChatEmotesOption, false) ? WithEmoteNames(text) : EmoteTag.Replace(text, Gap); }
 
@@ -298,4 +310,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

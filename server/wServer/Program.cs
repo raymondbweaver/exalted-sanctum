@@ -36,7 +36,9 @@ namespace wServer
 
         private static void Main(string[] args)
         {
-            GlobalContext.Properties["LogName"] = "wserver";
+            char? slotLetter = WorldSlot.LetterFrom(args);
+            GlobalContext.Properties["LogName"] = "wserver" + WorldSlot.Suffix(slotLetter);
+            GlobalContext.Properties["PerfName"] = "perf" + WorldSlot.Suffix(slotLetter);
             XmlConfigurator.ConfigureAndWatch(new FileInfo("log4net.config"));
 
             System.Runtime.ExceptionServices.ExceptionHandling.SetUnhandledExceptionHandler(ex =>
@@ -65,6 +67,12 @@ namespace wServer
                 string perfText;
                 Settings.TryGetValue("perfLog", out perfText);
                 PerfLog.Mode = PerfLog.Parse(perfText);
+                WorldSlot slot = null;
+                if (slotLetter != null)
+                {
+                    Settings.WriteBack = false;
+                    slot = WorldSlot.Create(slotLetter.Value, Settings, Settings.GetValue<int>("port", "2050"));
+                }
                 serverDatabaseConnString = Settings.GetValue("conn");
                 realm.KeyStars.Read(Settings);
                 int tickMs = Math.Max(50, Settings.GetValue<int>("tickMs", "100"));
@@ -74,11 +82,18 @@ namespace wServer
                     log.WarnFormat("wServer.cfg: 'tps:{0}' is no longer read; the tick is tickMs ({1} ms)", oldTps, 1000 / serverTPS);
                 serverMaxClients = Settings.GetValue<int>("maxClient", "100");
                 wServer.realm.worlds.OryxCastle.InfestedOn = Settings.GetValue<bool>("infestedCastle", "true");
+                wServer.realm.ParallelNewTick.On = Settings.GetValue<bool>("parallelNewTick", "true");
+                if (!Database.MigrateAtStart(serverDatabaseConnString, Settings.GetValue<bool>("schemaAhead", "false"), ReleaseVersion()))
+                {
+                    LogManager.Shutdown();
+                    Environment.Exit(1);
+                }
                 try { using (var db = new Database(serverDatabaseConnString)) { db.EnsureSchema(); db.DeleteExpiredGifts(); } }
-                catch (Exception ex) { log.Error("The schema check failed (the columns and tables of server/setup/05 to 09 may be missing)", ex); }
+                catch (Exception ex) { log.Error("The schema check failed (the columns and defaults Database.EnsureSchema keeps may be missing)", ex); }
 
                 wServer.realm.worlds.RealmMap.LogChoice();
                 manager = new RealmManager(serverMaxClients, serverTPS);
+                if (slot != null) manager.SetWorldIdBase(slot.WorldIdBase);
 
                 manager.Initialize();
                 try { using (var db = new Database(serverDatabaseConnString)) db.MigrateGraveSet(manager.GameData.Wardrobe.SoldStones()); }
@@ -95,24 +110,36 @@ namespace wServer
                 }
                 catch (Exception ex) { log.Error("The class number check (#710) failed", ex); }
                 if (Settings.GetValue<bool>("warmup", "true")) Warmup.Run();
+                WorldDrain.ClearStaleRequest();
                 manager.Run();
 
-                Port = Settings.GetValue<int>("port", "2050");
+                Port = slot != null ? slot.OwnPort : Settings.GetValue<int>("port", "2050");
+                Database.LockOwner = Environment.MachineName + ":" + Port + ":" + DateTimeOffset.UtcNow.ToUnixTimeSeconds();
                 TlsFront.Configure(Settings);
                 var server = new Server(manager, Port);
+                WebSocketFront.Configure(Settings, Port);
+                int wsOwn = WebSocketFront.Port > 0 ? (slot != null ? slot.OwnPort + 1000 : WebSocketFront.Port) : 0;
+                var wsServer = wsOwn > 0 ? new Server(manager, wsOwn, true) : null;
 
                 Console.CancelKeyPress += (sender, e) => e.Cancel = true;
 
                 server.Start();
+                slot?.Start(manager);
+                wsServer?.Start();
                 log.Info("Exalted Sanctum v" + ReleaseVersion() + ": server initialized.");
                 string oldRestart;
                 if (Settings.TryGetValue("restartMinutes", out oldRestart))
                     log.WarnFormat("wServer.cfg: 'restartMinutes:{0}' is no longer read; the world server does not restart by itself (#988)", oldRestart);
 
-                db.StopSignal.Wait();
+                var stopped = new ManualResetEvent(false);
+                new Thread(() => { db.StopSignal.Wait(manager.Drain.FromLine); stopped.Set(); }) { IsBackground = true, Name = "Stop signal" }.Start();
+                WaitHandle.WaitAny(new WaitHandle[] { stopped, manager.Drain.Finished });
+                if (manager.Drain.Finished.WaitOne(0)) manager.Drain.Release();
 
                 log.Info("Terminating...");
+                slot?.Stop();
                 server.Stop();
+                wsServer?.Stop();
                 manager.Stop();
                 db_Flush();
                 log.Info("Server terminated.");
@@ -150,4 +177,4 @@ namespace wServer
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

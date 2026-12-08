@@ -47,7 +47,7 @@ namespace wServer.logic
 
         private static IntEvery IntFinaleRings(int first)
         {
-            return new IntEvery(first, 1400, new[] { 1 }, (h, t, k) => Interregnum.Volley(h, t, 1, 10, 36, 295 + 25 * k, aimed: false));
+            return new IntEvery(first, 1400, new[] { 1 }, (h, t, k) => Interregnum.Volley(h, t, 1, 10, 36, 295 + 25 * k, turning: true));
         }
 
         private static readonly string[] IntWandererHelpers =
@@ -78,12 +78,12 @@ namespace wServer.logic
         private static void IntDodgeFan(Entity h, RealmTime t, int firstId, int crossId)
         {
             for (int i = 0; i < DodgeFan.Length; i++)
-                foreach (var a in DodgeFan[i]) Interregnum.Volley(h, t, firstId + i, 4, 90, a, aimed: false);
+                foreach (var a in DodgeFan[i]) Interregnum.Volley(h, t, firstId + i, 4, 90, a);
             foreach (var deg in new[] { 45, 90, 0, 315, 135, 180, 270, 225 })
             {
                 double r = deg * Math.PI / 180;
                 Interregnum.Volley(h, t, crossId, 4, 90, 225,
-                    new Position { X = h.X + (float)Math.Cos(r), Y = h.Y + (float)Math.Sin(r) }, aimed: false);
+                    new Position { X = h.X + (float)Math.Cos(r), Y = h.Y + (float)Math.Sin(r) });
             }
         }
 
@@ -185,20 +185,20 @@ namespace wServer.logic
                         ),
                     new State("attack",
                         new IntTimeline(0, null, IntStyles(200, "Attack")),
-                        new IntEvery(0, 2000, new[] { 25 }, (h, t, k) => Interregnum.Volley(h, t, 25, 9, 30, 330, aimed: false)),
-                        new IntEvery(0, 200, new[] { 47 }, (h, t, k) => Interregnum.Volley(h, t, 47, 2, 180, 180, aimed: false)),
+                        new IntEvery(0, 2000, new[] { 25 }, (h, t, k) => Interregnum.Volley(h, t, 25, 9, 30, 330)),
+                        new IntEvery(0, 200, new[] { 47 }, (h, t, k) => Interregnum.Volley(h, t, 47, 2, 180, 180)),
                         new IntTimeline(0, new[] { 35, 36, 37, 41, 42, 43, 44, 45, 46, 48, 49, 50 },
                             IntStep.Every(2000, 200, 6, (h, t, k) =>
                             {
-                                foreach (var id in new[] { 35, 36, 49, 50, 41, 42, 43, 44, 45, 46 }) Interregnum.Volley(h, t, id, 2, 180, 0, aimed: false);
+                                foreach (var id in new[] { 35, 36, 49, 50, 41, 42, 43, 44, 45, 46 }) Interregnum.Volley(h, t, id, 2, 180, 0);
                             }),
                             IntStep.Every(2200, 200, 4, (h, t, k) =>
                             {
-                                foreach (var id in new[] { 37, 48 }) Interregnum.Volley(h, t, id, 2, 180, 0, aimed: false);
+                                foreach (var id in new[] { 37, 48 }) Interregnum.Volley(h, t, id, 2, 180, 0);
                             }),
                             IntStep.Every(4000, 200, 6, (h, t, k) =>
                             {
-                                foreach (var id in new[] { 37, 48, 49, 50, 41, 42, 43, 44, 45, 46 }) Interregnum.Volley(h, t, id, 2, 180, 0, aimed: false);
+                                foreach (var id in new[] { 37, 48, 49, 50, 41, 42, 43, 44, 45, 46 }) Interregnum.Volley(h, t, id, 2, 180, 0);
                             })
                             ),
                         new State("guard",
@@ -223,7 +223,7 @@ namespace wServer.logic
                             IntStyles(200, ""),
                             IntStep.At(4610, (h, t) => Interregnum.SetShare(h, 0.66))
                             ),
-                        new IntEvery(4410, 2200, new[] { 38 }, (h, t, k) => Interregnum.Volley(h, t, 38, 8, 15, 82.5 + 45 * k, aimed: false)),
+                        new IntEvery(4410, 2200, new[] { 38 }, (h, t, k) => Interregnum.Volley(h, t, 38, 8, 15, 82.5 + 45 * k, turning: true)),
                         new IntGuard(ConditionEffectIndex.Invulnerable, h => IntWorld(h) == null || !IntWorld(h).IzelDown),
                         new IntWhen(h => IntWorld(h) != null && IntWorld(h).IzelDown && Interregnum.HpShare(h) < 0.33, "rotation")
                         ),
@@ -371,7 +371,7 @@ namespace wServer.logic
                         new IntTimeline(0, null,
                             IntStyles(4820, "")
                             ),
-                        new IntEvery(4620, 200, new[] { 3 }, (h, t, k) => Interregnum.Volley(h, t, 3, 2, 180, 105 + 15 * k, aimed: false)),
+                        new IntEvery(4620, 200, new[] { 3 }, (h, t, k) => Interregnum.Volley(h, t, 3, 2, 180, 105 + 15 * k, turning: true)),
                         new IntOrbit(6, 5, 1, 5020),
                         new State("guard",
                             new ConditionalEffect(ConditionEffectIndex.Invulnerable),
@@ -396,7 +396,7 @@ namespace wServer.logic
                 new State(
                     new State("live",
                         new IntTimeline(0, null, IntStyles(200, IntOpen)),
-                        new IntEvery(1210, 3610, new[] { 0 }, (h, t, k) => Interregnum.Volley(h, t, 0, 11, 360.0 / 11, Interregnum.Rand.NextDouble() * 360, aimed: false)),
+                        new IntEvery(1210, 3610, new[] { 0 }, (h, t, k) => Interregnum.Volley(h, t, 0, 11, 360.0 / 11, Interregnum.Rand.NextDouble() * 360)),
                         new IntOrbit(0.65, 2, 1, 1610, new Position { X = -0.42f, Y = 0 }),
                         new IntStageTransition(Stage.MercsDown, "close")
                         ),
@@ -449,12 +449,12 @@ namespace wServer.logic
                                     Interregnum.Flash(h, 0.2f, 20);
                                 }),
                                 IntQuiet(4210, 10),
-                                IntStep.Every(4210, 2400, 5, (h, t, k) => Interregnum.Volley(h, t, 73, 4, 90, 202.5 + 22.5 * k, aimed: false)),
+                                IntStep.Every(4210, 2400, 5, (h, t, k) => Interregnum.Volley(h, t, 73, 4, 90, 202.5 + 22.5 * k, turning: true)),
                                 IntStep.Every(4210, 800, 13, (h, t, k) =>
                                 {
                                     int j = k / 2;
-                                    Interregnum.Volley(h, t, 66, 4, 90, k % 2 == 0 ? 232 + 17 * j : 225 - 25 * j, aimed: false);
-                                    Interregnum.Volley(h, t, 67, 4, 90, k % 2 == 0 ? 213 - 17 * j : 220 + 25 * j, aimed: false);
+                                    Interregnum.Volley(h, t, 66, 4, 90, k % 2 == 0 ? 232 + 17 * j : 225 - 25 * j, turning: true);
+                                    Interregnum.Volley(h, t, 67, 4, 90, k % 2 == 0 ? 213 - 17 * j : 220 + 25 * j, turning: true);
                                 }),
                                 IntStep.At(4410, (h, t) => IntDodgeFan(h, t, 53, 75)),
                                 IntStep.At(7820, (h, t) => IntDodgeFan(h, t, 40, 0)),
@@ -532,10 +532,10 @@ namespace wServer.logic
                                     IntSpawnSwitch(h, "Motmg Wanderer Portal", 12.5, 0, "flurry");
                                 }),
                                 IntQuiet(2400, 13),
-                                IntStep.Every(3610, 200, 56, (h, t, k) => Interregnum.Volley(h, t, 2, 3, 120, 245 + 5 * k, aimed: false)),
-                                IntStep.Every(3810, 600, 6, (h, t, k) => Interregnum.Volley(h, t, 1, 3, 120, 300, aimed: false)),
-                                IntStep.Every(11440, 600, 6, (h, t, k) => Interregnum.Volley(h, t, 1, 3, 120, 300, aimed: false)),
-                                IntStep.Every(4610, 1810, 6, (h, t, k) => Interregnum.Volley(h, t, 33, 10, 36, 185 + 5 * k, aimed: false)),
+                                IntStep.Every(3610, 200, 56, (h, t, k) => Interregnum.Volley(h, t, 2, 3, 120, 245 + 5 * k, turning: true)),
+                                IntStep.Every(3810, 600, 6, (h, t, k) => Interregnum.Volley(h, t, 1, 3, 120, 300)),
+                                IntStep.Every(11440, 600, 6, (h, t, k) => Interregnum.Volley(h, t, 1, 3, 120, 300)),
+                                IntStep.Every(4610, 1810, 6, (h, t, k) => Interregnum.Volley(h, t, 33, 10, 36, 185 + 5 * k, turning: true)),
                                 IntCond(6820, ConditionEffectIndex.Invulnerable, false),
                                 IntCond(14850, ConditionEffectIndex.Invulnerable, true)
                                 ),
@@ -655,7 +655,7 @@ namespace wServer.logic
                                 IntQuiet(9420, 7),
                                 IntCond(9620, ConditionEffectIndex.Invulnerable, false),
                                 IntStep.At(10630, (h, t) => IntThrowSwords(h, SwordsA)),
-                                IntStep.Every(15440, 200, 20, (h, t, k) => Interregnum.Volley(h, t, 2, 3, 120, 245 + 5 * k, aimed: false)),
+                                IntStep.Every(15440, 200, 20, (h, t, k) => Interregnum.Volley(h, t, 2, 3, 120, 245 + 5 * k, turning: true)),
                                 IntCond(15640, ConditionEffectIndex.Invulnerable, true)
                                 )
                             )
@@ -771,7 +771,7 @@ namespace wServer.logic
                     new State("shade",
                         new IntTimeline(0, new[] { 0 },
                             IntStyles(200, IntOpen),
-                            IntStep.Every(1400, 1200, 20, (h, t, k) => Interregnum.Volley(h, t, 0, 16, 22.5, 275 + 5 * k, aimed: false)))
+                            IntStep.Every(1400, 1200, 20, (h, t, k) => Interregnum.Volley(h, t, 0, 16, 22.5, 275 + 5 * k, turning: true)))
                         )
                     )
             )
@@ -895,4 +895,4 @@ namespace wServer.logic
         System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() { return steps.GetEnumerator(); }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

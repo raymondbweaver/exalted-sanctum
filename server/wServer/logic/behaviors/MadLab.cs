@@ -515,7 +515,7 @@ namespace wServer.logic.behaviors
                     {
                         LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, true);
                         host.SetPresentationStyle("", time);
-                        if (p != null) LibraryShots.Fire(host, WaveId, host.X, host.Y, Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI, time, 3, 25, aimed: true);
+                        if (p != null) LibraryShots.Fire(host, WaveId, host.X, host.Y, Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI, time, 3, 25);
                         f.ChargeCool = 3000;
                         f.NextAttack = 600;
                         f.Attack = 0;
@@ -592,7 +592,7 @@ namespace wServer.logic.behaviors
             if (f.Shots >= count) { f.Attack = 0; return; }
             if ((time.tickTimes / every) == ((time.tickTimes - time.thisTickTimes) / every) && f.Shots > 0) return;
             f.Shots++;
-            if (f.Attack == 1) LibraryShots.Fire(host, WaveId, host.X, host.Y, Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI, time, 3, 25, aimed: true);
+            if (f.Attack == 1) LibraryShots.Fire(host, WaveId, host.X, host.Y, Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI, time, 3, 25);
             else LabFight.Ring(host, ShockId, 270, time, 8, 45);
         }
 
@@ -668,4 +668,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

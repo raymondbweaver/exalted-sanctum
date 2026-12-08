@@ -94,7 +94,20 @@ namespace wServer.networking.handlers
                 client.Disconnect("Hello rejected for world " + packet.GameId + ": " + refused);
                 return;
             }
-            if (client.Manager.Clients.Count >= 100 && acc.Rank < 6)
+            string draining = client.Manager.Drain.Refuses(acc.AccountId);
+            int handoff = draining != null ? client.Manager.Drain.HandoffPort : 0;
+            if (handoff > 0)
+            {
+                client.Redirect(WorldDrain.ToPartner(handoff), "Hello sent on: " + Who(acc) + " goes to the partner slot (port " + handoff + "), this one drains");
+                return;
+            }
+            if (draining != null)
+            {
+                SendFailure(client, draining);
+                client.Disconnect("Hello rejected: " + Who(acc) + ", the server is draining");
+                return;
+            }
+            if (client.Manager.Clients.Count >= client.Manager.MaxClient && acc.Rank < 6 && !client.Manager.Clients.ContainsKey(acc.AccountId))
             {
                 SendFailure(client, "Server Full!");
                 client.Disconnect("Hello rejected: " + Who(acc) + ", server full (" + client.Manager.Clients.Count + " clients)");
@@ -242,7 +255,12 @@ namespace wServer.networking.handlers
 
         private void Enter(Client client, HelloPacket packet, Account acc, World world)
         {
-            if (world is GameWorld && ((GameWorld)world).Full)
+            if (world.Quarantined)
+            {
+                hlog.InfoFormat("Hello: {0} was quarantined, {1} goes to the Nexus", world.Name, Who(acc));
+                world = client.Manager.GetWorld(World.NEXUS_ID);
+            }
+            else if (world is GameWorld && ((GameWorld)world).Full)
             {
                 hlog.InfoFormat("Hello: {0} is full ({1} players), {2} goes to the Nexus", world.Name, world.Players.Count, Who(acc));
                 world = client.Manager.GetWorld(World.NEXUS_ID);
@@ -291,4 +309,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

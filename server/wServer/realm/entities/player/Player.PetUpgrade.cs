@@ -151,8 +151,7 @@ namespace wServer.realm.entities
                 r.Levels = levels;
                 r.Points = points;
                 int accId = AccountId;
-                var saved = r;
-                Client.QueueDatabaseOperation(db => db.SavePet(saved));
+                Client.SaveWithPet(r);
                 pet.Refresh(r);
                 PetDone(PetRules.Feed, petId, r.Name + " ate " + eaten.Count + (eaten.Count == 1 ? " item" : " items") + " (" + power + " Feed Power).");
             });
@@ -388,4 +387,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -17,19 +17,7 @@ namespace wServer.logic.behaviors
             ProjectileDesc desc = host.ObjectDesc.ProjectileById(projectileId);
             if (desc == null || host.Owner == null) return;
             int dmg = Enemy.ScaleShot(host, Rand.Next(desc.MinDamage, desc.MaxDamage));
-            double a = angleDeg * Math.PI / 180, gap = gapDeg * Math.PI / 180;
-            byte first = 0;
-            for (int i = 0; i < count; i++)
-            {
-                Projectile prj = host.CreateProjectile(desc, host.ObjectType, dmg, time.tickTimes, pos, (float)(a + gap * i));
-                host.Owner.EnterWorld(prj);
-                if (i == 0) first = prj.ProjectileId;
-            }
-            host.Owner.BroadcastPacket(new MultiShootPacket
-            {
-                BulletId = first, OwnerId = host.Id, Position = pos, Angle = (float)a, Damage = (short)dmg,
-                BulletType = (byte)desc.BulletType, AngleIncrement = (float)gap, NumShots = (byte)count
-            }, null);
+            DazedVolley.Send(host, desc, dmg, time, pos, angleDeg * Math.PI / 180, gapDeg * Math.PI / 180, count);
         }
 
         public static double AngleTo(Entity host, Entity e)
@@ -420,4 +408,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -205,7 +205,6 @@ namespace wServer.logic
             .Init("3D Tesseract Goddess",
                 new State(
                     new TdGoddessFight(),
-                    new TavernDieAtOne(),
                     new TdDeath(TdDeath.Who.Goddess),
                     new SpawnOnDeath("Realm Portal", 1.0)),
                 new Threshold(0.001,
@@ -252,4 +251,4 @@ namespace wServer.logic
             .AddLoot("Towering Perfection", new PortalDrop("The Third Dimension Portal", 1));
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

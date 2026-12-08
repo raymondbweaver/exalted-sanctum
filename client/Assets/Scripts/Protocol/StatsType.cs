@@ -117,6 +117,7 @@ namespace ExaltedSanctum.Protocol
         PortalLifetime = 127,
         PresentationStyle = 125,
         PresentationStyleTime = 126,
+        PortalDifficulty = 122,
         PowerLevel = 124,
         RealmScore = 200,
         RealmScoreGoal = 201,
@@ -163,4 +164,4 @@ namespace ExaltedSanctum.Protocol
         Backpack15 = 146
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

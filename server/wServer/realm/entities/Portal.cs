@@ -19,11 +19,14 @@ namespace wServer.realm.entities
         public World WorldInstance { get; set; }
 
         int lifetimeMs, closesAt, openedAt;
+        object openedBox;
+        int difficulty;
+        object difficultyBox;
         bool closeTimed;
 
         public int LeftMs { get { return lifetimeMs > 0 ? Math.Max(0, closesAt - LogicTicker.ServerMs) : 0; } }
 
-        public bool Closed { get { return (lifetimeMs > 0 && LeftMs <= 0) || (WorldInstance != null && WorldInstance.Manager == null && !WorldInstance.Building); } }
+        public bool Closed { get { return (lifetimeMs > 0 && LeftMs <= 0) || (WorldInstance != null && (WorldInstance.Quarantined || (WorldInstance.Manager == null && !WorldInstance.Building))); } }
 
         public void Open(int ms)
         {
@@ -81,8 +84,10 @@ namespace wServer.realm.entities
 
         protected override void ExportStats(IDictionary<StatsType, object> stats)
         {
-            stats[StatsType.PortalUsable] = Usable ? 1 : 0;
-            if (openedAt > 0) stats[StatsType.PortalOpenedAt] = openedAt;
+            stats[StatsType.PortalUsable] = StatBox.Int(Usable ? 1 : 0);
+            if (difficulty <= 0) difficulty = Math.Max(WorldLimits.DifficultyOfName(Descriptor.DungeonName), WorldLimits.DifficultyOfName(WorldInstance?.Name));
+            if (difficulty > 0) stats[StatsType.PortalDifficulty] = difficultyBox ?? (difficultyBox = difficulty);
+            if (openedAt > 0) stats[StatsType.PortalOpenedAt] = openedBox != null && (int) openedBox == openedAt ? openedBox : (openedBox = openedAt);
             base.ExportStats(stats);
         }
 
@@ -113,4 +118,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

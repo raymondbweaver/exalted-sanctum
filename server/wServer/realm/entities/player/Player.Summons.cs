@@ -126,9 +126,7 @@ namespace wServer.realm.entities
             foreach (var c in creeps.Where(c => c.Owner == Owner && c.ObjectDesc != null
                 && (c.ObjectDesc.ObjectId.StartsWith("Friendly Ase") || c.ObjectDesc.ObjectId == "tD Cloak Burst Dummy")).ToArray())
                 Owner.LeaveWorld(c);
-            Move(x, y);
-            UpdateCount++;
-            Owner.BroadcastPacket(new GotoPacket { ObjectId = Id, Position = new Position { X = X, Y = Y } }, null);
+            ServerTeleport(x, y);
             var pkts = new List<Packet>
             {
                 new ShowEffectPacket { EffectType = EffectType.AreaBlast, TargetId = Id, Color = new ARGB(0xff8fd3ff), PosA = new Position { X = AseRadius } }
@@ -199,4 +197,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

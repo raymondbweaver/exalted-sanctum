@@ -204,7 +204,8 @@ namespace wServer.logic
                                 new TimedTransition(4000, "switch 5")
                                 )
                             ),
-                        JonSwitch("switch 5", "pick 5")
+                        JonSwitch("switch 5", "next 5"),
+                        new State("next 5", new RandomTransition(0, "5A", "5A", "5A", "5A", "special"))
                         ),
                     new SpawnOnDeath("Realm Portal", 1.0)
                     ),
@@ -579,4 +580,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

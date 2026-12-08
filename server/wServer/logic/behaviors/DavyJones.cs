@@ -364,7 +364,7 @@ namespace wServer.logic.behaviors
             var p = host.GetNearestEntity(16, null);
             if (p == null) return;
             double tx = p.X, ty = p.Y;
-            LibraryShots.Fire(host, id, host.X, host.Y, Math.Atan2(ty - host.Y, tx - host.X) * 180 / Math.PI, time, count, gap, aimed: true);
+            LibraryShots.Fire(host, id, host.X, host.Y, Math.Atan2(ty - host.Y, tx - host.X) * 180 / Math.PI, time, count, gap);
         }
 
         private static void Flash(Entity host, Entity target)
@@ -509,4 +509,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

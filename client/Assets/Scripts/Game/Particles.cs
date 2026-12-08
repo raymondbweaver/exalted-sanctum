@@ -65,21 +65,27 @@ namespace ExaltedSanctum.Game
         public static float ScreenTintEnd = -1f;
         public const float ScreenTintMax = 0.28f;
 
+        public static Color ScreenMultiplier
+        {
+            get { var c = Color.Lerp(Color.white, new Color(ScreenTint.r, ScreenTint.g, ScreenTint.b, 1f), ScreenTint.a); c.a = 1f; return c; }
+        }
+
         public Particles(SheetLibrary sheets, Transform parent, GameData data)
         {
             this.sheets = sheets; this.data = data;
             root = new GameObject("Particles").transform;
             root.SetParent(parent, false);
+            for (int i = 0; i < WarmParticles; i++) free.Push(new P());
+            live.Capacity = WarmParticles;
         }
+
+        private const int WarmParticles = 1024;
 
         public int Count { get { return live.Count; } }
 
         private sealed class Batch
         {
             public GameObject Go; public Mesh Mesh; public MeshRenderer R;
-            public Vector3[] V = new Vector3[100];
-            public Color32[] C = new Color32[100];
-            public int[] I = new int[150];
             public Vert[] Data = new Vert[100];
             public int N, NI;
             public int Room = -1, RoomI;
@@ -129,15 +135,12 @@ namespace ExaltedSanctum.Game
 
         private static void Quad(Batch b, Vector3 c, Vector3 r, Vector3 u, float x0, float y0, float x1, float y1, Color32 col)
         {
-            if (b.N + 4 > b.V.Length)
-            {
-                System.Array.Resize(ref b.V, b.V.Length * 2); System.Array.Resize(ref b.C, b.C.Length * 2); System.Array.Resize(ref b.I, b.I.Length * 2);
-            }
-            int n = b.N, t = b.NI;
-            b.V[n] = c + r * x0 + u * y0; b.V[n + 1] = c + r * x0 + u * y1; b.V[n + 2] = c + r * x1 + u * y1; b.V[n + 3] = c + r * x1 + u * y0;
-            b.C[n] = b.C[n + 1] = b.C[n + 2] = b.C[n + 3] = col;
-            b.I[t] = n; b.I[t + 1] = n + 1; b.I[t + 2] = n + 2; b.I[t + 3] = n; b.I[t + 4] = n + 2; b.I[t + 5] = n + 3;
-            b.N = n + 4; b.NI = t + 6;
+            if (b.N + 4 > b.Data.Length) System.Array.Resize(ref b.Data, b.Data.Length * 2);
+            int n = b.N;
+            var d = b.Data;
+            d[n].P = c + r * x0 + u * y0; d[n + 1].P = c + r * x0 + u * y1; d[n + 2].P = c + r * x1 + u * y1; d[n + 3].P = c + r * x1 + u * y0;
+            d[n].C = d[n + 1].C = d[n + 2].C = d[n + 3].C = col;
+            b.N = n + 4; b.NI += 6;
         }
 
         private void Square(Vector3 w, Vector3 r, Vector3 u, float size, Color c, int order)
@@ -146,30 +149,19 @@ namespace ExaltedSanctum.Game
             float h = size / 2000f, o = h + Border;
             var edge = new Color32(0, 0, 0, (byte)(0xCC * c.a));
             Color32 mid = c;
-            if (b.N + 20 > b.V.Length)
-            {
-                System.Array.Resize(ref b.V, b.V.Length * 2); System.Array.Resize(ref b.C, b.C.Length * 2); System.Array.Resize(ref b.I, b.I.Length * 2);
-            }
+            if (b.N + 20 > b.Data.Length) System.Array.Resize(ref b.Data, b.Data.Length * 2);
             Vector3 a0 = w + r * -o, a1 = w + r * -h, a2 = w + r * h, a3 = w + r * o;
             Vector3 u0 = u * -o, u1 = u * -h, u2 = u * h, u3 = u * o;
-            var v = b.V;
+            var v = b.Data;
             int n = b.N;
-            v[n] = a0 + u2; v[n + 1] = a0 + u3; v[n + 2] = a3 + u3; v[n + 3] = a3 + u2;
-            v[n + 4] = a0 + u0; v[n + 5] = a0 + u1; v[n + 6] = a3 + u1; v[n + 7] = a3 + u0;
-            v[n + 8] = a0 + u1; v[n + 9] = a0 + u2; v[n + 10] = a1 + u2; v[n + 11] = a1 + u1;
-            v[n + 12] = a2 + u1; v[n + 13] = a2 + u2; v[n + 14] = a3 + u2; v[n + 15] = a3 + u1;
-            v[n + 16] = a1 + u1; v[n + 17] = a1 + u2; v[n + 18] = a2 + u2; v[n + 19] = a2 + u1;
-            var col = b.C;
-            for (int k = 0; k < 16; k++) col[n + k] = edge;
-            col[n + 16] = col[n + 17] = col[n + 18] = col[n + 19] = mid;
-            var idx = b.I;
-            int t = b.NI;
-            for (int q = n; q < n + 20; q += 4)
-            {
-                idx[t] = q; idx[t + 1] = q + 1; idx[t + 2] = q + 2; idx[t + 3] = q; idx[t + 4] = q + 2; idx[t + 5] = q + 3;
-                t += 6;
-            }
-            b.N = n + 20; b.NI = t;
+            v[n].P = a0 + u2; v[n + 1].P = a0 + u3; v[n + 2].P = a3 + u3; v[n + 3].P = a3 + u2;
+            v[n + 4].P = a0 + u0; v[n + 5].P = a0 + u1; v[n + 6].P = a3 + u1; v[n + 7].P = a3 + u0;
+            v[n + 8].P = a0 + u1; v[n + 9].P = a0 + u2; v[n + 10].P = a1 + u2; v[n + 11].P = a1 + u1;
+            v[n + 12].P = a2 + u1; v[n + 13].P = a2 + u2; v[n + 14].P = a3 + u2; v[n + 15].P = a3 + u1;
+            v[n + 16].P = a1 + u1; v[n + 17].P = a1 + u2; v[n + 18].P = a2 + u2; v[n + 19].P = a2 + u1;
+            for (int k = 0; k < 16; k++) v[n + k].C = edge;
+            v[n + 16].C = v[n + 17].C = v[n + 18].C = v[n + 19].C = mid;
+            b.N = n + 20; b.NI += 30;
         }
 
         private struct Vert { public Vector3 P; public Color32 C; }
@@ -187,22 +179,28 @@ namespace ExaltedSanctum.Game
             var m = b.Mesh;
             if (b.N > b.Room)
             {
-                b.Room = Mathf.Max(b.N, b.V.Length);
+                b.Room = Mathf.Max(b.N, b.Data.Length);
                 m.SetVertexBufferParams(b.Room, VertLayout);
             }
             if (b.NI > b.RoomI)
             {
-                b.RoomI = Mathf.Max(b.NI, b.I.Length);
+                b.RoomI = Mathf.Max(b.NI, b.Data.Length / 4 * 6);
                 m.SetIndexBufferParams(b.RoomI, UnityEngine.Rendering.IndexFormat.UInt32);
                 m.subMeshCount = 1;
+                m.SetIndexBufferData(QuadIndices(b.RoomI), 0, 0, b.RoomI, Quiet);
             }
-            if (b.Data.Length < b.N) b.Data = new Vert[b.V.Length];
-            var d = b.Data;
-            for (int i = 0; i < b.N; i++) { d[i].P = b.V[i]; d[i].C = b.C[i]; }
-            m.SetVertexBufferData(d, 0, 0, b.N, 0, Quiet);
-            m.SetIndexBufferData(b.I, 0, 0, b.NI, Quiet);
+            m.SetVertexBufferData(b.Data, 0, 0, b.N, 0, Quiet);
             m.SetSubMesh(0, new UnityEngine.Rendering.SubMeshDescriptor(0, b.NI) { vertexCount = b.N }, Quiet);
             m.bounds = Everywhere;
+        }
+
+        private static int[] quadIndices = new int[0];
+        private static int[] QuadIndices(int count)
+        {
+            if (quadIndices.Length >= count) return quadIndices;
+            var a = new int[Mathf.Max(count, quadIndices.Length * 2 + 6) / 6 * 6 + 6];
+            for (int t = 0, q = 0; t + 5 < a.Length; t += 6, q += 4) { a[t] = q; a[t + 1] = q + 1; a[t + 2] = q + 2; a[t + 3] = q; a[t + 4] = q + 2; a[t + 5] = q + 3; }
+            return quadIndices = a;
         }
 
         private void DrawSquares()
@@ -212,7 +210,9 @@ namespace ExaltedSanctum.Game
                 if (OldFrameUpload)
                 {
                     b.Mesh.Clear(); b.Room = -1; b.RoomI = 0;
-                    b.Mesh.SetVertices(b.V, 0, b.N); b.Mesh.SetColors(b.C, 0, b.N); b.Mesh.SetTriangles(b.I, 0, b.NI, 0, false);
+                    var vs = new Vector3[b.N]; var cs = new Color32[b.N];
+                    for (int i = 0; i < b.N; i++) { vs[i] = b.Data[i].P; cs[i] = b.Data[i].C; }
+                    b.Mesh.SetVertices(vs, 0, b.N); b.Mesh.SetColors(cs, 0, b.N); b.Mesh.SetTriangles(QuadIndices(b.NI), 0, b.NI, 0, false);
                     b.Mesh.bounds = Everywhere;
                 }
                 else Upload(b);
@@ -1292,4 +1292,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

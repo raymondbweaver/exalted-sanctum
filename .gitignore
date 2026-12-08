@@ -105,6 +105,24 @@ site/downloads/
 /client/Assets/StreamingAssets/Models/Oryx Door.obj
 /client/Assets/StreamingAssets/Models/Pet Upgrader Obj.obj
 /client/Assets/StreamingAssets/Models/Pillar.obj
+/client/Assets/StreamingAssets/Models/Pipe_2_Hor.obj
+/client/Assets/StreamingAssets/Models/Pipe_2_Hor_High.obj
+/client/Assets/StreamingAssets/Models/Pipe_2_Ver.obj
+/client/Assets/StreamingAssets/Models/Pipe_2_Ver_High.obj
+/client/Assets/StreamingAssets/Models/Pipe_3_Hor.obj
+/client/Assets/StreamingAssets/Models/Pipe_3_Hor_High.obj
+/client/Assets/StreamingAssets/Models/Pipe_3_Ver.obj
+/client/Assets/StreamingAssets/Models/Pipe_3_Ver_High.obj
+/client/Assets/StreamingAssets/Models/Pipe_Curve_2_Hor.obj
+/client/Assets/StreamingAssets/Models/Pipe_Curve_2_Hor_High.obj
+/client/Assets/StreamingAssets/Models/Pipe_Curve_Hor.obj
+/client/Assets/StreamingAssets/Models/Pipe_Curve_Hor_High.obj
+/client/Assets/StreamingAssets/Models/Pipe_Curve_Ver.obj
+/client/Assets/StreamingAssets/Models/Pipe_Curve_Ver_High.obj
+/client/Assets/StreamingAssets/Models/Pipe_Hor.obj
+/client/Assets/StreamingAssets/Models/Pipe_Hor_High.obj
+/client/Assets/StreamingAssets/Models/Pipe_Ver.obj
+/client/Assets/StreamingAssets/Models/Pipe_Ver_High.obj
 /client/Assets/StreamingAssets/Models/Pyramid.obj
 /client/Assets/StreamingAssets/Models/Sign.obj
 /client/Assets/StreamingAssets/Models/Squatty3Side.obj
@@ -835,6 +853,7 @@ site/downloads/
 /client/Assets/StreamingAssets/UI/quests_arrow_bordered.png
 /client/Assets/StreamingAssets/UI/quests_checkbox.png
 /client/Assets/StreamingAssets/UI/quests_checkbox_done.png
+/client/Assets/StreamingAssets/UI/quests_checkbox_done_mask.png
 /client/Assets/StreamingAssets/UI/radialProgress_4.png
 /client/Assets/StreamingAssets/UI/radialProgress_5.png
 /client/Assets/StreamingAssets/UI/realmQuests_gradient.png
@@ -1307,6 +1326,7 @@ site/downloads/
 /server/db/data/exalt_realm_b26_mvshrine.xml
 /server/db/data/exalt_realm_b26_setpieces.xml
 /server/db/data/exalt_realm_b26_temple.xml
+/server/db/data/exalt_realm_b37_heroes_objects.xml
 /server/db/data/exalt_realm_bare_ground.xml
 /server/db/data/exalt_realm_bare_objects.xml
 /server/db/data/exalt_realm_beacons.xml
@@ -1570,6 +1590,7 @@ site/downloads/
 /client/Assets/StreamingAssets/Data/exalt_realm_b26_mvshrine.xml
 /client/Assets/StreamingAssets/Data/exalt_realm_b26_setpieces.xml
 /client/Assets/StreamingAssets/Data/exalt_realm_b26_temple.xml
+/client/Assets/StreamingAssets/Data/exalt_realm_b37_heroes_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_realm_bare_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_realm_bare_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_realm_beacons.xml

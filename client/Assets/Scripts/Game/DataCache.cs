@@ -71,6 +71,7 @@ namespace ExaltedSanctum.Game
                 var data = (GameData)r.Value(typeof(GameData));
                 if (r.Pos != file.Length - 4) { why = "did not end where it should"; return null; }
                 why = null;
+                data.Compact();
                 return data;
             }
             catch (Exception e) { why = "damaged (" + Why(e) + ")"; return null; }
@@ -267,7 +268,7 @@ namespace ExaltedSanctum.Game
             var list = new List<FieldInfo>();
             for (var t = i.Type; t != null && t != typeof(object) && t != typeof(ValueType); t = t.BaseType)
                 foreach (var f in t.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
-                    list.Add(f);
+                    if (!f.IsNotSerialized) list.Add(f);
             list.Sort((a, b) => { int c = string.CompareOrdinal(a.DeclaringType.FullName, b.DeclaringType.FullName); return c != 0 ? c : string.CompareOrdinal(a.Name, b.Name); });
             i.Fields = list.ToArray();
             i.FieldTypes = new TypeInfo[i.Fields.Length];
@@ -801,4 +802,4 @@ namespace ExaltedSanctum.Game
         private static string Show(object v) { return v == null ? "null" : v is string ? "\"" + v + "\"" : Convert.ToString(v, CultureInfo.InvariantCulture); }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

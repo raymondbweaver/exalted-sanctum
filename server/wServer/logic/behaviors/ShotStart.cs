@@ -6,10 +6,15 @@ namespace wServer.logic.behaviors
 {
     internal static class ShotStart
     {
+        public static bool Deferred(Entity host, ProjectileDesc desc)
+        {
+            return desc != null && desc.AfterMove && host is Enemy;
+        }
+
         public static void Fire(Entity host, ProjectileDesc desc, Action<Position> fire)
         {
             var enemy = host as Enemy;
-            if (desc != null && desc.AfterMove && enemy != null)
+            if (Deferred(host, desc))
                 enemy.AfterMove(() => fire(new Position { X = host.X, Y = host.Y }));
             else
                 fire(host.ShotOrigin);
@@ -27,4 +32,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

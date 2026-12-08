@@ -8,9 +8,10 @@ namespace wServer.logic.behaviors
 {
     internal static class DeityShots
     {
-        internal static void Ring(Entity host, int id, double x, double y, double first, int count, double gap, RealmTime time, bool aimed = false)
+        internal static void Ring(Entity host, int id, double x, double y, double first, int count, double gap, RealmTime time,
+            bool turning = false)
         {
-            LibraryShots.Fire(host, id, x, y, first + gap * (count - 1) / 2, time, count, gap, aimed);
+            LibraryShots.Fire(host, id, x, y, first + gap * (count - 1) / 2, time, count, gap, turning: turning);
         }
 
         internal static double AimAt(Entity host, Entity target)
@@ -74,12 +75,12 @@ namespace wServer.logic.behaviors
             if (target != null)
             {
                 double aim = DeityShots.AimAt(host, target);
-                DeityShots.Ring(host, 0, host.X, host.Y, aim - 135, 4, 90, time, aimed: true);
-                DeityShots.Ring(host, 1, host.X, host.Y, aim, 2, 180, time, aimed: true);
+                DeityShots.Ring(host, 0, host.X, host.Y, aim - 135, 4, 90, time);
+                DeityShots.Ring(host, 1, host.X, host.Y, aim, 2, 180, time);
                 if (rage)
                 {
-                    DeityShots.Ring(host, 3, host.X, host.Y, aim - 22.5, 2, 180, time, aimed: true);
-                    DeityShots.Ring(host, 13, host.X, host.Y, aim + 22.5, 2, 180, time, aimed: true);
+                    DeityShots.Ring(host, 3, host.X, host.Y, aim - 22.5, 2, 180, time);
+                    DeityShots.Ring(host, 13, host.X, host.Y, aim + 22.5, 2, 180, time);
                 }
             }
             s.Done++;
@@ -111,7 +112,7 @@ namespace wServer.logic.behaviors
             double aim = DeityShots.AimAt(host, target);
             for (int lane = 0; lane < 3; lane++)
                 for (int i = 0; i < ids.Length; i++)
-                    DeityShots.Ring(host, ids[i], host.X, host.Y, aim + 120 * lane, counts[i], 0, time, aimed: true);
+                    DeityShots.Ring(host, ids[i], host.X, host.Y, aim + 120 * lane, counts[i], 0, time);
         }
     }
 
@@ -132,7 +133,7 @@ namespace wServer.logic.behaviors
         {
             var s = state as Turn;
             if (s == null || !Cooldown.Elapse(ref s.Cool, time)) return;
-            for (int id = 14; id <= 17; id++) DeityShots.Ring(host, id, host.X, host.Y, s.Angle, 4, 90, time);
+            for (int id = 14; id <= 17; id++) DeityShots.Ring(host, id, host.X, host.Y, s.Angle, 4, 90, time, turning: true);
             s.Angle = (s.Angle + 15) % 360;
             s.Cool = Cooldown.Rearm(s.Cool, 600, time);
         }
@@ -328,4 +329,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

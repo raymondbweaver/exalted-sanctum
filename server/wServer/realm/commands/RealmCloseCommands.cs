@@ -31,6 +31,7 @@ namespace wServer.realm.commands
         }
     }
 
+#if EXALTEDSANCTUM_TEST
     internal class KillHeroesCommand : Command
     {
         public KillHeroesCommand() : base("killheroes", 7) { }
@@ -58,7 +59,9 @@ namespace wServer.realm.commands
             return true;
         }
     }
+#endif
 
+#if EXALTEDSANCTUM_TEST
     internal class RealmHeroesCommand : Command
     {
         public RealmHeroesCommand() : base("realmheroes", 7) { }
@@ -86,7 +89,9 @@ namespace wServer.realm.commands
             return true;
         }
     }
+#endif
 
+#if EXALTEDSANCTUM_TEST
     internal class RealmTauntCommand : Command
     {
         public RealmTauntCommand() : base("realmtaunt", 7) { }
@@ -105,7 +110,9 @@ namespace wServer.realm.commands
             return true;
         }
     }
+#endif
 
+#if EXALTEDSANCTUM_TEST
     internal class RealmScoreCommand : Command
     {
         public RealmScoreCommand() : base("realmscore", 7) { }
@@ -134,6 +141,7 @@ namespace wServer.realm.commands
             return true;
         }
     }
+#endif
 
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -1,0 +1,142 @@
+using System;
+using System.Collections.Generic;
+using ExaltedSanctum.Protocol;
+using wServer.networking.cliPackets;
+using wServer.networking.svrPackets;
+
+namespace wServer.realm.entities
+{
+    public partial class Player
+    {
+        internal const int AbilityJitterMs = 200;
+        private int abilityDueMs;
+        private bool abilityUsedOnce;
+
+        internal static int AbilityCooldownMs(Item item) { return (int)(Math.Max(0.3f, item.Cooldown > 0 ? item.Cooldown : 0.5f) * 1000f); }
+
+        internal bool AbilityReady(int arrivedMs, out int earlyMs)
+        {
+            earlyMs = abilityUsedOnce ? abilityDueMs - arrivedMs : 0;
+            return earlyMs <= AbilityJitterMs;
+        }
+
+        internal void AbilityUsed(Item item, int arrivedMs)
+        {
+            int from = abilityUsedOnce && abilityDueMs - arrivedMs > 0 ? abilityDueMs : arrivedMs;
+            abilityDueMs = from + AbilityCooldownMs(item);
+            abilityUsedOnce = true;
+        }
+
+        private readonly int[] ruleLineAt = { -100000, -100000, -100000 }, ruleCount = new int[3];
+        internal const int UseRefusedCooldown = 0, UseRefusedSlot = 1, HitRefusedPath = 2;
+
+        internal void RefuseUse(int kind, string why) { RuleLine(kind, "Use refused for {0}: {1}", "uses", why); }
+
+        internal void RefuseHit(string why) { RuleLine(HitRefusedPath, "Hit refused for {0}: {1}", "hits", why); }
+
+        private void RuleLine(int kind, string format, string what, string why)
+        {
+            int now = Environment.TickCount;
+            if (now - ruleLineAt[kind] > 10000)
+            {
+                if (ruleCount[kind] > 1) log.InfoFormat("{0}: {1} {2} refused in 10 s", Name, ruleCount[kind], what);
+                log.InfoFormat(format, Name, why);
+                ruleLineAt[kind] = now; ruleCount[kind] = 0;
+            }
+            ruleCount[kind]++;
+        }
+
+        private sealed class SentAoe
+        {
+            public int SentMs;
+            public World World;
+            public Position At;
+            public float Radius;
+            public float ServerX, ServerY;
+            public Action<IPlayer> Hurt;
+            public bool Judged;
+        }
+        private Queue<SentAoe> sentAoes;
+        internal const int AoeAckWaitMs = 1500;
+        private const int SentAoesKeepMs = 10000;
+        private const int SentAoesMax = 512;
+        internal const float AoeCandidateSlack = 3f;
+        private int aoeAckLineAt = -100000, aoeAckRefusals;
+
+        internal void AoeSent(AOEPacket p)
+        {
+            if (Owner == null) return;
+            int now = LogicTicker.ServerMs;
+            var q = sentAoes ?? (sentAoes = new Queue<SentAoe>());
+            while (q.Count > 0 && (q.Count >= SentAoesMax || now - q.Peek().SentMs > SentAoesKeepMs))
+            {
+                var old = q.Dequeue();
+                if (!old.Judged) JudgeAoe(old, null);
+            }
+            q.Enqueue(new SentAoe { SentMs = now, World = Owner, At = p.Position, Radius = p.Radius, ServerX = X, ServerY = Y });
+        }
+
+        internal bool HoldAoe(Position at, float radius, Action<IPlayer> hurt)
+        {
+            if (sentAoes == null) return false;
+            SentAoe found = null;
+            foreach (var s in sentAoes)
+                if (!s.Judged && s.World == Owner && s.At.X == at.X && s.At.Y == at.Y && s.Radius == radius) found = s;
+            if (found == null) return false;
+            found.Hurt += hurt;
+            return true;
+        }
+
+        internal void AoeAcked(AOEAckPacket ack)
+        {
+            if (sentAoes == null || sentAoes.Count == 0) { AoeAckLine("an AoeAck with no Aoe sent"); return; }
+            var s = sentAoes.Dequeue();
+            if (!s.Judged) JudgeAoe(s, ack);
+        }
+
+        private void AoeTick()
+        {
+            if (sentAoes == null || sentAoes.Count == 0) return;
+            int now = LogicTicker.ServerMs;
+            foreach (var s in sentAoes)
+                if (!s.Judged && now - s.SentMs > AoeAckWaitMs) JudgeAoe(s, null);
+            while (sentAoes.Count > 0 && sentAoes.Peek().Judged && now - sentAoes.Peek().SentMs > AoeAckWaitMs) sentAoes.Dequeue();
+        }
+
+        private void JudgeAoe(SentAoe s, AOEAckPacket ack)
+        {
+            s.Judged = true;
+            if (s.Hurt == null || Owner == null || Owner != s.World || !IsValid() || HP <= 0) return;
+            float x = s.ServerX, y = s.ServerY;
+            if (ack != null)
+            {
+                string why = AckRefused(ack);
+                if (why == null) { x = ack.Position.X; y = ack.Position.Y; }
+                else AoeAckLine(string.Format(System.Globalization.CultureInfo.InvariantCulture, "AoeAck at {0:0.00},{1:0.00} refused ({2}), judged at the server's {3:0.00},{4:0.00}",
+                    ack.Position.X, ack.Position.Y, why, x, y));
+            }
+            bool hit = MathsUtils.Dist(x, y, s.At.X, s.At.Y) < s.Radius;
+            if (!hit) return;
+            try { s.Hurt(this); }
+            catch (Exception e) { log.Error("An Aoe's hurt failed for " + Name, e); }
+        }
+
+        private string AckRefused(AOEAckPacket ack)
+        {
+            if (!ack.Position.Finite) return "not a number";
+            if (awaitingGotoAck) return "a teleport not taken yet";
+            if (walk.Dashing) return "dashing";
+            return walk.Reaches(new WorldMoveMap(Owner), new MoveCheck.Record(ack.Time, ack.Position.X, ack.Position.Y), WalkSpeedPerMs(walkClock.ElapsedMilliseconds), walkStoodUntil);
+        }
+
+        private void AoeAckLine(string what)
+        {
+            int now = Environment.TickCount;
+            aoeAckRefusals++;
+            if (now - aoeAckLineAt < 10000) return;
+            log.InfoFormat("Aoe ack for {0}: {1}{2}", Name, what, aoeAckRefusals > 1 ? " (" + aoeAckRefusals + " in 10 s)" : "");
+            aoeAckLineAt = now; aoeAckRefusals = 0;
+        }
+    }
+}
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -79,20 +79,20 @@ namespace wServer.realm.entities
                 base.ExportStats(stats);
                 return;
             }
-            stats[StatsType.Inventory0] = (Inventory[0] != null ? Inventory[0].ObjectType : -1);
-            stats[StatsType.Inventory1] = (Inventory[1] != null ? Inventory[1].ObjectType : -1);
-            stats[StatsType.Inventory2] = (Inventory[2] != null ? Inventory[2].ObjectType : -1);
-            stats[StatsType.Inventory3] = (Inventory[3] != null ? Inventory[3].ObjectType : -1);
-            stats[StatsType.Inventory4] = (Inventory[4] != null ? Inventory[4].ObjectType : -1);
-            stats[StatsType.Inventory5] = (Inventory[5] != null ? Inventory[5].ObjectType : -1);
-            stats[StatsType.Inventory6] = (Inventory[6] != null ? Inventory[6].ObjectType : -1);
-            stats[StatsType.Inventory7] = (Inventory[7] != null ? Inventory[7].ObjectType : -1);
+            stats[StatsType.Inventory0] = StatBox.Int((Inventory[0] != null ? Inventory[0].ObjectType : -1));
+            stats[StatsType.Inventory1] = StatBox.Int((Inventory[1] != null ? Inventory[1].ObjectType : -1));
+            stats[StatsType.Inventory2] = StatBox.Int((Inventory[2] != null ? Inventory[2].ObjectType : -1));
+            stats[StatsType.Inventory3] = StatBox.Int((Inventory[3] != null ? Inventory[3].ObjectType : -1));
+            stats[StatsType.Inventory4] = StatBox.Int((Inventory[4] != null ? Inventory[4].ObjectType : -1));
+            stats[StatsType.Inventory5] = StatBox.Int((Inventory[5] != null ? Inventory[5].ObjectType : -1));
+            stats[StatsType.Inventory6] = StatBox.Int((Inventory[6] != null ? Inventory[6].ObjectType : -1));
+            stats[StatsType.Inventory7] = StatBox.Int((Inventory[7] != null ? Inventory[7].ObjectType : -1));
 
             for (int i = 0; i < 8; i++)
                 stats[(StatsType)((int)StatsType.InvData0 + i)] = invJson[i].Get(Inventory.Data[i]);
 
             if (!Permanent)
-                stats[StatsType.OwnerAccountId] = BagOwners.Length == 1 ? BagOwners[0] : -1;
+                stats[StatsType.OwnerAccountId] = StatBox.Int(BagOwners.Length == 1 ? BagOwners[0] : -1);
             base.ExportStats(stats);
         }
 
@@ -118,4 +118,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

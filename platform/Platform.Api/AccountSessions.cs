@@ -117,9 +117,14 @@ public sealed class AccountSessions(PlatformDatabase database)
             "SELECT id,password,banned,guest,rank FROM accounts WHERE uuid=@username ORDER BY id LIMIT 1 FOR UPDATE", ("@username", username)))
         await using (var reader = await command.ExecuteReaderAsync())
         {
-            if (!await reader.ReadAsync()) return false;
+            if (!await reader.ReadAsync())
+            {
+                hasher.VerifyHashedPassword("", dummyHash, currentPassword);
+                return false;
+            }
             id = reader.GetInt32(0);
-            if (reader.GetBoolean(2) || reader.GetBoolean(3) || reader.GetInt32(4) is < 0 or > 7 || !Verify(reader.GetString(1), username, currentPassword)) return false;
+            bool matches = Verify(reader.GetString(1), username, currentPassword);
+            if (reader.GetBoolean(2) || reader.GetBoolean(3) || reader.GetInt32(4) is < 0 or > 7 || !matches) return false;
         }
         await using (var command = Command(connection, transaction,
             "UPDATE accounts SET password=@hash WHERE id=@id", ("@hash", hasher.HashPassword(username, newPassword)), ("@id", id)))
@@ -219,4 +224,4 @@ public sealed class AccountSessions(PlatformDatabase database)
         return account;
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

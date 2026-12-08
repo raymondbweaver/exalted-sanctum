@@ -45,6 +45,12 @@ namespace wServer.logic
             .AddLoot("Desert Werewolf", new PortalDrop("Spider Den Portal", 0.05))
             .AddLoot("Sprite Forest Child", new PortalDrop("Glowing Portal", PortalMinion))
             .AddLoot("Eternal Tormentor", new PortalDrop("Toxic Sewers Portal", PortalHero))
+            .AddLoot("Carboniferous Flytrap", new PortalDrop("Woodland Labyrinth", PortalHeavy))
+            .AddLoot("Sanguine Treant", new PortalDrop("Woodland Labyrinth", PortalHeavy))
+            .AddLoot("New Great Owl", new PortalDrop("Woodland Labyrinth", PortalHero))
+            .AddLoot("Hornet's Nest", new PortalDrop("Woodland Labyrinth", PortalHero))
+            .AddLoot("Possessed Pumpkin", new PortalDrop("Woodland Labyrinth", 1))
+            .AddLoot("Legion Head Researcher", new PortalDrop("Woodland Labyrinth", 1))
 
             .Init("Ship Graveyard Spawner",
                 new State(
@@ -119,4 +125,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

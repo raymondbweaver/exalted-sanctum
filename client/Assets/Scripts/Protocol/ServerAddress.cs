@@ -38,7 +38,7 @@ namespace ExaltedSanctum.Protocol
             if (text.Length > 0 && Uri.TryCreate("https://" + text, UriKind.Absolute, out uri))
             {
                 host = uri.Host;
-                if (!uri.IsDefaultPort) port = uri.Port;
+                if (!uri.IsDefaultPort || text.EndsWith(":" + uri.Port)) port = uri.Port;
             }
             return new ServerAddress(host, !Plain(host), port);
         }
@@ -61,4 +61,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

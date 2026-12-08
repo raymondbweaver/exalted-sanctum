@@ -109,8 +109,25 @@ namespace db
 
         public void SavePet(PetRecord p)
         {
+            SavePet(null, p);
+        }
+
+        public void SaveCharacterAndPet(Account acc, Char chr, PetRecord p)
+        {
+            using (var tx = BeginTransaction())
+            {
+                SaveCharacter(tx, acc, chr);
+                SavePet(tx, p);
+                try { tx.Commit(); }
+                catch (Exception e) { throw new UncertainWriteException("the character and pet save's COMMIT failed", e); }
+            }
+        }
+
+        private void SavePet(MySqlTransaction tx, PetRecord p)
+        {
             using (var cmd = CreateQuery())
             {
+                cmd.Transaction = tx;
                 cmd.CommandText = "UPDATE pets SET petType=@type, skin=@skin, rarity=@rarity, maxLevel=@max, level1=@l1, level2=@l2, level3=@l3, " +
                     "points1=@p1, points2=@p2, points3=@p3, ability1=@a1, ability2=@a2, ability3=@a3, invSlots=@inv, items=@items, itemDatas=@datas, style=@style " +
                     "WHERE id=@id AND accId=@accId;";
@@ -254,4 +271,4 @@ namespace db
             "created timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (id), KEY accId (accId)) ENGINE=InnoDB DEFAULT CHARSET=utf8;";
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

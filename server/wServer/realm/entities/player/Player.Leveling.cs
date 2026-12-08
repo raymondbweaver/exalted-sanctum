@@ -29,6 +29,13 @@ namespace wServer.realm.entities
         public static Tuple<int, int, int, int> QuestRange(ObjectDesc desc)
         {
             if (desc == null || !desc.Quest) return null;
+            return questRanges.GetOrAdd(desc, MakeQuestRange);
+        }
+
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<ObjectDesc, Tuple<int, int, int, int>> questRanges =
+            new System.Collections.Concurrent.ConcurrentDictionary<ObjectDesc, Tuple<int, int, int, int>>();
+        private static readonly Func<ObjectDesc, Tuple<int, int, int, int>> MakeQuestRange = desc =>
+        {
             int level = desc.Level ?? 20;
             int kind = desc.Encounter ? 3 : desc.Hero ? 2 : 1;
             int min = Math.Max(1, level - 5), max = desc.Hero || desc.Encounter || level >= 8 ? 20 : level + 5;
@@ -36,7 +43,7 @@ namespace wServer.realm.entities
             if (!desc.Encounter && QuestLevels.TryGetValue(desc.ObjectId, out range)) { min = range.Item1; max = range.Item2; }
             if (level < 19) max = Math.Min(max, 19);
             return Tuple.Create(level, min, max, kind);
-        }
+        };
 
         private bool QuestOffered(Enemy e)
         {
@@ -290,4 +297,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

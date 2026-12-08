@@ -57,10 +57,10 @@ namespace wServer.networking.handlers
                     return;
                 }
                 List<int> matchedSlots = new List<int>();
+                var paidData = new ItemData[offer.RequestItems.Length];
                 for (int i = 0; i < offer.RequestItems.Length; i++)
                 {
                     Item requestItem = player.Manager.GameData.Items[offer.RequestItems[i]];
-                    ItemData requestData = offer.RequestData[i];
                     bool success = false;
                     for (int p = 4; p < player.Inventory.Length; p++)
                     {
@@ -72,6 +72,7 @@ namespace wServer.networking.handlers
                             continue;
                         success = true;
                         matchedSlots.Add(p);
+                        paidData[i] = myData;
                         break;
                     }
                     if (!success)
@@ -101,6 +102,7 @@ namespace wServer.networking.handlers
                 {
                     var before = Backup(player);
                     var saved = player.SavedNow();
+                    string paidJson = ItemDataList.GetJson(paidData);
                     foreach (var i in matchedSlots)
                     {
                         player.Inventory[i] = null;
@@ -117,7 +119,7 @@ namespace wServer.networking.handlers
                         if (retrievingItems.Count == 0)
                             break;
                     }
-                    Commit(player, before, saved, (db, acc, snapshot) => db.BuyOffer(tradeId, acc, snapshot), "Trade no longer exists", () =>
+                    Commit(player, before, saved, (db, acc, snapshot) => db.BuyOffer(tradeId, acc, snapshot, paidJson), "Trade no longer exists", () =>
                     {
                         player.Client.SendPacket(new MarketTradeResultPacket
                         {
@@ -220,4 +222,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

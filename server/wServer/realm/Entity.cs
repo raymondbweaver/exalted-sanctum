@@ -114,6 +114,7 @@ namespace wServer.realm
 
         private long movedTick = -1;
         internal long BornTurn = -1;
+        internal bool Still;
         private float tickFromX, tickFromY;
         public Position ShotOrigin
         {
@@ -134,7 +135,7 @@ namespace wServer.realm
             {
                 if (!ReferenceEquals(styleHashOf, PresentationStyle)) { styleHashOf = PresentationStyle; styleHash = StyleHash(PresentationStyle); }
                 stats[StatsType.PresentationStyle] = styleHash;
-                stats[StatsType.PresentationStyleTime] = (int) PresentationStyleTime;
+                stats[StatsType.PresentationStyleTime] = StatBox.Int((int) PresentationStyleTime);
             }
         }
 
@@ -384,6 +385,18 @@ namespace wServer.realm
             if (keptIntoEntry == null) keptIntoEntry = new List<KeyValuePair<ConditionEffectIndex, bool>>(2);
             keptIntoEntry.Add(new KeyValuePair<ConditionEffectIndex, bool>(effect, forced));
             return true;
+        }
+
+        internal bool HeldByStayingState(ConditionEffectIndex effect, bool forced)
+        {
+            if (!exitingIntoEntry || !stateEntry) return false;
+            for (State s = stateEntryCommonRoot; s != null; s = s.Parent)
+                foreach (Behavior b in s.Behaviors)
+                {
+                    var c = b as logic.behaviors.ConditionalEffect;
+                    if (c != null && c.PutsOn(effect, forced)) return true;
+                }
+            return false;
         }
 
         private bool EntryPutsOn(ConditionEffectIndex effect, bool forced)
@@ -748,6 +761,14 @@ namespace wServer.realm
 
         internal ObjectStats ExportStats(Player player, StatRecord prev)
         {
+            if (!ParallelStats) return ExportStatsCore(player, prev);
+            lock (this) return ExportStatsCore(player, prev);
+        }
+
+        internal static volatile bool ParallelStats;
+
+        private ObjectStats ExportStatsCore(Player player, StatRecord prev)
+        {
             var stats = scratchStats ?? (scratchStats = new Dictionary<StatsType, object>());
             var send = scratchSend ?? (scratchSend = new List<KeyValuePair<StatsType, object>>());
             send.Clear();
@@ -788,28 +809,28 @@ namespace wServer.realm
             {
                 foreach (var i in stats) Compare(i, sendAll, prev, send);
                 prev.Version = StatRecord.Unknown;
-                TickProfile.StatusesFull++; TickProfile.StatsCompared += stats.Count;
+                player.NtFull++; player.NtCompared += stats.Count;
             }
             else
             {
                 var arr = SharedStats(logic.globalTime.tickCount);
                 bool quick = !sendAll && !FullCompare;
-                if (quick && prev.Version == sharedVersion) TickProfile.StatusesSame++;
+                if (quick && prev.Version == sharedVersion) player.NtSame++;
                 else if (quick && prev.Version == sharedVersion - 1)
                 {
                     foreach (int k in sharedChanged) Compare(arr[k], false, prev, send);
                     if (send.Count == sharedChangedStats.Length) whole = sharedChangedStats;
-                    TickProfile.StatusesChanged++; TickProfile.StatsCompared += sharedChanged.Count;
+                    player.NtChanged++; player.NtCompared += sharedChanged.Count;
                 }
                 else
                 {
                     foreach (var i in arr) Compare(i, sendAll, prev, send);
-                    TickProfile.StatusesFull++; TickProfile.StatsCompared += arr.Count;
+                    player.NtFull++; player.NtCompared += arr.Count;
                 }
                 if (ownStats != null)
                 {
                     foreach (var i in ownStats) Compare(i, sendAll, prev, send);
-                    TickProfile.StatsCompared += ownStats.Count;
+                    player.NtCompared += ownStats.Count;
                     whole = null;
                 }
                 prev.Version = sharedVersion;
@@ -857,4 +878,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

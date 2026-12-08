@@ -406,41 +406,45 @@
    ]
   },
   "Carboniferous": {
-   "tiles": 118,
-   "seen": 857,
+   "tiles": 115,
+   "seen": 884,
    "walked": 101399,
    "enemies": [
     [
      "Carboniferous Dragonfly",
-     0.1946
+     0.1886
     ],
     [
      "Carboniferous Flytrap",
-     0.1852
+     0.1796
     ],
     [
      "Carboniferous Dinosaur",
-     0.1689
+     0.1637
     ],
     [
      "Carboniferous Spider",
-     0.1619
+     0.1569
     ],
     [
      "Carboniferous Mantis",
-     0.1526
+     0.148
     ],
     [
      "Carboniferous Bush Monster",
-     0.1142
+     0.1107
+    ],
+    [
+     "SulfW God",
+     0.0305
     ],
     [
      "New Sting Spider",
-     0.021
+     0.0204
     ],
     [
      "SpecPen Jailer Spawner Carboniferous",
-     0.0017
+     0.0016
     ]
    ],
    "made": [

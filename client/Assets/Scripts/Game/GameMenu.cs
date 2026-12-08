@@ -142,7 +142,7 @@ namespace ExaltedSanctum.Game
         public bool Paused { get { return mode == Mode.Menu; } }
 
         public Action<string> Notify;
-        public Action OpenAccount, OpenLegends;
+        public Action OpenAccount, OpenLegends, LeaveWorld;
 
         private static readonly string[] TabNames = { "Controls", "Gameplay", "Video", "Sound" };
         private readonly List<OptionRow>[] tabs;
@@ -199,6 +199,7 @@ namespace ExaltedSanctum.Game
                 c.SetPixels(cursorSheet.GetPixels(style % columns * 32, (rows - 1 - style / columns) * 32, 32, 32));
             }
             c.Apply();
+            GuiAtlas.Allow(c);
             cursorTextures[style] = c;
             return c;
         }
@@ -227,7 +228,11 @@ namespace ExaltedSanctum.Game
             else DrawOptions(e, W, H);
         }
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        internal static readonly string[] PauseButtons = { "Options", "Legends", "Account", "Leave World" };
+#else
         internal static readonly string[] PauseButtons = { "Options", "Legends", "Account", "Quit" };
+#endif
         internal static Rect PauseButtonRect(int i, float cw) { return new Rect(cw - 184f, DeathUi.CanvasH / 2f - 24f + i * 36f, 168f, 32f); }
         internal static Rect PauseContinueRect(float cw) { return new Rect(cw - 184f, DeathUi.CanvasH - 46f, 168f, 32f); }
 
@@ -257,12 +262,16 @@ namespace ExaltedSanctum.Game
 
             for (int i = 0; i < PauseButtons.Length; i++)
             {
-                bool quit = PauseButtons[i] == "Quit";
+                bool quit = i == PauseButtons.Length - 1;
                 if (!DeathUi.Button(PauseButtonRect(i, cw), PauseButtons[i], quit ? "button_red" : "button_secondary", mouse)) continue;
                 if (i == 0) { mode = Mode.Options; scroll = 0f; }
                 else if (i == 1 && OpenLegends != null) { Close(); OpenLegends(); }
                 else if (i == 2 && OpenAccount != null) { Close(); OpenAccount(); }
+#if UNITY_WEBGL && !UNITY_EDITOR
+                else if (quit && LeaveWorld != null) { Close(); LeaveWorld(); }
+#else
                 else if (quit) Application.Quit();
+#endif
             }
             if (DeathUi.Button(PauseContinueRect(cw), "Continue", "button_primary", mouse)) Close();
 
@@ -545,4 +554,4 @@ namespace ExaltedSanctum.Game
         private static void Apply(string name) { OptionRows.Apply(name); }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

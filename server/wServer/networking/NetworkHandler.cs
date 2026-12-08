@@ -1,4 +1,5 @@
 using System;
+using System.Buffers;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Net;
@@ -21,7 +22,7 @@ namespace wServer.networking
         private readonly SendQueue pendingPackets = new SendQueue();
         private readonly object sendLock = new object();
         private Socket skt;
-        private readonly SslStream ssl;
+        private readonly System.IO.Stream ssl;
 
         private SocketAsyncEventArgs receive;
         private byte[] receiveBuff;
@@ -112,7 +113,7 @@ namespace wServer.networking
 
         private static readonly ConcurrentDictionary<NetworkHandler, byte> live = new ConcurrentDictionary<NetworkHandler, byte>();
 
-        public NetworkHandler(Client parent, Socket skt, SslStream ssl = null)
+        public NetworkHandler(Client parent, Socket skt, System.IO.Stream ssl = null)
         {
             this.parent = parent;
             this.skt = skt;
@@ -211,11 +212,11 @@ namespace wServer.networking
                             return;
                         }
                         if (rEnd - rStart - 5 < len) break;
-                        var body = new byte[len];
+                        var body = ArrayPool<byte>.Shared.Rent(len);
                         Buffer.BlockCopy(receiveBuff, rStart + 5, body, 0, len);
                         var id = (PacketID) receiveBuff[rStart + 4];
                         rStart += 5 + len;
-                        if (!OnPacketReceived(id, body) || !skt.Connected)
+                        if (!OnPacketReceived(id, body, len) || !skt.Connected)
                             return;
                     }
                     if (rStart == rEnd) rStart = rEnd = 0;
@@ -316,8 +317,10 @@ namespace wServer.networking
             if (closeRequested) CloseNow();
             ReleaseQueue();
             var se = ex as SocketException ?? ex.InnerException as SocketException;
-            if (se == null && ssl != null && ex is System.IO.IOException)
-                parent.Disconnect("TLS stream ended during " + during + ": " + ex.Message);
+            if (se == null && ssl is ExaltedSanctum.Protocol.WebSocketGameStream && (ex is OperationCanceledException || ex is System.Net.WebSockets.WebSocketException))
+                parent.Disconnect("WebSocket ended during " + during + ": " + ex.Message);
+            else if (se == null && ssl != null && ex is System.IO.IOException)
+                parent.Disconnect((ssl is ExaltedSanctum.Protocol.WebSocketGameStream ? "WebSocket" : "TLS stream") + " ended during " + during + ": " + ex.Message);
             else if (se != null)
                 parent.Disconnect("socket error " + se.SocketErrorCode + " during " + during);
             else if (ex is ObjectDisposedException)
@@ -329,7 +332,7 @@ namespace wServer.networking
             }
         }
 
-        private bool OnPacketReceived(PacketID id, byte[] pkt)
+        private bool OnPacketReceived(PacketID id, byte[] pkt, int len)
         {
             if (id == PacketID.Hello && !helloSeen)
             {
@@ -339,7 +342,7 @@ namespace wServer.networking
             if (parent.IsReady())
             {
                 int n = Interlocked.Increment(ref inQueued);
-                long bytes = Interlocked.Add(ref inBytes, pkt.Length);
+                long bytes = Interlocked.Add(ref inBytes, len);
                 string flood = null;
                 if (n > TransportLimits.InboundPackets)
                     flood = n + " packets not handled yet (inboundPackets " + TransportLimits.InboundPackets + ")";
@@ -347,15 +350,17 @@ namespace wServer.networking
                     flood = bytes + " bytes not handled yet (inboundBytes " + TransportLimits.InboundBytes + ")";
                 if (flood != null)
                 {
-                    Handled(pkt.Length);
+                    Handled(len);
+                    ArrayPool<byte>.Shared.Return(pkt);
                     TransportLimits.Floods++;
                     ReleaseQueue();
                     parent.Disconnect("flooding: " + flood);
                     return false;
                 }
-                parent.Manager.Network.AddPendingPacket(parent, this, id, pkt);
+                parent.Manager.Network.AddPendingPacket(parent, this, id, pkt, len);
                 return true;
             }
+            ArrayPool<byte>.Shared.Return(pkt);
             if (closeRequested)
                 return true;
             if (parent.Stage != ProtocalStage.Disconnected)
@@ -388,8 +393,9 @@ namespace wServer.networking
             int inAll = 0, outAll = 0, inMost = 0, outMost = 0, oldest = 0, players = 0;
             long inBytesAll = 0;
             NetworkHandler inTop = null, outTop = null;
-            foreach (var h in live.Keys)
+            foreach (var kv in live)
             {
+                var h = kv.Key;
                 if (Volatile.Read(ref h.closed) == 1 || h.disposeCalled || (h.parent.Stage == ProtocalStage.Disconnected && !h.closeRequested))
                 {
                     h.ReleaseQueue();
@@ -452,8 +458,9 @@ namespace wServer.networking
             get { lock (sendLock) return sendState == SendState.Awaiting && (pendingPackets.IsEmpty || held); }
         }
 
-        public void CloseAfterSends(int maxWaitMs)
+        public void CloseAfterSends(int maxWaitMs, System.Net.WebSockets.WebSocketCloseStatus status = System.Net.WebSockets.WebSocketCloseStatus.NormalClosure, string reason = null)
         {
+            wsCloseStatus = status; wsCloseReason = reason;
             closeRequested = true;
             closeTimer = new Timer(_ => CloseNow(), null, maxWaitMs, Timeout.Infinite);
             bool drained;
@@ -472,12 +479,24 @@ namespace wServer.networking
             {
                 if (ssl != null)
                 {
-                    ssl.ShutdownAsync().ContinueWith(t => { try { skt?.Shutdown(SocketShutdown.Send); } catch (Exception) { CloseNow(); } });
+                    CloseStream().ContinueWith(t => { try { skt?.Shutdown(SocketShutdown.Send); } catch (Exception) { CloseNow(); } });
                     return;
                 }
                 skt?.Shutdown(SocketShutdown.Send);
             }
             catch (Exception) { CloseNow(); }
+        }
+
+        public bool IsWebSocket { get { return ssl is ExaltedSanctum.Protocol.WebSocketGameStream; } }
+        private System.Net.WebSockets.WebSocketCloseStatus wsCloseStatus = System.Net.WebSockets.WebSocketCloseStatus.NormalClosure;
+        private string wsCloseReason;
+
+        private async System.Threading.Tasks.Task CloseStream()
+        {
+            var ws = ssl as ExaltedSanctum.Protocol.WebSocketGameStream;
+            if (ws != null) await ws.ShutdownAsync(wsCloseStatus, wsCloseReason).ConfigureAwait(false);
+            var tls = (ws != null ? ws.Inner : ssl) as SslStream;
+            if (tls != null) await tls.ShutdownAsync().ConfigureAwait(false);
         }
 
         private void CloseNow()
@@ -518,12 +537,16 @@ namespace wServer.networking
         private void StartSendOffLogic(SocketAsyncEventArgs send, bool onLogic)
         {
             if (!onLogic) { StartSend(send); return; }
-            ThreadPool.UnsafeQueueUserWorkItem(s =>
-            {
-                if (disposed || disposeCalled) return;
-                try { StartSend((SocketAsyncEventArgs)s); }
-                catch (Exception) when (disposed || disposeCalled) { }
-            }, send);
+            ThreadPool.UnsafeQueueUserWorkItem(startSendOffLogic ?? (startSendOffLogic = StartSendQueued), send);
+        }
+
+        private WaitCallback startSendOffLogic;
+
+        private void StartSendQueued(object s)
+        {
+            if (disposed || disposeCalled) return;
+            try { StartSend((SocketAsyncEventArgs)s); }
+            catch (Exception) when (disposed || disposeCalled) { }
         }
 
         private void StartSend(SocketAsyncEventArgs send)
@@ -603,6 +626,7 @@ namespace wServer.networking
         {
             var tick = pkt as svrPackets.NewTickPacket;
             if (tick == null) return;
+            tick.ReleaseStatuses();
             if (tick.TickId <= lastTickWritten)
             {
                 UpdateOrder.Count(ref UpdateOrder.OutOfOrder);
@@ -769,4 +793,4 @@ namespace wServer.networking
         private int disposedOnce;
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

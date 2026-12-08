@@ -3,6 +3,7 @@ using System.Text;
 using wServer.realm.entities;
 using wServer.realm.worlds;
 
+#if EXALTEDSANCTUM_TEST
 namespace wServer.realm.commands
 {
     internal class ThirdDimCommand : Command
@@ -37,7 +38,8 @@ namespace wServer.realm.commands
             else if (a == "warn 1" || a == "warn 2") world.WarnHall(a[5] - '0', time);
             else if (a.StartsWith("next ") && a.Length == 6 && a[5] >= '0' && a[5] <= '3') world.NextHeadAttack = a[5] - '0';
             else if (a == "diag") wServer.logic.behaviors.TdShadowHead.ForceDiagonal(world);
-            else if (a == "first decoy" || a == "first cubytes" || a == "first laser") world.GoddessFirst = a.Substring(6);
+            else if (a.StartsWith("first ") && a.Substring(6).Split(' ').All(k => k == "decoy" || k == "cubytes" || k == "laser"))
+                world.GoddessFirst = a.Substring(6);
             else if (a == "ether") world.Ether((x, y) => true);
             else if (a == "ether off") world.EtherOff();
             var b = new StringBuilder("THIRDDIM");
@@ -59,4 +61,5 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+#endif
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

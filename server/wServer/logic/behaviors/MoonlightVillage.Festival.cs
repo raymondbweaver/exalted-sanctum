@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using wServer.networking.svrPackets;
 using wServer.realm;
 using wServer.realm.entities;
 using wServer.realm.worlds;
@@ -76,6 +77,7 @@ namespace wServer.logic.behaviors
         public int Id, Shots = 1;
         public double Gap;
         public int First, Until = int.MaxValue, On, Repeat;
+        public int Arrive;
         public int[] Periods;
         public double Angle;
         public double[] Turns;
@@ -116,6 +118,7 @@ namespace wServer.logic.behaviors
         public MvFire Pick(params float[] spots) { Spots = spots; PickOne = true; return this; }
         public MvFire Every(params int[] periods) { Periods = periods; return this; }
         public MvFire Till(int ms) { Until = ms; return this; }
+        public MvFire Comes(int ms) { Arrive = ms; return this; }
         public MvFire Window(int on, int repeat) { On = on; Repeat = repeat; return this; }
         public MvFire Bursts(int n, int gapMs) { Burst = n; BurstGap = gapMs; return this; }
         public MvFire WallOf(double spacing, int rows = 1, int hole = 0) { Wall = spacing; WallRows = rows; WallHole = hole; return this; }
@@ -144,6 +147,8 @@ namespace wServer.logic.behaviors
         }
 
         private List<Run> runs;
+        private List<Run> arrivals;
+        private readonly HashSet<List<Entity>> fresh = new HashSet<List<Entity>>();
 
         public MvPlan(string title, bool lantern, MvPath lead, MvPath lamp, params MvFire[] fires)
         {
@@ -163,6 +168,7 @@ namespace wServer.logic.behaviors
         public override void Start(RealmTime time)
         {
             runs = new List<Run>();
+            arrivals = new List<Run>();
             var shared = new Dictionary<string, List<Entity>>();
             foreach (var f in Fires)
             {
@@ -171,7 +177,11 @@ namespace wServer.logic.behaviors
                 {
                     string key = f.From + ":" + (f.Spots != null ? string.Join(",", f.Spots) : f.Ring + "," + f.R + "," + f.Start + "," + f.Spin + "," + f.Mirror);
                     List<Entity> list;
-                    if (!shared.TryGetValue(key, out list)) shared[key] = list = Make(f);
+                    if (!shared.TryGetValue(key, out list))
+                    {
+                        shared[key] = list = f.Arrive > 0 ? new List<Entity>() : Make(f);
+                        if (f.Arrive > 0) arrivals.Add(new Run { F = f, E = list });
+                    }
                     r.E = list;
                 }
                 runs.Add(r);
@@ -216,6 +226,9 @@ namespace wServer.logic.behaviors
             double s = T / 1000.0;
             if (Lead != null && C.Dancer != null) { var p = Lead(s); Follow(C.Dancer, new Position { X = CX + p.X, Y = CY + p.Y }, Ms); }
             if (Lamp != null && C.Lantern != null) { var p = Lamp(s); Mv.Walk(C.Lantern, CX + p.X, CY + p.Y, LampSpeed, Ms); }
+            fresh.Clear();
+            for (int i = arrivals.Count - 1; i >= 0; i--)
+                if (T >= arrivals[i].F.Arrive) { arrivals[i].E.AddRange(Make(arrivals[i].F)); fresh.Add(arrivals[i].E); arrivals.RemoveAt(i); }
             foreach (var r in runs)
             {
                 var f = r.F;
@@ -224,6 +237,7 @@ namespace wServer.logic.behaviors
                 if (f.Columns != null) Columns(r);
                 if (T < f.First || T > f.Until) continue;
                 r.Left -= Ms;
+                if (fresh.Contains(r.E)) continue;
                 for (int n = 0; r.Left <= 0 && n < 5; n++)
                 {
                     r.Left += f.Periods[r.Count % f.Periods.Length];
@@ -578,7 +592,7 @@ namespace wServer.logic.behaviors
             {
                 var a = Helper("MV Pattern Helper A", at.X, at.Y);
                 if (a == null) return;
-                for (int k = 0; k < 4; k++) Mv.Volley(a, C.Now, 40, 1, 0, 90 * k, Mv.Around(at.X, at.Y, 1.2, 90 * k));
+                C.After(1, () => { for (int k = 0; k < 4; k++) Mv.Volley(a, C.Now, 40, 1, 0, 90 * k, Mv.Around(at.X, at.Y, 1.2, 90 * k)); });
                 C.After(200, () => Mv.Remove(a));
             });
             C.After(1920, () =>
@@ -587,7 +601,7 @@ namespace wServer.logic.behaviors
                 {
                     var h = Helper("MV Pattern Helper B", at.X + Block[i], at.Y + Block[i + 1]);
                     if (h == null) continue;
-                    Mv.Volley(h, C.Now, 2, 4, 90, 180);
+                    C.After(1, () => Mv.Volley(h, C.Now, 2, 4, 90, 180));
                     C.After(200, () => Mv.Volley(h, C.Now, 2, 4, 90, 180));
                     C.After(300, () => Mv.Remove(h));
                 }
@@ -718,12 +732,16 @@ namespace wServer.logic.behaviors
             var h = Helper("MV Pattern Helper 1", at.X, at.Y);
             if (h == null) return;
             double a = b + 180;
-            Mv.Volley(h, time, 10, 1, 0, a, at);
-            foreach (var side in new[] { -1, 1 })
+            C.After(200, () =>
             {
-                Mv.Volley(h, time, 11, 1, 0, a, Mv.Around(at.X, at.Y, 0.6, b + 90 * side));
-                Mv.Volley(h, time, 12, 1, 0, a, Mv.Around(at.X, at.Y, 1.2, b + 90 * side));
-            }
+                if (h.Owner == null) return;
+                Mv.Volley(h, C.Now, 10, 1, 0, a, at);
+                foreach (var side in new[] { -1, 1 })
+                {
+                    Mv.Volley(h, C.Now, 11, 1, 0, a, Mv.Around(at.X, at.Y, 0.6, b + 90 * side));
+                    Mv.Volley(h, C.Now, 12, 1, 0, a, Mv.Around(at.X, at.Y, 1.2, b + 90 * side));
+                }
+            });
             C.After(600, () => Mv.Remove(h));
         }
     }
@@ -1152,7 +1170,7 @@ namespace wServer.logic.behaviors
                 var h = Helper("MV Pattern Helper 2", CX + Six[i], CY + Six[i + 1]);
                 if (h != null) hs.Add(h);
             }
-            if (warn) foreach (var h in hs) Mv.Volley(h, C.Now, 35, 1, 0, 270);
+            if (warn) C.After(1, () => { foreach (var h in hs) Mv.Volley(h, C.Now, 35, 1, 0, 270); });
             C.After(1000, () => Splash(hs, 18, 90));
             for (int b = 0; b < 2; b++) C.After(1000 + 400 * b, () => Splash(hs, 19, -140));
             for (int b = 0; b < 3; b++) C.After(1000 + 400 * b, () => Splash(hs, 20, -100));
@@ -1251,6 +1269,11 @@ namespace wServer.logic.behaviors
         {
             var h = Helper("MV Pattern Helper 1", x, y);
             if (h == null) return null;
+            h.Owner.BroadcastPacket(new ShowEffectPacket
+            {
+                EffectType = EffectType.Flashing, PosA = new Position { X = 0.6f, Y = 6 }, TargetId = h.Id, Color = new ARGB(0xff00baff)
+            }, null);
+            C.After(200, () => { if (h.Owner != null) h.SetPresentationStyle("GenjiHelper", C.Now); });
             double turn = Interregnum.Rand.Next(2) == 0 ? 0 : Mv.Random(-40, 30);
             foreach (var at in new[] { 600, 2000 }) C.After(at, () => { if (h.Owner != null) Mv.Volley(h, C.Now, 37, 4, 90, turn); });
             C.After(3000, () => Mv.Remove(h));
@@ -1422,6 +1445,144 @@ namespace wServer.logic.behaviors
         }
     }
 
+    internal sealed class GenjiSurgingRapids : MvPlan
+    {
+        private const float CX = MoonlightVillage.CentreX, CY = MoonlightVillage.CentreY;
+        private static readonly int[] P2 = { 1200, 1000, 1200, 800, 1400, 800, 1200, 1200, 1600, 1000, 1000, 1400, 1200, 1200, 1000, 1400, 1800, 1200, 1800, 1400, 1200, 1000, 1600, 1000, 1200, 800, 800 };
+        private static readonly int[] P15 = { 1600, 1400, 1600, 800, 1400, 1600, 1400, 1000, 800, 1600, 1600, 1200, 1200, 1400, 1000, 1800, 600, 1600, 600, 800, 1400, 1400, 1000, 1600, 1600 };
+        private static readonly int[] P16 = { 1600, 1600, 800, 1000, 600, 1400, 1400, 1000, 1400, 800, 1000, 1600, 1000, 1600, 800, 1400, 1600, 1600, 1800, 1200, 1200, 1600, 1600, 800, 1000 };
+        private static readonly int[] Pairs = { 200, 200, 200, 200, 200, 200, 200, 200, 1400 };
+        private Entity streams;
+        private Mv.Every beat;
+
+        public GenjiSurgingRapids() : base("Surging Rapids", false, MvPaths.Circle(9.0, -73, -16.25), null,
+            MvFire.Of('3', 2, 3, 120, 1200).At(0, 0).Random().Every(P2),
+            MvFire.Of('1', 5, 3, 120, 200, 200).At(0, 0).Ang(287, 5).Every(Pairs),
+            MvFire.Of('1', 30, 3, 120, 200, 200).At(0, 0).Ang(289, 5).Every(Pairs),
+            MvFire.Of('3', 15, 4, 90, 1600, 400).At(0, 0).Random().Every(P15),
+            MvFire.Of('3', 16, 3, 120, 1600, 800).At(0, 0).Random().Every(P16),
+            MvFire.Of(' ', 2, 3, 20, 2000, 3850).Bearing(139).Arcs(3))
+        {
+        }
+
+        public override void Start(RealmTime time)
+        {
+            base.Start(time);
+            streams = null;
+            beat = new Mv.Every(600, 8080);
+        }
+
+        public override void Tick(RealmTime time)
+        {
+            base.Tick(time);
+            if (streams == null && T >= 7850) streams = Helper("MV Pattern Helper A", CX, CY - 10) ?? C.Dancer;
+            int due = beat.Due(Ms);
+            if (streams == null) return;
+            for (int n = due; n > 0; n--)
+            {
+                int k = Interregnum.Rand.Next(8);
+                Stream(k);
+                C.After(200, () => Stream(k));
+            }
+        }
+
+        private void Stream(int k)
+        {
+            if (streams == null || streams.Owner == null) return;
+            Mv.Volley(streams, C.Now, 0, 1, 0, 90, new Position { X = CX + k, Y = CY - 10 });
+            Mv.Volley(streams, C.Now, 0, 1, 0, 90, new Position { X = CX + k - 7, Y = CY - 10 });
+        }
+    }
+
+    internal sealed class GenjiTorrent : MvPlan
+    {
+        private const float CX = MoonlightVillage.CentreX, CY = MoonlightVillage.CentreY;
+        private static readonly float[] Scythes = { -7, -9, -7, -7.8f, -7, 7.8f, -7, 9, 7, -9, 7, -7.8f, 7, 7.8f, 7, 9 };
+        private static readonly float[][] Stars =
+        {
+            new float[] { 2, 0, -6.8f, 1, 4.5f, 3.2f, 1, -4.5f, 3.2f, 1, -4.5f, -3.2f, 2, 4.5f, -3.2f, 1, 0, 6.8f },
+            new float[] { 1, -3.5f, 6.2f, 1, -3.5f, -6.2f, 2, 4.5f, 0, 1, -4.5f, 0, 2, 3.5f, -6.2f, 2, 3.5f, 6.2f },
+        };
+        private Entity middle;
+        private Mv.Every genji, bursts, stars;
+
+        public GenjiTorrent() : base("Torrent of Memories", true, MvPaths.Still(), MvPaths.Loop(2.6, 4, 7, -4, 7, -4, -7, 4, -7),
+            MvFire.Of('4', 9, 4, 90, 1200, 6100).At(Scythes).Ang(180).Till(7400).Comes(6100),
+            MvFire.Of('4', 2, 4, 90, 800, 8100).At(Scythes).Ang(180).Comes(6100),
+            MvFire.Of('3', 6, 1, 0, 3200, 8100).Round(4, 12, 0, 19.1).Bearing(-167).Comes(8100),
+            MvFire.Of('3', 7, 1, 0, 3200, 9300).Round(4, 12, 0, 19.1).Bearing(-154).Comes(8100),
+            MvFire.Of('3', 8, 1, 0, 3200, 9300).Round(4, 12, 0, 19.1).Bearing(144).Comes(8100))
+        {
+        }
+
+        public override void Start(RealmTime time)
+        {
+            base.Start(time);
+            middle = Helper("MV Pattern Helper 1", CX, CY);
+            Warn(middle, 47);
+            genji = new Mv.Every(1800, 1200);
+            bursts = new Mv.Every(2600, 1000);
+            stars = new Mv.Every(8090, 0);
+        }
+
+        public override void Tick(RealmTime time)
+        {
+            base.Tick(time);
+            for (int n = genji.Due(Ms); n > 0; n--)
+            {
+                double a = Mv.Random(0, 360);
+                for (int arm = 0; arm < 3; arm++)
+                {
+                    double b = a + 120 * arm;
+                    Mv.Volley(C.Dancer, time, 3, 2, 30, b);
+                    Mv.Volley(C.Dancer, time, 5, 2, 30, b);
+                    Mv.Volley(C.Dancer, time, 4, 1, 0, b + 15);
+                }
+            }
+            for (int n = bursts.Due(Ms); n > 0; n--)
+            {
+                Burst(19); Burst(20); Burst(21);
+                C.After(200, () => Burst(21));
+                C.After(400, () => { Burst(20); Burst(21); });
+            }
+            for (int n = stars.Due(Ms); n > 0; n--)
+            {
+                var star = Stars[(stars.Count - 1) % Stars.Length];
+                for (int i = 0; i < 6; i++)
+                {
+                    int helper = (int)star[3 * i];
+                    float x = star[3 * i + 1], y = star[3 * i + 2];
+                    if (i < 3) Spot(helper, x, y);
+                    else C.After(1000, () => Spot(helper, x, y));
+                }
+            }
+        }
+
+        private void Warn(Entity h, int id)
+        {
+            if (h != null) C.After(1, () => { if (h.Owner != null) Mv.Volley(h, C.Now, id, 1, 0, 270); });
+        }
+
+        private void Burst(int id)
+        {
+            if (middle != null && middle.Owner != null) Mv.Volley(middle, C.Now, id, 2, 180, Mv.Random(0, 360));
+        }
+
+        private void Spot(int helper, float x, float y)
+        {
+            var h = Helper("MV Pattern Helper " + helper, CX + x, CY + y);
+            if (h == null) return;
+            Warn(h, helper == 1 ? 47 : 35);
+            double a = Math.Atan2(-y, -x) * 180 / Math.PI;
+            C.After(1000, () =>
+            {
+                if (h.Owner == null) return;
+                foreach (var side in new[] { -35, 0, 35 }) Mv.Volley(h, C.Now, helper == 1 ? 21 : 20, 2, 180, a + side);
+            });
+            C.After(2630, () => Mv.Remove(h));
+        }
+    }
+
     internal static class MvDances
     {
         private static MvFire F(char from, int id, int shots, double gap, int period, int first = 0)
@@ -1447,6 +1608,16 @@ namespace wServer.logic.behaviors
                 case "MV Drummer Kaguya": return new Func<MvPhase>[] { () => new KaguyaRhythm(), ChorusOfThunderingDrums };
                 default: return new Func<MvPhase>[] { UnyieldingWaterOnStone, TorrentOfMemories, DownpourOnTheBarrenFields };
             }
+        }
+
+        public static readonly string[] StageNames = { "Gentle", "Moderate", "Intense", "Climax" };
+        public static readonly int[] StageColours = { 0x3F48EE, 0x7E38EE, 0xC53FEE, 0xF82D9E };
+
+        public static int[] Stages(string title)
+        {
+            if (title == "Tears in the Rain") return new[] { 0, 13300, 23000, 35800 };
+            if (title == "Light within the Storm") return new[] { 0, 12100, 27300, 39400 };
+            return new int[0];
         }
 
         public static uint Tint(string dancer, bool finale)
@@ -1576,14 +1747,7 @@ namespace wServer.logic.behaviors
 
         public static MvPhase SurgingRapids()
         {
-            return new MvPlan("Surging Rapids", false, MvPaths.Circle(8.5, 0, -15.9), null,
-                F('3', 2, 3, 120, 1200).At(0, 0).Ang(139, -100),
-                F('1', 5, 3, 120, 200, 200).At(0, 0).Ang(287, 5),
-                F('1', 30, 3, 120, 200, 200).At(0, 0).Ang(289, 5),
-                F('3', 15, 4, 90, 1600, 400).At(0, 0).Ang(279, -110),
-                F('3', 16, 3, 120, 1600, 800).At(0, 0).Ang(151, -70),
-                F(' ', 2, 9, 20, 2000, 4000).Ang(36, -21),
-                F('A', 0, 1, 0, 200, 8200).Round(1, 9, 0, 25).Bearing(158));
+            return new GenjiSurgingRapids();
         }
 
         public static MvPhase UnyieldingWaterOnStone()
@@ -1593,16 +1757,7 @@ namespace wServer.logic.behaviors
 
         public static MvPhase TorrentOfMemories()
         {
-            return new MvPlan("Torrent of Memories", true, MvPaths.Still(), MvPaths.Loop(2.6, 4, 7, -4, 7, -4, -7, 4, -7),
-                F(' ', 3, 6, 30, 1800, 1200).Ang(216, -35),
-                F(' ', 4, 3, 120, 1800, 1200).Ang(231, -35),
-                F(' ', 5, 6, 30, 1800, 1200).Ang(216, -35),
-                F('1', 19, 2, 180, 2600, 1000).At(0, 0).Ang(17, -81),
-                F('1', 20, 2, 180, 400, 1000).At(0, 0).Ang(43, -118),
-                F('4', 2, 4, 90, 800, 8100).At(-7, -9, -7, -7.8f, -7, 7.8f, -7, 9, 7, -9, 7, -7.8f, 7, 7.8f, 7, 9).Ang(180),
-                F('3', 6, 1, 0, 3200, 8100).Round(4, 12, 0, 19.1).Bearing(-167),
-                F('3', 7, 1, 0, 3200, 9300).Round(4, 12, 0, 19.1).Bearing(-154),
-                F('3', 8, 1, 0, 3200, 9300).Round(4, 12, 0, 19.1).Bearing(144));
+            return new GenjiTorrent();
         }
 
         public static MvPhase DownpourOnTheBarrenFields()
@@ -1616,4 +1771,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -23,27 +23,43 @@ namespace wServer.logic
                     new State("first",
                         new Follow(0.364, 12, 1),
                         new Shoot(10, 4, 12, 0, coolDown: 1800),
-                        new HpLessTransition(0.6667, "faster")
+                        new HpLessTransition(0.75, "faster")
                         ),
                     new State("faster",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new Flash(0xffff0000, 0.2, 5),
-                        new TimedTransition(1000, "second")
-                        ),
-                    new State("second",
                         new Follow(0.364, 12, 1),
-                        new Shoot(10, 4, 12, 0, coolDown: 600),
-                        new HpLessTransition(0.3333, "wave")
+                        new Shoot(10, 4, 12, 0, coolDownOffset: 600, coolDown: 600),
+                        new State("faster shield",
+                            new SetHpShare(0.75),
+                            new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                            new Flash(0xffff0000, 0.2, 5),
+                            new TimedTransition(1000, "faster on")
+                            ),
+                        new State("faster on", new HpLessTransition(0.5, "armored"))
+                        ),
+                    new State("armored",
+                        new ConditionalEffect(ConditionEffectIndex.Armored),
+                        new Follow(0.364, 12, 1),
+                        new Shoot(10, 4, 12, 0, coolDownOffset: 600, coolDown: 400),
+                        new State("armored shield",
+                            new SetHpShare(0.5),
+                            new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                            new Flash(0xffff0000, 0.2, 5),
+                            new TimedTransition(1000, "armored on")
+                            ),
+                        new State("armored on", new HpLessTransition(0.25, "wave"))
                         ),
                     new State("wave",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new Flash(0xffff0000, 0.2, 5),
-                        new HallsBring(new[] { "LH Crusade Soldier", "LH Crusade Shipwright", "LH Crusade Explorer" }, new[] { 6, 6, 3 }),
-                        new TimedTransition(1000, "third")
-                        ),
-                    new State("third",
+                        new ConditionalEffect(ConditionEffectIndex.Armored),
                         new Follow(0.364, 12, 1),
-                        new Shoot(10, 8, 12, 0, coolDown: 600)
+                        new Shoot(10, 8, 12, 0, coolDownOffset: 600, coolDown: 600),
+                        new State("wave shield",
+                            new SetHpShare(0.25),
+                            new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                            new Flash(0xffff0000, 0.2, 5),
+                            new HallsBring(new[] { "LH Crusade Soldier", "LH Crusade Shipwright", "LH Crusade Explorer" }, new[] { 6, 6, 3 }),
+                            new TimedTransition(1000, "third")
+                            ),
+                        new State("third")
                         )
                     ),
                 LeaderLoot()
@@ -249,17 +265,31 @@ namespace wServer.logic
                     new State("chase",
                         new Follow(0.66, 12, 1),
                         new Shoot(14, 18, 20, 0, fixedAngle: 270, coolDown: 1400),
-                        new HpLessTransition(0.7, "middle")
+                        new HpLessTransition(0.66, "middle")
                         ),
                     new State("middle",
                         new ReturnToSpawn(false, 0.66),
-                        new Shoot(12, 3, 20, 0, coolDown: 600),
-                        new HpLessTransition(0.3, "lunge")
+                        new State("middle shield",
+                            new SetHpShare(0.66),
+                            new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                            new TimedTransition(800, "middle on")
+                            ),
+                        new State("middle on",
+                            new Shoot(12, 3, 20, 0, coolDown: 600),
+                            new HpLessTransition(0.33, "lunge")
+                            )
                         ),
                     new State("lunge",
-                        new Flash(0xffff0000, 0.3, 3),
-                        new Charge(1.5, 10, 2000),
-                        new Shoot(14, 18, 20, 0, fixedAngle: 270, coolDown: 1400)
+                        new State("lunge shield",
+                            new SetHpShare(0.33),
+                            new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                            new TimedTransition(800, "lunge on")
+                            ),
+                        new State("lunge on",
+                            new Flash(0xffff0000, 0.3, 3),
+                            new Charge(1.5, 10, 2000),
+                            new Shoot(14, 18, 20, 0, fixedAngle: 270, coolDownOffset: 1400, coolDown: 1400)
+                            )
                         )
                     ),
                 LeaderLoot()
@@ -396,4 +426,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

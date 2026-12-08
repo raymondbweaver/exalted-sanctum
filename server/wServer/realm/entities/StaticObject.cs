@@ -33,13 +33,12 @@ namespace wServer.realm.entities
             return null;
         }
 
+        private static readonly object InvulnerableHp = int.MaxValue;
+
         protected override void ExportStats(IDictionary<StatsType, object> stats)
         {
-            if (!Vulnerable)
-                stats[StatsType.HP] = int.MaxValue;
-            else
-                stats[StatsType.HP] = HP;
-            if (AltTextureIndex != 0) stats[StatsType.AltTextureIndex] = AltTextureIndex;
+            stats[StatsType.HP] = !Vulnerable ? InvulnerableHp : StatBox.Int(HP);
+            if (AltTextureIndex != 0) stats[StatsType.AltTextureIndex] = StatBox.Int(AltTextureIndex);
             base.ExportStats(stats);
         }
 
@@ -131,4 +130,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

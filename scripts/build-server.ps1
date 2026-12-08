@@ -27,13 +27,14 @@ if ($LASTEXITCODE -ne 0) { throw 'Platform build failed' }
 robocopy "$s\maps" "$rel\maps" /E /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { throw 'Copying the maps failed' }
 $global:LASTEXITCODE = 0
-robocopy "$s\db\schema" "$rel\schema" /MIR /XF README.md /NFL /NDL /NJH /NJS /NP | Out-Null
-if ($LASTEXITCODE -ge 8) { throw 'Copying the schema folder failed' }
+robocopy "$s\db\migrations" "$rel\migrations" /MIR /XF README.md /NFL /NDL /NJH /NJS /NP | Out-Null
+if ($LASTEXITCODE -ge 8) { throw 'Copying the migrations folder failed' }
+Remove-Item -LiteralPath (Join-Path $rel 'schema') -Recurse -Force -ErrorAction SilentlyContinue
 $global:LASTEXITCODE = 0
-robocopy "$root\site" "$rel\site" /MIR /XD downloads .well-known news /NFL /NDL /NJH /NJS /NP | Out-Null
+robocopy "$root\site" "$rel\site" /MIR /XD downloads .well-known news play /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { throw 'Copying the site failed' }
 $global:LASTEXITCODE = 0
 Copy-Item "$s\deploy\*" $rel -Force
 Copy-Item "$root\VERSION" $rel -Force
 Write-Host "Built to $rel (servers, platform, site, maps, start.ps1 and stop.ps1)"
-# Last modified by raymond at 6:56 AM EST December 7th, 2026
+# Last modified by raymond at 11:41 AM EST December 8th, 2026

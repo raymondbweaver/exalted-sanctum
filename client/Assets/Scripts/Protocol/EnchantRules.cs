@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -124,9 +125,46 @@ namespace ExaltedSanctum.Protocol
         public readonly Dictionary<string, EnchantList> Lists = new Dictionary<string, EnchantList>();
         public readonly Dictionary<int, EnchantArtifactDef> Artifacts = new Dictionary<int, EnchantArtifactDef>();
 
+        internal sealed class RollCandidates { public EnchantDef[] Defs; public int[] Levels; public float[] Weights; }
+        [NonSerialized]
+        private readonly ConcurrentDictionary<(string[] labels, string list, string itemId), RollCandidates> rollCandidates =
+            new ConcurrentDictionary<(string[] labels, string list, string itemId), RollCandidates>();
+        private static readonly string[] NoLabels = new string[0];
+
+        internal RollCandidates Candidates(string[] itemLabels, string list, string itemId)
+        {
+            if (itemLabels.Length == 0) itemLabels = NoLabels;
+            var key = (itemLabels, list, itemId);
+            RollCandidates c;
+            if (rollCandidates.TryGetValue(key, out c)) return c;
+            if (rollCandidates.Count > 4096) rollCandidates.Clear();
+            EnchantList pool;
+            if (!Lists.TryGetValue(list ?? EnchantRules.DefaultList, out pool)) Lists.TryGetValue(EnchantRules.DefaultList, out pool);
+            var defs = new List<EnchantDef>();
+            var levels = new List<int>();
+            var weights = new List<float>();
+            foreach (var d in ByType.Values.OrderBy(d => d.Type))
+            {
+                if (!EnchantRules.Fits(d, itemLabels, itemId)) continue;
+                for (int level = 1; level <= d.Levels; level++)
+                {
+                    if (pool != null ? !pool.Takes(d, level) : !d.Rollable) continue;
+                    float w = pool != null ? pool.Weight(d, level) : d.WeightAt(level);
+                    if (w <= 0f) continue;
+                    defs.Add(d);
+                    levels.Add(level);
+                    weights.Add(w);
+                }
+            }
+            c = new RollCandidates { Defs = defs.ToArray(), Levels = levels.ToArray(), Weights = weights.ToArray() };
+            rollCandidates[key] = c;
+            return c;
+        }
+
         public void Add(XElement root)
         {
             if (root == null) return;
+            rollCandidates.Clear();
             if (root.Name == "EnchantmentsTutorial")
             {
                 Settings.TutorialMinLevel = EnchantRules.Int((string)root.Attribute("minLevel"), Settings.TutorialMinLevel);
@@ -328,7 +366,15 @@ namespace ExaltedSanctum.Protocol
 
         public static bool Compatible(EnchantDef a, EnchantDef b)
         {
-            return a.Type != b.Type && !a.Incompatible.Any(l => b.Labels.Contains(l)) && !b.Incompatible.Any(l => a.Labels.Contains(l));
+            return a.Type != b.Type && !Meet(a.Incompatible, b.Labels) && !Meet(b.Incompatible, a.Labels);
+        }
+
+        private static bool Meet(string[] a, string[] b)
+        {
+            for (int i = 0; i < a.Length; i++)
+                for (int j = 0; j < b.Length; j++)
+                    if (a[i] == b[j]) return true;
+            return false;
         }
 
         public static int[] Roll(EnchantTable t, string[] itemLabels, int rarity, int[] current, int lockMask, Func<double> rand,
@@ -343,41 +389,34 @@ namespace ExaltedSanctum.Protocol
                     slots[i] = current[i];
                     held.Add(t.Get(current[i]));
                 }
-            EnchantList pool;
-            if (!t.Lists.TryGetValue(list ?? DefaultList, out pool)) t.Lists.TryGetValue(DefaultList, out pool);
-            var entries = new List<KeyValuePair<EnchantDef, int>>();
-            var weights = new List<float>();
-            foreach (var d in t.ByType.Values.OrderBy(d => d.Type))
-            {
-                if (!Fits(d, itemLabels, itemId)) continue;
-                for (int level = 1; level <= d.Levels; level++)
-                {
-                    if (pool != null ? !pool.Takes(d, level) : !d.Rollable) continue;
-                    float w = pool != null ? pool.Weight(d, level) : d.WeightAt(level);
-                    if (w <= 0f) continue;
-                    entries.Add(new KeyValuePair<EnchantDef, int>(d, level));
-                    weights.Add(w);
-                }
-            }
+            var c = t.Candidates(itemLabels, list, itemId);
+            var defs = c.Defs;
+            var weights = c.Weights;
             for (int i = 0; i < rarity; i++)
             {
                 if (slots[i] != 0) continue;
                 double total = 0;
-                for (int k = 0; k < entries.Count; k++) if (held.All(h => Compatible(entries[k].Key, h))) total += weights[k];
+                for (int k = 0; k < defs.Length; k++) if (CompatibleWithAll(defs[k], held)) total += weights[k];
                 if (total <= 0) continue;
                 double x = rand() * total;
                 int pick = -1;
-                for (int k = 0; k < entries.Count; k++)
+                for (int k = 0; k < defs.Length; k++)
                 {
-                    if (!held.All(h => Compatible(entries[k].Key, h))) continue;
+                    if (!CompatibleWithAll(defs[k], held)) continue;
                     pick = k;
                     x -= weights[k];
                     if (x < 0) break;
                 }
-                slots[i] = Pack(entries[pick].Key.Type, entries[pick].Value);
-                held.Add(entries[pick].Key);
+                slots[i] = Pack(defs[pick].Type, c.Levels[pick]);
+                held.Add(defs[pick]);
             }
             return slots;
+        }
+
+        private static bool CompatibleWithAll(EnchantDef d, List<EnchantDef> held)
+        {
+            for (int h = 0; h < held.Count; h++) if (!Compatible(d, held[h])) return false;
+            return true;
         }
 
         public static int PowerLevel(EnchantTable t, float itemPowerLevel, IEnumerable<int> codes)
@@ -614,4 +653,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

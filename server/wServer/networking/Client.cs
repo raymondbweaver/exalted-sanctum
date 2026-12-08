@@ -37,9 +37,10 @@ namespace wServer.networking
         public bool IsReconnecting { get { return reconnected; } }
 
         private readonly Socket skt;
-        private readonly System.Net.Security.SslStream ssl;
+        private readonly System.IO.Stream ssl;
         private NetworkHandler handler;
         private DatabaseHandler DataHandler;
+        internal DatabaseHandler DbQueue { get { return DataHandler; } }
         internal readonly EntryTiming Entry = new EntryTiming();
         public Char Character { get; internal set; }
         public Account Account { get; internal set; }
@@ -80,8 +81,9 @@ namespace wServer.networking
             }
         }
         private const int FailureCloseWaitMs = 2000;
+        private volatile bool redirected;
 
-        public Client(RealmManager manager, Socket skt, string remoteAddress = null, System.Net.Security.SslStream ssl = null)
+        public Client(RealmManager manager, Socket skt, string remoteAddress = null, System.IO.Stream ssl = null)
         {
             this.skt = skt;
             this.ssl = ssl;
@@ -106,12 +108,56 @@ namespace wServer.networking
 
         public void SendPacket(Packet pkt, Action callback = null)
         {
+            if (pkt is GotoPacket) GotoSent((GotoPacket)pkt);
+            if (pkt is AOEPacket) Player?.AoeSent((AOEPacket)pkt);
             handler?.SendPacket(pkt, callback);
         }
 
         public void SendPackets(IEnumerable<Packet> pkts)
         {
-            handler?.SendPackets(pkts);
+            if (handler == null) return;
+            var list = pkts as ICollection<Packet> ?? new List<Packet>(pkts);
+            foreach (var p in list)
+            {
+                if (p is GotoPacket) GotoSent((GotoPacket)p);
+                if (p is AOEPacket) Player?.AoeSent((AOEPacket)p);
+            }
+            handler.SendPackets(list);
+        }
+
+        private readonly Queue<bool> gotosSent = new Queue<bool>();
+        private const int GotosKept = 256;
+
+        private void GotoSent(GotoPacket g)
+        {
+            var player = Player;
+            lock (gotosSent)
+            {
+                if (gotosSent.Count >= GotosKept) gotosSent.Dequeue();
+                gotosSent.Enqueue(player != null && g.ObjectId == player.Id);
+            }
+        }
+
+        [Flags] internal enum DbRequest { Credits = 1, Name = 2 }
+        private int dbRequests;
+
+        internal bool BeginDbRequest(DbRequest kind)
+        {
+            int was, now;
+            do { was = Volatile.Read(ref dbRequests); if ((was & (int)kind) != 0) return false; now = was | (int)kind; }
+            while (Interlocked.CompareExchange(ref dbRequests, now, was) != was);
+            return true;
+        }
+
+        internal void EndDbRequest(DbRequest kind)
+        {
+            int was;
+            do was = Volatile.Read(ref dbRequests); while (Interlocked.CompareExchange(ref dbRequests, was & ~(int)kind, was) != was);
+        }
+
+        internal bool TakeGotoAck()
+        {
+            lock (gotosSent) return gotosSent.Count > 0 && gotosSent.Dequeue();
         }
 
         public bool SendIdle
@@ -323,8 +369,10 @@ namespace wServer.networking
                 if (Account != null)
                     DisconnectFromRealm();
 
-                if (LastFailure != null && handler != null)
+                if ((LastFailure != null || redirected) && handler != null)
                     handler.CloseAfterSends(FailureCloseWaitMs);
+                else if (handler != null && handler.IsWebSocket)
+                    handler.CloseAfterSends(FailureCloseWaitMs, System.Net.WebSockets.WebSocketCloseStatus.PolicyViolation, reason ?? "closed by the server");
                 else
                     Socket.Close();
                 handler?.Dispose();
@@ -373,6 +421,20 @@ namespace wServer.networking
             }
         }
 
+        internal void SaveWithPet(PetRecord pet)
+        {
+            if (Stage == ProtocalStage.Disconnected || disconnecting == 1 || Player == null || Player.Owner == null || Character == null || Account == null)
+            {
+                QueueDatabaseOperation(db => db.SavePet(pet));
+                return;
+            }
+            Player.SaveToCharacter();
+            var acc = Account;
+            var snapshot = Character.Snapshot();
+            DataHandler?.Enqueue(db => db.SaveCharacterAndPet(acc, snapshot, pet), "Client.cs SaveWithPet", 0,
+                error => { if (error != null) SaveFailed(error, true, false); else saveFailed = false; });
+        }
+
         private volatile bool saveFailed;
 
         private void SaveFailed(Exception error, bool save, bool unlock)
@@ -409,8 +471,11 @@ namespace wServer.networking
 
         public void Reconnect(ReconnectPacket pkt, [CallerFilePath] string file = "", [CallerMemberName] string member = "")
         {
-            log.InfoFormat("Reconnect {0} -> {1}({2}), sent by {3}.{4}", Describe(), pkt.Name, pkt.GameId,
-                System.IO.Path.GetFileNameWithoutExtension(file), member);
+            int handoff = Manager.Drain.HandoffPort;
+            if (handoff > 0 && pkt.GameId < 0) pkt.Port = handoff;
+            bool crossing = pkt.Port > 0 && pkt.Port != Program.Port;
+            log.InfoFormat("Reconnect {0} -> {1}({2}){5}, sent by {3}.{4}", Describe(), pkt.Name, pkt.GameId,
+                System.IO.Path.GetFileNameWithoutExtension(file), member, crossing ? " on the partner slot, port " + pkt.Port : "");
             Player?.ApplyConditionEffect(new ConditionEffect
             {
                 DurationMS = -1,
@@ -437,11 +502,18 @@ namespace wServer.networking
                         Disconnect("world change to " + pkt.Name + " stopped: the character save failed");
                         return;
                     }
-                    if (acc != null)
+                    if (acc != null && !crossing)
                         Manager.TransferTimes[acc.AccountId] = Environment.TickCount;
                     SendPacket(pkt);
                 });
             });
+        }
+
+        public void Redirect(ReconnectPacket pkt, string why)
+        {
+            redirected = true;
+            SendPacket(pkt);
+            Disconnect(why);
         }
 
         public void Dispose()
@@ -466,4 +538,4 @@ namespace wServer.networking
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -12,22 +12,24 @@ namespace wServer.networking.handlers
             get { return PacketID.PlayerHit; }
         }
 
-        Entity entity;
+        private readonly LogicTicker.LogicWork work;
+        public PlayerHitPacketHandler() { work = (t, c, p, n, m) => Handle((Client)c, (PlayerHitPacket)p); }
 
         protected override void HandlePacket(Client client, PlayerHitPacket packet)
         {
-            client.Manager.Logic.AddPendingAction(t => Handle(client, packet));
+            client.Manager.Logic.AddPendingAction(work, client, packet);
         }
 
-        Client detect;
         private void Handle(Client client, PlayerHitPacket packet)
         {
             try
             {
                 if (client.Player.Owner != null)
                 {
+                    client.Player.NoteReportedHit(packet.ObjectId, packet.BulletId);
                     Projectile proj;
-                    if (!client.Player.HasConditionEffect(ConditionEffects.Invincible) || !client.Player.HasConditionEffect(ConditionEffects.Stasis) || !client.Player.Paused) { }
+                    if (client.Player.Paused || client.Player.HasConditionEffect(ConditionEffects.Invincible) || client.Player.HasConditionEffect(ConditionEffects.Stasis))
+                        return;
 
                     if (
                         client.Player.Owner.Projectiles.TryGetValue(
@@ -72,4 +74,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

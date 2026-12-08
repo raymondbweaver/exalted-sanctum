@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using UnityEngine;
 
 namespace ExaltedSanctum.Game
@@ -10,6 +11,7 @@ namespace ExaltedSanctum.Game
         public const string FullOption = "windowFull";
         public const string FrameCapOption = "fpsCap";
         public const string VSyncOption = "vSync";
+        public const string RenderScaleOption = "webScale";
         private const string WinW = "winW", WinH = "winH", WinX = "winX", WinY = "winY", WinDisplay = "winDisplay";
 
         public const int Fullscreen = 0, Windowed = 1, Borderless = 2;
@@ -18,11 +20,37 @@ namespace ExaltedSanctum.Game
         public static readonly string[] FrameCapNames = { "60", "120", "144", "240", "Unlimited" };
         public const int FrameCapDefault = 1;
         public const bool VSyncDefault = true;
+        public static readonly string[] VSyncNames = { "Don't Sync", "Every VBlank", "Every Second VBlank" };
+        public static readonly string[] RenderScaleNames = { "Sharp", "Full Detail", "Smooth" };
         private static readonly Vector2Int DefaultWindow = new Vector2Int(1600, 1000);
 
         public static int Mode { get { return Mathf.Clamp(Options.Int(WindowOption, Fullscreen), 0, WindowModes.Length - 1); } }
         public static int FrameCap { get { return FrameCaps[Mathf.Clamp(Options.Int(FrameCapOption, FrameCapDefault), 0, FrameCaps.Length - 1)]; } }
-        public static bool VSync { get { return Options.Bool(VSyncOption, VSyncDefault); } }
+        public static bool VSync { get { return VSyncCount > 0; } }
+        public static int VSyncCount { get { return Mathf.Clamp(Options.Int(VSyncOption, VSyncDefault ? 1 : 0), 0, VSyncNames.Length - 1); } }
+        public static int RenderScale { get { return Mathf.Clamp(Options.Int(RenderScaleOption, 0), 0, RenderScaleNames.Length - 1); } }
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal")] private static extern void EsRenderScale(int mode);
+        [DllImport("__Internal")] private static extern float EsCanvasScale();
+        [DllImport("__Internal")] private static extern void EsToggleFullscreen();
+#endif
+
+        public static void ApplyRenderScale()
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            EsRenderScale(RenderScale);
+#endif
+        }
+
+        public static float CanvasScale()
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return EsCanvasScale();
+#else
+            return 0f;
+#endif
+        }
 
         private static int checkRun = -1;
         public static bool CheckRun
@@ -33,7 +61,7 @@ namespace ExaltedSanctum.Game
                 return checkRun == 1;
             }
         }
-        public static bool OwnsWindow { get { return !Application.isEditor && !CheckRun; } }
+        public static bool OwnsWindow { get { return !Application.isEditor && !CheckRun && Application.platform != RuntimePlatform.WebGLPlayer; } }
 
         private static bool placePending;
         private static float settledAt;
@@ -49,6 +77,7 @@ namespace ExaltedSanctum.Game
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void StartWatching()
         {
+            ApplyRenderScale();
             if (!OwnsWindow) return;
             var go = new GameObject("VideoSettings");
             UnityEngine.Object.DontDestroyOnLoad(go);
@@ -99,12 +128,14 @@ namespace ExaltedSanctum.Game
 
         internal static void ApplyFrameRateNow()
         {
-            QualitySettings.vSyncCount = VSync ? 1 : 0;
+            if (Application.platform == RuntimePlatform.WebGLPlayer) { QualitySettings.vSyncCount = Mathf.Max(1, VSyncCount); Application.targetFrameRate = -1; return; }
+            QualitySettings.vSyncCount = VSyncCount;
             Application.targetFrameRate = FrameCap;
         }
 
         public static void OptionChanged(string name)
         {
+            if (name == RenderScaleOption) { ApplyRenderScale(); return; }
             if (name == "res" && Mode == Windowed)
             {
                 var r = ChosenResolution();
@@ -118,11 +149,15 @@ namespace ExaltedSanctum.Game
 
         public static void ToggleFullscreen()
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            EsToggleFullscreen();
+#else
             if (Mode == Windowed) Options.SetInt(WindowOption, Mathf.Clamp(Options.Int(FullOption, Fullscreen), 0, WindowModes.Length - 1) == Borderless ? Borderless : Fullscreen);
             else { Options.SetInt(FullOption, Mode); Options.SetInt(WindowOption, Windowed); }
             if (OwnsWindow) ApplyWindow();
             else Screen.SetResolution(Mode == Windowed ? DefaultWindow.x : 2560, Mode == Windowed ? DefaultWindow.y : 1600, Mode == Windowed ? FullScreenMode.Windowed : FullScreenMode.FullScreenWindow);
             Save();
+#endif
         }
 
         private static void Save()
@@ -190,4 +225,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

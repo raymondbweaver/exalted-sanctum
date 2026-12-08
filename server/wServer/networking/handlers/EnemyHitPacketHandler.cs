@@ -11,10 +11,15 @@ namespace wServer.networking.handlers
             get { return PacketID.EnemyHit; }
         }
 
+        private readonly LogicTicker.LogicWork work;
+        public EnemyHitPacketHandler()
+        {
+            work = (t, c, p, n, m) => { var packet = (EnemyHitPacket)p; Handle(((Client)c).Player, t, packet.TargetId, packet.BulletId, packet.Killed, packet.Damage); };
+        }
+
         protected override void HandlePacket(Client client, EnemyHitPacket packet)
         {
-            client.Manager.Logic.AddPendingAction(t =>
-                Handle(client.Player, t, packet.TargetId, packet.BulletId, packet.Killed, packet.Damage));
+            client.Manager.Logic.AddPendingAction(work, client, packet);
         }
 
         private void Handle(Player player, RealmTime time, int targetId, byte bulletId, bool killed, int damage)
@@ -32,6 +37,14 @@ namespace wServer.networking.handlers
                 reach += prj.Descriptor.LaserDistance + 0.5f * prj.Descriptor.CollisionMult * (entity.ObjectDesc != null ? entity.ObjectDesc.HitboxScale : 1f);
                 if (player.Dist(entity) > reach) { player.ResendHp(entity); return; }
                 if (prj.BlockedBefore(entity.X, entity.Y)) { player.ResendHp(entity); return; }
+                double miss = prj.PathMiss(entity, time.tickTimes);
+                if (miss > Projectile.HitPathSlack)
+                {
+                    player.RefuseHit(string.Format(System.Globalization.CultureInfo.InvariantCulture, "shot {0} ({1}) passes {2:0.00} tiles from {3}'s box",
+                        bulletId, prj.Descriptor.ObjectId, miss, entity.ObjectDesc != null ? entity.ObjectDesc.ObjectId : entity.Name));
+                    player.ResendHp(entity);
+                    return;
+                }
                 prj.Damage = 0;
                 if (entity is Wall || (entity as StaticObject)?.Shootable == true)
                     prj.Damage = serverDamage;
@@ -50,4 +63,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

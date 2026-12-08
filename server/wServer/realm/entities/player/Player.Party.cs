@@ -53,6 +53,22 @@ namespace wServer.realm.entities
             if (!byAccount.TryGetValue(p.AccountId, out l)) byAccount[p.AccountId] = l = new PartyLimits();
             return l;
         }
+
+        public static bool TryInvite(Player player, Player target)
+        {
+            var limits = Of(player);
+            var mine = player.Party;
+            if (mine != null && !mine.MayInvite(player)) { player.SendInfo("You are not allowed to invite players to this party"); return false; }
+            DateTime last;
+            if (limits.InvitedAt.TryGetValue(target.Name ?? "", out last) && (DateTime.UtcNow - last).TotalSeconds < InviteSamePerson)
+            { player.SendInfo("You invited this player just a moment ago"); return false; }
+            if (!limits.Invite.Ready || !limits.InviteBurst.Ready) { player.SendInfo("Wait before inviting more people"); return false; }
+            if (mine == null) { mine = new Party(player); player.Party = mine; player.UpdateCount++; }
+            if (!mine.Invite(player, target)) return false;
+            limits.Invite.Use(); limits.InviteBurst.Use();
+            limits.InvitedAt[target.Name ?? ""] = DateTime.UtcNow;
+            return true;
+        }
     }
 
     public class PartyRequest
@@ -264,6 +280,7 @@ namespace wServer.realm.entities
             if (target.Party != null) { from.SendInfo("The player is already in a party!"); return false; }
             if (target.Client == null) { from.SendError("Player no longer exists!"); return false; }
             if (IsFull) { from.SendInfo("Party is full"); return false; }
+            if (target.Ignored != null && target.Ignored.Contains(from.AccountId)) { from.SendInfo("Sending party invitation to " + target.Name + "."); return true; }
             if (!Invitations.Contains(target.AccountId))
                 Invitations.Add(target.AccountId);
             InvitedNames[target.AccountId] = new PartyRequest { AccountId = target.AccountId, Name = target.Name ?? "", Type = (ushort) target.ObjectType };
@@ -423,4 +440,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

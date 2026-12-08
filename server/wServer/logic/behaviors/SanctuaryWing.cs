@@ -241,21 +241,7 @@ namespace wServer.logic.behaviors
             if (desc == null) return;
             int dmg = Enemy.ScaleShot(host, host is Character ? (host as Character).Random.Next(desc.MinDamage, desc.MaxDamage) : desc.MinDamage);
             double start = angle - gap * (count - 1) / 2;
-            ShotStart.Fire(host, desc, at =>
-            {
-                byte first = 0;
-                for (int i = 0; i < count; i++)
-                {
-                    var prj = host.CreateProjectile(desc, host.ObjectType, dmg, time.tickTimes, at, (float)(start + gap * i));
-                    host.Owner.EnterWorld(prj);
-                    if (i == 0) first = prj.ProjectileId;
-                }
-                host.Owner.BroadcastPacket(new MultiShootPacket
-                {
-                    BulletId = first, OwnerId = host.Id, Position = at, Angle = (float)start, Damage = (short)dmg,
-                    BulletType = (byte)desc.BulletType, AngleIncrement = (float)gap, NumShots = (byte)count
-                }, null);
-            });
+            ShotStart.Fire(host, desc, at => DazedVolley.Send(host, desc, dmg, time, at, start, gap, count));
         }
     }
 
@@ -410,4 +396,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

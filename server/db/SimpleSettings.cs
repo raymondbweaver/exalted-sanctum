@@ -50,8 +50,11 @@ namespace db
                 log.Info("Settings not found.");
         }
 
+        public bool WriteBack = true;
+
         public void Dispose()
         {
+            if (!WriteBack) return;
             try
             {
                 log.InfoFormat("Saving settings for '{0}'...", id);
@@ -106,4 +109,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -72,6 +72,15 @@ public class XmlStore : IDictionary<ushort, XElement>
         }
     }
 
+    public List<XElement> ValuesContaining(string needle)
+    {
+        var bytes = Encoding.UTF8.GetBytes(needle);
+        var list = new List<XElement>();
+        foreach (var kv in text)
+            if (kv.Value.AsSpan().IndexOf(bytes) >= 0) list.Add(Parse(kv.Value));
+        return list;
+    }
+
     public IEnumerator<KeyValuePair<ushort, XElement>> GetEnumerator()
     {
         foreach (var kv in text) yield return new KeyValuePair<ushort, XElement>(kv.Key, Parse(kv.Value));
@@ -92,4 +101,4 @@ public class XmlStore : IDictionary<ushort, XElement>
     public bool Remove(KeyValuePair<ushort, XElement> item) { throw new NotSupportedException(); }
     public void Clear() { throw new NotSupportedException(); }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

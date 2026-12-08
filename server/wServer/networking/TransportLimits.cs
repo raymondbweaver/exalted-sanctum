@@ -13,6 +13,7 @@ namespace wServer.networking
         public static int OutboundGlobalPackets = 200000;
         public static int NetworkDrainPackets = 1000;
         public static int LogicDrainMs = 200;
+        public static int DatabaseQueue = 1000, AfterDatabase = 256;
 
         public static void Configure(db.SimpleSettings s)
         {
@@ -25,6 +26,8 @@ namespace wServer.networking
             OutboundGlobalPackets = Math.Max(OutboundPackets, s.GetValue<int>("outboundGlobalPackets", "200000"));
             NetworkDrainPackets = Math.Max(16, s.GetValue<int>("networkDrainPackets", "1000"));
             LogicDrainMs = Math.Max(10, s.GetValue<int>("logicDrainMs", "200"));
+            DatabaseQueue = Math.Max(64, s.GetValue<int>("databaseQueue", "1000"));
+            AfterDatabase = Math.Max(16, s.GetValue<int>("afterDatabase", "256"));
         }
 
         public static long Now { get { return Stopwatch.GetTimestamp(); } }
@@ -49,4 +52,4 @@ namespace wServer.networking
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

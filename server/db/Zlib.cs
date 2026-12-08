@@ -1,26 +1,29 @@
 using System.IO;
 using System.IO.Compression;
 
-public static class Zlib
+namespace db
 {
-    public static byte[] Compress(byte[] data)
+    public static class Zlib
     {
-        using (var ms = new MemoryStream())
+        public static byte[] Compress(byte[] data)
         {
-            using (var z = new ZLibStream(ms, CompressionLevel.Optimal, true))
-                z.Write(data, 0, data.Length);
-            return ms.ToArray();
+            using (var ms = new MemoryStream())
+            {
+                using (var z = new ZLibStream(ms, CompressionLevel.Optimal, true))
+                    z.Write(data, 0, data.Length);
+                return ms.ToArray();
+            }
         }
-    }
 
-    public static byte[] Decompress(byte[] data)
-    {
-        using (var z = new ZLibStream(new MemoryStream(data), CompressionMode.Decompress))
-        using (var ms = new MemoryStream())
+        public static byte[] Decompress(byte[] data)
         {
-            z.CopyTo(ms);
-            return ms.ToArray();
+            using (var z = new ZLibStream(new MemoryStream(data), CompressionMode.Decompress))
+            using (var ms = new MemoryStream())
+            {
+                z.CopyTo(ms);
+                return ms.ToArray();
+            }
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

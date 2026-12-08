@@ -234,14 +234,14 @@ namespace wServer.logic.behaviors
             foreach (var p in new[] { spot(size[0], 0), spot(size[0], 67.5), spot(size[0], -67.5), spot(size[1], 22.5), spot(size[1], -22.5) })
             {
                 var at = p;
-                w.BroadcastPacket(new ShowEffectPacket { EffectType = EffectType.Throw, TargetId = host.Id, PosA = at, Color = new ARGB(0xFFC700C7), Duration = 1.4f }, null);
+                w.BroadcastPacket(new ShowEffectPacket { EffectType = EffectType.Throw, TargetId = host.Id, PosB = new Position { X = host.X, Y = host.Y }, PosA = at, Color = new ARGB(0xFFC700C7), Duration = 1.4f }, null);
                 w.Timers.Add(new WorldTimer(1420, (w2, t) => { if (w2.Players != null) SanctuaryBlast.Burst(w2, at, 3, damage, ConditionEffectIndex.Nothing, 0, null, host.ObjectType); }));
             }
             if (k % 3 != 0) return;
             foreach (var p in new[] { spot(15, 0), spot(13, 30), spot(13, -30), spot(6, 60), spot(6, -60) })
             {
                 var at = p;
-                w.BroadcastPacket(new ShowEffectPacket { EffectType = EffectType.Throw, TargetId = host.Id, PosA = at, Color = new ARGB(0xFFFFFFFF), Duration = 1.4f }, null);
+                w.BroadcastPacket(new ShowEffectPacket { EffectType = EffectType.Throw, TargetId = host.Id, PosB = new Position { X = host.X, Y = host.Y }, PosA = at, Color = new ARGB(0xFFFFFFFF), Duration = 1.4f }, null);
                 w.Timers.Add(new WorldTimer(1420, (w2, t) => { if (w2.Players != null) LeucoryxShots.Place(w2, orb, at.X, at.Y); }));
             }
         }
@@ -528,4 +528,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

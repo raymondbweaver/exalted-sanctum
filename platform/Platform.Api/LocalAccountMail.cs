@@ -40,7 +40,31 @@ public sealed class LocalAccountMail : IAccountMail
         foreach (var owner in new[] { user, new SecurityIdentifier(WellKnownSidType.LocalSystemSid, null) })
             permissions.AddAccessRule(new FileSystemAccessRule(owner, FileSystemRights.FullControl,
                 InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit, PropagationFlags.None, AccessControlType.Allow));
-        new DirectoryInfo(this.directory).SetAccessControl(permissions);
+        try { new DirectoryInfo(this.directory).SetAccessControl(permissions); }
+        catch (UnauthorizedAccessException)
+        {
+            if (!AlreadyPrivate(this.directory, user))
+                throw new UnauthorizedAccessException("The account outbox " + this.directory + " belongs to another Windows user and this one (" +
+                    WindowsIdentity.GetCurrent().Name + ") cannot make it private: give the folder to this user, or delete it and the platform makes it again.");
+        }
+    }
+
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+    private static bool AlreadyPrivate(string directory, SecurityIdentifier user)
+    {
+        try
+        {
+            var rules = new DirectoryInfo(directory).GetAccessControl();
+            if (!rules.AreAccessRulesProtected) return false;
+            var allowed = new[] { user, new SecurityIdentifier(WellKnownSidType.LocalSystemSid, null), new SecurityIdentifier(WellKnownSidType.BuiltinAdministratorsSid, null) };
+            foreach (FileSystemAccessRule rule in rules.GetAccessRules(true, true, typeof(SecurityIdentifier)))
+                if (rule.AccessControlType == AccessControlType.Allow && !allowed.Contains((SecurityIdentifier)rule.IdentityReference)) return false;
+            var probe = Path.Combine(directory, Guid.NewGuid().ToString("N") + ".probe");
+            File.WriteAllText(probe, "");
+            File.Delete(probe);
+            return true;
+        }
+        catch (Exception error) when (error is UnauthorizedAccessException or IOException) { return false; }
     }
 
     public async Task Deliver(string email, string purpose, string token, DateTime expires, string username)
@@ -57,4 +81,4 @@ public sealed class LocalAccountMail : IAccountMail
         finally { if (File.Exists(temporary)) File.Delete(temporary); }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

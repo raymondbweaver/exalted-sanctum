@@ -31,26 +31,12 @@ namespace wServer.logic.behaviors
             return m ?? host.GetNearestEntity(25, null);
         }
 
-        public static void Ring(Entity host, RealmTime time, int id, int count, double gap, double first)
+        public static void Ring(Entity host, RealmTime time, int id, int count, double gap, double first, bool turning = false)
         {
             ProjectileDesc desc = host.ObjectDesc.ProjectileById(id);
             if (desc == null || host.Owner == null) return;
             int dmg = Enemy.ScaleShot(host, desc.MinDamage);
-            ShotStart.Fire(host, desc, pos =>
-            {
-                byte prjId = 0;
-                for (int i = 0; i < count; i++)
-                {
-                    Projectile prj = host.CreateProjectile(desc, host.ObjectType, dmg, time.tickTimes, pos, (float)(first + gap * i));
-                    host.Owner.EnterWorld(prj);
-                    if (i == 0) prjId = prj.ProjectileId;
-                }
-                host.Owner.BroadcastPacket(new MultiShootPacket
-                {
-                    BulletId = prjId, OwnerId = host.Id, Position = pos, Angle = (float)first, Damage = (short)dmg,
-                    BulletType = (byte)desc.BulletType, AngleIncrement = (float)gap, NumShots = (byte)count
-                }, null);
-            });
+            ShotStart.Fire(host, desc, pos => DazedVolley.Send(host, desc, dmg, time, pos, first, gap, count, turning));
         }
 
         public static bool AnyPlayer(Entity host) { return host.GetNearestEntity(40, null) != null; }
@@ -91,7 +77,7 @@ namespace wServer.logic.behaviors
             if (GalleonShots.AnyPlayer(host))
             {
                 double a = s.Angle + (jitter > 0 ? (Random.NextDouble() * 2 - 1) * jitter : 0);
-                GalleonShots.Ring(host, time, id, count, gap, a);
+                GalleonShots.Ring(host, time, id, count, gap, a, turn != 0);
                 double mid = a + gap * (count / 2);
                 if (cone) GalleonShots.Cone(host, host.X + 5 * Math.Cos(mid), host.Y + 5 * Math.Sin(mid));
             }
@@ -378,4 +364,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

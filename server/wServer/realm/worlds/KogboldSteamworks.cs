@@ -40,7 +40,9 @@ namespace wServer.realm.worlds
 
         protected override void Init()
         {
-            LoadMap(MAP, MapType.Json);
+            string laid = LayMap();
+            MapName = "kogbold.jm laid " + string.Join(" ", RoomOrder);
+            LoadMap(laid);
             ushort gate = Manager.GameData.IdToObjectType["KSW Locked Wall 1"];
             for (int y = GateTop; y <= GateBottom; y++) PutObject(GateX, y, gate);
             foreach (var line in Spawns) AddSpawn(line);
@@ -137,7 +139,9 @@ namespace wServer.realm.worlds
         {
             var f = line.Split('|');
             var xy = f[1].Split(',');
-            var e = Add(f[0], float.Parse(xy[0], CultureInfo.InvariantCulture), float.Parse(xy[1], CultureInfo.InvariantCulture));
+            float x = float.Parse(xy[0], CultureInfo.InvariantCulture), y = float.Parse(xy[1], CultureInfo.InvariantCulture);
+            Moved(ref x, ref y);
+            var e = Add(f[0], x, y);
             if (f[2] == "-" && f[3] == "-" && !IsTimed(f[0])) return;
             unaimed.Add(new KeyValuePair<Entity, string[]>(e, f));
             if (unaimed.Count == Spawns.Count(s => IsTimed(s.Split('|')[0]))) SetAims();
@@ -192,38 +196,66 @@ namespace wServer.realm.worlds
         private sealed class Vents
         {
             public ushort Off, On;
-            public int HalfMs;
+            public int PeriodMs, OnMs, OnAt;
             public readonly List<IntPoint> Tiles = new List<IntPoint>();
-            public bool Lit;
-            public bool Started;
+            public bool Lit, Started;
         }
+
+        private static readonly int[][] VentGroups =
+        {
+            new[] { 243, 300, 0, 6000, 3000, 2310, -1 },
+            new[] { 243, 318, 0, 6000, 3000, 3080, -1 },
+            new[] { 243, 336, 0, 6000, 3000, 2490, -1 },
+            new[] { 284, 226, 1, 4000, 2000, 3470, -1 },
+            new[] { 284, 268, 1, 4000, 2000, 3350, -1 },
+            new[] { 313, 228, 1, 8000, 2000, 3400, 0 },
+            new[] { 313, 228, 1, 8000, 2000, 7400, 1 },
+            new[] { 314, 268, 1, 8000, 2000, 3400, 0 },
+            new[] { 314, 268, 1, 8000, 2000, 7400, 1 },
+        };
 
         private readonly List<Vents> vents = new List<Vents>();
 
         private void FindVents()
         {
             var types = Manager.GameData.IdToTileType;
-            var rooms = new[]
+            foreach (var g in VentGroups)
             {
-                new Vents { Off = types["KSW Steam Vent"], On = types["KSW Steam Vent Active"], HalfMs = 3000 },
-                new Vents { Off = types["KSW Boss Steam Vent"], On = types["KSW Boss Steam Vent Active"], HalfMs = 2000 }
-            };
-            for (int x = 0; x < Map.Width; x++)
-                for (int y = 0; y < Map.Height; y++)
+                var v = new Vents
                 {
-                    if (x >= ArenaLeft && x <= ArenaRight && y >= ArenaTop && y <= ArenaBottom) continue;
-                    ushort t = Map[x, y].TileId;
-                    foreach (var r in rooms)
-                        if (t == r.Off || t == r.On) r.Tiles.Add(new IntPoint(x, y));
+                    Off = types[g[2] == 1 ? "KSW Boss Steam Vent" : "KSW Steam Vent"],
+                    On = types[g[2] == 1 ? "KSW Boss Steam Vent Active" : "KSW Steam Vent Active"],
+                    PeriodMs = g[3], OnMs = g[4], OnAt = g[5]
+                };
+                float sx = g[0], sy = g[1];
+                Moved(ref sx, ref sy);
+                int dx = (int)sx - g[0], dy = (int)sy - g[1];
+                var seen = new HashSet<IntPoint> { new IntPoint((int)sx, (int)sy) };
+                var queue = new Queue<IntPoint>(seen);
+                while (queue.Count > 0)
+                {
+                    var p = queue.Dequeue();
+                    ushort t = Map[p.X, p.Y].TileId;
+                    if (t != v.Off && t != v.On) continue;
+                    if (g[6] < 0 || ((p.X - dx + p.Y - dy) & 1) == g[6]) v.Tiles.Add(p);
+                    foreach (var d in new[] { new IntPoint(1, 0), new IntPoint(-1, 0), new IntPoint(0, 1), new IntPoint(0, -1) })
+                    {
+                        var n = new IntPoint(p.X + d.X, p.Y + d.Y);
+                        if (n.X >= 0 && n.Y >= 0 && n.X < Map.Width && n.Y < Map.Height && seen.Add(n)) queue.Enqueue(n);
+                    }
                 }
-            vents.AddRange(rooms.Where(r => r.Tiles.Count > 0));
+                if (v.Tiles.Count > 0) vents.Add(v);
+                else log.Warn("Kogbold Steamworks: no vents at " + g[0] + "," + g[1]);
+            }
         }
+
+        internal int VentTiles { get { return vents.Sum(v => v.Tiles.Count); } }
 
         private void StepVents()
         {
             foreach (var v in vents)
             {
-                bool lit = (long)(Clock / v.HalfMs) % 2 == 1;
+                bool lit = (((long)Clock - v.OnAt) % v.PeriodMs + v.PeriodMs) % v.PeriodMs < v.OnMs;
                 if (v.Started && lit == v.Lit) continue;
                 v.Started = true;
                 v.Lit = lit;
@@ -300,4 +332,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

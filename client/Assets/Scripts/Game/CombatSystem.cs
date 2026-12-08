@@ -20,7 +20,7 @@ namespace ExaltedSanctum.Game
         bool DashUnhittable { get; }
     }
 
-    public sealed class CombatSystem
+    public sealed partial class CombatSystem
     {
         private sealed class Bullet
         {
@@ -39,6 +39,9 @@ namespace ExaltedSanctum.Game
             public GameObject Go;
             public SpriteRenderer Renderer;
             public Sprite Art;
+            public Sprite[] Frames;
+            public float[] FrameEnds;
+            public int Frame = -1;
             public int Order;
             public int Slot = -1;
             public Vector2 Position;
@@ -962,6 +965,10 @@ namespace ExaltedSanctum.Game
                 if (!OldFight) b.Slot = AddSlot(b.Go.transform);
             }
             b.Go.SetActive(true);
+            b.Frames = found ? LoopFrames(art) : null;
+            b.FrameEnds = b.Frames != null ? FrameEnds(art) : null;
+            b.Frame = -1;
+            if (b.Frames != null) sp = b.Frames[0];
             b.Art = sp;
             b.Renderer.sprite = OldFight ? sp : AtlasSprite(sp) ?? sp;
             b.Renderer.drawMode = SpriteDrawMode.Simple;
@@ -1020,6 +1027,7 @@ namespace ExaltedSanctum.Game
         {
             FightPerf.Begin(FightPerf.Bullets);
             FinishPlacing();
+            hitIndexBuilt = false;
             deferPlace = !OldFight && shotTransforms.isCreated;
             for (int i = bullets.Count - 1; i >= 0; i--)
             {
@@ -1086,7 +1094,8 @@ namespace ExaltedSanctum.Game
         private void Trail(Bullet b)
         {
             if (Options.Bool("noParticles", false)) return;
-            b.TrailDue = Mathf.Min(b.TrailDue + Time.deltaTime * 180f * b.Info.TrailIntensity, 12f);
+            if (!b.Mine && b.Info.TrailIntensity < 0f) return;
+            b.TrailDue = Mathf.Min(b.TrailDue + Time.deltaTime * 180f, 12f);
             for (; b.TrailDue >= 1f; b.TrailDue -= 1f)
                 world.Fx.Spark(b.Position, 100f, b.Info.TrailLifetimeMS / 1000f, b.Info.TrailColor, 0.5f, 3f);
         }
@@ -1150,7 +1159,7 @@ namespace ExaltedSanctum.Game
 
         private bool HitEnemies(Bullet b)
         {
-            var best = b.Info.LaserDistance > 0f ? FindLaserHit(b) : FindHit(b.Position, b.Info, b.Hit);
+            var best = b.Info.LaserDistance > 0f ? IndexedLaserHit(b) : IndexedHit(b.Position, b.Info, b.Hit);
             if (best == null) return false;
             {
                 var e = best;
@@ -1258,9 +1267,52 @@ namespace ExaltedSanctum.Game
 
         internal const float ShotZ = 0.5f;
 
+        private static AnimDef LoopAnim(ObjectInfo art)
+        {
+            foreach (var a in art.Animations)
+                if (a.Id == null && a.PeriodMs == 0 && a.Prob >= 1f && a.Frames.Count > 0) return a;
+            return null;
+        }
+
+        private Sprite[] LoopFrames(ObjectInfo art)
+        {
+            var a = LoopAnim(art);
+            if (a == null) return null;
+            var all = new Sprite[a.Frames.Count];
+            for (int i = 0; i < all.Length; i++)
+            {
+                var t = a.Frames[i].Textures.Count > 0 ? a.Frames[i].Textures[0] : art.Texture;
+                all[i] = t.IsValid ? sheets.Get(t.Sheet, t.Index) : null;
+                if (all[i] == null) return null;
+            }
+            return all;
+        }
+
+        private static float[] FrameEnds(ObjectInfo art)
+        {
+            var a = LoopAnim(art);
+            var ends = new float[a.Frames.Count];
+            float t = 0f;
+            for (int i = 0; i < ends.Length; i++) { t += Mathf.Max(1, a.Frames[i].TimeMs) / 1000f; ends[i] = t; }
+            return ends;
+        }
+
+        private void Animate(Bullet b)
+        {
+            if (b.Frames == null || b.Renderer == null) return;
+            float loop = b.FrameEnds[b.FrameEnds.Length - 1], t = (Time.time - b.StartTime) % loop;
+            int k = 0;
+            while (k < b.FrameEnds.Length - 1 && t >= b.FrameEnds[k]) k++;
+            if (k == b.Frame) return;
+            b.Frame = k;
+            b.Art = b.Frames[k];
+            b.Renderer.sprite = OldFight ? b.Art : AtlasSprite(b.Art) ?? b.Art;
+        }
+
         private void Place(Bullet b)
         {
             if (b.Go == null) return;
+            Animate(b);
             if (OldFight) { PlaceAsBefore(b); return; }
             var w = WorldView.ToWorld(b.Position) + new Vector3(0f, 0f, -b.Z);
             int order = WorldView.DepthOrder(w) + 3;
@@ -1421,7 +1473,7 @@ namespace ExaltedSanctum.Game
             if (e.Info.DrawOnGround) return false;
             if (Invisible(e)) return false;
             if (e.Info.IsEnemy && Invulnerable(e)) return false;
-            if (e.Info.IsEnemy && (e.Info.NoMiniMap || e.Info.Invincible)) return e.Info.HealthBar > 0;
+            if (e.Info.IsEnemy && (e.Info.NoMiniMap || e.Info.Invincible || HasInvincible(e))) return e.Info.HealthBar > 0;
             if (e.Info.IsEnemy && e.Info.Class == "Character") return true;
             if (e.Info.HealthBar > 0 || e.Info.IsEnemy) { scale = 1.25f; return true; }
             return false;
@@ -1431,6 +1483,12 @@ namespace ExaltedSanctum.Game
         {
             int fx;
             return e.ClearPicture || WorldView.SizePercent(e) <= 0f || (e.Stats.TryGetValue(StatsType.Effects, out fx) && (fx & (1 << 12)) != 0);
+        }
+
+        private static bool HasInvincible(WorldObject e)
+        {
+            int fx;
+            return e.Stats.TryGetValue(StatsType.Effects, out fx) && (fx & FxInvincible) != 0;
         }
 
         private static bool Invulnerable(WorldObject e)
@@ -1522,4 +1580,4 @@ namespace ExaltedSanctum.Game
     }
 
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

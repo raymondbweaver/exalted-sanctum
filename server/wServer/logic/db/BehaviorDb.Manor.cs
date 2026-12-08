@@ -105,11 +105,11 @@ namespace wServer.logic
                     new State("near",
                         new NoPlayerWithinTransition(10, "spin 0"),
                         new State("burst",
-                            new Shoot(10, 2, 10, projectileIndex: 1, coolDown: 200),
-                            new TimedTransition(800, "rest")
+                            new ShootVolleys(10, new[] { new ShootVolleys.Volley(1, 2, 10) }, coolDown: 200),
+                            new TimedTransition(1000, "rest")
                             ),
                         new State("rest",
-                            new TimedTransition(2000, "burst")
+                            new TimedTransition(1800, "burst")
                             )
                         )
                     ),
@@ -238,4 +238,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

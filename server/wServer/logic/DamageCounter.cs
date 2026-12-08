@@ -151,7 +151,7 @@ namespace wServer.logic
                     if (i.Item1.EnemyKilled(enemy, (int)playerXp, killer, LastProjectile != null ? LastProjectile.SlotId : -1) && !killer)
                         lvUps++;
                 }
-                (Parent ?? this).LastHitter.FameCounter.LevelUpAssist(lvUps);
+                (Parent ?? this).LastHitter?.FameCounter?.LevelUpAssist(lvUps);
             }
 
             int dungeon = FameCounter.DungeonStat(enemy);
@@ -173,4 +173,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

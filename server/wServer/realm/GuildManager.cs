@@ -69,7 +69,13 @@ namespace wServer.realm
         {
             get { return _guildStructs; }
         }
-        public Guild this[int accountId] { get { return _guildStructs.ContainsKey(accountId.ToString()) ? _guildStructs[accountId.ToString()] : new Guild { Name = "" }; } }
+        public Guild this[int accountId] { get { return Of(accountId.ToString()); } }
+
+        public Guild Of(string accountKey)
+        {
+            Guild g;
+            return _guildStructs.TryGetValue(accountKey, out g) ? g : new Guild { Name = "" };
+        }
 
         private readonly string name;
         public string Name
@@ -223,4 +229,4 @@ namespace wServer.realm
         public bool IsDefault { get { return Name == ""; } }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

@@ -44,7 +44,9 @@ namespace wServer.networking.handlers
             client.DatabaseThen(db =>
             {
                 if (db.GetGuild(name) != null) return Tuple.Create((Guild)null, 0);
-                var g = db.CreateGuild(acc, name);
+                Guild g;
+                try { g = db.CreateGuild(acc, name); }
+                catch (Exception e) when (Database.IsDuplicateKey(e)) { return Tuple.Create((Guild)null, 0); }
                 return Tuple.Create(g, db.UpdateFame(acc, -1000));
             }, (made, error) =>
             {
@@ -68,4 +70,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

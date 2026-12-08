@@ -1,3 +1,4 @@
+using db;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -7,6 +8,7 @@ using Newtonsoft.Json;
 using wServer.realm.entities;
 using wServer.realm.terrain;
 
+#if EXALTEDSANCTUM_TEST
 namespace wServer.realm.commands
 {
     internal class DumpWorldCommand : Command
@@ -63,4 +65,5 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+#endif
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

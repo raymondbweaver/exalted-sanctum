@@ -74,6 +74,7 @@ namespace ExaltedSanctum.Game
         private readonly Dictionary<string, string> sfxFiles = new Dictionary<string, string>();
         private readonly Dictionary<string, AudioClip> sfx = new Dictionary<string, AudioClip>();
         private readonly Dictionary<string, int> sfxStart = new Dictionary<string, int>();
+        private int sfxTried;
         private readonly HashSet<string> reported = new HashSet<string>();
         private readonly Dictionary<string, string> musicFiles = new Dictionary<string, string>();
         private readonly Dictionary<string, string[]> musicMap = new Dictionary<string, string[]>();
@@ -143,20 +144,38 @@ namespace ExaltedSanctum.Game
         {
             var names = new List<string>(sfxFiles.Keys);
             names.Sort((a, b) => (a.Contains("/") ? 1 : 0).CompareTo(b.Contains("/") ? 1 : 0));
-            foreach (var name in names)
+            var queue = new Queue<string>(names);
+            int lanes = Offload.NoThreads ? 4 : 1, running = lanes;
+            for (int i = 0; i < lanes; i++) StartCoroutine(LoadEffectLane(queue, () => running--));
+            while (running > 0) yield return null;
+            Debug.Log("Audio: " + sfx.Count + " of " + sfxFiles.Count + " sounds loaded, " + musicFiles.Count + " music tracks, from " + AssetFiles.Source + ".");
+        }
+
+        private IEnumerator LoadEffectLane(Queue<string> queue, Action done)
+        {
+            while (queue.Count > 0)
             {
+                var name = queue.Dequeue();
                 var file = sfxFiles[name];
                 AudioClip clip = null; string error = null;
                 yield return AssetFiles.LoadAudio(file, false, (c, e) => { clip = c; error = e; });
+                sfxTried++;
                 if (clip == null) { Debug.LogWarning("Could not load " + file + ": " + error); continue; }
                 sfx[name] = clip;
                 sfxStart[name] = FirstSound(clip);
             }
-            Debug.Log("Audio: " + sfx.Count + " of " + sfxFiles.Count + " sounds loaded, " + musicFiles.Count + " music tracks, from " + AssetFiles.Source + ".");
+            done();
+        }
+
+        public static float EffectsProgress()
+        {
+            if (instance == null || instance.sfxFiles.Count == 0) return 1f;
+            return Mathf.Clamp01((float)instance.sfxTried / instance.sfxFiles.Count);
         }
 
         private static int FirstSound(AudioClip clip)
         {
+            if (Offload.NoThreads) return 0;
             var samples = new float[clip.samples * clip.channels];
             if (!clip.GetData(samples, 0)) return 0;
             for (int i = 0; i < samples.Length; i++) if (Mathf.Abs(samples[i]) > SilenceLevel) return i / clip.channels;
@@ -262,7 +281,7 @@ namespace ExaltedSanctum.Game
         {
             AudioClip clip = null; string error = null;
             yield return AssetFiles.LoadAudio(file, true, (c, e) => { clip = c; error = e; });
-            if (clip == null || clip.length < 1f) { Debug.LogWarning("Could not load " + file + ": " + error); yield break; }
+            if (clip == null || (clip.length < 1f && !Offload.NoThreads)) { Debug.LogWarning("Could not load " + file + ": " + error); yield break; }
             if (ticket == musicTicket) Crossfade(clip); else AssetFiles.Release(clip);
         }
 
@@ -301,4 +320,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026

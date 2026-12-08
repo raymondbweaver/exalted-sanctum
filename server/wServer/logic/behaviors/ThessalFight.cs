@@ -209,8 +209,8 @@ namespace wServer.logic.behaviors
                         if (p != null)
                         {
                             double a = Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
-                            LibraryShots.Fire(host, Arrow, host.X, host.Y, a, time, 2, 15, aimed: true);
-                            LibraryShots.Fire(host, SlowArrow, host.X, host.Y, a, time, 2, 15, aimed: true);
+                            LibraryShots.Fire(host, Arrow, host.X, host.Y, a, time, 2, 15);
+                            LibraryShots.Fire(host, SlowArrow, host.X, host.Y, a, time, 2, 15);
                             f.AuraAngle = a - 7.5;
                         }
                         f.SmallLeft++;
@@ -316,7 +316,7 @@ namespace wServer.logic.behaviors
                     if (f.BeastWait > 0 && (f.BeastWait -= dt) <= 0) CircleBeasts(host, f);
                     if ((f.TridentWait -= dt) <= 0)
                     {
-                        for (int q = 0; q < 4; q++) Fan(host, time, BigTrident, f.TridentAngle + 90 * q, 2, 15);
+                        for (int q = 0; q < 4; q++) Fan(host, time, BigTrident, f.TridentAngle + 90 * q, 2, 15, true);
                         f.TridentAngle = (f.TridentAngle + 340) % 360;
                         f.TridentWait += 1010;
                     }
@@ -599,16 +599,16 @@ namespace wServer.logic.behaviors
             if (trench != null) trench.Listener = listener;
         }
 
-        internal static void Fan(Entity host, RealmTime time, int id, double first, int count, double gap)
+        internal static void Fan(Entity host, RealmTime time, int id, double first, int count, double gap, bool turning = false)
         {
-            LibraryShots.Fire(host, id, host.X, host.Y, first + gap * (count - 1) / 2, time, count, gap);
+            LibraryShots.Fire(host, id, host.X, host.Y, first + gap * (count - 1) / 2, time, count, gap, turning: turning);
         }
 
         private static void Aimed(Entity host, RealmTime time, int id, int count, double gap)
         {
             var p = host.GetNearestEntity(ShotRange, null);
             if (p == null) return;
-            LibraryShots.Fire(host, id, host.X, host.Y, Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI, time, count, gap, aimed: true);
+            LibraryShots.Fire(host, id, host.X, host.Y, Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI, time, count, gap);
         }
 
         internal static Entity Make(Entity host, string name, float x, float y)
@@ -636,4 +636,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:41 AM EST December 8th, 2026
