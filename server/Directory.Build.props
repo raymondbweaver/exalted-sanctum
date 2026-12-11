@@ -1,0 +1,6 @@
+<Project>
+  <!-- Sonar's own analyzer in the build: what the public repo's SonarCloud gate would refuse fails here first. The root .editorconfig picks the rules. -->
+  <ItemGroup>
+    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

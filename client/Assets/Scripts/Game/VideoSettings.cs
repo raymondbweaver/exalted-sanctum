@@ -179,12 +179,18 @@ namespace ExaltedSanctum.Game
                 changed = true;
             }
             if (!windowed || placePending) return changed;
-            changed |= Put(WinW, Screen.width) | Put(WinH, Screen.height);
+            if (Put(WinW, Screen.width)) changed = true;
+            if (Put(WinH, Screen.height)) changed = true;
             var layout = new List<DisplayInfo>();
             Screen.GetDisplayLayout(layout);
             int display = layout.IndexOf(Screen.mainWindowDisplayInfo);
             var pos = Screen.mainWindowPosition;
-            if (display >= 0) changed |= Put(WinDisplay, display) | Put(WinX, pos.x) | Put(WinY, pos.y);
+            if (display >= 0)
+            {
+                if (Put(WinDisplay, display)) changed = true;
+                if (Put(WinX, pos.x)) changed = true;
+                if (Put(WinY, pos.y)) changed = true;
+            }
             return changed;
         }
 
@@ -225,4 +231,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 10:32 PM EST December 10th, 2026

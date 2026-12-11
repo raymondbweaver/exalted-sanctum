@@ -53,6 +53,8 @@ namespace wServer.logic.behaviors
             public int HpMark;
         }
 
+        private static bool AtSpot(float[] s, Body b) { return Math.Abs(s[0] - b.SpotX) < 0.01f && Math.Abs(s[1] - b.SpotY) < 0.01f; }
+
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             var e = host as Enemy;
@@ -228,12 +230,12 @@ namespace wServer.logic.behaviors
         {
             var spots = w.NikaoSpots();
             int left = 0;
-            foreach (var s in spots) if (s[0] != b.SpotX || s[1] != b.SpotY) left++;
+            foreach (var s in spots) if (!AtSpot(s, b)) left++;
             if (left == 0) return;
             int n = Random.Next(left);
             foreach (var s in spots)
             {
-                if (s[0] == b.SpotX && s[1] == b.SpotY) continue;
+                if (AtSpot(s, b)) continue;
                 if (n-- > 0) continue;
                 b.SpotX = s[0];
                 b.SpotY = s[1];
@@ -473,4 +475,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 10:32 PM EST December 10th, 2026

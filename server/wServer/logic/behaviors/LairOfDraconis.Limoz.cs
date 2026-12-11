@@ -27,7 +27,7 @@ namespace wServer.logic.behaviors
         {
             var p = dragon.GetNearestEntity(LodFight.RoomReach, null) as Player;
             if (p == null) return;
-            var rnd = new Random();
+            var rnd = Behavior.Random;
             float x = p.X + (float) ((rnd.NextDouble() * 2 - 1) * spread), y = p.Y + (float) ((rnd.NextDouble() * 2 - 1) * spread);
             Throw(dragon, x, y, fromX, fromY, 1.0f, w.Type(Shot));
             w.Later(1000, () => { if (w.LimozPhase != 9) w.Add(Shot, x, y); });
@@ -582,4 +582,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 10:32 PM EST December 10th, 2026

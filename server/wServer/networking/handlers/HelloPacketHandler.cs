@@ -132,27 +132,13 @@ namespace wServer.networking.handlers
                 client.Disconnect("Hello rejected: " + Who(acc) + ", no name chosen");
                 return;
             }
-            if (acc.Name == "$Bledixon$" && acc.AccountId != 1 && acc.Email != "swag@gmail.com")
+            if (acc.isGuest)
             {
-                SendFailure(client, "Invalid account name.");
-                client.Disconnect("Hello rejected: " + Who(acc) + ", reserved name");
+                SendFailure(client, "Guests have been disabled, Please register in order to play.", 7);
+                client.Disconnect("Hello rejected: " + Who(acc) + " is a guest");
                 return;
             }
-            if (acc == null)
-            {
-                SendFailure(client, "Invalid account.");
-                client.Disconnect("Hello rejected: no account");
-            }
-            else
-            {
-                if (acc.isGuest)
-                {
-                    SendFailure(client, "Guests have been disabled, Please register in order to play.", 7);
-                    client.Disconnect("Hello rejected: " + Who(acc) + " is a guest");
-                    return;
-                }
-                CheckInUse(client, packet, acc, 0);
-            }
+            CheckInUse(client, packet, acc, 0);
         }
 
         private const int ReleaseWaitMs = 100, ReleaseWaitTries = 30;
@@ -324,4 +310,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 10:32 PM EST December 10th, 2026

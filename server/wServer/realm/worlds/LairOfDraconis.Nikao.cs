@@ -124,7 +124,7 @@ namespace wServer.realm.worlds
         private void NikaoPlacePools()
         {
             nikaoPools.Clear();
-            var rand = new Random();
+            var rand = wServer.logic.Behavior.Random;
             for (int tries = 0; tries < 2000 && nikaoPools.Count < 7; tries++)
             {
                 int x = rand.Next(117, 140), y = rand.Next(71, 93);
@@ -264,4 +264,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 10:32 PM EST December 10th, 2026

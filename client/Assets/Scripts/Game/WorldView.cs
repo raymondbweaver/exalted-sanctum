@@ -1813,7 +1813,8 @@ namespace ExaltedSanctum.Game
             }
             if (SetLookHidden(o)) skin = Stat(o, StatsType.BaseSkin, -1);
             if (o.IsSelf && skinPreview > 0) skin = skinPreview;
-            bool hexChange = HexLook(o, ref skin, ref tex1, ref tex2) | PetStasisLook(o, ref skin);
+            bool hexChange = HexLook(o, ref skin, ref tex1, ref tex2);
+            if (PetStasisLook(o, ref skin)) hexChange = true;
             int style = Stat(o, StatsType.PresentationStyle, 0);
             if (style != o.ShownStyle) { o.ShownStyle = style; RunStyle(o, style); }
             int alt = o.StyleAlt >= 0 ? o.StyleAlt : Stat(o, StatsType.AltTextureIndex, 0);
@@ -2552,7 +2553,7 @@ namespace ExaltedSanctum.Game
             bool still = !OldPlace && o.Info != null && o.Info.Static && o.Anim == null && o.StyleAnim == null && o.Info.Animations.Count == 0 &&
                 !o.Info.IsPlayer && !o.IsSelf && o.AppearStart < 0f && !Hallucinating && !o.ColorFlashing && now >= o.ColorFlashEnd &&
                 o.Shocks <= 0 && !o.ShockShown && !IsMerchant(o);
-            if (still && o.StillSeen == o.LookVersion && pos.x == o.StillAt.x && pos.y == o.StillAt.y && pos.z == o.StillAt.z && o.PlacedYaw == Yaw &&
+            if (still && o.StillSeen == o.LookVersion && pos == o.StillAt && o.PlacedYaw == Yaw &&
                 o.StillShadows == drawShadows && o.StillStep == priorityStep && o.StillCurrent == Current) return true;
             var t = o.Go.transform;
             float pop = 1f, fade = 1f;
@@ -2650,4 +2651,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 10:32 PM EST December 10th, 2026

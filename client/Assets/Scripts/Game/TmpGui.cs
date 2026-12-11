@@ -468,7 +468,7 @@ namespace ExaltedSanctum.Game
             for (int r = 0; r < run.Count; r++)
             {
                 var k = kept[run[r]]; var w = was[r];
-                if (!ReferenceEquals(w.B, k.B) || w.V != k.B.Version || w.Mesh != k.Mesh || w.X != k.X || w.Y != k.Y || w.S != k.S) return false;
+                if (!ReferenceEquals(w.B, k.B) || w.V != k.B.Version || w.Mesh != k.Mesh || !Mathf.Approximately(w.X, k.X) || !Mathf.Approximately(w.Y, k.Y) || !Mathf.Approximately(w.S, k.S)) return false;
             }
             return true;
         }
@@ -614,4 +614,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 10:32 PM EST December 10th, 2026

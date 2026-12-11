@@ -128,7 +128,7 @@ namespace wServer.realm.worlds
             });
         }
 
-        private static readonly Random FgRandom = new Random();
+        private static Random FgRandom { get { return wServer.logic.Behavior.Random; } }
 
         private bool FgMiasma(int dx, int dy)
         {
@@ -222,4 +222,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 10:32 PM EST December 10th, 2026

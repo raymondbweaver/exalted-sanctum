@@ -7,7 +7,7 @@ namespace wServer.logic
     {
         [ThreadStatic] private static Random rand;
 
-        protected static Random Random
+        protected internal static Random Random
         {
             get
             {
@@ -99,4 +99,4 @@ namespace wServer.logic
         internal virtual int HeadStartMs { get { return 0; } }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 10:32 PM EST December 10th, 2026

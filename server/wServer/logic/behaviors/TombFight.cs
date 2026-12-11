@@ -50,6 +50,7 @@ namespace wServer.logic.behaviors
                 {
                     if (line.Length == 0 || line[0] == '#') continue;
                     var w = line.Split(' ');
+                    if (ph == null && w[0] != "boss" && w[0] != "phase") continue;
                     switch (w[0])
                     {
                         case "boss":
@@ -429,4 +430,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 10:32 PM EST December 10th, 2026

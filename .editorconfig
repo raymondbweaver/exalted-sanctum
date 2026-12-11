@@ -1,0 +1,19 @@
+root = true
+
+# The server and platform builds run SonarAnalyzer.CSharp (their Directory.Build.props); the server projects also compile the client's
+# Protocol files, so the rules live here at the root. Only the rules that fail the public repo's SonarCloud quality gate are on; every
+# other analyzer rule is quiet so the build log stays readable. Three rules the old code never breaks are errors; exact float compares
+# and new Random() are warnings until the old code's hits are gone (89 and 136 on 10 December 2026). The Unity client gets the same
+# five rules from client\Assets\Default.ruleset.
+[*.cs]
+dotnet_analyzer_diagnostic.severity = none
+# a value that is null on some path is dereferenced
+dotnet_diagnostic.S2259.severity = error
+# a condition that is always true or always false
+dotnet_diagnostic.S2583.severity = error
+# | or & between bools
+dotnet_diagnostic.S2178.severity = error
+# exact float equality or inequality
+dotnet_diagnostic.S1244.severity = warning
+# new Random(): use Behavior.Random
+dotnet_diagnostic.S2245.severity = warning

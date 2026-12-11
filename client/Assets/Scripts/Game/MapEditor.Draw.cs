@@ -632,7 +632,8 @@ namespace ExaltedSanctum.Game
                 HudArt.Text(new Rect(x, y, fw, 20f), "Filled with: " + (selected[Ground] ?? "nothing (choose a ground first)"), 15f, Grey, TextAnchor.MiddleLeft, HudArt.Look.Plain, 10f);
                 HudArt.Text(new Rect(x, y + 24f, fw, 40f), "1 to " + JmMap.MaxSize + " tiles a side. Resize keeps this map's top-left corner.", 14f, Dim, TextAnchor.UpperLeft, HudArt.Look.Plain, 10f);
                 int nw, nh;
-                bool parsed = int.TryParse(fieldW, out nw) & int.TryParse(fieldH, out nh);
+                bool parsedW = int.TryParse(fieldW, out nw), parsedH = int.TryParse(fieldH, out nh);
+                bool parsed = parsedW && parsedH;
                 bool sized = parsed && nw >= 1 && nh >= 1 && nw <= JmMap.MaxSize && nh <= JmMap.MaxSize;
                 if (Button(ok, "Create", "button_primary", mouse, true) || enter)
                 {
@@ -786,4 +787,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 10:32 PM EST December 10th, 2026

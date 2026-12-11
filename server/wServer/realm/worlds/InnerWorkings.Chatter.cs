@@ -44,6 +44,7 @@ namespace wServer.realm.worlds
                             all[h.Substring(0, h.LastIndexOf(' '))] = cur = new List<ChatterEv>();
                             continue;
                         }
+                        if (cur == null) continue;
                         char kind = line[0];
                         var p = line.Substring(2).Split(new[] { ' ' }, kind == 'L' ? 3 : 8);
                         var ev = new ChatterEv { Kind = kind, Ms = int.Parse(p[0]) };
@@ -217,7 +218,7 @@ namespace wServer.realm.worlds
                 e = Lay(chatterNames[int.Parse(r.Substring(1, at - 1))], F(r.Substring(at + 1, comma - at - 1)), F(r.Substring(comma + 1)));
                 sceneryGone.Remove(r);
             }
-            if (e.X != x || e.Y != y) { e.Move(x, y); e.UpdateCount++; sceneryMoved.Add(r); }
+            if (Math.Abs(e.X - x) > 0.001f || Math.Abs(e.Y - y) > 0.001f) { e.Move(x, y); e.UpdateCount++; sceneryMoved.Add(r); }
         }
 
         internal void ChatterTidy()
@@ -231,7 +232,7 @@ namespace wServer.realm.worlds
             {
                 var e = Resolve(r);
                 var h = Home(r);
-                if (e != null && (e.X != h.Key || e.Y != h.Value)) { e.Move(h.Key, h.Value); e.UpdateCount++; }
+                if (e != null && (Math.Abs(e.X - h.Key) > 0.001f || Math.Abs(e.Y - h.Value) > 0.001f)) { e.Move(h.Key, h.Value); e.UpdateCount++; }
             }
             sceneryGone.Clear();
             sceneryMoved.Clear();
@@ -252,4 +253,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 10:32 PM EST December 10th, 2026

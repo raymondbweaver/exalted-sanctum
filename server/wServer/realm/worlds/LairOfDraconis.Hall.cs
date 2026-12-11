@@ -188,7 +188,7 @@ namespace wServer.realm.worlds
                 var d = Dragons[i];
                 if (i == flying)
                 {
-                    bool toStatue = flyX == d.StatueX && flyY == d.StatueY;
+                    bool toStatue = Math.Abs(flyX - d.StatueX) < 0.01f && Math.Abs(flyY - d.StatueY) < 0.01f;
                     double dx = flyX - s.X, dy = flyY - s.Y, len = Math.Sqrt(dx * dx + dy * dy);
                     double step = SoulSpeed * time.thisTickTimes / 1000.0, stop = toStatue ? OrbitRadius : 0;
                     if (len - stop > 0.01)
@@ -743,4 +743,4 @@ namespace wServer.realm.worlds
         private void ArenaForWyvern() { WyvernArena(); }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 10:32 PM EST December 10th, 2026
