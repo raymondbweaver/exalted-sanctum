@@ -387,32 +387,18 @@ namespace wServer.logic
             )
             .Init("Dwarf Mage",
                 new State(
+                    new Shoot(10, predictive: 0.2, coolDown: 3000),
+                    new Shoot(5, predictive: 0.2, coolDown: 3000, coolDownOffset: 1500),
                     new State("Default",
                         new Prioritize(
                             new Protect(1.2, "Dwarf King", 15, 6, 3),
                             new Wander(0.407)
-                            ),
-                        new State("fire1_def",
-                            new Shoot(10, predictive: 0.2, coolDown: 100000),
-                            new TimedTransition(1500, "fire2_def")
-                            ),
-                        new State("fire2_def",
-                            new Shoot(5, predictive: 0.2, coolDown: 100000),
-                            new TimedTransition(1500, "fire1_def")
                             )
                         ),
                     new State("Circling",
                         new Prioritize(
                             new Protect(1.2, "Dwarf King", 15, 6, 3),
                             new Wander(0.407)
-                            ),
-                        new State("fire1_cir",
-                            new Shoot(10, predictive: 0.2, coolDown: 100000),
-                            new TimedTransition(1500, "fire2_cir")
-                            ),
-                        new State("fire2_cir",
-                            new Shoot(5, predictive: 0.2, coolDown: 100000),
-                            new TimedTransition(1500, "fire1_cir")
                             ),
                         new TimedTransition(3300, "Default"),
                         new EntityNotExistsTransition("Dwarf King", 8, "Default")
@@ -421,14 +407,6 @@ namespace wServer.logic
                         new Prioritize(
                             new Protect(1.2, "Dwarf King", 15, 6, 3),
                             new Wander(0.407)
-                            ),
-                        new State("fire1_eng",
-                            new Shoot(10, predictive: 0.2, coolDown: 100000),
-                            new TimedTransition(1500, "fire2_eng")
-                            ),
-                        new State("fire2_eng",
-                            new Shoot(5, predictive: 0.2, coolDown: 100000),
-                            new TimedTransition(1500, "fire1_eng")
                             ),
                         new TimedTransition(2500, "Circling"),
                         new EntityNotExistsTransition("Dwarf King", 8, "Default")
@@ -468,7 +446,7 @@ namespace wServer.logic
             )
             .Init("Dwarf King",
                 new State(
-                    new SpawnGroup("Dwarves", 10, coolDown: 8000),
+                    new SpawnGroup("Dwarves", 10, initialSpawn: 0.9, coolDown: 8000),
                     new Shoot(4, coolDown: 2000),
                     new State("Circling",
                         new Order(20, "Dwarf Axebearer", "Circling"),
@@ -810,7 +788,7 @@ namespace wServer.logic
             )
             .Init("Desert Werewolf",
                 new State(
-                    new SpawnGroup("Wargs", 8, coolDown: 8000),
+                    new SpawnGroup("Wargs", 8, initialSpawn: 1, coolDown: 8000),
                     new State("unharmed",
                         new Shoot(8, projectileIndex: 0, predictive: 0.3, coolDown: 1000, coolDownOffset: 500),
                         new Prioritize(
@@ -841,4 +819,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

@@ -19,6 +19,7 @@ namespace wServer.logic.behaviors
         public int ModeChangedAt = -1;
         public int Clock;
         public bool Dead;
+        public int Sealed;
         public readonly Random Random = new Random();
     }
 
@@ -44,6 +45,31 @@ namespace wServer.logic.behaviors
         {
             rooms.Remove(w);
             rooms.Add(w, r);
+        }
+
+        public static void Seal(World w, int batch)
+        {
+            var halls = w as LostHalls;
+            IEnumerable<int[]> tiles = halls != null && halls.Layout != null ? halls.Layout.BossSeal : null;
+            HashSet<Entity> walls = halls != null ? halls.SealWalls : null;
+            ushort noWalk = 0;
+            if (tiles == null || walls == null || !w.Manager.GameData.IdToObjectType.ContainsKey("LH Main Wall")) return;
+            bool floor = batch == 1 && w.Manager.GameData.IdToTileType.TryGetValue("LH Hall Tile NoWalk", out noWalk);
+            foreach (int[] t in tiles)
+            {
+                if (t[0] < 0 || t[1] < 0 || t[0] >= w.Map.Width || t[1] >= w.Map.Height) continue;
+                if (floor && t[3] == 1)
+                {
+                    var under = w.Map[t[0], t[1]].Clone();
+                    under.TileId = noWalk;
+                    w.Map[t[0], t[1]] = under;
+                }
+                if (t[2] != batch || w.Map[t[0], t[1]].ObjType != 0) continue;
+                Entity wall = Entity.Resolve(w.Manager, "LH Main Wall");
+                wall.Move(t[0] + .5f, t[1] + .5f);
+                w.EnterWorld(wall);
+                walls.Add(wall);
+            }
         }
 
         public static T OrderOf<T>(Entity e) where T : class
@@ -164,7 +190,7 @@ namespace wServer.logic.behaviors
 
     internal class MarbleDefenderFight : Behavior
     {
-        public const double WakeRange = 12;
+        public const double WakeRange = 6;
         private enum Phase { Asleep, Waking, One, Two, Three }
 
         private static readonly int[][] Lines =
@@ -308,8 +334,6 @@ namespace wServer.logic.behaviors
                 {
                     foreach (var s in statues) if (s.Owner == world) world.LeaveWorld(s);
                 }));
-                var room = w as MarbleColossusRoom;
-                if (room != null) room.DefenderDied();
                 var halls = w as LostHalls;
                 if (halls != null) halls.OpenBossDoor();
             };
@@ -320,7 +344,7 @@ namespace wServer.logic.behaviors
 
     internal class MarbleColossusFight : Behavior
     {
-        public const double WakeRange = 12;
+        public const double WakeRange = 10;
 
         private enum P
         {
@@ -435,6 +459,7 @@ namespace wServer.logic.behaviors
             f.Clocks.Clear();
             f.Clocks.Add(new Every(1610, 1610, n => host.SetPresentationStyle(n < 3 ? "SetAlt" + (n + 2) : "", f.Time), 1610 * 4));
             f.Clocks.Add(new Every(6230, 3610, n => Marble.Flash(host, 0.6f, 20, 0xFFFFFF), 9840));
+            f.Clocks.Add(new Every(10060, 3000, n => { Marble.Seal(host.Owner, n + 1); f.Room.Sealed = n + 1; }, 16060));
             f.Clocks.Add(new Every(16060, 0, n => Go(host, f, P.Bulwark, f.Time)));
         }
 
@@ -1118,4 +1143,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

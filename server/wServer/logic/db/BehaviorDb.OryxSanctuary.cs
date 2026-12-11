@@ -162,8 +162,9 @@ namespace wServer.logic
                             new BeisaFanWall(9, 2000, 3600, false))),
                         BeisaStagger("P2", "Infinite", "Runts")),
                     BeisaCall("Falconers", "Falconers, strike from above!", "Together"),
-                    BeisaFixed("Together", 0, 400, Concat(Troops("Follow", "Fight", "Fight"),
+                    BeisaFixed("Together", 0, 400, Concat(Troops("Follow", "TrailMid", "Fight"),
                         new Taunt(true, "Everyone together!"),
+                        new FlashAfter(200, 0xff0000, 2.0, 1),
                         new BeisaTroops("O3B Birdman", 4),
                         new RoomOrbit(SanctuaryRoom.Beisa, -55, 5.2, 5),
                         new HpLessTransition(0.65, "Surround"))),
@@ -176,9 +177,9 @@ namespace wServer.logic
                         BeisaRandom("Disrupt", "P4", 0.40, Concat(Troops("PatrolHArrow", "PatrolV", "Fight"),
                             new Taunt(true, "Disrupt the opponent's movement!"),
                             new Follow(Sp(7.0), 30, 4),
-                            new BeisaShoot(7, 3, 120, BeisaAim.Turning, 200, 0, turn: 13.5),
-                            new BeisaShoot(8, 4, 90, BeisaAim.Nearest, 1000, 800),
-                            new BeisaShoot(8, 4, 90, BeisaAim.Nearest, 1000, 800, angleOffset: 45))),
+                            new BeisaShoot(7, 3, 120, BeisaAim.Heading, 200, 2000, angleOffset: 60),
+                            new BeisaShoot(8, 4, 92.5, BeisaAim.Nearest, 1000, 2810),
+                            new BeisaShoot(8, 4, 87.5, BeisaAim.Nearest, 1000, 2810))),
                         BeisaRandom("Dodge", "P4", 0.40, Concat(Troops("FollowKnives", "Edges", "Fight"),
                             new Taunt(true, "Dodge, parry, come on!"),
                             new Follow(Sp(4.5), 30, 5),
@@ -194,8 +195,9 @@ namespace wServer.logic
                             new BeisaFanWall(9, 2000, 3600, true))),
                         BeisaStagger("P4", "Disrupt", "Dodge", "Covered")),
                     BeisaCall("Assassins", "Assassins, formations!", "Steady"),
-                    BeisaFixed("Steady", 0, 400, Concat(Troops("Follow", "Fight", "Fight"),
+                    BeisaFixed("Steady", 0, 400, Concat(Troops("Follow", "TrailFar", "Fight"),
                         new Taunt(true, "Keep steady!"),
+                        new FlashAfter(200, 0xff0000, 2.0, 1),
                         new BeisaTroops("O3B Ninja", 4),
                         new RoomOrbit(SanctuaryRoom.Beisa, -54, 4.3, 4),
                         new HpLessTransition(0.35, "Charge"))),
@@ -233,7 +235,7 @@ namespace wServer.logic
             .Init("O3B Bird Bomb", Falcon(0.5, 1600, 3800, 5400))
             .Init("O3B Bird Chase", Falcon(5.0, 800, 3000, 4600))
             .Init("O3B Buff Banner", new State(new ConditionalEffect(ConditionEffectIndex.Invincible), new BannerAura(5),
-                new State("Stand", new TimedTransition(16200, "Gone")), new State("Gone", new Suicide())))
+                new State("Stand", new TimedTransition(13200, "Warn")), Timed("Warn", 3000, "Gone", new Flash(0xffffff, 1.0, 3)), new State("Gone", new Suicide())))
             .Init("O3B Big Buff Banner", new State(new ConditionalEffect(ConditionEffectIndex.Invincible), new BannerAura(15),
                 new State("Stand", new TimedTransition(16250, "Gone")), new State("Gone", new Suicide())));
 
@@ -256,55 +258,57 @@ namespace wServer.logic
             var arenaH = new double[] { -14, 0, 14, 0 };
             var arenaV = new double[] { 0, -14, 0, 14 };
             var square = new double[] { -8, -8, 8, -8, 8, 8, -8, 8 };
-            var edges = new double[] { -14, -14, 14, -14, 14, 14, -14, 14 };
             var zigzag = new double[] { -13, -4, -6, 4, 0, -4, 6, 4, 13, -4, 6, 4, 0, -4, -6, 4 };
             var states = new List<IStateChildren>();
             IStateChildren close = new Orbit(Sp(6), 3, 30, Beisa, radiusVariance: 1);
             IStateChildren near = new Orbit(Sp(4), 6, 30, Beisa, radiusVariance: 2);
             Func<string, IStateChildren[], State> st = (n, c) => new State(n, c);
+            IStateChildren behind = kind == "Brute" ? TroopChain.Behind(2.2, 1.2) : TroopChain.Behind(1.2, 1.45);
             switch (kind)
             {
                 case "Brute":
                     states.Add(st("Fight", new IStateChildren[] { near, new EliteShoot(5, 25, 4, 15, 1110) }));
-                    states.Add(st("Follow", new IStateChildren[] { close, new EliteShoot(5, 25, 4, 15, 1110) }));
-                    states.Add(st("PatrolH", new IStateChildren[] { new RoomPath(SanctuaryRoom.Beisa, 4, arenaH), new EliteShoot(0, 20, 1, 0, 400), new EliteShoot(9, 29, 3, 12, 2000, 1000) }));
-                    states.Add(st("Square", new IStateChildren[] { new RoomPath(SanctuaryRoom.Beisa, 4, square), new EliteShoot(5, 25, 1, 0, new Cooldown(600, 200)),
+                    states.Add(st("Follow", new IStateChildren[] { behind, new EliteShoot(5, 25, 4, 15, 1110) }));
+                    states.Add(st("PatrolH", new IStateChildren[] { behind, new EliteShoot(0, 20, 1, 0, 5000, 2000) }));
+                    states.Add(st("Square", new IStateChildren[] { TroopChain.Path(1.58, 1.25, 5.0, false, -4, -4, -4, 4, 4, 4, 4, -4), new EliteShoot(5, 25, 1, 0, new Cooldown(600, 200)),
                         new EliteShoot(9, 29, 1, 0, 2610), new EliteShoot(9, 29, 2, 20, 3010, 1300) }));
-                    states.Add(st("PatrolHArrow", new IStateChildren[] { new RoomPath(SanctuaryRoom.Beisa, 4, arenaH), new EliteShoot(3, 23, 3, 20, 1200) }));
-                    states.Add(st("FollowKnives", new IStateChildren[] { close, new EliteShoot(9, 29, 3, 40, 1000) }));
+                    states.Add(st("PatrolHArrow", new IStateChildren[] { TroopChain.Path(1.58, 1.25, 5.0, true, 0, 0, 14, 0, -14, 0), new EliteShoot(3, 23, 3, 20, 1200) }));
+                    states.Add(st("FollowKnives", new IStateChildren[] { behind, new EliteShoot(9, 29, 3, 40, 1000) }));
                     states.Add(st("ChaseKnives", new IStateChildren[] { new Follow(Sp(4), 30, 3), new EliteShoot(9, 29, 1, 0, 3010), new EliteShoot(9, 29, 2, 9, 3010, 1500) }));
-                    states.Add(st("FollowBleed", new IStateChildren[] { close, new EliteShoot(8, 28, 1, 0, 1200), new EliteShoot(8, 28, 1, 0, 1200, 200) }));
+                    states.Add(st("FollowBleed", new IStateChildren[] { behind, new EliteShoot(8, 28, 1, 0, 1200), new EliteShoot(8, 28, 1, 0, 1200, 200) }));
                     states.Add(st("CircleMid", new IStateChildren[] { new RoomOrbit(SanctuaryRoom.Beisa, -40, 6, 6), new EliteShoot(9, 29, 2, 10, 1400), new EliteShoot(9, 29, 2, 10, 1400, 200) }));
                     states.Add(st("PatrolHWall", new IStateChildren[] { new RoomPath(SanctuaryRoom.Beisa, 4, arenaH), new EliteShoot(9, 29, 2, 10, 1400), new EliteShoot(9, 29, 2, 10, 1400, 200) }));
                     break;
                 case "Falconer":
                     states.Add(st("Fight", new IStateChildren[] { near, new EliteShoot(0, 20, 1, 0, 700) }));
-                    states.Add(st("PatrolV", new IStateChildren[] { new RoomPath(SanctuaryRoom.Beisa, 4, arenaV), new EliteShoot(0, 20, 2, 10, 1000), new EliteShoot(1, 21, 1, 0, 1500, 700) }));
-                    states.Add(st("Edges", new IStateChildren[] { new RoomPath(SanctuaryRoom.Beisa, 10, edges), new EliteShoot(0, 20, 1, 0, 2000),
-                        new FalconToss("O3B Bird Bomb", FalconToss.How.Picture, 1600, 999999, 6400) }));
-                    states.Add(st("FollowFalcons", new IStateChildren[] { close, new FalconToss("O3B Bird Bomb", FalconToss.How.Picture, 2000, new Cooldown(3800, 600), 2000) }));
+                    states.Add(st("TrailMid", new IStateChildren[] { TroopChain.Behind(6.0, 1.5), new EliteShoot(0, 20, 1, 0, 700) }));
+                    states.Add(st("TrailFar", new IStateChildren[] { TroopChain.Behind(9.0, 1.5), new EliteShoot(0, 20, 1, 0, 700) }));
+                    states.Add(st("PatrolV", new IStateChildren[] { TroopChain.Path(2.0, 1.5, 6.25, true, 0, 0, 0, 14, 0, -14), new EliteShoot(0, 20, 2, 10, 1000), new EliteShoot(1, 21, 1, 0, 1500, 700) }));
+                    states.Add(st("Edges", new IStateChildren[] { TroopChain.Path(2.0, 1.5, 10, false, -16, -16, -16, 16, 16, 16, 16, -16), new EliteShoot(0, 20, 1, 0, 2000),
+                        new FalconToss("O3B Bird Bomb", FalconToss.How.Inward, 1600, 999999, 6400, 3.5, 24.1) }));
+                    states.Add(st("FollowFalcons", new IStateChildren[] { behind, new FalconToss("O3B Bird Bomb", FalconToss.How.NearBeisa, 2000, new Cooldown(3800, 600), 2000, 2.3, 5.9) }));
                     states.Add(st("PatrolSilver", new IStateChildren[] { new RoomPath(SanctuaryRoom.Beisa, 4, square), new EliteShoot(1, 21, 4, 45, 2010),
                         new FalconToss("O3B Bird Chase", FalconToss.How.Release, 0, 7400, 6400) }));
                     states.Add(st("ZigZag", new IStateChildren[] { new RoomPath(SanctuaryRoom.Beisa, 4, zigzag), new EliteShoot(2, 22, 2, 20, 2410), new EliteShoot(2, 22, 2, 20, 2410, 200) }));
-                    states.Add(st("FollowBlue", new IStateChildren[] { close, new EliteShoot(0, 20, 3, 30, 1000),
+                    states.Add(st("FollowBlue", new IStateChildren[] { behind, new EliteShoot(0, 20, 3, 30, 1000),
                         new FalconToss("O3B Bird Bomb", FalconToss.How.Gold, 1600, new Cooldown(4500, 500), 3000) }));
                     break;
                 default:
                     states.Add(st("Fight", new IStateChildren[] { near, new EliteShoot(1, 11, 3, 120, 2000) }));
                     states.Add(st("Rush", new IStateChildren[] { near, new EliteShoot(1, 11, 5, 72, 1400) }));
-                    states.Add(st("CircleMid", new IStateChildren[] { new RoomOrbit(SanctuaryRoom.Beisa, -40, 6, 6), new EliteShoot(1, 11, 4, 90, 2000) }));
+                    states.Add(st("CircleMid", new IStateChildren[] { TroopChain.Circle(2.0, 2.0, 3.6, -90), new EliteShoot(1, 11, 4, 90, 2000) }));
                     states.Add(st("Follow", new IStateChildren[] { close, new EliteShoot(1, 11, 2, 75, 2010) }));
                     states.Add(st("PatrolV", new IStateChildren[] { new RoomPath(SanctuaryRoom.Beisa, 4, arenaV), new EliteShoot(0, 10, 2, 15, 1000) }));
                     break;
             }
-            states.Add(new State("Dazed", new Wander(Sp(1.5)),
+            states.Add(new State("Dazed", new Wander(Sp(1.5)), new Flash(0x000000, 1.0, 3),
                 new ConditionalEffect(ConditionEffectIndex.Dazed), new ConditionalEffect(ConditionEffectIndex.Unstable), new TimedTransition(6000, "Fight")));
             states.Add(new State("Die", new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                new State("Wander", new Wander(Sp(1.5)), new Flash(0xffffffff, 0.2, 10), new TimedTransition(2300, "Burst")),
+                new State("Wander", new Wander(Sp(1.5)), new Flash(0xffffff, 0.8, 3), new TimedTransition(2300, "Burst")),
                 Timed("Burst", 200, "Dead", new Shoot(30, 6, 60, projectileIndex: 0, fixedAngle: 0, coolDown: 999999)),
                 new State("Dead", new Suicide())));
-            return new State(Concat(new IStateChildren[] { new EliteGhost(0.1) }, states.ToArray()));
+            return new State(Concat(new IStateChildren[] { new EliteGhost(0.1), new BeisaBannerFlash(false) }, states.ToArray()));
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

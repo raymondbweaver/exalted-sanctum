@@ -1252,6 +1252,7 @@ namespace wServer.logic
             )
             .Init("Carboniferous Dragonfly",
                 new State(
+                    new SpawnOnDeath("Lair of Draconis Portal", PortalHeavy),
                     new State("Look",
                         Roam(0.14),
                         new Shoot(1, 1, projectileIndex: 2, fixedAngle: 0, coolDown: 200),
@@ -1464,6 +1465,7 @@ namespace wServer.logic
             )
             .Init("Floral Dragon",
                 new State(
+                    new SpawnOnDeath("Lair of Draconis Portal", PortalHeavy),
                     new Prioritize(new Follow(0.587, 10, 2.5, skip: 0.55), Home(0.1), new Wander(0.1)),
                     new BombPattern(4, new[] { 5.0 }, 3, 160, 0xFF0000, 3200, startAngle: 45, delayMs: 1600,
                         effect: ConditionEffectIndex.Unstable, effectMs: 2000, maxRange: 9, aimed: true),
@@ -1620,6 +1622,7 @@ namespace wServer.logic
             )
             .Init("Tundra Dragon",
                 new State(
+                    new SpawnOnDeath("Lair of Draconis Portal", PortalHero),
                     Chase(0.227, 5, 12, 0.047),
                     new State("Pick", new RandomTransition(0, "Short", "Mid", "Long")),
                     new State("Short", Concat(TundraShapes.DragonBarrage(), new TimedTransition(1400, "Pause"))),
@@ -1715,4 +1718,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

@@ -1089,8 +1089,8 @@ m 2400 6.32 -0.89
 m 2600 6.32 -0.89
 boss Tomb Attacker
 phase 0 100 0 23458
+h 99 Impudence! I am an immortal, I needn't take you seriously.
 s 200 YOU HAVE AWAKENED US!
-s 8619 Impudence! I am an immortal, I needn't take you seriously.
 v 5607 0 6 60 f 270.0
 v 8619 3 20 18 f 270.0
 v 9619 3 20 18 f 270.0
@@ -1707,4 +1707,4 @@ m 3400 -5.68 -2.98
 m 3600 -5.68 -2.98
 m 3800 -5.68 -2.98
 m 4000 -5.68 -2.98
-# Last modified by raymond at 11:41 AM EST December 8th, 2026
+# Last modified by raymond at 7:11 PM EST December 10th, 2026

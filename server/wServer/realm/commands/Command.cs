@@ -17,6 +17,7 @@ namespace wServer.realm.commands
 
         public string CommandName { get; private set; }
         public int PermissionLevel { get; private set; }
+        public virtual bool LogsText { get { return PermissionLevel > 0; } }
 
         protected abstract bool Process(Player player, RealmTime time, string args);
 
@@ -38,11 +39,13 @@ namespace wServer.realm.commands
             return true;
         }
 
+        protected virtual bool OpenBelowRank(Player player) { return false; }
+
         public bool Execute(Player player, RealmTime time, string args)
         {
             if (player.Paused && !(this is PauseCommand))
                 return false;
-            if (!HasPermission(player))
+            if (!HasPermission(player) && !OpenBelowRank(player))
             {
                 player.SendInfo("You are not an admin");
                 return false;
@@ -112,9 +115,9 @@ namespace wServer.realm.commands
                 player.SendError("Unrecognized command: " + Printable(cmd, 32));
                 return false;
             }
-            log.InfoFormat("[Command] <{0}> {1}", Printable(player.Name ?? "", 40), command.PermissionLevel > 0 ? Printable(text, 300) : "/" + command.CommandName);
+            log.InfoFormat("[Command] <{0}> {1}", Printable(player.Name ?? "", 40), command.LogsText ? Printable(text, 300) : "/" + command.CommandName);
             return command.Execute(player, time, args);
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

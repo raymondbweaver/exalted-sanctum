@@ -76,14 +76,12 @@ namespace wServer.realm.worlds
             if (Running || resetDots.Count > 0) return false;
             int? na = Operand(0), nb = Operand(1);
             if (na == null || nb == null) return false;
-            long oa = na.Value, ob = nb.Value;
+            int r;
+            if (Compute(na.Value, Operator, nb.Value, out r) != null) return false;
             op = Operator;
-            long lo = op == Op.Add || op == Op.Subtract ? -32768 : -65536, hi = op == Op.Add || op == Op.Subtract ? 32767 : 65535;
-            if (oa < lo || oa > hi || ob < lo || ob > hi) return false;
-            if ((op == Op.Divide || op == Op.Remainder) && ob == 0) return false;
-            long r = op == Op.Add ? oa + ob : op == Op.Subtract ? oa - ob : op == Op.Multiply ? oa * ob : op == Op.Divide ? oa / ob : oa % ob;
-            if (r < lo || r > hi) return false;
-            a = (int)oa; b = (int)ob; result = (int)r;
+            a = na.Value; b = nb.Value; result = r;
+            ChatterTidy();
+            ChatterStages = ChatterLines = ChatterBeams = ChatterMade = ChatterBits = 0;
             Running = true;
             oneConverted = false;
             LastStage = "start";
@@ -102,6 +100,19 @@ namespace wServer.realm.worlds
             });
             After(540, () => Say(startSignal, "Awaiting Reset!"));
             return true;
+        }
+
+        internal static string Compute(long oa, Op op, long ob, out int result)
+        {
+            result = 0;
+            bool addSub = op == Op.Add || op == Op.Subtract;
+            long lo = addSub ? -32768 : -65536, hi = addSub ? 32767 : 65535;
+            if (oa < lo || oa > hi || ob < lo || ob > hi) return "range";
+            if ((op == Op.Divide || op == Op.Remainder) && ob == 0) return "zero";
+            long r = op == Op.Add ? oa + ob : op == Op.Subtract ? oa - ob : op == Op.Multiply ? oa * ob : op == Op.Divide ? oa / ob : oa % ob;
+            if (r < lo || r > hi) return "range";
+            result = (int)r;
+            return null;
         }
 
         private Stage NewStage(string name, float x, float y, double r, string border, Rect rect, double length)
@@ -137,15 +148,13 @@ namespace wServer.realm.worlds
         internal void SetRow(int side, float y, int value)
         {
             float x0 = side == 0 ? 81.5f : 119.5f;
-            for (int i = 0; i < 16; i++)
-            {
-                float x = x0 - 2 * i;
-                bool on = ((value >> i) & 1) != 0;
-                var t = Part(BitTrue, x, y);
-                var f = Part(BitFalse, x, y);
-                if (on && t == null) { Unlay(BitFalse, x, y); Lay(BitTrue, x, y); }
-                if (!on && f == null) { Unlay(BitTrue, x, y); Lay(BitFalse, x, y); }
-            }
+            for (int i = 0; i < 16; i++) SetBit(x0 - 2 * i, y, ((value >> i) & 1) != 0);
+        }
+
+        internal void SetBit(float x, float y, bool on)
+        {
+            if (on && Part(BitTrue, x, y) == null) { Unlay(BitFalse, x, y); Lay(BitTrue, x, y); }
+            if (!on && Part(BitFalse, x, y) == null) { Unlay(BitTrue, x, y); Lay(BitFalse, x, y); }
         }
 
         private const string BitTrue = "TM Generic Bit Visual True", BitFalse = "TM Generic Bit Visual False";
@@ -189,6 +198,7 @@ namespace wServer.realm.worlds
             At(s, 141650, () => SetRow(0, 56.5f, a));
             At(s, 154310, () => { Say(masterA, "DigitModuleDone"); Say(masterA, "Value has been loaded!"); });
             At(s, 157750, () => { BorderOff(s); Converted(); });
+            Chatter(s, "read A", a == 3);
             return s;
         }
 
@@ -207,6 +217,7 @@ namespace wServer.realm.worlds
             At(s, 102920, () => SetRow(1, 56.5f, b));
             At(s, 115470, () => { Say(masterB, "DigitModuleDone"); Say(masterB, "Value has been loaded!"); });
             At(s, 118900, () => { BorderOff(s); Converted(); });
+            Chatter(s, "read B", b == 2);
             return s;
         }
 
@@ -254,6 +265,7 @@ namespace wServer.realm.worlds
                 Open(Module());
             });
             At(s, 17720, () => Say(enableOverseer, "Awaiting Reset!"));
+            Chatter(s, "decimal", CapturesRun);
             return s;
         }
 
@@ -269,6 +281,7 @@ namespace wServer.realm.worlds
             At(s, 4670, () => SetRow(SideOf(op), RowsOf(op)[0], result));
             At(s, 28030, () => BorderOff(s));
             At(s, 28230, () => { Say(bpCopy, "Require player nearby to proceed"); Open(Copy()); });
+            Chatter(s, "module", CapturesRun);
             return s;
         }
 
@@ -286,6 +299,7 @@ namespace wServer.realm.worlds
                 Say(copyOverseer, "Awaiting Reset!");
                 Open(Binary());
             });
+            Chatter(s, "copy", CapturesRun);
             return s;
         }
 
@@ -345,6 +359,7 @@ namespace wServer.realm.worlds
             At(s, last + 8320, () => { Say(enabler, "Zero"); Say(enabler, "Done"); });
             At(s, last + 22420, () => { Say(enabler, "CopyDone"); Say(enabler, "CopyDone"); });
             At(s, last + 22620, () => { BorderOff(s); Remove(carriage); Remove(enabler); Reset(); });
+            Chatter(s, "binary", result == 1);
             return s;
         }
 
@@ -365,7 +380,10 @@ namespace wServer.realm.worlds
             for (int i = 0; i < 13; i++) ResetDot(BlockerSpots[i][0], BlockerSpots[i][1], i);
             After(610, () => Say(outputSign, Minus[2] ? "True" : "False"));
             After(2040, () => { Say(copyOverseer, "Idle"); Say(transferOverseer, "Idle"); });
+            ChatterAfterReset(result == 1);
         }
+
+        private bool CapturesRun { get { return a == 3 && b == 2 && op == Op.Subtract; } }
 
         private void ResetDot(float x, float y, int blocker)
         {
@@ -418,4 +436,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

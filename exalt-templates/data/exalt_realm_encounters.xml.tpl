@@ -1,12 +1,450 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Objects>
-  <!--@exalt Object id="Legion General" type="0x5dc5" from="encounters" sha="d609f4bf" -->
-  <!--@exalt Object id="Legion Footsoldier" type="0x5dc6" from="encounters" sha="f81b26c4" -->
-  <!--@exalt Object id="Legion Major" type="0x5dc7" from="encounters" sha="80743387" -->
+  <Object id="Legion General" type="0x5dc5">
+    <Enemy />
+    <Class>Character</Class>
+    <DisplayId>Legion General</DisplayId>
+    <AnimatedTexture>
+      <File>Rookie_24x24</File>
+      <Index>1</Index>
+    </AnimatedTexture>
+    <Portrait>
+      <AnimatedTexture>
+        <File>Rookie_24x24</File>
+        <Index>1</Index>
+      </AnimatedTexture>
+    </Portrait>
+    <RandomTexture>
+      <AnimatedTexture>
+        <File>Rookie_24x24</File>
+        <Index>1</Index>
+      </AnimatedTexture>
+      <AnimatedTexture>
+        <File>Rookie_24x24</File>
+        <Index>2</Index>
+      </AnimatedTexture>
+      <AnimatedTexture>
+        <File>Rookie_24x24</File>
+        <Index>3</Index>
+      </AnimatedTexture>
+      <AnimatedTexture>
+        <File>Rookie_24x24</File>
+        <Index>4</Index>
+      </AnimatedTexture>
+    </RandomTexture>
+    <HitSound>monster/minion_of_oryx_hit</HitSound>
+    <DeathSound>monster/minion_of_oryx_death</DeathSound>
+    <CustomHitbox x="0" y="0" scale="2.0" />
+    <Size>130</Size>
+    <ShadowSize>100</ShadowSize>
+    <MaxHitPoints>90000</MaxHitPoints>
+    <Defense>50</Defense>
+    <Exp>25000</Exp>
+    <BXP>75000</BXP>
+    <RealmScore>2000</RealmScore>
+    <TrackLoot />
+    <Encounter terrain="Abandoned" aliveMax="1" />
+    <Color>0x8F04A8</Color>
+    <MinimapIcon piece="Boss" />
+    <Hero />
+    <Level>20</Level>
+    <Quest />
+    <HealthBarBoss />
+    <God />
+    <StasisImmune />
+    <ParalyzeImmune />
+    <PetrifyImmune />
+    <AlwaysPositiveHealth />
+    <KeepDamageRecord />
+    <Labels>ENEMY,ENCOUNTER,QUEST,ADEPT_ENCOUNTER</Labels>
+    <Projectile id="0">
+      <ObjectId>O3 Exalted Big Bolt</ObjectId>
+      <Damage>180</Damage>
+      <Speed>20</Speed>
+      <Size>140</Size>
+      <LifetimeMS>3000</LifetimeMS>
+      <MultiHit />
+      <Acceleration>20</Acceleration>
+      <AccelerationDelay>0</AccelerationDelay>
+      <SpeedClamp>50</SpeedClamp>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>O3 White Big Spinner MRot</ObjectId>
+      <Damage>120</Damage>
+      <Speed>40</Speed>
+      <Size>100</Size>
+      <LifetimeMS>3000</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="4">Exposed</ConditionEffect>
+    </Projectile>
+    <Projectile id="2">
+      <ObjectId>O3 Exalted Big Wave</ObjectId>
+      <Damage>100</Damage>
+      <Speed>35</Speed>
+      <Size>130</Size>
+      <LifetimeMS>3000</LifetimeMS>
+      <MultiHit />
+      <ArmorPiercing />
+    </Projectile>
+    <Projectile id="3">
+      <ObjectId>O3 White Big Bash</ObjectId>
+      <Damage>120</Damage>
+      <Speed>50</Speed>
+      <Size>110</Size>
+      <LifetimeMS>2000</LifetimeMS>
+      <ConditionEffect duration="4">Weak</ConditionEffect>
+    </Projectile>
+    <Projectile id="4">
+      <ObjectId>O3 Red Big Spike</ObjectId>
+      <Damage>80</Damage>
+      <Speed>50</Speed>
+      <Size>140</Size>
+      <LifetimeMS>3200</LifetimeMS>
+      <FaceDir />
+      <Boomerang />
+      <ArmorPiercing />
+    </Projectile>
+    <Projectile id="5">
+      <ObjectId>O3 Red Big Spike</ObjectId>
+      <Damage>80</Damage>
+      <Speed>40</Speed>
+      <Size>140</Size>
+      <LifetimeMS>4000</LifetimeMS>
+      <FaceDir />
+      <Boomerang />
+      <ArmorPiercing />
+    </Projectile>
+    <Projectile id="6">
+      <ObjectId>O3 Red Big Spike</ObjectId>
+      <Damage>80</Damage>
+      <Speed>30</Speed>
+      <Size>140</Size>
+      <LifetimeMS>5300</LifetimeMS>
+      <FaceDir />
+      <Boomerang />
+      <ArmorPiercing />
+    </Projectile>
+    <Projectile id="7">
+      <ObjectId>O3 Red Big Spike</ObjectId>
+      <Damage>80</Damage>
+      <Speed>20</Speed>
+      <Size>140</Size>
+      <LifetimeMS>8000</LifetimeMS>
+      <FaceDir />
+      <Boomerang />
+      <ArmorPiercing />
+    </Projectile>
+    <Projectile id="8">
+      <ObjectId>LOD White Shot</ObjectId>
+      <Damage>120</Damage>
+      <Speed>50</Speed>
+      <Size>120</Size>
+      <LifetimeMS>1600</LifetimeMS>
+    </Projectile>
+    <Projectile id="9">
+      <ObjectId>Ogmur Shield</ObjectId>
+      <Damage>150</Damage>
+      <Speed>45</Speed>
+      <Size>150</Size>
+      <LifetimeMS>700</LifetimeMS>
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+      <ConditionEffect duration="4">Armor Broken</ConditionEffect>
+    </Projectile>
+    <Projectile id="10">
+      <ObjectId>O3 White Stab</ObjectId>
+      <Damage>150</Damage>
+      <Speed>55</Speed>
+      <Size>120</Size>
+      <LifetimeMS>2000</LifetimeMS>
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="11">
+      <ObjectId>O3 Exalted Wheel MRot</ObjectId>
+      <Damage>160</Damage>
+      <Speed>40</Speed>
+      <Size>120</Size>
+      <LifetimeMS>4000</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="4">Exposed</ConditionEffect>
+    </Projectile>
+    <Projectile id="12">
+      <ObjectId>Mike's Gilded Arrow</ObjectId>
+      <Damage>100</Damage>
+      <Speed>60</Speed>
+      <Size>120</Size>
+      <LifetimeMS>2000</LifetimeMS>
+      <ArmorPiercing />
+      <MultiHit />
+      <ConditionEffect duration="3">Exposed</ConditionEffect>
+    </Projectile>
+    <Projectile id="13">
+      <ObjectId>Gilded Arrow</ObjectId>
+      <Damage>50</Damage>
+      <Speed>40</Speed>
+      <Size>110</Size>
+      <LifetimeMS>5000</LifetimeMS>
+      <ArmorPiercing />
+      <MultiHit />
+    </Projectile>
+    <Projectile id="14">
+      <ObjectId>O3 White Glaive</ObjectId>
+      <Damage>140</Damage>
+      <Speed>40</Speed>
+      <Size>110</Size>
+      <LifetimeMS>3000</LifetimeMS>
+      <Acceleration>-20</Acceleration>
+      <AccelerationDelay>0</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="15">
+      <ObjectId>O3 White Big Bolt</ObjectId>
+      <Damage>100</Damage>
+      <Speed>70</Speed>
+      <Size>160</Size>
+      <LifetimeMS>2000</LifetimeMS>
+      <ConditionEffect duration="3">Slowed</ConditionEffect>
+      <ArmorPiercing />
+    </Projectile>
+    <Projectile id="16">
+      <ObjectId>O3 Exalted Bolt</ObjectId>
+      <Damage>130</Damage>
+      <Speed>40</Speed>
+      <Size>120</Size>
+      <LifetimeMS>5000</LifetimeMS>
+      <ConditionEffect duration="3">Slowed</ConditionEffect>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="17">
+      <ObjectId>O3 White Missile</ObjectId>
+      <Damage>100</Damage>
+      <Speed>60</Speed>
+      <Size>130</Size>
+      <LifetimeMS>3000</LifetimeMS>
+      <ConditionEffect duration="4">Armor Broken</ConditionEffect>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="18">
+      <ObjectId>O3 Black Bolt</ObjectId>
+      <Damage>100</Damage>
+      <Speed>45</Speed>
+      <Size>120</Size>
+      <LifetimeMS>3000</LifetimeMS>
+      <ConditionEffect duration="3">Bleeding</ConditionEffect>
+    </Projectile>
+    <Projectile id="19">
+      <ObjectId>O3 Black Bolt</ObjectId>
+      <Damage>100</Damage>
+      <Speed>55</Speed>
+      <Size>120</Size>
+      <LifetimeMS>3000</LifetimeMS>
+      <ConditionEffect duration="3">Bleeding</ConditionEffect>
+    </Projectile>
+    <Projectile id="20">
+      <ObjectId>O3 Black Bolt</ObjectId>
+      <Damage>100</Damage>
+      <Speed>65</Speed>
+      <Size>120</Size>
+      <LifetimeMS>3000</LifetimeMS>
+      <ConditionEffect duration="3">Bleeding</ConditionEffect>
+    </Projectile>
+    <Projectile id="21">
+      <ObjectId>O3 White Glaive</ObjectId>
+      <Damage>140</Damage>
+      <Speed>40</Speed>
+      <Size>100</Size>
+      <LifetimeMS>3000</LifetimeMS>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>0</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="22">
+      <ObjectId>O3 Exalted Wheel FRot</ObjectId>
+      <Damage>150</Damage>
+      <Speed>0</Speed>
+      <Size>120</Size>
+      <LifetimeMS>4000</LifetimeMS>
+      <ConditionEffect duration="3">Bleeding</ConditionEffect>
+    </Projectile>
+    <SoulboundDust threshold="0.002" prob="1" dustMin="5" dustMax="15" seasonalBonus="0.15">redDust</SoulboundDust>
+  </Object>
+  <Object id="Legion Footsoldier" type="0x5dc6">
+    <DisplayId>Legion Footsoldier</DisplayId>
+    <Enemy />
+    <Class>Character</Class>
+    <RandomTexture>
+      <AnimatedTexture>
+        <File>Rookie_16x16</File>
+        <Index>30</Index>
+      </AnimatedTexture>
+      <AnimatedTexture>
+        <File>Rookie_16x16</File>
+        <Index>31</Index>
+      </AnimatedTexture>
+      <AnimatedTexture>
+        <File>Rookie_16x16</File>
+        <Index>32</Index>
+      </AnimatedTexture>
+    </RandomTexture>
+    <HitSound>monster/minion_of_oryx_hit</HitSound>
+    <DeathSound>monster/minion_of_oryx_death</DeathSound>
+    <Size>120</Size>
+    <MaxHitPoints>6250</MaxHitPoints>
+    <Defense>40</Defense>
+    <Exp>40</Exp>
+    <BXP>200</BXP>
+    <StasisImmune />
+    <ParalyzeImmune />
+    <PetrifyImmune />
+    <SlowImmune />
+    <Color>0xCFB53B</Color>
+    <Projectile id="0">
+      <ObjectId>O3 Claymore</ObjectId>
+      <Damage>110</Damage>
+      <Speed>50</Speed>
+      <Size>110</Size>
+      <LifetimeMS>2000</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="3">Exposed</ConditionEffect>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>O3 Red Big Wave</ObjectId>
+      <Damage>110</Damage>
+      <Speed>30</Speed>
+      <Size>120</Size>
+      <LifetimeMS>1500</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="2">Stunned</ConditionEffect>
+      <ConditionEffect duration="2">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="2">
+      <ObjectId>O3 White Slash</ObjectId>
+      <Damage>90</Damage>
+      <Speed>60</Speed>
+      <Size>110</Size>
+      <LifetimeMS>1500</LifetimeMS>
+      <ConditionEffect duration="3">Armor Broken</ConditionEffect>
+    </Projectile>
+    <Projectile id="3">
+      <ObjectId>O3 Blue Spear</ObjectId>
+      <Damage>120</Damage>
+      <Speed>60</Speed>
+      <Size>100</Size>
+      <LifetimeMS>2000</LifetimeMS>
+      <ConditionEffect duration="2">Slowed</ConditionEffect>
+    </Projectile>
+  </Object>
+  <Object id="Legion Major" type="0x5dc7">
+    <DisplayId>Legion Major</DisplayId>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>32</Index>
+    </AnimatedTexture>
+    <HitSound>monster/minion_of_oryx_hit</HitSound>
+    <DeathSound>monster/minion_of_oryx_death</DeathSound>
+    <Size>130</Size>
+    <MaxHitPoints>12500</MaxHitPoints>
+    <Defense>50</Defense>
+    <Exp>40</Exp>
+    <BXP>200</BXP>
+    <StasisImmune />
+    <ParalyzeImmune />
+    <PetrifyImmune />
+    <SlowImmune />
+    <StunImmune />
+    <Color>0xFE4B03</Color>
+    <Projectile id="0">
+      <ObjectId>O3 White Bolt</ObjectId>
+      <Damage>120</Damage>
+      <Speed>45</Speed>
+      <Size>100</Size>
+      <LifetimeMS>2000</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="3">Exposed</ConditionEffect>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>O3 White Big Star SRot</ObjectId>
+      <Damage>150</Damage>
+      <Speed>45</Speed>
+      <Size>130</Size>
+      <LifetimeMS>2500</LifetimeMS>
+      <ConditionEffect duration="1">Paralyzed</ConditionEffect>
+    </Projectile>
+    <Projectile id="2">
+      <ObjectId>O3 Red Big Missile</ObjectId>
+      <Damage>110</Damage>
+      <Speed>30</Speed>
+      <Size>120</Size>
+      <LifetimeMS>6000</LifetimeMS>
+      <ArmorPiercing />
+      <MultiHit />
+    </Projectile>
+    <Projectile id="3">
+      <ObjectId>Gilded Arrow</ObjectId>
+      <Damage>90</Damage>
+      <Speed>60</Speed>
+      <Size>110</Size>
+      <LifetimeMS>2000</LifetimeMS>
+      <ArmorPiercing />
+      <MultiHit />
+      <ConditionEffect duration="3">Exposed</ConditionEffect>
+    </Projectile>
+  </Object>
   <!--@exalt Object id="Legion Spear" type="0x5dba" from="encounters" sha="6f31d7b2" -->
   <!--@exalt Object id="Legion Spear Telegraph" type="0x5dbf" from="encounters" sha="8edae281" -->
   <!--@exalt Object id="Legion Centre Anchor" type="0x5dca" from="encounters" sha="28d748e2" -->
-  <!--@exalt Object id="New Cube God" type="0x55f9" from="encounters" sha="e9207551" -->
+  <Object type="0x55f9" id="New Cube God">
+    <Class>Character</Class>
+    <DisplayId>Cube God</DisplayId>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>10</Index>
+    </AnimatedTexture>
+    <HitSound>monster/cubes_hit</HitSound>
+    <DeathSound>monster/cubes_death</DeathSound>
+    <CustomHitbox x="0" y="0" scale="2.0" />
+    <Size>120</Size>
+    <MaxHitPoints>45000</MaxHitPoints>
+    <Exp>25000</Exp>
+    <BXP>75000</BXP>
+    <Hero />
+    <RealmScore>2000</RealmScore>
+    <Quest />
+    <HealthBarBoss />
+    <God />
+    <KeepDamageRecord />
+    <Encounter terrain="SpriteForest" aliveMax="1" />
+    <Color>0x8F04A8</Color>
+    <MinimapIcon piece="Boss" />
+    <TrackLoot />
+    <StasisImmune />
+    <PetrifyImmune />
+    <Level>20</Level>
+    <Cube />
+    <Projectile id="0">
+      <ObjectId>Dark Blue Magic</ObjectId>
+      <Speed>100</Speed>
+      <Damage>100</Damage>
+      <LifetimeMS>2400</LifetimeMS>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Blue Bolt</ObjectId>
+      <Speed>80</Speed>
+      <Damage>150</Damage>
+      <LifetimeMS>2500</LifetimeMS>
+    </Projectile>
+    <Defense>40</Defense>
+    <Enemy />
+    <SoulboundDust threshold="0.002" prob="1" dustMin="5" dustMax="15" seasonalBonus="0.15">greenDust</SoulboundDust>
+    <KillStat stat="CubeKills" />
+    <KillStat stat="EncounterKills" />
+    <KillStat stat="GodKills" />
+    <DamageBasedXP />
+    <Labels>ENCOUNTER,Cube God,ADEPT_ENCOUNTER</Labels>
+  </Object>
   <!--@exalt Object id="New Cube Overseer" type="0x55fa" from="encounters" sha="1c515a7b" -->
   <!--@exalt Object id="New Cube Defender" type="0x55fb" from="encounters" sha="47c82efa" -->
   <!--@exalt Object id="New Cube Blaster" type="0x55fc" from="encounters" sha="11717f0d" -->
@@ -165,4 +603,4 @@
   <!--@exalt Object id="Villager Gold Sword" type="0x81eb" from="theShattersObjects" sha="3ee5d468" -->
   <!--@exalt Object id="steamworks Fire Shield" type="0xc0e2" from="steamworksObjects" sha="e99d72a4" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

@@ -12,5 +12,16 @@
 <!--@exalt Object id="The Tavern Portal" type="0x4550" from="rollerRinkObjects" sha="665bdb0b" -->
 <!--@exalt Object id="Toxic Sewers Portal" type="0x23e" from="portals" sha="3539f434" -->
 <!--@exalt Object id="Woodland Labyrinth" type="0x075c" from="portals" sha="e63de866" -->
+<Object type="0x727e" id="The Shatters">
+    <DisplayId>The Shatters</DisplayId>
+    <Class>Portal</Class>
+    <IntergamePortal />
+    <DungeonPortal />
+    <DungeonName>The Shatters</DungeonName>
+    <Texture>
+      <File>theShattersObjects8x8</File>
+      <Index>0x00</Index>
+    </Texture>
+  </Object>
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

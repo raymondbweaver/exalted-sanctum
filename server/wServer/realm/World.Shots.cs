@@ -31,7 +31,7 @@ namespace wServer.realm
                 if (owner != null && !p.HasOnClient(owner))
                 {
                     if (reach < 0) reach = Reach(owner, ms.BulletType, out life);
-                    if ((float)Math.Sqrt(d2) - reach <= p.SightRadiusNow + 1) p.BringForShot(owner, life, reach);
+                    if ((float)Math.Sqrt(d2) - reach <= p.SightRadiusNow + 1 && p.MayBringForShot(owner)) p.BringForShot(owner, life, reach);
                 }
                 p.Client.SendPacket(ms);
                 TickProfile.VolleysSent++;
@@ -64,4 +64,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

@@ -33,6 +33,7 @@ namespace wServer.realm.commands
             var b = new StringBuilder("VOID");
             b.AppendFormat(" mid={0},{1} shrinks={2} split1={3} split2={4} orbit={5:0.0} down={6}", TheVoid.MidX, TheVoid.MidY, v.Shrinks,
                 v.Split1 ? 1 : 0, v.Split2 ? 1 : 0, v.Orbit, v.Fight.Down);
+            b.AppendFormat(" entered={0}", v.EnteredWith.Count == 0 ? "-" : string.Join("+", v.EnteredWith).Replace(" ", ""));
             var boss = v.Enemies.Values.FirstOrDefault(e => e.ObjectDesc != null && e.ObjectDesc.ObjectId == "LH Void Entity");
             if (boss == null) b.Append(" boss=none");
             else
@@ -75,4 +76,4 @@ namespace wServer.realm.commands
 
 }
 #endif
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

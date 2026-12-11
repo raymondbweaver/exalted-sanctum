@@ -27,11 +27,31 @@
     <Missing>Mythical ST Shard</Missing>
     <Missing>Mystery ST Shard</Missing>
   </Chest>
-  <Chest id="Advanced Ability Selection Chest" kind="choose" wiki="advanced-ability-selection-chest">
-    <Missing>Tier 5 Abilities (SB)</Missing>
+  <Chest id="Advanced Ability Selection Chest" kind="choose" wiki="advanced-ability-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor (#1331, #1299); abilities by the same rule, not captured">
+    <Item>Cloak of Endless Twilight (SB)</Item>
+    <Item>Golden Quiver (SB)</Item>
+    <Item>Magic Nova Spell (SB)</Item>
+    <Item>Tome of Divine Favor (SB)</Item>
+    <Item>Golden Helm (SB)</Item>
+    <Item>Mithril Shield (SB)</Item>
+    <Item>Seal of the Holy Warrior (SB)</Item>
+    <Item>Nightwing Venom (SB)</Item>
+    <Item>Lifedrinker Skull (SB)</Item>
+    <Item>Dragonstalker Trap (SB)</Item>
+    <Item>Banishment Orb (SB)</Item>
+    <Item>Prism of Phantoms (SB)</Item>
+    <Item>Scepter of Skybolts (SB)</Item>
+    <Item>Ice Star (SB)</Item>
+    <Item>Jade-Imbued Wakizashi (SB)</Item>
+    <Item>Regal Lute (SB)</Item>
+    <Item>Monarch Mace (SB)</Item>
+    <Item>Serpentine Sheath (SB)</Item>
+    <Item>Sigil of the Boar (SB)</Item>
   </Chest>
-  <Chest id="Advanced Armor Selection Chest" kind="choose" wiki="advanced-armor-selection-chest">
-    <Missing>Tier 12 Armor (SB)</Missing>
+  <Chest id="Advanced Armor Selection Chest" kind="choose" wiki="advanced-armor-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor (#1331, #1299)">
+    <Item>Hydra Skin Armor (SB)</Item>
+    <Item>Robe of the Grand Sorcerer (SB)</Item>
+    <Item>Acropolis Armor (SB)</Item>
   </Chest>
   <Chest id="Advanced Ring Chest" kind="random" wiki="advanced-ring-chest" odds="unknown">
     <Item>Ring of Exalted Health (SB)</Item>
@@ -90,18 +110,42 @@
     <Item>Antinomy Kensei Skin</Item>
     <Item>Antinomy Druid Skin</Item>
   </Chest>
-  <Chest id="Beginner Ability Selection Chest" kind="choose" wiki="beginner-ability-selection-chest">
-    <Missing>Tier 3 Abilities (SB)</Missing>
+  <Chest id="Beginner Ability Selection Chest" kind="choose" wiki="beginner-ability-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor (#1331, #1299); abilities by the same rule, not captured">
+    <Item>Cloak of the Night Thief (SB)</Item>
+    <Item>Elvencraft Quiver (SB)</Item>
+    <Item>Scorching Blast Spell (SB)</Item>
+    <Item>Tome of Rejuvenation (SB)</Item>
+    <Item>Red Iron Helm (SB)</Item>
+    <Item>Reinforced Shield (SB)</Item>
+    <Item>Seal of the Aspirant (SB)</Item>
+    <Item>Stingray Poison (SB)</Item>
+    <Item>Soul Siphon Skull (SB)</Item>
+    <Item>Savage Trap (SB)</Item>
+    <Item>Neutralization Orb (SB)</Item>
+    <Item>Hallucination Prism (SB)</Item>
+    <Item>Arcblast Scepter (SB)</Item>
+    <Item>Silver Star (SB)</Item>
+    <Item>Enforced Wakizashi (SB)</Item>
+    <Item>Silver Lute (SB)</Item>
+    <Item>Specialist Mace (SB)</Item>
+    <Item>Haze Sheath (SB)</Item>
+    <Item>Sigil of the Fox (SB)</Item>
   </Chest>
-  <Chest id="Beginner Armor Selection Chest" kind="choose" wiki="beginner-armor-selection-chest">
-    <Missing>Tier 9 Armors (SB)</Missing>
+  <Chest id="Beginner Armor Selection Chest" kind="choose" wiki="beginner-armor-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor (#1331, #1299)">
+    <Item>Roc Leather Armor (SB)</Item>
+    <Item>Robe of the Shadow Magus (SB)</Item>
+    <Item>Desolation Armor (SB)</Item>
   </Chest>
   <Chest id="Beginner Ring Chest" kind="random" wiki="beginner-ring-chest" odds="unknown">
     <Item>Ring of Superior Health (SB)</Item>
   </Chest>
-  <Chest id="Beginner Weapon Selection Chest" kind="choose" wiki="beginner-weapon-selection-chest">
-    <Missing>Tier 9 Weapons (SB)</Missing>
-    <Missing>Tier 9 Alternate Weapons (SB)</Missing>
+  <Chest id="Beginner Weapon Selection Chest" kind="choose" wiki="beginner-weapon-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor (#1331, #1299); no alternate weapon has an (SB) copy, and the captured chest had none">
+    <Item>Ragetalon Dagger (SB)</Item>
+    <Item>Verdant Bow (SB)</Item>
+    <Item>Staff of Necrotic Arcana (SB)</Item>
+    <Item>Wand of Deep Sorcery (SB)</Item>
+    <Item>Dragonsoul Sword (SB)</Item>
+    <Item>Jewel Eye Katana (SB)</Item>
   </Chest>
   <Chest id="Buried Treasure" kind="random" wiki="buried-treasure" odds="unknown">
     <Item>Mystery ST Chest</Item>
@@ -369,8 +413,26 @@
     <Item>Shatters Key</Item>
     <Item>Advanced Nest Key</Item>
   </Chest>
-  <Chest id="Expert Ability Selection Chest" kind="choose" wiki="expert-ability-selection-chest">
-    <Missing>Tier 6 Abilities (SB)</Missing>
+  <Chest id="Expert Ability Selection Chest" kind="choose" wiki="expert-ability-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor (#1331, #1299); abilities by the same rule, not captured">
+    <Item>Cloak of Ghostly Concealment (SB)</Item>
+    <Item>Quiver of Elvish Mastery (SB)</Item>
+    <Item>Elemental Detonation Spell (SB)</Item>
+    <Item>Tome of Holy Guidance (SB)</Item>
+    <Item>Helm of the Great General (SB)</Item>
+    <Item>Colossus Shield (SB)</Item>
+    <Item>Seal of the Blessed Champion (SB)</Item>
+    <Item>Baneserpent Poison (SB)</Item>
+    <Item>Bloodsucker Skull (SB)</Item>
+    <Item>Giantcatcher Trap (SB)</Item>
+    <Item>Planefetter Orb (SB)</Item>
+    <Item>Prism of Apparitions (SB)</Item>
+    <Item>Scepter of Storms (SB)</Item>
+    <Item>Doom Circle (SB)</Item>
+    <Item>Royal Wakizashi (SB)</Item>
+    <Item>Skyward Lute (SB)</Item>
+    <Item>Sovereign Mace (SB)</Item>
+    <Item>Great Shinobi Sheath (SB)</Item>
+    <Item>Sigil of the Horse (SB)</Item>
   </Chest>
   <Chest id="Expert Armor Selection Chest" kind="choose" wiki="expert-armor-selection-chest" source="choicechestopening capture, 19 November 2026 (#1331)">
     <Item>Wyrmhide Armor (SB)</Item>
@@ -378,11 +440,15 @@
     <Item>Dominion Armor (SB)</Item>
   </Chest>
   <Chest id="Expert Ring Chest" kind="random" wiki="expert-ring-chest" odds="unknown">
-    <Missing>Ring of Unbound Health (UB)</Missing>
+    <Item>Ring of Unbound Health (SB)</Item>
   </Chest>
-  <Chest id="Expert Weapon Selection Chest" kind="choose" wiki="expert-weapon-selection-chest">
-    <Missing>Tier 13 Weapons (SB)</Missing>
-    <Missing>Tier 13 Alternate Weapons (SB)</Missing>
+  <Chest id="Expert Weapon Selection Chest" kind="choose" wiki="expert-weapon-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor (#1331, #1299); no alternate weapon has an (SB) copy, and the captured chest had none">
+    <Item>Dagger of Sinister Deeds (SB)</Item>
+    <Item>Bow of Mystical Energy (SB)</Item>
+    <Item>Staff of the Vital Unity (SB)</Item>
+    <Item>Wand of Evocation (SB)</Item>
+    <Item>Sword of Splendor (SB)</Item>
+    <Item>Sadamune (SB)</Item>
   </Chest>
   <Chest id="Forax Weapon Cache" kind="random" wiki="forax-weapon-cache" odds="unknown">
     <Item>Foramite Staff</Item>
@@ -876,18 +942,42 @@
     <Item>Red Dust Philosophers Geode</Item>
     <Item>Purple Dust Philosophers Geode</Item>
   </Chest>
-  <Chest id="Intermediate Ability Selection Chest" kind="choose" wiki="intermediate-ability-selection-chest">
-    <Missing>Tier 4 Abilities (SB)</Missing>
+  <Chest id="Intermediate Ability Selection Chest" kind="choose" wiki="intermediate-ability-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor (#1331, #1299); abilities by the same rule, not captured">
+    <Item>Cloak of the Red Agent (SB)</Item>
+    <Item>Magesteel Quiver (SB)</Item>
+    <Item>Destruction Sphere Spell (SB)</Item>
+    <Item>Tome of Renewing (SB)</Item>
+    <Item>Steel Helm (SB)</Item>
+    <Item>Golden Shield (SB)</Item>
+    <Item>Seal of the Divine (SB)</Item>
+    <Item>Felwasp Toxin (SB)</Item>
+    <Item>Essence Tap Skull (SB)</Item>
+    <Item>Demonhunter Trap (SB)</Item>
+    <Item>Timelock Orb (SB)</Item>
+    <Item>Prism of Figments (SB)</Item>
+    <Item>Cloudflash Scepter (SB)</Item>
+    <Item>Wind Circle (SB)</Item>
+    <Item>Turquoise Wakizashi (SB)</Item>
+    <Item>Battle Lute (SB)</Item>
+    <Item>Adept Mace (SB)</Item>
+    <Item>Ichor Sheath (SB)</Item>
+    <Item>Sigil of the Wolf (SB)</Item>
   </Chest>
-  <Chest id="Intermediate Armor Selection Chest" kind="choose" wiki="intermediate-armor-selection-chest">
-    <Missing>Tier 11 Armor (SB)</Missing>
+  <Chest id="Intermediate Armor Selection Chest" kind="choose" wiki="intermediate-armor-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor (#1331, #1299)">
+    <Item>Griffon Hide Armor (SB)</Item>
+    <Item>Robe of the Elder Warlock (SB)</Item>
+    <Item>Abyssal Armor (SB)</Item>
   </Chest>
   <Chest id="Intermediate Ring Chest" kind="choose" wiki="intermediate-ring-chest" source="choicechestwithonechoice capture, 19 November 2026 (#1331)">
     <Item>Ring of Paramount Health (SB)</Item>
   </Chest>
-  <Chest id="Intermediate Weapon Selection Chest" kind="choose" wiki="intermediate-weapon-selection-chest">
-    <Missing>Tier 11 Weapons (SB)</Missing>
-    <Missing>Tier 11 Alternate Weapons (SB)</Missing>
+  <Chest id="Intermediate Weapon Selection Chest" kind="choose" wiki="intermediate-weapon-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor (#1331, #1299); no alternate weapon has an (SB) copy, and the captured chest had none">
+    <Item>Agateclaw Dagger (SB)</Item>
+    <Item>Bow of Innocent Blood (SB)</Item>
+    <Item>Staff of Astral Knowledge (SB)</Item>
+    <Item>Wand of Ancient Warning (SB)</Item>
+    <Item>Skysplitter Sword (SB)</Item>
+    <Item>Muramasa (SB)</Item>
   </Chest>
   <Chest id="Katalund Weapon Cache" kind="random" wiki="katalund-weapon-cache" odds="unknown">
     <Item>Warlord Wand Shiny</Item>
@@ -1823,7 +1913,7 @@
     <Item>Mechanical Kogbold Limb</Item>
     <Item>Atavistic Soul Sabre</Item>
     <Item>Socket Blade</Item>
-    <Missing>Green Beehemoth Quiver</Missing>
+    <Item>EH Green Quiver</Item>
   </Chest>
   <Chest id="Rose Keeper Necromancer ST Chest" kind="choose" wiki="rose-keeper-necromancer-st-chest">
     <Item>Spring Rose</Item>
@@ -1953,25 +2043,25 @@
     <Item>Kogbold Spirit Engraving</Item>
   </Chest>
   <Chest id="Stone Collection Chest" kind="choose" wiki="stone-collection-chest">
-    <Item>Stone Rogue</Item>
-    <Item>Stone Archer</Item>
-    <Item>Stone Wizard</Item>
-    <Item>Stone Priest</Item>
-    <Item>Stone Warrior</Item>
-    <Item>Stone Knight</Item>
-    <Item>Stone Paladin</Item>
-    <Item>Stone Assassin</Item>
-    <Item>Stone Necromancer</Item>
-    <Item>Stone Huntress</Item>
-    <Item>Stone Mystic</Item>
-    <Item>Stone Trickster</Item>
-    <Item>Stone Sorcerer</Item>
-    <Item>Stone Ninja</Item>
-    <Item>Stone Summoner</Item>
-    <Item>Stone Kensei</Item>
-    <Item>Stone Druid</Item>
-    <Missing>Stone Samurai</Missing>
-    <Missing>Stone Bard</Missing>
+    <Item>Stone Rogue Skin</Item>
+    <Item>Stone Archer Skin</Item>
+    <Item>Stone Wizard Skin</Item>
+    <Item>Stone Priest Skin</Item>
+    <Item>Stone Warrior Skin</Item>
+    <Item>Stone Knight Skin</Item>
+    <Item>Stone Paladin Skin</Item>
+    <Item>Stone Assassin Skin</Item>
+    <Item>Stone Necromancer Skin</Item>
+    <Item>Stone Huntress Skin</Item>
+    <Item>Stone Mystic Skin</Item>
+    <Item>Stone Trickster Skin</Item>
+    <Item>Stone Sorcerer Skin</Item>
+    <Item>Stone Ninja Skin</Item>
+    <Item>Stone Summoner Skin</Item>
+    <Item>Stone Kensei Skin</Item>
+    <Item>Stone Druid Skin</Item>
+    <Item>Stone Samurai Skin</Item>
+    <Item>Stone Bard Skin</Item>
   </Chest>
   <Chest id="Swamp Hermit Druid 2ST Mystery Crate" kind="random" wiki="swamp-hermit-druid-2st-mystery-crate" odds="unknown">
     <Item>2DruidST0</Item>
@@ -2073,4 +2163,4 @@
     <Missing>Agents of Oryx Shard</Missing>
   </Chest>
 </ChestContents>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

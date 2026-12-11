@@ -102,14 +102,9 @@ namespace wServer.realm.worlds
             chainIn -= time.thisTickTimes;
             if (chainIn > 0) return;
             chainIn += ChainMs;
-            var standing = Enemies.Values.Where(e => e.ObjectType == bannerType).ToList();
             var free = new List<Position>();
             for (int i = -1; i <= 1; i++)
-                for (int j = -1; j <= 1; j++)
-                {
-                    var at = new Position { X = ArenaX + 10 * i, Y = ArenaY + 10 * j };
-                    if (!standing.Any(b => Math.Abs(b.X - at.X) < 1 && Math.Abs(b.Y - at.Y) < 1)) free.Add(at);
-                }
+                for (int j = -1; j <= 1; j++) free.Add(new Position { X = ArenaX + 10 * i, Y = ArenaY + 10 * j });
             var group = new List<Position>();
             for (int k = 0; k < bannerGroup && free.Count > 0; k++)
             {
@@ -157,11 +152,37 @@ namespace wServer.realm.worlds
             }));
         }
 
-        private void Place(ushort type, Position at)
+        private Entity Place(ushort type, Position at)
         {
             var e = Entity.Resolve(Manager, type);
             e.Move(at.X, at.Y);
             EnterWorld(e);
+            if (type == bannerType) BannerEffects(e, at);
+            return e;
+        }
+
+        private void BannerEffects(Entity banner, Position at)
+        {
+            ushort gen;
+            if (!Manager.GameData.IdToObjectType.TryGetValue("O3B Buff Banner Effect Generator", out gen)) return;
+            var generator = Entity.Resolve(Manager, gen);
+            generator.Move(at.X, at.Y);
+            EnterWorld(generator);
+            Timers.Add(new WorldTimer(16200, (w, t) => { if (generator.Owner != null) w.LeaveWorld(generator); }));
+            for (int n = 1; n <= 7; n++)
+                for (int k = 0; k < 3; k++)
+                {
+                    ushort type;
+                    if (!Manager.GameData.IdToObjectType.TryGetValue("O3B Buff Banner Effect " + n, out type)) continue;
+                    Timers.Add(new WorldTimer(2200 * (n - 1) + 800 * k, (w, t) =>
+                    {
+                        if (w.Players == null || gateOpen || banner.Owner == null) return;
+                        var e = Entity.Resolve(Manager, type);
+                        e.Move(at.X, at.Y);
+                        w.EnterWorld(e);
+                        w.Timers.Add(new WorldTimer(3200, (w2, t2) => { if (e.Owner != null) w2.LeaveWorld(e); }));
+                    }));
+                }
         }
 
         private void OpenGate()
@@ -372,4 +393,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

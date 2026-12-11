@@ -18,6 +18,7 @@ public enum VerificationResult { Accepted, Unauthorized, InvalidEmail, CurrentPa
 public sealed class AccountRecovery(PlatformDatabase database, IAccountMail mail, ILogger<AccountRecovery>? log = null)
 {
     private const int AddressCooldownSeconds = 600;
+    private const int AddressHourlyCap = 6;
     private readonly PasswordHasher<string> hasher = new(Options.Create(new PasswordHasherOptions { IterationCount = PasswordHash.Iterations }));
     private readonly AccountSessions sessions = new(database);
     private static string Hash(string value) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value))).ToLowerInvariant();
@@ -114,9 +115,20 @@ public sealed class AccountRecovery(PlatformDatabase database, IAccountMail mail
             ("@id", account), ("@purpose", purpose)))
             if (await cooldown.ExecuteScalarAsync() != null) return;
         await using (var flood = Command(connection, transaction,
-            "SELECT token_hash FROM platform_account_actions WHERE email_target=@target AND purpose=@purpose AND created_at>UTC_TIMESTAMP(6)-INTERVAL " + AddressCooldownSeconds + " SECOND LIMIT 1",
-            ("@target", target), ("@purpose", purpose)))
+            "SELECT token_hash FROM platform_account_actions WHERE account_id=@id AND email_target=@target AND BINARY email_target=BINARY @target AND purpose=@purpose AND created_at>UTC_TIMESTAMP(6)-INTERVAL " + AddressCooldownSeconds + " SECOND LIMIT 1",
+            ("@id", account), ("@target", target), ("@purpose", purpose)))
             if (await flood.ExecuteScalarAsync() != null) return;
+        int mailed;
+        await using (var hourly = Command(connection, transaction,
+            "SELECT COUNT(*) FROM platform_account_actions WHERE email_target=@target AND BINARY email_target=BINARY @target AND purpose=@purpose AND created_at>UTC_TIMESTAMP(6)-INTERVAL 1 HOUR",
+            ("@target", target), ("@purpose", purpose)))
+            mailed = Convert.ToInt32(await hourly.ExecuteScalarAsync());
+        if (mailed >= AddressHourlyCap)
+        {
+            await using var oldest = Command(connection, transaction,
+                "SELECT id FROM accounts WHERE emailKey=@target AND email<>'' AND guest=FALSE ORDER BY id LIMIT 1", ("@target", target.ToLowerInvariant()));
+            if (!Equals(await oldest.ExecuteScalarAsync(), account)) return;
+        }
         var token = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
         var expires = purpose == "reset" ? DateTime.UtcNow.AddMinutes(15) : DateTime.UtcNow.AddHours(24);
         await using (var consume = Command(connection, transaction,
@@ -187,6 +199,13 @@ public sealed class AccountRecovery(PlatformDatabase database, IAccountMail mail
             await update.ExecuteNonQueryAsync();
             await using var revoke = Command(connection, transaction, "UPDATE platform_session_families SET revoked=TRUE WHERE account_id=@id", ("@id", id));
             await revoke.ExecuteNonQueryAsync();
+            await using var supersede = Command(connection, transaction,
+                "UPDATE accounts SET email='' WHERE emailKey=@email AND verified=FALSE AND id<>@id", ("@email", target), ("@id", id));
+            await supersede.ExecuteNonQueryAsync();
+            await using var others = Command(connection, transaction,
+                "UPDATE platform_account_actions SET consumed=TRUE WHERE email_target=@email AND BINARY email_target=BINARY @email AND purpose='verify' AND account_id<>@id AND consumed=FALSE",
+                ("@email", target), ("@id", id));
+            await others.ExecuteNonQueryAsync();
         }
         await using (var consume = Command(connection, transaction, "UPDATE platform_account_actions SET consumed=TRUE WHERE account_id=@id", ("@id", id)))
             await consume.ExecuteNonQueryAsync();
@@ -194,4 +213,4 @@ public sealed class AccountRecovery(PlatformDatabase database, IAccountMail mail
         return true;
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

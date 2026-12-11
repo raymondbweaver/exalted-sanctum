@@ -1598,5 +1598,21 @@
   <!--@exalt Object id="Cosmic Jester Trickster Skin" type="0xFFAC" from="equipSkins" sha="b4f5c677" -->
   <!--@exalt Object id="Cave Exploring Archer Skin" type="0xFFB1" from="equipSkins" sha="6ef5866b" -->
   <!--@exalt Object id="Crystal Sword Kensei Skin" type="0xFFB3" from="equipSkins" sha="b8aa6be8" -->
+  <!--@exalt Object id="Stone Rogue Skin" type="0x4bf4" from="equipSkins" sha="0ae2156d" -->
+  <!--@exalt Object id="Stone Archer Skin" type="0x4bf5" from="equipSkins" sha="7fcaef1c" -->
+  <!--@exalt Object id="Stone Wizard Skin" type="0x4bf6" from="equipSkins" sha="92859eac" -->
+  <!--@exalt Object id="Stone Priest Skin" type="0x4bf7" from="equipSkins" sha="95f67c33" -->
+  <!--@exalt Object id="Stone Warrior Skin" type="0x4bf8" from="equipSkins" sha="84860716" -->
+  <!--@exalt Object id="Stone Knight Skin" type="0x4bf9" from="equipSkins" sha="3d304908" -->
+  <!--@exalt Object id="Stone Paladin Skin" type="0x4bfa" from="equipSkins" sha="c2bd9f3c" -->
+  <!--@exalt Object id="Stone Assassin Skin" type="0x4bfb" from="equipSkins" sha="3a8e0101" -->
+  <!--@exalt Object id="Stone Necromancer Skin" type="0x4bfc" from="equipSkins" sha="841c4108" -->
+  <!--@exalt Object id="Stone Huntress Skin" type="0x4bfd" from="equipSkins" sha="2938299f" -->
+  <!--@exalt Object id="Stone Mystic Skin" type="0x4bfe" from="equipSkins" sha="7e8d5ce7" -->
+  <!--@exalt Object id="Stone Trickster Skin" type="0x4bff" from="equipSkins" sha="ee17825e" -->
+  <!--@exalt Object id="Stone Sorcerer Skin" type="0x4c00" from="equipSkins" sha="5eb7ef4d" -->
+  <!--@exalt Object id="Stone Ninja Skin" type="0x4c01" from="equipSkins" sha="85d93781" -->
+  <!--@exalt Object id="Stone Samurai Skin" type="0x280e" from="equipSkins" sha="ffaaff76" -->
+  <!--@exalt Object id="Stone Bard Skin" type="0x24b2" from="equipSkins" sha="d37863ae" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

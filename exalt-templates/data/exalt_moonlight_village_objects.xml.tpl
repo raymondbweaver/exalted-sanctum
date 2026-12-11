@@ -3442,18 +3442,7 @@
   <!--@exalt Object id="MV Fishing Loot 5" type="0x5139" from="moonlightVillageObjects" sha="e5883373" -->
   <!--@exalt Object id="MV Fishing Loot 6" type="0x513a" from="moonlightVillageObjects" sha="75a5947d" -->
   <!--@exalt Object id="MV Fishing Loot 7" type="0x514c" from="moonlightVillageObjects" sha="cd26d25a" -->
-  <Object id="MV Book Dropper" type="0x5006">
-      <Class>Container</Class>
-      <Container />
-      <Loot />
-      <Texture>
-        <File>lofiObj4</File>
-        <Index>0xd0</Index>
-      </Texture>
-      <Size>80</Size>
-      <SlotTypes>0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
-      <Equipment>0x5112, -1, -1, -1, -1, -1, -1, -1</Equipment>
-    </Object>
+  <!--@exalt Object id="MV Book Dropper" type="0x5006" from="moonlightVillageObjects" sha="1822682e" -->
   <!--@exalt Object id="MV Genji XP" type="0x5176" from="moonlightVillageObjects" sha="7bbfef5d" -->
   <!--@exalt Object id="MV Miko XP" type="0x5177" from="moonlightVillageObjects" sha="749df1cc" -->
   <!--@exalt Object id="MV Kaguya XP" type="0x5189" from="moonlightVillageObjects" sha="9e3401b2" -->
@@ -3463,4 +3452,4 @@
   <!--@exalt Object id="Moonlight Mana Exaltation" type="0xc0b9" from="moonlightVillageObjects" sha="5e23f146" -->
   <!--@exalt Object id="Moonlight Attack Exaltation" type="0xc0ba" from="moonlightVillageObjects" sha="d33459d7" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

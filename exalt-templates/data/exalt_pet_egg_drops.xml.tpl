@@ -13,6 +13,11 @@
   <Enemy id="Ent God" rarities="Common,Uncommon" />
   <Enemy id="Flying Brain" rarities="Common,Uncommon" />
   <Enemy id="Ghost God" rarities="Common,Uncommon" />
+  <Enemy id="New Ghost Ship" rarities="Common,Uncommon,Rare,Legendary" />
+  <Enemy id="New Grand Sphinx" rarities="Common,Uncommon,Rare,Legendary" />
+  <Enemy id="New Lord of the Lost Lands" rarities="Common,Uncommon,Rare,Legendary" />
+  <Enemy id="New Pentaract" rarities="Common,Uncommon,Rare,Legendary" />
+  <Enemy id="New Skull Shrine" rarities="Common,Uncommon,Rare,Legendary" />
   <Enemy id="Slime God" rarities="Common,Uncommon" />
   <Enemy id="Sprite God" rarities="Common,Uncommon" />
   <Enemy id="White Demon" rarities="Common,Uncommon" />
@@ -24,6 +29,7 @@
   <Enemy id="Minotaur" rarities="Common,Uncommon" />
   <Enemy id="Ogre King" rarities="Common,Uncommon" />
   <Enemy id="Adult White Dragon" rarities="Common,Uncommon" />
+  <Enemy id="New Train Encounter" rarities="Common,Uncommon,Rare,Legendary" />
   <Enemy id="Adult Baneserpent" rarities="Common,Uncommon,Rare,Legendary" />
   <Enemy id="Beacon Guardian Abandoned City" rarities="Common,Uncommon,Rare" />
   <Enemy id="Beacon Guardian Carboniferous" rarities="Rare" />
@@ -71,8 +77,6 @@
   <Enemy id="Floral Rhino" rarities="Common,Uncommon" />
   <Enemy id="Floral Sunflower" rarities="Common,Uncommon" />
   <Enemy id="Floral Tiger" rarities="Common,Uncommon" />
-  <Enemy id="Ghost Ship" rarities="Common,Uncommon,Rare,Legendary" />
-  <Enemy id="Grand Sphinx" rarities="Common,Uncommon,Rare,Legendary" />
   <Enemy id="Hallows Banshee" rarities="Common,Uncommon" />
   <Enemy id="Hallows Beholder" rarities="Common,Uncommon" />
   <Enemy id="Hallows Brute" rarities="Common,Uncommon" />
@@ -90,7 +94,6 @@
   <Enemy id="Hell White Demon" rarities="Common,Uncommon" />
   <Enemy id="Hermit God" rarities="Common,Uncommon,Rare,Legendary" />
   <Enemy id="Legion General" rarities="Common,Uncommon,Rare,Legendary" />
-  <Enemy id="Lord of the Lost Lands" rarities="Common,Uncommon,Rare,Legendary" />
   <Enemy id="Maze Minotaur" rarities="Common,Uncommon,Rare,Legendary" />
   <Enemy id="New Corsair Crab" rarities="Common,Uncommon" />
   <Enemy id="New Cube God" rarities="Common,Uncommon,Rare,Legendary" />
@@ -98,7 +101,6 @@
   <Enemy id="New Sting Spider" rarities="Common,Uncommon" />
   <Enemy id="Oryx the Mad God 1" rarities="Common,Uncommon,Rare,Legendary" />
   <Enemy id="Infested Oryx the Mad God 1" rarities="Common,Uncommon,Rare,Legendary" />
-  <Enemy id="Pentaract" rarities="Common,Uncommon,Rare,Legendary" />
   <Enemy id="Reef Leviathan" rarities="Common,Uncommon" />
   <Enemy id="Reef Narwhal" rarities="Common,Uncommon" />
   <Enemy id="Reef Octopus" rarities="Common,Uncommon" />
@@ -120,7 +122,6 @@
   <Enemy id="Shipwreck Sailor" rarities="Common,Uncommon" />
   <Enemy id="Sigma Werewolf" rarities="Common,Uncommon,Rare,Legendary" />
   <Enemy id="Skull Knight" rarities="Common,Uncommon,Rare,Legendary" />
-  <Enemy id="Skull Shrine" rarities="Common,Uncommon,Rare,Legendary" />
   <Enemy id="SpecPen Spectral Jailer" rarities="Uncommon" />
   <Enemy id="Sprite Forest Dark God" rarities="Common,Uncommon" />
   <Enemy id="Sprite Forest Dog" rarities="Common,Uncommon" />
@@ -176,6 +177,40 @@
   <Enemy id="Stygian Mirror" rarities="Common,Uncommon,Rare,Legendary" />
   <Enemy id="The Lich King" rarities="Common,Uncommon,Rare,Legendary" />
   <Enemy id="Well of Souls" rarities="Common,Uncommon,Rare,Legendary" />
+  <Enemy id="Lair Spectral Skeleton" rarities="Common,Uncommon,Rare" />
+  <Enemy id="OT Thessal the Mermaid Goddess" rarities="Common,Uncommon" />
+  <Enemy id="Sunken Treasure" rarities="Common,Uncommon" />
+  <Enemy id="3D Boss Head" rarities="Common,Uncommon" />
+  <Enemy id="El Dorado" rarities="Common,Uncommon" />
+  <Enemy id="Murderous Megamoth" rarities="Common,Uncommon" />
+  <Enemy id="Son of Arachna" rarities="Common,Uncommon" />
+  <Enemy id="Tavern Barkeep Boss" rarities="Common,Uncommon" />
+  <Enemy id="Tezcacoatl the Great Basilisk" rarities="Common,Uncommon" />
+  <Enemy id="Xolotl the Lightning God" rarities="Common,Uncommon" />
+  <Enemy id="pD Boss" rarities="Common,Uncommon" />
+  <Enemy id="pD Infested Chest" rarities="Common,Uncommon" />
+  <Enemy id="Infernal Archdemon Malphas" rarities="Common,Uncommon" />
+  <Enemy id="New Garnet Statue" rarities="Common,Uncommon,Rare,Legendary" />
+  <Enemy id="New Jade Statue" rarities="Common,Uncommon,Rare,Legendary" />
+  <Enemy id="Artificial Sprite God" rarities="Common,Uncommon" />
+  <Enemy id="Celestial Sprite" rarities="Common,Uncommon" />
+  <Enemy id="Death Knight" rarities="Common,Uncommon" />
+  <Enemy id="EH Blue Guardian Bee" rarities="Common,Uncommon,Rare,Legendary" />
+  <Enemy id="EH Red Guardian Bee" rarities="Common,Uncommon,Rare,Legendary" />
+  <Enemy id="EH Yellow Guardian Bee" rarities="Common,Uncommon,Rare,Legendary" />
+  <Enemy id="Elder Sprite Tree" rarities="Common,Uncommon" />
+  <Enemy id="Flesh Golem" rarities="Common,Uncommon" />
+  <Enemy id="Graverobber Lantern Holder" rarities="Common,Uncommon" />
+  <Enemy id="Maiden of the Sea" rarities="Common,Uncommon" />
+  <Enemy id="New GC Enc Boss" rarities="Common,Uncommon,Rare,Legendary" />
+  <Enemy id="New Hermit God" rarities="Common,Uncommon,Rare,Legendary" />
+  <Enemy id="New LH Lost Sentry" rarities="Common,Uncommon,Rare,Legendary" />
+  <Enemy id="New LOD Rock Dragon Head" rarities="Common,Uncommon,Rare,Legendary" />
+  <Enemy id="New MV Event Shrine" rarities="Common,Uncommon,Rare,Legendary" />
+  <Enemy id="New shtrs Defense System" rarities="Common,Uncommon,Rare,Legendary" />
+  <Enemy id="Shipwreck Sunken Treasure" rarities="Common,Uncommon,Rare,Legendary" />
+  <Enemy id="Sinister Scarecrow" rarities="Common,Uncommon" />
+  <Enemy id="SulfW God" rarities="Common,Uncommon" />
   <Enemy id="Dreadstump the Pirate King" rarities="Common" />
   <Enemy id="Septavius the Ghost God" rarities="Common,Uncommon,Rare" />
   <Enemy id="DS Gulpord the Slime God" rarities="Common,Uncommon" />
@@ -211,4 +246,4 @@
   <Enemy id="Dr Terrible" rarities="Common,Uncommon" />
   <Enemy id="Horrific Creation" rarities="Common,Uncommon" />
 </PetEggDrops>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

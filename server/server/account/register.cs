@@ -27,7 +27,7 @@ namespace server.account
             using (var db = new Database(Program.Settings.GetValue("conn")))
             {
                 byte[] status;
-                string email = (NameValueCollection["email"] ?? "").Trim();
+                string email = db.RegistrationEmail(NameValueCollection["email"]);
                 if (!ExaltedSanctum.Authentication.PasswordHash.Acceptable(NameValueCollection["newPassword"]))
                     status = Encoding.UTF8.GetBytes("<Error>Password must contain 8 to 128 characters</Error>");
                 else if (!IsUsername(NameValueCollection["newGUID"]))
@@ -39,14 +39,12 @@ namespace server.account
                     {
                         if (db.HasUuid(NameValueCollection["newGUID"]))
                             status = Encoding.UTF8.GetBytes("<Error>Duplicate username</Error>");
-                        else if (email != "" && db.HasEmail(email))
-                            status = Encoding.UTF8.GetBytes("<Error>Duplicate email</Error>");
                         else
                         {
                             using (var cmd = db.CreateQuery())
                             {
                                 cmd.CommandText =
-                                "UPDATE accounts SET uuid=@newUuid, password=@password, email=@email, guest=FALSE WHERE uuid=@uuid;";
+                                "UPDATE accounts SET uuid=@newUuid, password=@password, email=@email, guest=FALSE, verified=FALSE WHERE uuid=@uuid;";
                                 cmd.Parameters.AddWithValue("@uuid", GUID);
                                 cmd.Parameters.AddWithValue("@newUuid", NameValueCollection["newGUID"]);
                                 cmd.Parameters.AddWithValue("@password", ExaltedSanctum.Authentication.PasswordHash.Create(NameValueCollection["newPassword"]));
@@ -71,10 +69,6 @@ namespace server.account
                         {
                             status = Encoding.UTF8.GetBytes("<Error>Duplicate username</Error>");
                         }
-                        else if (email != "" && db.HasEmail(email))
-                        {
-                            status = Encoding.UTF8.GetBytes("<Error>Duplicate email</Error>");
-                        }
                         else
                         {
                             if (db.Register(NameValueCollection["newGUID"], NameValueCollection["newPassword"], email, false) != null)
@@ -91,4 +85,4 @@ namespace server.account
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

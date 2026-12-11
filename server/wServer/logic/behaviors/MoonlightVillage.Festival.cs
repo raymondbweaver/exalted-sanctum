@@ -615,6 +615,7 @@ namespace wServer.logic.behaviors
         private readonly List<Entity> ring1 = new List<Entity>(), ring2 = new List<Entity>();
         private Mv.Every shots1, shots2;
         private int nextRod;
+        private KaguyaHelperSet set;
 
         public KaguyaLightningRod() : base("Lightning Rod", false, MvPaths.Still(), null,
             MvFire.Of('4', 0, 1, 0, 200, 30).At(0, 0).Pinwheel(11),
@@ -639,6 +640,7 @@ namespace wServer.logic.behaviors
             shots1 = new Mv.Every(1810, 4860);
             shots2 = new Mv.Every(3600, 6670);
             nextRod = 6870;
+            set = new KaguyaHelperSet(C, Helper);
         }
 
         public override void Tick(RealmTime time)
@@ -668,6 +670,12 @@ namespace wServer.logic.behaviors
                 else for (int k = Interregnum.Rand.Next(4) == 0 ? 2 : 1; k > 0; k--) Rod(Mv.Random(0, 360));
                 nextRod = T + (int)Mv.Random(200, 3000);
             }
+            set.Tick(time);
+        }
+
+        public override void End(RealmTime time)
+        {
+            C.W.HelperSet = "";
         }
 
         private static double Bearing(Entity h)
@@ -695,6 +703,7 @@ namespace wServer.logic.behaviors
     {
         private const float CX = MoonlightVillage.CentreX, CY = MoonlightVillage.CentreY;
         private Mv.Every rings, hexes;
+        private KaguyaHelperSet set;
 
         public KaguyaSonicProjection() : base("Sonic Projection", false, MvPaths.Circle(2.4, 0, -31), null,
             MvFire.Of('2', 12, 1, 0, 400, 400).At(-8, -10, -8, -8, -8, 7, -8, 9),
@@ -707,6 +716,7 @@ namespace wServer.logic.behaviors
             base.Start(time);
             rings = new Mv.Every(1410, 1220);
             hexes = new Mv.Every(3420, 2170);
+            set = new KaguyaHelperSet(C, Helper);
         }
 
         public override void Tick(RealmTime time)
@@ -724,6 +734,7 @@ namespace wServer.logic.behaviors
                 double turn = 20 * Interregnum.Rand.Next(3);
                 for (int i = 0; i < 6; i++) Hex(time, turn + 60 * i);
             }
+            set.Tick(time);
         }
 
         private void Hex(RealmTime time, double b)
@@ -743,6 +754,84 @@ namespace wServer.logic.behaviors
                 }
             });
             C.After(600, () => Mv.Remove(h));
+        }
+
+        public override void End(RealmTime time)
+        {
+            C.W.HelperSet = "";
+        }
+    }
+
+    internal sealed class KaguyaHelperSet
+    {
+        private static readonly string[] Kinds = { "none", "orbit", "marks" };
+        private const float CX = MoonlightVillage.CentreX, CY = MoonlightVillage.CentreY;
+        private readonly MvDanceContext c;
+        private readonly Func<string, float, float, Entity> helper;
+        private readonly List<Entity> orbit = new List<Entity>();
+        private readonly Mv.Every volleys = new Mv.Every(2017, 6650), marks = new Mv.Every(2825, 9480);
+        private readonly int kind;
+
+        public KaguyaHelperSet(MvDanceContext c, Func<string, float, float, Entity> helper)
+        {
+            this.c = c;
+            this.helper = helper;
+            kind = Interregnum.Rand.Next(Kinds.Length);
+            c.W.HelperSet = Kinds[kind];
+        }
+
+        public void Tick(RealmTime time)
+        {
+            if (kind == 1) Orbit(time);
+            else if (kind == 2) Marks(time);
+        }
+
+        private void Orbit(RealmTime time)
+        {
+            bool came = false;
+            int due = volleys.Due(c.Ms);
+            if (orbit.Count == 0 && c.PhaseT >= 6650)
+            {
+                for (int i = 0; i < 3; i++)
+                {
+                    var p = Mv.Around(CX, CY, 12, 120 * i);
+                    var h = helper("MV Pattern Helper A", p.X, p.Y);
+                    if (h != null) orbit.Add(h);
+                }
+                came = true;
+            }
+            if (orbit.Count == 0) return;
+            for (int i = 0; i < orbit.Count; i++) Mv.Place(orbit[i], Mv.Around(CX, CY, 12, 120 * i + 28.65 * (c.PhaseT - 6650) / 1000.0));
+            for (int n = due; n > 0; n--)
+            {
+                if (came) c.After(1, () => Lightnings(c.Now));
+                else Lightnings(time);
+            }
+        }
+
+        private void Lightnings(RealmTime time)
+        {
+            foreach (var h in orbit)
+            {
+                if (h.Owner == null) continue;
+                double b = Math.Atan2(h.Y - CY, h.X - CX) * 180 / Math.PI;
+                foreach (var id in new[] { 4, 5, 6, 7, 20 }) Mv.Volley(h, time, id, 1, 0, b + 155);
+                foreach (var id in new[] { 8, 9, 10, 11, 17 }) Mv.Volley(h, time, id, 1, 0, b + 205);
+            }
+        }
+
+        private void Marks(RealmTime time)
+        {
+            for (int n = marks.Due(c.Ms); n > 0; n--)
+            {
+                var at = Mv.Around(CX, CY, 6, 270 + 100 * (marks.Count - n));
+                var h = helper("MV Pattern Helper A", at.X, at.Y);
+                if (h == null) continue;
+                h.SetPresentationStyle("KaguyaHelper", time);
+                c.After(1420, () => { if (h.Owner != null) for (int k = 0; k < 5; k++) Mv.Volley(h, c.Now, 12, 2, 15, -15 + 72 * k); });
+                c.After(1620, () => { if (h.Owner != null) Mv.Volley(h, c.Now, 13, 12, 30, 180); });
+                c.After(2020, () => Mv.Remove(h));
+            }
         }
     }
 
@@ -1771,4 +1860,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

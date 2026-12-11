@@ -14,6 +14,7 @@ namespace db
     {
         public const int MaxFriends = 100;
         public const int MaxSentFriendRequests = 50;
+        public const string FriendNotFound = "Player not found.";
 
         public int FriendAccountId(string name)
         {
@@ -71,7 +72,7 @@ namespace db
         {
             if (!acc.NameChosen) return "Choose a name first.";
             int target = FriendAccountId(targetName);
-            if (target == 0) return "Player not found.";
+            if (target == 0 || GetIgnoreds(acc.AccountId).Contains(target)) return FriendNotFound;
             if (target == acc.AccountId) return "You cannot add yourself.";
             if (AreFriends(acc.AccountId, target)) return "Already friends.";
             if (FriendCount(acc.AccountId) >= MaxFriends) return "You have reached the maximum number of friends.";
@@ -118,7 +119,7 @@ namespace db
         public string BlockFriendRequest(Account acc, string targetName)
         {
             int from = FriendAccountId(targetName);
-            if (from == 0) return "Player not found.";
+            if (from == 0) return FriendNotFound;
             if (from == acc.AccountId) return null;
             Exec("DELETE FROM friendRequests WHERE accId=@b AND targetId=@a;", acc.AccountId, from);
             if (!GetIgnoreds(acc.AccountId).Contains(from)) AddIgnore(acc.AccountId, from);
@@ -128,7 +129,7 @@ namespace db
         public string RemoveFriend(Account acc, string targetName)
         {
             int other = FriendAccountId(targetName);
-            if (other == 0) return "Player not found.";
+            if (other == 0) return FriendNotFound;
             Exec("DELETE FROM friends WHERE (accId=@a AND friendId=@b) OR (accId=@b AND friendId=@a);", acc.AccountId, other);
             return null;
         }
@@ -199,4 +200,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

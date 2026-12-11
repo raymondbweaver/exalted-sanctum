@@ -39,6 +39,15 @@ namespace ExaltedSanctum.Game
         }
         private static int frame;
 
+        private static bool inPass;
+        private static int passFrame;
+        private static float passW, passH;
+        internal static void BeginPass() { passFrame = Time.frameCount; passW = UnityEngine.Screen.width; passH = UnityEngine.Screen.height; inPass = true; }
+        internal static void EndPass() { inPass = false; }
+        private static int FrameNow { get { return inPass ? passFrame : Time.frameCount; } }
+        private static float ScreenW { get { return inPass ? passW : UnityEngine.Screen.width; } }
+        private static float ScreenH { get { return inPass ? passH : UnityEngine.Screen.height; } }
+
         public static int Draws, Batched, Direct, Skipped;
 
         public static bool Keeping { get { return true; } }
@@ -121,7 +130,7 @@ namespace ExaltedSanctum.Game
                 c[i] = new Vector2(pivot.x + sx * cos - sy * sin, pivot.y + sx * sin + sy * cos);
                 xMin = Mathf.Min(xMin, c[i].x); yMin = Mathf.Min(yMin, c[i].y); xMax = Mathf.Max(xMax, c[i].x); yMax = Mathf.Max(yMax, c[i].y);
             }
-            float sw = UnityEngine.Screen.width, sh = UnityEngine.Screen.height;
+            float sw = ScreenW, sh = ScreenH;
             if (keep && (xMax <= 0f || yMax <= 0f || xMin >= sw || yMin >= sh)) { Skipped++; return; }
             if (!keep || xMin < 0f || yMin < 0f || xMax > sw || yMax > sh)
             {
@@ -165,7 +174,7 @@ namespace ExaltedSanctum.Game
                 return;
             }
             if (x1 <= x0 || y1 <= y0) return;
-            float sw = UnityEngine.Screen.width, sh = UnityEngine.Screen.height;
+            float sw = ScreenW, sh = ScreenH;
             if (x1 <= 0f || y1 <= 0f || x0 >= sw || y0 >= sh) { Skipped++; return; }
             if (x0 < 0f || y0 < 0f || x1 > sw || y1 > sh)
             {
@@ -198,7 +207,7 @@ namespace ExaltedSanctum.Game
         {
             int item = boxes.Count;
             boxes.Add(box);
-            frame = Time.frameCount;
+            frame = FrameNow;
             Run join = null;
             if (!solo)
                 for (int i = runs.Count - 1, seen = 0; i >= 0 && seen < Look; i--, seen++)
@@ -241,7 +250,7 @@ namespace ExaltedSanctum.Game
 
         internal static void Stale()
         {
-            if (boxes.Count == 0 || frame == Time.frameCount) return;
+            if (boxes.Count == 0 || frame == FrameNow) return;
             Debug.LogWarning("GuiBatch: " + boxes.Count + " draws were kept and never drawn (an OnGUI without GuiBatch.Flush at its end)");
             Clear();
         }
@@ -257,7 +266,7 @@ namespace ExaltedSanctum.Game
             Texture clipWas = null;
             bool unclip = ClipDepth() != 0;
             if (unclip) { clipWas = Shader.GetGlobalTexture(ClipTextureId); Shader.SetGlobalTexture(ClipTextureId, Texture2D.whiteTexture); }
-            float H = UnityEngine.Screen.height;
+            float H = ScreenH;
             for (int r = 0; r < runs.Count; r++)
             {
                 var run = runs[r];
@@ -353,7 +362,8 @@ namespace ExaltedSanctum.Game
 
         private static bool NoCamera()
         {
-            if (cameraFrame != Time.frameCount) { cameraFrame = Time.frameCount; noCamera = Camera.allCamerasCount == 0; }
+            int now = FrameNow;
+            if (cameraFrame != now) { cameraFrame = now; noCamera = Camera.allCamerasCount == 0; }
             return noCamera;
         }
     }
@@ -497,4 +507,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

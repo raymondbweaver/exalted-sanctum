@@ -343,65 +343,56 @@
    "source": "capture, corpus"
   },
   "Beach": {
-   "tiles": 155,
-   "seen": 510,
+   "tiles": 209,
+   "seen": 378,
    "walked": 79070,
    "enemies": [
     [
-     "Pirate",
-     0.4421
-    ],
-    [
      "Red Gelatinous Cube",
-     0.0706
-    ],
-    [
-     "Green Gelatinous Cube",
-     0.0676
-    ],
-    [
-     "Bandit Leader",
-     0.052
-    ],
-    [
-     "Sand Devil",
-     0.052
+     0.1385
     ],
     [
      "Piratess",
-     0.0483
+     0.1385
+    ],
+    [
+     "Green Gelatinous Cube",
+     0.1327
+    ],
+    [
+     "Bandit Leader",
+     0.102
+    ],
+    [
+     "Sand Devil",
+     0.102
     ],
     [
      "Snake",
-     0.0446
-    ],
-    [
-     "Bandit Enemy",
-     0.0409
-    ],
-    [
-     "Purple Gelatinous Cube",
-     0.0409
+     0.0875
     ],
     [
      "Scorpion Queen",
-     0.0409
+     0.0875
     ],
     [
-     "Sandsman Archer",
-     0.0371
-    ],
-    [
-     "Giant Crab",
-     0.0334
+     "Purple Gelatinous Cube",
+     0.0802
     ],
     [
      "Sandsman King",
-     0.0297
+     0.0656
+    ],
+    [
+     "Giant Crab",
+     0.0656
     ]
    ],
    "made": [
+    "Bandit Enemy",
+    "Pirate",
     "Poison Scorpion",
+    "Sandsman Archer",
     "Sandsman Sorcerer"
    ]
   },
@@ -561,49 +552,43 @@
    "source": "capture, corpus"
   },
   "Desert": {
-   "tiles": 116,
-   "seen": 547,
+   "tiles": 234,
+   "seen": 271,
    "walked": 63315,
    "enemies": [
     [
-     "Demon Warg",
-     0.2559
-    ],
-    [
-     "Tawny Warg",
-     0.2486
-    ],
-    [
      "Sand Phantom",
-     0.1079
+     0.2177
     ],
     [
      "Darkness Golem",
-     0.1024
+     0.2066
     ],
     [
      "Great Lizard",
-     0.075
+     0.1513
     ],
     [
      "Fire Golem",
-     0.075
+     0.1513
     ],
     [
      "Nomadic Shaman",
-     0.0676
+     0.1365
     ],
     [
      "Desert Werewolf",
-     0.0676
+     0.1365
     ]
    ],
    "made": [
+    "Demon Warg",
     "Gray Satellite 1",
     "Gray Satellite 2",
     "Green Satellite",
     "Red Satellite",
-    "Sand Phantom Wisp"
+    "Sand Phantom Wisp",
+    "Tawny Warg"
    ]
   },
   "Floral Escape": {
@@ -695,121 +680,91 @@
    "source": "capture, corpus"
   },
   "High Desert": {
-   "tiles": 233,
-   "seen": 195,
+   "tiles": 417,
+   "seen": 109,
    "walked": 45438,
    "enemies": [
     [
-     "Flayer Veteran",
-     0.2974
-    ],
-    [
      "Flamer King",
-     0.241
-    ],
-    [
-     "Flayer",
-     0.2051
+     0.4312
     ],
     [
      "Flayer God",
-     0.1385
+     0.3578
     ],
     [
      "Minotaur",
-     0.1179
+     0.211
     ]
    ],
    "made": [
-    "Flamer"
+    "Flamer",
+    "Flayer",
+    "Flayer Veteran"
    ]
   },
   "High Forest": {
-   "tiles": 171,
-   "seen": 372,
+   "tiles": 217,
+   "seen": 293,
    "walked": 63450,
    "enemies": [
     [
      "Ogre Wizard",
-     0.1989
+     0.2526
     ],
     [
      "Ogre Mage",
-     0.1855
+     0.2355
     ],
     [
      "Night Elf Warrior",
-     0.1425
-    ],
-    [
-     "Night Elf Archer",
-     0.086
+     0.1809
     ],
     [
      "Ogre King",
-     0.0833
-    ],
-    [
-     "Night Elf Mage",
-     0.0833
+     0.1058
     ],
     [
      "Lizard God",
-     0.0645
+     0.0819
     ],
     [
      "Hunter Centaur",
-     0.0618
+     0.0785
     ],
     [
      "Dark Elf Queen",
-     0.0457
-    ],
-    [
-     "Dark Elf Scout",
-     0.0269
-    ],
-    [
-     "Dark Elf Swordsman",
-     0.0215
+     0.0648
     ]
    ],
    "made": [
     "Dark Elf Cleric",
     "Dark Elf Royal Guard",
+    "Dark Elf Scout",
+    "Dark Elf Swordsman",
+    "Night Elf Archer",
     "Night Elf King",
+    "Night Elf Mage",
     "Night Elf Veteran",
     "Ogre Warrior"
    ]
   },
   "High Plains": {
-   "tiles": 307,
-   "seen": 395,
+   "tiles": 606,
+   "seen": 200,
    "walked": 121114,
    "enemies": [
     [
-     "Undead Dwarf Warrior",
-     0.319
-    ],
-    [
      "Undead Dwarf God",
-     0.2532
+     0.565
     ],
     [
      "Urgle",
-     0.1494
-    ],
-    [
-     "Soulless Dwarf",
-     0.1165
-    ],
-    [
-     "Undead Dwarf Mage",
-     0.0937
+     0.295
     ],
     [
      "Shield Orc Key",
-     0.0684
+     0.14
     ]
    ],
    "made": [
@@ -818,122 +773,101 @@
     "Left Horizontal Trap",
     "Shield Orc Flooder",
     "Shield Orc Shield",
+    "Soulless Dwarf",
     "Top Vertical Trap",
     "Undead Dwarf Axebearer",
-    "Undead Dwarf King"
+    "Undead Dwarf King",
+    "Undead Dwarf Mage",
+    "Undead Dwarf Warrior"
    ]
   },
   "Low Forest": {
-   "tiles": 318,
-   "seen": 267,
+   "tiles": 503,
+   "seen": 169,
    "walked": 85004,
    "enemies": [
     [
-     "Hobbit Archer",
-     0.221
-    ],
-    [
      "Hobbit Mage",
-     0.191
+     0.3077
     ],
     [
      "Forest Nymph",
-     0.191
+     0.3018
     ],
     [
      "Elf Wizard",
-     0.1311
+     0.2071
     ],
     [
      "Easily Enraged Bunny",
-     0.1161
-    ],
-    [
-     "Elf Swordsman",
-     0.0861
-    ],
-    [
-     "Elf Archer",
-     0.0449
-    ],
-    [
-     "Elf Mage",
-     0.0187
+     0.1834
     ]
    ],
    "made": [
+    "Elf Archer",
+    "Elf Mage",
+    "Elf Swordsman",
     "Enraged Bunny",
+    "Hobbit Archer",
     "Hobbit Rogue"
    ]
   },
   "Mid Plains": {
-   "tiles": 209,
-   "seen": 448,
+   "tiles": 222,
+   "seen": 423,
    "walked": 93795,
    "enemies": [
     [
      "Magic Sprite",
-     0.0973
+     0.1078
     ],
     [
      "Shambling Sludge",
-     0.0895
+     0.0992
     ],
     [
      "Paper Golem",
-     0.0856
-    ],
-    [
-     "Sludget",
-     0.0817
+     0.0948
     ],
     [
      "Wasp Queen",
-     0.0778
-    ],
-    [
-     "Earth Golem",
-     0.0778
-    ],
-    [
-     "Fire Sprite",
-     0.0739
-    ],
-    [
-     "Warrior Bee",
-     0.0584
-    ],
-    [
-     "Ice Sprite",
-     0.0584
-    ],
-    [
-     "Big Green Slime",
-     0.0545
-    ],
-    [
-     "Gray Blob",
-     0.0528
-    ],
-    [
-     "Pink Blob",
-     0.0521
+     0.0905
     ],
     [
      "Orc King",
-     0.0506
+     0.0905
+    ],
+    [
+     "Earth Golem",
+     0.0862
+    ],
+    [
+     "Fire Sprite",
+     0.0819
+    ],
+    [
+     "Warrior Bee",
+     0.0647
+    ],
+    [
+     "Ice Sprite",
+     0.0647
+    ],
+    [
+     "Big Green Slime",
+     0.0604
+    ],
+    [
+     "Gray Blob",
+     0.0585
+    ],
+    [
+     "Pink Blob",
+     0.0578
     ],
     [
      "Swarm",
-     0.0389
-    ],
-    [
-     "Orc Queen",
-     0.0311
-    ],
-    [
-     "Lil Sumo",
-     0.0195
+     0.0431
     ]
    ],
    "made": [
@@ -944,79 +878,60 @@
     "Green Satellite",
     "Little Green Slime",
     "Orc Mage",
+    "Orc Queen",
     "Orc Warrior",
     "Scout Bee",
+    "Sludget",
     "Warrior Wasp",
     "Worker Wasp"
    ]
   },
   "Nature Ruins": {
-   "tiles": 145,
-   "seen": 591,
+   "tiles": 228,
+   "seen": 375,
    "walked": 85543,
    "enemies": [
     [
-     "Dwarf Veteran",
-     0.159
-    ],
-    [
-     "Dwarf Axebearer",
-     0.1309
-    ],
-    [
-     "Dwarf Mage",
-     0.1192
+     "Werelion",
+     0.1747
     ],
     [
      "Red Spider",
-     0.0842
+     0.17
     ],
     [
      "Metal Golem",
-     0.0842
+     0.17
     ],
     [
      "Clockwork Golem",
-     0.0842
-    ],
-    [
-     "Werelion",
-     0.0795
+     0.17
     ],
     [
      "Horned Drake",
-     0.0584
+     0.1322
     ],
     [
      "Black Bat",
-     0.0533
-    ],
-    [
-     "Wereleopard",
-     0.0397
-    ],
-    [
-     "Werepanther",
-     0.0397
+     0.1076
     ],
     [
      "Dwarf King",
-     0.0374
-    ],
-    [
-     "Weretiger",
-     0.0187
-    ],
-    [
-     "Drake Baby",
-     0.0117
+     0.0755
     ]
    ],
    "made": [
     "Blue Satellite",
+    "Drake Baby",
+    "Dwarf Axebearer",
+    "Dwarf Mage",
+    "Dwarf Veteran",
     "Gray Satellite 1",
     "Gray Satellite 2",
-    "Red Satellite"
+    "Red Satellite",
+    "Wereleopard",
+    "Werepanther",
+    "Weretiger"
    ]
   },
   "Risen Hell": {
@@ -1225,45 +1140,33 @@
    "source": "capture"
   },
   "Undead Forest": {
-   "tiles": 229,
-   "seen": 381,
+   "tiles": 709,
+   "seen": 123,
    "walked": 87228,
    "enemies": [
     [
-     "Goblin Warrior",
-     0.315
-    ],
-    [
-     "Goblin Rogue",
-     0.21
-    ],
-    [
-     "Undead Hobbit Archer",
-     0.1181
-    ],
-    [
      "Goblin Mage",
-     0.1129
+     0.3496
     ],
     [
      "New Low Skeleton",
-     0.0919
+     0.2846
     ],
     [
      "Undead Hobbit Mage",
-     0.0604
-    ],
-    [
-     "Undead Hobbit Rogue",
-     0.0472
+     0.2276
     ],
     [
      "Sumo Master",
-     0.0446
+     0.1382
     ]
    ],
    "made": [
-    "Lil Sumo"
+    "Goblin Rogue",
+    "Goblin Warrior",
+    "Lil Sumo",
+    "Undead Hobbit Archer",
+    "Undead Hobbit Rogue"
    ]
   }
  },

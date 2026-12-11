@@ -46,6 +46,7 @@ namespace ExaltedSanctum.Game
                 if (list[i].Text == text && list[i].Kind == kind) { var n = list[i]; n.Until = Time.time + seconds; list[i] = n; return; }
             list.Insert(0, new Notice { Text = text, Kind = kind, Born = Time.time, Until = Time.time + seconds, Icon = icon, Tint = tint });
             if (list.Count > MaxSlots) list.RemoveAt(list.Count - 1);
+            Remember(list[0]);
         }
 
         public static void OnTyped(TypedNotificationPacket n)
@@ -58,7 +59,7 @@ namespace ExaltedSanctum.Game
                 case NoticeType.Sticky: Add(n.Text, Kind.Default, 30f); break;
                 case NoticeType.Error: case NoticeType.TeleportationError: Add(n.Text, Kind.Error); break;
                 case NoticeType.Global: if (!DavyKeys.OnNotice(n.Text, n.Flag)) Banner(n.Text); break;
-                case NoticeType.PlayerDeath: Add(n.Text + " died at level " + n.A + ", killed by " + n.Extra, Kind.Death, 8f, DeathIcon != null ? DeathIcon() : null); break;
+                case NoticeType.PlayerDeath: Add(n.Text + " died at level " + n.A + ", killed by " + n.Extra, Kind.Death, 8f, DeathIcon != null ? DeathIcon(n.B) : null); break;
                 case NoticeType.PortalOpened: Add(n.Extra + " opened " + n.Text, Kind.Default); break;
                 case NoticeType.FameBonus: Add(n.Text, Kind.Fame); break;
                 case NoticeType.ProgressBar: DungeonProgress.OnNotice(n); break;
@@ -108,7 +109,7 @@ namespace ExaltedSanctum.Game
             return Kind.Default;
         }
 
-        public static void Clear() { list.Clear(); bannerUntil = 0f; }
+        public static void Clear() { list.Clear(); history.Clear(); bannerUntil = 0f; }
         public static int Count { get { return list.Count; } }
 
         private static void Colours(Kind k, Color tint, out Color back, out Color edge, out Color ink, out bool outline)
@@ -116,7 +117,7 @@ namespace ExaltedSanctum.Game
             outline = true;
             switch (k)
             {
-                case Kind.Behavior: back = edge = tint; ink = Color.white; break;
+                case Kind.Behavior: edge = tint; back = new Color(tint.r * BehaviorInside, tint.g * BehaviorInside, tint.b * BehaviorInside, tint.a); ink = Color.white; break;
                 case Kind.Error: back = edge = Color.clear; ink = ExaltRed; break;
                 case Kind.Death: back = new Color(0.089f, 0.088f, 0.087f, 0.8f); edge = new Color(0.104f, 0.104f, 0.104f, 0.8f); ink = ExaltRed; break;
                 case Kind.Blueprint: back = new Color(0f, 0.312f, 0.686f, 0.8f); edge = new Color(0f, 0.365f, 0.802f, 0.8f); ink = Color.white; break;
@@ -168,7 +169,7 @@ namespace ExaltedSanctum.Game
                 bool realm = n.Kind == Kind.RealmThreshold, blueprint = n.Kind == Kind.Blueprint;
                 float pad = blueprint ? BlueprintLabelX : icon ? PadIconLeft : PadLeft;
                 var lines = blueprint ? BlueprintLines(n.Text) : LinesOf(n.Text, realm, Width - pad - PadRight);
-                float full = blueprint ? BlueprintHeight : realm ? RealmSlotHeight : Mathf.Max(MinHeight, PadTop + PadBottom + lines.Count * LineHeight);
+                float full = blueprint ? BlueprintHeight : realm ? RealmSlotHeight : n.Kind == Kind.Behavior ? BehaviorHeight : Mathf.Max(MinHeight, PadTop + PadBottom + lines.Count * LineHeight);
                 float h = full * arrive.Height;
                 var r = new Rect(Left, y, Width, h);
                 y += h + Gap;
@@ -183,6 +184,7 @@ namespace ExaltedSanctum.Game
                     Fill(view.Map(1f, 1f, Width - 2f, full - 2f), new Color(back.r, back.g, back.b, back.a * a));
                 }
                 if (blueprint) BlueprintGrid(view, full, a);
+                if (n.Kind == Kind.Behavior) BehaviorTriangles(view, full, back, n.Born, a);
                 bool iconOver = n.Kind == Kind.Death;
                 if (!iconOver) DrawIcon(n, view, full, blueprint, a);
                 float textTop = Mathf.Max(PadTop - 1f, (full - lines.Count * LineHeight) / 2f);
@@ -213,4 +215,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

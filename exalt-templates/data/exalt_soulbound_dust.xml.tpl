@@ -59,6 +59,11 @@
   <!--@exalt SoulboundDust id="Mixcoatl the Masked God" type="green" from="forbiddenJungle" sha="928fe634" -->
   <!--@exalt SoulboundDust id="New Beer God" type="purple" from="encounters" sha="7b630723" -->
   <!--@exalt SoulboundDust id="New Cube God" type="green" from="encounters" sha="9d63ce19" -->
+  <!--@exalt SoulboundDust id="New Ghost Ship" type="green" from="encounters" sha="c71c22f3" -->
+  <!--@exalt SoulboundDust id="New Grand Sphinx" type="red" from="encounters" sha="2ff32fd2" -->
+  <SoulboundDust id="New Lord of the Lost Lands" dust="purple" threshold="0.002" prob="1" dustMin="3" dustMax="7" seasonalBonus="0.15" />
+  <!--@exalt SoulboundDust id="New Pentaract Tower Corpse" type="green" from="encounters" sha="2ae8530d" -->
+  <!--@exalt SoulboundDust id="New Skull Shrine" type="green" from="encounters" sha="cb1284d6" -->
   <!--@exalt SoulboundDust id="New Train Encounter" type="purple" from="encounters" sha="57303e55" -->
   <!--@exalt SoulboundDust id="Oryx Stone Guardian Left" type="green" from="oryxCastle" sha="73305854" -->
   <!--@exalt SoulboundDust id="Oryx Stone Guardian Right" type="green" from="oryxCastle" sha="b5def3a1" -->
@@ -113,4 +118,4 @@
   <!--@exalt SoulboundDust id="LH Void Entity" type="red" from="lostHallsObjects" sha="e1336e87" -->
   <!--@exalt SoulboundDust id="LH Void Entity" type="purple" from="lostHallsObjects" sha="bff26329" -->
 </SoulboundDustList>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

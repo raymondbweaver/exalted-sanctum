@@ -87,7 +87,9 @@ namespace wServer.realm.entities
         public void SwapQuickSlot(ObjectSlot from, ObjectSlot to)
         {
             bool ok = false;
-            if (IsQuickSlot(to.SlotId) && !IsQuickSlot(from.SlotId) && to.ObjectId == Id)
+            if (IsQuickSlot(to.SlotId) && IsQuickSlot(from.SlotId))
+                ok = from.ObjectId == Id && to.ObjectId == Id && SwapQuickStacks(from.SlotId - QuickSlotBase, to.SlotId - QuickSlotBase);
+            else if (IsQuickSlot(to.SlotId) && !IsQuickSlot(from.SlotId) && to.ObjectId == Id)
                 ok = FillQuickSlot(from, to.SlotId - QuickSlotBase);
             else if (IsQuickSlot(from.SlotId) && !IsQuickSlot(to.SlotId) && from.ObjectId == Id)
                 ok = EmptyQuickSlot(from.SlotId - QuickSlotBase, to);
@@ -105,7 +107,7 @@ namespace wServer.realm.entities
             if (tradeTarget != null || k >= QuickSlotsOpen) return false;
             Entity en = Owner.GetEntity(from.ObjectId);
             var con = en as IContainer;
-            if (con == null || !(en == this || en is Container) || (en != this && this.Dist(en) > 1)) return false;
+            if (con == null || !(en == this || en is Container) || en is Vault.GiftStorage || (en != this && this.Dist(en) > 1)) return false;
             var owners = (en as Container)?.BagOwners;
             if (owners?.Length > 0 && Array.IndexOf(owners, AccountId) == -1) return false;
             int slot = from.SlotId;
@@ -124,6 +126,28 @@ namespace wServer.realm.entities
             en.UpdateCount++;
             UpdateCount++;
             return true;
+        }
+
+        private bool SwapQuickStacks(int a, int b)
+        {
+            if (tradeTarget != null || a == b || a >= QuickSlotsOpen || b >= QuickSlotsOpen || quickItems[a] == null) return false;
+            Item item = quickItems[a];
+            int count = quickCounts[a];
+            quickItems[a] = quickItems[b];
+            quickCounts[a] = quickItems[b] != null ? quickCounts[b] : 0;
+            quickItems[b] = item;
+            quickCounts[b] = count;
+            UpdateCount++;
+            return true;
+        }
+
+        public Item TakeQuickForDrop(int k)
+        {
+            if (tradeTarget != null || k < 0 || k >= QuickSlotsOpen || quickItems[k] == null) return null;
+            Item item = quickItems[k];
+            if (--quickCounts[k] <= 0) { quickItems[k] = null; quickCounts[k] = 0; }
+            UpdateCount++;
+            return item;
         }
 
         private bool EmptyQuickSlot(int k, ObjectSlot to)
@@ -182,4 +206,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

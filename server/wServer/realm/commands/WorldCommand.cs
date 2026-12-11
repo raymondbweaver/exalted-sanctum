@@ -343,6 +343,7 @@ namespace wServer.realm.commands
     internal class TeleportCommand : Command
     {
         public TeleportCommand() : base("teleport") { }
+        protected TeleportCommand(string name) : base(name) { }
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
@@ -383,6 +384,7 @@ namespace wServer.realm.commands
     internal class TellCommand : Command
     {
         public TellCommand() : base("tell") { }
+        protected TellCommand(string name) : base(name) { }
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
@@ -393,7 +395,6 @@ namespace wServer.realm.commands
                 player.SendError("Usage: /tell <player name> <text>");
                 return false;
             }
-            string saytext = args;
             string playername = args.Substring(0, index);
             string msg = args.Substring(index + 1);
 
@@ -404,15 +405,6 @@ namespace wServer.realm.commands
                 player.SendError("Choose a name!");
                 return false;
             }
-            if (saytext.Equals("") || saytext == null || msg.Equals("") || msg == null || msg.Length < 0 || playername.Length < 0)
-            {
-                player.SendError("Usage: /tell <player name> <text>");
-                return false;
-            }
-            
-            if (msg.Trim() == string.Empty)
-                return false;
-
             if (String.Equals(player.Name.ToLower(), playername.ToLower()))
             {
                 player.SendInfo("You cannot tell yourself!");
@@ -464,198 +456,56 @@ namespace wServer.realm.commands
 
     internal class HelpCommand : Command
     {
+        public const string ExaltHelp = "Help:\n[/who]: list players online\n[/tutorial]: enter the tutorial\n[/yell <message>]: send message to all players in Nexus\n" +
+            "[/tell <player name> <message>]: send a private message to a player\n[/guild <message>]: send a message to your guild\n" +
+            "[/ignore <player name>]: don't show chat messages from player\n[/unignore <player name>]: stop ignoring a player\n" +
+            "[/teleport <player name>]: teleport to a player\n[/trade <player name>]: request a trade with a player\n" +
+            "[/invite <player name>]: invite a player to your guild\n[/join <guild name>]: join a guild (invite necessary)\n" +
+            "[/lock <player name>]: lock a player to the player grid\n[/unlock <player name>]: unlock a player from the player grid\n" +
+            "[/pinvite <player name>]: invite a player to your party\n[/pkick <player name>]: remove player from your party\n[/pleave]: leave party\n" +
+            "[/pwho]: list players in your party\n[/ptransfer <player name>]: promote player to party leader\n[/p <message>]: send a message to your party\n" +
+            "[/help]: this message";
+
         public HelpCommand() : base("help") { }
+        protected HelpCommand(string name) : base(name) { }
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            StringBuilder sb = new StringBuilder("Available commands: ");
-            var cmds = player.Manager.Commands.Commands.Values
-                .Where(x => x.HasPermission(player))
-                .ToArray();
-            for (int i = 0; i < cmds.Length; i++)
-            {
-                if (i != 0) sb.Append(", ");
-                sb.Append(cmds[i].CommandName);
-            }
-
-            player.SendInfo(sb.ToString());
-            return true;
-        }
-    }
-
-    internal class PartyCommand : Command
-    {
-        public PartyCommand() : base("party") { }
-
-        protected override bool Process(Player player, RealmTime time, string args)
-        {
-            if (args.Trim() != "")
-            {
-                string cmd = args.Split(' ')[0];
-                string left = args.Split(' ').Length > 1 ? string.Join(" ", args.Split(' ').Skip(1)) : "";
-                bool inParty = player.Party != null;
-                bool leader = inParty && player.Party.Leader == player;
-                switch (cmd)
-                {
-                    case "join":
-                        if (left == string.Empty)
-                        {
-                            player.SendInfo("Usage: /party join <username>");
-                            return false;
-                        }
-                        Player target = player.Owner.GetUniqueNamedPlayer(left);
-                        if(target == null)
-                        {
-                            player.SendInfo("Unable to find player: " + left);
-                            return false;
-                        }
-                        if(target.Party == null)
-                        {
-                            player.SendInfo("Player is not in a party.");
-                            return false;
-                        }
-                        if(target.Party.Leader != target)
-                        {
-                            player.SendInfo("You can only join the leader of the party.");
-                            return false;
-                        }
-                        if(!target.Party.Invitations.Contains(player.AccountId))
-                        {
-                            player.SendInfo("You must be invited to join a party.");
-                            return false;
-                        }
-                        if (player.Party != null)
-                            player.Party.Leave(player);
-                        string whyNot = target.Party.CheckJoin(player);
-                        if (whyNot != null)
-                        {
-                            player.SendError(whyNot);
-                            return false;
-                        }
-                        target.Party.AddMember(player);
-                        break;
-                    case "invite":
-                        if (left == string.Empty)
-                        {
-                            player.SendInfo("Usage: /party invite <username>");
-                            return false;
-                        }
-                        if(inParty && !leader)
-                        {
-                            player.SendInfo("You must be the leader of a party to invite others.");
-                            return false;
-                        }
-                        Player target2 = player.Owner.GetUniqueNamedPlayer(left);
-                        if (target2 == null)
-                        {
-                            player.SendInfo("Unable to find player: " + left);
-                            return false;
-                        }
-                        if (target2.Client == null)
-                        {
-                            player.SendError("Player no longer exists!");
-                            return false;
-                        }
-                        if(player.Party != null && target2.Party == player.Party)
-                        {
-                            player.SendInfo("Player is already in your party.");
-                            return false;
-                        }
-                        PartyLimits.TryInvite(player, target2);
-                        break;
-                    case "kick":
-                        if(left == string.Empty)
-                        {
-                            player.SendInfo("Usage: /party kick <username>");
-                            return false;
-                        }
-                        if(!inParty || !leader)
-                        {
-                            player.SendInfo("You must be the leader of a party to kick others.");
-                            return false;
-                        }
-                        Player target3 = player.Owner.GetUniqueNamedPlayer(left);
-                        if (target3 == null)
-                        {
-                            player.SendInfo("Unable to find player: " + left);
-                            return false;
-                        }
-                        if (target3.Party != player.Party)
-                        {
-                            player.SendInfo("Player must be in your party.");
-                            return false;
-                        }
-                        player.Party.Kick(target3);
-                        break;
-                    case "disband":
-                    case "leave":
-                        if(!inParty)
-                        {
-                            player.SendInfo("You are not in a party.");
-                            return false;
-                        }
-                        player.Party.Leave(player);
-                        break;
-                    case "chat":
-                        if(left.Trim() == string.Empty)
-                        {
-                            player.SendInfo("Usage: /party chat <message> or /p <message>");
-                            return false;
-                        }
-                        if(!inParty)
-                        {
-                            player.SendInfo("You are not in a party.");
-                            return false;
-                        }
-                        player.Manager.Chat.SayParty(player, left.ToSafeText());
-                        break;
-                    case "help":
-                        player.SendHelp("Party commands:\n[/party join <username>]: accept a party invite\n[/party invite <username>]: invite a player to your party (leader only)\n[/party kick <username>]: kick a user from your party (leader only)\n[/party leave]: leave your current party\n[/party chat <message>]: send a message to your party");
-                        break;
-                    default:
-                        player.SendInfo("Invalid command!");
-                        player.SendInfo("Type \"/party help\" for commands.");
-                        break;
-                }
-            }
-            else
-            {
-                if(player.Party == null)
-                {
-                    player.SendInfo("You are not in a party!");
-                    player.SendInfo("Type \"/party help\" for commands.");
-                    return false;
-                }
-                player.SendInfo("Party Leader:\n " + player.Party.Leader.Name);
-                List<string> members = new List<string>();;
-                foreach(var i in player.Party.Members)
-                    members.Add(i.Name);
-                player.SendInfo("Party Members:\n " + (members.Count > 0 ? string.Join(", ", members.ToArray()) : "None"));
-                player.SendInfo("Type \"/party help\" for commands.");
-            }
+            player.SendHelp(ExaltHelp);
+            var staff = player.Manager.Commands.Commands.Values.Where(x => x.PermissionLevel > 0 && x.HasPermission(player))
+                .Select(x => x.CommandName).OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToArray();
+            if (staff.Length > 0) player.SendHelp("Staff commands: " + string.Join(", ", staff));
             return true;
         }
     }
 
     internal class PartyChatCommand : Command
     {
+        public const string NotInParty = "You are not currently in a party";
+
         public PartyChatCommand() : base("p") { }
+        protected PartyChatCommand(string name) : base(name) { }
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (args.Trim() == string.Empty)
-            {
-                player.SendInfo("Usage: /party chat <message> or /p <message>");
-                return false;
-            }
             if (player.Party == null)
             {
-                player.SendInfo("You are not in a party.");
+                player.SendInfo(NotInParty);
+                return false;
+            }
+            if (args.Trim() == string.Empty)
+            {
+                player.SendInfo("Usage: /p <message>");
                 return false;
             }
             player.Manager.Chat.SayParty(player, args.ToSafeText());
             return true;
         }
     }
+
+    internal class PartyCommand : PartyChatCommand
+    {
+        public PartyCommand() : base("party") { }
+    }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

@@ -184,7 +184,7 @@
     <Level>20</Level>
 
     <AnimatedTexture>
-      <File>chars16x16dEncounters</File><Index>20</Index>
+      <File>d3Chars16x16rEmbed</File><Index>14</Index>
     </AnimatedTexture>
 
     <AltTexture id="1">
@@ -268,7 +268,7 @@
     <Level>20</Level>
 
     <AnimatedTexture>
-      <File>chars16x16dEncounters2</File><Index>2</Index>
+      <File>d3Chars16x16rEmbed</File><Index>19</Index>
     </AnimatedTexture>
 
     <AltTexture id="1">
@@ -379,7 +379,7 @@
     <PetrifyImmune />
 
     <AnimatedTexture>
-      <File>chars8x8dEncounters</File><Index>16</Index>
+      <File>exaltChars8x8dEncounters</File><Index>16</Index>
     </AnimatedTexture>
 
     <HitSound>monster/ents_hit</HitSound>
@@ -477,7 +477,7 @@
     <StasisImmune />
 
     <AnimatedTexture>
-      <File>chars16x16dEncounters2</File><Index>7</Index>
+      <File>exaltChars16x16dEncounters2</File><Index>7</Index>
     </AnimatedTexture>
 
     <HitSound>monster/medusa_hit</HitSound>
@@ -590,7 +590,7 @@
     <StasisImmune />
 
     <AnimatedTexture>
-      <File>chars16x16dEncounters2</File><Index>8</Index>
+      <File>exaltChars16x16dEncounters2</File><Index>8</Index>
     </AnimatedTexture>
     <AltTexture id="1">
       <AnimatedTexture>
@@ -836,4 +836,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

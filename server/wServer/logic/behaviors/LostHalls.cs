@@ -131,10 +131,10 @@ namespace wServer.logic.behaviors
 
     internal class TitanFight : Behavior
     {
-        private const int FireAt = 48000, VulnerableAt = LostHalls.AbsorbMs, RingMs = 400, RestMs = 1000;
-        private const int Bullet = 0, Rings = 8, Steps = 9, StatusAt = 4, RestAfter = 18, StatusShots = 12;
-        private const double First = 180, Turn = 5, StatusGap = 30, SpiritsBelow = 0.45;
-        private const int GuardFromMs = 200, GuardMs = 2400, AfterSpiritsMs = 1000;
+        private const int FireAt = 48000, VulnerableAt = LostHalls.AbsorbMs, RingMs = 400;
+        private const int Bullet = 0, Rings = 8, Steps = 9, StatusAt = 4, StatusShots = 12;
+        private const double First = 180, Turn = 5, StatusGap = 30, SpiritsBelow = 0.40;
+        private const int GuardFromMs = 0, GuardMs = 2400, AfterSpiritsMs = 1000;
 
         private sealed class Fight
         {
@@ -194,7 +194,7 @@ namespace wServer.logic.behaviors
                     Halls.Ring(host, 1 + Random.Next(7), First, time, StatusShots, StatusGap);
                 f.Volley++;
                 f.LastRing = now;
-                f.NextRing = now + RingMs + (f.Volley % RestAfter == 0 ? RestMs : 0);
+                f.NextRing = now + RingMs;
             }
         }
     }
@@ -202,7 +202,7 @@ namespace wServer.logic.behaviors
     internal class SpectralSentry : Behavior
     {
         private const int Full = 140, FirstShotMs = 1600, VolleyMs = 800, ShrinkStepMs = 200, ShrinkBy = 21, NextAtMs = 800, GoneAtMs = 1000;
-        private const int DyingShotMs = 400, GrowStepMs = 200;
+        private const int DyingVolleys = 6, GrowStepMs = 200;
         private const double Speed = 5.4, Reach = 20, Stop = 1, NextOff = 3.85;
         private static readonly int[] Grow = { 0, 60, 80, 100, 120, 140 };
         private static readonly int[][] Volleys = { new[] { 0, 9, 40, 290 }, new[] { 1, 12, 30, 270 }, new[] { 2, 18, 20, 270 } };
@@ -227,7 +227,7 @@ namespace wServer.logic.behaviors
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            state = new Body { Born = time.tickTimes, NextShot = time.tickTimes + (dying ? DyingShotMs : FirstShotMs) };
+            state = new Body { Born = time.tickTimes, NextShot = time.tickTimes + FirstShotMs };
             SetSize(host, grows ? Grow[0] : Full);
         }
 
@@ -236,18 +236,8 @@ namespace wServer.logic.behaviors
             var b = state as Body;
             if (b == null || host.Owner == null) return;
             long now = time.tickTimes, age = now - b.Born;
-            if (dying)
-            {
-                if (now < b.NextShot) return;
-                Halls.Ring(host, 2, 270, time, 18, 20);
-                var enemy = host as Enemy;
-                var near = host.Owner.Players.Values.Where(p => p.DistSqr(host) <= host.Owner.SightRadius * host.Owner.SightRadius).ToList();
-                if (enemy != null) enemy.DeathWithoutDrops(time, near);
-                else host.Owner.LeaveWorld(host);
-                return;
-            }
             if (grows && age < GrowStepMs * Grow.Length) SetSize(host, Grow[Math.Min(Grow.Length - 1, (int)(age / GrowStepMs))]);
-            if (b.ShrinkAt < 0 && age >= stayMs) b.ShrinkAt = now;
+            if (!dying && b.ShrinkAt < 0 && age >= stayMs) b.ShrinkAt = now;
             if (b.ShrinkAt >= 0)
             {
                 long k = now - b.ShrinkAt;
@@ -281,6 +271,13 @@ namespace wServer.logic.behaviors
                 Halls.Ring(host, v[0], v[3], time, v[1], v[2]);
                 b.Volley++;
                 b.NextShot += VolleyMs;
+                if (dying && b.Volley >= DyingVolleys)
+                {
+                    var enemy = host as Enemy;
+                    var near = host.Owner.Players.Values.Where(p => p.DistSqr(host) <= host.Owner.SightRadius * host.Owner.SightRadius).ToList();
+                    if (enemy != null) enemy.DeathWithoutDrops(time, near);
+                    else host.Owner.LeaveWorld(host);
+                }
             }
         }
 
@@ -464,4 +461,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

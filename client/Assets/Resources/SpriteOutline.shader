@@ -13,6 +13,7 @@ Shader "ExaltedSanctum/Sprite Outline"
         _GlowAlpha ("Glow Alpha", Float) = 0.3
         _FlashColor ("Flash Color", Color) = (1,1,1,1)
         _FlashAmount ("Flash Amount", Range(0,1)) = 0
+        _Greyscale ("Greyscale", Float) = 0
         _InnerGlow ("Inner Glow (rgb, intensity)", Color) = (0,0,0,0)
         _PulseColor ("Pulse (rgb, intensity)", Color) = (0,0,0,0)
         _PulseSpeed ("Pulse Speed", Float) = 1
@@ -58,7 +59,7 @@ Shader "ExaltedSanctum/Sprite Outline"
             float _TexelScale;
             fixed4 _OutlineColor, _OutlineColor2, _GlowColor, _FlashColor;
             sampler2D _NoiseTex;
-            float _GlowSize, _GlowStrength, _GlowAlpha, _FlashAmount;
+            float _GlowSize, _GlowStrength, _GlowAlpha, _FlashAmount, _Greyscale;
             fixed4 _InnerGlow, _PulseColor, _HoloColor;
             float _PulseSpeed, _HoloFrequency, _HoloSpeed;
             float _SpriteOutlinePixels;
@@ -76,6 +77,7 @@ Shader "ExaltedSanctum/Sprite Outline"
                 float va = IN.color.a;
                 float4 c = tex * IN.color;
                 c.rgb *= c.a;
+                if (_Greyscale > 0.5) c.rgb = dot(c.rgb, float3(0.3, 0.59, 0.11));
 
                 float2 d = px * _SpriteOutlinePixels;
                 float o = max(max(tex2D(_MainTex, uv + d).a, tex2D(_MainTex, uv - d).a),
@@ -156,4 +158,4 @@ Shader "ExaltedSanctum/Sprite Outline"
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

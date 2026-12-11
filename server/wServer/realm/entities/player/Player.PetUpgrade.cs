@@ -354,9 +354,9 @@ namespace wServer.realm.entities
             int n;
             if (words[0] == "values")
                 return string.Join("; ", Enumerable.Range(0, PetRules.Unlocked(r.Rarity)).Select(i => Pets.Describe((ushort)r.Abilities[i], Math.Max(1, r.Levels[i]))));
-            if (words.Length >= 2 && words[0] == "stasis" && int.TryParse(words[1], out n) && n >= 0)
+            if (words.Length >= 2 && words[0] == "stasis" && int.TryParse(words[1], out n) && n >= 1)
             {
-                ActivePet.PetStasis(n * 1000);
+                if (!ActivePet.PetStasis(n * 1000)) return r.Name + " is Stasis Immune";
                 return r.Name + " is in Pet Stasis for " + n + " s";
             }
             if (words.Length >= 2 && words[0] == "level" && int.TryParse(words[1], out n) && n >= 1 && n <= 100)
@@ -387,4 +387,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

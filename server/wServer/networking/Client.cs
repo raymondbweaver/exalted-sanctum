@@ -46,6 +46,9 @@ namespace wServer.networking
         public Account Account { get; internal set; }
         internal bool CharacterReserved;
         internal bool AccountUnlockQueued;
+
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<int, int> releasesPending = new System.Collections.Concurrent.ConcurrentDictionary<int, int>();
+        internal static bool ReleasePending(int accountId) { int n; return releasesPending.TryGetValue(accountId, out n) && n > 0; }
         public ProtocalStage Stage { get; internal set; }
         public Player Player { get; internal set; }
         public wRandom Random { get; internal set; }
@@ -263,6 +266,24 @@ namespace wServer.networking
             });
         }
 
+        internal void LoginAgainAfter(int ms, Action again)
+        {
+            loginWaiting = true;
+            System.Threading.Tasks.Task.Delay(ms).ContinueWith(_ => Manager.Network.AddPendingAction(() =>
+            {
+                loginWaiting = false;
+                if (Stage == ProtocalStage.Disconnected) return;
+                try { again(); }
+                catch (Exception e)
+                {
+                    log.Error("Error handling the login of " + Describe(), e);
+                    Disconnect("error handling login: " + e.GetType().Name);
+                    return;
+                }
+                ReleaseHeldPackets();
+            }));
+        }
+
         private void ReleaseHeldPackets()
         {
             while (!loginWaiting && heldPackets != null && heldPackets.Count > 0 && Stage != ProtocalStage.Disconnected)
@@ -409,11 +430,18 @@ namespace wServer.networking
                     DataHandler?.EnqueueFoldable(snapshot, (db, fold) => db.SaveCharacter(acc, (Char)fold.Take()), "Client.cs Save", 0, done);
                     return;
                 }
-                DataHandler?.Enqueue(db =>
+                var queue = DataHandler;
+                if (queue == null) return;
+                if (unlock) releasesPending.AddOrUpdate(acc.AccountId, 1, (k, n) => n + 1);
+                queue.Enqueue(db =>
                 {
                     if (save) db.SaveCharacter(acc, snapshot);
                     if (unlock) db.UnlockAccount(acc);
-                }, "Client.cs Save", 0, done);
+                }, "Client.cs Save", 0, error =>
+                {
+                    if (unlock) releasesPending.AddOrUpdate(acc.AccountId, 0, (k, n) => n - 1);
+                    done(error);
+                });
             }
             catch (Exception e)
             {
@@ -538,4 +566,4 @@ namespace wServer.networking
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

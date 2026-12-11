@@ -203,7 +203,7 @@ namespace wServer.logic.behaviors
             if (host.HasConditionEffect(ConditionEffects.Stunned) || host.Owner == null) return;
             ProjectileDesc desc = host.ObjectDesc.ProjectileById(BeisaAims.Id(host, id));
             if (desc == null) return;
-            double t = BeisaAims.Angle(host, BeisaAim.AnyPlayer), px = -Math.Sin(t), py = Math.Cos(t);
+            double t = BeisaAims.Angle(host, BeisaAim.Random), px = -Math.Sin(t), py = Math.Cos(t);
             for (int k = -2; k <= 2; k++)
             {
                 double fwd = t + k * Step, back = t + Math.PI - k * Step;
@@ -218,6 +218,13 @@ namespace wServer.logic.behaviors
     {
         private class FlashState { public int Next; public bool Berserk; }
 
+        private readonly bool bigToo;
+
+        public BeisaBannerFlash(bool big = true)
+        {
+            bigToo = big;
+        }
+
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
             state = new FlashState();
@@ -229,7 +236,7 @@ namespace wServer.logic.behaviors
             if (s == null || host.Owner == null) return;
             s.Next -= time.thisTickTimes;
             bool berserk = host.HasConditionEffect(ConditionEffects.Berserk);
-            bool big = host.Owner.Enemies.Values.Any(e => e.ObjectDesc != null && e.ObjectDesc.ObjectId == "O3B Big Buff Banner");
+            bool big = bigToo && host.Owner.Enemies.Values.Any(e => e.ObjectDesc != null && e.ObjectDesc.ObjectId == "O3B Big Buff Banner");
             if (big)
             {
                 if (s.Next <= 0) { Send(host, 0xff0000, 2.0, 2); s.Next = 200; }
@@ -258,19 +265,50 @@ namespace wServer.logic.behaviors
         }
     }
 
+    internal class FlashAfter : Behavior
+    {
+        private readonly int ms, repeats;
+        private readonly uint color;
+        private readonly double period;
+
+        public FlashAfter(int ms, uint color, double period, int repeats)
+        {
+            this.ms = ms;
+            this.color = color;
+            this.period = period;
+            this.repeats = repeats;
+        }
+
+        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
+        {
+            state = ms;
+        }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            if (!(state is int) || host.Owner == null) return;
+            int left = (int)state - time.thisTickTimes;
+            state = left;
+            if (left > 0 || left + time.thisTickTimes <= 0) return;
+            BeisaBannerFlash.Send(host, color, period, repeats);
+        }
+    }
+
     internal class FalconToss : Behavior
     {
-        public enum How { Picture, Gold, Release }
+        public enum How { Picture, Gold, Release, NearBeisa, Inward }
 
         private readonly ushort child;
         private readonly How how;
         private readonly int tossMs, coolDownOffset;
         private readonly Cooldown coolDown;
+        private readonly double[] reach;
 
-        public FalconToss(string child, How how, int tossMs, Cooldown coolDown, int coolDownOffset)
+        public FalconToss(string child, How how, int tossMs, Cooldown coolDown, int coolDownOffset, params double[] reach)
         {
             this.child = BehaviorDb.InitGameData.IdToObjectType[child];
             this.how = how;
+            this.reach = reach;
             this.tossMs = tossMs;
             this.coolDown = coolDown.Normalize();
             this.coolDownOffset = coolDownOffset;
@@ -287,31 +325,55 @@ namespace wServer.logic.behaviors
             if (!Cooldown.Elapse(ref cool, time)) { state = cool; return; }
             state = Cooldown.Rearm(cool, coolDown.Next(Random), time);
             if (host.Owner == null || host.HasConditionEffect(ConditionEffects.Stunned) || EliteGhost.IsGhost(host)) return;
-            var at = new Position { X = host.X, Y = host.Y };
+            var lands = new List<Position>();
             if (how == How.Picture)
             {
                 var p = host.GetNearestEntity(20, null);
                 if (p == null) return;
-                at = new Position { X = p.X, Y = p.Y };
+                lands.Add(new Position { X = p.X, Y = p.Y });
             }
-            if (how != How.Release)
-                host.Owner.BroadcastPacket(new ShowEffectPacket
-                {
-                    EffectType = how == How.Picture ? EffectType.BeachBall : EffectType.Throw,
-                    Color = new ARGB(how == How.Picture ? child : 0xffffc600),
-                    TargetId = host.Id,
-                    PosA = at,
-                    PosB = new Position { X = host.X, Y = host.Y },
-                    Duration = tossMs / 1000f
-                }, null);
-            int ms = how == How.Release ? 0 : tossMs;
-            host.Owner.Timers.Add(new WorldTimer(ms, (w, t) =>
+            else if (how == How.NearBeisa)
             {
-                if (w.Players == null) return;
-                var e = Entity.Resolve(w.Manager, child);
-                e.Move(at.X, at.Y);
-                w.EnterWorld(e);
-            }));
+                ushort boss;
+                if (!host.Owner.Manager.GameData.IdToObjectType.TryGetValue("O3B Boss", out boss)) return;
+                var b = host.Owner.Enemies.Values.FirstOrDefault(e => e.ObjectType == boss);
+                if (b == null) return;
+                double ang = Random.NextDouble() * 2 * Math.PI, r = reach[0] + Random.NextDouble() * (reach[1] - reach[0]);
+                lands.Add(new Position { X = b.X + (float)(r * Math.Cos(ang)), Y = b.Y + (float)(r * Math.Sin(ang)) });
+            }
+            else if (how == How.Inward)
+            {
+                if (host.Owner.Enemies.Values.Where(e => e.ObjectType == host.ObjectType).Min(e => e.Id) != host.Id) return;
+                float cx, cy;
+                SanctuaryRooms.Centre(host.Owner, SanctuaryRoom.Beisa, out cx, out cy);
+                double ox = host.X - cx, oy = host.Y - cy, ix = 0, iy = 0;
+                if (Math.Abs(ox) >= Math.Abs(oy)) ix = -Math.Sign(ox); else iy = -Math.Sign(oy);
+                foreach (var r in reach) lands.Add(new Position { X = host.X + (float)(ix * r), Y = host.Y + (float)(iy * r) });
+            }
+            else lands.Add(new Position { X = host.X, Y = host.Y });
+            foreach (var at in lands)
+            {
+                bool picture = how == How.Picture || how == How.NearBeisa || how == How.Inward;
+                if (how != How.Release)
+                    host.Owner.BroadcastPacket(new ShowEffectPacket
+                    {
+                        EffectType = picture ? EffectType.BeachBall : EffectType.Throw,
+                        Color = new ARGB(picture ? child : 0xffffc600),
+                        TargetId = host.Id,
+                        PosA = at,
+                        PosB = new Position { X = host.X, Y = host.Y },
+                        Duration = tossMs / 1000f
+                    }, null);
+                int ms = how == How.Release ? 0 : tossMs;
+                var spot = at;
+                host.Owner.Timers.Add(new WorldTimer(ms, (w, t) =>
+                {
+                    if (w.Players == null) return;
+                    var e = Entity.Resolve(w.Manager, child);
+                    e.Move(spot.X, spot.Y);
+                    w.EnterWorld(e);
+                }));
+            }
         }
     }
 
@@ -364,5 +426,135 @@ namespace wServer.logic.behaviors
 
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
+
+    internal class TroopChain : Behavior
+    {
+        public enum Head { Beisa, Path, Circle }
+
+        private readonly Head head;
+        private readonly double first, spacing, speed, degPerSec, radius;
+        private readonly double[] xy;
+        private readonly bool fromFirst;
+
+        private class Chain
+        {
+            public long LastMs = -1, TickMs = -1;
+            public readonly List<double[]> Trail = new List<double[]>();
+            public double HeadX, HeadY, Angle;
+            public int Next;
+        }
+
+        private readonly ConditionalWeakTable<World, Chain> chains = new ConditionalWeakTable<World, Chain>();
+
+        private TroopChain(Head head, double first, double spacing, double speed, double degPerSec, double radius, bool fromFirst, double[] xy)
+        {
+            this.head = head; this.first = first; this.spacing = spacing; this.speed = speed;
+            this.degPerSec = degPerSec; this.radius = radius; this.fromFirst = fromFirst; this.xy = xy;
+        }
+
+        public static TroopChain Behind(double first, double spacing) { return new TroopChain(Head.Beisa, first, spacing, 0, 0, 0, false, null); }
+
+        public static TroopChain Path(double first, double spacing, double tilesPerSec, bool fromFirst, params double[] xy)
+        { return new TroopChain(Head.Path, first, spacing, tilesPerSec, 0, 0, fromFirst, xy); }
+
+        public static TroopChain Circle(double first, double spacing, double radius, double degPerSec)
+        { return new TroopChain(Head.Circle, first, spacing, 0, degPerSec, radius, false, null); }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            var w = host.Owner;
+            if (w == null || host.HasConditionEffect(ConditionEffects.Paralyzed) || host.HasConditionEffect(ConditionEffects.Stunned)) return;
+            var troops = w.Enemies.Values.Where(e => e.ObjectType == host.ObjectType).OrderBy(e => e.Id).ToList();
+            int k = troops.IndexOf(host as Enemy);
+            if (k < 0) return;
+            var c = chains.GetOrCreateValue(w);
+            if (c.TickMs != time.tickTimes) Advance(w, c, troops, time);
+            double back = first + k * spacing;
+            double[] at = PointBack(c, back);
+            double dx = at[0] - host.X, dy = at[1] - host.Y, d = Math.Sqrt(dx * dx + dy * dy);
+            double step = 12 * time.thisTickTimes / 1000.0;
+            if (d > step && d > 0.01) { dx *= step / d; dy *= step / d; }
+            host.Move((float)(host.X + dx), (float)(host.Y + dy));
+            host.UpdateCount++;
+        }
+
+        private void Advance(World w, Chain c, List<Enemy> troops, RealmTime time)
+        {
+            bool fresh = c.LastMs < 0 || time.tickTimes - c.LastMs > 500;
+            c.TickMs = c.LastMs = time.tickTimes;
+            float cx, cy;
+            SanctuaryRooms.Centre(w, SanctuaryRoom.Beisa, out cx, out cy);
+            if (fresh)
+            {
+                c.Trail.Clear();
+                c.HeadX = troops.Average(e => e.X); c.HeadY = troops.Average(e => e.Y);
+                if (head == Head.Beisa) c.Trail.Add(new[] { c.HeadX, c.HeadY, 0 });
+                c.Angle = Math.Atan2(c.HeadY - cy, c.HeadX - cx);
+                c.Next = 0;
+                if (head == Head.Path && !fromFirst)
+                {
+                    double best = double.MaxValue;
+                    for (int i = 0; i < xy.Length / 2; i++)
+                    {
+                        double d = Math.Pow(cx + xy[2 * i] - c.HeadX, 2) + Math.Pow(cy + xy[2 * i + 1] - c.HeadY, 2);
+                        if (d < best) { best = d; c.Next = i; }
+                    }
+                }
+            }
+            double dt = time.thisTickTimes / 1000.0;
+            if (head == Head.Beisa)
+            {
+                ushort type;
+                if (!w.Manager.GameData.IdToObjectType.TryGetValue("O3B Boss", out type)) return;
+                var boss = w.Enemies.Values.FirstOrDefault(e => e.ObjectType == type);
+                if (boss == null) return;
+                c.HeadX = boss.X; c.HeadY = boss.Y;
+            }
+            else if (head == Head.Path)
+            {
+                double step = speed * dt;
+                for (int n = 0; step > 0 && n < xy.Length; n++)
+                {
+                    double tx = cx + xy[2 * c.Next], ty = cy + xy[2 * c.Next + 1];
+                    double dx = tx - c.HeadX, dy = ty - c.HeadY, d = Math.Sqrt(dx * dx + dy * dy);
+                    if (d <= step) { c.HeadX = tx; c.HeadY = ty; step -= d; c.Next = (c.Next + 1) % (xy.Length / 2); }
+                    else { c.HeadX += dx * step / d; c.HeadY += dy * step / d; step = 0; }
+                }
+            }
+            else
+            {
+                c.Angle += degPerSec * Math.PI / 180 * dt;
+                double tx = cx + radius * Math.Cos(c.Angle), ty = cy + radius * Math.Sin(c.Angle);
+                double dx = tx - c.HeadX, dy = ty - c.HeadY, d = Math.Sqrt(dx * dx + dy * dy);
+                double step = Math.Max(8, Math.Abs(degPerSec) * Math.PI / 180 * radius) * dt;
+                if (d > step && d > 0.01) { dx *= step / d; dy *= step / d; }
+                c.HeadX += dx; c.HeadY += dy;
+            }
+            var last = c.Trail.Count > 0 ? c.Trail[c.Trail.Count - 1] : null;
+            if (last == null) c.Trail.Add(new[] { c.HeadX, c.HeadY, 0 });
+            else
+            {
+                double moved = Math.Sqrt(Math.Pow(c.HeadX - last[0], 2) + Math.Pow(c.HeadY - last[1], 2));
+                if (moved > 0.05) c.Trail.Add(new[] { c.HeadX, c.HeadY, last[2] + moved });
+            }
+            double keep = c.Trail[c.Trail.Count - 1][2] - (first + 4 * spacing + 2);
+            while (c.Trail.Count > 2 && c.Trail[1][2] < keep) c.Trail.RemoveAt(0);
+        }
+
+        private static double[] PointBack(Chain c, double back)
+        {
+            if (c.Trail.Count == 0) return new[] { c.HeadX, c.HeadY };
+            double s = c.Trail[c.Trail.Count - 1][2] - back;
+            if (s <= c.Trail[0][2]) return c.Trail[0];
+            for (int i = c.Trail.Count - 1; i > 0; i--)
+            {
+                var a = c.Trail[i - 1]; var b = c.Trail[i];
+                if (a[2] > s) continue;
+                double f = b[2] - a[2] < 1e-6 ? 0 : (s - a[2]) / (b[2] - a[2]);
+                return new[] { a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f };
+            }
+            return c.Trail[0];
+        }
+    }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

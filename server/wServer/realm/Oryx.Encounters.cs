@@ -15,7 +15,7 @@ namespace wServer.realm
             yield return Boss("Crab Sovereign", WmapTerrain.RealmShipwreckCove);
             yield return Boss("Eye of the Storm", WmapTerrain.RealmShipwreckCove);
             yield return new Encounter { Name = "Possessed Pumpkin", SetPiece = WithGround("Possessed Pumpkin"), Biome = WmapTerrain.RealmHauntedHallows };
-            yield return Boss("Artificial Slop", WmapTerrain.RealmHauntedHallows);
+            yield return new Encounter { Name = "Artificial Slop", SetPiece = WithGround("Artificial Slop"), Biome = WmapTerrain.RealmHauntedHallows };
             yield return Boss("Astral Rift", WmapTerrain.RealmSpriteForest);
             yield return Boss("Stygian Mirror", WmapTerrain.RealmRisenHell);
             yield return Boss("Cold Soul", WmapTerrain.RealmRisenHell);
@@ -45,6 +45,7 @@ namespace wServer.realm
             yield return new Encounter { Name = "New MV Event Shrine", SetPiece = WithGround("New MV Event Shrine"), Biome = WmapTerrain.RealmCarboniferous, MaxPerRealm = 1 }.CountWith(shrine);
             foreach (var e in OnceIn("New GC Encounter Gauntlet Controller", WmapTerrain.RealmCarboniferous, WmapTerrain.RealmRunicTundra)) yield return e;
             foreach (var e in OnceIn("New EH Event Hive Summoner", WmapTerrain.RealmFloralEscape, WmapTerrain.RealmSanguineForest)) yield return e;
+            yield return new Encounter { Name = "New Beach Bum", SetPiece = new EncounterSetPiece("New Beach Bum"), Biome = WmapTerrain.RealmCoralReefs, MaxPerRealm = 1, Weight = 0.005 };
             yield return new Encounter { Name = "AI Alien UFO", SetPiece = new EncounterSetPiece("AI Alien UFO"), Biome = WmapTerrain.RealmAbandonedCity, MaxPerRealm = 1, EventOnly = true };
             yield return new Encounter { Name = "True Commander Calbrik", SetPiece = new EncounterSetPiece("True Commander Calbrik"), Biome = WmapTerrain.RealmRunicTundra, MaxPerRealm = 1, EventOnly = true };
         }
@@ -147,6 +148,12 @@ namespace wServer.realm
                 "You will never survive my realm while a Goblin Patriarch remains!",
                 "Impossible! There's no way you could have defeated that Goblin Patriarch!",
                 "Your days are numbered, {KILLER}! That Goblin Patriarch will not go unavenged!"),
+            Tuple.Create("New Beach Bum", new TauntData
+            {
+                spawn = new[] { "An elusive Beach Bum is hiding somewhere in the Realm.", "What is this lazy Beach Bum doing in my Realm?!" },
+                death = new[] { "The innocent Beach Bum has been slain!" },
+                killed = new[] { "{KILLER} has killed the innocent Beach Bum!" }
+            }),
             Lines("Bilgewater's Galleon", "Bilgewater's Galleon has arrived in the Shipwreck Cove! It's time he put you crooks in your place!",
                 "Bilgewater! Clean up these disgusting rats and I might forgive your past transgressions!",
                 "Sinking a wooden ship proves nothing of your strength, you louts! After all, my adamantine armor is far sturdier!",
@@ -296,4 +303,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

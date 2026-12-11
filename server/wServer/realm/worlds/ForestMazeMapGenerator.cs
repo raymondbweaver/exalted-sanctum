@@ -17,6 +17,7 @@ namespace wServer.realm.worlds
         public sealed class Summary
         {
             public int Rooms, Route, Corridors, Pieces, Enemies;
+            public int OneRow, TwoRows, DoubleEnds;
             public int SpawnX, SpawnY, BossX, BossY;
         }
 
@@ -24,7 +25,6 @@ namespace wServer.realm.worlds
         {
             public ForestMazePrefabs.Prefab Prefab;
             public int X, Y;
-            public bool MirrorX, MirrorY;
             public int Roster;
             public int W { get { return Prefab.Width; } }
             public int H { get { return Prefab.Height; } }
@@ -33,9 +33,7 @@ namespace wServer.realm.worlds
             {
                 int x = mx - X, y = my - Y;
                 if (x < 0 || y < 0 || x >= W || y >= H) return "|";
-                if (MirrorX) x = W - 1 - x;
-                if (MirrorY) y = H - 1 - y;
-                return Mirror(Prefab.Cell(x, y), MirrorX, MirrorY);
+                return Prefab.Cell(x, y);
             }
 
             public bool Floor(int mx, int my)
@@ -44,8 +42,8 @@ namespace wServer.realm.worlds
                 return c[0].Length > 0 && !Dark.Contains(c[0]) && !Walls.Contains(c[1]);
             }
 
-            public int SpotX { get { return X + (MirrorX ? W - 1 - Prefab.SpotX : Prefab.SpotX); } }
-            public int SpotY { get { return Y + (MirrorY ? H - 1 - Prefab.SpotY : Prefab.SpotY); } }
+            public int SpotX { get { return X + Prefab.SpotX; } }
+            public int SpotY { get { return Y + Prefab.SpotY; } }
 
             public bool Overlaps(int x, int y, int w, int h, int gap)
             {
@@ -61,6 +59,7 @@ namespace wServer.realm.worlds
             public readonly List<ForestMazePrefabs.Prefab> Pieces = new List<ForestMazePrefabs.Prefab>();
             public readonly List<bool> Flips = new List<bool>();
             public bool Across;
+            public int Before = 1;
         }
 
         private sealed class Layout
@@ -89,6 +88,7 @@ namespace wServer.realm.worlds
         }
 
         private static readonly int[][] Ways = { new[] { 1, 0 }, new[] { -1, 0 }, new[] { 0, 1 }, new[] { 0, -1 } };
+        public const int RouteRooms = 5, MinRooms = 17, MaxRooms = 21;
 
         private static Layout BuildLayout(Random random)
         {
@@ -101,7 +101,7 @@ namespace wServer.realm.worlds
             layout.Rooms.Add(spawn);
 
             var unused = new List<ForestMazePrefabs.Prefab>(ForestMazePrefabs.Rooms);
-            layout.Route = random.Next(4, 7);
+            layout.Route = RouteRooms;
             Room parent = spawn;
             for (int i = 0; i < layout.Route; i++)
             {
@@ -112,20 +112,20 @@ namespace wServer.realm.worlds
             Room boss = null;
             foreach (int[] way in Shuffled(Ways, random))
             {
-                boss = Attach(layout, parent, ForestMazePrefabs.Boss, way[0], way[1], random.Next(2) == 0, random.Next(2) == 0, random);
+                boss = Attach(layout, parent, ForestMazePrefabs.Boss, way[0], way[1], random);
                 if (boss != null) break;
             }
             if (boss == null) return null;
             layout.Boss = boss;
 
-            int total = random.Next(16, 23);
+            int total = random.Next(MinRooms, MaxRooms + 1);
             for (int tries = 0; tries < 80 && layout.Rooms.Count < total; tries++)
             {
                 Room from = layout.Rooms[random.Next(layout.Rooms.Count)];
                 if (from == boss) continue;
                 AttachPlain(layout, from, unused, random);
             }
-            return layout.Rooms.Count >= 14 ? layout : null;
+            return layout.Rooms.Count >= MinRooms ? layout : null;
         }
 
         private static int[][] Shuffled(int[][] ways, Random random)
@@ -146,7 +146,7 @@ namespace wServer.realm.worlds
                 if (unused.Count == 0) unused.AddRange(ForestMazePrefabs.Rooms);
                 var prefab = unused[random.Next(unused.Count)];
                 int[] way = Ways[random.Next(Ways.Length)];
-                Room room = Attach(layout, from, prefab, way[0], way[1], random.Next(2) == 0, random.Next(2) == 0, random);
+                Room room = Attach(layout, from, prefab, way[0], way[1], random);
                 if (room == null) continue;
                 unused.Remove(prefab);
                 return room;
@@ -154,32 +154,40 @@ namespace wServer.realm.worlds
             return null;
         }
 
-        private static int PickGap(bool across, Random random, List<ForestMazePrefabs.Prefab> pieces, List<bool> flips)
+        private static int PickGap(bool across, Random random, List<ForestMazePrefabs.Prefab> pieces, List<bool> flips, out int before)
         {
-            int roll = random.Next(34);
-            if (roll >= 6) return random.Next(28) < 16 ? 1 : 2;
+            before = 1;
+            int roll = random.Next(36);
+            if (roll >= 6) return random.Next(30) < 13 ? 1 : 2;
             var pool = across ? ForestMazePrefabs.Horizontals : ForestMazePrefabs.Verticals;
             int count = roll == 0 ? 2 : 1;
-            int gap = 1;
+            before = EndJoint(random);
+            int gap = before + EndJoint(random) + count - 1;
             for (int i = 0; i < count; i++)
             {
                 var piece = pool[random.Next(pool.Length)];
                 pieces.Add(piece);
                 flips.Add(random.Next(2) == 0);
-                gap += (across ? piece.Width : piece.Height) + 1;
+                gap += across ? piece.Width : piece.Height;
             }
             return gap;
         }
 
-        private static Room Attach(Layout layout, Room from, ForestMazePrefabs.Prefab prefab, int dx, int dy, bool mirrorX, bool mirrorY, Random random)
+        private static int EndJoint(Random random)
         {
-            var room = new Room { Prefab = prefab, MirrorX = mirrorX, MirrorY = mirrorY, Roster = prefab.Rosters.Length == 0 ? -1 : random.Next(prefab.Rosters.Length) };
+            return random.Next(12) < 4 ? 2 : 1;
+        }
+
+        private static Room Attach(Layout layout, Room from, ForestMazePrefabs.Prefab prefab, int dx, int dy, Random random)
+        {
+            var room = new Room { Prefab = prefab, Roster = prefab.Rosters.Length == 0 ? -1 : random.Next(prefab.Rosters.Length) };
             bool across = dx != 0;
             for (int tries = 0; tries < 16; tries++)
             {
                 var pieces = new List<ForestMazePrefabs.Prefab>();
                 var flips = new List<bool>();
-                int gap = PickGap(across, random, pieces, flips);
+                int before;
+                int gap = PickGap(across, random, pieces, flips, out before);
                 if (dx > 0) room.X = from.X + from.W + gap;
                 else if (dx < 0) room.X = from.X - gap - room.W;
                 if (dy > 0) room.Y = from.Y + from.H + gap;
@@ -203,7 +211,7 @@ namespace wServer.realm.worlds
                 }
                 if (good.Count == 0) continue;
                 int start = good[random.Next(good.Count)];
-                var corridor = new Corridor { From = from, To = room, DX = dx, DY = dy, Start = start, Across = random.Next(2) == 0 };
+                var corridor = new Corridor { From = from, To = room, DX = dx, DY = dy, Start = start, Across = random.Next(2) == 0, Before = before };
                 corridor.Pieces.AddRange(pieces);
                 corridor.Flips.AddRange(flips);
                 int cx, cy, cw, ch;
@@ -317,8 +325,6 @@ namespace wServer.realm.worlds
                     {
                         string[] p = e.Split(',');
                         int ex = int.Parse(p[1]), ey = int.Parse(p[2]);
-                        if (room.MirrorX) ex = room.W - 1 - ex;
-                        if (room.MirrorY) ey = room.H - 1 - ey;
                         for (int r = 0; r < 4; r++)
                         {
                             bool placed = false;
@@ -341,7 +347,14 @@ namespace wServer.realm.worlds
                 }
             }
             foreach (Corridor c in layout.Corridors)
+            {
                 summary.Pieces += Carve(ground, objects, c);
+                int gap = Gap(c);
+                if (c.Pieces.Count == 0) { if (gap == 1) summary.OneRow++; else summary.TwoRows++; continue; }
+                int after = gap - c.Before - (c.Pieces.Count - 1);
+                foreach (var piece in c.Pieces) after -= c.DX != 0 ? piece.Width : piece.Height;
+                summary.DoubleEnds += (c.Before == 2 ? 1 : 0) + (after == 2 ? 1 : 0);
+            }
 
             var map = new JmMap(Width, Height);
             for (int y = 0; y < Height; y++)
@@ -362,6 +375,15 @@ namespace wServer.realm.worlds
             return map;
         }
 
+        private static int Gap(Corridor c)
+        {
+            Room a = c.From, b = c.To;
+            if (c.DX > 0) return b.X - (a.X + a.W);
+            if (c.DX < 0) return a.X - (b.X + b.W);
+            if (c.DY > 0) return b.Y - (a.Y + a.H);
+            return a.Y - (b.Y + b.H);
+        }
+
         private static int Carve(string[,] ground, string[,] objects, Corridor c)
         {
             bool across = c.DX != 0;
@@ -380,7 +402,7 @@ namespace wServer.realm.worlds
             var rows = new List<Action<int>>();
             int length = last - first - 1;
             var plan = new List<object>();
-            plan.Add("joint");
+            for (int i = 0; i < (c.Pieces.Count > 0 ? c.Before : 1); i++) plan.Add("joint");
             for (int i = 0; i < c.Pieces.Count; i++) { plan.Add(i); plan.Add("joint"); }
             int laid = 0, pos = step > 0 ? first + 1 : last - 1;
             foreach (object item in plan)
@@ -435,4 +457,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

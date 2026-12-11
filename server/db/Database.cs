@@ -445,18 +445,6 @@ accessKey = @accessKey;";
             return GetAccount(int.Parse(accId));
         }
 
-        public bool HasEmail(string email)
-        {
-            bool ret = false;
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "SELECT COUNT(id) FROM accounts WHERE email=@email;";
-                cmd.Parameters.AddWithValue("@email", email);
-                ret = (int)(long)cmd.ExecuteScalar() > 0;
-            }
-            return ret;
-        }
-
         public Account GetAccount(int id)
         {
             Account ret = null;
@@ -2178,4 +2166,4 @@ VALUES(@accId, 0, @offerItems, @offerData, @requestItems, @requestData);";
         public UncertainWriteException(string message, Exception inner) : base(message, inner) { }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

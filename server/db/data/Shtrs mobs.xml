@@ -366,8 +366,8 @@
     <Group>Ice Mages</Group>
     <Enemy/>
     <AnimatedTexture>
-      <File>chars8x8rEncounters</File>
-      <Index>91</Index>
+      <File>theShattersChars8x8</File>
+      <Index>17</Index>
     </AnimatedTexture>
     <Size>125</Size>
     <MaxHitPoints>4500</MaxHitPoints>
@@ -392,8 +392,8 @@
     <Group>Ice Mages</Group>
     <Enemy/>
     <AnimatedTexture>
-      <File>chars8x8rEncounters</File>
-      <Index>92</Index>
+      <File>theShattersChars8x8</File>
+      <Index>18</Index>
     </AnimatedTexture>
     <Size>125</Size>
     <MaxHitPoints>5500</MaxHitPoints>
@@ -434,8 +434,8 @@
     <Enemy/>
     <StunImmune/>
     <AnimatedTexture>
-      <File>chars8x8rEncounters</File>
-      <Index>93</Index>
+      <File>theShattersChars8x8</File>
+      <Index>19</Index>
     </AnimatedTexture>
     <Size>125</Size>
     <MaxHitPoints>6500</MaxHitPoints>
@@ -483,8 +483,8 @@
     <Group>Fire Mages</Group>
     <Enemy/>
     <AnimatedTexture>
-      <File>chars8x8rEncounters</File>
-      <Index>95</Index>
+      <File>theShattersChars8x8</File>
+      <Index>20</Index>
     </AnimatedTexture>
     <Size>125</Size>
     <MaxHitPoints>4500</MaxHitPoints>
@@ -517,8 +517,8 @@
     <Group>Fire Mages</Group>
     <Enemy/>
     <AnimatedTexture>
-      <File>chars8x8rEncounters</File>
-      <Index>96</Index>
+      <File>theShattersChars8x8</File>
+      <Index>21</Index>
     </AnimatedTexture>
     <Size>125</Size>
     <MaxHitPoints>5500</MaxHitPoints>
@@ -551,8 +551,8 @@
     <Group>Archmages</Group>
     <Enemy/>
     <AnimatedTexture>
-      <File>chars8x8rEncounters</File>
-      <Index>97</Index>
+      <File>theShattersChars8x8</File>
+      <Index>22</Index>
     </AnimatedTexture>
     <Size>125</Size>
     <MaxHitPoints>6500</MaxHitPoints>
@@ -590,8 +590,8 @@
     <Group>Stone Monster</Group>
     <Enemy/>
     <AnimatedTexture>
-      <File>chars8x8rEncounters</File>
-      <Index>98</Index>
+      <File>theShattersChars8x8</File>
+      <Index>0</Index>
     </AnimatedTexture>
     <Size>140</Size>
     <MaxHitPoints>3000</MaxHitPoints>
@@ -626,8 +626,8 @@
     <Group>Stone Monster</Group>
     <Enemy/>
     <AnimatedTexture>
-      <File>chars8x8rEncounters</File>
-      <Index>99</Index>
+      <File>theShattersChars8x8</File>
+      <Index>1</Index>
     </AnimatedTexture>
     <HitSound>monster/golems_hit</HitSound>
     <DeathSound>monster/golems_death</DeathSound>
@@ -653,8 +653,8 @@
     <Group>Stone Paladin</Group>
     <Enemy/>
     <AnimatedTexture>
-      <File>chars8x8rEncounters</File>
-      <Index>100</Index>
+      <File>theShattersChars8x8</File>
+      <Index>2</Index>
     </AnimatedTexture>
     <Size>140</Size>
     <MaxHitPoints>5000</MaxHitPoints>
@@ -706,10 +706,10 @@
     <Class>Character</Class>
     <Group>Ice Mages</Group>
     <Enemy/>
-    <AnimatedTexture>
-      <File>chars8x8dEncounters</File>
-      <Index>54</Index>
-    </AnimatedTexture>
+    <Texture>
+      <File>theShattersObjects8x8</File>
+      <Index>48</Index>
+    </Texture>
     <MaxHitPoints>14000</MaxHitPoints>
     <Defense>25</Defense>
     <XpMult>0.0</XpMult>
@@ -1755,8 +1755,8 @@
     <Enemy/>
     <Quest/>
     <AnimatedTexture>
-      <File>chars16x16rEncounters</File>
-      <Index>115</Index>
+      <File>theShattersChars32x32</File>
+      <Index>11</Index>
     </AnimatedTexture>
     <Size>150</Size>
     <MaxHitPoints>500000</MaxHitPoints>
@@ -2013,10 +2013,10 @@
     <Invincible />
     <Labels>ENEMY</Labels>
     <Size>150</Size>
-    <AnimatedTexture>
-      <File>chars8x8dEncounters</File>
-      <Index>54</Index>
-    </AnimatedTexture>
+    <Texture>
+      <File>theShattersObjects8x8</File>
+      <Index>48</Index>
+    </Texture>
     <MaxHitPoints>14000</MaxHitPoints>
     <Defense>0</Defense>
     <XpMult>0.0</XpMult>
@@ -2331,7 +2331,7 @@
     <Top>
       <Texture>
         <File>lofiObj3</File>
-        <Index>0x574</Index>
+        <Index>0x453</Index>
       </Texture>
     </Top>
     <HitSound>monster/wooden_walls_hit</HitSound>
@@ -2365,7 +2365,7 @@
     <Top>
       <Texture>
         <File>lofiObj3</File>
-        <Index>0x574</Index>
+        <Index>0x453</Index>
       </Texture>
     </Top>
     <HitSound>monster/wooden_walls_hit</HitSound>
@@ -2644,4 +2644,4 @@
       </Texture>
    </Object>
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

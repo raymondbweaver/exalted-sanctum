@@ -2,7 +2,7 @@
   <Object type="0x1400" id="Purple Drake">
     <Class>Character</Class>
     <Texture>
-      <File>lofiChar216x8</File><Index>0x30</Index>
+      <File>enchantments16x16</File><Index>0x6b</Index>
     </Texture>
     <Flying />
     <Z>0.2</Z>
@@ -11,7 +11,7 @@
   <Object type="0x1401" id="White Drake">
     <Class>Character</Class>
     <Texture>
-      <File>lofiChar216x8</File><Index>0x31</Index>
+      <File>enchantments16x16</File><Index>0x57</Index>
     </Texture>
     <Flying />
     <Z>0.2</Z>
@@ -20,7 +20,7 @@
   <Object type="0x1402" id="Blue Drake">
     <Class>Character</Class>
     <Texture>
-      <File>lofiChar216x8</File><Index>0x32</Index>
+      <File>enchantments16x16</File><Index>0x5b</Index>
     </Texture>
     <Flying />
     <Z>0.2</Z>
@@ -29,7 +29,7 @@
   <Object type="0x1403" id="Orange Drake">
     <Class>Character</Class>
     <Texture>
-      <File>lofiChar216x8</File><Index>0x33</Index>
+      <File>enchantments16x16</File><Index>0x5f</Index>
     </Texture>
     <Flying />
     <Z>0.2</Z>
@@ -38,7 +38,7 @@
   <Object type="0x1404" id="Green Drake">
     <Class>Character</Class>
     <Texture>
-      <File>lofiChar216x8</File><Index>0x34</Index>
+      <File>enchantments16x16</File><Index>0x63</Index>
     </Texture>
     <Flying />
     <Z>0.2</Z>
@@ -47,7 +47,7 @@
   <Object type="0x1405" id="Yellow Drake">
     <Class>Character</Class>
     <Texture>
-      <File>lofiChar216x8</File><Index>0x35</Index>
+      <File>enchantments16x16</File><Index>0x67</Index>
     </Texture>
     <Flying />
     <Z>0.2</Z>
@@ -87,7 +87,7 @@
   <Object type="0x1409" id="Spirit Prism Bomb">
     <Class>Character</Class>
     <Texture>
-      <File>lofiObj3</File><Index>0xce</Index>
+      <File>exaltLofiObj3</File><Index>0xce</Index>
     </Texture>
     <Animation prob="1" period="0.4">
       <Frame time="0.2">
@@ -110,20 +110,20 @@
     <Class>Character</Class>
     <RandomTexture>
       <Texture>
-        <File>lofiObj3</File><Index>0x194</Index>
+        <File>exaltLofiObj3</File><Index>0x194</Index>
       </Texture>
       <Texture>
-        <File>lofiObj3</File><Index>0x195</Index>
+        <File>exaltLofiObj3</File><Index>0x195</Index>
       </Texture>
       <Texture>
-        <File>lofiObj3</File><Index>0x196</Index>
+        <File>exaltLofiObj3</File><Index>0x196</Index>
       </Texture>
 
       <Texture>
-        <File>lofiObj3</File><Index>0x197</Index>
+        <File>exaltLofiObj3</File><Index>0x197</Index>
       </Texture>
       <Texture>
-        <File>lofiObj3</File><Index>0x198</Index>
+        <File>exaltLofiObj3</File><Index>0x198</Index>
       </Texture>
       <Texture>
         <File>exaltLofiObjBig</File><Index>0x47</Index>
@@ -145,4 +145,4 @@
     <MaxSize>120</MaxSize>
   </Object>
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

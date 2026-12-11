@@ -172,6 +172,7 @@ namespace wServer.realm
             lock (gate)
             {
                 int left = SecondsLeft(now), whole = (int)Math.Round((deadline - started).TotalSeconds);
+                if (!startSaid && !handing && WorldSlot.Current != null && left > 5 && (now - started).TotalSeconds < 3) return;
                 if (!startSaid)
                 {
                     startSaid = true;
@@ -251,4 +252,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

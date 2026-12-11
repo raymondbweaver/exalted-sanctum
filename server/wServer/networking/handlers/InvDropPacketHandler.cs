@@ -49,19 +49,34 @@ namespace wServer.networking.handlers
             if (obj != player)
                 return;
 
-            IContainer con = (obj as IContainer);
-            if (con == null || slot < 0 || slot >= con.Inventory.Length) return;
-            if (con.Inventory[slot] == null)
+            Item item;
+            ItemData data = null;
+            if (Player.IsQuickSlot(slot))
             {
-                player.Client.SendPacket(new InvResultPacket {Result = 0});
-                return;
+                item = player.TakeQuickForDrop(slot - Player.QuickSlotBase);
+                if (item == null)
+                {
+                    player.ResendSlots(player);
+                    player.Client.SendPacket(new InvResultPacket { Result = -1 });
+                    return;
+                }
             }
+            else
+            {
+                IContainer con = (obj as IContainer);
+                if (con == null || slot < 0 || slot >= con.Inventory.Length) return;
+                if (con.Inventory[slot] == null)
+                {
+                    player.Client.SendPacket(new InvResultPacket {Result = 0});
+                    return;
+                }
 
-            Item item = con.Inventory[slot];
-            ItemData data = con.Inventory.Data[slot];
-            con.Inventory[slot] = null;
-            con.Inventory.Data[slot] = null;
-            player.UpdateCount++;
+                item = con.Inventory[slot];
+                data = con.Inventory.Data[slot];
+                con.Inventory[slot] = null;
+                con.Inventory.Data[slot] = null;
+                player.UpdateCount++;
+            }
 
             bool soulbound = item.Soulbound || (data != null && data.Soulbound);
             bool own = LootBagPolicy.DropIsPrivate(soulbound, item.Tier,
@@ -118,4 +133,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

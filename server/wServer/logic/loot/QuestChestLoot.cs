@@ -11,6 +11,7 @@ namespace wServer.logic.loot
     public class QuestChestLoot : ILootDef
     {
         private readonly List<Tuple<Item[], double>> rows = new List<Tuple<Item[], double>>();
+        private readonly List<string> tiers = new List<string>();
 
         public QuestChestLoot(XmlData dat, XElement chest)
         {
@@ -18,10 +19,12 @@ namespace wServer.logic.loot
             {
                 double chance = double.Parse((string)e.Attribute("chance"), System.Globalization.CultureInfo.InvariantCulture);
                 Item[] pool;
+                string tierName = null;
                 if (e.Name == "Tier")
                 {
                     var slots = SlotTypes((string)e.Attribute("kind"));
                     int tier = (int)e.Attribute("tier");
+                    tierName = "T" + tier + " " + (string)e.Attribute("kind");
                     pool = dat.Items.Values.Where(i => Array.IndexOf(slots, i.SlotType) >= 0 && i.Tier == tier && TierLoot.Drops(i)).ToArray();
                 }
                 else
@@ -30,7 +33,7 @@ namespace wServer.logic.loot
                     pool = names.Select(n => { ushort t; return dat.IdToObjectType.TryGetValue(n.Trim(), out t) && dat.Items.ContainsKey(t) ? dat.Items[t] : null; })
                         .Where(i => i != null).ToArray();
                 }
-                if (pool.Length > 0) rows.Add(Tuple.Create(pool, chance));
+                if (pool.Length > 0) { rows.Add(Tuple.Create(pool, chance)); tiers.Add(tierName); }
             }
         }
 
@@ -56,4 +59,4 @@ namespace wServer.logic.loot
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

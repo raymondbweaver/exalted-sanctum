@@ -40,9 +40,14 @@ namespace wServer.realm.worlds
         internal bool HeadFree { get; set; }
         internal int NextHeadAttack { get; set; } = -1;
         internal string GoddessFirst { get; set; }
+        internal int[] DefenderSlots { get; set; }
+        internal int[] GoddessLasers { get; set; }
+        internal string[] MimicForms { get; set; }
 
         public const string PortalBack = "3D Portal 1st", PortalOn = "3D Portal 2nd", PortalLate = "3D Portal Active Boss";
         public const string Goddess = "3D Tesseract Goddess";
+        internal const string TeleporterName = "Teleporter";
+        internal const int PortalOnLoopMs = 600;
 
         protected override void Init()
         {
@@ -84,6 +89,7 @@ namespace wServer.realm.worlds
             ushort type;
             if (!Manager.GameData.IdToObjectType.TryGetValue(name, out type)) return null;
             Entity e = Entity.Resolve(Manager, type);
+            if (name.StartsWith("3D Portal", StringComparison.Ordinal)) e.Name = TeleporterName;
             e.Move(x, y);
             EnterWorld(e);
             return e;
@@ -141,8 +147,16 @@ namespace wServer.realm.worlds
             for (int y = my; y < gate; y++)
                 for (int x = mx - 2; x <= mx + 2; x++)
                     SetTile(x, y, ThirdDimensionMapGenerator.Void, null);
+            if (arena == 1)
+            {
+                ushort hall = Manager.GameData.IdToTileType[ThirdDimensionMapGenerator.HallGround];
+                for (int y = gate; y <= gate + 2; y++)
+                    for (int x = mx - 1; x <= mx + 1; x++)
+                        SetTile(x, y, Map[x, y].TileId == hall ? ThirdDimensionMapGenerator.HallAlt : ThirdDimensionMapGenerator.HallGround, null);
+            }
             for (int x = mx - 2; x <= mx + 2; x++) SetTile(x, gate, null, tall);
             Entity late = Place(PortalLate, mx + 0.5f, gate + back + 0.5f);
+            late?.SetPresentationStyle(arena == 1 ? "1st" : "2nd", time);
             if (arena == 1) { Hall1Closed = true; late1 = late; } else { Hall2Closed = true; late2 = late; }
         }
 
@@ -153,11 +167,12 @@ namespace wServer.realm.worlds
             int mx = arena == 1 ? Layout.Mouth1X : Layout.Mouth2X;
             int my = arena == 1 ? Layout.Mouth1Y : Layout.Mouth2Y;
             int gate = arena == 1 ? Layout.Gate1Y : Layout.Gate2Y;
-            for (int y = my; y <= gate; y++)
+            for (int y = my; y <= gate + 2; y++)
                 for (int x = mx - 2; x <= mx + 2; x++)
                 {
-                    string g = x == mx - 2 ? ThirdDimensionMapGenerator.HallL : x == mx + 2 ? ThirdDimensionMapGenerator.HallR : ThirdDimensionMapGenerator.HallGround;
-                    SetTile(x, y, g, "");
+                    string g = x == mx - 2 ? ThirdDimensionMapGenerator.HallL : x == mx + 2 ? ThirdDimensionMapGenerator.HallR
+                        : y == gate - 1 || y == gate + 1 ? ThirdDimensionMapGenerator.HallAlt : ThirdDimensionMapGenerator.HallGround;
+                    SetTile(x, y, g, y <= gate ? "" : null);
                 }
             Entity late = arena == 1 ? late1 : late2;
             if (late != null && late.Owner == this) LeaveWorld(late);
@@ -182,7 +197,12 @@ namespace wServer.realm.worlds
             if (Boss1Down || Layout == null) return;
             Boss1Down = true;
             OpenHall(1);
-            Place(PortalOn, Layout.Boss1X + 0.5f, Layout.Boss1Y + 0.5f);
+            Entity on = Place(PortalOn, Layout.Boss1X + 0.5f, Layout.Boss1Y + 0.5f);
+            if (on != null)
+            {
+                on.SetPresentationStyle("Intro", Manager.Logic.globalTime);
+                Timers.Add(new WorldTimer(PortalOnLoopMs, (w, t) => { if (on.Owner == this) on.SetPresentationStyle("Loop", t); }));
+            }
             Timers.Add(new WorldTimer(400, (w, t) => Place(Goddess, Layout.Boss2X + 0.5f, Layout.Boss2Y + 0.5f)));
         }
 
@@ -287,4 +307,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

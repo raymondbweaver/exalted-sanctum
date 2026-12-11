@@ -170,6 +170,8 @@ namespace ExaltedSanctum.Game
 
         private static void AtlasSliced(Rect r, string name, Color tint) { AtlasSlicedScaled(r, name, tint, 1f); }
 
+        private static readonly float[] sliceXs = new float[4], sliceYs = new float[4], sliceUs = new float[4], sliceVs = new float[4];
+
         private static void AtlasSlicedScaled(Rect r, string name, Color tint, float k)
         {
             var sp = ExaltedSanctum.UI.UiAtlas.Get(name);
@@ -179,8 +181,11 @@ namespace ExaltedSanctum.Game
             float l = b.x * u, bo = b.y * u, rr = b.z * u, tp = b.w * u;
             float sx = l + rr > r.width ? r.width / (l + rr) : 1f, sy = bo + tp > r.height ? r.height / (bo + tp) : 1f;
             l *= sx; rr *= sx; bo *= sy; tp *= sy;
-            float[] xs = { r.x, r.x + l, r.xMax - rr, r.xMax }, ys = { r.y, r.y + tp, r.yMax - bo, r.yMax };
-            float[] us = { tr.x, tr.x + b.x, tr.xMax - b.z, tr.xMax }, vs = { tr.yMax, tr.yMax - b.w, tr.y + b.y, tr.y };
+            float[] xs = sliceXs, ys = sliceYs, us = sliceUs, vs = sliceVs;
+            xs[0] = r.x; xs[1] = r.x + l; xs[2] = r.xMax - rr; xs[3] = r.xMax;
+            ys[0] = r.y; ys[1] = r.y + tp; ys[2] = r.yMax - bo; ys[3] = r.yMax;
+            us[0] = tr.x; us[1] = tr.x + b.x; us[2] = tr.xMax - b.z; us[3] = tr.xMax;
+            vs[0] = tr.yMax; vs[1] = tr.yMax - b.w; vs[2] = tr.y + b.y; vs[3] = tr.y;
             var old = GUI.color; GUI.color = old * tint;
             for (int i = 0; i < 3; i++)
                 for (int j = 0; j < 3; j++)
@@ -193,4 +198,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

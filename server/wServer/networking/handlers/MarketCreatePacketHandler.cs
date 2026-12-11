@@ -24,11 +24,6 @@ namespace wServer.networking.handlers
             client.Manager.Logic.AddPendingAction(t => client.Player?.WhenIdle(() => Handle(client.Player, t, packet.IncludedSlots, packet.RequestItems, packet.RequestDatas)));
         }
 
-        internal static bool AtMarketplace(Player player)
-        {
-            return player.Owner.StaticObjects.Values.Any(o => o.ObjectDesc != null && o.ObjectDesc.Class == "MarketplaceGround" && o.Dist(player) <= 1.5);
-        }
-
         internal static void Refuse(Player player, string message)
         {
             player.Client.SendPacket(new MarketTradeResultPacket { Success = false, ResultMessage = message });
@@ -38,7 +33,6 @@ namespace wServer.networking.handlers
         {
             if (player == null || player.Owner == null || player.trade != null) return;
 
-            if (!AtMarketplace(player)) { Refuse(player, "Stand at the marketplace in the Cloth Bazaar to trade"); return; }
             if (slots.Length == 0 || items.Length == 0) { Refuse(player, "No items were put up for trade"); return; }
             if (slots.Length > 8 || items.Length > 8) { Refuse(player, "Please only use 8 or less items!"); return; }
             if (datas.Length != 0 && datas.Length != items.Length) { Refuse(player, "Invalid items for trade"); return; }
@@ -118,4 +112,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

@@ -18,13 +18,13 @@ namespace wServer.logic
 
         #region Skull Shrine
 
-            .Init("Skull Shrine",
+            .Init("New Skull Shrine",
                 new State(
                     new Shoot(25, 9, 10, predictive: 1),
-                    new Spawn("Red Flaming Skull", 8, coolDown: 5000),
-                    new Spawn("Blue Flaming Skull", 10, coolDown: 1000),
-                    new Reproduce("Red Flaming Skull", 10, 8, 5000),
-                    new Reproduce("Blue Flaming Skull", 10, 10, 1000)
+                    new Spawn("New Red Flaming Skull", 8, coolDown: 5000),
+                    new Spawn("New Blue Flaming Skull", 10, coolDown: 1000),
+                    new Reproduce("New Red Flaming Skull", 10, 8, 5000),
+                    new Reproduce("New Blue Flaming Skull", 10, 10, 1000)
                     ),
                 new TierLoot(3, ItemType.Ring, 0.2),
                 new TierLoot(7, ItemType.Armor, 0.2),
@@ -46,14 +46,14 @@ namespace wServer.logic
                     new ItemLoot("Potion of Attack", 0.5)
                 )
             )
-            .Init("Red Flaming Skull",
+            .Init("New Red Flaming Skull",
                 new State(
                     new Prioritize(
                         new Wander(.6),
                         new Follow(.6, 20, 3)
                        ),
                     new Shoot(15, 2, 5, 0, predictive: 1, coolDown: 750),
-                    new EntityNotExistsTransition("Skull Shrine", 500, "Go away"),
+                    new EntityNotExistsTransition("New Skull Shrine", 500, "Go away"),
                         new State("Go away",
                             new TimedTransition(2000, "I AM OUT")
                         ),
@@ -62,14 +62,14 @@ namespace wServer.logic
                         )
                     )
                  )
-            .Init("Blue Flaming Skull",
+            .Init("New Blue Flaming Skull",
                 new State(
                     new Prioritize(
-                        new Orbit(1, 20, target: "Skull Shrine", radiusVariance: 0.5),
+                        new Orbit(1, 20, target: "New Skull Shrine", radiusVariance: 0.5),
                         new Wander(.6)
                         ),
                     new Shoot(15, 2, 5, 0, predictive: 1, coolDown: 750),
-                    new EntityNotExistsTransition("Skull Shrine", 500, "Go away"),
+                    new EntityNotExistsTransition("New Skull Shrine", 500, "Go away"),
                         new State("Go away",
                             new TimedTransition(2000, "I AM OUT")
                         ),
@@ -206,16 +206,16 @@ namespace wServer.logic
 
         #region Pentaract
 
-            .Init("Pentaract",
+            .Init("New Pentaract",
                 new State(
                     new PentaractHeart("New Pentaract Tower", "New Pentaract Tower Corpse")
                     )
             )
             .Init("New Pentaract Tower",
                 new State(
-                    new PassDamageOnDeath("Pentaract", 30),
+                    new PassDamageOnDeath("New Pentaract", 30),
                     new State("Up",
-                        new EntityNotExistsTransition("Pentaract", 30, "Orphan"),
+                        new EntityNotExistsTransition("New Pentaract", 30, "Orphan"),
                         new Spawn("New Pentaract Eye", 5, 1.0, refill: 5000),
                         new Grenade(4, 130, 8, coolDown: 5000, flightMs: 1600, effect: ConditionEffectIndex.Slowed, effectMs: 3000),
                         new State("Whole",
@@ -250,9 +250,9 @@ namespace wServer.logic
 
         #region Grand Sphinx
 
-            .Init("Grand Sphinx",
+            .Init("New Grand Sphinx",
                     new State(
-                        new Spawn("Horrid Reaper", 4, 1, coolDown: 999999),
+                        new Spawn("New Horrid Reaper", 4, 1, coolDown: 999999),
                         new Wander(0.0005),
                         new StayCloseToSpawn(0.5, 8),
                         new State("Waiting",
@@ -321,13 +321,13 @@ namespace wServer.logic
                         new ItemLoot("Helm of the Juggernaut", 0.01)
                         )
                     )
-                .Init("Horrid Reaper",
+                .Init("New Horrid Reaper",
                     new State(
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new StayCloseToSpawn(0.5, 15),
                         new Wander(0.5),
                         new State("Fight",
-                            new EntityNotExistsTransition("Grand Sphinx", 100, "Leaving"),
+                            new EntityNotExistsTransition("New Grand Sphinx", 100, "Leaving"),
                             new State("Rings",
                                 new Shoot(15, 6, 60, 0, fixedAngle: 60, coolDown: 600),
                                 new TimedTransition(6900, "Fire")
@@ -356,7 +356,7 @@ namespace wServer.logic
 
         #region Lord of the Lost Lands
 
-            .Init("Lord of the Lost Lands",
+            .Init("New Lord of the Lost Lands",
                 new State(
                     new HpLessTransition(0.15, "IMDONELIKESOOOODONE!"),
                     new State("timetogeticey",
@@ -382,29 +382,29 @@ namespace wServer.logic
                         new TimedTransition(5750, "protect")
                         ),
                     new State("protect",
-                        new TossObject("Guardian of the Lost Lands", 5, 0, coolDown: 9999999, randomToss: false),
-                        new TossObject("Guardian of the Lost Lands", 5, 90, coolDown: 9999999, randomToss: false),
-                        new TossObject("Guardian of the Lost Lands", 5, 180, coolDown: 9999999, randomToss: false),
-                        new TossObject("Guardian of the Lost Lands", 5, 270, coolDown: 9999999, randomToss: false),
+                        new TossObject("New Guardian of the Lost Lands", 5, 0, coolDown: 9999999, randomToss: false),
+                        new TossObject("New Guardian of the Lost Lands", 5, 90, coolDown: 9999999, randomToss: false),
+                        new TossObject("New Guardian of the Lost Lands", 5, 180, coolDown: 9999999, randomToss: false),
+                        new TossObject("New Guardian of the Lost Lands", 5, 270, coolDown: 9999999, randomToss: false),
                         new TimedTransition(1000, "crystals")
                         ),
                     new State("crystals",
                         new SetAltTexture(1),
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new TossObject("Protection Crystal", 4, 0, coolDown: 9999999, randomToss: false),
-                        new TossObject("Protection Crystal", 4, 45, coolDown: 9999999, randomToss: false),
-                        new TossObject("Protection Crystal", 4, 90, coolDown: 9999999, randomToss: false),
-                        new TossObject("Protection Crystal", 4, 135, coolDown: 9999999, randomToss: false),
-                        new TossObject("Protection Crystal", 4, 180, coolDown: 9999999, randomToss: false),
-                        new TossObject("Protection Crystal", 4, 225, coolDown: 9999999, randomToss: false),
-                        new TossObject("Protection Crystal", 4, 270, coolDown: 9999999, randomToss: false),
-                        new TossObject("Protection Crystal", 4, 315, coolDown: 9999999, randomToss: false),
+                        new TossObject("New Protection Crystal", 4, 0, coolDown: 9999999, randomToss: false),
+                        new TossObject("New Protection Crystal", 4, 45, coolDown: 9999999, randomToss: false),
+                        new TossObject("New Protection Crystal", 4, 90, coolDown: 9999999, randomToss: false),
+                        new TossObject("New Protection Crystal", 4, 135, coolDown: 9999999, randomToss: false),
+                        new TossObject("New Protection Crystal", 4, 180, coolDown: 9999999, randomToss: false),
+                        new TossObject("New Protection Crystal", 4, 225, coolDown: 9999999, randomToss: false),
+                        new TossObject("New Protection Crystal", 4, 270, coolDown: 9999999, randomToss: false),
+                        new TossObject("New Protection Crystal", 4, 315, coolDown: 9999999, randomToss: false),
                         new TimedTransition(2100, "checkforcrystals")
                         ),
                     new State("checkforcrystals",
                         new SetAltTexture(1),
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new EntityNotExistsTransition("Protection Crystal", 9999, "startupandfireup")
+                        new EntityNotExistsTransition("New Protection Crystal", 9999, "startupandfireup")
                         ),
                     new State("IMDONELIKESOOOODONE!",
                         new Taunt("NOOOOOOOOOOOOOOO!"),
@@ -429,12 +429,12 @@ namespace wServer.logic
                     new TierLoot(5, ItemType.Ring, 0.05)
                 )
             )
-            .Init("Protection Crystal",
+            .Init("New Protection Crystal",
                 new State(
                     new State("PROTECT!",
-                        new Orbit(0.3, 3, 20, "Lord of the Lost Lands"),
+                        new Orbit(0.3, 3, 20, "New Lord of the Lost Lands"),
                         new Shoot(8.4, count: 3, projectileIndex: 0, shootAngle: 10, coolDown: 100),
-                        new EntityNotExistsTransition("Lord of the Lost Lands", 500, "Go away")
+                        new EntityNotExistsTransition("New Lord of the Lost Lands", 500, "Go away")
                         ),
                         new State("Go away",
                             new TimedTransition(5000, "I AM OUT")
@@ -444,11 +444,11 @@ namespace wServer.logic
                         )
                     )
                  )
-            .Init("Guardian of the Lost Lands",
+            .Init("New Guardian of the Lost Lands",
                 new State(
                     new State("Tough",
                         new Follow(0.35, 8, 1),
-                        new Spawn("Knight of the Lost Lands", initialSpawn: 1, maxChildren: 1),
+                        new Spawn("New Knight of the Lost Lands", initialSpawn: 1, maxChildren: 1),
                         new Shoot(8.4, count: 6, shootAngle: 60, projectileIndex: 1, coolDown: 2000),
                         new Shoot(8.4, count: 6, projectileIndex: 0, coolDown: 1300),
                         new HpLessTransition(0.35, "Scrub")
@@ -457,7 +457,7 @@ namespace wServer.logic
                         new StayBack(0.75, 5),
                         new Shoot(8.4, count: 6, shootAngle: 60, projectileIndex: 1, coolDown: 2000),
                         new Shoot(8.4, count: 5, projectileIndex: 0, coolDown: 1300),
-                        new EntityNotExistsTransition("Lord of the Lost Lands", 500, "Go away")
+                        new EntityNotExistsTransition("New Lord of the Lost Lands", 500, "Go away")
                         ),
                         new State("Go away",
                             new TimedTransition(5000, "I AM OUT")
@@ -469,12 +469,12 @@ namespace wServer.logic
                 new ItemLoot("Health Potion", 0.07),
                 new ItemLoot("Magic Potion", 0.07)
             )
-            .Init("Knight of the Lost Lands",
+            .Init("New Knight of the Lost Lands",
                 new State(
                     new State("Fighting",
                         new Follow(0.4, 8, 1),
                         new Shoot(8.4, count: 1, projectileIndex: 0, coolDown: 900),
-                        new EntityNotExistsTransition("Lord of the Lost Lands", 500, "Go away")
+                        new EntityNotExistsTransition("New Lord of the Lost Lands", 500, "Go away")
                         ),
                         new State("Go away",
                             new TimedTransition(5000, "I AM OUT")
@@ -490,7 +490,7 @@ namespace wServer.logic
         #endregion
 
         #region Ghost Ship
-        .Init("Vengeful Spirit",
+        .Init("New Vengeful Spirit",
                 new State(
                     new State("Start",
                         new ChangeSize(50, 120),
@@ -514,7 +514,7 @@ namespace wServer.logic
                         new Shoot(8.4, count: 3, projectileIndex: 0, shootAngle: 16, coolDown: 1500),
                         new TimedTransition(1500, "Vengeful")
                         )))
-                   .Init("Water Mine",
+                   .Init("New Water Mine",
                     new State(
                        new State("Seek",
                         new Prioritize(
@@ -527,7 +527,7 @@ namespace wServer.logic
                         new Shoot(8.4, count: 10, projectileIndex: 0, coolDown: 1000),
                         new Suicide()
                  )))
-                 .Init("Beach Spectre",
+                 .Init("New Beach Spectre",
                     new State(
                        new State("Fight",
                            new Wander(0.03),
@@ -535,13 +535,13 @@ namespace wServer.logic
                        new Shoot(8.4, count: 3, projectileIndex: 0, shootAngle: 14, coolDown: 1750)
                  )))
 
-                 .Init("Beach Spectre Spawner",
+                 .Init("New Beach Spectre Spawner",
                     new State(
                        new ConditionalEffect(ConditionEffectIndex.Invincible),
                        new State("Spawn",
-                       new Reproduce("Beach Spectre", densityMax: 1, densityRadius: 3, spawnRadius: 1, coolDown: 1250)
+                       new Reproduce("New Beach Spectre", densityMax: 1, densityRadius: 3, spawnRadius: 1, coolDown: 1250)
                  )))
-                  .Init("Tempest Cloud",
+                  .Init("New Tempest Cloud",
                     new State(
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
                     new State("Start1",
@@ -585,52 +585,55 @@ namespace wServer.logic
                        new TimedTransition(1, "CircleAndStorm")
                  ),
                      new State("CircleAndStorm",
-                       new Orbit(0.25, 9, 20, "Ghost Ship Anchor", speedVariance: 0.1),
+                       new Orbit(0.25, 9, 20, "New Ghost Ship Anchor", speedVariance: 0.1),
                        new Shoot(8.4, count: 7, projectileIndex: 0, coolDown: 1000)
                  )))
-                .Init("Ghost Ship Anchor",
+                .Init("New Ghost Ship Anchor",
                     new State(
                        new State("idle",
                        new ConditionalEffect(ConditionEffectIndex.Invincible)
                  ),
                     new State("tempestcloud",
-                        new InvisiToss("Tempest Cloud", 9, 0, coolDown: 9999999),
-                        new InvisiToss("Tempest Cloud", 9, 45, coolDown: 9999999),
-                        new InvisiToss("Tempest Cloud", 9, 90, coolDown: 9999999),
-                        new InvisiToss("Tempest Cloud", 9, 135, coolDown: 9999999),
-                        new InvisiToss("Tempest Cloud", 9, 180, coolDown: 9999999),
-                        new InvisiToss("Tempest Cloud", 9, 225, coolDown: 9999999),
-                        new InvisiToss("Tempest Cloud", 9, 270, coolDown: 9999999),
-                        new InvisiToss("Tempest Cloud", 9, 315, coolDown: 9999999),
-                        new InvisiToss("Tempest Cloud", 9, 350, coolDown: 9999999),
-                        new InvisiToss("Tempest Cloud", 9, 250, coolDown: 9999999),
-                        new InvisiToss("Tempest Cloud", 9, 110, coolDown: 9999999),
-                        new InvisiToss("Tempest Cloud", 9, 200, coolDown: 9999999),
-                        new InvisiToss("Tempest Cloud", 9, 10, coolDown: 9999999),
-                        new InvisiToss("Tempest Cloud", 9, 290, coolDown: 9999999),
+                        new InvisiToss("New Tempest Cloud", 9, 0, coolDown: 9999999),
+                        new InvisiToss("New Tempest Cloud", 9, 45, coolDown: 9999999),
+                        new InvisiToss("New Tempest Cloud", 9, 90, coolDown: 9999999),
+                        new InvisiToss("New Tempest Cloud", 9, 135, coolDown: 9999999),
+                        new InvisiToss("New Tempest Cloud", 9, 180, coolDown: 9999999),
+                        new InvisiToss("New Tempest Cloud", 9, 225, coolDown: 9999999),
+                        new InvisiToss("New Tempest Cloud", 9, 270, coolDown: 9999999),
+                        new InvisiToss("New Tempest Cloud", 9, 315, coolDown: 9999999),
+                        new InvisiToss("New Tempest Cloud", 9, 350, coolDown: 9999999),
+                        new InvisiToss("New Tempest Cloud", 9, 250, coolDown: 9999999),
+                        new InvisiToss("New Tempest Cloud", 9, 110, coolDown: 9999999),
+                        new InvisiToss("New Tempest Cloud", 9, 200, coolDown: 9999999),
+                        new InvisiToss("New Tempest Cloud", 9, 10, coolDown: 9999999),
+                        new InvisiToss("New Tempest Cloud", 9, 290, coolDown: 9999999),
 
-                        new InvisiToss("Beach Spectre Spawner", 17, 0, coolDown: 9999999),
-                        new InvisiToss("Beach Spectre Spawner", 17, 45, coolDown: 9999999),
-                        new InvisiToss("Beach Spectre Spawner", 17, 90, coolDown: 9999999),
-                        new InvisiToss("Beach Spectre Spawner", 17, 135, coolDown: 9999999),
-                        new InvisiToss("Beach Spectre Spawner", 17, 180, coolDown: 9999999),
-                        new InvisiToss("Beach Spectre Spawner", 17, 225, coolDown: 9999999),
-                        new InvisiToss("Beach Spectre Spawner", 17, 270, coolDown: 9999999),
-                        new InvisiToss("Beach Spectre Spawner", 17, 315, coolDown: 9999999),
-                        new InvisiToss("Beach Spectre Spawner", 17, 250, coolDown: 9999999),
-                        new InvisiToss("Beach Spectre Spawner", 17, 110, coolDown: 9999999),
-                        new InvisiToss("Beach Spectre Spawner", 17, 200, coolDown: 9999999),
+                        new InvisiToss("New Beach Spectre Spawner", 17, 0, coolDown: 9999999),
+                        new InvisiToss("New Beach Spectre Spawner", 17, 45, coolDown: 9999999),
+                        new InvisiToss("New Beach Spectre Spawner", 17, 90, coolDown: 9999999),
+                        new InvisiToss("New Beach Spectre Spawner", 17, 135, coolDown: 9999999),
+                        new InvisiToss("New Beach Spectre Spawner", 17, 180, coolDown: 9999999),
+                        new InvisiToss("New Beach Spectre Spawner", 17, 225, coolDown: 9999999),
+                        new InvisiToss("New Beach Spectre Spawner", 17, 270, coolDown: 9999999),
+                        new InvisiToss("New Beach Spectre Spawner", 17, 315, coolDown: 9999999),
+                        new InvisiToss("New Beach Spectre Spawner", 17, 250, coolDown: 9999999),
+                        new InvisiToss("New Beach Spectre Spawner", 17, 110, coolDown: 9999999),
+                        new InvisiToss("New Beach Spectre Spawner", 17, 200, coolDown: 9999999),
                        new ConditionalEffect(ConditionEffectIndex.Invincible)
                  )
 
                         ))
-                    .Init("Ghost Ship",
+                    .Init("New Ghost Ship",
                 new State(
                     new SpawnOnDeath("Davy Jones' Locker Portal", 1),
+                    new LayGroundOnDeath("Ghost Ship sunk", 200, "New Ghost Ship Anchor"),
                     new OnDeath(
-                        new RemoveEntity("Ghost Ship", 100, "Tempest Cloud"),
-                        new RemoveEntity("Ghost Ship", 100, "Beach Spectre"),
-                        new RemoveEntity("Ghost Ship", 100, "Beach Spectre Spawner")
+                        new RemoveEntity("New Tempest Cloud", 100, "New Tempest Cloud"),
+                        new RemoveEntity("New Beach Spectre", 100, "New Beach Spectre"),
+                        new RemoveEntity("New Beach Spectre Spawner", 100, "New Beach Spectre Spawner"),
+                        new RemoveEntity("New Vengeful Spirit", 100, "New Vengeful Spirit"),
+                        new RemoveEntity("New Ghost Ship Anchor", 100, "New Ghost Ship Anchor")
                         ),
                     new State("idle",
                         new SetAltTexture(1),
@@ -644,7 +647,7 @@ namespace wServer.logic
                         ),
                       new State("start",
                            new SetAltTexture(0),
-                      new Reproduce("Vengeful Spirit", densityMax: 2, spawnRadius: 1, coolDown: 1000),
+                      new Reproduce("New Vengeful Spirit", densityMax: 2, spawnRadius: 1, coolDown: 1000),
                       new TimedTransition(15000, "midfight"),
                        new State("2",
                         new SetAltTexture(0),
@@ -657,7 +660,7 @@ namespace wServer.logic
                         new TimedTransition(3250, "1")
                         ),
                      new State("1",
-                        new TossObject("Water Mine", 5, angle: 0, coolDown: 1500),
+                        new TossObject("New Water Mine", 5, angle: 0, coolDown: 1500),
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new ReturnToSpawn(once: false, speed: 0.4),
                         new Shoot(8.4, count: 1, projectileIndex: 0, coolDown: 450),
@@ -667,9 +670,9 @@ namespace wServer.logic
                         ),
 
                        new State("midfight",
-                     new Order(100, "Ghost Ship Anchor", "tempestcloud"),
-                      new Reproduce("Vengeful Spirit", densityMax: 1, spawnRadius: 1, coolDown: 1000),
-                      new TossObject("Water Mine", 5, angle: 0, coolDown: 2250),
+                     new Order(100, "New Ghost Ship Anchor", "tempestcloud"),
+                      new Reproduce("New Vengeful Spirit", densityMax: 1, spawnRadius: 1, coolDown: 1000),
+                      new TossObject("New Water Mine", 5, angle: 0, coolDown: 2250),
                       new TimedTransition(10000, "countdown"),
                        new State("mid2",
                         new SetAltTexture(0),
@@ -734,4 +737,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

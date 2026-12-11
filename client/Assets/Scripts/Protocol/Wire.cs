@@ -78,10 +78,13 @@ namespace ExaltedSanctum.Protocol
             return new Bits { I = ReadInt32() }.F;
         }
 
+        private static readonly byte[] NoBytes = new byte[0];
+
         public byte[] ReadBytes(int n)
         {
             if (n < 0) throw new InvalidDataException("negative length");
             Need(n);
+            if (n == 0) return NoBytes;
             var b = new byte[n];
             Buffer.BlockCopy(data, pos, b, 0, n);
             pos += n;
@@ -168,4 +171,4 @@ namespace ExaltedSanctum.Protocol
         public byte[] ToArray() { return ms.ToArray(); }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

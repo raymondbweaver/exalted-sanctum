@@ -399,7 +399,7 @@
     <Class>Character</Class>
 
     <AnimatedTexture>
-      <File>chars16x16dEncounters2</File><Index>32</Index>
+      <File>exaltChars16x16dEncounters2</File><Index>32</Index>
     </AnimatedTexture>
 
     <HitSound>monster/wooden_walls_hit</HitSound>
@@ -452,7 +452,7 @@
     <Class>Character</Class>
 
     <AnimatedTexture>
-      <File>chars16x16dEncounters2</File><Index>33</Index>
+      <File>exaltChars16x16dEncounters2</File><Index>33</Index>
     </AnimatedTexture>
 
     <HitSound>monster/slimes_death</HitSound>
@@ -786,4 +786,4 @@
     <DeathSound>monster/trees_death</DeathSound>
   </Object>
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

@@ -26,6 +26,7 @@ namespace ExaltedSanctum.Game
         public int ShownAlt;
         public bool ClearPicture;
         public int HexSkin;
+        public bool StasisGrey;
         public int ShownStyle;
         public int StyleAlt = -1;
         public string StyleArcane;
@@ -75,6 +76,7 @@ namespace ExaltedSanctum.Game
         public int Shocks;
         public bool ShockShown;
         public int StyleShown;
+        public bool GreyShown;
         public bool IsSelf;
         public float AppearStart = -1f;
         public ExaltedSanctum.Protocol.EntranceDef Entrance;
@@ -103,8 +105,10 @@ namespace ExaltedSanctum.Game
         internal Vector3 StillAt;
         internal bool StillShadows;
         internal float StillStep;
+        internal sbyte ShadowOn = -1, BodyOn = -1;
         internal WorldView StillCurrent;
         public bool Dead;
+        public bool Unseen;
         public SpriteRenderer[] Faces;
         public ModelData Model;
         public Color ShadowBase = Color.black;
@@ -114,7 +118,8 @@ namespace ExaltedSanctum.Game
         public WorldObject() : this(0) { }
         public WorldObject(int stats) { Stats = new Dictionary<StatsType, int>(stats); }
         public bool SellsNothing { get { return Info != null && Info.Class == "Merchant" && !Stats.ContainsKey(StatsType.MerchantMerchandiseType); } }
-        public readonly int[] QuickCounts = new int[3];
+        public int[] QuickCounts { get { return quickCounts ?? (quickCounts = new int[3]); } }
+        private int[] quickCounts;
         public ItemDataInfo[] ItemData;
         public string[] ItemDataRaw;
 
@@ -153,6 +158,7 @@ namespace ExaltedSanctum.Game
         private readonly Dictionary<int, TileBase> tileCache = new Dictionary<int, TileBase>();
         private readonly Dictionary<long, int> groundAt = new Dictionary<long, int>();
         private readonly HashSet<long> blocked = new HashSet<long>();
+        private readonly Dictionary<long, int> staticBlockers = new Dictionary<long, int>();
         private readonly HashSet<long> fullOccupied = new HashSet<long>();
         private readonly Dictionary<long, int> shotStops = new Dictionary<long, int>();
         private readonly HashSet<long> wallTiles = new HashSet<long>();
@@ -184,7 +190,7 @@ namespace ExaltedSanctum.Game
         {
             if (o.Dead == dead) return;
             o.Dead = dead;
-            if (!o.Culled) SetShown(o, !dead);
+            if (!o.Culled) SetShown(o, !dead && !o.Unseen);
         }
 
         private void Cull(Vector2 center)
@@ -211,7 +217,7 @@ namespace ExaltedSanctum.Game
                     if (d > show) continue;
                     if (o.Go == null && !GroundAtOnce) { toBuild.Add(new ToBuild { D = d, O = o }); continue; }
                     if (o.Go == null) BuildWaiting(o);
-                    SetCulled(o, false); SetShown(o, !o.Dead);
+                    SetCulled(o, false); SetShown(o, !o.Dead && !o.Unseen);
                     if (o.Flat) refreshWalls = true;
                 }
                 else if (d > hide && o.Go != null)
@@ -235,7 +241,7 @@ namespace ExaltedSanctum.Game
                 if (i > 0 && System.Diagnostics.Stopwatch.GetTimestamp() - began + spent > budget) { buildsLeft = true; break; }
                 var o = toBuild[i].O;
                 BuildWaiting(o);
-                SetCulled(o, false); SetShown(o, !o.Dead);
+                SetCulled(o, false); SetShown(o, !o.Dead && !o.Unseen);
                 if (o.Flat) refreshWalls = true;
                 near.Add(o);
             }
@@ -267,7 +273,7 @@ namespace ExaltedSanctum.Game
                 var o = toBuild[i].O;
                 if (i > 0 && System.Diagnostics.Stopwatch.GetTimestamp() - began + (CullScan ? 0 : System.Math.Min(frameTicks, budget - budget / 4)) > budget) { arrived.Add(o); continue; }
                 BuildWaiting(o);
-                SetCulled(o, false); SetShown(o, !o.Dead);
+                SetCulled(o, false); SetShown(o, !o.Dead && !o.Unseen);
                 if (o.Flat) refreshWalls = true;
                 near.Add(o);
             }
@@ -522,7 +528,7 @@ namespace ExaltedSanctum.Game
             if (o.Model != null) Object.Destroy(o.Model.Mesh);
             o.Model = o.Info.Class == "CaveWall" ? WallShapes.BuildCave(x, y, shape, turn) : WallShapes.BuildConnected(o.Info, shape, turn);
             o.ModelRenderer.GetComponent<MeshFilter>().sharedMesh = o.Model.Mesh;
-            var side = sheets.Get(o.Info.TextureFor(o.Id).Sheet, o.Info.TextureFor(o.Id).Index);
+            var side = sheets.Get(o.Info.TextureFor(o.Id));
             if (side == null) return;
             side.texture.wrapMode = o.Info.WallTextureRepeat ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
             var topRef = o.Info.ShapeTops[shape].IsValid ? o.Info.ShapeTops[shape] : o.Info.TopFor(o.Id);
@@ -683,10 +689,10 @@ namespace ExaltedSanctum.Game
             ResetWindow();
             nextCull = 0f;
             groundAt.Clear();
-            blocked.Clear(); fullOccupied.Clear(); shotStops.Clear();
+            blocked.Clear(); staticBlockers.Clear(); fullOccupied.Clear(); shotStops.Clear();
             wallTiles.Clear(); joinedWalls.Clear(); rejoin.Clear(); noSink.Clear();
             weather.Clear();
-            walls.Clear(); models.Clear(); Fx.Clear();
+            walls.Clear(); models.Clear(); Fx.Clear(); keptWalls.Clear();
             ClearSight();
             foreach (var o in objects.Values)
             {
@@ -763,6 +769,7 @@ namespace ExaltedSanctum.Game
                 int oldType;
                 if (!oldGrounds.ContainsKey(k)) oldGrounds[k] = groundAt.TryGetValue(k, out oldType) ? oldType : -1;
                 groundAt[k] = t.Tile;
+                if (keptWalls.Count > 0) DropKeptWall(k);
                 SightKnown(k, SightGroundBit, true);
                 SetMini(t.X, t.Y, GroundColor(t.Tile));
             }
@@ -1324,7 +1331,7 @@ namespace ExaltedSanctum.Game
                 }
                 edgedTiles[cacheKey] = tile;
             }
-            if (tile != null) PutTile(x, y, tile, false);
+            PutTile(x, y, tile, false);
         }
 
         private const int CompositeGround = 0xfd, EmptyGround = 0xff;
@@ -1546,6 +1553,7 @@ namespace ExaltedSanctum.Game
             if (objects.TryGetValue(def.Stats.Id, out old)) Remove(def.Stats.Id);
 
             var o = new WorldObject(def.Stats.Stats != null ? def.Stats.Stats.Length : 0) { Id = def.Stats.Id, Type = def.ObjectType, Born = Time.time };
+            FrameLog.Site("add:new");
             data.Objects.TryGetValue(def.ObjectType, out o.Info);
             ApplyStats(o, def.Stats);
             FrameLog.Site("add:object");
@@ -1569,7 +1577,9 @@ namespace ExaltedSanctum.Game
 
             if (o.Info != null && o.Info.BlocksMove && o.Info.Static)
             {
-                blocked.Add(Key(Mathf.FloorToInt(o.Position.x), Mathf.FloorToInt(o.Position.y)));
+                long bk = Key(Mathf.FloorToInt(o.Position.x), Mathf.FloorToInt(o.Position.y));
+                blocked.Add(bk);
+                int stacked; staticBlockers.TryGetValue(bk, out stacked); staticBlockers[bk] = stacked + 1;
                 if (o.Info.FullOccupy) fullOccupied.Add(Key(Mathf.FloorToInt(o.Position.x), Mathf.FloorToInt(o.Position.y)));
                 if (o.Info.IsWall) { long wk = Key(Mathf.FloorToInt(o.Position.x), Mathf.FloorToInt(o.Position.y)); wallTiles.Add(wk); SightKnown(wk, SightWallBit, true); }
                 if (!o.Info.NoMiniMap && o.Info.Texture.Sheet != "invisible") SetMini(Mathf.FloorToInt(o.Position.x), Mathf.FloorToInt(o.Position.y), (Color32)MapColor(o.Info));
@@ -1606,7 +1616,7 @@ namespace ExaltedSanctum.Game
 
             Sprite sp = null;
             var picture = o.Info != null ? o.Info.TextureFor(o.Id) : new TextureRef();
-            if (picture.IsValid) sp = sheets.Get(picture.Sheet, picture.Index);
+            if (picture.IsValid) sp = sheets.Get(picture);
             if (o.Info != null && o.Info.Class == "Sign") sp = null;
             Sprite stand = sp != null ? sheets.Get(picture.Sheet, picture.Index, true) : null;
             o.Renderer.sprite = stand;
@@ -1707,15 +1717,20 @@ namespace ExaltedSanctum.Game
         {
             WorldObject o;
             if (!objects.TryGetValue(id, out o)) return;
+            if (keptWalls.Count > 0) ForgetKeptWall(o);
+            bool restack = false;
             if (o.Info != null && o.Info.BlocksMove && o.Info.Static)
             {
                 int rx = Mathf.FloorToInt(o.Position.x), ry = Mathf.FloorToInt(o.Position.y);
+                int stacked; staticBlockers.TryGetValue(Key(rx, ry), out stacked);
+                if (stacked > 1) { staticBlockers[Key(rx, ry)] = stacked - 1; restack = true; } else staticBlockers.Remove(Key(rx, ry));
                 blocked.Remove(Key(rx, ry));
                 fullOccupied.Remove(Key(rx, ry));
                 wallTiles.Remove(Key(rx, ry)); SightKnown(Key(rx, ry), SightWallBit, false);
             }
             if (o.Info != null && o.Info.Static && o.Info.ShotStopMask != 0) shotStops.Remove(Key(Mathf.FloorToInt(o.Position.x), Mathf.FloorToInt(o.Position.y)));
             if (o.Info != null && o.Info.ProtectFromSink) noSink.Remove(Key(Mathf.FloorToInt(o.Position.x), Mathf.FloorToInt(o.Position.y)));
+            if (restack) Restack(id, Mathf.FloorToInt(o.Position.x), Mathf.FloorToInt(o.Position.y));
             if (o.Info != null && o.Info.IsConnectedShape && joinedWalls.Remove(Key(Mathf.FloorToInt(o.Position.x), Mathf.FloorToInt(o.Position.y)))) JoinWall(Mathf.FloorToInt(o.Position.x), Mathf.FloorToInt(o.Position.y));
             if (o.Model != null && o.Model.OwnMesh) Object.Destroy(o.Model.Mesh);
             if (o.Go != null) Object.Destroy(o.Go);
@@ -1726,6 +1741,22 @@ namespace ExaltedSanctum.Game
             players.Remove(o);
             beacons.Remove(o);
             objects.Remove(id);
+        }
+
+        private void Restack(int goneId, int x, int y)
+        {
+            long k = Key(x, y);
+            foreach (var other in objects.Values)
+            {
+                if (other.Id == goneId || other.Info == null || !other.Info.Static || Mathf.FloorToInt(other.Position.x) != x || Mathf.FloorToInt(other.Position.y) != y) continue;
+                if (other.Info.BlocksMove)
+                {
+                    blocked.Add(k);
+                    if (other.Info.FullOccupy) fullOccupied.Add(k);
+                    if (other.Info.IsWall) { wallTiles.Add(k); SightKnown(k, SightWallBit, true); }
+                }
+                if (other.Info.ShotStopMask != 0) shotStops[k] = other.Info.ShotStopMask;
+            }
         }
 
         private const int ItemDataSlots = 28;
@@ -1782,7 +1813,7 @@ namespace ExaltedSanctum.Game
             }
             if (SetLookHidden(o)) skin = Stat(o, StatsType.BaseSkin, -1);
             if (o.IsSelf && skinPreview > 0) skin = skinPreview;
-            bool hexChange = HexLook(o, ref skin, ref tex1, ref tex2);
+            bool hexChange = HexLook(o, ref skin, ref tex1, ref tex2) | PetStasisLook(o, ref skin);
             int style = Stat(o, StatsType.PresentationStyle, 0);
             if (style != o.ShownStyle) { o.ShownStyle = style; RunStyle(o, style); }
             int alt = o.StyleAlt >= 0 ? o.StyleAlt : Stat(o, StatsType.AltTextureIndex, 0);
@@ -1831,6 +1862,18 @@ namespace ExaltedSanctum.Game
             }
             skin = o.HexSkin; tex1 = 0; tex2 = 0;
             return true;
+        }
+
+        public const int DisabledPetSkin = 0x8090;
+        private const int FxStasis = 1 << 21, FxStasisImmune = 1 << 22;
+
+        private bool PetStasisLook(WorldObject o, ref int skin)
+        {
+            int fx = o.Info.Class == "Pet" ? Stat(o, StatsType.Effects, 0) : 0;
+            o.StasisGrey = (fx & FxStasis) != 0;
+            if ((fx & (FxStasis | FxStasisImmune)) == 0) return o.ShownSkin == DisabledPetSkin && skin != DisabledPetSkin;
+            skin = DisabledPetSkin;
+            return o.ShownSkin != DisabledPetSkin;
         }
 
         private static void RunStyle(WorldObject o, int style)
@@ -1915,7 +1958,7 @@ namespace ExaltedSanctum.Game
             for (int i = 0; i < near.Count; i++)
             {
                 var o = near[i];
-                if (o.Dead) continue;
+                if (o.Dead || o.Unseen) continue;
                 if (o.Info != null && (o.Info.Effect.Length > 0 || o.Info.AltEffects != null) && o.Go != null) Fx.Emit(o, dt);
                 int fx, fx2;
                 if (o.Go != null && ((o.Stats.TryGetValue(StatsType.Effects, out fx) && (fx & (1 << 17)) != 0) ||
@@ -1952,6 +1995,7 @@ namespace ExaltedSanctum.Game
             PerfMark(3);
             if (wallsDirty || wallsYaw != Yaw) RefreshWalls();
             drawShadows = Options.Bool("drawShadows", true);
+            hidePlayers = Options.Bool("hidePlayers", false);
             PerfMark(4);
             for (int i = 0; i < near.Count; i++)
             {
@@ -1960,6 +2004,7 @@ namespace ExaltedSanctum.Game
                 if (o.Anim != null) TrackMovement(o);
                 if (o.Info != null && (o.StyleAnim != null || o.Anim == null && o.Info.Animations.Count > 0)) AnimateFrames(o);
                 PerfMark(5);
+                CheckUnseen(o);
                 Place(o);
                 PerfMark(6);
                 if (IsMerchant(o)) ShopBalloon(o);
@@ -2119,19 +2164,17 @@ namespace ExaltedSanctum.Game
 
             if (o.Faces != null)
             {
-                var picture = o.Info.TextureFor(o.Id);
-                var sprite = showing ? sheets.Get(st.Frame.Sheet, st.Frame.Index) : sheets.Get(picture.Sheet, picture.Index);
+                var sprite = sheets.Get(showing ? st.Frame : o.Info.TextureFor(o.Id));
                 if (sprite != null) for (int k = 1; k < o.Faces.Length; k++) if (o.Faces[k] != null && o.Faces[k].sprite != sprite) o.Faces[k].sprite = sprite;
             }
             else if (o.ModelRenderer != null && o.Model != null && !string.IsNullOrEmpty(o.Info.Model))
             {
-                var picture = o.Info.TextureFor(o.Id);
-                var sprite = showing ? sheets.Get(st.Frame.Sheet, st.Frame.Index) : sheets.Get(picture.Sheet, picture.Index);
+                var sprite = sheets.Get(showing ? st.Frame : o.Info.TextureFor(o.Id));
                 if (sprite != null) o.ModelRenderer.sharedMaterial = ModelData.ModelMaterial(sprite.texture, o.Info.Model);
             }
             else if (o.Renderer != null && o.Renderer.sprite != null || o.Renderer != null && showing)
             {
-                var sprite = showing ? sheets.Get(st.Frame.Sheet, st.Frame.Index, !o.Flat) : o.BaseSprite;
+                var sprite = showing ? sheets.Get(st.Frame, !o.Flat) : o.BaseSprite;
                 if (sprite != null) ShowPicture(o, sprite);
             }
         }
@@ -2453,6 +2496,7 @@ namespace ExaltedSanctum.Game
 
         private static readonly int GlowAlphaId = Shader.PropertyToID("_GlowAlpha"), OutlineColorId = Shader.PropertyToID("_OutlineColor");
         private static readonly int OutlineColor2Id = Shader.PropertyToID("_OutlineColor2");
+        private static readonly int GreyscaleId = Shader.PropertyToID("_Greyscale");
         private static readonly Color ShockOutline = new Color(0f, 0f, 0f, 1f), ShockOutline2 = new Color(0.49f, 0.976f, 1f, 1f);
 
         private static void ApplyLook(WorldObject o)
@@ -2462,6 +2506,7 @@ namespace ExaltedSanctum.Game
             if (o.Info.NoGlow) flashBlock.SetFloat(GlowAlphaId, 0f);
             if (o.Info.NoOutline) flashBlock.SetColor(OutlineColorId, Color.clear);
             if (o.ShockShown) { flashBlock.SetColor(OutlineColorId, ShockOutline); flashBlock.SetColor(OutlineColor2Id, ShockOutline2); }
+            flashBlock.SetFloat(GreyscaleId, o.GreyShown ? 1f : 0f);
             if (Current != null) StyleLook(flashBlock, Current.data.ArcaneStyles.Find(o.StyleShown));
             if (o.StyleShown != 0) StyleRect(flashBlock, o);
             o.Renderer.SetPropertyBlock(flashBlock);
@@ -2487,30 +2532,31 @@ namespace ExaltedSanctum.Game
         internal static Color StyleColour(float[] c) { return c == null ? Color.clear : new Color(c[0], c[1], c[2], c[3]); }
 
         internal static bool OldPlace;
-        private static bool drawShadows = true;
+        private static bool drawShadows = true, hidePlayers;
 
-        private static void PlaceAt(WorldObject o, Transform t, Vector3 pos)
+        private static void PlaceAt(WorldObject o, Vector3 pos, Transform t = null)
         {
             if (!OldPlace && pos.x == o.PlacedAt.x && pos.y == o.PlacedAt.y && pos.z == o.PlacedAt.z) return;
-            t.position = pos; o.PlacedAt = pos;
+            (t != null ? t : o.Go.transform).position = pos; o.PlacedAt = pos;
         }
 
-        private static void Place(WorldObject o)
+        private static bool Place(WorldObject o)
         {
-            if (o.Go == null) return;
-            var t = o.Go.transform;
+            if (o.Go == null) return false;
             var at = ToWorld(o.Position);
             var pos = o.IsSelf ? CameraSpot(at) : at;
-            if (o.Flat) { PlaceAt(o, t, pos); return; }
+            if (o.Flat) { PlaceAt(o, pos); return false; }
             float z = ZOf(o);
             if (z != 0f) pos += new Vector3(0f, 0f, -z);
+            float now = Time.time;
             bool still = !OldPlace && o.Info != null && o.Info.Static && o.Anim == null && o.StyleAnim == null && o.Info.Animations.Count == 0 &&
-                !o.Info.IsPlayer && !o.IsSelf && o.AppearStart < 0f && !Hallucinating && !o.ColorFlashing && Time.time >= o.ColorFlashEnd &&
+                !o.Info.IsPlayer && !o.IsSelf && o.AppearStart < 0f && !Hallucinating && !o.ColorFlashing && now >= o.ColorFlashEnd &&
                 o.Shocks <= 0 && !o.ShockShown && !IsMerchant(o);
             if (still && o.StillSeen == o.LookVersion && pos.x == o.StillAt.x && pos.y == o.StillAt.y && pos.z == o.StillAt.z && o.PlacedYaw == Yaw &&
-                o.StillShadows == drawShadows && o.StillStep == priorityStep && o.StillCurrent == Current) return;
+                o.StillShadows == drawShadows && o.StillStep == priorityStep && o.StillCurrent == Current) return true;
+            var t = o.Go.transform;
             float pop = 1f, fade = 1f;
-            if (o.AppearStart >= 0f) AppearFactors(Time.time - o.AppearStart, out fade, out pop, ref o.AppearStart);
+            if (o.AppearStart >= 0f) AppearFactors(now - o.AppearStart, out fade, out pop, ref o.AppearStart);
             bool arriving = o.Info != null && o.Info.IsPlayer && EntranceFx.Arriving(o, ref fade, ref pop);
             if (o.Info != null)
             {
@@ -2527,11 +2573,11 @@ namespace ExaltedSanctum.Game
                 if (frame != null) ShowPicture(o, frame, SinkRows(o.SinkDepth, frame));
             }
             else if (!hall && o.Anim == null && o.BaseSprite != null && Current != null && o.Info != null && o.Info.Animations.Count == 0 && o.StyleAnim == null) ShowPicture(o, o.BaseSprite, SinkRows(o.SinkDepth, o.BaseSprite));
-            int fx; float alpha = (o.Stats.TryGetValue(StatsType.Effects, out fx) && (fx & (1 << 12)) != 0) ? 0.4f : 1f;
+            int fx; float alpha = o.Info != null && o.Info.IsPlayer && o.Stats.TryGetValue(StatsType.Effects, out fx) && (fx & (1 << 12)) != 0 ? 0.4f : 1f;
             alpha *= fade;
             if (hall)
             {
-                var tint = Color.HSVToRGB(Mathf.Repeat(o.Id * 0.137f + Time.time * 0.6f, 1f), 0.6f, 1f); tint.a = alpha;
+                var tint = Color.HSVToRGB(Mathf.Repeat(o.Id * 0.137f + now * 0.6f, 1f), 0.6f, 1f); tint.a = alpha;
                 o.Renderer.color = tint; o.HallTint = true;
             }
             else if (o.HallTint)
@@ -2539,11 +2585,11 @@ namespace ExaltedSanctum.Game
                 o.HallTint = false; o.Alpha = -1f;
                 if (o.Anim == null && o.BaseSprite != null) ShowPicture(o, o.BaseSprite);
             }
-            bool pulsing = !hall && Time.time < o.ColorFlashEnd;
+            bool pulsing = !hall && now < o.ColorFlashEnd;
             if (pulsing)
             {
-                float since = (Time.time - o.ColorFlashStart) / o.ColorFlashPeriod, phase = Mathf.Repeat(since, 1f);
-                float k = Time.time < o.ColorFlashStart ? 0f : o.ColorFlashBlink ? (((int)since & 1) == 0 ? 1f : 0f) : 0.5f * Mathf.Sin(Mathf.PI * phase);
+                float since = (now - o.ColorFlashStart) / o.ColorFlashPeriod, phase = Mathf.Repeat(since, 1f);
+                float k = now < o.ColorFlashStart ? 0f : o.ColorFlashBlink ? (((int)since & 1) == 0 ? 1f : 0f) : 0.5f * Mathf.Sin(Mathf.PI * phase);
                 if (flashBlock == null) flashBlock = new MaterialPropertyBlock();
                 o.Renderer.GetPropertyBlock(flashBlock);
                 flashBlock.SetColor(FlashColorId, o.ColorFlashColor); flashBlock.SetFloat(FlashAmountId, k);
@@ -2562,7 +2608,12 @@ namespace ExaltedSanctum.Game
                 o.StyleShown = style;
                 if (!o.ColorFlashing) { o.Renderer.SetPropertyBlock(null); o.LookApplied = false; }
             }
-            if (!o.LookApplied && o.Info != null && (o.Info.NoGlow || o.Info.NoOutline || o.ShockShown || o.StyleShown != 0) && !o.ColorFlashing) ApplyLook(o);
+            if (o.StasisGrey != o.GreyShown)
+            {
+                o.GreyShown = o.StasisGrey;
+                if (!o.ColorFlashing) { o.Renderer.SetPropertyBlock(null); o.LookApplied = false; }
+            }
+            if (!o.LookApplied && o.Info != null && (o.Info.NoGlow || o.Info.NoOutline || o.ShockShown || o.StyleShown != 0 || o.GreyShown) && !o.ColorFlashing) ApplyLook(o);
             if (!hall && !pulsing && alpha != o.Alpha)
             {
                 o.Alpha = alpha;
@@ -2577,7 +2628,8 @@ namespace ExaltedSanctum.Game
             if (OldPlace || order != o.PlacedOrder) { o.Renderer.sortingOrder = order; o.PlacedOrder = order; }
             var stillAt = pos;
             if (o.SinkDepth > 0f) pos += CamRotation * new Vector3(0f, SinkCutTiles(o) - o.SinkDepth, 0f);
-            PlaceAt(o, t, pos);
+            PlaceAt(o, pos, t);
+            bool isPlayer = o.Info != null && o.Info.IsPlayer, show = !isPlayer || (!arriving && (o.IsSelf || !hidePlayers));
             if (o.Shadow != null)
             {
                 if (turned || at.x != o.ShadowAt.x || at.y != o.ShadowAt.y)
@@ -2586,19 +2638,16 @@ namespace ExaltedSanctum.Game
                     o.ShadowAt = at;
                     o.Shadow.sortingOrder = ShadowOrder;
                 }
-                o.Shadow.enabled = drawShadows;
+                bool shadow = drawShadows && show;
+                if (o.ShadowOn != (shadow ? 1 : 0)) { o.ShadowOn = (sbyte)(shadow ? 1 : 0); o.Shadow.enabled = shadow; }
             }
-            if (o.Info != null && o.Info.IsPlayer)
-            {
-                bool show = !arriving && (o.IsSelf || !Options.Bool("hidePlayers", false));
-                o.Renderer.enabled = show;
-                if (o.Shadow != null && !show) o.Shadow.enabled = false;
-            }
+            if (isPlayer && o.BodyOn != (show ? 1 : 0)) { o.BodyOn = (sbyte)(show ? 1 : 0); o.Renderer.enabled = show; }
             if (Current != null) Current.UpdateGlow(o);
             if (arriving && o.Glow != null) o.Glow.enabled = false;
             if (still) { o.StillSeen = o.LookVersion; o.StillAt = stillAt; o.StillShadows = drawShadows; o.StillStep = priorityStep; o.StillCurrent = Current; }
             else o.StillSeen = -1;
+            return false;
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

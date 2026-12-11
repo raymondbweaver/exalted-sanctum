@@ -30,8 +30,40 @@ namespace wServer.realm.worlds
         private void ArenaTick()
         {
             if (!WestArena) return;
+            if (!ringShown && Enemies.ContainsKey(beisa.Id) && beisa.CurrentState != null && beisa.CurrentState.Name == "Arms") RingAppear();
             if (!arenaSealing && Enemies.ContainsKey(beisa.Id) && beisa.CurrentState != null && !new[] { "Asleep", "Rise", "Arms" }.Contains(beisa.CurrentState.Name)) SealArena();
             if (!arenaOpening && gateOpen) OpenArena();
+        }
+
+        private bool ringShown;
+        private static readonly Dictionary<string, string> RingAnim = new Dictionary<string, string>
+        {
+            { "Black", "O3B Cosmic Appear Anim Black" }, { "Faint", "O3B Cosmic Appear Anim Stars S" },
+            { "Visible", "O3B Cosmic Appear Anim Stars M" }, { "Stars", "O3B Cosmic Appear Anim Stars L" }
+        };
+
+        private void RingAppear()
+        {
+            ringShown = true;
+            var g = Manager.GameData;
+            var anims = new List<Entity>();
+            for (int x = RingX0; x <= RingX1; x++)
+                for (int y = RingY0; y <= RingY1; y++)
+                {
+                    string id, anim;
+                    if (!g.TileTypeToId.TryGetValue(Map[x, y].TileId, out id) || !id.StartsWith("O3B Cosmic ")) continue;
+                    if (!RingAnim.TryGetValue(id.Substring("O3B Cosmic ".Length).Replace(" NW", ""), out anim) || !g.IdToObjectType.ContainsKey(anim)) continue;
+                    var e = Entity.Resolve(Manager, anim);
+                    e.Move(x + 0.5f, y + 0.5f);
+                    EnterWorld(e);
+                    anims.Add(e);
+                }
+            for (int step = 1; step <= 8; step++)
+            {
+                string style = "SetAlt" + step;
+                Timers.Add(new WorldTimer(200 + 400 * (step - 1), (w, t) => { foreach (var e in anims) if (e.Owner != null) e.SetPresentationStyle(style, t); }));
+            }
+            Timers.Add(new WorldTimer(3400, (w, t) => { foreach (var e in anims) if (e.Owner != null) w.LeaveWorld(e); }));
         }
 
         private const int WakeToFall = 11260;
@@ -112,4 +144,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

@@ -360,8 +360,8 @@ namespace wServer.logic
             .Init("LH Evil Spirit 3", new State(new FlameCircle()))
             .Init("LH Spectral Sentry", new State(new SpectralSentry("LH Spectral Sentry2", 16660, false)))
             .Init("LH Spectral Sentry2", new State(new SpectralSentry("LH Spectral Sentry3", 16660, true)))
-            .Init("LH Spectral Sentry3", new State(new SpectralSentry("LH Spectral Sentry Dying", 22020, true)))
-            .Init("LH Spectral Sentry Dying", new State(new SpectralSentry(null, 0, false)))
+            .Init("LH Spectral Sentry3", new State(new SpectralSentry("LH Spectral Sentry Dying", 16660, true)))
+            .Init("LH Spectral Sentry Dying", new State(new SpectralSentry(null, 0, true)))
             .Init("LH Agonized Titan",
                 new State(
                     new HallsHealthScale(0.5),
@@ -426,4 +426,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

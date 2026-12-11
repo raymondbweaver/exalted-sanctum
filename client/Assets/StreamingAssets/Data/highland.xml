@@ -413,7 +413,7 @@
     <Level>13</Level>
 
     <AnimatedTexture>
-      <File>chars16x16dEncounters</File><Index>9</Index>
+      <File>exaltChars16x16dEncounters</File><Index>9</Index>
     </AnimatedTexture>
     <HitSound>monster/demons_hit</HitSound>
     <DeathSound>monster/demons_death</DeathSound>
@@ -875,10 +875,10 @@
   <Object type="0x0208" id="Juvenile White Dragon">
     <Class>Character</Class>
     <Size>90</Size>
-    <Texture>
-      <File>lofiChar16x8</File>
-      <Index>0x7c</Index>
-    </Texture>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>0x17</Index>
+    </AnimatedTexture>
     <HitSound>monster/dragons_hit</HitSound>
     <DeathSound>monster/dragons_death</DeathSound>
     <MaxHitPoints>300</MaxHitPoints>
@@ -900,10 +900,10 @@
   <Object type="0x0209" id="Adult White Dragon">
     <Class>Character</Class>
     <Size>120</Size>
-    <Texture>
-      <File>lofiChar16x16</File>
-      <Index>0x47</Index>
-    </Texture>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>0x16</Index>
+    </AnimatedTexture>
     <HitSound>monster/dragons_hit</HitSound>
     <DeathSound>monster/dragons_death</DeathSound>
     <MaxHitPoints>400</MaxHitPoints>
@@ -920,4 +920,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

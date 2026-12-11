@@ -36,10 +36,21 @@ namespace wServer.realm.commands
                 player.SendError("Not in The Inner Workings.");
                 return false;
             }
-            player.SendInfo("INNERWORKINGS speed=" + w.Speed.ToString(CultureInfo.InvariantCulture) + " craig=" + w.CraigLinesSaid + " teleporter=" + w.HasTeleporter + " " + w.PanelText() + " " + w.RunText());
+            string calc = "";
+            foreach (var word in (args ?? "").Split(' '))
+                if (word.StartsWith("calc="))
+                {
+                    var p = word.Substring(5).Split(',');
+                    long ca, cb;
+                    InnerWorkings.Op cop;
+                    int r;
+                    calc = p.Length == 3 && long.TryParse(p[0], out ca) && long.TryParse(p[2], out cb) && System.Enum.TryParse(p[1], out cop)
+                        ? " calc=" + (InnerWorkings.Compute(ca, cop, cb, out r) ?? r.ToString(CultureInfo.InvariantCulture)) : " calc=bad";
+                }
+            player.SendInfo("INNERWORKINGS speed=" + w.Speed.ToString(CultureInfo.InvariantCulture) + " craig=" + w.CraigLinesSaid + " teleporter=" + w.HasTeleporter + " " + w.PanelText() + " " + w.RunText() + " " + w.ChatterText() + calc);
             return true;
         }
     }
 }
 #endif
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

@@ -29,6 +29,7 @@ namespace wServer.realm.worlds
             Background = 0;
             AllowTeleport = false;
             FloorFillSight = true;
+            KeepSentWalls = true;
             SetRemovalMS(60 * 1000);
         }
 
@@ -36,6 +37,7 @@ namespace wServer.realm.worlds
         internal int Flames { get; private set; }
         internal long ThirdFlameAt = -1;
         internal bool CultOpen { get; private set; }
+        internal readonly HashSet<Entity> SealWalls = new HashSet<Entity>();
         internal readonly Dictionary<int, double> FlameOrbits = new Dictionary<int, double>();
         private readonly Dictionary<Entity, Flight> flights = new Dictionary<Entity, Flight>();
         private readonly List<Entity> circling = new List<Entity>();
@@ -113,6 +115,8 @@ namespace wServer.realm.worlds
             open.ObjectDesc = null;
             Map[x, y] = open;
         }
+
+        internal override bool SeenPastFloorFill(Entity entity) { return SealWalls.Contains(entity); }
 
         public override int EnterWorld(Entity entity)
         {
@@ -222,10 +226,10 @@ namespace wServer.realm.worlds
         {
             if (CultOpen || Layout == null) return;
             CultOpen = true;
-            var gone = new List<Entity>(StaticObjects.Values);
-            gone.AddRange(Enemies.Values);
-            foreach (var e in gone)
-                if (e.ObjectDesc != null && e.ObjectDesc.ObjectId == LostHallsMapGenerator.CultLocked) LeaveWorld(e);
+            ushort locked;
+            if (Manager.GameData.IdToObjectType.TryGetValue(LostHallsMapGenerator.CultLocked, out locked))
+                foreach (var e in new List<Entity>(StaticObjects.Values))
+                    if (e.ObjectType == locked) LeaveWorld(e);
             foreach (var e in new List<Entity>(Enemies.Values))
                 if (e.ObjectDesc != null && e.ObjectDesc.ObjectId == "AgnoziedMarker") LeaveWorld(e);
             Place(LostHallsMapGenerator.CultOpen, Layout.CultX + .5, Layout.CultY + .5);
@@ -250,4 +254,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

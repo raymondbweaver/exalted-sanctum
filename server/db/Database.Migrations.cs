@@ -229,10 +229,10 @@ namespace db
             return string.Join("\n", stmt.Replace("\r\n", "\n").Split('\n').Where(l => !l.TrimStart().StartsWith("--") && !l.TrimStart().StartsWith("#")));
         }
 
-        private static readonly Regex AddColumnRx = new Regex(@"^\s*ALTER\s+TABLE\s+`?(\w+)`?\s+ADD\s+COLUMN\s+(?:IF\s+NOT\s+EXISTS\s+)?`?(\w+)`?", RegexOptions.IgnoreCase);
-        private static readonly Regex CreateTableRx = new Regex(@"^\s*CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?`?(\w+)`?", RegexOptions.IgnoreCase);
-        private static readonly Regex CreateIndexRx = new Regex(@"^\s*CREATE\s+INDEX\s+(?:IF\s+NOT\s+EXISTS\s+)?`?(\w+)`?\s+ON\s+`?(\w+)`?", RegexOptions.IgnoreCase);
-        private static readonly Regex MoreClausesRx = new Regex(@",\s*(ADD|DROP|ALTER|MODIFY|CHANGE)\b", RegexOptions.IgnoreCase);
+        private static readonly Regex AddColumnRx = new Regex(@"^\s*ALTER\s+TABLE\s+`?(\w+)`?\s+ADD\s+COLUMN\s+(?:IF\s+NOT\s+EXISTS\s+)?`?(\w+)`?", RegexOptions.IgnoreCase | RegexOptions.NonBacktracking);
+        private static readonly Regex CreateTableRx = new Regex(@"^\s*CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?`?(\w+)`?", RegexOptions.IgnoreCase | RegexOptions.NonBacktracking);
+        private static readonly Regex CreateIndexRx = new Regex(@"^\s*CREATE\s+INDEX\s+(?:IF\s+NOT\s+EXISTS\s+)?`?(\w+)`?\s+ON\s+`?(\w+)`?", RegexOptions.IgnoreCase | RegexOptions.NonBacktracking);
+        private static readonly Regex MoreClausesRx = new Regex(@",\s*(ADD|DROP|ALTER|MODIFY|CHANGE)\b", RegexOptions.IgnoreCase | RegexOptions.NonBacktracking);
 
         public const string NotLeftoverTable = @" AND TABLE_NAME NOT LIKE 'zz\_%' AND TABLE_NAME NOT LIKE '%\_backup\_%' AND TABLE_NAME NOT LIKE '%\_sbtax%'";
 
@@ -263,4 +263,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

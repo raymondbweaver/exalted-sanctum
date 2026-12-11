@@ -28,6 +28,13 @@ namespace wServer.realm.entities
             BirthEffects.SendAfterUpdate(this, new[] { owner });
         }
 
+        internal bool MayBringForShot(Entity owner)
+        {
+            int x = (int)owner.X, y = (int)owner.Y;
+            if (Owner != null && Owner.FloorFillSight) return SightContains(x, y) && OverGround(owner);
+            return SightContains(x, y) && TileSent(x, y);
+        }
+
         bool KeptForShot(Entity e)
         {
             if (shotKept.Count == 0) return false;
@@ -37,7 +44,7 @@ namespace wServer.realm.entities
             if (d2 <= (World.ShotRadius + 1) * (World.ShotRadius + 1))
             {
                 if (LogicTicker.ServerMs < keep.Until) return true;
-                if (Math.Sqrt(d2) - keep.Reach <= SightRadiusNow + 1) return true;
+                if (Math.Sqrt(d2) - keep.Reach <= SightRadiusNow + 1 && MayBringForShot(e)) return true;
             }
             shotKept.Remove(e);
             return false;
@@ -54,4 +61,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

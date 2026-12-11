@@ -13,15 +13,17 @@ namespace wServer.logic.behaviors
         private readonly float speed;
         private readonly double skipStart;
         private readonly double skipEach;
+        private readonly bool land;
         private Cooldown coolDown;
 
         private const double SkipGoesOn = 0.25;
         private const double RunModelMax = 0.5;
 
         public Follow(double speed, double acquireRange = 10, double range = 6,
-            int duration = 0, Cooldown coolDown = new Cooldown(), double skip = 0)
+            int duration = 0, Cooldown coolDown = new Cooldown(), double skip = 0, bool land = false)
         {
             this.speed = (float) speed;
+            this.land = land;
             this.acquireRange = (float) acquireRange;
             this.range = (float) range;
             this.duration = duration;
@@ -110,6 +112,10 @@ namespace wServer.logic.behaviors
                         }
                         s.Skipping = false;
                         Status = CycleStatus.InProgress;
+                        float full = host.GetSpeed(speed)*(LogicTicker.ExaltTickMs/1000f), reach = full;
+                        if (land) reach = Math.Min(full, (float) Math.Sqrt((player.X - host.X)*(player.X - host.X) + (player.Y - host.Y)*(player.Y - host.Y)));
+                        if (!ChaseCrowd.Clear(host, reach, time.tickTimes, ref dx, ref dy)) dx = dy = 0;
+                        else if (reach < full) { dx *= reach/full; dy *= reach/full; }
                         float dist = host.GetSpeed(speed)*(time.thisTickTimes/1000f);
                         host.ValidateAndMove(host.X + dx*dist, host.Y + dy*dist);
                         host.UpdateCount++;
@@ -162,4 +168,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

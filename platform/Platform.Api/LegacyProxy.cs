@@ -1,5 +1,6 @@
 using System.Net;
 using Microsoft.AspNetCore.Http.Features;
+using Microsoft.Extensions.Logging;
 
 namespace ExaltedSanctum.Platform;
 
@@ -21,9 +22,11 @@ public sealed class LegacyProxy
     public const long MapUploadLimit = 3L * 32 * 1024 * 1024 + 4096;
 
     private readonly HttpClient client;
+    private readonly ILogger? log;
 
-    public LegacyProxy(int accountPort)
+    public LegacyProxy(int accountPort, ILogger? log = null)
     {
+        this.log = log;
         client = new HttpClient(new SocketsHttpHandler { UseProxy = false, AllowAutoRedirect = false, UseCookies = false })
         {
             BaseAddress = new Uri("http://127.0.0.1:" + accountPort + "/"),
@@ -68,8 +71,9 @@ public sealed class LegacyProxy
             context.Response.StatusCode = StatusCodes.Status504GatewayTimeout;
             return;
         }
-        catch (HttpRequestException)
+        catch (HttpRequestException error)
         {
+            log?.LogWarning("Forward of {Method} {Path} failed ({Chain}); answered 503", request.Method, request.Path.Value, Chain(error));
             context.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
             await context.Response.WriteAsync("<Error>The account server is not running</Error>", context.RequestAborted);
             return;
@@ -86,6 +90,13 @@ public sealed class LegacyProxy
         }
     }
 
+    private static string Chain(Exception? error)
+    {
+        var parts = new List<string>();
+        for (; error != null; error = error.InnerException) parts.Add(error.GetType().Name + ": " + error.Message);
+        return string.Join(" <- ", parts);
+    }
+
     private static bool BodyTooLarge(Exception? error)
     {
         for (; error != null; error = error.InnerException)
@@ -100,4 +111,4 @@ public sealed class LegacyProxy
         await context.Response.WriteAsync("<Error>The request is too large</Error>", context.RequestAborted);
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

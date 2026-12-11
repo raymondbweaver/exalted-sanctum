@@ -39,12 +39,12 @@ namespace wServer.realm.commands
             var w = player.Owner;
             var b = new StringBuilder("COLOSSUS");
             Enemy boss = room?.Boss as Enemy;
-            b.AppendFormat(" phase={0} hp={1}/{2} at={3:0.00},{4:0.00} centre={5},{6} pillars={7} cores={8} rocks={9} coloured={10} dead={11}",
+            b.AppendFormat(" phase={0} hp={1}/{2} at={3:0.00},{4:0.00} centre={5},{6} pillars={7} cores={8} rocks={9} coloured={10} dead={11} sealed={12}",
                 room != null ? MarbleColossusFight.PhaseName(room.Phase) : "none", boss != null ? boss.HP : 0, boss != null ? boss.MaxHP : 0,
                 boss != null ? boss.X : 0, boss != null ? boss.Y : 0, room != null ? room.Cx : 0, room != null ? room.Cy : 0,
                 Count(w, id => id == Marble.Pillar), Count(w, id => id.StartsWith("LH Marble Core")),
                 Count(w, id => id.StartsWith("LH Colossus Rock ") && int.Parse(id.Substring(17)) <= 9),
-                Count(w, id => id.StartsWith("LH Colossus Rock ") && int.Parse(id.Substring(17)) >= 10), room != null && room.Dead);
+                Count(w, id => id.StartsWith("LH Colossus Rock ") && int.Parse(id.Substring(17)) >= 10), room != null && room.Dead, room != null ? room.Sealed : 0);
             player.SendInfo(b.ToString());
             return true;
         }
@@ -56,4 +56,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

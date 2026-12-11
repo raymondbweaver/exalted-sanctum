@@ -36,17 +36,20 @@ namespace wServer.realm
             log.Info("Portal Monitor initialized.");
         }
 
+        private List<Position> pads;
         private Position GetRandPosition()
         {
-            int x, y;
-            do
+            if (pads == null)
             {
-                x = rand.Next(0, nexus.Map.Width);
-                y = rand.Next(0, nexus.Map.Height);
-            } while (
-                portals.Values.Any(_ => _.X == x && _.Y == y) ||
-                nexus.Map[x, y].Region != TileRegion.Realm_Portals);
-            return new Position {X = x, Y = y};
+                pads = new List<Position>();
+                for (int y = 0; y < nexus.Map.Height; y++)
+                    for (int x = 0; x < nexus.Map.Width; x++)
+                        if (nexus.Map[x, y].Region == TileRegion.Realm_Portals) pads.Add(new Position { X = x, Y = y });
+                if (pads.Count == 0) { log.Error("The Nexus map has no Realm Portals region: realm portals go on its middle tile"); pads.Add(new Position { X = nexus.Map.Width / 2, Y = nexus.Map.Height / 2 }); }
+            }
+            var free = pads.Where(p => !portals.Values.Any(_ => _.X == p.X && _.Y == p.Y)).ToList();
+            if (free.Count == 0) { log.Warn("Every Realm Portals tile holds a portal (" + pads.Count + " pads, " + portals.Count + " portals): one is shared"); free = pads; }
+            return free[rand.Next(free.Count)];
         }
 
         public void WorldAdded(World world)
@@ -183,4 +186,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

@@ -16,6 +16,7 @@ namespace ExaltedSanctum.Game
         };
 
         private static readonly Dictionary<string, CharAnim> cache = new Dictionary<string, CharAnim>();
+        private static readonly Dictionary<(string, int), CharAnim> plainCache = new Dictionary<(string, int), CharAnim>();
 
         private readonly Sprite[][][] frames = new Sprite[4][][];
         private sealed class Later { public Color[][] Cells, Masks; public int B, W, H; public bool Mirror, DownOrUp, StandFirst; }
@@ -43,11 +44,14 @@ namespace ExaltedSanctum.Game
 
         public static CharAnim Get(SheetLibrary sheets, string sheet, int index, int tex1 = 0, int tex2 = 0)
         {
-            var key = sheet + "#" + index + "#" + tex1 + "#" + tex2;
             CharAnim a;
-            if (cache.TryGetValue(key, out a)) return a;
+            bool plain = tex1 == 0 && tex2 == 0;
+            if (plain && plainCache.TryGetValue((sheet, index), out a)) return a;
+            var key = sheet + "#" + index + "#" + tex1 + "#" + tex2;
+            if (cache.TryGetValue(key, out a)) { if (plain) plainCache[(sheet, index)] = a; return a; }
             a = Build(sheets, sheet, index, tex1, tex2);
             cache[key] = a;
+            if (plain) plainCache[(sheet, index)] = a;
             return a;
         }
 
@@ -296,4 +300,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

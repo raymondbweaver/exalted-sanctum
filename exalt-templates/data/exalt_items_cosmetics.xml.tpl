@@ -10,13 +10,960 @@
   <!--@exalt Object id="Indigo Beam Entrance" type="0x7CF" from="entrances" sha="0119fd3d" -->
   <!--@exalt Object id="Violet Beam Entrance" type="0x7D0" from="entrances" sha="0b755725" -->
   <!--@exalt Object id="Pink Beam Entrance" type="0x7D1" from="entrances" sha="e2b10e31" -->
-  <!--@exalt Object id="Leprechaun Magic Entrance" type="0x7D2" from="entrances" sha="a2baa7e4" -->
-  <!--@exalt Object id="Magician's Flare Entrance" type="0x7D3" from="entrances" sha="8a3f2074" -->
-  <!--@exalt Object id="Galactic Invader Entrance" type="0x7D4" from="entrances" sha="8291f815" -->
-  <!--@exalt Object id="Eggstraterrestrial Invader" type="0x7D5" from="entrances" sha="b9f8a562" -->
-  <!--@exalt Object id="Lightning Strike Entrance" type="0x98C" from="entrances" sha="0ca08b7a" -->
-  <!--@exalt Object id="Dragon Strike Entrance" type="0x98D" from="entrances" sha="55277413" -->
-  <!--@exalt Object id="Heart Explosion Entrance" type="0x98E" from="entrances" sha="2e290a2f" -->
+  <Object type="0x7D2" id="Leprechaun Magic Entrance">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Leprechaun Magic Entrance</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>82</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>65</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>66</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>67</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>68</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>69</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>70</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>71</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>72</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>73</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>74</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>75</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>76</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>77</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>78</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>79</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>80</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>81</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
+  <Object type="0x7D3" id="Magician's Flare Entrance">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Magician's Flare Entrance</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>84</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>85</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>86</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>87</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>88</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>89</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>90</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>91</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>92</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>93</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>94</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>95</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>96</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>97</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>98</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>99</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>100</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>101</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>102</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>103</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>104</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>105</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>106</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>107</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>108</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>109</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>110</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
+  <Object type="0x7D4" id="Galactic Invader Entrance">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Galactic Invader Entrance</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>112</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>113</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>114</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>115</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>116</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>117</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>118</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>119</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>120</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>121</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>122</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>123</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>124</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>125</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>126</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>127</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>128</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>129</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>130</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>131</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>132</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>133</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>134</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>135</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>136</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
+  <Object type="0x7D5" id="Eggstraterrestrial Invader">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Eggstraterrestrial Invader</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>138</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>139</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>140</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>141</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>142</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>143</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>144</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>145</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>146</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>147</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>148</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>149</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>150</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>151</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>152</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>153</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>154</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>155</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>156</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
+  <Object type="0x98C" id="Lightning Strike Entrance">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Lightning Strike Entrance</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>52</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>1</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>2</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>3</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>4</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>5</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>6</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>7</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>8</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>9</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>10</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>11</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>12</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
+  <Object type="0x98D" id="Dragon Strike Entrance">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Dragon Strike Entrance</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>54</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>13</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>14</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>15</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>16</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>17</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>18</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>19</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>20</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>21</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>22</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>23</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>24</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>25</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>26</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>27</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>28</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>29</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>30</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>31</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>32</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
+  <Object type="0x98E" id="Heart Explosion Entrance">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Heart Explosion Entrance</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>56</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.1">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>33</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.1">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>34</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.1">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>35</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.1">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>36</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.1">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>37</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.1">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>38</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.1">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>39</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.1">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>40</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.1">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>41</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.1">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>42</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.1">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>43</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.1">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>44</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.1">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>45</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.1">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>46</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <ExplosionEntrance distance="3" count="12" speed="6">
+        <Animation prob="1" period="0">
+          <Frame time="0.1">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>47</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.1">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>48</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.1">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>49</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.1">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>50</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </ExplosionEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
   <!--@exalt Object id="Black Cat Skin Unlocker" type="0xe79" from="equip" sha="f2170ef0" -->
   <!--@exalt Object id="Grey Cat Skin Unlocker" type="0xe7a" from="equip" sha="22c8b95f" -->
   <!--@exalt Object id="Orange Cat Skin Unlocker" type="0xe7b" from="equip" sha="6174e8d4" -->
@@ -266,8 +1213,346 @@
   <!--@exalt Object id="Retro Winds Gravestone Unlocker 10" type="0x9DEA" from="equipGravestones" sha="47a30966" -->
   <!--@exalt Object id="Retro Winds Gravestone Unlocker 11" type="0x9DEB" from="equipGravestones" sha="f03c760b" -->
   <!--@exalt Object id="Chrono Voyager Title Unlocker" type="0x9DFC" from="equipTitles" sha="37c62285" -->
-  <!--@exalt Object id="Chrono Rift Entrance" type="0x9E05" from="entrances" sha="1d3997c0" -->
-  <!--@exalt Object id="Soul-Fire Arrival" type="0x9E12" from="entrances" sha="3387066b" -->
+  <Object type="0x9E05" id="Chrono Rift Entrance">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Chrono Rift Entrance</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>656</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>657</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>657</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>657</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>657</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>657</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>658</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>659</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>660</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>661</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>662</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>663</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>664</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>665</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>666</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>667</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>668</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>669</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>670</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>671</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>672</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>673</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>674</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>675</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>676</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>677</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>678</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
+  <Object type="0x9E12" id="Soul-Fire Arrival">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Soul-Fire Arrival</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>679</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>680</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>681</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>682</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>683</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>684</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>685</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>686</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>687</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>688</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>689</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>690</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>691</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>692</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>693</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>694</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>695</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>696</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>697</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>698</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>699</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>700</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>701</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>702</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>703</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
   <!--@exalt Object id="Masquerade of the Departed Gravestone Unlocker 1" type="0x9E15" from="equipGravestones" sha="47c1f342" -->
   <!--@exalt Object id="Masquerade of the Departed Gravestone Unlocker 2" type="0x9E16" from="equipGravestones" sha="8ab1767b" -->
   <!--@exalt Object id="Masquerade of the Departed Gravestone Unlocker 3" type="0x9E17" from="equipGravestones" sha="f29abd60" -->
@@ -280,7 +1565,164 @@
   <!--@exalt Object id="Masquerade of the Departed Gravestone Unlocker 10" type="0x9E1E" from="equipGravestones" sha="00773f40" -->
   <!--@exalt Object id="Masquerade of the Departed Gravestone Unlocker 11" type="0x9E1F" from="equipGravestones" sha="4c853de5" -->
   <!--@exalt Object id="Sponsored by Darkness Title Unlocker" type="0x9E40" from="equipTitles" sha="0ba1c217" -->
-  <!--@exalt Object id="Siren Call Entrance" type="0x9E5A" from="entrances" sha="9cd326d2" -->
+  <Object type="0x9E5A" id="Siren Call Entrance">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Siren Call Entrance</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>704</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>705</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>706</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>707</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>708</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>709</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>710</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>711</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>712</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>713</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>714</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>715</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>716</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>717</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>718</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>719</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>720</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>721</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>722</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>723</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>724</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>725</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>726</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>727</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
   <!--@exalt Object id="Ocean Trench Gravestone Unlocker 1" type="0x9E5B" from="equipGravestones" sha="114ebcb2" -->
   <!--@exalt Object id="Ocean Trench Gravestone Unlocker 2" type="0x9E5C" from="equipGravestones" sha="df4c2c54" -->
   <!--@exalt Object id="Ocean Trench Gravestone Unlocker 3" type="0x9E5D" from="equipGravestones" sha="11591eb0" -->
@@ -308,7 +1750,164 @@
   <!--@exalt Object id="Main Character Title Unlocker" type="0xA01B" from="equipTitles" sha="3efbf7a7" -->
   <!--@exalt Object id="Glacial Title Unlocker" type="0xA01D" from="equipTitles" sha="3707f759" -->
   <!--@exalt Object id="Frostfallen Title Unlocker" type="0xA01F" from="equipTitles" sha="6199e09d" -->
-  <!--@exalt Object id="Ice Missile" type="0xA030" from="entrances" sha="e5717733" -->
+  <Object type="0xA030" id="Ice Missile">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Ice Missile</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>608</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>609</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>610</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>611</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>612</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>613</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>614</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>615</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>616</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>617</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>618</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>619</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>620</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>621</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>622</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>623</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>624</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>625</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>626</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>627</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>628</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>629</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>630</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>631</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
   <!--@exalt Object id="Child of Winter Title Unlocker" type="0xA041" from="equipTitles" sha="6fc5dd1f" -->
   <!--@exalt Object id="Silver Wolf Title Unlocker" type="0xA043" from="equipTitles" sha="18b05a91" -->
   <!--@exalt Object id="Ice Hound Title Unlocker" type="0xA045" from="equipTitles" sha="6fa2d829" -->
@@ -317,7 +1916,158 @@
   <!--@exalt Object id="Keeper of the North Title Unlocker" type="0xA04B" from="equipTitles" sha="9ff29b3f" -->
   <!--@exalt Object id="Spirit Title Unlocker" type="0xA04D" from="equipTitles" sha="436fb7cc" -->
   <!--@exalt Object id="Snowflake Title Unlocker" type="0xA04F" from="equipTitles" sha="9e7fecc5" -->
-  <!--@exalt Object id="Blood Ritual" type="0xA057" from="entrances" sha="a8d8fdc6" -->
+  <Object type="0xA057" id="Blood Ritual">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Blood Ritual</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>584</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>585</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>586</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>587</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>588</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>589</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>590</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>591</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>592</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>593</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>594</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>595</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>596</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>597</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>598</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>599</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>600</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>601</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>602</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>603</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>604</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>605</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>606</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
   <!--@exalt Object id="Queen Title Unlocker" type="0xA063" from="equipTitles" sha="d23dfd0a" -->
   <!--@exalt Object id="King Title Unlocker" type="0xA065" from="equipTitles" sha="b26bf493" -->
   <!--@exalt Object id="Corrupted Title Unlocker" type="0xA067" from="equipTitles" sha="f99b7434" -->
@@ -339,10 +2089,620 @@
   <!--@exalt Object id="Emperor Title Unlocker" type="0xA0A9" from="equipTitles" sha="319f1e79" -->
   <!--@exalt Object id="Warden Title Unlocker" type="0xA0AB" from="equipTitles" sha="0dff8e6e" -->
   <!--@exalt Object id="Of Realms Title Unlocker" type="0xA0AD" from="equipTitles" sha="7785befe" -->
-  <!--@exalt Object id="Crystal Storm" type="0xA0B8" from="entrances" sha="3c10af9e" -->
-  <!--@exalt Object id="Spectrum Stare" type="0xA0B9" from="entrances" sha="6ce50816" -->
-  <!--@exalt Object id="Gaze of the Void" type="0xA0BA" from="entrances" sha="753088a9" -->
-  <!--@exalt Object id="Arcane Delivery" type="0xA0BD" from="entrances" sha="d1d2d8a7" -->
+  <Object type="0xA0B8" id="Crystal Storm">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Crystal Storm</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>512</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>513</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>514</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>515</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>516</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>517</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>518</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>519</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>520</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>521</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>522</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>523</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>524</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>525</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>526</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>527</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>528</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>529</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>530</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>531</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>532</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
+  <Object type="0xA0B9" id="Spectrum Stare">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Spectrum Stare</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>486</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>487</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>488</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>489</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>490</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>491</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>492</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>493</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>494</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>495</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>496</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>497</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>498</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>499</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>500</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>501</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>502</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>503</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>504</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>505</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>506</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>507</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>508</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>509</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>510</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
+  <Object type="0xA0BA" id="Gaze of the Void">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Gaze of the Void</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>460</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>461</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>462</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>463</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>464</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>465</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>466</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>467</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>468</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>469</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>470</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>471</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>472</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>473</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>474</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>475</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>476</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>477</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>478</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>479</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>480</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>481</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>482</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>483</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>484</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
+  <Object type="0xA0BD" id="Arcane Delivery">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Arcane Delivery</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>437</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>438</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>439</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>440</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>441</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>442</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>443</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>444</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>445</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>446</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>447</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>448</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>449</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>450</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>451</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>452</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>453</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>454</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>455</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>456</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>457</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>458</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
   <!--@exalt Object id="Void Destroyer Title Unlocker" type="0xA0C9" from="equipTitles" sha="d1ee5d49" -->
   <!--@exalt Object id="Gardener Title Unlocker" type="0xA0CB" from="equipTitles" sha="0650518d" -->
   <!--@exalt Object id="Fighter Title Unlocker" type="0xA0EE" from="equipTitles" sha="b47521b8" -->
@@ -358,11 +2718,766 @@
   <!--@exalt Object id="Almost a Hero Title Unlocker" type="0xA12F" from="equipTitles" sha="e3989169" -->
   <!--@exalt Object id="Beginner Title Unlocker" type="0xA13A" from="equipTitles" sha="6f4f149a" -->
   <!--@exalt Object id="Battle Hardened Title Unlocker" type="0xA13C" from="equipTitles" sha="62fe8b70" -->
-  <!--@exalt Object id="Oryxmas Magic Yellow" type="0xA172" from="entrances" sha="ef40966f" -->
-  <!--@exalt Object id="Oryxmas Magic White" type="0xA173" from="entrances" sha="608e4f7c" -->
-  <!--@exalt Object id="Oryxmas Magic Red" type="0xA174" from="entrances" sha="4d3994bb" -->
-  <!--@exalt Object id="Oryxmas Magic Green" type="0xA175" from="entrances" sha="932a98a6" -->
-  <!--@exalt Object id="Oryxmas Magic Blue" type="0xA176" from="entrances" sha="d6a7fdc4" -->
+  <Object type="0xA172" id="Oryxmas Magic Yellow">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Oryxmas Magic Yellow</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>324</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>391</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>392</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>393</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>394</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>395</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>396</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>397</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>398</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>399</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>400</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>401</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>402</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>403</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>404</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>405</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>406</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>407</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>408</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>409</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>410</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>411</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>412</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
+  <Object type="0xA173" id="Oryxmas Magic White">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Oryxmas Magic White</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>322</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>295</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>296</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>297</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>298</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>299</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>300</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>301</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>302</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>303</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>304</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>305</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>306</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>307</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>308</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>309</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>310</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>311</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>312</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>313</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>314</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>315</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>316</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
+  <Object type="0xA174" id="Oryxmas Magic Red">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Oryxmas Magic Red</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>320</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>347</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>348</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>349</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>350</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>351</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>352</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>353</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>354</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>355</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>356</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>357</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>358</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>359</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>360</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>361</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>362</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>363</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>364</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>365</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>366</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>367</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>368</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
+  <Object type="0xA175" id="Oryxmas Magic Green">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Oryxmas Magic Green</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>318</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>369</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>370</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>371</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>372</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>373</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>374</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>375</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>376</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>377</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>378</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>379</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>380</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>381</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>382</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>383</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>384</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>385</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>386</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>387</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>388</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>389</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>390</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
+  <Object type="0xA176" id="Oryxmas Magic Blue">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Oryxmas Magic Blue</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>294</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>325</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>326</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>327</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>328</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>329</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>330</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>331</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>332</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>333</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>334</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>335</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>336</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>337</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>338</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>339</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>340</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>341</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>342</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>343</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>344</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.05">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>345</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>346</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
   <!--@exalt Object id="Destroyer Title Unlocker" type="0xA182" from="equipTitles" sha="d6e608ae" -->
   <!--@exalt Object id="The Title Unlocker" type="0xA19E" from="equipTitles" sha="645dbd9c" -->
   <!--@exalt Object id="Legend Title Unlocker" type="0xA1A0" from="equipTitles" sha="817c7e42" -->
@@ -382,7 +3497,176 @@
   <!--@exalt Object id="7h3 ch3473r Title Unlocker" type="0xA224" from="equipTitles" sha="511fd169" -->
   <!--@exalt Object id="7h3 h4x0r Unlocker" type="0xA226" from="equipTitles" sha="3f8edfbe" -->
   <!--@exalt Object id="Stellar Conqueror Title Unlocker" type="0xA2A4" from="equipTitles" sha="d1c82958" -->
-  <!--@exalt Object id="Mining Fragment" type="0xA4B3" from="entrances" sha="91dfe9a3" -->
+  <Object type="0xA4B3" id="Mining Fragment">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Mining Fragment</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>534</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>535</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>536</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>537</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>538</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>539</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>540</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>541</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>542</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>543</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>544</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>545</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>546</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>547</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>548</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>549</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>550</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>551</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>552</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>553</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>554</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>555</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>556</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>557</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>558</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>559</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
   <!--@exalt Object id="Mad-Blooded Title Unlocker" type="0xA4C9" from="equipTitles" sha="c61eea17" -->
   <!--@exalt Object id="Oryx-Hunter Title Unlocker" type="0xA4CB" from="equipTitles" sha="a607dd2d" -->
   <!--@exalt Object id="Last God Standing Title Unlocker" type="0xA4CD" from="equipTitles" sha="9e6ac4d3" -->
@@ -474,32 +3758,1186 @@
   <!--@exalt Object id="Kitchen Novice Title Unlocker" type="0xCA02" from="equipTitles" sha="57a9c5fe" -->
   <!--@exalt Object id="Master Chef Title Unlocker" type="0xCA03" from="equipTitles" sha="30deb799" -->
   <!--@exalt Object id="Culinary Conqueror Title Unlocker" type="0xCA04" from="equipTitles" sha="ce115676" -->
-  <!--@exalt Object id="Void Entrance" type="0xCA06" from="entrances" sha="e1b9edb9" -->
+  <Object type="0xCA06" id="Void Entrance">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Void Entrance</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>159</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>160</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>161</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>162</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>163</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>164</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>165</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>166</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>167</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>168</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>169</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>170</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>171</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>172</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>173</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>174</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>175</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>176</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>177</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
   <!--@exalt Object id="The Video Editor Title Unlocker" type="0xCA11" from="equipTitles" sha="6523b520" -->
   <!--@exalt Object id="Master of the Tides Title Unlocker" type="0xCA13" from="equipTitles" sha="6cace02c" -->
   <!--@exalt Object id="Guardian of the Deep Title Unlocker" type="0xCA15" from="equipTitles" sha="8559911d" -->
   <!--@exalt Object id="Legionnaire of Light Title Unlocker" type="0xCAA4" from="equipTitles" sha="32174437" -->
   <!--@exalt Object id="Virtuous Conqueror Title Unlocker" type="0xCAA6" from="equipTitles" sha="80d49c7f" -->
-  <!--@exalt Object id="Swords Of Teleporting Light" type="0xCAB4" from="entrances" sha="994979cb" -->
+  <Object type="0xCAB4" id="Swords Of Teleporting Light">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Swords Of Teleporting Light</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>179</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>180</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>181</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>182</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>183</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>184</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>185</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>186</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>187</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>188</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>189</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>190</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>191</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>192</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>193</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>194</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>195</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>196</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>197</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.07">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>198</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>199</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
   <!--@exalt Object id="Defender of the Realm Title Unlocker" type="0xCACD" from="equipTitles" sha="83d3f409" -->
   <!--@exalt Object id="Legionnaire Supreme Title Unlocker" type="0xCACE" from="equipTitles" sha="ce137a9b" -->
-  <!--@exalt Object id="A Scholar's Entrance" type="0xCAD3" from="entrances" sha="356d8930" -->
-  <!--@exalt Object id="Pencil of Descension" type="0xCAD4" from="entrances" sha="3ffd9726" -->
+  <Object type="0xCAD3" id="A Scholar's Entrance">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>A Scholar's Entrance</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>201</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>202</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>203</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>204</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>205</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>206</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>207</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>208</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>209</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>210</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>211</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>212</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>213</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>214</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>215</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>216</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>217</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>218</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>219</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>220</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>221</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
+  <Object type="0xCAD4" id="Pencil of Descension">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Pencil of Descension</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>223</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>224</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>225</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>226</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>227</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>228</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>229</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>230</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>231</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>232</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>233</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>234</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>235</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>236</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>237</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>238</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>239</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>240</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>241</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>242</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>243</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
   <!--@exalt Object id="Warden of the Night Title Unlocker" type="0xCAEC" from="equipTitles" sha="d1a00d8f" -->
   <!--@exalt Object id="Specter of the Shadows Title Unlocker" type="0xCAED" from="equipTitles" sha="f570a276" -->
-  <!--@exalt Object id="Crimson Descent" type="0xCAFD" from="entrances" sha="c5a2ffa1" -->
-  <!--@exalt Object id="Arcane Convergence" type="0xCAFE" from="entrances" sha="3146ff9f" -->
+  <Object type="0xCAFD" id="Crimson Descent">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Crimson Descent</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>245</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>246</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>247</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>248</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>249</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>250</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>251</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>252</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>253</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>254</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>255</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>256</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>257</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>258</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>259</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>260</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>261</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>262</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>263</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>264</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>265</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>266</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>267</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>268</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
+  <Object type="0xCAFE" id="Arcane Convergence">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Arcane Convergence</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>270</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>271</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>272</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>273</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>274</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>275</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>276</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>277</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>278</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>279</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>280</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>281</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>282</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>283</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>284</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>285</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>286</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>287</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>288</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>289</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>290</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>291</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>292</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
   <!--@exalt Object id="Harbinger of Shadows Title Unlocker" type="0xCB06" from="equipTitles" sha="75ad02b1" -->
   <!--@exalt Object id="Keeper of the Damned Title Unlocker" type="0xCB07" from="equipTitles" sha="0e9a0655" -->
   <!--@exalt Object id="Heavyweight Title Unlocker" type="0xCB84" from="equipTitles" sha="c49fb8c8" -->
   <!--@exalt Object id="Class Clown Title Unlocker" type="0xCBFA" from="equipTitles" sha="fb120aaf" -->
-  <!--@exalt Object id="All Lights On Me" type="0xCC32" from="entrances" sha="ae5cc9c8" -->
+  <Object type="0xCC32" id="All Lights On Me">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>All Lights On Me</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>413</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>415</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>416</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>417</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>418</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>419</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>420</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>421</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>422</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>423</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>424</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>425</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>426</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>427</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>428</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>429</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>430</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>431</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>432</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>433</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>434</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>435</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
   <!--@exalt Object id="Charming Title Unlocker" type="0xCC5A" from="equipTitles" sha="af028e13" -->
   <!--@exalt Object id="Admirer Title Unlocker" type="0xCC5C" from="equipTitles" sha="16c0f0ed" -->
   <!--@exalt Object id="Evolutionary Records - Mantis Shiny" type="0xCD0F" from="equipSkins" sha="5e9f2746" -->
   <!--@exalt Object id="Evolutionary Records - Trex Shiny" type="0xCD10" from="equipSkins" sha="5ccaa215" -->
   <!--@exalt Object id="Evolutionary Records - Crab Shiny" type="0xCD11" from="equipSkins" sha="986404ad" -->
-  <!--@exalt Object id="Neo Commander Entrance" type="0xdb85" from="entrances" sha="2106dc1d" -->
+  <Object type="0xdb85" id="Neo Commander Entrance">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Neo Commander Entrance</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>632</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>633</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>634</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>635</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>636</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>637</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>638</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>639</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>640</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>641</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>642</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>643</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>644</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>645</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>646</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>647</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>648</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>649</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>650</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>651</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>652</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>653</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>654</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>655</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
   <!--@exalt Object id="Friend of Blorgkind Title Unlocker" type="0xdba2" from="equipTitles" sha="4f41d4c6" -->
   <!--@exalt Object id="Neo Commander Title Unlocker" type="0xdba3" from="equipTitles" sha="a38ad5f4" -->
   <!--@exalt Object id="Neo Alien Gravestone Unlocker 1" type="0xdba5" from="equipGravestones" sha="995f1bdd" -->
@@ -546,7 +4984,152 @@
   <!--@exalt Object id="System Siphon Title Unlocker" type="0xFEB1" from="equipTitles" sha="cbcee54e" -->
   <!--@exalt Object id="Flux Engineer Title Unlocker" type="0xFEB3" from="equipTitles" sha="c910ccea" -->
   <!--@exalt Object id="Regulator Title Unlocker" type="0xFEB5" from="equipTitles" sha="474e9db2" -->
-  <!--@exalt Object id="Holy Beam" type="0xFF96" from="entrances" sha="d69e7456" -->
+  <Object type="0xFF96" id="Holy Beam">
+      <Entrance />
+      <Class>Entrance</Class>
+      <Item />
+      <SlotType>10</SlotType>
+      <DisplayId>Holy Beam</DisplayId>
+      <Description>Unlocks an Entrance Animation which will be added to your Wardrobe.</Description>
+      <Consumable />
+      <Texture>
+        <File>entranceEffectsIcons</File>
+        <Index>561</Index>
+      </Texture>
+      <BagType>2</BagType>
+      <Soulbound />
+      <AnimatedEntrance intensity="1" bottomOffset="0">
+        <Animation prob="1" period="0">
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>562</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>563</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>564</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>565</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>566</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>567</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>568</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>569</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>570</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>571</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>572</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>573</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>574</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>575</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>576</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>577</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>578</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>579</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>580</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.06">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>581</Index>
+            </Texture>
+          </Frame>
+          <Frame time="0.01">
+            <Texture>
+              <File>entranceEffectsObjects</File>
+              <Index>582</Index>
+            </Texture>
+          </Frame>
+        </Animation>
+      </AnimatedEntrance>
+      <Activate>UnlockEntrance</Activate>
+    </Object>
   <!--@exalt Object id="Xmas Beam" type="0xff97" from="entrances" sha="b0b60bf5" -->
   <!--@exalt Object id="Another Beam" type="0xff98" from="entrances" sha="63480e46" -->
   <!--@exalt Object id="Simple Entrance" type="0xff99" from="entrances" sha="bed20257" -->
@@ -555,4 +5138,4 @@
   <!--@exalt Object id="Mining Title Unlocker" type="0xFFC1" from="equipTitles" sha="bb4f2b51" -->
   <!--@exalt Object id="Eggcellency Title Unlocker" type="0xFFFD" from="equipTitles" sha="e3716ebf" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

@@ -284,7 +284,7 @@ namespace wServer.logic
             .Init(Avatar,
                 new State(
                     new SpawnOnDeath("New Shatters Portal Spirit", 1),
-                    new LayGroundOnDeath("New shtrs Defense System cleansed", 3620),
+                    new LayGroundOnDeath("New shtrs Defense System cleansed", 0),
                     new State("Alive",
                         new State("Open1",
                             ShtrsAll(ShtrsGate(0.8, "Shades"),
@@ -479,10 +479,12 @@ namespace wServer.logic
             .Init("shtrs Blobomb",
                 new State(
                     new State("Rising",
+                        new SetStyle("SetAnimAppear"),
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
                         new TimedTransition(1410, "Chase")
                         ),
                     new State("Chase",
+                        new SetStyle("SetAlt1"),
                         new HpFloor(1.0 / 1500, "Fuse"),
                         new HpLessTransition(2.0 / 1500, "Fuse"),
                         new PlayerWithinTransition(1, "Fuse"),
@@ -506,10 +508,11 @@ namespace wServer.logic
                         new EntityNotExistsTransition(Avatar, 40, "Gone"),
                         new State("Wake",
                             new ConditionalEffect(ConditionEffectIndex.Invincible),
-                            new TimedTransition(2210, "Patrol")
+                            new CornerHop(0.77, 6.5, Avatar, CornerHop.First.Random),
+                            new TimedTransition(1960, "Patrol")
                             ),
                         new State("Patrol",
-                            new CornerHop(0.77, 6.5, Avatar),
+                            new CornerHop(0.77, 6.5, Avatar, CornerHop.First.NotNearest),
                             new Shoot(12, 1, projectileIndex: 0, coolDown: 2020),
                             new HpLessTransition(0.5, "Shift")
                             ),
@@ -570,4 +573,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

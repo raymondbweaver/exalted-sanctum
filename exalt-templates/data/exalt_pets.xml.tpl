@@ -521,95 +521,14 @@
   <!--@exalt Object id="Brown Bounsheep Skin" type="0x2aa7" from="pets" sha="b8fc5e50" -->
   <!--@exalt Object id="Brown Bounsheep Pet Stone" type="0x2aa8" from="pets" sha="ed31855b" -->
   <!--@exalt Object id="Bes' Artifact" type="0x2aa9" from="pets" sha="a7177758" -->
-  <Object type="0x2aaa" id="Bes' Artifact Skin">
-      <PetSkin />
-      <DisplayId>Bes' Artifact</DisplayId>
-      <Class>PetSkin</Class>
-      <ItemTier>2</ItemTier>
-      <Family>? ? ? ?</Family>
-      <Rarity>Rare</Rarity>
-      <AnimatedTexture>
-        <File>exaltChars8x8rPets1</File>
-        <Index>127</Index>
-      </AnimatedTexture>
-    </Object>
-  <Object type="0x2aab" id="Bes' Artifact Pet Stone">
-      <DisplayId>Bes' Artifact Pet Skin</DisplayId>
-      <Class>Equipment</Class>
-      <Item />
-      <ItemTier>2</ItemTier>
-      <AnimatedTexture>
-        <File>exaltChars8x8rPets1</File>
-        <Index>127</Index>
-      </AnimatedTexture>
-      <SlotType>10</SlotType>
-      <Description>Awe at its wondrous defense!\n\nSprite Credits: Poshun\n\nUnlocks Bes' Artifact Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
-      <Activate skinType="10922">UnlockPetSkin</Activate>
-      <Consumable />
-      <Soulbound />
-      <BagType>7</BagType>
-      <feedPower>1000</feedPower>
-      </Object>
+  <!--@exalt Object id="Bes' Artifact Skin" type="0x2aaa" from="pets" sha="9cd050ad" -->
+  <!--@exalt Object id="Bes' Artifact Pet Stone" type="0x2aab" from="pets" sha="ef75a75c" -->
   <!--@exalt Object id="Geb's Artifact" type="0x2aac" from="pets" sha="267afe94" -->
-  <Object type="0x2aad" id="Geb's Artifact Skin">
-      <PetSkin />
-      <DisplayId>Geb's Artifact</DisplayId>
-      <Class>PetSkin</Class>
-      <ItemTier>2</ItemTier>
-      <Family>? ? ? ?</Family>
-      <Rarity>Rare</Rarity>
-      <AnimatedTexture>
-        <File>exaltChars8x8rPets1</File>
-        <Index>128</Index>
-      </AnimatedTexture>
-    </Object>
-  <Object type="0x2aae" id="Geb's Artifact Pet Stone">
-      <DisplayId>Geb's Artifact Pet Skin</DisplayId>
-      <Class>Equipment</Class>
-      <Item />
-      <ItemTier>2</ItemTier>
-      <AnimatedTexture>
-        <File>exaltChars8x8rPets1</File>
-        <Index>128</Index>
-      </AnimatedTexture>
-      <SlotType>10</SlotType>
-      <Description>It shall destroy your foes from their soul to their flesh!\n\nSprite Credits: Poshun\n\nUnlocks Geb's Artifact Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
-      <Activate skinType="10925">UnlockPetSkin</Activate>
-      <Consumable />
-      <Soulbound />
-      <BagType>7</BagType>
-      <feedPower>1000</feedPower>
-      </Object>
+  <!--@exalt Object id="Geb's Artifact Skin" type="0x2aad" from="pets" sha="d5d4d176" -->
+  <!--@exalt Object id="Geb's Artifact Pet Stone" type="0x2aae" from="pets" sha="093122b1" -->
   <!--@exalt Object id="Nut's Artifact" type="0x2aaf" from="pets" sha="f25893ef" -->
-  <Object type="0x2ab0" id="Nut's Artifact Skin">
-      <PetSkin />
-      <DisplayId>Nut's Artifact</DisplayId>
-      <ItemTier>2</ItemTier>
-      <Class>PetSkin</Class>
-      <Family>? ? ? ?</Family>
-      <Rarity>Rare</Rarity>
-      <AnimatedTexture>
-        <File>exaltChars8x8rPets1</File>
-        <Index>129</Index>
-      </AnimatedTexture>
-    </Object>
-  <Object type="0x2ab1" id="Nut's Artifact Pet Stone">
-      <DisplayId>Nut's Artifact Pet Skin</DisplayId>
-      <Class>Equipment</Class>
-      <Item />
-      <ItemTier>2</ItemTier>
-      <AnimatedTexture>
-        <File>exaltChars8x8rPets1</File>
-        <Index>129</Index>
-      </AnimatedTexture>
-      <SlotType>10</SlotType>
-      <Description>It shall make your foes' lethargic lives end much more swiftly!\n\nSprite Credits: Poshun\n\nUnlocks Nut's Artifact Skin of the ???? family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
-      <Activate skinType="10928">UnlockPetSkin</Activate>
-      <Consumable />
-      <Soulbound />
-      <BagType>7</BagType>
-      <feedPower>1000</feedPower>
-      </Object>
+  <!--@exalt Object id="Nut's Artifact Skin" type="0x2ab0" from="pets" sha="b51b996a" -->
+  <!--@exalt Object id="Nut's Artifact Pet Stone" type="0x2ab1" from="pets" sha="2c9b5d69" -->
   <!--@exalt Object id="Mini Sphinx" type="0x4af0" from="pets" sha="684b634e" -->
   <!--@exalt Object id="Mini Sphinx Skin" type="0x4ac4" from="pets" sha="d99be5db" -->
   <!--@exalt Object id="Mini Sphinx Pet Stone" type="0x4ac5" from="pets" sha="78e9b286" -->
@@ -721,35 +640,8 @@
   <!--@exalt Object id="Deerigator Skin" type="0x4cb6" from="pets" sha="ef3df4a7" -->
   <!--@exalt Object id="Deerigator Pet Stone" type="0x4cb7" from="pets" sha="3aecdb9f" -->
   <!--@exalt Object id="Moon Bunny" type="0x4cb8" from="pets" sha="f9b5611d" -->
-  <Object type="0x4cb9" id="Moon Bunny Skin">
-      <PetSkin />
-      <DisplayId>Moon Bunny</DisplayId>
-      <Class>PetSkin</Class>
-      <ItemTier>4</ItemTier>
-      <Family>Farm</Family>
-      <Rarity>Rare</Rarity>
-      <AnimatedTexture>
-        <File>exaltChars8x8rPets1</File>
-        <Index>157</Index>
-      </AnimatedTexture>
-    </Object>
-  <Object type="0x4cba" id="Moon Bunny Pet Stone">
-      <DisplayId>Moon Bunny Pet Skin</DisplayId>
-      <Class>Equipment</Class>
-      <ItemTier>4</ItemTier>
-      <Item />
-      <AnimatedTexture>
-        <File>exaltChars8x8rPets1</File>
-        <Index>157</Index>
-      </AnimatedTexture>
-      <SlotType>10</SlotType>
-      <Description>Don't hurt the bunny, or you'll be in for a pounding!\n\nUnlocks Moon Bunny Skin of the Farm family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
-      <Activate skinType="19641">UnlockPetSkin</Activate>
-      <Consumable />
-      <Soulbound />
-      <BagType>7</BagType>
-      <feedPower>1000</feedPower>
-      </Object>
+  <!--@exalt Object id="Moon Bunny Skin" type="0x4cb9" from="pets" sha="265c24b6" -->
+  <!--@exalt Object id="Moon Bunny Pet Stone" type="0x4cba" from="pets" sha="1d4df6ce" -->
   <!--@exalt Object id="Hungry Pumpkin" type="0x4cbb" from="pets" sha="17a5c8b7" -->
   <!--@exalt Object id="Hungry Pumpkin Skin" type="0x4cbc" from="pets" sha="35ceaffb" -->
   <!--@exalt Object id="Hungry Pumpkin Pet Stone" type="0x4cbd" from="pets" sha="0da6e92b" -->
@@ -1052,35 +944,8 @@
   <!--@exalt Object id="Mini Ghost God Pet Skin" type="0x1a37" from="pets" sha="98034e92" -->
   <!--@exalt Object id="Mini Ghost God Pet Stone" type="0x1a38" from="pets" sha="3414e0d3" -->
   <!--@exalt Object id="Mini Flying Brain" type="0x1a39" from="pets" sha="a6f09b85" -->
-  <Object type="0x1a3a" id="Mini Flying Brain Pet Skin">
-      <PetSkin />
-      <DisplayId>Mini Flying Brain</DisplayId>
-      <Class>PetSkin</Class>
-      <ItemTier>2</ItemTier>
-      <Family>Spooky</Family>
-      <Rarity>Rare</Rarity>
-      <AnimatedTexture>
-        <File>exaltChars8x8rPets1</File>
-        <Index>231</Index>
-      </AnimatedTexture>
-    </Object>
-  <Object type="0x1a3b" id="Mini Flying Brain Pet Stone">
-      <DisplayId>Mini Flying Brain Pet Skin</DisplayId>
-      <Class>Equipment</Class>
-      <ItemTier>2</ItemTier>
-      <Item />
-      <AnimatedTexture>
-        <File>exaltChars8x8rPets1</File>
-        <Index>231</Index>
-      </AnimatedTexture>
-      <SlotType>10</SlotType>
-      <Description>Two brains are better than one!\n\nSprite Credits: Lovens\n\nUnlocks Mini Flying Brain Skin of the Spooky family. The skin will be added to your Pet Wardrobe in the Pet Yard and can be used to change the appearance of your pet!</Description>
-      <Activate skinType="6714">UnlockPetSkin</Activate>
-      <Consumable />
-      <Soulbound />
-      <BagType>7</BagType>
-      <feedPower>1000</feedPower>
-      </Object>
+  <!--@exalt Object id="Mini Flying Brain Pet Skin" type="0x1a3a" from="pets" sha="b8624512" -->
+  <!--@exalt Object id="Mini Flying Brain Pet Stone" type="0x1a3b" from="pets" sha="d35a8055" -->
   <!--@exalt Object id="Mini Beholder" type="0x1a3c" from="pets" sha="6309135e" -->
   <!--@exalt Object id="Mini Beholder Pet Skin" type="0x1a3d" from="pets" sha="f44548de" -->
   <!--@exalt Object id="Mini Beholder Pet Stone" type="0x1a3e" from="pets" sha="8f27ab91" -->
@@ -2343,4 +2208,4 @@
   <!--@exalt Object id="Abyss Goliath" type="0x245b" from="pets" sha="2fde9892" -->
   <!--@exalt Object id="Abyss Goliath Pet Skin" type="0x245c" from="pets" sha="7adafd0b" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

@@ -101,8 +101,134 @@
   <!--@exalt Object id="Beacon Guardian Sanguine Forest Dark Beam" type="0xCF1C" from="beacons" sha="3cb47d58" -->
   <!--@exalt Object id="Beacon Guardian Runic Tundra" type="0xCF1D" from="beacons" sha="8be52f16" -->
   <!--@exalt Object id="Beacon Guardian Runic Tundra Attack Anchor" type="0xCF1E" from="beacons" sha="84a06b19" -->
-  <!--@exalt Object id="Beacon Guardian Runic Tundra Portal" type="0xCF1F" from="beacons" sha="41e1ff58" -->
-  <!--@exalt Object id="Beacon Guardian Runic Tundra Big Portal" type="0xCF20" from="beacons" sha="f19ab4d3" -->
+  <Object id="Beacon Guardian Runic Tundra Portal" type="0xCF1F">
+    <DisplayId>Legion Principal Portal</DisplayId>
+    <Class>Character</Class>
+    <Enemy />
+    <Texture>
+      <File>Rookie_16x16Stills</File>
+      <Index>6</Index>
+    </Texture>
+    <Animation prob="1" period="1.6">
+      <Frame time="0.1">
+        <Texture>
+          <File>Rookie_16x16Stills</File>
+          <Index>6</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.1">
+        <Texture>
+          <File>Rookie_16x16Stills</File>
+          <Index>7</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.1">
+        <Texture>
+          <File>Rookie_16x16Stills</File>
+          <Index>8</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.1">
+        <Texture>
+          <File>Rookie_16x16Stills</File>
+          <Index>9</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.1">
+        <Texture>
+          <File>Rookie_16x16Stills</File>
+          <Index>10</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.1">
+        <Texture>
+          <File>Rookie_16x16Stills</File>
+          <Index>11</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Size>50</Size>
+    <Invincible />
+    <Projectile>
+      <ObjectId>O3 Red Wave</ObjectId>
+      <Size>110</Size>
+      <Speed>40</Speed>
+      <LifetimeMS>4000</LifetimeMS>
+      <Acceleration>5</Acceleration>
+      <AccelerationDelay>0</AccelerationDelay>
+      <SpeedClamp>60</SpeedClamp>
+      <Damage>115</Damage>
+    </Projectile>
+  </Object>
+  <Object id="Beacon Guardian Runic Tundra Big Portal" type="0xCF20">
+    <DisplayId>Legion Principal Portal</DisplayId>
+    <Class>Character</Class>
+    <Enemy />
+    <Texture>
+      <File>Rookie_24x24Stills</File>
+      <Index>29</Index>
+    </Texture>
+    <Size>50</Size>
+    <Animation period="0" prob="1">
+      <Frame time="0.1">
+        <Texture>
+          <File>Rookie_24x24Stills</File>
+          <Index>29</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.1">
+        <Texture>
+          <File>Rookie_24x24Stills</File>
+          <Index>24</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.1">
+        <Texture>
+          <File>Rookie_24x24Stills</File>
+          <Index>25</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.1">
+        <Texture>
+          <File>Rookie_24x24Stills</File>
+          <Index>26</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.1">
+        <Texture>
+          <File>Rookie_24x24Stills</File>
+          <Index>27</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.1">
+        <Texture>
+          <File>Rookie_24x24Stills</File>
+          <Index>28</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <Invincible />
+    <Projectile id="0">
+      <ObjectId>O3 Blue Wave</ObjectId>
+      <Size>125</Size>
+      <Speed>20</Speed>
+      <LifetimeMS>6000</LifetimeMS>
+      <Acceleration>5</Acceleration>
+      <AccelerationDelay>0</AccelerationDelay>
+      <SpeedClamp>40</SpeedClamp>
+      <TurnRate>75</TurnRate>
+      <Damage>125</Damage>
+      <ConditionEffect target="1" duration="4">Stasis</ConditionEffect>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>O3 Blue Big Spinner SRot</ObjectId>
+      <Size>185</Size>
+      <Speed>25</Speed>
+      <LifetimeMS>6000</LifetimeMS>
+      <Damage>150</Damage>
+      <ConditionEffect duration="4">Quiet</ConditionEffect>
+    </Projectile>
+  </Object>
   <!--@exalt Object id="Beacon Guardian Runic Tundra Invul Helper" type="0xCF21" from="beacons" sha="e9889f48" -->
   <!--@exalt Object id="Accursed Villager Arrow" type="0x82d0" from="theShattersObjects" sha="9205df4b" -->
   <!--@exalt Object id="Bilgewater Cutlass" type="0xb5bf" from="deadwaterDocksObjects" sha="48e0f757" -->
@@ -143,4 +269,4 @@
   <!--@exalt Object id="Villager Gold Dagger" type="0x81ec" from="theShattersObjects" sha="d6ba8c21" -->
   <!--@exalt Object id="Villager Silver Dagger" type="0x81ea" from="theShattersObjects" sha="083aaeb0" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

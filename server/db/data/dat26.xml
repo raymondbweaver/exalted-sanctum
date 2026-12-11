@@ -35,7 +35,7 @@
     <Enemy />
     <Class>Character</Class>
     <AnimatedTexture>
-      <File>chars16x16dMountains1</File><Index>0x01</Index>
+      <File>exaltChars16x16dMountains1</File><Index>0x2b</Index>
     </AnimatedTexture>
     <HitSound>monster/sprite_god_hit</HitSound>
     <DeathSound>monster/sprite_god_death</DeathSound>
@@ -68,7 +68,7 @@
     <Enemy />
     <Class>Character</Class>
     <Texture>
-      <File>spiderDenObjects8x8</File><Index>218</Index>
+      <File>exaltLofiChar8x8</File><Index>155</Index>
     </Texture>
     <HitSound>monster/sprites_hit</HitSound>
     <DeathSound>monster/sprites_death</DeathSound>
@@ -203,7 +203,7 @@
     <Enemy />
     <Class>Character</Class>
     <AnimatedTexture>
-      <File>chars16x16dMountains1</File><Index>0x07</Index>
+      <File>exaltChars16x16dMountains1</File><Index>0x31</Index>
     </AnimatedTexture>
     <HitSound>monster/slimes_hit</HitSound>
     <DeathSound>monster/slimes_death</DeathSound>
@@ -265,7 +265,7 @@
     <DisplayId>Rock Construct</DisplayId>
 
     <Texture>
-      <File>lofiChar216x16</File><Index>0x24</Index>
+      <File>exaltLofiChar16x16</File><Index>0x4b</Index>
     </Texture>
     <HitSound>monster/stone_walls_hit</HitSound>
     <DeathSound>monster/stone_walls_death</DeathSound>
@@ -297,7 +297,7 @@
     <DisplayId>Wood Construct</DisplayId>
 
     <Texture>
-      <File>lofiChar216x16</File><Index>0x25</Index>
+      <File>exaltLofiChar16x16</File><Index>0x4c</Index>
     </Texture>
     <HitSound>monster/wooden_walls_hit</HitSound>
     <DeathSound>monster/wooden_walls_death</DeathSound>
@@ -327,7 +327,7 @@
     <DisplayId>Steel Construct</DisplayId>
 
     <Texture>
-      <File>lofiChar216x16</File><Index>0x26</Index>
+      <File>exaltLofiChar16x16</File><Index>0x4d</Index>
     </Texture>
     <HitSound>monster/rocks_hit</HitSound>
     <DeathSound>monster/rocks_death</DeathSound>
@@ -416,7 +416,7 @@
     <Enemy />
     <Class>Character</Class>
     <AnimatedTexture>
-      <File>exaltChars16x16dMountains1</File><Index>9</Index>
+      <File>exaltChars16x16dMountains1</File><Index>51</Index>
     </AnimatedTexture>
     <HitSound>monster/greater_pit_snakes_hit</HitSound>
     <DeathSound>monster/medusa_death</DeathSound>
@@ -442,4 +442,4 @@
     <DontFaceAttacks />
   </Object>
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

@@ -19,12 +19,13 @@ namespace wServer.logic.behaviors
         private readonly Cooldown coolDown;
         private readonly Tuple<int, bool> look;
         private readonly double? ringStart;
-        private readonly int throwMs;
+        private readonly int throwMs, picture;
 
         public SanctuaryBlast(Where where, int count, double radius, int damage, int delayMs, Cooldown coolDown,
             double minRange = 0, double maxRange = 20, ConditionEffectIndex effect = ConditionEffectIndex.Nothing, int effectMs = 0,
-            int coolDownOffset = 0, int color = -1, bool armorPierce = false, double? ringStart = null, int throwMs = 0)
+            int coolDownOffset = 0, int color = -1, bool armorPierce = false, double? ringStart = null, int throwMs = 0, int picture = -1)
         {
+            this.picture = picture;
             look = color >= 0 ? Tuple.Create(color, armorPierce) : null;
             this.ringStart = ringStart * Math.PI / 180;
             this.throwMs = throwMs;
@@ -87,8 +88,8 @@ namespace wServer.logic.behaviors
             var world = host.Owner;
             world.BroadcastPacket(new ShowEffectPacket
             {
-                EffectType = EffectType.Throw,
-                Color = new ARGB(0xffff0000),
+                EffectType = picture >= 0 ? EffectType.BeachBall : EffectType.Throw,
+                Color = new ARGB(picture >= 0 ? (uint) picture : 0xffff0000),
                 TargetId = host.Id,
                 PosA = at,
                 PosB = new Position { X = host.X, Y = host.Y },
@@ -200,6 +201,7 @@ namespace wServer.logic.behaviors
                     : active == 1 ? ConditionEffectIndex.Nothing : ConditionEffectIndex.ArmorBroken);
             if (effect != ConditionEffectIndex.Nothing)
                 host.ApplyConditionEffect(new ConditionEffect { Effect = effect, DurationMS = 300 });
+            if (effect == ConditionEffectIndex.Invulnerable) O3Pulses.Pulse(host, time, O3Pulses.Every);
         }
     }
 }
@@ -293,4 +295,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

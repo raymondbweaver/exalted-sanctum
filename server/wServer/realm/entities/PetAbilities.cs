@@ -39,20 +39,32 @@ namespace wServer.realm.entities
         private static int Ms(double seconds) { return (int)Math.Round(seconds * 1000); }
 
         private int stasisMs;
+        private int stasisImmuneMs;
+        public const int StasisImmuneMs = 6000;
 
-        public void PetStasis(int ms)
+        public bool PetStasis(int ms)
         {
-            stasisMs = Math.Max(stasisMs, ms);
-            if (ms <= 0 || HasConditionEffect(ConditionEffects.Stasis)) return;
-            ConditionEffects |= ConditionEffects.Stasis;
+            if (ms <= 0 || HasConditionEffect(ConditionEffects.StasisImmune)) return false;
+            stasisMs = ms;
+            ConditionEffects |= ConditionEffects.Stasis | ConditionEffects.StasisImmune;
             UpdateCount++;
+            return true;
         }
 
         private void EndStasis()
         {
             stasisMs = 0;
+            stasisImmuneMs = StasisImmuneMs;
             if (!HasConditionEffect(ConditionEffects.Stasis)) return;
             ConditionEffects &= ~ConditionEffects.Stasis;
+            UpdateCount++;
+        }
+
+        private void EndStasisImmune()
+        {
+            stasisImmuneMs = 0;
+            if (!HasConditionEffect(ConditionEffects.StasisImmune)) return;
+            ConditionEffects &= ~ConditionEffects.StasisImmune;
             UpdateCount++;
         }
 
@@ -60,6 +72,7 @@ namespace wServer.realm.entities
         {
             int ms = time.thisTickTimes;
             if (stasisMs > 0 && (stasisMs -= ms) <= 0) EndStasis();
+            else if (stasisImmuneMs > 0 && (stasisImmuneMs -= ms) <= 0) EndStasisImmune();
             var p = Following;
             if (p == null || Owner == null || p.Owner != Owner || p.HP <= 0) return;
             if (stasisMs > 0) return;
@@ -255,4 +268,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

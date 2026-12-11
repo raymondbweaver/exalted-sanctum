@@ -77,6 +77,7 @@ namespace wServer.realm.worlds
         internal readonly List<string> Order = new List<string>();
         internal readonly List<string> PhasesDone = new List<string>();
         internal string LanternStyle = "";
+        internal string HelperSet = "";
 
         internal string BarTitle;
         internal int BarMax, BarValue;
@@ -267,4 +268,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

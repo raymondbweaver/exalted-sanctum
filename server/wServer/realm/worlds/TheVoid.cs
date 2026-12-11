@@ -170,10 +170,10 @@ namespace wServer.realm.worlds
         internal void Crown()
         {
             Entity crown = Add("shtrs The Cursed Crown", MidX, MidY - 2);
-            crown.SwitchTo(new logic.State("still"));
+            crown.SwitchToTree(new logic.State("still"));
             crown.ApplyConditionEffect(new ConditionEffect { Effect = ConditionEffectIndex.Invincible, DurationMS = -1 });
             laid.Add(crown);
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

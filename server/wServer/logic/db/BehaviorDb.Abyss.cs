@@ -72,7 +72,7 @@ namespace wServer.logic
                                         ),
                                     new ShootVolleys(20, new[] { V(MalphasShot, 3, 15) }, 1400, 200),
                                     new Spawn("Malphas Missile", maxChildren: 3, initialSpawn: 0.34, coolDown: 3000),
-                                    new TimedTransition(8000, "rest 1"))
+                                    new TimedTransition(7600, "rest 1"))
                                 ),
                             new State("1B",
                                 With(Shielded("1B", 600),
@@ -80,7 +80,7 @@ namespace wServer.logic
                                     new ShootVolleys(20, new[] { V(MalphasSpear) }, 800, 200),
                                     new ShootVolleys(20, new[] { V(MalphasSpearFast) }, 1400, 200),
                                     new ShootTurning(20, 3, 120, MalphasBashFast, startAngle: -80, turn: 40, coolDownOffset: 200, coolDown: 800),
-                                    new TimedTransition(8000, "rest 1"))
+                                    new TimedTransition(7600, "rest 1"))
                                 ),
                             new State("rest 1",
                                 new ConditionalEffect(ConditionEffectIndex.Invulnerable),
@@ -101,12 +101,12 @@ namespace wServer.logic
                             new State("2A",
                                 With(Shielded("2A", 1000),
                                     new ShootTurning(20, 3, 120, MalphasSpear, startAngle: -100, turn: 20, coolDown: 400),
-                                    new TimedTransition(7000, "pick 2"))
+                                    new TimedTransition(7600, "pick 2"))
                                 ),
                             new State("2B",
                                 With(Shielded("2B", 1000),
                                     new ShootVolleys(20, new[] { V(MalphasBashFast, 3, 20), V(MalphasBashSlow, 3, 20), V(MalphasBashMid, 3, 20) }, 2000, 200),
-                                    new TimedTransition(7000, "pick 2"))
+                                    new TimedTransition(7600, "pick 2"))
                                 )
                             ),
                         new State("rise 3",
@@ -139,7 +139,7 @@ namespace wServer.logic
                                         new Wander(0.1)
                                         )
                                     ),
-                                new TimedTransition(7000, "pick 3")
+                                new TimedTransition(7800, "pick 3")
                                 ),
                             new State("3B",
                                 With(Shielded("3B", 1400),
@@ -147,7 +147,7 @@ namespace wServer.logic
                                     new FlashRepeat(0xffffffff, 0.2, 5, 4000),
                                     new ShootVolleys(20, new[] { V(MalphasSpear, 5, 15), V(MalphasSpear, 5, 15, 180) }, 1400, 600),
                                     new Shoot(20, 16, 22.5, MalphasSpiral, fixedAngle: 348.75, coolDown: 4000, coolDownOffset: 1000),
-                                    new TimedTransition(7000, "pick 3"))
+                                    new TimedTransition(7800, "pick 3"))
                                 )
                             )
                         )
@@ -387,4 +387,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

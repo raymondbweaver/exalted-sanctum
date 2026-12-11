@@ -9,10 +9,10 @@
 
         public void RenderSetPiece(World world, IntPoint pos)
         {
-            Entity cube = Entity.Resolve(world.Manager, "Lord of the Lost Lands");
+            Entity cube = Entity.Resolve(world.Manager, "New Lord of the Lost Lands");
             cube.Move(pos.X + 2.5f, pos.Y + 2.5f);
             world.EnterWorld(cube);
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

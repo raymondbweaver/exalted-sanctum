@@ -662,7 +662,7 @@ namespace wServer.logic
                         new EntityNotExistsTransition("Illegal Animal Merchant", 20, "Closing")
                         ),
                     new State("Release",
-                        new HeroesBrood("Illegal Animal Parrot", 5, 400),
+                        new HeroesBrood("Illegal Animal Parrot", 5, 400, total: 8),
                         new EntityNotExistsTransition("Illegal Animal Merchant", 20, "Closing")
                         ),
                     new State("Closing", new TimedTransition(3200, "Gone")),
@@ -720,4 +720,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

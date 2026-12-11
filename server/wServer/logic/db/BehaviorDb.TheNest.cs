@@ -12,6 +12,8 @@ namespace wServer.logic
             return Math.Max(0, (tilesPerSecond - 0.74) / 5.55);
         }
 
+        private const double SwarmRange = 0.4, LarvaRange = 0.5;
+
         private static ILootDef[] NestKillerLoot()
         {
             return new ILootDef[] { new ItemLoot("EH Royal Jelly", 0.01) };
@@ -115,7 +117,7 @@ namespace wServer.logic
 
             .Init("EH Small Bees",
                 new State(
-                    new Prioritize(new Follow(NestTps(7.4), acquireRange: 10, range: 0), new Wander(NestTps(3))), BeeHop(),
+                    new Prioritize(new Follow(NestTps(7.4), acquireRange: 10, range: SwarmRange), new Wander(NestTps(3))), BeeHop(),
                     new Shoot(100, projectileIndex: 0, fixedAngle: 0, coolDown: 1000)))
             .Init("EH Fat Bees", KillerBee(1400), NestKillerLoot())
             .Init("EH Red Fat Bees", KillerBee(1200), NestKillerLoot())
@@ -125,13 +127,13 @@ namespace wServer.logic
                     new Prioritize(new Follow(NestTps(6), acquireRange: 12, range: 1), new Wander(NestTps(3))),
                     new Shoot(10, 3, 90, 0, coolDown: 2500),
                     new State("angry", new TimedTransition(4800, "calm")),
-                    new State("calm", new Transform("EH Blue Fat Bees"))))
+                    new State("calm", new NestCalm("EH Blue Fat Bees"))))
             .Init("EH Queen Yellow Bees",
                 new State(
                     new Prioritize(new Follow(NestTps(6), acquireRange: 12, range: 1), new Wander(NestTps(3))),
                     new Shoot(10, 3, 90, 0, coolDown: 2500),
                     new State("angry", new TimedTransition(2800, "calm")),
-                    new State("calm", new Transform("EH Fat Bees"))))
+                    new State("calm", new NestCalm("EH Fat Bees"))))
             .Init("EH Blue Maggots", NestLarva())
             .Init("EH Red Maggots", NestLarva())
             .Init("EH Yellow Maggots", NestLarva())
@@ -141,18 +143,17 @@ namespace wServer.logic
             .Init("EH Mini Hive",
                 new State(
                     new SpawnOnDeath("EH Fake Hive", 1.0),
-                    new TransformOnDeath("EH Small Bees", 1, 3),
-                    new NestBrood(2, 3, 2000, 16, 9, "EH Small Bees"),
-                    new NestBrood(1, 1, 5000, 16, 4, "EH Fat Bees", "EH Red Fat Bees", "EH Blue Fat Bees"),
+                    new NestHiveLitter.OnDeath(),
                     new Grenade(2, 50, range: 12, coolDown: 4000, flightMs: 1600, effect: ConditionEffectIndex.ArmorBroken, effectMs: 3000),
                     new State("calm",
+                        new NestHiveLitter(2, 1, false),
                         new Shoot(18, 1, projectileIndex: 1, coolDown: 2000),
                         new Shoot(18, 9, 22.5, 0, coolDown: 10000, coolDownOffset: 5200),
                         new HpLessTransition(0.66, "angry")),
                     new State("angry",
+                        new NestHiveLitter(3, 2, true),
                         new State("swarm",
                             new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                            new NestBrood(3, 3, 1, 30, 12, "EH Fat Bees", "EH Red Fat Bees", "EH Blue Fat Bees"),
                             new TimedTransition(1500, "armored")),
                         new State("armored",
                             new ConditionalEffect(ConditionEffectIndex.Armored, true),
@@ -160,9 +161,9 @@ namespace wServer.logic
                             new Shoot(18, 18, 22.5, 0, coolDown: 2000),
                             new HpLessTransition(0.20, "furious"))),
                     new State("furious",
+                        new NestHiveLitter(3, 2, true),
                         new State("swarm2",
                             new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                            new NestBrood(3, 3, 1, 30, 12, "EH Fat Bees", "EH Red Fat Bees", "EH Blue Fat Bees"),
                             new TimedTransition(1500, "spiral")),
                         new State("spiral",
                             new ConditionalEffect(ConditionEffectIndex.Armored, true),
@@ -202,7 +203,7 @@ namespace wServer.logic
         private static State NestLarva()
         {
             return new State(
-                new Prioritize(new Follow(NestTps(7.6), acquireRange: 10, range: 0), new Wander(NestTps(3))), new NestScatter(200, 500, 4, 1000),
+                new Prioritize(new Follow(NestTps(7.6), acquireRange: 10, range: LarvaRange), new Wander(NestTps(3))), new NestScatter(200, 500, 4, 1000),
                 new Shoot(8, 5, 72, 0, fixedAngle: 216 + 144, coolDown: 600),
                 new State("young",
                     new Shoot(8, 4, 90, 0, fixedAngle: 180 + 135, coolDown: 600, coolDownOffset: 800),
@@ -253,4 +254,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

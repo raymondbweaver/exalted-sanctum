@@ -51,6 +51,14 @@ namespace wServer.realm.entities
             return MathsUtils.DistSqr(e.X, e.Y, X, Y) > keep * keep;
         }
 
+        bool OverGround(Entity e)
+        {
+            if (sightIsCircle) return true;
+            var map = Owner.Map;
+            int x = (int)e.X, y = (int)e.Y;
+            return x >= 0 && y >= 0 && x < map.Width && y < map.Height && map[x, y].TileId != 0xff;
+        }
+
         bool TouchesFillFloor(int x, int y)
         {
             for (int dy = -1; dy <= 1; dy++)
@@ -86,7 +94,7 @@ namespace wServer.realm.entities
                 if (owners?.Length > 0 && Array.IndexOf(owners, AccountId) == -1)
                     continue;
 
-                if ((SightContains((int)i.X, (int)i.Y) || Owner.SeenPastFloorFill(i)) && clientEntities.Add(i))
+                if (((SightContains((int)i.X, (int)i.Y) && OverGround(i)) || Owner.SeenPastFloorFill(i)) && clientEntities.Add(i))
                     into.Add(i);
             }
             foreach (Entity i in Owner.PetsCollision.HitTest(X, Y, Radius))
@@ -165,7 +173,7 @@ namespace wServer.realm.entities
                     if (objId != 0)
                         ret.Add(i);
                 }
-                else if ((dx - X) * (dx - X) + (dy - Y) * (dy - Y) > (Radius + 3) * (Radius + 3) && tile.ObjId != 0)
+                else if (!Owner.KeepSentWalls && (dx - X) * (dx - X) + (dy - Y) * (dy - Y) > (Radius + 3) * (Radius + 3) && tile.ObjId != 0)
                     ret.Add(i);
             }
         }
@@ -451,4 +459,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

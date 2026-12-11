@@ -58,8 +58,12 @@ namespace wServer.logic
         {
             return new State("Spin" + sfx,
                 new State("SpinGo" + sfx,
+                    new MoveTo(IgCentreX, IgCentreY, IgRun, isMapPosition: true),
+                    new TimedTransition(800, "SpinOut" + sfx)
+                    ),
+                new State("SpinOut" + sfx,
                     new MoveTo(left ? 124.5f : 132.5f, IgCentreY, IgRun, isMapPosition: true),
-                    new TimedTransition(1200, "SpinFire" + sfx)
+                    new TimedTransition(400, "SpinFire" + sfx)
                     ),
                 new State("SpinFire" + sfx,
                     new Orbit(0.23, 4, 30, IgTaskMaster, speedVariance: 0, radiusVariance: 0, reverse: true),
@@ -160,35 +164,38 @@ namespace wServer.logic
                     new HealSteps(0, 8, 600, 600, amount: 1600),
                     new TimedTransition(5000, "Sword")
                     ),
-                new State("AloneChoose",
-                    new RandomTransition(100, "Sword", "Spin2Alone", "Sweep2Alone", "BackToBack2Alone", "Circle2Alone", "Chase2Alone")
-                    ),
-                IgAlonePhase(IgSpin(left, "2"), 6400),
-                IgAlonePhase(IgSweep(left, "2", alone: true), 4800),
-                IgAlonePhase(IgBackToBack(left, "2"), 7000),
-                IgAlonePhase(IgCircle("2"), 4400),
-                IgAlonePhase(IgChase("2"), 3400),
-                new State("Sword",
-                    new State("SwordGo",
-                        new MoveTo(left ? 125.5f : 131.5f, 39.5f, IgRun, isMapPosition: true),
-                        new TimedTransition(800, "SwordTop")
+                new State("AloneOpen",
+                    InfestedPulse(),
+                    new State("AloneChoose",
+                        new RandomTransition(100, "Sword", "Spin2Alone", "Sweep2Alone", "BackToBack2Alone", "Circle2Alone", "Chase2Alone")
                         ),
-                    new State("SwordTop",
-                        new MoveTo(left ? 3 : -3, 0, IgWalk),
-                        new TimedTransition(400, "SwordThrow")
-                        ),
-                    new State("SwordShut",
-                        new ConditionalEffect(ConditionEffectIndex.Invincible),
-                        new State("SwordThrow",
-                            new TossObject("Infested Oryx Guardian Sword", 10, 90, 999999, picture: "Ancient Stone Sword"),
-                            new TimedTransition(2500, "SwordHold")
+                    IgAlonePhase(IgSpin(left, "2"), 6400),
+                    IgAlonePhase(IgSweep(left, "2", alone: true), 4800),
+                    IgAlonePhase(IgBackToBack(left, "2"), 7000),
+                    IgAlonePhase(IgCircle("2"), 4400),
+                    IgAlonePhase(IgChase("2"), 3400),
+                    new State("Sword",
+                        new State("SwordGo",
+                            new MoveTo(left ? 125.5f : 131.5f, 39.5f, IgRun, isMapPosition: true),
+                            new TimedTransition(800, "SwordTop")
                             ),
-                        new State("SwordHold",
-                            new EntityNotExistsTransition("Infested Oryx Guardian Sword", 30, "SwordBack")
-                            ),
-                        new State("SwordBack",
-                            new TimedTransition(1800, "AloneChoose")
+                        new State("SwordTop",
+                            new MoveTo(left ? 3 : -3, 0, IgWalk),
+                            new TimedTransition(400, "SwordThrow")
                             )
+                        )
+                    ),
+                new State("SwordShut",
+                    new ConditionalEffect(ConditionEffectIndex.Invincible),
+                    new State("SwordThrow",
+                        new TossObject("Infested Oryx Guardian Sword", 10, 90, 999999, picture: "Ancient Stone Sword"),
+                        new TimedTransition(2500, "SwordHold")
+                        ),
+                    new State("SwordHold",
+                        new EntityNotExistsTransition("Infested Oryx Guardian Sword", 30, "SwordBack")
+                        ),
+                    new State("SwordBack",
+                        new TimedTransition(1800, "AloneChoose")
                         )
                     )
                 );
@@ -222,6 +229,7 @@ namespace wServer.logic
                 new State("Asleep",
                     new ConditionalEffect(ConditionEffectIndex.Invincible),
                     new State("Statue",
+                        InfestedPulse(),
                         new PlayerWithinTransition(12, "Waking")
                         ),
                     new State("Waking",
@@ -230,6 +238,7 @@ namespace wServer.logic
                         )
                     ),
                 new State("Fight",
+                    InfestedPulse(),
                     new EntityNotExistsTransition(other, 80, "Mend"),
                     left ? IgLead() : IgFollow()
                     ),
@@ -243,4 +252,4 @@ namespace wServer.logic
             .Init("Infested Oryx Guardian Sword", IgSword());
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

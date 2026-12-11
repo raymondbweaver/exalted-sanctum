@@ -25,11 +25,11 @@
   <!--@exalt Object id="City Rat Counter 3" type="0x467b" from="heroes" sha="b7a06ea4" -->
   <!--@exalt Object id="Mammoth City Rat" type="0x4657" from="heroes" sha="0f815457" -->
   <!--@exalt Object id="Mammoth City Rat Boulder" type="0x467c" from="heroes" sha="82cf14f0" -->
-  <!--@exalt Object id="Mammoth City Rat Anchor" type="0x4674" from="heroes" sha="7de591ca" -->
+  <!--@exalt Object id="Mammoth City Rat Anchor" type="0x4674" from="heroes" sha="34767bce" -->
   <!--@exalt Object id="City Rat Shop Decor 1" type="0x4658" from="heroes" sha="a8c13d75" -->
   <!--@exalt Object id="City Rat Shop Decor 2" type="0x4659" from="heroes" sha="13ae350a" -->
-  <!--@exalt Object id="City Rat Shop Decor 3" type="0x4663" from="heroes" sha="e42e3cca" -->
-  <!--@exalt Object id="City Rat Shop Decor 4" type="0x4673" from="heroes" sha="f50c24e7" -->
+  <!--@exalt Object id="City Rat Shop Decor 3" type="0x4663" from="heroes" sha="a2f1815e" -->
+  <!--@exalt Object id="City Rat Shop Decor 4" type="0x4673" from="heroes" sha="9ddaf3a3" -->
   <!--@exalt Object id="City Rat Shop Decor 5" type="0x4698" from="heroes" sha="38a54999" -->
   <!--@exalt Object id="City Cat Captive 1" type="0x4675" from="heroes" sha="e30538a9" -->
   <!--@exalt Object id="City Cat Captive 2" type="0x4676" from="heroes" sha="863d4cc2" -->
@@ -38,8 +38,8 @@
   <!--@exalt Object id="City Cat Captive 5" type="0x4679" from="heroes" sha="46d65ab9" -->
   <!--@exalt Object id="City Rat Hunter Anchor" type="0xA24E" from="heroes" sha="27c2ef45" -->
   <!--@exalt Object id="City Rat Hunter Spawner" type="0xA24F" from="heroes" sha="76e9df13" -->
-  <!--@exalt Object id="Giant Rat Tail" type="0x4656" from="projectiles" sha="aaaf60d6" -->
-  <!--@exalt Object id="Black Flies" type="0x4691" from="projectiles" sha="61a04686" -->
+  <!--@exalt Object id="Giant Rat Tail" type="0x4656" from="projectiles" sha="507444f4" -->
+  <!--@exalt Object id="Black Flies" type="0x4691" from="projectiles" sha="4da62fd0" -->
   <!--@exalt Object id="Stone Boulder" type="0x8229" from="theShattersObjects" sha="756dc933" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

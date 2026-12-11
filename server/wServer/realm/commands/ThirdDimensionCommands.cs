@@ -40,6 +40,11 @@ namespace wServer.realm.commands
             else if (a == "diag") wServer.logic.behaviors.TdShadowHead.ForceDiagonal(world);
             else if (a.StartsWith("first ") && a.Substring(6).Split(' ').All(k => k == "decoy" || k == "cubytes" || k == "laser"))
                 world.GoddessFirst = a.Substring(6);
+            else if (a.StartsWith("slots ") && a.Substring(6).Split(',').All(k => k == "5" || k == "10" || k == "4"))
+                world.DefenderSlots = a.Substring(6).Split(',').Select(int.Parse).ToArray();
+            else if (a.StartsWith("lasers ") && a.Substring(7).Split(',').All(k => k == "0" || k == "1" || k == "2"))
+                world.GoddessLasers = a.Substring(7).Split(',').Select(int.Parse).ToArray();
+            else if (a.StartsWith("mimic ")) world.MimicForms = a.Substring(6).Split(',');
             else if (a == "ether") world.Ether((x, y) => true);
             else if (a == "ether off") world.EtherOff();
             var b = new StringBuilder("THIRDDIM");
@@ -62,4 +67,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

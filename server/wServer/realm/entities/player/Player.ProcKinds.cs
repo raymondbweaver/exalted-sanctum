@@ -116,7 +116,7 @@ namespace wServer.realm.entities
         {
             this.AOE(eff.Radius, false, e =>
             {
-                if (!(e is Enemy) || e.HasConditionEffect(ConditionEffects.Invincible)) return;
+                if (!(e is Enemy en) || en.Hidden || e.HasConditionEffect(ConditionEffects.Invincible)) return;
                 foreach (var c in eff.BlastConditions)
                     e.ApplyConditionEffect(new ConditionEffect { Effect = c, DurationMS = eff.DurationMS });
             });
@@ -175,4 +175,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

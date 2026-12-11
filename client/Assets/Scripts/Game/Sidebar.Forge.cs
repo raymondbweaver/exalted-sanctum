@@ -628,7 +628,7 @@ namespace ExaltedSanctum.Game
         {
             ForgeSliced(row, "characters_list_inactive");
             if (sel) ForgeSliced(row, "forge_list_selected");
-            Icon(MenuUi.Px(new Rect(row.x + 4f, row.center.y - 16f, 32f, 32f)), r.Type);
+            Icon(MenuUi.Px(new Rect(row.x + 4f, row.center.y - 16f, 32f, 32f)), r.Type, null, -1, false);
             if (forgeNew.Contains(r.Type))
             {
                 var badge = new Rect(row.x + 20f - 16.5f, row.y + 30f - 8f, 33f, 16f);
@@ -702,7 +702,7 @@ namespace ExaltedSanctum.Game
                 float w = MenuUi.TextWidth(s, 18f);
                 if (x + w + 18f > right) { MenuUi.Text(new Rect(x, cy - 9f, 14f, 18f), "...", 18f, Color.white); return; }
                 MenuUi.Text(new Rect(x, cy - 9f, w + 1f, 18f), s, 18f, forgeOfferedTypes.Count(t => t == it.Key) >= it.Value ? ReqEnough : ReqShort);
-                Icon(MenuUi.Px(new Rect(x + w, cy - 10f, 20f, 20f)), it.Key);
+                Icon(MenuUi.Px(new Rect(x + w, cy - 10f, 20f, 20f)), it.Key, null, -1, false, 12f * MenuUi.K);
                 x += w + 24f;
                 shown++;
             }
@@ -777,7 +777,7 @@ namespace ExaltedSanctum.Game
                     string s = need.Value.ToString();
                     float w = MenuUi.TextWidth(s, 16f), left = c.center.x - (w + 24f) / 2f;
                     MenuUi.Text(new Rect(left, c.y, w + 1f, 18f), s, 16f, have >= need.Value ? ReqEnough : ReqShort);
-                    Icon(MenuUi.Px(new Rect(left + w + 4f, c.y - 1f, 20f, 20f)), need.Key);
+                    Icon(MenuUi.Px(new Rect(left + w + 4f, c.y - 1f, 20f, 20f)), need.Key, null, -1, false, 12f * MenuUi.K);
                     ForgeColumnName(c, ItemName(need.Key));
                 });
             }
@@ -1007,4 +1007,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

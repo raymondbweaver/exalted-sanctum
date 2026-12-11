@@ -306,7 +306,7 @@ namespace ExaltedSanctum.Game
             int myParty = me != null ? Stat(me, StatsType.Party) : 0;
             bool inMyParty = myParty > 0 && Stat(o, StatsType.Party) == myParty, leader = me != null && Stat(me, StatsType.PartyLeader) != 0;
             if (!inMyParty && (myParty <= 0 || leader)) add("Invite to Party", () => host.Send(new PartyInvitePacket { Name = name }));
-            if (inMyParty && leader) add("Kick from Party", () => say("/party kick " + name));
+            if (inMyParty && leader) add("Kick from Party", () => say("/pkick " + name));
             if (IsAdmin)
             {
                 add("Kick", () => say("/kick " + name));
@@ -451,7 +451,7 @@ namespace ExaltedSanctum.Game
                 var leave = new Rect(Width - 84, y - 1, 80, 16);
                 bool over = leave.Contains(mouse);
                 PlainLabel(leave, "Leave party", new GUIStyle(text) { fontSize = 11, alignment = TextAnchor.MiddleRight }, over ? Color.white : PartyBlue);
-                if (over && e.type == EventType.MouseDown && e.button == 0) { host.Send(new PlayerTextPacket { Text = "/party leave" }); e.Use(); }
+                if (over && e.type == EventType.MouseDown && e.button == 0) { host.Send(new PlayerTextPacket { Text = "/pleave" }); e.Use(); }
             }
             y += 22f;
             WorldObject hovered = null;
@@ -571,7 +571,7 @@ namespace ExaltedSanctum.Game
         private string confirmText, confirmYes;
         private Action confirmDo;
 
-        private bool ModalOpen { get { return inputDone != null || confirmDo != null || membersOpen || dialogs.Count > 0 || giveOpen; } }
+        private bool ModalOpen { get { return inputDone != null || confirmDo != null || membersOpen || dialogs.Count > 0 || giveOpen || FriendPopupOpen; } }
 
         public bool WantsKeyboard { get { return ModalOpen || (partyOpen && partyField != 0) || (socialOpen && friendFilterFocus) || (vaultSearching && VaultOpen) || (matSearching && ForgeChestOpen) || GiftSearching || MarketTyping || dyesOpen || EnchantSearching || ShopTyping; } }
 
@@ -626,12 +626,13 @@ namespace ExaltedSanctum.Game
         private void DrawModal(WorldObject me, GUIStyle text, Vector2 mouse, Event e)
         {
             if (e.type == EventType.Repaint) Fill(new Rect(-3000, 0, 3000 + Width, Height), new Color(0f, 0f, 0f, 0.45f));
-            bool onTop = inputDone != null || confirmDo != null || dialogs.Count > 0;
+            bool onTop = inputDone != null || confirmDo != null || dialogs.Count > 0 || FriendPopupOpen;
             if (membersOpen) DrawMembers(me, text, onTop ? new Vector2(-9999f, -9999f) : mouse, onTop ? IdleEvent : e);
             if (giveOpen) DrawGive(text, onTop ? new Vector2(-9999f, -9999f) : mouse, onTop ? IdleEvent : e);
             if (inputDone != null) DrawInput(text, mouse, e);
             else if (confirmDo != null) DrawConfirm(text, mouse, e);
             else if (dialogs.Count > 0) DrawDialog(text, mouse, e);
+            else if (FriendPopupOpen) DrawFriendPopup(mouse, e);
         }
 
         private void DrawInput(GUIStyle text, Vector2 mouse, Event e)
@@ -934,4 +935,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

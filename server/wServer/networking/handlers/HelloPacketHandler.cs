@@ -151,35 +151,47 @@ namespace wServer.networking.handlers
                     client.Disconnect("Hello rejected: " + Who(acc) + " is a guest");
                     return;
                 }
-                client.LoginThen(db =>
-                {
-                    int? timeout = null;
-                    return db.CheckAccountInUse(acc, ref timeout) ? timeout ?? -1 : (int?)null;
-                }, (inUse, error) =>
-                {
-                    if (error != null)
-                    {
-                        SendFailure(client, "The server is busy, please try again.");
-                        client.Disconnect("Hello failed: " + Who(acc) + ", the account lock could not be read (" + error.Message + ")");
-                        return;
-                    }
-                    if (inUse != null)
-                    {
-                        int? timeout = inUse < 0 ? null : inUse;
-                        if (timeout == null)
-                        {
-                            SendFailure(client, "Account in use.");
-                        }
-                        else
-                        {
-                            SendFailure(client, "Account in use. (" + timeout + " seconds until timeout.)");
-                        }
-                        client.Disconnect("Hello rejected: " + Who(acc) + " in use or locked (timeout " + (timeout?.ToString() ?? "none") + ")");
-                        return;
-                    }
-                    NotInUse(client, packet, acc);
-                });
+                CheckInUse(client, packet, acc, 0);
             }
+        }
+
+        private const int ReleaseWaitMs = 100, ReleaseWaitTries = 30;
+
+        private void CheckInUse(Client client, HelloPacket packet, Account acc, int tries)
+        {
+            client.LoginThen(db =>
+            {
+                int? timeout = null;
+                return db.CheckAccountInUse(acc, ref timeout) ? timeout ?? -1 : (int?)null;
+            }, (inUse, error) =>
+            {
+                if (error != null)
+                {
+                    SendFailure(client, "The server is busy, please try again.");
+                    client.Disconnect("Hello failed: " + Who(acc) + ", the account lock could not be read (" + error.Message + ")");
+                    return;
+                }
+                if (inUse != null && tries < ReleaseWaitTries && (tries == 0 || Client.ReleasePending(acc.AccountId)))
+                {
+                    client.LoginAgainAfter(ReleaseWaitMs, () => CheckInUse(client, packet, acc, tries + 1));
+                    return;
+                }
+                if (inUse != null)
+                {
+                    int? timeout = inUse < 0 ? null : inUse;
+                    if (timeout == null)
+                    {
+                        SendFailure(client, "Account in use.");
+                    }
+                    else
+                    {
+                        SendFailure(client, "Account in use. (" + timeout + " seconds until timeout.)");
+                    }
+                    client.Disconnect("Hello rejected: " + Who(acc) + " in use or locked (timeout " + (timeout?.ToString() ?? "none") + ")");
+                    return;
+                }
+                NotInUse(client, packet, acc);
+            });
         }
 
         private void NotInUse(Client client, HelloPacket packet, Account acc)
@@ -211,6 +223,9 @@ namespace wServer.networking.handlers
 
                 if (world is GameWorld && ((GameWorld)world).Closed)
                     world = GameWorld.Live(world, client.Manager);
+
+                if (wServer.realm.commands.BazaarKick.Refusal(world, acc.AccountId) != null)
+                    world = client.Manager.GetWorld(World.NEXUS_ID);
 
                 if (world is Test)
                 {
@@ -309,4 +324,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

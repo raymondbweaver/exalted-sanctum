@@ -65,6 +65,20 @@ namespace ExaltedSanctum.Game
             return true;
         }
 
+        internal static bool StatsAllMaxed(WorldObject me, ObjectInfo item)
+        {
+            if (me == null || item == null) return false;
+            bool any = false;
+            foreach (var a in item.Activates)
+            {
+                if (a.Kind != "IncrementStat" || a.Number("amount") <= 0f) continue;
+                int s = System.Array.IndexOf(PotionStatTypes, (StatsType)GameData.StatId(a.Text("stat")));
+                if (s < 0 || PotionStatLeft(me, s) != 0) return false;
+                any = true;
+            }
+            return any;
+        }
+
         private sealed class PendingUse { public int Slot, Type; public ObjectInfo Item; public float At; }
         private readonly List<PendingUse> pendingUses = new List<PendingUse>();
 
@@ -100,4 +114,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

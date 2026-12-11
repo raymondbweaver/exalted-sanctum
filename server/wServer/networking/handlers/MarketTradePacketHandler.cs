@@ -23,7 +23,6 @@ namespace wServer.networking.handlers
         private void Handle(Player player, RealmTime time, int tradeId)
         {
             if (player == null || player.Owner == null) return;
-            if (!MarketCreatePacketHandler.AtMarketplace(player)) { MarketCreatePacketHandler.Refuse(player, "Stand at the marketplace in the Cloth Bazaar to trade"); return; }
 
             var acc = player.Client.Account;
             player.DatabaseStep(db => db.GetOffer(tradeId, acc), (offer, e) =>
@@ -222,4 +221,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

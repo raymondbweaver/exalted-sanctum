@@ -42,7 +42,7 @@ namespace wServer.realm.commands
             b.AppendFormat(" keeper={0},{1} mouth={2} labseals={3} labopen={4} seals={5} flooded={6}", s.KeeperX, s.KeeperY,
                 string.Join(";", s.LabMouth.Select(p => p[0] + "," + p[1])), s.LabSeals.Count, nest.LabOpen ? 1 : 0,
                 string.Join(";", s.SealRows.Select(r => r[0][0] + "," + r[0][1])), nest.Flooded ? 1 : 0);
-            b.AppendFormat(" hives={0}", string.Join(";", s.Hives.Select(p => p[0] + "," + p[1])));
+            b.AppendFormat(" hives={0} venom={1}", string.Join(";", s.Hives.Select(p => p[0] + "," + p[1])), nest.HurtingHoney());
             var kb = wServer.logic.behaviors.KingBeeFight.FindKing(nest) as Enemy;
             var fight = kb == null ? null : wServer.logic.behaviors.KingBeeFight.Of(kb);
             b.AppendFormat(" king={0}", kb == null ? "none" : (fight == null ? "?" : fight.Phase.ToString()) + "," +
@@ -60,4 +60,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

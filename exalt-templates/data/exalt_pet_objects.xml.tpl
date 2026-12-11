@@ -1,8 +1,8 @@
 <Objects>
   <!--@exalt Object id="Ally Frostborn Crystal" type="0x67D2" from="allies" sha="9cda79be" -->
-  <!--@exalt Object id="Ancient Nile Artifact" type="0x3a2e" from="allies" sha="6260aff1" -->
-  <!--@exalt Object id="Ancient Pyramid Artifact" type="0x3a2c" from="allies" sha="ed10e228" -->
-  <!--@exalt Object id="Ancient Sphinx Artifact" type="0x3a2d" from="allies" sha="5c08d67e" -->
+  <!--@exalt Object id="Ancient Nile Artifact" type="0x3a2e" from="allies" sha="3812e2ec" -->
+  <!--@exalt Object id="Ancient Pyramid Artifact" type="0x3a2c" from="allies" sha="d84f824e" -->
+  <!--@exalt Object id="Ancient Sphinx Artifact" type="0x3a2d" from="allies" sha="ad06b87c" -->
   <!--@exalt Object id="AoOLute Banner" type="0x4e06" from="allies" sha="ad12c94f" -->
   <!--@exalt Object id="AoOTomeHelper" type="0x52ee" from="allies" sha="c32ba1b6" -->
   <!--@exalt Object id="AoOTomeHelperTwo" type="0x52ef" from="allies" sha="715a42ea" -->
@@ -14,9 +14,9 @@
   <!--@exalt Object id="Deliverance Soul" type="0x5c4a" from="allies" sha="39453b2f" -->
   <!--@exalt Object id="Deliverance Soul Shiny" type="0x14D4" from="allies" sha="38f4e558" -->
   <!--@exalt Object id="Drake Keeper Summon" type="0x35e8" from="allies" sha="531693f3" -->
-  <!--@exalt Object id="Easter Bunny" type="0x6227" from="allies" sha="fbaa4693" -->
+  <!--@exalt Object id="Easter Bunny" type="0x6227" from="allies" sha="424e8109" -->
   <!--@exalt Object id="Energized Tree" type="0x64c0" from="allies" sha="526b5493" -->
-  <!--@exalt Object id="Epiphany Mind" type="0x5b36" from="allies" sha="fb963586" -->
+  <!--@exalt Object id="Epiphany Mind" type="0x5b36" from="allies" sha="367e88ff" -->
   <!--@exalt Object id="Exposed Tree" type="0x64c2" from="allies" sha="01e41dbd" -->
   <!--@exalt Object id="Eye of Marble" type="0xb053" from="allies" sha="8dce6695" -->
   <!--@exalt Object id="Eye of Marble Shiny" type="0x14B5" from="allies" sha="d6b70353" -->
@@ -51,4 +51,4 @@
   <!--@exalt Object id="Void Rift" type="0x43ea" from="allies" sha="15187cad" -->
   <!--@exalt Object id="Weak Tree" type="0x64c1" from="allies" sha="6d196245" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

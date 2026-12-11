@@ -33,6 +33,7 @@ namespace ExaltedSanctum.Game
         }
         public void ClearQuests() { QuestObjectId = -1; questBars.Clear(); }
         public int[] QuestIds() { var r = new int[questBars.Count]; for (int i = 0; i < r.Length; i++) r[i] = questBars[i].Id; return r; }
+        public bool IsQuest(int id) { if (id <= 0) return false; if (id == QuestObjectId) return true; foreach (var q in questBars) if (q.Id == id) return true; return false; }
         internal static bool BarVisible(bool inRange, float lastInRange, float now) { return inRange || now - lastInRange < HidingQuestTime; }
         public float EnteredAt;
 
@@ -360,4 +361,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

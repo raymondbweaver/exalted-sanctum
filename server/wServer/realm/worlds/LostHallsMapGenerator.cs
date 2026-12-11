@@ -9,6 +9,7 @@ namespace wServer.realm.worlds
         public const int Width = 256, Height = 256;
         public const int Pitch = LostHallsPrefabs.Pitch, Size = LostHallsPrefabs.Size, Door = LostHallsPrefabs.Door, Lanes = LostHallsPrefabs.Lanes;
         public const int Between = 9, Dead = 6, PotRoomCount = 5, MaxBranch = 4;
+        public const int NoCrusadeWithin = 2;
         public const string Sentry = "LH Spectral Sentry";
         public const string HallTile = "LH Hall Tile", UnderWall = "Space", BossWall = "LH Boss Wall", Pillar = "LH Spawn Pillar",
             Titan = "LH Agonized Titan", CultLocked = "LH Cult Portal Locked", CultOpen = "LH Cult Portal", Defender = "LH Marble Defender",
@@ -43,6 +44,7 @@ namespace wServer.realm.worlds
             public readonly List<int[]> SpawnPillars = new List<int[]>();
             public readonly Dictionary<char, List<int[]>> SpawnWalls = new Dictionary<char, List<int[]>>();
             public readonly List<int[]> BossDoor = new List<int[]>();
+            public readonly List<int[]> BossSeal = new List<int[]>();
             public readonly List<int[]> Statues = new List<int[]>();
             public readonly List<int[]> FlamePots = new List<int[]>();
             public readonly Dictionary<string, int> EnemyCounts = new Dictionary<string, int>();
@@ -106,8 +108,8 @@ namespace wServer.realm.worlds
 
             var cells = new List<int[]>();
             int sx = random.Next(g.W), sy = random.Next(g.H);
-            int loopAt = s.Loop ? random.Next(Between - 1) : -1;
-            if (!Walk(g, random, sx, sy, cells, loopAt)) return null;
+            int loopAt = s.Loop ? random.Next(Between + 1) : -1;
+            if (!Walk(g, random, sx, sy, cells, loopAt, Between + 1 + LoopExtra(loopAt))) return null;
             var spawn = Put(g, s, sx, sy, Kind.Spawn);
             spawn.Step = 0;
             s.Spawn = spawn;
@@ -180,10 +182,11 @@ namespace wServer.realm.worlds
 
             int total = 0;
             foreach (string k in Kinds) total += LostHallsPrefabs.GroupWeights[k];
+            var fromSpawn = FromSpawn(s);
             foreach (Room r in s.Rooms)
             {
                 if (r.Kind != Kind.Main && r.Kind != Kind.Loop && r.Kind != Kind.Branch) continue;
-                bool nextToSpawn = Joined(s, r, spawn);
+                bool nearSpawn = fromSpawn[r] <= NoCrusadeWithin;
                 while (r.Group == null)
                 {
                     int n = random.Next(total);
@@ -192,7 +195,7 @@ namespace wServer.realm.worlds
                         n -= LostHallsPrefabs.GroupWeights[k];
                         if (n < 0) { r.Group = k; break; }
                     }
-                    if (nextToSpawn && r.Group == "Crusade") r.Group = null;
+                    if (nearSpawn && r.Group == "Crusade") r.Group = null;
                 }
             }
             return s;
@@ -201,6 +204,17 @@ namespace wServer.realm.worlds
         public const double SentryChance = 0.03;
 
         private static void Sentries(Summary s, Random random)
+        {
+            var dist = FromSpawn(s);
+            foreach (Room r in s.Rooms)
+            {
+                int d;
+                if (r.Group == null || !dist.TryGetValue(r, out d) || d <= 2) continue;
+                if (random.NextDouble() < SentryChance) r.Group = "Sentry";
+            }
+        }
+
+        public static Dictionary<Room, int> FromSpawn(Summary s)
         {
             var dist = new Dictionary<Room, int> { { s.Spawn, 0 } };
             var queue = new Queue<Room>();
@@ -215,13 +229,10 @@ namespace wServer.realm.worlds
                         queue.Enqueue(b);
                     }
             }
-            foreach (Room r in s.Rooms)
-            {
-                int d;
-                if (r.Group == null || !dist.TryGetValue(r, out d) || d <= 2) continue;
-                if (random.NextDouble() < SentryChance) r.Group = "Sentry";
-            }
+            return dist;
         }
+
+        public static int LoopExtra(int loopAt) { return loopAt < 0 ? 0 : loopAt == 0 ? 1 : 2; }
 
         public static bool Joined(Summary s, Room a, Room b)
         {
@@ -231,10 +242,9 @@ namespace wServer.realm.worlds
             return false;
         }
 
-        private static bool Walk(Grid g, Random random, int sx, int sy, List<int[]> cells, int loopAt)
+        private static bool Walk(Grid g, Random random, int sx, int sy, List<int[]> cells, int loopAt, int steps)
         {
             var used = new HashSet<int> { sx + sy * 100 };
-            int steps = Between + 1;
             int budget = 4000;
             return Step(g, random, sx, sy, cells, used, steps, loopAt, ref budget);
         }
@@ -544,6 +554,11 @@ namespace wServer.realm.worlds
                 else if (name == Defender) { s.DefenderX = x; s.DefenderY = y; }
                 else if (name == Colossus) { s.ColossusX = x; s.ColossusY = y; }
             }
+            foreach (int[] c in SealLayers)
+            {
+                int[] q = Turn(c[0], c[1], w, h, turns);
+                s.BossSeal.Add(new[] { ox + q[0], oy + q[1], c[2], c[3] });
+            }
         }
 
         private static int[] Turn(int x, int y, int w, int h, int n)
@@ -558,6 +573,30 @@ namespace wServer.realm.worlds
                 h = t;
             }
             return new[] { x, y };
+        }
+
+        public static readonly int[][] SealLayers = BuildSeal();
+
+        private static int[][] BuildSeal()
+        {
+            int top = LostHallsPrefabs.BossCellY, lane0 = top + Door, lane1 = top + Door + Lanes - 1;
+            Func<int, int, bool> fill = (x, y) => (x >= 1 && x <= Size - 2 && y >= top + 1 && y <= top + Size - 2)
+                || (x >= Size - 1 && x <= Pitch && y >= lane0 && y <= lane1);
+            Func<int, int, bool> open = (x, y) => x > Pitch || (x <= 0 && y >= lane0 && y <= lane1);
+            var list = new List<int[]>();
+            for (int x = 0; x <= Pitch; x++)
+                for (int y = top; y < top + Size; y++)
+                {
+                    if (!fill(x, y)) continue;
+                    int r = 1;
+                    for (bool hit = false; !hit; r++)
+                        for (int dx = -r; dx <= r && !hit; dx++)
+                            for (int dy = -r; dy <= r && !hit; dy++)
+                                hit = !fill(x + dx, y + dy) && !open(x + dx, y + dy);
+                    int d = r - 1;
+                    list.Add(new[] { x, y, d <= 2 ? 1 : d == 3 ? 2 : 3, x >= Size - 1 ? 1 : 0 });
+                }
+            return list.ToArray();
         }
 
         private static string TurnTile(string tile, int n)
@@ -605,4 +644,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

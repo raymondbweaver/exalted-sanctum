@@ -961,7 +961,7 @@ namespace wServer.logic.behaviors
             alive.Remove(f.Tail);
             if (alive.Count == 0) { f.BodyCool = 200; return; }
             bool wave = ph == Phase.Bodies2 || ph == Phase.Bodies3;
-            f.BodyCool += wave ? 400 : ph == Phase.Rush ? 200 : 200;
+            f.BodyCool += wave ? 400 : 200;
             var set = new List<Entity>();
             if (wave || ph == Phase.Rush) { set.AddRange(alive); if (wave) set.Reverse(); }
             else for (int i = 0; i < alive.Count; i += 2) set.Add(alive[i]);
@@ -1119,4 +1119,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

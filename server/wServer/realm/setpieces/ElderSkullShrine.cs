@@ -121,10 +121,10 @@ namespace wServer.realm.setpieces
                     }
                 }
 
-            Entity skull = Entity.Resolve(world.Manager, "Skull Shrine");
+            Entity skull = Entity.Resolve(world.Manager, "New Skull Shrine");
             skull.Move(pos.X + Size/2f, pos.Y + Size/2f);
             world.EnterWorld(skull);
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

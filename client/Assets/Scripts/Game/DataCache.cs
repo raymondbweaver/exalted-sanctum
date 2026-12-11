@@ -79,17 +79,53 @@ namespace ExaltedSanctum.Game
 
         public static bool Write(GameData data, string path, string key, out string why)
         {
+            string tmp = null;
             try
             {
                 byte[] body = Serialize(data, key);
-                string tmp = path + ".tmp";
+                tmp = path + "." + Guid.NewGuid().ToString("N").Substring(0, 8) + ".tmp";
                 File.WriteAllBytes(tmp, body);
-                if (File.Exists(path)) File.Delete(path);
-                File.Move(tmp, path);
+                if (File.Exists(path))
+                {
+                    try { File.Replace(tmp, path, null); }
+                    catch (Exception) { if (File.Exists(path)) File.Delete(path); File.Move(tmp, path); }
+                }
+                else File.Move(tmp, path);
                 why = null;
+                Prune(Path.GetDirectoryName(path), path, DateTime.UtcNow - KeepUnused);
                 return true;
             }
-            catch (Exception e) { why = Why(e); return false; }
+            catch (Exception e)
+            {
+                if (tmp != null) { try { File.Delete(tmp); } catch (Exception) { } }
+                why = Why(e); return false;
+            }
+        }
+
+        public static string PathFor(string dir, string buildFolder)
+        {
+            string folder = (buildFolder ?? "").Replace('\\', '/').TrimEnd('/').ToLowerInvariant();
+            return Path.Combine(dir, string.Format(CultureInfo.InvariantCulture, "{0}{1:x8}.bin", FilePrefix, StableHash(folder)));
+        }
+
+        public const string FilePrefix = "data-cache-";
+        public static readonly TimeSpan KeepUnused = TimeSpan.FromDays(14);
+
+        public static int Prune(string dir, string keep, DateTime olderThanUtc)
+        {
+            int gone = 0;
+            try
+            {
+                foreach (var f in Directory.GetFiles(dir, "data-cache*"))
+                {
+                    if (string.Equals(f, keep, StringComparison.OrdinalIgnoreCase)) continue;
+                    string name = Path.GetFileName(f);
+                    if (File.GetLastWriteTimeUtc(f) >= olderThanUtc || !(name.StartsWith(FilePrefix, StringComparison.Ordinal) || name.StartsWith("data-cache.", StringComparison.Ordinal))) continue;
+                    try { File.Delete(f); gone++; } catch (Exception) { }
+                }
+            }
+            catch (Exception) { }
+            return gone;
         }
 
         private static string Why(Exception e)
@@ -802,4 +838,4 @@ namespace ExaltedSanctum.Game
         private static string Show(object v) { return v == null ? "null" : v is string ? "\"" + v + "\"" : Convert.ToString(v, CultureInfo.InvariantCulture); }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

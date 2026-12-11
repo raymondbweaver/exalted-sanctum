@@ -260,6 +260,14 @@ namespace wServer.realm.entities
             return (int)(exp * percent / 100);
         }
 
+        public void KillXpNearby(int exp)
+        {
+            if (exp <= 0) return;
+            Experience += BoostedXp(exp);
+            UpdateCount++;
+            CheckLevelUp();
+        }
+
         public bool EnemyKilled(Enemy enemy, int exp, bool killer, int slotId)
         {
             try
@@ -275,15 +283,6 @@ namespace wServer.realm.entities
                 {
                     Experience += BoostedXp(exp);
                     UpdateCount++;
-                    foreach (Entity i in Owner.PlayersCollision.HitTest(X, Y, 15).OfType<Player>())
-                    {
-                        if (i != this && i != null)
-                        {
-                            (i as Player).Experience += (i as Player).BoostedXp(exp);
-                            (i as Player).UpdateCount++;
-                            (i as Player).CheckLevelUp();
-                        }
-                    }
                 }
                 fames.Killed(enemy, killer, slotId);
                 FillMeters(enemy, exp);
@@ -297,4 +296,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

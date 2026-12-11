@@ -560,6 +560,56 @@
     ]
    ]
   },
+  "Ghost Ship sunk": {
+   "from": "realmclose-to-oryx3-and-i-died.pcapng at 1889,1615",
+   "half": 20,
+   "key": {
+    "a": "Ghost Water Beach"
+   },
+   "rows": [
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    "....................a....................",
+    "...................aaa...................",
+    "....................a....................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    ".........................................",
+    "........................................."
+   ]
+  },
   "New shtrs Defense System": {
    "from": "realmwalk-mega2.pcapng at 1563,720",
    "half": 16,
@@ -2022,45 +2072,47 @@
    "from": "realm-events.pcapng at 1027,901",
    "half": 18,
    "key": {
-    "a": "DWD Vertical Wood Edge L",
-    "b": "DWD Vertical Wood",
-    "c": "DWD Vertical Wood Edge R"
+    "a": "XN Shallow Water",
+    "b": "DWD Water Clean",
+    "c": "DWD Vertical Wood Edge L",
+    "d": "DWD Vertical Wood",
+    "e": "DWD Vertical Wood Edge R"
    },
    "rows": [
     ".....................................",
     ".....................................",
     ".....................................",
-    ".....................................",
-    ".....................................",
-    ".....................................",
-    ".....................................",
-    ".....................................",
-    ".....................................",
-    ".....................................",
-    ".....................................",
-    ".....................................",
-    ".....................................",
-    ".....................................",
-    ".....................................",
-    ".....................................",
-    ".....................................",
-    ".....................................",
-    ".....................................",
-    ".....................................",
-    ".....................................",
-    ".....................................",
-    ".....................................",
-    ".....................................",
-    ".....................................",
-    "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc..",
-    "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc..",
-    "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc..",
-    "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc..",
-    "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc..",
-    "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc..",
-    "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc..",
-    "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc..",
-    "abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc..",
+    ".............aaaaaaaaa...............",
+    "...........aaaaaaaaaaaaa.............",
+    ".........aaaaabbbbbbbaaaaa...........",
+    ".......aaaabbbbbbbbbbbbbaaaa.........",
+    "......aaabbbbbbbbbbbbbbbbbaaa........",
+    ".....aaabbbbbbbbbbbbbbbbbbbaaa.......",
+    "....aaabbbbbbbbbbbbbbbbbbbbbaaa......",
+    "....aabbbbbbbbbbbbbbbbbbbbbbbaa......",
+    "...aabbbbbbbbbbbbbbbbbbbbbbbbbaa.....",
+    "...aabbbbbbbbbbbbbbbbbbbbbbbbbaa.....",
+    "..aabbbbbbbbbbbbbbbbbbbbbbbbbbbaa....",
+    "..aabbbbbbbbbbbbbbbbbbbbbbbbbbbaa....",
+    ".aaabbbbbbbbbbbbbbbbbbbbbbbbbbbaaa...",
+    ".aabbbbbbbbbbbbbbbbbbbbbbbbbbbbbaa...",
+    ".aabbbbbbbbbbbbbbbbbbbbbbbbbbbbbaa...",
+    ".aabbbbbbbbbbbbbbbbbbbbbbbbbbbbbaa...",
+    ".aabbbbbbbbbbbbbbbbbbbbbbbbbbbbbaa...",
+    ".aabbbbbbbbbbbbbbbbbbbbbbbbbbbbbaa...",
+    ".aabbbbbbbbbbbbbbbbbbbbbbbbbbbbbaa...",
+    ".aabbbbbbbbbbbbbbbbbbbbbbbbbbbbbaa...",
+    ".aaabbbbbbbbbbbbbbbbbbbbbbbbbbbaaa...",
+    "..aabbbbbbbbbbbbbbbbbbbbbbbbbbbaa....",
+    "cddddddddddddddddddddddddddddddddde..",
+    "cddddddddddddddddddddddddddddddddde..",
+    "cddddddddddddddddddddddddddddddddde..",
+    "cddddddddddddddddddddddddddddddddde..",
+    "cddddddddddddddddddddddddddddddddde..",
+    "cddddddddddddddddddddddddddddddddde..",
+    "cddddddddddddddddddddddddddddddddde..",
+    "cddddddddddddddddddddddddddddddddde..",
+    "cddddddddddddddddddddddddddddddddde..",
     ".....................................",
     ".....................................",
     "....................................."
@@ -2085,7 +2137,121 @@
      "PC Large Sail",
      29.5,
      32.5
+    ],
+    [
+     "Beached Cannon Explosion",
+     3.2,
+     17.3
+    ],
+    [
+     "Beached Cannon Explosion",
+     15.6,
+     19.4
+    ],
+    [
+     "Beached Cannon Explosion",
+     15.6,
+     19.6
+    ],
+    [
+     "Beached Cannon Explosion",
+     15.7,
+     17.9
     ]
+   ]
+  },
+  "Bilgewater's Galleon draining": {
+   "from": "realm-to-o2.pcapng at 1935,1590",
+   "half": 18,
+   "key": {
+    "a": "DWD Sand",
+    "b": "Crystal Cave Shallow Water",
+    "c": "GC Worm Goop"
+   },
+   "rows": [
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".............aaaaaaaaa...............",
+    "...........aaaaaaaaaaaaa.............",
+    ".........aaaaaaaaaaaaaaaaa...........",
+    ".......aaaaaaaaaaaaaaaaaaaaa.........",
+    "......aaaaaaaaaaaaaaaaaaaaaaa........",
+    ".....aaaaaaaaabbbbbbbaaaaaaaaa.......",
+    "....aaaaaaaabbbbbbbbbbbaaaaaaaa......",
+    "....aaaaaabbbbbbbbbbbbbbbaaaaaa......",
+    "...aaaaaabbbbbbcccccbbbbbbaaaaaa.....",
+    "...aaaaabbbbbcccccccccbbbbbaaaaa.....",
+    "..aaaaaabbbcccccccccccccbbbaaaaaa....",
+    "..aaaaabbbbcccccccccccccbbbbaaaaa....",
+    ".aaaaaabbbcccccccccccccccbbbaaaaaa...",
+    ".aaaaabbbbcccccccccccccccbbbbaaaaa...",
+    ".aaaaabbbcccccccccccccccccbbbaaaaa...",
+    ".aaaaabbbcccccccccccccccccbbbaaaaa...",
+    ".aaaaabbbcccccccccccccccccbbbaaaaa...",
+    ".aaaaabbbcccccccccccccccccbbbaaaaa...",
+    ".aaaaabbbcccccccccccccccccbbbaaaaa...",
+    ".aaaaabbbbcccccccccccccccbbbbaaaaa...",
+    ".aaaaaabbbcccccccccccccccbbbaaaaaa...",
+    "..aaaaabbbbcccccccccccccbbbbaaaaa....",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    "....................................."
+   ]
+  },
+  "Bilgewater's Galleon drained": {
+   "from": "realm-to-o2.pcapng at 1935,1590",
+   "half": 18,
+   "key": {
+    "a": "DWD Sand"
+   },
+   "rows": [
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".............aaaaaaaaa...............",
+    "...........aaaaaaaaaaaaa.............",
+    ".........aaaaaaaaaaaaaaaaa...........",
+    ".......aaaaaaaaaaaaaaaaaaaaa.........",
+    "......aaaaaaaaaaaaaaaaaaaaaaa........",
+    ".....aaaaaaaaaaaaaaaaaaaaaaaaa.......",
+    "....aaaaaaaaaaaaaaaaaaaaaaaaaaa......",
+    "....aaaaaaaaaaaaaaaaaaaaaaaaaaa......",
+    "...aaaaaaaaaaaaaaaaaaaaaaaaaaaaa.....",
+    "...aaaaaaaaaaaaaaaaaaaaaaaaaaaaa.....",
+    "..aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa....",
+    "..aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa....",
+    ".aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...",
+    ".aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...",
+    ".aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...",
+    ".aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...",
+    ".aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...",
+    ".aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...",
+    ".aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...",
+    ".aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...",
+    ".aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...",
+    "..aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa....",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    ".....................................",
+    "....................................."
    ]
   },
   "Goblin Patriarch": {
@@ -3471,6 +3637,350 @@
      "MV Tall Grass",
      22.5,
      0.5
+    ]
+   ]
+  },
+  "Artificial Slop": {
+   "from": "realm-events.pcapng at 1119,1367",
+   "half": 13,
+   "key": {
+    "a": "Lab Floor",
+    "b": "Slop Blue",
+    "c": "Slop Green",
+    "d": "Lab Grate Floor"
+   },
+   "rows": [
+    ".........aaaaaaaaa.........",
+    ".......aaaaabbbaaaaa.......",
+    ".....aaaaaabbbbbaaaaaa.....",
+    "....aaaaaaabbbbbaaaaaaa....",
+    "...aaaaaaaabbbbbaaaaaaaa...",
+    "..aaaaaaaaaabbbaaaaaaabba..",
+    "..abbbaaaaaaaaaaaaaaaabba..",
+    ".aabbbaaaaaaaaaaaaaaaaaaaa.",
+    ".aabbbaaaaaaaaaaacccaaaaaa.",
+    "aaaaaaaaaaaaaaaaacccaaaaaaa",
+    "aaaaaaaaaccaaaaaacccaaaaaaa",
+    "aaaaaaaaaccaaaaaaaaaaaabbaa",
+    "aaaaaaaaaaaaaaaaaaaaaaabbaa",
+    "aaaaaaaaaaaaadaaaaaaaaaaaaa",
+    "accaaaaaaaaaaaaaaaaaaaaaaaa",
+    "accaaaaaaaaaaaaabbaaaaaaaaa",
+    "aaaaaaabbbaaaaaabbaaaaaaaaa",
+    "aaaaaaabbbaaaaaaaaaaaaaaaaa",
+    ".aaaaaabbbaaaaaaaaaaacccaa.",
+    ".aaaaaaaaaaaaaaaaaaaacccaa.",
+    "..accaaaaaaaaaaaaaaaaccca..",
+    "..accaaaaaaacccaaaaaaaaaa..",
+    "...aaaaaaaacccccaaaaaaaa...",
+    "....aaaaaaacccccaaaaaaa....",
+    ".....aaaaaacccccaaaaaa.....",
+    ".......aaaaacccaaaaa.......",
+    ".........aaaaaaaaa........."
+   ]
+  },
+  "AI Alien Reactor ash 1": {
+   "from": "realm-abandonedcity.pcapng at 963,1300",
+   "half": 12,
+   "key": {
+    "a": "AI Alien Ashen Ground",
+    "b": "AI Alien Burnt Ground",
+    "c": "AI Alien Ashen Crater 1 BL",
+    "d": "AI Alien Ashen Crater 2 TL",
+    "e": "AI Alien Ashen Crater 2 TR",
+    "f": "AI Alien Ashen Crater 2 BL",
+    "g": "AI Alien Ashen Crater 2 BR",
+    "h": "AI Alien Ashen Crater 1 TL",
+    "i": "AI Alien Ashen Crater 1 TR",
+    "j": "AI Alien Ashen Crater 1 BR",
+    "k": "AI Alien Ashen Crater 3 TL",
+    "l": "AI Alien Ashen Crater 3 TR",
+    "m": "AI Alien Ashen Crater 3 BL",
+    "n": "AI Alien Ashen Crater 3 BR"
+   },
+   "rows": [
+    "..........aa..a..........",
+    ".......b.a.a.a..a........",
+    "..b...bb.aaaaaac.a.......",
+    "...b.b.baaaaaaaaa..a.a...",
+    "...bbbbbbbaaadeaaaa......",
+    "..b.bbbbbbbaafgaaaaa.b...",
+    "..b.bbbbbbbaaaaaaaab..b..",
+    ".b.bbbbbbbaaaaaaabbbb....",
+    "a.cabbbbbaaaaabbbbbbb..b.",
+    "a.aaaabbaaaabbbbbbbbbb...",
+    ".aahiaaaaaabbbbbbbbbbb.b.",
+    "..acjaaaaaabbbbbbbbbbb..b",
+    "a.aaaabaaaabbbbbbbbbbb.b.",
+    "..aaabbbaaaabbbbbbbbbbb.b",
+    "b.bbbbbbbaaabbbbbbbbbb...",
+    "...bbbbbbaaaabbbbbbbb....",
+    ".bbbbbbbaaaaaabbbbbaaa...",
+    "b...bbbbaaklaabbbbaa..a..",
+    "...bbbbbbamnaabbbbaa.....",
+    "..b..bbbbaaaaaabbaaaa....",
+    "...b..bbbbaaaaaaaa.a.....",
+    ".....b.b.baaaaaa..a.a....",
+    "...b..bb..aa.a..a........",
+    ".........a..a.a..........",
+    "........................."
+   ],
+   "objects": [
+    [
+     "AI Alien Destroyed Props Big",
+     7.5,
+     19.5
+    ],
+    [
+     "AI Alien Destroyed Props Small",
+     6.5,
+     18.5
+    ],
+    [
+     "AI Alien Ashen Tree Small",
+     12.5,
+     19.5
+    ],
+    [
+     "AI Alien Rocks Small",
+     5.5,
+     17.5
+    ],
+    [
+     "AI Alien Destroyed Props Big",
+     16.5,
+     18.5
+    ],
+    [
+     "AI Alien Destroyed Props Big",
+     4.5,
+     15.5
+    ],
+    [
+     "AI Alien Destroyed Props Big",
+     6.5,
+     15.5
+    ],
+    [
+     "AI Alien Destroyed Props Big",
+     15.5,
+     16.5
+    ],
+    [
+     "AI Alien Rocks Small",
+     19.5,
+     14.5
+    ],
+    [
+     "AI Alien Destroyed Props Small",
+     17.5,
+     14.5
+    ],
+    [
+     "AI Alien Destroyed Props Small",
+     20.5,
+     12.5
+    ],
+    [
+     "AI Alien Destroyed Props Big",
+     18.5,
+     12.5
+    ],
+    [
+     "AI Alien Rocks Small",
+     16.5,
+     10.5
+    ],
+    [
+     "AI Alien Destroyed Props Small",
+     18.5,
+     9.5
+    ],
+    [
+     "AI Alien Ashen Tree Small",
+     17.5,
+     4.5
+    ],
+    [
+     "AI Alien Destroyed Props Big",
+     8.5,
+     5.5
+    ],
+    [
+     "AI Alien Destroyed Props Big",
+     7.5,
+     6.5
+    ],
+    [
+     "AI Alien Rocks Small",
+     6.5,
+     8.5
+    ],
+    [
+     "AI Alien Destroyed Props Small",
+     5.5,
+     6.5
+    ],
+    [
+     "AI Alien Ashen Tree Small",
+     4.5,
+     12.5
+    ]
+   ]
+  },
+  "AI Alien Reactor ash 2": {
+   "from": "more realm gameplay.pcapng at 1129,1190",
+   "half": 12,
+   "key": {
+    "a": "AI Alien Burnt Ground",
+    "b": "AI Alien Ashen Ground",
+    "c": "AI Alien Ashen Crater 1 BL",
+    "d": "AI Alien Ashen Crater 2 TL",
+    "e": "AI Alien Ashen Crater 2 TR",
+    "f": "AI Alien Ashen Crater 3 BL",
+    "g": "AI Alien Ashen Crater 3 BR",
+    "h": "AI Alien Ashen Crater 4 TL",
+    "i": "AI Alien Ashen Crater 4 TR",
+    "j": "AI Alien Ashen Crater 4 BL",
+    "k": "AI Alien Ashen Crater 4 BR"
+   },
+   "rows": [
+    "..........ab..b..........",
+    ".......b.b.b.b..b........",
+    "..b...bb.abbbbbc.b.......",
+    "...b.b.bbbbabbbbb..b.b...",
+    "...bbbbbbabbbbbbbbb......",
+    "..b.bbbbbbbbbbbbbbbb.b...",
+    "..b.bbaababbbbbbbbbb..b..",
+    ".b.bbaaaabbbbbdebbbbb....",
+    "b.cbbaaabbbbbbfgbbbbb..b.",
+    "b.bbbaabbbbbbbbbbbbbbb...",
+    ".bbbbbbbbbbbbbbbbbbbbb.b.",
+    "..bbbbbbbbbbbbbaabbbbb..b",
+    "b.bbbbbbbbbbbbaaaabbbb.b.",
+    "..bbbbbhibbbbbaaaabbbbb.b",
+    "b.bbbbbjkbbbbbbaabbbbb...",
+    "...bbbbbbbbbbabbbbbbb....",
+    ".bbbbbbbbbbbbbbbbbbbbb...",
+    "b...bbbbbbbbbbabbbbb..b..",
+    "...bbbbbbbbbabbbbbbb.....",
+    "..b..bbbbbbbbbbbbbbbb....",
+    "...b..bbbbbbbbbbbb.b.....",
+    ".....b.b.bbbbbbb..b.b....",
+    "...b..bb..bb.b..b........",
+    ".........b..b.b..........",
+    "........................."
+   ],
+   "objects": [
+    [
+     "AI Alien Ashen Tree Small",
+     3.5,
+     18.5
+    ],
+    [
+     "AI Alien Ashen Tree Big",
+     3.5,
+     14.5
+    ],
+    [
+     "AI Alien Ashen Tree Big",
+     3.5,
+     10.5
+    ],
+    [
+     "AI Alien Ashen Tree Big",
+     6.5,
+     18.5
+    ],
+    [
+     "AI Alien Ashen Tree Small",
+     5.5,
+     11.5
+    ],
+    [
+     "AI Alien Destroyed Props Small",
+     5.5,
+     7.5
+    ],
+    [
+     "AI Alien Ashen Tree Small",
+     9.5,
+     17.5
+    ],
+    [
+     "AI Alien Ashen Tree Small",
+     10.5,
+     20.5
+    ],
+    [
+     "AI Alien Ashen Stump Small",
+     7.5,
+     7.5
+    ],
+    [
+     "AI Alien Ashen Tree Big",
+     7.5,
+     4.5
+    ],
+    [
+     "AI Alien Ashen Stump Small",
+     14.5,
+     17.5
+    ],
+    [
+     "AI Alien Ashen Tree Big",
+     10.5,
+     2.5
+    ],
+    [
+     "AI Alien Ashen Tree Big",
+     15.5,
+     20.5
+    ],
+    [
+     "AI Alien Ashen Tree Small",
+     14.5,
+     3.5
+    ],
+    [
+     "AI Alien Destroyed Props Small",
+     17.5,
+     13.5
+    ],
+    [
+     "AI Alien Ashen Tree Big",
+     17.5,
+     5.5
+    ],
+    [
+     "AI Alien Ashen Tree Big",
+     18.5,
+     18.5
+    ],
+    [
+     "AI Alien Ashen Stump Small",
+     18.5,
+     7.5
+    ],
+    [
+     "AI Alien Ashen Stump Small",
+     16.5,
+     1.5
+    ],
+    [
+     "AI Alien Ashen Tree Big",
+     20.5,
+     15.5
+    ],
+    [
+     "AI Alien Ashen Tree Big",
+     19.5,
+     9.5
+    ],
+    [
+     "AI Alien Ashen Tree Small",
+     23.5,
+     10.5
     ]
    ]
   }

@@ -109,7 +109,8 @@ namespace wServer
                             ": stop the servers and run tools/typeids/migrate-db.ps1 -Database <this database> -Apply");
                 }
                 catch (Exception ex) { log.Error("The class number check (#710) failed", ex); }
-                if (Settings.GetValue<bool>("warmup", "true")) Warmup.Run();
+                if (Settings.GetValue<bool>("warmup", "true"))
+                    try { Warmup.Run(); } catch (Exception ex) { log.Error("Warm-up failed", ex); }
                 WorldDrain.ClearStaleRequest();
                 manager.Run();
 
@@ -177,4 +178,4 @@ namespace wServer
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

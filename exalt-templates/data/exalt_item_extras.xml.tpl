@@ -1875,6 +1875,7 @@
   <!--@exalt ItemExtra id="Treacherous Trout Bard Skin" type="0x24a2" from="equipSkins" sha="1fe6a729" -->
   <!--@exalt ItemExtra id="Wandering Spellcaster Bard Skin" type="0x24a4" from="equipSkins" sha="f371e05a" -->
   <!--@exalt ItemExtra id="Slime Bard Skin" type="0x24a6" from="equipSkins" sha="b414b841" -->
+  <!--@exalt ItemExtra id="Stone Bard Skin" type="0x24b2" from="equipSkins" sha="d03de569" -->
   <!--@exalt ItemExtra id="Western Miguel Rogue Skin" type="0x24b4" from="equipSkins" sha="a72ed857" -->
   <!--@exalt ItemExtra id="Mini Angelic Bard Skin" type="0x24b6" from="equipSkins" sha="615d3d46" -->
   <!--@exalt ItemExtra id="Fire Flower Samurai Skin" type="0x24b8" from="equipSkins" sha="133855ae" -->
@@ -2082,6 +2083,7 @@
   <!--@exalt ItemExtra id="Grog" type="0x2804" from="equip" sha="054b9107" -->
   <!--@exalt ItemExtra id="Cranberry Punch" type="0x2805" from="equip" sha="1a41be01" -->
   <!--@exalt ItemExtra id="Demon Frog Pet Stone" type="0x2806" from="pets" sha="1b791bf6" -->
+  <!--@exalt ItemExtra id="Stone Samurai Skin" type="0x280e" from="equipSkins" sha="8238ac2a" -->
   <!--@exalt ItemExtra id="Mace of the Celestial Forest" type="0x2833" from="forgeProperties" sha="3eaf0209" -->
   <!--@exalt ItemExtra id="Hivemind Mace" type="0x283f" from="forgeProperties" sha="4d177faa" -->
   <!--@exalt ItemExtra id="Incubation Mace" type="0x2840" from="forgeProperties" sha="737501b2" -->
@@ -2852,6 +2854,20 @@
   <!--@exalt ItemExtra id="Guerilla Archer Skin" type="0x4bf1" from="equipSkins" sha="1562430a" -->
   <!--@exalt ItemExtra id="Ordinary Box Rogue Skin" type="0x4bf2" from="equipSkins" sha="edfa8780" -->
   <!--@exalt ItemExtra id="Lifeguard Priest Skin" type="0x4bf3" from="equipSkins" sha="be221d8c" -->
+  <!--@exalt ItemExtra id="Stone Rogue Skin" type="0x4bf4" from="equipSkins" sha="db1468d9" -->
+  <!--@exalt ItemExtra id="Stone Archer Skin" type="0x4bf5" from="equipSkins" sha="1feb57fb" -->
+  <!--@exalt ItemExtra id="Stone Wizard Skin" type="0x4bf6" from="equipSkins" sha="7b3a3eff" -->
+  <!--@exalt ItemExtra id="Stone Priest Skin" type="0x4bf7" from="equipSkins" sha="d1f24e6a" -->
+  <!--@exalt ItemExtra id="Stone Warrior Skin" type="0x4bf8" from="equipSkins" sha="fbc9bb63" -->
+  <!--@exalt ItemExtra id="Stone Knight Skin" type="0x4bf9" from="equipSkins" sha="0f3b4f2e" -->
+  <!--@exalt ItemExtra id="Stone Paladin Skin" type="0x4bfa" from="equipSkins" sha="e65df5e6" -->
+  <!--@exalt ItemExtra id="Stone Assassin Skin" type="0x4bfb" from="equipSkins" sha="758edf6f" -->
+  <!--@exalt ItemExtra id="Stone Necromancer Skin" type="0x4bfc" from="equipSkins" sha="bd888aa8" -->
+  <!--@exalt ItemExtra id="Stone Huntress Skin" type="0x4bfd" from="equipSkins" sha="39c74bd2" -->
+  <!--@exalt ItemExtra id="Stone Mystic Skin" type="0x4bfe" from="equipSkins" sha="d00f7c47" -->
+  <!--@exalt ItemExtra id="Stone Trickster Skin" type="0x4bff" from="equipSkins" sha="5e30aba2" -->
+  <!--@exalt ItemExtra id="Stone Sorcerer Skin" type="0x4c00" from="equipSkins" sha="292b2d5a" -->
+  <!--@exalt ItemExtra id="Stone Ninja Skin" type="0x4c01" from="equipSkins" sha="c274b65f" -->
   <!--@exalt ItemExtra id="Voodoo Magus Necromancer Skin" type="0x4c02" from="equipSkins" sha="a491fd3e" -->
   <!--@exalt ItemExtra id="Mini Stone Oryx Pet Stone" type="0x4c07" from="pets" sha="dfcd059b" -->
   <!--@exalt ItemExtra id="Mini Gigacorn Pet Stone" type="0x4c0a" from="pets" sha="641dd7c8" -->
@@ -5967,4 +5983,4 @@
   <!--@exalt ItemExtra id="Tome of Purification Shiny" type="0xffee" from="forgeProperties" sha="969c3dce" -->
   <!--@exalt ItemExtra id="Kendo Stick Shiny" type="0xfffb" from="equip" sha="5d6660b1" -->
 </ItemExtras>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

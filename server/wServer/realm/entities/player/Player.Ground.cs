@@ -62,6 +62,10 @@ namespace wServer.realm.entities
                         foreach (var eff in tileDesc.GroundEffects)
                             ApplyConditionEffect(new ConditionEffect { Effect = eff.Effect, DurationMS = eff.DurationMS });
                 }
+                if (tileDesc.GroundRemoves.Length > 0 && !Paused && !exitAccepted)
+                    foreach (var c in tileDesc.GroundRemoves)
+                        if (HasConditionEffect(ConditionEffect.Flag(c)))
+                            ApplyConditionEffect(new ConditionEffect { Effect = c, DurationMS = 0 });
 
                 if (tileDesc.Damaging && time.tickTimes - lastGroundDamage >= 500 &&
                     !Paused && !exitAccepted && !HasConditionEffect(ConditionEffects.Invincible))
@@ -81,4 +85,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

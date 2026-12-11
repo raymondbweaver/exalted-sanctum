@@ -67,6 +67,7 @@ namespace wServer.realm.worlds
             public HeroChoice Choice;
             public Fight Fight;
             public string Refused;
+            public List<int> NoSpawn;
             public Dictionary<IntPoint, WmapTile> Under = new Dictionary<IntPoint, WmapTile>(new IntPointComparer());
         }
 
@@ -142,6 +143,8 @@ namespace wServer.realm.worlds
                 groundProps = g.props;
             }
             var dat = world.Manager.GameData;
+            var walls = new HashSet<int>();
+            int bx0 = int.MaxValue, by0 = int.MaxValue, bx1 = int.MinValue, by1 = int.MinValue;
             foreach (object[] g in groundTiles ?? new object[0][])
             {
                 ushort ground;
@@ -154,6 +157,8 @@ namespace wServer.realm.worlds
                 tile.ObjType = 0;
                 world.Map[x, y] = tile;
                 tiles++;
+                bx0 = Math.Min(bx0, x); by0 = Math.Min(by0, y); bx1 = Math.Max(bx1, x); by1 = Math.Max(by1, y);
+                if (floorTypes != null && floorTypes.Contains(ground)) walls.Add(x << 16 | y);
             }
             foreach (object[] o in groundProps ?? new object[0][])
             {
@@ -167,7 +172,12 @@ namespace wServer.realm.worlds
                 if (tile.ObjId == 0) tile.ObjId = world.GetNextEntityId();
                 world.Map[x, y] = tile;
                 props++;
+                bx0 = Math.Min(bx0, x); by0 = Math.Min(by0, y); bx1 = Math.Max(bx1, x); by1 = Math.Max(by1, y);
+                ObjectDesc pd;
+                if (dat.ObjectDescs.TryGetValue(kind, out pd) && (pd.FullOccupy || pd.OccupySquare || pd.EnemyOccupySquare || pd.Class == "Wall"))
+                    walls.Add(x << 16 | y);
             }
+            r.NoSpawn = KeepSpawnsOff(world, walls, bx0, by0, bx1, by1);
         }
 
         private static readonly Random aroundRand = new Random();
@@ -195,6 +205,7 @@ namespace wServer.realm.worlds
 
         private static void Unlay(World world, Rolled r)
         {
+            ClearSpawnsOff(world, r.NoSpawn);
             foreach (var kv in r.Under)
             {
                 WmapTile tile = kv.Value.Clone();
@@ -358,4 +369,4 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

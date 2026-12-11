@@ -370,7 +370,7 @@ namespace ExaltedSanctum.Game
             {
                 var o = i < n ? world.Objects[i] : far[i - n];
                 if (i >= n && world.Find(o.Id) != o) continue;
-                if (o == me || o == quest || o.Info == null || o.Info.IsPlayer || o.Info.NoMiniMap || o.Dead || o.StyleOffMap) continue;
+                if (o == me || o == quest || o.Info == null || o.Info.IsPlayer || o.Info.NoMiniMap || o.Dead || o.Unseen || o.StyleOffMap) continue;
                 if (o.Info.Class == "Beacon") continue;
                 if (o.Info.MiniIcon.Length > 0 && (!o.Info.IsEnemy || !dark) && DrawIcon(o, panel, cx, cy, s)) continue;
                 if (IsWall(o.Info)) continue;
@@ -437,4 +437,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

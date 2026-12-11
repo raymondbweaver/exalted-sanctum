@@ -277,6 +277,10 @@ namespace wServer.realm
             return best;
         }
 
+        public int ChunksWide { get { return cW; } }
+        public int ChunksHigh { get { return cH; } }
+        public CollisionNode<T> Chunk(int cx, int cy) { return chunks[cx, cy]; }
+
         public bool AnyWithin(float x, float y, float range, T except)
         {
             int xl = Math.Max(0, (int) (x - range)/CHUNK_SIZE), xh = Math.Min(cW - 1, (int) (x + range)/CHUNK_SIZE);
@@ -360,4 +364,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

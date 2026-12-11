@@ -204,18 +204,22 @@ namespace wServer.logic.behaviors
             }
             if (f.Phase == Phase.Asleep)
             {
-                if (f.Ms >= f.FlashNext)
-                {
-                    f.FlashNext = f.Ms + 800;
-                    NestFire.Flash(host, 0x2b47fe, 0.8, 1);
-                }
+                Pulse(host, f);
                 return;
             }
+            if (f.Held && f.PhaseMs >= 1000) Pulse(host, f);
             double end = Ends[(int)f.Phase];
             boss.HpFloor = end > 0 ? (int)Math.Ceiling(boss.MaxHP * end) : 0;
             if (end > 0 && boss.HP <= boss.HpFloor) Next(host, f, time);
             SupportTick(host, f, time);
             for (int i = 0; i < f.Rhythms.Count; i++) f.Rhythms[i].Run(f.PhaseMs);
+        }
+
+        private static void Pulse(Entity host, Fight f)
+        {
+            if (f.Ms < f.FlashNext) return;
+            f.FlashNext = f.Ms - f.FlashNext < 810 ? f.FlashNext + 810 : f.Ms + 810;
+            NestFire.Flash(host, 0x2b47fe, 0.8, 1);
         }
 
         private static void Hold(Entity host, Fight f)
@@ -407,4 +411,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

@@ -477,9 +477,9 @@
     <Group>Heros</Group>
     <Enemy />
     <Class>Character</Class>
-    <Texture>
-      <File>lofiChar16x16</File><Index>0x42</Index>
-    </Texture>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File><Index>0x6</Index>
+    </AnimatedTexture>
     <HitSound>monster/cyclops_hit</HitSound>
     <DeathSound>monster/cyclops_death</DeathSound>
     <Size>120</Size>
@@ -535,7 +535,7 @@
     <Enemy />
     <Class>Character</Class>
     <AnimatedTexture>
-      <File>chars8x8rHero2</File><Index>0x04</Index>
+      <File>Rookie_8x8</File><Index>0x23</Index>
     </AnimatedTexture>
     <HitSound>monster/cyclops_hit</HitSound>
     <DeathSound>monster/cyclops_death</DeathSound>
@@ -555,7 +555,7 @@
     <Enemy />
     <Class>Character</Class>
     <AnimatedTexture>
-      <File>chars8x8rHero2</File><Index>0x05</Index>
+      <File>Rookie_8x8</File><Index>0x22</Index>
     </AnimatedTexture>
     <HitSound>monster/cyclops_hit</HitSound>
     <DeathSound>monster/cyclops_death</DeathSound>
@@ -595,7 +595,7 @@
     <Enemy />
     <Class>Character</Class>
     <AnimatedTexture>
-      <File>chars8x8rHero2</File><Index>0x07</Index>
+      <File>Rookie_8x8</File><Index>0x21</Index>
     </AnimatedTexture>
     <HitSound>monster/cyclops_hit</HitSound>
     <DeathSound>monster/cyclops_death</DeathSound>
@@ -646,7 +646,7 @@
     <Enemy />
     <Class>Character</Class>
     <AnimatedTexture>
-      <File>chars8x8rBeach</File><Index>8</Index>
+      <File>exaltChars8x8rBeach</File><Index>9</Index>
     </AnimatedTexture>
     <HitSound>monster/chicken_hit</HitSound>
     <DeathSound>monster/chicken_death</DeathSound>
@@ -684,7 +684,7 @@
     <Enemy />
     <Class>Character</Class>
     <AnimatedTexture>
-      <File>chars8x8rBeach</File><Index>6</Index>
+      <File>exaltChars8x8rBeach</File><Index>6</Index>
     </AnimatedTexture>
     <HitSound>monster/pirates_hit</HitSound>
     <DeathSound>monster/pirates_death</DeathSound>
@@ -935,4 +935,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

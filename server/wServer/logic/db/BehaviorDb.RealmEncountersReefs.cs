@@ -340,7 +340,23 @@ namespace wServer.logic
                     new State("Gone", new Suicide())
                     )
             )
+            .Init("New Beach Bum",
+                new State(
+                    new SpawnOnDeath("Beachzone Portal", 1),
+                    new State("Lazy",
+                        new StayCloseToSpawn(0.2, 4),
+                        new Wander(0.2),
+                        new HpLessTransition(0.25, "Flee")
+                        ),
+                    new State("Flee",
+                        new Prioritize(
+                            new StayBack(0.6, 10),
+                            new Wander(0.2)
+                            )
+                        )
+                    )
+            )
             ;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

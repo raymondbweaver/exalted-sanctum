@@ -15,6 +15,13 @@ namespace wServer.realm.commands
     {
         public SpawnCommand() : base("spawn", 7) { }
 
+        internal static string Refusal(Player player)
+        {
+            if (player.Owner is worlds.Nexus) return "You cannot spawn in the Nexus.";
+            if (player.Owner is worlds.Market) return "You cannot spawn in the Grand Bazaar.";
+            return null;
+        }
+
         protected override bool Process(Player player, RealmTime time, string args)
         {
             int index = args.IndexOf(' ');
@@ -33,6 +40,12 @@ namespace wServer.realm.commands
                 || !player.Manager.GameData.ObjectDescs.ContainsKey(objType) && !player.Manager.GameData.Portals.ContainsKey(objType))
             {
                 player.SendError("Unknown entity!");
+                return false;
+            }
+            string refused = Refusal(player);
+            if (refused != null)
+            {
+                player.SendError(refused);
                 return false;
             }
 
@@ -73,7 +86,19 @@ namespace wServer.realm.commands
 
     internal class ToggleEffCommand : Command
     {
-        public ToggleEffCommand() : base("eff", 7) { }
+        public ToggleEffCommand() : base("eff", 0) { }
+        public override bool LogsText { get { return true; } }
+
+        private static IEnumerable<string> ConditionLines()
+        {
+            var line = new StringBuilder("Conditions: ");
+            foreach (string name in Enum.GetNames(typeof(ConditionEffectIndex)).Where(n => n != "Nothing"))
+            {
+                if (line.Length > 150) { yield return line.ToString().TrimEnd(',', ' '); line.Clear(); }
+                line.Append(name).Append(", ");
+            }
+            yield return line.ToString().TrimEnd(',', ' ');
+        }
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
@@ -83,11 +108,13 @@ namespace wServer.realm.commands
             ConditionEffectIndex effect;
             if (!ConditionEffect.TryParse(args, out effect))
             {
-                player.SendError("Invalid effect!");
+                player.SendHelp(string.IsNullOrWhiteSpace(args) ? "Usage: /eff <condition>: puts the condition on you, or takes it off again." : "No condition named " + args + ".");
+                foreach (string line in ConditionLines()) player.SendHelp(line);
                 return false;
             }
             if (who != null)
             {
+                if (player.Client.Account.Rank < 7) { player.SendError("Only an admin may put a condition on another player"); return false; }
                 var target = player.Owner.GetUniqueNamedPlayer(who);
                 if (target == null) { player.SendError("Unable to find player: " + who); return false; }
                 player = target;
@@ -223,7 +250,8 @@ namespace wServer.realm.commands
 
     internal class GiveCommand : Command
     {
-        public GiveCommand() : base("give", 7) { }
+        public GiveCommand() : base("give", 0) { }
+        public override bool LogsText { get { return true; } }
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
@@ -685,8 +713,11 @@ namespace wServer.realm.commands
         {
         }
 
+        protected override bool OpenBelowRank(Player player) { return true; }
+
         protected override bool Process(Player player, RealmTime time, string args)
         {
+            if (!HasPermission(player)) return BazaarKick.Kick(player, args);
             int maxRank = MaxTargetRank(player);
             foreach (Client i in player.Manager.Clients.Values.Where(_ => _.Account.Name.EqualsIgnoreCase(args) && _.Account.Rank <= maxRank))
             {
@@ -1548,4 +1579,4 @@ namespace wServer.realm.commands
     }
 #endif
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

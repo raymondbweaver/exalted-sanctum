@@ -65,10 +65,12 @@ namespace wServer.logic.behaviors
                     {
                         Status = CycleStatus.InProgress;
                         vect.Normalize();
+                        float dx = vect.X, dy = vect.Y;
+                        if (!ChaseCrowd.Clear(host, host.GetSpeed(speed)*(LogicTicker.ExaltTickMs/1000f), time.tickTimes, ref dx, ref dy)) dx = dy = 0;
                         float dist = host.GetSpeed(speed)*(time.thisTickTimes/1000f);
-                        host.ValidateAndMove(host.X + vect.X*dist, host.Y + vect.Y*dist);
+                        host.ValidateAndMove(host.X + dx*dist, host.Y + dy*dist);
                         host.UpdateCount++;
-                        held.Stepping = true; held.StepAt = time.tickTimes; held.Dx = vect.X; held.Dy = vect.Y;
+                        held.Stepping = true; held.StepAt = time.tickTimes; held.Dx = dx; held.Dy = dy;
                     }
                     else
                     {
@@ -103,4 +105,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

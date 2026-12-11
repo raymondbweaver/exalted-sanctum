@@ -5,15 +5,19 @@ namespace wServer.logic.behaviors
 {
     internal class CornerHop : CycleBehavior
     {
+        public enum First { Nearest, Random, NotNearest }
+
         private readonly float speed, half;
         private readonly ushort anchor;
+        private readonly First first;
 
         private class HopState { public int Corner = -1; }
 
-        public CornerHop(double speed, double half, string anchor)
+        public CornerHop(double speed, double half, string anchor, First first = First.Nearest)
         {
             this.speed = (float)speed;
             this.half = (float)half;
+            this.first = first;
             this.anchor = BehaviorDb.InitGameData.IdToObjectType[anchor];
         }
 
@@ -31,12 +35,16 @@ namespace wServer.logic.behaviors
             if (a == null) return;
             if (s.Corner < 0)
             {
+                int nearest = 0;
                 double best = double.MaxValue;
                 for (int c = 0; c < 4; c++)
                 {
                     double d = Dist(host, a, c);
-                    if (d < best) { best = d; s.Corner = c; }
+                    if (d < best) { best = d; nearest = c; }
                 }
+                s.Corner = first == First.Random ? Random.Next(4)
+                    : first == First.NotNearest ? (nearest + 1 + Random.Next(3)) % 4
+                    : nearest;
             }
             float tx = CornerX(a, s.Corner), ty = CornerY(a, s.Corner);
             float dx = tx - host.X, dy = ty - host.Y, dist = (float)Math.Sqrt(dx * dx + dy * dy);
@@ -62,4 +70,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

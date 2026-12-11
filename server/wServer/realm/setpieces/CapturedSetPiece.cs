@@ -5,11 +5,12 @@ namespace wServer.realm.setpieces
 {
     internal class CapturedSetPiece : ISetPiece
     {
-        private readonly string boss;
+        private readonly string boss, kind;
 
-        public CapturedSetPiece(string boss)
+        public CapturedSetPiece(string piece, string kind = null)
         {
-            this.boss = boss;
+            boss = piece;
+            this.kind = kind ?? piece;
         }
 
         public int Size
@@ -25,10 +26,10 @@ namespace wServer.realm.setpieces
                 x = pos.X + 2.5;
                 y = pos.Y + 2.5;
             }
-            Entity e = Entity.Resolve(world.Manager, boss);
+            Entity e = Entity.Resolve(world.Manager, kind);
             e.Move((float) x, (float) y);
             world.EnterWorld(e);
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

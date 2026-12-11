@@ -97,7 +97,7 @@ namespace ExaltedSanctum.Game
                 OwnMpFor(me);
                 me.Stats[StatsType.MP] = ownMp.Spend(Stat(me, StatsType.MP), AbilityCost(used), Time.time);
             }
-            NoteUsed(used, slot, ItemAt(slot));
+            if (slot == 1 || !StatsAllMaxed(me, used)) NoteUsed(used, slot, ItemAt(slot));
             NotePress(slot, used);
             if (slot == 1 && used != null && used.Dash != null) StartChannel(used);
         }
@@ -259,6 +259,8 @@ namespace ExaltedSanctum.Game
 
         public void ActivateBackpackSlot(int k, Vector2 myPos) { ActivateSlot(PackFirst + k, myPos); }
 
+        public void ActivateTabSlot(int k, Vector2 myPos) { var me = host.Me; ActivateSlot(TabFirst(me != null && inventoryTab < TabCount(me) ? inventoryTab : 0) + k, myPos); }
+
         public void ActivateSlot(int slot, Vector2 myPos, bool shift = false)
         {
             var me = host.Me;
@@ -269,8 +271,11 @@ namespace ExaltedSanctum.Game
             if (shift && IsBag(slot) && item.Consumable) { UseSlot(slot, myPos); return; }
             if (IsBag(slot) || IsVault(slot))
             {
+                int quick = StackingQuickSlot(me, slot);
+                if (quick >= 0) { FillQuickSlot(me, myPos, slot, quick); return; }
                 int free = FreeCarriedSlot(me);
                 if (free >= 0) { SwapSlots(me, myPos, slot, free); return; }
+                if (IsBag(slot) && item.Consumable) { UseSlot(slot, myPos); return; }
                 AudioManager.Play("error");
                 return;
             }
@@ -322,8 +327,16 @@ namespace ExaltedSanctum.Game
             }
             else if (e.type == EventType.MouseUp && e.button == 0 && dragQuick >= 0)
             {
-                int target = SlotAt(mouse);
-                if (IsCarried(target) || InventoryBox.Contains(mouse))
+                int target = SlotAt(mouse), quick = QuickAt(mouse);
+                if (quick >= 0)
+                {
+                    if (quick != dragQuick) MoveQuickStack(me, myPos, dragQuick, quick);
+                }
+                else if (target < 0 && mouse.x < 0 && !OverChestWindow(mouse))
+                {
+                    DropQuickSlot(me, dragQuick);
+                }
+                else if (IsCarried(target) || InventoryBox.Contains(mouse))
                 {
                     int to = QuickDropSlot(me, target);
                     if (to >= 0) EmptyQuickSlot(me, myPos, dragQuick, to);
@@ -390,6 +403,7 @@ namespace ExaltedSanctum.Game
                 else if (target < 0 && mouse.x < 0 && !IsBag(dragSlot) && !IsVault(dragSlot))
                 {
                     host.Send(new InvDropPacket { Slot = MakeSlot(dragSlot) });
+                    ForgetUse(dragSlot, -1);
                     AudioManager.Play("inventory_move_item");
                     me.Stats[SlotStat(IndexIn(dragSlot))] = -1;
                 }
@@ -677,7 +691,7 @@ namespace ExaltedSanctum.Game
             equipShown[slot] = item;
         }
 
-        private void Icon(Rect r, int itemType, ItemDataInfo custom = null, int equipSlot = -1, bool? content = null)
+        private void Icon(Rect r, int itemType, ItemDataInfo custom = null, int equipSlot = -1, bool? content = null, float labelFloor = 0f)
         {
             ObjectInfo info;
             if (itemType <= 0 || itemType == 0xffff || !data.Objects.TryGetValue(itemType, out info) || !info.Texture.IsValid) return;
@@ -706,8 +720,14 @@ namespace ExaltedSanctum.Game
                 HudArt.Text(new Rect(r.x + 5f * k, r.y + 6f * k, 34f * k, 12f * k), UiNumbers.Of(info.Quantity), 16f * k, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Numbers);
             }
             int rarity = custom == null ? 0 : TipRarity(info, custom);
-            bool tierShown = rarity == 0 && r.width >= 30f && !info.Consumable && info.SlotType > 0 && info.SlotType != 10;
-            if (tierShown && content.HasValue)
+            bool tierShown = rarity == 0 && (r.width >= 30f || labelFloor > 0f) && !info.Consumable && info.SlotType > 0 && info.SlotType != 10;
+            if (tierShown && content.HasValue && labelFloor > 20f * r.width / 48f)
+            {
+                float u = labelFloor / 12f;
+                var label = new Rect(r.xMax - 0.19f * u - 48f * u, r.yMax - 4.75f * u - 9f * u, 48f * u, 18f * u);
+                HudArt.Text(label, TierBadge(info), labelFloor, TierColor(info), TextAnchor.MiddleRight, HudArt.Look.Numbers);
+            }
+            else if (tierShown && content.HasValue)
             {
                 float k = r.width / 48f;
                 var label = content.Value ? new Rect(r.x + 8.4f * k, r.y + 32f * k, 34f * k, 12f * k) : new Rect(r.x + 9.16f * k, r.y + 34f * k, 33.68f * k, 12f * k);
@@ -796,6 +816,18 @@ namespace ExaltedSanctum.Game
             return held <= 0 || me.QuickCounts[k] <= 0 || held == itemType && me.QuickCounts[k] < item.QuickslotMax;
         }
 
+        private int StackingQuickSlot(WorldObject me, int slot)
+        {
+            ObjectInfo item;
+            int itemType = ItemAt(slot);
+            if (!data.Objects.TryGetValue(itemType, out item) || !item.Consumable || item.QuickslotMax <= 0) return -1;
+            var d = DataAt(slot);
+            if (d != null && (d.Soulbound || d.MultiUse || d.Doses > 0)) return -1;
+            for (int k = 0; k < QuickOpen(me); k++)
+                if (QuickType(me, k) == itemType && me.QuickCounts[k] > 0 && me.QuickCounts[k] < item.QuickslotMax) return k;
+            return -1;
+        }
+
         public void UseQuickSlot(int k, Vector2 myPos)
         {
             var me = host.Me;
@@ -807,6 +839,7 @@ namespace ExaltedSanctum.Game
             if (item.ForbidMaxMp && Stat(me, StatsType.MP) >= Stat(me, StatsType.MaximumMP)) return;
             if (RefusesSickHeal(type)) return;
             host.Send(new UseItemPacket { Time = host.NowMs, Slot = QuickRef(me, k), Position = new Position(myPos.x, myPos.y) });
+            if (StatsAllMaxed(me, item)) return;
             if (--me.QuickCounts[k] <= 0) { me.QuickCounts[k] = 0; me.Stats[(StatsType)((int)StatsType.QuickSlot0 + k)] = -1; }
             NoteUsed(item);
         }
@@ -816,10 +849,37 @@ namespace ExaltedSanctum.Game
             if (!SwapAllowed()) return;
             int item = ItemAt(slot);
             host.Send(new InvSwapPacket { Time = host.NowMs, Position = new Position(myPos.x, myPos.y), From = MakeSlot(slot), To = QuickRef(me, k) });
-            OwnerOf(slot).Stats[SlotStat(IndexIn(slot))] = -1;
+            ForgetUse(slot, -1);
+            SetSlotItem(slot, -1);
             if (QuickType(me, k) != item) me.QuickCounts[k] = 0;
             me.Stats[(StatsType)((int)StatsType.QuickSlot0 + k)] = item;
             me.QuickCounts[k]++;
+            AudioManager.Play("inventory_move_item");
+        }
+
+        private bool OverChestWindow(Vector2 mouse)
+        {
+            return (VaultOpen || ForgeChestOpen) && VaultWindow.Contains(mouse) || PotionOpen && PotionWindow.Contains(mouse) ||
+                   petOverview && PetOverviewRect.Contains(mouse) || VaultDropShown && VaultDropPanelRect.Contains(mouse);
+        }
+
+        private void MoveQuickStack(WorldObject me, Vector2 myPos, int a, int b)
+        {
+            if (!SwapAllowed() || trading != null) return;
+            host.Send(new InvSwapPacket { Time = host.NowMs, Position = new Position(myPos.x, myPos.y), From = QuickRef(me, a), To = QuickRef(me, b) });
+            int typeA = QuickType(me, a), countA = me.QuickCounts[a], typeB = QuickType(me, b), countB = me.QuickCounts[b];
+            me.Stats[(StatsType)((int)StatsType.QuickSlot0 + a)] = countB > 0 ? typeB : -1;
+            me.QuickCounts[a] = countB > 0 ? countB : 0;
+            me.Stats[(StatsType)((int)StatsType.QuickSlot0 + b)] = typeA;
+            me.QuickCounts[b] = countA;
+            AudioManager.Play("inventory_move_item");
+        }
+
+        private void DropQuickSlot(WorldObject me, int k)
+        {
+            if (trading != null) return;
+            host.Send(new InvDropPacket { Slot = QuickRef(me, k) });
+            if (--me.QuickCounts[k] <= 0) { me.QuickCounts[k] = 0; me.Stats[(StatsType)((int)StatsType.QuickSlot0 + k)] = -1; }
             AudioManager.Play("inventory_move_item");
         }
 
@@ -1132,7 +1192,7 @@ namespace ExaltedSanctum.Game
                 else if (hovered != null && menuFor == null) DrawPlayerTooltip(hovered, mouse, text);
             }
 
-            if (dragSlot >= 0 || dragQuick >= 0 || dragBag >= 0) Icon(new Rect(mouse.x - 24, mouse.y - 24, 48, 48), dragItem, dragSlot >= 0 ? DataAt(dragSlot) : null);
+            if (dragSlot >= 0 || dragQuick >= 0 || dragBag >= 0) Icon(new Rect(mouse.x - 24, mouse.y - 24, 48, 48), dragItem, dragSlot >= 0 ? DataAt(dragSlot) : null, -1, dragSlot >= 0 && dragSlot < 4);
 
             FrameLog.Site("sidebar:tooltips");
             if (ModalOpen) DrawModal(me, text, mouse, e);
@@ -1182,4 +1242,4 @@ namespace ExaltedSanctum.Game
         public void Reset() { spent.Clear(); server = -1; }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

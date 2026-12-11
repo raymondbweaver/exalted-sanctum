@@ -54,6 +54,8 @@ namespace wServer.realm
             this.manager = manager;
         }
 
+        public const float ChatRadius = 15f;
+
         public void Say(Player src, string text)
         {
             if (src.Client.Account.Muted) return;
@@ -61,7 +63,7 @@ namespace wServer.realm
             string tag = "";
             if (src.Client.Account.Tag != "")
                 tag = "[" + src.Client.Account.Tag + "] ";
-            src.Owner.BroadcastPacket(new TextPacket
+            var line = new TextPacket
             {
                 Name = (src.Client.Account.Rank > 6 ? "!" : (src.Client.Account.Rank >= 6 && src.Client.Account.Rank < 7) ? "@" : "") + tag + src.Name,
                 ObjectId = src.Id,
@@ -70,7 +72,11 @@ namespace wServer.realm
                 Recipient = "",
                 Text = text.ToSafeText(),
                 CleanText = WordFilter.Mask(text.ToSafeText(), manager.GameData.FilterList)
-            }, null);
+            };
+            bool near = src.Owner is wServer.realm.worlds.Nexus;
+            foreach (var p in src.Owner.Players.Values)
+                if (p == src || !near || p.DistSqr(src) <= ChatRadius * ChatRadius)
+                    p.Client.SendPacket(line);
             log.InfoFormat("[{0}({1})] <{2}> {3}", src.Owner.Name, src.Owner.Id, src.Name, text);
         }
 
@@ -133,4 +139,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

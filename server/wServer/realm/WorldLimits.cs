@@ -21,6 +21,7 @@ namespace wServer.realm
             { "Parasite Chambers", 5500 },
             { "The Third Dimension", 6000 },
             { "The Inner Workings", 5000 },
+            { "Lair of Draconis", 6000 },
             { "Kogbold Steamworks", 8000 },
             { "Oryx's Castle", 4500 }, { "Oryx's Chamber", 4500 },
             { "Forest Maze", 1000 }, { "Sprite World", 2500 }, { "Glowing Portal", 2500 }, { "Cave of A Thousand Treasures", 2500 },
@@ -64,4 +65,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

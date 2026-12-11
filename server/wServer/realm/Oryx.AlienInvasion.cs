@@ -14,6 +14,11 @@ namespace wServer.realm
 
         private static readonly int[][] AdeptReactorSites = { new[] { 963, 1300 }, new[] { 1129, 1190 }, new[] { 1327, 1316 }, new[] { 1057, 909 } };
         private static readonly int[] VeteranReactorSite = { 855, 150 };
+        private static readonly Dictionary<int, string> ReactorAsh = new Dictionary<int, string>
+        {
+            { 963 << 16 | 1300, "AI Alien Reactor ash 1" }, { 1327 << 16 | 1316, "AI Alien Reactor ash 1" },
+            { 1129 << 16 | 1190, "AI Alien Reactor ash 2" }, { 1057 << 16 | 909, "AI Alien Reactor ash 2" },
+        };
         private static readonly Tuple<string, float, float>[] ReactorCompany =
         {
             Tuple.Create("AI Alien Soldier", -8.4f, 1.2f), Tuple.Create("AI Alien Soldier", -2.5f, 5.8f),
@@ -153,7 +158,53 @@ namespace wServer.realm
             if (x >= world.Map.Width || y >= world.Map.Height || !RealmSetpieces.Fits(world, taken, x - 4, y - 4, x + 4, y + 4)) return;
             RealmSetpieces.Reserve(taken, kind, x - 4, y - 4, x + 4, y + 4);
             reactorSpots.Add(new IntPoint(x, y));
+            string ash;
+            if (ReactorAsh.TryGetValue(x << 16 | y, out ash)) LayAsh(ash, x, y, taken);
             SpawnReactor(kind, x, y, company);
+        }
+
+        private void LayAsh(string name, int cx, int cy, List<RealmSetpieces.Footprint> taken)
+        {
+            var g = GroundOf(name);
+            if (g == null) return;
+            XmlData dat = world.Manager.GameData;
+            int x0 = cx - g.half, y0 = cy - g.half;
+            Func<int, int, bool> free = (wx, wy) =>
+            {
+                if (wx < 0 || wy < 0 || wx >= world.Map.Width || wy >= world.Map.Height) return false;
+                if (Math.Abs(wx - cx) > 4 || Math.Abs(wy - cy) > 4)
+                    lock (taken)
+                        if (taken.Any(f => f.Overlaps(wx, wy, wx, wy))) return false;
+                return RealmSetpieces.RoadTiles(world, wx, wy, wx, wy) == 0;
+            };
+            int laid = 0;
+            for (int y = 0; y < g.rows.Length; y++)
+                for (int x = 0; x < g.rows[y].Length; x++)
+                {
+                    string tileName;
+                    ushort type;
+                    int wx = x0 + x, wy = y0 + y;
+                    if (g.rows[y][x] == '.' || !g.key.TryGetValue(g.rows[y][x].ToString(), out tileName) ||
+                        !dat.IdToTileType.TryGetValue(tileName, out type) || !free(wx, wy))
+                        continue;
+                    WmapTile tile = world.Map[wx, wy].Clone();
+                    tile.TileId = type;
+                    tile.ObjType = 0;
+                    world.Map[wx, wy] = tile;
+                    laid++;
+                }
+            foreach (object[] o in g.objects ?? new object[0][])
+            {
+                ushort kind;
+                double ox = x0 + Convert.ToDouble(o[1]), oy = y0 + Convert.ToDouble(o[2]);
+                int wx = (int)ox, wy = (int)oy;
+                if (!dat.IdToObjectType.TryGetValue((string)o[0], out kind) || !free(wx, wy)) continue;
+                WmapTile tile = world.Map[wx, wy].Clone();
+                tile.ObjType = kind;
+                if (tile.ObjId == 0) tile.ObjId = world.GetNextEntityId();
+                world.Map[wx, wy] = tile;
+            }
+            log.InfoFormat("Alien Reactor at {0},{1}: {2}, {3} squares", cx, cy, name, laid);
         }
 
         private void SpawnReactor(string kind, int x, int y, bool company)
@@ -350,4 +401,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

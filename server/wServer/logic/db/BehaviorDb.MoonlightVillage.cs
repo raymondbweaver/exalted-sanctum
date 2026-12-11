@@ -33,13 +33,13 @@ namespace wServer.logic
             .Init("MV Tutorial System", new State(new MvTutorial()))
             .Init("MV Main Control System", new State(new MvDance()))
             .Init("MV Kitsune Umi", new State(new ConditionalEffect(ConditionEffectIndex.Invincible, true)))
-            .Init("MV Dancer Miko", new State(new HeroicHealthScale(HeroicHealthScale.DungeonBossShare)))
-            .Init("MV Drummer Kaguya", new State(new HeroicHealthScale(HeroicHealthScale.DungeonBossShare)))
-            .Init("MV Sage Genji", new State(new HeroicHealthScale(HeroicHealthScale.DungeonBossShare)))
+            .Init("MV Dancer Miko", new State(new MvDancerHealth()))
+            .Init("MV Drummer Kaguya", new State(new MvDancerHealth()))
+            .Init("MV Sage Genji", new State(new MvDancerHealth()))
             .Init("MV Regular Loot 1", new State(new MvIdle()), MoonlightLoot(1))
             .Init("MV Regular Loot 2", new State(new MvIdle()), MoonlightLoot(2))
             .Init("MV Regular Loot 3", new State(new MvIdle()), MoonlightLoot(3))
             .Init("MV Regular Loot 4", new State(new MvIdle()), MoonlightLoot(4));
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

@@ -3,7 +3,7 @@
     <Enemy />
     <Class>Character</Class>
     <AnimatedTexture>
-      <File>chars16x16dEncounters2</File><Index>21</Index>
+      <File>exaltChars16x16dEncounters2</File><Index>21</Index>
     </AnimatedTexture>
     <HitSound>monster/minion_of_oryx_hit</HitSound>
     <DeathSound>monster/minion_of_oryx_death</DeathSound>
@@ -47,7 +47,7 @@
     <Enemy />
     <Class>Character</Class>
     <AnimatedTexture>
-      <File>chars16x16dEncounters2</File><Index>22</Index>
+      <File>exaltChars16x16dEncounters2</File><Index>22</Index>
     </AnimatedTexture>
     <HitSound>monster/minion_of_oryx_hit</HitSound>
     <DeathSound>monster/minion_of_oryx_death</DeathSound>
@@ -81,7 +81,7 @@
     <Enemy />
     <Class>Character</Class>
     <AnimatedTexture>
-      <File>chars16x16dEncounters2</File><Index>23</Index>
+      <File>exaltChars16x16dEncounters2</File><Index>23</Index>
     </AnimatedTexture>
     <HitSound>monster/minion_of_oryx_hit</HitSound>
     <DeathSound>monster/minion_of_oryx_death</DeathSound>
@@ -284,7 +284,7 @@
     <Enemy />
     <Class>Character</Class>
     <AnimatedTexture>
-      <File>chars16x16dEncounters2</File><Index>24</Index>
+      <File>exaltChars16x16dEncounters2</File><Index>24</Index>
     </AnimatedTexture>
     <HitSound>monster/slimes_death</HitSound>
     <DeathSound>monster/flying_brain_death</DeathSound>
@@ -319,4 +319,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

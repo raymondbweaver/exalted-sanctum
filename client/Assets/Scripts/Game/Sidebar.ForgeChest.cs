@@ -102,6 +102,7 @@ namespace ExaltedSanctum.Game
             if (!SwapAllowed()) return;
             var chest = ForgeChestRef(n);
             host.Send(new InvSwapPacket { Time = host.NowMs, Position = new Position(myPos.x, myPos.y), From = intoChest ? MakeSlot(slot) : chest, To = intoChest ? chest : MakeSlot(slot) });
+            ForgetUse(slot, -1);
             int carried = ItemAt(slot);
             SetSlotItem(slot, forgeChestItems[n]);
             forgeChestItems[n] = Empty(carried) ? -1 : carried;
@@ -215,7 +216,7 @@ namespace ExaltedSanctum.Game
             }
 
             if (forgeUpgradeOpen) { DrawForgeUpgradePopup(mouse, e); KeyboardMouseInput.Dragging = true; return; }
-            if (forgeChestDrag >= 0) Icon(new Rect(mouse.x - 24, mouse.y - 24, 48, 48), forgeChestItems[forgeChestDrag]);
+            if (forgeChestDrag >= 0) Icon(new Rect(mouse.x - 24, mouse.y - 24, 48, 48), forgeChestItems[forgeChestDrag], forgeChestData[forgeChestDrag], -1, false);
             else if (full) DrawItemTooltip(forgeChestItems[over], forgeChestData[over], mouse, text);
             else if (over >= 0) DrawVaultTip("Empty item Slot", mouse);
             else if (info.Contains(mouse)) DrawVaultTip(ForgeChestInfo, mouse, 260f);
@@ -224,4 +225,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

@@ -40,11 +40,11 @@ namespace wServer.realm.commands
                 + " stage=" + w.StageName + " laps=" + w.Laps
                 + " core=" + core + " name=" + (c != null && c.Name != null && c.Name.Length > 0 ? c.Name.Replace(' ', '_') : "-")
                 + " gens=" + w.GeneratorsAlive + " vents=" + w.VentTiles
-                + " layout=" + w.Layout() + " fits=" + w.Fits()
+                + " layout=" + w.Layout() + " fits=" + w.Fits() + " bare=" + w.BareSpawns()
                 + (args != null && args.Contains("reach") ? " reach=" + w.Reach() : ""));
             return true;
         }
     }
 }
 #endif
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

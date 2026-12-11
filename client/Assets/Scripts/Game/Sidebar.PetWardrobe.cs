@@ -18,7 +18,7 @@ namespace ExaltedSanctum.Game
         };
         private static readonly Color PetStylePill = new Color32(221, 11, 139, 255);
         private static readonly Color PetStyleSection = new Color32(0x37, 0x37, 0x37, 255), PetStyleHead = new Color32(0x5A, 0x5A, 0x5A, 255);
-        private static readonly Color PetTipBody = new Color32(44, 44, 44, 255), PetDivineTitle = new Color32(253, 213, 63, 255);
+        private static readonly Color PetDivineTitle = new Color32(253, 213, 63, 255);
         private static readonly Color PetCommonly = new Color32(153, 236, 8, 255), PetNot = new Color32(238, 30, 55, 255);
 
         private static Color FamilyColour(string family)
@@ -136,33 +136,18 @@ namespace ExaltedSanctum.Game
 
         private void PetSkinTip(ObjectInfo skin, WorldObject pet, Vector2 m)
         {
-            const float w = 246f, head = 38f;
-            int obtain = SkinObtain(skin);
-            string word = obtain == 0 ? "commonly" : obtain == 1 ? "rarely" : "not";
-            string colour = ColorUtility.ToHtmlStringRGB(obtain == 0 ? PetCommonly : obtain == 1 ? (Color)MenuUi.Light : PetNot);
-            float bodyH = 10f + 67f + 4f + 16f + 2f + 15f + 8f + 34f + (pet != null ? 12f + 3 * 28f : 0f);
-            var r = new Rect(Mathf.Clamp(m.x + 16f, 4f, MenuUi.W - w - 4f), Mathf.Clamp(m.y - 40f, 4f, MenuUi.H - head - bodyH - 4f), w, head + bodyH);
-            MenuUi.Fill(r, PetTipBody);
-            MenuUi.Fill(new Rect(r.x, r.y, w, head), PetHead);
-            ForgeSliced(new Rect(r.x - 4f, r.y - 4f, r.width + 8f, r.height + 8f), "tooltip_normal");
-            int rarity = SkinRarityIndex(skin);
-            MenuUi.Text(new Rect(r.x + 10f, r.y, w - 20f, head), pet != null ? PetName(pet) : SkinName(skin), 20f, rarity >= 4 ? PetDivineTitle : Color.white, TextAnchor.MiddleCenter);
-            float y = r.y + head + 10f;
-            var pic = pet != null ? PetPicture(pet) : SkinPicture(skin.Type);
-            if (pic != null) MenuUi.Picture(new Rect(r.center.x - 33.5f, y, 67f, 67f), pic);
-            y += 71f;
-            MenuUi.Text(new Rect(r.x, y, w, 16f), pet != null ? PetRarities[PetRarityOf(pet)] : skin.Rarity ?? "", 13f, PetRarityText, TextAnchor.MiddleCenter);
-            y += 18f;
-            string fam = pet != null ? PetFamilyOf(pet) : skin.Family;
-            PetPill(new Rect(r.center.x - 58f, y, 116f, 15f), FamilyLabel(fam), FamilyColour(fam), 13f);
-            y += 23f;
-            MenuUi.Text(new Rect(r.x + 16f, y, w - 32f, 30f), "Can <color=#" + colour + ">" + word + "</color> be obtained through hatching or fusion.", 12f, MenuUi.Grey, TextAnchor.UpperLeft, true, true);
-            PetTipForCheck = (pet != null ? PetName(pet) : SkinName(skin)) + " / " + word;
-            if (pet == null) return;
-            y += 38f;
-            MenuUi.Fill(new Rect(r.x + 14f, y, w - 28f, 1.5f), new Color32(0x55, 0x55, 0x55, 255));
-            PetAbilityRows(pet, r.x + 16f, y + 10f, w - 32f, 28f, 13f);
+            float w = PetTooltipW, h = PetTooltipHeight(pet != null);
+            var r = new Rect(Mathf.Clamp(m.x + 16f, 7f, MenuUi.W - w - 7f), Mathf.Clamp(m.y - 40f, 4f, MenuUi.H - h - 11f), w, h);
+            int rarity = pet != null ? PetRarityOf(pet) : SkinRarityIndex(skin);
+            string name = pet != null ? PetName(pet) : SkinName(skin);
+            Color colour = rarity >= 4 ? PetDivineTitle : pet != null ? PetNameColour(rarity) : Color.white;
+            DrawPetTooltip(r, name, colour, pet != null ? PetPicture(pet) : SkinPicture(skin.Type), pet != null ? PetRarities[rarity] : skin.Rarity ?? "",
+                pet != null ? PetFamilyOf(pet) : skin.Family, skin, pet);
+            PetTipForCheck = name + " / " + ObtainWord(skin);
+            PetTipRectForCheck = r;
         }
+
+        internal Rect PetTipRectForCheck;
 
         private void DrawWardrobe(WorldObject me, Event e)
         {
@@ -533,4 +518,4 @@ namespace ExaltedSanctum.Game
         internal int PetStyleCountForCheck;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

@@ -15,6 +15,7 @@ namespace wServer.realm
         private readonly int[] enemyCounts = new int[40];
         private readonly int[] enemyMaxCounts = new int[40];
         private readonly int[] terrainTiles = new int[40];
+        private readonly HashSet<int> lateIds = new HashSet<int>();
         private readonly HashSet<int> placedIds = new HashSet<int>();
 
         private sealed class Encounter
@@ -23,6 +24,7 @@ namespace wServer.realm
             public ISetPiece SetPiece;
             public WmapTerrain Biome;
             public int MaxPerRealm;
+            public double Weight = 1;
             public int Spawned { get { return count[0]; } set { count[0] = value; } }
             private int[] count = new int[1];
             public bool EventOnly;
@@ -51,11 +53,11 @@ namespace wServer.realm
             new Encounter { Name = "Adult Baneserpent", SetPiece = new EncounterSetPiece("Adult Baneserpent"), Biome = WmapTerrain.RealmDeepSeaAbyss },
             new Encounter { Name = "Cube Deity", SetPiece = new EncounterSetPiece("Cube Deity"), Biome = WmapTerrain.RealmDeepSeaAbyss },
             new Encounter { Name = "New Train Encounter", SetPiece = new EncounterSetPiece("New Train Encounter"), Biome = WmapTerrain.RealmFloralEscape, MaxPerRealm = 1 },
-            new Encounter { Name = "Pentaract", SetPiece = new Pentaract(), Biome = WmapTerrain.RealmDeadChurch },
-            new Encounter { Name = "Skull Shrine", SetPiece = new ElderSkullShrine(), Biome = WmapTerrain.RealmRisenHell },
-            new Encounter { Name = "Ghost Ship", SetPiece = WithGround("Ghost Ship", "Ghost Ship", "Ghost Ship Anchor"), Biome = WmapTerrain.RealmShipwreckCove, MaxPerRealm = 1 },
-            new Encounter { Name = "Grand Sphinx", SetPiece = new CapturedSetPiece("Grand Sphinx"), Biome = WmapTerrain.RealmAbandonedCity, MaxPerRealm = 2 },
-            new Encounter { Name = "Lord of the Lost Lands", SetPiece = new ElderLostLands(), Biome = WmapTerrain.RealmRunicTundra, MaxPerRealm = 2 },
+            new Encounter { Name = "New Pentaract", SetPiece = new Pentaract(), Biome = WmapTerrain.RealmDeadChurch },
+            new Encounter { Name = "New Skull Shrine", SetPiece = new ElderSkullShrine(), Biome = WmapTerrain.RealmRisenHell },
+            new Encounter { Name = "New Ghost Ship", SetPiece = WithGround("Ghost Ship", "New Ghost Ship", "New Ghost Ship Anchor"), Biome = WmapTerrain.RealmShipwreckCove, MaxPerRealm = 1 },
+            new Encounter { Name = "New Grand Sphinx", SetPiece = new CapturedSetPiece("Grand Sphinx", "New Grand Sphinx"), Biome = WmapTerrain.RealmAbandonedCity, MaxPerRealm = 2 },
+            new Encounter { Name = "New Lord of the Lost Lands", SetPiece = new ElderLostLands(), Biome = WmapTerrain.RealmRunicTundra, MaxPerRealm = 2 },
         };
 
         private readonly Random rand = new Random();
@@ -331,7 +333,8 @@ namespace wServer.realm
                 if (attempt >= SpawnAttempts) return false;
                 pt.X = rand.Next(0, w);
                 pt.Y = rand.Next(0, h);
-                if (world.Map[pt.X, pt.Y].Terrain != terrain || !world.IsPassable(pt.X, pt.Y) || InSight(pt.X, pt.Y) || NearBeacon(pt.X, pt.Y))
+                if (world.Map[pt.X, pt.Y].Terrain != terrain || !world.IsPassable(pt.X, pt.Y) || InSight(pt.X, pt.Y) || NearBeacon(pt.X, pt.Y) ||
+                    RealmSetpieces.NoSpawn(world, pt.X, pt.Y))
                     continue;
                 bool crowded = false;
                 if (attempt < 400)
@@ -368,12 +371,14 @@ namespace wServer.realm
                     {
                         float tx = pt.X + (float) (rand.NextDouble()*2 - 1)*7, ty = pt.Y + (float) (rand.NextDouble()*2 - 1)*7;
                         if (tx >= 0 && ty >= 0 && tx < w && ty < h && world.IsPassable((int) tx, (int) ty)
-                            && world.Map[(int) tx, (int) ty].Terrain == terrain && !NearBeacon((int) tx, (int) ty)) { gx = tx; gy = ty; break; }
+                            && world.Map[(int) tx, (int) ty].Terrain == terrain && !NearBeacon((int) tx, (int) ty)
+                            && !RealmSetpieces.NoSpawn(world, (int) tx, (int) ty)) { gx = tx; gy = ty; break; }
                     }
                     entity.Move(gx, gy);
                     (entity as Enemy).Terrain = terrain;
                     world.EnterWorld(entity);
                     placedIds.Add(entity.Id);
+                    if (RealmSetpieces.HeroNoSpawnCount(world) > 0) lateIds.Add(entity.Id);
                     ret++;
                 }
             }
@@ -386,6 +391,7 @@ namespace wServer.realm
                 (entity as Enemy).Terrain = terrain;
                 world.EnterWorld(entity);
                 placedIds.Add(entity.Id);
+                    if (RealmSetpieces.HeroNoSpawnCount(world) > 0) lateIds.Add(entity.Id);
                 ret++;
             }
             return ret;
@@ -726,7 +732,15 @@ namespace wServer.realm
         private Encounter PickEncounter()
         {
             var open = OpenEncounters().FindAll(e => !e.EventOnly);
-            return open.Count == 0 ? null : open[rand.Next(open.Count)];
+            return open.Count == 0 ? null : Weighed(open);
+        }
+
+        private Encounter Weighed(List<Encounter> open)
+        {
+            double roll = rand.NextDouble() * open.Sum(e => e.Weight);
+            foreach (var e in open)
+                if ((roll -= e.Weight) < 0) return e;
+            return open[open.Count - 1];
         }
 
         private IntPoint? FindSpot(Encounter evt, Random rnd, List<worlds.RealmSetpieces.Footprint> taken, bool dry)
@@ -804,6 +818,7 @@ namespace wServer.realm
         {
             Died(enemy);
             InvasionKill(enemy);
+            LayHeroHelper(enemy);
             if (scoreExact < ScoreGoal && !enemy.KilledByAdmin) scoreExact = Math.Min(ScoreGoal, scoreExact + ScoreFor(enemy.ObjectDesc));
             CountHeroes();
             if (IsHeroOfOryx(enemy.ObjectDesc) && HeroesLeft > 0) HeroesLeft--;
@@ -893,7 +908,7 @@ namespace wServer.realm
                 log.InfoFormat("{0} reached {1} points: no Encounter this time", biome, after);
                 return "no Encounter (the roll missed)";
             }
-            string came = refused == null ? SpawnEvent(open[rand.Next(open.Count)]) : null;
+            string came = refused == null ? SpawnEvent(Weighed(open)) : null;
             if (came == null && refused == null)
             {
                 refused = (noGround ?? "no ground for it") + "; the roll is kept for the next step";
@@ -1257,7 +1272,7 @@ namespace wServer.realm
                     "My final Deathmage shall exterminate you!"
                 }
             }),
-            Tuple.Create("Pentaract", new TauntData
+            Tuple.Create("New Pentaract", new TauntData
             {
                 spawn = new[]
                 {
@@ -1288,7 +1303,7 @@ namespace wServer.realm
                     "{KILLER}, by destroying my Pentaract you have sealed your own doom!"
                 }
             }),
-            Tuple.Create("Skull Shrine", new TauntData
+            Tuple.Create("New Skull Shrine", new TauntData
             {
                 spawn = new[]
                 {
@@ -1319,7 +1334,7 @@ namespace wServer.realm
                     "{KILLER} razed one of my Skull Shrines - I WILL HAVE MY REVENGE!"
                 }
             }),
-            Tuple.Create("Ghost Ship", new TauntData
+            Tuple.Create("New Ghost Ship", new TauntData
             {
                 spawn = new[]
                 {
@@ -1346,7 +1361,7 @@ namespace wServer.realm
                     "The spirits of the sea will seek revenge on your worthless soul, {KILLER}!"
                 }
             }),
-            Tuple.Create("Grand Sphinx", new TauntData
+            Tuple.Create("New Grand Sphinx", new TauntData
             {
                 spawn = new[]
                 {
@@ -1378,7 +1393,7 @@ namespace wServer.realm
                     "My Withered Sphinx had lived for thousands of years! You, {KILLER}, will not survive the day!"
                 }
             }),
-            Tuple.Create("Lord of the Lost Lands", new TauntData
+            Tuple.Create("New Lord of the Lost Lands", new TauntData
             {
                 spawn = new[]
                 {
@@ -1450,4 +1465,4 @@ namespace wServer.realm
         #endregion
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

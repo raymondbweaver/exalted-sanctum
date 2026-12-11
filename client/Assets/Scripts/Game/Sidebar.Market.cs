@@ -21,7 +21,6 @@ namespace ExaltedSanctum.Game
         private static readonly string[] MarketFilters = { "all", "mine", "searched" };
         private static readonly string[] MarketSorts = { "Newest", "Oldest", "A-Z" };
         private const string MarketInfo = "Trade items with other players. An offer puts up to 8 items from your backpack in the marketplace and names up to 8 items wanted; whoever gives those items takes yours. Collect what you get, or close an offer to take your items back.";
-        private const string MarketWhere = "Stand on the red rug in the Cloth Bazaar to trade. A Cloth Bazaar Portal in the Nexus leads there.";
         private static readonly Color MarketGrey = new Color32(0xB4, 0xB4, 0xB4, 255), MarketGreen = new Color32(0x80, 0xFF, 0x00, 255),
             MarketOrange = new Color32(0xFC, 0x86, 0x42, 255), MarketHeld = new Color(0.55f, 1f, 0.45f);
 
@@ -262,16 +261,14 @@ namespace ExaltedSanctum.Game
 
         private string MarketWhy(WorldObject me, MarketOffer o, out string label, out string sprite)
         {
-            if (o.Mine && o.Status == MarketOffer.Open) { label = "Close"; sprite = "button_red"; return AtMarketplace ? null : MarketWhere; }
+            if (o.Mine && o.Status == MarketOffer.Open) { label = "Close"; sprite = "button_red"; return null; }
             if (o.Mine)
             {
                 label = "Collect"; sprite = "button_buy";
                 int need = o.Status == MarketOffer.Closed ? o.OfferItems.Length : o.RequestItems.Length;
-                if (!AtMarketplace) return MarketWhere;
                 return MarketFree(me) < need ? "Not enough room in your inventory: " + need + " free slots needed." : null;
             }
             label = "Trade"; sprite = "button_primary";
-            if (!AtMarketplace) return MarketWhere;
             var pay = MarketPayment(me, o.RequestItems, null);
             if (pay == null) return "You need " + MarketCounted(o.RequestItems) + " in your inventory.";
             int free = MarketFree(me) + pay.Count;
@@ -500,8 +497,6 @@ namespace ExaltedSanctum.Game
             var middle = new Rect(next.xMax + 8f, y - 4f, w.xMax - 170f - next.xMax - 8f, 40f);
             if (Time.unscaledTime - marketDoneAt < 5f)
                 HudArt.Text(middle, marketDone, 14f, MarketGreen, TextAnchor.MiddleCenter, HudArt.Look.Plain, 10f);
-            else if (!AtMarketplace)
-                HudArt.Text(middle, "Trade on the Cloth Bazaar's red rug", 14f, MarketOrange, TextAnchor.MiddleCenter, HudArt.Look.Plain, 10f);
             if (ExaltButton(new Rect(w.xMax - 12f - 150f, y, 150f, 32f), "Create Offer", "button_primary", mouse, e))
             {
                 marketCreating = true; marketGive.Clear(); marketWant.Clear(); marketFind = ""; marketFindScroll = 0;
@@ -512,7 +507,7 @@ namespace ExaltedSanctum.Game
         {
             if (marketGive.Count == 0) return "Pick the items to offer from your inventory.";
             if (marketWant.Count == 0) return "Find the items you want and click them.";
-            return AtMarketplace ? null : MarketWhere;
+            return null;
         }
 
         private void ConfirmPost(WorldObject me)
@@ -643,4 +638,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

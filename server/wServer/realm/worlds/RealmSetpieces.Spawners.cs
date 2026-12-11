@@ -31,7 +31,7 @@ namespace wServer.realm.worlds
                 for (int x = 0; x < world.Map.Width; x++)
                 {
                     WmapTile tile = world.Map[x, y];
-                    if (tile.Terrain == WmapTerrain.None || tile.ObjType != 0 || !world.IsPassable(x, y)) continue;
+                    if (tile.Terrain == WmapTerrain.None || tile.ObjType != 0 || !world.IsPassable(x, y) || NoSpawn(world, x, y)) continue;
                     List<IntPoint> list;
                     if (!ground.TryGetValue(tile.Terrain, out list)) ground[tile.Terrain] = list = new List<IntPoint>();
                     list.Add(new IntPoint(x, y));
@@ -58,4 +58,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

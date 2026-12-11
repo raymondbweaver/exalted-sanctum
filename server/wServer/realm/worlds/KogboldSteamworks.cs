@@ -26,6 +26,7 @@ namespace wServer.realm.worlds
         public KogboldSteamworks()
         {
             Name = "Kogbold Steamworks";
+            SetMusic("Steamworks");
             Background = 0;
             AllowTeleport = false;
             RescanOnMapChange = true;
@@ -263,6 +264,19 @@ namespace wServer.realm.worlds
             }
         }
 
+        internal int BareSpawns()
+        {
+            int n = 0;
+            foreach (var line in Spawns)
+            {
+                var xy = line.Split('|')[1].Split(',');
+                float x = float.Parse(xy[0], CultureInfo.InvariantCulture), y = float.Parse(xy[1], CultureInfo.InvariantCulture);
+                Moved(ref x, ref y);
+                if (Map[(int)x, (int)y].TileId == 0xff) n++;
+            }
+            return n;
+        }
+
         internal string Reach()
         {
             bool machineShut = Flood(false, MachineX, MachineY), coreShut = Flood(false, CoreX, CoreY), coreOpen = Flood(true, CoreX, CoreY);
@@ -332,4 +346,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

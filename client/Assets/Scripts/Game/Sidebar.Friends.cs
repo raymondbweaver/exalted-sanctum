@@ -160,7 +160,7 @@ namespace ExaltedSanctum.Game
             if (overAdd && e.type == EventType.MouseDown && e.button == 0)
             {
                 e.Use(); AudioManager.Click(); friendFilterFocus = false;
-                AskText("Enter Name", 10, char.IsLetter, name => { inputDone = null; AddFriend(name); });
+                OpenSendInvitation();
             }
             var input = new Rect(filter.x + 34f, filter.y, 222f, 32f);
             if (e.type == EventType.Repaint) ExaltUi.Slice(input, "Menus/shop_competition_back", 5, 5, 5, 5, PfScale, new Color32(0x80, 0x80, 0x80, 255));
@@ -261,7 +261,8 @@ namespace ExaltedSanctum.Game
             if (GuildButton(SlotButton(row, at++, count), "icon_remove", false, mouse, e, "Reject", ref tip)) FriendCall("rejectRequest", name, null);
             shown.Add("Block");
             if (GuildButton(SlotButton(row, at, count), "icon_ignore", false, mouse, e, "Block", ref tip))
-                Confirm("Are you sure you want to block this person forever?", "Block", () => FriendCall("blockRequest", name, "Invitations and messages from this player are now blocked."));
+                OpenFriendAction("Block this person", "Are you sure you want to block this person forever?", "Block",
+                    () => FriendCall("blockRequest", name, "Invitations and messages from this player are now blocked."));
             if (over && tip == null && mouse.x < row.xMax - 5f - count * 22f) tipFriend = f;
         }
 
@@ -292,7 +293,8 @@ namespace ExaltedSanctum.Game
             }
             shown.Add("Remove");
             if (GuildButton(SlotButton(row, at, count), "icon_remove", false, mouse, e, "Remove friend", ref tip))
-                Confirm(string.Format("Are you sure you want to remove {0} from your friend list?", name), "Remove", () => FriendCall("removeFriend", name, null));
+                OpenFriendAction("Remove Friend", string.Format("Are you sure you want to remove {0} from your friend list?", name), "Remove friend",
+                    () => FriendCall("removeFriend", name, null));
             if (over && tip == null && mouse.x < row.xMax - 5f - count * 22f) tipFriend = f;
         }
 
@@ -330,6 +332,57 @@ namespace ExaltedSanctum.Game
             return n(d, " day", " days") + ", " + n(h, " hour", " hours") + " and " + n(m, " minute", " minutes");
         }
 
+        private bool sendInviteOpen;
+        private string sendInviteName = "";
+        private string friendActionTitle, friendActionText, friendActionButton;
+        private Action friendActionDo;
+
+        private bool FriendPopupOpen { get { return sendInviteOpen || friendActionDo != null; } }
+
+        private void OpenSendInvitation() { sendInviteOpen = true; sendInviteName = ""; friendActionDo = null; }
+
+        private void OpenFriendAction(string title, string text, string button, Action act)
+        {
+            friendActionTitle = title; friendActionText = text; friendActionButton = button; friendActionDo = act; sendInviteOpen = false;
+        }
+
+        private void DrawFriendPopup(Vector2 mouse, Event e)
+        {
+            if (sendInviteOpen) DrawSendInvitation(mouse, e);
+            else if (friendActionDo != null) DrawFriendAction(mouse, e);
+        }
+
+        private void DrawSendInvitation(Vector2 mouse, Event e)
+        {
+            var w = Centred(300f, 160f);
+            ExaltPopup(w, "Send Invitation", 32f);
+            bool close = ExaltButton(new Rect(w.xMax - 22f - 13.67f, w.y + 22f - 15f, 27.33f, 30f), "X", "button_red", mouse, e);
+            var field = new Rect(w.x + 20f, w.y + 72f - 20f, w.width - 40f, 40f);
+            HudArt.Sliced(field, "attributes_stats_list");
+            var area = new Rect(field.x + 10f, field.y + 6.5f, field.width - 20f, field.height - 13f);
+            if (sendInviteName.Length == 0) HudArt.Text(area, "Account name", 16f, new Color(1f, 1f, 1f, 0.5f), TextAnchor.MiddleLeft, HudArt.Look.Plain);
+            else HudArt.Text(area, WithCaret(sendInviteName), 16f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Plain);
+            bool send = ExaltButton(new Rect(w.center.x - 95f, w.yMax - 35f - 16f, 190f, 32f), "Send", "button_primary", mouse, e);
+            if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape) { close = true; e.Use(); }
+            else if (e.type == EventType.KeyDown && (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter)) { send = true; e.Use(); }
+            else TypeInto(e, ref sendInviteName, 10, char.IsLetter, false);
+            if (close) sendInviteOpen = false;
+            else if (send && sendInviteName.Trim().Length > 0) { sendInviteOpen = false; AddFriend(sendInviteName.Trim()); }
+        }
+
+        private void DrawFriendAction(Vector2 mouse, Event e)
+        {
+            var w = Centred(400f, 200f);
+            ExaltPopup(w, friendActionTitle, 32f);
+            HudArt.Text(new Rect(w.x + 20f, w.y + 43f + 4f, w.width - 40f, 102.6f), friendActionText, 18f, new Color32(0xCC, 0xCC, 0xCC, 255),
+                TextAnchor.MiddleCenter, HudArt.Look.Plain, 12f, FontStyle.Normal, true);
+            bool act = ExaltButton(new Rect(w.center.x - 75f - 70f, w.yMax - 35f - 16f, 140f, 32f), friendActionButton, "button_primary", mouse, e);
+            bool close = !act && ExaltButton(new Rect(w.center.x + 75f - 70f, w.yMax - 35f - 16f, 140f, 32f), "Close", "button_red", mouse, e);
+            if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape) { close = true; e.Use(); }
+            if (act) { var a = friendActionDo; friendActionDo = null; a(); }
+            else if (close) friendActionDo = null;
+        }
+
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

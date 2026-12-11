@@ -19,6 +19,8 @@ namespace wServer.realm.worlds
         public const int BlueDepth = 4, RedDepth = 2;
         public const string Wall = "3D Invisible Wall", Void = "3D Void";
         public const string HallGround = "3D Hall", HallL = "3D Hall L", HallR = "3D Hall R", HallT = "3D Hall T", HallB = "3D Hall B";
+        public const string HallAlt = "3D Hall Alt";
+        public const string TreasureMark = "3D Mimic Spawner";
 
         public sealed class Placed
         {
@@ -174,12 +176,18 @@ namespace wServer.realm.worlds
             return free;
         }
 
-        private static List<ThirdDimensionPrefabs.Prefab> Pool(Layout layout, bool red)
+        private static List<ThirdDimensionPrefabs.Prefab> Pool(Layout layout, bool red, bool treasure = false)
         {
             var pool = new List<ThirdDimensionPrefabs.Prefab>();
             foreach (var p in ThirdDimensionPrefabs.Rooms)
-                if (p.Red == red && !layout.UsedCopies.Contains(p)) pool.Add(p);
+                if (p.Red == red && !layout.UsedCopies.Contains(p) && (treasure || !IsTreasure(p))) pool.Add(p);
             return pool;
+        }
+
+        public static bool IsTreasure(ThirdDimensionPrefabs.Prefab p)
+        {
+            foreach (string e in p.Roster) if (e.StartsWith(TreasureMark + ",", StringComparison.Ordinal)) return true;
+            return false;
         }
 
         private static void Shuffle<T>(List<T> list, Random random)
@@ -358,10 +366,10 @@ namespace wServer.realm.worlds
             for (int tries = 0; count() < total && tries < 200; tries++)
             {
                 var hosts = layout.Rooms.FindAll(r => r.Red == red && r.Prefab.Kind == ThirdDimensionPrefabs.Kind.Room && r.Depth < maxDepth
-                    && r != layout.Approach1 && r != layout.Approach2 && FreeDoors(r).Count > 0);
+                    && r != layout.Approach1 && r != layout.Approach2 && !IsTreasure(r.Prefab) && FreeDoors(r).Count > 0);
                 if (hosts.Count == 0) return count() >= (red ? MinRed : MinBlue);
                 Room host = hosts[random.Next(hosts.Count)];
-                Grow(layout, host, Pool(layout, red), random);
+                Grow(layout, host, Pool(layout, red, true), random);
             }
             return count() >= (red ? MinRed : MinBlue);
         }
@@ -414,6 +422,11 @@ namespace wServer.realm.worlds
             summary.Mouth2Y = summary.Arena2Bottom + 1;
             summary.Gate1Y = summary.Mouth1Y + Gap1;
             summary.Gate2Y = summary.Mouth2Y + Gap2;
+            for (int x = summary.Mouth1X - 1; x <= summary.Mouth1X + 1; x++)
+            {
+                ground[x, summary.Gate1Y - 1] = HallAlt;
+                ground[x, summary.Gate1Y + 1] = HallAlt;
+            }
 
             for (int y = 1; y < Height - 1; y++)
                 for (int x = 1; x < Width - 1; x++)
@@ -473,4 +486,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

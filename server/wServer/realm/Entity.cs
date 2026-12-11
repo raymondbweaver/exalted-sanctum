@@ -75,6 +75,8 @@ namespace wServer.realm
         public State CurrentState { get; private set; }
         public float X { get; private set; }
         public float Y { get; private set; }
+        internal float AimX, AimY;
+        internal long AimAt = -1000000;
 
         public CollisionNode<Entity> CollisionNode { get; set; }
         public CollisionMap<Entity> Parent { get; set; }
@@ -221,7 +223,10 @@ namespace wServer.realm
                 if (!HasConditionEffect(ConditionEffects.Stasis) && !HasConditionEffect(ConditionEffects.Petrified))
                 {
                     long b0 = System.Diagnostics.Stopwatch.GetTimestamp();
-                    TickState(time);
+                    var outer = behaviourHost;
+                    behaviourHost = this;
+                    try { TickState(time); }
+                    finally { behaviourHost = outer; }
                     TickProfile.Behaviours += System.Diagnostics.Stopwatch.GetTimestamp() - b0;
                 }
             }
@@ -641,13 +646,16 @@ namespace wServer.realm
                 if (i.DurationMS != 0)
                 {
                     ConditionEffects |= ConditionEffect.Flag(i.Effect);
-                    ConditionLanded(i.Effect);
+                    if (behaviourHost != this) ConditionLanded(i.Effect);
                 }
                 else ConditionEffects &= ~ConditionEffect.Flag(i.Effect);
             }
             tickingEffects = true;
             UpdateCount++;
         }
+
+        [System.ThreadStatic] private static Entity behaviourHost;
+        protected bool OwnBehaviourTicking => behaviourHost == this;
 
         protected virtual void ConditionLanded(ConditionEffectIndex effect) { }
 
@@ -878,4 +886,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

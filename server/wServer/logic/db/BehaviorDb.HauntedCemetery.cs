@@ -191,6 +191,7 @@ namespace wServer.logic
 
             .Init("Haunted Cemetery Boss Bride",
                 new State(
+                    new CemeteryHealthScale(7500),
                     new CemeteryBossDeath(),
                     new State("rise",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
@@ -257,6 +258,7 @@ namespace wServer.logic
             )
             .Init("Haunted Cemetery Boss Bride Statue Right",
                 new State(
+                    new CemeteryHealthScale(7500),
                     new State("wake",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
                         new TimedTransition(1000, "fight")),
@@ -268,6 +270,7 @@ namespace wServer.logic
                         new TimedTransition(7000, "fight"))))
             .Init("Haunted Cemetery Boss Bride Statue Left",
                 new State(
+                    new CemeteryHealthScale(7500),
                     new State("wake",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
                         new TimedTransition(200, "fight")),
@@ -279,6 +282,7 @@ namespace wServer.logic
 
             .Init("Haunted Cemetery Boss Troll",
                 new State(
+                    new CemeteryHealthScale(20000),
                     new CemeteryBossDeath(),
                     new State("rise",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
@@ -359,6 +363,7 @@ namespace wServer.logic
 
             .Init("Haunted Cemetery Boss Pumpkin",
                 new State(
+                    new CemeteryHealthScale(20000),
                     new CemeteryBossDeath(),
                     new State("rise",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
@@ -409,6 +414,7 @@ namespace wServer.logic
 
             .Init("Haunted Cemetery Boss Caretaker",
                 new State(
+                    new CemeteryHealthScale(25000),
                     new CemeteryBossDeath(),
                     new State("rise",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
@@ -466,6 +472,7 @@ namespace wServer.logic
 
             .Init("Haunted Cemetery Boss Skuld",
                 new State(
+                    new CemeteryHealthScale(45000),
                     new CemeteryBossDeath(),
                     new State("rise",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
@@ -703,4 +710,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

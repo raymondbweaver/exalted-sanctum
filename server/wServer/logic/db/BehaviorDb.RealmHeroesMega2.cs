@@ -45,19 +45,20 @@ namespace wServer.logic
         private class HeroesBrood : Behavior
         {
             private readonly ushort child;
-            private readonly int count, period;
+            private readonly int count, period, total;
 
             private sealed class Brood
             {
                 public readonly List<Entity> Live = new List<Entity>();
-                public int Left;
+                public int Left, Made;
             }
 
-            public HeroesBrood(string child, int count, int period)
+            public HeroesBrood(string child, int count, int period, int total = 0)
             {
                 this.child = InitGameData.IdToObjectType[child];
                 this.count = count;
                 this.period = period;
+                this.total = total;
             }
 
             protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
@@ -74,13 +75,14 @@ namespace wServer.logic
                 if (b.Left > 0) return;
                 b.Left += period;
                 if (b.Left <= 0) b.Left = period;
-                if (b.Live.Count >= count) return;
+                if (b.Live.Count >= count || (total > 0 && b.Made >= total)) return;
                 Entity c = Entity.Resolve(host.Manager, child);
                 c.Move(host.X, host.Y);
                 host.Owner.EnterWorld(c);
                 b.Live.Add(c);
+                b.Made++;
             }
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

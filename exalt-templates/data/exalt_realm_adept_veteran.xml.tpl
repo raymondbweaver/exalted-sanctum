@@ -19,9 +19,129 @@
   <!--@exalt Object id="Dead Church Cleric" type="0xc106" from="adept" sha="6876560e" -->
   <!--@exalt Object id="Dead Church Nun" type="0xc1de" from="adept" sha="ee865779" -->
   <!--@exalt Object id="Dead Church Revenant" type="0xc108" from="adept" sha="8ec17572" -->
-  <!--@exalt Object id="City Jester" type="0xc1df" from="adept" sha="007a33f2" -->
-  <!--@exalt Object id="City Gladiator" type="0xc1e1" from="adept" sha="9854a30f" -->
-  <!--@exalt Object id="City Satyr" type="0xc1e2" from="adept" sha="dfb82630" -->
+  <Object type="0xc1df" id="City Jester">
+      <DisplayId>Unsung Jester</DisplayId>
+      <Enemy />
+      <Class>Character</Class>
+      <AnimatedTexture>
+        <File>Rookie_16x16</File>
+        <Index>16</Index>
+      </AnimatedTexture>
+      <HitSound>monster/cubes_hit</HitSound>
+      <DeathSound>monster/cubes_death</DeathSound>
+      <Size>100</Size>
+      <MaxHitPoints>1000</MaxHitPoints>
+      <ArcaneStyle id="Yokai">High Violet Inferno Flipbook Style</ArcaneStyle>
+      <Defense>0</Defense>
+      <Terrain>Abandoned</Terrain>
+      <Group>Abandoned City Mobs</Group>
+      <SpawnProb>1.0</SpawnProb>
+      <Exp>200</Exp>
+      <BXP>1000</BXP>
+      <RealmScore biome="Abandoned">10</RealmScore>
+      <Projectile id="1">
+        <ObjectId>City Jester 1</ObjectId>
+        <Speed>35</Speed>
+        <Damage>50</Damage>
+        <LifetimeMS>1300</LifetimeMS>
+        <Size>150</Size>
+      </Projectile>
+      <Projectile id="2">
+        <ObjectId>City Jester 2</ObjectId>
+        <Speed>80</Speed>
+        <Damage>70</Damage>
+        <LifetimeMS>1500</LifetimeMS>
+        <Size>130</Size>
+        <ConditionEffect duration="1.8">Unstable</ConditionEffect>
+      </Projectile>
+      <KillStat stat="Abandoned City" />
+      <Presentation>
+        <Style id="SetYokai">
+          <StyleStep id="Yokai">SetArcaneStyle</StyleStep>
+        </Style>
+      </Presentation>
+      <Labels>ENEMY,MINION,ABANDONED,GOD,MINION_MID,ADEPT</Labels>
+    </Object>
+  <Object type="0xc1e1" id="City Gladiator">
+      <DisplayId>Nameless Gladiator</DisplayId>
+      <Enemy />
+      <Class>Character</Class>
+      <AnimatedTexture>
+        <File>Rookie_16x16</File>
+        <Index>17</Index>
+      </AnimatedTexture>
+      <HitSound>monster/cubes_hit</HitSound>
+      <DeathSound>monster/cubes_death</DeathSound>
+      <Size>80</Size>
+      <MaxHitPoints>1700</MaxHitPoints>
+      <ArcaneStyle id="Yokai">High Violet Inferno Flipbook Style</ArcaneStyle>
+      <Defense>10</Defense>
+      <Terrain>Abandoned</Terrain>
+      <Group>Abandoned City Mobs</Group>
+      <SpawnProb>1.0</SpawnProb>
+      <Exp>200</Exp>
+      <BXP>1000</BXP>
+      <RealmScore biome="Abandoned">10</RealmScore>
+      <Projectile id="0">
+        <ObjectId>City Gladiator 1</ObjectId>
+        <Damage>120</Damage>
+        <Speed>80</Speed>
+        <LifetimeMS>800</LifetimeMS>
+        <Size>140</Size>
+        <ConditionEffect duration="3">Dazed</ConditionEffect>
+      </Projectile>
+      <Projectile id="1">
+        <ObjectId>City Gladiator 2</ObjectId>
+        <Damage>60</Damage>
+        <Speed>50</Speed>
+        <LifetimeMS>1100</LifetimeMS>
+        <Size>120</Size>
+        <ConditionEffect duration="3">Exposed</ConditionEffect>
+      </Projectile>
+      <KillStat stat="Abandoned City" />
+      <Presentation>
+        <Style id="SetYokai">
+          <StyleStep id="Yokai">SetArcaneStyle</StyleStep>
+        </Style>
+      </Presentation>
+      <Labels>ENEMY,MINION,ABANDONED,GOD,MINION_MID,ADEPT</Labels>
+    </Object>
+  <Object type="0xc1e2" id="City Satyr">
+      <DisplayId>Vagabond Satyr</DisplayId>
+      <Enemy />
+      <Class>Character</Class>
+      <AnimatedTexture>
+        <File>Rookie_16x16</File>
+        <Index>18</Index>
+      </AnimatedTexture>
+      <HitSound>monster/cubes_hit</HitSound>
+      <DeathSound>monster/cubes_death</DeathSound>
+      <Size>100</Size>
+      <MaxHitPoints>1700</MaxHitPoints>
+      <ArcaneStyle id="Yokai">High Violet Inferno Flipbook Style</ArcaneStyle>
+      <Defense>0</Defense>
+      <Terrain>Abandoned</Terrain>
+      <Group>Abandoned City Mobs</Group>
+      <SpawnProb>1.0</SpawnProb>
+      <Exp>200</Exp>
+      <BXP>1000</BXP>
+      <RealmScore biome="Abandoned">10</RealmScore>
+      <Projectile id="0">
+        <ObjectId>City Satyr 1</ObjectId>
+        <Speed>80</Speed>
+        <Damage>77</Damage>
+        <LifetimeMS>600</LifetimeMS>
+        <Size>110</Size>
+        <ConditionEffect duration="3">Bleeding</ConditionEffect>
+      </Projectile>
+      <KillStat stat="Abandoned City" />
+      <Presentation>
+        <Style id="SetYokai">
+          <StyleStep id="Yokai">SetArcaneStyle</StyleStep>
+        </Style>
+      </Presentation>
+      <Labels>ENEMY,MINION,ABANDONED,GOD,MINION_MID,ADEPT</Labels>
+    </Object>
   <!--@exalt Object id="City Medusa" type="0x5581" from="adept" sha="b8d65e8a" -->
   <!--@exalt Object id="City Beholder" type="0x5582" from="adept" sha="f6e78c2b" -->
   <!--@exalt Object id="City Flying Brain" type="0x5583" from="adept" sha="1e336194" -->
@@ -90,12 +210,229 @@
   <!--@exalt Object id="Floral Rafflesia" type="0x7312" from="veteran" sha="31b7a2a1" -->
   <!--@exalt Object id="Floral Lily" type="0x7313" from="veteran" sha="d0c16a09" -->
   <!--@exalt Object id="New Great Owl" type="0x55C6" from="veteran" sha="f84851fb" -->
-  <!--@exalt Object id="Tundra Yeti" type="0x7b14" from="veteran" sha="88113ed8" -->
+  <Object type="0x7b14" id="Tundra Yeti">
+      <DisplayId>Snow Yeti</DisplayId>
+      <Group>Gods</Group>
+      <Enemy />
+      <RealmScore biome="RunicTundra">15</RealmScore>
+      <ArcaneStyle id="Yokai">High Violet Inferno Flipbook Style</ArcaneStyle>
+      <Class>Character</Class>
+      <AnimatedTexture>
+        <File>Rookie_16x16</File>
+        <Index>15</Index>
+      </AnimatedTexture>
+      <HitSound>monster/ogres_hit</HitSound>
+      <DeathSound>monster/ogres_death</DeathSound>
+      <Size>100</Size>
+      <MaxHitPoints>3000</MaxHitPoints>
+      <Exp>500</Exp>
+      <BXP>2500</BXP>
+      <Defense>18</Defense>
+      <Terrain>RunicTundra</Terrain>
+      <SpawnProb>0.8</SpawnProb>
+      <God />
+      <Projectile id="0">
+        <ObjectId>Tundra Yeti 1</ObjectId>
+        <Speed>60</Speed>
+        <Damage>110</Damage>
+        <Size>100</Size>
+        <LifetimeMS>2500</LifetimeMS>
+        <MultiHit />
+        <PassesCover />
+      </Projectile>
+      <KillStat stat="BeastKills" />
+      <KillStat stat="GodKills" />
+      <Labels>ENEMY,MINION,RUNICTUNDRA,GOD,MINION_HIGH,VETERAN</Labels>
+      <KillStat stat="Runic Tundra" />
+      <Presentation>
+        <Style id="SetYokai">
+          <StyleStep id="Yokai">SetArcaneStyle</StyleStep>
+        </Style>
+      </Presentation>
+    </Object>
   <!--@exalt Object id="Tundra Giant" type="0x7302" from="veteran" sha="11e7d8b6" -->
-  <!--@exalt Object id="Tundra Dragon" type="0x7303" from="veteran" sha="ccd979f3" -->
-  <!--@exalt Object id="Tundra Troll" type="0x2668" from="veteran" sha="1532181b" -->
-  <!--@exalt Object id="Tundra Golem" type="0x2667" from="veteran" sha="fb6ecf7b" -->
-  <!--@exalt Object id="Tundra Wolf" type="0x2665" from="veteran" sha="9eda14d0" -->
+  <Object type="0x7303" id="Tundra Dragon">
+      <DisplayId>Frost Dragon</DisplayId>
+      <Group>Gods</Group>
+      <Enemy />
+      <RealmScore biome="RunicTundra">15</RealmScore>
+      <ArcaneStyle id="Yokai">High Violet Inferno Flipbook Style</ArcaneStyle>
+      <Class>Character</Class>
+      <AnimatedTexture>
+        <File>Rookie_16x16</File>
+        <Index>11</Index>
+      </AnimatedTexture>
+      <HitSound>monster/dragons_hit</HitSound>
+      <DeathSound>monster/dragons_death</DeathSound>
+      <Size>100</Size>
+      <MaxHitPoints>3000</MaxHitPoints>
+      <Exp>500</Exp>
+      <BXP>2500</BXP>
+      <Defense>40</Defense>
+      <Terrain>RunicTundra</Terrain>
+      <SpawnProb>0.85</SpawnProb>
+      <God />
+      <Projectile id="0">
+        <ObjectId>Tundra Dragon 1</ObjectId>
+        <Speed>60</Speed>
+        <Damage>125</Damage>
+        <Size>110</Size>
+        <LifetimeMS>2500</LifetimeMS>
+      </Projectile>
+      <Projectile id="1">
+        <ObjectId>Tundra Dragon 2</ObjectId>
+        <Speed>80</Speed>
+        <Damage>125</Damage>
+        <Size>110</Size>
+        <LifetimeMS>1875</LifetimeMS>
+      </Projectile>
+      <KillStat stat="BeastKills" />
+      <KillStat stat="GodKills" />
+      <Labels>ENEMY,MINION,RUNICTUNDRA,GOD,MINION_HIGH,VETERAN</Labels>
+      <KillStat stat="Runic Tundra" />
+      <Presentation>
+        <Style id="SetYokai">
+          <StyleStep id="Yokai">SetArcaneStyle</StyleStep>
+        </Style>
+      </Presentation>
+    </Object>
+  <Object type="0x2668" id="Tundra Troll">
+      <DisplayId>Snow Troll</DisplayId>
+      <Group>Gods</Group>
+      <Enemy />
+      <RealmScore biome="RunicTundra">15</RealmScore>
+      <ArcaneStyle id="Yokai">High Violet Inferno Flipbook Style</ArcaneStyle>
+      <Class>Character</Class>
+      <AnimatedTexture>
+        <File>Rookie_16x16</File>
+        <Index>12</Index>
+      </AnimatedTexture>
+      <HitSound>monster/cyclops_hit</HitSound>
+      <DeathSound>monster/cyclops_death</DeathSound>
+      <Size>100</Size>
+      <MaxHitPoints>2000</MaxHitPoints>
+      <Exp>500</Exp>
+      <BXP>2500</BXP>
+      <Defense>35</Defense>
+      <Terrain>RunicTundra</Terrain>
+      <SpawnProb>0.8</SpawnProb>
+      <God />
+      <Projectile id="0">
+        <ObjectId>Tundra Troll 1</ObjectId>
+        <Speed>65</Speed>
+        <Damage>120</Damage>
+        <Size>110</Size>
+        <LifetimeMS>2150</LifetimeMS>
+        <TurnRate>75</TurnRate>
+      </Projectile>
+      <Projectile id="1">
+        <ObjectId>Tundra Troll 2</ObjectId>
+        <Speed>75</Speed>
+        <Damage>110</Damage>
+        <Size>100</Size>
+        <LifetimeMS>2000</LifetimeMS>
+        <MultiHit />
+        <PassesCover />
+      </Projectile>
+      <KillStat stat="BeastKills" />
+      <KillStat stat="GodKills" />
+      <Labels>ENEMY,MINION,RUNICTUNDRA,GOD,MINION_HIGH,VETERAN</Labels>
+      <KillStat stat="Runic Tundra" />
+      <Presentation>
+        <Style id="SetYokai">
+          <StyleStep id="Yokai">SetArcaneStyle</StyleStep>
+        </Style>
+      </Presentation>
+    </Object>
+  <Object type="0x2667" id="Tundra Golem">
+      <DisplayId>Runic Golem</DisplayId>
+      <Group>Gods</Group>
+      <Enemy />
+      <RealmScore biome="RunicTundra">15</RealmScore>
+      <ArcaneStyle id="Yokai">High Violet Inferno Flipbook Style</ArcaneStyle>
+      <Class>Character</Class>
+      <AnimatedTexture>
+        <File>Rookie_16x16</File>
+        <Index>13</Index>
+      </AnimatedTexture>
+      <HitSound>monster/golems_hit</HitSound>
+      <DeathSound>monster/golems_death</DeathSound>
+      <Size>100</Size>
+      <MaxHitPoints>5000</MaxHitPoints>
+      <Exp>500</Exp>
+      <BXP>2500</BXP>
+      <Defense>15</Defense>
+      <Terrain>RunicTundra</Terrain>
+      <SpawnProb>0.5</SpawnProb>
+      <God />
+      <Projectile id="0">
+        <ObjectId>Tundra Golem 1</ObjectId>
+        <Speed>70</Speed>
+        <Damage>75</Damage>
+        <Size>110</Size>
+        <LifetimeMS>2300</LifetimeMS>
+        <ProtectFromSink />
+        <ArmorPiercing />
+        <MultiHit />
+      </Projectile>
+      <KillStat stat="BeastKills" />
+      <KillStat stat="GodKills" />
+      <Labels>ENEMY,MINION,RUNICTUNDRA,GOD,MINION_HIGH,VETERAN</Labels>
+      <KillStat stat="Runic Tundra" />
+      <Presentation>
+        <Style id="SetYokai">
+          <StyleStep id="Yokai">SetArcaneStyle</StyleStep>
+        </Style>
+      </Presentation>
+    </Object>
+  <Object type="0x2665" id="Tundra Wolf">
+      <DisplayId>Snow Wolf</DisplayId>
+      <Group>Gods</Group>
+      <Enemy />
+      <RealmScore biome="RunicTundra">15</RealmScore>
+      <ArcaneStyle id="Yokai">High Violet Inferno Flipbook Style</ArcaneStyle>
+      <Class>Character</Class>
+      <AnimatedTexture>
+        <File>Rookie_16x16</File>
+        <Index>14</Index>
+      </AnimatedTexture>
+      <HitSound>monster/abyss_brutes_hit</HitSound>
+      <DeathSound>monster/abyss_brutes_death</DeathSound>
+      <Size>100</Size>
+      <MaxHitPoints>2000</MaxHitPoints>
+      <Exp>500</Exp>
+      <BXP>2500</BXP>
+      <Defense>15</Defense>
+      <Terrain>RunicTundra</Terrain>
+      <SpawnProb>0.6</SpawnProb>
+      <God />
+      <Projectile id="0">
+        <ObjectId>Tundra Wolf 2</ObjectId>
+        <Speed>0</Speed>
+        <Damage>120</Damage>
+        <Size>110</Size>
+        <LifetimeMS>2000</LifetimeMS>
+        <MultiHit />
+        <ConditionEffect duration="3.0">Slowed</ConditionEffect>
+      </Projectile>
+      <Projectile id="1">
+        <ObjectId>Tundra Wolf 1</ObjectId>
+        <Speed>80</Speed>
+        <Damage>75</Damage>
+        <Size>110</Size>
+        <LifetimeMS>1875</LifetimeMS>
+        <ArmorPiercing />
+      </Projectile>
+      <KillStat stat="BeastKills" />
+      <KillStat stat="GodKills" />
+      <Labels>ENEMY,MINION,RUNICTUNDRA,GOD,MINION_HIGH,VETERAN</Labels>
+      <KillStat stat="Runic Tundra" />
+      <Presentation>
+        <Style id="SetYokai">
+          <StyleStep id="Yokai">SetArcaneStyle</StyleStep>
+        </Style>
+      </Presentation>
+    </Object>
   <!--@exalt Object id="Tundra Archer" type="0x7373" from="veteran" sha="fe63dd7d" -->
   <!--@exalt Object id="Tundra Knight" type="0x7375" from="veteran" sha="c1047982" -->
   <!--@exalt Object id="Tundra Wizard" type="0x7399" from="veteran" sha="9a719c39" -->
@@ -243,4 +580,4 @@
   <!--@exalt Object id="Tundra Wizard 1" type="0x5487" from="projectiles" sha="4d13a569" -->
   <!--@exalt Object id="Centipede Bullet Red" type="0x6360" from="wetlandsObjects" sha="a1657c01" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

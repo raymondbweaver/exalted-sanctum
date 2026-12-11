@@ -55,7 +55,7 @@
     <Class>Character</Class>
 
     <AnimatedTexture>
-      <File>d3Chars16x16rEmbed</File><Index>45</Index>
+      <File>exaltChars16x16rEncounters</File><Index>38</Index>
     </AnimatedTexture>
 
     <HitSound>monster/traps_hit</HitSound>
@@ -82,7 +82,7 @@
     <Class>Character</Class>
 
     <AnimatedTexture>
-      <File>d3Chars16x16rEmbed</File><Index>45</Index>
+      <File>exaltChars16x16rEncounters</File><Index>38</Index>
     </AnimatedTexture>
 
     <HitSound>monster/traps_hit</HitSound>
@@ -224,7 +224,7 @@
   <Object type="0x0e39" id="Vengeful Spirit">
     <Class>Character</Class>
     <AnimatedTexture>
-      <File>d3Chars16x16rEmbed</File><Index>44</Index>
+      <File>exaltChars16x16rEncounters</File><Index>39</Index>
     </AnimatedTexture>
     <HitSound>monster/flaming_skulls_hit</HitSound>
     <DeathSound>monster/beholder_death</DeathSound>
@@ -252,7 +252,7 @@
     <Class>Character</Class>
     <DisplayId>Ghost Ship Whirlpool</DisplayId>
     <AnimatedTexture>
-      <File>chars16x16dEncounters2</File><Index>40</Index>
+      <File>exaltChars16x16dEncounters2</File><Index>40</Index>
     </AnimatedTexture>
     <HitSound>monster/sprites_hit</HitSound>
     <DeathSound>monster/sprites_death</DeathSound>
@@ -279,7 +279,7 @@
     <Enemy />
     <Class>Character</Class>
     <AnimatedTexture>
-      <File>d3Chars16x16rEmbed</File><Index>43</Index>
+      <File>exaltChars16x16rEncounters</File><Index>37</Index>
     </AnimatedTexture>
     <HitSound>monster/stone_walls_death</HitSound>
     <DeathSound>monster/flaming_skulls_death</DeathSound>
@@ -496,7 +496,7 @@
     <Group>GhostShip Lamps</Group>
 
     <Texture>
-      <File>lofiObj3</File><Index>0xac</Index>
+      <File>exaltLofiObj3</File><Index>0xac</Index>
     </Texture>
 
     <HitSound>monster/traps_hit</HitSound>
@@ -528,7 +528,7 @@
     <Group>GhostShip Lamps</Group>
 
     <Texture>
-      <File>lofiObj3</File><Index>0xad</Index>
+      <File>exaltLofiObj3</File><Index>0xad</Index>
     </Texture>
 
     <HitSound>monster/traps_hit</HitSound>
@@ -612,7 +612,7 @@
   <Object type="0x0e2e" id="Yellow Opener">
     <Class>Character</Class>
     <Texture>
-      <File>lofiObj3</File><Index>0xae</Index>
+      <File>exaltLofiObj3</File><Index>0xae</Index>
     </Texture>
     <Size>0</Size>
     <MaxHitPoints>100</MaxHitPoints>
@@ -623,7 +623,7 @@
   <Object type="0x0e30" id="Red Opener">
     <Class>Character</Class>
     <Texture>
-      <File>lofiObj3</File><Index>0xaf</Index>
+      <File>exaltLofiObj3</File><Index>0xaf</Index>
     </Texture>
     <Size>0</Size>
     <MaxHitPoints>100</MaxHitPoints>
@@ -634,7 +634,7 @@
   <Object type="0x0e33" id="Green Opener">
     <Class>Character</Class>
     <Texture>
-      <File>lofiObj3</File><Index>0xb8</Index>
+      <File>exaltLofiObj3</File><Index>0xb8</Index>
     </Texture>
     <Size>0</Size>
     <MaxHitPoints>100</MaxHitPoints>
@@ -645,7 +645,7 @@
   <Object type="0x0e34" id="Purple Opener">
     <Class>Character</Class>
     <Texture>
-      <File>lofiObj3</File><Index>0xb9</Index>
+      <File>exaltLofiObj3</File><Index>0xb9</Index>
     </Texture>
     <Size>0</Size>
     <MaxHitPoints>100</MaxHitPoints>
@@ -659,7 +659,7 @@
     <NoMiniMap />
     <StasisImmune />
     <Texture>
-      <File>lofiObj3</File><Index>0xba</Index>
+      <File>exaltLofiObj3</File><Index>0xba</Index>
     </Texture>
 
     <MaxHitPoints>10</MaxHitPoints>
@@ -674,7 +674,7 @@
     <NoMiniMap />
     <StasisImmune />
     <Texture>
-      <File>lofiObj3</File><Index>0xbb</Index>
+      <File>exaltLofiObj3</File><Index>0xbb</Index>
     </Texture>
 
     <MaxHitPoints>10</MaxHitPoints>
@@ -714,7 +714,7 @@
     <Enemy />
     <Invincible />
     <Texture>
-      <File>lofiObj3</File><Index>0xbc</Index>
+      <File>exaltLofiObj3</File><Index>0xbc</Index>
     </Texture>
     <Animation prob="1.0" period="0.0">
       <Frame time="0.2">
@@ -984,4 +984,4 @@
   </Object>
 
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

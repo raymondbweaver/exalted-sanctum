@@ -228,22 +228,17 @@ namespace wServer.realm.entities
                 LeachedBy(chr as Enemy, dmg);
             }
             UpdateCount++;
-            if (chr == null)
-                return;
-            else
+            Owner.BroadcastPacket(new DamagePacket
             {
-                Owner.BroadcastPacket(new DamagePacket
-                {
-                    TargetId = Id,
-                    Effects = 0,
-                    Damage = (ushort)dmg,
-                    Killed = HP <= 0,
-                    ArmorPierce = StatsManager.Pierces(this, noDef),
-                    BulletId = 0,
-                    ObjectId = chr != null ? chr.Id : -1
-                }, null);
-                SaveToCharacter();
-            }
+                TargetId = Id,
+                Effects = 0,
+                Damage = (ushort)dmg,
+                Killed = HP <= 0,
+                ArmorPierce = StatsManager.Pierces(this, noDef),
+                BulletId = 0,
+                ObjectId = chr != null ? chr.Id : -1
+            }, null);
+            SaveToCharacter();
             if (HP > 0 && dmg > 0)
                 RunHitProcs(dmg, chr);
 
@@ -848,7 +843,7 @@ namespace wServer.realm.entities
             acc.Credits = Credits;
         }
 
-        private void GenerateGravestone()
+        private int GenerateGravestone()
         {
             int tier = WardrobeTabRules.Tier(Level, GetMaxed().Count);
             int objType = Manager.GameData.Wardrobe.GraveObject(graveChoice, tier, gravesOwned);
@@ -858,6 +853,7 @@ namespace wServer.realm.entities
             obj.Move(X, Y);
             obj.Name = Name;
             Owner.EnterWorld(obj);
+            return objType;
         }
 
         public bool CompareName(string name)
@@ -878,29 +874,6 @@ namespace wServer.realm.entities
                 return "0x00796B";
             else
                 return "0xFF0000";
-        }
-
-        public void DropBag(Item i, bool sb)
-        {
-            ushort bagId = 0x0500;
-            bool soulbound = false;
-            for (int x = 0; x < Inventory.Length; x++)
-                if (i.Soulbound || sb)
-                {
-                    bagId = 0x0503;
-                    soulbound = true;
-                }
-
-            Container container = new Container(Manager, bagId, 1000 * 60, true);
-            if (soulbound)
-                container.BagOwners = new int[1] { AccountId };
-            container.Inventory[0] = i;
-            container.Move(X + (float)(0.5),
-                           Y + (float)(0.5))
-                           ;
-            container.Size = 75;
-            Owner.EnterWorld(container);
-            return;
         }
 
         public void Death(string killer)
@@ -949,7 +922,7 @@ namespace wServer.realm.entities
                 return;
             }
 
-            GenerateGravestone();
+            int grave = GenerateGravestone();
             if (killer != "" && killer != "Unknown" && killer != "???")
             {
                 Owner.BroadcastPacket(new TypedNotificationPacket
@@ -957,7 +930,8 @@ namespace wServer.realm.entities
                     Type = NoticeType.PlayerDeath,
                     Text = Name,
                     Extra = killer,
-                    A = Level
+                    A = Level,
+                    B = grave
                 }, null);
             }
             try
@@ -996,4 +970,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

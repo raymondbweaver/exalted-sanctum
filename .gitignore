@@ -140,8 +140,12 @@ site/downloads/
 /client/Assets/StreamingAssets/Sheets/RookieObj_24x24Embed_.png
 /client/Assets/StreamingAssets/Sheets/RookieObj_8x8Embed_.png
 /client/Assets/StreamingAssets/Sheets/Rookie_12x12Embed_.png
+/client/Assets/StreamingAssets/Sheets/Rookie_16x16Big18Embed_.png
+/client/Assets/StreamingAssets/Sheets/Rookie_16x16Big25Embed_.png
 /client/Assets/StreamingAssets/Sheets/Rookie_16x16Embed_.png
+/client/Assets/StreamingAssets/Sheets/Rookie_16x16StillsEmbed_.png
 /client/Assets/StreamingAssets/Sheets/Rookie_24x24Embed_.png
+/client/Assets/StreamingAssets/Sheets/Rookie_24x24StillsEmbed_.png
 /client/Assets/StreamingAssets/Sheets/Rookie_8x8Embed_.png
 /client/Assets/StreamingAssets/Sheets/SakuraEnvironment16x16Embed_.png
 /client/Assets/StreamingAssets/Sheets/SakuraEnvironment8x8Embed_.png
@@ -163,6 +167,7 @@ site/downloads/
 /client/Assets/StreamingAssets/Sheets/alienInvasionObjects32x32Embed_.png
 /client/Assets/StreamingAssets/Sheets/alienInvasionObjects8x8Embed_.png
 /client/Assets/StreamingAssets/Sheets/ancientCityObjects16x16Embed_.png
+/client/Assets/StreamingAssets/Sheets/ancientCityObjects8x8Big16Embed_.png
 /client/Assets/StreamingAssets/Sheets/ancientCityObjects8x8Embed_.png
 /client/Assets/StreamingAssets/Sheets/ancientRuinsChars16x16Embed_.png
 /client/Assets/StreamingAssets/Sheets/ancientRuinsChars8x8Embed_.png
@@ -238,11 +243,14 @@ site/downloads/
 /client/Assets/StreamingAssets/Sheets/epicHiveObjects16x16Embed_.png
 /client/Assets/StreamingAssets/Sheets/epicHiveObjects8x8Embed_.png
 /client/Assets/StreamingAssets/Sheets/exaltChars16x16dEncounters2Embed_.png
+/client/Assets/StreamingAssets/Sheets/exaltChars16x16dEncountersEmbed_.png
 /client/Assets/StreamingAssets/Sheets/exaltChars16x16dMountains1Embed_.png
 /client/Assets/StreamingAssets/Sheets/exaltChars16x16rEncountersEmbed_.png
+/client/Assets/StreamingAssets/Sheets/exaltChars16x8dEncountersEmbed_.png
 /client/Assets/StreamingAssets/Sheets/exaltChars8x8dBeachEmbed_.png
 /client/Assets/StreamingAssets/Sheets/exaltChars8x8dEncountersEmbed_.png
 /client/Assets/StreamingAssets/Sheets/exaltChars8x8dHero1Embed_.png
+/client/Assets/StreamingAssets/Sheets/exaltChars8x8rBeachEmbed_.png
 /client/Assets/StreamingAssets/Sheets/exaltChars8x8rEncountersEmbed_.png
 /client/Assets/StreamingAssets/Sheets/exaltChars8x8rHero2Embed_.png
 /client/Assets/StreamingAssets/Sheets/exaltChars8x8rHighEmbed_.png
@@ -250,6 +258,7 @@ site/downloads/
 /client/Assets/StreamingAssets/Sheets/exaltChars8x8rPets1Embed_.png
 /client/Assets/StreamingAssets/Sheets/exaltLofiChar16x16Embed_.png
 /client/Assets/StreamingAssets/Sheets/exaltLofiChar216x16Embed_.png
+/client/Assets/StreamingAssets/Sheets/exaltLofiChar216x8Embed_.png
 /client/Assets/StreamingAssets/Sheets/exaltLofiChar28x8Embed_.png
 /client/Assets/StreamingAssets/Sheets/exaltLofiChar8x8Embed_.png
 /client/Assets/StreamingAssets/Sheets/exaltLofiCharBigEmbed_.png
@@ -313,6 +322,7 @@ site/downloads/
 /client/Assets/StreamingAssets/Sheets/interregnumObjects8x8Embed_.png
 /client/Assets/StreamingAssets/Sheets/invisibleEmbed_.png
 /client/Assets/StreamingAssets/Sheets/lairOfDraconisChars16x16Embed_.png
+/client/Assets/StreamingAssets/Sheets/lairOfDraconisChars8x8Embed_.png
 /client/Assets/StreamingAssets/Sheets/lairOfDraconisObjects16x16Embed_.png
 /client/Assets/StreamingAssets/Sheets/lairOfDraconisObjects8x8Embed_.png
 /client/Assets/StreamingAssets/Sheets/lofiGravestone16x16Embed_.png
@@ -320,6 +330,7 @@ site/downloads/
 /client/Assets/StreamingAssets/Sheets/lofiObj5newBig16Embed_.png
 /client/Assets/StreamingAssets/Sheets/lofiObj5newEmbed_.png
 /client/Assets/StreamingAssets/Sheets/lofiObjShinyBig16Embed_.png
+/client/Assets/StreamingAssets/Sheets/lofiObjShinyBig32Embed_.png
 /client/Assets/StreamingAssets/Sheets/lofiObjShinyEmbed_.png
 /client/Assets/StreamingAssets/Sheets/lofiParticlesBeamEmbed_.png
 /client/Assets/StreamingAssets/Sheets/lofiParticlesElectricEmbed_.png
@@ -410,6 +421,7 @@ site/downloads/
 /client/Assets/StreamingAssets/Sheets/playerskins32Big40Embed_.png
 /client/Assets/StreamingAssets/Sheets/playerskins32Embed_.png
 /client/Assets/StreamingAssets/Sheets/playerskins32Small16Embed_.png
+/client/Assets/StreamingAssets/Sheets/playerskinsBig14Embed_.png
 /client/Assets/StreamingAssets/Sheets/playerskinsBig16Embed_.png
 /client/Assets/StreamingAssets/Sheets/playerskinsBig24Embed_.png
 /client/Assets/StreamingAssets/Sheets/playerskinsBig9Embed_.png
@@ -1172,6 +1184,7 @@ site/downloads/
 /server/db/data/exalt_crawling_depths_ground.xml
 /server/db/data/exalt_crawling_depths_objects.xml
 /server/db/data/exalt_creeps.xml
+/server/db/data/exalt_crystal_cave_ground.xml
 /server/db/data/exalt_cultist_hideout_ground.xml
 /server/db/data/exalt_cultist_hideout_objects.xml
 /server/db/data/exalt_cursed_library_ground.xml
@@ -1225,6 +1238,7 @@ site/downloads/
 /server/db/data/exalt_haunted_cemetery_portal_objects.xml
 /server/db/data/exalt_haunted_cemetery_shots_objects.xml
 /server/db/data/exalt_helper_dialogs.xml
+/server/db/data/exalt_hero_helper_objects.xml
 /server/db/data/exalt_heroes_extra_objects.xml
 /server/db/data/exalt_heroic_udl_enemies_objects.xml
 /server/db/data/exalt_heroic_udl_ground.xml
@@ -1265,6 +1279,8 @@ site/downloads/
 /server/db/data/exalt_items_weapons.xml
 /server/db/data/exalt_kogbold_ground.xml
 /server/db/data/exalt_kogbold_objects.xml
+/server/db/data/exalt_lod_ground.xml
+/server/db/data/exalt_lod_objects.xml
 /server/db/data/exalt_login_calendar.xml
 /server/db/data/exalt_lost_halls_ground.xml
 /server/db/data/exalt_lost_halls_keys_objects.xml
@@ -1436,6 +1452,7 @@ site/downloads/
 /client/Assets/StreamingAssets/Data/exalt_crawling_depths_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_crawling_depths_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_creeps.xml
+/client/Assets/StreamingAssets/Data/exalt_crystal_cave_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_cultist_hideout_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_cultist_hideout_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_cursed_library_ground.xml
@@ -1489,6 +1506,7 @@ site/downloads/
 /client/Assets/StreamingAssets/Data/exalt_haunted_cemetery_portal_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_haunted_cemetery_shots_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_helper_dialogs.xml
+/client/Assets/StreamingAssets/Data/exalt_hero_helper_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_heroes_extra_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_heroic_udl_enemies_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_heroic_udl_ground.xml
@@ -1529,6 +1547,8 @@ site/downloads/
 /client/Assets/StreamingAssets/Data/exalt_items_weapons.xml
 /client/Assets/StreamingAssets/Data/exalt_kogbold_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_kogbold_objects.xml
+/client/Assets/StreamingAssets/Data/exalt_lod_ground.xml
+/client/Assets/StreamingAssets/Data/exalt_lod_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_login_calendar.xml
 /client/Assets/StreamingAssets/Data/exalt_lost_halls_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_lost_halls_keys_objects.xml

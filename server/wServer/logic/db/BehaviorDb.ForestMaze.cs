@@ -43,7 +43,7 @@ namespace wServer.logic
                             new HpLessTransition(0.5, "heal")
                             ),
                         new State("heal",
-                            new Flash(0xff4040ff, 0.4, 3),
+                            new Flash(0xff0000ff, 1.0, 60),
                             new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                             new SpawnAt("Mini Megamoth", 0, 0),
                             new SpawnAt("Mini Megamoth", 0.3, 0),
@@ -58,7 +58,7 @@ namespace wServer.logic
                             new EntitiesNotExistsTransition(12, "nova", "Mini Megamoth")
                             ),
                         new State("nova",
-                            new Flash(0xffff0000, 0.3, 3),
+                            new Flash(0xffff0000, 0.2, 5),
                             new Shoot(30, count: 60, shootAngle: 6, projectileIndex: MothDustNova, fixedAngle: 180, coolDown: 100000),
                             new TimedTransition(1000, "shotguns")
                             ),
@@ -112,7 +112,7 @@ namespace wServer.logic
                             new Follow(0.9, 14, 1)
                             ),
                         new Shoot(7, coolDown: 402),
-                        new HealOthers(6, 10, 1000),
+                        new HealOthers(6, 5, 2300, 10),
                         new EntityNotExistsTransition("Mama Megamoth", 14, "roam")
                         )
                     ),
@@ -129,9 +129,9 @@ namespace wServer.logic
                         new TimedTransition(5000, "rush", true)
                         ),
                     new State("rush",
-                        new Charge(2.4, 10, 1200),
+                        new Charge(2.4, 10, 600),
                         new Shoot(8, coolDown: 203),
-                        new TimedTransition(1200, "wander")
+                        new TimedTransition(600, "wander")
                         )
                     ),
                 ForestLoot("Magic Potion", 4, 3, false)
@@ -170,4 +170,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

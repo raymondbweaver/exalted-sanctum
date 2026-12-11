@@ -16,8 +16,9 @@ namespace wServer.realm.entities
         private DamageCounter counter;
         private readonly bool nonDamage;
         private readonly bool dummy;
-        public bool CannotBeHurt => immune || HasConditionEffect(ConditionEffects.Invincible);
+        public bool CannotBeHurt => immune || Hidden || HasConditionEffect(ConditionEffects.Invincible);
         private readonly bool immune;
+        public bool Hidden => ObjectDesc.Invincible && Size == 0;
         private readonly bool dps;
         private const int DummyHP = 1000000, DpsWindowMS = 5000;
         private const float DpsReach = 2f;
@@ -42,6 +43,11 @@ namespace wServer.realm.entities
 
         public int Defense { get; set; }
         public int MaxHP { get; set; }
+
+        protected override bool RefusesCondition(ConditionEffectIndex effect)
+        {
+            return Hidden && !OwnBehaviourTicking && effect != ConditionEffectIndex.Invincible && effect != ConditionEffectIndex.Invulnerable;
+        }
         public int HpAtSwitch { get; set; }
         public int HitsTaken { get; private set; }
 
@@ -215,7 +221,7 @@ namespace wServer.realm.entities
         public int Damage(Player from, RealmTime time, int dmg, bool noDef, ProjectileDesc shot, Projectile proj, ConditionEffect[] effs,
             int ignoreDef = 0, float lethalFlat = 0f, float lethalPerc = 0f, Entity by = null, byte bulletId = 0)
         {
-            if (isDead) return 0;
+            if (isDead || Hidden) return 0;
             HitsTaken++;
             if (immune || HasConditionEffect(ConditionEffects.Invincible))
             {
@@ -296,7 +302,7 @@ namespace wServer.realm.entities
 
         public int DamageByEnemy(Entity source, RealmTime time, int dmg, bool armorPierce)
         {
-            if (isDead || nonDamage || immune || Owner == null || HasConditionEffect(ConditionEffects.Invincible)
+            if (isDead || nonDamage || immune || Hidden || Owner == null || HasConditionEffect(ConditionEffects.Invincible)
                 || HasConditionEffect(ConditionEffects.Stasis)) return 0;
             var effDmg = KeepPositive((int)StatsManager.GetEnemyDamage(this, dmg, armorPierce ? 0 : Defense));
             if (!dummy) HP -= effDmg;
@@ -330,7 +336,7 @@ namespace wServer.realm.entities
 
         public override bool HitByProjectile(Projectile projectile, RealmTime time)
         {
-            if (nonDamage || isDead || immune) return false;
+            if (nonDamage || isDead || immune || Hidden) return false;
             if (HasConditionEffect(ConditionEffects.Invincible))
                 return false;
             if (projectile.ProjectileOwner is Player &&
@@ -433,4 +439,4 @@ namespace wServer.realm.entities
         private bool hexSent;
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

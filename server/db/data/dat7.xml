@@ -27,7 +27,7 @@
     <Enemy />
     <Class>Character</Class>
     <AnimatedTexture>
-      <File>chars8x8rLow1</File><Index>0x07</Index>
+      <File>charsRookie8x8</File><Index>0x17</Index>
     </AnimatedTexture>
     <HitSound>monster/dark_elves_hit</HitSound>
     <DeathSound>monster/dark_elves_death</DeathSound>
@@ -83,7 +83,7 @@
     <Enemy />
     <Class>Character</Class>
     <AnimatedTexture>
-      <File>chars16x16dEncounters</File><Index>7</Index>
+      <File>Rookie_16x16</File><Index>7</Index>
     </AnimatedTexture>
     <HitSound>monster/scorpions_hit</HitSound>
     <DeathSound>monster/scorpions_death</DeathSound>
@@ -340,7 +340,7 @@
     <Class>Character</Class>
 
     <AnimatedTexture>
-      <File>chars16x16rEncounters</File><Index>5</Index>
+      <File>Rookie_16x16</File><Index>8</Index>
     </AnimatedTexture>
     <AltTexture id="1">
       <AnimatedTexture>
@@ -400,7 +400,7 @@
     <Class>Character</Class>
 
     <AnimatedTexture>
-      <File>chars8x8rLow2</File><Index>7</Index>
+      <File>charsRookie8x8</File><Index>20</Index>
     </AnimatedTexture>
 
     <HitSound>monster/ogres_hit</HitSound>
@@ -425,7 +425,7 @@
     <Enemy />
     <Class>Character</Class>
     <AnimatedTexture>
-      <File>chars8x8rLow1</File><Index>0x00</Index>
+      <File>charsRookie8x8</File><Index>0xe</Index>
     </AnimatedTexture>
     <HitSound>monster/elves_hit</HitSound>
     <DeathSound>monster/elves_death</DeathSound>
@@ -448,7 +448,7 @@
     <Enemy />
     <Class>Character</Class>
     <AnimatedTexture>
-      <File>chars8x8rLow1</File><Index>0x01</Index>
+      <File>charsRookie8x8</File><Index>0xf</Index>
     </AnimatedTexture>
     <HitSound>monster/elves_hit</HitSound>
     <DeathSound>monster/elves_death</DeathSound>
@@ -520,7 +520,7 @@
     <Enemy />
     <Class>Character</Class>
     <AnimatedTexture>
-      <File>chars8x8rLow1</File><Index>0x09</Index>
+      <File>charsRookie8x8</File><Index>0x1</Index>
     </AnimatedTexture>
     <HitSound>monster/goblins_hit</HitSound>
     <DeathSound>monster/goblins_death</DeathSound>
@@ -670,4 +670,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

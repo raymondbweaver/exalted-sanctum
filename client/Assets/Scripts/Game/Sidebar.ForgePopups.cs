@@ -95,7 +95,7 @@ namespace ExaltedSanctum.Game
             var spiral = new Rect(c.x - s / 2f, c.y - s / 2f, s, s);
             ForgeTurned(spiral, t * 40f, () => ForgeImage(spiral, "animation_spiral", new Color(1f, 1f, 1f, 0.35f * Mathf.Clamp01((t - 0.1f) / 0.4f))));
             float k = t < 0.35f ? Mathf.SmoothStep(0f, 1.3f, t / 0.35f) : Mathf.Lerp(1.3f, 1f, Mathf.Clamp01((t - 0.35f) / 0.25f)), size = 48f * k;
-            Icon(MenuUi.Px(new Rect(c.x - size / 2f, c.y - size / 2f, size, size)), forgeSuccessItem);
+            Icon(MenuUi.Px(new Rect(c.x - size / 2f, c.y - size / 2f, size, size)), forgeSuccessItem, null, -1, false);
             float a = Mathf.Clamp01((t - 0.3f) / 0.3f);
             MenuUi.Text(new Rect(c.x - 150f, c.y - 40f - 12f, 300f, 24f), "Forged", 24f, new Color(0x2D / 255f, 0xEA / 255f, 1f, a), TextAnchor.MiddleCenter);
             MenuUi.Text(new Rect(c.x - 300f, c.y + 48f - 21f, 600f, 42f), ItemName(forgeSuccessItem), 42f, new Color(1f, 1f, 1f, a), TextAnchor.MiddleCenter);
@@ -155,7 +155,7 @@ namespace ExaltedSanctum.Game
                 int item = -1;
                 if (step == 1) item = recipe != null ? recipe.Type : ForgeList(me).Select(f => f.Type).DefaultIfEmpty(-1).First();
                 else { var slots = DismantleSlots(me, recipe); if (slots.Count > 0) item = SlotItem(me, slots[0]); }
-                if (item >= 0) Icon(MenuUi.Px(slot), item);
+                if (item >= 0) Icon(MenuUi.Px(slot), item, null, -1, false);
                 textTop = slot.yMax + 6f;
             }
             MenuUi.Text(new Rect(r.x + 20f, textTop, r.width - 40f, body.yMax - 10f - textTop), text, 18f, new Color32(0xCC, 0xCC, 0xCC, 255), TextAnchor.MiddleCenter, true, true);
@@ -173,4 +173,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

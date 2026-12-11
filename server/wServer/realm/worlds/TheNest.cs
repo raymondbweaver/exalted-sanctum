@@ -218,12 +218,14 @@ namespace wServer.realm.worlds
             {
                 foreach (var e in closing) if (e.Owner == this) LeaveWorld(e);
                 closing.Clear();
+                if (Drained) return;
                 foreach (int[] c in RingTiles()) SetGround(c[0], c[1], "EH Venom");
             }));
         }
 
         internal void Unseal()
         {
+            Timers.Add(new WorldTimer(RingOpensMs, (w, t) => DrainRoom()));
             if (!Flooded) return;
             Timers.Add(new WorldTimer(RingOpensMs, (w, t) =>
             {
@@ -253,6 +255,38 @@ namespace wServer.realm.worlds
                     foreach (int[] c in column) SetGround(c[0], c[1], TheNestMapGenerator.Floor);
                 }));
             }
+        }
+
+        internal bool Drained { get; private set; }
+
+        internal int HurtingHoney()
+        {
+            var box = Layout?.BossBox;
+            if (box == null) return -1;
+            ushort venom = Manager.GameData.IdToTileType["EH Venom"], sink = Manager.GameData.IdToTileType["EH BlendPriorityChange Venom"];
+            int n = 0;
+            for (int y = box[1]; y <= box[3]; y++)
+                for (int x = box[0]; x <= box[2]; x++)
+                    if (Map[x, y].TileId == venom || Map[x, y].TileId == sink) n++;
+            return n;
+        }
+
+        private void DrainRoom()
+        {
+            var box = Layout?.BossBox;
+            if (box == null) return;
+            Drained = true;
+            var hurts = new HashSet<ushort> { Manager.GameData.IdToTileType["EH Venom"], Manager.GameData.IdToTileType["EH BlendPriorityChange Venom"] };
+            ushort deep = Manager.GameData.IdToTileType["EH Unwalkable Venom"];
+            int drained = 0;
+            for (int y = box[1]; y <= box[3]; y++)
+                for (int x = box[0]; x <= box[2]; x++)
+                {
+                    ushort g = Map[x, y].TileId;
+                    if (hurts.Contains(g)) { SetGround(x, y, "EH UnderPartialFloor Venom"); drained++; }
+                    else if (g == deep) SetGround(x, y, TheNestMapGenerator.Floor);
+                }
+            wServer.logic.behaviors.NestFire.Log("drained " + drained + " honey squares in her room");
         }
 
         private List<int[]> ring;
@@ -357,4 +391,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

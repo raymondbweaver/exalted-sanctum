@@ -437,6 +437,20 @@ namespace ExaltedSanctum.Game
                 }
         }
 
+        public Sprite Get(TextureRef t, bool standing = false)
+        {
+            if (!t.IsValid) return null;
+            if (!t.Animated) return Get(t.Sheet, t.Index, standing);
+            var anim = CharAnim.Get(this, t.Sheet, t.Index);
+            var stand = anim != null ? anim.Portrait : null;
+            if (stand == null || standing) return stand;
+            Sprite centred;
+            if (!centredFrames.TryGetValue(stand, out centred))
+                centredFrames[stand] = centred = Sprite.Create(stand.texture, stand.rect, new Vector2(0.5f, 0.5f), stand.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+            return centred;
+        }
+        private readonly Dictionary<Sprite, Sprite> centredFrames = new Dictionary<Sprite, Sprite>();
+
         public Sprite Get(string sheet, int index, bool standing = false)
         {
             var cellKey = new CellKey(sheet, index, 0, 0, standing ? CellStanding : CellPlain);
@@ -480,7 +494,18 @@ namespace ExaltedSanctum.Game
             }
 
             float x = col * cellW, y = tex.H - (row + 1) * cellH;
-            if (x < 0 || y < 0 || x + cellW > tex.W || y + cellH > tex.H) { sprites[key] = null; return null; }
+            if (x < 0 || y < 0 || x + cellW > tex.W || y + cellH > tex.H)
+            {
+                Sprite past = null;
+                if (!sheet.EndsWith("Big16") && !sheet.EndsWith("Big32"))
+                    foreach (var twin in new[] { sheet + "Big16", sheet + "Big32" })
+                    {
+                        var big = defs.ContainsKey(twin) ? Get(twin, index) : null;
+                        if (big != null && Drawn(big.texture)) { past = big; break; }
+                    }
+                sprites[key] = past;
+                return past;
+            }
             if (!OldCells) return CutBytes(sheet, index, key, tex, (int)x, (int)y, cellW, cellH);
             var pixels = tex.GetPixels((int)x, (int)y, cellW, cellH);
             if (!sheet.EndsWith("Big16") && !sheet.EndsWith("Big32") && Array.TrueForAll(pixels, c => c.a == 0f))
@@ -564,4 +589,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

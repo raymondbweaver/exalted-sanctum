@@ -88,7 +88,7 @@
     <Labels>ENEMY</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
-      <File>chars8x8dEncounters</File><Index>17</Index>
+      <File>exaltChars8x8dEncounters</File><Index>17</Index>
     </AnimatedTexture>
 
     <HitSound>monster/skeletons_hit</HitSound>
@@ -121,7 +121,7 @@
     <StasisImmune />
 
     <AnimatedTexture>
-      <File>chars16x16dEncounters2</File><Index>18</Index>
+      <File>exaltChars16x16dEncounters2</File><Index>18</Index>
     </AnimatedTexture>
 
     <AltTexture id="1">
@@ -216,7 +216,7 @@
     <Class>Character</Class>
 
     <AnimatedTexture>
-      <File>chars16x16dEncounters2</File><Index>16</Index>
+      <File>exaltChars16x16dEncounters2</File><Index>16</Index>
     </AnimatedTexture>
 
     <HitSound>monster/medusa_hit</HitSound>
@@ -281,7 +281,7 @@
     <Class>Character</Class>
 
     <AnimatedTexture>
-      <File>chars16x16dEncounters2</File><Index>10</Index>
+      <File>exaltChars16x16dEncounters2</File><Index>10</Index>
     </AnimatedTexture>
 
     <HitSound>monster/abyss_demons_hit</HitSound>
@@ -467,7 +467,7 @@
     <Class>Character</Class>
 
     <AnimatedTexture>
-      <File>chars16x16dEncounters2</File><Index>17</Index>
+      <File>exaltChars16x16dEncounters2</File><Index>17</Index>
     </AnimatedTexture>
 
     <HitSound>monster/spider_queen_hit</HitSound>
@@ -501,7 +501,7 @@
     <Enemy />
     <Class>Character</Class>
     <Texture>
-      <File>lofiChar216x16</File><Index>0x0b</Index>
+      <File>exaltLofiChar216x8</File><Index>0x1b</Index>
     </Texture>
 
     <AltTexture id="1">
@@ -661,4 +661,4 @@
     <BlocksSight />
   </Object>
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

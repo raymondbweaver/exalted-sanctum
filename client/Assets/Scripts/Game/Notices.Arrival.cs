@@ -10,7 +10,7 @@ namespace ExaltedSanctum.Game
         internal static readonly Color ExaltGold = new Color32(0xFF, 0xC0, 0x00, 255);
         private static readonly Color DeathEdgeRed = new Color32(0xBB, 0x21, 0x00, 255);
 
-        public static Func<Sprite> DeathIcon;
+        public static Func<int, Sprite> DeathIcon;
 
         private static readonly float[] PopScale = { 0f, 0f, 0.067f, 1f, 0.083f, 1.1f, 0.167f, 1f };
         private static readonly float[] DeathScale = { 0f, 0f, 0.067f, 1f, 0.083f, 1.1f, 0.267f, 1f, 0.283f, 1.1f, 0.367f, 1f };
@@ -139,4 +139,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

@@ -30,41 +30,67 @@ public sealed class AccountSessions(PlatformDatabase database)
         return command;
     }
 
-    private static async Task<string?> AccountName(MySqlConnection connection, string login)
+    private sealed record Claim(int Id, string Username, string Hash, bool Usable);
+
+    private const int EmailClaimsTried = 2;
+
+    private async Task<(Claim? Match, PasswordVerificationResult Verdict)> ByEmail(MySqlConnection connection, string login, string password)
     {
-        MySqlTransaction transaction = null!;
-        await using (var byName = Command(connection, transaction, "SELECT uuid FROM accounts WHERE uuid=@login ORDER BY id LIMIT 1", ("@login", login)))
-            if (await byName.ExecuteScalarAsync() is string name) return name;
-        if (!login.Contains('@')) return null;
-        await using var byEmail = Command(connection, transaction, "SELECT uuid FROM accounts WHERE email=@login AND guest=FALSE LIMIT 2", ("@login", login));
-        await using var reader = await byEmail.ExecuteReaderAsync();
-        string? found = null; int count = 0;
-        while (await reader.ReadAsync()) { found = reader.GetString(0); count++; }
-        return count == 1 ? found : null;
+        MySqlTransaction none = null!;
+        var claims = new List<(Claim Claim, bool Verified)>();
+        await using (var command = Command(connection, none,
+            "SELECT id,uuid,password,banned,guest,rank,verified FROM accounts WHERE emailKey=@address AND email<>'' AND guest=FALSE " +
+            "ORDER BY verified DESC, id LIMIT " + EmailClaimsTried, ("@address", login.Trim().ToLowerInvariant())))
+        await using (var reader = await command.ExecuteReaderAsync())
+            while (await reader.ReadAsync())
+                claims.Add((new Claim(reader.GetInt32(0), reader.GetString(1), reader.GetString(2),
+                    !reader.GetBoolean(3) && !reader.GetBoolean(4) && reader.GetInt32(5) is >= 0 and <= 7), reader.GetBoolean(6)));
+        if (claims.Count > 0 && claims[0].Verified) claims.RemoveAll(c => !c.Verified);
+        Claim? match = null;
+        var verdict = PasswordVerificationResult.Failed;
+        for (int i = 0; i < EmailClaimsTried; i++)
+        {
+            if (i >= claims.Count) { hasher.VerifyHashedPassword("", dummyHash, password); continue; }
+            var tried = Check(claims[i].Claim.Hash, claims[i].Claim.Username, password);
+            if (match == null && tried != PasswordVerificationResult.Failed) { match = claims[i].Claim; verdict = tried; }
+        }
+        return (match, verdict);
     }
+
+    private static bool IsEmail(string login) => login.Contains('@');
 
     public async Task<SessionTokens?> Login(string login, string password)
     {
         string username, storedHash;
         int accountId;
         bool usable;
+        PasswordVerificationResult verdict;
         await using (var connection = await database.Open())
         {
-            username = await AccountName(connection, login) ?? login;
-            MySqlTransaction none = null!;
-            await using var command = Command(connection, none,
-                "SELECT id,password,banned,guest,rank FROM accounts WHERE uuid=@username ORDER BY id LIMIT 1", ("@username", username));
-            await using var reader = await command.ExecuteReaderAsync();
-            if (!await reader.ReadAsync())
+            if (IsEmail(login))
             {
-                hasher.VerifyHashedPassword("", dummyHash, password);
-                return null;
+                var (match, checkedVerdict) = await ByEmail(connection, login, password);
+                if (match == null) return null;
+                (accountId, username, storedHash, usable, verdict) = (match.Id, match.Username, match.Hash, match.Usable, checkedVerdict);
             }
-            accountId = reader.GetInt32(0);
-            storedHash = reader.GetString(1);
-            usable = !reader.GetBoolean(2) && !reader.GetBoolean(3) && reader.GetInt32(4) is >= 0 and <= 7;
+            else
+            {
+                MySqlTransaction none = null!;
+                await using var command = Command(connection, none,
+                    "SELECT id,password,banned,guest,rank,uuid FROM accounts WHERE uuid=@username ORDER BY id LIMIT 1", ("@username", login));
+                await using var reader = await command.ExecuteReaderAsync();
+                if (!await reader.ReadAsync())
+                {
+                    hasher.VerifyHashedPassword("", dummyHash, password);
+                    return null;
+                }
+                accountId = reader.GetInt32(0);
+                storedHash = reader.GetString(1);
+                usable = !reader.GetBoolean(2) && !reader.GetBoolean(3) && reader.GetInt32(4) is >= 0 and <= 7;
+                username = reader.GetString(5);
+                verdict = Check(storedHash, username, password);
+            }
         }
-        var verdict = Check(storedHash, username, password);
         if (verdict == PasswordVerificationResult.Failed || !usable) return null;
         string? upgraded = verdict == PasswordVerificationResult.SuccessRehashNeeded ? hasher.HashPassword(username, password) : null;
 
@@ -110,7 +136,8 @@ public sealed class AccountSessions(PlatformDatabase database)
     {
         if (!PasswordHash.Acceptable(newPassword)) return false;
         await using var connection = await database.Open();
-        var username = await AccountName(connection, login) ?? login;
+        var username = login;
+        if (IsEmail(login)) username = (await ByEmail(connection, login, currentPassword)).Match?.Username ?? login;
         await using var transaction = await connection.BeginTransactionAsync();
         int id;
         await using (var command = Command(connection, transaction,
@@ -224,4 +251,4 @@ public sealed class AccountSessions(PlatformDatabase database)
         return account;
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

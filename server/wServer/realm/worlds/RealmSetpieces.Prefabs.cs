@@ -467,6 +467,7 @@ namespace wServer.realm.worlds
             var dat = world.Manager.GameData;
             int bx0 = int.MaxValue, by0 = int.MaxValue, bx1 = int.MinValue, by1 = int.MinValue;
             Action<int, int> cell = (x, y) => { bx0 = Math.Min(bx0, x); by0 = Math.Min(by0, y); bx1 = Math.Max(bx1, x); by1 = Math.Max(by1, y); };
+            var walls = new HashSet<int>();
             foreach (object[] g in p.tiles ?? new object[0][])
             {
                 ushort ground;
@@ -479,7 +480,7 @@ namespace wServer.realm.worlds
                 WmapTile tile = world.Map[x, y].Clone();
                 tile.TileId = ground;
                 tile.ObjType = 0;
-                if (floorTypes.Contains(ground)) tile.Terrain = WmapTerrain.None;
+                if (floorTypes.Contains(ground)) { tile.Terrain = WmapTerrain.None; walls.Add(x << 16 | y); }
                 world.Map[x, y] = tile;
                 tiles++;
             }
@@ -497,7 +498,11 @@ namespace wServer.realm.worlds
                 if (tile.ObjId == 0) tile.ObjId = world.GetNextEntityId();
                 world.Map[x, y] = tile;
                 props++;
+                ObjectDesc pd;
+                if (dat.ObjectDescs.TryGetValue(kind, out pd) && (pd.FullOccupy || pd.OccupySquare || pd.EnemyOccupySquare || pd.Class == "Wall"))
+                    walls.Add(x << 16 | y);
             }
+            KeepSpawnsOff(world, walls, bx0, by0, bx1, by1);
             var lp = new LaidPiece
             {
                 Piece = p.piece, Kind = p.kind, Biome = p.roll ?? p.biome, Fight = p.fight, Rolled = rolled,
@@ -675,4 +680,4 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

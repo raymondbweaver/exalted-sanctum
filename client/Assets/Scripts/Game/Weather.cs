@@ -54,15 +54,21 @@ namespace ExaltedSanctum.Game
             Clear();
             if (weather == SnowId) StartSnow();
             if (background == 1) behind = Make(Stars, BehindMap);
+            if (background == CubesId) MakeCubesAndPillars();
             if (background == SpaceId) MakeSpace();
         }
 
-        public static Color ClearColor(int background) { return background == SpaceId ? new Color32(0x08, 0x0A, 0x17, 255) : (Color)Color.black; }
+        public static Color ClearColor(int background)
+        {
+            if (background == SpaceId) return new Color32(0x08, 0x0A, 0x17, 255);
+            if (background == CubesId) return new Color32(16, 3, 22, 255);
+            return Color.black;
+        }
 
         public void Clear()
         {
             if (space != null) Object.Destroy(space);
-            space = null; spaceStars = null;
+            space = null; spaceStars = null; spinners = null;
             if (behind != null) { Object.Destroy(behind.Mesh); Object.Destroy(behind.Go); }
             behind = null;
             if (snowGo != null) { Object.Destroy(snowMesh); Object.Destroy(snowGo); }
@@ -240,16 +246,80 @@ namespace ExaltedSanctum.Game
                 go.transform.localPosition = new Vector3(at.x, -at.y, 0f);
                 go.transform.localScale = new Vector3(scale, scale, 1f);
                 var r = go.AddComponent<SpriteRenderer>();
-                r.sprite = sheets.Get(info.Texture.Sheet, info.Texture.Index);
+                r.sprite = sheets.Get(info.Texture);
                 r.sortingOrder = BehindMap;
                 stars.Add(new SpaceStar { Renderer = r, Info = info });
             }
             spaceStars = stars.ToArray();
         }
 
+        public const int CubesId = 3;
+        private const float CubesHalfW = 20f, CubesHalfH = 15f, SpinFps = 6.666f, SpinPhaseStep = 0.025f;
+        private const float TexelsPerTile = 8f, ExaltPixelsPerUnit = 100f, PillarContent = 1.5f, ShapeContent = 4f;
+        private const int CubesSpots = 10;
+
+        private sealed class Spinner { public SpriteRenderer Renderer; public Sprite[] Frames; public float Phase; }
+        private Spinner[] spinners;
+
+        private void MakeCubesAndPillars()
+        {
+            var pillars = new System.Collections.Generic.List<Sprite>();
+            for (int i = 0; i < 8; i++) { var p = sheets.Get("thirdDimensionPillars", i); if (p != null) pillars.Add(p); }
+            var strips = new System.Collections.Generic.List<Sprite[]>();
+            for (int k = 0; k < 3; k++) strips.Add(Strip("thirdDimensionShapes16x16", k * 6, 6));
+            for (int k = 0; k < 3; k++) strips.Add(Strip("thirdDimensionShapes8x8", k * 4, 4));
+            strips.RemoveAll(s => s == null);
+            if (pillars.Count == 0 || strips.Count == 0) return;
+            space = new GameObject("weather third dimension");
+            space.transform.SetParent(root, false);
+            var placed = new System.Collections.Generic.List<Vector3>();
+            var spin = new System.Collections.Generic.List<Spinner>();
+            for (int i = 0; i < SpaceTries; i++)
+            {
+                bool pillar = Random.value < 0.5f;
+                float scale = pillar ? Random.Range(2f, 4f) : Random.Range(0.7f, 1.5f);
+                var at = Vector2.zero;
+                bool free = false;
+                for (int t = 0; t < CubesSpots && !free; t++)
+                {
+                    at = new Vector2(Random.Range(-CubesHalfW, CubesHalfW), Random.Range(-CubesHalfH, CubesHalfH));
+                    free = true;
+                    foreach (var p in placed) if ((new Vector2(p.x, p.y) - at).sqrMagnitude < p.z * p.z) { free = false; break; }
+                }
+                if (!free) continue;
+                placed.Add(new Vector3(at.x, at.y, scale));
+                var go = new GameObject(pillar ? "pillar" : "shape");
+                go.transform.SetParent(space.transform, false);
+                go.transform.localPosition = new Vector3(at.x, -at.y, 0f);
+                float size = scale * (pillar ? PillarContent : ShapeContent) * TexelsPerTile / ExaltPixelsPerUnit;
+                go.transform.localScale = new Vector3(size, size, 1f);
+                var r = go.AddComponent<SpriteRenderer>();
+                r.sortingOrder = BehindMap;
+                if (pillar) { r.sprite = pillars[Random.Range(0, pillars.Count)]; continue; }
+                var strip = strips[Random.Range(0, strips.Count)];
+                r.sprite = strip[0];
+                spin.Add(new Spinner { Renderer = r, Frames = strip, Phase = Random.Range(0, 20) * SpinPhaseStep });
+            }
+            spinners = spin.ToArray();
+        }
+
+        private Sprite[] Strip(string sheet, int first, int count)
+        {
+            var frames = new Sprite[count];
+            for (int i = 0; i < count; i++) if ((frames[i] = sheets.Get(sheet, first + i)) == null) return null;
+            return frames;
+        }
+
         private void StepSpace(Vector3 center)
         {
             space.transform.SetPositionAndRotation(new Vector3(center.x, center.y, 0f), WorldView.CamRotation);
+            if (spinners != null)
+                foreach (var s in spinners)
+                {
+                    var frame = s.Frames[(int)((Time.time + s.Phase) * SpinFps) % s.Frames.Length];
+                    if (s.Renderer.sprite != frame) s.Renderer.sprite = frame;
+                }
+            if (spaceStars == null) return;
             int now = (int)(Time.time * 1000f);
             foreach (var s in spaceStars)
             {
@@ -269,7 +339,7 @@ namespace ExaltedSanctum.Game
                     if (k >= a.Frames.Count) s.Running = -1;
                     else if (a.Frames[k].Textures.Count > 0) picture = a.Frames[k].Textures[0];
                 }
-                var sprite = sheets.Get(picture.Sheet, picture.Index);
+                var sprite = sheets.Get(picture);
                 if (sprite != null && s.Renderer.sprite != sprite) s.Renderer.sprite = sprite;
             }
         }
@@ -298,4 +368,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

@@ -577,6 +577,7 @@ namespace wServer.realm.entities
             }
             MP -= mpCost;
             bool success = true;
+            bool portalOpened = false;
             foreach (ActivateEffect baseEff in ActivatesOf(item, itemSlot).OrderBy(e => e.Effect == ActivateEffects.Heal || e.Effect == ActivateEffects.HealNova ? 1 : 0))
             {
                 ActivateEffect eff = baseEff.ScaledFor(ScalingStatValue(baseEff)).WisFor(ProcStatValue((int)StatsType.Wisdom));
@@ -855,6 +856,7 @@ namespace wServer.realm.entities
                             });
                             Owner.AOE(target, 3, false, enemy =>
                             {
+                                if (enemy is Enemy unseen && unseen.Hidden) return;
                                 if (enemy.HasConditionEffect(ConditionEffects.StasisImmune) || enemy.ObjectDesc.StasisImmune)
                                 {
                                     pkts.Add(new NotificationPacket
@@ -1103,11 +1105,22 @@ namespace wServer.realm.entities
                         break;
                     case ActivateEffects.Create:
                         {
+                            if (!success) break;
                             ushort objType;
                             bool known = Manager.GameData.IdToObjectType.TryGetValue(eff.Id, out objType);
+                            if (known && Manager.GameData.Items.ContainsKey(objType))
+                            {
+                                success = GiveItems(item, new List<Item> { Manager.GameData.Items[objType] });
+                                break;
+                            }
                             if (known && !Manager.GameData.Portals.ContainsKey(objType))
                             {
                                 OpenQuestChest(objType);
+                                break;
+                            }
+                            if (!known && portalOpened)
+                            {
+                                Missing("Create", eff.Id);
                                 break;
                             }
                             if (!known || !wServer.networking.handlers.UsePortalPacketHandler.Opens.Contains(objType))
@@ -1131,7 +1144,9 @@ namespace wServer.realm.entities
                             string DungeonName = Manager.GameData.Portals[objType].DungeonName;
 
                             if (entity is Portal opened) opened.Open(TimeoutTime * 1000);
+                            commands.BazaarKick.Opened(entity as Portal, this);
                             Owner.EnterWorld(entity);
+                            portalOpened = true;
                             World w = Manager.GetWorld(Owner.Id);
 
                             Client.SendPacket(new NotificationPacket
@@ -1314,7 +1329,7 @@ namespace wServer.realm.entities
                             double diff = Math.PI / 3;
                             Owner.AOE(target, 6, false, enemy =>
                             {
-                                if (!(enemy is Enemy)) return;
+                                if (!(enemy is Enemy en) || en.Hidden) return;
                                 double x = Math.Atan2(enemy.Y - Y, enemy.X - X);
                                 if (Math.Abs(angle - x) < diff)
                                 {
@@ -1387,4 +1402,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

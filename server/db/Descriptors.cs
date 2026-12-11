@@ -1714,6 +1714,13 @@ public class TileDesc
         if ((n = elem.Element("Speed")) != null)
             Speed = float.Parse(n.Value, inv);
         GroundEffects = elem.Elements("ConditionEffect").Select(e => new ConditionEffect(e)).Where(e => e.Known).ToArray();
+        var removes = new List<ConditionEffectIndex>();
+        foreach (var e in elem.Elements("RemoveConditionEffect"))
+        {
+            ConditionEffectIndex c;
+            if (ConditionEffect.TryParse(e.Value, out c)) removes.Add(c);
+        }
+        GroundRemoves = removes.ToArray();
         Push = elem.Element("Push") != null;
         XElement anim = elem.Element("Animate");
         if (Push && anim != null)
@@ -1736,6 +1743,7 @@ public class TileDesc
     public float Speed { get; private set; }
     public bool Push { get; private set; }
     public ConditionEffect[] GroundEffects { get; private set; }
+    public ConditionEffectIndex[] GroundRemoves { get; private set; }
     public float PushX { get; private set; }
     public float PushY { get; private set; }
 }
@@ -1769,4 +1777,4 @@ public class SkinDesc
     public int UnlockLevel { get; private set; }
     public bool NoSkinSelect { get; private set; }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

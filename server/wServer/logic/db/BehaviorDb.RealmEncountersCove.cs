@@ -291,7 +291,8 @@ namespace wServer.logic
             .Init("Bilgewater's Galleon Water Disperse",
                 new State(
                     new State("Stand", new EntityNotExistsTransition("Bilgewater's Galleon", 20, "Last")),
-                    new State("Last", new TimedTransition(2200, "Gone")),
+                    new State("Last", new LayGround("Bilgewater's Galleon draining", 1000), new LayGround("Bilgewater's Galleon drained", 2190),
+                        new TimedTransition(2200, "Gone")),
                     new State("Gone", new Suicide())
                     )
             )
@@ -377,4 +378,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

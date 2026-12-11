@@ -233,7 +233,7 @@ app.UseStaticFiles();
 play.MapFiles(app);
 app.MapGet("/api/v1/play/config", (HttpContext context) => Results.Ok(play.Config(context))).RequireRateLimiting("tickets");
 
-var legacy = new LegacyProxy(accountPort);
+var legacy = new LegacyProxy(accountPort, app.Logger);
 foreach (var route in LegacyProxy.Routes)
     app.MapMethods(route, new[] { "GET", "POST" }, (HttpContext context, AccountSessions sessions) => legacy.Forward(context, sessions))
         .RequireRateLimiting(route == "/account/register" ? "auth" : "tickets");
@@ -391,4 +391,4 @@ partial class Program
 {
     const string ClientUpdateMessage = "This client is out of date. You need to use the launcher to update (exaltedsanctum.com).";
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

@@ -315,7 +315,7 @@
     <Enemy />
     <Class>Character</Class>
     <AnimatedTexture>
-      <File>chars16x16dEncounters</File><Index>13</Index>
+      <File>exaltChars16x16dEncounters</File><Index>13</Index>
     </AnimatedTexture>
     <HitSound>monster/cyclops_hit</HitSound>
     <DeathSound>monster/cyclops_death</DeathSound>
@@ -701,7 +701,7 @@
     <Level>1</Level>
 
     <AnimatedTexture>
-      <File>chars16x16dEncounters</File><Index>10</Index>
+      <File>exaltChars16x16dEncounters</File><Index>10</Index>
     </AnimatedTexture>
     <HitSound>monster/medusa_hit</HitSound>
     <DeathSound>monster/medusa_death</DeathSound>
@@ -813,7 +813,7 @@
     <Level>1</Level>
 
     <AnimatedTexture>
-      <File>chars16x16dEncounters</File><Index>11</Index>
+      <File>exaltChars16x16dEncounters</File><Index>11</Index>
     </AnimatedTexture>
     <HitSound>monster/medusa_hit</HitSound>
     <DeathSound>monster/medusa_death</DeathSound>
@@ -895,7 +895,7 @@
     <Level>1</Level>
 
     <AnimatedTexture>
-      <File>chars16x16dEncounters</File><Index>12</Index>
+      <File>exaltChars16x16dEncounters</File><Index>12</Index>
     </AnimatedTexture>
     <HitSound>monster/medusa_hit</HitSound>
     <DeathSound>monster/medusa_death</DeathSound>
@@ -1499,4 +1499,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

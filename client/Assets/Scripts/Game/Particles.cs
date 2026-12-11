@@ -58,6 +58,11 @@ namespace ExaltedSanctum.Game
         private readonly List<Emitter> emitters = new List<Emitter>();
         private bool off;
 
+        public const string QualityOption = "particleQuality";
+        public static readonly string[] QualityNames = { "Low", "Medium", "High" };
+        public const int QualityDefault = 1;
+        public static bool LowQuality { get { return Options.Int(QualityOption, QualityDefault) == 0; } }
+
         public sealed class Dash { public Vector2 From, To; public float Speed; public Color Color; }
         public static Dash PendingDash;
 
@@ -247,9 +252,9 @@ namespace ExaltedSanctum.Game
             p.T.localScale = Vector3.one;
         }
 
-        private P New(Kind kind, Vector2 at, float size, float life, Color c)
+        private P New(Kind kind, Vector2 at, float size, float life, Color c, bool always = false)
         {
-            if (off || live.Count >= MaxLive) return null;
+            if ((off && !always) || live.Count >= MaxLive) return null;
             P p = free.Count > 0 ? free.Pop() : new P();
             p.Square = true;
             p.Kind = kind; p.Pos = at; p.Vel = Vector2.zero; p.A = p.B = at;
@@ -341,7 +346,8 @@ namespace ExaltedSanctum.Game
 
         public void Line(Vector2 a, Vector2 b, Color c)
         {
-            for (int i = 0; i < 30; i++) Spark(Vector2.Lerp(a, b, i / 30f), 100f, 0.7f, c, 0.5f, 1f);
+            int n = LowQuality ? 5 : 30;
+            for (int i = 0; i < n; i++) Spark(Vector2.Lerp(a, b, i / (float)n), 100f, 0.7f, c, 0.5f, 1f);
         }
 
         public void Lightning(Vector2 a, Vector2 b, float size, Color c)
@@ -401,7 +407,7 @@ namespace ExaltedSanctum.Game
 
         public void Fleck(Vector2 at, float size, float life, Color c, Vector2 vel)
         {
-            var p = New(Kind.Free, at, size, life, c);
+            var p = New(Kind.Free, at, size, life, c, true);
             if (p == null) return;
             p.Z = 0.5f; p.Vel = vel; p.Shrink = false;
         }
@@ -467,10 +473,11 @@ namespace ExaltedSanctum.Game
                     Heal(target, col);
                     break;
                 case 2:
-                    for (int i = 0; i < 20; i++)
+                    bool lowTp = LowQuality;
+                    for (int i = 0; i < (lowTp ? 10 : 20); i++)
                     {
                         float an = 2f * Mathf.PI * Random.value, rr = 0.7f * Random.value;
-                        var q = New(Kind.Free, a + new Vector2(Mathf.Cos(an), Mathf.Sin(an)) * rr, 50f, 0.5f + Random.value, new Color(0f, 0f, 1f));
+                        var q = New(Kind.Free, a + new Vector2(Mathf.Cos(an), Mathf.Sin(an)) * rr, 50f, lowTp ? 0.005f + 0.5f * Random.value : 0.5f + Random.value, new Color(0f, 0f, 1f));
                         if (q == null) break;
                         q.Rise = 0.8f;
                     }
@@ -514,11 +521,13 @@ namespace ExaltedSanctum.Game
                     break;
                 case 10:
                     if (target == null) return;
-                    for (int i = 0; i < 12; i++)
+                    bool lowRing = LowQuality;
+                    int dots = lowRing ? 10 : 12;
+                    for (int i = 0; i < dots; i++)
                     {
-                        float an = i * 2f * Mathf.PI / 12f;
+                        float an = i * 2f * Mathf.PI / dots;
                         var dir = new Vector2(Mathf.Cos(an), Mathf.Sin(an));
-                        Dot(at + dir * p.PosA.X, at + dir * p.PosA.X * 0.9f, 0f, 0.2f, col);
+                        Dot(at + dir * p.PosA.X, at + dir * p.PosA.X * 0.9f, 0f, lowRing ? 0.05f : 0.2f, col);
                     }
                     break;
                 case 11:
@@ -1292,4 +1301,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

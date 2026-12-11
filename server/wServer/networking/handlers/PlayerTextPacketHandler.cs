@@ -25,7 +25,7 @@ namespace wServer.networking.handlers
             return false;
         }
 
-        static readonly string[] chatCommands = { "tell", "g", "guild", "p" };
+        static readonly string[] chatCommands = { "tell", "t", "w", "whisper", "g", "guild", "p", "party", "yell", "a" };
 
         internal static bool CarriesChat(string text)
         {
@@ -35,9 +35,7 @@ namespace wServer.networking.handlers
             string cmd = text.Substring(1, end - 1);
             foreach (var c in chatCommands)
                 if (cmd.Equals(c, System.StringComparison.OrdinalIgnoreCase)) return true;
-            if (!cmd.Equals("party", System.StringComparison.OrdinalIgnoreCase)) return false;
-            string rest = text.Substring(end).TrimStart();
-            return rest.StartsWith("chat", System.StringComparison.OrdinalIgnoreCase) && (rest.Length == 4 || char.IsWhiteSpace(rest[4]));
+            return false;
         }
 
         private void Handle(Player player, RealmTime time, string text)
@@ -72,4 +70,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

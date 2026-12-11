@@ -544,7 +544,7 @@ namespace wServer.networking
 
         private void StartSendQueued(object s)
         {
-            if (disposed || disposeCalled) return;
+            if (disposed || (disposeCalled && !closeRequested)) return;
             try { StartSend((SocketAsyncEventArgs)s); }
             catch (Exception) when (disposed || disposeCalled) { }
         }
@@ -793,4 +793,4 @@ namespace wServer.networking
         private int disposedOnce;
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

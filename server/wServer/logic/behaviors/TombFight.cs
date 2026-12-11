@@ -22,6 +22,7 @@ namespace wServer.logic.behaviors
                 new List<(int, int, int, double, bool, double)>();
             public readonly List<(int ms, int length, ConditionEffectIndex effect)> Windows = new List<(int, int, ConditionEffectIndex)>();
             public readonly List<(int ms, string text)> Lines = new List<(int, string)>();
+            public readonly List<(double under, string text)> HealthLines = new List<(double, string)>();
             public readonly List<(int ms, double dx, double dy)> Path = new List<(int, double, double)>();
             public int Turn = -1;
         }
@@ -72,6 +73,9 @@ namespace wServer.logic.behaviors
                         case "s":
                             ph.Lines.Add((int.Parse(w[1]), string.Join(" ", w.Skip(2))));
                             break;
+                        case "h":
+                            ph.HealthLines.Add((double.Parse(w[1], inv), string.Join(" ", w.Skip(2))));
+                            break;
                         case "m":
                             ph.Path.Add((int.Parse(w[1]), double.Parse(w[2], inv), double.Parse(w[3], inv)));
                             break;
@@ -113,6 +117,8 @@ namespace wServer.logic.behaviors
             public string Name, Artifact;
             public bool Engaged;
             public int Phase, Ms, Loop, NextVolley, NextLine, SinceWake, Turn;
+            public int NextHealthLine;
+            public bool HealthLineDue;
             public double AnchorX, AnchorY;
             public bool Invulnerable, Armored;
             public int Volleys;
@@ -148,6 +154,7 @@ namespace wServer.logic.behaviors
                 TombAncients.Log(f.Name + " engaged at " + me.HP + "/" + me.MaxHP);
             }
             double share = NestFire.Share(host) * 100;
+            HealthLines(host, f, share);
             while (f.Phase + 1 < f.Phases.Count && share < f.Phases[f.Phase + 1].Line)
                 Enter(host, f, f.Phase + 1, time);
 
@@ -164,6 +171,18 @@ namespace wServer.logic.behaviors
             }
             Windows(host, f, ph);
             Walk(host, f, ph, time);
+        }
+
+        private static void HealthLines(Entity host, Fight f, double share)
+        {
+            var lines = f.Phases[0].HealthLines;
+            if (f.HealthLineDue)
+            {
+                NestFire.Say(host, f.Name, lines[f.NextHealthLine++].text, Bubble);
+                f.HealthLineDue = false;
+            }
+            else if (f.NextHealthLine < lines.Count && share < lines[f.NextHealthLine].under)
+                f.HealthLineDue = true;
         }
 
         private static Fight Start(Entity host)
@@ -300,15 +319,80 @@ namespace wServer.logic.behaviors
     {
         internal const int HealAmount = 100, HealEvery = 400;
         internal const double HealRange = 12;
-        internal const double ExplodeUnder = 0.2;
-        internal const int InvulnerableAt = 200, BurstAt = 1000, GoneAt = 1200;
+        internal const double ExplodeUnder = 0.1, BlackUnder = 1 / 3.0, PriestYellowUnder = 0.85, PriestessYellowUnder = 0.75;
+        internal const int BurstAt = 1000;
         internal const double Chase = 0.53;
+        internal const string PriestName = "Worshipping Priest", PriestessName = "Worshipping Priestess";
+    }
+
+    internal class TombPriestStages : Behavior
+    {
+        private readonly string name, yellowLine, blackLine;
+        private readonly double yellowUnder, yellowPeriod, yellowChance, blackChance;
+        private readonly int yellowRepeats;
+
+        private sealed class Stages
+        {
+            public bool Yellow, Black;
+            public int GrowMs = -1;
+        }
+
+        public TombPriestStages(string name, double yellowUnder, double yellowPeriod, int yellowRepeats, string yellowLine, double yellowChance,
+            string blackLine, double blackChance)
+        {
+            this.name = name; this.yellowUnder = yellowUnder; this.yellowPeriod = yellowPeriod; this.yellowRepeats = yellowRepeats;
+            this.yellowLine = yellowLine; this.yellowChance = yellowChance; this.blackLine = blackLine; this.blackChance = blackChance;
+        }
+
+        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
+        {
+            state = new Stages();
+        }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            var s = state as Stages;
+            if (s == null || host.Owner == null) return;
+            double share = NestFire.Share(host);
+            if (s.GrowMs >= 0)
+            {
+                s.GrowMs += time.thisTickTimes;
+                int size = s.GrowMs >= 400 ? 130 : s.GrowMs >= 200 ? 120 : host.Size;
+                if (size > host.Size) { host.Size = size; host.UpdateCount++; }
+                if (s.GrowMs >= 400) s.GrowMs = -1;
+            }
+            if (!s.Yellow && share < yellowUnder)
+            {
+                s.Yellow = true;
+                s.GrowMs = 0;
+                NestFire.Flash(host, 0xFFFF00, yellowPeriod, yellowRepeats);
+                if (Random.NextDouble() < yellowChance) NestFire.Say(host, name, yellowLine, 10);
+            }
+            if (!s.Black && share < TombPriests.BlackUnder)
+            {
+                s.Black = true;
+                NestFire.Flash(host, 0x000000, 1.0, 100);
+                if (Random.NextDouble() < blackChance) NestFire.Say(host, name, blackLine, 10);
+            }
+        }
+    }
+
+    internal class TombPriestBurst : Behavior
+    {
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            var me = host as Enemy;
+            if (me == null || host.Owner == null) return;
+            TdFire.First(host, time, 0, 0, 12, 30);
+            me.Death(time);
+        }
     }
 
     internal class TombSarcophagus : Behavior
     {
-        internal const double FireUnder = 0.9;
+        internal const double FireUnder = 0.8;
         private static readonly int[] Rings = { 12, 16, 20 };
+        private static readonly double[] RingFirst = { 270, 274, 270 }, RingGap = { 30, 22, 18 };
         internal const int RingEvery = 1000;
 
         private sealed class Sarc
@@ -340,9 +424,9 @@ namespace wServer.logic.behaviors
             s.Ms += time.thisTickTimes;
             if (s.Ms < RingEvery) return;
             s.Ms = 0;
-            int n = Rings[s.Fired++];
-            TdFire.First(host, time, 0, 0, n, 360.0 / n);
+            int i = s.Fired++;
+            TdFire.First(host, time, 0, RingFirst[i], Rings[i], RingGap[i]);
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

@@ -16,7 +16,7 @@ namespace wServer.networking.handlers
             client.Manager.Logic.AddPendingAction(t => Handle(client.Player, packet));
         }
 
-        static void Handle(Player player, PartyActionPacket p)
+        internal static void Handle(Player player, PartyActionPacket p)
         {
             if (player == null || player.Owner == null) return;
             var mine = player.Party;
@@ -155,4 +155,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

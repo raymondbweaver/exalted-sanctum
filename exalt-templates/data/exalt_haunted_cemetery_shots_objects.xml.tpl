@@ -1,5 +1,5 @@
 <Objects>
-  <!--@exalt Object id="Troll 1 Attack 1" type="0x212d" from="projectiles" sha="9b915f0c" -->
+  <!--@exalt Object id="Troll 1 Attack 1" type="0x212d" from="projectiles" sha="3b7edbfd" -->
   <!--@exalt Object id="Troll 2 Attack 1" type="0x212e" from="projectiles" sha="76d2b358" -->
   <!--@exalt Object id="Ghost Bride Attack 1" type="0x2130" from="projectiles" sha="152a039a" -->
   <!--@exalt Object id="Angry Ghost" type="0x2131" from="projectiles" sha="993b8dc3" -->
@@ -18,4 +18,4 @@
   <!--@exalt Object id="Wereblast" type="0x2143" from="projectiles" sha="13fe0215" -->
   <!--@exalt Object id="O3 Exalted Magic MRot" type="0xb454" from="projectiles" sha="8d793944" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

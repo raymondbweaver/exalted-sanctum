@@ -333,8 +333,8 @@ namespace wServer.logic
                             new Follow(0.317, acquireRange: 10.5, range: 4.1)
                             )
                         ),
-                    new Spawn("Goblin Rogue", 6, 1, refill: 28000),
-                    new Spawn("Goblin Warrior", 4, 1)
+                    new Spawn("Goblin Rogue", 7, 1, refill: 28000),
+                    new Spawn("Goblin Warrior", 7, 1)
                     ),
                 new TierLoot(3, ItemType.Weapon, 0.3),
                 new TierLoot(1, ItemType.Ring, 0.09),
@@ -405,7 +405,7 @@ namespace wServer.logic
                         new Follow(0.407, acquireRange: 9.9, range: 4.1),
                         new Wander(0.23)
                         ),
-                    new Spawn("Sandsman Archer", 1, 1),
+                    new Spawn("Sandsman Archer", 2, 1),
                     new Spawn("Sandsman Sorcerer", 3, 1)
                     ),
                 new TierLoot(3, ItemType.Weapon, 0.3),
@@ -509,4 +509,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

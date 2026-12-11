@@ -227,6 +227,7 @@ namespace wServer.logic.behaviors
     internal class TdMimicFight : Behavior
     {
         internal enum Form { Shaman, Swarm, King, Queen, Sprite, Golem, Drake }
+        internal const int GolemPairGap = 180, GolemFirstPattern = 2600;
 
         private static readonly string[] Ghosts =
             { "3D Shaman Ghost", "3D Swarm Ghost", "3D King Ghost", "3D Queen Ghost", "3D Sprite Ghost", "3D Golem Ghost", "3D Drake Ghost" };
@@ -251,6 +252,13 @@ namespace wServer.logic.behaviors
             var forms = Enum.GetValues(typeof(Form)).Cast<Form>().OrderBy(x => TdFire.Rand.Next()).ToList();
             f.A = forms[0];
             f.B = forms[1];
+            var w = host.Owner as ThirdDimension;
+            Form forced;
+            if (w?.MimicForms != null && w.MimicForms.Length > 0 && Enum.TryParse(w.MimicForms[0], true, out forced))
+            {
+                f.A = forced;
+                f.B = w.MimicForms.Length > 1 && Enum.TryParse(w.MimicForms[1], true, out forced) ? forced : forms.First(x => x != f.A);
+            }
             state = f;
             host.StateStorage[Key] = f;
             NestFire.On(host, ConditionEffectIndex.Invincible, true);
@@ -326,7 +334,7 @@ namespace wServer.logic.behaviors
             {
                 case Form.Shaman:
                     f.Rhythms.Add(new NestRhythm(0, 800, n => NestFire.Aimed(host, f.Now, 14, 3, 120)));
-                    f.Rhythms.Add(new NestRhythm(0, 1000, n => { if (TdFire.Alive(f.Helper)) TdFire.At(f.Helper, f.Now, 0, 240 + 15 * n, 4, 90); }));
+                    f.Rhythms.Add(new NestRhythm(0, 1000, n => { if (TdFire.Alive(f.Helper)) TdFire.First(f.Helper, f.Now, 0, 240 + 15 * n, 4, 90); }));
                     break;
                 case Form.Swarm:
                     f.Rhythms.Add(new NestRhythm(0, 400, n => NestFire.Aimed(host, f.Now, 9, n % 2 == 0 ? 1 : 2, 45)));
@@ -368,11 +376,18 @@ namespace wServer.logic.behaviors
                     }));
                     break;
                 case Form.Golem:
-                    f.Rhythms.Add(new NestRhythm(0, 1000, n => TdFire.At(host, f.Now, 0, 22.5 * n, 4, 90)));
-                    f.Rhythms.Add(new NestRhythm(500, 2000, n =>
+                    f.Rhythms.Add(new NestRhythm(0, 600, n =>
                     {
-                        var p = host.GetNearestEntity(12, null);
-                        if (p != null) f.Pieces.Add(TdFire.Make(host.Owner, "3D Golem Pattern", p.X, p.Y));
+                        double a = TdFire.Aim(host, 20);
+                        if (!double.IsNaN(a)) TdFire.First(host, f.Now, 0, a, 2, GolemPairGap);
+                    }));
+                    f.Rhythms.Add(new NestRhythm(GolemFirstPattern, 4430, n =>
+                    {
+                        bool upright = TdFire.Rand.Next(5) != 0;
+                        double side = TdFire.Rand.Next(2) == 0 ? 0 : TdFire.Rand.Next(2) == 0 ? 2 : -2;
+                        double gx = upright ? side : 4, gy = upright ? 4 : side;
+                        f.Pieces.Add(TdFire.Make(host.Owner, "3D Golem Pattern", (float)(host.X + gx), (float)(host.Y + gy)));
+                        f.Pieces.Add(TdFire.Make(host.Owner, "3D Golem Pattern", (float)(host.X - gx), (float)(host.Y - gy)));
                     }));
                     break;
                 case Form.Drake:
@@ -514,6 +529,7 @@ namespace wServer.logic.behaviors
         {
             if (host.Owner == null) return;
             if (kind == Kind.Cubyte) { CubyteTick(host, time, ref state); return; }
+            if (kind == Kind.Golem) { GolemTick(host, time, ref state); return; }
             bool first = state is int f && f < 0;
             int before = state is int i && i > 0 ? i : 0, now = before + time.thisTickTimes;
             state = now;
@@ -524,24 +540,35 @@ namespace wServer.logic.behaviors
                 case Kind.KingLeft: teleId = 0; fireId = 1; fireAt = 800; life = 1400; angle = 180; break;
                 case Kind.KingRight: teleId = 0; fireId = 1; fireAt = 800; life = 1400; angle = 0; break;
                 case Kind.Queen: teleId = 0; fireId = 1; fireAt = 1000; life = 2000; angle = 31; break;
-                case Kind.Golem: teleId = 2; fireId = 0; fireAt = 600; life = 1200; angle = 45; break;
                 case Kind.InheritedDecoy: teleId = 0; fireId = 1; fireAt = 1000; life = 1200; angle = 90; break;
                 case Kind.Decoy: teleId = 2; fireId = 5; fireAt = 800; life = 1400; angle = 90; break;
                 default: teleId = 0; fireId = 1; fireAt = 800; life = 1400; angle = 270; break;
             }
             if (before < fireAt && (now / 200 != before / 200 || first && (kind == Kind.Decoy || kind == Kind.Laser)))
             {
-                if (kind == Kind.Laser) TdFire.At(host, time, teleId, angle, 4, 90);
+                if (kind == Kind.Laser) TdFire.First(host, time, teleId, angle, 4, 90);
                 else foreach (var s in Spots(kind)) TdFire.From(host, time, teleId, s[0], s[1], angle);
             }
             if (before < fireAt && now >= fireAt)
             {
-                if (kind == Kind.Laser) TdFire.At(host, time, fireId, angle, 4, 90);
-                else if (kind == Kind.Golem) { TdFire.At(host, time, 0, 45, 4, 90); TdFire.At(host, time, 1, 0, 4, 90); }
+                if (kind == Kind.Laser) TdFire.First(host, time, fireId, angle, 4, 90);
                 else foreach (var s in Spots(kind)) TdFire.From(host, time, fireId, s[0], s[1], angle);
                 if (kind == Kind.KingLeft || kind == Kind.KingRight) NestFire.Aimed(host, time, 3, 1, 0);
             }
             if (now >= life) TdFire.Gone(host);
+        }
+
+        private static void GolemTick(Entity host, RealmTime time, ref object state)
+        {
+            bool first = state is int f && f < 0;
+            int before = state is int i && i > 0 ? i : 0, now = before + time.thisTickTimes;
+            state = now;
+            if (first)
+                for (int x = -3; x <= 3; x += 2)
+                    for (int y = -3; y <= 3; y += 2) TdFire.From(host, time, 0, x, y, 90);
+            if (first || now / 200 != before / 200) TdFire.At(host, time, 2, 90, 1, 0);
+            if (first || now / 400 != before / 400) NestFire.Aimed(host, time, 1, 1, 0);
+            if (now >= 1400) TdFire.Gone(host);
         }
 
         private static void CubyteTick(Entity host, RealmTime time, ref object state)
@@ -551,8 +578,8 @@ namespace wServer.logic.behaviors
             foreach (int at in new[] { 1400, 1600, 1800 })
                 if (before < at && now >= at)
                 {
-                    TdFire.At(host, time, blue == 1 ? 7 : 3, 270, 4, 90);
-                    TdFire.At(host, time, blue == 1 ? 10 : 6, 315, 4, 90);
+                    TdFire.First(host, time, blue == 1 ? 7 : 3, 270, 4, 90);
+                    TdFire.First(host, time, blue == 1 ? 10 : 6, 315, 4, 90);
                 }
             if (now >= 2200) TdFire.Gone(host);
         }
@@ -563,12 +590,13 @@ namespace wServer.logic.behaviors
         internal const int ArmAfter = 400, FirstVolley = 800, AVolleys = 14, SlotMs = 8850, ClockLead = 200;
         internal const double Floor1 = 8.5;
 
-        internal enum Pattern { None, B7, A, B, C, W }
+        internal enum Pattern { None, B7, A, A1, B, C, W }
 
         internal sealed class Fight
         {
             public int Stage, Ms, StageMs, Volleys, Lives, CTurn;
             public int Clock = -1, Slot = -1, PatMs;
+            public readonly List<int> Kinds = new List<int>();
             public double HomeX, HomeY;
             public Pattern Now = Pattern.None;
             public bool Worm;
@@ -668,19 +696,39 @@ namespace wServer.logic.behaviors
             f.Slot = slot;
             bool free = w != null && w.HeadFree;
             if (free) return;
-            NestFire.Flash(host, 0xAE3CDB, 0.2, new[] { 5, 10, 4 }[slot % 3]);
-            if (f.Stage == 5 || f.Stage == 2 || f.Stage == 4) Start(f, SlotPattern(slot), -Offset(slot));
+            NestFire.Flash(host, 0xAE3CDB, 0.2, KindOf(f, w, slot));
+            if (f.Stage == 5 || f.Stage == 2 || f.Stage == 4) Start(f, SlotPattern(f, w, slot), -Offset(f, w, slot));
             else f.Now = Pattern.None;
         }
 
-        private static Pattern SlotPattern(int slot)
+        private static int KindOf(Fight f, ThirdDimension w, int slot)
         {
-            return slot % 3 == 0 ? (slot == 0 ? Pattern.B7 : Pattern.B) : slot % 3 == 1 ? Pattern.W : Pattern.A;
+            while (f.Kinds.Count <= slot)
+            {
+                int i = f.Kinds.Count, k;
+                int[] forced = w?.DefenderSlots;
+                if (forced != null && forced.Length > 0) k = forced[Math.Min(i, forced.Length - 1)];
+                else if (i == 0) k = new[] { 5, 10, 4 }[TdFire.Rand.Next(3)];
+                else
+                {
+                    int last = f.Kinds[i - 1];
+                    k = last == 5 ? 10 : last == 10 ? (TdFire.Rand.Next(2) == 0 ? 4 : 5) : (TdFire.Rand.Next(2) == 0 ? 5 : 10);
+                }
+                f.Kinds.Add(k);
+            }
+            return f.Kinds[slot];
         }
 
-        private static int Offset(int slot)
+        private static Pattern SlotPattern(Fight f, ThirdDimension w, int slot)
         {
-            return slot % 3 == 0 ? 1000 : slot % 3 == 1 ? 2000 : 800;
+            int k = KindOf(f, w, slot);
+            return k == 5 ? (slot == 0 ? Pattern.B7 : Pattern.B) : k == 10 ? Pattern.W : (slot == 0 ? Pattern.A1 : Pattern.A);
+        }
+
+        private static int Offset(Fight f, ThirdDimension w, int slot)
+        {
+            int k = KindOf(f, w, slot);
+            return k == 5 ? 1000 : k == 10 ? 2000 : 800;
         }
 
         private static void Start(Fight f, Pattern p, int patMs)
@@ -696,9 +744,10 @@ namespace wServer.logic.behaviors
             if (w != null && w.HeadFree) Start(f, Pattern.C, -1);
             else
             {
-                int into = f.Clock - f.Slot * SlotMs;
-                if (into < Offset(f.Slot)) Start(f, SlotPattern(f.Slot) == Pattern.B7 ? Pattern.B : SlotPattern(f.Slot), into - Offset(f.Slot));
-                else Start(f, f.Slot % 3 == 1 ? Pattern.W : Pattern.B, -1);
+                int into = f.Clock - f.Slot * SlotMs, at = Offset(f, w, f.Slot);
+                int k = KindOf(f, w, f.Slot);
+                Pattern p = k == 5 ? Pattern.B : k == 10 ? Pattern.W : Pattern.A;
+                Start(f, p, into < at ? into - at : -1);
             }
             TdFire.Log("Shadow Cube Defender pattern " + f.Now);
         }
@@ -714,11 +763,20 @@ namespace wServer.logic.behaviors
                 return;
             }
             int every = f.Now == Pattern.B ? 800 : f.Now == Pattern.C ? 1000 : 600;
-            if (f.PatMs < f.Volleys * every) return;
-            if (f.Now == Pattern.A && f.Volleys >= AVolleys) return;
+            int due = f.Now == Pattern.A1 ? (f.Volleys < 4 ? f.Volleys * 600 : 2200 + (f.Volleys - 4) * 600) : f.Volleys * every;
+            if (f.PatMs < due) return;
+            if ((f.Now == Pattern.A || f.Now == Pattern.A1) && f.Volleys >= AVolleys) return;
             int n = f.Volleys++;
             switch (f.Now)
             {
+                case Pattern.A1:
+                    int d = n < 4 ? 0 : 10 * (n - 3);
+                    TdFire.First(host, time, 1, 165 + d, 4, 90, true);
+                    TdFire.First(host, time, 1, 195 + d, 4, 90, true);
+                    TdFire.First(host, time, 2, 210 + d, 4, 90, true);
+                    TdFire.First(host, time, 2, 150 + d, 4, 90, true);
+                    TdFire.First(host, time, 3, 225 + d, 4, 90, true);
+                    break;
                 case Pattern.B7:
                     int[] ids = { 0, 1, 2, 3, 2, 1, 0 };
                     for (int k = 0; k < ids.Length; k++) TdFire.First(host, time, ids[k], 275 + 95 * n + 15 * k, 2, 180, true);
@@ -885,7 +943,7 @@ namespace wServer.logic.behaviors
                 if (d > step) { x += dx / d * step; y += dy / d * step; f.Run += step; break; }
                 x = cx; y = cy; f.Run += d; step -= d;
                 f.Trail.Add(new[] { x, y, f.Run });
-                bool across = f.ForceDiagonal || (!f.LastDiagonal && TdFire.Rand.Next(3) == 0);
+                bool across = f.ForceDiagonal || (f.Stage >= 1 && !f.LastDiagonal && TdFire.Rand.Next(2) == 0);
                 f.ForceDiagonal = false;
                 f.LastDiagonal = across;
                 f.Corner = (f.Corner + (across ? 2 : 1)) % 4;
@@ -1178,8 +1236,8 @@ namespace wServer.logic.behaviors
             }
             else
             {
-                TdFire.At(host, time, 0, 180, 4, 90);
-                TdFire.At(host, time, 1, 225, 4, 90);
+                TdFire.First(host, time, 0, 180, 4, 90);
+                TdFire.First(host, time, 1, 225, 4, 90);
             }
             TdFire.Gone(host);
         }
@@ -1194,8 +1252,9 @@ namespace wServer.logic.behaviors
         internal const double Floor2 = 12.5;
         internal const double WakeRange = 6;
         internal const int ArmAfter = 400, OneAfterClose = 600, GapMs = 4800, RageGapMs = 3800;
-        internal const int RageCubytesMs = 8000, RageMinionsMax = 10, DyingMs = 1400;
+        internal const int RageCubytesMs = 8000, RageKeep = 9, RageRefillMs = 400, DyingMs = 1400;
         internal const double RageRing = 12;
+        internal const int RagePulseMs = 400, RagePulseSteps = 5;
         internal static readonly double[] Floors = { 0.75, 0.5, 0.25 };
         internal const double RageShare = 0.66;
         internal const int IntroLead = 3000, IntroEvery = 600, IntroLife = 1200;
@@ -1225,6 +1284,10 @@ namespace wServer.logic.behaviors
             public int Corner, Turn, CornerMs;
             public bool CarriedRuns;
             public int NextLaser;
+            public int RagePulses;
+            public readonly List<Entity> Kept = new List<Entity>();
+            public readonly List<KeyValuePair<int, string>> Refills = new List<KeyValuePair<int, string>>();
+            public int Lasers;
         }
 
         private static readonly object Key = new object();
@@ -1360,9 +1423,20 @@ namespace wServer.logic.behaviors
                     if (f.PhaseMs >= RageGapMs) StartRage(host, f, time);
                     break;
             }
+            if (f.Phase == Phase.Rage && f.Order[0] == Kind.Laser) RagePulse(host, f);
             Move(host, f, time);
             WalkDecoys(f, time, dt);
             for (int i = 0; i < f.Rhythms.Count; i++) f.Rhythms[i].Run(f.PhaseMs);
+        }
+
+        private static void RagePulse(Entity host, Fight f)
+        {
+            if (f.RagePulses >= RagePulseSteps - 1 || NestFire.Share(host) > RageShare * (RagePulseSteps - 1 - f.RagePulses) / RagePulseSteps) return;
+            f.RagePulses++;
+            NestFire.Flash(host, 0xFFFFFF, 0.1, 4);
+            NestFire.On(host, ConditionEffectIndex.Invincible, true);
+            f.Rhythms.Add(new NestRhythm(f.PhaseMs + RagePulseMs, 0, n => NestFire.On(host, ConditionEffectIndex.Invincible, false)));
+            TdFire.Log("Goddess Rage pulse " + f.RagePulses + " at " + (NestFire.Share(host) * 100).ToString("0.0") + "%");
         }
 
         private static bool PhaseOver(Entity host, Fight f, Kind kind, int index)
@@ -1487,8 +1561,8 @@ namespace wServer.logic.behaviors
                     }));
                     foreach (int at in new[] { 5200, 15800 })
                         f.Rhythms.Add(new NestRhythm(at, 100, n => { if (n < 36) TdFire.At(host, f.Now, 11, TdFire.Rand.Next(360), 1, 0); }));
-                    f.Rhythms.Add(new NestRhythm(9900, 2420, n => { if (n < 3) { TdFire.At(host, f.Now, 3, 180, 4, 90); TdFire.At(host, f.Now, 6, 225, 4, 90); } }));
-                    f.Rhythms.Add(new NestRhythm(11100, 2420, n => { if (n < 2) { TdFire.At(host, f.Now, 7, 270, 4, 90); TdFire.At(host, f.Now, 10, 315, 4, 90); } }));
+                    f.Rhythms.Add(new NestRhythm(9900, 2420, n => { if (n < 3) { TdFire.First(host, f.Now, 3, 180, 4, 90); TdFire.First(host, f.Now, 6, 225, 4, 90); } }));
+                    f.Rhythms.Add(new NestRhythm(11100, 2420, n => { if (n < 2) { TdFire.First(host, f.Now, 7, 270, 4, 90); TdFire.First(host, f.Now, 10, 315, 4, 90); } }));
                     break;
                 case Kind.Laser:
                     f.PhaseHelper = TdFire.Make(w, "3D Laser Helper", f.Cx, f.Cy);
@@ -1546,7 +1620,24 @@ namespace wServer.logic.behaviors
         private static void LaserAttack(Entity host, Fight f, int at)
         {
             double a0 = TdFire.Rand.NextDouble() * 360;
-            if (TdFire.Rand.Next(2) == 0)
+            var w = host.Owner as ThirdDimension;
+            int kind = w?.GoddessLasers != null ? w.GoddessLasers[Math.Min(f.Lasers, w.GoddessLasers.Length - 1)] : TdFire.Rand.Next(3);
+            f.Lasers++;
+            if (kind == 2)
+            {
+                double gx = 0, gy = 0;
+                f.Rhythms.Add(new NestRhythm(at, 200, n =>
+                {
+                    if (n == 0) { gx = host.X; gy = host.Y; }
+                    for (int step = 0; step < 4; step++)
+                        if (n >= 4 * step && n <= 4 * step + 4)
+                        {
+                            Grid(host, f.Now, 0, step, a0, gx - host.X, gy - host.Y);
+                            if (n == 4 * step + 4) Grid(host, f.Now, 1, step, a0, gx - host.X, gy - host.Y);
+                        }
+                }));
+            }
+            else if (kind == 0)
                 f.Rhythms.Add(new NestRhythm(at, 400, n =>
                 {
                     if (n >= 9) return;
@@ -1567,10 +1658,29 @@ namespace wServer.logic.behaviors
                         }
                     }));
                 }
-            int next = at + (TdFire.Rand.Next(2) == 0 ? 6040 : 6830);
+            int next = at + (kind == 0 ? 6040 : 6840);
             f.NextLaser = next;
             f.Rhythms.Add(new NestRhythm(next, 0, n => LaserAttack(host, f, next)));
             if (f.CarriedRuns) CarriedRun(host, f, next);
+        }
+
+        private static void Grid(Entity host, RealmTime time, int id, int step, double a, double ox, double oy)
+        {
+            double d = 3 * Math.Sqrt(2), R = step * d, r = (step - 1) * d, rad = a * Math.PI / 180;
+            Action<double, double, double, int> lane = (u, v, rel, count) => TdFire.From(host, time, id,
+                ox + u * Math.Cos(rad) - v * Math.Sin(rad), oy + u * Math.Sin(rad) + v * Math.Cos(rad), a + rel + (count == 2 ? 90 : 0), count, 180);
+            if (step == 0) { TdFire.From(host, time, id, ox, oy, a + 135, 4, 90); return; }
+            if (step == 1)
+            {
+                lane(d, 0, 90, 2); lane(-d, 0, 90, 2); lane(0, d, 0, 2); lane(0, -d, 0, 2);
+                return;
+            }
+            foreach (int s in new[] { 1, -1 })
+                foreach (int t in new[] { 1, -1 })
+                {
+                    lane(s * r, t * R, s > 0 ? 0 : 180, 1);
+                    lane(s * R, t * r, t > 0 ? 90 : 270, 1);
+                }
         }
 
         private static void Fragments(Entity host, Fight f, RealmTime time)
@@ -1717,7 +1827,26 @@ namespace wServer.logic.behaviors
         private static void RageMinion(Entity host, Fight f, string name)
         {
             double a = TdFire.Rand.NextDouble() * 2 * Math.PI;
-            f.Minions.Add(TdFire.Make(host.Owner, name, host.X + RageRing * Math.Cos(a), host.Y + RageRing * Math.Sin(a), 0));
+            var e = TdFire.Make(host.Owner, name, host.X + RageRing * Math.Cos(a), host.Y + RageRing * Math.Sin(a), 0);
+            f.Minions.Add(e);
+            if (e != null) f.Kept.Add(e);
+        }
+
+        private static void RageRefill(Entity host, Fight f)
+        {
+            for (int i = f.Kept.Count - 1; i >= 0; i--)
+            {
+                if (TdFire.Alive(f.Kept[i])) continue;
+                f.Refills.Add(new KeyValuePair<int, string>(f.PhaseMs + RageRefillMs, f.Kept[i].ObjectDesc?.ObjectId));
+                f.Kept.RemoveAt(i);
+            }
+            for (int i = f.Refills.Count - 1; i >= 0; i--)
+            {
+                if (f.Refills[i].Key > f.PhaseMs) continue;
+                string name = f.Refills[i].Value;
+                f.Refills.RemoveAt(i);
+                if (name != null && f.Kept.Count < RageKeep) RageMinion(host, f, name);
+            }
         }
 
         private static void StartRage(Entity host, Fight f, RealmTime time)
@@ -1739,6 +1868,7 @@ namespace wServer.logic.behaviors
                     f.Rhythms.Add(new NestRhythm(2400, 1600, n => NestFire.Aimed(host, f.Now, 24, 1, 0)));
                     break;
                 case Kind.Laser:
+                    NestFire.Flash(host, 0xFFFFFF, 0.1, 4);
                     f.Minions.Add(TdFire.Make(w, "3D Rage Laser", f.Cx - 4, f.Cy));
                     f.Minions.Add(TdFire.Make(w, "3D Rage Laser", f.Cx + 4, f.Cy));
                     f.Rhythms.Add(new NestRhythm(1400, 600, n => NestFire.Aimed(host, f.Now, 21, 2, 12)));
@@ -1746,10 +1876,13 @@ namespace wServer.logic.behaviors
                 default:
                     var kinds = new[] { "3D Rage Blaster", "3D Rage Defender", "3D Rage Overseer" };
                     foreach (var name in kinds) RageMinion(host, f, name);
-                    f.Rhythms.Add(new NestRhythm(900, 900, n =>
+                    foreach (var o in new[] { new { At = 600, K = 0 }, new { At = 1000, K = 1 }, new { At = 1200, K = 0 }, new { At = 1800, K = 0 },
+                        new { At = 2000, K = 2 }, new { At = 2000, K = 1 } })
                     {
-                        if (f.Minions.Count(TdFire.Alive) < RageMinionsMax) RageMinion(host, f, kinds[TdFire.Rand.Next(kinds.Length)]);
-                    }));
+                        string name = kinds[o.K];
+                        f.Rhythms.Add(new NestRhythm(o.At, 0, n => RageMinion(host, f, name)));
+                    }
+                    f.Rhythms.Add(new NestRhythm(2000, 200, n => RageRefill(host, f)));
                     f.Rhythms.Add(new NestRhythm(1810, 1810, n =>
                     {
                         NestFire.Aimed(host, f.Now, 15, 1, 0);
@@ -1990,4 +2123,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

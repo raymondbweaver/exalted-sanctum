@@ -19,7 +19,7 @@
   <!--@exalt Object id="Green Bark Bolt" type="0x239d" from="epicforestMaze" sha="179f3e79" -->
   <!--@exalt Object id="Yellow Bark Bolt" type="0x239e" from="epicforestMaze" sha="d5366cf4" -->
   <!--@exalt Object id="Blue Bark Bolt" type="0x239f" from="epicforestMaze" sha="4afb6da0" -->
-  <!--@exalt Object id="Epic Larva Summoner" type="0x1e3f" from="epicforestMaze" sha="3054197e" -->
+  <!--@exalt Object id="Epic Larva Summoner" type="0x1e3f" from="epicforestMaze" sha="6052ac52" -->
   <!--@exalt Object id="Woodland Paralyze Turret" type="0x703e" from="epicforestMaze" sha="74fcfedd" -->
   <!--@exalt Object id="Woodland Silence Turret" type="0x703f" from="epicforestMaze" sha="6cd41a61" -->
   <!--@exalt Object id="Woodland Weakness Turret" type="0x704a" from="epicforestMaze" sha="7d324f33" -->
@@ -50,4 +50,4 @@
   <!--@exalt Object id="Woodland Skysplitter Stone" type="0x2396" from="epicforestMaze" sha="b474542a" -->
   <!--@exalt Object id="Woodland Butterfly" type="0x2392" from="epicforestMaze" sha="d0acb65a" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

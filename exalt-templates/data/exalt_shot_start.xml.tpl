@@ -59,7 +59,6 @@
   <Enemy type="0x2664" id="Floral Sunflower" afterMove="0" shots="7/7" />
   <Enemy type="0x2663" id="Floral Tiger" afterMove="0 1" shots="6/6 6/6" />
   <Enemy type="0x0929" id="Ghost Master" exalt="New Ghost Master" afterMove="0" shots="4/4" />
-  <Enemy type="0x0e37" id="Ghost Ship" exalt="New Ghost Ship" afterMove="0" shots="5/5" />
   <Enemy type="0x86b3" id="Giant Critter Medium Insect" afterMove="0" shots="17/17" />
   <Enemy type="0x0614" id="Goblin Mage" exalt="New Goblin Mage" afterMove="0 1" shots="6/6 6/6" />
   <Enemy type="0x0228" id="Greater Pit Snake" afterMove="0" shots="3/3" />
@@ -137,6 +136,8 @@
   <Enemy type="0x55fb" id="New Cube Defender" afterMove="0" shots="124/124" />
   <Enemy type="0x55f9" id="New Cube God" afterMove="0 1" shots="7/7 5/5" />
   <Enemy type="0x55fa" id="New Cube Overseer" afterMove="0 1" shots="27/27 12/12" />
+  <Enemy type="0x561a" id="New Ghost Ship" afterMove="0" shots="5/5" />
+  <Enemy type="0x55f4" id="New Red Flaming Skull" afterMove="0" shots="75/75" />
   <Enemy type="0x55c5" id="New Sting Spider" afterMove="0 1 2" shots="8/8 8/8 8/8" />
   <Enemy type="0x06c6" id="Nomadic Shaman" exalt="New Nomadic Shaman" afterMove="0 1" shots="25/25 18/18" />
   <Enemy type="0xb1da" id="O3 Oryx Portal" afterMove="0 1 3 4 6 10 11 12 13 14 15 16 17" shots="12/12 48/48 72/72 228/228 16/16 8/8 56/56 1354/1354 436/436 297/297 110/110 59/59 100/100" />
@@ -164,7 +165,6 @@
   <Enemy type="0x0205" id="Pink Blob" exalt="New Pink Blob" afterMove="0" shots="115/115" />
   <Enemy type="0x86c5" id="Pirate's Tavern Drunk Sailor" afterMove="0" shots="16/16" />
   <Enemy type="0x86c3" id="Pirate's Tavern Washed Captain" afterMove="0 1" shots="7/7 4/4" />
-  <Enemy type="0x0d57" id="Red Flaming Skull" exalt="New Red Flaming Skull" afterMove="0" shots="75/75" />
   <Enemy type="0x021e" id="Red Spotted Den Spider" afterMove="0 1 2" shots="6/6 17/17 16/16" />
   <Enemy type="0xc0be" id="Reef Octopus" afterMove="0" shots="48/48" />
   <Enemy type="0xc0bc" id="Reef Seahorse" afterMove="0 1" shots="4/4 6/6" />
@@ -198,4 +198,4 @@
   <Enemy type="0x0637" id="Werelion" exalt="New Werelion" afterMove="0 1" shots="44/44 96/96" />
   <Enemy type="0x0227" id="Yellow Python" afterMove="0" shots="41/41" />
 </EnemyShotStart>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

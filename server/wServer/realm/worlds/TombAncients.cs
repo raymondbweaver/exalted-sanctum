@@ -28,6 +28,12 @@ namespace wServer.realm.worlds
         private readonly bool[] woke = new bool[3];
         internal Entity Anchor, Cowardice;
         internal bool Done { get; private set; }
+        private readonly List<Tuple<wServer.realm.entities.Player, string>> marks = new List<Tuple<wServer.realm.entities.Player, string>>();
+
+        internal void OwesMark(wServer.realm.entities.Player player, string mark)
+        {
+            if (!marks.Any(m => m.Item1 == player)) marks.Add(Tuple.Create(player, mark));
+        }
 
         public TombAncients()
         {
@@ -127,6 +133,14 @@ namespace wServer.realm.worlds
             var portal = Entity.Resolve(Manager, "Realm Portal");
             portal.Move(x, y);
             EnterWorld(portal);
+            foreach (var m in marks)
+            {
+                ushort type;
+                if (m.Item1.Owner != this || !Manager.GameData.IdToObjectType.TryGetValue(m.Item2, out type)) continue;
+                wServer.logic.loot.Loot.DropAt(this, x, y, m.Item1, Manager.GameData.Items[type]);
+                Log("the mark of Geb drops at " + x + "," + y + " for " + m.Item1.Name);
+            }
+            marks.Clear();
             Log("the Ancients are down: Realm Portal at " + x + "," + y);
         }
 
@@ -203,4 +217,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

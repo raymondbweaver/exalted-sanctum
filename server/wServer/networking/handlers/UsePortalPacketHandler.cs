@@ -92,6 +92,7 @@ namespace wServer.networking.handlers
                                 return;
                             }
                             world = player.Manager.GetWorld(World.PET_YARD_ID);
+                            setInstance = false;
                             break;
                         case 0x1756:
                             world = player.Manager.GetWorld(World.DAILY_QUEST_ID);
@@ -113,6 +114,7 @@ namespace wServer.networking.handlers
                             break;
                         case 0xb013:
                             world = new TheVoid();
+                            if (portal.Owner is LostHalls) world.EnteredWith.Add("Vial of Pure Darkness");
                             break;
                         case 0x184b:
                         case 0x184a:
@@ -243,6 +245,9 @@ namespace wServer.networking.handlers
                         case 0xc119:
                             world = new KogboldSteamworks();
                             break;
+                        case 0xb217:
+                            world = new LairOfDraconis();
+                            break;
                         case 0x074b:
                             world = new HauntedCemetery();
                             break;
@@ -256,6 +261,7 @@ namespace wServer.networking.handlers
                             world = new Shaitan();
                             break;
                         case 0xfe25:
+                        case 0x727e:
                             world = new Shatters();
                             break;
                         case 0x072f:
@@ -282,13 +288,15 @@ namespace wServer.networking.handlers
                                 if (rumbleRefusal != null) player.SendError(rumbleRefusal);
                                 break;
                             }
-                            player.SendError("Portal not added yet, please be patient!");
+                            string dungeon = portal != null && portal.Descriptor != null ? portal.Descriptor.DungeonName : null;
+                            player.SendError(dungeon != null ? NotInGame(dungeon) : "Portal not added yet, please be patient!");
                             break;
                     }
                     if (setInstance)
                     {
                         portal.WorldInstance = world;
                         RememberSource(world, portal.Owner);
+                        wServer.realm.commands.BazaarKick.Made(portal, world);
                     }
                 }
                 else
@@ -317,6 +325,14 @@ namespace wServer.networking.handlers
                 return;
             }
 
+            string kicked = wServer.realm.commands.BazaarKick.Refusal(world, player);
+            if (kicked != null)
+            {
+                player.SendError(kicked);
+                player.CancelTransfer();
+                return;
+            }
+
             player.Client.Reconnect(new ReconnectPacket
             {
                 Host = "",
@@ -328,4 +344,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

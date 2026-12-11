@@ -71,6 +71,15 @@ namespace wServer.logic
             dy = len > 0 ? (float)(ty / len * step) : 0;
         }
 
+        public static void OrbitTangent(float hx, float hy, float cx, float cy, float step, bool reverse, out float dx, out float dy)
+        {
+            double rx = hx - cx, ry = hy - cy, len = Math.Sqrt(rx * rx + ry * ry);
+            if (len <= 0) { dx = dy = 0; return; }
+            double s = (reverse ? -1 : 1) * step / len;
+            dx = (float)(-ry * s);
+            dy = (float)(rx * s);
+        }
+
         public enum SwirlAct { Circle, Acquire }
 
         public const int SwirlWait = 5000;
@@ -151,4 +160,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

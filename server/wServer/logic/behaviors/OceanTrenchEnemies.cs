@@ -209,7 +209,6 @@ namespace wServer.logic.behaviors
             bool hers = ThessalFight.RoleOf(host, out role, out cx, out cy, out thessal, out index);
             if (!hers) { RoomDeepSeaBeast.Tick(e, time); return; }
             Func<int, bool> at = t => b.Ms >= t && was < t;
-            if (!hers && was == 0 && host.Size != 150) { host.Size = 150; host.UpdateCount++; }
             if (hers && role == ThessalFight.Role.Circle)
             {
                 if (was == 0) { ThessalFight.On(host, ConditionEffectIndex.Invulnerable, true); host.Size = 1; }
@@ -468,4 +467,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

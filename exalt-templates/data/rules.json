@@ -1,6 +1,6 @@
 {
- "build": "62f17777a",
- "version": "7.3.0.1.0",
+ "build": "4cacd81d3",
+ "version": "7.3.0.2.0",
  "profiles": {
   "data": {
    "drop": [],
@@ -91,13 +91,17 @@
   }
  },
  "sheets": {
+  "Rookie_16x16": "Rookie_16x16Stills",
+  "Rookie_24x24": "Rookie_24x24Stills",
   "chars16x16dEncounters": "exaltChars16x16dEncounters",
   "chars16x16dEncounters2": "exaltChars16x16dEncounters2",
   "chars16x16dMountains1": "exaltChars16x16dMountains1",
   "chars16x16rEncounters": "exaltChars16x16rEncounters",
+  "chars16x8dEncounters": "exaltChars16x8dEncounters",
   "chars8x8dBeach": "exaltChars8x8dBeach",
   "chars8x8dEncounters": "exaltChars8x8dEncounters",
   "chars8x8dHero1": "exaltChars8x8dHero1",
+  "chars8x8rBeach": "exaltChars8x8rBeach",
   "chars8x8rEncounters": "exaltChars8x8rEncounters",
   "chars8x8rHero2": "exaltChars8x8rHero2",
   "chars8x8rHigh": "exaltChars8x8rHigh",
@@ -105,6 +109,7 @@
   "entranceEffectsObjects": "entranceEffectsIcons",
   "lofiChar16x16": "exaltLofiChar16x16",
   "lofiChar216x16": "exaltLofiChar216x16",
+  "lofiChar216x8": "exaltLofiChar216x8",
   "lofiChar28x8": "exaltLofiChar28x8",
   "lofiChar8x8": "exaltLofiChar8x8",
   "lofiCharBig": "exaltLofiCharBig",
@@ -133,6 +138,16 @@
    [
     16,
     "UGCSetpieceObjects16x16Big16"
+   ]
+  ],
+  "ancientCityObjects8x8": [
+   [
+    8,
+    "ancientCityObjects8x8"
+   ],
+   [
+    16,
+    "ancientCityObjects8x8Big16"
    ]
   ],
   "archbishopObjects16x16": [
@@ -277,6 +292,10 @@
    [
     16,
     "lofiObjShinyBig16"
+   ],
+   [
+    32,
+    "lofiObjShinyBig32"
    ]
   ],
   "nightmatterRiftObjects8x8": [
@@ -444,26 +463,6 @@
     "exaltChars8x8rPets1Big16",
     "0"
    ],
-   "129": [
-    "exaltChars8x8rPets1Big16",
-    "129"
-   ],
-   "127": [
-    "exaltChars8x8rPets1Big16",
-    "127"
-   ],
-   "128": [
-    "exaltChars8x8rPets1Big16",
-    "128"
-   ],
-   "157": [
-    "exaltChars8x8rPets1Big16",
-    "157"
-   ],
-   "231": [
-    "exaltChars8x8rPets1Big16",
-    "231"
-   ],
    "302": [
     "exaltChars8x8rPets1Big16",
     "1"
@@ -622,6 +621,310 @@
     "petsDivineSmall8",
     "21"
    ]
+  },
+  "d2LofiObjEmbed": {
+   "1630": [
+    "d2LofiObjEmbedBig16",
+    "1630"
+   ],
+   "1631": [
+    "d2LofiObjEmbedBig16",
+    "1631"
+   ],
+   "1632": [
+    "d2LofiObjEmbedBig16",
+    "1632"
+   ],
+   "1633": [
+    "d2LofiObjEmbedBig16",
+    "1633"
+   ],
+   "1634": [
+    "d2LofiObjEmbedBig16",
+    "1634"
+   ],
+   "1635": [
+    "d2LofiObjEmbedBig16",
+    "1635"
+   ],
+   "1636": [
+    "d2LofiObjEmbedBig16",
+    "1636"
+   ],
+   "1637": [
+    "d2LofiObjEmbedBig16",
+    "1637"
+   ]
+  },
+  "lofiObj3": {
+   "3081": [
+    "exaltLofiObj3Big16",
+    "0xC09"
+   ]
+  },
+  "gen3SetObjects": {
+   "186": [
+    "gen3SetObjectsBig16",
+    "0xBA"
+   ],
+   "187": [
+    "gen3SetObjectsBig16",
+    "0xBB"
+   ],
+   "188": [
+    "gen3SetObjectsBig16",
+    "0xBC"
+   ],
+   "189": [
+    "gen3SetObjectsBig16",
+    "0xBD"
+   ],
+   "190": [
+    "gen3SetObjectsBig16",
+    "0xBE"
+   ],
+   "191": [
+    "gen3SetObjectsBig16",
+    "0xBF"
+   ],
+   "192": [
+    "gen3SetObjectsBig16",
+    "0xC0"
+   ],
+   "193": [
+    "gen3SetObjectsBig16",
+    "0xC1"
+   ],
+   "243": [
+    "gen3SetObjectsBig16",
+    "0xF3"
+   ],
+   "244": [
+    "gen3SetObjectsBig16",
+    "0xF4"
+   ],
+   "245": [
+    "gen3SetObjectsBig16",
+    "0xF5"
+   ],
+   "246": [
+    "gen3SetObjectsBig16",
+    "0xF6"
+   ],
+   "247": [
+    "gen3SetObjectsBig16",
+    "0xF7"
+   ],
+   "248": [
+    "gen3SetObjectsBig16",
+    "0xF8"
+   ]
+  },
+  "lofiObjShiny": {
+   "963": [
+    "lofiObjShinyBig16",
+    "963"
+   ],
+   "964": [
+    "lofiObjShinyBig16",
+    "964"
+   ],
+   "965": [
+    "lofiObjShinyBig16",
+    "965"
+   ],
+   "966": [
+    "lofiObjShinyBig16",
+    "966"
+   ],
+   "967": [
+    "lofiObjShinyBig16",
+    "967"
+   ],
+   "968": [
+    "lofiObjShinyBig16",
+    "968"
+   ],
+   "969": [
+    "lofiObjShinyBig16",
+    "969"
+   ],
+   "970": [
+    "lofiObjShinyBig16",
+    "970"
+   ],
+   "971": [
+    "lofiObjShinyBig16",
+    "971"
+   ],
+   "972": [
+    "lofiObjShinyBig16",
+    "972"
+   ],
+   "973": [
+    "lofiObjShinyBig16",
+    "973"
+   ],
+   "974": [
+    "lofiObjShinyBig16",
+    "974"
+   ],
+   "975": [
+    "lofiObjShinyBig16",
+    "975"
+   ],
+   "976": [
+    "lofiObjShinyBig16",
+    "976"
+   ],
+   "977": [
+    "lofiObjShinyBig16",
+    "977"
+   ],
+   "978": [
+    "lofiObjShinyBig16",
+    "978"
+   ],
+   "979": [
+    "lofiObjShinyBig16",
+    "979"
+   ],
+   "980": [
+    "lofiObjShinyBig16",
+    "980"
+   ],
+   "981": [
+    "lofiObjShinyBig16",
+    "981"
+   ],
+   "982": [
+    "lofiObjShinyBig16",
+    "982"
+   ],
+   "983": [
+    "lofiObjShinyBig16",
+    "983"
+   ],
+   "984": [
+    "lofiObjShinyBig16",
+    "984"
+   ],
+   "985": [
+    "lofiObjShinyBig16",
+    "985"
+   ],
+   "986": [
+    "lofiObjShinyBig16",
+    "986"
+   ],
+   "987": [
+    "lofiObjShinyBig16",
+    "987"
+   ],
+   "988": [
+    "lofiObjShinyBig16",
+    "988"
+   ],
+   "989": [
+    "lofiObjShinyBig16",
+    "989"
+   ],
+   "990": [
+    "lofiObjShinyBig16",
+    "990"
+   ],
+   "991": [
+    "lofiObjShinyBig16",
+    "991"
+   ],
+   "992": [
+    "lofiObjShinyBig16",
+    "992"
+   ],
+   "993": [
+    "lofiObjShinyBig16",
+    "993"
+   ],
+   "994": [
+    "lofiObjShinyBig16",
+    "994"
+   ],
+   "995": [
+    "lofiObjShinyBig16",
+    "995"
+   ],
+   "996": [
+    "lofiObjShinyBig16",
+    "996"
+   ],
+   "997": [
+    "lofiObjShinyBig16",
+    "997"
+   ],
+   "998": [
+    "lofiObjShinyBig16",
+    "998"
+   ],
+   "999": [
+    "lofiObjShinyBig16",
+    "999"
+   ],
+   "1000": [
+    "lofiObjShinyBig16",
+    "1000"
+   ],
+   "60": [
+    "lofiObjShinyBig16",
+    "0x3C"
+   ]
+  },
+  "d3LofiObjBigEmbed": {
+   "28": [
+    "d3LofiObjBigEmbedBig16",
+    "0x1c"
+   ],
+   "7": [
+    "d3LofiObjBigEmbedBig16",
+    "7"
+   ],
+   "62": [
+    "d3LofiObjBigEmbedBig16",
+    "62"
+   ],
+   "63": [
+    "d3LofiObjBigEmbedBig16",
+    "63"
+   ],
+   "64": [
+    "d3LofiObjBigEmbedBig16",
+    "64"
+   ],
+   "65": [
+    "d3LofiObjBigEmbedBig16",
+    "65"
+   ],
+   "66": [
+    "d3LofiObjBigEmbedBig16",
+    "66"
+   ]
+  },
+  "lofiObj2": {
+   "913": [
+    "exaltLofiObj2Big16",
+    "913"
+   ],
+   "914": [
+    "exaltLofiObj2Big16",
+    "914"
+   ],
+   "915": [
+    "exaltLofiObj2Big16",
+    "915"
+   ],
+   "916": [
+    "exaltLofiObj2Big16",
+    "916"
+   ]
   }
  },
  "files": {
@@ -720,6 +1023,11 @@
    "layout": "indent",
    "rename": true
   },
+  "exalt_crystal_cave_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
   "exalt_cultist_hideout_ground.xml": {
    "profile": "data",
    "layout": "tails",
@@ -776,9 +1084,9 @@
    "rename": true
   },
   "exalt_decoys.xml": {
-   "profile": "data",
+   "profile": "items",
    "layout": "indent",
-   "rename": false
+   "rename": true
   },
   "exalt_dungeon_portals.xml": {
    "profile": "data",
@@ -946,6 +1254,11 @@
    "rename": true
   },
   "exalt_helper_dialogs.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_hero_helper_objects.xml": {
    "profile": "data",
    "layout": "tails",
    "rename": true
@@ -1150,6 +1463,16 @@
    "layout": "indent",
    "rename": true
   },
+  "exalt_lod_ground.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_lod_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
   "exalt_lost_halls_ground.xml": {
    "profile": "data",
    "layout": "tails",
@@ -1308,7 +1631,7 @@
   "exalt_oryxmania_crab_cnidaria_objects.xml": {
    "profile": "data",
    "layout": "tails",
-   "rename": false
+   "rename": true
   },
   "exalt_parasite_chambers_objects.xml": {
    "profile": "data",
@@ -1361,7 +1684,7 @@
    "rename": true
   },
   "exalt_proc_objects.xml": {
-   "profile": "items",
+   "profile": "data",
    "layout": "tails",
    "rename": true
   },
@@ -1408,7 +1731,7 @@
   "exalt_realm_b26_cityrat.xml": {
    "profile": "data",
    "layout": "tails",
-   "rename": false
+   "rename": true
   },
   "exalt_realm_b26_goblin.xml": {
    "profile": "data",
@@ -1448,7 +1771,7 @@
   "exalt_realm_beacons.xml": {
    "profile": "data",
    "layout": "indent",
-   "rename": true
+   "rename": false
   },
   "exalt_realm_biomes_ground.xml": {
    "profile": "data",
@@ -1473,7 +1796,7 @@
   "exalt_realm_droppers.xml": {
    "profile": "data",
    "layout": "indent",
-   "rename": true
+   "rename": false
   },
   "exalt_realm_encounters.xml": {
    "profile": "items",
@@ -1543,7 +1866,7 @@
   "exalt_realm_hero_bosses_objects.xml": {
    "profile": "data",
    "layout": "tails",
-   "rename": false
+   "rename": true
   },
   "exalt_realm_heroes_alien_ground.xml": {
    "profile": "data",
@@ -1553,7 +1876,7 @@
   "exalt_realm_heroes_city_objects.xml": {
    "profile": "data",
    "layout": "tails",
-   "rename": false
+   "rename": true
   },
   "exalt_realm_heroes_hallows_objects.xml": {
    "profile": "data",
@@ -1633,7 +1956,7 @@
   "exalt_realm_setpieces_objects.xml": {
    "profile": "data",
    "layout": "tails",
-   "rename": true
+   "rename": false
   },
   "exalt_realm_sinister_objects.xml": {
    "profile": "data",
@@ -1788,7 +2111,7 @@
   "exalt_tomb_ground.xml": {
    "profile": "data",
    "layout": "indent",
-   "rename": false
+   "rename": true
   },
   "exalt_tomb_objects.xml": {
    "profile": "data",

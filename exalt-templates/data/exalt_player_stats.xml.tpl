@@ -592,6 +592,32 @@
   <!--@exalt Enemy id="Lion Archer" type="" from="tombOfTheAncients" sha="99716c44" -->
   <!--@exalt Enemy id="Little Green Slime" type="" from="mid" sha="f9c992d3" -->
   <!--@exalt Enemy id="Lizard God" type="" from="high" sha="81739c41" -->
+  <!--@exalt Enemy id="LOD Abundant Shield" type="" from="lairOfDraconisObjects" sha="8e47e1a4" -->
+  <!--@exalt Enemy id="LOD Abundant Shield 2" type="" from="lairOfDraconisObjects" sha="f8c844ac" -->
+  <!--@exalt Enemy id="LOD Azure Soul Shard" type="" from="lairOfDraconisObjects" sha="943445c1" -->
+  <!--@exalt Enemy id="LOD Black Dragon Orb" type="" from="lairOfDraconisObjects" sha="369ffa4d" -->
+  <!--@exalt Enemy id="LOD Blue Dragon Orb" type="" from="lairOfDraconisObjects" sha="b021ccd6" -->
+  <!--@exalt Enemy id="LOD Blue Egg" type="" from="lairOfDraconisObjects" sha="992f9b61" -->
+  <!--@exalt Enemy id="LOD Crimson Soul Shard" type="" from="lairOfDraconisObjects" sha="2b90f932" -->
+  <!--@exalt Enemy id="LOD Feargus Ivory Statue" type="" from="lairOfDraconisObjects" sha="43185e24" -->
+  <!--@exalt Enemy id="LOD Feargus Statue" type="" from="lairOfDraconisObjects" sha="0bb0edb5" -->
+  <!--@exalt Enemy id="LOD Feargus the Obsidian Dragon" type="" from="lairOfDraconisObjects" sha="80fc1b83" -->
+  <!--@exalt Enemy id="LOD Green Dragon Orb" type="" from="lairOfDraconisObjects" sha="038ba07e" -->
+  <!--@exalt Enemy id="lod Ivory Wyvern" type="" from="lairOfDraconis" sha="29456716" -->
+  <!--@exalt Enemy id="LOD Limoz Ivory Statue" type="" from="lairOfDraconisObjects" sha="0816c112" -->
+  <!--@exalt Enemy id="LOD Limoz Statue" type="" from="lairOfDraconisObjects" sha="0f859d0f" -->
+  <!--@exalt Enemy id="LOD Limoz the Viridian Dragon" type="" from="lairOfDraconisObjects" sha="68adab4e" -->
+  <!--@exalt Enemy id="LOD Mirror Wyvern" type="" from="lairOfDraconisObjects" sha="f8937aa8" -->
+  <!--@exalt Enemy id="LOD Nikao Ivory Statue" type="" from="lairOfDraconisObjects" sha="b7dbceb3" -->
+  <!--@exalt Enemy id="LOD Nikao Statue" type="" from="lairOfDraconisObjects" sha="6382c057" -->
+  <!--@exalt Enemy id="LOD Nikao the Azure Dragon" type="" from="lairOfDraconisObjects" sha="edf75851" -->
+  <!--@exalt Enemy id="LOD Obsidian Soul Shard" type="" from="lairOfDraconisObjects" sha="42a0847d" -->
+  <!--@exalt Enemy id="LOD Pyyr Ivory Statue" type="" from="lairOfDraconisObjects" sha="7e85fd6a" -->
+  <!--@exalt Enemy id="LOD Pyyr Statue" type="" from="lairOfDraconisObjects" sha="2588fe8e" -->
+  <!--@exalt Enemy id="LOD Pyyr the Crimson Dragon" type="" from="lairOfDraconisObjects" sha="149cbd7d" -->
+  <!--@exalt Enemy id="LOD Red Dragon Orb" type="" from="lairOfDraconisObjects" sha="7393e6e0" -->
+  <!--@exalt Enemy id="LOD Shade of Feargus" type="" from="lairOfDraconisObjects" sha="30864465" -->
+  <!--@exalt Enemy id="LOD Viridian Soul Shard" type="" from="lairOfDraconisObjects" sha="08ef6bf1" -->
   <!--@exalt Enemy id="Lord of the Lost Lands" type="" from="encounters" sha="63744850" -->
   <!--@exalt Enemy id="Lord Ruthven" type="" from="manorOfTheImmortals" sha="c19a3a30" -->
   <!--@exalt Enemy id="Maggot" type="" from="ghostShip" sha="dcd02e21" -->
@@ -688,13 +714,28 @@
   <!--@exalt Enemy id="Native Magic Sprite" type="" from="spriteWorldObjects" sha="d2b5ada1" -->
   <!--@exalt Enemy id="Native Nature Sprite" type="" from="spriteWorldObjects" sha="0a2fe2c5" -->
   <!--@exalt Enemy id="Native Sprite God" type="" from="spriteWorldObjects" sha="6947e64b" -->
+  <!--@exalt Enemy id="New Beach Bum" type="" from="encounters" sha="fb018606" -->
+  <!--@exalt Enemy id="New Beach Spectre" type="" from="encounters" sha="103032f4" -->
+  <!--@exalt Enemy id="New Blue Flaming Skull" type="" from="encounters" sha="f2771e82" -->
   <!--@exalt Enemy id="New Corsair Crab" type="" from="veteran" sha="5d8aa46b" -->
   <!--@exalt Enemy id="New Crystal Prisoner" type="" from="adept" sha="7134d4da" -->
   <!--@exalt Enemy id="New Crystal Prisoner Clone" type="" from="adept" sha="c851d4a3" -->
   <!--@exalt Enemy id="New Crystal Prisoner Steed" type="" from="adept" sha="f8962e74" -->
+  <!--@exalt Enemy id="New Ghost Ship" type="" from="encounters" sha="578f6f35" -->
+  <!--@exalt Enemy id="New Grand Sphinx" type="" from="encounters" sha="0a1cb2fd" -->
   <!--@exalt Enemy id="New Great Owl" type="" from="veteran" sha="6edc9f92" -->
+  <!--@exalt Enemy id="New Horrid Reaper" type="" from="encounters" sha="7ab1800a" -->
+  <!--@exalt Enemy id="New Lord of the Lost Lands" type="" from="encounters" sha="d0863b6e" -->
   <!--@exalt Enemy id="New Mysterious Crystal" type="" from="adept" sha="2d5e5de8" -->
+  <!--@exalt Enemy id="New Pentaract" type="" from="encounters" sha="d5719642" -->
+  <!--@exalt Enemy id="New Pentaract Eye" type="" from="encounters" sha="5d896fd6" -->
+  <!--@exalt Enemy id="New Pentaract Tower" type="" from="encounters" sha="74dc3b8d" -->
+  <!--@exalt Enemy id="New Pentaract Tower Corpse" type="" from="encounters" sha="57bd079d" -->
+  <!--@exalt Enemy id="New Red Flaming Skull" type="" from="encounters" sha="d18bfea7" -->
+  <!--@exalt Enemy id="New Skull Shrine" type="" from="encounters" sha="470a0523" -->
   <!--@exalt Enemy id="New Sting Spider" type="" from="veteran" sha="b38f1d58" -->
+  <!--@exalt Enemy id="New Vengeful Spirit" type="" from="encounters" sha="a636d904" -->
+  <!--@exalt Enemy id="New Water Mine" type="" from="encounters" sha="2b508a17" -->
   <!--@exalt Enemy id="Night Elf Archer" type="" from="high" sha="95fbd347" -->
   <!--@exalt Enemy id="Night Elf King" type="" from="high" sha="288e4135" -->
   <!--@exalt Enemy id="Night Elf Mage" type="" from="high" sha="7f04a635" -->
@@ -1678,4 +1719,4 @@
   <!--@exalt FameBonus id="NeoKatalundConqueror" type="" from="players" sha="1685dbbf" -->
   <!--@exalt FameBonus id="NeoKatalundMaster" type="" from="players" sha="b30730c8" -->
 </PlayerStats>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

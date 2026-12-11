@@ -206,7 +206,7 @@
     <Class>Character</Class>
     <Group>Mad Lab</Group>
     <Texture>
-      <File>lofiObj3</File><Index>0x1a8</Index>
+      <File>exaltLofiObj3</File><Index>0x1a8</Index>
     </Texture>
 
     <HitSound>monster/cubes_hit</HitSound>
@@ -234,7 +234,7 @@
     <Class>Character</Class>
     <Group>Mad Lab</Group>
     <Texture>
-      <File>lofiObj3</File><Index>0x1a9</Index>
+      <File>exaltLofiObj3</File><Index>0x1a9</Index>
     </Texture>
 
     <HitSound>monster/eggs_hit</HitSound>
@@ -1269,4 +1269,4 @@
   </Object>
 
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

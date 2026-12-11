@@ -132,6 +132,17 @@ namespace wServer.logic.loot
             }
         }
 
+        public static void DropAt(World world, float x, float y, Player owner, Item item)
+        {
+            int bagType = LootBagPolicy.Choose(new[] { item.BagType }, item.Soulbound);
+            var container = new Container(world.Manager, LootBagPolicy.ObjectFor(bagType), LootBagPolicy.LifetimeMs(bagType), true);
+            Fill(container, new[] { item }, owner.SlotAccelerator);
+            container.BagOwners = new[] { owner.AccountId };
+            container.Move(x, y);
+            container.Size = 80;
+            world.EnterWorld(container);
+        }
+
         private static void ShowBag(Enemy enemy, int[] owners, Item[] items, int bagType, float slotMod)
         {
             ushort bag = LootBagPolicy.ObjectFor(bagType);
@@ -146,4 +157,4 @@ namespace wServer.logic.loot
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

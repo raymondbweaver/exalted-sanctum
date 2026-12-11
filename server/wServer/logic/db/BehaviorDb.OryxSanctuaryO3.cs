@@ -10,7 +10,7 @@ namespace wServer.logic
         private const string O3 = "Oryx the Mad God 3";
         private const string Portal = "O3 Oryx Portal";
 
-        private const double PreStagger = 0.04, PreLimit = 0.056, PostStagger = 0.034, PostLimit = 0.045;
+        private const double PreStagger = 0.04, PreLimit = 0.051, PostStagger = 0.034, PostLimit = 0.051;
 
         private enum Guard { Guard, Stagger }
 
@@ -260,7 +260,7 @@ namespace wServer.logic
             if (teleport) list.Add(new FadeTeleport(800));
             if (!counter) list.Add(new Taunt(true, exalted ? a.Insult + " " + a.Taunt : a.Taunt));
             if (!counter) list.Add(new TimedEffect(ConditionEffectIndex.Invulnerable, 2200));
-            if (counter) list.Add(new ConditionalEffect(ConditionEffectIndex.Invulnerable));
+            if (counter) list.AddRange(new IStateChildren[] { new ConditionalEffect(ConditionEffectIndex.Invulnerable), new O3BluePulse(O3Pulses.CounterEvery) });
             else list.Add(new MessengerWard(wardExalted));
             if (counter) list.Add(new HeadStart(1400));
             int lag = teleport ? 600 : 0;
@@ -324,7 +324,8 @@ namespace wServer.logic
                 new Taunt(true, "You are unfit to speak in my presence!"),
                 new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                 new RoomCondition(ConditionEffectIndex.Silenced, 31000),
-                new RoomOverlay(0, 31000, 0x0000FF, 25)
+                new RoomOverlay(0, 31000, 0x0000FF, 25),
+                new O3BluePulse(O3Pulses.CounterEvery)
             };
             var copies = new List<string>();
             foreach (var n in O3Names(p)) copies.Add("K" + n);
@@ -424,8 +425,9 @@ namespace wServer.logic
                         Timed("Intro4", 4200, "Intro5",
                             new Taunt(true, "You have trampled my minions for the last time! A personal demonstration of my own might is long overdue!"),
                             new SetStyle("SetAlt72"),
-                            new SanctuaryBlast(SanctuaryBlast.Where.Players, 1, 3, 1, 800, 999999, maxRange: 16,
-                                effect: ConditionEffectIndex.Drunk, effectMs: 20000),
+                            new SanctuaryBlast(SanctuaryBlast.Where.Players, 1, 3, 1, 1000, 999999, maxRange: 16,
+                                effect: ConditionEffectIndex.Drunk, effectMs: 20000, throwMs: 1000, picture: 0xB485),
+                            new O3BluePulse(O3Pulses.Every, 1000),
                             new SanctuaryEvent("CloseGate")),
                         Timed("Intro5", 0, "Next",
                             new Order(30, "O3 Protector 1", "Active"), new Order(30, "O3 Protector 2", "Active"), new Order(30, "O3 Protector 3", "Active"))
@@ -525,14 +527,14 @@ namespace wServer.logic
                     new TimedTransition(60000, "Back")),
                 new State("Back", new Flash(0xFF0000, 0.4, 3), new FullHp(), new HpDropTransition(0.03, "Down")),
                 new State("Stage2",
-                    new State("Active2", new Flash(0xFF0000, 0.4, 3), new FullHp(), new Shoot(30, 8, 45, projectileIndex: 0, fixedAngle: 0, coolDown: 2000), new HpDropTransition(0.03, "Down2")),
+                    new State("Active2", new Flash(0xFF0000, 0.4, 3), new FullHp(), new Shoot(30, 8, 45, projectileIndex: 0, fixedAngle: 0, coolDown: 2000, coolDownOffset: 1200), new HpDropTransition(0.03, "Down2")),
                     new State("Down2", new ConditionalEffect(ConditionEffectIndex.Invincible), new FullHp(), new Taunt(0.1, true, down), new TimedTransition(60000, "Active2"))),
                 new State("Celestial", new ConditionalEffect(ConditionEffectIndex.Invincible), new TimedTransition(43000, "Active3")),
                 new State("Stage3",
-                    new State("Active3", new Flash(0xFF0000, 0.4, 3), new FullHp(), new Shoot(30, 12, 30, projectileIndex: 0, fixedAngle: 0, coolDown: 2000), new HpDropTransition(0.03, "Down3")),
+                    new State("Active3", new Flash(0xFF0000, 0.4, 3), new FullHp(), new Shoot(30, 12, 30, projectileIndex: 0, fixedAngle: 0, coolDown: 1600, coolDownOffset: 1200), new HpDropTransition(0.03, "Down3")),
                     new State("Down3", new ConditionalEffect(ConditionEffectIndex.Invincible), new FullHp(), new Taunt(0.1, true, down), new TimedTransition(60000, "Active3"))),
                 new State("Gone", new ConditionalEffect(ConditionEffectIndex.Invincible), new Suicide()));
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

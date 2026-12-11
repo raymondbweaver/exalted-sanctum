@@ -34,7 +34,7 @@ namespace wServer.realm.entities
                 w.AOE(target, eff.Radius, false, e =>
                 {
                     var enemy = e as Enemy;
-                    if (enemy == null || enemy.HasConditionEffect(ConditionEffects.Invincible)) return;
+                    if (enemy == null || enemy.Hidden || enemy.HasConditionEffect(ConditionEffects.Invincible)) return;
                     if (eff.ImpactDamage > 0) enemy.Damage(this, t, eff.ImpactDamage, false, false, null);
                     if (eff.TotalDamage > 0) PoisonEnemy(enemy, eff);
                     if (eff.ConditionEffect != null && eff.EffectDuration > 0)
@@ -78,7 +78,7 @@ namespace wServer.realm.entities
             Enemy start = null;
             Owner.AOE(target, 6, false, e =>
             {
-                if (!(e is Enemy) || e.HasConditionEffect(ConditionEffects.Invincible)) return;
+                if (!(e is Enemy en) || en.Hidden || e.HasConditionEffect(ConditionEffects.Invincible)) return;
                 double off = Math.Abs(Math.IEEERemainder(Math.Atan2(e.Y - Y, e.X - X) - aim, Math.PI * 2));
                 if (off < diff) { start = (Enemy)e; diff = off; }
             });
@@ -130,7 +130,7 @@ namespace wServer.realm.entities
                         var hit = new List<Enemy>();
                         w.AOE(spot, a.AoeRange, false, e =>
                         {
-                            if (e is Enemy && !e.HasConditionEffect(ConditionEffects.Invincible)) hit.Add((Enemy)e);
+                            if (e is Enemy en && !en.Hidden && !e.HasConditionEffect(ConditionEffects.Invincible)) hit.Add(en);
                         });
                         foreach (var e in hit.OrderBy(e => (e.X - spot.X) * (e.X - spot.X) + (e.Y - spot.Y) * (e.Y - spot.Y))
                             .Take(a.AoeMaxTargets > 0 ? a.AoeMaxTargets : int.MaxValue))
@@ -152,4 +152,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

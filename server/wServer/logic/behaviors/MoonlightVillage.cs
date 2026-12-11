@@ -559,16 +559,17 @@ namespace wServer.logic.behaviors
 
     internal sealed class KaguyaThunderDome : MvPhase
     {
-        private Mv.Every spikes, dome, marks;
+        private Mv.Every spikes, marks;
         private double spike = 270;
-        private int gapA, gapB;
+        private int gapA, gapB, nextDome, domes;
 
         public KaguyaThunderDome() { Title = "Thunder Dome"; }
 
         public override void Start(RealmTime time)
         {
             spikes = new Mv.Every(800);
-            dome = new Mv.Every(1800, 2600);
+            nextDome = 2600;
+            domes = 0;
             marks = new Mv.Every(2810, 8450);
         }
 
@@ -581,8 +582,9 @@ namespace wServer.logic.behaviors
                 Mv.Volley(C.Dancer, time, 4, 3, 120, spike);
                 spike += (spikes.Count % 2 == 1) ? 60 : -30;
             }
-            for (int n = dome.Due(Ms); n > 0; n--)
+            while (T >= nextDome)
             {
+                nextDome += ++domes % 7 == 0 ? 2800 : 1800;
                 gapA = 2 * Interregnum.Rand.Next(12);
                 gapB = (gapA + 12) % 24;
                 int id = Interregnum.Rand.Next(2) == 0 ? 3 : 2;
@@ -798,8 +800,8 @@ namespace wServer.logic.behaviors
     {
         internal const int BarSteps = 30;
 
-        private const int StepMs = 1000;
-        private const int FirstStepMs = 0;
+        private const int DamageTickMs = 200;
+        private const double PassiveShare = 1 / 45.0, StepShare = 1 / 30.0;
 
         private const int LanternTickMs = 200;
         private const double Close = 1.75, Near = 3.5, CloseCharge = 30000, NearCharge = 20000, PassiveCharge = 18000, StepCharge = 180000;
@@ -846,7 +848,7 @@ namespace wServer.logic.behaviors
             public bool Finale;
             public int StagesSent;
             public double Progress, Charge, StepSum;
-            public int LastHP, LanternMs, StepTicks, Steps;
+            public int LastHP, LastMaxHP, LanternMs, StepTicks, Steps;
             public readonly HashSet<int> Said = new HashSet<int>();
             public Mv.Every Fog, Aura;
             public int SupportKind, SupportT, SupportCount;
@@ -1196,7 +1198,7 @@ namespace wServer.logic.behaviors
             else
             {
                 Support(d, time, ms);
-                steps = DamageTick(d);
+                steps = DamageTick(d, ms);
             }
             if (d.Skip) steps = BarSteps;
             if (steps > d.Steps)
@@ -1214,13 +1216,22 @@ namespace wServer.logic.behaviors
             if (d.Steps >= BarSteps) EndPhase(host, w, d, time);
         }
 
-        private int DamageTick(Dance d)
+        private int DamageTick(Dance d, int ms)
         {
+            if (d.Steps == 0) return 1;
             var e = d.C.Dancer as Enemy;
-            if (e == null || e.MaxHP <= 0) return d.C.PhaseT >= FirstStepMs ? 1 : 0;
-            d.LastHP = e.HP;
-            if (d.C.PhaseT < FirstStepMs) return 0;
-            return 1 + (d.C.PhaseT - FirstStepMs) / StepMs;
+            if (e == null || e.MaxHP <= 0) return 1 + d.C.PhaseT / 1000;
+            if (e.MaxHP != d.LastMaxHP) { d.LastMaxHP = e.MaxHP; d.LastHP = e.HP; }
+            for (d.LanternMs += ms; d.LanternMs >= DamageTickMs; d.LanternMs -= DamageTickMs)
+            {
+                d.Charge += Math.Max(0, d.LastHP - e.HP) + e.MaxHP * PassiveShare * DamageTickMs / 1000;
+                d.LastHP = e.HP;
+                if (d.Charge < e.MaxHP * StepShare) continue;
+                d.Charge = 0;
+                d.LanternMs -= DamageTickMs;
+                return d.Steps + 1;
+            }
+            return d.Steps;
         }
 
         private static readonly Dictionary<string, int[]> SupportKinds = new Dictionary<string, int[]>
@@ -1520,9 +1531,29 @@ namespace wServer.logic.behaviors
         }
     }
 
+    internal class MvDancerHealth : Behavior
+    {
+        private const int MostPlayers = 14;
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            var enemy = host as Enemy;
+            if (enemy == null || host.Owner == null) return;
+            host.StateStorage[HeroicHealthScale.Key] = true;
+            int players = Math.Min(MostPlayers, Math.Max(1, host.Owner.Players.Count));
+            if (state != null && (int)state == players) return;
+            state = players;
+            int max = (int)((long)enemy.ObjectDesc.MaxHP * players / MostPlayers);
+            if (max == enemy.MaxHP || enemy.MaxHP <= 0) return;
+            enemy.HP = (int)Math.Max(1, (long)enemy.HP * max / enemy.MaxHP);
+            enemy.MaxHP = max;
+            enemy.UpdateCount++;
+        }
+    }
+
     internal class MvIdle : Behavior
     {
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

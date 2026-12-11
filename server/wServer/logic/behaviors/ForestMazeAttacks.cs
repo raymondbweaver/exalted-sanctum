@@ -8,13 +8,14 @@ namespace wServer.logic.behaviors
     internal class HealOthers : Behavior
     {
         private readonly double range;
-        private readonly int amount;
+        private readonly int amount, orAmount;
         private readonly Cooldown coolDown;
 
-        public HealOthers(double range, int amount, Cooldown coolDown)
+        public HealOthers(double range, int amount, Cooldown coolDown, int orAmount = 0)
         {
             this.range = range;
             this.amount = amount;
+            this.orAmount = orAmount;
             this.coolDown = coolDown.Normalize();
         }
 
@@ -31,14 +32,15 @@ namespace wServer.logic.behaviors
                 foreach (Enemy e in host.Owner.EnemiesCollision.HitTest(host.X, host.Y, range).OfType<Enemy>())
                 {
                     if (e == host || !e.IsValid() || e.Dist(host) >= range || e.ObjectType == host.ObjectType || e.HP >= e.MaxHP || e.MaxHP == 0) continue;
-                    int healed = System.Math.Min(amount, e.MaxHP - e.HP);
+                    int heal = orAmount > 0 && Random.Next(2) == 0 ? orAmount : amount;
+                    int healed = System.Math.Min(heal, e.MaxHP - e.HP);
                     e.HP += healed;
                     e.UpdateCount++;
                     host.Owner.BroadcastPacket(new ShowEffectPacket
                     {
                         EffectType = EffectType.Trail,
-                        TargetId = host.Id,
-                        PosA = new Position { X = e.X, Y = e.Y },
+                        TargetId = e.Id,
+                        PosA = new Position { X = host.X, Y = host.Y },
                         Color = new ARGB(0xffffffff)
                     }, null);
                     host.Owner.BroadcastPacket(new ShowEffectPacket
@@ -60,4 +62,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

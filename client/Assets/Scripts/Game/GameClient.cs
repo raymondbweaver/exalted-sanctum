@@ -234,10 +234,12 @@ namespace ExaltedSanctum.Game
             Notices.DeathIcon = DeathNoticeIcon;
         }
 
-        private Sprite DeathNoticeIcon()
+        private Sprite DeathNoticeIcon(int graveType)
         {
             ObjectInfo grave;
-            return data != null && WorldView.Current != null && data.ObjectsById.TryGetValue("Gravestone 11", out grave) ? WorldView.Current.PictureOfInfo(grave) : null;
+            if (data == null || WorldView.Current == null) return null;
+            if (graveType > 0 && data.Objects.TryGetValue(graveType, out grave) && grave.Texture.IsValid) return WorldView.Current.PictureOfInfo(grave);
+            return data.ObjectsById.TryGetValue("Gravestone 11", out grave) ? WorldView.Current.PictureOfInfo(grave) : null;
         }
 
         private void Boot()
@@ -267,6 +269,7 @@ namespace ExaltedSanctum.Game
             world = new WorldView(sheets, data);
             mapLoad = new MapLoad(world);
             combat = new CombatSystem(data, sheets, world, this);
+            combat.PetStasisHit = OnPetStasisHit;
             minimap = new Minimap(world);
             sidebar = new Sidebar(sheets, data, world, minimap, this);
             sidebar.Combat = combat;
@@ -274,6 +277,7 @@ namespace ExaltedSanctum.Game
             hud.OpenGoldShop = goldShop.Show;
             sidebar.OpenGoldShop = goldShop.Show;
             minimap.QuestId = () => hud.QuestObjectId;
+            world.QuestShown = hud.IsQuest;
             charsPanel = new CharactersPanel(data, sheets)
             {
                 Account = () => account, CurrentCharId = () => pendingCharId,
@@ -476,20 +480,45 @@ namespace ExaltedSanctum.Game
         }
         private const int EffectGood2 = CombatSystem.Fx2Inspired | CombatSystem.Fx2Energized;
 
+        private void ShowPetStasis(WorldObject pet, int fxBefore)
+        {
+            int fx, owner;
+            if (me == null || !pet.Stats.TryGetValue(StatsType.Effects, out fx) || (fx & ~fxBefore & (1 << 21)) == 0) return;
+            if (Time.time - petStasisHitAt < PetStasisHitHolds) return;
+            if (pet.Stats.TryGetValue(StatsType.PetOwner, out owner) && owner == me.Id)
+                combat.ShowText(me, "Pet Stasis", new Color32(0xFF, 0x30, 0x30, 255), CombatSystem.TextKind.Condition);
+        }
+
+        private float petStasisHitAt = -10f;
+        private const float PetStasisHitHolds = 1f;
+
+        private void OnPetStasisHit()
+        {
+            if (me == null) return;
+            int owner;
+            foreach (var o in world.Objects)
+            {
+                if (o.Info == null || o.Info.Class != "Pet" || !o.Stats.TryGetValue(StatsType.PetOwner, out owner) || owner != me.Id) continue;
+                combat.ShowText(me, "Pet Stasis", new Color32(0xFF, 0x30, 0x30, 255), CombatSystem.TextKind.Condition);
+                petStasisHitAt = Time.time;
+                return;
+            }
+        }
+
         private void ShowNewEffects(WorldObject o, int before, int after, int before2, int after2)
         {
             int started = after & ~before;
             for (int i = 1; i < EffectNames.Length; i++)
             {
                 if ((started & (1 << i)) == 0 || EffectNames[i] == null || EffectGood[i]) continue;
-                combat.ShowText(o, EffectGood[i] ? EffectNames[i] : EffectNames[i] + "!", EffectGood[i] ? new Color32(0xFF, 0xE0, 0x30, 255) : new Color32(0xFF, 0x30, 0x30, 255), CombatSystem.TextKind.Condition);
+                combat.ShowText(o, EffectNames[i], EffectGood[i] ? new Color32(0xFF, 0xE0, 0x30, 255) : new Color32(0xFF, 0x30, 0x30, 255), CombatSystem.TextKind.Condition);
             }
             int started2 = after2 & ~before2;
             for (int i = 0; i < EffectNames2.Length; i++)
             {
                 if ((started2 & (1 << i)) == 0 || EffectNames2[i] == null || (EffectGood2 & (1 << i)) != 0) continue;
                 bool good = (EffectGood2 & (1 << i)) != 0;
-                combat.ShowText(o, good ? EffectNames2[i] : EffectNames2[i] + "!", good ? new Color32(0xFF, 0xE0, 0x30, 255) : new Color32(0xFF, 0x30, 0x30, 255), CombatSystem.TextKind.Condition);
+                combat.ShowText(o, EffectNames2[i], good ? new Color32(0xFF, 0xE0, 0x30, 255) : new Color32(0xFF, 0x30, 0x30, 255), CombatSystem.TextKind.Condition);
             }
         }
 
@@ -745,7 +774,7 @@ namespace ExaltedSanctum.Game
                         else if (o != null && o.Info != null && o.Info.Loot && me != null && Vector2.Distance(o.Position, myPos) < 10f) AudioManager.Play("loot_appears");
                     }
                     FrameLog.Site("packets:update:new");
-                    foreach (var id in u.RemovedObjectIds) world.Remove(id);
+                    foreach (var id in u.RemovedObjectIds) world.Drop(id);
                     break;
 
                 case NewTickPacket t:
@@ -770,8 +799,7 @@ namespace ExaltedSanctum.Game
                         bool pet = o.Info != null && o.Info.Class == "Pet";
                         if (pet) o.Stats.TryGetValue(StatsType.Effects, out fxBefore);
                         WorldView.ApplyStats(o, s);
-                        int petFx;
-                        if (pet && o.Stats.TryGetValue(StatsType.Effects, out petFx)) ShowNewEffects(o, fxBefore, petFx & (1 << 21), 0, 0);
+                        if (pet) ShowPetStasis(o, fxBefore);
                         if (o.Dead) combat.OnStats(o, s);
                         if (o == me)
                         {
@@ -907,7 +935,7 @@ namespace ExaltedSanctum.Game
                     if (ChatFromStranger(tx) && (tx.Stars < Options.ChatStars || !Options.Bool("chatAll", true))) break;
                     if (tx.ObjectId != myObjectId && !string.IsNullOrEmpty(tx.Name) && "*#@!".IndexOf(tx.Name[0]) < 0 && !string.IsNullOrEmpty(tx.Recipient))
                     {
-                        if (tx.Recipient == "*Guild*" ? !Options.Bool("chatGuild", true) : tx.Recipient != "*Party*" && !Options.Bool("chatWhisper", true)) break;
+                        if (tx.Recipient == "*Guild*" ? !Options.Bool("chatGuild", true) : tx.Recipient != "*Party*" && tx.Recipient != "*All*" && !Options.Bool("chatWhisper", true)) break;
                     }
                     if (Options.Bool("filterLanguage", true) && !string.IsNullOrEmpty(tx.CleanText) && tx.ObjectId != myObjectId) tx.Text = tx.CleanText;
                     FrameLog.Site("packets:text:filters");
@@ -1125,6 +1153,7 @@ namespace ExaltedSanctum.Game
                 else if (name.StartsWith("!")) nameInk = new Color32(255, 0, 255, 255);
                 if (rec == "*Guild*") textInk = new Color32(0xA6, 0xFF, 0x5C, 255);
                 else if (rec == "*Party*") { nameInk = new Color32(0x73, 0x73, 0xF7, 255); textInk = new Color32(0xAB, 0xAB, 0xF5, 255); }
+                else if (rec == "*All*") { nameInk = new Color32(0xFF, 0x9A, 0x3C, 255); textInk = new Color32(0xFF, 0xC8, 0x8A, 255); shown = "All] [" + shown; }
                 else if (!string.IsNullOrEmpty(rec)) { textInk = new Color32(0x00, 0xF0, 0xFF, 255); if (mine) shown = "To: " + Plain(rec); }
                 label = "[" + shown + (shown.StartsWith("To: ") ? "" : ChatTitle(line)) + "]: ";
             }
@@ -1462,7 +1491,7 @@ namespace ExaltedSanctum.Game
                 if (Options.Down(Act.GiveItem) && CanGiveItems) sidebar.OpenGive();
                 if (Options.Down(Act.Market)) sidebar.ToggleMarket();
                 if (Options.Down(Act.ShowFriendList)) sidebar.ToggleSocial();
-                if (!emoteWheelOpen) for (int i = 0; i < 8; i++) if (Options.Down(Act.Slot1 + i)) sidebar.ActivateSlot(4 + i, myPos);
+                if (!emoteWheelOpen) for (int i = 0; i < 8; i++) if (Options.Down(Act.Slot1 + i)) sidebar.ActivateTabSlot(i, myPos);
                 if (!emoteWheelOpen) for (int i = 0; i < 8; i++) if (Options.Down(Act.BackpackSlot1 + i)) sidebar.ActivateBackpackSlot(i, myPos);
             }
 
@@ -1499,8 +1528,10 @@ namespace ExaltedSanctum.Game
             if (SkipsPass(Event.current)) { FrameLog.GuiSkipped((int)Event.current.rawType); return; }
             FrameLog.Begin(FrameLog.Gui);
             FrameLog.SiteStart();
+            GuiBatch.BeginPass();
             try { DrawGui(); }
-            finally { GuiBatch.Flush(); }
+            finally { GuiBatch.Flush(); GuiBatch.EndPass(); }
+            FrameLog.Site("gui:flush");
             if (Event.current.isMouse) NotePress(Event.current);
             if (firstWorldFrame && Event.current.type == EventType.Repaint) { firstWorldFrame = false; LoadTimes.End("first frame drawn"); }
             FrameLog.End(FrameLog.Gui);
@@ -2236,6 +2267,8 @@ namespace ExaltedSanctum.Game
                     if (CanGiveItems) sidebar.OpenGive(); else AddChat("*Client*", "Give Item needs rank 7.");
                 }
                 else if (chatText.Trim() == "/editor") OpenMapEditor();
+                else if (EmoteChatCommand(chatText.Trim())) { }
+                else if (LogChatCommand(chatText.Trim())) { }
                 else if (chatText.Trim().Length > 0 && con != null)
                 {
                     con.Send(new PlayerTextPacket { Text = chatText });
@@ -2350,7 +2383,7 @@ namespace ExaltedSanctum.Game
 
             foreach (var o in world.Objects)
             {
-                if (o == me || o.Dead || OverheadName(o) == null || EntranceFx.Hiding(o)) continue;
+                if (o == me || o.Dead || o.Unseen || OverheadName(o) == null || EntranceFx.Hiding(o)) continue;
                 float k, below = 0.12f;
                 if (CombatSystem.HasHpBar(o, me, bars, out k)) below += 0.25f * k;
                 var sp = DrunkBlur.Project(cam, WorldView.ToWorld(o.Position) - WorldView.Up * below);
@@ -2409,4 +2442,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

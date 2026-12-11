@@ -3,7 +3,535 @@
   <!--@exalt Object id="Realm Encounter Location" type="0xc47a" from="encounters" sha="b92029ff" -->
   <!--@exalt Object id="Realm Setpiece Location" type="0xc47b" from="encounters" sha="b264d466" -->
   <!--@exalt Object id="Realm 1 Master" type="0xc101" from="encounters" sha="2da05692" -->
-  <!--@exalt Object id="New shtrs Defense System" type="0x55c7" from="encounters" sha="c03c9ca1" -->
+  <Object type="0x55c7" id="New shtrs Defense System">
+      <DisplayId>Avatar of the Forgotten King</DisplayId>
+      <Enemy />
+      <Class>Character</Class>
+      <Quest />
+      <HealthBarBoss />
+      <Level>20</Level>
+      <God />
+      <StasisImmune />
+      <StunImmune />
+      <ParalyzeImmune />
+      <PetrifyImmune />
+      <DazedImmune />
+      <Hero />
+      <KeepDamageRecord />
+      <Encounter terrain="SanguineForest" aliveMax="1" />
+      <Color>0x8F04A8</Color>
+      <MinimapIcon piece="Boss" />
+      <RealmScore>3000</RealmScore>
+      <PerRealmMax>1</PerRealmMax>
+      <HitSound>monster/golems_hit</HitSound>
+      <DeathSound>monster/beholder_death</DeathSound>
+      <MaxHitPoints>125000</MaxHitPoints>
+      <CustomHitbox x="0" y="0" scale="2.0" />
+      <Size>200</Size>
+      <Defense>90</Defense>
+      <Exp>60000</Exp>
+      <BXP>180000</BXP>
+      <TrackLoot />
+      <AnimatedTexture>
+        <File>theShattersChars32x32</File>
+        <Index>7</Index>
+      </AnimatedTexture>
+      <AltTexture id="1">
+        <AnimatedTexture>
+          <File>theShattersChars32x32</File>
+          <Index>8</Index>
+        </AnimatedTexture>
+      </AltTexture>
+      <AltTexture id="2">
+        <AnimatedTexture>
+          <File>theShattersChars32x32</File>
+          <Index>9</Index>
+        </AnimatedTexture>
+      </AltTexture>
+      <AltTexture id="3">
+        <AnimatedTexture>
+          <File>theShattersChars32x32</File>
+          <Index>10</Index>
+        </AnimatedTexture>
+      </AltTexture>
+      <Animation prob="1" period="0" id="Destroy">
+        <Frame time="0.1">
+          <Texture>
+            <File>theShattersObjects32x32</File>
+            <Index>0x120</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.1">
+          <Texture>
+            <File>theShattersObjects32x32</File>
+            <Index>0x121</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.1">
+          <Texture>
+            <File>theShattersObjects32x32</File>
+            <Index>0x122</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.1">
+          <Texture>
+            <File>theShattersObjects32x32</File>
+            <Index>0x123</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.1">
+          <Texture>
+            <File>theShattersObjects32x32</File>
+            <Index>0x124</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.1">
+          <Texture>
+            <File>theShattersObjects32x32</File>
+            <Index>0x125</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.1">
+          <Texture>
+            <File>theShattersObjects32x32</File>
+            <Index>0x126</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.1">
+          <Texture>
+            <File>theShattersObjects32x32</File>
+            <Index>0x127</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.1">
+          <Texture>
+            <File>theShattersObjects32x32</File>
+            <Index>0x128</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.1">
+          <Texture>
+            <File>theShattersObjects32x32</File>
+            <Index>0x129</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.1">
+          <Texture>
+            <File>theShattersObjects32x32</File>
+            <Index>0x12a</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.1">
+          <Texture>
+            <File>theShattersObjects32x32</File>
+            <Index>0x12b</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.1">
+          <Texture>
+            <File>theShattersObjects32x32</File>
+            <Index>0x12c</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.1">
+          <Texture>
+            <File>theShattersObjects32x32</File>
+            <Index>0x12d</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.1">
+          <Texture>
+            <File>theShattersObjects32x32</File>
+            <Index>0x12e</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.1">
+          <Texture>
+            <File>theShattersObjects32x32</File>
+            <Index>0x12f</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.1">
+          <Texture>
+            <File>theShattersObjects32x32</File>
+            <Index>0x130</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.1">
+          <Texture>
+            <File>theShattersObjects32x32</File>
+            <Index>0x131</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.1">
+          <Texture>
+            <File>theShattersObjects32x32</File>
+            <Index>0x132</Index>
+          </Texture>
+        </Frame>
+        <Frame time="51">
+          <Texture>
+            <File>theShattersObjects32x32</File>
+            <Index>0x133</Index>
+          </Texture>
+        </Frame>
+      </Animation>
+      <Projectile id="0">
+        <ObjectId>Fire Spin</ObjectId>
+        <Damage>150</Damage>
+        <Speed>30</Speed>
+        <LifetimeMS>4000</LifetimeMS>
+        <Size>100</Size>
+        <MultiHit />
+        <ConditionEffect duration="4">Armor Broken</ConditionEffect>
+        <ConditionEffect duration="4">Unstable</ConditionEffect>
+      </Projectile>
+      <Projectile id="1">
+        <ObjectId>Fire Blaster</ObjectId>
+        <Speed>30</Speed>
+        <Damage>170</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <ConditionEffect duration="4">Unstable</ConditionEffect>
+        <Size>100</Size>
+        <MultiHit />
+      </Projectile>
+      <Projectile id="2">
+        <ObjectId>Avatar Flame Wave</ObjectId>
+        <Speed>25</Speed>
+        <Damage>170</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <AccelerationDelay>1000</AccelerationDelay>
+        <Acceleration>30</Acceleration>
+        <ConditionEffect duration="4">Unstable</ConditionEffect>
+        <Size>200</Size>
+        <MultiHit />
+      </Projectile>
+      <Projectile id="3">
+        <ObjectId>Fire Tip</ObjectId>
+        <Speed>25</Speed>
+        <Damage>130</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <AccelerationDelay>1000</AccelerationDelay>
+        <Acceleration>30</Acceleration>
+        <ConditionEffect duration="4">Unstable</ConditionEffect>
+        <Size>100</Size>
+        <MultiHit />
+      </Projectile>
+      <Projectile id="4">
+        <ObjectId>Fire Ball Spinner</ObjectId>
+        <Size>150</Size>
+        <Speed>40</Speed>
+        <Damage>190</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <AccelerationDelay>1000</AccelerationDelay>
+        <Acceleration>-500</Acceleration>
+        <SpeedClamp>0</SpeedClamp>
+        <MultiHit />
+        <Wavy />
+      </Projectile>
+      <Projectile id="5">
+        <ObjectId>Fire Ball Spinner</ObjectId>
+        <Size>150</Size>
+        <Speed>50</Speed>
+        <Damage>190</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <AccelerationDelay>1000</AccelerationDelay>
+        <Acceleration>-500</Acceleration>
+        <SpeedClamp>0</SpeedClamp>
+        <MultiHit />
+        <Wavy />
+      </Projectile>
+      <Projectile id="6">
+        <ObjectId>Fire Ball Spinner</ObjectId>
+        <Size>150</Size>
+        <Speed>60</Speed>
+        <Damage>190</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <AccelerationDelay>1000</AccelerationDelay>
+        <Acceleration>-500</Acceleration>
+        <SpeedClamp>0</SpeedClamp>
+        <MultiHit />
+        <Wavy />
+      </Projectile>
+      <Projectile id="7">
+        <ObjectId>Fire Ball Spinner</ObjectId>
+        <Size>150</Size>
+        <Speed>70</Speed>
+        <Damage>190</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <AccelerationDelay>1000</AccelerationDelay>
+        <Acceleration>-500</Acceleration>
+        <SpeedClamp>0</SpeedClamp>
+        <MultiHit />
+        <Wavy />
+      </Projectile>
+      <Projectile id="8">
+        <ObjectId>Fire Ball Spinner</ObjectId>
+        <Size>150</Size>
+        <Speed>80</Speed>
+        <Damage>190</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <AccelerationDelay>1000</AccelerationDelay>
+        <Acceleration>-500</Acceleration>
+        <SpeedClamp>0</SpeedClamp>
+        <MultiHit />
+        <Wavy />
+      </Projectile>
+      <Projectile id="9">
+        <ObjectId>Fire Ball Spinner</ObjectId>
+        <Size>150</Size>
+        <Speed>90</Speed>
+        <Damage>190</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <AccelerationDelay>1000</AccelerationDelay>
+        <Acceleration>-500</Acceleration>
+        <SpeedClamp>0</SpeedClamp>
+        <MultiHit />
+        <Wavy />
+      </Projectile>
+      <Projectile id="10">
+        <ObjectId>Fire Ball Spinner</ObjectId>
+        <Size>150</Size>
+        <Speed>100</Speed>
+        <Damage>190</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <AccelerationDelay>1000</AccelerationDelay>
+        <Acceleration>-500</Acceleration>
+        <SpeedClamp>0</SpeedClamp>
+        <MultiHit />
+        <Wavy />
+      </Projectile>
+      <Projectile id="11">
+        <ObjectId>Fire Ball Spinner</ObjectId>
+        <Size>150</Size>
+        <Speed>110</Speed>
+        <Damage>190</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <AccelerationDelay>1000</AccelerationDelay>
+        <Acceleration>-500</Acceleration>
+        <SpeedClamp>0</SpeedClamp>
+        <MultiHit />
+        <Wavy />
+      </Projectile>
+      <Projectile id="12">
+        <ObjectId>Fire Ball Spinner</ObjectId>
+        <Size>150</Size>
+        <Speed>120</Speed>
+        <Damage>190</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <AccelerationDelay>1000</AccelerationDelay>
+        <Acceleration>-500</Acceleration>
+        <SpeedClamp>0</SpeedClamp>
+        <MultiHit />
+        <Wavy />
+      </Projectile>
+      <Projectile id="13">
+        <ObjectId>Fire Ball Spinner</ObjectId>
+        <Size>150</Size>
+        <Speed>130</Speed>
+        <Damage>190</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <AccelerationDelay>1000</AccelerationDelay>
+        <Acceleration>-500</Acceleration>
+        <SpeedClamp>0</SpeedClamp>
+        <MultiHit />
+        <Wavy />
+      </Projectile>
+      <Projectile id="14">
+        <ObjectId>Fire Ball Spinner</ObjectId>
+        <Size>150</Size>
+        <Speed>140</Speed>
+        <Damage>190</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <AccelerationDelay>1000</AccelerationDelay>
+        <Acceleration>-500</Acceleration>
+        <SpeedClamp>0</SpeedClamp>
+        <MultiHit />
+        <Wavy />
+      </Projectile>
+      <Projectile id="15">
+        <ObjectId>Fire Ball Spinner</ObjectId>
+        <Size>150</Size>
+        <Speed>150</Speed>
+        <Damage>190</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <AccelerationDelay>1000</AccelerationDelay>
+        <Acceleration>-500</Acceleration>
+        <SpeedClamp>0</SpeedClamp>
+        <MultiHit />
+        <Wavy />
+      </Projectile>
+      <Projectile id="16">
+        <ObjectId>Fire Ball Spinner</ObjectId>
+        <Size>150</Size>
+        <Speed>30</Speed>
+        <Damage>190</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <AccelerationDelay>1000</AccelerationDelay>
+        <Acceleration>-500</Acceleration>
+        <SpeedClamp>0</SpeedClamp>
+        <MultiHit />
+        <Wavy />
+      </Projectile>
+      <Projectile id="17">
+        <ObjectId>Fire Ball Spinner</ObjectId>
+        <Size>150</Size>
+        <Speed>20</Speed>
+        <Damage>190</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <AccelerationDelay>1000</AccelerationDelay>
+        <Acceleration>-500</Acceleration>
+        <SpeedClamp>0</SpeedClamp>
+        <MultiHit />
+        <Wavy />
+      </Projectile>
+      <Projectile id="18">
+        <ObjectId>Fire Ball Spinner</ObjectId>
+        <Size>150</Size>
+        <Speed>10</Speed>
+        <Damage>190</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <AccelerationDelay>1000</AccelerationDelay>
+        <Acceleration>-500</Acceleration>
+        <SpeedClamp>0</SpeedClamp>
+        <MultiHit />
+        <Wavy />
+      </Projectile>
+      <Projectile id="19">
+        <ObjectId>Fire Ball Spinner</ObjectId>
+        <Size>150</Size>
+        <Speed>0</Speed>
+        <Damage>190</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <MultiHit />
+        <Wavy />
+      </Projectile>
+      <Projectile id="20">
+        <ObjectId>Fire Spin</ObjectId>
+        <Size>100</Size>
+        <Speed>60</Speed>
+        <Damage>200</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <MultiHit />
+        <TurnRate>20</TurnRate>
+      </Projectile>
+      <Projectile id="21">
+        <ObjectId>Fire Spin</ObjectId>
+        <Size>100</Size>
+        <Speed>40</Speed>
+        <Damage>200</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <MultiHit />
+        <CircleTurnAngle>90</CircleTurnAngle>
+        <CircleTurnDelay>2000</CircleTurnDelay>
+      </Projectile>
+      <Projectile id="22">
+        <ObjectId>Fire Spin</ObjectId>
+        <Size>100</Size>
+        <Speed>40</Speed>
+        <Damage>200</Damage>
+        <LifetimeMS>6000</LifetimeMS>
+        <MultiHit />
+        <CircleTurnAngle>90</CircleTurnAngle>
+        <CircleTurnDelay>1500</CircleTurnDelay>
+      </Projectile>
+      <Projectile id="23">
+        <ObjectId>Avatar Death Fire Spinner</ObjectId>
+        <Speed>30</Speed>
+        <Damage>170</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <ConditionEffect duration="4">Unstable</ConditionEffect>
+        <Size>100</Size>
+        <MultiHit />
+      </Projectile>
+      <Projectile id="24">
+        <ObjectId>Avatar Death Blast 1</ObjectId>
+        <Speed>25</Speed>
+        <Damage>170</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <AccelerationDelay>1000</AccelerationDelay>
+        <Acceleration>30</Acceleration>
+        <MultiHit />
+        <ConditionEffect duration="4">Unstable</ConditionEffect>
+      </Projectile>
+      <Projectile id="25">
+        <ObjectId>Avatar Death Blast 2</ObjectId>
+        <Speed>25</Speed>
+        <Damage>130</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <AccelerationDelay>1000</AccelerationDelay>
+        <Acceleration>30</Acceleration>
+        <ConditionEffect duration="4">Unstable</ConditionEffect>
+        <Size>100</Size>
+        <MultiHit />
+      </Projectile>
+      <Projectile id="26">
+        <ObjectId>Avatar Fire Spin</ObjectId>
+        <Size>100</Size>
+        <Speed>40</Speed>
+        <Damage>200</Damage>
+        <LifetimeMS>6000</LifetimeMS>
+        <MultiHit />
+        <CircleTurnAngle>90</CircleTurnAngle>
+        <CircleTurnDelay>1500</CircleTurnDelay>
+      </Projectile>
+      <Projectile id="27">
+        <ObjectId>Avatar Fire Spin</ObjectId>
+        <Speed>30</Speed>
+        <Damage>170</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <ConditionEffect duration="4">Unstable</ConditionEffect>
+        <Size>100</Size>
+        <MultiHit />
+      </Projectile>
+      <Projectile id="28">
+        <ObjectId>Avatar Death Blast 1</ObjectId>
+        <Speed>130</Speed>
+        <Damage>0</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <ConditionEffect duration="4">Unstable</ConditionEffect>
+        <Size>200</Size>
+        <MultiHit />
+      </Projectile>
+      <Projectile id="29">
+        <ObjectId>Avatar Death Blast 1</ObjectId>
+        <Speed>130</Speed>
+        <Damage>0</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <ConditionEffect duration="4">Unstable</ConditionEffect>
+        <Size>175</Size>
+        <MultiHit />
+      </Projectile>
+      <Projectile id="30">
+        <ObjectId>Avatar Death Blast 1</ObjectId>
+        <Speed>130</Speed>
+        <Damage>0</Damage>
+        <LifetimeMS>4000</LifetimeMS>
+        <ConditionEffect duration="4">Unstable</ConditionEffect>
+        <Size>150</Size>
+        <MultiHit />
+      </Projectile>
+      <SoulboundDust threshold="0.002" prob="1" dustMin="5" dustMax="15" seasonalBonus="0.15">purpleDust</SoulboundDust>
+      <KillStat stat="UndeadKills" />
+      <KillStat stat="EncounterKills" />
+      <KillStat stat="GodKills" />
+      <DamageBasedXP />
+      <Labels>ENCOUNTER,shtrs Defense System,VETERAN_ENCOUNTER</Labels>
+      <Presentation>
+        <Style id="SetAlt1">
+          <StyleStep altTextureId="1">SetAltTexture</StyleStep>
+        </Style>
+        <Style id="SetAlt2">
+          <StyleStep altTextureId="2">SetAltTexture</StyleStep>
+        </Style>
+        <Style id="SetAlt3">
+          <StyleStep altTextureId="3">SetAltTexture</StyleStep>
+        </Style>
+        <Style id="SetAnimDestroy">
+          <StyleStep id="Destroy" loop="1">SetAnimation</StyleStep>
+        </Style>
+      </Presentation>
+    </Object>
   <!--@exalt Object id="New Encounter Bomb" type="0x55c8" from="encounters" sha="cc809603" -->
   <!--@exalt Object id="New shtrs Safe Ground" type="0x55c9" from="encounters" sha="3cbb7b8a" -->
   <!--@exalt Object id="New Shatters Portal Spirit" type="0x55ca" from="encounters" sha="1eded501" -->
@@ -56,8 +584,8 @@
       <TrackLoot />
       <PerRealmMax>2</PerRealmMax>
       <AnimatedTexture>
-        <File>exaltChars16x16dEncounters</File>
-        <Index>14</Index>
+        <File>sorcEncountersChars16x16</File>
+        <Index>67</Index>
       </AnimatedTexture>
       <AltTexture id="1">
         <AnimatedTexture>
@@ -211,7 +739,70 @@
       <BXP>185</BXP>
       <KillStat stat="HumanoidKills" />
     </Object>
-  <!--@exalt Object id="New Grand Sphinx" type="0x55f0" from="encounters" sha="829e6973" -->
+  <Object type="0x55f0" id="New Grand Sphinx">
+      <Enemy />
+      <Class>Character</Class>
+      <DisplayId>Grand Sphinx</DisplayId>
+      <AnimatedTexture>
+        <File>Rookie_24x24</File>
+        <Index>10</Index>
+      </AnimatedTexture>
+      <HitSound>monster/ghost_god_hit</HitSound>
+      <DeathSound>monster/ghost_god_death</DeathSound>
+      <CustomHitbox x="0" y="0" scale="2.0" />
+      <Size>160</Size>
+      <MaxHitPoints>65000</MaxHitPoints>
+      <Defense>25</Defense>
+      <God />
+      <StasisImmune />
+      <Hero />
+      <Quest />
+      <KeepDamageRecord />
+      <HealthBarBoss />
+      <Encounter terrain="Abandoned" aliveMax="1" />
+      <Color>0x8F04A8</Color>
+      <MinimapIcon piece="Boss" />
+      <TrackLoot />
+      <Level>20</Level>
+      <Exp>25000</Exp>
+      <BXP>75000</BXP>
+      <RealmScore>2000</RealmScore>
+      <PerRealmMax>2</PerRealmMax>
+      <Projectile id="0">
+        <ObjectId>Fireball</ObjectId>
+        <Speed>80</Speed>
+        <Damage>85</Damage>
+        <Size>110</Size>
+        <LifetimeMS>1350</LifetimeMS>
+        <ConditionEffect duration="4">Weak</ConditionEffect>
+        <MultiHit />
+        <PassesCover />
+      </Projectile>
+      <Projectile id="1">
+        <ObjectId>Zedshot</ObjectId>
+        <Speed>55</Speed>
+        <Damage>150</Damage>
+        <Size>130</Size>
+        <LifetimeMS>1900</LifetimeMS>
+        <MultiHit />
+        <PassesCover />
+      </Projectile>
+      <Projectile id="2">
+        <ObjectId>Hellfire</ObjectId>
+        <Speed>67</Speed>
+        <Damage>120</Damage>
+        <Size>125</Size>
+        <LifetimeMS>1600</LifetimeMS>
+        <MultiHit />
+        <PassesCover />
+      </Projectile>
+      <SoulboundDust threshold="0.002" prob="1" dustMin="5" dustMax="15" seasonalBonus="0.15">redDust</SoulboundDust>
+      <KillStat stat="BeastKills" />
+      <KillStat stat="EncounterKills" />
+      <KillStat stat="GodKills" />
+      <DamageBasedXP />
+      <Labels>ENCOUNTER,Grand Sphinx,ADEPT_ENCOUNTER</Labels>
+    </Object>
   <!--@exalt Object id="New Tomb Wall Deleter" type="0x55f1" from="encounters" sha="f470b8ec" -->
   <!--@exalt Object id="New Horrid Reaper" type="0x55f2" from="encounters" sha="03967978" -->
   <!--@exalt Object id="New Skull Shrine" type="0x55f3" from="encounters" sha="b5263b9b" -->
@@ -264,4 +855,4 @@
   <!--@exalt Object id="New Jade Statue" type="0x5685" from="encounters" sha="40e04490" -->
   <!--@exalt Object id="New Garnet Statue" type="0x5686" from="encounters" sha="4411a8f6" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

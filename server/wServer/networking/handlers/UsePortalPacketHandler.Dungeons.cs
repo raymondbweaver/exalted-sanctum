@@ -7,7 +7,7 @@ namespace wServer.networking.handlers
         internal static readonly HashSet<ushort> Opens = new HashSet<ushort>
         {
             0x0703, 0x0712, 0x071c, 0x0704, 0x071d, 0x0753, 0x1756, 0x0750, 0x0720, 0x072f,
-            0x071e, 0x2000, 0x2001, 0x2002, 0x2003, 0x0242, 0x2007,
+            0x071e, 0x0242,
             0x071b,
             0x0718,
             0x0719,
@@ -21,7 +21,6 @@ namespace wServer.networking.handlers
             0x3962,
             0xab56,
             0x0890,
-            0xeff8,
             0x0730,
             0x0739,
             0x0741,
@@ -32,7 +31,6 @@ namespace wServer.networking.handlers
             0xfd80,
             0x075d,
             0x074a,
-            0xfd9f,
             0x011d,
             0x4b66,
             0x10a3,
@@ -51,11 +49,13 @@ namespace wServer.networking.handlers
             0x4550,
             0xc500,
             0xc119,
+            0xb217,
             0x074b,
             0x0717,
             0x5e2e,
             0x6d99,
             0xfe25,
+            0x727e,
             0xb024,
             0xb063,
             0x4c03,
@@ -68,4 +68,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

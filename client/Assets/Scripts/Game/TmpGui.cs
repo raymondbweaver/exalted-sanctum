@@ -107,6 +107,7 @@ namespace ExaltedSanctum.Game
         private sealed class Built
         {
             public Mesh[] Meshes; public Material[] Materials; public int Used; public float Dx;
+            public int Version;
             public Vector3[][] Verts; public Vector4[][] Uv0; public Vector2[][] Uv1; public Color32[][] Colors; public int[][] Tris;
         }
 
@@ -188,7 +189,29 @@ namespace ExaltedSanctum.Game
             }
             var info = g.textInfo;
             int n = Mathf.Min(info.materialCount, info.meshInfo.Length);
-            var b = new Built { Meshes = new Mesh[n], Materials = new Material[n], Verts = new Vector3[n][], Uv0 = new Vector4[n][], Uv1 = new Vector2[n][], Colors = new Color32[n][], Tris = new int[n][] };
+            Built b = null;
+            Stack<Built> spares;
+            if (n == 1 && info.meshInfo[0].vertexCount > 0 && spare.TryGetValue(info.meshInfo[0].vertexCount, out spares) && spares.Count > 0) { b = spares.Pop(); spareCount--; }
+            if (b != null)
+            {
+                var mi = info.meshInfo[0];
+                int verts = mi.vertexCount;
+                var mesh = b.Meshes[0];
+                b.Version++;
+                mesh.Clear();
+                mesh.SetVertices(mi.vertices, 0, verts);
+                mesh.SetUVs(0, mi.uvs0, 0, verts);
+                mesh.SetUVs(1, mi.uvs2, 0, verts);
+                mesh.SetColors(mi.colors32, 0, verts);
+                mesh.SetTriangles(mi.triangles, 0, verts / 4 * 6, 0, false);
+                Array.Copy(mi.vertices, b.Verts[0], verts); Array.Copy(mi.uvs0, b.Uv0[0], verts); Array.Copy(mi.uvs2, b.Uv1[0], verts);
+                Array.Copy(mi.colors32, b.Colors[0], verts); Array.Copy(mi.triangles, b.Tris[0], verts / 4 * 6);
+                b.Materials[0] = font.material;
+                b.Dx = 0f;
+                if (info.characterCount > 0) { float ox0 = info.characterInfo[0].origin; b.Dx = Mathf.Round(ox0) - ox0; }
+                return b;
+            }
+            b = new Built { Meshes = new Mesh[n], Materials = new Material[n], Verts = new Vector3[n][], Uv0 = new Vector4[n][], Uv1 = new Vector2[n][], Colors = new Color32[n][], Tris = new int[n][] };
             if (info.characterCount > 0)
             {
                 float ox = info.characterInfo[0].origin;
@@ -215,18 +238,34 @@ namespace ExaltedSanctum.Game
 
         private static T[] Copy<T>(T[] from, int n) { var a = new T[n]; Array.Copy(from, a, n); return a; }
 
+        private const int MaxSpares = 512;
+        private static readonly Dictionary<int, Stack<Built>> spare = new Dictionary<int, Stack<Built>>();
+        private static int spareCount;
+        private static readonly List<Key> purged = new List<Key>();
+
         private static void Purge()
         {
             int now = Time.frameCount;
             if (now - purgedAt < 300 && built.Count < 4000) return;
             purgedAt = now;
-            var old = new List<Key>();
+            var old = purged;
+            old.Clear();
             foreach (var kv in built) if (now - kv.Value.Used > 120) old.Add(kv.Key);
             foreach (var k in old)
             {
-                foreach (var m in built[k].Meshes) if (m != null) UnityEngine.Object.Destroy(m);
+                var b = built[k];
                 built.Remove(k);
+                if (b.Meshes.Length == 1 && b.Meshes[0] != null && spareCount < MaxSpares)
+                {
+                    Stack<Built> spares;
+                    int verts = b.Verts[0].Length;
+                    if (!spare.TryGetValue(verts, out spares)) spare[verts] = spares = new Stack<Built>();
+                    spares.Push(b); spareCount++;
+                    continue;
+                }
+                foreach (var m in b.Meshes) if (m != null) UnityEngine.Object.Destroy(m);
             }
+            old.Clear();
             if (measured.Count > 8000) measured.Clear();
         }
 
@@ -400,40 +439,67 @@ namespace ExaltedSanctum.Game
             }
             else
             {
-                mv.Clear(); mu0.Clear(); mu1.Clear(); mc.Clear(); mt.Clear();
-                for (int r = 0; r < run.Count; r++)
-                {
-                    var k = kept[run[r]];
-                    int bas = mv.Count;
-                    var v = k.B.Verts[k.Mesh];
-                    if (k.S == 1f)
-                    {
-                        for (int i = 0; i < v.Length; i++) mv.Add(new Vector3((float)(v[i].x + k.X), (float)(v[i].y + k.Y), v[i].z));
-                        mu0.AddRange(k.B.Uv0[k.Mesh]);
-                    }
-                    else
-                    {
-                        var u = k.B.Uv0[k.Mesh];
-                        for (int i = 0; i < v.Length; i++) mv.Add(new Vector3(v[i].x * k.S + k.X, v[i].y * k.S + k.Y, v[i].z));
-                        for (int i = 0; i < u.Length; i++) mu0.Add(new Vector4(u[i].x, u[i].y, u[i].z, u[i].w * k.S));
-                    }
-                    mu1.AddRange(k.B.Uv1[k.Mesh]); mc.AddRange(k.B.Colors[k.Mesh]);
-                    var t = k.B.Tris[k.Mesh];
-                    for (int i = 0; i < t.Length; i++) mt.Add(bas + t[i]);
-                }
                 if (mergedFrame != Time.frameCount) { mergedFrame = Time.frameCount; mergedUsed = 0; }
-                if (mergedUsed == mergedMeshes.Count) { var nm = new Mesh { hideFlags = HideFlags.HideAndDontSave }; nm.MarkDynamic(); mergedMeshes.Add(nm); }
-                var mesh = mergedMeshes[mergedUsed++];
-                mesh.Clear();
-                mesh.indexFormat = mv.Count > 65000 ? UnityEngine.Rendering.IndexFormat.UInt32 : UnityEngine.Rendering.IndexFormat.UInt16;
-                mesh.SetVertices(mv); mesh.SetUVs(0, mu0); mesh.SetUVs(1, mu1); mesh.SetColors(mc);
-                mesh.SetTriangles(mt, 0, false);
+                if (mergedUsed == mergedMeshes.Count) { var nm = new Mesh { hideFlags = HideFlags.HideAndDontSave }; nm.MarkDynamic(); mergedMeshes.Add(nm); mergedOf.Add(new List<Merged>()); }
+                int slot = mergedUsed++;
+                var mesh = mergedMeshes[slot];
+                if (!SameMerged(mergedOf[slot], run) || NoMergedReuse)
+                {
+                    BuildMerged(run, mesh);
+                    var of = mergedOf[slot];
+                    of.Clear();
+                    for (int r = 0; r < run.Count; r++) { var k = kept[run[r]]; of.Add(new Merged { B = k.B, V = k.B.Version, Mesh = k.Mesh, X = k.X, Y = k.Y, S = k.S }); }
+                }
                 m.SetVector(ClipRectId, run.Count == 1 ? first.Clip : new Vector4(-1e6f, -1e6f, 1e6f, 1e6f));
                 cb.DrawMesh(mesh, Matrix4x4.identity, m, 0, 0);
             }
             GL.PushMatrix();
             Graphics.ExecuteCommandBuffer(cb);
             GL.PopMatrix();
+        }
+
+        private struct Merged { public Built B; public int V, Mesh; public float X, Y, S; }
+        private static readonly List<List<Merged>> mergedOf = new List<List<Merged>>();
+        private const bool NoMergedReuse = false;
+
+        private static bool SameMerged(List<Merged> was, List<int> run)
+        {
+            if (was.Count != run.Count) return false;
+            for (int r = 0; r < run.Count; r++)
+            {
+                var k = kept[run[r]]; var w = was[r];
+                if (!ReferenceEquals(w.B, k.B) || w.V != k.B.Version || w.Mesh != k.Mesh || w.X != k.X || w.Y != k.Y || w.S != k.S) return false;
+            }
+            return true;
+        }
+
+        private static void BuildMerged(List<int> run, Mesh mesh)
+        {
+            mv.Clear(); mu0.Clear(); mu1.Clear(); mc.Clear(); mt.Clear();
+            for (int r = 0; r < run.Count; r++)
+            {
+                var k = kept[run[r]];
+                int bas = mv.Count;
+                var v = k.B.Verts[k.Mesh];
+                if (k.S == 1f)
+                {
+                    for (int i = 0; i < v.Length; i++) mv.Add(new Vector3((float)(v[i].x + k.X), (float)(v[i].y + k.Y), v[i].z));
+                    mu0.AddRange(k.B.Uv0[k.Mesh]);
+                }
+                else
+                {
+                    var u = k.B.Uv0[k.Mesh];
+                    for (int i = 0; i < v.Length; i++) mv.Add(new Vector3(v[i].x * k.S + k.X, v[i].y * k.S + k.Y, v[i].z));
+                    for (int i = 0; i < u.Length; i++) mu0.Add(new Vector4(u[i].x, u[i].y, u[i].z, u[i].w * k.S));
+                }
+                mu1.AddRange(k.B.Uv1[k.Mesh]); mc.AddRange(k.B.Colors[k.Mesh]);
+                var t = k.B.Tris[k.Mesh];
+                for (int i = 0; i < t.Length; i++) mt.Add(bas + t[i]);
+            }
+            mesh.Clear();
+            mesh.indexFormat = mv.Count > 65000 ? UnityEngine.Rendering.IndexFormat.UInt32 : UnityEngine.Rendering.IndexFormat.UInt16;
+            mesh.SetVertices(mv); mesh.SetUVs(0, mu0); mesh.SetUVs(1, mu1); mesh.SetColors(mc);
+            mesh.SetTriangles(mt, 0, false);
         }
 
         public static void Label(Rect r, string text) { Label(r, text, GUI.skin.label); }
@@ -548,4 +614,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

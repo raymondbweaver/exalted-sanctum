@@ -49,6 +49,8 @@ namespace wServer.logic.behaviors
                 float dx, dy;
                 BehaviorMath.OrbitStep(host.X, host.Y, entity.X, entity.Y, s.Radius, host.GetSpeed(s.Speed), time.thisTickTimes, reverse,
                     Random.NextDouble()*2 - 1, Random.NextDouble()*2 - 1, out dx, out dy);
+                if (!host.Validate(host.X + dx, host.Y + dy))
+                    BehaviorMath.OrbitTangent(host.X, host.Y, entity.X, entity.Y, (float) Math.Sqrt(dx * dx + dy * dy), reverse, out dx, out dy);
 
                 host.ValidateAndMove(host.X + dx, host.Y + dy);
                 host.UpdateCount++;
@@ -66,4 +68,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

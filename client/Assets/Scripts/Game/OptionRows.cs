@@ -46,16 +46,21 @@ namespace ExaltedSanctum.Game
             c.Add(K("Autofire Toggle", Act.Autofire)); c.Add(K("Attack", Act.Attack)); c.Add(K("Use Special Ability", Act.Ability));
             c.Add(K("Control Summons", Act.ControlSummons));
             c.Add(K("Interact/Buy", Act.Interact)); c.Add(K("Escape To Nexus", Act.EscapeNexus));
+            c.Add(K("Switch Tabs", Act.SwitchTabs));
             c.Add(K("Use Quick Slot 1", Act.QuickSlot1)); c.Add(K("Use Quick Slot 2", Act.QuickSlot2)); c.Add(K("Use Quick Slot 3", Act.QuickSlot3));
             c.Add(K("Mini-Map Zoom In", Act.MiniZoomIn)); c.Add(K("Mini-Map Zoom Out", Act.MiniZoomOut));
             c.Add(K("Camera Zoom In", Act.CamZoomIn)); c.Add(K("Camera Zoom Out", Act.CamZoomOut));
             c.Add(K("Switching Abilities", Act.SwitchAbility));
             c.Add(K("Summon Auto Control", Act.SummonAutoControl));
+            c.Add(H("Menus"));
+            c.Add(K("Show Options", Act.OptionsMenu));
             c.Add(H("Hot Keys"));
             for (int i = 0; i < 8; i++) c.Add(K("Use Inventory Slot " + (i + 1), Act.Slot1 + i));
             for (int i = 0; i < 8; i++) c.Add(K("Use Backpack Slot " + (i + 1), Act.BackpackSlot1 + i));
             c.Add(H("Social"));
-            c.Add(K("Activate Chat", Act.Chat)); c.Add(K("Begin Guild Chat", Act.GuildChat));
+            c.Add(K("Activate Chat", Act.Chat));
+            c.Add(K("Start Chat Command", Act.ChatCommand)); c.Add(K("Begin Tell", Act.Tell));
+            c.Add(K("Begin Guild Chat", Act.GuildChat));
             c.Add(K("Show Social Panel", Act.ShowFriendList));
             c.Add(K("Scroll Chat Up", Act.ScrollChatUp)); c.Add(K("Scroll Chat Down", Act.ScrollChatDown));
             c.Add(K("Emote Wheel", Act.EmoteWheel)); c.Add(K("Begin Party Chat", Act.PartyChat));
@@ -101,11 +106,13 @@ namespace ExaltedSanctum.Game
             v.Add(H("Quality"));
             v.Add(C("Graphics Quality", GraphicsPreset.Option, GraphicsPreset.Names, GraphicsPreset.Default));
             v.Add(T("Extended Field of View", WorldView.WideViewOption, true));
-            v.Add(H("Particles"));
             v.Add(TI("Particles Master", "noParticles"));
+            v.Add(C("Particle Effect", Particles.QualityOption, Particles.QualityNames, Particles.QualityDefault));
+            v.Add(TI("Enemy Particles", CombatSystem.NoEnemyParticlesOption));
+            v.Add(TI("Players Hit Particles", CombatSystem.NoPlayerHitParticlesOption));
             v.Add(T("Draw Text Bubbles", "bubbles", true));
-            v.Add(TI("Ally Shoot", "noAllyShots"));
             v.Add(TI("Enemy Damage Text", "onlyMyDamage"));
+            v.Add(TI("Ally Shoot", "noAllyShots"));
 
             var s = tabs[3];
             s.Add(Volume("Master Volume", "master", AudioManager.DefaultMaster));
@@ -125,4 +132,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

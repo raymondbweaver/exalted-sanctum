@@ -711,7 +711,7 @@ namespace wServer.logic
                     new TierLoot(7, ItemType.Armor, 0.04),
                     new TierLoot(3, ItemType.Ring, 0.03),
                     new ItemLoot("Adventurer's Scarf", 0.0005)))
-            .AddLoot("Skull Shrine",
+            .AddLoot("New Skull Shrine",
                 new Threshold(0.0001,
                     new TierLoot(3, ItemType.Ability, 0.04),
                     new ItemLoot("Shield Rune", 0.002),
@@ -742,7 +742,7 @@ namespace wServer.logic
                 new Threshold(0.0001,
                     new ItemLoot("Health Potion", 0.05),
                     new ItemLoot("Magic Potion", 0.07)))
-            .AddLoot("Pentaract",
+            .AddLoot("New Pentaract",
                 new Threshold(0.0001,
                     new TierLoot(8, ItemType.Weapon, 0.04),
                     new TierLoot(9, ItemType.Weapon, 0.04),
@@ -763,7 +763,7 @@ namespace wServer.logic
                     new OneOfLoot(0.1, "Potion of Attack", "Potion of Defense", "Potion of Speed", "Potion of Dexterity", "Potion of Vitality", "Potion of Wisdom"),
                     new ItemLoot("Blueprint_53", 0.001),
                     new ItemLoot("Seal of Blasphemous Prayer", 0.0005)))
-            .AddLoot("Grand Sphinx",
+            .AddLoot("New Grand Sphinx",
                 new Threshold(0.0001,
                     new TierLoot(8, ItemType.Weapon, 0.04),
                     new TierLoot(9, ItemType.Weapon, 0.04),
@@ -785,7 +785,7 @@ namespace wServer.logic
                     new ItemLoot("Tarot Card Pack", 0.001),
                     new ItemLoot("Mini Sphinx Pet Stone", 0.001),
                     new ItemLoot("Blueprint_5", 0.001)))
-            .AddLoot("Lord of the Lost Lands",
+            .AddLoot("New Lord of the Lost Lands",
                 new Threshold(0.0001,
                     new TierLoot(12, ItemType.Weapon, 0.05),
                     new TierLoot(6, ItemType.Ability, 0.05),
@@ -796,7 +796,7 @@ namespace wServer.logic
                     new OneOfLoot(0.1, "Potion of Attack", "Potion of Defense", "Potion of Speed", "Potion of Dexterity", "Potion of Vitality", "Potion of Wisdom"),
                     new ItemLoot("Mini Lord Pet Stone", 0.001),
                     new ItemLoot("Blueprint_52", 0.001)))
-            .AddLoot("Ghost Ship",
+            .AddLoot("New Ghost Ship",
                 new Threshold(0.0001,
                     new TierLoot(8, ItemType.Weapon, 0.04),
                     new TierLoot(7, ItemType.Armor, 0.04),
@@ -1034,7 +1034,25 @@ namespace wServer.logic
                     new ItemLoot("Crystal Mace", 0.01),
                     new ItemLoot("Enchanted Ice Blade", 0.0005),
                     new ItemLoot("Frozen Wand", 0.0005),
-                    new ItemLoot("Cavalry Lance", 0.0005)));
+                    new ItemLoot("Cavalry Lance", 0.0005)))
+            .AddLoot("New Train Encounter",
+                new Threshold(0.0001,
+                    new TierLoot(10, ItemType.Weapon, 0.02),
+                    new TierLoot(11, ItemType.Weapon, 0.05),
+                    new TierLoot(12, ItemType.Weapon, 0.05),
+                    new TierLoot(5, ItemType.Ability, 0.02),
+                    new TierLoot(6, ItemType.Ability, 0.05),
+                    new TierLoot(10, ItemType.Armor, 0.02),
+                    new TierLoot(11, ItemType.Armor, 0.045),
+                    new TierLoot(12, ItemType.Armor, 0.055),
+                    new TierLoot(5, ItemType.Ring, 0.02),
+                    new TierLoot(6, ItemType.Ring, 0.002),
+                    new ItemLoot("Sword Rune", 0.002),
+                    new ItemLoot("Potion of Life", 0.1),
+                    new ItemLoot("Potion of Mana", 0.1),
+                    new OneOfLoot(0.05, "Potion of Attack", "Potion of Defense", "Potion of Speed", "Potion of Dexterity", "Potion of Vitality", "Potion of Wisdom"),
+                    new ItemLoot("Blueprint_252", 0.001),
+                    new ItemLoot("Kogbold Multitool", 0.0005)));
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

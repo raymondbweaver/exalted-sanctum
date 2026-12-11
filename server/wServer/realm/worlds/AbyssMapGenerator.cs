@@ -434,14 +434,24 @@ namespace wServer.realm.worlds
 
             Rect s = layout.Spawn.Area;
             LavaField field = null;
-            for (int attempt = 0; attempt < 20; attempt++)
+            for (int attempt = 0; attempt < 40; attempt++)
             {
                 field = new LavaField(random);
                 int hot = 0;
                 for (int y = s.Y; y < s.Y + s.H; y++)
                     for (int x = s.X; x < s.X + s.W; x++)
                         if (field.IsLava(x, y)) hot++;
-                if (layout.Spawn.Piece != null || (hot * 100 >= s.W * s.H * 20 && hot * 100 <= s.W * s.H * 42)) break;
+                if (layout.Spawn.Piece == null && (hot * 100 < s.W * s.H * 20 || hot * 100 > s.W * s.H * 42)) continue;
+                int rooms = 0, roomLava = 0;
+                foreach (Room room in layout.Rooms)
+                {
+                    if (room.Piece != null || room.Kind == RoomKind.Spawn) continue;
+                    Rect r = room.Area;
+                    for (int y = r.Y; y < r.Y + r.H; y++)
+                        for (int x = r.X; x < r.X + r.W; x++)
+                            if (plain[x, y]) { rooms++; if (field.IsLava(x, y)) roomLava++; }
+                }
+                if (roomLava * 100 >= rooms * 28 && roomLava * 100 <= rooms * 38) break;
             }
             for (int y = 0; y < Height; y++)
                 for (int x = 0; x < Width; x++)
@@ -583,13 +593,10 @@ namespace wServer.realm.worlds
             int cx = a.X + a.W / 2, cy = a.Y + a.H / 2;
             Rect bounds = room.Kind == RoomKind.Round ? new Rect(a.X + a.W / 4, a.Y + a.H / 4, a.W / 2, a.H / 2) : new Rect(a.X + 1, a.Y + 1, a.W - 3, a.H - 3);
             var doors = room.Entries.ConvertAll(e => new[] { e[0] + e[2], e[1] + e[3] });
-            for (int i = 0; i < doors.Count; i++)
-            {
-                int wx = bounds.X + random.Next(Math.Max(1, bounds.W)), wy = bounds.Y + random.Next(Math.Max(1, bounds.H));
-                if (room.Kind == RoomKind.Spawn) { wx = cx; wy = cy; }
-                Walk(ground, doors[i][0], doors[i][1], wx, wy, bounds, 2, random);
-                if (i + 1 < doors.Count) Walk(ground, wx, wy, doors[i + 1][0], doors[i + 1][1], bounds, 2, random);
-            }
+            int wx = bounds.X + random.Next(Math.Max(1, bounds.W)), wy = bounds.Y + random.Next(Math.Max(1, bounds.H));
+            if (room.Kind == RoomKind.Spawn) { wx = cx; wy = cy; }
+            foreach (int[] door in doors)
+                Walk(ground, door[0], door[1], wx, wy, bounds, 2, random);
         }
 
         private static void Walk(string[,] ground, int x, int y, int toX, int toY, Rect bounds, int wander, Random random)
@@ -631,6 +638,7 @@ namespace wServer.realm.worlds
         {
             Piece piece = room.Piece;
             Rect a = room.Area;
+            bool boss = piece.Prefab == AbyssPrefabs.Boss;
             for (int y = 0; y < piece.Height; y++)
                 for (int x = 0; x < piece.Width; x++)
                 {
@@ -639,18 +647,26 @@ namespace wServer.realm.worlds
                     string obj = parts[1].Length > 0 ? parts[1] : null;
                     if (obj == "@Statue") obj = Statue(random);
                     else if (obj == "@Fire") obj = random.Next(100) < 87 ? "Abyss Fire" : "Abyss Fire Off";
-                    if (parts[0].Length > 0) ground[gx, gy] = parts[0];
+                    string tile = parts[0];
+                    if (boss && tile == LavaPath && Math.Max(Math.Abs(x - piece.SpotX), Math.Abs(y - piece.SpotY)) > 11)
+                    {
+                        tile = Lava;
+                        obj = null;
+                    }
+                    if (tile.Length > 0) ground[gx, gy] = tile;
                     else if (IsWall(obj)) ground[gx, gy] = Composite;
                     if (obj != null) objects[gx, gy] = obj;
                 }
 
             foreach (AbyssPrefabs.Door door in room.UsedDoors)
             {
+                int lane = boss ? 1 + random.Next(2) : 0, lanes = boss ? 2 : CorridorWidth;
                 for (int i = 0; i < CorridorWidth; i++)
                 {
                     int gx = a.X + door.X + i * Math.Abs(door.DY), gy = a.Y + door.Y + i * Math.Abs(door.DX);
                     if (IsWall(objects[gx, gy])) objects[gx, gy] = null;
                     if (ground[gx, gy] == null || ground[gx, gy] == Composite) ground[gx, gy] = Volcanic;
+                    if (i < lane || i >= lane + lanes) continue;
                     for (int k = 1; k < 8; k++)
                     {
                         int ix = gx - door.DX * k, iy = gy - door.DY * k;
@@ -910,11 +926,23 @@ namespace wServer.realm.worlds
         private static bool Place(JmMap map, Rect area, string id, Random random, bool[] within = null)
         {
             var free = new List<int>();
+            var lava = new List<int>();
+            int paved = 0;
             for (int y = area.Y; y < area.Y + area.H; y++)
                 for (int x = area.X; x < area.X + area.W; x++)
-                    if (Safe(map, map.Index(x, y)) && (within == null || within[map.Index(x, y)])) free.Add(map.Index(x, y));
+                {
+                    int index = map.Index(x, y);
+                    if (within != null && !within[index]) continue;
+                    if (Safe(map, index))
+                    {
+                        free.Add(index);
+                        if (map.Ground[index] == Lava) lava.Add(index);
+                    }
+                    else if (map.Ground[index] == LavaPath) paved++;
+                }
             if (free.Count == 0) return false;
-            map.Object[free[random.Next(free.Count)]] = id;
+            int pick = random.Next(free.Count + (lava.Count > 0 ? paved : 0));
+            map.Object[pick < free.Count ? free[pick] : lava[random.Next(lava.Count)]] = id;
             return true;
         }
 
@@ -950,4 +978,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

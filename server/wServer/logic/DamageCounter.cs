@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using wServer.realm;
 using wServer.realm.entities;
 using wServer.networking.svrPackets;
@@ -97,7 +98,9 @@ namespace wServer.logic
             return dat.ToArray();
         }
 
-        public int SoleShare(Player p)
+        public int SoleShare(Player p) { return ShareOf(enemy, p); }
+
+        static int ShareOf(Enemy enemy, Player p)
         {
             var d = enemy.ObjectDesc;
             float exp = d.Exp != null ? d.Exp.Value : (p.Level < 21 ? d.MaxHP / 10f : 40) * (d.ExpMultiplier ?? 1);
@@ -114,42 +117,28 @@ namespace wServer.logic
             }
 
             var eligiblePlayers = new List<Tuple<Player, int>>();
-            int totalDamage = 0;
-            int totalPlayer = 0;
             Enemy enemy = (Parent ?? this).enemy;
             foreach (var i in (Parent ?? this).hitters)
+                if (i.Key.Owner != null) eligiblePlayers.Add(new Tuple<Player, int>(i.Key, i.Value));
+            if (eligiblePlayers.Count != 0)
             {
-                if (i.Key.Owner == null) continue;
-                totalDamage += i.Value;
-                totalPlayer++;
-                eligiblePlayers.Add(new Tuple<Player, int>(i.Key, i.Value));
-            }
-            if (totalPlayer != 0)
-            {
+                var paid = new HashSet<Player>();
                 int lvUps = 0;
-                foreach (var i in eligiblePlayers)
+                foreach (var p in eligiblePlayers.Select(i => i.Item1))
                 {
-                    float totalExp;
-                    if (enemy.ObjectDesc.Exp != null)
-                        totalExp = totalPlayer * enemy.ObjectDesc.Exp.Value;
-                    else if (i.Item1.Level < 21)
-                        totalExp = totalPlayer * (enemy.ObjectDesc.MaxHP / 10f) * (enemy.ObjectDesc.ExpMultiplier ?? 1);
-                    else
-                        totalExp = totalPlayer * (40) * (enemy.ObjectDesc.ExpMultiplier ?? 1);
-
-                    float playerXp = totalExp*i.Item2/totalDamage;
-                    float lowerLimit = totalExp/totalPlayer*0.1f;
-
-                    float upperLimit = i.Item1.ExperienceGoal*0.1f;
-                    if (i.Item1.Quest == enemy)
-                        upperLimit = i.Item1.ExperienceGoal*0.2f;
-
-                    if (playerXp < lowerLimit) playerXp = lowerLimit;
-                    if (playerXp > upperLimit) playerXp = upperLimit;
-
-                    bool killer = (Parent ?? this).LastHitter == i.Item1;
-                    if (i.Item1.EnemyKilled(enemy, (int)playerXp, killer, LastProjectile != null ? LastProjectile.SlotId : -1) && !killer)
+                    paid.Add(p);
+                    bool killer = (Parent ?? this).LastHitter == p;
+                    if (p.EnemyKilled(enemy, ShareOf(enemy, p), killer, LastProjectile != null ? LastProjectile.SlotId : -1) && !killer)
                         lvUps++;
+                }
+                foreach (var h in eligiblePlayers.Select(i => i.Item1))
+                {
+                    if (enemy.Owner == null || h.Owner != enemy.Owner) continue;
+                    foreach (Entity e in h.Owner.PlayersCollision.HitTest(h.X, h.Y, 15))
+                    {
+                        var p = e as Player;
+                        if (p != null && h.Dist(p) <= 15 && paid.Add(p)) p.KillXpNearby(ShareOf(enemy, p));
+                    }
                 }
                 (Parent ?? this).LastHitter?.FameCounter?.LevelUpAssist(lvUps);
             }
@@ -173,4 +162,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

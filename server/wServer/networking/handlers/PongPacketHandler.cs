@@ -15,8 +15,8 @@ namespace wServer.networking.handlers
 
         protected override void HandlePacket(Client client, PongPacket packet)
         {
-            client.Player.Pong(packet.Time, packet);
+            client.Player?.Pong(packet.Time, packet);
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

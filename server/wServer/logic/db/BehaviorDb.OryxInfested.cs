@@ -16,9 +16,14 @@ namespace wServer.logic
             return Minion(Concat(fire, new Follow(speed, 20, 1), new Wander(0.2)));
         }
 
+        private static FlashRepeat InfestedPulse(int offset = 0)
+        {
+            return new FlashRepeat(0x2B47FE, 0.8, 1, 810, offset);
+        }
+
         private static State Colony(System.Func<bool, IStateChildren[]> work, params IStateChildren[] whole)
         {
-            return new State(Concat(whole,
+            return new State(Concat(whole, InfestedPulse(),
                 new State("Shield1", Concat(work(false), new ConditionalEffect(ConditionEffectIndex.Invulnerable), new HpLessTransition(0.5, "Shield2"))),
                 new State("Shield2", Concat(work(true), new ConditionalEffect(ConditionEffectIndex.Invulnerable)))));
         }
@@ -372,6 +377,7 @@ namespace wServer.logic
                     new Taunt(true, "That's ENOUGH!"),
                     new Flash(0xffffff, 0.5, 8),
                     new InvulnerableSpells(14000),
+                    InfestedPulse(14200),
                     new WanderNear(0.23, 1, 7.5),
                     new Order(30, "Infested O2 Bomb Artifact 2", "Leave"),
                     new ShootTurning(25, 9, 40, projectileIndex: 0, turn: 20, coolDown: 800, coolDownOffset: 7800),
@@ -584,4 +590,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

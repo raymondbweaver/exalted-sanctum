@@ -26,23 +26,29 @@ namespace wServer.logic
         private _ RealmEncountersCubes = () => Behav()
             .Init("New Cube God",
                 new State(
-                    new Prioritize(new StayCloseToSpawn(0.1, 10, true), new Wander(0.1)),
-                    new Reproduce("New Cube Overseer", 12, 4, coolDown: 5000),
-                    new Shoot(15, 13, 8, 0, coolDown: 1500, coolDownOffset: 1000),
-                    new Shoot(15, 5, 8, 1, coolDown: 3000, coolDownOffset: 1200),
+                    new Prioritize(new StayCloseToSpawn(0.23, 5, true), new Wander(0.23)),
+                    new CubeBrood(new[] { "New Cube Overseer" }, 10, 10, 15000),
+                    new Shoot(20, 9, 10, 0, coolDown: 750),
+                    new Shoot(20, 4, 10, 1, coolDown: 1500),
                     new State("Whole",
-                        new HpLessTransition(2.0 / 3, "Flinch")
+                        new HpLessTransition(0.70, "Flinch")
                         ),
                     new State("Flinch",
-                        new Flash(0xFF0000, 0.2, 10),
+                        new Flash(0x0000FF, 1.0, 2),
+                        new TimedTransition(200, "Shield")
+                        ),
+                    new State("Shield",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new TimedTransition(2000, "Cracked")
                         ),
                     new State("Cracked",
-                        new HpLessTransition(1.0 / 3, "Flinch2")
+                        new HpLessTransition(0.38, "Flinch2")
                         ),
                     new State("Flinch2",
-                        new Flash(0xFF0000, 0.2, 10),
+                        new Flash(0xFF0000, 1.0, 2),
+                        new TimedTransition(200, "Shield2")
+                        ),
+                    new State("Shield2",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new TimedTransition(2000, "Last")
                         ),
@@ -53,15 +59,19 @@ namespace wServer.logic
             )
             .Init("New Cube Overseer",
                 new State(
-                    new Prioritize(new StayCloseToSpawn(0.1, 3, true), new Wander(0.1)),
-                    new Shoot(12, 5, 10, 0, predictive: 1, coolDown: 1000, coolDownOffset: 600),
-                    new Shoot(12, 1, projectileIndex: 1, predictive: 1, coolDown: 2000, coolDownOffset: 800),
+                    new CubeBrood(new[] { "New Cube Defender", "New Cube Blaster" }, 5, 5, 5000),
+                    new Shoot(20, 4, 5, 0, predictive: 1, coolDown: 1000),
+                    new Shoot(20, 1, projectileIndex: 1, predictive: 1, coolDown: 2000),
+                    new State("Out",
+                        new CubeDrift(0.28),
+                        new TimedTransition(5000, "Serving")
+                        ),
                     new State("Serving",
-                        new Reproduce("New Cube Defender", 6, 4, coolDown: 3000),
-                        new Reproduce("New Cube Blaster", 6, 2, coolDown: 5000),
+                        new Prioritize(new StayCloseToSpawn(0.28, 14, true), new Wander(0.28)),
                         new EntityNotExistsTransition("New Cube God", 50, "Orphaned")
                         ),
                     new State("Orphaned",
+                        new Prioritize(new StayCloseToSpawn(0.28, 14, true), new Wander(0.28)),
                         new TimedTransition(50000, "Gone")
                         ),
                     new State("Gone", new Suicide())
@@ -69,8 +79,8 @@ namespace wServer.logic
             )
             .Init("New Cube Defender",
                 new State(
-                    new Prioritize(new Orbit(0.6, 2.5, 15, "New Cube Overseer"), new Wander(0.05)),
-                    new Shoot(12, 1, coolDown: 1000),
+                    new Prioritize(new Orbit(0.93, 4, 15, "New Cube Overseer", reverse: true), new Wander(0.05)),
+                    new Shoot(24, 1, coolDown: 500),
                     new State("Serving",
                         new EntityNotExistsTransition("New Cube God", 50, "Orphaned")
                         ),
@@ -82,9 +92,9 @@ namespace wServer.logic
             )
             .Init("New Cube Blaster",
                 new State(
-                    new Prioritize(new Orbit(0.6, 4, 15, "New Cube Overseer"), new Wander(0.05)),
-                    new Shoot(12, 1, projectileIndex: 1, coolDown: 1000),
-                    new Shoot(10, 1, projectileIndex: 0, coolDown: 2000),
+                    new Prioritize(new Orbit(0.86, 3.4, 15, "New Cube Overseer", reverse: true), new Wander(0.05)),
+                    new Shoot(24, 2, 9, 1, coolDown: 1000),
+                    new Shoot(16, 1, projectileIndex: 0, coolDown: 1500),
                     new State("Serving",
                         new EntityNotExistsTransition("New Cube God", 50, "Orphaned")
                         ),
@@ -157,7 +167,7 @@ namespace wServer.logic
                 new State(
                     new State("Alive",
                         new Orbit(1.39, 13.3, 40, "Cube Deity", speedVariance: 0.14, radiusVariance: 3.2, reverse: true),
-                        new EntityNotExistsTransition("Cube Deity", 60, "Gone"),
+                        new EntityNotExistsTransition("Cube Deity", 60, "Gone", sameOne: true),
                         new State("Born",
                             new DeityGrowIn(0, 60, 86, 112, 130),
                             new Flash(0xFFFFFF, 0.2, 5),
@@ -176,7 +186,7 @@ namespace wServer.logic
                 new State(
                     new State("Alive",
                         new Orbit(0.62, 3, 25, "Cube Deity", speedVariance: 0.06, radiusVariance: 1.4, reverse: true),
-                        new EntityNotExistsTransition("Cube Deity", 60, "Gone"),
+                        new EntityNotExistsTransition("Cube Deity", 60, "Gone", sameOne: true),
                         new State("Born",
                             new DeityGrowIn(0, 60, 82, 104, 110),
                             new Flash(0xFFFFFF, 0.2, 5),
@@ -193,7 +203,7 @@ namespace wServer.logic
             .Init("Deity Blaster",
                 new State(
                     new State("Alive",
-                        new EntityNotExistsTransition("Cube Deity", 60, "Gone"),
+                        new EntityNotExistsTransition("Cube Deity", 60, "Gone", sameOne: true),
                         new Prioritize(new Follow(1.22, 12, 3), new Protect(1.22, "Deity Overseer", 20, 4, 2), new Wander(0.2)),
                         new State("Born",
                             new DeityGrowIn(0, 60, 78, 90),
@@ -213,4 +223,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

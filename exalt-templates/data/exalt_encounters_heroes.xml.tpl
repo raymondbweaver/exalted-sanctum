@@ -8,47 +8,745 @@
   <!--@exalt Object id="False Sword in the Stone" type="0x86f9" from="heroes" sha="497d575e" -->
   <!--@exalt Object id="False Sword in the Stone Telegraph" type="0x86db" from="heroes" sha="42bdc7a5" -->
   <!--@exalt Object id="Insurgent Rebel Outpost Spawner" type="0x564A" from="heroes" sha="e181c70b" -->
-  <!--@exalt Object id="Insurgent Rebel Commander" type="0x4263" from="heroes" sha="121fad9e" -->
+  <Object id="Insurgent Rebel Commander" type="0x4263">
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>65</Index>
+    </AnimatedTexture>
+    <Color>0xD50065</Color>
+    <MinimapIcon piece="Miniboss" />
+    <HitSound>monster/snake_queen_hit</HitSound>
+    <DeathSound>monster/snake_queen_death</DeathSound>
+    <CustomHitbox x="0" y="0" scale="2.0" />
+    <Size>140</Size>
+    <MaxHitPoints>20000</MaxHitPoints>
+    <Defense>40</Defense>
+    <Quest />
+    <Hero />
+    <Level>20</Level>
+    <TrackLoot />
+    <Exp>2500</Exp>
+    <BXP>12500</BXP>
+    <RealmScore biome="Abandoned">500</RealmScore>
+    <StasisImmune />
+    <StunImmune />
+    <PetrifyImmune />
+    <Projectile id="0">
+      <ObjectId>Bilgewater Cannonball Spike</ObjectId>
+      <Damage>70</Damage>
+      <Speed>0</Speed>
+      <Size>120</Size>
+      <LifetimeMS>6500</LifetimeMS>
+      <Parametric />
+      <Magnitude>5.5</Magnitude>
+      <ConditionEffect duration="3">Bleeding</ConditionEffect>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Deadwater White Banana</ObjectId>
+      <Damage>70</Damage>
+      <Speed>60</Speed>
+      <Size>110</Size>
+      <LifetimeMS>2000</LifetimeMS>
+      <ArmorPiercing />
+      <MultiHit />
+    </Projectile>
+    <Projectile id="2">
+      <ObjectId>steamworks Fire Shield</ObjectId>
+      <Damage>100</Damage>
+      <Speed>70</Speed>
+      <Size>120</Size>
+      <LifetimeMS>2000</LifetimeMS>
+      <ConditionEffect duration="3">Exposed</ConditionEffect>
+    </Projectile>
+    <SoulboundDust threshold="0.002" prob="1" dustMin="3" dustMax="10" seasonalBonus="0.15">greenDust</SoulboundDust>
+  </Object>
   <!--@exalt Object id="Insurgent Rebel Mechanic" type="0x4264" from="heroes" sha="313a6469" -->
   <!--@exalt Object id="Insurgent Rebel Sniper" type="0x4265" from="heroes" sha="f2938d3a" -->
   <!--@exalt Object id="Insurgent Rebel Brawler" type="0x4266" from="heroes" sha="d9fd2b94" -->
   <!--@exalt Object id="Shady Sect Spawner" type="0x5691" from="heroes" sha="18ff2778" -->
-  <!--@exalt Object id="Shady Sect Leader" type="0x5dcf" from="heroes" sha="73387448" -->
+  <Object id="Shady Sect Leader" type="0x5dcf">
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>55</Index>
+    </AnimatedTexture>
+    <Color>0xD50065</Color>
+    <MinimapIcon piece="Miniboss" />
+    <HitSound>monster/lizard_god_hit</HitSound>
+    <DeathSound>monster/lizard_god_death</DeathSound>
+    <CustomHitbox x="0" y="0" scale="2.0" />
+    <Size>100</Size>
+    <MaxHitPoints>18000</MaxHitPoints>
+    <Defense>15</Defense>
+    <Quest />
+    <Hero />
+    <Level>20</Level>
+    <Exp>2500</Exp>
+    <BXP>12500</BXP>
+    <TrackLoot />
+    <RealmScore biome="DeadChurch">500</RealmScore>
+    <StasisImmune />
+    <Projectile id="0">
+      <ObjectId>Septavius Projectile</ObjectId>
+      <Damage>80</Damage>
+      <Speed>35</Speed>
+      <Size>115</Size>
+      <LifetimeMS>5000</LifetimeMS>
+      <ConditionEffect duration="2">Bleeding</ConditionEffect>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Storm Swirl</ObjectId>
+      <Damage>50</Damage>
+      <Speed>50</Speed>
+      <Size>110</Size>
+      <LifetimeMS>3000</LifetimeMS>
+      <ArmorPiercing />
+      <MultiHit />
+      <ConditionEffect duration="1">Curse</ConditionEffect>
+    </Projectile>
+    <SoulboundDust threshold="0.002" prob="1" dustMin="3" dustMax="10" seasonalBonus="0.15">greenDust</SoulboundDust>
+  </Object>
   <!--@exalt Object id="Shady Sect Follower" type="0x5dd6" from="heroes" sha="aa71a0a8" -->
   <!--@exalt Object id="Shady Sect Spirit" type="0x5216" from="heroes" sha="4fe98d41" -->
-  <!--@exalt Object id="Alpha Werewolf" type="0x5dcc" from="heroes" sha="758f0142" -->
+  <Object id="Alpha Werewolf" type="0x5dcc">
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>81</Index>
+    </AnimatedTexture>
+    <Color>0xD50065</Color>
+    <MinimapIcon piece="Miniboss" />
+    <HitSound>monster/demons_hit</HitSound>
+    <DeathSound>monster/cyclops_death</DeathSound>
+    <CustomHitbox x="0" y="0" scale="2.0" />
+    <Size>130</Size>
+    <MaxHitPoints>15000</MaxHitPoints>
+    <Defense>35</Defense>
+    <Quest />
+    <Level>20</Level>
+    <Hero />
+    <Exp>2500</Exp>
+    <BXP>12500</BXP>
+    <RealmScore biome="HauntedHallows">500</RealmScore>
+    <TrackLoot />
+    <StasisImmune />
+    <ParalyzeImmune />
+    <PetrifyImmune />
+    <Projectile id="0">
+      <ObjectId>White Cross Slash</ObjectId>
+      <Damage>60</Damage>
+      <Speed>40</Speed>
+      <Size>85</Size>
+      <LifetimeMS>2500</LifetimeMS>
+      <PassesCover />
+      <ConditionEffect duration="2">Bleeding</ConditionEffect>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Basilisk Claw</ObjectId>
+      <Damage>60</Damage>
+      <Speed>60</Speed>
+      <Size>100</Size>
+      <LifetimeMS>1500</LifetimeMS>
+      <MultiHit />
+      <PassesCover />
+      <ConditionEffect duration="3">Exposed</ConditionEffect>
+    </Projectile>
+    <Projectile id="2">
+      <ObjectId>SulfW Black Thorn</ObjectId>
+      <Damage>70</Damage>
+      <Speed>80</Speed>
+      <Size>130</Size>
+      <LifetimeMS>1000</LifetimeMS>
+      <MultiHit />
+      <PassesCover />
+      <FaceDir />
+      <Amplitude>1.1</Amplitude>
+      <Frequency>0.5</Frequency>
+    </Projectile>
+    <Projectile id="3">
+      <ObjectId>SulfW Black Thorn</ObjectId>
+      <Damage>70</Damage>
+      <Speed>60</Speed>
+      <Size>120</Size>
+      <LifetimeMS>1000</LifetimeMS>
+      <MultiHit />
+      <PassesCover />
+      <FaceDir />
+      <Amplitude>0.9</Amplitude>
+      <Frequency>0.5</Frequency>
+    </Projectile>
+    <Projectile id="4">
+      <ObjectId>SulfW Black Thorn</ObjectId>
+      <Damage>70</Damage>
+      <Speed>40</Speed>
+      <Size>110</Size>
+      <LifetimeMS>1000</LifetimeMS>
+      <MultiHit />
+      <PassesCover />
+      <FaceDir />
+      <Amplitude>0.7</Amplitude>
+      <Frequency>0.5</Frequency>
+    </Projectile>
+    <SoulboundDust threshold="0.002" prob="1" dustMin="3" dustMax="10" seasonalBonus="0.15">greenDust</SoulboundDust>
+  </Object>
   <!--@exalt Object id="Beta Werewolf" type="0x5dcd" from="heroes" sha="75caad0b" -->
   <!--@exalt Object id="Gamma Werewolf" type="0x5dce" from="heroes" sha="72e9dfdf" -->
   <!--@exalt Object id="Illegal Animal Merchant Spawner" type="0x563A" from="heroes" sha="a7dc7bb5" -->
-  <!--@exalt Object id="Illegal Animal Merchant" type="0x5dd7" from="heroes" sha="978c1214" -->
+  <Object id="Illegal Animal Merchant" type="0x5dd7">
+    <DisplayId>Animal Merchant</DisplayId>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>48</Index>
+    </AnimatedTexture>
+    <Color>0xD50065</Color>
+    <MinimapIcon piece="Miniboss" />
+    <HitSound>monster/lizard_god_hit</HitSound>
+    <DeathSound>monster/lizard_god_death</DeathSound>
+    <CustomHitbox x="0" y="0" scale="2.0" />
+    <Size>110</Size>
+    <MaxHitPoints>5000</MaxHitPoints>
+    <Defense>0</Defense>
+    <Quest />
+    <Hero />
+    <Level>20</Level>
+    <Exp>2500</Exp>
+    <BXP>12500</BXP>
+    <RealmScore biome="ShipWreck">500</RealmScore>
+    <TrackLoot />
+    <StasisImmune />
+    <AlwaysPositiveHealth />
+    <Projectile id="0">
+      <ObjectId>Interregnum Flail 1</ObjectId>
+      <Damage>60</Damage>
+      <Speed>60</Speed>
+      <Size>100</Size>
+      <LifetimeMS>1340</LifetimeMS>
+      <Boomerang />
+      <MultiHit />
+      <ConditionEffect duration="2">Bleeding</ConditionEffect>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Interregnum Flail 2</ObjectId>
+      <Damage>60</Damage>
+      <Speed>45</Speed>
+      <Size>100</Size>
+      <LifetimeMS>1340</LifetimeMS>
+      <Boomerang />
+      <MultiHit />
+      <ConditionEffect duration="2">Bleeding</ConditionEffect>
+    </Projectile>
+    <Projectile id="2">
+      <ObjectId>Interregnum Flail 2</ObjectId>
+      <Damage>60</Damage>
+      <Speed>30</Speed>
+      <Size>100</Size>
+      <LifetimeMS>1340</LifetimeMS>
+      <Boomerang />
+      <MultiHit />
+      <ConditionEffect duration="2">Bleeding</ConditionEffect>
+    </Projectile>
+    <Projectile id="3">
+      <ObjectId>Interregnum Flail 2</ObjectId>
+      <Damage>60</Damage>
+      <Speed>15</Speed>
+      <Size>100</Size>
+      <LifetimeMS>1340</LifetimeMS>
+      <Boomerang />
+      <MultiHit />
+      <ConditionEffect duration="2">Bleeding</ConditionEffect>
+    </Projectile>
+    <SoulboundDust threshold="0.002" prob="1" dustMin="3" dustMax="10" seasonalBonus="0.15">greenDust</SoulboundDust>
+  </Object>
   <!--@exalt Object id="Illegal Animal Cage" type="0x5dd2" from="heroes" sha="9d7c37b9" -->
   <!--@exalt Object id="Illegal Animal Parrot" type="0x5dd3" from="heroes" sha="1fcfef9e" -->
-  <!--@exalt Object id="Illegal Animal Monkey" type="0x5dd4" from="heroes" sha="bf46eea2" -->
-  <!--@exalt Object id="Illegal Animal Tiger" type="0x5dd5" from="heroes" sha="49b8f14a" -->
+  <Object id="Illegal Animal Monkey" type="0x5dd4">
+    <DisplayId>Criminal Monkey</DisplayId>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>50</Index>
+    </AnimatedTexture>
+    <HitSound>monster/lizard_god_hit</HitSound>
+    <DeathSound>monster/ogres_death</DeathSound>
+    <Size>110</Size>
+    <MaxHitPoints>8000</MaxHitPoints>
+    <Defense>15</Defense>
+    <Exp>40</Exp>
+    <BXP>200</BXP>
+    <StasisImmune />
+    <Projectile id="0">
+      <ObjectId>Deadwater Banana</ObjectId>
+      <Damage>90</Damage>
+      <Speed>60</Speed>
+      <Size>110</Size>
+      <LifetimeMS>2000</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="3">Slowed</ConditionEffect>
+    </Projectile>
+  </Object>
+  <Object id="Illegal Animal Tiger" type="0x5dd5">
+    <DisplayId>Fraudulent Tiger</DisplayId>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>49</Index>
+    </AnimatedTexture>
+    <HitSound>monster/dragons_hit</HitSound>
+    <DeathSound>monster/dragons_death</DeathSound>
+    <Size>120</Size>
+    <MaxHitPoints>12000</MaxHitPoints>
+    <Defense>30</Defense>
+    <Exp>40</Exp>
+    <BXP>200</BXP>
+    <StasisImmune />
+    <Projectile id="0">
+      <ObjectId>HellHoundAttack</ObjectId>
+      <Damage>100</Damage>
+      <Speed>100</Speed>
+      <Size>90</Size>
+      <LifetimeMS>840</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="3">Exposed</ConditionEffect>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Basilisk Claw</ObjectId>
+      <Damage>60</Damage>
+      <Speed>60</Speed>
+      <Size>100</Size>
+      <LifetimeMS>1000</LifetimeMS>
+      <ArmorPiercing />
+      <ConditionEffect duration="2">Bleeding</ConditionEffect>
+    </Projectile>
+    <Projectile id="2">
+      <ObjectId>Great Basilisk Wave</ObjectId>
+      <Damage>80</Damage>
+      <Speed>80</Speed>
+      <Size>110</Size>
+      <LifetimeMS>1000</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="2">Slowed</ConditionEffect>
+    </Projectile>
+  </Object>
   <!--@exalt Object id="Illegal Animal Anchor" type="0x5dd8" from="heroes" sha="76193e83" -->
   <!--@exalt Object id="Pirate's Tavern Spawner" type="0x563B" from="heroes" sha="98075ea6" -->
-  <!--@exalt Object id="Pirate's Tavern Washed Captain" type="0x86c3" from="heroes" sha="5c99dad8" -->
+  <Object id="Pirate's Tavern Washed Captain" type="0x86c3">
+    <DisplayId>Washed-Up Captain</DisplayId>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>82</Index>
+    </AnimatedTexture>
+    <Color>0xD50065</Color>
+    <MinimapIcon piece="Miniboss" />
+    <HitSound>monster/pirates_hit</HitSound>
+    <DeathSound>monster/pirates_death</DeathSound>
+    <CustomHitbox x="0" y="0" scale="2.0" />
+    <Size>100</Size>
+    <MaxHitPoints>16000</MaxHitPoints>
+    <Defense>15</Defense>
+    <Exp>2500</Exp>
+    <BXP>12500</BXP>
+    <RealmScore biome="ShipWreck">500</RealmScore>
+    <TrackLoot />
+    <Level>20</Level>
+    <Quest />
+    <StasisImmune />
+    <ParalyzeImmune />
+    <PetrifyImmune />
+    <Projectile id="0">
+      <ObjectId>Pirate Cannon Bullet</ObjectId>
+      <Damage>80</Damage>
+      <Speed>65</Speed>
+      <Size>120</Size>
+      <LifetimeMS>2000</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="3">Bleeding</ConditionEffect>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Pirate King Sword</ObjectId>
+      <Damage>65</Damage>
+      <Speed>45</Speed>
+      <Size>110</Size>
+      <LifetimeMS>1400</LifetimeMS>
+      <ArmorPiercing />
+    </Projectile>
+    <SoulboundDust threshold="0.002" prob="1" dustMin="3" dustMax="10" seasonalBonus="0.15">greenDust</SoulboundDust>
+  </Object>
   <!--@exalt Object id="Pirate's Tavern Bartender" type="0x86c4" from="heroes" sha="97d86f66" -->
   <!--@exalt Object id="Pirate's Tavern Drunk Sailor" type="0x86c5" from="heroes" sha="4b95ba51" -->
   <!--@exalt Object id="Pirate's Tavern Piano" type="0x86c6" from="heroes" sha="cd0df0f2" -->
-  <!--@exalt Object id="Eternal Tormentor" type="0x870d" from="heroes" sha="43c45043" -->
+  <Object id="Eternal Tormentor" type="0x870d">
+    <DisplayId>Eternal Tormentor</DisplayId>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>67</Index>
+    </AnimatedTexture>
+    <Color>0xD50065</Color>
+    <MinimapIcon piece="Miniboss" />
+    <HitSound>monster/abyss_brutes_hit</HitSound>
+    <DeathSound>monster/abyss_demons_death</DeathSound>
+    <CustomHitbox x="0" y="0" scale="2.0" />
+    <Size>130</Size>
+    <MaxHitPoints>15000</MaxHitPoints>
+    <Defense>20</Defense>
+    <Quest />
+    <Hero />
+    <StasisImmune />
+    <Level>20</Level>
+    <Exp>2500</Exp>
+    <BXP>12500</BXP>
+    <RealmScore biome="RisenHell">500</RealmScore>
+    <TrackLoot />
+    <Projectile id="0">
+      <ObjectId>Interregnum Flail 1</ObjectId>
+      <Damage>50</Damage>
+      <Speed>60</Speed>
+      <Size>150</Size>
+      <LifetimeMS>6000</LifetimeMS>
+      <ArmorPiercing />
+      <MultiHit />
+      <PassesCover />
+      <CircleTurnAngle>70</CircleTurnAngle>
+      <CircleTurnDelay>1800</CircleTurnDelay>
+      <ConditionEffect duration="2">Bleeding</ConditionEffect>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Interregnum Flail 2</ObjectId>
+      <Damage>30</Damage>
+      <Speed>45</Speed>
+      <Size>140</Size>
+      <LifetimeMS>6000</LifetimeMS>
+      <ArmorPiercing />
+      <MultiHit />
+      <PassesCover />
+      <CircleTurnAngle>70</CircleTurnAngle>
+      <CircleTurnDelay>1800</CircleTurnDelay>
+      <ConditionEffect duration="2">Bleeding</ConditionEffect>
+    </Projectile>
+    <Projectile id="2">
+      <ObjectId>Interregnum Flail 2</ObjectId>
+      <Damage>30</Damage>
+      <Speed>30</Speed>
+      <Size>140</Size>
+      <LifetimeMS>6000</LifetimeMS>
+      <ArmorPiercing />
+      <MultiHit />
+      <PassesCover />
+      <CircleTurnAngle>70</CircleTurnAngle>
+      <CircleTurnDelay>1800</CircleTurnDelay>
+      <ConditionEffect duration="2">Bleeding</ConditionEffect>
+    </Projectile>
+    <Projectile id="3">
+      <ObjectId>Interregnum Flail 2</ObjectId>
+      <Damage>30</Damage>
+      <Speed>15</Speed>
+      <Size>140</Size>
+      <LifetimeMS>6000</LifetimeMS>
+      <ArmorPiercing />
+      <MultiHit />
+      <PassesCover />
+      <CircleTurnAngle>70</CircleTurnAngle>
+      <CircleTurnDelay>1800</CircleTurnDelay>
+      <ConditionEffect duration="2">Bleeding</ConditionEffect>
+    </Projectile>
+    <Projectile id="4">
+      <ObjectId>Accursed Stone Spear</ObjectId>
+      <Damage>100</Damage>
+      <Speed>45</Speed>
+      <Size>115</Size>
+      <LifetimeMS>2000</LifetimeMS>
+      <Amplitude>1.5</Amplitude>
+      <Frequency>1</Frequency>
+    </Projectile>
+    <Projectile id="5">
+      <ObjectId>Accursed Stone Spear</ObjectId>
+      <Damage>100</Damage>
+      <Speed>45</Speed>
+      <Size>115</Size>
+      <LifetimeMS>2000</LifetimeMS>
+      <Amplitude>2</Amplitude>
+      <Frequency>1</Frequency>
+    </Projectile>
+    <SoulboundDust threshold="0.002" prob="1" dustMin="3" dustMax="10" seasonalBonus="0.15">greenDust</SoulboundDust>
+  </Object>
   <!--@exalt Object id="Tortured Soul" type="0x870e" from="heroes" sha="b9c98847" -->
   <!--@exalt Object id="Giant Critter Spawner" type="0x563D" from="heroes" sha="a86dca88" -->
   <!--@exalt Object id="Giant Critter Brood" type="0x86b1" from="heroes" sha="f6434beb" -->
   <!--@exalt Object id="Giant Critter Egg" type="0x86b2" from="heroes" sha="c8977297" -->
   <!--@exalt Object id="Giant Critter Egg Cracked" type="0x266E" from="heroes" sha="9f34722f" -->
   <!--@exalt Object id="Giant Critter Small Insect" type="0x86b8" from="heroes" sha="6aaca685" -->
-  <!--@exalt Object id="Giant Critter Medium Insect" type="0x86b3" from="heroes" sha="e0b98117" -->
-  <!--@exalt Object id="Giant Critter Large Insect" type="0x86b4" from="heroes" sha="3c33e5fd" -->
+  <Object id="Giant Critter Medium Insect" type="0x86b3">
+    <DisplayId>Medium Critter</DisplayId>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>61</Index>
+    </AnimatedTexture>
+    <HitSound>monster/spiders_hit</HitSound>
+    <DeathSound>monster/spiders_death</DeathSound>
+    <Size>120</Size>
+    <MaxHitPoints>5000</MaxHitPoints>
+    <Defense>20</Defense>
+    <StasisImmune />
+    <StunImmune />
+    <PetrifyImmune />
+    <Exp>0</Exp>
+    <Projectile id="0">
+      <ObjectId>Oryx Sword Attack</ObjectId>
+      <Damage>140</Damage>
+      <Speed>60</Speed>
+      <Size>120</Size>
+      <LifetimeMS>1500</LifetimeMS>
+      <ConditionEffect duration="3">Bleeding</ConditionEffect>
+      <MultiHit />
+    </Projectile>
+  </Object>
+  <Object id="Giant Critter Large Insect" type="0x86b4">
+    <DisplayId>Giant Critter</DisplayId>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>62</Index>
+    </AnimatedTexture>
+    <HitSound>monster/spiders_hit</HitSound>
+    <DeathSound>monster/spiders_death</DeathSound>
+    <Size>160</Size>
+    <MaxHitPoints>20000</MaxHitPoints>
+    <Defense>40</Defense>
+    <StasisImmune />
+    <StunImmune />
+    <ParalyzeImmune />
+    <PetrifyImmune />
+    <Exp>0</Exp>
+    <Projectile id="0">
+      <ObjectId>Web Star</ObjectId>
+      <Damage>100</Damage>
+      <Speed>50</Speed>
+      <Size>120</Size>
+      <LifetimeMS>2000</LifetimeMS>
+      <ConditionEffect duration="0.5">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Oryx Sword Attack</ObjectId>
+      <Damage>150</Damage>
+      <Speed>65</Speed>
+      <Size>130</Size>
+      <LifetimeMS>1500</LifetimeMS>
+      <ConditionEffect duration="3">Bleeding</ConditionEffect>
+      <MultiHit />
+    </Projectile>
+  </Object>
   <!--@exalt Object id="Infernal Ironsmith Spawner" type="0x5637" from="heroes" sha="692811a0" -->
-  <!--@exalt Object id="Infernal Ironsmith" type="0x86ac" from="heroes" sha="a88f2fc5" -->
-  <!--@exalt Object id="Infernal Ironsmith Anvil" type="0x86b7" from="heroes" sha="4668c2cc" -->
-  <!--@exalt Object id="Infernal Ironsmith Sword" type="0x86ad" from="heroes" sha="f9fb25ad" -->
-  <!--@exalt Object id="Infernal Ironsmith Axe" type="0x86ae" from="heroes" sha="18c67446" -->
-  <!--@exalt Object id="Infernal Ironsmith Spear" type="0x86af" from="heroes" sha="dbad2b3e" -->
+  <Object id="Infernal Ironsmith" type="0x86ac">
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>57</Index>
+    </AnimatedTexture>
+    <Color>0xD50065</Color>
+    <MinimapIcon piece="Miniboss" />
+    <HitSound>monster/abyss_brutes_hit</HitSound>
+    <DeathSound>monster/abyss_brutes_death</DeathSound>
+    <CustomHitbox x="0" y="0" scale="2.0" />
+    <Size>150</Size>
+    <MaxHitPoints>12000</MaxHitPoints>
+    <Defense>20</Defense>
+    <Quest />
+    <Level>20</Level>
+    <StasisImmune />
+    <Exp>2500</Exp>
+    <BXP>12500</BXP>
+    <RealmScore biome="RisenHell">500</RealmScore>
+    <TrackLoot />
+    <Projectile id="0">
+      <ObjectId>Abyss Hammer Projectile</ObjectId>
+      <Damage>90</Damage>
+      <Speed>40</Speed>
+      <Size>120</Size>
+      <LifetimeMS>3000</LifetimeMS>
+      <Boomerang />
+      <ConditionEffect duration="2">Curse</ConditionEffect>
+    </Projectile>
+    <SoulboundDust threshold="0.002" prob="1" dustMin="3" dustMax="10" seasonalBonus="0.15">greenDust</SoulboundDust>
+  </Object>
+  <Object id="Infernal Ironsmith Anvil" type="0x86b7">
+    <DisplayId>Infernal Anvil</DisplayId>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>56</Index>
+    </AnimatedTexture>
+    <Size>140</Size>
+    <NoMiniMap />
+    <Invincible />
+    <Projectile id="0">
+      <ObjectId>Rainbow Sprite Star</ObjectId>
+      <Damage>70</Damage>
+      <Speed>50</Speed>
+      <Size>150</Size>
+      <LifetimeMS>5000</LifetimeMS>
+      <Acceleration>-25</Acceleration>
+      <AccelerationDelay>300</AccelerationDelay>
+      <SpeedClamp>15</SpeedClamp>
+      <ArmorPiercing />
+      <MultiHit />
+    </Projectile>
+  </Object>
+  <Object id="Infernal Ironsmith Sword" type="0x86ad">
+    <DisplayId>Infernal Sword</DisplayId>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>58</Index>
+    </AnimatedTexture>
+    <HitSound>monster/stone_walls_death</HitSound>
+    <DeathSound>monster/flaming_skulls_death</DeathSound>
+    <Size>130</Size>
+    <MaxHitPoints>7500</MaxHitPoints>
+    <Defense>10</Defense>
+    <StasisImmune />
+    <StunImmune />
+    <PetrifyImmune />
+    <Exp>40</Exp>
+    <BXP>200</BXP>
+    <Projectile id="0">
+      <ObjectId>Cyan Cross Slash</ObjectId>
+      <Damage>100</Damage>
+      <Speed>50</Speed>
+      <Size>150</Size>
+      <LifetimeMS>1400</LifetimeMS>
+      <Amplitude>0.6</Amplitude>
+      <Frequency>0.75</Frequency>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>LOD White Shot</ObjectId>
+      <Damage>80</Damage>
+      <Speed>40</Speed>
+      <Size>120</Size>
+      <LifetimeMS>2000</LifetimeMS>
+      <ArmorPiercing />
+      <Boomerang />
+    </Projectile>
+  </Object>
+  <Object id="Infernal Ironsmith Axe" type="0x86ae">
+    <DisplayId>Infernal Axe</DisplayId>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>59</Index>
+    </AnimatedTexture>
+    <HitSound>monster/stone_walls_death</HitSound>
+    <DeathSound>monster/flaming_skulls_death</DeathSound>
+    <Size>130</Size>
+    <MaxHitPoints>7500</MaxHitPoints>
+    <Defense>10</Defense>
+    <StasisImmune />
+    <StunImmune />
+    <PetrifyImmune />
+    <Exp>40</Exp>
+    <BXP>200</BXP>
+    <Projectile id="0">
+      <ObjectId>O3 White Bolt</ObjectId>
+      <Damage>120</Damage>
+      <Speed>40</Speed>
+      <Size>100</Size>
+      <LifetimeMS>1200</LifetimeMS>
+    </Projectile>
+  </Object>
+  <Object id="Infernal Ironsmith Spear" type="0x86af">
+    <DisplayId>Infernal Spear</DisplayId>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>60</Index>
+    </AnimatedTexture>
+    <HitSound>monster/stone_walls_death</HitSound>
+    <DeathSound>monster/flaming_skulls_death</DeathSound>
+    <Size>130</Size>
+    <MaxHitPoints>7500</MaxHitPoints>
+    <Defense>10</Defense>
+    <StasisImmune />
+    <StunImmune />
+    <PetrifyImmune />
+    <Exp>40</Exp>
+    <BXP>200</BXP>
+    <Projectile id="0">
+      <ObjectId>O3 White Stab</ObjectId>
+      <Damage>70</Damage>
+      <Speed>70</Speed>
+      <Size>110</Size>
+      <LifetimeMS>2000</LifetimeMS>
+      <ArmorPiercing />
+      <MultiHit />
+      <ConditionEffect duration="2">Exposed</ConditionEffect>
+    </Projectile>
+  </Object>
   <!--@exalt Object id="Demonic Effigy Spawner" type="0x5638" from="heroes" sha="ca6bb200" -->
-  <!--@exalt Object id="Demonic Effigy" type="0x86f7" from="heroes" sha="ebeb7dd0" -->
-  <!--@exalt Object id="Demonic Effigy Target" type="0x86d5" from="heroes" sha="ba17f174" -->
+  <Object id="Demonic Effigy" type="0x86f7">
+    <DisplayId>Demonic Effigy</DisplayId>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>66</Index>
+    </AnimatedTexture>
+    <Color>0xD50065</Color>
+    <MinimapIcon piece="Miniboss" />
+    <HitSound>monster/stone_walls_hit</HitSound>
+    <DeathSound>monster/stone_walls_hit</DeathSound>
+    <CustomHitbox x="0" y="0" scale="2.0" />
+    <Size>150</Size>
+    <MaxHitPoints>9000</MaxHitPoints>
+    <Defense>0</Defense>
+    <KeepDamageRecord />
+    <Quest />
+    <Hero />
+    <Level>20</Level>
+    <Exp>2500</Exp>
+    <BXP>12500</BXP>
+    <RealmScore biome="RisenHell">500</RealmScore>
+    <TrackLoot />
+    <Projectile id="0">
+      <ObjectId>Idol Blast</ObjectId>
+      <Speed>65</Speed>
+      <Damage>110</Damage>
+      <LifetimeMS>2000</LifetimeMS>
+      <Size>140</Size>
+      <MultiHit />
+      <ConditionEffect duration="2">Silenced</ConditionEffect>
+    </Projectile>
+    <SoulboundDust threshold="0.002" prob="1" dustMin="3" dustMax="10" seasonalBonus="0.15">greenDust</SoulboundDust>
+  </Object>
+  <Object id="Demonic Effigy Target" type="0x86d5">
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>66</Index>
+    </AnimatedTexture>
+    <Size>-1</Size>
+    <NoMiniMap />
+    <NoCollisionWhenMovement />
+    <ShadowSize>0</ShadowSize>
+  </Object>
   <!--@exalt Object id="Demonic Effigy Worshipper" type="0x86da" from="heroes" sha="a99e5cf9" -->
   <!--@exalt Object id="Legion Novice Mage" type="0xD410" from="heroes" sha="eb3b8fea" -->
   <!--@exalt Object id="Legion Novice Hunter" type="0xD411" from="heroes" sha="070b5da8" -->
@@ -133,4 +831,4 @@
   <!--@exalt Object id="Venom Blob" type="0x25f4" from="epicspiderDen" sha="654ed8ed" -->
   <!--@exalt Object id="Villager Silver Sword" type="0x81e9" from="theShattersObjects" sha="17d8eba3" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

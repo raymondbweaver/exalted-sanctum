@@ -122,7 +122,7 @@ namespace wServer.logic
                  )
             )
            .Init("Beam Priestess",
-                TombPriest(5),
+                TombPriest(5, true),
         new Threshold(0.0001,
                 new ItemLoot("Magic Potion", 0.2),
             new ItemLoot("Health Potion", 0.2),
@@ -130,7 +130,7 @@ namespace wServer.logic
                    )
                    )
             .Init("Beam Priest",
-                TombPriest(3),
+                TombPriest(3, false),
         new Threshold(0.0001,
                 new ItemLoot("Magic Potion", 0.2),
             new ItemLoot("Health Potion", 0.2),
@@ -158,7 +158,7 @@ namespace wServer.logic
             .Init("Scarab",
                 new State(
                     new Prioritize(
-                        new Follow(2, 7, 1)
+                        new Follow(2, 7, 0, land: true)
                     ),
                     new Shoot(1.4, count: 1, projectileIndex: 0, coolDown: 300),
                     new Shoot(1.4, count: 1, projectileIndex: 1, coolDown: 300)
@@ -672,12 +672,19 @@ namespace wServer.logic
                 )
             ;
 
-        private static State TombPriest(double orbit)
+        private static State TombPriest(double orbit, bool priestess)
         {
             return new State(
+                priestess
+                    ? new TombPriestStages(TombPriests.PriestessName, TombPriests.PriestessYellowUnder, 10, 10,
+                        "Interrupt our ceremony and we'll interrupt your life!", 3 / 12.0,
+                        "The tomb's power... shall tend to my wounds...", 4 / 14.0)
+                    : new TombPriestStages(TombPriests.PriestName, TombPriests.PriestYellowUnder, 0.1, 40,
+                        "It flows through us like the great Nile itself!", 2 / 13.0,
+                        "The tomb... shall tend to my wounds...", 3 / 12.0),
                 new State("Ceremony",
                     new Prioritize(
-                        new Orbit(0.6, orbit, 10, "Active Sarcophagus")
+                        new Orbit(0.6, orbit, TombPriests.HealRange, "Active Sarcophagus")
                     ),
                     new Shoot(12, count: 1, shootAngle: 12, coolDown: 1100, projectileIndex: 0),
                     new Shoot(14, count: 1, shootAngle: 12, coolDown: 2000, projectileIndex: 1),
@@ -695,26 +702,18 @@ namespace wServer.logic
                 ),
                 new State("Flash",
                     new Flash(0xFF0000, 0.3, 3),
-                    new Shoot(12, count: 6, shootAngle: 60, fixedAngle: 270 + 150, projectileIndex: 0, coolDown: 10000),
-                    new TimedTransition(TombPriests.InvulnerableAt, "Charge")
-                ),
-                new State("Charge",
                     new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                    new Shoot(12, count: 6, shootAngle: 60, fixedAngle: 270 + 150, projectileIndex: 0, coolDown: 10000),
                     new Prioritize(
                         new Follow(TombPriests.Chase, 15, 0)
                     ),
-                    new TimedTransition(TombPriests.BurstAt - TombPriests.InvulnerableAt, "Burst")
+                    new TimedTransition(TombPriests.BurstAt, "Burst")
                 ),
                 new State("Burst",
-                    new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                    new Shoot(12, count: 12, shootAngle: 30, fixedAngle: 165, projectileIndex: 0, coolDown: 10000),
-                    new TimedTransition(TombPriests.GoneAt - TombPriests.BurstAt, "Gone")
-                ),
-                new State("Gone",
-                    new Suicide()
+                    new TombPriestBurst()
                 )
             );
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

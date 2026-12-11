@@ -65,11 +65,286 @@
   <!--@exalt Object id="World's Oyster Coral Spawner" type="0x86f3" from="encounters" sha="9a28b020" -->
   <!--@exalt Object id="World's Oyster Coral Small" type="0x86f4" from="encounters" sha="27164bb1" -->
   <!--@exalt Object id="World's Oyster Coral Large" type="0x86f5" from="encounters" sha="2928e1d3" -->
-  <!--@exalt Object id="Goblin Patriarch" type="0x86f6" from="encounters" sha="8c0e9521" -->
+  <Object id="Goblin Patriarch" type="0x86f6">
+    <Enemy />
+    <Class>Character</Class>
+    <DisplayId>Goblin Patriarch</DisplayId>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>126</Index>
+    </AnimatedTexture>
+    <Portrait>
+      <AnimatedTexture>
+        <File>Rookie_16x16</File>
+        <Index>126</Index>
+      </AnimatedTexture>
+    </Portrait>
+    <HitSound>monster/goblins_hit</HitSound>
+    <DeathSound>monster/goblins_death</DeathSound>
+    <CustomHitbox x="0" y="0" scale="2.0" />
+    <Size>140</Size>
+    <ShadowSize>100</ShadowSize>
+    <MaxHitPoints>65000</MaxHitPoints>
+    <Defense>25</Defense>
+    <Exp>25000</Exp>
+    <BXP>75000</BXP>
+    <Encounter terrain="Abandoned" aliveMax="1" />
+    <Color>0x8F04A8</Color>
+    <MinimapIcon piece="Boss" />
+    <Hero />
+    <Level>20</Level>
+    <Quest />
+    <HealthBarBoss />
+    <God />
+    <StasisImmune />
+    <StunImmune />
+    <PetrifyImmune />
+    <AlwaysPositiveHealth />
+    <KeepDamageRecord />
+    <NoCollisionWhenMovement />
+    <Labels>ENEMY,ENCOUNTER,QUEST,ADEPT_ENCOUNTER</Labels>
+    <Projectile id="0">
+      <ObjectId>EH Red Ball</ObjectId>
+      <Damage>60</Damage>
+      <Speed>55</Speed>
+      <LifetimeMS>2000</LifetimeMS>
+      <MultiHit />
+      <ArmorPiercing />
+      <Size>115</Size>
+      <ConditionEffect duration="1.5">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Fire Spinner</ObjectId>
+      <Damage>60</Damage>
+      <Speed>50</Speed>
+      <LifetimeMS>2000</LifetimeMS>
+      <MultiHit />
+      <ArmorPiercing />
+      <Size>115</Size>
+      <ConditionEffect duration="1.5">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="2">
+      <ObjectId>EH Yellow Ball</ObjectId>
+      <Damage>60</Damage>
+      <Speed>45</Speed>
+      <LifetimeMS>2000</LifetimeMS>
+      <MultiHit />
+      <ArmorPiercing />
+      <Size>115</Size>
+      <ConditionEffect duration="1.5">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="3">
+      <ObjectId>EH Green Ball</ObjectId>
+      <Damage>60</Damage>
+      <Speed>55</Speed>
+      <LifetimeMS>2000</LifetimeMS>
+      <MultiHit />
+      <ArmorPiercing />
+      <Size>115</Size>
+      <ConditionEffect duration="1.5">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="4">
+      <ObjectId>Cyan Fairy Boomerang</ObjectId>
+      <Damage>60</Damage>
+      <Speed>50</Speed>
+      <LifetimeMS>2000</LifetimeMS>
+      <MultiHit />
+      <ArmorPiercing />
+      <Size>115</Size>
+      <ConditionEffect duration="1.5">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="5">
+      <ObjectId>EH Blue Ball</ObjectId>
+      <Damage>60</Damage>
+      <Speed>45</Speed>
+      <LifetimeMS>2000</LifetimeMS>
+      <MultiHit />
+      <ArmorPiercing />
+      <Size>115</Size>
+      <ConditionEffect duration="1.5">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="6">
+      <ObjectId>Red Star</ObjectId>
+      <Damage>110</Damage>
+      <Speed>60</Speed>
+      <LifetimeMS>6000</LifetimeMS>
+      <Boomerang />
+      <MultiHit />
+      <Size>130</Size>
+      <ConditionEffect duration="2">Hexed</ConditionEffect>
+    </Projectile>
+    <Projectile id="7">
+      <ObjectId>Purple Star</ObjectId>
+      <Damage>110</Damage>
+      <Speed>60</Speed>
+      <LifetimeMS>6000</LifetimeMS>
+      <Boomerang />
+      <MultiHit />
+      <Size>130</Size>
+      <ConditionEffect duration="2">Hexed</ConditionEffect>
+    </Projectile>
+    <Projectile id="8">
+      <ObjectId>Green Star</ObjectId>
+      <Damage>110</Damage>
+      <Speed>60</Speed>
+      <LifetimeMS>6000</LifetimeMS>
+      <Boomerang />
+      <MultiHit />
+      <Size>130</Size>
+      <ConditionEffect duration="2">Hexed</ConditionEffect>
+    </Projectile>
+    <Projectile id="9">
+      <ObjectId>Blue Star</ObjectId>
+      <Damage>110</Damage>
+      <Speed>60</Speed>
+      <LifetimeMS>6000</LifetimeMS>
+      <Boomerang />
+      <MultiHit />
+      <Size>130</Size>
+      <ConditionEffect duration="2">Hexed</ConditionEffect>
+    </Projectile>
+    <Projectile id="10">
+      <ObjectId>Rainbow Baller</ObjectId>
+      <Damage>80</Damage>
+      <Speed>55</Speed>
+      <LifetimeMS>2500</LifetimeMS>
+      <MultiHit />
+      <Size>115</Size>
+      <ConditionEffect duration="2">Exposed</ConditionEffect>
+    </Projectile>
+    <Projectile id="11">
+      <ObjectId>Fireball</ObjectId>
+      <Damage>60</Damage>
+      <Speed>40</Speed>
+      <LifetimeMS>5000</LifetimeMS>
+      <Size>120</Size>
+      <Boomerang />
+      <MultiHit />
+      <ArmorPiercing />
+    </Projectile>
+    <Projectile id="12">
+      <ObjectId>Rainbow Magic Star Super</ObjectId>
+      <Damage>135</Damage>
+      <Speed>20</Speed>
+      <LifetimeMS>3000</LifetimeMS>
+      <Size>125</Size>
+      <MultiHit />
+      <Acceleration>30</Acceleration>
+      <AccelerationDelay>800</AccelerationDelay>
+      <SpeedClamp>80</SpeedClamp>
+    </Projectile>
+    <SoulboundDust threshold="0.002" prob="1" dustMin="5" dustMax="15" seasonalBonus="0.15">greenDust</SoulboundDust>
+  </Object>
   <!--@exalt Object id="Goblin Patriarch Villager" type="0x86f8" from="encounters" sha="9ef96d23" -->
   <!--@exalt Object id="Goblin Patriarch Fire" type="0x86fd" from="encounters" sha="14b675ce" -->
   <!--@exalt Object id="Goblin Patriarch Bomb" type="0x8702" from="encounters" sha="ede313c6" -->
-  <!--@exalt Object id="Bilgewater's Galleon" type="0x4ffb" from="encounters" sha="217f6702" -->
+  <Object id="Bilgewater's Galleon" type="0x4ffb">
+    <Enemy />
+    <Class>Character</Class>
+    <DisplayId>Bilgewater's Galleon</DisplayId>
+    <AnimatedTexture>
+      <File>Rookie_24x24</File>
+      <Index>11</Index>
+    </AnimatedTexture>
+    <PerRealmMax>1</PerRealmMax>
+    <HitSound>monster/stone_walls_death</HitSound>
+    <DeathSound>monster/flaming_skulls_death</DeathSound>
+    <CustomHitbox x="0" y="0" scale="2.0" />
+    <Size>220</Size>
+    <ShadowSize>100</ShadowSize>
+    <MaxHitPoints>90000</MaxHitPoints>
+    <Defense>70</Defense>
+    <Exp>25000</Exp>
+    <BXP>75000</BXP>
+    <Encounter terrain="ShipWreck" aliveMax="1" />
+    <Color>0x8F04A8</Color>
+    <MinimapIcon piece="Boss" />
+    <Flying />
+    <Hero />
+    <RealmScore>2000</RealmScore>
+    <TrackLoot />
+    <Level>20</Level>
+    <Quest />
+    <HealthBarBoss />
+    <God />
+    <StasisImmune />
+    <StunImmune />
+    <ParalyzeImmune />
+    <PetrifyImmune />
+    <NoCollisionWhenMovement />
+    <KeepDamageRecord />
+    <AlwaysPositiveHealth />
+    <Labels>ENEMY,ENCOUNTER,QUEST,ADEPT_ENCOUNTER</Labels>
+    <Projectile id="0">
+      <ObjectId>Cannonball</ObjectId>
+      <Damage>100</Damage>
+      <Speed>60</Speed>
+      <Size>110</Size>
+      <LifetimeMS>5000</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="5">Exposed</ConditionEffect>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Giant Cannonball</ObjectId>
+      <Damage>140</Damage>
+      <Speed>45</Speed>
+      <Size>160</Size>
+      <LifetimeMS>6650</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="1.5">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="2">
+      <ObjectId>Bilgewater Cannonball Skull S</ObjectId>
+      <Damage>100</Damage>
+      <Speed>80</Speed>
+      <Size>90</Size>
+      <LifetimeMS>6700</LifetimeMS>
+      <MultiHit />
+      <Acceleration>-15</Acceleration>
+      <AccelerationDelay>0</AccelerationDelay>
+      <SpeedClamp>35</SpeedClamp>
+      <ConditionEffect duration="3">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="3">
+      <ObjectId>O3 Battleaxe MRot</ObjectId>
+      <Damage>80</Damage>
+      <Speed>0</Speed>
+      <Size>200</Size>
+      <LifetimeMS>20000</LifetimeMS>
+      <MultiHit />
+      <Parametric />
+      <Magnitude>15</Magnitude>
+      <ArmorPiercing />
+    </Projectile>
+    <Projectile id="4">
+      <ObjectId>Bilgewater Cannonball Skull Red</ObjectId>
+      <Damage>160</Damage>
+      <Speed>80</Speed>
+      <Size>170</Size>
+      <LifetimeMS>3800</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="4">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="5">
+      <ObjectId>Bilgewater Cannonball Skull</ObjectId>
+      <Damage>120</Damage>
+      <Speed>80</Speed>
+      <Size>150</Size>
+      <LifetimeMS>3800</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="4">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="6">
+      <ObjectId>MV Warning Projectile</ObjectId>
+      <Damage>0</Damage>
+      <Speed>85</Speed>
+      <Size>200</Size>
+      <LifetimeMS>3600</LifetimeMS>
+      <MultiHit />
+    </Projectile>
+    <Effect cooldown="0.2" particle="SwirlingMist">XMLEffect</Effect>
+    <SoulboundDust threshold="0.002" prob="1" dustMin="5" dustMax="15" seasonalBonus="0.15">redDust</SoulboundDust>
+  </Object>
   <!--@exalt Object id="Galleon Shoot Helper A" type="0x518b" from="encounters" sha="70d64674" -->
   <!--@exalt Object id="Galleon Shoot Helper B" type="0x51b4" from="encounters" sha="4bcf68ac" -->
   <!--@exalt Object id="Galleon Parrot" type="0x420b" from="encounters" sha="f869b616" -->
@@ -95,12 +370,278 @@
   <!--@exalt Object id="Ravenous Rot Path" type="0x4260" from="encounters" sha="0acd0aac" -->
   <!--@exalt Object id="Ravenous Rot Overgrowth" type="0x4261" from="encounters" sha="f320a6b6" -->
   <!--@exalt Object id="Ravenous Rot Target" type="0x4262" from="encounters" sha="a37f9743" -->
-  <!--@exalt Object id="Skeletal Centipede" type="0x86bd" from="encounters" sha="ffa7373f" -->
-  <!--@exalt Object id="Skeletal Centipede Regular Segment" type="0x86be" from="encounters" sha="7b5b6d58" -->
-  <!--@exalt Object id="Skeletal Centipede Segment A" type="0x86bf" from="encounters" sha="6f173c9b" -->
-  <!--@exalt Object id="Skeletal Centipede Segment B" type="0x86c0" from="encounters" sha="47e8c802" -->
-  <!--@exalt Object id="Skeletal Centipede Segment C" type="0x86c1" from="encounters" sha="bed3be9b" -->
-  <!--@exalt Object id="Skeletal Centipede Tail" type="0x86c2" from="encounters" sha="3519bbf2" -->
+  <Object id="Skeletal Centipede" type="0x86bd">
+    <Enemy />
+    <Class>Character</Class>
+    <DisplayId>Skeletal Centipede</DisplayId>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>72</Index>
+    </AnimatedTexture>
+    <HitSound>monster/skeletons_hit</HitSound>
+    <DeathSound>monster/skeletons_death</DeathSound>
+    <CustomHitbox x="0" y="0" scale="2.0" />
+    <Size>170</Size>
+    <ShadowSize>100</ShadowSize>
+    <MaxHitPoints>135000</MaxHitPoints>
+    <Defense>50</Defense>
+    <Exp>60000</Exp>
+    <BXP>180000</BXP>
+    <Encounter terrain="SanguineForest" aliveMax="1" />
+    <Color>0x8F04A8</Color>
+    <MinimapIcon piece="Boss" />
+    <Hero />
+    <RealmScore>3000</RealmScore>
+    <TrackLoot />
+    <Level>20</Level>
+    <Quest />
+    <HealthBarBoss />
+    <God />
+    <StasisImmune />
+    <ParalyzeImmune />
+    <PetrifyImmune />
+    <SlowImmune />
+    <StunImmune />
+    <AlwaysPositiveHealth />
+    <KeepDamageRecord />
+    <Labels>ENEMY,ENCOUNTER,QUEST,VETERAN_ENCOUNTER</Labels>
+    <Projectile id="0">
+      <ObjectId>White Shard Bolt</ObjectId>
+      <Damage>120</Damage>
+      <Speed>80</Speed>
+      <Size>150</Size>
+      <LifetimeMS>2500</LifetimeMS>
+      <ConditionEffect duration="4">Exposed</ConditionEffect>
+      <MultiHit />
+      <ArmorPiercing />
+      <PassesCover />
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>O3 White Big Missile</ObjectId>
+      <Damage>180</Damage>
+      <Speed>65</Speed>
+      <Size>160</Size>
+      <LifetimeMS>2000</LifetimeMS>
+      <MultiHit />
+      <PassesCover />
+    </Projectile>
+    <Projectile id="2">
+      <ObjectId>SulfW Thornier Thorn</ObjectId>
+      <Damage>130</Damage>
+      <Speed>90</Speed>
+      <Size>160</Size>
+      <LifetimeMS>2200</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="2">Slowed</ConditionEffect>
+    </Projectile>
+    <SoulboundDust threshold="0.002" prob="1" dustMin="5" dustMax="15" seasonalBonus="0.15">purpleDust</SoulboundDust>
+  </Object>
+  <Object id="Skeletal Centipede Regular Segment" type="0x86be">
+    <DisplayId>Skeletal Centipede</DisplayId>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>75</Index>
+    </AnimatedTexture>
+    <HitSound>monster/skeletons_hit</HitSound>
+    <DeathSound>monster/skeletons_death</DeathSound>
+    <Size>130</Size>
+    <Invincible />
+  </Object>
+  <Object id="Skeletal Centipede Segment A" type="0x86bf">
+    <DisplayId>Skeletal Centipede</DisplayId>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>75</Index>
+    </AnimatedTexture>
+    <HitSound>monster/skeletons_hit</HitSound>
+    <DeathSound>monster/skeletons_death</DeathSound>
+    <CustomHitbox x="0" y="0" scale="2.0" />
+    <Size>130</Size>
+    <AlwaysPositiveHealth />
+    <StasisImmune />
+    <ParalyzeImmune />
+    <PetrifyImmune />
+    <MaxHitPoints>12000</MaxHitPoints>
+    <Defense>30</Defense>
+    <Exp>0</Exp>
+    <BXP>0</BXP>
+    <Projectile id="0">
+      <ObjectId>HArcher ST Quiver Proj</ObjectId>
+      <Damage>180</Damage>
+      <Speed>45</Speed>
+      <Size>150</Size>
+      <LifetimeMS>3500</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="0.5">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>HArcher ST Quiver Proj</ObjectId>
+      <Damage>180</Damage>
+      <Speed>55</Speed>
+      <Size>140</Size>
+      <LifetimeMS>2800</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="0.5">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="2">
+      <ObjectId>HArcher ST Quiver Proj</ObjectId>
+      <Damage>180</Damage>
+      <Speed>65</Speed>
+      <Size>130</Size>
+      <LifetimeMS>2400</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="0.5">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="3">
+      <ObjectId>HArcher ST Quiver Proj</ObjectId>
+      <Damage>180</Damage>
+      <Speed>75</Speed>
+      <Size>120</Size>
+      <LifetimeMS>2000</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="0.5">Slowed</ConditionEffect>
+    </Projectile>
+  </Object>
+  <Object id="Skeletal Centipede Segment B" type="0x86c0">
+    <DisplayId>Skeletal Centipede</DisplayId>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>75</Index>
+    </AnimatedTexture>
+    <HitSound>monster/skeletons_hit</HitSound>
+    <DeathSound>monster/skeletons_death</DeathSound>
+    <CustomHitbox x="0" y="0" scale="2.0" />
+    <Size>130</Size>
+    <AlwaysPositiveHealth />
+    <StasisImmune />
+    <ParalyzeImmune />
+    <PetrifyImmune />
+    <MaxHitPoints>12000</MaxHitPoints>
+    <Defense>30</Defense>
+    <Exp>0</Exp>
+    <BXP>0</BXP>
+    <Projectile id="0">
+      <ObjectId>HArcher ST Quiver Proj</ObjectId>
+      <Damage>180</Damage>
+      <Speed>45</Speed>
+      <Size>150</Size>
+      <LifetimeMS>3500</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="0.5">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>HArcher ST Quiver Proj</ObjectId>
+      <Damage>180</Damage>
+      <Speed>55</Speed>
+      <Size>140</Size>
+      <LifetimeMS>2800</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="0.5">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="2">
+      <ObjectId>HArcher ST Quiver Proj</ObjectId>
+      <Damage>180</Damage>
+      <Speed>65</Speed>
+      <Size>130</Size>
+      <LifetimeMS>2400</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="0.5">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="3">
+      <ObjectId>HArcher ST Quiver Proj</ObjectId>
+      <Damage>180</Damage>
+      <Speed>75</Speed>
+      <Size>120</Size>
+      <LifetimeMS>2000</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="0.5">Slowed</ConditionEffect>
+    </Projectile>
+  </Object>
+  <Object id="Skeletal Centipede Segment C" type="0x86c1">
+    <DisplayId>Skeletal Centipede</DisplayId>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>75</Index>
+    </AnimatedTexture>
+    <HitSound>monster/skeletons_hit</HitSound>
+    <DeathSound>monster/skeletons_death</DeathSound>
+    <CustomHitbox x="0" y="0" scale="2.0" />
+    <Size>130</Size>
+    <AlwaysPositiveHealth />
+    <StasisImmune />
+    <ParalyzeImmune />
+    <PetrifyImmune />
+    <MaxHitPoints>12000</MaxHitPoints>
+    <Defense>30</Defense>
+    <Exp>0</Exp>
+    <BXP>0</BXP>
+    <Projectile id="0">
+      <ObjectId>HArcher ST Quiver Proj</ObjectId>
+      <Damage>180</Damage>
+      <Speed>45</Speed>
+      <Size>150</Size>
+      <LifetimeMS>3500</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="0.5">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>HArcher ST Quiver Proj</ObjectId>
+      <Damage>180</Damage>
+      <Speed>55</Speed>
+      <Size>140</Size>
+      <LifetimeMS>2800</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="0.5">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="2">
+      <ObjectId>HArcher ST Quiver Proj</ObjectId>
+      <Damage>180</Damage>
+      <Speed>65</Speed>
+      <Size>130</Size>
+      <LifetimeMS>2400</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="0.5">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="3">
+      <ObjectId>HArcher ST Quiver Proj</ObjectId>
+      <Damage>180</Damage>
+      <Speed>75</Speed>
+      <Size>120</Size>
+      <LifetimeMS>2000</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="0.5">Slowed</ConditionEffect>
+    </Projectile>
+  </Object>
+  <Object id="Skeletal Centipede Tail" type="0x86c2">
+    <DisplayId>Skeletal Centipede</DisplayId>
+    <Enemy />
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>78</Index>
+    </AnimatedTexture>
+    <HitSound>monster/skeletons_hit</HitSound>
+    <DeathSound>monster/skeletons_death</DeathSound>
+    <Size>130</Size>
+    <Invincible />
+    <Projectile id="0">
+      <ObjectId>O3 White Wheel MRot</ObjectId>
+      <Damage>160</Damage>
+      <Speed>6</Speed>
+      <Size>80</Size>
+      <LifetimeMS>3000</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="2">Slowed</ConditionEffect>
+    </Projectile>
+  </Object>
   <!--@exalt Object id="Skeletal Centipede Anchor" type="0x86cb" from="encounters" sha="ddf24303" -->
   <!--@exalt Object id="Aerial Warship" type="0xc783" from="encounters" sha="5c7b43e0" -->
   <!--@exalt Object id="Aerial Warship Anchor" type="0xc782" from="encounters" sha="b9856b6b" -->
@@ -111,7 +652,253 @@
   <!--@exalt Object id="Corrupted Bramblethorn Bud" type="0xc788" from="encounters" sha="8c8b833f" -->
   <!--@exalt Object id="Ancient Kaiju" type="0x86fe" from="encounters" sha="7ac8c96c" -->
   <!--@exalt Object id="Ancient Kaiju Explosion" type="0x8703" from="encounters" sha="6e9adf73" -->
-  <!--@exalt Object id="Flying Behemoth" type="0x5108" from="encounters" sha="e84137b9" -->
+  <Object id="Flying Behemoth" type="0x5108">
+    <Enemy />
+    <Class>Character</Class>
+    <DisplayId>Flying Behemoth</DisplayId>
+    <AnimatedTexture>
+      <File>Rookie_24x24</File>
+      <Index>6</Index>
+    </AnimatedTexture>
+    <HitSound>monster/dragons_hit</HitSound>
+    <DeathSound>monster/dragons_death</DeathSound>
+    <CustomHitbox x="0" y="0" scale="2.0" />
+    <Size>160</Size>
+    <ShadowSize>100</ShadowSize>
+    <MaxHitPoints>120000</MaxHitPoints>
+    <Defense>60</Defense>
+    <Exp>60000</Exp>
+    <BXP>180000</BXP>
+    <Encounter terrain="Carboniferous" aliveMax="1" />
+    <Color>0x8F04A8</Color>
+    <MinimapIcon piece="Boss" />
+    <PerRealmMax>1</PerRealmMax>
+    <Flying />
+    <RealmScore>3000</RealmScore>
+    <TrackLoot />
+    <Level>20</Level>
+    <Quest />
+    <HealthBarBoss />
+    <God />
+    <StasisImmune />
+    <StunImmune />
+    <ParalyzeImmune />
+    <PetrifyImmune />
+    <DazedImmune />
+    <AlwaysPositiveHealth />
+    <KeepDamageRecord />
+    <Labels>ENEMY,ENCOUNTER,QUEST,VETERAN_ENCOUNTER</Labels>
+    <Projectile id="0">
+      <ObjectId>Deadwater Bartholomew Feather</ObjectId>
+      <Damage>140</Damage>
+      <Speed>70</Speed>
+      <Size>130</Size>
+      <LifetimeMS>2900</LifetimeMS>
+      <MultiHit />
+      <ConditionEffect duration="3">Exposed</ConditionEffect>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Colossal Dark Boomerang</ObjectId>
+      <Damage>60</Damage>
+      <Speed>5</Speed>
+      <Size>90</Size>
+      <LifetimeMS>6500</LifetimeMS>
+      <Acceleration>-5</Acceleration>
+      <AccelerationDelay>1000</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <ConditionEffect duration="4" target="1">Stasis</ConditionEffect>
+    </Projectile>
+    <Projectile id="2">
+      <ObjectId>SulfW Thornier Thorn</ObjectId>
+      <Damage>90</Damage>
+      <Speed>25</Speed>
+      <Size>100</Size>
+      <LifetimeMS>1600</LifetimeMS>
+      <CircleTurnAngle>-15</CircleTurnAngle>
+      <CircleTurnDelay>800</CircleTurnDelay>
+      <MultiHit />
+      <ConditionEffect duration="2.5">Armor Broken</ConditionEffect>
+    </Projectile>
+    <Projectile id="3">
+      <ObjectId>SulfW Thornier Thorn</ObjectId>
+      <Damage>90</Damage>
+      <Speed>50</Speed>
+      <Size>110</Size>
+      <LifetimeMS>1600</LifetimeMS>
+      <CircleTurnAngle>-15</CircleTurnAngle>
+      <CircleTurnDelay>800</CircleTurnDelay>
+      <MultiHit />
+      <ConditionEffect duration="2.5">Armor Broken</ConditionEffect>
+    </Projectile>
+    <Projectile id="4">
+      <ObjectId>SulfW Thornier Thorn</ObjectId>
+      <Damage>90</Damage>
+      <Speed>75</Speed>
+      <Size>120</Size>
+      <LifetimeMS>1600</LifetimeMS>
+      <CircleTurnAngle>-15</CircleTurnAngle>
+      <CircleTurnDelay>800</CircleTurnDelay>
+      <MultiHit />
+      <ConditionEffect duration="2.5">Armor Broken</ConditionEffect>
+    </Projectile>
+    <Projectile id="5">
+      <ObjectId>SulfW Thornier Thorn</ObjectId>
+      <Damage>90</Damage>
+      <Speed>100</Speed>
+      <Size>130</Size>
+      <LifetimeMS>1600</LifetimeMS>
+      <CircleTurnAngle>-15</CircleTurnAngle>
+      <CircleTurnDelay>800</CircleTurnDelay>
+      <MultiHit />
+      <ConditionEffect duration="2.5">Armor Broken</ConditionEffect>
+    </Projectile>
+    <Projectile id="6">
+      <ObjectId>SulfW Thornier Thorn</ObjectId>
+      <Damage>90</Damage>
+      <Speed>25</Speed>
+      <Size>100</Size>
+      <LifetimeMS>1600</LifetimeMS>
+      <CircleTurnAngle>15</CircleTurnAngle>
+      <CircleTurnDelay>800</CircleTurnDelay>
+      <MultiHit />
+      <ConditionEffect duration="2.5">Armor Broken</ConditionEffect>
+    </Projectile>
+    <Projectile id="7">
+      <ObjectId>SulfW Thornier Thorn</ObjectId>
+      <Damage>90</Damage>
+      <Speed>50</Speed>
+      <Size>110</Size>
+      <LifetimeMS>1600</LifetimeMS>
+      <CircleTurnAngle>15</CircleTurnAngle>
+      <CircleTurnDelay>800</CircleTurnDelay>
+      <MultiHit />
+      <ConditionEffect duration="2.5">Armor Broken</ConditionEffect>
+    </Projectile>
+    <Projectile id="8">
+      <ObjectId>SulfW Thornier Thorn</ObjectId>
+      <Damage>90</Damage>
+      <Speed>75</Speed>
+      <Size>120</Size>
+      <LifetimeMS>1600</LifetimeMS>
+      <CircleTurnAngle>15</CircleTurnAngle>
+      <CircleTurnDelay>800</CircleTurnDelay>
+      <MultiHit />
+      <ConditionEffect duration="2.5">Armor Broken</ConditionEffect>
+    </Projectile>
+    <Projectile id="9">
+      <ObjectId>SulfW Thornier Thorn</ObjectId>
+      <Damage>90</Damage>
+      <Speed>100</Speed>
+      <Size>130</Size>
+      <LifetimeMS>1600</LifetimeMS>
+      <CircleTurnAngle>15</CircleTurnAngle>
+      <CircleTurnDelay>800</CircleTurnDelay>
+      <MultiHit />
+      <ConditionEffect duration="2.5">Armor Broken</ConditionEffect>
+    </Projectile>
+    <Projectile id="10">
+      <ObjectId>MV Warning Projectile</ObjectId>
+      <Damage>0</Damage>
+      <Speed>100</Speed>
+      <Size>200</Size>
+      <LifetimeMS>800</LifetimeMS>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="11">
+      <ObjectId>MV Leaf Scythe</ObjectId>
+      <Damage>65</Damage>
+      <Speed>50</Speed>
+      <Size>110</Size>
+      <LifetimeMS>4000</LifetimeMS>
+      <MultiHit />
+      <ArmorPiercing />
+    </Projectile>
+    <Projectile id="12">
+      <ObjectId>LOD White Blast</ObjectId>
+      <Damage>160</Damage>
+      <Speed>65</Speed>
+      <Size>125</Size>
+      <LifetimeMS>3000</LifetimeMS>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="13">
+      <ObjectId>LOD White Shot</ObjectId>
+      <Damage>90</Damage>
+      <Speed>30</Speed>
+      <Size>110</Size>
+      <LifetimeMS>5000</LifetimeMS>
+      <ArmorPiercing />
+      <Acceleration>10</Acceleration>
+      <AccelerationDelay>500</AccelerationDelay>
+      <SpeedClamp>55</SpeedClamp>
+      <ConditionEffect duration="1.5">Sick</ConditionEffect>
+    </Projectile>
+    <Projectile id="14">
+      <ObjectId>Corsair Crab Claw</ObjectId>
+      <Damage>120</Damage>
+      <Speed>55</Speed>
+      <Size>250</Size>
+      <LifetimeMS>4500</LifetimeMS>
+      <ArmorPiercing />
+      <Wavy />
+      <Acceleration>-35</Acceleration>
+      <AccelerationDelay>2000</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <ConditionEffect duration="1.6">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="15">
+      <ObjectId>Corsair Crab Orb</ObjectId>
+      <Damage>60</Damage>
+      <Speed>55</Speed>
+      <Size>130</Size>
+      <LifetimeMS>4500</LifetimeMS>
+      <ArmorPiercing />
+      <Wavy />
+      <Acceleration>-35</Acceleration>
+      <AccelerationDelay>1500</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <ConditionEffect duration="1.6">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="16">
+      <ObjectId>Corsair Crab Orb</ObjectId>
+      <Damage>60</Damage>
+      <Speed>55</Speed>
+      <Size>130</Size>
+      <LifetimeMS>4500</LifetimeMS>
+      <ArmorPiercing />
+      <Wavy />
+      <Acceleration>-35</Acceleration>
+      <AccelerationDelay>1000</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <ConditionEffect duration="1.6">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="17">
+      <ObjectId>Corsair Crab Orb</ObjectId>
+      <Damage>60</Damage>
+      <Speed>55</Speed>
+      <Size>130</Size>
+      <LifetimeMS>4500</LifetimeMS>
+      <ArmorPiercing />
+      <Wavy />
+      <Acceleration>-35</Acceleration>
+      <AccelerationDelay>500</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+    </Projectile>
+    <Projectile id="18">
+      <ObjectId>Corsair Crab Orb</ObjectId>
+      <Damage>60</Damage>
+      <Speed>55</Speed>
+      <Size>130</Size>
+      <LifetimeMS>4500</LifetimeMS>
+      <ArmorPiercing />
+      <Wavy />
+      <Acceleration>-35</Acceleration>
+      <AccelerationDelay>0</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <ConditionEffect duration="1.6">Slowed</ConditionEffect>
+    </Projectile>
+    <SoulboundDust threshold="0.002" prob="1" dustMin="3" dustMax="7" seasonalBonus="0.15">purpleDust</SoulboundDust>
+  </Object>
   <!--@exalt Object id="Flying Behemoth Egg" type="0x513f" from="encounters" sha="251f753d" -->
   <!--@exalt Object id="Flying Behemoth Tornado" type="0x4225" from="encounters" sha="21b6f113" -->
   <!--@exalt Object id="Flying Behemoth Egg Helper" type="0x51b3" from="encounters" sha="a3526e60" -->
@@ -223,4 +1010,4 @@
   <!--@exalt Object id="White Big Spinner" type="0x6575" from="crystalCaveObjects" sha="d551d19b" -->
   <!--@exalt Object id="steamworks Spinning Wrench" type="0xc0c9" from="steamworksObjects" sha="ea2ad42e" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

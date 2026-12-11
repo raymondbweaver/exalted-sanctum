@@ -342,7 +342,7 @@ namespace ExaltedSanctum.Game
 
         public void DrawPetScreens(WorldObject me)
         {
-            if (!petsOpen && !wardrobeOpen && evolved == null && !yardInfoOpen) return;
+            if (!petsOpen && !wardrobeOpen && !releaseOpen && evolved == null && !yardInfoOpen) return;
             if (me == null || AreaName != "Pet Yard") { petsOpen = wardrobeOpen = releaseOpen = choosePetOpen = yardUpgradeOpen = yardInfoOpen = false; evolved = null; fuseWarning = null; return; }
             var e = Event.current;
             petScreenMe = me;
@@ -377,7 +377,7 @@ namespace ExaltedSanctum.Game
                     MenuUi.Text(new Rect(0f, MenuUi.H - 30f, MenuUi.W, 22f), petMessage, 16f, petMessageOk ? new Color32(0x91, 0xFF, 0x00, 255) : new Color(1f, 0.3f, 0.3f), TextAnchor.MiddleCenter);
             }
             DrawPurchase(me, e, held);
-            if ((e.type == EventType.MouseDown || e.type == EventType.ScrollWheel) && (petsOpen || wardrobeOpen || evolved != null || yardInfoOpen)) e.Use();
+            if ((e.type == EventType.MouseDown || e.type == EventType.ScrollWheel) && (petsOpen || wardrobeOpen || releaseOpen || evolved != null || yardInfoOpen)) e.Use();
             GUI.matrix = saved;
         }
 
@@ -795,4 +795,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

@@ -38,7 +38,7 @@ namespace server.friends
         protected override void HandleRequest()
         {
             string target = (NameValueCollection["targetName"] ?? "").Trim();
-            if (target.Length == 0 || target.Length > 20) { WriteError("Player not found."); return; }
+            if (target.Length == 0 || target.Length > 20) { WriteError(Database.FriendNotFound); return; }
             using (var db = new Database(Program.Settings.GetValue("conn")))
             {
                 var acc = ResolveAccount(db);
@@ -80,4 +80,4 @@ namespace server.friends
         protected override string Act(Database db, Account acc, string targetName) { return db.RemoveFriend(acc, targetName); }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

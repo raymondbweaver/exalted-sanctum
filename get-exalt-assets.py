@@ -493,8 +493,22 @@ def pic_build_sheet(entries, client, cell=0, over=0, bottom=False):
     return sheet
 
 
-def pic_cut_frame(frame, client, reach=False, mask=False):
-    """A frame twice as wide as tall is a swing: the body in the left half, the weapon's reach in the right."""
+def pic_padded(image):
+    """A 2:1 frame with nothing in its right half: a body padded to its swing's width."""
+    return image.width == image.height * 2 and image.crop((image.width // 2, 0, image.width, image.height)).getbbox() is None
+
+
+def pic_body_width(frame, client):
+    """How wide a character's body is, from its standing frame."""
+    image = client.cut(frame)
+    return image.width // 2 if pic_padded(image) else image.width
+
+
+def pic_cut_frame(frame, client, reach=False, mask=False, body=None, swing_rule=None):
+    """A swing: the body in the left half, the weapon's reach in the right. The sheets pulled before #2245 call every frame twice as
+    wide as tall one; swing_rule 'body' is pull_sprites.cut_frame's rule since then (#2257): a frame twice as wide as the body is
+    one, and without a body a 2:1 frame is one unless it is a standing frame drawn in its right half (OT Marlin's bill, the 16x8
+    sheets' bodies)."""
     if mask:
         if 'mask' not in frame:
             return None
@@ -502,32 +516,51 @@ def pic_cut_frame(frame, client, reach=False, mask=False):
         image = client.atlas(PIC_MASK_ATLAS).crop((x, y, x + w, y + h))
     else:
         image = client.cut(frame)
-    if image.width == image.height * 2:
-        left = image.height if reach else 0
-        image = image.crop((left, 0, left + image.height, image.height))
+    if swing_rule != 'body':
+        swing = image.width == image.height * 2
+        half = image.height
+    else:
+        if body:
+            swing = frame['rect'][2] == 2 * body
+        else:
+            swing = image.width == image.height * 2 and (frame['action'] != 0 or pic_padded(client.cut(frame)))
+        half = image.width // 2
+    if swing:
+        left = half if reach else 0
+        image = image.crop((left, 0, left + half, image.height))
     elif reach:
         return None
     return image
 
 
-def pic_same(a, b):
-    return a.size == b.size and not ImageChops.difference(a, b).getbbox()
+def pic_same(a, b, colour=False):
+    """Two frames alike. The sheets pulled before #2245 compared the alpha channel only (a bare getbbox on a difference);
+    colour compares as pull_sprites.same does now."""
+    if a.size != b.size:
+        return False
+    if not colour:
+        return not ImageChops.difference(a, b).getbbox()
+    shown = lambda i: Image.composite(i.convert('RGBA'), Image.new('RGBA', i.size, (0, 0, 0, 0)),
+                                      i.convert('RGBA').getchannel('A').point(lambda v: 255 if v else 0))
+    return not ImageChops.difference(shown(a), shown(b)).getbbox(alpha_only=False)
 
 
-def pic_char_cells(frames, client, mask=False):
+def pic_char_cells(frames, client, mask=False, swing_rule=None):
     """The seven cells of each direction: stand, three walk frames, attack 1, attack 2 and its reach. A walk that starts with
-    the standing frame loses it, as pull_sprites did (the client puts it back)."""
+    the standing frame loses it, as pull_sprites did (the client puts it back). swing_rule: see pic_cut_frame."""
     rows = []
+    body_rule = swing_rule == 'body'
     for direction in PIC_DIRECTIONS:
         row = [f for f in frames if f['dir'] == direction]
         if not row:
             continue
         pick = lambda action: [f for f in row if f['action'] == action]
         stand, walk, attack = pick(0), pick(1), pick(2)
-        if stand and len(walk) > 2 and pic_same(client.cut(stand[0]), client.cut(walk[0])):
+        if stand and len(walk) > 2 and pic_same(client.cut(stand[0]), client.cut(walk[0]), body_rule):
             walk = walk[1:]
         walk = (walk + [None] * 3)[:3]
-        cut = lambda f, reach=False: pic_cut_frame(f, client, reach, mask)
+        body = pic_body_width(stand[0], client) if stand and body_rule else None
+        cut = lambda f, reach=False: pic_cut_frame(f, client, reach, mask, body, swing_rule)
         cells = [cut(f) if f else None for f in [stand[0] if stand else None] + walk]
         cells.append(cut(attack[0]) if attack else None)
         cells += [cut(attack[1]), cut(attack[1], True)] if len(attack) > 1 else [None, None]
@@ -555,10 +588,10 @@ def pic_split_parts(base, frames_by_index, client):
     return parts
 
 
-def pic_build_char_sheet(frames_by_index, client, mask=False, cell=0, centre=False):
+def pic_build_char_sheet(frames_by_index, client, mask=False, cell=0, centre=False, swing_rule=None):
     """One block of 7 cells x directions per character, blocks side by side once a column would be too tall. A frame stands
     bottom-centre in its cell; the sheets pulled before #565 centred it (centre). A mask sheet gets its colour sheet's cell."""
-    characters = {i: pic_char_cells(f, client, mask) for i, f in frames_by_index.items()}
+    characters = {i: pic_char_cells(f, client, mask, swing_rule) for i, f in frames_by_index.items()}
     if cell:
         # a few mask rects are bigger than their frame: cut to the cell
         characters = {i: [[c.crop((0, 0, cell, cell)) if c and max(c.size) > cell else c for c in row] for row in rows]
@@ -589,10 +622,10 @@ def pic_char_sheets(client, recipe):
                 break
         else:
             return None, None, 0
-    sheet, cell = pic_build_char_sheet(frames, client, centre=recipe.get('centre', False))
+    sheet, cell = pic_build_char_sheet(frames, client, centre=recipe.get('centre', False), swing_rule=recipe.get('swing'))
     mask = None
     if any('mask' in f for fs in frames.values() for f in fs):
-        mask = pic_build_char_sheet(frames, client, True, cell, recipe.get('centre', False))[0]
+        mask = pic_build_char_sheet(frames, client, True, cell, recipe.get('centre', False), recipe.get('swing'))[0]
     return sheet, mask, cell
 
 
@@ -921,8 +954,11 @@ def pic_make_sheets(repo, client, files, keep, notes):
             part = [re.sub(r'(Big|Small)\d+$', '', name), name] if flag.startswith('size:') else None
             mask_rel = PIC_SHEETS + '/' + name + 'MaskEmbed_.png'
             mask_want = pic_repo_bytes(repo, mask_rel)
-            for centre in (False, True):
+            # the sheets pulled before #2245 halve every 2:1 frame; the ones pulled since cut a swing by the body's width (#2257)
+            for centre, swing in ((False, None), (True, None), (False, 'body'), (True, 'body')):
                 recipe = {'kind': 'chars', 'source': source, 'part': part, 'centre': centre, 'grid': grid}
+                if swing:
+                    recipe['swing'] = swing
                 made = pic_produce(client, recipe)
                 if made is None:
                     break

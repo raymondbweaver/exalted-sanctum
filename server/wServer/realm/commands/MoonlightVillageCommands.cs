@@ -67,6 +67,7 @@ namespace wServer.realm.commands
                 if (all.Count == 1) b.AppendFormat("@{0:0.0},{1:0.0}", all[0].X, all[0].Y);
             }
             if (w.LanternStyle != "") b.AppendFormat(" lantern={0}", w.LanternStyle);
+            if (w.HelperSet != "") b.AppendFormat(" kset={0}", w.HelperSet);
             if (w.PhasesDone.Count > 0) b.AppendFormat(" done={0}", string.Join(",", w.PhasesDone).Replace(' ', '_'));
             player.SendInfo(b.ToString());
             return true;
@@ -75,4 +76,4 @@ namespace wServer.realm.commands
 
 }
 #endif
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

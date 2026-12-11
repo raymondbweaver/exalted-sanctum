@@ -570,7 +570,7 @@ namespace ExaltedSanctum.Game
 
         private void HitEffect(Vector2 at, Color32[] pix, ObjectInfo blood, float size, int count, float angle, float speed)
         {
-            if (pix.Length == 0 || Options.Bool("noParticles", false)) return;
+            if (pix.Length == 0) return;
             var back = new Vector2(Mathf.Cos(angle + Mathf.PI), Mathf.Sin(angle + Mathf.PI)) * (speed / 600f);
             for (int i = 0; i < count; i++)
                 world.Fx.Fleck(at, size, 0.2f + 0.1f * Random.value, Pick(pix, blood), back + new Vector2(Random.value - 0.5f, Random.value - 0.5f) * 0.4f);
@@ -578,14 +578,20 @@ namespace ExaltedSanctum.Game
 
         private void ExplosionEffect(Vector2 at, Color32[] pix, ObjectInfo blood, float size, int count)
         {
-            if (pix.Length == 0 || Options.Bool("noParticles", false)) return;
+            if (pix.Length == 0) return;
+            bool low = Particles.LowQuality;
+            if (low) count = 2;
             for (int i = 0; i < count; i++)
-                world.Fx.Fleck(at, size, 0.2f + 0.1f * Random.value, Pick(pix, blood), new Vector2(Random.value - 0.5f, Random.value - 0.5f) * 8f);
+                world.Fx.Fleck(at, size, low ? 0.05f + 0.1f * Random.value : 0.2f + 0.1f * Random.value, Pick(pix, blood), new Vector2(Random.value - 0.5f, Random.value - 0.5f) * 8f);
         }
+
+        public const string NoEnemyParticlesOption = "noEnemyParticles", NoPlayerHitParticlesOption = "noPlayerHitParticles";
 
         public void DamageEffect(WorldObject target, bool killed, bool byShot, float shotAngle, float shotSpeed)
         {
             if (target == null) return;
+            bool player = target.Info != null && target.Info.IsPlayer;
+            if (Options.Bool(player ? NoPlayerHitParticlesOption : NoEnemyParticlesOption, false)) return;
             var pix = ColoursOf(target);
             float size = WorldView.SizePercent(target);
             if (killed) ExplosionEffect(target.Position, pix, target.Info, size, 30);
@@ -663,7 +669,7 @@ namespace ExaltedSanctum.Game
             foreach (var e in world.Objects)
             {
                 int stacks;
-                if (e.Info == null || !e.Info.IsEnemy || !e.Stats.TryGetValue(StatsType.HexStacks, out stacks) || stacks <= 0) continue;
+                if (e.Info == null || !e.Info.IsEnemy || e.Unseen || !e.Stats.TryGetValue(StatsType.HexStacks, out stacks) || stacks <= 0) continue;
                 var tex = ExaltUi.Tex(HexSprite(stacks));
                 if (tex == null) continue;
                 var sc = DrunkBlur.Project(cam, WorldView.ToWorld(e.Position) + WorldView.Up * 0.4f);
@@ -690,7 +696,7 @@ namespace ExaltedSanctum.Game
             var cells = statusCells;
             foreach (var e in world.Objects)
             {
-                if (e.Info == null || e.Dead || !(e.Info.IsEnemy || e.Info.IsPlayer)) continue;
+                if (e.Info == null || e.Dead || e.Unseen || !(e.Info.IsEnemy || e.Info.IsPlayer)) continue;
                 int fx, fx2;
                 e.Stats.TryGetValue(StatsType.Effects, out fx); e.Stats.TryGetValue(StatsType.Effects2, out fx2);
                 if (fx == 0 && fx2 == 0) continue;
@@ -954,7 +960,7 @@ namespace ExaltedSanctum.Game
             }
             if (found)
             {
-                if (art.Texture.IsValid) { sp = sheets.Get(art.Texture.Sheet, art.Texture.Index); artHeight = sheets.Height(art.Texture.Sheet, art.Texture.Index); }
+                if (art.Texture.IsValid) { sp = sheets.Get(art.Texture); artHeight = sheets.Height(art.Texture.Sheet, art.Texture.Index); }
                 b.Spin = art.Rotation; b.Correction = art.AngleCorrection * 45f;
             }
             if (b.Go == null)
@@ -1110,7 +1116,9 @@ namespace ExaltedSanctum.Game
         {
             int fx;
             e.Stats.TryGetValue(StatsType.Effects, out fx);
-            return (e.Info != null && e.Info.Immune) || (fx & (FxInvincible | FxStasis)) != 0;
+            bool unseen = e.Info != null && e.Info.Invincible &&
+                WorldView.SizePercent(e) <= 0f;
+            return (e.Info != null && e.Info.Immune) || unseen || (fx & (FxInvincible | FxStasis)) != 0;
         }
 
         internal WorldObject FindHit(Vector2 at, ProjectileInfo shot, HashSet<int> skip)
@@ -1197,6 +1205,15 @@ namespace ExaltedSanctum.Game
             AudioManager.Play(e.Info.HitSound);
         }
 
+        public System.Action PetStasisHit;
+
+        internal static bool CarriesPetStasis(ProjectileInfo p)
+        {
+            if (p == null) return false;
+            foreach (var e in p.Effects) if (e.Key == "Stasis") return true;
+            return false;
+        }
+
         private bool HitMe(Bullet b)
         {
             if (host.Me == null || b.Hit.Contains(host.Me.Id)) return false;
@@ -1211,11 +1228,12 @@ namespace ExaltedSanctum.Game
                 DamageEffect(host.Me, false, true, b.Angle, b.Info.Speed);
             }
             host.Send(new PlayerHitPacket { BulletId = b.BulletId, ObjectId = b.OwnerId });
+            if (PetStasisHit != null && CarriesPetStasis(b.Info)) PetStasisHit();
             ShowHitOnMe(b);
             return true;
         }
 
-        private sealed class HitOnMe { public int OwnerId; public FloatingText Text; public int TextSerial; public int Amount; public bool Pierced; public float At; }
+        private struct HitOnMe { public int OwnerId; public FloatingText Text; public int TextSerial; public int Amount; public bool Pierced; public float At; }
         private readonly List<HitOnMe> hitsOnMe = new List<HitOnMe>();
 
         private void ShowHitOnMe(Bullet b)
@@ -1242,7 +1260,8 @@ namespace ExaltedSanctum.Game
 
         private bool AnswerHitOnMe(DamagePacket d)
         {
-            int i = hitsOnMe.FindIndex(h => h.OwnerId == d.ObjectId && Time.time - h.At <= HitOnMeWait);
+            int i = -1;
+            for (int j = 0; j < hitsOnMe.Count; j++) if (hitsOnMe[j].OwnerId == d.ObjectId && Time.time - hitsOnMe[j].At <= HitOnMeWait) { i = j; break; }
             if (i < 0) return false;
             var h = hitsOnMe[i];
             hitsOnMe.RemoveAt(i);
@@ -1282,7 +1301,7 @@ namespace ExaltedSanctum.Game
             for (int i = 0; i < all.Length; i++)
             {
                 var t = a.Frames[i].Textures.Count > 0 ? a.Frames[i].Textures[0] : art.Texture;
-                all[i] = t.IsValid ? sheets.Get(t.Sheet, t.Index) : null;
+                all[i] = sheets.Get(t);
                 if (all[i] == null) return null;
             }
             return all;
@@ -1470,6 +1489,7 @@ namespace ExaltedSanctum.Game
             if (e.Info == null || option == 3) return false;
             if (e.Info.IsPlayer) return e == me && option != 2;
             if (option == 1 || e.Info.HealthBar < 0) return false;
+            if (!e.Info.IsEnemy && e.Info.HealthBar <= 0) return false;
             if (e.Info.DrawOnGround) return false;
             if (Invisible(e)) return false;
             if (e.Info.IsEnemy && Invulnerable(e)) return false;
@@ -1481,8 +1501,7 @@ namespace ExaltedSanctum.Game
 
         internal static bool Invisible(WorldObject e)
         {
-            int fx;
-            return e.ClearPicture || WorldView.SizePercent(e) <= 0f || (e.Stats.TryGetValue(StatsType.Effects, out fx) && (fx & (1 << 12)) != 0);
+            return e.ClearPicture || WorldView.SizePercent(e) <= 0f;
         }
 
         private static bool HasInvincible(WorldObject e)
@@ -1512,7 +1531,7 @@ namespace ExaltedSanctum.Game
             foreach (var e in world.Objects)
             {
                 float k;
-                if (e.Dead) continue;
+                if (e.Dead || e.Unseen) continue;
                 bool hpBar = HasHpBar(e, host.Me, bars, out k);
                 int breath = 0;
                 bool breathBar = e == host.Me && e.Stats.TryGetValue(StatsType.OxygenBar, out breath);
@@ -1580,4 +1599,4 @@ namespace ExaltedSanctum.Game
     }
 
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

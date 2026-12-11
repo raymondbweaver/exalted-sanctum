@@ -7,7 +7,7 @@
     <Class>Character</Class>
 
     <AnimatedTexture>
-      <File>chars16x16dEncounters2</File><Index>37</Index>
+      <File>exaltChars16x16dEncounters2</File><Index>37</Index>
     </AnimatedTexture>
 
     <HitSound>monster/oryx_hit</HitSound>
@@ -504,7 +504,7 @@
     <Enemy />
 
     <AnimatedTexture>
-      <File>chars16x16dEncounters2</File><Index>38</Index>
+      <File>exaltChars16x16dEncounters2</File><Index>38</Index>
     </AnimatedTexture>
     <AltTexture id="1">
       <AnimatedTexture>
@@ -710,4 +710,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

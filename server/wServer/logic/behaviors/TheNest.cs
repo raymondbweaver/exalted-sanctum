@@ -169,6 +169,74 @@ namespace wServer.logic.behaviors
         }
     }
 
+    internal sealed class NestLitter
+    {
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Entity, NestLitter> Parents =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<Entity, NestLitter>();
+        private readonly List<Entity> kids = new List<Entity>();
+        private readonly int cap;
+        internal NestLitter Calm;
+        internal int Joint;
+
+        public NestLitter(int cap)
+        {
+            this.cap = cap;
+        }
+
+        internal int Alive
+        {
+            get
+            {
+                kids.RemoveAll(k => k.Owner == null);
+                return kids.Count;
+            }
+        }
+
+        internal List<Entity> Breed(Entity host, string name, int count, double x = double.NaN, double y = double.NaN)
+        {
+            var made = new List<Entity>();
+            if (host.Owner == null) return made;
+            int room = Joint > 0 && Calm != null ? Joint - Calm.Alive : int.MaxValue;
+            for (int i = 0, alive = Alive; i < count && alive < cap && alive < room; i++, alive++)
+            {
+                var e = NestFire.Make(host.Owner, name, double.IsNaN(x) ? host.X : x, double.IsNaN(y) ? host.Y : y);
+                kids.Add(e);
+                Parents.AddOrUpdate(e, this);
+                made.Add(e);
+            }
+            return made;
+        }
+
+        internal static void Became(Entity was, Entity now)
+        {
+            NestLitter litter;
+            if (!Parents.TryGetValue(was, out litter)) return;
+            litter.kids.Remove(was);
+            var to = litter.Calm ?? litter;
+            to.kids.Add(now);
+            Parents.AddOrUpdate(now, to);
+        }
+    }
+
+    internal class NestCalm : Behavior
+    {
+        private readonly string target;
+
+        public NestCalm(string target)
+        {
+            this.target = target;
+        }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            World w = host.Owner;
+            if (w == null) return;
+            Entity e = NestFire.Make(w, target, host.X, host.Y);
+            w.LeaveWorld(host);
+            NestLitter.Became(host, e);
+        }
+    }
+
     internal class KingBeeFight : Behavior
     {
         internal enum Phase { Asleep, Waking, One, ToTwo, Two, ToThree, Three, ToFour, Four, ToFive, Five, ToSix, Six, Seven, ToEight, Eight }
@@ -189,7 +257,10 @@ namespace wServer.logic.behaviors
             public int InvulnerableUntil, BroodAt = -1, HealNext, HatchedMs = -1;
             public bool Sealed, Brood;
             public int Players;
+            public readonly NestLitter SmallBees = new NestLitter(3), BlueBees = new NestLitter(4);
         }
+
+        private const double BreedReach = 20;
 
         internal static Fight Of(Entity host)
         {
@@ -327,9 +398,9 @@ namespace wServer.logic.behaviors
             NestFire.On(host, ConditionEffectIndex.StunImmune, true);
             NestFire.On(host, ConditionEffectIndex.Armored, true);
             f.Rhythms.Add(new NestRhythm(2000, 0, n => NestFire.On(host, ConditionEffectIndex.Armored, false)));
-            for (int i = 0; i < 4; i++) f.Bees.Add(NestFire.Make(host.Owner, "EH Blue Fat Bees", host.X, host.Y));
-            f.Rhythms.Add(new NestRhythm(0, 2000, n => { for (int i = 0; i < 3; i++) NestFire.Make(host.Owner, "EH Small Bees", host.X, host.Y); }));
-            f.Rhythms.Add(new NestRhythm(5000, 5000, n => f.Bees.Add(NestFire.Make(host.Owner, "EH Blue Fat Bees", host.X, host.Y))));
+            f.Bees.AddRange(f.BlueBees.Breed(host, "EH Blue Fat Bees", 4));
+            f.Rhythms.Add(new NestRhythm(0, 2000, n => { if (NestFire.Nearest(host, BreedReach) != null) f.SmallBees.Breed(host, "EH Small Bees", 3); }));
+            f.Rhythms.Add(new NestRhythm(5000, 5000, n => { if (NestFire.Nearest(host, BreedReach) != null) f.Bees.AddRange(f.BlueBees.Breed(host, "EH Blue Fat Bees", 1)); }));
             f.Rhythms.Add(new NestRhythm(0, 1000, n => NestFire.Aimed(host, time, BlueBig, 9, 128)));
             f.Rhythms.Add(new NestRhythm(1800, 200, n => NestFire.Fan(host, time, BlueSmall, 240 - 15 * (n % 8) + 120, 3, 120, turning: true)));
             f.Rhythms.Add(new NestRhythm(1800, 800, n => NestFire.Fan(host, time, BlueStasis, 270 + 165, 12, 30)));
@@ -650,13 +721,14 @@ namespace wServer.logic.behaviors
 
     internal class QueenHive : Behavior
     {
-        private sealed class Clock { public int Ms; public bool Fell; public NestRhythm Shots, Bees; }
+        private sealed class Clock { public int Ms; public bool Fell; public NestRhythm Shots, Bees; public readonly NestLitter Litter = new NestLitter(1); }
+        private const double BreedReach = 20;
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
             var c = new Clock();
             c.Shots = new NestRhythm(3000, 400, n => NestFire.Fan(host, time, 0, 240 - 10 * (n % 6) + 150, 6, 60));
-            c.Bees = new NestRhythm(0, 2000, n => NestFire.Make(host.Owner, "EH Small Bees", host.X, host.Y));
+            c.Bees = new NestRhythm(0, 2000, n => { if (NestFire.Nearest(host, BreedReach) != null) c.Litter.Breed(host, "EH Small Bees", 1); });
             state = c;
             NestFire.On(host, ConditionEffectIndex.Invulnerable, true);
             NestFire.Flash(host, host.ObjectDesc.ObjectId == "EH Queen Blue Hive" ? 0x0000ffu : host.ObjectDesc.ObjectId == "EH Queen Red Hive" ? 0xff0000u : 0xffff00u, 5, 3);
@@ -697,6 +769,7 @@ namespace wServer.logic.behaviors
             public double HomeX, HomeY;
             public readonly List<NestRhythm> Rhythms = new List<NestRhythm>();
             public readonly List<Entity> Helpers = new List<Entity>();
+            public readonly NestLitter Secret = new NestLitter(12);
             public bool Raged;
             public NestHealOver Heal;
             public int HealFrom;
@@ -798,11 +871,11 @@ namespace wServer.logic.behaviors
             string[] kinds = { "EH Secret Fat Bees", "EH Secret Red Fat Bees", "EH Secret Blue Fat Bees" };
             foreach (var s in Spots)
                 for (int i = 0; i < 3; i++)
-                    f.Helpers.Add(NestFire.Make(host.Owner, kinds[NestFire.Rand.Next(3)], f.HomeX + s[0], f.HomeY + s[1]));
+                    f.Helpers.AddRange(f.Secret.Breed(host, kinds[NestFire.Rand.Next(3)], 1, f.HomeX + s[0], f.HomeY + s[1]));
             f.Rhythms.Add(new NestRhythm(6000, 6000, n =>
             {
                 var s = Spots[NestFire.Rand.Next(Spots.Length)];
-                for (int i = 0; i < 3; i++) f.Helpers.Add(NestFire.Make(host.Owner, kinds[NestFire.Rand.Next(3)], f.HomeX + s[0], f.HomeY + s[1]));
+                for (int i = 0; i < 3; i++) f.Helpers.AddRange(f.Secret.Breed(host, kinds[NestFire.Rand.Next(3)], 1, f.HomeX + s[0], f.HomeY + s[1]));
             }));
             f.Rhythms.Add(new NestRhythm(5000, 5000, n =>
             {
@@ -961,7 +1034,12 @@ namespace wServer.logic.behaviors
             public Entity Hive;
             public readonly List<NestRhythm> Rhythms = new List<NestRhythm>();
             public NestRhythm Breed, Enraged;
+            public readonly NestLitter Small = new NestLitter(SmallCap), Killers = new NestLitter(KillerCap), Angered = new NestLitter(EnragedCap);
+            public Bee() { Angered.Calm = Killers; Angered.Joint = KillerCap + EnragedCap; }
         }
+
+        private const int SmallCap = 4, KillerCap = 5, EnragedCap = 2;
+        private const double BreedReach = 12;
 
         private const double RageReach = 12, FlySpeed = 10;
         private const double ChaseSpeed = 4.5, LungeSpeed = 9.8, LungeReach = 7.6, CloseIn = 3;
@@ -1074,7 +1152,7 @@ namespace wServer.logic.behaviors
                 NestFire.On(host, ConditionEffectIndex.Invulnerable, true);
                 NestFire.On(host, ConditionEffectIndex.Armored, true);
                 b.InvulnerableUntil = b.Ms + 2000;
-                for (int i = 0; i < 3; i++) NestFire.Make(host.Owner, Killer, host.X, host.Y);
+                b.Killers.Breed(host, Killer, 3);
                 b.Hive = NearestHive(host, RageReach);
                 if (b.Hive != null) b.InvulnerableUntil = b.Ms + 1400 + 200 * HealSteps.Length;
             }
@@ -1083,7 +1161,7 @@ namespace wServer.logic.behaviors
             switch (b.Stage)
             {
                 case Stage.Idle:
-                    if (NestFire.Nearest(host, 10) != null || NestFire.Share(host) < 1)
+                    if (NestFire.Nearest(host, 10) != null || (NestFire.Share(host) < 1 && NestFire.Nearest(host, BombRange) != null))
                     {
                         ToStage(host, b, Stage.Opening, time);
                         b.StageMs = -b.Phase;
@@ -1099,12 +1177,14 @@ namespace wServer.logic.behaviors
                     if (b.StageMs >= 6000) ToStage(host, b, player == null ? Stage.Idle : Stage.Opening, time);
                     break;
             }
-            if (b.Stage != Stage.Idle)
-            {
-                b.Breed?.Run(b.Ms);
-                b.Enraged?.Run(b.Ms);
-            }
+            b.Breed?.Run(b.Ms);
+            b.Enraged?.Run(b.Ms);
             for (int i = 0; i < b.Rhythms.Count; i++) b.Rhythms[i].Run(b.StageMs);
+        }
+
+        private static bool Breeds(Entity host, Bee b)
+        {
+            return b.Stage != Stage.Idle && NestFire.Nearest(host, BreedReach) != null;
         }
 
         private static void Hunt(Entity host, Bee b, Entity player, RealmTime time)
@@ -1143,8 +1223,8 @@ namespace wServer.logic.behaviors
                 case Stage.Opening:
                     if (b.Breed == null)
                     {
-                        b.Breed = new NestRhythm(b.Ms + b.Phase + 5000, 5000, n => NestFire.Make(host.Owner, Killer, host.X, host.Y));
-                        if (Angry != null) b.Enraged = new NestRhythm(b.Ms + b.Phase + 6000, 6000, n => { for (int i = 0; i < 2; i++) NestFire.Make(host.Owner, Angry, host.X, host.Y); });
+                        b.Breed = new NestRhythm(b.Ms + b.Phase + 5000, 5000, n => { if (Breeds(host, b)) b.Killers.Breed(host, Killer, 1); });
+                        if (Angry != null) b.Enraged = new NestRhythm(b.Ms + b.Phase + 6000, 6000, n => { if (Breeds(host, b)) b.Angered.Breed(host, Angry, 2); });
                     }
                     b.Rhythms.Add(new NestRhythm(0, 1000, n => NestFire.Aimed(host, time, big, 2, color == 'Y' ? 15 : 20, 14)));
                     b.Rhythms.Add(new NestRhythm(200, 900, n => NestFire.Fan(host, time, ring, 282 + 168, 15, 24)));
@@ -1152,7 +1232,7 @@ namespace wServer.logic.behaviors
                 case Stage.Spiral:
                     b.Rhythms.Add(new NestRhythm(0, 200, n => NestFire.Fan(host, time, glaive, (n < 2 ? 240 + 20 * n : 280 + 20 * ((n - 2) % 6)) + 120, 3, 120, turning: true)));
                     b.Rhythms.Add(new NestRhythm(0, 1000, n => NestFire.Aimed(host, time, small, 3, 90, 14)));
-                    b.Rhythms.Add(new NestRhythm(0, 1000, n => { for (int i = 0; i < 3; i++) NestFire.Make(host.Owner, "EH Small Bees", host.X, host.Y); }));
+                    b.Rhythms.Add(new NestRhythm(0, 1000, n => { if (Breeds(host, b)) b.Small.Breed(host, "EH Small Bees", 3); }));
                     break;
                 case Stage.Chase:
                     if (color == 'R')
@@ -1275,6 +1355,9 @@ namespace wServer.logic.behaviors
 
     internal class NestBrood : Behavior
     {
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Entity, Dictionary<string, NestLitter>> Litters =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<Entity, Dictionary<string, NestLitter>>();
+
         private readonly string[] names;
         private readonly int min, max, everyMs, cap;
         private readonly double range;
@@ -1300,12 +1383,70 @@ namespace wServer.logic.behaviors
             if (NestFire.Nearest(host, range) == null) { state = 0; return; }
             if (ms < everyMs) { state = ms; return; }
             state = ms - everyMs;
-            string name = names[NestFire.Rand.Next(names.Length)];
-            ushort type = host.Manager.GameData.IdToObjectType[name];
-            int near = 0;
-            foreach (var e in host.GetNearestEntities(8, type)) near++;
-            int n = NestFire.Rand.Next(min, max + 1);
-            for (int i = 0; i < n && near + i < cap; i++) NestFire.Make(host.Owner, name, host.X, host.Y);
+            Of(host, names[0], cap).Breed(host, names[NestFire.Rand.Next(names.Length)], NestFire.Rand.Next(min, max + 1));
+        }
+
+        internal static NestLitter Of(Entity host, string first, int cap)
+        {
+            var mine = Litters.GetOrCreateValue(host);
+            NestLitter litter;
+            if (!mine.TryGetValue(first, out litter)) mine[first] = litter = new NestLitter(cap);
+            return litter;
+        }
+    }
+
+    internal class NestHiveLitter : Behavior
+    {
+        internal static readonly string[] Killers = { "EH Fat Bees", "EH Red Fat Bees", "EH Blue Fat Bees" };
+        private const int EveryMs = 2000, SmallCap = 5, KillerCap = 4;
+        private const double Range = 16;
+        private readonly int small, pairEvery;
+        private readonly bool atOnce;
+
+        private sealed class Clock { public int Ms, N; }
+
+        public NestHiveLitter(int small, int pairEvery, bool atOnce)
+        {
+            this.small = small;
+            this.pairEvery = pairEvery;
+            this.atOnce = atOnce;
+        }
+
+        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
+        {
+            state = new Clock { Ms = atOnce ? EveryMs : 0 };
+        }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            var c = state as Clock;
+            if (c == null) state = c = new Clock();
+            if (NestFire.Nearest(host, Range) == null) { c.Ms = atOnce && c.N == 0 ? EveryMs : 0; return; }
+            c.Ms += c.N == 0 && atOnce ? 0 : time.thisTickTimes;
+            if (c.Ms < EveryMs) return;
+            c.Ms -= EveryMs;
+            NestBrood.Of(host, "EH Small Bees", SmallCap).Breed(host, "EH Small Bees", small);
+            if (c.N++ % pairEvery == 0) Pair(host);
+        }
+
+        internal static void Pair(Entity host)
+        {
+            var litter = NestBrood.Of(host, Killers[0], KillerCap);
+            for (int i = 0; i < 2; i++) litter.Breed(host, Killers[NestFire.Rand.Next(Killers.Length)], 1);
+        }
+
+        internal class OnDeath : Behavior
+        {
+            protected internal override void Resolve(State parent)
+            {
+                parent.Death += (sender, e) =>
+                {
+                    if (e.Host.Owner == null) return;
+                    for (int i = 0; i < 2; i++) NestFire.Make(e.Host.Owner, Killers[NestFire.Rand.Next(Killers.Length)], e.Host.X, e.Host.Y);
+                };
+            }
+
+            protected override void TickCore(Entity host, RealmTime time, ref object state) { }
         }
     }
 
@@ -1352,4 +1493,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

@@ -38,7 +38,7 @@ namespace wServer.realm.setpieces
                 Lay(world, tx + 3, ty - 3, floor);
             }
 
-            Entity heart = Entity.Resolve(world.Manager, "Pentaract");
+            Entity heart = Entity.Resolve(world.Manager, "New Pentaract");
             heart.Move(cx, cy);
             world.EnterWorld(heart);
         }
@@ -52,4 +52,4 @@ namespace wServer.realm.setpieces
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

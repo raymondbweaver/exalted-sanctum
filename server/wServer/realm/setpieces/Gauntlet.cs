@@ -86,7 +86,7 @@ namespace wServer.realm.setpieces
                         WmapTile tile = world.Map[x + pos.X, y + pos.Y].Clone();
                         tile.TileId = dat.IdToTileType[Lava];
                         tile.ObjType = dat.IdToObjectType[Bush];
-                        tile.Name = "size:" + (rand.Next()%2 == 0 ? 0 : 0);
+                        tile.Name = "size:0";
                         if (tile.ObjId == 0) tile.ObjId = world.GetNextEntityId();
                         world.Map[x + pos.X, y + pos.Y] = tile;
                     }
@@ -97,4 +97,4 @@ namespace wServer.realm.setpieces
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

@@ -181,11 +181,27 @@
     <Texture>
       <File>theShattersObjects16x16</File><Index>461</Index>
     </Texture>
+    <AltTexture id="1">
+      <AnimatedTexture>
+        <File>theShattersChars16x16</File>
+        <Index>15</Index>
+      </AnimatedTexture>
+    </AltTexture>
+    <Animation prob="1" period="0" id="Appear">
+      <Frame time="0.2"><Texture><File>theShattersObjects16x16</File><Index>0x1cd</Index></Texture></Frame>
+      <Frame time="0.2"><Texture><File>theShattersObjects16x16</File><Index>0x1ce</Index></Texture></Frame>
+      <Frame time="0.2"><Texture><File>theShattersObjects16x16</File><Index>0x1cf</Index></Texture></Frame>
+      <Frame time="0.2"><Texture><File>theShattersObjects16x16</File><Index>0x1d0</Index></Texture></Frame>
+      <Frame time="0.2"><Texture><File>theShattersObjects16x16</File><Index>0x1d1</Index></Texture></Frame>
+      <Frame time="0.2"><Texture><File>theShattersObjects16x16</File><Index>0x1d2</Index></Texture></Frame>
+      <Frame time="10"><AnimatedTexture><File>theShattersChars16x16</File><Index>15</Index></AnimatedTexture></Frame>
+    </Animation>
     <MaxHitPoints>1500</MaxHitPoints>
     <Defense>30</Defense>
     <XpMult>0.0</XpMult>
     <StunImmune/>
     <ParalyzeImmune/>
+    <PetrifyImmune/>
     <Projectile id="0">
       <ObjectId>Shatters Blobomb Bullet</ObjectId>
       <Speed>100</Speed>
@@ -193,11 +209,19 @@
       <LifetimeMS>375</LifetimeMS>
       <ConditionEffect duration="4">Silenced</ConditionEffect>
       <ConditionEffect duration="4">Unstable</ConditionEffect>
-      <Size>200</Size>
+      <Size>240</Size>
       <MultiHit/>
     </Projectile>
     <HitSound>monster/slimes_hit</HitSound>
     <DeathSound>spell/magic_nova</DeathSound>
+    <Presentation>
+      <Style id="SetAnimAppear">
+        <StyleStep id="Appear" loop="1">SetAnimation</StyleStep>
+      </Style>
+      <Style id="SetAlt1">
+        <StyleStep altTextureId="1">SetAltTexture</StyleStep>
+      </Style>
+    </Presentation>
   </Object>
   <Object type="0x735f" id="shtrs eyeswarmer">
     <DisplayId>Eyeswarmer</DisplayId>
@@ -553,4 +577,4 @@
   
 
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->

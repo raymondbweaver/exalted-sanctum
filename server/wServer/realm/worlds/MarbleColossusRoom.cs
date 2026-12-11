@@ -6,6 +6,7 @@ using wServer.networking;
 using wServer.realm.entities;
 using wServer.realm.terrain;
 
+#if EXALTEDSANCTUM_TEST
 namespace wServer.realm.worlds
 {
     public class MarbleColossusRoom : World
@@ -70,8 +71,10 @@ namespace wServer.realm.worlds
         {
             this.withDefender = withDefender;
             Name = "Lost Halls";
+            SetMusic("Lost_Halls");
             Background = 0;
             AllowTeleport = true;
+            FloorFillSight = true;
             SetRemovalMS(60 * 1000);
         }
 
@@ -119,10 +122,16 @@ namespace wServer.realm.worlds
             door.Clear();
         }
 
+        internal static readonly int[][] Seal = Array.ConvertAll(LostHallsMapGenerator.SealLayers, c => new[] { 158 + c[0], 151 + c[1], c[2], c[3] });
+        internal readonly HashSet<Entity> SealWalls = new HashSet<Entity>();
+
+        internal override bool SeenPastFloorFill(Entity entity) { return SealWalls.Contains(entity); }
+
         public override World GetInstance(Client client)
         {
             return Manager.AddWorld(new MarbleColossusRoom());
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+#endif
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

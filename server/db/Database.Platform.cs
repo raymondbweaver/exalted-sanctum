@@ -19,6 +19,18 @@ namespace db
             return token != null && token.Length == 64 && token.All(Uri.IsHexDigit);
         }
 
+        public string RegistrationEmail(string input)
+        {
+            var email = (input ?? "").Trim().ToLowerInvariant();
+            if (email.Length == 0) return "";
+            using (var cmd = CreateQuery())
+            {
+                cmd.CommandText = "SELECT 1 FROM accounts WHERE emailKey=@email AND verified=TRUE AND guest=FALSE LIMIT 1";
+                cmd.Parameters.AddWithValue("@email", email);
+                return cmd.ExecuteScalar() == null ? email : "";
+            }
+        }
+
         public Account VerifyPlatformAccess(string token, string username)
         {
             if (!ValidToken(token) || string.IsNullOrEmpty(username)) return null;
@@ -119,4 +131,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

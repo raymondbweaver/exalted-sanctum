@@ -438,7 +438,7 @@ namespace ExaltedSanctum.Game
             string module = "";
             try { module = typeof(GameData).Module.ModuleVersionId.ToString("N"); } catch (Exception) { }
             d.Stamp = Application.version + "|" + Application.buildGUID + "|" + module;
-            d.CachePath = Path.Combine(Application.persistentDataPath, "data-cache.bin");
+            d.CachePath = DataCache.PathFor(Application.persistentDataPath, Application.dataPath);
             return d;
         }
 
@@ -1040,6 +1040,13 @@ namespace ExaltedSanctum.Game
                             if (!TryHex((string)te.Element("Index"), out ti)) ti = 0;
                             fd.Textures.Add(new TextureRef { Sheet = (string)te.Element("File"), Index = ti });
                         }
+                        if (random == null && fd.Textures.Count == 0)
+                            foreach (var te in fe.Elements("AnimatedTexture"))
+                            {
+                                int ti;
+                                if (!TryHex((string)te.Element("Index"), out ti)) ti = 0;
+                                fd.Textures.Add(new TextureRef { Sheet = (string)te.Element("File"), Index = ti, Animated = true });
+                            }
                         if (fd.Textures.Count > 0) ad.Frames.Add(fd);
                     }
                     if (ad.Frames.Count == 0) continue;
@@ -1303,4 +1310,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

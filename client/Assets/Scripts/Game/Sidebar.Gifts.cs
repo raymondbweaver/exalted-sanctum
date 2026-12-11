@@ -222,7 +222,7 @@ namespace ExaltedSanctum.Game
                 e.Use();
             }
 
-            if (giftDrag >= 0) Icon(new Rect(mouse.x - 24, mouse.y - 24, 48, 48), c.Items[giftDrag]);
+            if (giftDrag >= 0) Icon(new Rect(mouse.x - 24, mouse.y - 24, 48, 48), c.Items[giftDrag], c.Datas[giftDrag], -1, false);
             else if (over >= 0)
             {
                 tipInGiftChest = true;
@@ -271,4 +271,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

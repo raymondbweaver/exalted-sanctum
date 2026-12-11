@@ -69,6 +69,7 @@ namespace ExaltedSanctum.Game
             if (n < 0) { AudioManager.Play("error"); return false; }
             if (!SwapAllowed()) return false;
             host.Send(new InvSwapPacket { Time = host.NowMs, Position = new Position(myPos.x, myPos.y), From = MakeSlot(slot), To = PotionRef(n) });
+            ForgetUse(slot, -1);
             SetSlotItem(slot, -1);
             potionItems[n] = type;
             AudioManager.Play("inventory_move_item");
@@ -364,4 +365,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026

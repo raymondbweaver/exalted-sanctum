@@ -25,8 +25,7 @@ namespace wServer.logic
                         new Wander(0.41)
                         ),
                     new Shoot(3, coolDown: 2500),
-                    new Reproduce("Pirate", densityMax: 5),
-                    new Reproduce("Piratess", densityMax: 5)
+                    new Spawn("Pirate", 6, 1)
                     ),
                 new ItemLoot("Health Potion", 0.03)
             )
@@ -99,7 +98,7 @@ namespace wServer.logic
             )
             .Init("Bandit Leader",
                 new State(
-                    new Spawn("Bandit Enemy", 3, 1),
+                    new Spawn("Bandit Enemy", 4, 1),
                     new State("bold",
                         new State("warn_about_grenades",
                             new Taunt(0.15, "Catch!"),
@@ -178,4 +177,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:11 PM EST December 10th, 2026
