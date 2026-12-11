@@ -50,19 +50,19 @@ namespace wServer.logic.behaviors
                 {
                     if (line.Length == 0 || line[0] == '#') continue;
                     var w = line.Split(' ');
-                    if (ph == null && w[0] != "boss" && w[0] != "phase") continue;
+                    if (w[0] == "boss") { d[line.Substring(5)] = boss = new List<Phase>(); continue; }
+                    if (w[0] == "phase" && boss != null)
+                    {
+                        boss.Add(ph = new Phase
+                        {
+                            Line = double.Parse(w[2], inv), Artifacts = w[3] == "1", Length = int.Parse(w[4]),
+                            Text = string.Join(" ", w.Skip(5))
+                        });
+                        continue;
+                    }
+                    if (ph == null) continue;
                     switch (w[0])
                     {
-                        case "boss":
-                            d[line.Substring(5)] = boss = new List<Phase>();
-                            break;
-                        case "phase":
-                            boss.Add(ph = new Phase
-                            {
-                                Line = double.Parse(w[2], inv), Artifacts = w[3] == "1", Length = int.Parse(w[4]),
-                                Text = string.Join(" ", w.Skip(5))
-                            });
-                            break;
                         case "v":
                             ph.Volleys.Add((int.Parse(w[1]), int.Parse(w[2]), int.Parse(w[3]), double.Parse(w[4], inv), w[5] == "a",
                                 double.Parse(w[6], inv)));
@@ -430,4 +430,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 10:32 PM EST December 10th, 2026
+// Last modified by raymond at 11:02 PM EST December 10th, 2026

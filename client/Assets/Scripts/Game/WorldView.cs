@@ -2553,8 +2553,8 @@ namespace ExaltedSanctum.Game
             bool still = !OldPlace && o.Info != null && o.Info.Static && o.Anim == null && o.StyleAnim == null && o.Info.Animations.Count == 0 &&
                 !o.Info.IsPlayer && !o.IsSelf && o.AppearStart < 0f && !Hallucinating && !o.ColorFlashing && now >= o.ColorFlashEnd &&
                 o.Shocks <= 0 && !o.ShockShown && !IsMerchant(o);
-            if (still && o.StillSeen == o.LookVersion && pos == o.StillAt && o.PlacedYaw == Yaw &&
-                o.StillShadows == drawShadows && o.StillStep == priorityStep && o.StillCurrent == Current) return true;
+            if (still && o.StillSeen == o.LookVersion && pos == o.StillAt && Mathf.Approximately(o.PlacedYaw, Yaw) &&
+                o.StillShadows == drawShadows && Mathf.Approximately(o.StillStep, priorityStep) && o.StillCurrent == Current) return true;
             var t = o.Go.transform;
             float pop = 1f, fade = 1f;
             if (o.AppearStart >= 0f) AppearFactors(now - o.AppearStart, out fade, out pop, ref o.AppearStart);
@@ -2651,4 +2651,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 10:32 PM EST December 10th, 2026
+// Last modified by raymond at 11:02 PM EST December 10th, 2026

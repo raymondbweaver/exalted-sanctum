@@ -73,7 +73,7 @@ public sealed class LegacyProxy
         }
         catch (HttpRequestException error)
         {
-            log?.LogWarning("Forward of {Method} {Path} failed ({Chain}); answered 503", request.Method, request.Path.Value, Chain(error));
+            log?.LogWarning("Forward of {Method} {Path} failed ({Chain}); answered 503", Loggable(request.Method), Loggable(request.Path.Value), Chain(error));
             context.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
             await context.Response.WriteAsync("<Error>The account server is not running</Error>", context.RequestAborted);
             return;
@@ -88,6 +88,14 @@ public sealed class LegacyProxy
                 context.Abort();
             }
         }
+    }
+
+    private static string Loggable(string? s)
+    {
+        if (string.IsNullOrEmpty(s)) return "";
+        var chars = s.ToCharArray();
+        for (int i = 0; i < chars.Length; i++) if (chars[i] < ' ' || chars[i] == '\u007f') chars[i] = '?';
+        return new string(chars);
     }
 
     private static string Chain(Exception? error)
@@ -111,4 +119,4 @@ public sealed class LegacyProxy
         await context.Response.WriteAsync("<Error>The request is too large</Error>", context.RequestAborted);
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:02 PM EST December 10th, 2026
