@@ -103,6 +103,7 @@
   "chars8x8dHero1": "exaltChars8x8dHero1",
   "chars8x8rBeach": "exaltChars8x8rBeach",
   "chars8x8rEncounters": "exaltChars8x8rEncounters",
+  "chars8x8rHero1": "exaltChars8x8rHero1",
   "chars8x8rHero2": "exaltChars8x8rHero2",
   "chars8x8rHigh": "exaltChars8x8rHigh",
   "chars8x8rPets1": "exaltChars8x8rPets1",
@@ -1463,6 +1464,16 @@
    "layout": "indent",
    "rename": true
   },
+  "exalt_legacy_heroic_abyss_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_legacy_heroic_udl_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
   "exalt_lod_ground.xml": {
    "profile": "data",
    "layout": "indent",
@@ -1990,6 +2001,16 @@
   },
   "exalt_set_projectiles.xml": {
    "profile": "items",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_shaitan_ground.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": false
+  },
+  "exalt_shaitan_objects.xml": {
+   "profile": "data",
    "layout": "indent",
    "rename": true
   },

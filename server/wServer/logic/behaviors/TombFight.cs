@@ -17,12 +17,12 @@ namespace wServer.logic.behaviors
             public double Line;
             public bool Artifacts;
             public int Length;
-            public string Text = "";
+            public string Text = "", TextOdds = "";
             public readonly List<(int ms, int id, int count, double gap, bool aimed, double first)> Volleys =
                 new List<(int, int, int, double, bool, double)>();
             public readonly List<(int ms, int length, ConditionEffectIndex effect)> Windows = new List<(int, int, ConditionEffectIndex)>();
-            public readonly List<(int ms, string text)> Lines = new List<(int, string)>();
-            public readonly List<(double under, string text)> HealthLines = new List<(double, string)>();
+            public readonly List<(int ms, string text, string odds)> Lines = new List<(int, string, string)>();
+            public readonly List<(double under, string text, string odds)> HealthLines = new List<(double, string, string)>();
             public readonly List<(int ms, double dx, double dy)> Path = new List<(int, double, double)>();
             public int Turn = -1;
         }
@@ -53,10 +53,10 @@ namespace wServer.logic.behaviors
                     if (w[0] == "boss") { d[line.Substring(5)] = boss = new List<Phase>(); continue; }
                     if (w[0] == "phase" && boss != null)
                     {
+                        var (odds, text) = Odds(w.Skip(5));
                         boss.Add(ph = new Phase
                         {
-                            Line = double.Parse(w[2], inv), Artifacts = w[3] == "1", Length = int.Parse(w[4]),
-                            Text = string.Join(" ", w.Skip(5))
+                            Line = double.Parse(w[2], inv), Artifacts = w[3] == "1", Length = int.Parse(w[4]), Text = text, TextOdds = odds
                         });
                         continue;
                     }
@@ -72,10 +72,12 @@ namespace wServer.logic.behaviors
                                 w[3] == "Armored" ? ConditionEffectIndex.Armored : ConditionEffectIndex.Invulnerable));
                             break;
                         case "s":
-                            ph.Lines.Add((int.Parse(w[1]), string.Join(" ", w.Skip(2))));
+                            var (so, st) = Odds(w.Skip(2));
+                            ph.Lines.Add((int.Parse(w[1]), st, so));
                             break;
                         case "h":
-                            ph.HealthLines.Add((double.Parse(w[1], inv), string.Join(" ", w.Skip(2))));
+                            var (ho, ht) = Odds(w.Skip(2));
+                            ph.HealthLines.Add((double.Parse(w[1], inv), ht, ho));
                             break;
                         case "m":
                             ph.Path.Add((int.Parse(w[1]), double.Parse(w[2], inv), double.Parse(w[3], inv)));
@@ -96,6 +98,14 @@ namespace wServer.logic.behaviors
                     if (Math.Abs(turned) > 0.1) p.Turn = Math.Sign(turned);
                 }
             return d;
+        }
+
+        private static (string odds, string text) Odds(IEnumerable<string> words)
+        {
+            string t = string.Join(" ", words);
+            if (!t.StartsWith("@")) return ("", t);
+            int sp = t.IndexOf(' ');
+            return sp < 0 ? (t, "") : (t.Substring(0, sp), t.Substring(sp + 1));
         }
     }
 
@@ -124,6 +134,23 @@ namespace wServer.logic.behaviors
             public bool Invulnerable, Armored;
             public int Volleys;
             public readonly List<string> Fired = new List<string>();
+            public readonly Dictionary<string, int> Picks = new Dictionary<string, int>();
+        }
+
+        internal static int ForcedLines;
+
+        private static bool Says(Fight f, string odds)
+        {
+            if (odds.Length == 0) return true;
+            string o = odds.Substring(1);
+            int colon = o.IndexOf(':');
+            if (colon < 0)
+                return ForcedLines == 1 || (ForcedLines == 0 && Random.NextDouble() < double.Parse(o, CultureInfo.InvariantCulture));
+            string group = o.Substring(0, colon);
+            var pick = o.Substring(colon + 1).Split('/');
+            if (!f.Picks.TryGetValue(group, out int mine))
+                f.Picks[group] = mine = ForcedLines > 0 ? Math.Min(ForcedLines, int.Parse(pick[1])) : 1 + Random.Next(int.Parse(pick[1]));
+            return mine == int.Parse(pick[0]);
         }
 
         private static readonly ConditionalWeakTable<Entity, Fight> fights = new ConditionalWeakTable<Entity, Fight>();
@@ -179,7 +206,8 @@ namespace wServer.logic.behaviors
             var lines = f.Phases[0].HealthLines;
             if (f.HealthLineDue)
             {
-                NestFire.Say(host, f.Name, lines[f.NextHealthLine++].text, Bubble);
+                var l = lines[f.NextHealthLine++];
+                if (Says(f, l.odds)) NestFire.Say(host, f.Name, l.text, Bubble);
                 f.HealthLineDue = false;
             }
             else if (f.NextHealthLine < lines.Count && share < lines[f.NextHealthLine].under)
@@ -200,7 +228,7 @@ namespace wServer.logic.behaviors
             fights.Remove(host);
             fights.Add(host, f);
             foreach (var l in phases[0].Lines.Where(l => l.ms <= SpawnLinesBy))
-                NestFire.Say(host, f.Name, l.text, Bubble);
+                if (Says(f, l.odds)) NestFire.Say(host, f.Name, l.text, Bubble);
             f.NextLine = phases[0].Lines.Count(l => l.ms <= SpawnLinesBy);
             TombAncients.Log(f.Name + " wakes at " + host.X + "," + host.Y);
             return f;
@@ -212,7 +240,7 @@ namespace wServer.logic.behaviors
             f.Ms = f.Loop = f.NextVolley = f.NextLine = 0;
             var ph = f.Phases[phase];
             f.Turn = ph.Turn;
-            if (ph.Text.Length > 0) NestFire.Say(host, f.Name, ph.Text, Bubble);
+            if (ph.Text.Length > 0 && Says(f, ph.TextOdds)) NestFire.Say(host, f.Name, ph.Text, Bubble);
             if (ph.Artifacts)
                 for (int i = 1; i <= 3; i++)
                     NestFire.Make(host.Owner, f.Artifact + " " + i, host.X, host.Y);
@@ -235,7 +263,7 @@ namespace wServer.logic.behaviors
             while (f.NextLine < ph.Lines.Count && ph.Lines[f.NextLine].ms < to)
             {
                 var l = ph.Lines[f.NextLine++];
-                if (l.ms >= from && f.Loop == 0) NestFire.Say(host, f.Name, l.text, Bubble);
+                if (l.ms >= from && f.Loop == 0 && Says(f, l.odds)) NestFire.Say(host, f.Name, l.text, Bubble);
             }
         }
 
@@ -430,4 +458,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 11:02 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

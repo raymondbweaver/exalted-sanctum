@@ -14,6 +14,12 @@ namespace wServer.logic.behaviors
         internal const string Shield = "LOD Abundant Shield", Shield2 = "LOD Abundant Shield 2", Shot = "LOD Abundant Shield Projectile",
             Shard = "LOD Viridian Soul Shard", Spawner = "LOD Limoz Shot Spawner";
 
+        internal static void FlashShards(LairOfDraconis w)
+        {
+            ushort type = w.Type(Shard);
+            foreach (var s in w.Enemies.Values.Where(x => x.ObjectType == type).ToList()) LibraryShots.Flash(s, 0.5f, 2, 0xFFFFFFFF);
+        }
+
         internal static void Throw(Entity from, float toX, float toY, float fromX, float fromY, float seconds, ushort type)
         {
             from.Owner?.BroadcastPacket(new ShowEffectPacket
@@ -132,17 +138,19 @@ namespace wServer.logic.behaviors
                     r.NextLeave = w.Clock + 5420 + LeaveMs;
                     break;
                 case 2:
-                    LibraryShots.Flash(e, 0.5f, 4, 0x00FF00);
+                    LibraryShots.Flash(e, 0.5f, 4, 0x0000FF00);
                     for (int k = 1; k <= 10; k++)
                     {
                         int size = 180 + 2 * k;
                         w.Later(200 * k, () => { e.Size = size; e.UpdateCount++; });
                     }
+                    w.Later(2000, () => { if (w.LimozPhase == 2 && e.Owner == w) LibraryShots.Flash(e, 1.0f, 2, 0xFFFFFFFF); });
                     r.Throws = 0;
                     break;
                 case 3:
                     RetireAll(w, r, 1150);
-                    LibraryShots.Flash(e, 0.5f, 4, 0x497024);
+                    LibraryShots.Flash(e, 0.5f, 4, 0x00497024);
+                    LimozFx.FlashShards(w);
                     e.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
                     for (int i = 0; i < 8; i++)
                     {
@@ -154,12 +162,12 @@ namespace wServer.logic.behaviors
                     r.NextThrow = double.MaxValue;
                     break;
                 case 4:
-                    LibraryShots.Flash(e, 0.5f, 4, 0x497024);
+                    LibraryShots.Flash(e, 0.5f, 4, 0x00497024);
                     r.NextThrow = double.MaxValue;
                     w.Later(2000, () =>
                     {
                         if (w.LimozPhase != 4) return;
-                        LibraryShots.Flash(e, 1.0f, 4, 0xFFFFFF);
+                        LibraryShots.Flash(e, 1.0f, 4, 0xFFFFFFFF);
                         for (int k = 0; k < 8; k++) ThrowShield(e, w, r, phase, LimozFx.Shield, 4, 45 * k, 3, 1.0f);
                     });
                     r.SegAt = w.Clock + 3000;
@@ -171,11 +179,12 @@ namespace wServer.logic.behaviors
                 case 5:
                     RetireAll(w, r, 1150);
                     w.LimozExcursion = false;
+                    LibraryShots.Flash(e, 0.5f, 6, 0x00497024);
+                    LimozFx.FlashShards(w);
                     w.Later(1000, () => w.RemoveAll(LimozFx.Shard));
                     w.Later(2000, () =>
                     {
                         if (w.LimozPhase != 5) return;
-                        LibraryShots.Flash(e, 0.5f, 6, 0x497024);
                         for (int k = 0; k < 8; k++) ThrowShield(e, w, r, phase, k % 2 == 0 ? LimozFx.Shield : LimozFx.Shield2, 5, 45 * k, 3, 1.0f);
                     });
                     break;
@@ -351,7 +360,7 @@ namespace wServer.logic.behaviors
             double at = 7500 + 1000 * (r.Throws % 3) + 10000 * (r.Throws / 3);
             if (t < at || p == null) return;
             r.Throws++;
-            LibraryShots.Flash(e, 1.0f, 1.0f, 0x00FF00);
+            LibraryShots.Flash(e, 1.0f, 1.0f, 0x0000FF00);
             for (int k = 0; k < 3; k++)
             {
                 float x = p.X + (float) (Math.Cos(k * 2 * Math.PI / 3) * 3), y = p.Y + (float) (Math.Sin(k * 2 * Math.PI / 3) * 3);
@@ -376,6 +385,7 @@ namespace wServer.logic.behaviors
             if (n == 0 && t >= 6800)
             {
                 r.ShardsDone = true;
+                LibraryShots.Flash(e, 1.0f, 1, 0xFFFFFFFF);
                 foreach (var s in r.Shields.Where(s => s.Kind == 3 && !s.Retired).ToList())
                 {
                     LimozFx.ThrowShot(e, w, s.E.X, s.E.Y, 2);
@@ -579,7 +589,8 @@ namespace wServer.logic.behaviors
             if (state != null) return;
             state = true;
             host.ApplyConditionEffect(new ConditionEffect { Effect = ConditionEffectIndex.Invulnerable, DurationMS = 960 });
+            LibraryShots.Flash(host, 0.5f, 2, 0xFFFFFFFF);
         }
     }
 }
-// Last modified by raymond at 10:32 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

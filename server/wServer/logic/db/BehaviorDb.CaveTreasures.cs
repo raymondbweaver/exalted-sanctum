@@ -62,9 +62,16 @@ namespace wServer.logic
                         new PlayerWithinTransition(3, "awake")
                         ),
                     new State("awake",
-                        new Follow(0.32, 12, 0.5),
-                        new Shoot(5, 1, projectileIndex: 0, coolDown: 409, coolDownOffset: 200),
-                        new Shoot(10, 2, 45, 1, coolDown: 1011)
+                        new State("chase",
+                            new NoPlayerWithinTransition(5, "stand"),
+                            new Follow(0.32, 12, 0.5),
+                            new Shoot(5, 1, projectileIndex: 0, coolDown: 1000, coolDownOffset: 200),
+                            new Shoot(10, 2, 45, 1, coolDown: 1011)
+                            ),
+                        new State("stand",
+                            new PlayerWithinTransition(5, "chase"),
+                            new MimicGuard()
+                            )
                         )
                     ),
                 StatPotion(0.08)
@@ -184,4 +191,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

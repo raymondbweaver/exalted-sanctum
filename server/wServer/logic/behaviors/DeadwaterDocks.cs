@@ -65,7 +65,7 @@ namespace wServer.logic.behaviors
             state = new CannonState { Angle = old?.Angle, Cool = coolDownOffset < 0 ? Random.Next(coolDown) : coolDownOffset };
         }
 
-        private static double Aim(Entity host)
+        internal static double Aim(Entity host)
         {
             int x = (int)host.X, y = (int)host.Y;
             double angle;
@@ -102,10 +102,17 @@ namespace wServer.logic.behaviors
             cs.Cool -= time.thisTickTimes;
             if (cs.Cool > 0) return;
             if (host.GetNearestEntity(range, null) == null) { cs.Cool = 200; return; }
-            int index = projectiles[projectiles.Length == 1 ? 0 : Random.Next(projectiles.Length)];
+            Fire(host, projectiles[projectiles.Length == 1 ? 0 : Random.Next(projectiles.Length)], cs.Angle.Value, time);
+            cs.Shots++;
+            cs.Cool += coolDown;
+            if (cs.Cool < -time.thisTickTimes) cs.Cool = coolDown;
+        }
+
+        internal static void Fire(Entity host, int index, double angle, RealmTime time)
+        {
             var desc = host.ObjectDesc.Projectiles[index];
             int dmg = Random.Next(desc.MinDamage, desc.MaxDamage);
-            double a = cs.Angle.Value * Math.PI / 180;
+            double a = angle * Math.PI / 180;
             ShotStart.FireOffset(host, desc, 0.5 * Math.Cos(a), 0.5 * Math.Sin(a), pos =>
             {
                 var prj = host.CreateProjectile(desc, host.ObjectType, dmg, time.tickTimes, pos, (float)a);
@@ -122,9 +129,56 @@ namespace wServer.logic.behaviors
                     NumShots = 1,
                 }, null);
             });
-            cs.Shots++;
-            cs.Cool += coolDown;
-            if (cs.Cool < -time.thisTickTimes) cs.Cool = coolDown;
+        }
+
+    }
+
+    internal class JonSideCannon : Behavior
+    {
+        private static readonly double[] GapDeciles = { 1.62, 4.25, 6.23, 7.05, 8.06, 9.28, 10.49, 11.5, 13.31, 15.54, 22.96 };
+        public const int LoadMs = 4040, FirstSpreadMs = 9310, KindMs = 15000;
+        private readonly double range;
+
+        private class S
+        {
+            public int Ms, Cool;
+            public double? Angle;
+            public int Second;
+        }
+
+        public JonSideCannon(double range) { this.range = range; }
+
+        internal static int Gap()
+        {
+            double u = Random.NextDouble() * 10;
+            int i = Math.Min(9, (int)u);
+            return (int)(1000 * (GapDeciles[i] + (u - i) * (GapDeciles[i + 1] - GapDeciles[i])));
+        }
+
+        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
+        {
+            var docks = host.Owner as DeadwaterDocks;
+            int second = Random.Next(2) == 0 ? 2 : 3;
+            if (docks != null)
+            {
+                if (docks.JonCannonKind == 0) docks.JonCannonKind = second;
+                second = docks.JonCannonKind;
+            }
+            state = new S { Cool = LoadMs + Random.Next(FirstSpreadMs), Second = second };
+        }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            var s = state as S;
+            if (s == null || host.Owner == null) return;
+            if (s.Angle == null) s.Angle = DeadwaterCannon.Aim(host);
+            s.Ms += time.thisTickTimes;
+            s.Cool -= time.thisTickTimes;
+            if (s.Cool > 0) return;
+            if (host.GetNearestEntity(range, null) == null) { s.Cool = 200; return; }
+            int kind = s.Ms < LoadMs + KindMs ? 0 : s.Ms < LoadMs + 2 * KindMs ? s.Second : 4;
+            DeadwaterCannon.Fire(host, kind, s.Angle.Value, time);
+            s.Cool += Gap();
         }
     }
 
@@ -711,4 +765,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

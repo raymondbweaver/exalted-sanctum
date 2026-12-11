@@ -49,7 +49,7 @@ namespace wServer.realm.worlds
             HealAtFountains(time);
         }
 
-        public const int FountainHp = 50, FountainMp = 20, FountainPeriodMs = 1400;
+        public const int FountainHp = 69, FountainPeriodMs = 1000;
         public const double FountainRadius = 8;
         private static readonly string[][] PillarFlames = { new[] { "HN Gt Plr HF", "HN Htd Fr" }, new[] { "Nexus Gt Plr HF Gold", "Nexus Htd Fr Magenta" } };
         private static readonly string[][] FountainKinds = { new[] { "Halloween Fountain", "91121c" }, new[] { "Nexus Fountain Purple", "b048f0" } };
@@ -75,13 +75,12 @@ namespace wServer.realm.worlds
                 foreach (var pk in Players)
                 {
                     var p = pk.Value;
-                    if ((p.HP >= p.Stats[0] + p.Boost[0] || !p.CanBeHealed) && (p.MP >= p.Stats[1] + p.Boost[1] || !p.CanGainMp)) continue;
+                    if (p.HP >= p.Stats[0] + p.Boost[0] || !p.CanBeHealed) continue;
                     double dx = p.X - f.X, dy = p.Y - f.Y, d = dx * dx + dy * dy;
                     if (d <= bestD) { best = p; bestD = d; }
                 }
                 if (best == null) continue;
-                if (best.CanBeHealed) best.HP = Math.Min(best.Stats[0] + best.Boost[0], best.HP + FountainHp);
-                if (best.CanGainMp) best.MP = Math.Min(best.Stats[1] + best.Boost[1], best.MP + FountainMp);
+                best.HP = Math.Min(best.Stats[0] + best.Boost[0], best.HP + FountainHp);
                 best.UpdateCount++;
                 var healer = f;
                 best.BroadcastSync(new Packet[]
@@ -126,4 +125,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

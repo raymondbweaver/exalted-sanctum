@@ -34,6 +34,7 @@ namespace wServer.realm.worlds
             XolotlRoom.Add(this, "Storm Generator", CentreX, CentreY);
             XolotlRoom.Add(this, "Dialogue Controller", CentreX, CentreY);
             foreach (var p in XolotlRoom.TotemSpots(XolotlCentre)) XolotlRoom.Add(this, "Lightning Totem", p.X, p.Y);
+            OryxmaniaSpectators.Place(this, "Xolotl");
         }
 
         public override World GetInstance(Client Client)
@@ -54,4 +55,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

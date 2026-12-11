@@ -175,9 +175,24 @@ namespace wServer.realm.worlds
                     SetTile(x, y, g, y <= gate ? "" : null);
                 }
             Entity late = arena == 1 ? late1 : late2;
-            if (late != null && late.Owner == this) LeaveWorld(late);
+            if (late != null && late.Owner == this) ShrinkAway(late);
             if (arena == 1) { Hall1Closed = false; Hall1Warned = false; } else { Hall2Closed = false; Hall2Warned = false; }
             Restyle(arena == 1 ? gate1 : gate2, time);
+        }
+
+        private void ShrinkAway(Entity late)
+        {
+            for (int k = 1; k <= 11; k++)
+            {
+                int size = Math.Max(0, 100 - 11 * (k - 1)), step = k;
+                Timers.Add(new WorldTimer(200 * k, (w, t) =>
+                {
+                    if (late.Owner != this) return;
+                    late.Size = step == 11 ? 0 : size;
+                    late.UpdateCount++;
+                    if (step == 11) LeaveWorld(late);
+                }));
+            }
         }
 
         private static void Restyle(Entity gate, RealmTime time)
@@ -307,4 +322,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

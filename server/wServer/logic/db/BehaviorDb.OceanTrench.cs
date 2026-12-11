@@ -52,19 +52,19 @@ namespace wServer.logic
             .Init("OT Fishman",
                 new State(
                     new Prioritize(new Follow(TrenchTps(6), 10, 2), new Wander(TrenchTps(3))),
-                    new Shoot(14, 1, projectileIndex: 1, coolDown: 1010),
+                    new TrenchEvery(14, 1010, (h, t) => Trench.Aimed(h, t, 1, 1, 0, 14, 0, Trench.LeadS)),
                     new TrenchCycle(6, 808,
-                        new TrenchCycle.Step(0, (h, t, n) => Trench.Aimed(h, t, 0, 1, 0, 6, 1.2)),
-                        new TrenchCycle.Step(404, (h, t, n) => Trench.Aimed(h, t, 0, 3, 12, 6, 1.2)))
+                        new TrenchCycle.Step(0, (h, t, n) => Trench.Aimed(h, t, 0, 1, 0, 6, 1.2, Trench.LeadS)),
+                        new TrenchCycle.Step(404, (h, t, n) => Trench.Aimed(h, t, 0, 3, 12, 6, 1.2, Trench.LeadS)))
                 ),
                 TrenchPotions()
             )
             .Init("OT Fishman Warrior",
                 new State(
                     new Prioritize(new Orbit(TrenchTps(5), 3, 4), new Follow(TrenchTps(2.5), 16, 3), new Wander(TrenchTps(1))),
-                    new Shoot(12, 1, projectileIndex: 1, coolDown: 1004),
-                    new Shoot(6, 3, 8, projectileIndex: 0, coolDown: 1008),
-                    new TrenchEvery(4, 3030, (h, t) => Trench.Fan(h, t, 2, TrenchRandom.NextDouble() * 360, 6, 60))
+                    new TrenchEvery(12, 1004, (h, t) => Trench.Aimed(h, t, 1, 1, 0, 12, 0, Trench.LeadS)),
+                    new TrenchEvery(6, 1008, (h, t) => Trench.Aimed(h, t, 0, 3, 8, 6, 0, Trench.LeadS)),
+                    new TrenchEvery(4, 3030, (h, t) => Trench.Aimed(h, t, 2, 6, 60, 4, 0, Trench.LeadS))
                 ),
                 TrenchBigLoot()
             )
@@ -91,22 +91,15 @@ namespace wServer.logic
                 new State(
                     new Prioritize(new Follow(TrenchTps(2.5), 14, 1), new Wander(TrenchTps(1))),
                     new Shoot(31, 4, 90, projectileIndex: 1, fixedAngle: 135, coolDown: 2021),
-                    new TrenchCycle(12, 4450,
-                        new TrenchCycle.Step(0, (h, t, n) => Trench.Aimed(h, t, 0, 2, 5, 12, 0.5)),
-                        new TrenchCycle.Step(404, (h, t, n) => Trench.Aimed(h, t, 0, 2, 5, 12, 0.5)),
-                        new TrenchCycle.Step(808, (h, t, n) => Trench.Aimed(h, t, 0, 2, 5, 12, 0.5)),
-                        new TrenchCycle.Step(1212, (h, t, n) => Trench.Aimed(h, t, 0, 2, 5, 12, 0.5)),
-                        new TrenchCycle.Step(1616, (h, t, n) => Trench.Aimed(h, t, 0, 2, 5, 12, 0.5)),
-                        new TrenchCycle.Step(2020, (h, t, n) => Trench.Aimed(h, t, 0, 2, 5, 12, 0.5))
-                    )
+                    new TrenchCycle(0, 7 * 404 + 1212, FishmancerBurst())
                 ),
                 TrenchBigLoot()
             )
             .Init("OT Native Hermit Minion",
                 new State(
                     new Prioritize(new Follow(TrenchTps(3.3), 14, 1), new Wander(TrenchTps(1))),
-                    new Shoot(7, 3, 12, projectileIndex: 0, coolDown: 606),
-                    new Shoot(7, 2, 60, projectileIndex: 1, coolDown: 3000),
+                    new TrenchEvery(7, 606, (h, t) => Trench.Aimed(h, t, 0, 3, 12, 7, 0, Trench.LeadS)),
+                    new TrenchEvery(7, 3000, (h, t) => Trench.Aimed(h, t, 1, 2, 60, 7, 0, Trench.LeadS)),
                     new LastGasp((h, t) => Trench.Fan(h, t, 2, 0, 1, 0), 200, (h, t) => Trench.Fan(h, t, 0, 0, 5, 72))
                 ),
                 TrenchPotions()
@@ -114,7 +107,11 @@ namespace wServer.logic
 
             .Init("OT Sea Horse",
                 new State(
-                    new Prioritize(new StayCloseToSpawn(TrenchTps(1.75), 3), new Wander(TrenchTps(1.75))),
+                    new Prioritize(
+                        new TrenchDart(new[] { 4.0, 5.0, 5.5 }, new[] { 286, 169, 27 },
+                            new[] { 3, 25, 61, 54, 44, 23, 16, 5 }, new[] { 16, 165, 280, 501, 839, 832, 841, 472 },
+                            new[] { 97, 83, 17, 15, 5, 3, 3, 3, 1 }, new[] { 162, 86, 80, 46, 27, 21, 11, 11, 7, 10, 9, 13 }, 8.2),
+                        new StayCloseToSpawn(TrenchTps(1.75), 3), new Wander(TrenchTps(1.75))),
                     new Shoot(12, 1, projectileIndex: 0, coolDown: 1832),
                     new Shoot(12, 2, 5, projectileIndex: 0, coolDown: 1019),
                     new Shoot(12, 3, 10, projectileIndex: 0, coolDown: 6055)
@@ -122,7 +119,11 @@ namespace wServer.logic
             )
             .Init("OT Sea Mare",
                 new State(
-                    new Prioritize(new StayCloseToSpawn(TrenchTps(3), 8), new StayBack(TrenchTps(2), 8), new Wander(TrenchTps(1))),
+                    new Prioritize(
+                        new TrenchDart(new[] { 7.0 }, new[] { 1 },
+                            new[] { 3, 1, 9, 4, 2, 10 }, new[] { 8, 23, 43, 56, 35, 84 },
+                            new[] { 8, 8, 4, 2, 5, 1 }, new[] { 20, 12, 7, 7, 4, 4, 9, 3, 6, 1, 2, 2 }, 8.9),
+                        new StayCloseToSpawn(TrenchTps(3), 8), new StayBack(TrenchTps(2), 8), new Wander(TrenchTps(1))),
                     new TrenchCycle(0, 8300,
                         new TrenchCycle.Step(0, (h, t, n) => Trench.Fan(h, t, 1, 240, 3, 120)),
                         new TrenchCycle.Step(400, (h, t, n) => Trench.Fan(h, t, 1, 300, 3, 120)),
@@ -143,7 +144,7 @@ namespace wServer.logic
                     new TrenchCycle(10, 1012,
                         new TrenchCycle.Step(0, (h, t, n) =>
                         {
-                            foreach (int id in new[] { 0, 1, 2, 2 }) Trench.Aimed(h, t, id, 1, 0, 10, 1.1);
+                            foreach (int id in new[] { 0, 1, 2, 2 }) Trench.Aimed(h, t, id, 1, 0, 10, 1.1, Trench.LeadS);
                         })
                     )
                 ),
@@ -261,12 +262,20 @@ namespace wServer.logic
             Trench.Fan(h, t, 1, 120, 3, 60);
         }
 
+        private static TrenchCycle.Step[] FishmancerBurst()
+        {
+            var steps = new TrenchCycle.Step[8];
+            for (int v = 0; v < steps.Length; v++)
+                steps[v] = new TrenchCycle.Step(v * 404, (h, t, n) => Trench.Aimed(h, t, 0, 2, 5, 12, 0.5));
+            return steps;
+        }
+
         private static TrenchCycle.Step[] SquidSteps()
         {
             var steps = new List<TrenchCycle.Step>();
             for (int burst = 0; burst < 2; burst++)
                 for (int v = 0; v < 6; v++)
-                    steps.Add(new TrenchCycle.Step(burst * 1815 + v * 203, (h, t, n) => Trench.Aimed(h, t, 1, 4, 9, 10)));
+                    steps.Add(new TrenchCycle.Step(burst * 1815 + v * 203, (h, t, n) => Trench.Aimed(h, t, 1, 4, 9, 10, 0, Trench.LeadS)));
             for (int k = 0; k < 10; k++)
                 steps.Add(new TrenchCycle.Step(3600 + k * LogicTicker.ExaltTickMs, (h, t, n) =>
                 {
@@ -308,4 +317,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

@@ -10,7 +10,7 @@ namespace wServer.realm
     {
         private static IEnumerable<Encounter> MoreEncounters()
         {
-            yield return Boss("The Lich King", WmapTerrain.RealmDeadChurch);
+            yield return new Encounter { Name = "The Lich King", SetPiece = WithGround("The Lich King"), Biome = WmapTerrain.RealmDeadChurch };
             yield return new Encounter { Name = "Well of Souls", SetPiece = WithGround("Well of Souls"), Biome = WmapTerrain.RealmDeadChurch };
             yield return Boss("Crab Sovereign", WmapTerrain.RealmShipwreckCove);
             yield return Boss("Eye of the Storm", WmapTerrain.RealmShipwreckCove);
@@ -23,9 +23,9 @@ namespace wServer.realm
             yield return Boss("World's Oyster", WmapTerrain.RealmCoralReefs);
             yield return new Encounter { Name = "Goblin Patriarch", SetPiece = WithGround("Goblin Patriarch"), Biome = WmapTerrain.RealmAbandonedCity };
             yield return new Encounter { Name = "Bilgewater's Galleon", SetPiece = WithGround("Bilgewater's Galleon"), Biome = WmapTerrain.RealmShipwreckCove, MaxPerRealm = 1 };
-            Encounter beer = Boss("New Beer God", WmapTerrain.RealmShipwreckCove, 2);
+            Encounter beer = new Encounter { Name = "New Beer God", SetPiece = WithGround("New Beer God"), Biome = WmapTerrain.RealmShipwreckCove, MaxPerRealm = 2 };
             yield return beer;
-            yield return Boss("New Beer God", WmapTerrain.RealmRunicTundra, 2).CountWith(beer);
+            yield return new Encounter { Name = "New Beer God", SetPiece = WithGround("New Beer God"), Biome = WmapTerrain.RealmRunicTundra, MaxPerRealm = 2 }.CountWith(beer);
             yield return new Encounter { Name = "Sentient Monolith", SetPiece = WithGround("Sentient Monolith"), Biome = WmapTerrain.RealmRunicTundra, MaxPerRealm = 1 };
             yield return Boss("Aerial Warship", WmapTerrain.RealmRunicTundra);
             yield return Boss("Ravenous Rot", WmapTerrain.RealmSanguineForest);
@@ -303,4 +303,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

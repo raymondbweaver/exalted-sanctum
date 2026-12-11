@@ -8,7 +8,7 @@ namespace ExaltedSanctum.Game
     {
         private AcceleratorsPacket.Entry[] accelerators = new AcceleratorsPacket.Entry[0];
         private float acceleratorsAt;
-        private const float AcceleratorCell = 23.4f, AcceleratorGap = 4.7f;
+        private const float AcceleratorCell = 24f, AcceleratorGap = 4f;
         private static readonly Rect AcceleratorRow = new Rect(104.7f, 58f - AcceleratorCell / 2f, 0f, AcceleratorCell);
 
         public void OnAccelerators(AcceleratorsPacket p)
@@ -64,4 +64,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

@@ -560,7 +560,7 @@ namespace wServer.logic.behaviors
             NestFire.On(host, ConditionEffectIndex.Armored, true);
             NestFire.On(host, ConditionEffectIndex.StunImmune, true);
             f.InvulnerableUntil = f.Ms + 5000;
-            f.HealNext = 1000;
+            f.HealNext = FirstHealMs;
             f.Rhythms.Add(new NestRhythm(0, 200, n => { if (n < 10) { host.Size = 122 + 2 * n; host.UpdateCount++; } }));
             f.Rhythms.Add(new NestRhythm(2800, 3426, n => NestFire.Fan(host, time, RedGlaive, 147 + 150, 6, 60)));
             f.Rhythms.Add(new NestRhythm(2800, 4430, n => NestFire.Aimed(host, time, RedBig22, 5, 45)));
@@ -582,11 +582,14 @@ namespace wServer.logic.behaviors
             f.Rhythms.Add(new NestRhythm(600, 800, n => RedBombs(host, false)));
         }
 
+        private const int FirstHealMs = 1000;
+
         private static void BeehemothHeals(Entity host, Fight f)
         {
             if (f.PhaseMs < f.HealNext) return;
+            bool first = f.HealNext == FirstHealMs;
             f.HealNext += 10000;
-            int each = f.Players < 5 ? 600 : f.Players < 10 ? 3000 : f.Players <= 20 ? 6000 : 15000;
+            int each = !first ? 600 : f.Players < 5 ? 600 : f.Players < 10 ? 3000 : f.Players <= 20 ? 15000 : 25500;
             int n = f.Beehemoths.FindAll(b => b.Owner != null).Count;
             if (n > 0) NestFire.Heal(host, each * n);
         }
@@ -1493,4 +1496,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

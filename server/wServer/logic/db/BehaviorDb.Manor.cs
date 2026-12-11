@@ -132,7 +132,7 @@ namespace wServer.logic
             .Init("Hellhound",
                 new State(
                     new Prioritize(
-                        new Charge(1.67, 9, coolDown: 4000),
+                        new Charge(1.67, 14.5f, coolDown: new Cooldown(2500, 300)),
                         new Follow(0.75, 10, 2),
                         new Wander(0.3)
                         ),
@@ -238,4 +238,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

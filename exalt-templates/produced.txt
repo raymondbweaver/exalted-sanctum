@@ -167,6 +167,7 @@ client/Assets/StreamingAssets/Sheets/cursedLibraryChars8x8Embed_.png
 client/Assets/StreamingAssets/Sheets/cursedLibraryCharsAvalon16x16Embed_.png
 client/Assets/StreamingAssets/Sheets/cursedLibraryObjects16x16Embed_.png
 client/Assets/StreamingAssets/Sheets/cursedLibraryObjects8x8Embed_.png
+client/Assets/StreamingAssets/Sheets/d1chars16x16rEmbed_.png
 client/Assets/StreamingAssets/Sheets/d2LofiObjBigEmbedEmbed_.png
 client/Assets/StreamingAssets/Sheets/d2LofiObjEmbedBig16Embed_.png
 client/Assets/StreamingAssets/Sheets/d2LofiObjEmbedEmbed_.png
@@ -214,6 +215,7 @@ client/Assets/StreamingAssets/Sheets/exaltChars8x8dEncountersEmbed_.png
 client/Assets/StreamingAssets/Sheets/exaltChars8x8dHero1Embed_.png
 client/Assets/StreamingAssets/Sheets/exaltChars8x8rBeachEmbed_.png
 client/Assets/StreamingAssets/Sheets/exaltChars8x8rEncountersEmbed_.png
+client/Assets/StreamingAssets/Sheets/exaltChars8x8rHero1Embed_.png
 client/Assets/StreamingAssets/Sheets/exaltChars8x8rHero2Embed_.png
 client/Assets/StreamingAssets/Sheets/exaltChars8x8rHighEmbed_.png
 client/Assets/StreamingAssets/Sheets/exaltChars8x8rPets1Big16Embed_.png
@@ -287,6 +289,8 @@ client/Assets/StreamingAssets/Sheets/lairOfDraconisChars16x16Embed_.png
 client/Assets/StreamingAssets/Sheets/lairOfDraconisChars8x8Embed_.png
 client/Assets/StreamingAssets/Sheets/lairOfDraconisObjects16x16Embed_.png
 client/Assets/StreamingAssets/Sheets/lairOfDraconisObjects8x8Embed_.png
+client/Assets/StreamingAssets/Sheets/lairOfShaitanChars16x16Embed_.png
+client/Assets/StreamingAssets/Sheets/lairOfShaitanObjects16x16Embed_.png
 client/Assets/StreamingAssets/Sheets/lofiGravestone16x16Embed_.png
 client/Assets/StreamingAssets/Sheets/lofiGravestone8x8Embed_.png
 client/Assets/StreamingAssets/Sheets/lofiObj5newBig16Embed_.png
@@ -1241,6 +1245,8 @@ server/db/data/exalt_items_wares.xml
 server/db/data/exalt_items_weapons.xml
 server/db/data/exalt_kogbold_ground.xml
 server/db/data/exalt_kogbold_objects.xml
+server/db/data/exalt_legacy_heroic_abyss_objects.xml
+server/db/data/exalt_legacy_heroic_udl_objects.xml
 server/db/data/exalt_lod_ground.xml
 server/db/data/exalt_lod_objects.xml
 server/db/data/exalt_login_calendar.xml
@@ -1352,7 +1358,10 @@ server/db/data/exalt_retro_spiderden_objects.xml
 server/db/data/exalt_secluded_thicket_ground.xml
 server/db/data/exalt_secluded_thicket_objects.xml
 server/db/data/exalt_set_projectiles.xml
+server/db/data/exalt_shaitan_ground.xml
+server/db/data/exalt_shaitan_objects.xml
 server/db/data/exalt_shot_start.xml
+server/db/data/exalt_shot_start_volleys.xml
 server/db/data/exalt_skin_prices.xml
 server/db/data/exalt_skins.xml
 server/db/data/exalt_snakepit_enemies_objects.xml
@@ -1509,6 +1518,8 @@ client/Assets/StreamingAssets/Data/exalt_items_wares.xml
 client/Assets/StreamingAssets/Data/exalt_items_weapons.xml
 client/Assets/StreamingAssets/Data/exalt_kogbold_ground.xml
 client/Assets/StreamingAssets/Data/exalt_kogbold_objects.xml
+client/Assets/StreamingAssets/Data/exalt_legacy_heroic_abyss_objects.xml
+client/Assets/StreamingAssets/Data/exalt_legacy_heroic_udl_objects.xml
 client/Assets/StreamingAssets/Data/exalt_lod_ground.xml
 client/Assets/StreamingAssets/Data/exalt_lod_objects.xml
 client/Assets/StreamingAssets/Data/exalt_login_calendar.xml
@@ -1620,7 +1631,10 @@ client/Assets/StreamingAssets/Data/exalt_retro_spiderden_objects.xml
 client/Assets/StreamingAssets/Data/exalt_secluded_thicket_ground.xml
 client/Assets/StreamingAssets/Data/exalt_secluded_thicket_objects.xml
 client/Assets/StreamingAssets/Data/exalt_set_projectiles.xml
+client/Assets/StreamingAssets/Data/exalt_shaitan_ground.xml
+client/Assets/StreamingAssets/Data/exalt_shaitan_objects.xml
 client/Assets/StreamingAssets/Data/exalt_shot_start.xml
+client/Assets/StreamingAssets/Data/exalt_shot_start_volleys.xml
 client/Assets/StreamingAssets/Data/exalt_skin_prices.xml
 client/Assets/StreamingAssets/Data/exalt_skins.xml
 client/Assets/StreamingAssets/Data/exalt_snakepit_enemies_objects.xml

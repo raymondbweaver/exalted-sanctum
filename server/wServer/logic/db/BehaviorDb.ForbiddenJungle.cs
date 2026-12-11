@@ -7,6 +7,14 @@ namespace wServer.logic
 {
     partial class BehaviorDb
     {
+        private static IStateChildren[] FireballRun(int n, int step, int period, int projectile)
+        {
+            return Enumerable.Range(0, n).Select(i => (IStateChildren) new Shoot(25, 1, 0, projectile, coolDownOffset: step * i + 1,
+                coolDown: period, leadMs: LeadMs)).ToArray();
+        }
+
+        private const int LeadMs = 1100;
+
         private static IStateChildren[] MixcoatlSpiral()
         {
             return Enumerable.Range(0, 8).Select(i => (IStateChildren) new Shoot(25, 3, 11, 1, fixedAngle: i * 45, coolDownOffset: i * 200 + 1,
@@ -88,7 +96,7 @@ namespace wServer.logic
             .Init("Jungle Fire",
                 new State(
                     new Shoot(15, fixedAngle: 0, coolDown: 5000),
-                    new State("fire", TimedShots(6, 200, 1800, 1)),
+                    new State("fire", FireballRun(6, 200, 1800, 1)),
                     new Heal(5, "Jungle Men", 3000, amount: 30)
                     )
             )
@@ -167,7 +175,7 @@ namespace wServer.logic
                         new TimedTransition(10300, "Dance"),
                         new State("Pick", new RandomTransition(0, "Spiral", "Fireballs")),
                         new State("Spiral", MixcoatlSpiral().Concat(new IStateChildren[] { new TimedTransition(3200, "Pick") }).ToArray()),
-                        new State("Fireballs", TimedShots(6, 200, 100000, 2).Concat(new IStateChildren[] { new TimedTransition(1600, "Pick") }).ToArray())
+                        new State("Fireballs", FireballRun(6, 200, 100000, 2).Concat(new IStateChildren[] { new TimedTransition(1600, "Pick") }).ToArray())
                         ),
                     new State("Rally",
                         new StyleCycle(200, "SetAlt1", "SetAlt2"),
@@ -222,4 +230,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

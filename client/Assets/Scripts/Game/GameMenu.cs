@@ -15,7 +15,8 @@ namespace ExaltedSanctum.Game
         EmoteWheel,
         BackpackSlot1, BackpackSlot2, BackpackSlot3, BackpackSlot4, BackpackSlot5, BackpackSlot6, BackpackSlot7, BackpackSlot8,
         ControlSummons, SummonAutoControl,
-        ShowFriendList
+        ShowFriendList,
+        ContextualInteraction, ToggleHpBars, ToggleLog, ShowServers, ShowLegends, ShowPetInfo, PeekMissions, PartyFinder, JourneyLog
     }
 
     public static class Options
@@ -32,7 +33,8 @@ namespace ExaltedSanctum.Game
             KeyCode.T,
             KeyCode.None, KeyCode.None, KeyCode.None, KeyCode.None, KeyCode.None, KeyCode.None, KeyCode.None, KeyCode.None,
             KeyCode.Mouse2, KeyCode.N,
-            KeyCode.J
+            KeyCode.J,
+            KeyCode.LeftControl, KeyCode.H, KeyCode.K, KeyCode.None, KeyCode.None, KeyCode.None, KeyCode.M, KeyCode.L, KeyCode.None
         };
 
         public const string EmoteWheelOption = "emoteWheel";
@@ -380,7 +382,7 @@ namespace ExaltedSanctum.Game
                 var list = new Rect(openRect.x, top, openRect.width, n * itemH);
                 Fill(new Rect(list.x - 2, list.y - 2, list.width + 4, list.height + 4), new Color32(0x8A, 0x8A, 0x8A, 255));
                 Fill(list, new Color32(0x2C, 0x2C, 0x2C, 255));
-                int current = Mathf.Clamp(Options.Int(openRow.Name, (int)openRow.Def), 0, n - 1);
+                int current = openRow.IndexOf(Options.Int(openRow.Name, (int)openRow.Def));
                 for (int i = 0; i < n; i++)
                 {
                     var item = new Rect(list.x, list.y + i * itemH, list.width, itemH);
@@ -390,7 +392,7 @@ namespace ExaltedSanctum.Game
                     Plain(new Rect(item.x + 24, item.y, item.width - 30, item.height), openRow.Choices[i], Chrono(24, TextAnchor.MiddleLeft), Color.white);
                     if (hot && e.type == EventType.MouseDown && e.button == 0)
                     {
-                        Options.SetInt(openRow.Name, i); Apply(openRow.Name); openRow = null; e.Use(); break;
+                        Options.SetInt(openRow.Name, openRow.StoredFor(i)); Apply(openRow.Name); openRow = null; e.Use(); break;
                     }
                 }
                 if (openRow != null && e.type == EventType.MouseDown) { openRow = null; e.Use(); }
@@ -538,8 +540,7 @@ namespace ExaltedSanctum.Game
                 }
                 case RowKind.Choice:
                 {
-                    int n = r.Choices.Length;
-                    int i = Mathf.Clamp(Options.Int(r.Name, (int)r.Def), 0, n - 1);
+                    int i = r.IndexOf(Options.Int(r.Name, (int)r.Def));
                     Fill(control, ControlGrey);
                     Fill(new Rect(control.x, control.yMax - 3, control.width, 3), new Color32(0x44, 0x44, 0x44, 255));
                     Plain(new Rect(control.x + 24, control.y, 440, RowH), r.Choices[i], Chrono(24, TextAnchor.MiddleLeft), Color.white);
@@ -554,4 +555,4 @@ namespace ExaltedSanctum.Game
         private static void Apply(string name) { OptionRows.Apply(name); }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

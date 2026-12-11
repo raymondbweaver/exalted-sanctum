@@ -369,6 +369,8 @@ namespace wServer.logic.behaviors
                 host.SetPresentationStyle("SetAlt5", time);
                 host.Size = 140;
                 host.UpdateCount++;
+                LodFeargusLook.Flash(host, 1, 4, 0xFFFFFFFF);
+                LodFeargusLook.Flash(host, 1.6f, 1, 0xFFFFFFFF);
                 return;
             }
             if (g.Decor || g.Hatched) return;
@@ -402,7 +404,11 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             double ms = state is double d ? d : -1;
-            if (ms < 0) host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
+            if (ms < 0)
+            {
+                host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
+                LodFeargusLook.Flash(host, 0.2f, 5, 0xFFFFFFFF);
+            }
             if (ms >= 1000) return;
             ms = Math.Max(0, ms) + time.thisTickTimes;
             if (ms >= 1000) host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, false);
@@ -475,4 +481,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 10:32 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

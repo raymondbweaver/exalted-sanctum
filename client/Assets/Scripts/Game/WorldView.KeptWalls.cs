@@ -5,19 +5,24 @@ namespace ExaltedSanctum.Game
 {
     public sealed partial class WorldView
     {
-        public const float KeepWallsPast = 15f;
+        public const int KeepWallsPast = 14;
         private readonly Dictionary<long, int> keptWalls = new Dictionary<long, int>();
 
-        public void Drop(int id)
+        public void Drop(int id, Vector2 from)
         {
             WorldObject o;
-            if (objects.TryGetValue(id, out o) && o.Info != null && o.Info.IsWall && o.Info.Static
-                && (o.Position - cullCenter).sqrMagnitude > KeepWallsPast * KeepWallsPast)
+            if (objects.TryGetValue(id, out o) && o.Info != null && o.Info.IsWall && o.Info.Static && PastKeepCircle(o.Position, from))
             {
                 keptWalls[Key(Mathf.FloorToInt(o.Position.x), Mathf.FloorToInt(o.Position.y))] = id;
                 return;
             }
             Remove(id);
+        }
+
+        private static bool PastKeepCircle(Vector2 at, Vector2 from)
+        {
+            int dx = Mathf.FloorToInt(at.x) - Mathf.FloorToInt(from.x), dy = Mathf.FloorToInt(at.y) - Mathf.FloorToInt(from.y);
+            return dx * dx + dy * dy > KeepWallsPast * KeepWallsPast;
         }
 
         private void DropKeptWall(long k)
@@ -35,4 +40,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

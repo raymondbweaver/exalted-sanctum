@@ -132,7 +132,7 @@ namespace wServer.realm.entities
             {
                 if (i is Player && i.Owner != null) continue;
                 bool isStatic = i is StaticObject && (i as StaticObject).Static;
-                if (isStatic && i != questEntity && !Owner.SeenEverywhere.Contains(i) && MathsUtils.DistSqr(i.X, i.Y, X, Y) > (Radius + 3) * (Radius + 3))
+                if (isStatic && i != questEntity && !Owner.SeenEverywhere.Contains(i) && PastSightCircle((int)i.X, (int)i.Y))
                     Drop(i.Id);
                 else if (!isStatic && i != questEntity && LeftSight(i) && !SeesFromAfar(i) && !Owner.SeenEverywhere.Contains(i) && !KeptForShot(i))
                     Drop(i.Id);
@@ -160,6 +160,12 @@ namespace wServer.realm.entities
             }
         }
 
+        bool PastSightCircle(int x, int y)
+        {
+            int dx = x - (int)X, dy = y - (int)Y;
+            return dx * dx + dy * dy > Radius * Radius;
+        }
+
         void GetRemovedStatics(List<IntPoint> ret)
         {
             foreach (var i in clientStatic)
@@ -173,7 +179,7 @@ namespace wServer.realm.entities
                     if (objId != 0)
                         ret.Add(i);
                 }
-                else if (!Owner.KeepSentWalls && (dx - X) * (dx - X) + (dy - Y) * (dy - Y) > (Radius + 3) * (Radius + 3) && tile.ObjId != 0)
+                else if (!Owner.KeepSentWalls && PastSightCircle(dx, dy) && tile.ObjId != 0)
                     ret.Add(i);
             }
         }
@@ -459,4 +465,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

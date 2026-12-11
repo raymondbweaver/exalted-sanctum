@@ -568,7 +568,7 @@ namespace wServer.logic
                     new Spawn("City Paper Bot", 1, 1, 10000),
                     Roam(0.407),
                     new Shoot(8, 5, 15, coolDown: 1200),
-                    new Heal(8, "Rocks", 1000)
+                    new Heal(8, "Rocks", 1000, chain: true)
                     ),
                 ConstructLoot("Cavalry Lance", "Potion of Attack")
             )
@@ -576,7 +576,7 @@ namespace wServer.logic
                 new State(
                     new Prioritize(new Orbit(0.4, 3, 15, "City Steel Bot"), Home(0.3), new Wander(0.3)),
                     new Shoot(14, coolDown: 1400),
-                    new Heal(8, "Steels", 1000)
+                    new Heal(8, "Steels", 1000, chain: true)
                     ),
                 ConstructLoot("Cavalry Lance", "Potion of Attack")
             )
@@ -584,7 +584,7 @@ namespace wServer.logic
                 new State(
                     new Prioritize(new Orbit(0.5, 4, 15, "City Steel Bot"), Home(0.3), new Wander(0.3)),
                     new Shoot(12, 3, 20, coolDown: 1000),
-                    new Heal(8, "Rocks", 1000)
+                    new Heal(8, "Rocks", 1000, chain: true)
                     ),
                 ConstructLoot("Cavalry Lance", "Potion of Attack")
             )
@@ -1587,7 +1587,7 @@ namespace wServer.logic
                 new State(
                     KeepAway(0.137, 6, 0.137),
                     new ShootTurning(50, 9, 40, 0, randomEach: true, coolDown: 1400),
-                    new ThrowBomb(6, 4.5, 230, 1400, 0x768, 0xFF0000, 4000)
+                    new ThrowBomb(6, 4.5, 230, 1400, 0x768, 0xFF0000, 2000)
                     ),
                 VeteranLoot("Runes of Knowledge", "Potion of Defense", "Potion of Mana")
             )
@@ -1718,4 +1718,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

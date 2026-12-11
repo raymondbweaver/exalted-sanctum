@@ -259,7 +259,7 @@ namespace wServer.logic
                 new SetStyle("SetAlt" + n),
                 new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                 new OrderOnce(30, "LH Spectral Sentry E", "Fly" + (n + 1)),
-                new TimedTransition(3000, "Band" + (n + 1))
+                new TimedTransition(5000, "Band" + (n + 1))
                 );
         }
 
@@ -573,4 +573,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

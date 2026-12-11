@@ -9,6 +9,7 @@ namespace ExaltedSanctum.Protocol
         private static readonly Dictionary<string, string> Words = new Dictionary<string, string>
         {
             { "s.dungeon_unlocked_by", "{name} unlocked by {player}" },
+            { "s.something_by_player", "{name} by {player}" },
         };
 
         private static readonly Regex KeyPattern = new Regex("^\\{\"k\":\"([^\"]*)\"");
@@ -28,4 +29,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

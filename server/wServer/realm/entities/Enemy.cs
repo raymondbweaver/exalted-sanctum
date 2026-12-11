@@ -152,10 +152,10 @@ namespace wServer.realm.entities
             var world = Owner;
             try
             {
-                var hitters = counter.GetPlayerData().Select(h => h.Item1).ToList();
+                var near = DamageCounter.NearEnemy(this);
                 foreach (var p in present)
                 {
-                    if (hitters.Any(h => h == p || (h.Owner == p.Owner && h.Dist(p) <= 15))) continue;
+                    if (near.Contains(p)) continue;
                     int exp = counter.SoleShare(p);
                     if (exp <= 0) continue;
                     p.Experience += p.BoostedXp(exp);
@@ -439,4 +439,4 @@ namespace wServer.realm.entities
         private bool hexSent;
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

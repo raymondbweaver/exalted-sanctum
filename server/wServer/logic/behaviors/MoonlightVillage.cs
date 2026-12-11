@@ -1350,11 +1350,14 @@ namespace wServer.logic.behaviors
             }
         }
 
-        internal static int FlamesFor(bool lantern, double secs)
+        private static readonly double[] FirstDamageTimers = { 21.0, 26.0, 32.2 }, SecondDamageTimers = { 22.3, 27.3, 33.2 },
+            LanternTimers = { 39.3, 45.4, 55 }, FinaleTimers = { 39.3, 40.4, 41.4 };
+
+        internal static int FlamesFor(bool lantern, double secs, bool secondDamage = false, bool finale = false)
         {
             if (secs > 90) return 0;
-            if (!lantern) return secs <= 32.5 ? 4 : 2;
-            return secs <= 39.5 ? 8 : secs <= 45 ? 6 : secs <= 55 ? 4 : 2;
+            var timers = finale ? FinaleTimers : lantern ? LanternTimers : secondDamage ? SecondDamageTimers : FirstDamageTimers;
+            return Math.Max(2, 8 - 2 * timers.Count(t => secs > t));
         }
 
         private void AddFlames(MoonlightVillage w, Dance d, int n, RealmTime time)
@@ -1418,7 +1421,7 @@ namespace wServer.logic.behaviors
             w.HideBar();
             string id = d.Order[d.DancerIndex];
             double secs = d.C.PhaseT / 1000.0;
-            int flames = FlamesFor(ph.Lantern, secs);
+            int flames = FlamesFor(ph.Lantern, secs, !ph.Lantern && d.PhaseIndex >= 2, d.Finale);
             w.Spirits += flames;
             w.PhasesDone.Add(ph.Title + ":" + (int)secs + "s:" + flames);
             d.C.After(200, () => AddFlames(w, d, flames, d.C.Now));
@@ -1556,4 +1559,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

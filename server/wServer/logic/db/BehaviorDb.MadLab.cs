@@ -98,7 +98,7 @@ namespace wServer.logic
                         new Wander(0.41)
                         ),
                     new Shoot(10, 1, projectileIndex: 0, coolDown: 600),
-                    new Heal(6, "Mad Lab", coolDown: 2000, amount: 300)
+                    new Heal(8, "Mad Lab", coolDown: 3000, amount: 300, kind: "Crusher Abomination")
                     ),
                 new Threshold(0.01,
                     new ItemLoot("SorcererST2", 0.01),
@@ -135,17 +135,17 @@ namespace wServer.logic
                         new HpLessTransition(0.75, "hurt")
                         ),
                     new State("hurt",
-                        new ChangeSize(1, 200),
+                        new ChangeSize(1, 223),
                         new Shoot(10, 3, 30, 1, coolDown: 1200),
                         new HpLessTransition(0.5, "half")
                         ),
                     new State("half",
-                        new ChangeSize(1, 200),
+                        new ChangeSize(1, 223),
                         new Shoot(10, 3, 30, 2, coolDown: 1200),
                         new HpLessTransition(0.25, "last")
                         ),
                     new State("last",
-                        new ChangeSize(1, 200),
+                        new ChangeSize(1, 223),
                         new Shoot(10, 3, 30, 3, coolDown: 1000)
                         )
                     ),
@@ -200,4 +200,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

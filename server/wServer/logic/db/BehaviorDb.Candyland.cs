@@ -10,6 +10,7 @@ namespace wServer.logic
             new Threshold(0.0001,
                     new TierLoot(6, ItemType.Weapon, 0.1),
                     new TierLoot(7, ItemType.Weapon, 0.05),
+                    new TierLoot(8, ItemType.Weapon, 0.025),
                     new TierLoot(3, ItemType.Ability, 0.1),
                     new TierLoot(4, ItemType.Ability, 0.1),
                     new TierLoot(6, ItemType.Armor, 0.1),
@@ -33,11 +34,7 @@ namespace wServer.logic
         private _ Candyland = () => Behav()
             .Init("Gigacorn",
                 CandyBoss(
-                    new Prioritize(
-                        new Charge(1.61, 10, coolDown: 5000),
-                        new Follow(0.373, 15, 3),
-                        new Wander(0.373)
-                        ),
+                    new CandyWalk(2.80, 0, 7.2, 0.57, 7.0),
                     new State("horns",
                         new CandyWobble(0, 14, 52, 200),
                         new CandyRun(1200, 4400, "bricks")
@@ -57,11 +54,7 @@ namespace wServer.logic
             )
         .Init("Spoiled Creampuff",
                 CandyBoss(
-                    new Prioritize(
-                        new Charge(1.67, 9, coolDown: 4000),
-                        new Follow(0.434, 15, 3),
-                        new Wander(0.434)
-                        ),
+                    new CandyWalk(2.84, 0, 12.4, 0.05, 7.9),
                     new CandyWobble(0, 16, 59, 1410),
                     new Shoot(6, 5, 12, projectileIndex: 1, coolDown: new Cooldown(2000, 400)),
                     new CandyKeepOne("Big Creampuff", 4800, 6000)
@@ -88,10 +81,7 @@ namespace wServer.logic
                         new HpLessTransition(0.667, "walk")
                         ),
                     new State("walk",
-                        new Prioritize(
-                            new Follow(0.319, 15, 2),
-                            new Wander(0.319)
-                            ),
+                        new CandyWalk(2.51, 0),
                         new TimedTransition(12000, "bursts again")
                         ),
                     new State("bursts again",
@@ -114,14 +104,10 @@ namespace wServer.logic
                 new State(
                     new CandylandKill(),
                     new State("passive",
-                        new StayBack(0.587, 4),
                         new HpLessTransition(0.667, "angry")
                         ),
                     new State("angry",
-                        new Prioritize(
-                            new Follow(0.587, 12, 1),
-                            new Wander(0.3)
-                            ),
+                        new Follow(0.587, 12, 1),
                         new Shoot(8, 4, 90, projectileIndex: 0, fixedAngle: 0, coolDown: 1410),
                         new Shoot(8, 4, 90, projectileIndex: 0, fixedAngle: 45, coolDown: 1410)
                         )
@@ -144,27 +130,18 @@ namespace wServer.logic
                     new Shoot(12, projectileIndex: 0, coolDown: 1410),
                     new Shoot(6, 5, 12, projectileIndex: 1, coolDown: 810),
                     new Reproduce("Small Creampuff", 8, 3, coolDown: 7000, spawnRadius: 2),
-                    new Prioritize(
-                        new Charge(1.4, 10, coolDown: 3000),
-                        new StayBack(0.5, 7)
-                        )
+                    new CandyWalk(2.83, 0, 17.3, 0.45, 7.0)
                     )
             )
         .Init("Small Creampuff",
                 new State(
                     new Shoot(4, 3, 12, projectileIndex: 1, coolDown: 1010),
-                    new Prioritize(
-                        new Charge(1.2, 7, coolDown: 3000),
-                        new Wander(0.3)
-                        )
+                    new CandyWalk(3.57, 0.06, 11.6, 0.48, 7.8)
                     )
             )
         .Init("Desire Troll",
                 CandyBoss(
-                    new Prioritize(
-                        new Follow(0.227, 15, 2),
-                        new Wander(0.227)
-                        ),
+                    new CandyWalk(2.00, 0.08),
                     new Shoot(11.2, 3, 15, projectileIndex: 0, coolDown: 1410),
                     new Shoot(16, projectileIndex: 1, coolDown: new Cooldown(1600, 400)),
                     new Shoot(7, 5, 10, projectileIndex: 2, coolDown: 2000),
@@ -181,10 +158,7 @@ namespace wServer.logic
             )
         .Init("Swoll Fairy",
                 CandyBoss(
-                    new Prioritize(
-                        new Follow(0.184, 15, 2),
-                        new Wander(0.184)
-                        ),
+                    new CandyWalk(1.76, 0.04),
                     new Spawn("Fairy", maxChildren: 3, initialSpawn: 0, coolDown: 8000),
                     new State("ready",
                         new RandomTransition(5800, "rings", "pairs")
@@ -220,10 +194,7 @@ namespace wServer.logic
             )
         .Init("Fairy",
                 new State(
-                    new Prioritize(
-                        new Orbit(0.8, 4, 12),
-                        new Wander(0.4)
-                        ),
+                    new CandyWalk(3.85, 0.01, 36.3, 0, 7.9, 4),
                     new State("one",
                         new Shoot(6, coolDown: 1000),
                         new CandyRun(1000, 3000, "two")
@@ -243,21 +214,15 @@ namespace wServer.logic
                         ),
                     new State("waking",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new Prioritize(
-                            new Follow(0.373, 20, 1),
-                            new Wander(0.373)
-                            ),
+                        new CandyWalk(2.81, 0.24),
                         new TimedTransition(5000, "fight")
                         ),
                     new State("fight",
-                        new Prioritize(
-                            new Charge(1.36, 9, coolDown: 4000),
-                            new Follow(0.373, 20, 1),
-                            new Wander(0.373)
-                            ),
+                        new CandyWalk(2.81, 0.24, 11.9, 1, 6.3),
                         new CandyArms(1, 0, 3, 3, 25, 25, 1810, 1200)
                         )
                     ),
+                Candyloot,
                 new Threshold(0.0001,
                     new ItemLoot("Purple Gumball", 0.1),
                     new ItemLoot("Blue Gumball", 0.1),
@@ -267,6 +232,8 @@ namespace wServer.logic
                     new ItemLoot("Rock Candy", 0.1),
                     new ItemLoot("Candy Ring", 0.02),
                     new ItemLoot("Wine Cellar Incantation", 0.02),
+                    new OneOfLoot(1, "Potion of Life", "Potion of Mana", "Potion of Attack", "Potion of Defense", "Potion of Speed",
+                        "Potion of Dexterity", "Potion of Vitality", "Potion of Wisdom"),
                     new OneOfLoot(1, "Potion of Life", "Potion of Mana", "Potion of Attack", "Potion of Defense", "Potion of Speed",
                         "Potion of Dexterity", "Potion of Vitality", "Potion of Wisdom"),
                     new ItemLoot("Bubblegum Bucket Blueprint", 0.01),
@@ -334,10 +301,7 @@ namespace wServer.logic
             )
         .Init("Hard Candy",
                 new State(
-                    new Prioritize(
-                        new StayBack(0.5, 6),
-                        new Wander(0.3)
-                        ),
+                    new CandyWalk(2.75, 0.22, 17.7, 0.94, 7.0),
                     new State("one",
                         new Shoot(12, projectileIndex: 0, coolDown: 1600),
                         new CandyRun(1600, 6400, "three")
@@ -350,10 +314,7 @@ namespace wServer.logic
             )
         .Init("Spilled Icecream",
                 new State(
-                    new Prioritize(
-                        new StayBack(0.5, 4),
-                        new Wander(0.3)
-                        ),
+                    new CandyWalk(2.81, 0.31, 20.8, 0.83, 6.8),
                     new Shoot(7, 3, 6, projectileIndex: 0, coolDown: 1410)
                     )
             )
@@ -377,4 +338,4 @@ namespace wServer.logic
         }
      }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

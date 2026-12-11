@@ -90,6 +90,15 @@ namespace ExaltedSanctum.Game
         private bool CanUseCharacters => screen == Screen.Playing && con != null && InCharactersArea;
         private bool CreatingInWorld => creating && screen == Screen.Playing;
 
+        private int hpBarsBeforeToggle;
+
+        private void ToggleHpBars()
+        {
+            int bars = Options.Int("hpBars", 0);
+            if (bars != 3) { hpBarsBeforeToggle = bars; Options.SetInt("hpBars", 3); }
+            else Options.SetInt("hpBars", hpBarsBeforeToggle);
+        }
+
         private void OpenLegends()
         {
             if (account == null) return;
@@ -732,6 +741,7 @@ namespace ExaltedSanctum.Game
                     loadDifficulty = m.Difficulty; loadDifficultyAt = Time.time;
                     data.KeyStars = m.KeyStars;
                     hud.ClearQuests(); hud.EnteredAt = Time.time;
+                    if (Hud.IsRealm(m.Name)) hud.SetLogOpen(Options.Bool(OptionRows.ExpandLogOption, true));
                     sidebar.ResetSocial();
                     world.BeginMap(m.Width, m.Height);
                     walkGround.Reset();
@@ -774,7 +784,7 @@ namespace ExaltedSanctum.Game
                         else if (o != null && o.Info != null && o.Info.Loot && me != null && Vector2.Distance(o.Position, myPos) < 10f) AudioManager.Play("loot_appears");
                     }
                     FrameLog.Site("packets:update:new");
-                    foreach (var id in u.RemovedObjectIds) world.Drop(id);
+                    foreach (var id in u.RemovedObjectIds) world.Drop(id, myPos);
                     break;
 
                 case NewTickPacket t:
@@ -809,7 +819,7 @@ namespace ExaltedSanctum.Game
                             int fameAfter; o.Stats.TryGetValue(StatsType.Fame, out fameAfter);
                             if (lvlNow >= 20)
                             {
-                                if (fameAfter > fameBefore && fameBefore > 0) combat.ShowText(o, "+" + (fameAfter - fameBefore) + " Fame", new Color32(0xF7, 0x93, 0x1E, 255));
+                                if (fameAfter > fameBefore && fameBefore > 0 && Options.Bool(OptionRows.FameGainOption, true)) combat.ShowText(o, "+" + (fameAfter - fameBefore) + " Fame", new Color32(0xF7, 0x93, 0x1E, 255));
                             }
                             else if (o.Stats.TryGetValue(StatsType.Experience, out xpAfter) && xpAfter > xpBefore && xpBefore > 0) combat.ShowText(o, "+" + (xpAfter - xpBefore), new Color32(0xB0, 0x60, 0xFF, 255));
                             if (hadHp && o.Stats.TryGetValue(StatsType.HP, out hpNow) && hpNow - hpBefore >= 12) combat.ShowText(o, "+" + (hpNow - hpBefore), new Color32(0x6F, 0xE0, 0x3F, 255));
@@ -1170,7 +1180,7 @@ namespace ExaltedSanctum.Game
             var box = new Rect(ChatInset * u, H - (ChatInset + ChatBoxH) * u, ChatBoxW * u, ChatBoxH * u);
             float inputTop = H - (ChatInset + ChatInputH) * u;
             float linesBottom = inputTop - 5f * u;
-            int chatPx = Mathf.RoundToInt(12f * H / 600f);
+            int chatPx = Mathf.RoundToInt(OptionRows.ChatFontSize * H / 600f);
             if (chatStyle == null || chatStyle.fontSize != chatPx || chatStyle.font == null)
             {
                 chatStyle = new GUIStyle(GUI.skin.label) { font = UiText.GetFont(UiText.UbuntuFont), fontSize = chatPx, wordWrap = true, richText = true, clipping = TextClipping.Overflow, padding = new RectOffset(0, 0, 0, 0), alignment = TextAnchor.UpperLeft, margin = new RectOffset(0, 0, 0, 0) };
@@ -1491,6 +1501,11 @@ namespace ExaltedSanctum.Game
                 if (Options.Down(Act.GiveItem) && CanGiveItems) sidebar.OpenGive();
                 if (Options.Down(Act.Market)) sidebar.ToggleMarket();
                 if (Options.Down(Act.ShowFriendList)) sidebar.ToggleSocial();
+                if (Options.Down(Act.ToggleHpBars)) ToggleHpBars();
+                if (Options.Down(Act.ToggleLog)) hud.ToggleLog();
+                if (Options.Down(Act.ShowLegends)) OpenLegends();
+                if (Options.Down(Act.ShowPetInfo)) sidebar.TogglePetOverview(me);
+                if (Options.Down(Act.PartyFinder)) sidebar.TogglePartyFinder();
                 if (!emoteWheelOpen) for (int i = 0; i < 8; i++) if (Options.Down(Act.Slot1 + i)) sidebar.ActivateTabSlot(i, myPos);
                 if (!emoteWheelOpen) for (int i = 0; i < 8; i++) if (Options.Down(Act.BackpackSlot1 + i)) sidebar.ActivateBackpackSlot(i, myPos);
             }
@@ -1658,7 +1673,7 @@ namespace ExaltedSanctum.Game
                     LoadDifficultyRow(new Vector2(W / 2f, rowY), cu, loadDifficulty / 1000f, Time.time - Mathf.Max(loadDifficultyAt, loadStarted + textDelay), alpha);
                     tipY = rowY + LoadTipBelowRow * cu - 20f * u;
                 }
-                if (Options.Bool("protips", true)) UiText.Flat(new Rect(0, tipY + tipDy, W, 40f * u), loadTip, tip, new Color(0.773f, 0.773f, 0.773f, alpha * tipA));
+                if (Options.Bool(OptionRows.ShowTipsOption, true)) UiText.Flat(new Rect(0, tipY + tipDy, W, 40f * u), loadTip, tip, new Color(0.773f, 0.773f, 0.773f, alpha * tipA));
             }
             if (elapsed > 10f)
                 UiText.Flat(new Rect(0, H - 90f * u, W, 40f * u), "Loading the character takes longer than usual...", DeathUi.S(Mathf.RoundToInt(18f * H / DeathUi.CanvasH)), new Color(0.6f, 0.6f, 0.6f, alpha));
@@ -2091,7 +2106,7 @@ namespace ExaltedSanctum.Game
             else if (eventClicked == Hud.EventButton.Customize) sidebar.ShowDyes();
             FrameLog.Site("hud:giftshop");
             if (findObject == null) findObject = world.Find;
-            hud.DrawBossBars(findObject, me, (UnityEngine.Screen.width - Sidebar.PixelWidth) / k);
+            if (Options.Bool(OptionRows.BossBarsOption, true)) hud.DrawBossBars(findObject, me, (UnityEngine.Screen.width - Sidebar.PixelWidth) / k);
             GUI.matrix = oldMatrix;
             FrameLog.Site("hud:bossbars");
             DrawPerfReadout();
@@ -2442,4 +2457,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

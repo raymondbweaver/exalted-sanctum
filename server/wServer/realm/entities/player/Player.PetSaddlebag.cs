@@ -42,7 +42,7 @@ namespace wServer.realm.entities
             var saved = r;
             Client.QueueDatabaseOperation(db => db.SavePet(saved));
             pet.Refresh(r);
-            SendInfo(r.Name + " has " + r.InvSlots + (r.InvSlots == 1 ? " inventory slot." : " inventory slots."));
+            SendInfo("Saddlebags have been successfully added to your pet.");
             return true;
         }
 
@@ -135,4 +135,4 @@ namespace wServer.realm.entities
         private static int Shown(int type) { type &= 0xffff; return type == 0 || type == 0xffff ? -1 : type; }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

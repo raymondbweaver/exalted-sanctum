@@ -8,6 +8,7 @@ namespace ExaltedSanctum.Game
         private static readonly Color RitualOk = new Color(0.655f, 0.753f, 0.216f);
         private static readonly Color RitualColumn = new Color32(0x90, 0x90, 0x90, 255);
 
+        private const string RitualTitle = "Priest of the Blood Ritual";
         private bool ritualOpen;
         private int ritualPage = 1;
 
@@ -15,8 +16,8 @@ namespace ExaltedSanctum.Game
 
         private void DrawRitualPanel(WorldObject me, float y, GUIStyle centered, GUIStyle text, Vector2 mouse, Event e)
         {
-            if (AccountLocked(AccountLevels.Crucible, AccountLevels.CrucibleLocked, "The Blood Ritual")) return;
-            HudArt.Text(new Rect(6, y + 4, 188, 30), "The Blood Ritual", 25f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain, 14f);
+            if (AccountLocked(AccountLevels.Crucible, AccountLevels.CrucibleLocked, RitualTitle)) return;
+            HudArt.Text(new Rect(6, y + 4, 188, 30), RitualTitle, 25f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain, 14f);
             if (ExaltButton(new Rect(12, y + 44, 176, 30), "View Blood Ritual", "button_primary", mouse, e)) OpenRitual(me);
         }
 
@@ -100,4 +101,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

@@ -603,6 +603,7 @@ namespace ExaltedSanctum.Game
 
         public void OnAoe(AOEPacket p)
         {
+            if (Options.Bool(OptionRows.NoAoeOption, false)) return;
             world.Fx.Aoe(new Vector2(p.Position.X, p.Position.Y), p.Radius, p.Color);
         }
 
@@ -692,11 +693,14 @@ namespace ExaltedSanctum.Game
             var q0 = DrunkBlur.Project(cam, WorldView.ToWorld(me)); var q1 = DrunkBlur.Project(cam, WorldView.ToWorld(me + Vector2.right));
             float k0 = Mathf.Max(8f, Vector2.Distance(new Vector2(q0.x, q0.y), new Vector2(q1.x, q1.y))) / 50f;
             float g = Mathf.Max(14f, 16f * k0);
+            if (Options.Bool(OptionRows.SmallIconsOption, false)) g *= 0.5f;
+            bool allyIcons = Options.Bool(OptionRows.BuffIconsOption, true);
             int frame = (int)(Time.time * 2f);
             var cells = statusCells;
             foreach (var e in world.Objects)
             {
                 if (e.Info == null || e.Dead || e.Unseen || !(e.Info.IsEnemy || e.Info.IsPlayer)) continue;
+                if (!allyIcons && e.Info.IsPlayer && e != host.Me) continue;
                 int fx, fx2;
                 e.Stats.TryGetValue(StatsType.Effects, out fx); e.Stats.TryGetValue(StatsType.Effects2, out fx2);
                 if (fx == 0 && fx2 == 0) continue;
@@ -780,6 +784,7 @@ namespace ExaltedSanctum.Game
         {
             var o = world.Find(n.ObjectId);
             if (o == null) return;
+            if (IsAlly(o) && Options.Bool(OptionRows.NoAllyNotificationsOption, false)) return;
             string text = NotificationText(n.Text);
             if (o == host.Me && (text == "Quest Complete!" || text == "Class Quest Completed!")) Notices.Add(text, Notices.Kind.Default);
             bool quest = text == "Quest Complete!" || text == "Class Quest Completed!";
@@ -797,7 +802,13 @@ namespace ExaltedSanctum.Game
 
         public int DamageShown;
 
-        public void ShowDamage(WorldObject target, int amount, int healthLeft, bool pierced = false) { AddText(target.Position, DamageText(amount, healthLeft), DamageColor(pierced), TextKind.Negative, target); }
+        public void ShowDamage(WorldObject target, int amount, int healthLeft, bool pierced = false)
+        {
+            if (IsAlly(target) && Options.Bool(OptionRows.NoAllyDamageOption, false)) return;
+            AddText(target.Position, DamageText(amount, healthLeft), DamageColor(pierced), TextKind.Negative, target);
+        }
+
+        private bool IsAlly(WorldObject o) { return o != host.Me && o.Info != null && o.Info.IsPlayer; }
 
         internal static Color DamageColor(bool pierced) { return pierced ? (Color)new Color32(0x90, 0x00, 0xFF, 255) : (Color)new Color32(0xFF, 0x00, 0x00, 255); }
 
@@ -1479,7 +1490,8 @@ namespace ExaltedSanctum.Game
             atlasX = atlasY = atlasRow = 0;
         }
 
-        internal static readonly Color HpBarBack = new Color(0.2196f, 0.0627f, 0.0588f), HpBarFill = new Color32(0x20, 0xFE, 0x06, 255);
+        internal static readonly Color HpBarBack = new Color(0.2196f, 0.0627f, 0.0588f), HpBarFill = new Color32(0x20, 0xFE, 0x06, 255),
+            HpBarHalf = new Color32(0xFF, 0x80, 0x10, 255), HpBarLow = new Color32(0xDE, 0x38, 0x3D, 255);
         internal static readonly Color BreathBarBack = new Color(0.1294f, 0.1569f, 0.3843f), BreathBarFill = new Color(0.149f, 0.7922f, 1f);
         internal static readonly Color HpBarCombat = new Color(0.996f, 0.827f, 0.188f);
 
@@ -1487,8 +1499,8 @@ namespace ExaltedSanctum.Game
         {
             scale = 1f;
             if (e.Info == null || option == 3) return false;
-            if (e.Info.IsPlayer) return e == me && option != 2;
-            if (option == 1 || e.Info.HealthBar < 0) return false;
+            if (e.Info.IsPlayer) return e == me ? option == 0 || option == 1 || option == 4 : option == 4 || option == 5;
+            if (option == 1 || option == 5 || e.Info.HealthBar < 0) return false;
             if (!e.Info.IsEnemy && e.Info.HealthBar <= 0) return false;
             if (e.Info.DrawOnGround) return false;
             if (Invisible(e)) return false;
@@ -1527,6 +1539,7 @@ namespace ExaltedSanctum.Game
             DrawHexIcons(cam);
             FightPerf.Begin(FightPerf.Bars);
             int bars = Options.Int("hpBars", 0);
+            bool dynamicHp = Options.Bool(OptionRows.HpColorsPlayerOption, true);
             float tile = WorldView.ScreenPixelsPerTile * WorldView.Zoom;
             foreach (var e in world.Objects)
             {
@@ -1549,7 +1562,9 @@ namespace ExaltedSanctum.Game
                     GUI.color = (fxBar & FxInCombat) != 0 ? HpBarCombat : Color.black;
                     GuiBatch.DrawTexture(new Rect(x - ring, y - ring, w + 2f * ring, h + 2f * ring), white);
                     GUI.color = HpBarBack; GuiBatch.DrawTexture(new Rect(x, y, w, h), white);
-                    GUI.color = HpBarFill; GuiBatch.DrawTexture(new Rect(x, y, w * Mathf.Clamp01(hp / (float)max), h), white);
+                    float hf = Mathf.Clamp01(hp / (float)max);
+                    GUI.color = e == host.Me && dynamicHp ? (hf >= 0.5f ? HpBarFill : hf >= 0.2f ? HpBarHalf : HpBarLow) : HpBarFill;
+                    GuiBatch.DrawTexture(new Rect(x, y, w * hf, h), white);
                 }
                 if (breathBar)
                 {
@@ -1599,4 +1614,4 @@ namespace ExaltedSanctum.Game
     }
 
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

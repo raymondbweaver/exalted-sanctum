@@ -71,6 +71,8 @@ namespace wServer.logic
             .Init("Ogre King",
                 new State(
                     new Spawn("Ogre Warrior", 4, 0, refill: 31800),
+                    new Spawn("Ogre Mage", 2, 0, refill: 31800),
+                    new Spawn("Ogre Wizard", 2, 0, refill: 31800),
                     new State("idle",
                         new Prioritize(
                             new StayAbove(0.3, 160),
@@ -158,8 +160,9 @@ namespace wServer.logic
                 new State(
                     new Spawn("Night Elf King", 1, 1),
                     new Spawn("Night Elf Veteran", 2, 1),
-                    new Spawn("Night Elf Archer", 2, 0, refill: 52000),
-                    new Spawn("Night Elf Mage", 2, 0, refill: 52000),
+                    new Spawn("Night Elf Archer", 2, 1, refill: 52000),
+                    new Spawn("Night Elf Mage", 2, 1, refill: 52000),
+                    new Spawn("Night Elf Warrior", 2, 1),
                     new Prioritize(
                         new StayAbove(0.3, 160),
                         new Follow(0.768, acquireRange: 10, range: 7),
@@ -719,4 +722,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

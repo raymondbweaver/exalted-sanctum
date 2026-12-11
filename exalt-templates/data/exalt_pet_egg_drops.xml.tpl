@@ -234,7 +234,7 @@
   <Enemy id="Spoiled Creampuff" rarities="Common,Uncommon" />
   <Enemy id="MegaRototo" rarities="Common,Uncommon" />
   <Enemy id="Lord Ruthven" rarities="Common,Uncommon" />
-  <Enemy id="md1 Loot Balloon Shaitan" rarities="Common,Uncommon" />
+  <Enemy id="md2 Head of Shaitan" rarities="Common,Uncommon" />
   <Enemy id="Active Sarcophagus" rarities="Common" />
   <Enemy id="Library Avalon the Archivist" rarities="Common,Uncommon" />
   <Enemy id="Library Corruption Phantom" rarities="Common,Uncommon" />
@@ -246,4 +246,4 @@
   <Enemy id="Dr Terrible" rarities="Common,Uncommon" />
   <Enemy id="Horrific Creation" rarities="Common,Uncommon" />
 </PetEggDrops>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 11:23 AM EST December 11th, 2026 -->

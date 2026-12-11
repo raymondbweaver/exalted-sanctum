@@ -54,7 +54,7 @@ namespace wServer.realm.commands
                         one.HasConditionEffect(ConditionEffects.Invulnerable) ? "inv" : one.HasConditionEffect(ConditionEffects.Armored) ? "arm" : "open");
                 }
             }
-            var portal = w.StaticObjects.Values.Concat<Entity>(w.Enemies.Values).FirstOrDefault(e => e.ObjectDesc != null && e.ObjectDesc.ObjectId == "Realm Portal");
+            var portal = w.StaticObjects.Values.Concat<Entity>(w.Enemies.Values).FirstOrDefault(e => (e as Portal)?.Descriptor.ObjectId == "Realm Portal");
             if (portal != null) b.AppendFormat(" portal={0:0.0},{1:0.0}", portal.X - HiddenInterregnum.CentreX, portal.Y - HiddenInterregnum.CentreY);
             player.SendInfo(b.ToString());
             return true;
@@ -62,4 +62,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

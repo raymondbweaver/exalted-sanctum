@@ -1,7 +1,8 @@
 boss Tomb Defender
 phase 0 100 0 20852
+h 99 @bes:2/2 Impudence! I am an immortal, I needn't waste time on you.
 s 200 THIS WILL NOW BE YOUR TOMB!
-s 200 You shall awe at my wonderous defense!
+s 200 @bes:1/2 You shall awe at my wonderous defense!
 v 2601 3 20 18 f 270.0
 v 3402 0 6 60 f 270.0
 v 3603 3 20 18 f 270.0
@@ -703,7 +704,7 @@ m 12600 -0.58 6.13
 m 12800 -0.36 5.81
 m 13000 -0.10 5.51
 m 13200 -0.10 5.51
-phase 2 70 0 17428 Geb, eradicate these cretins from our tomb!
+phase 2 70 0 17428 @0.5 Geb, eradicate these cretins from our tomb!
 v 0 3 5 72 f 306.0
 v 0 6 1 0 a 340.9
 v 0 5 1 0 a 340.9
@@ -1707,4 +1708,4 @@ m 3400 -5.68 -2.98
 m 3600 -5.68 -2.98
 m 3800 -5.68 -2.98
 m 4000 -5.68 -2.98
-# Last modified by raymond at 7:11 PM EST December 10th, 2026
+# Last modified by raymond at 11:23 AM EST December 11th, 2026

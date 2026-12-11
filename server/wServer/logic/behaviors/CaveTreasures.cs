@@ -177,6 +177,50 @@ namespace wServer.logic.behaviors
         }
     }
 
+    internal class MimicGuard : Behavior
+    {
+        private const double Reach = 10;
+        private const int CoinId = 0;
+
+        private sealed class Guard
+        {
+            public int Ms;
+            public bool Open;
+        }
+
+        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
+        {
+            state = new Guard();
+            LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, true);
+        }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            var g = state as Guard;
+            if (g == null) return;
+            g.Ms += time.thisTickTimes;
+            if (g.Ms < LogicTicker.ExaltTickMs) return;
+            if (g.Open)
+            {
+                g.Open = false;
+                g.Ms = 0;
+                LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, true);
+                return;
+            }
+            Entity player = host.GetNearestEntity(Reach, null);
+            if (player == null || host.HasConditionEffect(ConditionEffects.Stunned)) return;
+            g.Open = true;
+            g.Ms = 0;
+            LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, false);
+            LibraryShots.Fire(host, CoinId, host.X, host.Y, Math.Atan2(player.Y - host.Y, player.X - host.X) * 180 / Math.PI, time);
+        }
+
+        protected override void OnStateExit(Entity host, RealmTime time, ref object state)
+        {
+            LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, false);
+        }
+    }
+
     internal class RobberVanish : Behavior
     {
         private const double Below = 0.75;
@@ -229,7 +273,7 @@ namespace wServer.logic.behaviors
 
     internal class HealRobbers : Behavior
     {
-        private const double Range = 6;
+        private const double Range = 7.2;
         private const int Amount = 300, CoolMs = 2000;
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
@@ -287,7 +331,6 @@ namespace wServer.logic.behaviors
 
     internal class EffigyFight : Behavior
     {
-        private const double Wake = 8;
         private const int TossMs = 1600, Fireball = 2, BombDamage = 70;
         private const double Restore = 0.80, Phase2 = 0.60;
         private const string Planet = "Gold Planet", Defender = "Treasure Oryx Defender";
@@ -412,7 +455,7 @@ namespace wServer.logic.behaviors
             {
                 case Stage.Asleep:
                     if (f.Hits < 0) f.Hits = me.HitsTaken;
-                    if (host.GetNearestEntity(Wake, null) == null && me.HitsTaken == f.Hits) return;
+                    if (me.HitsTaken == f.Hits) return;
                     Guard(host, f, time, true);
                     return;
 
@@ -609,4 +652,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

@@ -78,7 +78,7 @@ namespace wServer.logic.behaviors
         {
             ProjectileDesc desc = host.ObjectDesc.ProjectileById(projectile);
             if (desc == null) return;
-            ShotStart.Fire(host, desc, p => Emit(host, time, desc, p, aim(p), count, gap, turning));
+            ShotStart.Fire(host, desc, count, gap * Math.PI / 180, p => Emit(host, time, desc, p, aim(p), count, gap, turning));
         }
 
         private static void Emit(Entity host, RealmTime time, ProjectileDesc desc, Position pos, double angle, int count, double gap, bool turning)
@@ -111,4 +111,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

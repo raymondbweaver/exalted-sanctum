@@ -53,6 +53,14 @@ namespace wServer.realm.worlds
         private readonly HashSet<int> told = new HashSet<int>();
         internal int CopiesMade, LilWakes, SpiritWakes;
 
+        internal long LilNearMs;
+
+        internal static void CountNear(Entity e, int ms)
+        {
+            var locker = e.Owner as DavyJonesLocker;
+            if (locker != null && e.ObjectDesc?.ObjectId == "Lil' Ghost Pirate") locker.LilNearMs += ms;
+        }
+
         internal static void CountWake(Entity e)
         {
             var locker = e.Owner as DavyJonesLocker;
@@ -235,4 +243,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

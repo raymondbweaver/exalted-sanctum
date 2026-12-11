@@ -147,6 +147,8 @@ namespace wServer.realm.entities
             return true;
         }
 
+        private const string SkinAdded = "New Pet Skin successfully added to the Pet Wardrobe. You can access it from the Pet Yard and change the appearance of your Pet.";
+
         private bool UnlockPetSkin(Item stone, int slot, int skin)
         {
             if (!Pets.SkinNames.ContainsKey((ushort)skin)) { SendError("Invalid pet skin."); return false; }
@@ -165,14 +167,14 @@ namespace wServer.realm.entities
                     int petId = ActivePet.Record.Id;
                     ActivePet.SetSkin(skin);
                     client.QueueDatabaseOperation(db => db.SetPetSkin(accId, petId, skin));
-                    SendInfo((added ? "New Pet Skin added to your Wardrobe! " : "") + ActivePet.Record.Name + " now wears " + Pets.SkinNames[(ushort)skin] + ".");
+                    SendInfo((added ? SkinAdded + " " : "") + ActivePet.Record.Name + " now wears " + Pets.SkinNames[(ushort)skin] + ".");
                     return;
                 }
-                if (added) SendInfo("New Pet Skin added to your Wardrobe!");
+                if (added) SendInfo(SkinAdded);
                 else SendError(ActivePet == null ? "This pet skin is already in your Wardrobe." : "Your pet already wears this skin.");
             });
             return true;
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

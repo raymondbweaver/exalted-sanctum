@@ -720,7 +720,7 @@ namespace ExaltedSanctum.Game
                 HudArt.Text(new Rect(r.x + 5f * k, r.y + 6f * k, 34f * k, 12f * k), UiNumbers.Of(info.Quantity), 16f * k, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Numbers);
             }
             int rarity = custom == null ? 0 : TipRarity(info, custom);
-            bool tierShown = rarity == 0 && (r.width >= 30f || labelFloor > 0f) && !info.Consumable && info.SlotType > 0 && info.SlotType != 10;
+            bool tierShown = rarity == 0 && Options.Bool(OptionRows.TierLevelOption, true) && (r.width >= 30f || labelFloor > 0f) && !info.Consumable && info.SlotType > 0 && info.SlotType != 10;
             if (tierShown && content.HasValue && labelFloor > 20f * r.width / 48f)
             {
                 float u = labelFloor / 12f;
@@ -1242,4 +1242,4 @@ namespace ExaltedSanctum.Game
         public void Reset() { spent.Clear(); server = -1; }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

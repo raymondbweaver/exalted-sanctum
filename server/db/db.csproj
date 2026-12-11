@@ -29,7 +29,6 @@
     <Compile Include="..\..\client\Assets\Scripts\Protocol\ShopCatalogue.cs" Link="ShopCatalogue.cs" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="data\lair_of_shaitan.xml" CopyToOutputDirectory="PreserveNewest" />
     <EmbeddedResource Include="data\Shtrs mobs.xml" CopyToOutputDirectory="PreserveNewest" />
     <EmbeddedResource Include="data\Shtrs tiles.xml" CopyToOutputDirectory="PreserveNewest" />
     <EmbeddedResource Include="data\dat36.xml" CopyToOutputDirectory="PreserveNewest" />

@@ -55,6 +55,7 @@ namespace wServer.networking
 
         public uint ShotSeed;
         public int ShotsReceived;
+        public int MapInfoMs;
         public int UpdatesAcked;
         public long EnemyShotsAcked;
 
@@ -566,4 +567,4 @@ namespace wServer.networking
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

@@ -100,6 +100,20 @@ namespace wServer.logic
 
         public int SoleShare(Player p) { return ShareOf(enemy, p); }
 
+        public const float XpRadius = 15;
+
+        public static HashSet<Player> NearEnemy(Enemy enemy)
+        {
+            var near = new HashSet<Player>();
+            if (enemy.Owner == null) return near;
+            foreach (Entity e in enemy.Owner.PlayersCollision.HitTest(enemy.X, enemy.Y, XpRadius))
+            {
+                var p = e as Player;
+                if (p != null && p.Owner == enemy.Owner && enemy.Dist(p) <= XpRadius) near.Add(p);
+            }
+            return near;
+        }
+
         static int ShareOf(Enemy enemy, Player p)
         {
             var d = enemy.ObjectDesc;
@@ -122,24 +136,17 @@ namespace wServer.logic
                 if (i.Key.Owner != null) eligiblePlayers.Add(new Tuple<Player, int>(i.Key, i.Value));
             if (eligiblePlayers.Count != 0)
             {
-                var paid = new HashSet<Player>();
+                var near = NearEnemy(enemy);
                 int lvUps = 0;
                 foreach (var p in eligiblePlayers.Select(i => i.Item1))
                 {
-                    paid.Add(p);
                     bool killer = (Parent ?? this).LastHitter == p;
-                    if (p.EnemyKilled(enemy, ShareOf(enemy, p), killer, LastProjectile != null ? LastProjectile.SlotId : -1) && !killer)
+                    int exp = near.Remove(p) ? ShareOf(enemy, p) : 0;
+                    if (p.EnemyKilled(enemy, exp, killer, LastProjectile != null ? LastProjectile.SlotId : -1) && !killer)
                         lvUps++;
                 }
-                foreach (var h in eligiblePlayers.Select(i => i.Item1))
-                {
-                    if (enemy.Owner == null || h.Owner != enemy.Owner) continue;
-                    foreach (Entity e in h.Owner.PlayersCollision.HitTest(h.X, h.Y, 15))
-                    {
-                        var p = e as Player;
-                        if (p != null && h.Dist(p) <= 15 && paid.Add(p)) p.KillXpNearby(ShareOf(enemy, p));
-                    }
-                }
+                foreach (var p in near)
+                    p.KillXpNearby(ShareOf(enemy, p));
                 (Parent ?? this).LastHitter?.FameCounter?.LevelUpAssist(lvUps);
             }
 
@@ -162,4 +169,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

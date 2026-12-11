@@ -3983,6 +3983,92 @@
      10.5
     ]
    ]
+  },
+  "New Beer God": {
+   "from": "realm-and-crawling-depths-withvideo.pcapng at 981,289",
+   "half": 16,
+   "key": {
+    "a": "Tavern Grass Dark",
+    "b": "Tavern Grass Faded",
+    "c": "Tavern Grass Bright"
+   },
+   "rows": [
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    ".........aaaaaaaaaaaaaaa.........",
+    "........aabbbbbbbbbbbbbaa........",
+    ".......aabbcccccccccccbbaa.......",
+    "......aabbcccccccccccccbbaa......",
+    "......abbcccccccccccccccbba......",
+    "......abcccccccccccccccccba......",
+    "......abcccccccccccccccccba......",
+    "......abcccccccccccccccccba......",
+    "......abcccccccccccccccccba......",
+    "......abcccccccccccccccccba......",
+    "......abcccccccccccccccccba......",
+    "......abcccccccccccccccccba......",
+    "......abcccccccccccccccccba......",
+    "......abcccccccccccccccccba......",
+    "......abcccccccccccccccccba......",
+    "......abcccccccccccccccccba......",
+    "......abbcccccccccccccccbba......",
+    "......aabbcccccccccccccbbaa......",
+    ".......aabbcccccccccccbbaa.......",
+    "........aabbbbbbbbbbbbbaa........",
+    ".........aaaaaaaaaaaaaaa.........",
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    ".................................",
+    "................................."
+   ]
+  },
+  "The Lich King": {
+   "from": "realm-and-crawling-depths-withvideo.pcapng at 1029,1108",
+   "half": 16,
+   "key": {
+    "a": "Shatters Village Grass"
+   },
+   "rows": [
+    ".................................",
+    ".................................",
+    ".............aaaaaaa.............",
+    "..........aaaaaaaaaaaaa..........",
+    "........aaaaaaaaaaaaaaaaa........",
+    ".......aaaaaaaaaaaaaaaaaaa.......",
+    "......aaaaaaaaaaaaaaaaaaaaa......",
+    ".....aaaaaaaaaaaaaaaaaaaaaaa.....",
+    "....aaaaaaaaaaaaaaaaaaaaaaaaa....",
+    "....aaaaaaaaaaaaaaaaaaaaaaaaa....",
+    "...aaaaaaaaaaaaaaaaaaaaaaaaaaa...",
+    "...aaaaaaaaaaaaaaaaaaaaaaaaaaa...",
+    "...aaaaaaaaaaaaaaaaaaaaaaaaaaa...",
+    "..aaaaaaaaaaaaaaaaaaaaaaaaaaaaa..",
+    "..aaaaaaaaaaaaaaaaaaaaaaaaaaaaa..",
+    "..aaaaaaaaaaaaaaaaaaaaaaaaaaaaa..",
+    "..aaaaaaaaaaaaaaaaaaaaaaaaaaaaa..",
+    "..aaaaaaaaaaaaaaaaaaaaaaaaaaaaa..",
+    "..aaaaaaaaaaaaaaaaaaaaaaaaaaaaa..",
+    "..aaaaaaaaaaaaaaaaaaaaaaaaaaaaa..",
+    "...aaaaaaaaaaaaaaaaaaaaaaaaaaa...",
+    "...aaaaaaaaaaaaaaaaaaaaaaaaaaa...",
+    "...aaaaaaaaaaaaaaaaaaaaaaaaaaa...",
+    "....aaaaaaaaaaaaaaaaaaaaaaaaa....",
+    "....aaaaaaaaaaaaaaaaaaaaaaaaa....",
+    ".....aaaaaaaaaaaaaaaaaaaaaaa.....",
+    "......aaaaaaaaaaaaaaaaaaaaa......",
+    ".......aaaaaaaaaaaaaaaaaaa.......",
+    "........aaaaaaaaaaaaaaaaa........",
+    "..........aaaaaaaaaaaaa..........",
+    ".............aaaaaaa.............",
+    ".................................",
+    "................................."
+   ]
   }
  }
 }

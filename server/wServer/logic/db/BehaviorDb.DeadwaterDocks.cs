@@ -19,6 +19,13 @@ namespace wServer.logic
                 new TimedTransition(2000, next));
         }
 
+        private static State JonOpen(string phase, int ms)
+        {
+            return new State(phase + " open",
+                new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                new TimedTransition(ms, "switch " + phase + " open"));
+        }
+
         private static ILootDef[] DeadwaterCrewLoot()
         {
             return new ILootDef[]
@@ -63,11 +70,13 @@ namespace wServer.logic
                     new State("greet",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new Taunt(true, "Avast! Are ye here to ruin me trades, or to loot me ship all by yerself?"),
-                        new TimedTransition(3000, "phase 1")
+                        new TimedTransition(5000, "phase 1")
                         ),
                     new State("phase 1",
                         new Taunt(true, "It's down to the drink with ye either way! Har har harrr!"),
                         new HpLessTransition(0.8, "phase 2"),
+                        JonOpen("1", 1600),
+                        JonSwitch("switch 1 open", "pick 1"),
                         new State("pick 1", new RandomTransition(0, "1A", "1B")),
                         new State("1A",
                             new StayBack(0.4, 8),
@@ -91,6 +100,8 @@ namespace wServer.logic
                         new DeadwaterShipBreak(14, 0),
                         new ReturnToSpawn(speed: 0.6),
                         new HpLessTransition(0.6, "phase 3"),
+                        JonOpen("2", 3200),
+                        JonSwitch("switch 2 open", "pick 2"),
                         new State("pick 2", new RandomTransition(0, "2A", "2B")),
                         new State("2A",
                             new Shoot(14, 16, 22.5, JonCoinSilver, coolDown: 3030),
@@ -107,11 +118,12 @@ namespace wServer.logic
                     new State("phase 3",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new Taunt(true, "Ahoy, Bartholomew! Treat this bilge rat like yer mates in the gibbet cages!"),
-                        new Order(30, "DWD Bilgewater Cannon 1", "mix"),
                         new DeadwaterReleaseParrots(3250, 2),
                         new DeadwaterShipBreak(32, 40),
                         new ReturnToSpawn(speed: 0.6),
-                        new State("3 wait", new TimedTransition(4000, "3A")),
+                        JonOpen("3", 3200),
+                        JonSwitch("switch 3 open", "pick 3"),
+                        new State("pick 3", new RandomTransition(0, "3A", "3B")),
                         new State("3A",
                             new Shoot(20, 1, projectileIndex: JonCannonball, coolDown: 400),
                             new EntityNotExistsTransition("DWD Massive Parrot", 40, "phase 4"),
@@ -122,13 +134,15 @@ namespace wServer.logic
                             new Shoot(12, 5, 20, JonCutlassMid, coolDown: 3030),
                             new Shoot(12, 5, 20, JonCutlassFast, coolDown: 3030),
                             new EntityNotExistsTransition("DWD Massive Parrot", 40, "phase 4"),
-                            new TimedTransition(5000, "3A")
+                            new TimedTransition(9090, "3A")
                             )
                         ),
                     new State("phase 4",
                         new Taunt(true, "Scurvy dog! Look what ye did to me ship! Yer blasted pieces will be shark bait!"),
                         new DeadwaterShipBreak(54, 47),
                         new HpLessTransition(1 / 3.0, "phase 5"),
+                        JonOpen("4", 3200),
+                        JonSwitch("switch 4 open", "pick 4"),
                         new State("pick 4", new RandomTransition(0, "4A", "4B", "4C")),
                         new State("4A",
                             new DeadwaterCircle(0.5, 6),
@@ -155,7 +169,7 @@ namespace wServer.logic
                         new DeadwaterShipBreak(0, -1),
                         new State("5 open",
                             new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                            new TimedTransition(3000, "pick 5")
+                            new TimedTransition(3200, "pick 5")
                             ),
                         new State("pick 5", new RandomTransition(0, "switch 5A", "switch 5A", "switch 5A", "switch 5A", "special")),
                         JonSwitch("switch 5A", "5A"),
@@ -240,8 +254,7 @@ namespace wServer.logic
                 new State(
                     new EntityNotExistsTransition(Jon, 40, "quiet"),
                     new State("quiet"),
-                    new State("fire", new DeadwaterCannon(1600, -1, 40, 0)),
-                    new State("mix", new DeadwaterCannon(1600, -1, 40, 0, 2, 3, 4))
+                    new State("fire", new JonSideCannon(40))
                     )
             )
             .Init("DWD Cannon",
@@ -580,4 +593,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

@@ -49,5 +49,126 @@
   <!--@exalt Object id="Thessal Arena Portal" type="0x65de" from="portals" sha="c073e08f" -->
   <!--@exalt Object id="Xolotl Arena Portal" type="0x660f" from="portals" sha="0d15f8a6" -->
   <!--@exalt Object id="Puppet Arena Portal" type="0x6610" from="portals" sha="95d5fd9d" -->
+  <Object type="0x40f" id="Oryxmania Treasure Chest">
+    <DisplayId>Oryxmania Rumble Chest</DisplayId>
+    <Class>Character</Class>
+    <Enemy />
+    <KeepDamageRecord />
+    <Texture>
+      <File>lofiObj3</File>
+      <Index>0x466</Index>
+    </Texture>
+    <MaxHitPoints>45000</MaxHitPoints>
+    <Defense>0</Defense>
+    <Size>160</Size>
+    <Exp>1000</Exp>
+    <StasisImmune />
+    <TrackLoot />
+    <AlwaysPositiveHealth />
+    <KillStat stat="StructureKills" />
+    <Labels>ENEMY,MINION,STASISIMMUNE,TRACKLOOT</Labels>
+  </Object>
+  <Object type="0x410" id="Oryxmania Treasure Chest 2">
+    <DisplayId>Oryxmania Rumble Chest</DisplayId>
+    <Class>Character</Class>
+    <Enemy />
+    <KeepDamageRecord />
+    <Texture>
+      <File>lofiObj3</File>
+      <Index>0x466</Index>
+    </Texture>
+    <MaxHitPoints>45000</MaxHitPoints>
+    <Defense>0</Defense>
+    <Size>160</Size>
+    <Exp>1000</Exp>
+    <StasisImmune />
+    <TrackLoot />
+    <AlwaysPositiveHealth />
+    <KillStat stat="StructureKills" />
+    <Labels>ENEMY,MINION,STASISIMMUNE,TRACKLOOT</Labels>
+  </Object>
+  <Object type="0x0757" id="Arena Spectator">
+    <Class>Character</Class>
+    <RandomTexture>
+      <AnimatedTexture>
+        <File>exaltChars8x8rHero2</File>
+        <Index>0x09</Index>
+      </AnimatedTexture>
+      <AnimatedTexture>
+        <File>exaltChars8x8rHero2</File>
+        <Index>0x0a</Index>
+      </AnimatedTexture>
+      <AnimatedTexture>
+        <File>exaltChars8x8rHero2</File>
+        <Index>0x0b</Index>
+      </AnimatedTexture>
+      <AnimatedTexture>
+        <File>exaltChars8x8rHero2</File>
+        <Index>0x0c</Index>
+      </AnimatedTexture>
+      <AnimatedTexture>
+        <File>exaltChars8x8rHero2</File>
+        <Index>0x0d</Index>
+      </AnimatedTexture>
+      <AnimatedTexture>
+        <File>exaltChars8x8rHero2</File>
+        <Index>0x0e</Index>
+      </AnimatedTexture>
+      <AnimatedTexture>
+        <File>exaltChars8x8rHero2</File>
+        <Index>0x0f</Index>
+      </AnimatedTexture>
+    </RandomTexture>
+    <Size>100</Size>
+    <Projectile id="0">
+      <ObjectId>Invisible</ObjectId>
+      <Damage>0</Damage>
+      <Speed>0</Speed>
+      <Size>80</Size>
+      <LifetimeMS>100</LifetimeMS>
+    </Projectile>
+  </Object>
+  <Object type="0x075a" id="Arena Spectator High">
+    <Class>Character</Class>
+    <RandomTexture>
+      <AnimatedTexture>
+        <File>exaltChars8x8rHero2</File>
+        <Index>0x09</Index>
+      </AnimatedTexture>
+      <AnimatedTexture>
+        <File>exaltChars8x8rHero2</File>
+        <Index>0x0a</Index>
+      </AnimatedTexture>
+      <AnimatedTexture>
+        <File>exaltChars8x8rHero2</File>
+        <Index>0x0b</Index>
+      </AnimatedTexture>
+      <AnimatedTexture>
+        <File>exaltChars8x8rHero2</File>
+        <Index>0x0c</Index>
+      </AnimatedTexture>
+      <AnimatedTexture>
+        <File>exaltChars8x8rHero2</File>
+        <Index>0x0d</Index>
+      </AnimatedTexture>
+      <AnimatedTexture>
+        <File>exaltChars8x8rHero2</File>
+        <Index>0x0e</Index>
+      </AnimatedTexture>
+      <AnimatedTexture>
+        <File>exaltChars8x8rHero2</File>
+        <Index>0x0f</Index>
+      </AnimatedTexture>
+    </RandomTexture>
+    <Size>100</Size>
+    <Z>1.9</Z>
+    <Projectile id="0">
+      <ObjectId>Invisible</ObjectId>
+      <Damage>0</Damage>
+      <Speed>0</Speed>
+      <Size>80</Size>
+      <LifetimeMS>100</LifetimeMS>
+    </Projectile>
+  </Object>
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 11:23 AM EST December 11th, 2026 -->

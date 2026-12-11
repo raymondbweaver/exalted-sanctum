@@ -28,8 +28,8 @@ namespace wServer.realm.commands
                     Hit(player, time, e, e.HP - (int)(e.MaxHP * s));
                 else if (word == "shards")
                 {
-                    ushort shard = w.Type("LOD Obsidian Soul Shard");
-                    foreach (var en in w.Enemies.Values.Where(x => x.ObjectType == shard).ToList()) Hit(player, time, en, en.HP);
+                    var shards = new[] { "LOD Obsidian Soul Shard", "LOD Crimson Soul Shard", "LOD Viridian Soul Shard" }.Select(w.Type).ToList();
+                    foreach (var en in w.Enemies.Values.Where(x => shards.Contains(x.ObjectType)).ToList()) Hit(player, time, en, en.HP);
                 }
             }
             if (e == null || e.Owner != w)
@@ -57,4 +57,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

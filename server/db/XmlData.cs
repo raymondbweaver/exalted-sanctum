@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -392,7 +393,7 @@ public class XmlData : IDisposable
 
     private void ApplyEnemyShotStart()
     {
-        int set = 0;
+        int set = 0, volleys = 0;
         foreach (var root in enemyShotStartXml)
             foreach (var e in root.Elements("Enemy"))
             {
@@ -402,13 +403,22 @@ public class XmlData : IDisposable
                     log.WarnFormat("exalt_shot_start.xml: no enemy '{0}'", (string)e.Attribute("id"));
                     continue;
                 }
-                foreach (var id in ((string)e.Attribute("afterMove")).Split(' '))
+                foreach (var id in ((string)e.Attribute("afterMove") ?? "").Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries))
                 {
                     var p = desc.ProjectileById(int.Parse(id));
                     if (p == null) log.WarnFormat("exalt_shot_start.xml: {0} has no projectile {1}", desc.ObjectId, id);
                     else { p.AfterMove = true; set++; }
                 }
+                foreach (var v in ((string)e.Attribute("volleys") ?? "").Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries))
+                {
+                    var parts = v.Split(':', 'x', '=');
+                    var p = parts.Length == 4 ? desc.ProjectileById(int.Parse(parts[0])) : null;
+                    if (p == null) { log.WarnFormat("exalt_shot_start_volleys.xml: {0} has no volley {1}", desc.ObjectId, v); continue; }
+                    p.SetVolleyAfterMove(int.Parse(parts[1]), double.Parse(parts[2], CultureInfo.InvariantCulture), parts[3] == "after");
+                    volleys++;
+                }
             }
+        if (volleys > 0) log.InfoFormat("{0} volley shapes keep their own side of the move (exalt_shot_start_volleys.xml)", volleys);
         if (set > 0) log.InfoFormat("{0} projectiles start after their enemy's move (exalt_shot_start.xml)", set);
     }
 
@@ -695,4 +705,4 @@ public class FameBonusDesc
     public bool FirstCharacter;
     public int[] Stats, Thresholds;
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

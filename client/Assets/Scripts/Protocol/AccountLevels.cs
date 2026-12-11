@@ -14,10 +14,10 @@ namespace ExaltedSanctum.Protocol
 
         public static string EnchanterLocked { get { return LockedText("Enchantments", Enchanter); } }
         public static string ForgeLocked { get { return "Blacksmith unlocks at Account Level " + Forge; } }
-        public static string PetYardLocked { get { return "Pet Yard unlocks at Account Level " + PetYard; } }
+        public static string PetYardLocked { get { return LockedText("Pets", PetYard); } }
         public static string CrucibleLocked { get { return "Crucible unlocks at Account Level " + Crucible; } }
 
         public static bool Unlocked(int accountLevel, int needed) { return accountLevel >= needed; }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

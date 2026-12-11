@@ -15,7 +15,9 @@ namespace ExaltedSanctum.Game
             LeaderboardsTitle = "Leaderboards", ClickToOpen = "Click to open!";
         private readonly List<EventButton> eventRow = new List<EventButton>(EventsPerRow + 1);
 
-        public static bool EventsShownIn(string map) { return map == "Nexus" || map == "Vault"; }
+        public static bool EventsShownIn(string map) { return ShowsResources(map); }
+
+        public static bool LeaderboardActive { get { return false; } }
 
         public static Rect EventCell(int i)
         {
@@ -32,7 +34,7 @@ namespace ExaltedSanctum.Game
             if (nexus) eventRow.Add(EventButton.Shop);
             eventRow.Add(EventButton.Calendar);
             if (Stat(me, StatsType.GiftsWaiting) > 0) eventRow.Add(EventButton.Gift);
-            eventRow.Add(EventButton.Leaderboards);
+            if (LeaderboardActive) eventRow.Add(EventButton.Leaderboards);
         }
 
         public EventButton DrawEvents(WorldObject me, string map, bool live)
@@ -109,4 +111,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

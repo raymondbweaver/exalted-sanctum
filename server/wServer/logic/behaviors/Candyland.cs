@@ -213,5 +213,80 @@ namespace wServer.logic.transitions
             return ret;
         }
     }
+
+    internal class CandyWalk : CycleBehavior
+    {
+        private const double Sight = 15;
+        private readonly float walk, lunge;
+        private readonly double chase, aimed, start;
+        private readonly int maxTicks;
+
+        private class Pick { public long At = -1000000; public float Vx, Vy; public int Lunging; public bool Cell; public float FromX, FromY; }
+
+        public CandyWalk(double tilesPerSecond, double chase, double perMinute = 0, double aimed = 0, double lungeSpeed = 7, int maxTicks = 3)
+        {
+            walk = (float) tilesPerSecond;
+            lunge = (float) lungeSpeed;
+            this.chase = chase;
+            this.aimed = aimed;
+            this.maxTicks = maxTicks;
+            double q = perMinute * LogicTicker.ExaltTickMs / 60000.0, mean = (1 + maxTicks) / 2.0;
+            start = q <= 0 ? 0 : q / (1 - (mean - 1) * q);
+        }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            Status = CycleStatus.NotStarted;
+            if (host.HasConditionEffect(ConditionEffects.Paralyzed)) return;
+            var p = state as Pick ?? new Pick();
+            state = p;
+            Status = CycleStatus.Completed;
+            if (BehaviorMath.Repick(time.tickTimes, p.At, LogicTicker.ExaltTickMs))
+                Choose(host, time, p);
+            if (p.Vx == 0 && p.Vy == 0) return;
+            if (p.Lunging > 0) Status = CycleStatus.InProgress;
+            float dt = time.thisTickTimes / 1000f;
+            if (p.Cell)
+            {
+                var enemies = host.Owner.EnemiesCollision;
+                float full = LogicTicker.ExaltTickMs / 1000f;
+                if (enemies != null && enemies.AnyWithin(p.FromX + p.Vx * full, p.FromY + p.Vy * full, behaviors.Wander.Crowd, host)) return;
+            }
+            host.ValidateAndMove(host.X + p.Vx * dt, host.Y + p.Vy * dt);
+            host.UpdateCount++;
+        }
+
+        private void Choose(Entity host, RealmTime time, Pick p)
+        {
+            p.At = time.tickTimes;
+            p.FromX = host.X; p.FromY = host.Y;
+            p.Cell = false;
+            if (p.Lunging > 0 && --p.Lunging > 0) return;
+            var player = host.GetNearestEntity(Sight, null);
+            if (start > 0 && Random.NextDouble() < start)
+            {
+                p.Lunging = 1 + Random.Next(maxTicks);
+                Aim(host, player != null && Random.NextDouble() < aimed ? player : null, lunge, p);
+                return;
+            }
+            p.Lunging = 0;
+            if (player != null && Random.NextDouble() < chase)
+            {
+                Aim(host, player, walk, p);
+                return;
+            }
+            p.Cell = true;
+            p.Vx = Random.Next(-1, 2) * walk;
+            p.Vy = Random.Next(-1, 2) * walk;
+        }
+
+        private static void Aim(Entity host, Entity target, float speed, Pick p)
+        {
+            double angle = target == null ? Random.NextDouble() * 2 * Math.PI : Math.Atan2(target.Y - host.Y, target.X - host.X);
+            if (target != null && Math.Abs(target.X - host.X) < 0.01 && Math.Abs(target.Y - host.Y) < 0.01) angle = Random.NextDouble() * 2 * Math.PI;
+            p.Vx = (float) Math.Cos(angle) * speed;
+            p.Vy = (float) Math.Sin(angle) * speed;
+        }
+    }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

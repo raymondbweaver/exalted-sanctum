@@ -596,6 +596,20 @@ namespace wServer.logic
             }
         }
 
+        private static State Mega2BSigmaCrosses(string name, params IStateChildren[] inner)
+        {
+            var children = new List<IStateChildren>
+            {
+                new Shoot(20, 4, 7, 1, angleOffset: 40, coolDown: 800, coolDownOffset: 400),
+                new Shoot(20, 4, 7, 1, angleOffset: -40, coolDown: 800, coolDownOffset: 400),
+                new Shoot(20, 4, 7, 1, angleOffset: 140, coolDown: 800, coolDownOffset: 400),
+                new Shoot(20, 4, 7, 1, angleOffset: -140, coolDown: 800, coolDownOffset: 400),
+                new TimedTransition(2900, "Sigma ph4 burst")
+            };
+            children.AddRange(inner);
+            return new State(name, children.ToArray());
+        }
+
         private static State Mega2BSigmaDying()
         {
             return new State("Sigma dying",
@@ -973,20 +987,19 @@ namespace wServer.logic
                             ),
                         new State("Sigma ph4",
                             new Prioritize(new StayCloseToSpawn(0.63, 25, true), new Follow(0.63, 20, 3), new Wander(0.3)),
-                            new Shoot(20, 4, 7, 1, angleOffset: 0, coolDown: 800, coolDownOffset: 400),
-                            new Shoot(20, 4, 7, 1, angleOffset: -100, coolDown: 800, coolDownOffset: 400),
-                            new Shoot(20, 4, 7, 1, angleOffset: 80, coolDown: 800, coolDownOffset: 400),
-                            new Shoot(20, 4, 7, 1, angleOffset: 180, coolDown: 800, coolDownOffset: 400),
-                            new Shoot(20, 7, 10, 0, fixedAngle: 15, coolDown: 3000, coolDownOffset: 3000),
-                            new Shoot(20, 7, 10, 0, fixedAngle: 195, coolDown: 3000, coolDownOffset: 3000),
-                            new Shoot(20, 4, 7, 1, fixedAngle: 85.5, coolDown: 3000, coolDownOffset: 3000),
-                            new Shoot(20, 4, 7, 1, fixedAngle: 259.5, coolDown: 3000, coolDownOffset: 3000),
-                            new State("Sigma ph4 shield",
-                                new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                                new TimedTransition(2000, "Sigma ph4 open")
+                            new RandomTransition(20000, "Sigma ph1", "Sigma ph2", "Sigma ph3"),
+                            Mega2BSigmaCrosses("Sigma ph4 first round",
+                                new State("Sigma ph4 shield",
+                                    new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                                    new TimedTransition(2000, "Sigma ph4 open")
+                                    ),
+                                new State("Sigma ph4 open")
                                 ),
-                            new State("Sigma ph4 open",
-                                new RandomTransition(18000, "Sigma ph1", "Sigma ph2", "Sigma ph3")
+                            Mega2BSigmaCrosses("Sigma ph4 crosses"),
+                            new State("Sigma ph4 burst",
+                                new ShootSwing(20, 7, 10, 0, offset: 30, swing: -60, opposite: true, coolDown: 400, coolDownOffset: 100),
+                                new ShootSwing(20, 4, 7, 1, offset: 90, opposite: true, coolDown: 400, coolDownOffset: 100),
+                                new TimedTransition(1700, "Sigma ph4 crosses")
                                 )
                             )
                         ),
@@ -996,4 +1009,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

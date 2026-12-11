@@ -99,10 +99,8 @@
   <!--@exalt SoulboundDust id="Tomb Boss Anchor" type="red" from="tombOfTheAncients" sha="34318eeb" -->
   <!--@exalt SoulboundDust id="Well of Souls" type="green" from="encounters" sha="b5b93c05" -->
   <!--@exalt SoulboundDust id="World's Oyster" type="green" from="encounters" sha="666cc031" -->
-  <!--@exalt SoulboundDust id="md1 Head of Shaitan" type="green" from="lairOfShaitan" sha="ab1e927e" -->
-  <!--@exalt SoulboundDust id="md1 Head of Shaitan" type="red" from="lairOfShaitan" sha="bdf534b6" -->
-  <!--@exalt SoulboundDust id="md1 Loot Balloon Shaitan" type="green" from="lairOfShaitan" sha="0576e495" -->
-  <!--@exalt SoulboundDust id="md1 Loot Balloon Shaitan" type="red" from="lairOfShaitan" sha="f2fbd78d" -->
+  <!--@exalt SoulboundDust id="md2 Head of Shaitan" type="green" from="lairOfShaitanObjects" sha="5215c686" -->
+  <!--@exalt SoulboundDust id="md2 Head of Shaitan" type="red" from="lairOfShaitanObjects" sha="930281ac" -->
   <!--@exalt SoulboundDust id="pD Boss" type="green" from="parasiteDenObjects" sha="c6470fc8" -->
   <!--@exalt SoulboundDust id="pD Boss" type="red" from="parasiteDenObjects" sha="d7fa1938" -->
   <!--@exalt SoulboundDust id="shtrs Bridge Sentinel" type="green" from="theShattersObjects" sha="6529487b" -->
@@ -118,4 +116,4 @@
   <!--@exalt SoulboundDust id="LH Void Entity" type="red" from="lostHallsObjects" sha="e1336e87" -->
   <!--@exalt SoulboundDust id="LH Void Entity" type="purple" from="lostHallsObjects" sha="bff26329" -->
 </SoulboundDustList>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 11:23 AM EST December 11th, 2026 -->

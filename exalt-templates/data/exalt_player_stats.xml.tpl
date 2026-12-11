@@ -629,16 +629,13 @@
   <!--@exalt Enemy id="Mask Shaman" type="" from="forbiddenJungle" sha="4370f47a" -->
   <!--@exalt Enemy id="Mask Warrior" type="" from="forbiddenJungle" sha="489688e8" -->
   <!--@exalt Enemy id="Masked Party God" type="" from="encounters" sha="35dfaf68" -->
-  <!--@exalt Enemy id="md1 CreepyHands" type="" from="lairOfShaitan" sha="61d4ac51" -->
-  <!--@exalt Enemy id="md1 CreepyHead" type="" from="lairOfShaitan" sha="198205e7" -->
-  <!--@exalt Enemy id="md1 Head of Shaitan" type="" from="lairOfShaitan" sha="122ff36b" -->
-  <!--@exalt Enemy id="md1 Left Hand of Shaitan" type="" from="lairOfShaitan" sha="648406cd" -->
-  <!--@exalt Enemy id="md1 Left Hand of Shaitan fake" type="" from="lairOfShaitan" sha="c6b15130" -->
-  <!--@exalt Enemy id="md1 Left Smashing Hand" type="" from="lairOfShaitan" sha="d51abbca" -->
-  <!--@exalt Enemy id="md1 Loot Balloon Shaitan" type="" from="lairOfShaitan" sha="0e7c1d36" -->
-  <!--@exalt Enemy id="md1 Right Hand of Shaitan" type="" from="lairOfShaitan" sha="6dab6518" -->
-  <!--@exalt Enemy id="md1 Right Hand of Shaitan fake" type="" from="lairOfShaitan" sha="1d577a73" -->
-  <!--@exalt Enemy id="md1 Right Smashing Hand" type="" from="lairOfShaitan" sha="996177c2" -->
+  <!--@exalt Enemy id="md2 CreepyHands" type="" from="lairOfShaitanObjects" sha="dab258b2" -->
+  <!--@exalt Enemy id="md2 CreepyHead" type="" from="lairOfShaitanObjects" sha="8cbdc237" -->
+  <!--@exalt Enemy id="md2 Explode" type="" from="lairOfShaitanObjects" sha="f7a3bf44" -->
+  <!--@exalt Enemy id="md2 Head of Shaitan" type="" from="lairOfShaitanObjects" sha="a6893675" -->
+  <!--@exalt Enemy id="md2 Left Hand of Shaitan" type="" from="lairOfShaitanObjects" sha="4b541e23" -->
+  <!--@exalt Enemy id="md2 Left Smashing Hand" type="" from="lairOfShaitanObjects" sha="1b0868ad" -->
+  <!--@exalt Enemy id="md2 Right Hand of Shaitan" type="" from="lairOfShaitanObjects" sha="e547ee35" -->
   <!--@exalt Enemy id="Medium Ghost" type="" from="heroes" sha="2d00d1c2" -->
   <!--@exalt Enemy id="Medusa" type="" from="mountains" sha="baa00557" -->
   <!--@exalt Enemy id="MegaRototo" type="" from="candyLand" sha="87c02a83" -->
@@ -1719,4 +1716,4 @@
   <!--@exalt FameBonus id="NeoKatalundConqueror" type="" from="players" sha="1685dbbf" -->
   <!--@exalt FameBonus id="NeoKatalundMaster" type="" from="players" sha="b30730c8" -->
 </PlayerStats>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 11:23 AM EST December 11th, 2026 -->

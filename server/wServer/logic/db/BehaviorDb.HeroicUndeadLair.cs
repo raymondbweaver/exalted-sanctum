@@ -16,6 +16,25 @@ namespace wServer.logic
             return new Shoot(25, 4, 90, projectile, angleOffset: 45, coolDownOffset: offset, coolDown: coolDown);
         }
 
+        private static IStateChildren[] EAttack(params IStateChildren[] more)
+        {
+            return With(TimedShots(3, 800, 3600, HsArrow, 4, 90, angleOffset: 45),
+                With(TimedShots(8, 200, 3200, HsArrow2, 4, 90, angleOffset: 45),
+                    With(TimedShots(8, 200, 3200, HsArrow2, 4, 90, angleOffset: 45 - 110),
+                        With(more,
+                            new Shoot(25, 12, 30, HsRing, fixedAngle: RingFirstAt(-90), coolDownOffset: 1, coolDown: 3000),
+                            new Shoot(25, 12, 30, HsRing, fixedAngle: RingFirstAt(-165), coolDownOffset: 400, coolDown: 3000)))));
+        }
+
+        private static IStateChildren[] FStars()
+        {
+            int[,] stars = { { 200, 342 }, { 400, 234 }, { 600, 18 }, { 1000, 54 }, { 1000, 198 }, { 1400, 90 }, { 1600, 162 }, { 1800, 126 } };
+            var list = new IStateChildren[stars.GetLength(0)];
+            for (int i = 0; i < list.Length; i++)
+                list[i] = new Shoot(25, 5, 72, HsStab, fixedAngle: stars[i, 1] + 144, coolDownOffset: stars[i, 0], coolDown: 99999);
+            return list;
+        }
+
         private static IStateChildren[] BoneSquare(double middle, int offset, int period)
         {
             var off = new[] { 11.31, 21.80, 30.96, 38.66 };
@@ -35,10 +54,10 @@ namespace wServer.logic
                     new HeroicHealthScale(0.5),
                     new SpawnAtHomeOnDeath("Realm Portal"),
                     new OpenHeroicArenaOnDeath(),
-                    new PassDamageOnDeath("Heroic UDL Dropper", 6),
+                    new PassDamageOnDeath("Heroic UDL Dropper", 30),
                     new State("waiting",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
-                        new PlayerWithinTransition(12, "spiral")
+                        new PlayerWithinTransition(11, "spiral")
                         ),
                     new State("spiral",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
@@ -66,11 +85,16 @@ namespace wServer.logic
                             new TimedTransition(2000, "B open")
                             ),
                         new State("B open",
-                            new TimedTransition(4000, "B late")
-                            ),
-                        new State("B late",
-                            new HpLessTransition(0.8, "rise 2")
+                            new HpLessTransition(0.8, "rise 2"),
+                            new TimedTransition(8000, "B over")
                             )
+                        ),
+                    new State("B over",
+                        new State("B over shield",
+                            new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                            new TimedTransition(2000, "B over fire")
+                            ),
+                        new State("B over fire", EAttack(new HpLessTransition(0.8, "rise 2")))
                         ),
                     new State("C",
                         new Shoot(25, 12, 30, HsRingA, fixedAngle: RingFirstAt(-75), coolDownOffset: 2000, coolDown: 9000),
@@ -138,46 +162,46 @@ namespace wServer.logic
                                 "Ghost Rogue of Septavius")
                             )
                         ),
-                    new State("E",
-                        With(TimedShots(3, 800, 3600, HsArrow, 4, 90, angleOffset: 45),
-                            With(TimedShots(8, 200, 3200, HsArrow2, 4, 90, angleOffset: 45),
-                                With(TimedShots(8, 200, 3200, HsArrow2, 4, 90, angleOffset: 45 - 110),
-                                    new Shoot(25, 12, 30, HsRing, fixedAngle: RingFirstAt(-90), coolDownOffset: 1, coolDown: 3000),
-                                    new Shoot(25, 12, 30, HsRing, fixedAngle: RingFirstAt(-165), coolDownOffset: 400, coolDown: 3000),
-                                    new HpLessTransition(0.25, "rise 5"))))
-                        ),
+                    new State("E", EAttack(new HpLessTransition(0.25, "rise 5"))),
                     new State("rise 5",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new Order(30, "HUDL Spirit Orb", "F"),
                         new Shoot(25, 6, 60, HsSlash, fixedAngle: -180 + 150, coolDownOffset: 2000, coolDown: 99999),
                         new Shoot(25, 6, 60, HsStab, fixedAngle: -150 + 150, coolDownOffset: 2000, coolDown: 99999),
-                        new TimedTransition(3000, "F1")
+                        new TimedTransition(2400, "F0")
                         ),
                     new State("F",
                         new ConditionalEffect(ConditionEffectIndex.Armored),
-                        new Follow(0.41, 20, 3),
+                        new State("F0",
+                            new Follow(0.77, 20, 3),
+                            new TimedTransition(900, "F1")
+                            ),
                         new State("F1",
+                            new Follow(0.95, 20, 3),
                             new Shoot(25, 3, 18, HsSlash, coolDownOffset: 1, coolDown: 1200),
                             new Shoot(25, 3, 18, HsStab, coolDownOffset: 1, coolDown: 1200),
                             new Shoot(25, 3, 18, HsSlash2, coolDownOffset: 1, coolDown: 1200),
                             new Shoot(25, 2, 110, HsSlash, coolDownOffset: 1, coolDown: 1200),
                             new Shoot(25, 2, 110, HsStab, coolDownOffset: 1, coolDown: 1200),
                             new Shoot(25, 2, 110, HsSlash2, coolDownOffset: 1, coolDown: 1200),
-                            new TimedTransition(3600, "F2")
+                            new TimedTransition(3100, "F2")
                             ),
-                        new State("F2",
-                            new Shoot(25, 12, 30, HsSlash, fixedAngle: RingFirstAt(-90), coolDownOffset: 1, coolDown: 99999),
-                            new Spin(HsStab, 5, 72, -18, 36, 300),
-                            new TimedTransition(2400, "F3")
+                        new State("F2", With(FStars(),
+                            new Follow(0.14, 20, 3),
+                            new Shoot(25, 12, 30, HsSlash, fixedAngle: RingFirstAt(-90), coolDown: 99999),
+                            new TimedTransition(1900, "F3"))
                             ),
                         new State("F3",
-                            new Shoot(25, 2, 180, HsSlash, coolDownOffset: 1, coolDown: 400),
+                            new Follow(1.04, 20, 3),
                             new Shoot(25, 3, 18, HsSlash2, coolDownOffset: 1, coolDown: 400),
-                            new Shoot(25, 2, 18, HsStab2, coolDownOffset: 1, coolDown: 400),
-                            new TimedTransition(4000, "F rest")
+                            new Shoot(25, 2, 18, HsStab2, coolDownOffset: 300, coolDown: 400),
+                            new Shoot(25, 2, 180, HsSlash, coolDownOffset: 300, coolDown: 400),
+                            new TimedTransition(4000, "F4")
                             ),
-                        new State("F rest",
-                            new TimedTransition(1200, "F1")
+                        new State("F4",
+                            new Follow(1.67, 20, 3),
+                            new Shoot(25, 2, 180, HsSlash, coolDownOffset: 300, coolDown: 400),
+                            new TimedTransition(2200, "F1")
                             )
                         )
                     )
@@ -337,15 +361,16 @@ namespace wServer.logic
             )
             .Init("HUDL Hulking Mummy",
                 new State(
-                    new Follow(0.37, 12, 3),
                     new State("fans",
-                        new Shoot(12, 3, 24, 1, coolDown: 400),
-                        new Shoot(12, 2, 18, 0, coolDownOffset: 400, coolDown: 800),
-                        new TimedTransition(1200, "rings")
+                        new Follow(1.13, 12, 1),
+                        new Shoot(12, 3, 24, 1, coolDownOffset: 1, coolDown: 400),
+                        new Shoot(12, 2, 18, 0, coolDownOffset: 1, coolDown: 800),
+                        new TimedTransition(1100, "rings")
                         ),
                     new State("rings",
-                        new Shoot(12, 10, 36, 0, coolDownOffset: 1, coolDown: 800),
-                        new TimedTransition(3200, "fans")
+                        new Wander(0.23),
+                        new Shoot(12, 10, 36, 0, coolDownOffset: 600, coolDown: 800),
+                        new TimedTransition(3100, "fans")
                         )
                     ),
                 new ItemLoot("Potion of Wisdom", 0.05)
@@ -382,7 +407,7 @@ namespace wServer.logic
             )
             .Init("HUDL Living Armor Trigger",
                 new State(
-                    new State("still", new PlayerWithinTransition(6, "wake")),
+                    new State("still", new PlayerWithinTransition(4, "wake")),
                     new State("wake", new Transform("HUDL Living Armor Animation"))
                     )
             )
@@ -436,4 +461,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

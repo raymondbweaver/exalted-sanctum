@@ -26,6 +26,7 @@ namespace wServer.realm.worlds
         }
 
         internal int MapSeed { get { return mapSeed; } }
+        internal int JonCannonKind;
         internal DeadwaterDocksMapGenerator.Summary Layout { get; private set; }
 
         internal bool CannonAngle(int x, int y, out double angle)
@@ -65,4 +66,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

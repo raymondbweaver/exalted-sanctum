@@ -64,7 +64,7 @@ namespace wServer.realm.worlds
             secretWall = Add(CursedLibraryMapGenerator.SecretWall, summary.SecretX + 0.5f, summary.SecretY + 0.5f);
             corruptEye = Add("Library RealmEye Corrupt", summary.EyeX + 0.5f, summary.EyeY + 0.5f);
             foreach (var s in StaticObjects.Values)
-                if (s.ObjectDesc != null && s.ObjectDesc.ObjectId == "Portal of Cowardice") cowardice = s;
+                if ((s as Portal)?.Descriptor.ObjectId == "Portal of Cowardice") cowardice = s;
         }
 
         private Entity Add(string name, float x, float y)
@@ -339,4 +339,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

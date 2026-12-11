@@ -30,7 +30,7 @@ namespace ExaltedSanctum.Game
             }
         }
 
-        private void TogglePetOverview(WorldObject me)
+        internal void TogglePetOverview(WorldObject me)
         {
             if (!petOverview && FollowingPet(me) == null) { AudioManager.Play("error"); return; }
             petOverview = !petOverview;
@@ -174,4 +174,4 @@ namespace ExaltedSanctum.Game
         internal string PetOverviewForCheck = "";
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

@@ -25,6 +25,14 @@ namespace wServer.logic
             return all.ToArray();
         }
 
+        private static IStateChildren[] RotCysts()
+        {
+            var tosses = new IStateChildren[6];
+            for (int i = 0; i < tosses.Length; i++)
+                tosses[i] = new StepToss("Ravenous Rot Cyst", 1, 7, 13, coolDown: 5040, coolDownOffset: 200);
+            return tosses;
+        }
+
         private const string TundraMonolith = "Sentient Monolith";
         private const string TundraPurple = "Sentient Monolith Siphon 1", TundraGreen = "Sentient Monolith Siphon 2";
         private const string TundraBlue = "Sentient Monolith Siphon 3", TundraOrange = "Sentient Monolith Siphon 4";
@@ -281,42 +289,54 @@ namespace wServer.logic
 
             .Init("Ravenous Rot",
                 new State(
-                    new State("Alive",
+                    new State("Alive", TundraJoin(TundraRing("Ravenous Rot Path", 7, 6, 30), new IStateChildren[]
+                    {
                         OneHp(180000),
-                        new State("Dormant", TundraJoin(TundraRing("Ravenous Rot Path", 7, 6, 30), new IStateChildren[]
-                        {
+                        new Reproduce("Ravenous Rot Overgrowth", 12, 2, coolDown: 15000),
+                        new State("Arrival",
                             new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                            new PlayerWithinTransition(12, "Spew")
+                            new TimedTransition(13300, "Gorge")
+                            ),
+                        new State("Gorge", TundraJoin(RotCysts(), new IStateChildren[]
+                        {
+                            new ShootVolleys(15, new[] { V(0, 3, 12), V(1, 3, 12), V(2, 3, 12) }, 1200),
+                            new Shoot(10, 4, 90, 5, coolDown: 1800, coolDownOffset: 600),
+                            new RandomTransition(17300, "Rest", "Rest", "Shell")
                         })),
-                        new State("Feeding",
-                            new TossObject("Ravenous Rot Cyst", 10, coolDown: 4000, coolDownOffset: 2000),
-                            new Reproduce("Ravenous Rot Overgrowth", 12, 2, coolDown: 15000),
-                            new State("Spew",
-                                new ShootVolleys(15, new[] { V(0, 3, 12), V(1, 3, 12), V(2, 3, 12) }, 1200),
-                                new Shoot(10, 4, 90, 5, coolDown: 1800, coolDownOffset: 600),
-                                new TimedTransition(7000, "Bloom")
-                                ),
-                            new State("Bloom",
-                                new ShootTurning(15, 12, 30, 4, turn: 15, coolDown: 1500),
-                                new Shoot(20, 3, 25, 6, coolDown: 2000, coolDownOffset: 500),
-                                new TimedTransition(7000, "Surge")
-                                ),
+                        new State("Bloom",
+                            new ShootTurning(15, 12, 30, 4, turn: 15, coolDown: 1500),
+                            new Shoot(20, 3, 25, 6, coolDown: 2000, coolDownOffset: 500),
+                            new RandomTransition(12400, "Rest", "Rest", "Shell")
+                            ),
+                        new State("Rest",
+                            new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                            new RandomTransition(3000, "Gorge", "Bloom")
+                            ),
+                        new State("Shell",
+                            new ConditionalEffect(ConditionEffectIndex.Armored),
                             new State("Surge",
                                 new ShootTurning(16, 6, 60, 3, turn: 30, coolDown: 2000),
-                                new TimedTransition(6000, "Spew")
+                                new TimedTransition(15000, "Shell shut")
+                                ),
+                            new State("Shell shut",
+                                new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                                new TimedTransition(5000, "Shell rest")
                                 )
+                            ),
+                        new State("Shell rest",
+                            new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                            new RandomTransition(3000, "Gorge", "Bloom")
                             )
-                        ),
+                    })),
                     Dying(fadeMs: 800)
                     )
             )
             .Init("Ravenous Rot Cyst",
                 new State(
-                    new State("Swelling", new TimedTransition(1200, "Ripe")),
-                    new State("Ripe", new SetStyle("Active"), new TimedTransition(600, "Burst")),
+                    new State("Ripe", new SetStyle("Active"), new TimedTransition(4800, "Burst")),
                     new State("Burst",
                         new Shoot(10, 8, 45, 0, fixedAngle: 0, coolDown: 999999),
-                        new TimedTransition(400, "Gone")
+                        new TimedTransition(200, "Gone")
                         ),
                     new State("Gone", new Suicide())
                     )
@@ -344,4 +364,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

@@ -6,7 +6,7 @@ namespace wServer.logic
     partial class BehaviorDb
     {
         private _ LairOfDraconisLimoz = () => Behav()
-            .Init("LOD Limoz the Viridian Dragon", new State(new LodFight(LimozFight()), new LimozControl()))
+            .Init("LOD Limoz the Viridian Dragon", new State(new LodFight(LimozFight()), new LodWakeLook(1420), new LimozControl()))
             .Init("LOD Abundant Shield Projectile", new State(new LimozShieldShot()))
             .Init("LOD Limoz Shot Spawner", new State(new LimozSpawner()))
             .Init("LOD Viridian Soul Shard", new State(
@@ -113,4 +113,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

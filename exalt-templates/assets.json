@@ -1,6 +1,6 @@
 {
  "build": "4cacd81d3",
- "made": "2026-12-10",
+ "made": "2026-12-11",
  "pictures": {
   "files": {
    "client/Assets/StreamingAssets/Sheets/RRProjectiles8x8Embed_.png": {
@@ -928,6 +928,18 @@
     "match": "pixels",
     "sha1": "3b2a0df976fe82dfc7f0a1e9ce96796694f9e076"
    },
+   "client/Assets/StreamingAssets/Sheets/d1chars16x16rEmbed_.png": {
+    "kind": "chars",
+    "source": "d1chars16x16r",
+    "part": null,
+    "centre": false,
+    "grid": [
+     16,
+     16
+    ],
+    "match": "bytes",
+    "sha1": "d0bff44325b8ec82dbea3c28f9d0777816f2c749"
+   },
    "client/Assets/StreamingAssets/Sheets/d2LofiObjBigEmbedEmbed_.png": {
     "kind": "sheet",
     "source": "d2LofiObjBigEmbed",
@@ -1522,6 +1534,18 @@
     ],
     "match": "pixels",
     "sha1": "237b85afb40559a0dba9460a4193e22dcac4eacb"
+   },
+   "client/Assets/StreamingAssets/Sheets/exaltChars8x8rHero1Embed_.png": {
+    "kind": "chars",
+    "source": "chars8x8rHero1",
+    "part": null,
+    "centre": false,
+    "grid": [
+     8,
+     8
+    ],
+    "match": "pixels",
+    "sha1": "e71b9acc84d7bd524f74be30d0faaff533d98cf9"
    },
    "client/Assets/StreamingAssets/Sheets/exaltChars8x8rHero2Embed_.png": {
     "kind": "chars",
@@ -2464,6 +2488,31 @@
     ],
     "match": "pixels",
     "sha1": "fb7c2f5896ad16aad1cee0c63f44699637d1b1d5"
+   },
+   "client/Assets/StreamingAssets/Sheets/lairOfShaitanChars16x16Embed_.png": {
+    "kind": "chars",
+    "source": "lairOfShaitanChars16x16",
+    "part": null,
+    "centre": false,
+    "grid": [
+     16,
+     16
+    ],
+    "match": "bytes",
+    "sha1": "0f0e69b018d354b36308d7e1271191aa6432b687"
+   },
+   "client/Assets/StreamingAssets/Sheets/lairOfShaitanObjects16x16Embed_.png": {
+    "kind": "sheet",
+    "source": "lairOfShaitanObjects16x16",
+    "cell": 16,
+    "over": 0,
+    "bottom": false,
+    "grid": [
+     16,
+     16
+    ],
+    "match": "bytes",
+    "sha1": "95d411911841709b8366a32c713dd1d6fe0cb182"
    },
    "client/Assets/StreamingAssets/Sheets/lofiGravestone16x16Embed_.png": {
     "kind": "sheet",
@@ -3600,10 +3649,11 @@
      8,
      8
     ],
-    "match": "cells",
+    "swing": "body",
+    "match": "bytes",
     "mask": "client/Assets/StreamingAssets/Sheets/playerskinsMaskEmbed_.png",
-    "maskMatch": "cells",
-    "sha1": "9ad7e986e9d88939facd4198ddd86240d5f824e7"
+    "maskMatch": "bytes",
+    "sha1": "7feb19f17d9e629b3d9096d602f37d83cb1db612"
    },
    "client/Assets/StreamingAssets/Sheets/playerskins16Embed_.png": {
     "kind": "chars",
@@ -3772,7 +3822,7 @@
     ],
     "match": "bytes",
     "mask": "client/Assets/StreamingAssets/Sheets/playerskinsBig14MaskEmbed_.png",
-    "maskMatch": "pixels",
+    "maskMatch": "bytes",
     "sha1": "782aef35f7c6d2f3d70b0be9e9b0338a13dca1d9"
    },
    "client/Assets/StreamingAssets/Sheets/playerskinsBig16Embed_.png": {
@@ -3787,10 +3837,11 @@
      16,
      16
     ],
-    "match": "pixels",
+    "swing": "body",
+    "match": "bytes",
     "mask": "client/Assets/StreamingAssets/Sheets/playerskinsBig16MaskEmbed_.png",
-    "maskMatch": "pixels",
-    "sha1": "60f80fc7c528ccbf296cd07b10a8978dc002257c"
+    "maskMatch": "bytes",
+    "sha1": "76fe608db76af676633f2bbd291015113be18532"
    },
    "client/Assets/StreamingAssets/Sheets/playerskinsBig24Embed_.png": {
     "kind": "chars",
@@ -3804,10 +3855,11 @@
      24,
      24
     ],
+    "swing": "body",
     "match": "bytes",
     "mask": "client/Assets/StreamingAssets/Sheets/playerskinsBig24MaskEmbed_.png",
     "maskMatch": "bytes",
-    "sha1": "85640d88d0953314def0bb2a9639367147d4b4e7"
+    "sha1": "50261fe231a746195c6799962d0793d53aa071c6"
    },
    "client/Assets/StreamingAssets/Sheets/playerskinsBig9Embed_.png": {
     "kind": "chars",
@@ -3823,7 +3875,7 @@
     ],
     "match": "bytes",
     "mask": "client/Assets/StreamingAssets/Sheets/playerskinsBig9MaskEmbed_.png",
-    "maskMatch": "pixels",
+    "maskMatch": "bytes",
     "sha1": "2ea210bb12d1820ee2e75f7d7d17b8dcec942b27"
    },
    "client/Assets/StreamingAssets/Sheets/queenBunnyObjects8x8Embed_.png": {
@@ -10305,11 +10357,11 @@
   ]
  },
  "data": {
-  "entries": 43342,
-  "from_client": 42540,
-  "overrides": 802,
-  "lines_from_client": 609219,
-  "lines_override": 18880,
+  "entries": 43399,
+  "from_client": 42578,
+  "overrides": 821,
+  "lines_from_client": 611024,
+  "lines_override": 19071,
   "files": [
    {
     "name": "exalt_abyss_ground.xml",
@@ -10746,10 +10798,10 @@
    {
     "name": "exalt_enemy_exp.xml",
     "profile": "data/tails",
-    "entries": 473,
-    "from_client": 461,
+    "entries": 463,
+    "from_client": 451,
     "overrides": 12,
-    "lines_from_client": 461,
+    "lines_from_client": 451,
     "lines_override": 12
    },
    {
@@ -11356,6 +11408,24 @@
     "lines_override": 0
    },
    {
+    "name": "exalt_legacy_heroic_abyss_objects.xml",
+    "profile": "data/tails",
+    "entries": 8,
+    "from_client": 7,
+    "overrides": 1,
+    "lines_from_client": 254,
+    "lines_override": 22
+   },
+   {
+    "name": "exalt_legacy_heroic_udl_objects.xml",
+    "profile": "data/tails",
+    "entries": 14,
+    "from_client": 14,
+    "overrides": 0,
+    "lines_from_client": 468,
+    "lines_override": 0
+   },
+   {
     "name": "exalt_lod_ground.xml",
     "profile": "data/indent",
     "entries": 77,
@@ -11664,11 +11734,11 @@
    {
     "name": "exalt_oryxmania_arena_objects.xml",
     "profile": "data/tails",
-    "entries": 28,
+    "entries": 32,
     "from_client": 26,
-    "overrides": 2,
+    "overrides": 6,
     "lines_from_client": 327,
-    "lines_override": 24
+    "lines_override": 145
    },
    {
     "name": "exalt_oryxmania_crab_cnidaria_objects.xml",
@@ -11781,10 +11851,10 @@
    {
     "name": "exalt_player_stats.xml",
     "profile": "data/tails",
-    "entries": 1719,
-    "from_client": 1719,
+    "entries": 1716,
+    "from_client": 1716,
     "overrides": 0,
-    "lines_from_client": 1719,
+    "lines_from_client": 1716,
     "lines_override": 0
    },
    {
@@ -12015,10 +12085,10 @@
    {
     "name": "exalt_realm_event_ground.xml",
     "profile": "data/indent",
-    "entries": 3,
-    "from_client": 1,
+    "entries": 4,
+    "from_client": 2,
     "overrides": 2,
-    "lines_from_client": 6,
+    "lines_from_client": 40,
     "lines_override": 48
    },
    {
@@ -12355,6 +12425,24 @@
     "lines_override": 0
    },
    {
+    "name": "exalt_shaitan_ground.xml",
+    "profile": "data/indent/norename",
+    "entries": 4,
+    "from_client": 4,
+    "overrides": 0,
+    "lines_from_client": 99,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_shaitan_objects.xml",
+    "profile": "data/indent",
+    "entries": 29,
+    "from_client": 27,
+    "overrides": 2,
+    "lines_from_client": 965,
+    "lines_override": 36
+   },
+   {
     "name": "exalt_shot_start.xml",
     "profile": "data/tails",
     "entries": 197,
@@ -12362,6 +12450,15 @@
     "overrides": 197,
     "lines_from_client": 0,
     "lines_override": 197
+   },
+   {
+    "name": "exalt_shot_start_volleys.xml",
+    "profile": "data/tails",
+    "entries": 12,
+    "from_client": 0,
+    "overrides": 12,
+    "lines_from_client": 0,
+    "lines_override": 12
    },
    {
     "name": "exalt_skin_prices.xml",
@@ -12411,10 +12508,10 @@
    {
     "name": "exalt_soulbound_dust.xml",
     "profile": "data/tails",
-    "entries": 118,
-    "from_client": 114,
+    "entries": 116,
+    "from_client": 112,
     "overrides": 4,
-    "lines_from_client": 114,
+    "lines_from_client": 112,
     "lines_override": 4
    },
    {

@@ -34,7 +34,7 @@ namespace ExaltedSanctum.Game
 
         internal static Color HpColour(float fraction)
         {
-            if (!Options.Bool("dynamicHpGui", true)) return HpPlain;
+            if (!Options.Bool(OptionRows.HpColorsGuiOption, true)) return HpPlain;
             return fraction >= 0.5f ? HpFill : fraction >= 0.2f ? HpHalf : HpLow;
         }
 
@@ -50,12 +50,12 @@ namespace ExaltedSanctum.Game
             if (damage >= 0f && fraction < damage - 0.0001f && Time.time - dropAt > 0.35f) dropAt = Time.time;
         }
 
-        private void Bar(Rect r, float fraction, Color fill, string label, string value, GUIStyle style, Color? valueColor = null, float damage = -1f, float valueWidth = 130f, float labelX = 2.5f)
+        private void Bar(Rect r, float fraction, Color fill, string label, string value, GUIStyle style, Color? valueColor = null, float damage = -1f, float valueWidth = 130f, float labelX = 2.5f, bool fameBar = false)
         {
             HudArt.Sliced(r, "gui_bar_empty");
             if (damage > fraction) HudArt.FilledHorizontal(r, "gui_bar_masked", damage, Color.white);
             HudArt.FilledHorizontal(r, "gui_bar_masked", fraction, fill);
-            if (!Options.Bool("barText", true) && !r.Contains(LocalMouse)) return;
+            if (!OptionRows.BarTextShown(fameBar) && !r.Contains(LocalMouse)) return;
             if (!string.IsNullOrEmpty(label)) HudArt.Text(new Rect(r.x + labelX, r.y + BarTextDy, r.width - 5f, r.height), label, 18f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Numbers);
             HudArt.Text(new Rect(r.center.x - valueWidth / 2f, r.y + BarTextDy, valueWidth, r.height), value, 18f, valueColor ?? Color.white, TextAnchor.MiddleCenter, HudArt.Look.Numbers, 14f);
         }
@@ -67,13 +67,13 @@ namespace ExaltedSanctum.Game
             if (level >= 20)
             {
                 string fame = xpText.Fresh(fameNow, fameGoal, -1, 1) ? xpText.Text : xpText.Set(fameGoal > 0 ? fameNow + "/" + fameGoal : fameNow.ToString());
-                Bar(XpRect, fameGoal > 0 ? Fraction(fameNow, fameGoal) : 1f, FameFill, "Fame", fame, text, null, -1f, 110f, 5f);
+                Bar(XpRect, fameGoal > 0 ? Fraction(fameNow, fameGoal) : 1f, FameFill, "Fame", fame, text, null, -1f, 110f, 5f, true);
             }
             else
             {
                 string lvl = levelText.Fresh(level, 0, 0, 0) ? levelText.Text : levelText.Set("Lvl " + level);
                 string xp = xpText.Fresh(exp, goal, 0, 0) ? xpText.Text : xpText.Set(exp + "/" + goal);
-                Bar(XpRect, Fraction(exp, goal), XpFill, lvl, xp, text, null, -1f, 110f, 5f);
+                Bar(XpRect, Fraction(exp, goal), XpFill, lvl, xp, text, null, -1f, 110f, 5f, true);
             }
 
             int hp = Stat(me, StatsType.HP), maxHp = Mathf.Max(1, Stat(me, StatsType.MaximumHP));
@@ -328,4 +328,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

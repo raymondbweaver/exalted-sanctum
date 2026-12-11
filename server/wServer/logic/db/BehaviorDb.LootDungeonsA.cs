@@ -24,13 +24,9 @@ namespace wServer.logic
             return new ILootDef[]
             {
                 new Threshold(0.000025,
-                    new TierLoot(7, ItemType.Weapon, 0.1),
-                    new TierLoot(8, ItemType.Weapon, 0.05),
                     new TierLoot(3, ItemType.Ability, 0.1),
                     new TierLoot(4, ItemType.Ability, 0.05),
                     new TierLoot(5, ItemType.Ability, 0.03),
-                    new TierLoot(7, ItemType.Armor, 0.1),
-                    new TierLoot(8, ItemType.Armor, 0.05),
                     new TierLoot(3, ItemType.Ring, 0.05),
                     new TierLoot(4, ItemType.Ring, 0.025),
                     new ItemLoot("NecroST0", 0.01),
@@ -171,4 +167,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

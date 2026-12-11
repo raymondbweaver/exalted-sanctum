@@ -21,13 +21,18 @@ namespace wServer.realm.commands
                 CastleCommand.Go(player, player.Manager.AddWorld(new OryxmaniaSanctuary()));
                 return true;
             }
+            if (what == "treasure")
+            {
+                CastleCommand.Go(player, player.Manager.AddWorld(new OryxmaniaTreasureRoom(stage)));
+                return true;
+            }
             if (what == "key")
                 return OryxmaniaRumble.OpenPortal(player, OryxmaniaRumble.Draw() + " Arena Portal", false);
             var arena = OryxmaniaRumble.Arenas.Keys.FirstOrDefault(k => string.Equals(k, what, StringComparison.OrdinalIgnoreCase));
             if (arena == null)
             {
                 player.SendError("Usage: /rumble [" + string.Join("|", OryxmaniaRumble.Arenas.Keys.Select(k => k.ToLowerInvariant())) +
-                    "] [1|2], /rumble sanctuary, /rumble key");
+                    "] [1|2], /rumble sanctuary, /rumble treasure [1|2], /rumble key");
                 return false;
             }
             CastleCommand.Go(player, player.Manager.AddWorld(OryxmaniaRumble.Arenas[arena](stage)));
@@ -71,4 +76,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

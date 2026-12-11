@@ -19,6 +19,7 @@ namespace wServer.realm.entities
         private const string YardMaxed = "Your pet yard is already at the highest level!";
         private const string NoPetToFuse = "You don't have the pet to fuse!";
         private const string UpgradeYardFirst = "Upgrade your pet yard first!";
+        private const string FeedDone = "Purchase Successful";
 
         public void PetUpgrade(PetUpgradeRequestPacket req)
         {
@@ -50,10 +51,10 @@ namespace wServer.realm.entities
             SendError(text);
         }
 
-        private void PetDone(byte kind, int petId, string text)
+        private void PetDone(byte kind, int petId, string text, bool chat = true)
         {
             Client.SendPacket(new PetUpgradeResultPacket { PetTransType = kind, Success = true, PetId = petId, Message = text });
-            SendInfo(text);
+            if (chat) SendInfo(text);
         }
 
         private Pet YardPet(PetYard yard, int petId)
@@ -153,7 +154,7 @@ namespace wServer.realm.entities
                 int accId = AccountId;
                 Client.SaveWithPet(r);
                 pet.Refresh(r);
-                PetDone(PetRules.Feed, petId, r.Name + " ate " + eaten.Count + (eaten.Count == 1 ? " item" : " items") + " (" + power + " Feed Power).");
+                PetDone(PetRules.Feed, petId, FeedDone, false);
             });
         }
 
@@ -387,4 +388,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

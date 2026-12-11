@@ -164,6 +164,7 @@ namespace wServer.logic
                     new TierLoot(4, ItemType.Ring, 0.02),
                     new ItemLoot("Dark Orange Clothing Dye", 0.1),
                     new ItemLoot("Orange Accessory Dye", 0.1),
+                    new OneOfLoot(0.1, "Lime Green Clothing Dye", "Lime Green Accessory Dye"),
                     new TierLoot(10, ItemType.Weapon, 0.02),
                     new TierLoot(11, ItemType.Weapon, 0.05),
                     new TierLoot(5, ItemType.Ability, 0.02),
@@ -810,4 +811,4 @@ namespace wServer.logic
                     new ItemLoot("Agents of Oryx Shard x1", 0.06)));
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

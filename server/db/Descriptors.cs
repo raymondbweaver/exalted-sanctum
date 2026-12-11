@@ -488,6 +488,26 @@ public class ProjectileDesc
 
     public int BulletType { get; private set; }
     public bool AfterMove { get; internal set; }
+
+    private Dictionary<long, bool> volleyAfterMove;
+
+    private static long VolleyKey(int count, double gapDeg)
+    {
+        return count <= 1 ? 1L << 20 : ((long)count << 20) + (long)Math.Round(Math.Abs(gapDeg) * 10);
+    }
+
+    internal void SetVolleyAfterMove(int count, double gapDeg, bool after)
+    {
+        if (volleyAfterMove == null) volleyAfterMove = new Dictionary<long, bool>();
+        volleyAfterMove[VolleyKey(count, gapDeg)] = after;
+    }
+
+    public bool StartsAfterMove(int count, double gapRadians)
+    {
+        bool after;
+        if (volleyAfterMove != null && volleyAfterMove.TryGetValue(VolleyKey(count, gapRadians * 180 / Math.PI), out after)) return after;
+        return AfterMove;
+    }
     public string ObjectId { get; private set; }
     public int LifetimeMS { get; private set; }
     public float Speed { get; private set; }
@@ -1075,6 +1095,7 @@ public class PortalDesc
         Party = elem.Element("Party") != null;
         if ((n = elem.Element("DungeonName")) != null)
             DungeonName = elem.Element("DungeonName").Value;
+        Size = (n = elem.Element("Size")) != null ? Utils.FromString(n.Value) : 100;
         TimeoutTime = 30;
     }
 
@@ -1083,6 +1104,7 @@ public class PortalDesc
     public string ObjectId { get; private set; }
     public string DungeonName { get; private set; }
     public int TimeoutTime { get; private set; }
+    public int Size { get; private set; }
     public bool NexusPortal { get; private set; }
     public bool Party { get; private set; }
 }
@@ -1777,4 +1799,4 @@ public class SkinDesc
     public int UnlockLevel { get; private set; }
     public bool NoSkinSelect { get; private set; }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

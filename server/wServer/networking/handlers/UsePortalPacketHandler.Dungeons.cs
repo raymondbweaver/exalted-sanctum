@@ -43,7 +43,7 @@ namespace wServer.networking.handlers
             0x7466,
             0x369f,
             0x4fdf,
-            0x65de, 0x6610, 0x660f, 0x65db, 0x52a, 0x52c, 0x52b, 0x529, 0xcb87, 0xcb88, 0x771,
+            0x65de, 0x6610, 0x660f, 0x65db, 0x52a, 0x52c, 0x52b, 0x529, 0xcb87, 0xcb88, 0x771, 0x2fb, 0x40e,
             0xc268,
             0xabd2,
             0x4550,
@@ -52,6 +52,9 @@ namespace wServer.networking.handlers
             0xb217,
             0x074b,
             0x0717,
+            0x0742,
+            0x246c,
+            0x246b,
             0x5e2e,
             0x6d99,
             0xfe25,
@@ -68,4 +71,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

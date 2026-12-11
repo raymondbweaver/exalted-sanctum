@@ -16,14 +16,24 @@ namespace wServer.logic.behaviors
         private readonly string group;
         private readonly double range;
         private readonly int amount;
+        private readonly string kind;
+        private readonly bool chain;
         private Cooldown coolDown;
 
-        public Heal(double range, string group, Cooldown coolDown = new Cooldown(), int amount = 0)
+        private sealed class HealState
+        {
+            public int Cool;
+            public long LastHeal = long.MinValue / 2;
+        }
+
+        public Heal(double range, string group, Cooldown coolDown = new Cooldown(), int amount = 0, string kind = null, bool chain = false)
         {
             this.range = (float)range;
             this.group = group;
             this.coolDown = coolDown.Normalize();
             this.amount = amount;
+            this.kind = kind;
+            this.chain = chain;
         }
 
         private int HealedHp(Enemy entity)
@@ -33,28 +43,74 @@ namespace wServer.logic.behaviors
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            state = Cooldown.OnEntry(0, time);
+            state = new HealState { Cool = Cooldown.OnEntry(0, time) };
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
-            int cool = (int)state;
+            HealState st = (HealState)state;
+            bool ready = Cooldown.Elapse(ref st.Cool, time);
+            bool chained = chain && time.tickTimes - st.LastHeal <= LogicTicker.ExaltTickMs;
+            if (!ready && !chained)
+                return;
 
-            if (Cooldown.Elapse(ref cool, time))
+            if (HealAll(host))
+                st.LastHeal = time.tickTimes;
+            if (ready)
+                st.Cool = Cooldown.Rearm(st.Cool, coolDown.Next(Random), time);
+            else if (st.LastHeal == time.tickTimes)
+                st.Cool = coolDown.Next(Random);
+        }
+
+        private bool HealAll(Entity host)
+        {
+            bool healed = false;
+            if (group == "Self")
             {
-                if (group == "Self")
+                Enemy entity = host as Enemy;
+                int newHp = HealedHp(entity);
+                if (newHp != entity.HP)
                 {
-                    Enemy entity = host as Enemy;
+                    int n = newHp - entity.HP;
+                    entity.HP = newHp;
+                    entity.UpdateCount++;
+                    healed = true;
+                    entity.Owner.BroadcastPacket(new ShowEffectPacket
+                    {
+                        EffectType = EffectType.Potion,
+                        TargetId = entity.Id,
+                        Color = new ARGB(0xffffffff)
+                    }, null);
+                    entity.Owner.BroadcastPacket(new NotificationPacket
+                    {
+                        ObjectId = entity.Id,
+                        Text = "{\"key\":\"blank\",\"tokens\":{\"data\":\"+" + n + "\"}}",
+                        Color = new ARGB(0xff00ff00)
+                    }, null);
+                }
+            }
+            else
+            {
+                foreach (Enemy entity in host.GetNearestEntitiesByGroup(range, group).OfType<Enemy>().Where(e => kind == null || e.ObjectDesc?.ObjectId == kind))
+                {
                     int newHp = HealedHp(entity);
                     if (newHp != entity.HP)
                     {
                         int n = newHp - entity.HP;
                         entity.HP = newHp;
                         entity.UpdateCount++;
+                        healed = true;
                         entity.Owner.BroadcastPacket(new ShowEffectPacket
                         {
                             EffectType = EffectType.Potion,
                             TargetId = entity.Id,
+                            Color = new ARGB(0xffffffff)
+                        }, null);
+                        entity.Owner.BroadcastPacket(new ShowEffectPacket
+                        {
+                            EffectType = EffectType.Trail,
+                            TargetId = host.Id,
+                            PosA = new Position { X = entity.X, Y = entity.Y },
                             Color = new ARGB(0xffffffff)
                         }, null);
                         entity.Owner.BroadcastPacket(new NotificationPacket
@@ -65,43 +121,9 @@ namespace wServer.logic.behaviors
                         }, null);
                     }
                 }
-                else
-                {
-                    foreach (Enemy entity in host.GetNearestEntitiesByGroup(range, group).OfType<Enemy>())
-                    {
-                        int newHp = HealedHp(entity);
-                        if (newHp != entity.HP)
-                        {
-                            int n = newHp - entity.HP;
-                            entity.HP = newHp;
-                            entity.UpdateCount++;
-                            entity.Owner.BroadcastPacket(new ShowEffectPacket
-                            {
-                                EffectType = EffectType.Potion,
-                                TargetId = entity.Id,
-                                Color = new ARGB(0xffffffff)
-                            }, null);
-                            entity.Owner.BroadcastPacket(new ShowEffectPacket
-                            {
-                                EffectType = EffectType.Trail,
-                                TargetId = host.Id,
-                                PosA = new Position { X = entity.X, Y = entity.Y },
-                                Color = new ARGB(0xffffffff)
-                            }, null);
-                            entity.Owner.BroadcastPacket(new NotificationPacket
-                            {
-                                ObjectId = entity.Id,
-                                Text = "{\"key\":\"blank\",\"tokens\":{\"data\":\"+" + n + "\"}}",
-                                Color = new ARGB(0xff00ff00)
-                            }, null);
-                        }
-                    }
-                }
-                cool = Cooldown.Rearm(cool, coolDown.Next(Random), time);
             }
-
-            state = cool;
+            return healed;
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

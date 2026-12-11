@@ -40,8 +40,8 @@ namespace ExaltedSanctum.Game
         {
             int rest = c.Items.Length - ChestPreviewRows;
             if (rest <= 0) return null;
-            string word = c.Kind == ChestKind.Normal || c.Kind == ChestKind.NormalCls ? "and " : "or ";
-            return word + (rest == 1 ? "one other" : rest + " others");
+            if (c.Kind == ChestKind.Normal || c.Kind == ChestKind.NormalCls) return rest == 1 ? "and one other" : "and " + rest + " others";
+            return rest == 1 ? "or one other" : "or one of " + rest + " others";
         }
 
         private float ChestPreviewHeight(ChestContentsPacket c, GUIStyle line, float inner)
@@ -92,4 +92,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

@@ -102,11 +102,12 @@ namespace ExaltedSanctum.UI
                     case RowKind.Header: s = CategoryNameSlot.Make(c, r.Label); break;
                     case RowKind.Key: { var k = Key(c, r.Label, r.Act); k.Greyed = r.Greyed; s = k; break; }
                     case RowKind.Toggle: s = ToggleOptionSlot.Make(c, r.Label, r.Name, r.Def > 0.5f, r.Invert); break;
-                    case RowKind.Choice: { var d = DropdownOptionSlot.Make(c, r.Label, r.Name, r.Choices, (int)r.Def); d.Greyed = r.Greyed; d.Changed = () => RefreshGreyed(); d.UpdateSlot(); s = d; break; }
+                    case RowKind.Choice: { var d = DropdownOptionSlot.Make(c, r.Label, r.Name, r.Choices, (int)r.Def); d.Values = r.Values; d.Greyed = r.Greyed; d.Changed = () => RefreshGreyed(); d.UpdateSlot(); s = d; break; }
                     case RowKind.Slider: s = ValueSliderSlot.Make(c, r.Label, r.Name, r.Min, r.Max, r.Def, r.Step); break;
                     case RowKind.Cursors: s = CursorOptionSlot.Make(c); break;
                 }
                 if (s == null) continue;
+                if (s.Greyed == null) { s.Greyed = r.Greyed; s.ApplyGreyed(); }
                 list.Add(s);
                 slotOf[r] = s;
                 var name = r.Name;
@@ -186,4 +187,4 @@ namespace ExaltedSanctum.UI
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

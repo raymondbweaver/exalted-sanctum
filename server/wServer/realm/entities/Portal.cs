@@ -12,6 +12,7 @@ namespace wServer.realm.entities
             Usable = true;
             Descriptor = manager.GameData.Portals[objType];
             Name = manager.GameData.Portals[objType].DisplayId;
+            Size = Descriptor.Size;
         }
 
         public PortalDesc Descriptor { get; set; }
@@ -118,4 +119,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

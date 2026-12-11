@@ -20,6 +20,8 @@ namespace wServer.logic
             return first + gap * (count - 1) / 2;
         }
 
+        private const int PyyrOpeningMs = 1350;
+
         private static LodFightDef PyyrFight()
         {
             var def = new LodFightDef
@@ -27,7 +29,7 @@ namespace wServer.logic
                 Kind = LodDragon.Pyyr, Reach = LodFight.RoomReach,
                 WakeBelow = 0.96,
                 WakeInvulnerableMs = 0,
-                OpeningMs = 1350,
+                OpeningMs = PyyrOpeningMs,
                 DeathBelow = 0.07,
                 DeathHp = 1,
                 GoneMs = 2000
@@ -69,7 +71,8 @@ namespace wServer.logic
 
             def.Phases.Add(new LodPhase
             {
-                Name = "p4 end", StartOnClear = true, ClearOf = new[] { "LOD Crimson Soul Shard" }, ClearFromMs = 10600, Invincible = true
+                Name = "p4 end", StartOnClear = true, ClearOf = new[] { "LOD Crimson Soul Shard" }, ClearFromMs = 10600, Invincible = true,
+                OnEntry = (e, w) => LibraryShots.Flash(e, 0.2f, 15, 0x0000FF00)
             });
 
             def.Phases.Add(new LodPhase { Name = "p5", StartAfterMs = 3200, OnEntry = (e, w) => w.PyyrDiamondOn = true });
@@ -164,6 +167,7 @@ namespace wServer.logic
         private _ LairOfDraconisPyyr = () => Behav()
             .Init("LOD Pyyr the Crimson Dragon", new State(
                 new LodFight(PyyrFight()),
+                new LodWakeLook(PyyrOpeningMs, 0.2f, 15, 0x00FFFFFF),
                 new PyyrDiamond(PyyrMoveVolleys(), PyyrStopVolleys())))
             .Init("LOD Crimson Soul Shard", new State(
                 new PyyrShard(),
@@ -177,4 +181,4 @@ namespace wServer.logic
                 new LodShots(new LodVolley { Id = 0, PeriodMs = 1210, Range = 7.5 })));
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

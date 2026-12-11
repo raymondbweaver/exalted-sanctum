@@ -66,7 +66,7 @@ namespace ExaltedSanctum.Game
             CallApi((api, guid, pw) => api.FriendAction(guid, pw, action, name), (result, error) =>
             {
                 string failed = error ?? (string)result;
-                if (failed != null) Hud.AddToast(failed, new Color32(0xE0, 0x40, 0x40, 255));
+                if (failed != null) { friendErrorText = failed; sendInviteOpen = false; friendActionDo = null; }
                 else if (done != null) Hud.AddToast(done, new Color32(0x62, 0xE0, 0x30, 255));
                 friendsPollAt = 0f;
             });
@@ -74,7 +74,7 @@ namespace ExaltedSanctum.Game
 
         internal void AddFriend(string name)
         {
-            FriendCall("requestFriend", name, "Friend invitation sent to " + name + ".");
+            FriendCall("requestFriend", name, "Friend request sent");
         }
 
         private void SyncFriendOptions()
@@ -337,7 +337,9 @@ namespace ExaltedSanctum.Game
         private string friendActionTitle, friendActionText, friendActionButton;
         private Action friendActionDo;
 
-        private bool FriendPopupOpen { get { return sendInviteOpen || friendActionDo != null; } }
+        private string friendErrorText;
+
+        private bool FriendPopupOpen { get { return sendInviteOpen || friendActionDo != null || friendErrorText != null; } }
 
         private void OpenSendInvitation() { sendInviteOpen = true; sendInviteName = ""; friendActionDo = null; }
 
@@ -348,8 +350,20 @@ namespace ExaltedSanctum.Game
 
         private void DrawFriendPopup(Vector2 mouse, Event e)
         {
-            if (sendInviteOpen) DrawSendInvitation(mouse, e);
+            if (friendErrorText != null) DrawFriendError(mouse, e);
+            else if (sendInviteOpen) DrawSendInvitation(mouse, e);
             else if (friendActionDo != null) DrawFriendAction(mouse, e);
+        }
+
+        private void DrawFriendError(Vector2 mouse, Event e)
+        {
+            var w = Centred(400f, 200f);
+            ExaltPopup(w, "Friends List Error", 32f);
+            HudArt.Text(new Rect(w.x + 20f, w.y + 43f + 4f, w.width - 40f, 102.6f), friendErrorText, 18f, new Color32(0xCC, 0xCC, 0xCC, 255),
+                TextAnchor.MiddleCenter, HudArt.Look.Plain, 12f, FontStyle.Normal, true);
+            bool ok = ExaltButton(new Rect(w.center.x - 70f, w.yMax - 35f - 16f, 140f, 32f), "OK", "button_primary", mouse, e);
+            if (e.type == EventType.KeyDown && (e.keyCode == KeyCode.Escape || e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter)) { ok = true; e.Use(); }
+            if (ok) friendErrorText = null;
         }
 
         private void DrawSendInvitation(Vector2 mouse, Event e)
@@ -385,4 +399,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

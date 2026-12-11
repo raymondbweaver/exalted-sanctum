@@ -50,10 +50,10 @@ namespace wServer.logic
             .Init("DS Natural Slime God",
                 new State(
                     new Prioritize(
-                        new Follow(SewerSpeed(5.0), 10, 6),
+                        new Follow(SewerSpeed(5.0), 10, 4.4),
                         new Wander(SewerSpeed(1.0))),
-                    new Shoot(11, count: 5, shootAngle: 10, projectileIndex: 0, predictive: 1, coolDown: 1000),
-                    new Shoot(14, projectileIndex: 1, predictive: 1, coolDown: 600)),
+                    new Shoot(11, count: 5, shootAngle: 10, projectileIndex: 0, coolDown: 1000, leadMs: 1100),
+                    new Shoot(14, projectileIndex: 1, coolDown: 600, leadMs: 1100)),
                 new ItemLoot("Health Potion", 0.2),
                 new ItemLoot("Magic Potion", 0.2),
                 new Threshold(0.01,
@@ -472,4 +472,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

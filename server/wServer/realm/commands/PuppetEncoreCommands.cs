@@ -41,7 +41,7 @@ namespace wServer.realm.commands
             if (boss != null)
                 b.AppendFormat(" hp={0}/{1} state={2}", boss.HP, boss.MaxHP, boss.CurrentState == null ? "-" : boss.CurrentState.Name);
             var portal = encore.StaticObjects.Values.Concat<Entity>(encore.Enemies.Values)
-                .FirstOrDefault(e => e.ObjectDesc != null && e.ObjectDesc.ObjectId == "Realm Portal");
+                .FirstOrDefault(e => (e as Portal)?.Descriptor.ObjectId == "Realm Portal");
             if (portal != null) b.AppendFormat(" portal={0:0.0},{1:0.0}", portal.X, portal.Y);
             foreach (var name in Cast)
             {
@@ -57,4 +57,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

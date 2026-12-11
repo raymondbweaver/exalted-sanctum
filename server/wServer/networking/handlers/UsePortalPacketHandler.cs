@@ -254,6 +254,15 @@ namespace wServer.networking.handlers
                         case 0x0717:
                             world = new PirateCave();
                             break;
+                        case 0x0742:
+                            world = new Beachzone();
+                            break;
+                        case 0x246c:
+                            world = new LegacyHeroicAbyss();
+                            break;
+                        case 0x246b:
+                            world = new LegacyHeroicUndeadLair();
+                            break;
                         case 0x5e2e:
                             world = new CaveTreasures();
                             break;
@@ -344,4 +353,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

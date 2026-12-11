@@ -100,8 +100,9 @@ namespace wServer.realm.worlds
                 unused.Remove(prefab);
                 if (!Attach(random, rooms, halls, prefab, r => r.Links < 4)) return false;
             }
-            if (!Attach(random, rooms, halls, Pick(random, queens), r => r.Depth >= 2 && r.Links < 4)) return false;
-            if (random.Next(3) == 0)
+            if (!Attach(random, rooms, halls, Pick(random, queens), r => r.Links < 4)) return false;
+            int extra = random.Next(4);
+            for (int way = 0; way < extra; way++)
             {
                 for (int tries = 0; tries < 40; tries++)
                 {
@@ -110,6 +111,7 @@ namespace wServer.realm.worlds
                     if (a.Prefab.Kind == HivePrefabs.Kind.Queen || b.Prefab.Kind == HivePrefabs.Kind.Queen) continue;
                     double d = Math.Sqrt((a.CX - b.CX) * (a.CX - b.CX) + (a.CY - b.CY) * (a.CY - b.CY));
                     if (d > HallLengths[HallLengths.Length - 1] + 6) continue;
+                    if (halls.Exists(h => (h[0] == a && h[1] == b) || (h[0] == b && h[1] == a))) continue;
                     halls.Add(new[] { a, b });
                     a.Links++;
                     b.Links++;
@@ -289,4 +291,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

@@ -59,6 +59,7 @@ namespace wServer.logic.behaviors
         private readonly double predictive;
         private readonly int projectileIndex;
         private readonly double radius;
+        private readonly int leadMs;
         private readonly double shootAngle;
         private Cooldown coolDown;
         private double? defaultAngle;
@@ -67,9 +68,10 @@ namespace wServer.logic.behaviors
             int projectileIndex = 0, double? fixedAngle = null,
             double angleOffset = 0, double? defaultAngle = null,
             double predictive = 0, int coolDownOffset = 0,
-            Cooldown coolDown = new Cooldown())
+            Cooldown coolDown = new Cooldown(), int leadMs = 0)
         {
             this.radius = radius;
+            this.leadMs = leadMs;
             this.count = count;
             this.shootAngle = count == 1 ? 0 : (shootAngle ?? 360.0/count)*Math.PI/180;
             this.fixedAngle = fixedAngle*Math.PI/180;
@@ -84,6 +86,8 @@ namespace wServer.logic.behaviors
         public IEnumerable<int> ProjectileIds { get { yield return projectileIndex; } }
 
         protected virtual void Fired(Entity host, Entity player) { }
+
+        protected virtual Position AimAt(Entity host, Entity player) => new Position { X = player.X, Y = player.Y };
 
         internal bool Free { get { return !grouped && coolDownOffset == 0 && fixedAngle == null && defaultAngle == null; } }
         private bool grouped;
@@ -194,7 +198,7 @@ namespace wServer.logic.behaviors
                 ProjectileDesc desc = host.ObjectDesc.ProjectileById(projectileIndex);
                 if (desc != null && (player != null || defaultAngle != null || fixedAngle != null))
                 {
-                    if (ShotStart.Deferred(host, desc)) FireAfterMove(host, time, desc, player);
+                    if (ShotStart.Deferred(host, desc, count, shootAngle)) FireAfterMove(host, time, desc, player);
                     else Emit(host, time, desc, player, host.ShotOrigin);
                     Fired(host, player);
                 }
@@ -208,13 +212,26 @@ namespace wServer.logic.behaviors
 
         private void FireAfterMove(Entity host, RealmTime time, ProjectileDesc desc, Entity player)
         {
-            ShotStart.Fire(host, desc, prjPos => Emit(host, time, desc, player, prjPos));
+            ShotStart.Fire(host, desc, count, shootAngle, prjPos => Emit(host, time, desc, player, prjPos));
+        }
+
+        private double AimAngle(Entity host, Entity player, Position prjPos)
+        {
+            Position aim = AimAt(host, player);
+            double x = aim.X, y = aim.Y;
+            Position? was = leadMs > 0 ? player.TryGetHistory(LogicTicker.ExaltTickMs) : null;
+            if (was != null)
+            {
+                double k = leadMs / (double) LogicTicker.ExaltTickMs;
+                x += (player.X - was.Value.X) * k;
+                y += (player.Y - was.Value.Y) * k;
+            }
+            return Math.Atan2(y - prjPos.Y, x - prjPos.X);
         }
 
         private void Emit(Entity host, RealmTime time, ProjectileDesc desc, Entity player, Position prjPos)
         {
-            double a = fixedAngle ??
-                       (player == null ? defaultAngle.Value : Math.Atan2(player.Y - prjPos.Y, player.X - prjPos.X));
+            double a = fixedAngle ?? (player == null ? defaultAngle.Value : AimAngle(host, player, prjPos));
             a += angleOffset;
             if (predictive != 0 && player != null)
                 a += Predict(host, player, desc)*predictive;
@@ -340,4 +357,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

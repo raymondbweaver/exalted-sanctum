@@ -577,6 +577,10 @@ namespace wServer.logic
                 SeptaviusRows().Concat(new ILootDef[]
                 {
                     new Threshold(0.000025,
+                        new TierLoot(7, ItemType.Weapon, 0.1),
+                        new TierLoot(8, ItemType.Weapon, 0.05),
+                        new TierLoot(7, ItemType.Armor, 0.1),
+                        new TierLoot(8, ItemType.Armor, 0.05),
                         new ItemLoot("Potion of Wisdom", 1),
                         new ItemLoot("Wine Cellar Incantation", 0.01),
                         new ItemLoot("Doom Bow", 0.01),
@@ -588,4 +592,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

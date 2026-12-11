@@ -48,5 +48,6 @@
     <RemoveConditionEffect>Speedy</RemoveConditionEffect>
     <RemoveConditionEffect>Hexed</RemoveConditionEffect>
   </Ground>
+  <!--@exalt Ground id="Shatters Village Grass" type="0x74de" from="theShattersGround" sha="2f513951" -->
 </GroundTypes>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 11:23 AM EST December 11th, 2026 -->

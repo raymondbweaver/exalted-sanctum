@@ -21,6 +21,7 @@ namespace wServer.realm.worlds
         public const string HallGround = "3D Hall", HallL = "3D Hall L", HallR = "3D Hall R", HallT = "3D Hall T", HallB = "3D Hall B";
         public const string HallAlt = "3D Hall Alt";
         public const string TreasureMark = "3D Mimic Spawner";
+        public const int MaxTreasures = 2;
 
         public sealed class Placed
         {
@@ -179,8 +180,9 @@ namespace wServer.realm.worlds
         private static List<ThirdDimensionPrefabs.Prefab> Pool(Layout layout, bool red, bool treasure = false)
         {
             var pool = new List<ThirdDimensionPrefabs.Prefab>();
+            bool more = treasure && layout.Rooms.FindAll(r => r.Red == red && IsTreasure(r.Prefab)).Count < MaxTreasures;
             foreach (var p in ThirdDimensionPrefabs.Rooms)
-                if (p.Red == red && !layout.UsedCopies.Contains(p) && (treasure || !IsTreasure(p))) pool.Add(p);
+                if (p.Red == red && (IsTreasure(p) ? more : !layout.UsedCopies.Contains(p))) pool.Add(p);
             return pool;
         }
 
@@ -486,4 +488,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

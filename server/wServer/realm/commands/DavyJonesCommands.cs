@@ -74,7 +74,7 @@ namespace wServer.realm.commands
                 var all = locker.Enemies.Values.Where(x => x.ObjectDesc?.ObjectId == k.Value).ToList();
                 return k.Key + ":" + (k.Key == "lil" || k.Key == "spirit" ? all.Count(x => x.Size > 0) + "/" + all.Count(x => x.Size == 0) : all.Count.ToString());
             })));
-            b.AppendFormat(" copies={0} lilwakes={1} spiritwakes={2}", locker.CopiesMade, locker.LilWakes, locker.SpiritWakes);
+            b.AppendFormat(" copies={0} lilwakes={1} spiritwakes={2} lilnearms={3}", locker.CopiesMade, locker.LilWakes, locker.SpiritWakes, locker.LilNearMs);
             player.SendInfo(b.ToString());
             if ((args ?? "").Trim() == "halls")
                 player.SendInfo("HALLS " + string.Join(";", s.Halls.Select(h => string.Join(",", h))));
@@ -92,4 +92,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

@@ -6,6 +6,52 @@ using wServer.realm.worlds;
 namespace wServer.logic.behaviors
 {
 
+    internal class LodWakeLook : Behavior
+    {
+        private readonly int plainMs;
+        private readonly float period;
+        private readonly int times;
+        private readonly uint argb;
+
+        public LodWakeLook(int plainMs, float period = 0, int times = 0, uint argb = 0)
+        {
+            this.plainMs = plainMs;
+            this.period = period;
+            this.times = times;
+            this.argb = argb;
+        }
+
+        private sealed class Look { public string Phase; public double Woke = -1; }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            var look = state as Look;
+            if (look == null)
+            {
+                state = look = new Look();
+                host.SetPresentationStyle("SetAlt1", time);
+            }
+            object o;
+            host.StateStorage.TryGetValue(LodFight.PhaseKey, out o);
+            var phase = o as string;
+            if (phase != look.Phase)
+            {
+                if (look.Phase == "dormant")
+                {
+                    host.SetPresentationStyle(phase == "dying" ? "" : "SetAlt2", time);
+                    look.Woke = 0;
+                }
+                look.Phase = phase;
+            }
+            if (look.Woke < 0) return;
+            look.Woke += time.thisTickTimes;
+            if (look.Woke < plainMs) return;
+            look.Woke = -1;
+            host.SetPresentationStyle("", time);
+            if (times > 0) LibraryShots.Flash(host, period, times, argb);
+        }
+    }
+
     internal class PyyrShard : Behavior
     {
         private sealed class Orbit
@@ -115,4 +161,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

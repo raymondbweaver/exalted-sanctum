@@ -67,27 +67,21 @@ namespace wServer.logic
                 new State(
                     new SpawnOnDeath("Davy Jones' Locker Portal", PortalHero),
                     new ConditionalEffect(ConditionEffectIndex.StasisImmune),
-                    new State("Wait",
-                        new ConditionalEffect(ConditionEffectIndex.Armored),
-                        new TimedTransition(1000, "Guarded")
+                    new State("Asleep",
+                        new ConditionalEffect(ConditionEffectIndex.Invincible),
+                        new PlayerWithinTransition(10, "Guarded")
                         ),
                     new State("Guarded",
                         new ConditionalEffect(ConditionEffectIndex.Armored),
                         new Shoot(15, 12, 30, 0, fixedAngle: 0, coolDown: 1200),
-                        new EntitiesNotExistsTransition(30, "Exposed", "Jewel Angler"),
+                        new EntitiesNotExistsTransition(30, "Free", "Jewel Angler"),
                         new HpLessTransition(0.5, "Shut")
                         ),
                     new State("Shut",
-                        new ConditionalEffect(ConditionEffectIndex.Armored),
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new EntitiesNotExistsTransition(30, "Exposed", "Jewel Angler")
+                        new EntitiesNotExistsTransition(30, "Free", "Jewel Angler")
                         ),
-                    new State("Exposed",
-                        new Shoot(15, 12, 30, 0, fixedAngle: 0, coolDown: 600),
-                        new Grenade(1, 80, 4, fixedAngle: 0, coolDown: 2400, count: 4, spread: 3, effect: ConditionEffectIndex.Weak, effectMs: 2000),
-                        new Grenade(1, 80, 4, fixedAngle: 180, coolDown: 2400, count: 4, spread: 3, effect: ConditionEffectIndex.Weak, effectMs: 2000,
-                            coolDownOffset: 1200)
-                        )
+                    new State("Free", SunkenFree())
                     ),
                 new Threshold(0.0001,
                     new TierLoot(9, ItemType.Weapon, 0.04),
@@ -123,6 +117,38 @@ namespace wServer.logic
                     new ItemLoot("Greater Magic Potion", 0.1),
                     new ItemLoot("Greater Health Potion", 0.1))
             );
+
+        private static IStateChildren[] SunkenFree()
+        {
+            var c = new System.Collections.Generic.List<IStateChildren>
+            {
+                new ConditionalEffect(ConditionEffectIndex.StunImmune),
+                new Shoot(15, 12, 30, 0, fixedAngle: 0, coolDown: 1000, coolDownOffset: 1120),
+                new State("Opening",
+                    new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                    new TimedTransition(920, "Flashing")
+                    ),
+                new State("Flashing",
+                    new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                    new Flash(0xFFD700, 0.6, 999999),
+                    new TimedTransition(3080, "Open")
+                    ),
+                new State("Open")
+            };
+            c.AddRange(SunkenCoinBombs());
+            return c.ToArray();
+        }
+
+        private static System.Collections.Generic.IEnumerable<IStateChildren> SunkenCoinBombs()
+        {
+            const int every = 810, first = 920;
+            for (int k = 0; k < 4; k++)
+                foreach (var ring in new[] { 3, 6, 9 })
+                    for (int arm = 0; arm < 3; arm++)
+                        yield return new Grenade(1.25, 80, ring, fixedAngle: (ring == 6 ? 90 : 30) + 30 * k + 120 * arm,
+                            coolDown: 4 * every, flightMs: 1200, effect: ConditionEffectIndex.Weak, effectMs: 2000,
+                            coolDownOffset: first + k * every, armorPiercing: true, thrown: "Bilgewater Coin Silver");
+        }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

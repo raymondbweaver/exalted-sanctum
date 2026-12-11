@@ -244,16 +244,6 @@
   <!--@exalt Enemy id="Mask Shaman" type="0x0dd0" from="forbiddenJungle" sha="b145360a" -->
   <!--@exalt Enemy id="Mask Warrior" type="0x0dd1" from="forbiddenJungle" sha="e529bc77" -->
   <!--@exalt Enemy id="Masked Party God" type="0x0e56" from="encounters" sha="b46fd1d0" -->
-  <!--@exalt Enemy id="md1 CreepyHands" type="0x7423" from="lairOfShaitan" sha="031cdbdd" -->
-  <!--@exalt Enemy id="md1 CreepyHead" type="0x7428" from="lairOfShaitan" sha="432a6321" -->
-  <!--@exalt Enemy id="md1 Head of Shaitan" type="0x741b" from="lairOfShaitan" sha="e2ad015b" -->
-  <!--@exalt Enemy id="md1 Left Hand of Shaitan" type="0x741d" from="lairOfShaitan" sha="40349822" -->
-  <!--@exalt Enemy id="md1 Left Hand of Shaitan fake" type="0x7422" from="lairOfShaitan" sha="9be503c1" -->
-  <!--@exalt Enemy id="md1 Left Smashing Hand" type="0x742b" from="lairOfShaitan" sha="18c66c07" -->
-  <!--@exalt Enemy id="md1 Loot Balloon Shaitan" type="0x7431" from="lairOfShaitan" sha="f1137ede" -->
-  <!--@exalt Enemy id="md1 Right Hand of Shaitan" type="0x741c" from="lairOfShaitan" sha="542da32d" -->
-  <!--@exalt Enemy id="md1 Right Hand of Shaitan fake" type="0x7421" from="lairOfShaitan" sha="f0903ac9" -->
-  <!--@exalt Enemy id="md1 Right Smashing Hand" type="0x742c" from="lairOfShaitan" sha="05f690e0" -->
   <!--@exalt Enemy id="Medium Ghost" type="0x092b" from="oldHeroes" sha="7cd7063e" -->
   <Enemy type="0x654" id="Medusa" exp="200" />
   <!--@exalt Enemy id="MegaRototo" type="0xfd79" from="candyLand" sha="ff074d8f" -->
@@ -474,4 +464,4 @@
   <!--@exalt Enemy id="Zombie Pirate Jr" type="0x0e42" from="ghostShip" sha="33d1678a" -->
   <!--@exalt Enemy id="Zombie Pirate Sr" type="0x0e43" from="ghostShip" sha="99930f69" -->
 </EnemyExp>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 11:23 AM EST December 11th, 2026 -->

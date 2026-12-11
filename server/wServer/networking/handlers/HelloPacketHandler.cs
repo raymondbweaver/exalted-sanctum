@@ -277,6 +277,7 @@ namespace wServer.networking.handlers
 
             Action sendMapInfo = () =>
             {
+            client.MapInfoMs = LogicTicker.ServerMs;
             client.SendPacket(new MapInfoPacket
             {
                 Width = world.Map.Width,
@@ -310,4 +311,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 10:32 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

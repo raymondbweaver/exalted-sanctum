@@ -58,11 +58,27 @@ namespace wServer.logic.behaviors
             ThessalFight.Fan(host, time, id, first, count, gap);
         }
 
-        internal static double Aimed(Entity host, RealmTime time, int id, int count, double gap, double range, double fromAhead = 0)
+        internal const double LeadS = 0.8;
+
+        internal static double AimAt(Entity host, Entity p, double leadS)
+        {
+            double tx = p.X, ty = p.Y;
+            var was = leadS > 0 ? p.TryGetHistory(LogicTicker.ExaltTickMs) : null;
+            if (was != null)
+            {
+                double k = leadS * 1000.0 / LogicTicker.ExaltTickMs;
+                tx += k * (p.X - was.Value.X);
+                ty += k * (p.Y - was.Value.Y);
+            }
+            return Math.Atan2(ty - host.Y, tx - host.X) * 180 / Math.PI;
+        }
+
+        internal static double Aimed(Entity host, RealmTime time, int id, int count, double gap, double range, double fromAhead = 0,
+            double leadS = 0)
         {
             var p = host.GetNearestEntity(range, null);
             if (p == null) return double.NaN;
-            double a = Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
+            double a = AimAt(host, p, leadS);
             double x = host.X + fromAhead * Math.Cos(a * Math.PI / 180), y = host.Y + fromAhead * Math.Sin(a * Math.PI / 180);
             LibraryShots.Fire(host, id, x, y, a, time, count, gap);
             return a;
@@ -467,4 +483,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

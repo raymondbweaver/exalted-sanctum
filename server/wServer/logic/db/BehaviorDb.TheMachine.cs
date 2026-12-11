@@ -234,11 +234,7 @@ namespace wServer.logic
                     new HeroicHealthScale(HeroicHealthScale.DungeonBossShare),
                     new State("waiting",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new PlayerWithinTransition(12, "arrived", true)
-                        ),
-                    new State("arrived",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new TimedTransition(3000, "line")
+                        new PlayerJoinedTransition(4780, "line")
                         ),
                     new State("line",
                         new IntTimeline(0, null,
@@ -740,4 +736,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

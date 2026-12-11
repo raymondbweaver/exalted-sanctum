@@ -49,33 +49,31 @@ namespace wServer.realm.entities
             world.LeaveWorld(target);
             world.EnterWorld(replacement);
 
-            if (newPortal != null && Manager.GameData.ObjectTypeToElement[targetType].Element("LockedPortal") != null)
+            if (newPortal != null && (eff.CustomString == null || Manager.GameData.ObjectTypeToElement[targetType].Element("LockedPortal") != null))
             {
                 AnnounceUnlock(world, Manager.GameData.Portals[newType].DungeonName);
                 return true;
             }
 
-            string text = (eff.CustomString ?? (eff.NewId + " opened by")) + " " + Name;
-            var notice = new NotificationPacket
-            {
-                Color = new ARGB(0x00FF00),
-                Text = "{\"key\":\"blank\",\"tokens\":{\"data\":\"" + text + "\"}}",
-                ObjectId = Id
-            };
             if (eff.RetainItem)
             {
                 var cellar = world as WineCellar;
                 if (cellar != null) cellar.HoldRune(replacement, targetType, item, this);
-                world.BroadcastPacket(new TypedNotificationPacket { Type = NoticeType.System, Flag = 2, Text = (eff.CustomString ?? eff.NewId) + " by " + Name }, null);
-                world.BroadcastPacket(new ShowEffectPacket { EffectType = EffectType.NovaNoAoe, TargetId = Id, PosA = new Position { X = 10 }, Color = new ARGB(0xFFFFFFFF) }, null);
-                return true;
             }
-            BroadcastSync(new Packet[]
-            {
-                notice,
-                new TextPacket { BubbleTime = 0, Stars = -1, Name = "", Text = text + "." }
-            });
+            AnnounceByPlayer(world, eff.CustomString ?? Manager.GameData.ObjectDescs[newType].DisplayId ?? eff.NewId);
+            if (eff.RetainItem)
+                world.BroadcastPacket(new ShowEffectPacket { EffectType = EffectType.NovaNoAoe, TargetId = Id, PosA = new Position { X = 10 }, Color = new ARGB(0xFFFFFFFF) }, null);
             return true;
+        }
+
+        private void AnnounceByPlayer(World world, string what)
+        {
+            world.BroadcastPacket(new TypedNotificationPacket
+            {
+                Type = NoticeType.System,
+                Flag = 2,
+                Text = "{\"k\":\"s.something_by_player\",\"t\":{\"name\":\"" + what + "\",\"player\":\"" + Name + "\",}}"
+            }, null);
         }
 
         private void AnnounceUnlock(World world, string dungeon)
@@ -89,4 +87,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

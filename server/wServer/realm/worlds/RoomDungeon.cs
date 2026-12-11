@@ -18,6 +18,7 @@ namespace wServer.realm.worlds
             public int Width = 256, Height = 256, Margin = 3, Lane = 5;
             public RoomPrefab[] Rooms;
             public int[] HallLengths;
+            public bool SharedWalls;
             public Func<RoomPrefab, bool> IsStar = p => false;
             public Func<string, bool> FloorGround;
             public bool FlatMouths;
@@ -148,10 +149,18 @@ namespace wServer.realm.worlds
             return null;
         }
 
-        private int Gap(Random random)
+        private int Gap(Random random, bool rings)
         {
             int[] lengths = S.HallLengths;
-            return Math.Max(2, lengths[random.Next(lengths.Length)]) - 2;
+            int length = lengths[random.Next(lengths.Length)];
+            if (length <= 1 && S.SharedWalls && rings) return -1;
+            return Math.Max(2, length) - 2;
+        }
+
+        private static bool OverlapsPastWall(Room from, Room room, int dx, int dy)
+        {
+            int x = room.X + (dx > 0 ? 1 : 0), y = room.Y + (dy > 0 ? 1 : 0);
+            return from.Overlaps(x, y, room.W - (dx != 0 ? 1 : 0), room.H - (dy != 0 ? 1 : 0), 0);
         }
 
         public Room Attach(Room from, RoomPrefab prefab, Kind kind, int dx, int dy, bool mirrorX, bool mirrorY, int door, Random random)
@@ -162,7 +171,7 @@ namespace wServer.realm.worlds
             int step = dx + dy;
             for (int tries = 0; tries < 16; tries++)
             {
-                int gap = Gap(random);
+                int gap = Gap(random, door < 0);
                 if (dx > 0) room.X = from.X + from.W + gap;
                 else if (dx < 0) room.X = from.X - gap - room.W;
                 if (dy > 0) room.Y = from.Y + from.H + gap;
@@ -185,7 +194,7 @@ namespace wServer.realm.worlds
                 if (!Inside(room.X, room.Y, room.W, room.H)) continue;
                 bool clash = false;
                 foreach (Room other in Rooms)
-                    if (other.Overlaps(room.X, room.Y, room.W, room.H, 0)) { clash = true; break; }
+                    if (other == from && gap < 0 ? OverlapsPastWall(from, room, dx, dy) : other.Overlaps(room.X, room.Y, room.W, room.H, 0)) { clash = true; break; }
                 if (clash) continue;
                 var good = new List<int>();
                 int lo = across ? Math.Max(from.Y, room.Y) : Math.Max(from.X, room.X);
@@ -348,4 +357,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

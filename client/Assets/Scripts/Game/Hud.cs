@@ -251,6 +251,8 @@ namespace ExaltedSanctum.Game
         }
 
         private bool logClosed;
+        internal void ToggleLog() { logClosed = !logClosed; }
+        internal void SetLogOpen(bool open) { logClosed = !open; }
         private string scoreText;
         private int scoreShown;
 
@@ -361,4 +363,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

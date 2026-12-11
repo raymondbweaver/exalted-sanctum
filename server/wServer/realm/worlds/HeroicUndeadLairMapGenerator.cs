@@ -39,6 +39,7 @@ namespace wServer.realm.worlds
             Lane = Lane,
             Rooms = HeroicUndeadLairPrefabs.Rooms,
             HallLengths = HeroicUndeadLairPrefabs.HallLengths,
+            SharedWalls = true,
             IsStar = IsStar,
             FloorGround = g => g != UnderWall && !g.StartsWith("HUDL Nowalk") && !g.StartsWith("O3 ") && !g.StartsWith("SpecPen"),
             PaintLane = (ground, objects, x, y, ring) =>
@@ -165,4 +166,4 @@ namespace wServer.realm.worlds
         };
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

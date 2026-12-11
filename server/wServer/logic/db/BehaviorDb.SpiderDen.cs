@@ -138,9 +138,9 @@ namespace wServer.logic
             .Init("Red Spotted Den Spider",
                 new State(
                     new Prioritize(new Follow(0.37, 12, 6), new Wander(0.3)),
-                    new Shoot(9, 6, 60, 0, fixedAngle: 0, coolDown: 1607),
-                    new Shoot(9, 6, 60, 1, fixedAngle: 30, coolDown: 1206, coolDownOffset: 400),
-                    new Shoot(9, 6, 60, 2, fixedAngle: 15, coolDown: 2410, coolDownOffset: 800)
+                    new LeadingShoot(10, 6, 60, 0, 0.375, 800, angleOffset: 30, coolDown: 1607),
+                    new LeadingShoot(10, 6, 60, 1, 0.375, 800, angleOffset: 30, coolDown: 1206, coolDownOffset: 400),
+                    new LeadingShoot(10, 6, 60, 2, 0.375, 800, angleOffset: 30, coolDown: 2410, coolDownOffset: 800)
                     ),
                 DenSpiderLoot()
             )
@@ -161,4 +161,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

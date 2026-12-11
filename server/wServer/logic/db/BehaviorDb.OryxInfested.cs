@@ -33,7 +33,7 @@ namespace wServer.logic
 
             .Init("Infested pD Blob Colony", Colony(second => new IStateChildren[]
             {
-                new Grenade(3, 150, 8, coolDown: second ? 1400 : 2000, flightMs: 1600)
+                new Grenade(3, 150, 11, coolDown: second ? 1400 : 2000, flightMs: 1600)
             },
                 new ColonyPairs(5000, 4, 6, 15, "pD Blob", "pD Blob Guardian")))
             .Init("Infested pD Pterasite Colony", Colony(second => new IStateChildren[0], new Spawn("pD Pterasite", 2, 1, 999999)))
@@ -590,4 +590,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

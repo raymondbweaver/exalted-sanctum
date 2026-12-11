@@ -38,6 +38,7 @@ namespace wServer.realm
             if (w is XolotlArena) return 5000;
             var arena = w as OryxmaniaArenaWorld;
             if (arena != null) return OryxmaniaRumble.Difficulty.TryGetValue(arena.Arena, out d) ? d : -1;
+            if (w is OryxmaniaTreasureRoom) return 0;
             return w != null && w.Name != null && Difficulties.TryGetValue(w.Name, out d) ? d : -1;
         }
 
@@ -59,10 +60,11 @@ namespace wServer.realm
             if (w is XolotlArena) return 60;
             if (w is OryxmaniaArenaWorld) return 60;
             if (w is OryxmaniaSanctuary) return 85;
+            if (w is OryxmaniaTreasureRoom) return 60;
             if (w is HiddenInterregnum) return 15;
             if (w is Shaitan) return 25;
             return DifficultyThousandths(w) > 0 ? DungeonMax : 0;
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

@@ -152,7 +152,7 @@ namespace wServer.logic
             .Init("Ruins Monolith",
                 new State(
                     new RuinsPulse(7.2, 0, ConditionEffectIndex.Silenced, 3000, 1010, 9),
-                    new HealOthers(7.2, 200, 1000)
+                    new HealOthers(10.5, 200, 1020)
                     ),
                 new TierLoot(4, ItemType.Ring, 0.05),
                 new ItemLoot("2ArcherST2", 0.006),
@@ -198,7 +198,7 @@ namespace wServer.logic
                         new SpawnAt(Spirit, 2.5, 0), new SpawnAt(Spirit, 1.9, 1.6), new SpawnAt(Spirit, 0.4, 2.5),
                         new SpawnAt(Spirit, -1.25, 2.2), new SpawnAt(Spirit, -2.35, 0.85), new SpawnAt(Spirit, -2.35, -0.85),
                         new SpawnAt(Spirit, -1.25, -2.2), new SpawnAt(Spirit, 0.4, -2.5), new SpawnAt(Spirit, 1.9, -1.6),
-                        new PlayerWithinTransition(9, "Wake")
+                        new PlayerWithinTransition(8, "Wake")
                         ),
                     new State("Wake",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
@@ -413,4 +413,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

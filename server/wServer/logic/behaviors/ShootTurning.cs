@@ -78,7 +78,7 @@ namespace wServer.logic.behaviors
             if (randomEach) ts.Angle = Random.NextDouble() * 2 * Math.PI;
             double turnAngle = ts.Angle;
             Entity target = aimCone > 0 || aimed ? host.GetNearestEntity(radius, null) : null;
-            ShotStart.Fire(host, desc, pos => Emit(host, time, desc, dmg, pos, turnAngle, target));
+            ShotStart.Fire(host, desc, count, shootAngle, pos => Emit(host, time, desc, dmg, pos, turnAngle, target));
             if (!scatter) ts.Angle += turn;
             ts.Cool = Cooldown.Rearm(ts.Cool, coolDown.Next(Random), time);
             Status = CycleStatus.Completed;
@@ -136,4 +136,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

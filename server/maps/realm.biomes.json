@@ -704,37 +704,25 @@
    ]
   },
   "High Forest": {
-   "tiles": 217,
-   "seen": 293,
+   "tiles": 641,
+   "seen": 99,
    "walked": 63450,
    "enemies": [
     [
-     "Ogre Wizard",
-     0.2526
-    ],
-    [
-     "Ogre Mage",
-     0.2355
-    ],
-    [
-     "Night Elf Warrior",
-     0.1809
-    ],
-    [
      "Ogre King",
-     0.1058
+     0.3131
     ],
     [
      "Lizard God",
-     0.0819
+     0.2626
     ],
     [
      "Hunter Centaur",
-     0.0785
+     0.2323
     ],
     [
      "Dark Elf Queen",
-     0.0648
+     0.1919
     ]
    ],
    "made": [
@@ -746,7 +734,10 @@
     "Night Elf King",
     "Night Elf Mage",
     "Night Elf Veteran",
-    "Ogre Warrior"
+    "Night Elf Warrior",
+    "Ogre Mage",
+    "Ogre Warrior",
+    "Ogre Wizard"
    ]
   },
   "High Plains": {

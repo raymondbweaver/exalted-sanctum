@@ -80,7 +80,7 @@ namespace wServer.logic.behaviors
 
     internal class SleeperWake : Transition
     {
-        public const double Range = 6, PerSecond = 68 / 1434.0;
+        public const double Range = 6, Near = 5, PerSecondNear = 62 / 1072.6, PerSecondFar = 4 / 344.0;
 
         public SleeperWake(string targetState) : base(targetState) { }
 
@@ -91,8 +91,11 @@ namespace wServer.logic.behaviors
 
         protected override bool TickCore(Entity host, RealmTime time, ref object state)
         {
-            if (host.GetNearestEntity(Range, null) == null) return false;
-            if (Random.NextDouble() >= 1 - Math.Pow(1 - PerSecond, time.thisTickTimes / 1000.0)) return false;
+            var player = host.GetNearestEntity(Range, null);
+            if (player == null) return false;
+            DavyJonesLocker.CountNear(host, time.thisTickTimes);
+            double perSecond = host.DistSqr(player) < Near * Near ? PerSecondNear : PerSecondFar;
+            if (Random.NextDouble() >= 1 - Math.Pow(1 - perSecond, time.thisTickTimes / 1000.0)) return false;
             DormantOnDeath.Copies.Remove(host);
             DavyJonesLocker.CountWake(host);
             return true;
@@ -509,4 +512,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

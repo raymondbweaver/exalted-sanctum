@@ -12,6 +12,13 @@ namespace ExaltedSanctum.Game
             FillGreen = new Color32(0x87, 0xDA, 0x3E, 255), FillOrange = new Color32(0xFF, 0x80, 0x10, 255), FillRed = new Color32(0xDE, 0x38, 0x3D, 255),
             FillBlue = new Color32(0x24, 0x3E, 0xFE, 255), BarBack = new Color32(0x4C, 0x4C, 0x4C, 255),
             BossNumbers = new Color32(0xF6, 0xEA, 0x0B, 255);
+
+        private static Color BossFill(float f, bool shielded)
+        {
+            if (shielded) return FillBlue;
+            if (!Options.Bool(OptionRows.HpColorsBossOption, true)) return new Color32(0xFA, 0x4D, 0x53, 255);
+            return f >= 0.5f ? FillGreen : f >= 0.2f ? FillOrange : FillRed;
+        }
         private const string IconSheet = "exaltLofiInterface2";
         private const int InvIconCell = 0x11;
         private const int FxStunImmune = 1 << 11, FxArmorBrokenImmune = 1 << 16, FxStasisImmune = 1 << 22, FxInvincible = 1 << 23, FxInvulnerable = 1 << 24;
@@ -96,7 +103,7 @@ namespace ExaltedSanctum.Game
             FrameLog.Site("bossbar:back");
             var area = new Rect(bar.x, bar.y + 0.8f, bar.width, bar.height - 1.6f);
             AtlasFilled(area, "gui_bar_masked", q.Damage, Color.white);
-            AtlasFilled(area, "gui_bar_masked", f, shielded ? FillBlue : f >= 0.5f ? FillGreen : f >= 0.2f ? FillOrange : FillRed);
+            AtlasFilled(area, "gui_bar_masked", f, BossFill(f, shielded));
             FrameLog.Site("bossbar:fill");
             if (q.Text == null || q.TextHp != shownHp || q.TextMax != max) { q.TextHp = shownHp; q.TextMax = max; q.Text = UiNumbers.Of(shownHp) + "/" + UiNumbers.Of(max); }
             HudArt.Text(new Rect(bar.x + 2f, bar.center.y - 10f - 1f, bar.width - 4f, 20f), q.Text, 18f, BossNumbers, TextAnchor.MiddleCenter, HudArt.Look.Numbers, 12f);
@@ -198,4 +205,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

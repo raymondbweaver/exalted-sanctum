@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using wServer.logic;
 using wServer.networking;
+using wServer.networking.svrPackets;
 using wServer.realm.entities;
 
 namespace wServer.realm.worlds
@@ -41,6 +42,14 @@ namespace wServer.realm.worlds
         internal void Later(int ms, Action action)
         {
             jobs.Add(new KeyValuePair<double, Action>(Clock + ms, action));
+        }
+
+        internal void Flash(Entity e, float period, int times, uint argb)
+        {
+            BroadcastPacket(new ShowEffectPacket
+            {
+                EffectType = EffectType.Flashing, TargetId = e.Id, PosA = new Position { X = period, Y = times }, Color = new ARGB(argb)
+            }, null);
         }
 
         internal int Count(string name)
@@ -347,6 +356,7 @@ namespace wServer.realm.worlds
             float rx, ry;
             ReturnTile(d, out rx, out ry);
             if (orbiting == i) orbiting = -1;
+            if (souls[i] != null && souls[i].Owner == this) Flash(souls[i], 0.2f, 10, 0x00FFFFFF);
             flying = i;
             flyX = rx;
             flyY = ry;
@@ -462,6 +472,7 @@ namespace wServer.realm.worlds
             walkY = d.RoomY;
             walkUntil = Clock + StatueWalkMs;
             var stone = deathStatue;
+            Later(1, () => { if (stone.Owner == this) Flash(stone, 0.4f, 1, 0x00E0BB96); });
             for (int step = 1; step <= 4; step++)
             {
                 string style = "SetAlt" + step;
@@ -743,4 +754,4 @@ namespace wServer.realm.worlds
         private void ArenaForWyvern() { WyvernArena(); }
     }
 }
-// Last modified by raymond at 10:32 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

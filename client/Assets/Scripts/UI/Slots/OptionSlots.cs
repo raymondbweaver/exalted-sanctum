@@ -29,6 +29,8 @@ namespace ExaltedSanctum.UI
         public Func<bool> Greyed;
         public bool IsGreyed { get { return Greyed != null && Greyed(); } }
 
+        public void ApplyGreyed() { ShowGreyed(); }
+
         protected void ShowGreyed()
         {
             bool grey = IsGreyed;
@@ -172,7 +174,18 @@ namespace ExaltedSanctum.UI
             return s;
         }
 
-        private int Current { get { return Mathf.Clamp(Options.Int(Setting, (int)Default), 0, Choices.Length - 1); } }
+        public int[] Values;
+
+        private int Current
+        {
+            get
+            {
+                int stored = Options.Int(Setting, (int)Default);
+                if (Values == null) return Mathf.Clamp(stored, 0, Choices.Length - 1);
+                int i = System.Array.IndexOf(Values, stored);
+                return i >= 0 ? i : Mathf.Max(0, System.Array.IndexOf(Values, (int)Default));
+            }
+        }
 
         private void Toggle() { if (IsOpen) Close(); else Open(); }
 
@@ -234,7 +247,8 @@ namespace ExaltedSanctum.UI
 
         public void Pick(int i)
         {
-            Options.SetInt(Setting, Mathf.Clamp(i, 0, Choices.Length - 1));
+            i = Mathf.Clamp(i, 0, Choices.Length - 1);
+            Options.SetInt(Setting, Values == null ? i : Values[i]);
             OptionRows.Apply(Setting);
             UpdateSlot();
             Close();
@@ -343,4 +357,4 @@ namespace ExaltedSanctum.UI
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

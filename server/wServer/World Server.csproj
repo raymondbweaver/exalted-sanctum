@@ -51,6 +51,9 @@
     <EmbeddedResource Include="realm\worlds\dailyquest.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\hauntedcemetery.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\puppetencore.jm" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\beachzone.jm" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\legacyheroicabyss.jm" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\legacyheroicudl.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\secludedthicket.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\moonlightvillage.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\moonlightvillage.floor.txt" WithCulture="false" />
@@ -65,6 +68,7 @@
     <EmbeddedResource Include="realm\worlds\kogbold.show.txt" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\lairofdraconis.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\oryxmaniasanctuary.jm" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\oryxmaniatreasure.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\interregnum.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\themachine.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\thetavern.jm" WithCulture="false" />
@@ -73,6 +77,7 @@
     <EmbeddedResource Include="realm\worlds\ghall3.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\ghall4.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\shaitan.jm" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\shaitan.floor.txt" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\thevoid.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\Shatters.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\OryxCastle.jm" WithCulture="false" />

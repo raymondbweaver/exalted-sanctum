@@ -64,7 +64,7 @@ namespace wServer.realm.worlds
             }
             if (id == "Oryxmania Treasure Portal" || id == "Oryxmania Treasure Portal 2")
             {
-                refusal = wServer.networking.handlers.UsePortalPacketHandler.NotInGame("The Oryxmania Treasure Room");
+                world = new OryxmaniaTreasureRoom(id.EndsWith(" 2") ? 2 : 1);
                 return true;
             }
             int stage;
@@ -241,6 +241,7 @@ namespace wServer.realm.worlds
 
         protected void PlaceMarkers()
         {
+            OryxmaniaSpectators.Place(this, Arena);
             string prefix = OryxmaniaRumble.MarkerPrefix[Arena];
             OryxmaniaRumble.Place(this, prefix + (Stage == 1 ? " Treasure Portal" : TreasureMarker2), TreasureX, TreasureY);
             OryxmaniaRumble.Place(this, Stage == 1 ? prefix + " Arena Portal" : "Oryxmania Sanctuary Portal Appear", NextX, NextY);
@@ -264,4 +265,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

@@ -590,7 +590,7 @@ namespace wServer.logic.behaviors
         internal const int ArmAfter = 400, FirstVolley = 800, AVolleys = 14, SlotMs = 8850, ClockLead = 200;
         internal const double Floor1 = 8.5;
 
-        internal enum Pattern { None, B7, A, A1, B, C, W }
+        internal enum Pattern { None, B7, A, A1, B, C, W, W10 }
 
         internal sealed class Fight
         {
@@ -722,7 +722,7 @@ namespace wServer.logic.behaviors
         private static Pattern SlotPattern(Fight f, ThirdDimension w, int slot)
         {
             int k = KindOf(f, w, slot);
-            return k == 5 ? (slot == 0 ? Pattern.B7 : Pattern.B) : k == 10 ? Pattern.W : (slot == 0 ? Pattern.A1 : Pattern.A);
+            return k == 5 ? (slot == 0 ? Pattern.B7 : Pattern.B) : k == 10 ? (slot == 0 ? Pattern.W10 : Pattern.W) : (slot == 0 ? Pattern.A1 : Pattern.A);
         }
 
         private static int Offset(Fight f, ThirdDimension w, int slot)
@@ -755,6 +755,18 @@ namespace wServer.logic.behaviors
         private static void Fire(Entity host, Fight f, RealmTime time, int dt)
         {
             if (f.Now == Pattern.None || f.PatMs < 0) return;
+            if (f.Now == Pattern.W10)
+            {
+                int prev = f.PatMs - dt, step = f.PatMs / 800, ring = f.PatMs / 600;
+                if (prev < step * 800) Wall(host, time, step, 5, OpeningWall);
+                if (prev < step * 800 + 400 && f.PatMs >= step * 800 + 400) Wall(host, time, step, 4, OpeningWall);
+                if (prev < ring * 600)
+                {
+                    double aim = TdFire.Aim(host, 20);
+                    if (!double.IsNaN(aim)) TdFire.First(host, time, 0, aim + 45, 4, 90);
+                }
+                return;
+            }
             if (f.Now == Pattern.W)
             {
                 int prev = f.PatMs - dt, step = f.PatMs / 600;
@@ -799,6 +811,8 @@ namespace wServer.logic.behaviors
                     break;
             }
         }
+
+        private static readonly double[] OpeningWall = { 8.0, 4.0, 0.0, -4.0, -8.0 };
 
         private static void Wall(Entity host, RealmTime time, int step, int id, double[] along)
         {
@@ -2123,4 +2137,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026

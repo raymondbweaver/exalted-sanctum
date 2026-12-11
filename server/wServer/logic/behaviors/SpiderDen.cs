@@ -14,8 +14,8 @@ namespace wServer.logic.behaviors
         {
             { "", Tuple.Create("Green Den Spider Hatchling", 2, 7, "Spider Broken Sac Green") },
             { "SetAlt1", Tuple.Create("Black Den Spider", 1, 2, "Spider Broken Sac Black") },
-            { "SetAlt2", Tuple.Create("Black Spotted Den Spider", 1, 2, "Spider Broken Sac Spotted") },
-            { "SetAlt3", Tuple.Create("Brown Den Spider", 2, 2, "Spider Broken Sac Brown") },
+            { "SetAlt2", Tuple.Create("Black Spotted Den Spider", 1, 1, "Spider Broken Sac Spotted") },
+            { "SetAlt3", Tuple.Create("Brown Den Spider", 1, 2, "Spider Broken Sac Brown") },
             { "SetAlt4", Tuple.Create("Red Spotted Den Spider", 1, 2, "Spider Broken Sac Red") }
         };
 
@@ -252,29 +252,24 @@ namespace wServer.logic.behaviors
             state = cool + coolDown;
             World world = host.Owner;
             if (world == null) return;
-            for (int tries = 0; tries < 10; tries++)
+            Entity player = host.GetNearestEntity(20, null);
+            if (player == null) return;
+            var at = new Position { X = player.X, Y = player.Y };
+            world.BroadcastPacket(new ShowEffectPacket
             {
-                double a = Random.NextDouble() * 2 * Math.PI, d = 4 + Random.NextDouble() * 5;
-                var at = new Position { X = host.X + (float)(d * Math.Cos(a)), Y = host.Y + (float)(d * Math.Sin(a)) };
-                if (world.Map[(int)at.X, (int)at.Y].TileId == 255 || world.Map[(int)at.X, (int)at.Y].ObjType != 0) continue;
-                at = new Position { X = (int)at.X + 0.5f, Y = (int)at.Y + 0.5f };
-                world.BroadcastPacket(new ShowEffectPacket
-                {
-                    EffectType = (EffectType)16,
-                    Color = new ARGB(0x00003738),
-                    TargetId = host.Id,
-                    PosA = at,
-                    PosB = new Position { X = host.X, Y = host.Y },
-                    Duration = 1.6f
-                }, null);
-                world.Timers.Add(new WorldTimer(1600, (w, t) =>
-                {
-                    Entity egg = Entity.Resolve(w.Manager, "Spider Egg Sac");
-                    egg.Move(at.X, at.Y);
-                    w.EnterWorld(egg);
-                }));
-                return;
-            }
+                EffectType = (EffectType)16,
+                Color = new ARGB(0x00003738),
+                TargetId = host.Id,
+                PosA = at,
+                PosB = new Position { X = host.X, Y = host.Y },
+                Duration = 1.6f
+            }, null);
+            world.Timers.Add(new WorldTimer(1600, (w, t) =>
+            {
+                Entity egg = Entity.Resolve(w.Manager, "Spider Egg Sac");
+                egg.Move(at.X, at.Y);
+                w.EnterWorld(egg);
+            }));
         }
     }
 
@@ -368,5 +363,29 @@ namespace wServer.logic.behaviors
         {
         }
     }
+
+    internal class LeadingShoot : Shoot
+    {
+        private readonly double leadChance;
+        private readonly int leadMs;
+
+        public LeadingShoot(double radius, int count, double shootAngle, int projectileIndex, double leadChance, int leadMs,
+            double angleOffset = 0, int coolDownOffset = 0, Cooldown coolDown = new Cooldown())
+            : base(radius, count, shootAngle, projectileIndex, angleOffset: angleOffset, coolDownOffset: coolDownOffset, coolDown: coolDown)
+        {
+            this.leadChance = leadChance;
+            this.leadMs = leadMs;
+        }
+
+        protected override Position AimAt(Entity host, Entity player)
+        {
+            Position here = base.AimAt(host, player);
+            if (Random.NextDouble() >= leadChance) return here;
+            Position? before = player.TryGetHistory(200);
+            if (before == null) return here;
+            float k = leadMs / 200f;
+            return new Position { X = here.X + (here.X - before.Value.X) * k, Y = here.Y + (here.Y - before.Value.Y) * k };
+        }
+    }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:23 AM EST December 11th, 2026
