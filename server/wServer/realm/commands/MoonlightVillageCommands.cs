@@ -68,6 +68,8 @@ namespace wServer.realm.commands
             }
             if (w.LanternStyle != "") b.AppendFormat(" lantern={0}", w.LanternStyle);
             if (w.HelperSet != "") b.AppendFormat(" kset={0}", w.HelperSet);
+            if (w.SupportKind > 0) b.AppendFormat(" support=p{0}", w.SupportKind);
+            if (w.LootOpened != "") b.AppendFormat(" loot={0}", w.LootOpened.Replace(' ', '_'));
             if (w.PhasesDone.Count > 0) b.AppendFormat(" done={0}", string.Join(",", w.PhasesDone).Replace(' ', '_'));
             player.SendInfo(b.ToString());
             return true;
@@ -76,4 +78,4 @@ namespace wServer.realm.commands
 
 }
 #endif
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

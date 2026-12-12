@@ -134,6 +134,27 @@ namespace wServer.realm
                 .Remove(new System.Collections.Generic.KeyValuePair<int, Client>(psr.Account.AccountId, psr));
         }
 
+        private readonly ConcurrentDictionary<int, DungeonModifiers> nextDungeonModifiers = new ConcurrentDictionary<int, DungeonModifiers>();
+
+        public void SetNextDungeonModifiers(int accountId, DungeonModifiers mods)
+        {
+            DungeonModifiers old;
+            if (mods == null) nextDungeonModifiers.TryRemove(accountId, out old);
+            else nextDungeonModifiers[accountId] = mods;
+        }
+
+        internal DungeonModifiers PeekNextDungeonModifiers(int accountId)
+        {
+            DungeonModifiers mods;
+            return nextDungeonModifiers.TryGetValue(accountId, out mods) ? mods : DungeonModifiers.None;
+        }
+
+        internal DungeonModifiers TakeNextDungeonModifiers(int accountId)
+        {
+            DungeonModifiers mods;
+            return nextDungeonModifiers.TryRemove(accountId, out mods) ? mods : DungeonModifiers.None;
+        }
+
         public World AddWorld(int id, World world)
         {
             if (world.Manager != null)
@@ -353,4 +374,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

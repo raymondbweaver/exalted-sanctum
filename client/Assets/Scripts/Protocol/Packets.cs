@@ -1041,6 +1041,7 @@ namespace ExaltedSanctum.Protocol
         public string[] ClientXml, ExtraXml;
         public int MaxPlayers;
         public int KeyStars = StarRule.FromData;
+        public string DungeonMods = "";
         public override PacketId Id { get { return PacketId.MapInfo; } }
         public override void Read(PacketReader r)
         {
@@ -1057,6 +1058,7 @@ namespace ExaltedSanctum.Protocol
             for (int i = 0; i < ExtraXml.Length; i++) ExtraXml[i] = r.Read32UTF();
             MaxPlayers = r.ReadInt32();
             KeyStars = r.ReadInt32();
+            if (r.Remaining >= 2) DungeonMods = r.ReadUTF();
         }
     }
 
@@ -1266,4 +1268,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

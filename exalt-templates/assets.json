@@ -1,6 +1,6 @@
 {
  "build": "4cacd81d3",
- "made": "2026-12-11",
+ "made": "2026-12-12",
  "pictures": {
   "files": {
    "client/Assets/StreamingAssets/Sheets/RRProjectiles8x8Embed_.png": {
@@ -10357,10 +10357,10 @@
   ]
  },
  "data": {
-  "entries": 43399,
-  "from_client": 42578,
+  "entries": 43578,
+  "from_client": 42757,
   "overrides": 821,
-  "lines_from_client": 611024,
+  "lines_from_client": 619184,
   "lines_override": 19071,
   "files": [
    {
@@ -10677,6 +10677,15 @@
     "overrides": 1,
     "lines_from_client": 79,
     "lines_override": 8
+   },
+   {
+    "name": "exalt_dungeon_modifiers.xml",
+    "profile": "data/tails",
+    "entries": 0,
+    "from_client": 0,
+    "overrides": 0,
+    "lines_from_client": 0,
+    "lines_override": 0
    },
    {
     "name": "exalt_dungeon_portals.xml",
@@ -11531,6 +11540,15 @@
     "from_client": 84,
     "overrides": 0,
     "lines_from_client": 3824,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_modifier_targets.xml",
+    "profile": "data/tails",
+    "entries": 0,
+    "from_client": 0,
+    "overrides": 0,
+    "lines_from_client": 0,
     "lines_override": 0
    },
    {
@@ -12441,6 +12459,51 @@
     "overrides": 2,
     "lines_from_client": 965,
     "lines_override": 36
+   },
+   {
+    "name": "exalt_shatters_rework_bridge_objects.xml",
+    "profile": "data/tails",
+    "entries": 6,
+    "from_client": 6,
+    "overrides": 0,
+    "lines_from_client": 2520,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_shatters_rework_bullets_objects.xml",
+    "profile": "data/tails",
+    "entries": 30,
+    "from_client": 30,
+    "overrides": 0,
+    "lines_from_client": 465,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_shatters_rework_ground.xml",
+    "profile": "data/tails",
+    "entries": 36,
+    "from_client": 36,
+    "overrides": 0,
+    "lines_from_client": 911,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_shatters_rework_live_objects.xml",
+    "profile": "data/tails/norename",
+    "entries": 49,
+    "from_client": 49,
+    "overrides": 0,
+    "lines_from_client": 2954,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_shatters_rework_objects.xml",
+    "profile": "data/tails/norename",
+    "entries": 58,
+    "from_client": 58,
+    "overrides": 0,
+    "lines_from_client": 1310,
+    "lines_override": 0
    },
    {
     "name": "exalt_shot_start.xml",

@@ -598,7 +598,7 @@ namespace wServer.logic.behaviors
                 {
                     int leg = now / 2800, c = now % 2800;
                     bool out_ = leg % 2 == 0;
-                    double frac = c / 2800.0, sweep = out_ ? frac : 1 - frac;
+                    double frac = Math.Min(1, (c + 200) / 2400.0), sweep = out_ ? frac : 1 - frac;
                     double a = s.Left ? 180 - 61 * sweep : 61 * sweep;
                     Place(host, a);
                     if (c < 2000 && every(0, 200))
@@ -611,20 +611,20 @@ namespace wServer.logic.behaviors
                     break;
                 }
                 case Mode.Orbit:
-                    s.Angle += (s.Left ? -1 : 1) * 13.2 * dt / 1000;
-                    Place(host, s.Angle);
-                    goto case Mode.Still;
+                {
+                    int c = now % 1600;
+                    if (c < 800)
+                    {
+                        s.Angle += (s.Left ? -1 : 1) * 29.0 * dt / 1000;
+                        Place(host, s.Angle);
+                    }
+                    else if (every(800, 200)) Pair(host, time, s, c - dt < 800);
+                    break;
+                }
                 case Mode.Still:
                 {
-                    int c = now % 1200;
-                    if (c < 1000 && every(0, 200))
-                    {
-                        if (c < 200) s.Gap = Gaps[Random.Next(Gaps.Length)];
-                        object h;
-                        var head = host.StateStorage.TryGetValue(HeadKey, out h) ? h as Entity : null;
-                        double to = head == null ? 0 : Math.Atan2(head.Y - host.Y, head.X - host.X) * 180 / Math.PI;
-                        ShaitanFight.Fan(host, time, 0, to - s.Gap, 2, s.Gap);
-                    }
+                    int c = (now - 200) % 1200;
+                    if (now >= 200 && c < 1000 && every(200, 200)) Pair(host, time, s, c < 200);
                     break;
                 }
                 case Mode.Slide:
@@ -637,6 +637,15 @@ namespace wServer.logic.behaviors
                 }
             }
             if (every(400, 400)) ShaitanFight.Aimed(host, time, 1, 4, 90, 0, 6);
+        }
+
+        private static void Pair(Entity host, RealmTime time, S s, bool burst)
+        {
+            if (burst) s.Gap = Gaps[Random.Next(Gaps.Length)];
+            object h;
+            var head = host.StateStorage.TryGetValue(HeadKey, out h) ? h as Entity : null;
+            double to = head == null ? 0 : Math.Atan2(head.Y - host.Y, head.X - host.X) * 180 / Math.PI;
+            ShaitanFight.Fan(host, time, 0, to - s.Gap / 2.0, 2, s.Gap);
         }
 
         private static void Place(Entity host, double degrees)
@@ -714,4 +723,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

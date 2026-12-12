@@ -149,7 +149,7 @@ PlayerSettings:
   loadStoreDebugModeEnabled: 0
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
-  bundleVersion: 2.36.0
+  bundleVersion: 2.37.0
   preloadedAssets: []
   metroInputSource: 0
   wsaTransparentSwapchain: 0
@@ -644,8 +644,10 @@ PlayerSettings:
   scriptingBackend:
     Standalone: 0
   il2cppCompilerConfiguration:
+    Standalone: 2
     WebGL: 2
   il2cppCodeGeneration:
+    Standalone: 0
     WebGL: 0
   il2cppLTOMode: {}
   il2cppStacktraceInformation: {}

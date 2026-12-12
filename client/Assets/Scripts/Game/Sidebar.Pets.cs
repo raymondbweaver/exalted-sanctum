@@ -24,7 +24,7 @@ namespace ExaltedSanctum.Game
             var icon = new Rect(left, y - 2f, 48f, 48f);
             if (pic != null) GuiBatch.DrawTexture(icon, pic, ScaleMode.ScaleToFit);
             HudArt.Draw(new Rect(icon.xMax - 5f - 5.5f, icon.yMax - 11.5f - 5.5f, 11f, 11f), "icon_info");
-            petPortrait = new Rect(left - 10f, y, 48f + 30f, 44f);
+            petPortrait = new Rect(0f, y, 200f, 100f);
             petPortraitFrame = Time.frameCount;
             HudArt.Text(new Rect(icon.xMax, y + 4, titleW, 22), name, 18f, PetNameColour(rarity), TextAnchor.MiddleCenter, HudArt.Look.Plain, 12f);
             HudArt.Text(new Rect(icon.xMax, y + 25, titleW, 16), PetRarities[rarity], 16f, new Color32(0x5D, 0x5D, 0x5D, 255), TextAnchor.MiddleCenter, HudArt.Look.Plain);
@@ -70,7 +70,7 @@ namespace ExaltedSanctum.Game
             ObjectInfo skin;
             if (!data.Objects.TryGetValue(Stat(pet, StatsType.PetSkin), out skin)) skin = pet.Info;
             int rarity = PetRarityOf(pet);
-            PetCardForCheck = DrawPetTooltip(r, PetName(pet), rarity >= 4 ? PetDivineTitle : PetNameColour(rarity), PetPicture(pet), PetRarities[rarity], PetFamilyOf(pet), skin, pet);
+            PetCardForCheck = DrawPetTooltip(r, PetName(pet), PetNameColour(rarity), PetPicture(pet), PetRarities[rarity], PetFamilyOf(pet), skin, pet);
             PetCardRectForCheck = r;
             GUI.matrix = saved;
         }
@@ -134,8 +134,8 @@ namespace ExaltedSanctum.Game
         internal Rect PetCardRectForCheck;
         internal Rect PetPortraitForCheck { get { return petPortrait; } }
 
-        private static readonly Color PetNameBlue = new Color32(0x2E, 0x78, 0xFE, 255);
-        private static Color PetNameColour(int rarity) { return rarity == 0 ? Color.white : PetNameBlue; }
+        private static readonly Color PetNameBlue = new Color32(0x2E, 0x78, 0xFF, 255), PetNameDivine = new Color32(0xF5, 0xC8, 0x00, 255);
+        private static Color PetNameColour(int rarity) { return rarity <= 1 ? Color.white : rarity >= 4 ? PetNameDivine : PetNameBlue; }
 
         internal string PetPanelForCheck = "";
 
@@ -188,4 +188,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

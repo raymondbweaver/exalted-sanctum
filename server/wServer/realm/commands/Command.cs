@@ -51,8 +51,10 @@ namespace wServer.realm.commands
                 return false;
             }
 
+            var opener = World.Opener;
             try
             {
+                World.Opener = player;
                 return Process(player, time, args);
             }
             catch (Exception ex)
@@ -61,6 +63,7 @@ namespace wServer.realm.commands
                 player.SendError("Error when executing the command.");
                 return false;
             }
+            finally { World.Opener = opener; }
         }
     }
 
@@ -120,4 +123,4 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

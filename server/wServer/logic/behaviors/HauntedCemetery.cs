@@ -42,7 +42,7 @@ namespace wServer.logic.behaviors
             int players = Math.Max(1, host.Owner.Players.Count);
             if (state != null && (int)state == players) return;
             state = players;
-            int max = MaxHp(enemy.ObjectDesc.MaxHP, groupBase, players);
+            int max = MaxHp(enemy.BaseMaxHP, enemy.ModifiedHp(groupBase), players);
             if (max == enemy.MaxHP || enemy.MaxHP <= 0) return;
             enemy.HP = (int)Math.Max(1, (long)enemy.HP * max / enemy.MaxHP);
             enemy.MaxHP = max;
@@ -288,4 +288,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

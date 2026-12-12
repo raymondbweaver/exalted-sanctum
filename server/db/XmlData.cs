@@ -372,6 +372,7 @@ public class XmlData : IDisposable
         AddPetAbilities(root);
         AddPetEggDrops(root);
         AddBossMarks(root);
+        AddDungeonModifiers(root);
         Enchant.Add(root);
         Entrances.Add(root);
         SkinPrices.Add(root);
@@ -563,6 +564,23 @@ public class XmlData : IDisposable
             BossMarks[(string)e.Attribute("id")] = (string)e.Attribute("mark");
     }
 
+    public readonly Dictionary<string, DungeonModifierDef> DungeonModifiers = new Dictionary<string, DungeonModifierDef>(StringComparer.OrdinalIgnoreCase);
+    public readonly HashSet<string> ModifierBosses = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+    public readonly HashSet<string> ModifierMinions = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+    private void AddDungeonModifiers(XElement root)
+    {
+        if (root.Name == "DungeonModifiers")
+            foreach (var e in root.Elements("Modifier"))
+            {
+                var m = new DungeonModifierDef(e);
+                DungeonModifiers[m.Name] = m;
+            }
+        if (root.Name != "ModifierTargets") return;
+        foreach (var e in root.Elements("Boss")) ModifierBosses.Add((string)e.Attribute("id"));
+        foreach (var e in root.Elements("Minion")) ModifierMinions.Add((string)e.Attribute("id"));
+    }
+
     private void AddEquipmentSets(XElement root)
     {
         if (root.Name != "EquipmentSets") return;
@@ -705,4 +723,4 @@ public class FameBonusDesc
     public bool FirstCharacter;
     public int[] Stats, Thresholds;
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

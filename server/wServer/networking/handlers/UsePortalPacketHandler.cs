@@ -273,6 +273,9 @@ namespace wServer.networking.handlers
                         case 0x727e:
                             world = new Shatters();
                             break;
+                        case 0xf5a1:
+                            world = new LegacyShatters();
+                            break;
                         case 0x072f:
                             setInstance = false;
                             if (player.Guild == null || player.Guild.IsDefault)
@@ -291,6 +294,12 @@ namespace wServer.networking.handlers
                             }
                             break;
                         default:
+                            string folderRefusal;
+                            if (FolderWorlds.WorldFor(player.Manager, portal, out world, out folderRefusal))
+                            {
+                                if (folderRefusal != null) player.SendError(folderRefusal);
+                                break;
+                            }
                             string rumbleRefusal;
                             if (OryxmaniaRumble.WorldFor(entity, out world, out rumbleRefusal))
                             {
@@ -334,6 +343,14 @@ namespace wServer.networking.handlers
                 return;
             }
 
+            var folder = world as FolderDungeon;
+            if (folder != null && folder.PlayerCount >= folder.Capacity && player.Owner != folder)
+            {
+                player.SendError(folder.Name + " is full.");
+                player.CancelTransfer();
+                return;
+            }
+
             string kicked = wServer.realm.commands.BazaarKick.Refusal(world, player);
             if (kicked != null)
             {
@@ -353,4 +370,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

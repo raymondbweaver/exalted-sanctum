@@ -853,6 +853,8 @@ namespace wServer.logic.behaviors
             public Mv.Every Fog, Aura;
             public int SupportKind, SupportT, SupportCount;
             public double SupportBearing;
+            public int SupportLeg = -1;
+            public Position? SupportTo;
             public readonly List<Entity> Fogs = new List<Entity>();
             public readonly List<Flame> Flames = new List<Flame>();
             public readonly List<Wisp> Wisps = new List<Wisp>();
@@ -1036,10 +1038,34 @@ namespace wServer.logic.behaviors
             foreach (var kv in d.Cast)
             {
                 if (kv.Value == d.C.Dancer || kv.Value.Owner == null) continue;
+                if (SupportWalk(d, kv.Key, kv.Value, ms)) continue;
                 var c = Circling[kv.Key];
                 var at = Mv.Around(MoonlightVillage.CentreX, MoonlightVillage.CentreY, c[0], Array.IndexOf(Dancers, kv.Key) * 120 + c[1] * d.T / 1000.0);
                 Mv.Walk(kv.Value, at.X, at.Y, 8, ms);
             }
+        }
+
+        private static bool SupportWalk(Dance d, string id, Entity e, int ms)
+        {
+            if (d.Stage != 3 || d.Phase == null || d.Phase.Lantern || d.SupportKind < 0 || d.Order[d.DancerIndex - 1] != id) return false;
+            int t = d.C.PhaseT, k = d.SupportKind;
+            const float cx = MoonlightVillage.CentreX, cy = MoonlightVillage.CentreY;
+            if (k == 28 || k == 13 || k == 33) { Mv.Orbit(e, cx, cy, 8.5, 3.0, ms, -1); return true; }
+            bool rings = k == 32 || k == 27;
+            int leg = t < 4800 ? -1 : (t - 4800) / (rings ? 1 : 6000);
+            if (leg < 0 || !rings && leg % 2 == 1) { Mv.Orbit(e, cx, cy, 9.0, 9.0 * 22 * Math.PI / 180, ms, -1); return true; }
+            if (rings)
+            {
+                if (d.SupportTo == null || (Math.Abs(e.X - d.SupportTo.Value.X) < 0.01 && Math.Abs(e.Y - d.SupportTo.Value.Y) < 0.01))
+                    d.SupportTo = Mv.Around(cx, cy, Mv.Random(3, 8), Mv.Random(0, 360));
+            }
+            else if (d.SupportLeg != leg)
+            {
+                d.SupportLeg = leg;
+                d.SupportTo = Mv.Around(cx, cy, 9.0, Math.Atan2(e.Y - cy, e.X - cx) * 180 / Math.PI + 180);
+            }
+            Mv.Walk(e, d.SupportTo.Value.X, d.SupportTo.Value.Y, 3.0, ms);
+            return true;
         }
 
         private void NextDancer(Entity host, MoonlightVillage w, Dance d, RealmTime time)
@@ -1243,9 +1269,13 @@ namespace wServer.logic.behaviors
         {
             d.SupportT = 0;
             d.SupportCount = 0;
-            if (d.DancerIndex <= 0) { d.SupportKind = -1; return; }
+            d.SupportLeg = -1;
+            d.SupportTo = null;
+            d.C.W.SupportKind = 0;
+            if (d.DancerIndex <= 0 || d.Phase == null || d.Phase.Lantern) { d.SupportKind = -1; return; }
             var kinds = SupportKinds[d.Order[d.DancerIndex - 1]];
             d.SupportKind = kinds[Interregnum.Rand.Next(kinds.Length)];
+            d.C.W.SupportKind = d.SupportKind;
         }
 
         private void Support(Dance d, RealmTime time, int ms)
@@ -1519,6 +1549,9 @@ namespace wServer.logic.behaviors
                 }
                 chest.Death(time);
             }
+            var extra = w.Add("MV Extra Loot " + tier, MoonlightVillage.CentreX + 2.5f, MoonlightVillage.CentreY + 2.9f) as Enemy;
+            if (extra != null) extra.Death(time);
+            w.LootOpened = loot + "," + "MV Extra Loot " + tier;
             foreach (var e in d.Cast.Values) { Guard(e, true); e.SetPresentationStyle("Idle", time); }
             w.OpenStairs();
             d.C.After(10100, () => w.Add("Gate of Departure", MoonlightVillage.CentreX, MoonlightVillage.CentreY + 3));
@@ -1546,7 +1579,7 @@ namespace wServer.logic.behaviors
             int players = Math.Min(MostPlayers, Math.Max(1, host.Owner.Players.Count));
             if (state != null && (int)state == players) return;
             state = players;
-            int max = (int)((long)enemy.ObjectDesc.MaxHP * players / MostPlayers);
+            int max = (int)((long)enemy.BaseMaxHP * players / MostPlayers);
             if (max == enemy.MaxHP || enemy.MaxHP <= 0) return;
             enemy.HP = (int)Math.Max(1, (long)enemy.HP * max / enemy.MaxHP);
             enemy.MaxHP = max;
@@ -1559,4 +1592,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

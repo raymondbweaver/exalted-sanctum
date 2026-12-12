@@ -25,6 +25,8 @@ namespace wServer.realm.worlds
         protected override void Init()
         {
             LoadMap(SHAITANMAP, MapType.Json);
+            foreach (var e in Enemies.Values)
+                if (e.ObjectDesc != null && e.ObjectDesc.ObjectId == ShaitanFight.Head) e.Size = 0;
         }
 
         public override World GetInstance(Client Client)
@@ -141,4 +143,4 @@ namespace wServer.realm.worlds
 
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

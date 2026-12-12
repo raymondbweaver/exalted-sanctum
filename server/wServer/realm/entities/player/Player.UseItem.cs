@@ -419,7 +419,7 @@ namespace wServer.realm.entities
 
         private void PoisonEnemy(Enemy enemy, ActivateEffect eff)
         {
-            var remainingDmg = (int)StatsManager.GetEnemyDamage(enemy, eff.TotalDamage, enemy.ObjectDesc.Defense);
+            var remainingDmg = (int)StatsManager.GetEnemyDamage(enemy, eff.TotalDamage, enemy.Defense);
             if (eff.DurationMS <= 0)
             {
                 enemy.Damage(this, Manager.Logic.globalTime, remainingDmg, true, false, null);
@@ -1402,4 +1402,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

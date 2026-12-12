@@ -17,6 +17,7 @@
         public string[] ExtraXML { get; set; }
         public int MaxPlayers { get; set; }
         public int KeyStars { get; set; }
+        public string DungeonMods { get; set; }
 
         public override PacketID ID
         {
@@ -51,6 +52,7 @@
                 ExtraXML[i] = rdr.Read32UTF();
             MaxPlayers = rdr.ReadInt32();
             KeyStars = rdr.ReadInt32();
+            DungeonMods = rdr.ReadUTF();
         }
 
         protected override void Write(NWriter wtr)
@@ -76,6 +78,7 @@
                 wtr.Write32UTF(i);
             wtr.Write(MaxPlayers);
             wtr.Write(KeyStars);
+            wtr.WriteUTF(DungeonMods ?? "");
         }
         public enum Weather : byte
         {
@@ -84,4 +87,4 @@
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

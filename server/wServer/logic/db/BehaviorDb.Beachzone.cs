@@ -5,9 +5,12 @@ namespace wServer.logic
 {
     partial class BehaviorDb
     {
+        private const int PartyGodWindowMs = 25000;
+
         private _ Beachzone = () => Behav()
             .Init("Masked Party God",
                 new State(
+                    new DamageWindow(PartyGodWindowMs),
                     new Taunt(new Cooldown(6000, 2000),
                         "Oh no, Mixcoatl is my brother, I prefer partying to fighting.",
                         "Lets have a fun-time in the sun-shine!",
@@ -31,4 +34,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

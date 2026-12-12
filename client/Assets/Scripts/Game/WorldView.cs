@@ -369,7 +369,7 @@ namespace ExaltedSanctum.Game
         {
             int s;
             if (SetLookHidden(o)) return o.Info != null ? Mathf.Max(0f, o.Info.Scale * 100f) : 100f;
-            if (o.Stats.TryGetValue(StatsType.Size, out s) && s != 0) return Mathf.Max(0, s);
+            if (o.Stats.TryGetValue(StatsType.Size, out s)) return Mathf.Max(0, s);
             return o.Info != null ? Mathf.Max(0f, o.Info.Scale * 100f) : 100f;
         }
 
@@ -2651,4 +2651,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 11:02 PM EST December 10th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

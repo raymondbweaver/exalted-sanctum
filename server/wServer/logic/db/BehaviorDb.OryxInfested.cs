@@ -80,10 +80,9 @@ namespace wServer.logic
             .Init("Infested pD Maw C", Host(0.37,
                 new Shoot(20, 2, 0, projectileIndex: 0, coolDown: 800), new Shoot(20, 2, 0, projectileIndex: 1, coolDown: 800)))
             .Init("Infested pD Maw 2", Host(0.73, new Shoot(20, projectileIndex: 0, coolDown: 800), new Shoot(20, projectileIndex: 1, coolDown: 800)))
-            .Init("Infested pD Tongue C", Host(0.62,
-                new Shoot(20, projectileIndex: 0, coolDown: 800),
-                new Shoot(20, 2, 40, projectileIndex: 0, coolDown: 800, coolDownOffset: 400),
-                new Shoot(20, 6, 30, projectileIndex: 0, coolDown: 1200, coolDownOffset: 600)))
+            .Init("Infested pD Tongue C", Host(0.62, new ShapeModes(20,
+                new ShapeModes.Mode(410, 7, V(0, 2, 40), V(0)),
+                new ShapeModes.Mode(610, 5, V(0, 6, 30), V(0, 7, 30)))))
             .Init("Infested pD Tongue 2", Host(0.62, new Shoot(20, projectileIndex: 0, coolDown: 800), new Shoot(20, 6, 30, projectileIndex: 0, coolDown: 1200, coolDownOffset: 600)))
 
             .SameLootAs("Infested Oryx the Mad God 1", "Oryx the Mad God 1")
@@ -590,4 +589,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

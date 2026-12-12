@@ -59,6 +59,7 @@ namespace wServer.networking.handlers
             0x6d99,
             0xfe25,
             0x727e,
+            0xf5a1,
             0xb024,
             0xb063,
             0x4c03,
@@ -71,4 +72,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

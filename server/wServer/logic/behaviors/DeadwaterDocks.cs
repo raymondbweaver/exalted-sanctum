@@ -27,7 +27,7 @@ namespace wServer.logic.behaviors
             int counted = state == null ? 1 : (int)state;
             if (players > counted)
             {
-                int add = (int)(enemy.ObjectDesc.MaxHP * share) * (players - counted);
+                int add = (int)(enemy.BaseMaxHP * share) * (players - counted);
                 enemy.MaxHP += add;
                 enemy.HP += add;
                 host.UpdateCount++;
@@ -111,7 +111,7 @@ namespace wServer.logic.behaviors
         internal static void Fire(Entity host, int index, double angle, RealmTime time)
         {
             var desc = host.ObjectDesc.Projectiles[index];
-            int dmg = Random.Next(desc.MinDamage, desc.MaxDamage);
+            int dmg = Enemy.ScaleShot(host, Random.Next(desc.MinDamage, desc.MaxDamage));
             double a = angle * Math.PI / 180;
             ShotStart.FireOffset(host, desc, 0.5 * Math.Cos(a), 0.5 * Math.Sin(a), pos =>
             {
@@ -765,4 +765,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

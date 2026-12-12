@@ -44,7 +44,7 @@ namespace wServer.logic.loot
     public class TierLoot : ILootDef
     {
         public static readonly int[] WeaponT = { 1, 2, 3, 8, 17, 24 };
-        public static readonly int[] AbilityT = { 4, 5, 11, 12, 13, 15, 16, 18, 19, 20, 21, 22, 23, 25, 27, 28, 29 };
+        public static readonly int[] AbilityT = { 4, 5, 11, 12, 13, 15, 16, 18, 19, 20, 21, 22, 23, 25, 27, 28, 29, 30, 31 };
         public static readonly int[] ArmorT = { 6, 7, 14 };
         public static readonly int[] RingT = { 9 };
         public static readonly int[] PotionT = { 10 };
@@ -166,4 +166,4 @@ namespace wServer.logic.loot
     }
 
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

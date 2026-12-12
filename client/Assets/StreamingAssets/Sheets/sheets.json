@@ -10977,5 +10977,16 @@
                         84,
                         88
                 ]
-        }
+        },
+    {
+        "name":  "legacyShattersKey8x8",
+        "file":  "legacyShattersKey8x8Embed_.png",
+        "mask":  null,
+        "cellW":  8,
+        "cellH":  8,
+        "kind":  "static",
+        "sheetW":  0,
+        "sheetH":  0,
+        "facing":  "right"
+    }
 ]

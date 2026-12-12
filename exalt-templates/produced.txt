@@ -1164,6 +1164,7 @@ server/db/data/exalt_deadwater_docks_objects.xml
 server/db/data/exalt_deadwater_ground.xml
 server/db/data/exalt_deadwater_objects.xml
 server/db/data/exalt_decoys.xml
+server/db/data/exalt_dungeon_modifiers.xml
 server/db/data/exalt_dungeon_portals.xml
 server/db/data/exalt_dungeon_shots.xml
 server/db/data/exalt_dust_items.xml
@@ -1259,6 +1260,7 @@ server/db/data/exalt_magicwoods_ground.xml
 server/db/data/exalt_magicwoods_objects.xml
 server/db/data/exalt_manor_objects.xml
 server/db/data/exalt_marble_colossus_objects.xml
+server/db/data/exalt_modifier_targets.xml
 server/db/data/exalt_moonlight_village_ground.xml
 server/db/data/exalt_moonlight_village_objects.xml
 server/db/data/exalt_nexus_ground.xml
@@ -1360,6 +1362,11 @@ server/db/data/exalt_secluded_thicket_objects.xml
 server/db/data/exalt_set_projectiles.xml
 server/db/data/exalt_shaitan_ground.xml
 server/db/data/exalt_shaitan_objects.xml
+server/db/data/exalt_shatters_rework_bridge_objects.xml
+server/db/data/exalt_shatters_rework_bullets_objects.xml
+server/db/data/exalt_shatters_rework_ground.xml
+server/db/data/exalt_shatters_rework_live_objects.xml
+server/db/data/exalt_shatters_rework_objects.xml
 server/db/data/exalt_shot_start.xml
 server/db/data/exalt_shot_start_volleys.xml
 server/db/data/exalt_skin_prices.xml
@@ -1437,6 +1444,7 @@ client/Assets/StreamingAssets/Data/exalt_deadwater_docks_objects.xml
 client/Assets/StreamingAssets/Data/exalt_deadwater_ground.xml
 client/Assets/StreamingAssets/Data/exalt_deadwater_objects.xml
 client/Assets/StreamingAssets/Data/exalt_decoys.xml
+client/Assets/StreamingAssets/Data/exalt_dungeon_modifiers.xml
 client/Assets/StreamingAssets/Data/exalt_dungeon_portals.xml
 client/Assets/StreamingAssets/Data/exalt_dungeon_shots.xml
 client/Assets/StreamingAssets/Data/exalt_dust_items.xml
@@ -1532,6 +1540,7 @@ client/Assets/StreamingAssets/Data/exalt_magicwoods_ground.xml
 client/Assets/StreamingAssets/Data/exalt_magicwoods_objects.xml
 client/Assets/StreamingAssets/Data/exalt_manor_objects.xml
 client/Assets/StreamingAssets/Data/exalt_marble_colossus_objects.xml
+client/Assets/StreamingAssets/Data/exalt_modifier_targets.xml
 client/Assets/StreamingAssets/Data/exalt_moonlight_village_ground.xml
 client/Assets/StreamingAssets/Data/exalt_moonlight_village_objects.xml
 client/Assets/StreamingAssets/Data/exalt_nexus_ground.xml
@@ -1633,6 +1642,11 @@ client/Assets/StreamingAssets/Data/exalt_secluded_thicket_objects.xml
 client/Assets/StreamingAssets/Data/exalt_set_projectiles.xml
 client/Assets/StreamingAssets/Data/exalt_shaitan_ground.xml
 client/Assets/StreamingAssets/Data/exalt_shaitan_objects.xml
+client/Assets/StreamingAssets/Data/exalt_shatters_rework_bridge_objects.xml
+client/Assets/StreamingAssets/Data/exalt_shatters_rework_bullets_objects.xml
+client/Assets/StreamingAssets/Data/exalt_shatters_rework_ground.xml
+client/Assets/StreamingAssets/Data/exalt_shatters_rework_live_objects.xml
+client/Assets/StreamingAssets/Data/exalt_shatters_rework_objects.xml
 client/Assets/StreamingAssets/Data/exalt_shot_start.xml
 client/Assets/StreamingAssets/Data/exalt_shot_start_volleys.xml
 client/Assets/StreamingAssets/Data/exalt_skin_prices.xml

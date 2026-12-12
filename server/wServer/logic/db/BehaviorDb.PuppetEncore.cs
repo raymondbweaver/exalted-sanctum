@@ -64,6 +64,7 @@ namespace wServer.logic
             return new State(name,
                 new PuppetHold(hold),
                 new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                new SetStyle(""),
                 new Taunt(taunt),
                 new EncoreAwaken(statuesAndPuppets),
                 EncoreSpiral(),
@@ -78,6 +79,17 @@ namespace wServer.logic
                 new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                 new Flash(EncoreRage, 0.2, 5),
                 new TimedTransition(1000, next)
+                );
+        }
+
+        private const float EncoreWalk = 2.12f;
+
+        private static State EncoreWake(float towardX, float towardY, string next)
+        {
+            return new State("wake",
+                new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                new MoveTo(towardX * EncoreWalk, towardY * EncoreWalk, EncoreSpeed(0.75), once: true),
+                new TimedTransition(4600, next)
                 );
         }
 
@@ -102,7 +114,9 @@ namespace wServer.logic
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new Taunt("No! I cannot allow you to end my story in such a way."),
                         new Flash(0xFF0000, 0.6, 1),
-                        new TimedTransition(2000, "behold")
+                        new TimedTransition(2000, "behold"),
+                        PuppetArenaPose("story", "SetAlt2", 600),
+                        PuppetArenaStill("story")
                         ),
                     new State("behold",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
@@ -112,62 +126,85 @@ namespace wServer.logic
                         new TossObject("Encore Trickster Statue", 7.778, 315, 999999),
                         new TossObject("Confuse Puppet Statue", 7.778, 45, 999999),
                         new TossObject("Bleed Puppet Statue", 7.778, 225, 999999),
-                        new TimedTransition(2000, "art")
+                        new TimedTransition(2000, "art"),
+                        PuppetArenaPose("behold", "SetAlt2", 400),
+                        PuppetArenaStill("behold")
                         ),
                     new State("art",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new Taunt("You fail to appreciate my puppets, hero... you do not understand my art. If you cannot be sensible of their beauty then you must die."),
-                        new TimedTransition(4000, "face")
+                        new TimedTransition(4000, "face"),
+                        PuppetArenaPose("art", "SetAlt2", 1000),
+                        PuppetArenaStill("art")
                         ),
                     new State("face",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new Taunt("You cannot return from whence you came. Face me now, hero and prepare to become the finest of my puppets when I am done with you!"),
-                        new Flash(0x23CE00, 1.0, 2),
-                        new TimedTransition(4000, "open")
+                        new TimedTransition(4000, "open"),
+                        new State("facewait", new TimedTransition(2000, "faceflash")),
+                        new State("faceflash",
+                            new Flash(0x23CE00, 1.0, 2),
+                            new SetStyle("SetAlt2")
+                            )
                         ),
                     new State("fight",
-                        new PuppetSummon(new[] { "HomingFire" }, 1, 200, first: true),
-                        new State("open",
-                            new EncoreVolleys(EncoreRings, loop: false),
-                            new EncoreVolleys(EncoreFans, firstMs: 3400, loopMs: 400),
-                            new HpLessTransition(0.8, "huntress")
+                        new State("blasts",
+                            new PuppetSummon(new[] { "HomingFire" }, 1, 200, first: true),
+                            new State("open",
+                                new SetStyle(""),
+                                new EncoreVolleys(EncoreRings, loop: false),
+                                new EncoreVolleys(EncoreFans, firstMs: 3400, loopMs: 400),
+                                new HpLessTransition(0.8, "huntress"),
+                                new State("openstill", new TimedTransition(3400, "openfans")),
+                                new State("openfans", new SetStyle("SetAlt1"))
+                                )
                             ),
-                        EncoreAwakening("huntress", 0.8, "Awaken, my dear puppet. Hunt them down!", "prized",
-                            "Encore Huntress Statue", "Encore Huntress"),
-                        new State("prized",
-                            new Taunt("How dare you destroy my prized puppet! You shall pay for this with your life!"),
-                            new EncoreVolleys(new[] { new EncoreVolley(0, 1, 12, 30, 270) }, loopMs: 1000),
-                            new EncoreVolleys(new[] { new EncoreVolley(0, 4, 3, 9, null) }, firstMs: 3000, loopMs: 1000),
-                            new HpLessTransition(0.6, "trickster"),
-                            new State("prizedguard",
-                                new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                                new TimedTransition(2200, "prizedopen")
+                        new State("acts",
+                            new PuppetSummon(new[] { "HomingFire" }, 1, 200, first: true),
+                            EncoreAwakening("huntress", 0.8, "Awaken, my dear puppet. Hunt them down!", "prized",
+                                "Encore Huntress Statue", "Encore Huntress"),
+                            new State("prized",
+                                new Taunt("How dare you destroy my prized puppet! You shall pay for this with your life!"),
+                                new SetStyle("SetAlt1"),
+                                new EncoreVolleys(new[] { new EncoreVolley(0, 1, 12, 30, 270) }, loopMs: 1000),
+                                new EncoreVolleys(new[] { new EncoreVolley(0, 4, 3, 9, null) }, firstMs: 3000, loopMs: 1000),
+                                new HpLessTransition(0.6, "trickster"),
+                                new State("prizedguard",
+                                    new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                                    new TimedTransition(2200, "prizedopen")
+                                    ),
+                                new State("prizedopen")
                                 ),
-                            new State("prizedopen")
-                            ),
-                        EncoreAwakening("trickster", 0.6, "Awaken, my dear puppet. Fear its blades!", "suffer",
-                            "Encore Trickster Statue", "Encore Trickster"),
-                        new State("suffer",
-                            new Taunt("No! You will suffer for destroying my precious puppets!"),
-                            new Flash(0x6DCFF6, 0.5, 2),
-                            new EncoreVolleys(EncoreFans, firstMs: 1000, loopMs: 400),
-                            new HpLessTransition(0.4, "pair"),
-                            new State("sufferguard",
-                                new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                                new TimedTransition(1200, "sufferbrace")
-                                ),
-                            new State("sufferbrace",
-                                new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                                new ConditionalEffect(ConditionEffectIndex.Armored),
-                                new TimedTransition(2000, "sufferopen")
-                                ),
-                            new State("sufferopen",
-                                new ConditionalEffect(ConditionEffectIndex.Armored)
+                            EncoreAwakening("trickster", 0.6, "Awaken, my dear puppet. Fear its blades!", "suffer",
+                                "Encore Trickster Statue", "Encore Trickster"),
+                            new State("suffer",
+                                new Taunt("No! You will suffer for destroying my precious puppets!"),
+                                new Flash(0x6DCFF6, 0.5, 2),
+                                new EncoreVolleys(EncoreFans, firstMs: 1000, loopMs: 400),
+                                new HpLessTransition(0.4, "pair"),
+                                new State("sufferguard",
+                                    new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                                    new TimedTransition(1000, "sufferpose")
+                                    ),
+                                new State("sufferpose",
+                                    new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                                    new SetStyle("SetAlt1"),
+                                    new TimedTransition(200, "sufferbrace")
+                                    ),
+                                new State("sufferbrace",
+                                    new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                                    new ConditionalEffect(ConditionEffectIndex.Armored),
+                                    new TimedTransition(2000, "sufferopen")
+                                    ),
+                                new State("sufferopen",
+                                    new ConditionalEffect(ConditionEffectIndex.Armored)
+                                    )
                                 )
                             ),
                         EncoreAwakening("pair", 0.4, "Awaken, my puppets, and avenge your fallen brethren. Destroy these so-called heroes, leave them to rot here and become one with the dust.",
                             "rend", "Confuse Puppet Statue", "Confuse Puppet", "Bleed Puppet Statue", "Bleed Puppet"),
                         new State("last",
+                            new PuppetSummon(new[] { "HomingFire" }, 1, 200, first: true),
                             new EncoreVolleys(EncoreRings, loopMs: 600),
                             new EncoreBomb(6, 15, 120, 3.0, 1610),
                             new HpLessTransition(0.05, "dying"),
@@ -201,7 +238,9 @@ namespace wServer.logic
                             new SetStyle(""),
                             new Taunt("I don't understand, it wasn't supposed to end this way! Noooo!!!"),
                             new Flash(0x000000, 0.2, 20),
-                            new TimedTransition(4000, "curtain")
+                            new TimedTransition(4000, "curtain"),
+                            new State("dyingstill", new TimedTransition(3000, "dyingpose")),
+                            new State("dyingpose", new SetStyle("SetAlt2"))
                             ),
                         new State("curtain",
                             new ConditionalEffect(ConditionEffectIndex.Invulnerable),
@@ -271,10 +310,7 @@ namespace wServer.logic
             .Init("Bleed Puppet Statue", new State(new ConditionalEffect(ConditionEffectIndex.Invincible)))
             .Init("Encore Huntress",
                 new State(
-                    new State("wake",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new TimedTransition(4600, "hunt")
-                        ),
+                    EncoreWake(1, -1, "hunt"),
                     new State("hunt",
                         new Prioritize(new Orbit(EncoreSpeed(3.75), 4, 20), new Wander(0.2)),
                         new EncoreVolleys(new[] { new EncoreVolley(0, 0, 2, 10, null) }, loopMs: 200),
@@ -286,7 +322,7 @@ namespace wServer.logic
                         new Flash(EncoreRage, 5, 5000),
                         new Prioritize(new Orbit(EncoreSpeed(3.75), 4, 20), new Wander(0.2)),
                         new EncoreVolleys(new[] { new EncoreVolley(0, 0, 2, 12, null) }, loopMs: 200),
-                        new EncoreVolleys(new[] { new EncoreVolley(0, 1, 3, 55, null) }, loopMs: 800),
+                        new PuppetArenaIndigo(),
                         new TossObject("Huntress Trap", 10, coolDown: 2010)
                         )
                     ),
@@ -311,10 +347,7 @@ namespace wServer.logic
                     ))
             .Init("Encore Trickster",
                 new State(
-                    new State("wake",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new TimedTransition(4600, "play")
-                        ),
+                    EncoreWake(-1, 1, "play"),
                     new State("play",
                         new Wander(0.05),
                         new EncoreVolleys(new[] { new EncoreVolley(0, 0, 1, 0, null) }, loopMs: 800),
@@ -336,12 +369,7 @@ namespace wServer.logic
                         ),
                     new State("tricks",
                         new Wander(0.05),
-                        new EncoreVolleys(new[]
-                        {
-                            new EncoreVolley(0, 1, 3, 10, 350), new EncoreVolley(0, 1, 3, 10, 80), new EncoreVolley(0, 1, 3, 10, 170),
-                            new EncoreVolley(0, 1, 3, 10, 260), new EncoreVolley(400, 1, 3, 10, 35), new EncoreVolley(0, 1, 3, 10, 125),
-                            new EncoreVolley(0, 1, 3, 10, 215), new EncoreVolley(0, 1, 3, 10, 305)
-                        }, loopMs: 400),
+                        new EncoreVolleys(PuppetArenaTricks(), loopMs: 400),
                         new PuppetThrow(12, 150, EncoreRed, 1200, radius: 2.5),
                         new State("cloned", new EntitiesNotExistsTransition(30, "reclone", "Puppet Clone")),
                         new State("reclone",
@@ -372,12 +400,9 @@ namespace wServer.logic
                     ))
             .Init("Confuse Puppet",
                 new State(
-                    new State("wake",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new TimedTransition(4600, "dance")
-                        ),
+                    EncoreWake(-1, -1, "dance"),
                     new State("dance",
-                        new Orbit(EncoreSpeed(3.5), 6.4, 30, "Puppet Master v2"),
+                        new Orbit(EncoreSpeed(3.5), 6.4, 30, "Puppet Master v2", reverse: true),
                         EncoreChaosShots(),
                         new EncoreVolleys(EncoreChaosAimed, firstMs: 4000, loopMs: 4200),
                         new HpLessTransition(0.35, "rage")
@@ -385,7 +410,7 @@ namespace wServer.logic
                     EncoreRageGuard("rage", "frenzy"),
                     new State("frenzy",
                         new Flash(EncoreRage, 5, 5000),
-                        new Orbit(EncoreSpeed(7.0), 6.4, 30, "Puppet Master v2"),
+                        new Orbit(EncoreSpeed(7.0), 6.4, 30, "Puppet Master v2", reverse: true),
                         EncoreChaosShots(),
                         new EncoreVolleys(EncoreChaosAimed, firstMs: 4000, loopMs: 4200)
                         )
@@ -393,12 +418,9 @@ namespace wServer.logic
                 new Threshold(0.01, new ItemLoot("2SorcererST3", 0.002)))
             .Init("Bleed Puppet",
                 new State(
-                    new State("wake",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new TimedTransition(4600, "pain")
-                        ),
+                    EncoreWake(1, 1, "pain"),
                     new State("pain",
-                        new Orbit(EncoreSpeed(3.5), 4.6, 30, "Puppet Master v2"),
+                        new Orbit(EncoreSpeed(3.5), 4.6, 30, "Puppet Master v2", reverse: true),
                         new EncoreVolleys(new[]
                         {
                             new EncoreVolley(0, 0, 1, 0, null), new EncoreVolley(600, 0, 1, 0, null), new EncoreVolley(600, 0, 1, 0, null),
@@ -412,7 +434,7 @@ namespace wServer.logic
                     EncoreRageGuard("rage", "agony"),
                     new State("agony",
                         new Flash(EncoreRage, 5, 5000),
-                        new Orbit(EncoreSpeed(5.8), 4.6, 30, "Puppet Master v2"),
+                        new Orbit(EncoreSpeed(5.8), 4.6, 30, "Puppet Master v2", reverse: true),
                         new EncoreVolleys(new[]
                         {
                             new EncoreVolley(0, 1, 4, 90, 180), new EncoreVolley(400, 1, 4, 90, 210), new EncoreVolley(400, 1, 4, 90, 240)
@@ -437,4 +459,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

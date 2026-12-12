@@ -412,18 +412,31 @@ namespace wServer.logic.behaviors
             this.form = form;
         }
 
+        private sealed class G { public int Ms = -1; public double X0, Y0; }
+
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            state = 0;
+            state = new G { X0 = host.X, Y0 = host.Y };
         }
+
+        private static readonly int[][] KingEast = { new[] { 2, 2 }, new[] { 2, 0 }, new[] { 2, -2 }, new[] { 0, -2 }, new[] { 0, 2 }, new[] { -2, 2 }, new[] { -2, 0 }, new[] { -2, -2 } };
+        private static readonly int[][] KingWest = { new[] { -2, 1 }, new[] { -1, 2 }, new[] { -1, -2 }, new[] { 1, 2 }, new[] { 1, -2 }, new[] { 2, -1 }, new[] { -2, -1 }, new[] { 2, 1 } };
+        internal const int KingEvery = 2620, QueenEvery = 1410, DrakeEvery = 1210;
+        internal const double QueenRadius = 3.9, QueenSpeed = 4.2;
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
-            if (host.Owner == null) return;
-            int before = state is int i ? i : 0, now = before + time.thisTickTimes;
-            state = now;
+            var g = state as G;
+            if (host.Owner == null || g == null) return;
+            int before = g.Ms, now = Math.Max(0, g.Ms) + (g.Ms < 0 ? 0 : time.thisTickTimes);
+            g.Ms = now;
+            if (form == TdMimicFight.Form.King || form == TdMimicFight.Form.Queen || form == TdMimicFight.Form.Drake)
+            {
+                Solo(host, time, g, before, now);
+                return;
+            }
             var p = host.GetNearestEntity(12, null);
-            if (p != null && form != TdMimicFight.Form.King)
+            if (p != null)
             {
                 double dx = p.X - host.X, dy = p.Y - host.Y;
                 if (dx * dx + dy * dy > 16) NestFire.Toward(host, time, p.X, p.Y, form == TdMimicFight.Form.Shaman ? 3.6 : 1.2);
@@ -443,35 +456,68 @@ namespace wServer.logic.behaviors
                 case TdMimicFight.Form.Swarm:
                     if (Crossed(before, now, 1200)) { double a = TdFire.Rand.Next(8) * 45; TdFire.At(host, time, 0, a, 4, 90); TdFire.At(host, time, 1, a + 45, 4, 90); }
                     break;
-                case TdMimicFight.Form.King:
-                    if (Crossed(before, now, 2600))
-                    {
-                        double a = TdFire.Aim(host, 12);
-                        if (double.IsNaN(a)) break;
-                        for (int gx = 0; gx >= -4; gx -= 2)
-                            for (int gy = 0; gy >= -4; gy -= 2)
-                                if (gx != -2 || gy != -2) TdFire.From(host, time, 1, gx, gy, a);
-                    }
-                    break;
-                case TdMimicFight.Form.Queen:
-                    if (Crossed(before, now, 2800)) TdFire.Make(host.Owner, "3D Queen Pattern", host.X, host.Y);
-                    break;
                 case TdMimicFight.Form.Golem:
                     if (Crossed(before, now, 1500)) TdFire.At(host, time, 2, TdFire.Rand.Next(4) * 22.5, 4, 90);
                     break;
-                case TdMimicFight.Form.Drake:
-                    if (Crossed(before, now, 2000))
+            }
+        }
+
+        private void Solo(Entity host, RealmTime time, G g, int before, int now)
+        {
+            switch (form)
+            {
+                case TdMimicFight.Form.King:
+                {
+                    int leg = now / KingEvery, into = now % KingEvery;
+                    double from = KingRow(leg), to = KingRow(leg + 1), k = Math.Min(1.0, into / 1000.0);
+                    Move(host, g.X0, g.Y0 + from + (to - from) * k);
+                    for (int w = 0; w < 5; w++)
                     {
-                        for (int id = 0; id < 4; id++)
+                        int at = 800 + 200 * w;
+                        if (into < at || (before >= 0 && before / KingEvery == leg && before % KingEvery >= at)) continue;
+                        double cy = g.Y0 + to;
+                        foreach (var e in KingEast) TdFire.From(host, time, 0, g.X0 + e[0] - host.X, cy + e[1] - host.Y, 0);
+                        foreach (var e in KingWest) TdFire.From(host, time, 0, g.X0 + e[0] - host.X, cy + e[1] - host.Y, 180);
+                        if (w == 4)
                         {
-                            TdFire.From(host, time, id, 0, 0, 0);
-                            TdFire.From(host, time, id, 7, -7, 90);
-                            TdFire.From(host, time, id, 14, 0, 180);
-                            TdFire.From(host, time, id, 7, 7, 270);
+                            foreach (var e in KingEast) TdFire.From(host, time, 1, g.X0 + e[0] - host.X, cy + e[1] - host.Y, 0);
+                            foreach (var e in KingWest) TdFire.From(host, time, 1, g.X0 + e[0] - host.X, cy + e[1] - host.Y, 180);
                         }
                     }
                     break;
+                }
+                case TdMimicFight.Form.Queen:
+                {
+                    double a = -QueenSpeed / QueenRadius * now / 1000.0;
+                    Move(host, g.X0 - QueenRadius + QueenRadius * Math.Cos(a), g.Y0 + QueenRadius * Math.Sin(a));
+                    if (before < 0 || Crossed(before, now, QueenEvery)) TdFire.Make(host.Owner, "3D Queen Pattern", host.X, host.Y);
+                    break;
+                }
+                default:
+                    if (before >= 0 && !Crossed(before, now, DrakeEvery)) break;
+                    int step = TdFire.Rand.Next(6);
+                    double first = 15 * step;
+                    for (int k = 0; k < 4; k++)
+                    {
+                        double ang = first + 90 * k, rad = ang * Math.PI / 180, c = Math.Cos(rad), si = Math.Sin(rad);
+                        double edge = 7 / Math.Max(Math.Abs(c), Math.Abs(si));
+                        int id = step == 0 ? 0 : step == 3 ? 3 : (step == 1 || step == 5) ? 1 : 2;
+                        TdFire.From(host, time, id, -c * edge, -si * edge, ang);
+                    }
+                    break;
             }
+        }
+
+        private static double KingRow(int n)
+        {
+            switch (n % 4) { case 1: return -5; case 3: return 5; default: return 0; }
+        }
+
+        private static void Move(Entity host, double x, double y)
+        {
+            if (Math.Abs(host.X - x) + Math.Abs(host.Y - y) < 0.001) return;
+            host.Move((float)x, (float)y);
+            host.UpdateCount++;
         }
 
         private static bool Crossed(int before, int now, int period)
@@ -1302,6 +1348,7 @@ namespace wServer.logic.behaviors
             public readonly List<Entity> Kept = new List<Entity>();
             public readonly List<KeyValuePair<int, string>> Refills = new List<KeyValuePair<int, string>>();
             public int Lasers;
+            public readonly List<int> Carried = new List<int>();
         }
 
         private static readonly object Key = new object();
@@ -1331,6 +1378,13 @@ namespace wServer.logic.behaviors
             object o;
             if (!host.StateStorage.TryGetValue(Key, out o) || !(o is Fight f)) return "?";
             return f.Phase + "," + string.Join(">", f.Order);
+        }
+
+        internal static string Carried(Entity host)
+        {
+            object o;
+            if (!host.StateStorage.TryGetValue(Key, out o) || !(o is Fight f) || f.Carried.Count == 0) return "";
+            return f.Carried.Count + ":" + string.Join("/", f.Carried.Zip(f.Carried.Skip(1), (x, y) => y - x));
         }
 
         internal static void Died(Entity host)
@@ -1466,6 +1520,7 @@ namespace wServer.logic.behaviors
             f.PhaseMs = 0;
             f.Rhythms.Clear();
             f.CarriedRuns = false;
+            f.Carried.Clear();
             TdFire.Log("Goddess " + phase + " at " + (NestFire.Share(host) * 100).ToString("0.0") + "%");
         }
 
@@ -1608,7 +1663,7 @@ namespace wServer.logic.behaviors
                             CarriedRun(host, f, LaserFirstMs);
                             CarriedRun(host, f, f.NextLaser);
                         }
-                        else f.Rhythms.Add(new NestRhythm(0, 1400, n => f.Minions.Add(TdFire.Make(w, "3D Cubyte Pattern", host.X, host.Y))));
+                        else f.Rhythms.Add(new NestRhythm(0, 1400, n => CarriedCubyte(host, f)));
                         break;
                 }
             }
@@ -1618,7 +1673,7 @@ namespace wServer.logic.behaviors
                 {
                     case Kind.Decoy: f.Inherited = TdFire.Make(w, "3D Inherited Decoy", f.Cx, f.Cy); break;
                     case Kind.Cubytes: f.Inherited = TdFire.Make(w, "3D Inherited Cubyte", f.Cx, f.Cy); break;
-                    default: f.Inherited = TdFire.Make(w, "3D Inherited Laser", f.Cx, f.Cy); break;
+                    default: f.Inherited = TdFire.Make(w, "3D Inherited Laser", f.Cx, f.Cy - 12); break;
                 }
             }
         }
@@ -1628,7 +1683,13 @@ namespace wServer.logic.behaviors
         private static void CarriedRun(Entity host, Fight f, int at)
         {
             for (int i = 0; i < 3; i++)
-                f.Rhythms.Add(new NestRhythm(at - 2800 + 1400 * i, 0, n => f.Minions.Add(TdFire.Make(host.Owner, "3D Cubyte Pattern", host.X, host.Y))));
+                f.Rhythms.Add(new NestRhythm(at - 2800 + 1400 * i, 0, n => CarriedCubyte(host, f)));
+        }
+
+        private static void CarriedCubyte(Entity host, Fight f)
+        {
+            f.Minions.Add(TdFire.Make(host.Owner, "3D Cubyte Pattern", host.X, host.Y));
+            f.Carried.Add(f.PhaseMs);
         }
 
         private static void LaserAttack(Entity host, Fight f, int at)
@@ -1982,6 +2043,46 @@ namespace wServer.logic.behaviors
         }
     }
 
+    internal class TdCubicCore : Behavior
+    {
+        private sealed class S { public int Grow = -1; }
+
+        internal const double Sees = 15, Trigger = 7, Speed = 5;
+
+        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
+        {
+            state = new S();
+        }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            var s = state as S;
+            if (s == null || host.Owner == null) return;
+            var p = host.GetNearestEntity(Sees, null);
+            if (p != null) NestFire.Toward(host, time, p.X, p.Y, Speed);
+            if (s.Grow < 0)
+            {
+                if (p == null || (p.X - host.X) * (p.X - host.X) + (p.Y - host.Y) * (p.Y - host.Y) > Trigger * Trigger) return;
+                s.Grow = 0;
+            }
+            else s.Grow += time.thisTickTimes;
+            int size = 105 + 5 * (s.Grow / 200);
+            if (size >= 200)
+            {
+                TdFire.Gone(host);
+                return;
+            }
+            TdFire.Size(host, size);
+            if (size >= 195 && host.Size == 195 && s.Grow % 200 < time.thisTickTimes)
+            {
+                TdFire.First(host, time, 2, 180, 4, 90);
+                TdFire.First(host, time, 1, 202.5, 4, 90);
+                TdFire.First(host, time, 0, 225, 4, 90);
+                TdFire.First(host, time, 1, 247.5, 4, 90);
+            }
+        }
+    }
+
     internal class TdGoddessPiece : Behavior
     {
         internal enum Kind { InheritedCubyte, InheritedDecoy, InheritedLaser, RageDecoy, RageLaser }
@@ -1994,6 +2095,8 @@ namespace wServer.logic.behaviors
         }
 
         private sealed class S { public int Ms; public double Cx, Cy, A; public readonly List<Entity> Made = new List<Entity>(); }
+
+        internal const int LaserFirst = 3030, LaserEvery = 4830;
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
@@ -2017,10 +2120,22 @@ namespace wServer.logic.behaviors
                     if (s.Ms / 1200 != before / 1200) TdFire.Make(host.Owner, "3D Inherited Decoy Pattern", Math.Floor(host.X) + 0.5, Math.Floor(host.Y) + 0.5);
                     break;
                 case Kind.InheritedLaser:
-                    if (p != null) NestFire.Toward(host, time, p.X, p.Y, 1.1);
-                    if (s.Ms / 2000 != before / 2000) NestFire.Aimed(host, time, 0, 1, 0);
-                    if ((s.Ms + 1600) / 2000 != (before + 1600) / 2000 && s.Ms > 400) NestFire.Aimed(host, time, 1, 1, 0);
+                {
+                    int into = s.Ms - LaserFirst, was = before - LaserFirst;
+                    int at = into < 0 ? -1 : into % LaserEvery;
+                    bool still = at >= 200 && at < 2200;
+                    var q = host.GetNearestEntity(30, null);
+                    if (q != null && !still) NestFire.Toward(host, time, Math.Max(s.Cx - 12, Math.Min(s.Cx + 12, q.X)), s.Cy, 10);
+                    for (int w = 0; w < 5 && into >= 0; w++)
+                    {
+                        int due = 200 * w;
+                        long cycle = into / LaserEvery;
+                        if (at < due || (was >= 0 && was / LaserEvery == cycle && was % LaserEvery >= due)) continue;
+                        TdFire.At(host, time, 0, 90);
+                        if (w == 4) TdFire.At(host, time, 1, 90);
+                    }
                     break;
+                }
                 case Kind.RageDecoy:
                     s.A += 5.0 / 4 * time.thisTickTimes / 1000.0;
                     NestFire.Toward(host, time, s.Cx + 4 * Math.Cos(s.A), s.Cy + 4 * Math.Sin(s.A), 5);
@@ -2090,7 +2205,11 @@ namespace wServer.logic.behaviors
                 {
                     case "3D Boss Defender": parts.Add("defender=" + TdDefenderFight.Status(e)); break;
                     case "3D Boss Head": parts.Add("head=" + TdShadowHead.Status(e)); break;
-                    case "3D Tesseract Goddess": parts.Add("goddess=" + TdGoddessFight.Status(e)); break;
+                    case "3D Tesseract Goddess":
+                        parts.Add("goddess=" + TdGoddessFight.Status(e));
+                        string carried = TdGoddessFight.Carried(e);
+                        if (carried.Length > 0) parts.Add("carried=" + carried);
+                        break;
                     case "3D Mimic": parts.Add("mimic=" + TdMimicFight.Status(e)); break;
                 }
             }
@@ -2137,4 +2256,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

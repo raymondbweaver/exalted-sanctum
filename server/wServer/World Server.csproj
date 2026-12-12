@@ -80,6 +80,7 @@
     <EmbeddedResource Include="realm\worlds\shaitan.floor.txt" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\thevoid.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\Shatters.jm" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\legacyshatters.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\OryxCastle.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\exaltnexus.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\winternexus.jm" WithCulture="false" />

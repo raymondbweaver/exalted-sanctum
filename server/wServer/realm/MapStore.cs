@@ -12,7 +12,7 @@ namespace wServer.realm
     public static class MapStore
     {
         private static readonly ILog log = LogManager.GetLogger(typeof(MapStore));
-        private static readonly Regex ValidName = new Regex(@"^[A-Za-z0-9_-]{1,40}\z");
+        internal static readonly Regex ValidName =new Regex(@"^[A-Za-z0-9_-]{1,40}\z");
         private static JmCatalog catalog;
 
         public static string Folder
@@ -32,7 +32,7 @@ namespace wServer.realm
                 .Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(n => n).ToArray();
         }
 
-        private static JmCatalog Catalog(RealmManager manager)
+        internal static JmCatalog Catalog(RealmManager manager)
         {
             if (catalog != null) return catalog;
             var data = manager.GameData;
@@ -48,6 +48,13 @@ namespace wServer.realm
             return catalog = built;
         }
 
+        internal static string PathOf(string name)
+        {
+            string path = Path.Combine(EditorFolder, name + ".jm");
+            if (!File.Exists(path)) path = Path.Combine(Folder, name + ".jm");
+            return File.Exists(path) ? path : null;
+        }
+
         public static byte[] Prepare(RealmManager manager, string name, out string error)
         {
             error = null;
@@ -56,9 +63,8 @@ namespace wServer.realm
                 error = "A map name has only letters, digits, - and _.";
                 return null;
             }
-            string path = Path.Combine(EditorFolder, name + ".jm");
-            if (!File.Exists(path)) path = Path.Combine(Folder, name + ".jm");
-            if (!File.Exists(path))
+            string path = PathOf(name);
+            if (path == null)
             {
                 error = "There is no map called " + name + ".";
                 return null;
@@ -100,4 +106,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

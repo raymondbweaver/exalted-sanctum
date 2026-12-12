@@ -47,7 +47,19 @@ public sealed class LegacyProxy
         if (request.ContentLength > limit) { await TooLarge(context); return; }
 
         using var forwarded = new HttpRequestMessage(new HttpMethod(request.Method), request.Path.Value!.TrimStart('/') + request.QueryString.Value);
-        if (request.ContentLength > 0 || request.Headers.TransferEncoding.Count > 0)
+        if (limit == BodyLimit && request.ContentLength == null && request.Headers.TransferEncoding.Count > 0)
+        {
+            using var body = new MemoryStream();
+            try { await request.Body.CopyToAsync(body, context.RequestAborted); }
+            catch (Exception error) when (BodyTooLarge(error))
+            {
+                await TooLarge(context);
+                return;
+            }
+            forwarded.Content = new ByteArrayContent(body.ToArray());
+            if (request.ContentType != null) forwarded.Content.Headers.TryAddWithoutValidation("Content-Type", request.ContentType);
+        }
+        else if (request.ContentLength > 0 || request.Headers.TransferEncoding.Count > 0)
         {
             forwarded.Content = new StreamContent(request.Body);
             if (request.ContentLength != null) forwarded.Content.Headers.ContentLength = request.ContentLength;
@@ -119,4 +131,4 @@ public sealed class LegacyProxy
         await context.Response.WriteAsync("<Error>The request is too large</Error>", context.RequestAborted);
     }
 }
-// Last modified by raymond at 11:02 PM EST December 10th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

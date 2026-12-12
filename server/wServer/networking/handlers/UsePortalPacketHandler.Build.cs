@@ -13,6 +13,7 @@ namespace wServer.networking.handlers
             List<Player> waiting;
             if (building.TryGetValue(world, out waiting)) { waiting.Add(player); return; }
             building[world] = waiting = new List<Player> { player };
+            world.TakeOpenersModifiers(player);
             player.Manager.AddWorldAsync(world, built =>
             {
                 building.Remove(world);
@@ -27,4 +28,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

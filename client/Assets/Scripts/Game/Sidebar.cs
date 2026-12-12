@@ -790,7 +790,7 @@ namespace ExaltedSanctum.Game
             WorldObject best = null; float bestD = float.MaxValue;
             foreach (var o in world.Objects)
             {
-                if (o == me || !IsInteractive(o.Info) || o.SellsNothing) continue;
+                if (o == me || !IsInteractive(o.Info)) continue;
                 if (IsPet(o) && AreaName != "Pet Yard") continue;
                 var d = Vector2.Distance(o.Position, myPos);
                 if (IsPet(o) && Stat(o, StatsType.PetOwner) == me.Id) d += 0.15f;
@@ -1069,15 +1069,15 @@ namespace ExaltedSanctum.Game
                 int type = Stat(o, StatsType.MerchantMerchandiseType), price = Stat(o, StatsType.SellablePrice), currency = Stat(o, StatsType.SellablePriceCurrency);
                 ObjectInfo item;
                 data.Objects.TryGetValue(type, out item);
-                string name = item == null ? "Item" : (!string.IsNullOrEmpty(item.DisplayId) ? item.DisplayId : item.Id);
+                string name = o.SellsNothing ? "" : item == null ? "Item" : (!string.IsNullOrEmpty(item.DisplayId) ? item.DisplayId : item.Id);
                 var picture = new Rect(6, y + 6, 36, 36);
                 Fill(picture, SlotColor);
                 Icon(picture, type);
-                if (picture.Contains(mouse)) hoverItem = type;
+                if (picture.Contains(mouse) && !o.SellsNothing) hoverItem = type;
                 HudArt.Text(new Rect(48, y + 4, 146, 40), name, 22f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain, 12f, FontStyle.Normal, true);
                 int stars = Stat(o, StatsType.SellableRankRequirement);
                 if (!MeetsRank(o)) HudArt.Text(new Rect(8, y + 52, 184, 32), "Rank Required: " + stars, 18f, Color.red, TextAnchor.MiddleCenter, HudArt.Look.Plain);
-                else if (Button(new Rect(16, y + 52, 168, 32), "Buy for " + price + " " + CurrencyName(currency), text, mouse, e, true)) Interact();
+                else if (Button(new Rect(16, y + 52, 168, 32), o.SellsNothing ? "Buy for 0" : "Buy for " + price + " " + CurrencyName(currency), text, mouse, e, true)) Interact();
             }
         }
 
@@ -1242,4 +1242,4 @@ namespace ExaltedSanctum.Game
         public void Reset() { spent.Clear(); server = -1; }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

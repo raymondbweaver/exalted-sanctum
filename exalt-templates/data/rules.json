@@ -2014,6 +2014,31 @@
    "layout": "indent",
    "rename": true
   },
+  "exalt_shatters_rework_bridge_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_shatters_rework_bullets_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_shatters_rework_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_shatters_rework_live_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": false
+  },
+  "exalt_shatters_rework_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": false
+  },
   "exalt_skins.xml": {
    "profile": "data",
    "layout": "indent",

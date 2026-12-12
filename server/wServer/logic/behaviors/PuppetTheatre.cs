@@ -151,7 +151,7 @@ namespace wServer.logic.behaviors
                     for (int k = -2; k <= 2; k++)
                     {
                         var pos = new Position { X = (float)(cx + k * 0.5 * (dx + px)), Y = (float)(cy + k * 0.5 * (dy + py)) };
-                        int dmg = Random.Next(desc.MinDamage, desc.MaxDamage + 1);
+                        int dmg = Enemy.ScaleShot(host, Random.Next(desc.MinDamage, desc.MaxDamage + 1));
                         var prj = host.CreateProjectile(desc, host.ObjectType, dmg, time.tickTimes, pos, (float)a);
                         host.Owner.EnterWorld(prj);
                         host.Owner.BroadcastPacket(new MultiShootPacket
@@ -296,4 +296,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

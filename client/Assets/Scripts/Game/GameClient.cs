@@ -2175,6 +2175,7 @@ namespace ExaltedSanctum.Game
                 sidebar.DrawSkinRecyclePopup();
                 sidebar.DrawChestChoicePopup();
                 sidebar.DrawInfoPopup();
+                sidebar.DrawAccountUnlockPopup(me);
                 sidebar.DrawPlayerWardrobe(me);
                 sidebar.DrawDailyQuests(me);
                 sidebar.DrawLoginCalendar(me);
@@ -2457,4 +2458,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

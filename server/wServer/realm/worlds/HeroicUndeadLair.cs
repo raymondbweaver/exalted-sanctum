@@ -1,3 +1,4 @@
+using db;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -60,7 +61,8 @@ namespace wServer.realm.worlds
             if (enemy != null && Damage.TryGetValue(enemy.ObjectDesc.ObjectId, out mult))
             {
                 int health = mult == 2 ? 3 : 2;
-                enemy.MaxHP = enemy.ObjectDesc.MaxHP * health;
+                enemy.TakeDungeonModifiers(this);
+                enemy.MaxHP = enemy.BaseMaxHP * health;
                 enemy.HP = enemy.MaxHP;
                 enemy.ShotDamageMult = mult;
             }
@@ -158,4 +160,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 1:40 AM EST December 12th, 2026

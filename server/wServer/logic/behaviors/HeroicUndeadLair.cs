@@ -117,7 +117,7 @@ namespace wServer.logic.behaviors
 
         internal static void Scale(Enemy enemy, double share, int players)
         {
-            int max = BehaviorMath.ScaledMaxHp(enemy.ObjectDesc.MaxHP, share, players);
+            int max = BehaviorMath.ScaledMaxHp(enemy.BaseMaxHP, share, players);
             if (max == enemy.MaxHP || enemy.MaxHP <= 0) return;
             enemy.HP = (int)Math.Max(1, (long)enemy.HP * max / enemy.MaxHP);
             enemy.MaxHP = max;
@@ -174,4 +174,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

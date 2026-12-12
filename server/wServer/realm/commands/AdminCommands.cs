@@ -436,6 +436,7 @@ namespace wServer.realm.commands
         protected override bool Process(Player player, RealmTime time, string args)
         {
             string[] coordinates = args.Split(' ');
+            bool hide = true;
             if (coordinates.Length != 2)
             {
                 player.SendError("Invalid coordinates!");
@@ -455,7 +456,7 @@ namespace wServer.realm.commands
             }
 
             player.Move(x + 0.5f, y + 0.5f);
-            player.SetNewbiePeriod();
+            if (hide) player.SetNewbiePeriod();
             player.UpdateCount++;
             player.Owner.BroadcastPacket(new GotoPacket
             {
@@ -1579,4 +1580,4 @@ namespace wServer.realm.commands
     }
 #endif
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

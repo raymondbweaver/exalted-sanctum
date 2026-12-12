@@ -1,3 +1,4 @@
+using db;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -43,6 +44,30 @@ namespace wServer.realm.entities
 
         public int Defense { get; set; }
         public int MaxHP { get; set; }
+
+        public int BaseMaxHP { get { return DungeonModifiers.Stat(ObjectDesc.MaxHP, modHp); } }
+
+        public int ModifiedHp(int hp) { return DungeonModifiers.Stat(hp, modHp); }
+
+        private float modHp = 1f;
+        private double modShot = 1;
+        private bool modsTaken;
+
+        internal void TakeDungeonModifiers(World owner)
+        {
+            if (modsTaken || owner == null || !owner.Modifiers.Any) return;
+            modsTaken = true;
+            float hp, def, dmg;
+            owner.Modifiers.For(ObjectDesc.ObjectId, owner.Manager.GameData, out hp, out def, out dmg);
+            modShot = Math.Round(dmg, 6);
+            Defense = DungeonModifiers.Stat(Defense, def);
+            if (ObjectDesc.Invincible || ObjectDesc.MaxHP <= 0 || MaxHP != ObjectDesc.MaxHP) return;
+            modHp = hp;
+            int max = BaseMaxHP;
+            if (max == MaxHP) return;
+            HP = HP >= MaxHP ? max : (int)Math.Max(1, (long)HP * max / MaxHP);
+            MaxHP = max;
+        }
 
         protected override bool RefusesCondition(ConditionEffectIndex effect)
         {
@@ -101,6 +126,7 @@ namespace wServer.realm.entities
         public override void Init(World owner)
         {
             base.Init(owner);
+            TakeDungeonModifiers(owner);
             if (ObjectDesc.StasisImmune)
                 ApplyConditionEffect(new ConditionEffect
                 {
@@ -194,7 +220,9 @@ namespace wServer.realm.entities
         internal static int ScaleShot(Entity host, int dmg)
         {
             var enemy = host as Enemy;
-            return enemy == null || enemy.ShotDamageMult == 1 ? dmg : (int)(dmg * enemy.ShotDamageMult);
+            if (enemy == null) return dmg;
+            if (Math.Abs(enemy.modShot - 1) > 1e-9) dmg = DungeonModifiers.Shot(dmg, enemy.modShot);
+            return (int)(dmg * enemy.ShotDamageMult);
         }
 
         internal float VulnerableMult
@@ -439,4 +467,4 @@ namespace wServer.realm.entities
         private bool hexSent;
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 1:40 AM EST December 12th, 2026

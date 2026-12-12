@@ -294,7 +294,8 @@ namespace wServer.networking.handlers
                 ClientXML = client.Manager.GameData.AdditionXml,
                 ExtraXML = world.ExtraXML,
                 MaxPlayers = WorldLimits.MaxPlayers(world),
-                KeyStars = wServer.realm.KeyStars.Configured
+                KeyStars = wServer.realm.KeyStars.Configured,
+                DungeonMods = world.Modifiers.Text
             });
             client.AdvanceStage(ProtocalStage.Handshaked);
             client.Entry.MapInfoSent();
@@ -311,4 +312,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

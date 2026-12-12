@@ -910,7 +910,7 @@ namespace wServer.logic.behaviors
             int players = Math.Max(1, host.Owner.Players.Count);
             if (state != null && (int)state == players) return;
             state = players;
-            long baseHp = (long)enemy.ObjectDesc.MaxHP * percent / 100;
+            long baseHp = (long)enemy.BaseMaxHP * percent / 100;
             long extra = baseHp * sharePct * Math.Max(0, players - pastPlayers);
             int max = (int)(baseHp + (halfUp ? (extra + 50) / 100 : extra / 100));
             if (max == enemy.MaxHP || enemy.MaxHP <= 0) return;
@@ -954,4 +954,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

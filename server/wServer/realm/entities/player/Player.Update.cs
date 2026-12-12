@@ -94,7 +94,8 @@ namespace wServer.realm.entities
                 if (owners?.Length > 0 && Array.IndexOf(owners, AccountId) == -1)
                     continue;
 
-                if (((SightContains((int)i.X, (int)i.Y) && OverGround(i)) || Owner.SeenPastFloorFill(i)) && clientEntities.Add(i))
+                if (((SightContains((int)i.X, (int)i.Y) && OverGround(i)) || (Owner.SeenPastFloorFill(i) && !PastSightCircle((int)i.X, (int)i.Y)))
+                    && clientEntities.Add(i))
                     into.Add(i);
             }
             foreach (Entity i in Owner.PetsCollision.HitTest(X, Y, Radius))
@@ -465,4 +466,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

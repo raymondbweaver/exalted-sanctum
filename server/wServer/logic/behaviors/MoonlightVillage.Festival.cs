@@ -664,7 +664,9 @@ namespace wServer.logic.behaviors
                     double b = Bearing(h);
                     foreach (var r in new[] { 7.5, 8.5, 9.5 }) Mv.Volley(h, time, 6, 2, 70, b + 145, Mv.Around(CX, CY, r, b));
                 }
-            if (T >= nextRod)
+            if (set.Own && T >= nextRod && nextRod == 6870)
+                foreach (var b in new[] { 0, 120, 240 }) { var p = Mv.Around(CX, CY, 12, b); Helper("MV Pattern Helper A", p.X, p.Y); }
+            if (set.Own && T >= nextRod)
             {
                 if (nextRod == 6870) foreach (var b in new[] { 0, 120, 240 }) Rod(b);
                 else for (int k = Interregnum.Rand.Next(4) == 0 ? 2 : 1; k > 0; k--) Rod(Mv.Random(0, 360));
@@ -735,6 +737,88 @@ namespace wServer.logic.behaviors
                 for (int i = 0; i < 6; i++) Hex(time, turn + 60 * i);
             }
             set.Tick(time);
+            int vDue = vLines.Due(Ms), hDue = hLines.Due(Ms);
+            if (set.Own && T >= WispsFrom) Wisps(vDue, hDue);
+        }
+
+        private const int WispsFrom = 8000;
+        private readonly Mv.Every vLines = new Mv.Every(1800, WispsFrom), hLines = new Mv.Every(2000, WispsFrom);
+        private readonly List<Entity> sweepX = new List<Entity>(), sweepY = new List<Entity>();
+
+        private static double Bounce(double u, double speed, double lo, double hi, int dir)
+        {
+            double span = hi - lo, s = (dir > 0 ? -lo : hi) + speed * u, p = s % (2 * span);
+            double off = p <= span ? p : 2 * span - p;
+            return dir > 0 ? lo + off : hi - off;
+        }
+
+        private void Wisps(int vDue, int hDue)
+        {
+            double u = (T - WispsFrom) / 1000.0;
+            float wx = (float)Bounce(u, 3, -7.8, 7.8, -1), wy = (float)Bounce(u, 4, -10, 3.3, 1);
+            if (sweepX.Count == 0)
+            {
+                foreach (var y in new[] { -10f, 10f }) { var h = Helper("MV Pattern Helper A", CX, CY + y); if (h != null) sweepX.Add(h); }
+                foreach (var x in new[] { -8f, 8f }) { var h = Helper("MV Pattern Helper A", CX + x, CY); if (h != null) sweepY.Add(h); }
+                foreach (var x in new[] { -8f, 8f })
+                {
+                    foreach (var y in new[] { -10f, 10f }) Helper("MV Pattern Helper B", CX + x, CY + y);
+                    foreach (var y in new[] { -10f, -3.3f, 3.3f, 10f }) Helper("MV Pattern Helper C", CX + x, CY + y);
+                }
+            }
+            foreach (var h in sweepX) Mv.Place(h, new Position { X = CX + wx, Y = h.Y });
+            foreach (var h in sweepY) Mv.Place(h, new Position { X = h.X, Y = CY + wy });
+            for (int n = vDue; n > 0; n--) WispLine(wx, true);
+            for (int n = hDue; n > 0; n--) WispLine(wy, false);
+        }
+
+        private void WispLine(double at, bool northSouth)
+        {
+            double inner = northSouth ? 9 : 7, lo = northSouth ? -15 : -14.5, hi = northSouth ? 14 : 13;
+            foreach (int side in new[] { -1, 1 })
+            {
+                var steps = new List<double>();
+                for (double v = inner; v >= -inner - 0.01; v -= 2) steps.Add(side * v);
+                Runner(steps, at, northSouth);
+                steps = new List<double>();
+                double edge = side < 0 ? -lo : hi, w = inner + 2;
+                for (; w <= edge + 0.01; w += 2) steps.Add(side * w);
+                if (edge - (w - 2) >= 1) steps.Add(side * edge);
+                Runner(steps, at, northSouth);
+            }
+        }
+
+        private void Runner(List<double> steps, double at, bool northSouth)
+        {
+            for (int k = 0; k < steps.Count; k++)
+            {
+                float x = CX + (float)(northSouth ? at : steps[k]), y = CY + (float)(northSouth ? steps[k] : at);
+                if (k == 0) Strike(x, y);
+                else C.After(200 * k, () => Strike(x, y));
+            }
+        }
+
+        private void Strike(float x, float y)
+        {
+            var tele = Helper("MV Telegraph 2", x, y);
+            if (tele == null) return;
+            var host = C.Host;
+            tele.Size = -1;
+            C.After(200, () =>
+            {
+                if (tele.Owner != null)
+                    C.W.BroadcastPacket(new ShowEffectPacket { EffectType = EffectType.CircleTelegraph, TargetId = tele.Id, PosA = new Position { X = 0.8f, Y = 0.55f } }, null);
+            });
+            C.After(1000, () =>
+            {
+                if (tele.Owner == null) return;
+                tele.Size = 60;
+                tele.UpdateCount++;
+                tele.SetPresentationStyle("Lightning", C.Now);
+                Interregnum.Aoe(host, new Position { X = x, Y = y }, 0.9f, 80, ConditionEffectIndex.Stunned, 1000, 0xFFFFFF, true);
+            });
+            C.After(1200, () => { if (tele.Owner != null) { tele.Size = 120; tele.UpdateCount++; } });
+            C.After(3200, () => Mv.Remove(tele));
         }
 
         private void Hex(RealmTime time, double b)
@@ -764,7 +848,7 @@ namespace wServer.logic.behaviors
 
     internal sealed class KaguyaHelperSet
     {
-        private static readonly string[] Kinds = { "none", "orbit", "marks" };
+        private static readonly string[] Kinds = { "own", "orbit", "marks" };
         private const float CX = MoonlightVillage.CentreX, CY = MoonlightVillage.CentreY;
         private readonly MvDanceContext c;
         private readonly Func<string, float, float, Entity> helper;
@@ -777,8 +861,11 @@ namespace wServer.logic.behaviors
             this.c = c;
             this.helper = helper;
             kind = Interregnum.Rand.Next(Kinds.Length);
+            if (c.W.ForceHelperSets.Count > 0) kind = Math.Max(0, Array.IndexOf(Kinds, c.W.ForceHelperSets.Dequeue()));
             c.W.HelperSet = Kinds[kind];
         }
+
+        public bool Own { get { return kind == 0; } }
 
         public void Tick(RealmTime time)
         {
@@ -1860,4 +1947,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 1:04 AM EST December 12th, 2026

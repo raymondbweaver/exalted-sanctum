@@ -1,3 +1,4 @@
+using db;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -75,6 +76,19 @@ namespace wServer.realm
         public bool IsPrivate { get { return this is worlds.Vault || this is worlds.PetYard || this is worlds.DailyQuestRoom || this is worlds.Test; } }
         public bool PvP { get; protected set; }
 
+        [ThreadStatic] internal static Player Opener;
+
+        public bool TakesModifiers
+        {
+            get { return !(this is GameWorld || this is Nexus || this is NexusLimbo || this is Market || this is GuildHall || this is Tutorial || IsPrivate || IsLimbo); }
+        }
+
+        internal void TakeOpenersModifiers(Player opener)
+        {
+            if (opener == null || opener.Manager == null || Modifiers.Text.Length > 0 || !TakesModifiers) return;
+            Modifiers = opener.Manager.TakeNextDungeonModifiers(opener.AccountId);
+        }
+
         public RealmManager Manager
         {
             get { return manager; }
@@ -83,6 +97,7 @@ namespace wServer.realm
                 manager = value;
                 if (manager != null)
                 {
+                    TakeOpenersModifiers(Opener);
                     Init();
                 }
             }
@@ -92,6 +107,7 @@ namespace wServer.realm
         public volatile bool Building;
         public string Name { get; protected set; }
         public string ConMessage { get; protected set; }
+        public DungeonModifiers Modifiers = DungeonModifiers.None;
         public string[] Music { get; set; }
         public Weather Weather { get; protected set; }
         public string[] DefaultMusic { get; set; }
@@ -754,6 +770,7 @@ namespace wServer.realm
         {
             if (embeddedResource == null) return;
             if (MapName == null) MapName = embeddedResource.Replace("wServer.realm.worlds.", "");
+            if (LoadPromoted()) return;
             var stream = typeof(RealmManager).Assembly.GetManifestResourceStream(embeddedResource);
             if (stream == null) throw new InvalidOperationException(string.Format("{0}: map resource {1} not found in the wServer assembly (not embedded or misnamed)", Name, embeddedResource));
 
@@ -769,6 +786,24 @@ namespace wServer.realm
                     throw new ArgumentException("Invalid MapType");
             }
         }
+        private bool LoadPromoted()
+        {
+            if (this is Test || Manager == null) return false;
+            var promoted = FolderWorlds.Replacing(Manager, Name);
+            if (promoted == null) return false;
+            try
+            {
+                FromWorldMap(new MemoryStream(promoted.Wmap));
+                MapName = "maps\\editor\\live\\" + promoted.Map + ".jm";
+                return true;
+            }
+            catch (Exception e)
+            {
+                log.Error(Name + ": the promoted map " + promoted.Map + " did not load, the built-in map stands in", e);
+                return false;
+            }
+        }
+
         protected void LoadMap(string json)
         {
             if (MapName == null) MapName = "(json text)";
@@ -781,4 +816,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 1:40 AM EST December 12th, 2026
