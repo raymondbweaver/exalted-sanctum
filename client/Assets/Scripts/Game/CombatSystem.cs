@@ -191,7 +191,7 @@ namespace ExaltedSanctum.Game
         internal static float NextTurn(SubattackInfo sub, float turn)
         {
             float next = turn + sub.AngleIncr;
-            if (sub.AngleIncrMin == sub.AngleIncrMax) return Mathf.Repeat(next, 360f);
+            if (sub.AngleIncrMin.CompareTo(sub.AngleIncrMax) == 0) return Mathf.Repeat(next, 360f);
             if (next > Mathf.Max(sub.AngleIncrMin, sub.AngleIncrMax) || next < Mathf.Min(sub.AngleIncrMin, sub.AngleIncrMax)) return sub.AngleIncrMin;
             return next;
         }
@@ -299,7 +299,7 @@ namespace ExaltedSanctum.Game
             int amount = ShotRoll.AfterDefense(damage, shot.ArmorPiercing ? 0 : def, broken, (fx & (1 << 25)) != 0,
                 (fx2 & Fx2Exposed) != 0, (fx2 & Fx2Petrified) != 0, (fx2 & Fx2Curse) != 0, lethalFlat, lethalPerc);
             amount = ShotRoll.Taken(amount, hp, maxHp, shot.CurrentHealthDamage, shot.MaxHealthDamage, VulnerableMult(e.Id));
-            if (shot.VulnerableMult != 1f && shot.VulnerableSeconds > 0f) MakeVulnerable(e.Id, shot);
+            if (shot.VulnerableMult.CompareTo(1f) != 0 && shot.VulnerableSeconds > 0f) MakeVulnerable(e.Id, shot);
             bool keepsOne = e.Info != null && e.Info.AlwaysPositiveHealth;
             if (keepsOne && amount >= hp) amount = Mathf.Max(0, hp - 1);
             if (amount <= 0) return false;
@@ -979,6 +979,7 @@ namespace ExaltedSanctum.Game
                 b.Go = new GameObject("bullet");
                 b.Go.transform.SetParent(root, false);
                 b.Renderer = b.Go.AddComponent<SpriteRenderer>();
+                if (defaultShotMaterial == null) defaultShotMaterial = b.Renderer.sharedMaterial;
                 if (!OldFight) b.Slot = AddSlot(b.Go.transform);
             }
             b.Go.SetActive(true);
@@ -987,7 +988,7 @@ namespace ExaltedSanctum.Game
             b.Frame = -1;
             if (b.Frames != null) sp = b.Frames[0];
             b.Art = sp;
-            b.Renderer.sprite = OldFight ? sp : AtlasSprite(sp) ?? sp;
+            ShowArt(b);
             b.Renderer.drawMode = SpriteDrawMode.Simple;
             b.Order = int.MinValue;
             b.Go.transform.localScale = Vector3.one * (ShotSize(info.DrawSize, artHeight) / 100f) * WorldView.SpriteUnit;
@@ -1028,6 +1029,7 @@ namespace ExaltedSanctum.Game
             if (sp == null) return;
             float h = 0.14f * 18.1f * b.Info.SizePercent / 100f;
             b.Renderer.sprite = sp;
+            b.Renderer.sharedMaterial = defaultShotMaterial;
             b.Renderer.drawMode = SpriteDrawMode.Sliced;
             b.Go.transform.localScale = Vector3.one * h;
             b.Renderer.size = new Vector2(b.Info.LaserDistance / h, 1f);
@@ -1336,7 +1338,7 @@ namespace ExaltedSanctum.Game
             if (k == b.Frame) return;
             b.Frame = k;
             b.Art = b.Frames[k];
-            b.Renderer.sprite = OldFight ? b.Art : AtlasSprite(b.Art) ?? b.Art;
+            ShowArt(b);
         }
 
         private void Place(Bullet b)
@@ -1443,6 +1445,40 @@ namespace ExaltedSanctum.Game
         }
 
         private const int AtlasSize = 1024;
+        private Material defaultShotMaterial;
+        private static readonly bool ShotPagesOff = false;
+        private sealed class PageCopy { public Texture2D TriedOn; public Sprite Sprite; }
+        private readonly Dictionary<Sprite, PageCopy> pageShots = new Dictionary<Sprite, PageCopy>();
+
+        private void ShowArt(Bullet b)
+        {
+            var sp = b.Art;
+            Sprite drawn = null;
+            Material m = defaultShotMaterial;
+            if (OldFight) drawn = sp;
+            else
+            {
+                if (!ShotPagesOff) { drawn = PageShot(sp); if (drawn != null) m = WorldView.ShotMaterial; }
+                if (drawn == null) drawn = AtlasSprite(sp) ?? sp;
+            }
+            b.Renderer.sprite = drawn;
+            if (m != null && b.Renderer.sharedMaterial != m) b.Renderer.sharedMaterial = m;
+        }
+
+        private Sprite PageShot(Sprite sp)
+        {
+            if (sp == null) return null;
+            var page = PictureAtlas.ShotPage;
+            if (page == null) return null;
+            PageCopy c;
+            if (!pageShots.TryGetValue(sp, out c)) { c = new PageCopy(); pageShots[sp] = c; }
+            if (c.TriedOn == page) return c.Sprite;
+            c.TriedOn = page;
+            var fresh = PictureAtlas.Shot(sp);
+            if (fresh != null) c.Sprite = fresh;
+            return c.Sprite;
+        }
+
         private readonly Dictionary<Sprite, Sprite> atlasSprites = new Dictionary<Sprite, Sprite>();
         private readonly List<Texture2D> atlasPages = new List<Texture2D>();
         private int atlasX, atlasY, atlasRow;
@@ -1457,7 +1493,7 @@ namespace ExaltedSanctum.Game
             var r = sp.textureRect;
             int w = Mathf.RoundToInt(r.width), h = Mathf.RoundToInt(r.height), sx = Mathf.RoundToInt(r.x), sy = Mathf.RoundToInt(r.y);
             if (tex != null && w > 0 && h > 0 && w + 2 <= AtlasSize && h + 2 <= AtlasSize && tex.format == TextureFormat.RGBA32 && tex.mipmapCount == 1
-                && sp.packed == false && r.width == w && r.height == h && sp.rect == r
+                && sp.packed == false && r.width.CompareTo(w) == 0 && r.height.CompareTo(h) == 0 && sp.rect == r
                 && SystemInfo.copyTextureSupport != UnityEngine.Rendering.CopyTextureSupport.None
                 && SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null)
             {
@@ -1614,4 +1650,4 @@ namespace ExaltedSanctum.Game
     }
 
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

@@ -52,12 +52,12 @@ namespace wServer.realm.worlds
         {
             public int SpawnX, SpawnY, BossX, BossY;
             public float BossSpotX, BossSpotY;
-            public readonly List<Room> Rooms = new List<Room>();
-            public readonly List<Placed> Objects = new List<Placed>();
-            public readonly List<Placed> Pirates = new List<Placed>();
+            public List<Room> Rooms { get; } = new List<Room>();
+            public List<Placed> Objects { get; } = new List<Placed>();
+            public List<Placed> Pirates { get; } = new List<Placed>();
             public int HallTiles, Treasures;
             public bool[,] Hall;
-            public readonly List<int[]> Halls = new List<int[]>();
+            public List<int[]> Halls { get; } = new List<int[]>();
             public readonly int[][] KeySpots = new int[4][];
             public Room BossRoom, StartRoom;
         }
@@ -552,4 +552,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

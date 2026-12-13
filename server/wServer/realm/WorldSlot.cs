@@ -78,6 +78,7 @@ namespace wServer.realm
             log.InfoFormat("Slot {0}: own port {1}, front {2}, partner's port {3}", Letter, OwnPort, FrontPort, PartnerPort);
             KeepFront(true);
             WriteState(true);
+            FolderWorlds.FollowPartner(manager);
         }
 
         public int PartnerAdmits { get { return System.Threading.Volatile.Read(ref partnerAdmits); } }
@@ -202,4 +203,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

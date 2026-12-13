@@ -79,6 +79,15 @@ namespace ExaltedSanctum.Game
             float tall = MenuUi.TextHeight(text, 20f, area.width, true);
             if (e.type == EventType.ScrollWheel && area.Contains(MenuUi.Mouse)) { infoScroll += e.delta.y * 20f; e.Use(); }
             infoScroll = Mathf.Clamp(infoScroll, 0f, Mathf.Max(0f, tall - area.height));
+            float infoMax = Mathf.Max(0f, tall - area.height);
+            if (infoMax > 0f)
+            {
+                var track = new Rect(r.xMax - 27f, area.y + 5f, 5f, area.height - 10f);
+                float hl = Mathf.Max(10f, track.height * area.height / tall);
+                infoScroll = ScrollDrag.Update("infopopup", track, ScrollDrag.Handle(track, hl, infoScroll, infoMax, true), infoScroll, infoMax, area.height, true, MenuUi.Mouse);
+                var grip = ScrollDrag.Handle(track, hl, infoScroll, infoMax, true);
+                MenuUi.Fill(grip, ScrollDrag.Tint("infopopup", grip, true, MenuUi.Mouse));
+            }
             GUI.BeginGroup(MenuUi.Px(area));
             MenuUi.Text(new Rect(0f, -infoScroll, area.width, tall + 4f), text, 20f, ink, TextAnchor.UpperLeft, true, true);
             GUI.EndGroup();
@@ -89,4 +98,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

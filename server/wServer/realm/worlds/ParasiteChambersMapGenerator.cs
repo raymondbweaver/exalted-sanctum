@@ -19,16 +19,16 @@ namespace wServer.realm.worlds
             public int SpawnX, SpawnY, BossX, BossY, ChestX = -1, ChestY = -1;
             public int[] BossBox;
             public string BossEntry;
-            public readonly List<string> RoomNames = new List<string>();
-            public readonly List<string> RoomKinds = new List<string>();
-            public readonly List<int[]> RoomSpots = new List<int[]>();
-            public readonly List<int> Way = new List<int>();
-            public readonly List<int> DeadEnds = new List<int>();
-            public readonly List<int> ChainFrom = new List<int>();
-            public readonly List<int[]> TreasureSpots = new List<int[]>();
-            public readonly List<int[]> BarrelSpots = new List<int[]>();
-            public readonly List<int[]> Links = new List<int[]>();
-            public readonly Dictionary<string, int> EnemyCounts = new Dictionary<string, int>();
+            public List<string> RoomNames { get; } = new List<string>();
+            public List<string> RoomKinds { get; } = new List<string>();
+            public List<int[]> RoomSpots { get; } = new List<int[]>();
+            public List<int> Way { get; } = new List<int>();
+            public List<int> DeadEnds { get; } = new List<int>();
+            public List<int> ChainFrom { get; } = new List<int>();
+            public List<int[]> TreasureSpots { get; } = new List<int[]>();
+            public List<int[]> BarrelSpots { get; } = new List<int[]>();
+            public List<int[]> Links { get; } = new List<int[]>();
+            public Dictionary<string, int> EnemyCounts { get; } = new Dictionary<string, int>();
         }
 
         private sealed class MapDoor
@@ -506,4 +506,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

@@ -161,7 +161,7 @@ namespace ExaltedSanctum.Protocol
                 }
             var needs = new List<ForgeLabelNeed>();
             foreach (var l in target.Labels) for (int n = 0; n < l.Amount; n++) needs.Add(l);
-            if (!Assign(needs, 0, left.Select(i => labelsOf(offeredTypes[i])).ToList(), new bool[left.Count])) { o.Error = BadLabels; return o; }
+            if (!Assign(needs, 0, left.Select(i => labelsOf(offeredTypes[i])).ToList(), 0)) { o.Error = BadLabels; return o; }
 
             o.Forgefire = Math.Max(0, target.Forgefire + offered.Sum(r => r.DismantleForgefire));
             for (int m = 0; m < Materials; m++)
@@ -171,15 +171,13 @@ namespace ExaltedSanctum.Protocol
             return o;
         }
 
-        private static bool Assign(List<ForgeLabelNeed> needs, int at, List<string[]> labels, bool[] used)
+        private static bool Assign(List<ForgeLabelNeed> needs, int at, List<string[]> labels, int used)
         {
             if (at == needs.Count) return true;
             for (int i = 0; i < labels.Count; i++)
             {
-                if (used[i] || !needs[at].Matches(labels[i])) continue;
-                used[i] = true;
-                if (Assign(needs, at + 1, labels, used)) return true;
-                used[i] = false;
+                if ((used & (1 << i)) != 0 || !needs[at].Matches(labels[i])) continue;
+                if (Assign(needs, at + 1, labels, used | (1 << i))) return true;
             }
             return false;
         }
@@ -226,4 +224,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

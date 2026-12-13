@@ -116,6 +116,18 @@ namespace wServer.realm.entities
         {
             return false;
         }
+
+        internal Container CopyForSwap()
+        {
+            var bag = new Container(Manager, ObjectType, Vulnerable ? HP : (int?)null, Dying) { BagOwners = BagOwners, Size = Size };
+            bag.TakeClockFrom(this);
+            for (int i = 0; i < Math.Min(Inventory.Length, bag.Inventory.Length); i++)
+            {
+                bag.Inventory[i] = Inventory[i];
+                bag.Inventory.Data[i] = Inventory.Data[i];
+            }
+            return bag;
+        }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

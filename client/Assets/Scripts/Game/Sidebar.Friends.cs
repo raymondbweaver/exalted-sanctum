@@ -187,6 +187,15 @@ namespace ExaltedSanctum.Game
             float rowW = view.width - 10f - 10f;
             float content = 5f + 16f + 2f + Math.Max(1, invites.Count) * (InviteH + 2f) + 5f + 16f + 2f + Math.Max(1, list.Count) * (FriendH + 2f) + 5f;
             friendsScroll = Mathf.Clamp(friendsScroll, 0f, Mathf.Max(0f, content - view.height));
+            float friendsMax = Mathf.Max(0f, content - view.height);
+            if (friendsMax > 0f)
+            {
+                var track = new Rect(view.xMax - 10f, view.y + 6f, 5f, view.height - 12f);
+                float hl = Mathf.Max(10f, track.height * view.height / content);
+                friendsScroll = ScrollDrag.Update("friends", track, ScrollDrag.Handle(track, hl, friendsScroll, friendsMax, true), friendsScroll, friendsMax, view.height, true, mouse);
+                var grip = ScrollDrag.Handle(track, hl, friendsScroll, friendsMax, true);
+                if (e.type == EventType.Repaint) Fill(grip, ScrollDrag.Tint("friends", grip, true, mouse));
+            }
             float y = view.y + 5f - friendsScroll, x = view.x + 5f;
 
             SectionLabel(view, x, ref y, "Invitations (" + friendInvites.Count + ")");
@@ -399,4 +408,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

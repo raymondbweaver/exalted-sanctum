@@ -369,7 +369,7 @@ namespace wServer.logic.behaviors
                 state = s = new S { X0 = host.X, Y0 = host.Y, X1 = end.X, Y1 = end.Y };
             }
             double len = Math.Sqrt((s.X1 - s.X0) * (s.X1 - s.X0) + (s.Y1 - s.Y0) * (s.Y1 - s.Y0));
-            if (len < 0.01 || (host.X == s.X1 && host.Y == s.Y1)) return;
+            if (len < 0.01 || (host.X.CompareTo(s.X1) == 0 && host.Y.CompareTo(s.Y1) == 0)) return;
             s.Ms += time.thisTickTimes;
             double f = Math.Min(1, s.Ms * speed / 1000.0 / len);
             host.Move(s.X0 + (float)((s.X1 - s.X0) * f), s.Y0 + (float)((s.Y1 - s.Y0) * f));
@@ -396,4 +396,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

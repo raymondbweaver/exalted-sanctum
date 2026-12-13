@@ -207,6 +207,7 @@ namespace wServer.realm.entities
         {
             if (player == null || healer == null || amount < 0 || pkts == null) return;
             if (!player.CanBeHealed) return;
+            amount = player.DungeonHeal(amount, healer is Pet);
             int maxHp = player.Stats[0] + player.Boost[0];
             int newHp = Math.Min(maxHp, player.HP + amount);
 
@@ -245,6 +246,7 @@ namespace wServer.realm.entities
         public void EntityHealMp(Player player, Entity healer, int amount, List<Packet> pkts)
         {
             if (!player.CanGainMp) return;
+            amount = player.DungeonMana(amount, healer is Pet);
             int maxMp = player.Stats[1] + player.Boost[1];
             int newMp = Math.Min(maxMp, player.MP + amount);
 
@@ -285,6 +287,7 @@ namespace wServer.realm.entities
                 return;
             if (!player.CanBeHealed)
                 return;
+            amount = player.DungeonHeal(amount);
 
             int maxHp = player.Stats[0] + player.Boost[0];
             int newHp = Math.Min(maxHp, player.HP + amount);
@@ -329,6 +332,7 @@ namespace wServer.realm.entities
                 return;
             if (player.ShurikenStopsGenericMana)
                 return;
+            amount = player.DungeonMana(amount);
             int maxMp = player.Stats[1] + player.Boost[1];
             int newMp = Math.Min(maxMp, player.MP + amount);
             if (newMp != player.MP)
@@ -1409,4 +1413,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

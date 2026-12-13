@@ -41,11 +41,14 @@ public class DungeonModifiers
 
     private readonly List<KeyValuePair<DungeonModifierDef, int>> built;
 
-    private DungeonModifiers(string text, List<KeyValuePair<DungeonModifierDef, int>> built)
+    private DungeonModifiers(string text, List<KeyValuePair<DungeonModifierDef, int>> built, ModEffectTotals effects = null)
     {
         Text = text;
         this.built = built;
+        Effects = effects;
     }
+
+    public ModEffectTotals Effects { get; private set; }
 
     public string Text { get; private set; }
 
@@ -83,7 +86,7 @@ public class DungeonModifiers
                 data.DungeonModifiers.TryGetValue(n.Substring(0, us), out def))
                 built.Add(new KeyValuePair<DungeonModifierDef, int>(def, tier));
         }
-        return new DungeonModifiers(string.Concat(names.Select(n => n + ";")) + "|" + grade, built);
+        return new DungeonModifiers(string.Concat(names.Select(n => n + ";")) + "|" + grade, built, data.ModEffects.For(names));
     }
 
     public void For(string objectId, XmlData data, out float hp, out float def, out float dmg)
@@ -113,4 +116,4 @@ public class DungeonModifiers
     }
 }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

@@ -52,11 +52,11 @@ namespace ExaltedSanctum.Game
             return pct + " of " + of + " as " + BonusName(r.Stat);
         }
 
-        private static string Number(float v) { return v == Mathf.Floor(v) ? ((int)v).ToString() : v.ToString("0.0", CultureInfo.InvariantCulture); }
+        private static string Number(float v) { return v.CompareTo(Mathf.Floor(v)) == 0 ? ((int)v).ToString() : v.ToString("0.0", CultureInfo.InvariantCulture); }
 
         private static int EquipRank(int stat) { int i = System.Array.IndexOf(EquipOrder, stat); return i < 0 ? EquipOrder.Length + stat : i; }
 
-        private static string Seconds(float v) { return Number(v) + (v == 1f ? " second" : " seconds"); }
+        private static string Seconds(float v) { return Number(v) + (v.CompareTo(1f) == 0 ? " second" : " seconds"); }
 
         private static Color Against(float mine, float worn, bool hasWorn, bool lowerBetter = false)
         {
@@ -99,7 +99,7 @@ namespace ExaltedSanctum.Game
                 case "DamageNova":
                     {
                         float count = Mathf.Max(1f, a.Number("activationCount", 1f)), every = a.Number("time");
-                        string dmg = a.Number("minDamage") == a.Number("maxDamage") ? Number(a.Number("minDamage")) : Number(a.Number("minDamage")) + " - " + Number(a.Number("maxDamage"));
+                        string dmg = a.Number("minDamage").CompareTo(a.Number("maxDamage")) == 0 ? Number(a.Number("minDamage")) : Number(a.Number("minDamage")) + " - " + Number(a.Number("maxDamage"));
                         return dmg + " damage, explodes " + Number(count) + " times every " + Number(every) + " seconds for " + Number(count * every) + " seconds. Radius: " + Number(a.Number("radius")) + " tiles.";
                     }
                 case "EffectBlast":
@@ -137,7 +137,7 @@ namespace ExaltedSanctum.Game
                 case "SpawnCreep": return "Summons " + a.Text("objectId");
                 case "RaiseDead":
                     return "Necromancy: raise " + Number(a.Number("numDead", 1f)) + " " + a.Text("undeadId") + " to fight for you.";
-                case "BulletCreate": return "Fires " + Number(a.Number("numShots", 1f)) + (a.Number("numShots", 1f) == 1f ? " shot" : " shots");
+                case "BulletCreate": return "Fires " + Number(a.Number("numShots", 1f)) + (a.Number("numShots", 1f).CompareTo(1f) == 0 ? " shot" : " shots");
                 default: return null;
             }
         }
@@ -178,7 +178,7 @@ namespace ExaltedSanctum.Game
                         float bonus = StatBonus(a, "statModDuration"), dur = a.Number("duration") + bonus;
                         rows.Add(new TipLine(Tag(Label, "Self Effect:"), Color.white));
                         rows.Add(new TipLine(Tag(c, a.Text("effect")) + Tag(Label, " for ") + Tag(c, Number(Mathf.Round(dur * 10f) / 10f)) + PlusStat(bonus)
-                            + Tag(c, dur == 1f ? " second" : " seconds"), Color.white) { Icon = ConditionIcon(a.Text("effect")) });
+                            + Tag(c, dur.CompareTo(1f) == 0 ? " second" : " seconds"), Color.white) { Icon = ConditionIcon(a.Text("effect")) });
                         return;
                     }
                 case "RaiseDead":
@@ -479,7 +479,7 @@ namespace ExaltedSanctum.Game
                 if (mine.ArmorPiercing) rows.Add(new TipLine("Ignores defense of target", Same));
                 if (mine.LeechLife > 0f) rows.Add(Valued("Steals " + Number(Mathf.Round(mine.LeechLife * 1000f) / 10f) + "% of damage dealt", Same));
                 foreach (var fx in mine.Effects) rows.Add(Valued("Shot Effect: " + fx.Key + " for " + Number(fx.Value) + " secs", Same));
-                if (mine.VulnerableMult != 1f && mine.VulnerableSeconds > 0f)
+                if (mine.VulnerableMult.CompareTo(1f) != 0 && mine.VulnerableSeconds > 0f)
                     rows.Add(Valued("Targets receive " + Number(Mathf.Round(mine.VulnerableMult * 1000f) / 10f) + "% damage for " + Number(mine.VulnerableSeconds) + " secs after being hit", Same));
             }
 
@@ -507,7 +507,7 @@ namespace ExaltedSanctum.Game
                 foreach (var tip in blk.Tips) rows.Add(tip.Key.Length > 0 && tip.Value.Length > 0 ? Valued(tip.Key + ": " + tip.Value, Same) : new TipLine(tip.Key + tip.Value, Same));
                 int bc = blk.MpEndCost > 0 ? blk.MpEndCost : blk.MpCost;
                 if (bc > 0) rows.Add(Valued("MP Cost: " + bc, Same));
-                if (blk.AbilityTime > 0) rows.Add(new TipLine("Switches automatically after " + Number(blk.AbilityTime) + (blk.AbilityTime == 1f ? " second." : " seconds."), Faint));
+                if (blk.AbilityTime > 0) rows.Add(new TipLine("Switches automatically after " + Number(blk.AbilityTime) + (blk.AbilityTime.CompareTo(1f) == 0 ? " second." : " seconds."), Faint));
                 if (blk.NoChange) rows.Add(new TipLine("This ability only switches automatically", Faint));
                 if (blk.FullChange) rows.Add(new TipLine("Requires full meter to switch", Faint));
             }
@@ -519,8 +519,8 @@ namespace ExaltedSanctum.Game
                 rows.Add(Valued("MP Cost: " + cost + (info.MpEndCost <= 0 && AbilityCost(info) != info.MpCost ? " (" + info.MpCost + " before discounts)" : ""), Against(cost, wornCost, worn != null && wornCost > 0, true)));
             }
             float wornCooldown = equipped ? info.Cooldown : worn != null && worn.Usable ? worn.Cooldown : 0.5f;
-            if (wearable && info.Usable && (info.Cooldown != 0.5f || wornCooldown != 0.5f))
-                rows.Add(Valued("Cooldown: " + Decimals(info.Cooldown) + (info.Cooldown == 1f ? " second" : " seconds"), Against(info.Cooldown, wornCooldown, !equipped, true)));
+            if (wearable && info.Usable && (info.Cooldown.CompareTo(0.5f) != 0 || wornCooldown.CompareTo(0.5f) != 0))
+                rows.Add(Valued("Cooldown: " + Decimals(info.Cooldown) + (info.Cooldown.CompareTo(1f) == 0 ? " second" : " seconds"), Against(info.Cooldown, wornCooldown, !equipped, true)));
             if (info.MeterMax > 0)
             {
                 rows.Add(Valued("Meter: " + (custom != null ? custom.Meter : 0) + "/" + info.MeterMax, Same));
@@ -868,4 +868,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

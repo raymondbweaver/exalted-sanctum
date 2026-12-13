@@ -435,11 +435,19 @@
    "950": [
     "playerskinsBig16",
     "1"
+   ],
+   "1186": [
+    "playerskinsBig14",
+    "0"
    ]
   },
   "playerskins16": {
    "85": [
     "playerskins16Small9",
+    "0"
+   ],
+   "205": [
+    "playerskins16Big18",
     "0"
    ],
    "110": [
@@ -1452,6 +1460,11 @@
   "exalt_items_weapons.xml": {
    "profile": "items",
    "layout": "tails",
+   "rename": true
+  },
+  "exalt_key_fairies.xml": {
+   "profile": "data",
+   "layout": "indent",
    "rename": true
   },
   "exalt_kogbold_ground.xml": {

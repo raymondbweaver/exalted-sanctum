@@ -93,8 +93,9 @@ namespace wServer.logic.behaviors
         {
             var player = host.GetNearestEntity(Range, null);
             if (player == null) return false;
-            DavyJonesLocker.CountNear(host, time.thisTickTimes);
-            double perSecond = host.DistSqr(player) < Near * Near ? PerSecondNear : PerSecondFar;
+            bool within5 = host.DistSqr(player) < Near * Near;
+            DavyJonesLocker.CountNear(host, time.thisTickTimes, within5);
+            double perSecond = within5 ? PerSecondNear : PerSecondFar;
             if (Random.NextDouble() >= 1 - Math.Pow(1 - perSecond, time.thisTickTimes / 1000.0)) return false;
             DormantOnDeath.Copies.Remove(host);
             DavyJonesLocker.CountWake(host);
@@ -512,4 +513,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

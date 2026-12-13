@@ -20,11 +20,11 @@ namespace wServer.realm.worlds
             public char BossEntry;
             public bool Treasure, Fork;
             public int TreasureX, TreasureY;
-            public readonly List<int> BranchDepths = new List<int>();
-            public readonly List<int[]> SecretWalls = new List<int[]>();
-            public readonly List<int[]> RoomSpots = new List<int[]>();
-            public readonly List<string> RoomNames = new List<string>();
-            public readonly Dictionary<string, int> EnemyCounts = new Dictionary<string, int>();
+            public List<int> BranchDepths { get; } = new List<int>();
+            public List<int[]> SecretWalls { get; } = new List<int[]>();
+            public List<int[]> RoomSpots { get; } = new List<int[]>();
+            public List<string> RoomNames { get; } = new List<string>();
+            public Dictionary<string, int> EnemyCounts { get; } = new Dictionary<string, int>();
             public RoomDungeon Layout;
         }
 
@@ -396,4 +396,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

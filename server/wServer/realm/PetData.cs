@@ -21,9 +21,9 @@ namespace wServer.realm
             public bool NoHatch;
         }
 
-        public readonly Dictionary<ushort, Form> Forms = new Dictionary<ushort, Form>();
-        public readonly Dictionary<ushort, string> SkinNames = new Dictionary<ushort, string>();
-        public readonly Dictionary<ushort, string> AbilityNames = new Dictionary<ushort, string>();
+        public Dictionary<ushort, Form> Forms { get; } = new Dictionary<ushort, Form>();
+        public Dictionary<ushort, string> SkinNames { get; } = new Dictionary<ushort, string>();
+        public Dictionary<ushort, string> AbilityNames { get; } = new Dictionary<ushort, string>();
 
         public class Param
         {
@@ -54,7 +54,7 @@ namespace wServer.realm
         public class Behavior
         {
             public string Id, Base;
-            public readonly Dictionary<string, Param> Params = new Dictionary<string, Param>();
+            public Dictionary<string, Param> Params { get; } = new Dictionary<string, Param>();
 
             public double Value(string name, int level, double fallback)
             {
@@ -76,7 +76,7 @@ namespace wServer.realm
             { "Rising Fury", "PetRisingFury" }
         };
 
-        public readonly Dictionary<ushort, Behavior> Behaviors = new Dictionary<ushort, Behavior>();
+        public Dictionary<ushort, Behavior> Behaviors { get; } = new Dictionary<ushort, Behavior>();
 
         private readonly XmlData data;
 
@@ -263,4 +263,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

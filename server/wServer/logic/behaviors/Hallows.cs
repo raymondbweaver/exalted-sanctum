@@ -42,7 +42,7 @@ namespace wServer.logic.behaviors
             if (!s.HasCenter)
             {
                 Entity player = host.GetNearestEntity(30, null);
-                double away = player != null && (player.X != host.X || player.Y != host.Y)
+                double away = player != null && (player.X.CompareTo(host.X) != 0 || player.Y.CompareTo(host.Y) != 0)
                     ? Math.Atan2(host.Y - player.Y, host.X - player.X) : Random.NextDouble()*2*Math.PI;
                 away += turn;
                 s.CenterX = host.X + (float) (Math.Cos(away)*centerDistance);
@@ -123,4 +123,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

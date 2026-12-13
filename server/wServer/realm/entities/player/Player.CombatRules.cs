@@ -81,7 +81,7 @@ namespace wServer.realm.entities
             if (sentAoes == null) return false;
             SentAoe found = null;
             foreach (var s in sentAoes)
-                if (!s.Judged && s.World == Owner && s.At.X == at.X && s.At.Y == at.Y && s.Radius == radius) found = s;
+                if (!s.Judged && s.World == Owner && s.At.X.CompareTo(at.X) == 0 && s.At.Y.CompareTo(at.Y) == 0 && s.Radius.CompareTo(radius) == 0) found = s;
             if (found == null) return false;
             found.Hurt += hurt;
             return true;
@@ -139,4 +139,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

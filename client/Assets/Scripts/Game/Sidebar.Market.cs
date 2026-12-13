@@ -377,7 +377,7 @@ namespace ExaltedSanctum.Game
             if (marketTab == 2) { DrawMarketSearchRow(new Rect(list.x + 8f, top, list.width - 16f, 30f), mouse, e); top += MarketSearchRow; }
             var shown = MarketShown();
             float room = list.yMax - 6f - top;
-            if (shownPages == null || shownRoom != room) { shownPages = MarketPages(shown, room); shownRoom = room; }
+            if (shownPages == null || shownRoom.CompareTo(room) != 0) { shownPages = MarketPages(shown, room); shownRoom = room; }
             var pages = shownPages;
             if (list.Contains(mouse) && e.type == EventType.ScrollWheel) { marketPage += e.delta.y > 0 ? 1 : -1; e.Use(); }
             marketPageCount = pages.Count;
@@ -640,4 +640,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

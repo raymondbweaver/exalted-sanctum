@@ -10,7 +10,7 @@ namespace ExaltedSanctum.Game
         public const float StrangerArrowW = 23f, StrangerArrowH = 14f, StrangerArrowMargin = 8f;
         private static readonly Color StrangerArrowColour = new Color32(0x8A, 0x83, 0x04, 255);
         private readonly List<WorldObject> strangers = new List<WorldObject>();
-        public readonly List<Vector2> StrangerArrowsShown = new List<Vector2>();
+        public List<Vector2> StrangerArrowsShown { get; } = new List<Vector2>();
         private Vector2 strangerFrom;
         private System.Comparison<WorldObject> byNearness;
         private int Nearer(WorldObject a, WorldObject b) { return (a.Position - strangerFrom).sqrMagnitude.CompareTo((b.Position - strangerFrom).sqrMagnitude); }
@@ -55,4 +55,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

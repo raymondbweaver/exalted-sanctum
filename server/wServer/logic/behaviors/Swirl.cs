@@ -43,7 +43,7 @@ namespace wServer.logic.behaviors
                     () => host.GetNearestEntity(acquireRange, null) != null, () => host.GetNearestEntity(2, null) != null) == BehaviorMath.SwirlAct.Acquire)
             {
                 Entity entity = host.GetNearestEntity(acquireRange, null);
-                if (entity != null && entity.X != host.X && entity.Y != host.Y)
+                if (entity != null && entity.X.CompareTo(host.X) != 0 && entity.Y.CompareTo(host.Y) != 0)
                 {
                     double l = entity.Dist(host);
                     float hx = (host.X + entity.X)/2;
@@ -60,7 +60,7 @@ namespace wServer.logic.behaviors
             }
 
             double angle;
-            if (host.Y == s.Center.Y && host.X == s.Center.X)
+            if (host.Y.CompareTo(s.Center.Y) == 0 && host.X.CompareTo(s.Center.X) == 0)
                 angle = Math.Atan2(host.Y - s.Center.Y + (Random.NextDouble()*2 - 1),
                     host.X - s.Center.X + (Random.NextDouble()*2 - 1));
             else
@@ -92,4 +92,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

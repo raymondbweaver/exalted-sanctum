@@ -257,6 +257,9 @@ namespace wServer.realm.entities
         public int BoostedXp(int exp)
         {
             long percent = 100 + ((XpBoost ?? 0) > 1 ? (XpBoost.Value - 1) * 100 : 0) + GearXpBonus() + ExaltationXpPercent;
+            var fx = DungeonEffects;
+            if (fx != null && System.Math.Abs(fx.XpMult - 1) > 1e-9)
+                return (int)(exp * (percent + (fx.XpMult - 1) * 100) / 100 + 1e-6);
             return (int)(exp * percent / 100);
         }
 
@@ -296,4 +299,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

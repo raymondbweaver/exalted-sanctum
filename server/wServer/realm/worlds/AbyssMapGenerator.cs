@@ -70,15 +70,15 @@ namespace wServer.realm.worlds
             public double StreakAngle;
             public double StreakSpread, StreakCoherence;
             public int CoolRooms, CoolCorridors;
-            public readonly List<int> CorridorLengths = new List<int>();
-            public readonly List<int> RoomCrowds = new List<int>();
-            public readonly List<int> CorridorCrowds = new List<int>();
-            public readonly List<string> FortCrews = new List<string>();
-            public readonly List<int[]> PlainSizes = new List<int[]>();
+            public List<int> CorridorLengths { get; } = new List<int>();
+            public List<int> RoomCrowds { get; } = new List<int>();
+            public List<int> CorridorCrowds { get; } = new List<int>();
+            public List<string> FortCrews { get; } = new List<string>();
+            public List<int[]> PlainSizes { get; } = new List<int[]>();
             public bool[] Plain;
-            public readonly List<int[]> RoomBoxes = new List<int[]>();
-            public readonly List<string> RoomNames = new List<string>();
-            public readonly List<int[]> CorridorMiddles = new List<int[]>();
+            public List<int[]> RoomBoxes { get; } = new List<int[]>();
+            public List<string> RoomNames { get; } = new List<string>();
+            public List<int[]> CorridorMiddles { get; } = new List<int[]>();
             public int[] BossBox;
         }
 
@@ -1070,4 +1070,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

@@ -1027,6 +1027,132 @@
     <Item>Autumn Ent Pet Stone</Item>
     <Item>Reaper Pet Stone</Item>
   </Chest>
+  <Chest id="Halloween Mystery Skin" kind="random" wiki="halloween-mystery-skin" odds="unknown" note="the page's table by class and tier, drawn as one list (no odds by tier given); Frankenstein's Monster is Frankenstein's Monster Knight Skin, Warlock (the Sorcerer row) Warlock Sorcerer Skin">
+    <Item>Jack the Ripper Skin</Item>
+    <Item>Ankou Rogue Skin</Item>
+    <Item>Bruno the Rogue Steward Skin</Item>
+    <Item>Wererat Rogue Skin</Item>
+    <Item>Chicken Suit Rogue Skin</Item>
+    <Item>Floating Ghost Rogue Skin</Item>
+    <Item>Ghost Captain Rogue Skin</Item>
+    <Item>Little Prince Rogue Skin</Item>
+    <Item>Vampire Beast Rogue Skin</Item>
+    <Item>Cloaked Ascendant Rogue Skin</Item>
+    <Item>Masked Rogue Skin</Item>
+    <Item>Raven Archer Skin</Item>
+    <Item>Skeleton Archer Skin</Item>
+    <Item>Storm Archer Skin</Item>
+    <Item>Underworld Archer Skin</Item>
+    <Item>Mischievous Imp Skin</Item>
+    <Item>Spooky Roommate Wizard Skin</Item>
+    <Item>Wizard Supreme Skin</Item>
+    <Item>Haunted Robe Skin</Item>
+    <Item>Moss Magus Wizard Skin</Item>
+    <Item>Two-Faced Gentleman Skin</Item>
+    <Item>Apprentice Wizard Skin</Item>
+    <Item>Random Mad Scientist Skin</Item>
+    <Item>Zombie Nurse Skin</Item>
+    <Item>Doctor Priest Skin</Item>
+    <Item>Cleopatra Priestess Skin</Item>
+    <Item>Pandora Priestess Skin</Item>
+    <Item>Skeleton Warrior Skin</Item>
+    <Item>Angry Orc Warrior Skin</Item>
+    <Item>Pirate Chief Warrior Skin</Item>
+    <Item>Gravekeeper Warrior Skin</Item>
+    <Item>Zombie Gal Warrior Skin</Item>
+    <Item>Pegasus Warrior Skin</Item>
+    <Item>Scarecrow Warrior Skin</Item>
+    <Item>Living Armor Warrior Skin</Item>
+    <Item>Wolf Headdress Warrior Skin</Item>
+    <Item>Frankenstein's Monster Knight Skin</Item>
+    <Item>Haunted Knight Skin</Item>
+    <Item>Skeleton Knight Skin</Item>
+    <Item>Clown Knight Skin</Item>
+    <Item>Astronaut Knight Skin</Item>
+    <Item>Undead Knight Skin</Item>
+    <Item>Demon Spawn Skin</Item>
+    <Item>Holy Avenger Skin</Item>
+    <Item>Nerd Paladin Skin</Item>
+    <Item>Valkyrie Paladin Skin</Item>
+    <Item>Headless Rider Skin</Item>
+    <Item>Oni Paladin Skin</Item>
+    <Item>Grey Pal Paladin Skin</Item>
+    <Item>Chemist of Steel Paladin Skin</Item>
+    <Item>Vampire Hunter Skin</Item>
+    <Item>Scarecrow Assassin Skin</Item>
+    <Item>Infected Assassin Skin</Item>
+    <Item>Gravekeeper Assassin Skin</Item>
+    <Item>Plague Doctor Assassin Skin</Item>
+    <Item>Vampire Groom Assassin Skin</Item>
+    <Item>Lazy Skeleton Assassin Skin</Item>
+    <Item>Rattle Bones Assassin Skin</Item>
+    <Item>Witch Doctor Skin</Item>
+    <Item>Vampire Lord Skin</Item>
+    <Item>Heart Thief Necromancer Skin</Item>
+    <Item>Heartless Necromancer Skin</Item>
+    <Item>Bloody Victorian Necromancer Skin</Item>
+    <Item>Voodoo Magus Necromancer Skin</Item>
+    <Item>Jack-o-mancer Skin</Item>
+    <Item>Plague Necromancer Skin</Item>
+    <Item>Abyss Adventurer Necromancer Skin</Item>
+    <Item>Catrina Necromancer Skin</Item>
+    <Item>Lady Violetta Necromancer Skin</Item>
+    <Item>Corporate Necromancer Skin</Item>
+    <Item>Ghost Huntress Skin</Item>
+    <Item>Nexus no Miko Skin</Item>
+    <Item>Dark Elf Huntress Skin</Item>
+    <Item>Gravekeeper Hunter Skin</Item>
+    <Item>Demonhunter Huntress Skin</Item>
+    <Item>Mini Thessal Skin</Item>
+    <Item>Misery Ghost Bride Huntress Skin</Item>
+    <Item>Night Huntress Skin</Item>
+    <Item>Poltergeist Skin</Item>
+    <Item>Mystic Emeritus Skin</Item>
+    <Item>Grand Enchantress Mystic Skin</Item>
+    <Item>Fortune Teller Mystic Skin</Item>
+    <Item>Timelock Mystic Skin</Item>
+    <Item>Eyeball Mystic Skin</Item>
+    <Item>Drow Trickster Skin</Item>
+    <Item>Vampiress Skin</Item>
+    <Item>Occult Mercenary Trickster Skin</Item>
+    <Item>Haunted Doll Trickster Skin</Item>
+    <Item>Mad Hatter Trickster Skin</Item>
+    <Item>Jiangshi Trickster Skin</Item>
+    <Item>Playful Demon Trickster Skin</Item>
+    <Item>Ascended Sorcerer Skin</Item>
+    <Item>Warlock Sorcerer Skin</Item>
+    <Item>Ancient Sorcerer Skin</Item>
+    <Item>Shadow Land Sorcerer Skin</Item>
+    <Item>Ebony Sorcerer Skin</Item>
+    <Item>Nameless Sorcerer Skin</Item>
+    <Item>Cultist of Unknown Origin Skin</Item>
+    <Item>Mini Malus Sorcerer Skin</Item>
+    <Item>Raven Grandmaster Sorcerer Skin</Item>
+    <Item>Queen Of Hearts Sorcerer Skin</Item>
+    <Item>Victorian Dandy Sorcerer Skin</Item>
+    <Item>Zombie Hunter Sorcerer Skin</Item>
+    <Item>Death Skin</Item>
+    <Item>Pharaoh Ninja Skin</Item>
+    <Item>Kabuki Ninja Skin</Item>
+    <Item>Vampire Slayer Ninja Skin</Item>
+    <Item>Dark Rider Ninja Skin</Item>
+    <Item>Deadly Raven Ninja Skin</Item>
+    <Item>Vampire Samurai Skin</Item>
+    <Item>Cowboy Samurai Skin</Item>
+    <Item>Guillotiner Samurai Skin</Item>
+    <Item>Oni Demon Samurai Skin</Item>
+    <Item>Cyberpunk Samurai Skin</Item>
+    <Item>Undead Samurai Skin</Item>
+    <Item>Cheerleading Bard Skin</Item>
+    <Item>Wandering Spellcaster Bard Skin</Item>
+    <Item>Skeleton Trumpeter Bard Skin</Item>
+    <Item>Marching Band Drummer Bard Skin</Item>
+    <Item>Grey Gal Summoner Skin</Item>
+    <Item>Pompous Elf Lady Summoner Skin</Item>
+    <Item>Night Elf Summoner Skin</Item>
+    <Item>Playful Spirit Summoner Skin</Item>
+    <Item>Zombie Hunter Kensei Skin</Item>
+  </Chest>
   <Chest id="Halloween Mystery ST Chest" kind="random" wiki="halloween-mystery-st-chest" odds="unknown">
     <Item>HTricksterST0</Item>
     <Item>HTricksterST1</Item>
@@ -1334,6 +1460,27 @@
     <Item>Kogbold Steamworks Key</Item>
     <Item>Spectral Penitentiary Key</Item>
     <Item>Ice Citadel Key</Item>
+  </Chest>
+  <Chest id="Legion of Oryx Collection Chest" kind="choose" wiki="legion-of-oryx-collection-chest" note="the page shows the pool as a picture; Exalt's XML tags 19 items Collection 'Legion Skins'; a choose chest as the other class skin Collection Chests of the same Description">
+    <Item>Legion Rogue Skin</Item>
+    <Item>Legion Archer Skin</Item>
+    <Item>Legion Wizard Skin</Item>
+    <Item>Legion Priest Skin</Item>
+    <Item>Legion Warrior Skin</Item>
+    <Item>Legion Knight Skin</Item>
+    <Item>Legion Paladin Skin</Item>
+    <Item>Legion Assassin Skin</Item>
+    <Item>Legion Necromancer Skin</Item>
+    <Item>Legion Huntress Skin</Item>
+    <Item>Legion Mystic Skin</Item>
+    <Item>Legion Trickster Skin</Item>
+    <Item>Legion Sorcerer Skin</Item>
+    <Item>Legion Ninja Skin</Item>
+    <Item>Legion Samurai Skin</Item>
+    <Item>Legion Bard Skin</Item>
+    <Item>Legion Summoner Skin</Item>
+    <Item>Legion Kensei Skin</Item>
+    <Item>Legion Druid Skin</Item>
   </Chest>
   <Chest id="Legion Treasure" kind="random" wiki="legion-treasure" odds="unknown">
     <Item>Agents of Oryx Shard x5</Item>
@@ -1984,6 +2131,137 @@
     <Item>E2ArcherST2</Item>
     <Item>E2ArcherST3</Item>
   </Chest>
+  <Chest id="Paramount Mystery Skin" kind="random" wiki="paramount-mystery-skin" odds="unknown" note="the page's pictures with names; each skin's unlock item">
+    <Item>Miss Santa Skin</Item>
+    <Item>Penguin Knight Skin</Item>
+    <Item>Frozen King Skin</Item>
+    <Item>Yuki Onna Mystic Skin</Item>
+    <Item>Wind Flower Ninja Skin</Item>
+    <Item>Sheep Wizard Skin</Item>
+    <Item>Beefcake Rogue Skin</Item>
+    <Item>Shrine Priestess Skin</Item>
+    <Item>Shield Maiden Skin</Item>
+    <Item>Ordinary Magician Skin</Item>
+    <Item>Swimsuit Mystic Skin</Item>
+    <Item>Swimsuit Huntress Skin</Item>
+    <Item>Swimsuit Trickster Skin</Item>
+    <Item>Slashing Beauty Ninja Skin</Item>
+    <Item>Princess Warrior Skin</Item>
+    <Item>Light Cavalry Warrior Skin</Item>
+    <Item>Clockwork Mystic Skin</Item>
+    <Item>Ordinary Box Rogue Skin</Item>
+    <Item>Beachcake Rogue Skin</Item>
+    <Item>Thunder God Sorcerer Skin</Item>
+    <Item>Candle Maid Sorceress Skin</Item>
+    <Item>Cleaner Maid Paladin Skin</Item>
+    <Item>Chu-Ko-Nu Archer Skin</Item>
+    <Item>Dark Rider Ninja Skin</Item>
+    <Item>Living Armor Warrior Skin</Item>
+    <Item>Apprentice Wizard Skin</Item>
+    <Item>Schankmaid Assassin Skin</Item>
+    <Item>Lunar Mystic Skin</Item>
+    <Item>White Bag-chan Priestess Skin</Item>
+    <Item>Snowland Priestess Skin</Item>
+    <Item>Frost Raider Warrior Skin</Item>
+    <Item>Raccoon Rogue Skin</Item>
+    <Item>Bunny Magician Skin</Item>
+    <Item>Penguin Warrior Skin</Item>
+    <Item>Turtle Knight Skin</Item>
+    <Item>Reptilian Hunter Skin</Item>
+    <Item>Fox Trickster Skin</Item>
+    <Item>Parasol Maiden Ninja Skin</Item>
+    <Item>Harrowed Slinger Warrior Skin</Item>
+    <Item>Wicked Dragon Wizard Skin</Item>
+    <Item>Ivory Priest Skin</Item>
+    <Item>Poisson d'Avril Paladin Skin</Item>
+    <Item>Rabbit Warrior Skin</Item>
+    <Item>Inari Sorcerer Skin</Item>
+    <Item>Wanderer Samurai Skin</Item>
+    <Item>Kilnmaster Samurai Skin</Item>
+    <Item>Random Mad Scientist Skin</Item>
+    <Item>Lizardman Warrior Skin</Item>
+    <Item>Cloaked Ascendant Rogue Skin</Item>
+    <Item>Masked Rogue Skin</Item>
+    <Item>Vampire Beast Rogue Skin</Item>
+    <Item>Fire Goddess Mystic Skin</Item>
+    <Item>Astronaut Knight Skin</Item>
+    <Item>Lazy Skeleton Assassin Skin</Item>
+    <Item>Locomotive Knight Skin</Item>
+    <Item>Urglemancer Mystic Skin</Item>
+    <Item>Chinese Princess Warrior Skin</Item>
+    <Item>Stygian Figure Trickster Skin</Item>
+    <Item>Wind Samurai Skin</Item>
+    <Item>Playful Demon Trickster Skin</Item>
+    <Item>Bunny Sorcerer Skin</Item>
+    <Item>Disgraced Knight Skin</Item>
+    <Item>Fire Battlemaiden Wizard Skin</Item>
+    <Item>Wolf Headdress Warrior Skin</Item>
+    <Item>Cronus Entity Assassin Skin</Item>
+    <Item>Samurai Quack Skin</Item>
+    <Item>Water Battlemaiden Sorcerer Skin</Item>
+    <Item>Nurse Priest Skin</Item>
+    <Item>Vengeful Yokai Necromancer Skin</Item>
+    <Item>Earth Battlemaiden Warrior Skin</Item>
+    <Item>Lunatic Bunny Trickster Skin</Item>
+    <Item>Charming Dancer Bard Skin</Item>
+    <Item>Ukulele Girl Bard Skin</Item>
+    <Item>Clown Knight Skin</Item>
+    <Item>Chemist of Steel Paladin Skin</Item>
+    <Item>Skeleton Trumpeter Bard Skin</Item>
+    <Item>Baby Bard Skin</Item>
+    <Item>The Fiddler Bard Skin</Item>
+    <Item>Twintailed Vocalist Bard Skin</Item>
+    <Item>Treacherous Trout Bard Skin</Item>
+    <Item>Western Miguel Rogue Skin</Item>
+    <Item>Fire Flower Samurai Skin</Item>
+    <Item>Leech Robot Necromancer Skin</Item>
+    <Item>Merfolk Paladin Skin</Item>
+    <Item>Swimsuit Ninja Skin</Item>
+    <Item>Mushroom Girl Rogue Skin</Item>
+    <Item>Crab Samurai Skin</Item>
+    <Item>Sleepover Knight Skin</Item>
+    <Item>Traffic Cone Trickster Skin</Item>
+    <Item>Jackhammer Constructor Knight Skin</Item>
+    <Item>Bedsheet Ghost Assassin Skin</Item>
+    <Item>Eyeball Mystic Skin</Item>
+    <Item>Marching Band Drummer Bard Skin</Item>
+    <Item>Surprise Sorcerer Skin</Item>
+    <Item>Mouse King Rogue Skin</Item>
+    <Item>Snowboarder Warrior Skin</Item>
+    <Item>Skier Ninja Skin</Item>
+    <Item>Synthwave Warrior Skin</Item>
+    <Item>Sleepover Mystic Skin</Item>
+    <Item>Unicorn Warrior Skin</Item>
+    <Item>Expectant Engager Priest Skin</Item>
+    <Item>Swan Suit Huntress Skin</Item>
+    <Item>Sweet Chocolatier Assassin Skin</Item>
+    <Item>Lady of Locks Ninja Skin</Item>
+    <Item>Serenading Bard Skin</Item>
+    <Item>Playful Spirit Summoner Skin</Item>
+    <Item>Prankster Primate Summoner Skin</Item>
+    <Item>Little Bunny Necromancer Skin</Item>
+    <Item>Bunny Summoner Skin</Item>
+    <Item>Lil' Carrot Ninja Skin</Item>
+    <Item>Toast Slice Archer Skin</Item>
+    <Item>Lonesome Swordswoman Samurai Skin</Item>
+    <Item>Paladuck Paladin Skin</Item>
+    <Item>Rainmaker Sorcerer Skin</Item>
+    <Item>Beefcake Paladin Skin</Item>
+    <Item>Beachcake Paladin Skin</Item>
+    <Item>Dousing Archer Skin</Item>
+    <Item>Fries Huntress Skin</Item>
+    <Item>Bear Suit Knight Skin</Item>
+    <Item>Rebel Commando Archer Skin</Item>
+    <Item>Scuba Diver Huntress Skin</Item>
+    <Item>Dahlia Flower Kensei Skin</Item>
+    <Item>Ice Skater Kensei Skin</Item>
+    <Item>Oryxmas Caroler Bard Skin</Item>
+    <Item>Ice Queen Summoner Skin</Item>
+    <Item>Lady Ginger Archer Skin</Item>
+    <Item>Hanbok Priest Skin</Item>
+    <Item>Plum Blossom Sorcerer Skin</Item>
+    <Item>Ugly Oryxmas Sweater Warrior Skin</Item>
+  </Chest>
   <Chest id="Pet Takeout" kind="random" wiki="pet-takeout" odds="unknown">
     <Item>Fries</Item>
     <Item>Great Taco</Item>
@@ -2097,6 +2375,36 @@
     <Item>Lab Key</Item>
     <Item>The Machine Key</Item>
     <Item>Cemetery Key</Item>
+  </Chest>
+  <Chest id="Rare Mystery Skin" kind="random" wiki="rare-mystery-skin" odds="unknown" note="Exalt's Description list, the same as the page's">
+    <Item>Mini Rosen Skin</Item>
+    <Item>Death Skin</Item>
+    <Item>Loki Trickster Skin</Item>
+    <Item>Deadly Vixen Skin</Item>
+    <Item>Pilgrim Mother Skin</Item>
+    <Item>Seer Mystic Skin</Item>
+    <Item>Death Mage Necromancer Skin</Item>
+    <Item>Voodoo Magus Necromancer Skin</Item>
+    <Item>Pilgrim Father Skin</Item>
+    <Item>Nerd Paladin Skin</Item>
+    <Item>Drake Hunter Skin</Item>
+    <Item>Mini Thessal Skin</Item>
+    <Item>Sheep Rogue Skin</Item>
+    <Item>Mini Skuld Skin</Item>
+    <Item>Sheep Warrior Skin</Item>
+    <Item>Princess Warrior Skin</Item>
+    <Item>Slurp Knight Skin</Item>
+    <Item>Haunted Knight Skin</Item>
+    <Item>Sheep Archer Skin</Item>
+    <Item>Ethereal Princess Archer Skin</Item>
+    <Item>Sheep Wizard Skin</Item>
+    <Item>Mischievous Imp Skin</Item>
+    <Item>Schankmaid Assassin Skin</Item>
+    <Item>Alice Assassin Skin</Item>
+    <Item>Ice King Priest Skin</Item>
+    <Item>Sheep Priest Skin</Item>
+    <Item>Mini Malus Sorcerer Skin</Item>
+    <Item>Thunder God Sorcerer Skin</Item>
   </Chest>
   <Chest id="Reindeer Mystery Bag" kind="random" wiki="reindeer-mystery-bag" odds="unknown">
     <Item>Vixen's Reins</Item>
@@ -2309,6 +2617,26 @@
     <Item>HSummonerST2</Item>
     <Item>HSummonerST3</Item>
   </Chest>
+  <Chest id="Slime Collection Chest" kind="choose" note="no page; Exalt's Description names the Slime Skins Collection, and Exalt's XML tags 18 items Collection 'Slime Skins'; a choose chest as the other class skin Collection Chests of the same Description">
+    <Item>Slime Rogue Skin</Item>
+    <Item>Slime Archer Skin</Item>
+    <Item>Slime Wizard Skin</Item>
+    <Item>Slime Priest Skin</Item>
+    <Item>Slime Warrior Skin</Item>
+    <Item>Slime Knight Skin</Item>
+    <Item>Slime Paladin Skin</Item>
+    <Item>Slime Assassin Skin</Item>
+    <Item>Slime Necromancer Skin</Item>
+    <Item>Slime Huntress Skin</Item>
+    <Item>Slime Mystic Skin</Item>
+    <Item>Slime Trickster Skin</Item>
+    <Item>Slime Sorcerer Skin</Item>
+    <Item>Slime Ninja Skin</Item>
+    <Item>Slime Samurai Skin</Item>
+    <Item>Slime Bard Skin</Item>
+    <Item>Slime Summoner Skin</Item>
+    <Item>Slime Kensei Skin</Item>
+  </Chest>
   <Chest id="Spring Gift" kind="random" wiki="spring-gift" odds="unknown">
     <Item>Spring Treasure</Item>
     <Item>Solar Energy Drink</Item>
@@ -2520,6 +2848,31 @@
     <Item>Aphrodite's Shot Engraving</Item>
     <Item>Rose Thorns Engraving</Item>
   </Chest>
+  <Chest id="Valentine Mystery Skin" kind="random" wiki="valentine-s-mystery-skin" odds="unknown" note="the page's names are the skins; Sweet Chocolatier is Sweet Chocolatier Assassin Skin and Ukelele Girl Bard is Ukulele Girl Bard Skin (the only such skins)">
+    <Item>Cave Girl Mystic Skin</Item>
+    <Item>Cave Guy Assassin Skin</Item>
+    <Item>Champagne Lady Assassin Skin</Item>
+    <Item>Charming Dancer Bard Skin</Item>
+    <Item>Cupid Archer Skin</Item>
+    <Item>Demon Girl Samurai Skin</Item>
+    <Item>Expectant Engager Priest Skin</Item>
+    <Item>Freyja Summoner Skin</Item>
+    <Item>Gentleman Skin</Item>
+    <Item>Heartseeker Huntress Skin</Item>
+    <Item>Juliet Trickster Skin</Item>
+    <Item>Knight of Hearts Knight Skin</Item>
+    <Item>Lady of Locks Ninja Skin</Item>
+    <Item>Lyrical Priestess Skin</Item>
+    <Item>Playful Spirit Summoner Skin</Item>
+    <Item>Queen Of Hearts Sorcerer Skin</Item>
+    <Item>Romeo Assassin Skin</Item>
+    <Item>Serenading Bard Skin</Item>
+    <Item>Swan Suit Huntress Skin</Item>
+    <Item>Sweet Chocolatier Assassin Skin</Item>
+    <Item>The Flamingo Wizard Skin</Item>
+    <Item>Ukulele Girl Bard Skin</Item>
+    <Item>Wind Flower Ninja Skin</Item>
+  </Chest>
   <Chest id="Valentine UT Set Selection Chest" kind="choose" wiki="belladonna-s-gilded-armory" note="Exalt's DisplayId Belladonna's Gilded Armory">
     <Item>Heartstruck Bow</Item>
     <Item>Quiver of Dazing Love</Item>
@@ -2588,4 +2941,4 @@
     <Item>Agents of Oryx Shard x1</Item>
   </Chest>
 </ChestContents>
-<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 9:22 AM EST December 13th, 2026 -->

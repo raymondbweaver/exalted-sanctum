@@ -115,6 +115,18 @@ namespace wServer.realm.entities
             return false;
         }
 
+        public bool Opened { get { return lifetimeMs > 0 || FolderMap != null; } }
+
+        internal Portal CopyForSwap()
+        {
+            var copy = new Portal(Manager, ObjectType, null) { Usable = Usable, WorldInstance = WorldInstance, FolderMap = FolderMap, Name = Name, Size = Size };
+            copy.modifiers = modifiers;
+            copy.lifetimeMs = lifetimeMs;
+            copy.closesAt = closesAt;
+            copy.openedAt = openedAt;
+            return copy;
+        }
+
         public Portal Unlock(string dungeonName)
         {
             PortalDesc desc = Manager.GameData.Portals[0x0700];
@@ -127,4 +139,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Xml.Linq;
 using log4net;
 using wServer.logic;
@@ -549,7 +550,7 @@ namespace wServer.realm
                 X = pos.X,
                 Y = pos.Y
             };
-            if (ShotSpeedMult != 1f || ShotLifeMult != 1f)
+            if (ShotSpeedMult.CompareTo(1f) != 0 || ShotLifeMult.CompareTo(1f) != 0)
                 ret.Boost(ShotSpeedMult, ShotLifeMult);
             if (projectiles == null) projectiles = new Projectile[256];
             if (projectiles[ret.ProjectileId] != null)
@@ -770,8 +771,10 @@ namespace wServer.realm
         internal ObjectStats ExportStats(Player player, StatRecord prev)
         {
             if (!ParallelStats) return ExportStatsCore(player, prev);
-            lock (this) return ExportStatsCore(player, prev);
+            lock (LazyInitializer.EnsureInitialized(ref statsGate)) return ExportStatsCore(player, prev);
         }
+
+        private object statsGate;
 
         internal static volatile bool ParallelStats;
 
@@ -886,4 +889,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

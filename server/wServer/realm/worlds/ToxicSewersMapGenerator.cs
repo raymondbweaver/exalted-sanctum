@@ -31,11 +31,11 @@ namespace wServer.realm.worlds
             public int TreasureX, TreasureY;
             public bool HasGoldenRat;
             public float GoldenRatX, GoldenRatY;
-            public readonly List<int[]> RouteSpots = new List<int[]>();
-            public readonly List<int[]> PieceSpots = new List<int[]>();
-            public readonly List<Placed> Objects = new List<Placed>();
-            public readonly Dictionary<string, int> Kinds = new Dictionary<string, int>();
-            public readonly List<string> PieceNames = new List<string>();
+            public List<int[]> RouteSpots { get; } = new List<int[]>();
+            public List<int[]> PieceSpots { get; } = new List<int[]>();
+            public List<Placed> Objects { get; } = new List<Placed>();
+            public Dictionary<string, int> Kinds { get; } = new Dictionary<string, int>();
+            public List<string> PieceNames { get; } = new List<string>();
         }
 
         private sealed class Door
@@ -471,4 +471,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

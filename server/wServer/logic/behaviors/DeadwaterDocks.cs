@@ -561,7 +561,7 @@ namespace wServer.logic.behaviors
             var enemy = host as Enemy;
             if (enemy == null || host.HasConditionEffect(ConditionEffects.Paralyzed)) return;
             float cx = enemy.SpawnPoint.X, cy = enemy.SpawnPoint.Y;
-            double angle = host.X == cx && host.Y == cy ? 0 : Math.Atan2(host.Y - cy, host.X - cx);
+            double angle = host.X.CompareTo(cx) == 0 && host.Y.CompareTo(cy) == 0 ? 0 : Math.Atan2(host.Y - cy, host.X - cx);
             float step = host.GetSpeed(speed) * (time.thisTickTimes / 1000f);
             angle -= step / radius;
             var to = new Vector2(cx + (float)Math.Cos(angle) * radius, cy + (float)Math.Sin(angle) * radius) - new Vector2(host.X, host.Y);
@@ -778,4 +778,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

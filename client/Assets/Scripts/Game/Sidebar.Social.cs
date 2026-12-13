@@ -764,6 +764,15 @@ namespace ExaltedSanctum.Game
             float h = TmpGui.CalcHeight(body, shown, area.width - 12);
             if (area.Contains(mouse) && e.type == EventType.Repaint) boardScroll -= Input.mouseScrollDelta.y * 24f;
             boardScroll = boardEditing ? Mathf.Max(0f, h - area.height + 12f) : Mathf.Clamp(boardScroll, 0f, Mathf.Max(0f, h - area.height + 12f));
+            float boardMax = Mathf.Max(0f, h - area.height + 12f);
+            if (boardMax > 0f)
+            {
+                var track = new Rect(area.xMax - 5f, area.y, 5f, area.height);
+                float hl = Mathf.Max(10f, track.height * area.height / (h + 12f));
+                if (!boardEditing) boardScroll = ScrollDrag.Update("guild.board", track, ScrollDrag.Handle(track, hl, boardScroll, boardMax, true), boardScroll, boardMax, area.height, true, mouse);
+                var grip = ScrollDrag.Handle(track, hl, boardScroll, boardMax, true);
+                if (e.type == EventType.Repaint) Fill(grip, ScrollDrag.Tint("guild.board", grip, true, mouse));
+            }
             GUI.BeginClip(area);
             TmpGui.Label(new Rect(6, 6 - boardScroll, area.width - 12, h), shown, new GUIStyle(body) { normal = { textColor = Grey } });
             GUI.EndClip();
@@ -942,4 +951,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

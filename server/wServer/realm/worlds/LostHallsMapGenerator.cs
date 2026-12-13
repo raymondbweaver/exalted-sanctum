@@ -26,7 +26,7 @@ namespace wServer.realm.worlds
             public int Branch = -1;
             public string Group;
             public RoomPrefab Prefab;
-            public readonly List<char> Doors = new List<char>();
+            public List<char> Doors { get; } = new List<char>();
             public int MidX { get { return X + Size / 2; } }
             public int MidY { get { return Y + Size / 2; } }
         }
@@ -37,18 +37,18 @@ namespace wServer.realm.worlds
             public bool Loop;
             public char BossFacing;
             public Room Spawn, DefenderRoom, Treasure;
-            public readonly List<Room> Rooms = new List<Room>();
-            public readonly List<Room> Main = new List<Room>();
-            public readonly List<List<Room>> Branches = new List<List<Room>>();
+            public List<Room> Rooms { get; } = new List<Room>();
+            public List<Room> Main { get; } = new List<Room>();
+            public List<List<Room>> Branches { get; } = new List<List<Room>>();
             public int SpawnX, SpawnY, DefenderX, DefenderY, ColossusX, ColossusY, TitanX, TitanY, CultX, CultY;
-            public readonly List<int[]> SpawnPillars = new List<int[]>();
-            public readonly Dictionary<char, List<int[]>> SpawnWalls = new Dictionary<char, List<int[]>>();
-            public readonly List<int[]> BossDoor = new List<int[]>();
-            public readonly List<int[]> BossSeal = new List<int[]>();
-            public readonly List<int[]> Statues = new List<int[]>();
-            public readonly List<int[]> FlamePots = new List<int[]>();
-            public readonly Dictionary<string, int> EnemyCounts = new Dictionary<string, int>();
-            public readonly List<int[]> Edges = new List<int[]>();
+            public List<int[]> SpawnPillars { get; } = new List<int[]>();
+            public Dictionary<char, List<int[]>> SpawnWalls { get; } = new Dictionary<char, List<int[]>>();
+            public List<int[]> BossDoor { get; } = new List<int[]>();
+            public List<int[]> BossSeal { get; } = new List<int[]>();
+            public List<int[]> Statues { get; } = new List<int[]>();
+            public List<int[]> FlamePots { get; } = new List<int[]>();
+            public Dictionary<string, int> EnemyCounts { get; } = new Dictionary<string, int>();
+            public List<int[]> Edges { get; } = new List<int[]>();
         }
 
         private static readonly int[] DX = { 0, 1, 0, -1 }, DY = { -1, 0, 1, 0 };
@@ -575,7 +575,7 @@ namespace wServer.realm.worlds
             return new[] { x, y };
         }
 
-        public static readonly int[][] SealLayers = BuildSeal();
+        public static int[][] SealLayers { get; } = BuildSeal();
 
         private static int[][] BuildSeal()
         {
@@ -644,4 +644,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

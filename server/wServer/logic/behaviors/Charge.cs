@@ -31,7 +31,7 @@ namespace wServer.logic.behaviors
                 if (s.Direction == Vector2.Zero)
                 {
                     var player = host.GetNearestEntity(range, null);
-                    if (player != null && player.X != host.X && player.Y != host.Y)
+                    if (player != null && player.X.CompareTo(host.X) != 0 && player.Y.CompareTo(host.Y) != 0)
                     {
                         s.Direction = new Vector2(player.X - host.X, player.Y - host.Y);
                         float d = s.Direction.Length();
@@ -67,4 +67,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

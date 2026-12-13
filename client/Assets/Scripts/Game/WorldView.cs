@@ -1996,7 +1996,7 @@ namespace ExaltedSanctum.Game
             if (player != null) UpdateSight(player.Position);
             UpdateMiniTexture();
             PerfMark(3);
-            if (wallsDirty || wallsYaw != Yaw) RefreshWalls();
+            if (wallsDirty || wallsYaw.CompareTo(Yaw) != 0) RefreshWalls();
             drawShadows = Options.Bool("drawShadows", true);
             hidePlayers = Options.Bool("hidePlayers", false);
             PerfMark(4);
@@ -2030,7 +2030,7 @@ namespace ExaltedSanctum.Game
         }
 
         public sealed class Balloon { public WorldObject Owner; public string Text, Sprite; public Color Ink; public float Until; }
-        public readonly List<Balloon> Balloons = new List<Balloon>();
+        public List<Balloon> Balloons { get; } = new List<Balloon>();
 
         private void ShopBalloon(WorldObject shop)
         {
@@ -2157,7 +2157,7 @@ namespace ExaltedSanctum.Game
                     if (now <= st.Next[i]) continue;
                     int start = st.Next[i];
                     st.Next[i] = NextStart(defs[i], now);
-                    if (defs[i].Prob != 1f && Random.value > defs[i].Prob) continue;
+                    if (defs[i].Prob.CompareTo(1f) != 0 && Random.value > defs[i].Prob) continue;
                     st.Running = i; st.FrameId = 0; st.FrameStart = start; st.HasFrame = false;
                     showing = RunningFrame(o, defs[i], now);
                     if (!showing) st.Running = -1;
@@ -2275,9 +2275,13 @@ namespace ExaltedSanctum.Game
 
         private static int TexelScale(Sprite sp) { return Mathf.Max(1, Mathf.RoundToInt(sp.pixelsPerUnit / 8f)); }
 
-        private static Material SpriteMaterial(Sprite sp)
+        private static Material SpriteMaterial(Sprite sp) { return SpriteMaterial(TexelScale(sp)); }
+
+        internal static Material ShotMaterial { get { return SpriteMaterial(1); } }
+
+        private static Material SpriteMaterial(int scale)
         {
-            int scale = TexelScale(sp), key = scale;
+            int key = scale;
             Material m;
             if (spriteMaterials.TryGetValue(key, out m)) return m;
             var shader = Shader.Find("ExaltedSanctum/Sprite Outline");
@@ -2539,7 +2543,7 @@ namespace ExaltedSanctum.Game
 
         private static void PlaceAt(WorldObject o, Vector3 pos, Transform t = null)
         {
-            if (!OldPlace && pos.x == o.PlacedAt.x && pos.y == o.PlacedAt.y && pos.z == o.PlacedAt.z) return;
+            if (!OldPlace && pos.x.CompareTo(o.PlacedAt.x) == 0 && pos.y.CompareTo(o.PlacedAt.y) == 0 && pos.z.CompareTo(o.PlacedAt.z) == 0) return;
             (t != null ? t : o.Go.transform).position = pos; o.PlacedAt = pos;
         }
 
@@ -2564,7 +2568,7 @@ namespace ExaltedSanctum.Game
             if (o.Info != null)
             {
                 var scale = Vector3.one * ObjectScale(o) * pop * SpriteUnit;
-                if (OldPlace || scale.x != o.PlacedScale) { t.localScale = scale; o.PlacedScale = scale.x; }
+                if (OldPlace || scale.x.CompareTo(o.PlacedScale) != 0) { t.localScale = scale; o.PlacedScale = scale.x; }
             }
             bool hall = Hallucinating && o.Info != null && (o.Info.IsEnemy || o.Info.IsPlayer) && !o.IsSelf;
             if (hall) { if (Current != null) Current.Hallucinate(o); }
@@ -2617,13 +2621,13 @@ namespace ExaltedSanctum.Game
                 if (!o.ColorFlashing) { o.Renderer.SetPropertyBlock(null); o.LookApplied = false; }
             }
             if (!o.LookApplied && o.Info != null && (o.Info.NoGlow || o.Info.NoOutline || o.ShockShown || o.StyleShown != 0 || o.GreyShown) && !o.ColorFlashing) ApplyLook(o);
-            if (!hall && !pulsing && alpha != o.Alpha)
+            if (!hall && !pulsing && alpha.CompareTo(o.Alpha) != 0)
             {
                 o.Alpha = alpha;
                 o.Renderer.color = new Color(1f, 1f, 1f, alpha);
                 if (o.Shadow != null) o.Shadow.color = new Color(o.ShadowBase.r, o.ShadowBase.g, o.ShadowBase.b, alpha);
             }
-            bool turned = OldPlace || o.PlacedYaw != Yaw;
+            bool turned = OldPlace || o.PlacedYaw.CompareTo(Yaw) != 0;
             if (turned) { t.rotation = CamRotation; o.PlacedYaw = Yaw; }
             int depth = DepthOrder(pos);
             int order = o.Info != null && o.Info.DrawUnder ? UnderOrder + depth / 8 : depth + (o.Info != null && o.Info.RenderPriority != 0 ? Mathf.RoundToInt(o.Info.RenderPriority * priorityStep) : 0);
@@ -2635,7 +2639,7 @@ namespace ExaltedSanctum.Game
             bool isPlayer = o.Info != null && o.Info.IsPlayer, show = !isPlayer || (!arriving && (o.IsSelf || !hidePlayers));
             if (o.Shadow != null)
             {
-                if (turned || at.x != o.ShadowAt.x || at.y != o.ShadowAt.y)
+                if (turned || at.x.CompareTo(o.ShadowAt.x) != 0 || at.y.CompareTo(o.ShadowAt.y) != 0)
                 {
                     o.Shadow.transform.SetPositionAndRotation(at, Quaternion.Euler(0f, 0f, Yaw));
                     o.ShadowAt = at;
@@ -2653,4 +2657,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

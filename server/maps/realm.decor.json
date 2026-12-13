@@ -1,5 +1,5 @@
 {
- "about": "The Realm's strewn decorations per biome and ground, each walk counted alone (#1586); written by tools/PcapDecode/realm_decor_table.py, do not edit. The world server rolls them when it builds a Realm.",
+ "about": "The Realm's strewn decorations per biome and ground, each walk counted alone; written by tools/PcapDecode/realm_decor_table.py, do not edit. The world server rolls them when it builds a Realm.",
  "walks": [
   "beach_walk_1.json",
   "beach_walk_2.json",

@@ -17,8 +17,8 @@ namespace wServer.realm.worlds
             public int BossVariant, BossX, BossY;
             public int BoulderX, BoulderTop, BoulderBottom;
             public readonly int[] HallLengths = new int[7];
-            public readonly Dictionary<string, int[]> Rooms = new Dictionary<string, int[]>();
-            public readonly Dictionary<string, int> EnemySet = new Dictionary<string, int>();
+            public Dictionary<string, int[]> Rooms { get; } = new Dictionary<string, int[]>();
+            public Dictionary<string, int> EnemySet { get; } = new Dictionary<string, int>();
             public int Enemies, Pots, FlameTraps, LogTraps;
         }
 
@@ -118,4 +118,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

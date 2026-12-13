@@ -2,6 +2,8 @@
 using System.Collections;
 using System.Collections.Generic;
 
+namespace db
+{
 public class ReadOnlyDictionary<TKey, TValue> : IDictionary<TKey, TValue>
 {
     private readonly IDictionary<TKey, TValue> _dictionary;
@@ -123,4 +125,5 @@ public class ReadOnlyDictionary<TKey, TValue> : IDictionary<TKey, TValue>
         return new NotSupportedException("This dictionary is read-only");
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+}
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

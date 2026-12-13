@@ -180,7 +180,7 @@ namespace ExaltedSanctum.UI
                         Selectable(t, f);
                         t.toggleTransition = (Toggle.ToggleTransition)Int(f, "toggleTransition", 1);
                         t.isOn = Int(f, "IsOn", 1) == 1;
-                        Link<Graphic>(Get(f, "graphic"), g => { t.graphic = g; t.isOn = t.isOn; });
+                        Link<Graphic>(Get(f, "graphic"), g => t.graphic = g);
                         Link<ToggleGroup>(Get(f, "Group"), g => t.group = g);
                         break;
                     }
@@ -397,4 +397,4 @@ namespace ExaltedSanctum.UI
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

@@ -217,8 +217,9 @@ namespace wServer.realm.entities
 
             float taken = statsMgr.GetPlayerDamage(dmg, noDef);
             dmg = taken > 0 ? Math.Max(1, (int)taken) : 0;
-            if (shot != null && dmg > 0 && (shot.CurrentHealthDamage > 0 || shot.MaxHealthDamage > 0))
-                dmg += (int)((ShotRoll.Taken(dmg, HP, Stats[0] + Boost[0], shot.CurrentHealthDamage, shot.MaxHealthDamage, 1f) - dmg) * DamageTakenMult);
+            float curShare = (shot != null ? shot.CurrentHealthDamage : 0f) + DungeonCurrentHealthShare(chr), maxShare = shot != null ? shot.MaxHealthDamage : 0f;
+            if (dmg > 0 && (curShare > 0 || maxShare > 0))
+                dmg += (int)((ShotRoll.Taken(dmg, HP, Stats[0] + Boost[0], curShare, maxShare, 1f) - dmg) * DamageTakenMult);
             if (chr is Player && dmg > 0)
                 dmg = Math.Max(1, (int)(dmg * pvpReduction));
             if (!HasConditionEffect(ConditionEffects.Invulnerable))
@@ -261,6 +262,7 @@ namespace wServer.realm.entities
 
         internal void Leech(int amount)
         {
+            amount = DungeonHeal(amount);
             int newHp = Math.Min(Stats[0] + Boost[0], HP + amount);
             if (amount <= 0 || newHp <= HP || HP <= 0 || Owner == null || !CanBeHealed) return;
             Owner.BroadcastPacket(new NotificationPacket { Color = new ARGB(0xff00ff00), ObjectId = Id, Text = "+ " + (newHp - HP) }, null);
@@ -439,6 +441,7 @@ namespace wServer.realm.entities
             AddRelativeBoosts();
             AddTimedBoosts();
             AddExaltationBoosts();
+            AddDungeonModBoosts();
             AddRitualBoost();
             if (Stats != null)
             {
@@ -530,6 +533,7 @@ namespace wServer.realm.entities
             SetNewbiePeriod();
 
             base.Init(owner);
+            TakeDungeonModStats();
             int grace = EntryGraceMs(owner);
             if (grace > 0) ArrivalGrace(grace);
             tiles = new SentTiles(owner.Map.Width, owner.Map.Height);
@@ -667,7 +671,7 @@ namespace wServer.realm.entities
                 hpRegenCounter = 0;
             else
             {
-                hpRegenCounter += statsMgr.GetHPRegen() * time.thisTickTimes / 1000f;
+                hpRegenCounter += statsMgr.GetHPRegen() * DungeonRegen(true) * time.thisTickTimes / 1000f;
                 var regen = (int)hpRegenCounter;
                 if (regen > 0)
                 {
@@ -686,7 +690,7 @@ namespace wServer.realm.entities
                 mpRegenCounter = 0;
             else
             {
-                mpRegenCounter += statsMgr.GetMPRegen() * time.thisTickTimes / 1000f;
+                mpRegenCounter += statsMgr.GetMPRegen() * DungeonRegen(false) * time.thisTickTimes / 1000f;
                 var regen = (int)mpRegenCounter;
                 if (regen > 0)
                 {
@@ -970,4 +974,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

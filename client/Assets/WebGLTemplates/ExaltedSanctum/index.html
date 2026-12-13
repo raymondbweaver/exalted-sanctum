@@ -18,19 +18,11 @@
   <div id="loading">Loading {{{ PRODUCT_NAME }}} {{{ PRODUCT_VERSION }}}<div id="bar"><div id="fill"></div></div></div>
   <div id="failed"></div>
   <script>
-    // Unity's audio asks a clip's length and metadata as it creates it, before the browser has decoded it, and logs these two lines for
-    // every sound (about 400 at start, #2204); it plays the clip once the decode is done, so they say nothing
     (function () {
       var log = console.log, quiet = { "Trying to get length of sound which is not loaded yet.": 1, "Trying to get metadata of sound which is not loaded.": 1 };
       console.log = function (m) { if (arguments.length === 1 && quiet[m]) return; return log.apply(console, arguments); };
     })();
     var canvas = document.querySelector("#unity-canvas");
-    // The canvas's own pixels (#2217). Drawn at CSS pixels, a scaled screen (Windows at 150 or 200%) has the browser stretch the
-    // picture with filtering: the pixel art blurs, and smears while walking. So each canvas pixel covers a whole number k of the
-    // screen's pixels, stretched nearest-neighbour. The game picks the mode in Options > Video (VideoSettings.RenderScale, through
-    // Plugins/WebGL/EsPage.jslib): 0 Sharp, k the screen's scale rounded up, so never more pixels than the CSS size (the cheapest,
-    // for weak GPUs); 1 Full Detail, k = 1, the screen's own pixels (2.25 times the CSS size at 150%); 2 Smooth, the CSS size
-    // stretched with filtering, as the build drew before.
     var renderMode = 0;
     window.esCanvasScale = 1;
     function fitCanvas() {
@@ -42,7 +34,6 @@
         canvas.style.width = "100%"; canvas.style.height = "100%"; canvas.style.imageRendering = "auto";
       } else {
         k = renderMode == 1 || ratio <= 1 ? 1 : Math.ceil(ratio - 0.001);
-        // rounded down: clientWidth is whole CSS pixels, so 1707 at 150% would ask 2561 of a 2560-pixel screen
         var devW = Math.floor(cssW * ratio + 0.01), devH = Math.floor(cssH * ratio + 0.01);
         w = Math.max(1, Math.floor(devW / k)); h = Math.max(1, Math.floor(devH / k));
         canvas.style.width = (w * k / ratio) + "px"; canvas.style.height = (h * k / ratio) + "px";
@@ -52,7 +43,6 @@
       if (canvas.height != h) canvas.height = h;
       window.esCanvasScale = k;
     }
-    // a window moved to a screen with another scale, or the page zoomed, changes the ratio without always resizing the page
     var ratioQuery = null;
     function watchRatio() {
       if (ratioQuery) ratioQuery.removeEventListener("change", ratioChanged);
@@ -78,9 +68,8 @@
       companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
       productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
       productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
-      matchWebGLToCanvasSize: false, // the page sizes the canvas's pixels itself (fitCanvas)
-      autoSyncPersistentDataPath: true, // the data cache and the options are kept in the browser as they change
-      // the hashed Build files may be kept; StreamingAssets (the web archive) is asked again, so a new build is never mixed with an old one
+      matchWebGLToCanvasSize: false,
+      autoSyncPersistentDataPath: true,
       cacheControl: function (url) { return url.indexOf("/Build/") >= 0 ? "immutable" : "must-revalidate"; }
     };
     var script = document.createElement("script");
@@ -102,4 +91,4 @@
   </script>
 </body>
 </html>
-<!-- Last modified by raymond at 11:41 AM EST December 8th, 2026 -->
+<!-- Last modified by raymond at 9:22 AM EST December 13th, 2026 -->

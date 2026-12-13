@@ -61,17 +61,7 @@
   <!--@exalt Object id="Slime Rogue" type="0x2347" from="skins" sha="762550a1" -->
   <!--@exalt Object id="Slime Warrior" type="0x2348" from="skins" sha="2b86e8a5" -->
   <!--@exalt Object id="Puppet Master" type="0x744a" from="skins" sha="5402b240" -->
-  <Object type="0x744b" id="Jester">
-    <Skin />
-    <Class>Skin</Class>
-    <ItemTier>2</ItemTier>
-    <AnimatedTexture>
-      <File>playerskins</File>
-      <Index>73</Index>
-    </AnimatedTexture>
-    <PlayerClassType>0x0324</PlayerClassType>
-    <UnlockSpecial>Drops in The Puppet Master's Theatre. Sprite Credits: Thq32df and ViciousTwo </UnlockSpecial>
-  </Object>
+  <!--@exalt Object id="Jester" type="0x744b" from="skins" sha="26890ac8" -->
   <!--@exalt Object id="Ghost Huntress" type="0x745D" from="skins" sha="804b5f37" -->
   <!--@exalt Object id="Skeleton Warrior" type="0x745E" from="skins" sha="1e3b7c58" -->
   <!--@exalt Object id="Infected Assassin" type="0x745F" from="skins" sha="cdad4b23" -->
@@ -1473,11 +1463,15 @@
   <!--@exalt Object id="Tiramisu Queen Mystic" type="0x9E2B" from="skins" sha="73efcdda" -->
   <!--@exalt Object id="Skeletosaur Druid Set Skin" type="0xF99A" from="skins" sha="0463048b" -->
   <!--@exalt Object id="Mini Skeletosaur Druid" type="0x9E41" from="skins" sha="1d4ea148" -->
+  <!--@exalt Object id="Grove Keeper Druid" type="0x8ef2" from="skins" sha="537552ec" -->
+  <!--@exalt Object id="Leap Frog Kensei" type="0x8ef9" from="skins" sha="1da210f7" -->
   <!--@exalt Object id="Cursed Paladin" type="0x9E43" from="skins" sha="8de769e8" -->
   <!--@exalt Object id="Snake Flower Kensei" type="0x9E45" from="skins" sha="d27161c1" -->
   <!--@exalt Object id="Tiramisu King Knight" type="0x9E47" from="skins" sha="f526cfd6" -->
   <!--@exalt Object id="Mollusk Wizard" type="0x9E4C" from="skins" sha="dbd14707" -->
   <!--@exalt Object id="Snake Dancer Mystic" type="0x9E58" from="skins" sha="065627f7" -->
   <!--@exalt Object id="Last Breath Thessal" type="0x9E71" from="skins" sha="3c202bd7" -->
+  <!--@exalt Object id="Frost Vial Assassin" type="0xFD8B" from="skins" sha="989e42bd" -->
+  <!--@exalt Object id="Winter Bell Necromancer" type="0xFD8D" from="skins" sha="dac763b2" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 9:22 AM EST December 13th, 2026 -->

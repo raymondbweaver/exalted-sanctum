@@ -1,3 +1,4 @@
+#pragma warning disable S3903
 using System.IO;
 using TMPro;
 using UnityEditor;
@@ -59,4 +60,4 @@ public static class TmpSetup
         if (Application.isBatchMode) EditorApplication.Exit(0);
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

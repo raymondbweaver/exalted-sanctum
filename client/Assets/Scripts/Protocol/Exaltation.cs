@@ -119,14 +119,14 @@ namespace ExaltedSanctum.Protocol
     {
         public string Id = "", Name = "";
         public int Index, Bonus = 1, ExaltStat;
-        public readonly List<ExaltationDungeon> Dungeons = new List<ExaltationDungeon>();
+        public List<ExaltationDungeon> Dungeons { get; } = new List<ExaltationDungeon>();
     }
 
     public sealed class ExaltationTable
     {
         public int[] Thresholds = { 5, 15, 30, 50, 75 };
         public readonly ExaltationStat[] Stats = new ExaltationStat[Exaltation.StatCount];
-        public readonly List<ExaltationReward> Rewards = new List<ExaltationReward>();
+        public List<ExaltationReward> Rewards { get; } = new List<ExaltationReward>();
         public string ClassSkin = "Exalted {0}";
 
         public static ExaltationTable Parse(XElement root)
@@ -205,4 +205,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

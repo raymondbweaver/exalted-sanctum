@@ -374,7 +374,7 @@ namespace ExaltedSanctum.Game
     public sealed class EquipmentSetInfo
     {
         public string Name;
-        public readonly HashSet<int> Pieces = new HashSet<int>();
+        public HashSet<int> Pieces { get; } = new HashSet<int>();
         public readonly List<KeyValuePair<int, int>>[] Tiers = { new List<KeyValuePair<int, int>>(), new List<KeyValuePair<int, int>>(), new List<KeyValuePair<int, int>>() };
     }
 
@@ -387,21 +387,21 @@ namespace ExaltedSanctum.Game
     public sealed partial class GameData
     {
         public int KeyStars = ExaltedSanctum.Protocol.StarRule.FromData;
-        public readonly Dictionary<int, ObjectInfo> Objects = new Dictionary<int, ObjectInfo>();
-        public readonly Dictionary<string, ObjectInfo> ObjectsById = new Dictionary<string, ObjectInfo>();
-        public readonly Dictionary<int, GroundInfo> Grounds = new Dictionary<int, GroundInfo>();
-        public readonly Dictionary<int, EquipmentSetInfo> SetOfItem = new Dictionary<int, EquipmentSetInfo>();
-        public readonly Dictionary<int, int> SetSkinColors = new Dictionary<int, int>();
+        public Dictionary<int, ObjectInfo> Objects { get; } = new Dictionary<int, ObjectInfo>();
+        public Dictionary<string, ObjectInfo> ObjectsById { get; } = new Dictionary<string, ObjectInfo>();
+        public Dictionary<int, GroundInfo> Grounds { get; } = new Dictionary<int, GroundInfo>();
+        public Dictionary<int, EquipmentSetInfo> SetOfItem { get; } = new Dictionary<int, EquipmentSetInfo>();
+        public Dictionary<int, int> SetSkinColors { get; } = new Dictionary<int, int>();
         public ExaltedSanctum.Protocol.ExaltationTable Exaltations = new ExaltedSanctum.Protocol.ExaltationTable();
-        public readonly Dictionary<int, ItemExtraInfo> ItemExtras = new Dictionary<int, ItemExtraInfo>();
-        public readonly Dictionary<string, XElement> HelperDialogs = new Dictionary<string, XElement>();
-        public readonly Dictionary<int, ExaltedSanctum.Protocol.ForgeRecipe> Forge = new Dictionary<int, ExaltedSanctum.Protocol.ForgeRecipe>();
+        public Dictionary<int, ItemExtraInfo> ItemExtras { get; } = new Dictionary<int, ItemExtraInfo>();
+        public Dictionary<string, XElement> HelperDialogs { get; } = new Dictionary<string, XElement>();
+        public Dictionary<int, ExaltedSanctum.Protocol.ForgeRecipe> Forge { get; } = new Dictionary<int, ExaltedSanctum.Protocol.ForgeRecipe>();
         public ExaltedSanctum.Protocol.ForgeSettings ForgeSettings = new ExaltedSanctum.Protocol.ForgeSettings();
         public readonly ExaltedSanctum.Protocol.EnchantTable Enchant = new ExaltedSanctum.Protocol.EnchantTable();
-        public readonly Dictionary<int, string> PetAbilities = new Dictionary<int, string>();
-        public readonly List<int> SkinOrder = new List<int>();
-        public readonly List<WardrobeEntry> WardrobeTitles = new List<WardrobeEntry>();
-        public readonly List<WardrobeEntry> WardrobeGravestones = new List<WardrobeEntry>();
+        public Dictionary<int, string> PetAbilities { get; } = new Dictionary<int, string>();
+        public List<int> SkinOrder { get; } = new List<int>();
+        public List<WardrobeEntry> WardrobeTitles { get; } = new List<WardrobeEntry>();
+        public List<WardrobeEntry> WardrobeGravestones { get; } = new List<WardrobeEntry>();
         public readonly ExaltedSanctum.Protocol.EntranceTable Entrances = new ExaltedSanctum.Protocol.EntranceTable();
         public readonly ExaltedSanctum.Protocol.SkinPriceTable SkinPrices = new ExaltedSanctum.Protocol.SkinPriceTable();
         public readonly ExaltedSanctum.Protocol.EmotePriceTable EmotePrices = new ExaltedSanctum.Protocol.EmotePriceTable();
@@ -654,7 +654,7 @@ namespace ExaltedSanctum.Game
                     Rarity = (string)o.Element("Rarity"),
                     DefaultSkin = (string)o.Element("DefaultSkin"),
                     Group = (string)o.Element("Group"),
-                    PetObtain = o.Element("BasicPet") != null ? 0 : o.Element("NoHatchOrFuse") != null ? 2 : 1,
+                    PetObtain = o.Element("NoHatchOrFuse") != null ? 2 : o.Element("BasicPet") != null ? 0 : 1,
                     Texture = ReadTexture(o),
                     Scale = ReadFloat(o.Element("Size"), 100f) / 100f,
                     Static = o.Element("Static") != null,
@@ -1310,4 +1310,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

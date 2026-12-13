@@ -39,7 +39,7 @@ namespace wServer.logic.behaviors
 
         internal static void Waves(Entity host, int id, double cx, double cy, int holeWidth, RealmTime time, Random random)
         {
-            if ((float) cx == host.X && (float) cy == host.Y)
+            if (((float)cx).CompareTo(host.X) == 0 && ((float)cy).CompareTo(host.Y) == 0)
             {
                 ShotStart.Fire(host, host.ObjectDesc.ProjectileById(id), c => WavesAt(host, id, c.X, c.Y, holeWidth, time, random));
                 return;
@@ -582,4 +582,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

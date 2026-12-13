@@ -20,8 +20,8 @@ namespace wServer.realm.worlds
             public bool Treasure, TreasureDeadEnd, TreasureOnRoute;
             public int SpawnX, SpawnY, BossX, BossY, LampX = -1, LampY = -1;
             public string BossPiece;
-            public readonly List<int[]> RoomSpots = new List<int[]>();
-            public readonly List<string> Pieces = new List<string>();
+            public List<int[]> RoomSpots { get; } = new List<int[]>();
+            public List<string> Pieces { get; } = new List<string>();
         }
 
         public static JmMap Generate(int seed, out Summary summary, bool? treasure = null)
@@ -252,4 +252,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

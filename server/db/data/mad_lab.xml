@@ -86,17 +86,12 @@
   </Object>
 
   <Object type="0x0997" id="Mad Gas Controller">
-    <Class>Character</Class>
-    <Enemy />
+    <Class>GameObject</Class>
     <Texture>
-      <File>invisible</File><Index>0</Index>
+      <File>invisible</File>
+      <Index>0</Index>
     </Texture>
-    <NoMiniMap />
-    <MaxHitPoints>10</MaxHitPoints>
     <Size>0</Size>
-
-    <StasisImmune />
-
   </Object>
 
   <Object type="0x0993" id="Red Gas Spawner UL">
@@ -581,16 +576,13 @@
   </Object>
 
   <Object type="0x0992" id="Mad Lab Open Wall">
+    <Class>GameObject</Class>
     <DisplayId>Horrific Creation</DisplayId>
-    <Class>Character</Class>
-    <Enemy />
     <Texture>
-      <File>invisible</File><Index>0</Index>
+      <File>invisible</File>
+      <Index>0</Index>
     </Texture>
-    <NoMiniMap />
     <Size>0</Size>
-    <StasisImmune />
-
   </Object>
 
   <Object type="0x1e19" id="Horrific Creation Summoner">
@@ -1287,4 +1279,4 @@
   </Object>
 
 </Objects>
-<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 9:22 AM EST December 13th, 2026 -->

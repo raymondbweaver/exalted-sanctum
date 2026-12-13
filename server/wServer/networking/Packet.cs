@@ -151,7 +151,7 @@ namespace wServer.networking
 
     public sealed class PacketBuffer
     {
-        public readonly byte[] Array;
+        public byte[] Array { get; }
         public readonly MemoryStream Stream;
         public readonly NWriter Writer;
 
@@ -184,4 +184,4 @@ namespace wServer.networking
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

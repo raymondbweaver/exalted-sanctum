@@ -73,10 +73,9 @@ namespace server.account
                         {
                             if (db.Register(NameValueCollection["newGUID"], NameValueCollection["newPassword"], email, false) != null)
                                 status = Encoding.UTF8.GetBytes("<Success />");
-                            else if (db.HasUuid(NameValueCollection["newGUID"]))
-                                status = Encoding.UTF8.GetBytes("<Error>Duplicate username</Error>");
                             else
-                                status = Encoding.UTF8.GetBytes("<Error>Internal Error</Error>");
+                                status = Encoding.UTF8.GetBytes(db.HasUuid(NameValueCollection["newGUID"])
+                                    ? "<Error>Duplicate username</Error>" : "<Error>Internal Error</Error>");
                         }
                     }
                 }
@@ -85,4 +84,4 @@ namespace server.account
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

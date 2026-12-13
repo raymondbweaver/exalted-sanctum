@@ -575,7 +575,7 @@ namespace wServer.realm.worlds
             public const int MaxChests = 31;
             public const float Range = 1f;
 
-            public readonly List<VaultChest> Chests;
+            public List<VaultChest> Chests { get; }
             private readonly string[] saved;
 
             public VaultStorage(RealmManager manager, List<VaultChest> chests, Func<ushort, Item> item)
@@ -638,4 +638,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

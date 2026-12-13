@@ -13,6 +13,12 @@ namespace ExaltedSanctum.Game
 
         public static bool Busy(string key) { return held == key; }
 
+        public static Color32 Tint(string key, Rect handle, bool vertical, Vector2 mouse)
+        {
+            if (held == key && !paging) return new Color32(0xC8, 0xC8, 0xC8, 255);
+            return held == null && Grip(handle, vertical).Contains(mouse) ? new Color32(0xF5, 0xF5, 0xF5, 255) : new Color32(0x66, 0x66, 0x66, 255);
+        }
+
         public static Rect Handle(Rect track, float len, float scroll, float max, bool vertical)
         {
             float f = max > 0f ? Mathf.Clamp01(scroll / max) : 0f;
@@ -82,4 +88,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

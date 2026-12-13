@@ -99,6 +99,12 @@ namespace wServer.realm.entities
 
         private long agedAt = -1;
 
+        internal void TakeClockFrom(StaticObject from)
+        {
+            HP = from.HP;
+            warned = from.warned;
+        }
+
         internal void Age(RealmTime time)
         {
             HP -= (int)(agedAt < 0 ? time.thisTickTimes : time.tickTimes - agedAt);
@@ -130,4 +136,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

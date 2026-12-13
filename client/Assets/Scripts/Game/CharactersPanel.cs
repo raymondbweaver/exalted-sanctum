@@ -132,7 +132,7 @@ namespace ExaltedSanctum.Game
                 else DrawBuySlot(r, abs, acc, hot);
             }
             GUI.EndGroup();
-            if (max > 0f) MenuUi.Fill(ScrollDrag.Handle(barTrack, hh, scroll, max, true), Color.white);
+            if (max > 0f) { var grip = ScrollDrag.Handle(barTrack, hh, scroll, max, true); MenuUi.Fill(grip, ScrollDrag.Tint("chars", grip, true, mouse)); }
             MenuUi.Image(new Rect(list.x + 1f, list.yMax - 16f, list.width - 2f, 16f), "scrollView_gradient_bottom");
             if (rows == 0) MenuUi.Text(new Rect(list.x, list.y + 10f, list.width, 20f), "No dead characters.", 16f, MenuUi.Grey, TextAnchor.MiddleCenter);
             if (Refreshing) Status = "Refreshing characters...";
@@ -386,4 +386,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

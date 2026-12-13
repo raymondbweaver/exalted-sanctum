@@ -17,7 +17,7 @@ namespace wServer.realm.worlds
         {
             public int Rooms, Halls, Enemies;
             public int SpawnX, SpawnY, BossX, BossY;
-            public readonly List<string> Names = new List<string>();
+            public List<string> Names { get; } = new List<string>();
         }
 
         private sealed class Room
@@ -291,4 +291,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

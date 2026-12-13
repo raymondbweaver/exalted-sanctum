@@ -10,7 +10,7 @@ namespace db
     {
         public readonly int[] Level = new int[Exaltation.StatCount];
         public readonly int[] Completions = new int[Exaltation.StatCount];
-        public readonly Dictionary<string, int>[] Bosses = Enumerable.Range(0, Exaltation.StatCount)
+        public Dictionary<string, int>[] Bosses { get; } = Enumerable.Range(0, Exaltation.StatCount)
             .Select(_ => new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)).ToArray();
 
         public string BossText(int stat)
@@ -118,4 +118,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

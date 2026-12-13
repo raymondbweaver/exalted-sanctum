@@ -10988,5 +10988,17 @@
         "sheetW":  0,
         "sheetH":  0,
         "facing":  "right"
+    },
+    {
+        "name":  "playerskins16Big18",
+        "file":  "playerskins16Big18Embed_.png",
+        "mask":  "playerskins16Big18MaskEmbed_.png",
+        "cellW":  18,
+        "cellH":  18,
+        "kind":  "char",
+        "sheetW":  126,
+        "sheetH":  54,
+        "facing":  "right",
+        "walkFrames":  3
     }
 ]

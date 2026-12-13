@@ -20,22 +20,23 @@ namespace wServer.realm.worlds
             public int Rooms, Halls, Enemies;
             public int SpawnX, SpawnY, BossX, BossY, KeeperX = -1, KeeperY = -1;
             public string WayOut;
-            public readonly List<int> BranchDepths = new List<int>();
-            public readonly List<string> RoomNames = new List<string>();
-            public readonly List<int[]> RoomSpots = new List<int[]>();
-            public readonly List<int[]> LabSeals = new List<int[]>();
-            public readonly List<int[]> SpawnSeals = new List<int[]>();
-            public readonly List<List<int[]>> SealRows = new List<List<int[]>>(), SealEnds = new List<List<int[]>>();
-            public readonly List<int[]> LabMouth = new List<int[]>();
-            public readonly List<int[]> BossRing = new List<int[]>();
-            public readonly List<int[]> Hives = new List<int[]>();
-            public readonly List<string> HiveNames = new List<string>();
-            public readonly List<int[]> Bridge = new List<int[]>();
+            public List<int> BranchDepths { get; } = new List<int>();
+            public List<string> RoomNames { get; } = new List<string>();
+            public List<int[]> RoomSpots { get; } = new List<int[]>();
+            public List<int[]> LabSeals { get; } = new List<int[]>();
+            public List<int[]> SpawnSeals { get; } = new List<int[]>();
+            public List<List<int[]>> SealRows { get; } = new List<List<int[]>>();
+            public List<List<int[]>> SealEnds { get; } = new List<List<int[]>>();
+            public List<int[]> LabMouth { get; } = new List<int[]>();
+            public List<int[]> BossRing { get; } = new List<int[]>();
+            public List<int[]> Hives { get; } = new List<int[]>();
+            public List<string> HiveNames { get; } = new List<string>();
+            public List<int[]> Bridge { get; } = new List<int[]>();
             public int[] BossBox;
             public int BridgeLane;
             public int WayRooms;
             public int[] LabBox;
-            public readonly Dictionary<string, int> EnemyCounts = new Dictionary<string, int>();
+            public Dictionary<string, int> EnemyCounts { get; } = new Dictionary<string, int>();
         }
 
         private sealed class Room
@@ -416,4 +417,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

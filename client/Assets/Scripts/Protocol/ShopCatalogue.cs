@@ -64,7 +64,7 @@ namespace ExaltedSanctum.Protocol
         public string Tier = "";
         public int Pool;
         public double Rate;
-        public readonly List<ShopItem> Items = new List<ShopItem>();
+        public List<ShopItem> Items { get; } = new List<ShopItem>();
     }
 
     public enum ShopKind { Item, Package, Box, Skin }
@@ -73,7 +73,7 @@ namespace ExaltedSanctum.Protocol
     {
         public string Id = "", Name = "";
         public ShopKind Kind;
-        public readonly List<string> Tabs = new List<string>();
+        public List<string> Tabs { get; } = new List<string>();
         public int Gold, Fame, Was;
         public bool Sale, New;
         public int Limit;
@@ -81,8 +81,8 @@ namespace ExaltedSanctum.Protocol
         public DateTime? Ends;
         public uint Color = 0x7a2bc2;
         public int Skin;
-        public readonly List<ShopItem> Items = new List<ShopItem>();
-        public readonly List<ShopReward> Rewards = new List<ShopReward>();
+        public List<ShopItem> Items { get; } = new List<ShopItem>();
+        public List<ShopReward> Rewards { get; } = new List<ShopReward>();
 
         public bool IsCard { get { return Kind == ShopKind.Package || Kind == ShopKind.Box; } }
         public int Picks { get { return Rewards.Count == 0 ? 0 : Rewards.Max(r => r.Pool) + 1; } }
@@ -112,10 +112,10 @@ namespace ExaltedSanctum.Protocol
 
     public sealed class ShopCatalogue
     {
-        public readonly List<ShopOffer> Offers = new List<ShopOffer>();
+        public List<ShopOffer> Offers { get; } = new List<ShopOffer>();
         private readonly Dictionary<string, ShopOffer> byId = new Dictionary<string, ShopOffer>(StringComparer.Ordinal);
         public string SkinsTab = "";
-        public readonly List<string> Problems = new List<string>();
+        public List<string> Problems { get; } = new List<string>();
 
         public ShopOffer Find(string id) { ShopOffer o; return id != null && byId.TryGetValue(id, out o) ? o : null; }
 
@@ -212,4 +212,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

@@ -19,7 +19,7 @@ namespace wServer.realm.worlds
         {
             public int Rooms, Walkways, Trees, Enemies, Portals;
             public int SpawnX, SpawnY, ArenaX, ArenaY;
-            public readonly List<string> Route = new List<string>();
+            public List<string> Route { get; } = new List<string>();
         }
 
         private enum Kind
@@ -262,4 +262,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

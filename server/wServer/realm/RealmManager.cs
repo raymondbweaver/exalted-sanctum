@@ -60,7 +60,7 @@ namespace wServer.realm
             "Squall", "Frontier", "Reverie", "Horizon", "Lumen", "Cronus", "Mesa", "Zephyr", "Meridian"
         };
 
-        public static readonly List<string> realmNames = new List<string>(AllRealmNames);
+        public static List<string> realmNames { get; } = new List<string>(AllRealmNames);
 
         public static bool IsRealmName(string name)
         {
@@ -69,9 +69,9 @@ namespace wServer.realm
 
         public static List<string> CurrentRealmNames = new List<string>();
 
-        public readonly ConcurrentDictionary<int, Client> Clients = new ConcurrentDictionary<int, Client>();
+        public ConcurrentDictionary<int, Client> Clients { get; } = new ConcurrentDictionary<int, Client>();
 
-        public readonly ConcurrentDictionary<int, World> Worlds = new ConcurrentDictionary<int, World>();
+        public ConcurrentDictionary<int, World> Worlds { get; } = new ConcurrentDictionary<int, World>();
         private Thread logic;
         private Thread network;
         private Thread save;
@@ -106,7 +106,7 @@ namespace wServer.realm
         public int TimeOut = 60;
         public int conTimes = 1;
 
-        public readonly ConcurrentDictionary<int, int> TransferTimes = new ConcurrentDictionary<int, int>();
+        public ConcurrentDictionary<int, int> TransferTimes { get; } = new ConcurrentDictionary<int, int>();
 
         public bool TryConnect(Client client)
         {
@@ -234,8 +234,10 @@ namespace wServer.realm
                 Worlds[World.NEXUS_ID] = fresh;
                 Worlds[0] = fresh;
                 Monitor.MoveTo(fresh);
+                int carried = fresh.TakeGroundFrom(old);
                 old.Retire();
-                log.InfoFormat("The Nexus changed: {0} players to move from the old one, now world {1}", old.Players.Count, old.Id);
+                log.InfoFormat("The Nexus changed: {0} players to move from the old one, now world {1}; {2} bags and opened portals carried over",
+                    old.Players.Count, old.Id, carried);
             });
         }
 
@@ -396,4 +398,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

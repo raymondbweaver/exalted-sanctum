@@ -321,7 +321,7 @@ namespace wServer.logic
                 {
                     int left = 0;
                     foreach (ushort kind in segments) left += host.CountEntity(30, kind);
-                    double tps = left == 0 && slow == fast ? slow : slow + (fast - slow) * Math.Max(0, max - left) / max;
+                    double tps = left == 0 && slow.CompareTo(fast) == 0 ? slow : slow + (fast - slow) * Math.Max(0, max - left) / max;
                     float dist = (float) (tps * time.thisTickTimes / 1000.0);
                     float ox = host.X, oy = host.Y;
                     host.ValidateAndMove(host.X + (float) (Math.Cos(s.Heading) * dist), host.Y + (float) (Math.Sin(s.Heading) * dist));
@@ -511,4 +511,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

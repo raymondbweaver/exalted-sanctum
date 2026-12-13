@@ -627,15 +627,17 @@ namespace wServer.logic.behaviors
     internal sealed class KaguyaRhythm : MvPhase
     {
         private const float CX = MoonlightVillage.CentreX, CY = MoonlightVillage.CentreY;
-        private Mv.Every streams, walls, stations, pulse, drift, beats, runners;
+        private Mv.Every streams, walls, stations, pulse, drift, beatsLine, beatsCross, runners;
         private Entity wheel4, wheel2, anchor, pulser;
         private double anchorDeg, anchorTo, station0;
 
-        private static readonly double[] LineOffsets = { 8, 2.23, 1.01, 5.4 };
+        private const int SweepFrom = 1000;
+        private readonly List<Entity> sweepX = new List<Entity>(), sweepY = new List<Entity>();
+        private double sweepAtX, sweepAtY;
 
         private sealed class Runner
         {
-            public double X, Y, Dx, Dy;
+            public double X, Y, Dx, Dy, Edge;
             public int Left;
         }
 
@@ -650,7 +652,8 @@ namespace wServer.logic.behaviors
             stations = new Mv.Every(5830, 8400);
             pulse = new Mv.Every(13700, 200);
             drift = new Mv.Every(6000);
-            beats = new Mv.Every(1300);
+            beatsLine = new Mv.Every(3600);
+            beatsCross = new Mv.Every(3600, 1000);
             runners = new Mv.Every(200);
             wheel4 = Helper("MV Pattern Helper 4", CX, CY);
             wheel2 = null;
@@ -659,6 +662,13 @@ namespace wServer.logic.behaviors
             var a = Mv.Around(CX, CY, 3, anchorDeg);
             anchor = Helper("MV Pattern Helper 1", a.X, a.Y);
             station0 = Mv.Random(0, 360);
+            sweepX.Clear(); sweepY.Clear();
+            sweepAtX = sweepAtY = 0;
+            foreach (var x in new[] { -8f, 8f })
+            {
+                foreach (var y in new[] { -10f, 10f }) Helper("MV Pattern Helper B", CX + x, CY + y);
+                foreach (var y in new[] { -10f, -3.3f, 3.3f, 10f }) Helper("MV Pattern Helper C", CX + x, CY + y);
+            }
         }
 
         public override void Tick(RealmTime time)
@@ -685,7 +695,9 @@ namespace wServer.logic.behaviors
                 C.After(2420, () => Rings(20, 183));
             }
             for (int n = pulse.Due(Ms); n > 0; n--) Mv.Volley(pulser, time, 2, 60, 6, Mv.Random(0, 360));
-            for (int n = beats.Due(Ms); n > 0; n--) Beat(beats.Count - n);
+            Sweep();
+            for (int n = beatsLine.Due(Ms); n > 0; n--) BeatLine(beatsLine.Count - n == 0);
+            for (int n = beatsCross.Due(Ms); n > 0; n--) BeatCross();
             for (int n = runners.Due(Ms); n > 0; n--) StepRunners(time);
         }
 
@@ -734,30 +746,55 @@ namespace wServer.logic.behaviors
                 Mv.Volley(e, C.Now, id, 1, 0, angle, new Position { X = e.X + (across ? 2.8f * i : 0), Y = e.Y + (across ? 0 : 2.8f * i) });
         }
 
-        private void Beat(int v)
+        private void Sweep()
         {
-            bool vertical = v % 2 == 0;
-            if (v % 4 == 1)
+            if (T < SweepFrom) return;
+            if (sweepX.Count == 0)
             {
-                AddPair(0, true);
-                AddPair(0, false, 7, 9);
-                return;
+                foreach (var y in new[] { -10f, 10f }) { var h = Helper("MV Pattern Helper A", CX, CY + y); if (h != null) sweepX.Add(h); }
+                foreach (var x in new[] { -8f, 8f }) { var h = Helper("MV Pattern Helper A", CX + x, CY); if (h != null) sweepY.Add(h); }
             }
-            double d = LineOffsets[Interregnum.Rand.Next(LineOffsets.Length)];
-            AddPair(d, vertical);
-            AddPair(-d, vertical);
+            double u = (T - SweepFrom) / 1000.0;
+            sweepAtX = KaguyaSonicProjection.Bounce(u, 2.8, -6.4, 7.0, -1);
+            sweepAtY = KaguyaSonicProjection.Bounce(u, 3.8, -3.3, 10, -1);
+            foreach (var h in sweepX) Mv.Place(h, new Position { X = CX + (float)sweepAtX, Y = h.Y });
+            foreach (var h in sweepY) Mv.Place(h, new Position { X = h.X, Y = CY + (float)sweepAtY });
         }
 
-        private void AddPair(double offset, bool vertical, double inner = 9, double outer = 11)
+        private void BeatLine(bool first)
         {
-            foreach (int side in new[] { 1, -1 })
+            if (first)
             {
-                double ox = vertical ? offset : side * inner, oy = vertical ? side * inner : offset;
-                double dx = vertical ? 0 : -side, dy = vertical ? -side : 0;
-                run.Add(new Runner { X = ox, Y = oy, Dx = dx, Dy = dy, Left = 13 });
-                double px = vertical ? offset : side * outer, py = vertical ? side * outer : offset;
-                run.Add(new Runner { X = px, Y = py, Dx = -dx, Dy = -dy, Left = 4 });
+                foreach (double x in new[] { -8.0, 8.0 }) { AddSide(x, true, -1); AddSide(x, true, 1); }
+                return;
             }
+            double d = Math.Round(sweepAtX, 1);
+            AddSide(d, true, -1);
+            AddSide(d, true, 1);
+            AddSide(-d, true, -1);
+        }
+
+        private void BeatCross()
+        {
+            double x = Math.Round(sweepAtX, 1), y = Math.Round(sweepAtY, 1);
+            AddSide(x, true, -1);
+            AddSide(x, true, 1);
+            AddSide(y, false, -1);
+            AddSide(y, false, 1);
+        }
+
+        private void AddSide(double offset, bool vertical, int side)
+        {
+            double inner = vertical ? 9 : 7, edge = vertical ? (side < 0 ? 15.5 : 14) : (side < 0 ? 14.5 : 13);
+            int across = (int)Math.Floor(2 * inner / 1.5 + 1e-6) + 1, outward = 0;
+            double w = inner + 2;
+            for (; w <= edge + 0.01; w += 1.5) outward++;
+            bool toEdge = edge - (w - 1.5) >= 1;
+            double ox = vertical ? offset : side * inner, oy = vertical ? side * inner : offset;
+            double dx = vertical ? 0 : -side, dy = vertical ? -side : 0;
+            run.Add(new Runner { X = ox, Y = oy, Dx = dx, Dy = dy, Left = across });
+            double px = vertical ? offset : side * (inner + 2), py = vertical ? side * (inner + 2) : offset;
+            run.Add(new Runner { X = px, Y = py, Dx = -dx, Dy = -dy, Left = outward, Edge = toEdge ? edge : 0 });
         }
 
         private void StepRunners(RealmTime time)
@@ -768,7 +805,15 @@ namespace wServer.logic.behaviors
                 Strike(time, MoonlightVillage.CentreX + (float)r.X, MoonlightVillage.CentreY + (float)r.Y);
                 r.X += r.Dx * 1.5;
                 r.Y += r.Dy * 1.5;
-                if (--r.Left <= 0) run.RemoveAt(i);
+                if (--r.Left > 0) continue;
+                if (r.Edge > 0)
+                {
+                    if (r.Dx != 0) r.X = Math.Sign(r.Dx) * r.Edge; else r.Y = Math.Sign(r.Dy) * r.Edge;
+                    r.Left = 1;
+                    r.Edge = 0;
+                    continue;
+                }
+                run.RemoveAt(i);
             }
         }
 
@@ -1592,4 +1637,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

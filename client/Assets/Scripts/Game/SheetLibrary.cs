@@ -399,7 +399,7 @@ namespace ExaltedSanctum.Game
         public void Animate(Sprite s)
         {
             Moving m;
-            if (s == null || !moving.TryGetValue(s, out m) || m.Baked == Time.time) return;
+            if (s == null || !moving.TryGetValue(s, out m) || m.Baked.CompareTo(Time.time) == 0) return;
             m.Baked = Time.time;
             m.Dyed = Dye.ApplyInto(m.Dyed, this, m.Pixels, m.Mask, m.W, m.H, m.Tex1, m.Tex2, Time.time);
             s.texture.SetPixels(m.Dyed);
@@ -589,4 +589,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

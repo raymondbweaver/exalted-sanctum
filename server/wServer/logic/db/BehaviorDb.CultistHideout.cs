@@ -229,7 +229,10 @@ namespace wServer.logic
             .Init("LH Fire Demon",
                 new State(
                     new HeroicHealthScale(MinionShare),
-                    new Follow(CultSpeed(4.0), 15, 6),
+                    new Prioritize(
+                        new StayBack(CultSpeed(4.0), 6),
+                        new Follow(CultSpeed(4.0), 15, 6)
+                        ),
                     new Shoot(20, 4, 90, projectileIndex: 0, fixedAngle: 225 + 135, coolDown: 2610),
                     new Shoot(20, 4, 90, projectileIndex: 0, fixedAngle: 225 + 135, coolDown: 2610, coolDownOffset: 200),
                     new Shoot(20, 4, 90, projectileIndex: 0, fixedAngle: 225 + 135, coolDown: 2610, coolDownOffset: 400),
@@ -261,4 +264,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

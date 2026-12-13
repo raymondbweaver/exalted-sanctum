@@ -102,10 +102,10 @@ namespace ExaltedSanctum.Protocol
     {
         private const int Default78 = 0x072c, Default88 = 0x072d;
 
-        public readonly Dictionary<int, WardrobeTitle> Titles = new Dictionary<int, WardrobeTitle>();
-        public readonly Dictionary<string, int[]> Graves = new Dictionary<string, int[]>(StringComparer.OrdinalIgnoreCase);
-        public readonly Dictionary<int, WardrobeStone> Stones = new Dictionary<int, WardrobeStone>();
-        public readonly Dictionary<int, int> Prices = new Dictionary<int, int>();
+        public Dictionary<int, WardrobeTitle> Titles { get; } = new Dictionary<int, WardrobeTitle>();
+        public Dictionary<string, int[]> Graves { get; } = new Dictionary<string, int[]>(StringComparer.OrdinalIgnoreCase);
+        public Dictionary<int, WardrobeStone> Stones { get; } = new Dictionary<int, WardrobeStone>();
+        public Dictionary<int, int> Prices { get; } = new Dictionary<int, int>();
 
         public void Add(string tag, Func<string, string> attr)
         {
@@ -223,4 +223,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

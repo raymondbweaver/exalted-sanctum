@@ -337,9 +337,10 @@ namespace ExaltedSanctum.Game
         }
 
         public override void Flush() { }
+        protected override void Dispose(bool disposing) { if (disposing) file.Dispose(); base.Dispose(disposing); }
         public override void SetLength(long value) { throw new NotSupportedException(); }
         public override void Write(byte[] buffer, int offset, int count) { throw new NotSupportedException(); }
     }
 #endif
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

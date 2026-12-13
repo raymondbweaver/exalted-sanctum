@@ -53,10 +53,10 @@ namespace ExaltedSanctum.Game
             sidebarMaskMesh.vertices = new Vector3[4];
             sidebarMaskMesh.SetIndices(new[] { 0, 1, 2, 0, 2, 3 }, MeshTopology.Triangles, 0);
             sidebarMaskMesh.MarkDynamic();
-            sidebarMask = new CommandBuffer { name = "Sidebar mask (#2170)" };
+            sidebarMask = new CommandBuffer { name = "Sidebar mask" };
             sidebarMask.DrawMesh(sidebarMaskMesh, Matrix4x4.identity, material, 0, 0);
             return true;
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

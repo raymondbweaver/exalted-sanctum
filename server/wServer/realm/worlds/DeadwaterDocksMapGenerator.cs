@@ -46,9 +46,9 @@ namespace wServer.realm.worlds
         {
             public int Rooms, Walkways, RouteRooms, Deepest, Seed;
             public int SpawnX, SpawnY, JonX, JonY, BootyX, BootyY, StowawayX, StowawayY;
-            public readonly List<int[]> RoomSpots = new List<int[]>();
-            public readonly List<string> RoomNames = new List<string>();
-            public readonly Dictionary<int, double> CannonAngles = new Dictionary<int, double>();
+            public List<int[]> RoomSpots { get; } = new List<int[]>();
+            public List<string> RoomNames { get; } = new List<string>();
+            public Dictionary<int, double> CannonAngles { get; } = new Dictionary<int, double>();
             public static int Key(int x, int y) { return x << 16 | y; }
         }
 
@@ -478,4 +478,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

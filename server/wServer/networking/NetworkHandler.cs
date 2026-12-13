@@ -630,7 +630,7 @@ namespace wServer.networking
             if (tick.TickId <= lastTickWritten)
             {
                 UpdateOrder.Count(ref UpdateOrder.OutOfOrder);
-                if (!orderWarned) { orderWarned = true; log.WarnFormat("NewTick {0} for {1} written after NewTick {2} (#1280)", tick.TickId, parent.Describe(), lastTickWritten); }
+                if (!orderWarned) { orderWarned = true; log.WarnFormat("NewTick {0} for {1} written after NewTick {2}", tick.TickId, parent.Describe(), lastTickWritten); }
             }
             else lastTickWritten = tick.TickId;
         }
@@ -793,4 +793,4 @@ namespace wServer.networking
         private int disposedOnce;
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

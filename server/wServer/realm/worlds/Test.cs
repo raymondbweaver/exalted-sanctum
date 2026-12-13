@@ -4,6 +4,8 @@ namespace wServer.realm.worlds
 {
     public class Test : World
     {
+        protected override bool TakesPromotedMap { get { return false; } }
+
         private readonly byte[] wmap;
 
         public Test(byte[] wmap = null)
@@ -24,4 +26,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

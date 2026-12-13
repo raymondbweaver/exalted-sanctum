@@ -1247,7 +1247,7 @@ namespace ExaltedSanctum.Game
                                     {
                                         int steps = p.Index, k = Mathf.Min(steps - 1, (int)((1f - t * t) * steps));
                                         float s = p.Size * Mathf.Max(0, k) / steps;
-                                        if (s != p.LastSize) { p.LastSize = s; p.T.localScale = Vector3.one * (s / 100f * WorldView.SpriteUnit); }
+                                        if (s.CompareTo(p.LastSize) != 0) { p.LastSize = s; p.T.localScale = Vector3.one * (s / 100f * WorldView.SpriteUnit); }
                                         show = s > 0f;
                                     }
                                     break;
@@ -1301,4 +1301,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

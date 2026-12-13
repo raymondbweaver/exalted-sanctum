@@ -66,6 +66,7 @@ Shader "ExaltedSanctum/Sprite Outline"
             sampler2D _ScrollTex, _FlipbookTex;
             float4 _ScrollTexSpeed, _FlipbookTexTint, _FlipbookOffset, _StyleRect, _StyleShape;
             float _ScrollTexIntensity, _FlipbookTexInvRowSize, _FlipbookFramerate, _FlipbookTexInvScale;
+            float4 _ShotBand;
 
             static const float GlowWeights[7] = { 0.056991, 0.056413, 0.054712, 0.051991, 0.048407, 0.044159, 0.039471 };
 
@@ -77,15 +78,16 @@ Shader "ExaltedSanctum/Sprite Outline"
                 float va = IN.color.a;
                 float4 c = tex * IN.color;
                 c.rgb *= c.a;
+                bool plain = _TexelScale == 1 && _MainTex_TexelSize.z == _ShotBand.x && _MainTex_TexelSize.w == _ShotBand.y && uv.y * _ShotBand.y < _ShotBand.z;
                 if (_Greyscale > 0.5) c.rgb = dot(c.rgb, float3(0.3, 0.59, 0.11));
 
                 float2 d = px * _SpriteOutlinePixels;
                 float o = max(max(tex2D(_MainTex, uv + d).a, tex2D(_MainTex, uv - d).a),
                               max(tex2D(_MainTex, uv + float2(d.x, -d.y)).a, tex2D(_MainTex, uv + float2(-d.x, d.y)).a));
-                o *= va - tex.a * va;
+                o *= plain ? 0 : va - tex.a * va;
                 c += _OutlineColor * _OutlineColor.a * o;
 
-                [branch] if (_OutlineColor2.a > 0 && c.a < _OutlineColor.a)
+                [branch] if (!plain && _OutlineColor2.a > 0 && c.a < _OutlineColor.a)
                 {
                     float rem = va - c.a;
                     float2 d2 = 2 * d;
@@ -129,7 +131,7 @@ Shader "ExaltedSanctum/Sprite Outline"
                 c.rgb = lerp(c.rgb, _FlashColor.rgb * c.a, _FlashAmount) + _FlashAmount * o * _FlashColor.rgb * 0.5;
 
             #ifndef ROTMG_NO_SHADOW
-                [branch] if (c.a < 1)
+                [branch] if (c.a < 1 && !plain)
                 {
                     float2 t = uv * _MainTex_TexelSize.zw / _TexelScale;
                     float2 lo = floor(t - 6 * _GlowSize);
@@ -158,4 +160,4 @@ Shader "ExaltedSanctum/Sprite Outline"
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

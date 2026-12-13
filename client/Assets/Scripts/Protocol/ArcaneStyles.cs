@@ -31,7 +31,7 @@ namespace ExaltedSanctum.Protocol
 
         public static readonly string[] Categories = { "All", "Pulse", "Inner Glow", "Pulse and Glow", "Hologram", "Flipbook", "Scroller" };
 
-        public readonly List<Style> All = new List<Style>();
+        public List<Style> All { get; } = new List<Style>();
         private readonly Dictionary<int, Style> byId = new Dictionary<int, Style>();
         private readonly Dictionary<string, Style> byName = new Dictionary<string, Style>();
         private readonly Dictionary<string, int> flipbookFrames = new Dictionary<string, int>();
@@ -155,4 +155,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

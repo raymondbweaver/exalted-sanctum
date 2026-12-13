@@ -8,7 +8,7 @@ namespace wServer.logic.loot
 {
     public class OneOfLoot : ILootDef
     {
-        public readonly string[] Items;
+        public string[] Items { get; }
         public readonly double Probability;
 
         public OneOfLoot(double probability, params string[] items)
@@ -28,4 +28,4 @@ namespace wServer.logic.loot
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

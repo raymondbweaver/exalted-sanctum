@@ -69,7 +69,7 @@ namespace ExaltedSanctum.Game
             bool wide = Options.Bool(WideViewOption, true);
             float r1, r2;
             SightRadii(wide, out r1, out r2);
-            if (sightRan && !sightDirty && px == sightX && py == sightY && wide == sightWide && r2 == sightR2) return;
+            if (sightRan && !sightDirty && px == sightX && py == sightY && wide == sightWide && r2.CompareTo(sightR2) == 0) return;
             int box = Mathf.CeilToInt(r2);
             bool ranBefore = sightRan;
             int ox = sightX, oy = sightY, ob = sightBox;
@@ -152,4 +152,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

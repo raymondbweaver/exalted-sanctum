@@ -1,5 +1,5 @@
 {
- "about": "The Realm events' spots and grounds (#1665, #1212), written by tools/PcapDecode/realm_events.py --export from the captures: do not edit. spots: per biome, where an event stood the tick Oryx announced it (any of the biome's events takes any of its spots); grounds: the tiles laid round a standing event, the square of 2 half + 1 round its middle, '.' the Realm's own ground; objects: what stood on it, [name, x, y] from the square's corner.",
+ "about": "The Realm events' spots and grounds, written by tools/PcapDecode/realm_events.py --export from the captures: do not edit. spots: per biome, where an event stood the tick Oryx announced it (any of the biome's events takes any of its spots); grounds: the tiles laid round a standing event, the square of 2 half + 1 round its middle, '.' the Realm's own ground; objects: what stood on it, [name, x, y] from the square's corner.",
  "spots": {
   "Abandoned City": [
    {

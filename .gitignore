@@ -416,6 +416,7 @@ site/downloads/
 /client/Assets/StreamingAssets/Sheets/pirateCaveObjects16x16Embed_.png
 /client/Assets/StreamingAssets/Sheets/pirateCaveObjects32x32Embed_.png
 /client/Assets/StreamingAssets/Sheets/pirateCaveObjects8x8Embed_.png
+/client/Assets/StreamingAssets/Sheets/playerskins16Big18Embed_.png
 /client/Assets/StreamingAssets/Sheets/playerskins16Big21Embed_.png
 /client/Assets/StreamingAssets/Sheets/playerskins16Big23Embed_.png
 /client/Assets/StreamingAssets/Sheets/playerskins16Big24Embed_.png
@@ -1205,6 +1206,7 @@ site/downloads/
 /server/db/data/exalt_deadwater_ground.xml
 /server/db/data/exalt_deadwater_objects.xml
 /server/db/data/exalt_decoys.xml
+/server/db/data/exalt_dungeon_mod_effects.xml
 /server/db/data/exalt_dungeon_mod_rolls.xml
 /server/db/data/exalt_dungeon_modifier_text.xml
 /server/db/data/exalt_dungeon_modifiers.xml
@@ -1287,6 +1289,7 @@ site/downloads/
 /server/db/data/exalt_items_usables.xml
 /server/db/data/exalt_items_wares.xml
 /server/db/data/exalt_items_weapons.xml
+/server/db/data/exalt_key_fairies.xml
 /server/db/data/exalt_kogbold_ground.xml
 /server/db/data/exalt_kogbold_objects.xml
 /server/db/data/exalt_legacy_heroic_abyss_objects.xml
@@ -1488,6 +1491,7 @@ site/downloads/
 /client/Assets/StreamingAssets/Data/exalt_deadwater_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_deadwater_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_decoys.xml
+/client/Assets/StreamingAssets/Data/exalt_dungeon_mod_effects.xml
 /client/Assets/StreamingAssets/Data/exalt_dungeon_mod_rolls.xml
 /client/Assets/StreamingAssets/Data/exalt_dungeon_modifier_text.xml
 /client/Assets/StreamingAssets/Data/exalt_dungeon_modifiers.xml
@@ -1570,6 +1574,7 @@ site/downloads/
 /client/Assets/StreamingAssets/Data/exalt_items_usables.xml
 /client/Assets/StreamingAssets/Data/exalt_items_wares.xml
 /client/Assets/StreamingAssets/Data/exalt_items_weapons.xml
+/client/Assets/StreamingAssets/Data/exalt_key_fairies.xml
 /client/Assets/StreamingAssets/Data/exalt_kogbold_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_kogbold_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_legacy_heroic_abyss_objects.xml

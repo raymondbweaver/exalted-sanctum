@@ -98,7 +98,7 @@ namespace wServer.logic
                 {
                     s.Cool = Cooldown.Rearm(s.Cool, everyMs, time);
                     Entity player = host.GetNearestEntity(20, null);
-                    double a = player != null && (player.X != host.X || player.Y != host.Y)
+                    double a = player != null && (player.X.CompareTo(host.X) != 0 || player.Y.CompareTo(host.Y) != 0)
                         ? Math.Atan2(player.Y - host.Y, player.X - host.X) : Random.NextDouble() * 2 * Math.PI;
                     Entity e = wServer.realm.Entity.Resolve(host.Manager, target);
                     e.Move(host.X + distance * (float) Math.Cos(a), host.Y + distance * (float) Math.Sin(a));
@@ -366,4 +366,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

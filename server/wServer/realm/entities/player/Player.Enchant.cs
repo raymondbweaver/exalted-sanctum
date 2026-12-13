@@ -403,7 +403,8 @@ namespace wServer.realm.entities
                 if (s.Threshold > 0 && damage < s.Threshold * enemy.MaxHP) continue;
                 if (s.Prob < 1 && enchantRandom.NextDouble() >= s.Prob) continue;
                 int amount = enchantRandom.Next(s.Min, Math.Max(s.Min, s.Max) + 1);
-                amount = (int)Math.Round(amount * (100.0 + enchants.DustGain) / 100.0 * DustAccelerator(s.Dust), MidpointRounding.AwayFromZero);
+                double modDust = DungeonEffects != null ? DungeonEffects.DustMult : 1.0;
+                amount = (int)Math.Round(amount * (100.0 + enchants.DustGain) / 100.0 * DustAccelerator(s.Dust) * modDust, MidpointRounding.AwayFromZero);
                 if (DustOf() == null)
                 {
                     if (dustOwed == null) dustOwed = new int[EnchantRules.Dusts.Length];
@@ -415,4 +416,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

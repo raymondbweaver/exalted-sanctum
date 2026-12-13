@@ -57,6 +57,7 @@ namespace wServer.realm
         };
 
         private static readonly string[] NexusPortals = { "Vault Portal", "Guild Hall Portal", "Cloth Bazaar Portal", "Pet Yard Portal", "Daily Quest Portal" };
+        private static readonly string[] NexusNpcs = { "Guild Register", "Name Changer", "Character Changer", "Crucible Changer", "Nexus Crier" };
 
         private static bool IsNexus(Live entry)
         {
@@ -79,7 +80,7 @@ namespace wServer.realm
             return JsonConvert.SerializeObject(reg, Formatting.Indented, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
         }
 
-        public static List<string> Check(RealmManager manager, JmMap map, MapRegistration reg, string mapName)
+        public static List<string> Check(RealmManager manager, JmMap map, MapRegistration reg, string mapName, Dictionary<string, Live> against = null)
         {
             var errors = new List<string>();
             if (reg == null) { errors.Add("It has no registration: /mapreg " + mapName + " world:Name;portal:Portal Name"); return errors; }
@@ -88,7 +89,7 @@ namespace wServer.realm
             if (hasPortal == replaces) errors.Add("Give a portal (a new dungeon) or replaces (a built-in world), not both or neither");
             if (hasPortal)
             {
-                string refusal = PortalRefusal(manager, reg.Portal, mapName);
+                string refusal = PortalRefusal(manager, reg.Portal, mapName, against);
                 if (refusal != null) errors.Add(refusal);
             }
             if (replaces && !CanBeReplaced(reg.Replaces))
@@ -98,7 +99,7 @@ namespace wServer.realm
                 Live other;
                 lock (sync)
                 {
-                    other = Loaded(manager).Values.FirstOrDefault(l => string.Equals(l.Reg.Replaces, reg.Replaces, StringComparison.OrdinalIgnoreCase) &&
+                    other = (against ?? Loaded(manager)).Values.FirstOrDefault(l => string.Equals(l.Reg.Replaces, reg.Replaces, StringComparison.OrdinalIgnoreCase) &&
                         !string.Equals(l.Map, mapName, StringComparison.OrdinalIgnoreCase));
                 }
                 if (other != null)
@@ -125,7 +126,7 @@ namespace wServer.realm
             return errors;
         }
 
-        private static string PortalRefusal(RealmManager manager, string portal, string mapName)
+        private static string PortalRefusal(RealmManager manager, string portal, string mapName, Dictionary<string, Live> against)
         {
             ushort type;
             if (!manager.GameData.IdToObjectType.TryGetValue(portal, out type) || !manager.GameData.Portals.ContainsKey(type))
@@ -135,7 +136,7 @@ namespace wServer.realm
             Live other;
             lock (sync)
             {
-                other = Loaded(manager).Values.FirstOrDefault(l => l.PortalType == type && !string.Equals(l.Map, mapName, StringComparison.OrdinalIgnoreCase));
+                other = (against ?? Loaded(manager)).Values.FirstOrDefault(l => l.PortalType == type && !string.Equals(l.Map, mapName, StringComparison.OrdinalIgnoreCase));
             }
             return other == null ? null : "portal: \"" + portal + "\" already leads into the live map " + other.Map;
         }
@@ -196,7 +197,7 @@ namespace wServer.realm
             int wanted = RealmPortalMonitor.WantedRealms(), reached = pads.Count(i => Reached(map, seen, i));
             if (pads.Count > 0 && reached < wanted)
                 lacks.Add("A Nexus needs " + wanted + " Realm Portals tiles that can be walked to, one for each realm kept open; this has " + reached);
-            foreach (var portal in NexusPortals)
+            foreach (var portal in NexusPortals.Concat(NexusNpcs))
             {
                 var placed = tiles.Where(i => map.Object[i] == portal).ToList();
                 if (placed.Count == 0) lacks.Add("A Nexus needs a " + portal);
@@ -212,7 +213,7 @@ namespace wServer.realm
             return map.Object[i] == null || !catalog.Objects.TryGetValue(map.Object[i], out o) || !o.Blocks;
         }
 
-        private static Live Prepare(RealmManager manager, string mapName, string mapPath, string regPath, out List<string> errors)
+        private static Live Prepare(RealmManager manager, string mapName, string mapPath, string regPath, out List<string> errors, Dictionary<string, Live> against = null)
         {
             errors = new List<string>();
             try
@@ -220,7 +221,7 @@ namespace wServer.realm
                 if (mapPath == null || !File.Exists(mapPath)) { errors.Add("There is no map called " + mapName + "."); return null; }
                 var reg = ReadRegistration(regPath);
                 string json = File.ReadAllText(mapPath);
-                errors = Check(manager, JmMap.Parse(json), reg, mapName);
+                errors = Check(manager, JmMap.Parse(json), reg, mapName, against);
                 if (errors.Count > 0) return null;
                 ushort type = 0;
                 if (!string.IsNullOrWhiteSpace(reg.Portal)) type = manager.GameData.IdToObjectType[reg.Portal];
@@ -239,19 +240,95 @@ namespace wServer.realm
         private static Dictionary<string, Live> Loaded(RealmManager manager)
         {
             if (live != null) return live;
+            seenState = FolderState();
             live = new Dictionary<string, Live>(StringComparer.OrdinalIgnoreCase);
-            if (!Directory.Exists(LiveFolder)) return live;
+            ReadFolder(manager, live);
+            return live;
+        }
+
+        private static void ReadFolder(RealmManager manager, Dictionary<string, Live> into)
+        {
+            if (!Directory.Exists(LiveFolder)) return;
             foreach (var file in Directory.GetFiles(LiveFolder, "*.jm"))
             {
                 string name = Path.GetFileNameWithoutExtension(file);
                 if (!MapStore.ValidName.IsMatch(name)) continue;
                 List<string> errors;
-                var entry = Prepare(manager, name, file, Path.Combine(LiveFolder, name + ".reg.json"), out errors);
+                var entry = Prepare(manager, name, file, Path.Combine(LiveFolder, name + ".reg.json"), out errors, into);
                 if (entry == null) { log.Error("Folder map " + name + " is not live: " + string.Join("; ", errors)); continue; }
-                live[name] = entry;
+                into[name] = entry;
                 log.Info("Folder map " + name + " is live as " + entry.Reg.World);
             }
-            return live;
+        }
+
+        private static string seenState;
+        private static System.Threading.Timer follower;
+        private const int FollowMs = 2000;
+
+        public static void FollowPartner(RealmManager manager)
+        {
+            lock (edit) lock (sync) Loaded(manager);
+            string last = null;
+            follower = new System.Threading.Timer(_ =>
+            {
+                try
+                {
+                    string now = FolderState();
+                    if (now == last) Follow(manager);
+                    last = now;
+                }
+                catch (Exception e) { log.Error("Following the live folder failed", e); }
+                finally { follower.Change(FollowMs, System.Threading.Timeout.Infinite); }
+            }, null, System.Threading.Timeout.Infinite, System.Threading.Timeout.Infinite);
+            follower.Change(FollowMs, System.Threading.Timeout.Infinite);
+        }
+
+        private static void Follow(RealmManager manager)
+        {
+            lock (edit)
+            {
+                string now = FolderState();
+                if (now == seenState) return;
+                seenState = now;
+                var fresh = new Dictionary<string, Live>(StringComparer.OrdinalIgnoreCase);
+                ReadFolder(manager, fresh);
+                Live before, after = fresh.Values.FirstOrDefault(IsNexus);
+                lock (sync) before = Loaded(manager).Values.FirstOrDefault(IsNexus);
+                Nexus nexus = null;
+                if ((before == null) != (after == null) || (before != null && before.Json != after.Json))
+                {
+                    string why;
+                    nexus = BuildNexus(manager, after, out why);
+                    if (nexus == null)
+                    {
+                        log.Error("The other slot changed the Nexus, and this one could not follow: " + why);
+                        if (after != null) fresh.Remove(after.Map);
+                        if (before != null) fresh[before.Map] = before;
+                    }
+                }
+                lock (sync) live = fresh;
+                if (nexus != null) manager.ReplaceNexus(nexus);
+                log.Info("The live folder changed (the other slot's promote or rollback): " + fresh.Count + " maps live" +
+                    (nexus == null ? "" : after != null ? ", the Nexus is now " + after.Map : ", the built-in Nexus is back"));
+            }
+        }
+
+        private static string FolderState()
+        {
+            if (!Directory.Exists(LiveFolder)) return "";
+            var state = new System.Text.StringBuilder();
+            foreach (var file in Directory.GetFiles(LiveFolder).Where(f => f.EndsWith(".jm", StringComparison.OrdinalIgnoreCase) ||
+                f.EndsWith(".reg.json", StringComparison.OrdinalIgnoreCase)).OrderBy(f => f, StringComparer.OrdinalIgnoreCase))
+            {
+                var info = new FileInfo(file);
+                state.Append(info.Name).Append('|').Append(info.Length).Append('|').Append(info.LastWriteTimeUtc.Ticks).Append(';');
+            }
+            return state.ToString();
+        }
+
+        private sealed class OwnWrite : IDisposable
+        {
+            public void Dispose() { if (seenState != null) seenState = FolderState(); }
         }
 
         public static List<Live> All(RealmManager manager)
@@ -271,6 +348,7 @@ namespace wServer.realm
             if (map == null || !MapStore.ValidName.IsMatch(map)) return "A map name has only letters, digits, - and _.";
             lock (edit)
             {
+                using var own = new OwnWrite();
                 List<string> errors;
                 var entry = Prepare(manager, map, MapStore.PathOf(map), RegistrationPath(map), out errors);
                 if (entry == null) return "Not promoted: " + string.Join("; ", errors);
@@ -376,6 +454,7 @@ namespace wServer.realm
             if (map == null || !MapStore.ValidName.IsMatch(map)) return "A map name has only letters, digits, - and _.";
             lock (edit)
             {
+                using var own = new OwnWrite();
                 string liveMap = Path.Combine(LiveFolder, map + ".jm"), liveReg = Path.Combine(LiveFolder, map + ".reg.json");
                 Live before;
                 lock (sync) Loaded(manager).TryGetValue(map, out before);
@@ -505,4 +584,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

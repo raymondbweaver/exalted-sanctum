@@ -65,6 +65,8 @@ namespace wServer.logic.loot
             var consideration = new List<LootDef>();
 
             Tuple<Player, int>[] dats = enemy.DamageCounter.GetPlayerData();
+            var modFx = enemy.Owner != null ? enemy.Owner.Modifiers.Effects : null;
+            bool minion = modFx != null && enemy.ObjectDesc != null && enemy.Manager.GameData.ModifierMinions.Contains(enemy.ObjectDesc.ObjectId);
             Dictionary<Player, IList<Item>> loots = dats.ToDictionary(
                 d => d.Item1, d => (IList<Item>) new List<Item>());
 
@@ -81,6 +83,7 @@ namespace wServer.logic.loot
                 foreach (LootDef i in consideration)
                 {
                     double odds = dat.Item1.RitualLoot * dat.Item1.ExaltationLoot * dat.Item1.EnchantLoot * dat.Item1.LootAccelerator(i.Item);
+                    if (modFx != null) odds *= modFx.DropMult(i.Item.ObjectId, minion);
                     if (rand.NextDouble() < i.Probabilty * odds)
                         playerLoot.Add(dat.Item1.BoostTier(i.Item, MaxTier(i.Item.SlotType), rand));
                 }
@@ -157,4 +160,4 @@ namespace wServer.logic.loot
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

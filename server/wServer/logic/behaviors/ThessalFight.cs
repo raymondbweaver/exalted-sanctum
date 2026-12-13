@@ -424,7 +424,7 @@ namespace wServer.logic.behaviors
                 On(host, ConditionEffectIndex.Invulnerable, true);
                 ClearHelpers(host, f);
             }
-            if (ms >= 200 && (host.X != f.SpotX || host.Y != f.SpotY))
+            if (ms >= 200 && (host.X.CompareTo(f.SpotX) != 0 || host.Y.CompareTo(f.SpotY) != 0))
             {
                 double dx = f.SpotX - host.X, dy = f.SpotY - host.Y, d = Math.Sqrt(dx * dx + dy * dy), step = 15.0 * dt / 1000;
                 if (d <= step) host.ValidateAndMove(f.SpotX, f.SpotY);
@@ -636,4 +636,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

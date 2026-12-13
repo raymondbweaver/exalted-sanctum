@@ -23,9 +23,9 @@ namespace wServer.realm.worlds
             public int SpawnX, SpawnY, BossX, BossY, TreasureX, TreasureY;
             public char BossEntry;
             public int TreasureParent;
-            public readonly List<int[]> RoomSpots = new List<int[]>();
-            public readonly List<string> RoomNames = new List<string>();
-            public readonly Dictionary<string, int> EnemyCounts = new Dictionary<string, int>();
+            public List<int[]> RoomSpots { get; } = new List<int[]>();
+            public List<string> RoomNames { get; } = new List<string>();
+            public Dictionary<string, int> EnemyCounts { get; } = new Dictionary<string, int>();
         }
 
         private sealed class Room
@@ -451,4 +451,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

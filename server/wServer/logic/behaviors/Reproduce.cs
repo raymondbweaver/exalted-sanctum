@@ -21,7 +21,7 @@ namespace wServer.logic.behaviors
             this.densityRadius = densityRadius;
             this.densityMax = densityMax;
             this.coolDown = coolDown.Normalize(60000);
-            this.spawnRadius = spawnRadius == -1 ? densityRadius : spawnRadius;
+            this.spawnRadius = spawnRadius.CompareTo(-1.0) == 0 ? densityRadius : spawnRadius;
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -65,4 +65,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

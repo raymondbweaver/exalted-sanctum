@@ -29,12 +29,12 @@ namespace wServer.realm.worlds
             public int[] BossBox;
             public int[] TreasureSpot;
             public string Shape;
-            public readonly List<string> RoomNames = new List<string>();
-            public readonly List<string> RoomKinds = new List<string>();
-            public readonly List<int[]> RoomBoxes = new List<int[]>();
-            public readonly List<int> Depths = new List<int>();
-            public readonly List<int[]> Links = new List<int[]>();
-            public readonly List<int[]> SarcophagusSpots = new List<int[]>();
+            public List<string> RoomNames { get; } = new List<string>();
+            public List<string> RoomKinds { get; } = new List<string>();
+            public List<int[]> RoomBoxes { get; } = new List<int[]>();
+            public List<int> Depths { get; } = new List<int>();
+            public List<int[]> Links { get; } = new List<int[]>();
+            public List<int[]> SarcophagusSpots { get; } = new List<int[]>();
 
             public string Line()
             {
@@ -359,4 +359,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

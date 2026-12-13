@@ -20,7 +20,7 @@ namespace wServer.realm.worlds
         public const int ArriveTicksMax = 20;
         public const int CupcakeTauntMs = 6800, CupcakeArriveMs = 2800;
 
-        public static readonly Dictionary<string, string> Brings = new Dictionary<string, string>
+        private static readonly Dictionary<string, string> Brings = new Dictionary<string, string>
         {
             { "Unicorn", "Gigacorn" }, { "Wishing Troll", "Desire Troll" }, { "Big Creampuff", "Spoiled Creampuff" },
             { "Rototo", "MegaRototo" }, { "Beefy Fairy", "Swoll Fairy" }
@@ -351,4 +351,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

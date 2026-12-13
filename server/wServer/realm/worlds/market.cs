@@ -4,6 +4,8 @@ namespace wServer.realm.worlds
 {
     public class Market : World
     {
+        public override bool TakesModifiers { get { return false; } }
+
         public const string MARKETMAP = "wServer.realm.worlds.grandbazaar.jm";
 
         public Market()
@@ -25,4 +27,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

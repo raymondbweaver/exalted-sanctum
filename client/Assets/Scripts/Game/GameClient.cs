@@ -738,6 +738,7 @@ namespace ExaltedSanctum.Game
                     KeyboardMouseInput.Typing = false;
                     sidebar.AllowTeleport = m.AllowTeleport;
                     sidebar.AreaMaxPlayers = m.MaxPlayers; sidebar.AreaDifficulty = m.Difficulty;
+                    sidebar.AreaMods = m.DungeonMods ?? "";
                     loadDifficulty = m.Difficulty; loadDifficultyAt = Time.time;
                     data.KeyStars = m.KeyStars;
                     hud.ClearQuests(); hud.EnteredAt = Time.time;
@@ -1218,6 +1219,7 @@ namespace ExaltedSanctum.Game
                 {
                     chatScroll = Mathf.Max(0, chatScroll - Mathf.RoundToInt(Mathf.Sign(e.delta.y) * 3f)); e.Use();
                 }
+                DrawChatBar(box, linesBottom, u, shown.Count);
             }
             else
             {
@@ -1253,6 +1255,21 @@ namespace ExaltedSanctum.Game
             }
             GUI.color = old;
             DrawChatButtons(box, u, H, style);
+        }
+
+        private void DrawChatBar(Rect box, float linesBottom, float u, int fits)
+        {
+            int most = chat.Count - 1;
+            if (fits <= 0 || chat.Count <= fits) return;
+            float k = MenuUi.K;
+            var track = new Rect((box.x - 2f * u) / k, box.y / k, 4f * u / k, (linesBottom - box.y) / k);
+            float len = Mathf.Max(10f, track.height * fits / chat.Count);
+            float top = most - Mathf.Clamp(chatScroll, 0, most);
+            var mouse = MenuUi.Mouse;
+            top = ScrollDrag.Update("chat", track, ScrollDrag.Handle(track, len, top, most, true), top, most, fits, true, mouse);
+            chatScroll = Mathf.Clamp(most - Mathf.RoundToInt(top), 0, most);
+            var grip = ScrollDrag.Handle(track, len, most - chatScroll, most, true);
+            MenuUi.Fill(grip, ScrollDrag.Tint("chat", grip, true, mouse));
         }
 
         private void DrawChatButtons(Rect box, float u, float H, GUIStyle style)
@@ -1757,7 +1774,7 @@ namespace ExaltedSanctum.Game
             float k = H / DeathUi.CanvasH, cw = W / k;
             var matrix = GUI.matrix;
             GUI.matrix = Matrix4x4.Scale(new Vector3(k, k, 1f));
-            var mouse = new Vector2(Input.mousePosition.x, H - Input.mousePosition.y) / k;
+            var mouse = MenuUi.Mouse;
             float cx = cw / 2f;
             var v = deathView;
             v.Title = "You died!"; v.Killed = DeathUi.KilledLine(dead.When, dead.Killer);
@@ -1789,6 +1806,14 @@ namespace ExaltedSanctum.Game
                 var strip = new Rect(startX, y0 - 30f, viewW, 60f);
                 if (strip.Contains(mouse) && Event.current.type == EventType.ScrollWheel) { deathStrip = Mathf.Clamp(deathStrip + Event.current.delta.y * 20f, 0f, max); Event.current.Use(); }
                 deathStrip = Mathf.Clamp(deathStrip, 0f, max);
+                if (max > 0f)
+                {
+                    var track = new Rect(strip.x, strip.yMax - 2.5f, strip.width, 10f);
+                    float hw = Mathf.Max(20f, track.width * viewW / (alive.Count * cell));
+                    deathStrip = ScrollDrag.Update("death.strip", track, ScrollDrag.Handle(track, hw, deathStrip, max, false), deathStrip, max, viewW, false, mouse);
+                    DeathUi.Sliced(track, "attributes_stats_list_dynamic", new Color32(0x32, 0x32, 0x32, (byte)(255 * tail)));
+                    DeathUi.Sliced(ScrollDrag.Handle(track, hw, deathStrip, max, false), "attributes_stats_list_dynamic", new Color32(0xB3, 0xB3, 0xB3, (byte)(255 * tail)));
+                }
                 string hover = null; hoverChar = null;
                 GUI.BeginGroup(strip);
                 for (int i = 0; i < alive.Count; i++)
@@ -2108,6 +2133,7 @@ namespace ExaltedSanctum.Game
             FrameLog.Site("hud:giftshop");
             if (findObject == null) findObject = world.Find;
             if (Options.Bool(OptionRows.BossBarsOption, true)) hud.DrawBossBars(findObject, me, (UnityEngine.Screen.width - Sidebar.PixelWidth) / k);
+            sidebar.DrawDungeonModsView((UnityEngine.Screen.width - Sidebar.PixelWidth) / k, mapName, !frozen && !menu.Open);
             GUI.matrix = oldMatrix;
             FrameLog.Site("hud:bossbars");
             DrawPerfReadout();
@@ -2460,4 +2486,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

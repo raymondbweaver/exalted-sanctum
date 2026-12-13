@@ -81,7 +81,7 @@ namespace wServer.realm.entities
             if (node != null && node.Element("FollowMouse") != null)
                 followSpeed = num(node.Element("FollowMouse"), "speed", 1f);
             float least = Math.Min(followSpeed > 0 ? followSpeed : float.MaxValue, orbitSpeed);
-            summonSpeed = least == float.MaxValue ? 0.004f : least * SpeedUnit;
+            summonSpeed = least.CompareTo(float.MaxValue) == 0 ? 0.004f : least * SpeedUnit;
             wanderX = (float)(rand.NextDouble() * 20 - 10);
             wanderY = (float)(rand.NextDouble() * 20 - 10);
             wanderRate = (float)(0.85 + rand.NextDouble() * 0.65);
@@ -501,4 +501,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

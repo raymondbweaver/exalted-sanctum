@@ -11,7 +11,7 @@ namespace ExaltedSanctum.Game
         public readonly string[][] Sets = new string[Presets][];
         public int Active;
         public string Victory = "";
-        public readonly HashSet<int> Owned = new HashSet<int>();
+        public HashSet<int> Owned { get; } = new HashSet<int>();
         public Action Saved;
         private bool loaded;
 
@@ -87,4 +87,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

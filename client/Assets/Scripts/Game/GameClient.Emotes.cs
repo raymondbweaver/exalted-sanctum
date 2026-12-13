@@ -77,7 +77,7 @@ namespace ExaltedSanctum.Game
         private void OnEmoteShow(EmoteShowPacket p)
         {
             if (p.ObjectId != myObjectId && sidebar.IsIgnored(p.ObjectId)) return;
-            if (!ShowsEmoteOverHead(Options.Bool(EmotesBeforeFinishOption, true), mapName, victoryAt == hud.EnteredAt)) return;
+            if (!ShowsEmoteOverHead(Options.Bool(EmotesBeforeFinishOption, true), mapName, victoryAt.CompareTo(hud.EnteredAt) == 0)) return;
             var o = EmoteByType(p.Type);
             if (o != null) emoteShows[p.ObjectId] = new KeyValuePair<ObjectInfo, float>(o, Time.time);
         }
@@ -310,4 +310,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

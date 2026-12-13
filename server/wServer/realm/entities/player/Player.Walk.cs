@@ -38,7 +38,7 @@ namespace wServer.realm.entities
         private float WalkSpeedPerMs(long now)
         {
             float perMs = Paused || HasConditionEffect(ConditionEffects.Stasis) ? 0f : statsMgr.GetSpeed() / 1000f;
-            if (walkPerMs >= 0f && perMs != walkPerMs) endedSpeeds.Add(new KeyValuePair<long, float>(walkPerMsAt, walkPerMs));
+            if (walkPerMs >= 0f && perMs.CompareTo(walkPerMs) != 0) endedSpeeds.Add(new KeyValuePair<long, float>(walkPerMsAt, walkPerMs));
             walkPerMs = perMs; walkPerMsAt = now;
             while (endedSpeeds.Count > 0 && now - endedSpeeds[0].Key > WalkGraceMs) endedSpeeds.RemoveAt(0);
             float fastest = perMs;
@@ -51,7 +51,7 @@ namespace wServer.realm.entities
             long now = walkClock.ElapsedMilliseconds;
             x = X; y = Y;
             if (!walkStarted) { walk.Reset(X, Y, now); walkStarted = true; }
-            else if (!awaitingGotoAck && (X != walk.X || Y != walk.Y))
+            else if (!awaitingGotoAck && (X.CompareTo(walk.X) != 0 || Y.CompareTo(walk.Y) != 0))
             {
                 if (ackedEarly >= 0 && now - ackedEarly < GotoAckWaitMs) walk.Reset(X, Y, now);
                 else { awaitingGotoAck = true; gotoSentAt = now; }
@@ -132,9 +132,9 @@ namespace wServer.realm.entities
         {
             if (!awaitingGotoAck) { ackedEarly = walkClock.ElapsedMilliseconds; return; }
             awaitingGotoAck = false;
-            if (walk.HasTime && X == walk.X && Y == walk.Y) return;
+            if (walk.HasTime && X.CompareTo(walk.X) == 0 && Y.CompareTo(walk.Y) == 0) return;
             walk.Reset(X, Y, walkClock.ElapsedMilliseconds);
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

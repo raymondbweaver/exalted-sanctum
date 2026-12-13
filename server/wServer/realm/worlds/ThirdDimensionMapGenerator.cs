@@ -38,11 +38,12 @@ namespace wServer.realm.worlds
             public int Gate1Y, Gate2Y;
             public int Arena1Bottom, Arena2Bottom;
             public int[] Arena1Box, Arena2Box;
-            public readonly List<Placed> Objects = new List<Placed>();
-            public readonly List<int[]> RoomSpots = new List<int[]>();
-            public readonly List<string> RoomNames = new List<string>();
-            public readonly List<string> WayBlue = new List<string>(), WayRed = new List<string>();
-            public readonly Dictionary<string, int> EnemyCounts = new Dictionary<string, int>();
+            public List<Placed> Objects { get; } = new List<Placed>();
+            public List<int[]> RoomSpots { get; } = new List<int[]>();
+            public List<string> RoomNames { get; } = new List<string>();
+            public List<string> WayBlue { get; } = new List<string>();
+            public List<string> WayRed { get; } = new List<string>();
+            public Dictionary<string, int> EnemyCounts { get; } = new Dictionary<string, int>();
         }
 
         private sealed class Room
@@ -488,4 +489,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

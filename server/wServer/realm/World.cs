@@ -79,10 +79,9 @@ namespace wServer.realm
 
         [ThreadStatic] internal static Player Opener;
 
-        public bool TakesModifiers
-        {
-            get { return !(this is GameWorld || this is Nexus || this is NexusLimbo || this is Market || this is GuildHall || this is Tutorial || IsPrivate || IsLimbo); }
-        }
+        public virtual bool TakesModifiers { get { return !IsPrivate && !IsLimbo; } }
+
+        protected virtual bool TakesPromotedMap { get { return true; } }
 
         internal void TakeOpenersModifiers(Player opener)
         {
@@ -113,7 +112,7 @@ namespace wServer.realm
         public Weather Weather { get; protected set; }
         public string[] DefaultMusic { get; set; }
 
-        public readonly System.Collections.Generic.HashSet<string> EnteredWith = new System.Collections.Generic.HashSet<string>();
+        public System.Collections.Generic.HashSet<string> EnteredWith { get; } = new System.Collections.Generic.HashSet<string>();
         public ConcurrentDictionary<int, Player> Players { get; private set; }
         internal int PlayersVersion;
         private int playerCount;
@@ -127,7 +126,7 @@ namespace wServer.realm
         public ConcurrentDictionary<int, StaticObject> StaticObjects { get; private set; }
         public ConcurrentDictionary<int, StaticObject> AgingBags { get; } = new ConcurrentDictionary<int, StaticObject>();
         internal readonly ConcurrentDictionary<int, StaticObject> PlayerSideStatics = new ConcurrentDictionary<int, StaticObject>();
-        public readonly ConcurrentDictionary<int, TeleportBeacon> Beacons = new ConcurrentDictionary<int, TeleportBeacon>();
+        public ConcurrentDictionary<int, TeleportBeacon> Beacons { get; } = new ConcurrentDictionary<int, TeleportBeacon>();
         public TeleportBeacon[] BeaconArray { get { return beaconArray; } }
         private volatile TeleportBeacon[] beaconArray = new TeleportBeacon[0];
         internal object RealmPlatforms;
@@ -336,7 +335,7 @@ namespace wServer.realm
                 else if (entity.ObjectDesc.Encounter && this is wServer.realm.worlds.GameWorld)
                 {
                     seenEverywhere.Add(entity);
-                    log.InfoFormat("Event boss {0} ({1}) at {2},{3} is sent from anywhere (#1577)", entity.ObjectDesc.ObjectId, entity.Id, (int)entity.X, (int)entity.Y);
+                    log.InfoFormat("Event boss {0} ({1}) at {2},{3} is sent from anywhere", entity.ObjectDesc.ObjectId, entity.Id, (int)entity.X, (int)entity.Y);
                 }
             }
             else if (entity is Projectile)
@@ -547,7 +546,7 @@ namespace wServer.realm
         }
 
         public static long TickedEntities;
-        public static readonly Dictionary<string, long[]> PerfTypes = new Dictionary<string, long[]>();
+        public static Dictionary<string, long[]> PerfTypes { get; } = new Dictionary<string, long[]>();
         private static void PerfByType(Entity e, long ticks)
         {
             string n = e.ObjectDesc != null ? e.ObjectDesc.ObjectId : e.GetType().Name;
@@ -790,7 +789,7 @@ namespace wServer.realm
         }
         protected virtual bool LoadPromoted()
         {
-            if (this is Test || Manager == null) return false;
+            if (!TakesPromotedMap || Manager == null) return false;
             var promoted = FolderWorlds.Replacing(Manager, Name);
             if (promoted == null) return false;
             try
@@ -818,4 +817,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

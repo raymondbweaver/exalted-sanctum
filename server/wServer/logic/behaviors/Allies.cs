@@ -582,7 +582,7 @@ namespace wServer.logic.behaviors
             Step(f.Ticks, out dx, out dy);
             float part = (f.Ms - f.Ticks * LogicTicker.ExaltTickMs) / (float)LogicTicker.ExaltTickMs;
             float x = f.X + dx * part, y = f.Y + dy * part;
-            if (x == host.X && y == host.Y) return;
+            if (x.CompareTo(host.X) == 0 && y.CompareTo(host.Y) == 0) return;
             host.Move(x, y);
             host.UpdateCount++;
         }
@@ -892,7 +892,7 @@ namespace wServer.logic.behaviors
         {
             var s = state as Still;
             if (s == null) state = s = new Still { X = creep.X, Y = creep.Y };
-            if (creep.X != s.X || creep.Y != s.Y) { s.MS = 0; s.X = creep.X; s.Y = creep.Y; }
+            if (creep.X.CompareTo(s.X) != 0 || creep.Y.CompareTo(s.Y) != 0) { s.MS = 0; s.X = creep.X; s.Y = creep.Y; }
             else s.MS += time.thisTickTimes;
             s.Next -= time.thisTickTimes;
             if (s.Next > 0) return;
@@ -1070,4 +1070,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

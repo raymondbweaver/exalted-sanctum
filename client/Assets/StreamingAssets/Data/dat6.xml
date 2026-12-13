@@ -56,36 +56,57 @@
     <ShadowSize>80</ShadowSize>
 
     <Projectile id="0">
-      <ObjectId>Sonic Bat Boom</ObjectId>
-      <Damage>60</Damage>
-      <Speed>80</Speed>
-      <Size>200</Size>
-      <LifetimeMS>600</LifetimeMS>
+      <ObjectId>Orange Sonic Bat Wave</ObjectId>
+      <Damage>100</Damage>
+      <Speed>18</Speed>
+      <Size>100</Size>
+      <LifetimeMS>1300</LifetimeMS>
+      <ConditionEffect duration="3.0">Unstable</ConditionEffect>
+      <PassesCover />
     </Projectile>
     <Projectile id="1">
-      <ObjectId>Sonic Bat Boom</ObjectId>
-      <Damage>50</Damage>
-      <Speed>70</Speed>
-      <Size>150</Size>
-      <LifetimeMS>600</LifetimeMS>
+      <ObjectId>Orange Sonic Bat Wave</ObjectId>
+      <Damage>100</Damage>
+      <Speed>36</Speed>
+      <Size>110</Size>
+      <LifetimeMS>1300</LifetimeMS>
+      <ConditionEffect duration="3.0">Unstable</ConditionEffect>
+      <PassesCover />
     </Projectile>
     <Projectile id="2">
-      <ObjectId>Sonic Bat Boom</ObjectId>
-      <Damage>40</Damage>
-      <Speed>60</Speed>
-      <Size>100</Size>
-      <LifetimeMS>600</LifetimeMS>
+      <ObjectId>Orange Sonic Bat Wave</ObjectId>
+      <Damage>100</Damage>
+      <Speed>54</Speed>
+      <Size>120</Size>
+      <LifetimeMS>1300</LifetimeMS>
+      <ConditionEffect duration="3.0">Unstable</ConditionEffect>
+      <PassesCover />
     </Projectile>
-
     <Projectile id="3">
-      <ObjectId>Sonic Bat Spinner</ObjectId>
-      <Damage>20</Damage>
-      <Speed>65</Speed>
+      <ObjectId>Confuse Shuriken</ObjectId>
+      <Damage>120</Damage>
+      <Speed>50</Speed>
       <Size>100</Size>
-      <LifetimeMS>2000</LifetimeMS>
-      <ConditionEffect duration="3">Confused</ConditionEffect>
+      <LifetimeMS>3000</LifetimeMS>
+      <ConditionEffect duration="3.0">Unstable</ConditionEffect>
     </Projectile>
 
+  </Object>
+  <Object type="0x21d2" id="Orange Sonic Bat Wave">
+    <Class>Projectile</Class>
+    <Texture>
+      <File>d3LofiObjEmbed</File>
+      <Index>0x148</Index>
+    </Texture>
+    <AngleCorrection>1</AngleCorrection>
+  </Object>
+  <Object type="0x21d4" id="Ice Sonic Bat Spinner">
+    <Class>Projectile</Class>
+    <Texture>
+      <File>d3LofiObjEmbed</File>
+      <Index>0x149</Index>
+    </Texture>
+    <Rotation>60</Rotation>
   </Object>
 
   <Object type="0x0e5a" id="Snow Bat">
@@ -99,7 +120,7 @@
     <HitSound>monster/bats_hit</HitSound>
     <DeathSound>monster/bats_death</DeathSound>
 
-    <MaxHitPoints>3500</MaxHitPoints>
+    <MaxHitPoints>800</MaxHitPoints>
     <Defense>5</Defense>
     <XpMult>1</XpMult>
     <Z>0.24</Z>
@@ -108,12 +129,11 @@
     <ShadowSize>80</ShadowSize>
 
     <Projectile id="0">
-      <ObjectId>Invisible</ObjectId>
-      <Damage>40</Damage>
+      <ObjectId>Ice Sonic Bat Spinner</ObjectId>
+      <Damage>100</Damage>
       <Speed>0</Speed>
-      <Size>80</Size>
-      <LifetimeMS>100</LifetimeMS>
-      <ConditionEffect duration="3">Confused</ConditionEffect>
+      <Size>110</Size>
+      <LifetimeMS>5000</LifetimeMS>
     </Projectile>
 
   </Object>
@@ -472,4 +492,4 @@
   </Object>
 
 </Objects>
-<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 9:22 AM EST December 13th, 2026 -->

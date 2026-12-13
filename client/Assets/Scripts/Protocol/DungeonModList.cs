@@ -10,7 +10,7 @@ namespace ExaltedSanctum.Protocol
             public int Tier;
         }
 
-        public readonly List<Mod> Mods = new List<Mod>();
+        public List<Mod> Mods { get; } = new List<Mod>();
         public string Grade = "";
 
         public bool IsEmpty { get { return Mods.Count == 0 && Grade.Length == 0; } }
@@ -40,4 +40,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

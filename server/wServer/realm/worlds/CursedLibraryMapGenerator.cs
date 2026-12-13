@@ -39,8 +39,8 @@ namespace wServer.realm.worlds
             public int Rooms, Hallways, Enemies, DeadEnds, SwitchDeadEnds;
             public int MazeDistance = -1, BossDistance = -1;
             public int SpawnX, SpawnY, BossX, BossY, SecretX, SecretY, EyeX, EyeY;
-            public readonly List<int[]> SwitchSpots = new List<int[]>();
-            public readonly List<RoomInfo> RoomList = new List<RoomInfo>();
+            public List<int[]> SwitchSpots { get; } = new List<int[]>();
+            public List<RoomInfo> RoomList { get; } = new List<RoomInfo>();
         }
 
         private sealed class MapDoor
@@ -435,4 +435,4 @@ namespace wServer.realm.worlds
         };
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

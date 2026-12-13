@@ -26,15 +26,15 @@ namespace wServer.realm.worlds
             public double SpawnX, SpawnY;
             public int DwarfX, DwarfY, BossX, BossY;
             public string WayOut;
-            public readonly List<int> BranchDepths = new List<int>();
-            public readonly List<string> RoomNames = new List<string>();
-            public readonly List<int[]> RoomSpots = new List<int[]>();
-            public readonly List<int[]> DrillWalls = new List<int[]>();
-            public readonly List<int[]> CrystalSpots = new List<int[]>();
+            public List<int> BranchDepths { get; } = new List<int>();
+            public List<string> RoomNames { get; } = new List<string>();
+            public List<int[]> RoomSpots { get; } = new List<int[]>();
+            public List<int[]> DrillWalls { get; } = new List<int[]>();
+            public List<int[]> CrystalSpots { get; } = new List<int[]>();
             public int[] BossBox;
             public int[] DrillBox;
-            public readonly List<Thing> Things = new List<Thing>();
-            public readonly Dictionary<string, int> EnemyCounts = new Dictionary<string, int>();
+            public List<Thing> Things { get; } = new List<Thing>();
+            public Dictionary<string, int> EnemyCounts { get; } = new Dictionary<string, int>();
         }
 
         private sealed class Slot
@@ -407,4 +407,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

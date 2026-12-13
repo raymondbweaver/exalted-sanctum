@@ -19,7 +19,7 @@ namespace ExaltedSanctum.Game
         private static readonly Color PetStylePill = new Color32(221, 11, 139, 255);
         private static readonly Color PetStyleSection = new Color32(0x37, 0x37, 0x37, 255), PetStyleHead = new Color32(0x5A, 0x5A, 0x5A, 255);
         private static readonly Color PetDivineTitle = new Color32(253, 213, 63, 255);
-        private static readonly Color PetCommonly = new Color32(153, 236, 8, 255), PetNot = new Color32(238, 30, 55, 255);
+        private static readonly Color PetCommonly = new Color32(0x00, 0xFF, 0x00, 255), PetRarely = new Color32(0xFF, 0xFF, 0x8F, 255), PetNot = new Color32(0xFF, 0x00, 0x00, 255);
 
         private static Color FamilyColour(string family)
         {
@@ -518,4 +518,4 @@ namespace ExaltedSanctum.Game
         internal int PetStyleCountForCheck;
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

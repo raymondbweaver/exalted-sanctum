@@ -3275,13 +3275,10 @@
 
     <HitSound>monster/stone_walls_hit</HitSound>
     <DeathSound>monster/stone_walls_death</DeathSound>
-    <MaxHitPoints>3000</MaxHitPoints>
     <Static />
     <FullOccupy />
     <OccupySquare />
     <EnemyOccupySquare />
-    <Enemy />
-    <XpMult>0.0</XpMult>
     <BlocksSight />
   </Object>
   <Object type="0x1818" id="Gothic Landscape Rt">
@@ -3297,13 +3294,10 @@
 
     <HitSound>monster/stone_walls_hit</HitSound>
     <DeathSound>monster/stone_walls_death</DeathSound>
-    <MaxHitPoints>3000</MaxHitPoints>
     <Static />
     <FullOccupy />
     <OccupySquare />
     <EnemyOccupySquare />
-    <Enemy />
-    <XpMult>0.0</XpMult>
     <BlocksSight />
   </Object>
 
@@ -5030,4 +5024,4 @@
     <BlocksSight />
   </Object>
 </Objects>
-<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 9:22 AM EST December 13th, 2026 -->

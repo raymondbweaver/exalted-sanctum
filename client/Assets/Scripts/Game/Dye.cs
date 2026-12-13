@@ -15,7 +15,7 @@ namespace ExaltedSanctum.Game
 
         public const int AnimatedBit = 0x800000;
 
-        public static readonly Dictionary<int, Motion> Motions = new Dictionary<int, Motion>();
+        public static Dictionary<int, Motion> Motions { get; } = new Dictionary<int, Motion>();
 
         public static bool Moves(int id) { return id != 0 && Motions.ContainsKey(id); }
 
@@ -91,7 +91,7 @@ namespace ExaltedSanctum.Game
                 else if (m.Type == 2) sy += a;
                 else if (m.Type == 3)
                 {
-                    if (c.Time != time) { c.Time = time; c.Cos = Mathf.Cos(a); c.Sin = Mathf.Sin(a); }
+                    if (c.Time.CompareTo(time) != 0) { c.Time = time; c.Cos = Mathf.Cos(a); c.Sin = Mathf.Sin(a); }
                     float px = m.PivotX + 0.4f, py = m.PivotY + 0.35f, dx = sx - px, dy = sy - py;
                     sx = px + dx * c.Cos + dy * c.Sin;
                     sy = py + dy * c.Cos - dx * c.Sin;
@@ -134,4 +134,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

@@ -176,13 +176,13 @@ public class XmlData : IDisposable
     public IDictionary<ushort, PortalDesc> Portals { get; private set; }
     public IDictionary<ushort, SkinDesc> Skins { get; private set; }
 
-    public readonly List<PlayerStatDesc> PlayerStats = new List<PlayerStatDesc>();
-    public readonly Dictionary<string, int[]> KillStats = new Dictionary<string, int[]>(StringComparer.InvariantCultureIgnoreCase);
-    public readonly HashSet<string> DungeonBosses = new HashSet<string>(StringComparer.InvariantCultureIgnoreCase);
-    public readonly List<FameBonusDesc> FameBonuses = new List<FameBonusDesc>();
+    public List<PlayerStatDesc> PlayerStats { get; } = new List<PlayerStatDesc>();
+    public Dictionary<string, int[]> KillStats { get; } = new Dictionary<string, int[]>(StringComparer.InvariantCultureIgnoreCase);
+    public HashSet<string> DungeonBosses { get; } = new HashSet<string>(StringComparer.InvariantCultureIgnoreCase);
+    public List<FameBonusDesc> FameBonuses { get; } = new List<FameBonusDesc>();
 
-    public readonly List<EquipmentSetDesc> EquipmentSets = new List<EquipmentSetDesc>();
-    public readonly Dictionary<ushort, List<EquipmentSetDesc>> SetsOfPiece = new Dictionary<ushort, List<EquipmentSetDesc>>();
+    public List<EquipmentSetDesc> EquipmentSets { get; } = new List<EquipmentSetDesc>();
+    public Dictionary<ushort, List<EquipmentSetDesc>> SetsOfPiece { get; } = new Dictionary<ushort, List<EquipmentSetDesc>>();
 
     public ExaltedSanctum.Protocol.ExaltationTable Exaltations = new ExaltedSanctum.Protocol.ExaltationTable();
     public readonly ExaltedSanctum.Protocol.ArcaneStyles ArcaneStyles = new ExaltedSanctum.Protocol.ArcaneStyles();
@@ -375,6 +375,7 @@ public class XmlData : IDisposable
         AddBossMarks(root);
         AddDungeonModifiers(root);
         ModRolls.Add(root);
+        ModEffects.Add(root);
         Enchant.Add(root);
         Entrances.Add(root);
         SkinPrices.Add(root);
@@ -487,7 +488,7 @@ public class XmlData : IDisposable
         if (words.Length > 0) FilterList = new System.Text.RegularExpressions.Regex(string.Join("|", words));
     }
 
-    public readonly Dictionary<ushort, ExaltedSanctum.Protocol.ForgeRecipe> Forge = new Dictionary<ushort, ExaltedSanctum.Protocol.ForgeRecipe>();
+    public Dictionary<ushort, ExaltedSanctum.Protocol.ForgeRecipe> Forge { get; } = new Dictionary<ushort, ExaltedSanctum.Protocol.ForgeRecipe>();
     public ExaltedSanctum.Protocol.ForgeSettings ForgeSettings = new ExaltedSanctum.Protocol.ForgeSettings();
 
     private void AddForge(XElement root)
@@ -528,12 +529,12 @@ public class XmlData : IDisposable
         return PotionRackSizes.Last();
     }
 
-    public readonly Dictionary<string, ushort> PetAbilities = new Dictionary<string, ushort>(StringComparer.InvariantCultureIgnoreCase);
+    public Dictionary<string, ushort> PetAbilities { get; } = new Dictionary<string, ushort>(StringComparer.InvariantCultureIgnoreCase);
 
-    public readonly Dictionary<string, XElement> PetBehaviors = new Dictionary<string, XElement>(StringComparer.InvariantCultureIgnoreCase);
-    public readonly Dictionary<string, XElement> PetProjectiles = new Dictionary<string, XElement>(StringComparer.InvariantCultureIgnoreCase);
-    public readonly List<XElement> PetWikiRows = new List<XElement>();
-    public readonly Dictionary<ushort, int> FeedPower = new Dictionary<ushort, int>();
+    public Dictionary<string, XElement> PetBehaviors { get; } = new Dictionary<string, XElement>(StringComparer.InvariantCultureIgnoreCase);
+    public Dictionary<string, XElement> PetProjectiles { get; } = new Dictionary<string, XElement>(StringComparer.InvariantCultureIgnoreCase);
+    public List<XElement> PetWikiRows { get; } = new List<XElement>();
+    public Dictionary<ushort, int> FeedPower { get; } = new Dictionary<ushort, int>();
 
     private void AddPetAbilities(XElement root)
     {
@@ -560,7 +561,7 @@ public class XmlData : IDisposable
     public LoginCalendarList LoginCalendar { get; private set; }
     private XElement loginCalendarXml;
 
-    public readonly Dictionary<string, List<KeyValuePair<string, double>>> PetEggDrops =
+    public Dictionary<string, List<KeyValuePair<string, double>>> PetEggDrops { get; } =
         new Dictionary<string, List<KeyValuePair<string, double>>>(StringComparer.InvariantCultureIgnoreCase);
     public double PetEggThreshold = 0.01;
 
@@ -580,7 +581,7 @@ public class XmlData : IDisposable
         }
     }
 
-    public readonly Dictionary<string, string> BossMarks = new Dictionary<string, string>(StringComparer.InvariantCultureIgnoreCase);
+    public Dictionary<string, string> BossMarks { get; } = new Dictionary<string, string>(StringComparer.InvariantCultureIgnoreCase);
     public double BossMarkThreshold = 0.01;
 
     private void AddBossMarks(XElement root)
@@ -592,10 +593,11 @@ public class XmlData : IDisposable
             BossMarks[(string)e.Attribute("id")] = (string)e.Attribute("mark");
     }
 
-    public readonly Dictionary<string, DungeonModifierDef> DungeonModifiers = new Dictionary<string, DungeonModifierDef>(StringComparer.OrdinalIgnoreCase);
-    public readonly HashSet<string> ModifierBosses = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-    public readonly HashSet<string> ModifierMinions = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+    public Dictionary<string, DungeonModifierDef> DungeonModifiers { get; } = new Dictionary<string, DungeonModifierDef>(StringComparer.OrdinalIgnoreCase);
+    public HashSet<string> ModifierBosses { get; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+    public HashSet<string> ModifierMinions { get; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
     public readonly db.DungeonModRolls ModRolls = new db.DungeonModRolls();
+    public readonly db.DungeonModEffects ModEffects = new db.DungeonModEffects();
 
     private void AddDungeonModifiers(XElement root)
     {
@@ -679,9 +681,9 @@ public class XmlData : IDisposable
 public class EquipmentSetDesc
 {
     public readonly string Id;
-    public readonly Dictionary<ushort, int> Pieces = new Dictionary<ushort, int>();
+    public Dictionary<ushort, int> Pieces { get; } = new Dictionary<ushort, int>();
     public readonly List<KeyValuePair<int, int>>[] Tiers = { new List<KeyValuePair<int, int>>(), new List<KeyValuePair<int, int>>(), new List<KeyValuePair<int, int>>() };
-    public readonly List<SetSkinDesc> Skins = new List<SetSkinDesc>();
+    public List<SetSkinDesc> Skins { get; } = new List<SetSkinDesc>();
 
     public EquipmentSetDesc(XElement e)
     {
@@ -722,7 +724,7 @@ public class SetSkinDesc
 {
     public readonly int Skin, Size, Color = -1;
     public readonly string BulletType;
-    public readonly ushort[] RequiredItems;
+    public ushort[] RequiredItems { get; }
 
     public SetSkinDesc(XElement a)
     {
@@ -752,4 +754,4 @@ public class FameBonusDesc
     public bool FirstCharacter;
     public int[] Stats, Thresholds;
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

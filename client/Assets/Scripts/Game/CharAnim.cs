@@ -37,10 +37,10 @@ namespace ExaltedSanctum.Game
         }
         private Dictionary<Sprite, Moving> moving;
 
-        public static readonly HashSet<Sprite> MovingFrames = new HashSet<Sprite>();
+        public static HashSet<Sprite> MovingFrames { get; } = new HashSet<Sprite>();
         public static Action<Sprite, Color[]> Redyed;
 
-        public static readonly HashSet<Sprite> WideFrames = new HashSet<Sprite>();
+        public static HashSet<Sprite> WideFrames { get; } = new HashSet<Sprite>();
 
         public static CharAnim Get(SheetLibrary sheets, string sheet, int index, int tex1 = 0, int tex2 = 0)
         {
@@ -165,7 +165,7 @@ namespace ExaltedSanctum.Game
         private void Animate(Sprite s)
         {
             Moving m;
-            if (s == null || !moving.TryGetValue(s, out m) || m.Baked == Time.time) return;
+            if (s == null || !moving.TryGetValue(s, out m) || m.Baked.CompareTo(Time.time) == 0) return;
             m.Baked = Time.time;
             var px = m.Dyed = Dye.ApplyInto(m.Dyed, sheets, m.Pixels, m.Mask, m.W, m.H, tex1, tex2, Time.time, m.OriginX, m.RectW);
             if (m.Flip) px = m.Flipped = FlipInto(m.Flipped, px, m.W * Dye.Scale, m.H * Dye.Scale);
@@ -300,4 +300,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

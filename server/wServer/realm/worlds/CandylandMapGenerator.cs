@@ -26,9 +26,9 @@ namespace wServer.realm.worlds
             public bool Mirror;
             public int Parent = -1;
             public int Depth;
-            public readonly List<int[]> Tiles = new List<int[]>();
-            public readonly List<int[]> Spots = new List<int[]>();
-            public readonly List<float[]> Butterflies = new List<float[]>();
+            public List<int[]> Tiles { get; } = new List<int[]>();
+            public List<int[]> Spots { get; } = new List<int[]>();
+            public List<float[]> Butterflies { get; } = new List<float[]>();
             public HashSet<long> FloorSet = new HashSet<long>();
             public int X, Y;
             public int Reach;
@@ -39,7 +39,7 @@ namespace wServer.realm.worlds
 
         public sealed class Summary
         {
-            public readonly List<Room> Rooms = new List<Room>();
+            public List<Room> Rooms { get; } = new List<Room>();
             public int SpawnX, SpawnY, BossX, BossY, CowardiceX, CowardiceY;
             public int Ponds, Wafers, Obstacles, FloorTiles, Attempt;
             public bool Fallback;
@@ -370,4 +370,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

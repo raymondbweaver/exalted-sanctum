@@ -66,7 +66,7 @@ namespace ExaltedSanctum.Protocol
         }
 
         public string Id = "";
-        public readonly List<Rule> Rules = new List<Rule>();
+        public List<Rule> Rules { get; } = new List<Rule>();
 
         public bool Takes(EnchantDef d, int level)
         {
@@ -119,11 +119,11 @@ namespace ExaltedSanctum.Protocol
     public sealed class EnchantTable
     {
         public EnchantSettings Settings = new EnchantSettings();
-        public readonly Dictionary<int, EnchantDef> ByType = new Dictionary<int, EnchantDef>();
-        public readonly Dictionary<int, EnchantSlotsDef> Slots = new Dictionary<int, EnchantSlotsDef>();
-        public readonly Dictionary<string, List<SoulboundDustDef>> BossDust = new Dictionary<string, List<SoulboundDustDef>>();
-        public readonly Dictionary<string, EnchantList> Lists = new Dictionary<string, EnchantList>();
-        public readonly Dictionary<int, EnchantArtifactDef> Artifacts = new Dictionary<int, EnchantArtifactDef>();
+        public Dictionary<int, EnchantDef> ByType { get; } = new Dictionary<int, EnchantDef>();
+        public Dictionary<int, EnchantSlotsDef> Slots { get; } = new Dictionary<int, EnchantSlotsDef>();
+        public Dictionary<string, List<SoulboundDustDef>> BossDust { get; } = new Dictionary<string, List<SoulboundDustDef>>();
+        public Dictionary<string, EnchantList> Lists { get; } = new Dictionary<string, EnchantList>();
+        public Dictionary<int, EnchantArtifactDef> Artifacts { get; } = new Dictionary<int, EnchantArtifactDef>();
 
         internal sealed class RollCandidates { public EnchantDef[] Defs; public int[] Levels; public float[] Weights; }
         [NonSerialized]
@@ -653,4 +653,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

@@ -292,7 +292,7 @@ namespace wServer.logic.behaviors
                         if (shooter.Owner == null) return;
                         if (f.Aim) { Mv.Aimed(shooter, C.Now, f.Id, f.Shots, f.Gap, 30); return; }
                         double a = f.Rand ? Mv.Random(0, 360)
-                            : f.RandHi != f.RandLo ? Mv.Random(f.RandLo, f.RandHi)
+                            : f.RandHi.CompareTo(f.RandLo) != 0 ? Mv.Random(f.RandLo, f.RandHi)
                             : !double.IsNaN(f.Rel) ? Math.Atan2(shooter.Y - CY, shooter.X - CX) * 180 / Math.PI + f.Rel
                             : f.Angle + turned;
                         if (f.JitterDeg > 0) a += Mv.Random(-f.JitterDeg, f.JitterDeg);
@@ -745,7 +745,7 @@ namespace wServer.logic.behaviors
         private readonly Mv.Every vLines = new Mv.Every(1800, WispsFrom), hLines = new Mv.Every(2000, WispsFrom);
         private readonly List<Entity> sweepX = new List<Entity>(), sweepY = new List<Entity>();
 
-        private static double Bounce(double u, double speed, double lo, double hi, int dir)
+        internal static double Bounce(double u, double speed, double lo, double hi, int dir)
         {
             double span = hi - lo, s = (dir > 0 ? -lo : hi) + speed * u, p = s % (2 * span);
             double off = p <= span ? p : 2 * span - p;
@@ -1947,4 +1947,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

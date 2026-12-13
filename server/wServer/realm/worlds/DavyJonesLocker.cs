@@ -54,11 +54,14 @@ namespace wServer.realm.worlds
         internal int CopiesMade, LilWakes, SpiritWakes;
 
         internal long LilNearMs;
+        internal long LilNear5Ms;
 
-        internal static void CountNear(Entity e, int ms)
+        internal static void CountNear(Entity e, int ms, bool within5)
         {
             var locker = e.Owner as DavyJonesLocker;
-            if (locker != null && e.ObjectDesc?.ObjectId == "Lil' Ghost Pirate") locker.LilNearMs += ms;
+            if (locker == null || e.ObjectDesc?.ObjectId != "Lil' Ghost Pirate") return;
+            locker.LilNearMs += ms;
+            if (within5) locker.LilNear5Ms += ms;
         }
 
         internal static void CountWake(Entity e)
@@ -243,4 +246,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

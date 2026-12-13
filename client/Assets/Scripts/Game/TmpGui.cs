@@ -360,11 +360,11 @@ namespace ExaltedSanctum.Game
                 clip = new Vector4(a.x, H - z.y, z.x, H - a.y);
             }
             float s = popScale, pvx = 0f, pvy = 0f;
-            if (s != 1f) { var pv = ToScreen(popPivot); pvx = pv.x; pvy = H - pv.y; }
+            if (s.CompareTo(1f) != 0) { var pv = ToScreen(popPivot); pvx = pv.x; pvy = H - pv.y; }
             if (style.clipping == TextClipping.Clip)
             {
                 var box = new Vector4(x, oy - c.height * k, x + c.width * k, oy);
-                if (s != 1f) box = new Vector4(pvx + (box.x - pvx) * s, pvy + (box.y - pvy) * s, pvx + (box.z - pvx) * s, pvy + (box.w - pvy) * s);
+                if (s.CompareTo(1f) != 0) box = new Vector4(pvx + (box.x - pvx) * s, pvy + (box.y - pvy) * s, pvx + (box.z - pvx) * s, pvy + (box.w - pvy) * s);
                 clip = new Vector4(Mathf.Max(clip.x, box.x), Mathf.Max(clip.y, box.y), Mathf.Min(clip.z, box.z), Mathf.Min(clip.w, box.w));
             }
             if (clip.z <= clip.x || clip.w <= clip.y) return;
@@ -372,7 +372,7 @@ namespace ExaltedSanctum.Game
             Color tint = GUI.color * GUI.contentColor;
             if (!GUI.enabled) tint.a *= 0.5f;
             float mx = x + b.Dx, my = oy;
-            if (s != 1f) { mx = pvx + (mx - pvx) * s; my = pvy + (my - pvy) * s; }
+            if (s.CompareTo(1f) != 0) { mx = pvx + (mx - pvx) * s; my = pvy + (my - pvy) * s; }
             bool keep = GuiBatch.Keeping;
             if (keep) GuiBatch.Stale();
             for (int i = 0; i < b.Meshes.Length; i++)
@@ -431,7 +431,7 @@ namespace ExaltedSanctum.Game
             m.SetColor(FaceColorId, first.Tint);
             Effect(m, first.Fx, first.Tint.a);
             bool scaled = false;
-            for (int r = 0; r < run.Count; r++) if (kept[run[r]].S != 1f) scaled = true;
+            for (int r = 0; r < run.Count; r++) if (kept[run[r]].S.CompareTo(1f) != 0) scaled = true;
             if (run.Count == 1 && !scaled)
             {
                 m.SetVector(ClipRectId, new Vector4(first.Clip.x - first.X, first.Clip.y - first.Y, first.Clip.z - first.X, first.Clip.w - first.Y));
@@ -481,7 +481,7 @@ namespace ExaltedSanctum.Game
                 var k = kept[run[r]];
                 int bas = mv.Count;
                 var v = k.B.Verts[k.Mesh];
-                if (k.S == 1f)
+                if (k.S.CompareTo(1f) == 0)
                 {
                     for (int i = 0; i < v.Length; i++) mv.Add(new Vector3((float)(v[i].x + k.X), (float)(v[i].y + k.Y), v[i].z));
                     mu0.AddRange(k.B.Uv0[k.Mesh]);
@@ -614,4 +614,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 10:32 PM EST December 10th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

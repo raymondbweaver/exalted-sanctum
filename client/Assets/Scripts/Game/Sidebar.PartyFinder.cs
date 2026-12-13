@@ -467,6 +467,15 @@ namespace ExaltedSanctum.Game
             if (info.Sent.Count > 0) contentH += 28f + info.Sent.Count * 36f;
             if (list.Contains(mouse) && e.type == EventType.ScrollWheel) { partyInfoScroll += e.delta.y > 0 ? 36 : -36; e.Use(); }
             partyInfoScroll = Mathf.Clamp(partyInfoScroll, 0, Mathf.Max(0, (int)(contentH - list.height)));
+            int infoMax = Mathf.Max(0, (int)(contentH - list.height));
+            if (infoMax > 0)
+            {
+                var track = new Rect(list.xMax - 10f, list.y + 5f, 5f, list.height - 10f);
+                float hl = Mathf.Max(10f, track.height * list.height / contentH);
+                partyInfoScroll = Mathf.Clamp(Mathf.RoundToInt(ScrollDrag.Update("party.info", track, ScrollDrag.Handle(track, hl, partyInfoScroll, infoMax, true), partyInfoScroll, infoMax, list.height, true, mouse)), 0, infoMax);
+                var grip = ScrollDrag.Handle(track, hl, partyInfoScroll, infoMax, true);
+                if (e.type == EventType.Repaint) Fill(grip, ScrollDrag.Tint("party.info", grip, true, mouse));
+            }
             float y = list.y - partyInfoScroll;
             var cell = new Func<float, Rect>(yy => new Rect(list.x + 4, yy, list.width - 8, 32));
             Func<float, float, bool> fits = (yy, h) => yy >= list.y - 0.5f && yy + h <= list.yMax + 0.5f;
@@ -515,4 +524,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

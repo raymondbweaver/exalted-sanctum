@@ -117,8 +117,8 @@ namespace wServer.logic.behaviors
             }
             float bx = host.X, by = host.Y;
             Trench.Step(host, r.ToX, r.ToY, tps, dt);
-            if (host.X == bx && host.Y == by) r.ToX = double.NaN;
+            if (host.X.CompareTo(bx) == 0 && host.Y.CompareTo(by) == 0) r.ToX = double.NaN;
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

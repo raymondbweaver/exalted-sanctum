@@ -7,7 +7,7 @@ namespace ExaltedSanctum.Protocol
 {
     public static class ProcRule
     {
-        public static readonly Dictionary<string, HashSet<string>> Families = new Dictionary<string, HashSet<string>>
+        public static Dictionary<string, HashSet<string>> Families { get; } = new Dictionary<string, HashSet<string>>
         {
             { "OnPlayerShootActivate", new HashSet<string> { "BulletCreate", "Heal", "Magic", "StatBoostSelf", "ConditionEffectSelf", "PoisonGrenade",
                 "ObjectToss", "FillMeter", "LethalStrike",
@@ -31,7 +31,7 @@ namespace ExaltedSanctum.Protocol
                 "RaiseDead", "BoostRange", "ClearConditionEffectAura", "VampireBlast", "LethalStrike" } },
         };
 
-        public static readonly HashSet<string> Conditions = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "Dead", "Quiet", "Weak",
+        public static HashSet<string> Conditions { get; } = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "Dead", "Quiet", "Weak",
             "Slowed", "Sick", "Dazed", "Stunned", "Blind", "Hallucinating", "Drunk", "Confused", "StunImmune", "Invisible", "Paralyzed", "Speedy",
             "Bleeding", "ArmorBrokenImmune", "Healing", "Damaging", "Berserk", "InCombat", "Stasis", "StasisImmune", "Invincible", "Invulnerable",
             "Armored", "ArmorBroken", "Hexed", "Unstable", "Darkness", "SlowedImmune", "DazedImmune", "ParalyzedImmune", "Petrified",
@@ -142,4 +142,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

@@ -38,7 +38,7 @@ public class FameStats
     public int BeatBestLevel { get; set; }
     public int KingOfRealm { get; set; }
     [XmlIgnore] public int RealmBestFame { get; set; }
-    [XmlIgnore] public readonly Dictionary<int, int> Counters = new Dictionary<int, int>();
+    [XmlIgnore] public Dictionary<int, int> Counters { get; } = new Dictionary<int, int>();
     const byte TextId = (byte)'X';
 
     public int Get(int index)
@@ -413,4 +413,4 @@ public class FameStats
         return result.ToString();
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

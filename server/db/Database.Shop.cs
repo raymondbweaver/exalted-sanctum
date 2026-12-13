@@ -9,15 +9,15 @@ namespace db
     {
         public sealed class ShopCounts
         {
-            public readonly Dictionary<string, int> Bought = new Dictionary<string, int>(StringComparer.Ordinal);
-            public readonly Dictionary<string, int> SinceLegendary = new Dictionary<string, int>(StringComparer.Ordinal);
+            public Dictionary<string, int> Bought { get; } = new Dictionary<string, int>(StringComparer.Ordinal);
+            public Dictionary<string, int> SinceLegendary { get; } = new Dictionary<string, int>(StringComparer.Ordinal);
         }
 
         public sealed class ShopPurchase
         {
             public int Left = -1;
             public string Refusal;
-            public readonly List<ushort> Items = new List<ushort>();
+            public List<ushort> Items { get; } = new List<ushort>();
             public ShopCounts Counts;
         }
 
@@ -101,4 +101,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

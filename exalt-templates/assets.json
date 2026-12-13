@@ -1,6 +1,6 @@
 {
  "build": "4cacd81d3",
- "made": "2026-12-12",
+ "made": "2026-12-13",
  "pictures": {
   "files": {
    "client/Assets/StreamingAssets/Sheets/RRProjectiles8x8Embed_.png": {
@@ -3671,6 +3671,23 @@
     "mask": "client/Assets/StreamingAssets/Sheets/playerskins16MaskEmbed_.png",
     "maskMatch": "pixels",
     "sha1": "1d789a92b0e3ff260d9aacfc2cbe20bfc6e23151"
+   },
+   "client/Assets/StreamingAssets/Sheets/playerskins16Big18Embed_.png": {
+    "kind": "chars",
+    "source": "playerskins16",
+    "part": [
+     "playerskins16",
+     "playerskins16Big18"
+    ],
+    "centre": false,
+    "grid": [
+     18,
+     18
+    ],
+    "match": "bytes",
+    "mask": "client/Assets/StreamingAssets/Sheets/playerskins16Big18MaskEmbed_.png",
+    "maskMatch": "bytes",
+    "sha1": "d7c3cf643b0d7ca1cc8aaf7e6c7e8f6dcb15db3f"
    },
    "client/Assets/StreamingAssets/Sheets/playerskins16Big21Embed_.png": {
     "kind": "chars",
@@ -10375,11 +10392,11 @@
   ]
  },
  "data": {
-  "entries": 43576,
-  "from_client": 42764,
+  "entries": 43631,
+  "from_client": 42819,
   "overrides": 812,
-  "lines_from_client": 619212,
-  "lines_override": 19055,
+  "lines_from_client": 620052,
+  "lines_override": 19059,
   "files": [
    {
     "name": "exalt_abyss_ground.xml",
@@ -10695,6 +10712,15 @@
     "overrides": 1,
     "lines_from_client": 79,
     "lines_override": 8
+   },
+   {
+    "name": "exalt_dungeon_mod_effects.xml",
+    "profile": "data/tails",
+    "entries": 0,
+    "from_client": 0,
+    "overrides": 0,
+    "lines_from_client": 0,
+    "lines_override": 0
    },
    {
     "name": "exalt_dungeon_mod_rolls.xml",
@@ -11374,11 +11400,11 @@
    {
     "name": "exalt_items_skins.xml",
     "profile": "items/tails",
-    "entries": 1224,
-    "from_client": 1199,
-    "overrides": 25,
-    "lines_from_client": 18080,
-    "lines_override": 416
+    "entries": 1272,
+    "from_client": 1246,
+    "overrides": 26,
+    "lines_from_client": 18796,
+    "lines_override": 431
    },
    {
     "name": "exalt_items_styles.xml",
@@ -11433,6 +11459,15 @@
     "overrides": 5,
     "lines_from_client": 28771,
     "lines_override": 231
+   },
+   {
+    "name": "exalt_key_fairies.xml",
+    "profile": "data/indent",
+    "entries": 3,
+    "from_client": 3,
+    "overrides": 0,
+    "lines_from_client": 69,
+    "lines_override": 0
    },
    {
     "name": "exalt_kogbold_ground.xml",
@@ -12580,11 +12615,11 @@
    {
     "name": "exalt_skins.xml",
     "profile": "data/indent",
-    "entries": 1470,
-    "from_client": 1469,
-    "overrides": 1,
-    "lines_from_client": 15686,
-    "lines_override": 11
+    "entries": 1474,
+    "from_client": 1474,
+    "overrides": 0,
+    "lines_from_client": 15741,
+    "lines_override": 0
    },
    {
     "name": "exalt_snakepit_enemies_objects.xml",

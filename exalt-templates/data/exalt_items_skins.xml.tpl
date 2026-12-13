@@ -1614,5 +1614,67 @@
   <!--@exalt Object id="Stone Ninja Skin" type="0x4c01" from="equipSkins" sha="85d93781" -->
   <!--@exalt Object id="Stone Samurai Skin" type="0x280e" from="equipSkins" sha="ffaaff76" -->
   <!--@exalt Object id="Stone Bard Skin" type="0x24b2" from="equipSkins" sha="d37863ae" -->
+  <!--@exalt Object id="Santa Skin" type="0xcf0" from="equipSkins" sha="e3c045d9" -->
+  <!--@exalt Object id="Little Helper Skin" type="0xcf1" from="equipSkins" sha="5b69acdf" -->
+  <!--@exalt Object id="Chinese Dress Trickster Skin" type="0x16eb" from="equipSkins" sha="3379295b" -->
+  <!--@exalt Object id="Juliet Trickster Skin" type="0x178b" from="equipSkins" sha="b32476b8" -->
+  <!--@exalt Object id="Heartseeker Huntress Skin" type="0x178c" from="equipSkins" sha="d0662088" -->
+  <!--@exalt Object id="Romeo Assassin Skin" type="0x178d" from="equipSkins" sha="d7a90eac" -->
+  <!--@exalt Object id="Mardi Gras Sorcerer Skin" type="0x178e" from="equipSkins" sha="d3d2d14c" -->
+  <!--@exalt Object id="Carnivalmancer Skin" type="0x178f" from="equipSkins" sha="6c563f76" -->
+  <!--@exalt Object id="Slime Archer Skin" type="0x226e" from="equipSkins" sha="628fc077" -->
+  <!--@exalt Object id="Slime Knight Skin" type="0x227c" from="equipSkins" sha="cbcf1583" -->
+  <!--@exalt Object id="Slime Priest Skin" type="0x227d" from="equipSkins" sha="1abca04a" -->
+  <!--@exalt Object id="Bashing Bride Skin" type="0x227e" from="equipSkins" sha="49a22c15" -->
+  <!--@exalt Object id="Eligible Bachelor Skin" type="0x227f" from="equipSkins" sha="98ce9778" -->
+  <!--@exalt Object id="Slime Wizard Skin" type="0x2292" from="equipSkins" sha="7881cb98" -->
+  <!--@exalt Object id="Stanley the Spring Bunny Skin" type="0x2298" from="equipSkins" sha="9ae41050" -->
+  <!--@exalt Object id="Slime Sorcerer Skin" type="0x2349" from="equipSkins" sha="15c7aa49" -->
+  <!--@exalt Object id="Slime Trickster Skin" type="0x234A" from="equipSkins" sha="140c287b" -->
+  <!--@exalt Object id="Slime Mystic Skin" type="0x234B" from="equipSkins" sha="45fd4d77" -->
+  <!--@exalt Object id="Slime Huntress Skin" type="0x234C" from="equipSkins" sha="e04dabd1" -->
+  <!--@exalt Object id="Slime Necromancer Skin" type="0x234D" from="equipSkins" sha="6fa08805" -->
+  <!--@exalt Object id="Slime Assassin Skin" type="0x234E" from="equipSkins" sha="f42c6868" -->
+  <!--@exalt Object id="Slime Paladin Skin" type="0x234F" from="equipSkins" sha="94d1f27a" -->
+  <!--@exalt Object id="Slime Rogue Skin" type="0x2350" from="equipSkins" sha="dfec154b" -->
+  <!--@exalt Object id="Slime Warrior Skin" type="0x2351" from="equipSkins" sha="01b47946" -->
+  <!--@exalt Object id="Ghost Huntress Skin" type="0x2372" from="equipSkins" sha="e7efd69c" -->
+  <!--@exalt Object id="Skeleton Warrior Skin" type="0x2373" from="equipSkins" sha="366b94b0" -->
+  <!--@exalt Object id="Infected Assassin Skin" type="0x2374" from="equipSkins" sha="cc0465cb" -->
+  <!--@exalt Object id="Slime Ninja Skin" type="0x258f" from="equipSkins" sha="fab5df24" -->
+  <!--@exalt Object id="Miss Shamrock Wizard Skin" type="0x2ae1" from="equipSkins" sha="9d2dcdc2" -->
+  <!--@exalt Object id="Bashing Bride Skin (SB)" type="0x4abb" from="equipSkins" sha="7079f567" -->
+  <!--@exalt Object id="Eligible Bachelor Skin (SB)" type="0x4abc" from="equipSkins" sha="03cb3d19" -->
+  <!--@exalt Object id="Bunny Trickster Skin" type="0x4adb" from="equipSkins" sha="4ad00fa8" -->
+  <!--@exalt Object id="Stanley the Spring Bunny Skin (SB)" type="0x6cca" from="equipSkins" sha="f71f59b6" -->
+  <!--@exalt Object id="Demon Spawn Skin" type="0x747C" from="equipSkins" sha="72991711" -->
+  <!--@exalt Object id="Vampiress Skin" type="0x747E" from="equipSkins" sha="bb58cb87" -->
+  <!--@exalt Object id="Frankenstein's Monster Knight Skin" type="0x747F" from="equipSkins" sha="5c19c1c6" -->
+  <!--@exalt Object id="Jack the Ripper Skin" type="0x7480" from="equipSkins" sha="aef6be80" -->
+  <!--@exalt Object id="Death Skin" type="0x7481" from="equipSkins" sha="50eb578a" -->
+  <!--@exalt Object id="Zombie Nurse Skin" type="0x7483" from="equipSkins" sha="68a29525" -->
+  <!--@exalt Object id="Mischievous Imp Skin" type="0x7485" from="equipSkins" sha="d785d7cc" -->
+  <!--@exalt Object id="Vampire Hunter Skin" type="0x7486" from="equipSkins" sha="23ae491b" -->
+  <!--@exalt Object id="Poltergeist Skin" type="0x7487" from="equipSkins" sha="83db6215" -->
+  <!--@exalt Object id="Rudolph the Berzerk Skin" type="0x7fa0" from="equipSkins" sha="b4177c59" -->
+  <!--@exalt Object id="Miss Santa Skin" type="0x7fa1" from="equipSkins" sha="cbdf6fd4" -->
+  <!--@exalt Object id="Grove Keeper Druid Skin" type="0x8ef3" from="equipSkins" sha="bceae5b2" -->
+  <Object type="0x8efa" id="Leap Frog Kensei Skin">
+      <Class>Equipment</Class>
+      <Item />
+      <AnimatedTexture>
+        <File>playerskinsBig14</File>
+        <Index>0</Index>
+      </AnimatedTexture>
+      <ItemTier>3</ItemTier>
+      <SlotType>10</SlotType>
+      <Description>An small amphibious resident of lush underground caverns. It loves to feed on fireflies and other critters.\n\nSkin Class: Kensei</Description>
+      <Activate skinType="36601">UnlockSkin</Activate>
+      <Consumable />
+      <BagType>7</BagType>
+      <Soulbound />
+      </Object>
+  <!--@exalt Object id="Frost Vial Assassin Skin" type="0xFD8C" from="equipSkins" sha="6fd4d56b" -->
+  <!--@exalt Object id="Winter Bell Necromancer Skin" type="0xFD8E" from="equipSkins" sha="9099c0ab" -->
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 9:22 AM EST December 13th, 2026 -->

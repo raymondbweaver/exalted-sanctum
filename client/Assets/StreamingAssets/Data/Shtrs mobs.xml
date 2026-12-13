@@ -101,17 +101,12 @@
     <DisplayId>Abandoned Switch 3</DisplayId>
   </Object>
   <Object type="0x717c" id="shtrs Final Fight Check">
-    <Class>Character</Class>
-    <Enemy/>
+    <Class>GameObject</Class>
     <Texture>
       <File>invisible</File>
       <Index>0</Index>
     </Texture>
-    <NoMiniMap/>
     <Size>0</Size>
-    <XpMult>0.0</XpMult>
-    <StasisImmune/>
-    <DisplayId>Final_Fight_Check</DisplayId>
   </Object>
   <Object type="0x727a" id="shtrs MagiGenerators">
     <DisplayId>Magi Generators</DisplayId>
@@ -1814,4 +1809,4 @@
       </Texture>
    </Object>
 </Objects>
-<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 9:22 AM EST December 13th, 2026 -->

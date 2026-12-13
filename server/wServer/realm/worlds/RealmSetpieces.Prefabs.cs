@@ -187,11 +187,14 @@ namespace wServer.realm.worlds
                     for (int x = 0; x < w; x++)
                     {
                         int i = x + y * w;
-                        roll[i] = NoRoll;
                         WmapTile tile = map[x, y];
                         int b = RealmMap.BiomeIndex(x, y);
                         if (b < 0 || b >= nb || tile.Terrain == WmapTerrain.None || roads[i] || tile.ObjType != 0 ||
-                            tile.Region != TileRegion.None || InBeaconArea(x, y)) continue;
+                            tile.Region != TileRegion.None || InBeaconArea(x, y))
+                        {
+                            roll[i] = NoRoll;
+                            continue;
+                        }
                         List<int> owners;
                         if (mainOf.TryGetValue(tile.TileId, out owners) && owners.Count == 1) b = owners[0];
                         roll[i] = (byte)b;
@@ -332,7 +335,7 @@ namespace wServer.realm.worlds
         private static void LogLacking(string what, Dictionary<string, int> lacking)
         {
             if (lacking.Count == 0) return;
-            log.WarnFormat("{0}: {1} cells skipped for {2} grounds and props our data lacks (#1690): {3}", what, lacking.Values.Sum(), lacking.Count,
+            log.WarnFormat("{0}: {1} cells skipped for {2} grounds and props our data lacks: {3}", what, lacking.Values.Sum(), lacking.Count,
                 string.Join(", ", lacking.OrderByDescending(kv => kv.Value).Take(12).Select(kv => kv.Key + " x" + kv.Value)));
         }
 
@@ -680,4 +683,4 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

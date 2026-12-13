@@ -497,14 +497,14 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             var s = (double[])state;
-            s[0] -= time.thisTickTimes;
+            bool cooling = (s[0] -= time.thisTickTimes) > 0;
             if (s[1] > 0)
             {
                 if (Tavern.StepTo(host, s[2], s[3], 6, time) || (s[1] -= time.thisTickTimes) <= 0) s[1] = 0;
                 return;
             }
             var p = Tavern.Nearest(host, 20);
-            if (s[0] > 0 || p == null || host.Dist(p) <= 6) return;
+            if (cooling || p == null || host.Dist(p) <= 6) return;
             double d = host.Dist(p);
             s[2] = host.X + (p.X - host.X) / d * 1.2;
             s[3] = host.Y + (p.Y - host.Y) / d * 1.2;
@@ -563,4 +563,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

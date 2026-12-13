@@ -166,7 +166,7 @@ namespace wServer.logic.behaviors
             if (s.Second == 0)
             {
                 double t;
-                do t = Turns[MonolithFire.Rand.Next(Turns.Length)]; while (t == s.Turn);
+                do t = Turns[MonolithFire.Rand.Next(Turns.Length)]; while (t.CompareTo(s.Turn) == 0);
                 s.Turn = t;
             }
             if (host.GetNearestEntity(30, null) != null)
@@ -408,4 +408,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

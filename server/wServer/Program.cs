@@ -108,7 +108,7 @@ namespace wServer
                         log.Warn(off + " living characters are on no class number of the data" + (migrated ? "" : ", and the class move of #710 is not recorded") +
                             ": stop the servers and run tools/typeids/migrate-db.ps1 -Database <this database> -Apply");
                 }
-                catch (Exception ex) { log.Error("The class number check (#710) failed", ex); }
+                catch (Exception ex) { log.Error("The class number check failed", ex); }
                 if (Settings.GetValue<bool>("warmup", "true"))
                     try { Warmup.Run(); } catch (Exception ex) { log.Error("Warm-up failed", ex); }
                 WorldDrain.ClearStaleRequest();
@@ -130,7 +130,7 @@ namespace wServer
                 log.Info("Exalted Sanctum v" + ReleaseVersion() + ": server initialized.");
                 string oldRestart;
                 if (Settings.TryGetValue("restartMinutes", out oldRestart))
-                    log.WarnFormat("wServer.cfg: 'restartMinutes:{0}' is no longer read; the world server does not restart by itself (#988)", oldRestart);
+                    log.WarnFormat("wServer.cfg: 'restartMinutes:{0}' is no longer read; the world server does not restart by itself", oldRestart);
 
                 var stopped = new ManualResetEvent(false);
                 new Thread(() => { db.StopSignal.Wait(manager.Drain.FromLine); stopped.Set(); }) { IsBackground = true, Name = "Stop signal" }.Start();
@@ -178,4 +178,4 @@ namespace wServer
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

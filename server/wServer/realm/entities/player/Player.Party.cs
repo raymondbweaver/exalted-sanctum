@@ -42,7 +42,7 @@ namespace wServer.realm.entities
     {
         public readonly PartyLimiter Create = new PartyLimiter(1, 30), Join = new PartyLimiter(5, 30),
             Invite = new PartyLimiter(10, 30), InviteBurst = new PartyLimiter(3, 6), Setting = new PartyLimiter(1, 5);
-        public readonly Dictionary<string, DateTime> InvitedAt = new Dictionary<string, DateTime>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, DateTime> InvitedAt = new Dictionary<string, DateTime>(StringComparer.OrdinalIgnoreCase);
 
         public const double InviteSamePerson = 5;
         static readonly Dictionary<int, PartyLimits> byAccount = new Dictionary<int, PartyLimits>();
@@ -440,4 +440,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

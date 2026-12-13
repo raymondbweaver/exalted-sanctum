@@ -96,7 +96,7 @@ namespace wServer.networking
                     top.Append(top.Length > 0 ? ", " : "").Append((PacketID)best).Append(' ').Append((ids[best] / ct).ToString("F2"));
                     ids[best] = 0;
                 }
-                log.InfoFormat("[perf] net (#1462): {0:F1} connections; per tick per connection {1:F1} packets, {2:F0} bytes, {3:F2} socket writes ({4:F0} bytes a write); queued to written avg {5:F1} ms, 99th {6} ms, max {7} ms; {8}; queued {9:F0}% held, {10:F0}% at once on the logic thread, {11:F0}% from other threads (not held, a tick per connection: {12})",
+                log.InfoFormat("[perf] net: {0:F1} connections; per tick per connection {1:F1} packets, {2:F0} bytes, {3:F2} socket writes ({4:F0} bytes a write); queued to written avg {5:F1} ms, 99th {6} ms, max {7} ms; {8}; queued {9:F0}% held, {10:F0}% at once on the logic thread, {11:F0}% from other threads (not held, a tick per connection: {12})",
                     ct / Math.Max(1, ticks), p / ct, b / ct, w / ct, b / (double)w, n > 0 ? sum / (double)n : 0, Percentile(counts, n, 99), Percentile(counts, n, 100),
                     NetworkHandler.PerTick ? "a tick's sends wait for the connection's NewTick" : "sends start at once", 100 * qh / q, 100 * ql / q, 100 * qo / q,
                     top.Length > 0 ? top.ToString() : "none");
@@ -116,4 +116,4 @@ namespace wServer.networking
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

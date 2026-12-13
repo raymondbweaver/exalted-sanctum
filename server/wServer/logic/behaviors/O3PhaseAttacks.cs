@@ -243,7 +243,7 @@ namespace wServer.logic.behaviors
             if (s.Line <= 0)
             {
                 var target = host.GetNearestEntity(30, null);
-                if (target != null && (target.X != host.X || target.Y != host.Y))
+                if (target != null && (target.X.CompareTo(host.X) != 0 || target.Y.CompareTo(host.Y) != 0))
                     s.Heading = Math.Atan2(target.Y - host.Y, target.X - host.X);
                 s.Line = retargetMs;
             }
@@ -587,4 +587,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

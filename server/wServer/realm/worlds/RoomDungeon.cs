@@ -86,8 +86,8 @@ namespace wServer.realm.worlds
         }
 
         public readonly Style S;
-        public readonly List<Room> Rooms = new List<Room>();
-        public readonly List<Hallway> Hallways = new List<Hallway>();
+        public List<Room> Rooms { get; } = new List<Room>();
+        public List<Hallway> Hallways { get; } = new List<Hallway>();
         public Room Spawn, Boss;
 
         public RoomDungeon(Style style)
@@ -357,4 +357,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

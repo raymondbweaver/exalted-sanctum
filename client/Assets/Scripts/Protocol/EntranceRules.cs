@@ -152,8 +152,8 @@ namespace ExaltedSanctum.Protocol
 
     public sealed class EntranceTable
     {
-        public readonly List<EntranceDef> All = new List<EntranceDef>();
-        public readonly Dictionary<int, EntranceDef> ByType = new Dictionary<int, EntranceDef>();
+        public List<EntranceDef> All { get; } = new List<EntranceDef>();
+        public Dictionary<int, EntranceDef> ByType { get; } = new Dictionary<int, EntranceDef>();
 
         public EntranceDef Get(int type)
         {
@@ -204,4 +204,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

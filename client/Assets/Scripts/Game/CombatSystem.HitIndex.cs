@@ -59,7 +59,7 @@ namespace ExaltedSanctum.Game
                         if (Mathf.Abs(dx) > half || Mathf.Abs(dy) > half) continue;
                         float d = dx * dx + dy * dy;
                         int order = hitOrder[j];
-                        if (d < bestD || (d == bestD && order < bestOrder)) { bestD = d; best = e; bestOrder = order; }
+                        if (d < bestD || (d.CompareTo(bestD) == 0 && order < bestOrder)) { bestD = d; best = e; bestOrder = order; }
                     }
             return best;
         }
@@ -87,10 +87,10 @@ namespace ExaltedSanctum.Game
                         if (!InLaser(b.Start, b.Angle, b.Info, e.Position)) continue;
                         float d = (e.Position - b.Start).sqrMagnitude;
                         int order = hitOrder[j];
-                        if (d < bestD || (d == bestD && order < bestOrder)) { bestD = d; best = e; bestOrder = order; }
+                        if (d < bestD || (d.CompareTo(bestD) == 0 && order < bestOrder)) { bestD = d; best = e; bestOrder = order; }
                     }
             return best;
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

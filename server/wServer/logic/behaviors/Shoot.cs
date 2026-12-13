@@ -317,7 +317,7 @@ namespace wServer.logic.behaviors
                     log.WarnFormat("State check: {0} has {1} states named \"{2}\"; a transition to the name goes to the last", who, g.Count(), g.Key);
                     clashes++;
                 }
-            if (clashes > 0) log.WarnFormat("State check: {0} state names used twice in one enemy (#1687)", clashes);
+            if (clashes > 0) log.WarnFormat("State check: {0} state names used twice in one enemy", clashes);
             else log.Info("State check: no state name used twice in one enemy");
         }
 
@@ -361,4 +361,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

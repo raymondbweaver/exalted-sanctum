@@ -1360,7 +1360,6 @@
     <DisplayId>Switch</DisplayId>
     <Group>Tomb Traps</Group>
     <Class>Character</Class>
-    <Enemy />
     <Texture>
       <File>lofiChar28x8</File><Index>0x90</Index>
     </Texture>
@@ -1371,7 +1370,6 @@
     </AltTexture>
     <HitSound>monster/traps_hit</HitSound>
     <DeathSound>monster/traps_death</DeathSound>
-    <StasisImmune />
     <Size>100</Size>
     <DrawOnGround />
     <NoMiniMap />
@@ -1543,4 +1541,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 9:22 AM EST December 13th, 2026 -->

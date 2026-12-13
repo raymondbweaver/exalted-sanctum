@@ -27,12 +27,12 @@ namespace wServer.networking.handlers
             if (player == null || player.Owner == null) return;
 
             player.Flush();
-            if (packet.Position.X == -1 || packet.Position.Y == -1) return;
+            if (packet.Position.X.CompareTo(-1f) == 0 || packet.Position.Y.CompareTo(-1f) == 0) return;
 
             float newX, newY;
             player.AcceptWalk(packet, out newX, out newY);
             player.NoteMoveForHits(packet, arrived);
-            if (newX != player.X || newY != player.Y) player.UpdateCount++;
+            if (newX.CompareTo(player.X) != 0 || newY.CompareTo(player.Y) != 0) player.UpdateCount++;
 
             player.Move(newX, newY);
             player.MoveApplied(arrived);
@@ -40,4 +40,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

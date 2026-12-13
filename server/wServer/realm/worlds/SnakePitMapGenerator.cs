@@ -18,7 +18,7 @@ namespace wServer.realm.worlds
         {
             public int Rooms, Route, Hallways, Treasures, Enemies, Breakables;
             public int SpawnX, SpawnY, BossX, BossY;
-            public readonly List<int[]> Buttons = new List<int[]>();
+            public List<int[]> Buttons { get; } = new List<int[]>();
         }
 
         private enum Kind
@@ -382,4 +382,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

@@ -7,7 +7,7 @@ namespace wServer.realm.entities
     {
         public readonly PartyLimiter Line = new PartyLimiter(12, 10);
         public readonly PartyLimiter Request = new PartyLimiter(10, 30), RequestBurst = new PartyLimiter(3, 6);
-        public readonly Dictionary<string, DateTime> RequestedAt = new Dictionary<string, DateTime>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, DateTime> RequestedAt = new Dictionary<string, DateTime>(StringComparer.OrdinalIgnoreCase);
 
         public const double RequestSamePerson = 5;
         public const string TooFast = "You are sending messages too fast";
@@ -44,4 +44,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

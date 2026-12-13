@@ -135,7 +135,6 @@
   </Object>
 
   <Object type="0x0e3c" id="Beach Spectre Spawner">
-    <Enemy />
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -144,8 +143,6 @@
 
     <Size>0</Size>
     <ShadowSize>0</ShadowSize>
-    <MaxHitPoints>1000</MaxHitPoints>
-    <Defense>100</Defense>
     <NoMiniMap />
 
   </Object>
@@ -661,33 +658,21 @@
   </Object>
 
   <Object type="0x0e4a" id="VDoor">
-    <Class>Character</Class>
-    <Enemy />
-    <NoMiniMap />
-    <StasisImmune />
+    <Class>GameObject</Class>
     <Texture>
-      <File>exaltLofiObj3</File><Index>0xba</Index>
+      <File>exaltLofiObj3</File>
+      <Index>0xba</Index>
     </Texture>
-
-    <MaxHitPoints>10</MaxHitPoints>
-    <XpMult>0.0</XpMult>
     <Size>0</Size>
-
   </Object>
 
   <Object type="0x0e49" id="HDoor">
-    <Class>Character</Class>
-    <Enemy />
-    <NoMiniMap />
-    <StasisImmune />
+    <Class>GameObject</Class>
     <Texture>
-      <File>exaltLofiObj3</File><Index>0xbb</Index>
+      <File>exaltLofiObj3</File>
+      <Index>0xbb</Index>
     </Texture>
-
-    <MaxHitPoints>10</MaxHitPoints>
-    <XpMult>0.0</XpMult>
     <Size>0</Size>
-
   </Object>
 
   <Object type="0x0e3a" id="Violent Spirit">
@@ -794,17 +779,12 @@
   </Object>
 
   <Object type="0x0e47" id="Maggot Sack">
-    <Class>Character</Class>
-    <Group>GhostShip Group</Group>
-    <Enemy />
+    <Class>GameObject</Class>
     <Texture>
-      <File>invisible</File><Index>0</Index>
+      <File>invisible</File>
+      <Index>0</Index>
     </Texture>
-
-    <XpMult>0</XpMult>
     <Size>0</Size>
-    <MaxHitPoints>200</MaxHitPoints>
-
   </Object>
   <Object type="0x0e46" id="Maggot">
     <Class>Character</Class>
@@ -999,4 +979,4 @@
   </Object>
 
 </Objects>
-<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 9:22 AM EST December 13th, 2026 -->

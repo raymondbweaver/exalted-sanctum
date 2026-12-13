@@ -7,6 +7,8 @@ namespace wServer.realm.worlds
 {
     internal class GameWorld : World
     {
+        public override bool TakesModifiers { get { return false; } }
+
         private static readonly ILog log = LogManager.GetLogger(typeof (GameWorld));
 
         private readonly int mapId;
@@ -21,6 +23,7 @@ namespace wServer.realm.worlds
             this.oryxPresent = oryxPresent;
             this.mapId = mapId;
             SightRadius = ExtendedSightRadius;
+            RescanOnMapChange = true;
             SetRemovalMS(18 * 60 * 60 * 1000);
         }
 
@@ -145,4 +148,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

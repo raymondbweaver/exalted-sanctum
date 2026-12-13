@@ -5,7 +5,7 @@ namespace ExaltedSanctum.Protocol
     public sealed class MoveRecords
     {
         public int LastClear = -1;
-        public readonly List<MoveCheck.Record> Records = new List<MoveCheck.Record>();
+        public List<MoveCheck.Record> Records { get; } = new List<MoveCheck.Record>();
 
         private int Slot(int time) { return (time - LastClear + 50) / 100; }
         private int Score(int slot, int time) { int d = time - LastClear - slot * 100; return d < 0 ? -d : d; }
@@ -51,4 +51,4 @@ namespace ExaltedSanctum.Protocol
         public void Reset() { held = -1f; }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

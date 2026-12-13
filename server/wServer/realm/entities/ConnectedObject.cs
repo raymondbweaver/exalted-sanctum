@@ -15,9 +15,9 @@ namespace wServer.realm.entities
 
     public class ConnectionInfo
     {
-        public static readonly Dictionary<uint, ConnectionInfo> Infos = new Dictionary<uint, ConnectionInfo>();
+        public static Dictionary<uint, ConnectionInfo> Infos { get; } = new Dictionary<uint, ConnectionInfo>();
 
-        public static readonly Dictionary<Tuple<ConnectionType, int>, ConnectionInfo> Infos2 =
+        public static Dictionary<Tuple<ConnectionType, int>, ConnectionInfo> Infos2 { get; } =
             new Dictionary<Tuple<ConnectionType, int>, ConnectionInfo>();
 
         static ConnectionInfo()
@@ -126,4 +126,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

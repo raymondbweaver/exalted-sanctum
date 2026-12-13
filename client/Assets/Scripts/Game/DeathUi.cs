@@ -152,6 +152,15 @@ namespace ExaltedSanctum.Game
             Sliced(box, "attributes_stats_list_dynamic", new Color(0.17f, 0.17f, 0.18f, 0.96f * fade));
             if (full > maxH && box.Contains(mouse) && Event.current.type == EventType.ScrollWheel) { v.Scroll.y = Mathf.Clamp(v.Scroll.y + Event.current.delta.y * 12f, 0f, full - maxH); Event.current.Use(); }
             v.Scroll.y = Mathf.Clamp(v.Scroll.y, 0f, Mathf.Max(0f, full - maxH));
+            if (full > maxH)
+            {
+                var track = new Rect(box.xMax - 10f, box.y + 5f, 5f, h - 10f);
+                float hl = Mathf.Max(10f, track.height * h / full);
+                v.Scroll.y = ScrollDrag.Update("death.stats", track, ScrollDrag.Handle(track, hl, v.Scroll.y, full - maxH, true), v.Scroll.y, full - maxH, h, true, mouse);
+                var grip = ScrollDrag.Handle(track, hl, v.Scroll.y, full - maxH, true);
+                Color tint = ScrollDrag.Tint("death.stats", grip, true, mouse); tint.a = fade;
+                Fill(grip, tint);
+            }
             FameBonusInfo hover = null; float hoverY = 0f;
             GUI.BeginGroup(box);
             for (int i = 0; i < rows.Count; i++)
@@ -179,4 +188,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

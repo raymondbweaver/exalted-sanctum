@@ -1,4 +1,3 @@
-# x y normal|fade|dark: Moonlight Village's arena floor (tools/PcapDecode/moonlight_floor.py from the captures, #2083)
 117 89 MV Road Dark 2|MV Blocked Road Fade 2|MV Blocked Road Dark 2
 119 89 MV Road Dark 2|MV Blocked Road Fade 2|MV Blocked Road Dark 2
 120 89 MV Road Dark 1|MV Blocked Road Fade 1|MV Blocked Road Dark 1
@@ -1550,3 +1549,4 @@
 121 137 MV Road Dark 3|MV Blocked Road Fade 3|MV Blocked Road Dark 3
 123 137 MV Road Dark 3|MV Blocked Road Fade 3|MV Blocked Road Dark 3
 125 137 MV Road Dark 4|MV Blocked Road Fade 4|MV Blocked Road Dark 4
+# Last modified by raymond at 9:22 AM EST December 13th, 2026

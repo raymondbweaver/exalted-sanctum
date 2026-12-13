@@ -20,8 +20,8 @@ namespace wServer.realm.worlds
             public int Rooms, Hallways, Barriers, Enemies, Vents, RouteRooms, SideRooms;
             public int SpawnX, SpawnY, BossX, BossY;
             public int DryX = -1, DryY = -1;
-            public readonly List<int[]> RoomSpots = new List<int[]>();
-            public readonly List<string> Pieces = new List<string>();
+            public List<int[]> RoomSpots { get; } = new List<int[]>();
+            public List<string> Pieces { get; } = new List<string>();
             public RoomDungeon Layout;
         }
 
@@ -371,4 +371,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

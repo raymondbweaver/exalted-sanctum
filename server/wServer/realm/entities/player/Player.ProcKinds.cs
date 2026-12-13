@@ -83,7 +83,7 @@ namespace wServer.realm.entities
                 return;
             }
             Position spot = TossSpot(eff, origin, angle, ability);
-            bool atFeet = spot.X == origin.X && spot.Y == origin.Y;
+            bool atFeet = spot.X.CompareTo(origin.X) == 0 && spot.Y.CompareTo(origin.Y) == 0;
             if (eff.CenterObject && !atFeet) spot = new Position { X = (float)Math.Floor(spot.X) + 0.5f, Y = (float)Math.Floor(spot.Y) + 0.5f };
             if (spot.X < 0 || spot.Y < 0 || spot.X >= Owner.Map.Width || spot.Y >= Owner.Map.Height) spot = new Position { X = X, Y = Y };
             int life = eff.LifetimeMS > 0 ? eff.LifetimeMS : eff.DurationMS > 0 ? eff.DurationMS : ExistTime(type);
@@ -175,4 +175,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

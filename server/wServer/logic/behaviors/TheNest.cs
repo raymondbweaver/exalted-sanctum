@@ -1345,7 +1345,7 @@ namespace wServer.logic.behaviors
             if (h == null || h.Ms >= holdMs) return;
             int from = h.Ms;
             h.Ms += time.thisTickTimes;
-            if (host.X != h.X || host.Y != h.Y) { host.Move(h.X, h.Y); host.UpdateCount++; }
+            if (host.X.CompareTo(h.X) != 0 || host.Y.CompareTo(h.Y) != 0) { host.Move(h.X, h.Y); host.UpdateCount++; }
             int ms = Math.Min(h.Ms, waitMs + hopMs) - Math.Max(from, waitMs);
             if (ms <= 0) return;
             double step = speed * ms / 1000.0;
@@ -1496,4 +1496,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

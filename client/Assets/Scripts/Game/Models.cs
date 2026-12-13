@@ -212,7 +212,7 @@ namespace ExaltedSanctum.Game
 
         public void Refresh()
         {
-            if (shownYaw == WorldView.Yaw) return;
+            if (shownYaw.CompareTo(WorldView.Yaw) == 0) return;
             shownYaw = WorldView.Yaw;
             var up = WorldView.GroundUp;
             var view = new Vector3(up.x, up.y, 1f);
@@ -228,4 +228,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

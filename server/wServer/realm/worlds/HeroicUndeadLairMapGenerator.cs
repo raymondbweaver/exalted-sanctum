@@ -19,8 +19,8 @@ namespace wServer.realm.worlds
             public int Rooms, Route, Hallways, Enemies, Traps, Skeletons;
             public int StarRooms, StarDeadEnds;
             public int SpawnX, SpawnY, BossX, BossY, VestibuleX, VestibuleY, EntryX, EntryY;
-            public readonly List<int[]> Closers = new List<int[]>();
-            public readonly List<int[]> Mouth = new List<int[]>();
+            public List<int[]> Closers { get; } = new List<int[]>();
+            public List<int[]> Mouth { get; } = new List<int[]>();
         }
 
         private static readonly HashSet<RoomPrefab> Stars = new HashSet<RoomPrefab>(
@@ -166,4 +166,4 @@ namespace wServer.realm.worlds
         };
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

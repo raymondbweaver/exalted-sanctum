@@ -35,7 +35,7 @@ namespace wServer.logic.behaviors
             var ring = Ring(host, centre, time, host.GetSpeed(speed));
             double angle = ring[1] + (reverse ? -1 : 1) * 2 * Math.PI * slot / slots;
             float x = (float)(ring[2] + Math.Cos(angle) * ring[4]), y = (float)(ring[3] + Math.Sin(angle) * ring[4]);
-            if (x != host.X || y != host.Y)
+            if (x.CompareTo(host.X) != 0 || y.CompareTo(host.Y) != 0)
             {
                 host.ValidateAndMove(x, y);
                 host.UpdateCount++;
@@ -74,7 +74,7 @@ namespace wServer.logic.behaviors
                 centre.StateStorage[key] = ring;
                 return ring;
             }
-            if (ring[0] == time.tickCount) return ring;
+            if (ring[0].CompareTo((double)time.tickCount) == 0) return ring;
             ring[0] = time.tickCount;
             double dt = time.thisTickTimes / 1000.0, step = tilesPerSec * dt;
             ring[1] += (reverse ? -1 : 1) * tilesPerSec / radius * dt;
@@ -87,4 +87,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

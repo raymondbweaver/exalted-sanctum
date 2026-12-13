@@ -157,24 +157,24 @@ namespace wServer.realm
                 if (AllocUpdate + AllocPlayers + AllocEnemies + AllocShots > 0)
                 {
                     Func<long, double> mbs = b => b / seconds / (1 << 20);
-                    log.InfoFormat("[perf] logic thread allocated MB/s by part (#1479): SendUpdate {0:F2} (sight {8:F2}, new entities {9:F2}, ground {10:F2}, removed {11:F2}, map objects {12:F2}, packet {1:F2}; NewTick {2:F2}: statuses {3:F2}, send {4:F2}) | players' own ticks {5:F2} | enemies, their shots made {6:F2} | projectiles' flight {7:F2}",
+                    log.InfoFormat("[perf] logic thread allocated MB/s by part: SendUpdate {0:F2} (sight {8:F2}, new entities {9:F2}, ground {10:F2}, removed {11:F2}, map objects {12:F2}, packet {1:F2}; NewTick {2:F2}: statuses {3:F2}, send {4:F2}) | players' own ticks {5:F2} | enemies, their shots made {6:F2} | projectiles' flight {7:F2}",
                         mbs(AllocUpdate), mbs(AllocUpdPacket), mbs(AllocNewTick), mbs(AllocNtExport), mbs(AllocNtSend), mbs(AllocPlayers), mbs(AllocEnemies), mbs(AllocShots), mbs(AllocUpd[0]), mbs(AllocUpd[1]), mbs(AllocUpd[2]), mbs(AllocUpd[3]), mbs(AllocUpd[4]));
                 }
                 if (ShotSteps + HitTests > 0)
                     log.InfoFormat("[perf] collision (server-100): {0:F0} HitTests a tick walked {1:F0} nodes; projectiles {2:F0} path samples, {3:F0} candidates tested, {4:F0} wall sweep steps",
                         HitTests / n, HitTestNodes / n, ShotSteps / n, ShotCandidates / n, ShotSweeps / n);
                 if (MissedHitShots > 0 || missedHitsBy.Count > 0)
-                    log.InfoFormat("[perf] missed hits (#2190): {0} ended enemy shots judged, {1} replayed against the spots, {2:F3} ms a tick | missed: {3}",
+                    log.InfoFormat("[perf] missed hits: {0} ended enemy shots judged, {1} replayed against the spots, {2:F3} ms a tick | missed: {3}",
                         MissedHitShots, MissedHitReplays, Ms(MissedHitTicks) / n,
                         missedHitsBy.Count == 0 ? "none" : string.Join(", ", missedHitsBy.Select(kv => kv.Key + " " + kv.Value[0] + " (" + kv.Value[1] + " in its world)")));
                 if (Volleys + FarStatusesHeld > 0)
-                    log.InfoFormat("[perf] sight sends (#1957 #2159): {0:F1} volleys a tick, {1:F1} sent, {2:F1} not sent (over 30 tiles from their start), {3} shooters brought into a view for a volley; {4:F1} far players' statuses held back a tick",
+                    log.InfoFormat("[perf] sight sends: {0:F1} volleys a tick, {1:F1} sent, {2:F1} not sent (over 30 tiles from their start), {3} shooters brought into a view for a volley; {4:F1} far players' statuses held back a tick",
                         Volleys / n, VolleysSent / n, VolleysFar / n, VolleyOwnersBrought, FarStatusesHeld / n);
                 if (behaviourTypes.Count > 0)
                     log.Info("[perf] behaviour classes a tick: " + string.Join(", ", behaviourTypes.OrderByDescending(kv => kv.Value[0]).Take(10).Select(kv =>
                         string.Format("{0} {1:F2} ms ({2:F0})", kv.Key.Name, Ms(kv.Value[0]) / n, kv.Value[1] / n))));
                 if (StatusesFull + StatusesChanged + StatusesSame > 0)
-                    log.InfoFormat("[perf] NewTick statuses (#1420): {0:F0} a tick, {1:F0} compared in full, {2:F0} from the changed list, {3:F0} unchanged since the viewer's last; {4:F0} stats compared a tick; {5:F1} worlds a tick built them on several threads (#2168)",
+                    log.InfoFormat("[perf] NewTick statuses: {0:F0} a tick, {1:F0} compared in full, {2:F0} from the changed list, {3:F0} unchanged since the viewer's last; {4:F0} stats compared a tick; {5:F1} worlds a tick built them on several threads",
                         (StatusesFull + StatusesChanged + StatusesSame) / n, StatusesFull / n, StatusesChanged / n, StatusesSame / n, StatsCompared / n, ParallelNewTicks / n);
                 if (DbQueued > 0)
                     log.InfoFormat("[perf] database queues: oldest item waited {0} ms (conn {1}); deepest client queue {2} items (conn {3}); drain slots ({4}) waited for {5} times, avg {6:F0} ms, longest {7} ms",
@@ -214,4 +214,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

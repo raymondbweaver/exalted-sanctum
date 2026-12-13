@@ -8,6 +8,8 @@ namespace wServer.realm.worlds
 {
     public class Nexus : World
     {
+        public override bool TakesModifiers { get { return false; } }
+
         public const string EXALTNEXUSMAP = "wServer.realm.worlds.exaltnexus.jm";
 
         public Nexus()
@@ -48,6 +50,72 @@ namespace wServer.realm.worlds
         {
             retiredAt = Environment.TickCount64;
             foreach (var p in Players.Values) p.SendInfo("The Nexus has changed: you are being moved to the new one.");
+        }
+
+        internal int TakeGroundFrom(Nexus old)
+        {
+            bool[] reach = null;
+            int moved = 0;
+            foreach (var kv in old.StaticObjects.ToArray())
+            {
+                var o = kv.Value;
+                var bag = o as Container;
+                var portal = o as Portal;
+                StaticObject copy;
+                if (bag != null && bag.IsLootBag && !bag.Permanent && bag.Dying) copy = bag.CopyForSwap();
+                else if (portal != null && portal.Opened && !portal.Closed) copy = portal.CopyForSwap();
+                else continue;
+                if (reach == null) reach = WalkableFromSpawn();
+                int x = (int)o.X, y = (int)o.Y, tile = NearestReached(reach, x, y);
+                old.LeaveWorld(o);
+                if (tile < 0) continue;
+                if (tile == y * Map.Width + x) copy.Move(o.X, o.Y);
+                else copy.Move(tile % Map.Width + 0.5f, tile / Map.Width + 0.5f);
+                EnterWorld(copy);
+                moved++;
+            }
+            return moved;
+        }
+
+        private bool[] WalkableFromSpawn()
+        {
+            int w = Map.Width, h = Map.Height;
+            var seen = new bool[w * h];
+            var queue = new System.Collections.Generic.Queue<int>();
+            System.Collections.Generic.List<IntPoint> spawn;
+            if (!Map.Regions.TryGetValue(terrain.TileRegion.Spawn, out spawn)) return seen;
+            foreach (var p in spawn)
+                if (p.X >= 0 && p.Y >= 0 && p.X < w && p.Y < h && !seen[p.Y * w + p.X] && IsPassable(p.X, p.Y, false)) { seen[p.Y * w + p.X] = true; queue.Enqueue(p.Y * w + p.X); }
+            int[] dx = { 1, -1, 0, 0 }, dy = { 0, 0, 1, -1 };
+            while (queue.Count > 0)
+            {
+                int i = queue.Dequeue(), x = i % w, y = i / w;
+                for (int d = 0; d < 4; d++)
+                {
+                    int nx = x + dx[d], ny = y + dy[d];
+                    if (nx < 0 || ny < 0 || nx >= w || ny >= h || seen[ny * w + nx] || !IsPassable(nx, ny, false)) continue;
+                    seen[ny * w + nx] = true;
+                    queue.Enqueue(ny * w + nx);
+                }
+            }
+            return seen;
+        }
+
+        private int NearestReached(bool[] reach, int x, int y)
+        {
+            int w = Map.Width, h = Map.Height, best = -1;
+            for (int r = 0; r <= Math.Max(w, h) && best < 0; r++)
+            {
+                long bestD = long.MaxValue;
+                for (int ty = y - r; ty <= y + r; ty++)
+                    for (int tx = x - r; tx <= x + r; tx++)
+                    {
+                        if (Math.Max(Math.Abs(tx - x), Math.Abs(ty - y)) != r || tx < 0 || ty < 0 || tx >= w || ty >= h || !reach[ty * w + tx]) continue;
+                        long d = (long)(tx - x) * (tx - x) + (long)(ty - y) * (ty - y);
+                        if (d < bestD) { bestD = d; best = ty * w + tx; }
+                    }
+            }
+            return best;
         }
 
         private void MoveOn(RealmTime time)
@@ -174,4 +242,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

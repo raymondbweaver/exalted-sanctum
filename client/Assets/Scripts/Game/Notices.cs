@@ -37,7 +37,7 @@ namespace ExaltedSanctum.Game
         }
 
         private static readonly List<Notice> list = new List<Notice>();
-        public static readonly List<Rect> Drawn = new List<Rect>();
+        public static List<Rect> Drawn { get; } = new List<Rect>();
 
         public static void Add(string text, Kind kind, float seconds = ShowSeconds, Sprite icon = null, Color tint = default(Color))
         {
@@ -215,4 +215,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

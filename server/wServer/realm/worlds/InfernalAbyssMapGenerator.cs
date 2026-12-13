@@ -16,11 +16,11 @@ namespace wServer.realm.worlds
             public int Rooms, Corridors, WayRooms, Enemies, Forts;
             public int SpawnX, SpawnY, BossX, BossY;
             public int[] BossBox;
-            public readonly List<int> BranchDepths = new List<int>();
-            public readonly List<string> RoomNames = new List<string>();
-            public readonly List<int[]> RoomSpots = new List<int[]>();
-            public readonly List<int[]> Doors = new List<int[]>();
-            public readonly Dictionary<string, int> EnemyCounts = new Dictionary<string, int>();
+            public List<int> BranchDepths { get; } = new List<int>();
+            public List<string> RoomNames { get; } = new List<string>();
+            public List<int[]> RoomSpots { get; } = new List<int[]>();
+            public List<int[]> Doors { get; } = new List<int[]>();
+            public Dictionary<string, int> EnemyCounts { get; } = new Dictionary<string, int>();
         }
 
         private static readonly string[] CrowdNames =
@@ -150,4 +150,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

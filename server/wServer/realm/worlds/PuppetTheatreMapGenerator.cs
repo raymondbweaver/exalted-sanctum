@@ -17,11 +17,11 @@ namespace wServer.realm.worlds
         {
             public int Rooms, Hallways, Treasures, Breakables, Enemies, RouteRooms;
             public int SpawnX, SpawnY, BossX, BossY;
-            public readonly List<int[]> TreasureSpots = new List<int[]>();
-            public readonly List<int[]> RoomSpots = new List<int[]>();
-            public readonly List<int[]> RouteSpots = new List<int[]>();
-            public readonly List<int[]> BreakableSpots = new List<int[]>();
-            public readonly Dictionary<string, int> Kinds = new Dictionary<string, int>();
+            public List<int[]> TreasureSpots { get; } = new List<int[]>();
+            public List<int[]> RoomSpots { get; } = new List<int[]>();
+            public List<int[]> RouteSpots { get; } = new List<int[]>();
+            public List<int[]> BreakableSpots { get; } = new List<int[]>();
+            public Dictionary<string, int> Kinds { get; } = new Dictionary<string, int>();
         }
 
         public static JmMap Generate(int seed)
@@ -308,4 +308,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

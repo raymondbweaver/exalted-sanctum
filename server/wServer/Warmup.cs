@@ -78,7 +78,7 @@ namespace wServer
             });
             try { db.ItemDataList.CreateData(db.ItemDataList.GetJson(new[] { new db.ItemData() })); }
             catch (Exception ex) { log.Warn("Warmup: the item data round trip failed", ex); }
-            log.InfoFormat("Warmup (#1625): {0} methods compiled ({1} of them in {2} generic instantiations over our types), {3} skipped, in {4} ms on {5} threads",
+            log.InfoFormat("Warmup: {0} methods compiled ({1} of them in {2} generic instantiations over our types), {3} skipped, in {4} ms on {5} threads",
                 done, generic, closed.Count, skipped, t0.ElapsedMilliseconds, threads);
         }
 
@@ -109,4 +109,4 @@ namespace wServer
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

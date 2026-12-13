@@ -93,8 +93,9 @@ namespace wServer.realm.commands
 
         private static string Describe(DungeonModifiers m)
         {
-            return (m.Text.Length == 0 ? "none" : m.Text) + " (built: " + (m.Any ? string.Join(", ", m.Built) : "none") + ")";
+            return (m.Text.Length == 0 ? "none" : m.Text) + " (built: " + (m.Any ? string.Join(", ", m.Built) : "none") + ")" +
+                (m.Effects != null ? " [effects: " + m.Effects.Describe() + (m.Effects.Unapplied.Count > 0 ? "; not applied: " + string.Join(", ", m.Effects.Unapplied) : "") + "]" : "");
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

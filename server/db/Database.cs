@@ -1032,7 +1032,7 @@ SELECT souls FROM stats WHERE accId=@accId;";
                 cmd.Parameters.AddWithValue("@fame", NewAccountFame);
                 if (cmd.ExecuteNonQuery() <= 0) return false;
             }
-            log.WarnFormat("Account {0} had no stats row; the default row was written (#2151)", accId);
+            log.WarnFormat("Account {0} had no stats row; the default row was written", accId);
             return true;
         }
 
@@ -1510,13 +1510,13 @@ SELECT MAX(chestId) FROM vaults WHERE accId = @accId;UPDATE accounts SET vaultCo
                 addTable("gifts", GiftTable);
                 addColumn("gifts", "spoils", "TINYINT(1) NOT NULL DEFAULT 0");
                 addColumn("gifts", "expires", "DATETIME NULL DEFAULT NULL");
-                run("the Crystal of Fortune gifts (#566)", "UPDATE gifts SET itemType=0x2f04 WHERE itemType=0xf1a0;");
-                run("the donor ranks 1 to 5 become 0 (#1585)", "UPDATE accounts SET rank=0 WHERE rank BETWEEN 1 AND 5;");
+                run("the Crystal of Fortune gifts", "UPDATE gifts SET itemType=0x2f04 WHERE itemType=0xf1a0;");
+                run("the donor ranks 1 to 5 become 0", "UPDATE accounts SET rank=0 WHERE rank BETWEEN 1 AND 5;");
                 addTable("exaltations", ExaltationsTable);
                 if (tables.Contains("forge")) forgeTable = true; else step("create forge", EnsureForgeTable);
                 if (tables.Contains("potion_storage")) potionTable = true;
                 addTable("pets", PetsTable);
-                run("the Flying Carpet pets (#618)", "UPDATE pets SET petType=0xC616 WHERE petType=0x6136;");
+                run("the Flying Carpet pets", "UPDATE pets SET petType=0xC616 WHERE petType=0x6136;");
                 addColumn("characters", "activePet", "int(11) NOT NULL DEFAULT 0");
                 addColumn("accounts", "ownedPetSkins", "text NOT NULL DEFAULT ''");
                 addColumn("accounts", "petYardType", "int(11) NOT NULL DEFAULT 1");
@@ -2202,4 +2202,4 @@ VALUES(@accId, 0, @offerItems, @offerData, @requestItems, @requestData);";
         public UncertainWriteException(string message, Exception inner) : base(message, inner) { }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

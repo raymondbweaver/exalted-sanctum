@@ -136,7 +136,7 @@ namespace wServer.realm
             int g0 = GC.CollectionCount(0), g1 = GC.CollectionCount(1), g2 = GC.CollectionCount(2);
             long last = Stopwatch.GetTimestamp();
             long heap = GC.GetTotalMemory(false);
-            for (int pass = 0; ; pass++)
+            for (int pass = 0; !Environment.HasShutdownStarted; pass++)
             {
                 Thread.Sleep(1);
                 if (pass % 500 == 0) { int m = MemoryLoad(); if (m > memLoadMax) memLoadMax = m; }
@@ -244,4 +244,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

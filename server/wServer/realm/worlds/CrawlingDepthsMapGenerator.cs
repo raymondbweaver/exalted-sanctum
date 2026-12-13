@@ -72,7 +72,7 @@ namespace wServer.realm.worlds
             public int Seed, Attempts, Rooms, Treasures, Walk, Cave, EggCount, GlowingCount, SpawnX, SpawnY, ShiftX, ShiftY;
             public int[] BossBox;
             public double Web, WebNearWall, CleanShare;
-            public readonly List<Chamber> Chain = new List<Chamber>();
+            public List<Chamber> Chain { get; } = new List<Chamber>();
 
             public double BossX { get { return WalkBossX + ShiftX; } }
             public double BossY { get { return WalkBossY + ShiftY; } }
@@ -562,4 +562,4 @@ namespace wServer.realm.worlds
         private static double Dist(double x0, double y0, double x1, double y1) { return Math.Sqrt((x0 - x1) * (x0 - x1) + (y0 - y1) * (y0 - y1)); }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

@@ -44,8 +44,8 @@ namespace db
     public class DailyQuestList
     {
         private static readonly ILog log = LogManager.GetLogger(typeof(DailyQuestList));
-        public readonly List<DailyQuest> Quests = new List<DailyQuest>();
-        public readonly List<KeyValuePair<int, int>> Day = new List<KeyValuePair<int, int>>();
+        public List<DailyQuest> Quests { get; } = new List<DailyQuest>();
+        public List<KeyValuePair<int, int>> Day { get; } = new List<KeyValuePair<int, int>>();
         private readonly Dictionary<string, DailyQuest> byId = new Dictionary<string, DailyQuest>(StringComparer.OrdinalIgnoreCase);
 
         public static DailyQuestList Parse(XElement root, IDictionary<string, ushort> ids)
@@ -135,4 +135,4 @@ namespace db
         public static int SecondsToReset { get { return (int)Math.Ceiling((Today.AddDays(1) - DateTime.UtcNow).TotalSeconds); } }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

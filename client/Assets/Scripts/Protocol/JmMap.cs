@@ -23,7 +23,10 @@ namespace ExaltedSanctum.Protocol
         public const int MaxKinds = 32767;
 
         public readonly int Width, Height;
-        public readonly string[] Ground, Object, ObjectName, Region;
+        public string[] Ground { get; }
+        public string[] Object { get; }
+        public string[] ObjectName { get; }
+        public string[] Region { get; }
         public int ExtraLayers;
 
         public JmMap(int width, int height)
@@ -181,8 +184,8 @@ namespace ExaltedSanctum.Protocol
             "Setpiece1", "Setpiece2", "Setpiece3", "Potion Chest", "Forge Chest",
         };
 
-        public readonly Dictionary<string, Entry> Grounds = new Dictionary<string, Entry>(StringComparer.OrdinalIgnoreCase);
-        public readonly Dictionary<string, Entry> Objects = new Dictionary<string, Entry>(StringComparer.OrdinalIgnoreCase);
+        public Dictionary<string, Entry> Grounds { get; } = new Dictionary<string, Entry>(StringComparer.OrdinalIgnoreCase);
+        public Dictionary<string, Entry> Objects { get; } = new Dictionary<string, Entry>(StringComparer.OrdinalIgnoreCase);
 
         public void AddGround(string id, bool noWalk) { Grounds[id] = new Entry { Id = id, Blocks = noWalk }; }
 
@@ -311,4 +314,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

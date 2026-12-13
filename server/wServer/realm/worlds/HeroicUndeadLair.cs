@@ -60,7 +60,7 @@ namespace wServer.realm.worlds
             double mult;
             if (enemy != null && Damage.TryGetValue(enemy.ObjectDesc.ObjectId, out mult))
             {
-                int health = mult == 2 ? 3 : 2;
+                int health = mult.CompareTo(2.0) == 0 ? 3 : 2;
                 enemy.TakeDungeonModifiers(this);
                 enemy.MaxHP = enemy.BaseMaxHP * health;
                 enemy.HP = enemy.MaxHP;
@@ -160,4 +160,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 1:40 AM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

@@ -97,7 +97,7 @@ namespace ExaltedSanctum.Game
             PetPill(new Rect(info.center.x - 58.67f, info.y + 99.77f, 117.33f, 18.67f), FamilyLabel(family), FamilyColour(family), 18f);
 
             string word = ObtainWord(skin);
-            string colour = ColorUtility.ToHtmlStringRGB(word == "commonly" ? PetCommonly : word == "rarely" ? (Color)MenuUi.Light : PetNot);
+            string colour = ColorUtility.ToHtmlStringRGB(word == "commonly" ? PetCommonly : word == "rarely" ? PetRarely : PetNot);
             MenuUi.Text(new Rect(info.center.x - 105f, info.y + 127f, 210f, 36f), "Can <color=#" + colour + ">" + word + "</color> be obtained through hatching or fusion.", 16f, PetCardNote, TextAnchor.MiddleCenter, true, true);
             string line = name + " / " + rarityText + " / " + FamilyLabel(family) + " / " + word;
             if (pet != null)
@@ -188,4 +188,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

@@ -59,11 +59,11 @@ namespace wServer.realm.worlds
             public int SpawnX, SpawnY, BossX, BossY, Enemies, Props, Beams;
             public bool Lore;
             public int LoreX, LoreY;
-            public readonly List<int> Legs = new List<int>();
-            public readonly List<char> Turns = new List<char>();
-            public readonly List<Fork> Forks = new List<Fork>();
-            public readonly List<int[]> GroupSpots = new List<int[]>();
-            public readonly Dictionary<string, int> EnemyCounts = new Dictionary<string, int>();
+            public List<int> Legs { get; } = new List<int>();
+            public List<char> Turns { get; } = new List<char>();
+            public List<Fork> Forks { get; } = new List<Fork>();
+            public List<int[]> GroupSpots { get; } = new List<int[]>();
+            public Dictionary<string, int> EnemyCounts { get; } = new Dictionary<string, int>();
         }
 
         private sealed class Box
@@ -542,4 +542,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

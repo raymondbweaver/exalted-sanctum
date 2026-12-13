@@ -18,10 +18,10 @@ namespace wServer.realm.worlds
             public int Rooms, Hallways, Coils, Enemies, ClosedRooms, Breakables, RouteRooms;
             public int CoilsInVats;
             public int SpawnX, SpawnY, BossX, BossY, CreationX, CreationY;
-            public readonly List<int[]> SecretWalls = new List<int[]>();
-            public readonly List<int[]> RoomSpots = new List<int[]>();
-            public readonly List<int[]> CoilSpots = new List<int[]>();
-            public readonly List<int[]> BreakableSpots = new List<int[]>();
+            public List<int[]> SecretWalls { get; } = new List<int[]>();
+            public List<int[]> RoomSpots { get; } = new List<int[]>();
+            public List<int[]> CoilSpots { get; } = new List<int[]>();
+            public List<int[]> BreakableSpots { get; } = new List<int[]>();
             public RoomDungeon Layout;
         }
 
@@ -380,4 +380,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

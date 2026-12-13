@@ -42,7 +42,7 @@ namespace wServer.realm.entities
                     UpdateCount++;
                     healCount++;
                 }
-                healing += HealingPerSecond * (time.thisTickTimes / 1000f);
+                healing += HealingPerSecond * DungeonRegen(true) * (time.thisTickTimes / 1000f);
             }
             if (HasConditionEffect(ConditionEffects.Bleeding) &&
                 HP > 1)
@@ -134,4 +134,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026

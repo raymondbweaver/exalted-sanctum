@@ -609,6 +609,15 @@ namespace ExaltedSanctum.Game
                     y = Mathf.Max(y, py);
                 }
                 shopDetailScroll = Mathf.Clamp(shopDetailScroll, 0f, Mathf.Max(0f, y - view.height));
+                float detailMax = Mathf.Max(0f, y - view.height);
+                if (detailMax > 0f)
+                {
+                    var track = new Rect(view.xMax + 6f, view.y, 4f, view.height - 17f);
+                    float hl = Mathf.Max(10f, track.height * view.height / y);
+                    shopDetailScroll = ScrollDrag.Update("shop.box", track, ScrollDrag.Handle(track, hl, shopDetailScroll, detailMax, true), shopDetailScroll, detailMax, view.height, true, MenuUi.Mouse);
+                    var grip = ScrollDrag.Handle(track, hl, shopDetailScroll, detailMax, true);
+                    MenuUi.Fill(grip, ScrollDrag.Tint("shop.box", grip, true, MenuUi.Mouse));
+                }
                 bool inView = view.Contains(MenuUi.Mouse);
                 foreach (var h in heads)
                 {
@@ -815,4 +824,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 9:22 AM EST December 13th, 2026
