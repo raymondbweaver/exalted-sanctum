@@ -167,7 +167,8 @@ public class DungeonModRolls
         Template t;
         Grade g;
         if (dungeon == null || !templates.TryGetValue(dungeon, out t)) { bad.Add("no template for " + dungeon); return bad; }
-        int bar = (text ?? "").IndexOf('|');
+        if (text == null) text = "";
+        int bar = text.IndexOf('|');
         if (bar < 0) { bad.Add("no grade in '" + text + "'"); return bad; }
         string grade = text.Substring(bar + 1);
         var names = text.Substring(0, bar).Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries);
@@ -214,4 +215,4 @@ public class DungeonModRolls
     }
 }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 11:55 PM EST December 12th, 2026

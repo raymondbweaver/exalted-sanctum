@@ -9,7 +9,6 @@ namespace wServer.realm.entities
 {
     public partial class Player
     {
-        private static readonly Random keyRandom = new Random();
         private bool refiningKey;
 
         internal string KeyDungeon(Item item)
@@ -80,7 +79,7 @@ namespace wServer.realm.entities
                     KeyRefused(objectId, slot, itemType, "That key is no longer in your inventory.");
                     return;
                 }
-                var mods = rolls.Refine(dungeon, target, keep, keyRandom.NextDouble) ?? new List<DungeonModRolls.Mod>();
+                var mods = rolls.Refine(dungeon, target, keep, wServer.logic.Behavior.Random.NextDouble) ?? new List<DungeonModRolls.Mod>();
                 var d = data != null ? data.Snapshot() : new ItemData();
                 Inventory.Data[slot] = d;
                 d.DungeonMods = KeyRefine.Text(target, mods.Select(m => m.Id));
@@ -99,4 +98,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 11:55 PM EST December 12th, 2026
