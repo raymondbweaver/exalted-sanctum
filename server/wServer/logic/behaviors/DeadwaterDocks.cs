@@ -610,7 +610,7 @@ namespace wServer.logic.behaviors
 
         private class PatrolState
         {
-            public int Target = -1, Last = -1, Stuck;
+            public int Target = -1, Last = -1, Stuck, Wait;
             public float BestDist = float.MaxValue;
             public List<IntPoint> Way = new List<IntPoint>();
         }
@@ -626,18 +626,22 @@ namespace wServer.logic.behaviors
             var docks = host.Owner as DeadwaterDocks;
             var spots = docks?.Layout?.RoomSpots;
             if (s == null || spots == null || spots.Count < 2 || host.HasConditionEffect(ConditionEffects.Paralyzed)) return;
-            if (s.Target < 0)
+            if (s.Target < 0 && (s.Wait -= time.thisTickTimes) <= 0)
             {
                 var near = Enumerable.Range(0, spots.Count).Where(i => i != s.Last)
                     .OrderBy(i => Dist(host, spots[i])).ToList();
                 int here = near[0];
                 if (Dist(host, spots[here]) < 9) { s.Last = here; near.RemoveAt(0); }
-                s.Target = near[Random.Next(Math.Min(3, near.Count))];
-                s.Way = Way(host, spots[s.Target][0], spots[s.Target][1]);
+                var ways = Ways(host, spots);
+                var open = near.Where(i => ways[i] != null).ToList();
+                if (open.Count == 0) { s.Wait = StuckMs; return; }
+                s.Target = open[Random.Next(Math.Min(3, open.Count))];
+                s.Way = ways[s.Target];
                 s.BestDist = float.MaxValue;
                 s.Stuck = 0;
                 if (s.Way.Count == 0) { s.Last = s.Target; s.Target = -1; return; }
             }
+            if (s.Target < 0) return;
             if (s.Way.Count == 0) { s.Last = s.Target; s.Target = -1; return; }
             var to = s.Way[0];
             float dx = to.X + 0.5f - host.X, dy = to.Y + 0.5f - host.Y, d = (float)Math.Sqrt(dx * dx + dy * dy);
@@ -648,18 +652,21 @@ namespace wServer.logic.behaviors
             else if ((s.Stuck += time.thisTickTimes) >= StuckMs) { s.Last = -1; s.Target = -1; }
         }
 
-        private static List<IntPoint> Way(Entity host, int tx, int ty)
+        private static List<IntPoint>[] Ways(Entity host, List<int[]> spots)
         {
             var w = host.Owner;
             int sx = (int)host.X, sy = (int)host.Y, width = w.Map.Width;
             var from = new Dictionary<int, int> { { sx + sy * width, -1 } };
             var queue = new Queue<int>();
             queue.Enqueue(sx + sy * width);
-            int end = -1;
-            while (queue.Count > 0 && from.Count < MaxSearch)
+            var ends = new int[spots.Count];
+            for (int k = 0; k < ends.Length; k++) ends[k] = -1;
+            int left = ends.Length;
+            while (queue.Count > 0 && from.Count < MaxSearch && left > 0)
             {
                 int i = queue.Dequeue(), x = i % width, y = i / width;
-                if (Math.Abs(x - tx) <= 1 && Math.Abs(y - ty) <= 1) { end = i; break; }
+                for (int k = 0; k < ends.Length; k++)
+                    if (ends[k] < 0 && Math.Abs(x - spots[k][0]) <= 1 && Math.Abs(y - spots[k][1]) <= 1) { ends[k] = i; left--; }
                 foreach (var n in new[] { new[] { 1, 0 }, new[] { -1, 0 }, new[] { 0, 1 }, new[] { 0, -1 } })
                 {
                     int nx = x + n[0], ny = y + n[1], j = nx + ny * width;
@@ -669,9 +676,15 @@ namespace wServer.logic.behaviors
                     queue.Enqueue(j);
                 }
             }
-            var way = new List<IntPoint>();
-            for (int i = end; i >= 0 && from[i] >= 0; i = from[i]) way.Insert(0, new IntPoint(i % width, i / width));
-            return way;
+            var ways = new List<IntPoint>[spots.Count];
+            for (int k = 0; k < ends.Length; k++)
+            {
+                if (ends[k] < 0) continue;
+                var way = new List<IntPoint>();
+                for (int i = ends[k]; i >= 0 && from[i] >= 0; i = from[i]) way.Insert(0, new IntPoint(i % width, i / width));
+                ways[k] = way;
+            }
+            return ways;
         }
 
         private static float Dist(Entity host, int[] spot)
@@ -765,4 +778,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

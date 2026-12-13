@@ -143,8 +143,10 @@ namespace ExaltedSanctum.Game
                 drawRow(first + i, new Rect(list.x + 5f, list.y + top + i * step, list.width - 15f, step - 3f));
             if (count > fits)
             {
-                float track = list.height - 12f, handle = track * fits / count;
-                Fill(new Rect(list.xMax - 10f, list.y + 6f + (track - handle) * attrScroll / (count - fits), 5f, handle), new Color32(0x7B, 0x7B, 0x7B, 255));
+                var bar = new Rect(list.xMax - 10f, list.y + 6f, 5f, list.height - 12f);
+                float handle = bar.height * fits / count;
+                attrScroll = Mathf.Round(ScrollDrag.Update("attributes", bar, ScrollDrag.Handle(bar, handle, first, count - fits, true), attrScroll, count - fits, fits, true, mouse));
+                Fill(ScrollDrag.Handle(bar, handle, attrScroll, count - fits, true), new Color32(0x7B, 0x7B, 0x7B, 255));
             }
         }
 
@@ -301,4 +303,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

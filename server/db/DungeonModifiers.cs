@@ -53,6 +53,13 @@ public class DungeonModifiers
 
     public bool Any { get { return built.Count > 0; } }
 
+    public bool Has(string name)
+    {
+        if (Text.Length == 0 || string.IsNullOrEmpty(name)) return false;
+        int bar = Text.IndexOf('|');
+        return (bar < 0 ? Text : Text.Substring(0, bar)).Split(';').Any(n => string.Equals(n, name, StringComparison.OrdinalIgnoreCase));
+    }
+
     public static DungeonModifiers Parse(string text, XmlData data)
     {
         text = (text ?? "").Trim();
@@ -106,4 +113,4 @@ public class DungeonModifiers
     }
 }
 }
-// Last modified by raymond at 1:40 AM EST December 12th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

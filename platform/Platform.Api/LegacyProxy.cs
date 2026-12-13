@@ -47,13 +47,26 @@ public sealed class LegacyProxy
         if (request.ContentLength > limit) { await TooLarge(context); return; }
 
         using var forwarded = new HttpRequestMessage(new HttpMethod(request.Method), request.Path.Value!.TrimStart('/') + request.QueryString.Value);
+        using var deadline = CancellationTokenSource.CreateLinkedTokenSource(context.RequestAborted);
+        deadline.CancelAfter(limit > BodyLimit ? TimeSpan.FromMinutes(10) : TimeSpan.FromSeconds(30));
         if (limit == BodyLimit && request.ContentLength == null && request.Headers.TransferEncoding.Count > 0)
         {
             using var body = new MemoryStream();
-            try { await request.Body.CopyToAsync(body, context.RequestAborted); }
+            try { await request.Body.CopyToAsync(body, deadline.Token); }
             catch (Exception error) when (BodyTooLarge(error))
             {
                 await TooLarge(context);
+                return;
+            }
+            catch (OperationCanceledException) when (!context.RequestAborted.IsCancellationRequested)
+            {
+                context.Response.StatusCode = StatusCodes.Status504GatewayTimeout;
+                return;
+            }
+            catch (Exception error) when (error is IOException or OperationCanceledException or BadHttpRequestException)
+            {
+                log?.LogWarning("Body of {Method} {Path} not read ({Chain}); answered 503", Loggable(request.Method), Loggable(request.Path.Value), Chain(error));
+                context.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
                 return;
             }
             forwarded.Content = new ByteArrayContent(body.ToArray());
@@ -70,8 +83,6 @@ public sealed class LegacyProxy
         forwarded.Headers.TryAddWithoutValidation("X-Forwarded-Proto", request.IsHttps ? "https" : "http");
 
         HttpResponseMessage reply;
-        using var deadline = CancellationTokenSource.CreateLinkedTokenSource(context.RequestAborted);
-        deadline.CancelAfter(limit > BodyLimit ? TimeSpan.FromMinutes(10) : TimeSpan.FromSeconds(30));
         try { reply = await client.SendAsync(forwarded, HttpCompletionOption.ResponseHeadersRead, deadline.Token); }
         catch (Exception error) when (BodyTooLarge(error))
         {
@@ -131,4 +142,4 @@ public sealed class LegacyProxy
         await context.Response.WriteAsync("<Error>The request is too large</Error>", context.RequestAborted);
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

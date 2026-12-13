@@ -118,17 +118,13 @@
     <Class>Character</Class>
     <Enemy/>
     <Invincible />
-    <Labels>ENEMY</Labels>
+    <Labels>ENEMY,SHATTERS</Labels>
     <Texture>
       <File>exaltLofiObj3</File><Index>798</Index>
     </Texture>
     <Size>150</Size>
     <MaxHitPoints>9000</MaxHitPoints>
     <Defense>0</Defense>
-    <StunImmune/>
-    <ParalyzeImmune/>
-    <StasisImmune/>
-    <DazedImmune/>
     <XpMult>0.2</XpMult>
     <Projectile id="0">
       <ObjectId>Archmage Shield</ObjectId>
@@ -227,6 +223,7 @@
     <Class>Character</Class>
     <Group>Spawners</Group>
     <Enemy/>
+    <Labels>ENEMY,MINION,MINION_STRONG,SHATTERS</Labels>
     <Texture>
       <File>theShattersObjects16x16</File><Index>12</Index>
     </Texture>
@@ -234,9 +231,6 @@
     <MaxHitPoints>10000</MaxHitPoints>
     <Defense>60</Defense>
     <XpMult>0.5</XpMult>
-    <StasisImmune/>
-    <StunImmune/>
-    <ParalyzeImmune/>
     <HitSound>monster/stone_walls_hit</HitSound>
     <DeathSound>monster/stone_walls_death</DeathSound>
   </Object>
@@ -245,6 +239,7 @@
     <Class>Character</Class>
     <Group>Spawners</Group>
     <Enemy/>
+    <Labels>ENEMY,MINION,MINION_STRONG,SHATTERS</Labels>
     <Texture>
       <File>theShattersObjects16x16</File><Index>15</Index>
     </Texture>
@@ -252,9 +247,6 @@
     <MaxHitPoints>15000</MaxHitPoints>
     <Defense>65</Defense>
     <XpMult>0.5</XpMult>
-    <StasisImmune/>
-    <StunImmune/>
-    <ParalyzeImmune/>
     <HitSound>monster/stone_walls_hit</HitSound>
     <DeathSound>monster/stone_walls_death</DeathSound>
   </Object>
@@ -263,6 +255,8 @@
     <Class>Character</Class>
     <Group>Ice Mages</Group>
     <Enemy/>
+    <Labels>ENEMY,MINION_STRONG,MINION,HUMANOID,SHATTERS</Labels>
+    <PetrifyImmune/>
     <AnimatedTexture>
       <File>theShattersChars8x8</File>
       <Index>17</Index>
@@ -289,6 +283,8 @@
     <Class>Character</Class>
     <Group>Ice Mages</Group>
     <Enemy/>
+    <Labels>ENEMY,MINION_STRONG,MINION,TRACKLOOT,HUMANOID,SHATTERS</Labels>
+    <PetrifyImmune/>
     <AnimatedTexture>
       <File>theShattersChars8x8</File>
       <Index>18</Index>
@@ -311,6 +307,9 @@
       <Speed>85</Speed>
       <Damage>50</Damage>
       <LifetimeMS>1000</LifetimeMS>
+      <SpeedClamp>120</SpeedClamp>
+      <AccelerationDelay>750</AccelerationDelay>
+      <Acceleration>80</Acceleration>
       <MultiHit/>
       <ConditionEffect duration="3">Unstable</ConditionEffect>
     </Projectile>
@@ -330,6 +329,8 @@
     <Class>Character</Class>
     <Group>Archmages</Group>
     <Enemy/>
+    <Labels>ENEMY,MINION_STRONG,MINION,HUMANOID,SHATTERS</Labels>
+    <PetrifyImmune/>
     <StunImmune/>
     <AnimatedTexture>
       <File>theShattersChars8x8</File>
@@ -380,6 +381,8 @@
     <Class>Character</Class>
     <Group>Fire Mages</Group>
     <Enemy/>
+    <Labels>ENEMY,MINION_STRONG,MINION,HUMANOID,SHATTERS</Labels>
+    <PetrifyImmune/>
     <AnimatedTexture>
       <File>theShattersChars8x8</File>
       <Index>20</Index>
@@ -414,6 +417,8 @@
     <Class>Character</Class>
     <Group>Fire Mages</Group>
     <Enemy/>
+    <Labels>ENEMY,MINION_STRONG,MINION,HUMANOID,SHATTERS</Labels>
+    <PetrifyImmune/>
     <AnimatedTexture>
       <File>theShattersChars8x8</File>
       <Index>21</Index>
@@ -448,6 +453,8 @@
     <Class>Character</Class>
     <Group>Archmages</Group>
     <Enemy/>
+    <Labels>ENEMY,MINION_STRONG,MINION,HUMANOID,SHATTERS</Labels>
+    <PetrifyImmune/>
     <AnimatedTexture>
       <File>theShattersChars8x8</File>
       <Index>22</Index>
@@ -487,6 +494,10 @@
     <Class>Character</Class>
     <Group>Stone Monster</Group>
     <Enemy/>
+    <Labels>ENEMY,MINION_MID,MINION,STASISIMMUNE,CONSTRUCT,SHATTERS</Labels>
+    <ParalyzeImmune/>
+    <PetrifyImmune/>
+    <StasisImmune/>
     <AnimatedTexture>
       <File>theShattersChars8x8</File>
       <Index>0</Index>
@@ -511,6 +522,7 @@
       <MinDamage>110</MinDamage>
       <MaxDamage>110</MaxDamage>
       <LifetimeMS>5000</LifetimeMS>
+      <FaceDir/>
       <MultiHit/>
       <Amplitude>1</Amplitude>
       <Frequency>3</Frequency>
@@ -523,6 +535,10 @@
     <Class>Character</Class>
     <Group>Stone Paladin</Group>
     <Enemy/>
+    <Labels>ENEMY,MINION_STRONG,MINION,STASISIMMUNE,CONSTRUCT,SHATTERS</Labels>
+    <ParalyzeImmune/>
+    <PetrifyImmune/>
+    <StasisImmune/>
     <AnimatedTexture>
       <File>theShattersChars8x8</File>
       <Index>2</Index>
@@ -536,6 +552,7 @@
       <Damage>75</Damage>
       <Speed>30</Speed>
       <LifetimeMS>1500</LifetimeMS>
+      <Size>120</Size>
       <MultiHit/>
     </Projectile>
     <Projectile id="1">
@@ -555,7 +572,7 @@
     <Class>Character</Class>
     <Enemy/>
     <Invincible />
-    <Labels>ENEMY</Labels>
+    <Labels>ENEMY,SHATTERS</Labels>
     <Texture>
       <File>invisible</File><Index>0</Index>
     </Texture>
@@ -577,6 +594,10 @@
     <Class>Character</Class>
     <Group>Ice Mages</Group>
     <Enemy/>
+    <Labels>ENEMY,NATURE,SHATTERS</Labels>
+    <ParalyzeImmune/>
+    <PetrifyImmune/>
+    <Flying/>
     <Texture>
       <File>theShattersObjects8x8</File>
       <Index>48</Index>
@@ -607,6 +628,7 @@
     <Class>Character</Class>
     <Group>Ice Mages</Group>
     <Enemy/>
+    <Labels>ENEMY,NATURE,SHATTERS</Labels>
     <Texture>
       <File>theShattersObjects16x16</File><Index>119</Index>
     </Texture>
@@ -629,6 +651,7 @@
     <Class>Character</Class>
     <Group>Ice Mages</Group>
     <Enemy/>
+    <Labels>ENEMY,NATURE,SHATTERS</Labels>
     <Texture>
       <File>theShattersObjects16x16</File><Index>119</Index>
     </Texture>
@@ -651,6 +674,9 @@
     <Class>Character</Class>
     <Group>Archmages</Group>
     <Enemy/>
+    <Labels>ENEMY,MINION_STRONG,MINION,HUMANOID,SHATTERS</Labels>
+    <PetrifyImmune/>
+    <Flying/>
     <AnimatedTexture>
       <File>theShattersChars16x16</File><Index>6</Index>
     </AnimatedTexture>
@@ -689,6 +715,9 @@
     <Class>Character</Class>
     <Group>Archmages</Group>
     <Enemy/>
+    <Labels>ENEMY,MINION_STRONG,MINION,HUMANOID,SHATTERS</Labels>
+    <PetrifyImmune/>
+    <Flying/>
     <StunImmune/>
     <AnimatedTexture>
       <File>theShattersChars16x16</File><Index>7</Index>
@@ -737,6 +766,11 @@
     <Class>Character</Class>
     <Group>Stone Monster</Group>
     <Enemy/>
+    <Labels>ENEMY,MINIBOSS,BOSSFIGHT,STASISIMMUNE,TRACKLOOT,HUMANOID,GOD,SHATTERS</Labels>
+    <AlwaysPositiveHealth/>
+    <KeepDamageRecord/>
+    <DazedImmune/>
+    <PetrifyImmune/>
     <AnimatedTexture>
       <File>theShattersChars16x16</File><Index>1</Index>
     </AnimatedTexture>
@@ -868,11 +902,16 @@
     </Projectile>
   </Object>
   <Object type="0x716f" id="shtrs The Forgotten King">
-    <Labels>AMULET_EXPERT,HPSCALEONENTRY</Labels>
+    <Labels>ENEMY,BOSS,BOSSFIGHT,QUEST,STASISIMMUNE,TRACKLOOT,HUMANOID,GOD,SHATTERS,HPSCALEONENTRY,AMULET_EXPERT</Labels>
     <DisplayId>The Forgotten King</DisplayId>
     <Class>Character</Class>
     <Group>Stone Monster</Group>
     <Enemy/>
+    <AlwaysPositiveHealth/>
+    <KeepDamageRecord/>
+    <SlowImmune/>
+    <PetrifyImmune/>
+    <Flying/>
     <Quest/>
     <AnimatedTexture>
       <File>theShattersChars32x32</File>
@@ -942,7 +981,7 @@
     <Class>Character</Class>
     <Enemy/>
     <Invincible />
-    <Labels>ENEMY</Labels>
+    <Labels>ENEMY,SHATTERS</Labels>
     <Texture>
       <File>theShattersObjects8x8</File><Index>78</Index>
     </Texture>
@@ -1073,6 +1112,9 @@
     <Class>Character</Class>
     <Group>Archmage Phoenixes</Group>
     <Enemy/>
+    <Labels>ENEMY,STASISIMMUNE,BEAST,SHATTERS</Labels>
+    <PetrifyImmune/>
+    <Flying/>
     <AnimatedTexture>
       <File>theShattersChars16x16</File><Index>16</Index>
     </AnimatedTexture>
@@ -1105,6 +1147,10 @@
     <Class>Character</Class>
     <Group>Archmage Phoenixes</Group>
     <Enemy/>
+    <Labels>ENEMY,STASISIMMUNE,BEAST,SHATTERS</Labels>
+    <PetrifyImmune/>
+    <StasisImmune/>
+    <Flying/>
     <AnimatedTexture>
       <File>theShattersChars16x16</File><Index>17</Index>
     </AnimatedTexture>
@@ -1130,8 +1176,9 @@
     <Class>Character</Class>
     <Group>Ice Mages</Group>
     <Enemy/>
+    <Flying/>
     <Invincible />
-    <Labels>ENEMY</Labels>
+    <Labels>ENEMY,SHATTERS</Labels>
     <Size>150</Size>
     <Texture>
       <File>theShattersObjects8x8</File>
@@ -1160,8 +1207,9 @@
     <Class>Character</Class>
     <Group>Ice Mages</Group>
     <Enemy/>
+    <Flying/>
     <Invincible />
-    <Labels>ENEMY</Labels>
+    <Labels>ENEMY,SHATTERS</Labels>
     <Texture>
       <File>theShattersObjects16x16</File><Index>119</Index>
     </Texture>
@@ -1183,8 +1231,9 @@
     <Class>Character</Class>
     <Group>Ice Mages</Group>
     <Enemy/>
+    <Flying/>
     <Invincible />
-    <Labels>ENEMY</Labels>
+    <Labels>ENEMY,SHATTERS</Labels>
     <Texture>
       <File>theShattersObjects16x16</File><Index>119</Index>
     </Texture>
@@ -1354,6 +1403,7 @@
   <Object type="0x733f" id="shtrs Lava Souls">
     <Class>Character</Class>
     <Enemy/>
+    <Labels>ENEMY,HUMANOID,SHATTERS</Labels>
     <AnimatedTexture>
       <File>chars8x8dEncounters</File>
       <Index>59</Index>
@@ -1368,7 +1418,7 @@
       <Damage>50</Damage>
       <LifetimeMS>600</LifetimeMS>
       <MultiHit/>
-      <Size>100</Size>
+      <Size>120</Size>
       <ConditionEffect duration="3">Sick</ConditionEffect>
       <ConditionEffect duration="3">Bleeding</ConditionEffect>
     </Projectile>
@@ -1764,4 +1814,4 @@
       </Texture>
    </Object>
 </Objects>
-<!-- Last modified by raymond at 1:04 AM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

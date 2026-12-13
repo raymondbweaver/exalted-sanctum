@@ -12,6 +12,7 @@
 
   <Object type="0x0d10" id="Red Swarm Minions">
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rMid2</File><Index>10</Index>
@@ -39,6 +40,7 @@
   <Object type="0x0d11" id="Red Swarm Masters">
     <Group>Tomb Swarms</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_MID</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rMid2</File><Index>10</Index>
@@ -87,6 +89,7 @@
 
   <Object type="0x0d12" id="Yellow Swarm Minions">
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8dEncounters</File><Index>10</Index>
@@ -113,6 +116,7 @@
   <Object type="0x0d13" id="Yellow Swarm Masters">
     <Group>Tomb Swarms</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_MID</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8dEncounters</File><Index>10</Index>
@@ -163,6 +167,7 @@
 
   <Object type="0x0d14" id="Blue Swarm Minions">
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8dEncounters</File><Index>9</Index>
@@ -190,6 +195,7 @@
   <Object type="0x0d15" id="Blue Swarm Masters">
     <Group>Tomb Swarms</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_MID</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8dEncounters</File><Index>9</Index>
@@ -241,6 +247,7 @@
   <Object type="0x0d16" id="Jackal Warrior">
     <Group>Tomb Jackals</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_MID</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rEncounters</File><Index>0</Index>
@@ -265,6 +272,7 @@
   <Object type="0x0d17" id="Jackal Veteran">
     <Group>Tomb Jackals</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_MID</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rEncounters</File><Index>1</Index>
@@ -289,6 +297,7 @@
   <Object type="0x0d18" id="Jackal Assassin">
     <Group>Tomb Jackals</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_MID</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rEncounters</File><Index>2</Index>
@@ -313,6 +322,7 @@
 
   <Object type="0x0d19" id="Jackal Lord">
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_STRONG</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>exaltChars16x16dEncounters</File><Index>13</Index>
@@ -337,6 +347,7 @@
   <Object type="0x0d1a" id="Bloated Mummy">
     <Group>Tomb Mummies</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_MID</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rEncounters</File><Index>3</Index>
@@ -369,6 +380,7 @@
   <Object type="0x0d1b" id="Scarab">
     <Group>Scarabs</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rEncounters</File><Index>4</Index>
@@ -400,6 +412,7 @@
   <Object type="0x0d1c" id="Sphinx Artifact 1">
     <DisplayId>Sphinx Artifact</DisplayId>
     <Enemy />
+    <Labels>ENEMY,MINION,MINION_MID</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8dEncounters</File><Index>11</Index>
@@ -433,6 +446,7 @@
   <Object type="0x0d1d" id="Sphinx Artifact 2">
     <DisplayId>Sphinx Artifact</DisplayId>
     <Enemy />
+    <Labels>ENEMY,MINION,MINION_MID</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8dEncounters</File><Index>11</Index>
@@ -466,6 +480,7 @@
   <Object type="0x0d1e" id="Sphinx Artifact 3">
     <DisplayId>Sphinx Artifact</DisplayId>
     <Enemy />
+    <Labels>ENEMY,MINION,MINION_MID</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8dEncounters</File><Index>11</Index>
@@ -499,6 +514,7 @@
   <Object type="0x0d1f" id="Nile Artifact 1">
     <DisplayId>Nile Artifact</DisplayId>
     <Enemy />
+    <Labels>ENEMY,MINION,MINION_MID</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8dEncounters</File><Index>12</Index>
@@ -522,6 +538,7 @@
   <Object type="0x0d20" id="Nile Artifact 2">
     <DisplayId>Nile Artifact</DisplayId>
     <Enemy />
+    <Labels>ENEMY,MINION,MINION_MID</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8dEncounters</File><Index>12</Index>
@@ -545,6 +562,7 @@
   <Object type="0x0d21" id="Nile Artifact 3">
     <DisplayId>Nile Artifact</DisplayId>
     <Enemy />
+    <Labels>ENEMY,MINION,MINION_MID</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8dEncounters</File><Index>12</Index>
@@ -568,6 +586,7 @@
   <Object type="0x0d22" id="Pyramid Artifact 1">
     <DisplayId>Pyramid Artifact</DisplayId>
     <Enemy />
+    <Labels>ENEMY,MINION,MINION_MID</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars16x8dEncounters</File><Index>0</Index>
@@ -592,6 +611,7 @@
   <Object type="0x0d23" id="Pyramid Artifact 2">
     <DisplayId>Pyramid Artifact</DisplayId>
     <Enemy />
+    <Labels>ENEMY,MINION,MINION_MID</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars16x8dEncounters</File><Index>0</Index>
@@ -616,6 +636,7 @@
   <Object type="0x0d24" id="Pyramid Artifact 3">
     <DisplayId>Pyramid Artifact</DisplayId>
     <Enemy />
+    <Labels>ENEMY,MINION,MINION_MID</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars16x8dEncounters</File><Index>0</Index>
@@ -652,6 +673,7 @@
   <Object type="0x0d3d" id="Tomb Support Statue">
     <Group>Tomb Boss Statues</Group>
     <Enemy />
+    <Labels>ENEMY</Labels>
     <Class>Character</Class>
     <DisplayId>Nut Statue</DisplayId>
     <Size>140</Size>
@@ -666,6 +688,7 @@
   <Object type="0x0d3e" id="Tomb Attacker Statue">
     <Group>Tomb Boss Statues</Group>
     <Enemy />
+    <Labels>ENEMY</Labels>
     <Class>Character</Class>
     <DisplayId>Geb Statue</DisplayId>
     <Size>140</Size>
@@ -680,6 +703,7 @@
   <Object type="0x0d3f" id="Tomb Defender Statue">
     <Group>Tomb Boss Statues</Group>
     <Enemy />
+    <Labels>ENEMY</Labels>
     <Class>Character</Class>
     <DisplayId>Bes Statue</DisplayId>
     <Size>140</Size>
@@ -695,6 +719,7 @@
     <MinimapIcon piece="Boss" />
     <Group>Tomb Bosses</Group>
     <Enemy />
+    <Labels>ENEMY,MINIBOSS,BOSSFIGHT,QUEST,TRACKLOOT,HUMANOID,MINION_STRONG,GOD</Labels>
     <Class>Character</Class>
     <DisplayId>Nut</DisplayId>
     <Quest />
@@ -807,6 +832,7 @@
     <MinimapIcon piece="Boss" />
     <Group>Tomb Bosses</Group>
     <Enemy />
+    <Labels>ENEMY,MINIBOSS,BOSSFIGHT,QUEST,TRACKLOOT,HUMANOID,MINION_STRONG,GOD</Labels>
     <Class>Character</Class>
     <DisplayId>Geb</DisplayId>
     <Quest />
@@ -889,6 +915,7 @@
     <MinimapIcon piece="Boss" />
     <Group>Tomb Bosses</Group>
     <Enemy />
+    <Labels>ENEMY,MINIBOSS,BOSSFIGHT,QUEST,TRACKLOOT,HUMANOID,MINION_STRONG,GOD</Labels>
     <Class>Character</Class>
     <DisplayId>Bes</DisplayId>
     <Quest />
@@ -961,6 +988,7 @@
   <Object type="0x0d29" id="Active Sarcophagus">
     <Group>Support Beam</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,QUEST,STASISIMMUNE,TRACKLOOT,GOD,MINION_STRONG</Labels>
     <Class>Character</Class>
     <DisplayId>Sarcophagus</DisplayId>
     <Quest />
@@ -994,6 +1022,7 @@
   <Object type="0x0d2a" id="Beam Priest">
     <Group>Beam Priests</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,TRACKLOOT,HUMANOID,MINION_STRONG</Labels>
     <Class>Character</Class>
     <DisplayId>Worshiping Priest</DisplayId>
 
@@ -1032,6 +1061,7 @@
   <Object type="0x0d2b" id="Beam Priestess">
     <Group>Beam Priests</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,TRACKLOOT,HUMANOID,MINION_STRONG</Labels>
     <Class>Character</Class>
     <DisplayId>Worshiping Priestess</DisplayId>
 
@@ -1070,6 +1100,7 @@
   <Object type="0x0d2c" id="Inactive Sarcophagus">
     <Group>Tomb Treasure</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,TRACKLOOT,GOD,MINION_STRONG</Labels>
     <Class>Character</Class>
     <DisplayId>Treasure Sarcophagus</DisplayId>
 
@@ -1090,6 +1121,7 @@
   <Object type="0x0d2d" id="Canopic Jar 1">
     <Group>Tomb Treasure</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,MINION_WEAK</Labels>
     <Class>Character</Class>
     <DisplayId>Canopic Jar</DisplayId>
 
@@ -1110,6 +1142,7 @@
   <Object type="0x0d2e" id="Canopic Jar 2">
     <Group>Tomb Treasure</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,MINION_WEAK</Labels>
     <Class>Character</Class>
     <DisplayId>Canopic Jar</DisplayId>
 
@@ -1130,6 +1163,7 @@
   <Object type="0x0d2f" id="Canopic Jar 3">
     <Group>Tomb Treasure</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,MINION_WEAK</Labels>
     <Class>Character</Class>
     <DisplayId>Canopic Jar</DisplayId>
 
@@ -1150,6 +1184,7 @@
   <Object type="0x0d30" id="Canopic Jar 4">
     <Group>Tomb Treasure</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,MINION_WEAK</Labels>
     <Class>Character</Class>
     <DisplayId>Canopic Jar</DisplayId>
 
@@ -1172,6 +1207,7 @@
     <Class>GameObject</Class>
     <Model>Obelisk</Model>
     <Enemy />
+    <Labels>ENEMY</Labels>
     <Texture>
       <File>exaltLofiEnvironment3</File><Index>0x40</Index>
     </Texture>
@@ -1196,6 +1232,7 @@
     <Class>GameObject</Class>
     <Model>Obelisk</Model>
     <Enemy />
+    <Labels>ENEMY</Labels>
     <Texture>
       <File>exaltLofiEnvironment3</File><Index>0x42</Index>
     </Texture>
@@ -1221,6 +1258,7 @@
     <Class>GameObject</Class>
     <Model>Obelisk</Model>
     <Enemy />
+    <Labels>ENEMY</Labels>
     <Texture>
       <File>exaltLofiEnvironment3</File><Index>0x44</Index>
     </Texture>
@@ -1245,6 +1283,7 @@
     <Class>GameObject</Class>
     <Model>Obelisk</Model>
     <Enemy />
+    <Labels>ENEMY</Labels>
     <Texture>
       <File>exaltLofiEnvironment3</File><Index>0x46</Index>
     </Texture>
@@ -1270,6 +1309,7 @@
     <Class>GameObject</Class>
     <Model>Obelisk</Model>
     <Enemy />
+    <Labels>ENEMY</Labels>
     <Texture>
       <File>exaltLofiEnvironment3</File><Index>0x48</Index>
     </Texture>
@@ -1296,6 +1336,7 @@
     <Class>GameObject</Class>
     <Model>Obelisk</Model>
     <Enemy />
+    <Labels>ENEMY</Labels>
     <Texture>
       <File>exaltLofiEnvironment3</File><Index>0x4a</Index>
     </Texture>
@@ -1367,6 +1408,7 @@
   <Object type="0x0d3a" id="Eagle Sentry">
     <Group>Tomb Gang</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,MINION_STRONG</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -1410,6 +1452,7 @@
   <Object type="0x0d3b" id="Jackal Priest">
     <Group>Tomb Gang</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,MINION_MID</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -1445,6 +1488,7 @@
   <Object type="0x0d3c" id="Lion Archer">
     <Group>Tomb Gang</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,MINION_STRONG</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -1499,4 +1543,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

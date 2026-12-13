@@ -31,6 +31,11 @@ namespace wServer.networking.handlers
                 vault.AddForgeStorage(player);
                 return;
             }
+            if (vault != null && player.Owner.GetEntity(objId) is Vault.PotionStorage)
+            {
+                vault.AddPotionStorage(player);
+                return;
+            }
 
             var obj = player.Owner.GetEntity(objId) as SellableObject;
             if (obj != null && obj.Dist(player) <= 2)
@@ -38,4 +43,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

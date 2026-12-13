@@ -130,6 +130,7 @@ namespace wServer.realm.entities
 
             int now = Environment.TickCount;
             if (lastEnchant != 0 && now - lastEnchant < Enchanting.Settings.CooldownMs) { EnchantRefused("Wait a moment before enchanting again.", slot); return; }
+            if (tradeTarget != null) { EnchantRefused("You cannot enchant while trading.", slot); return; }
             if (slot < 0 || slot >= Inventory.Length || Inventory[slot] == null || Inventory[slot].ObjectType != objectType)
             {
                 EnchantRefused("That item is no longer in your inventory.", slot);
@@ -171,6 +172,7 @@ namespace wServer.realm.entities
                 if (d.Dust[k] < need[k]) { EnchantRefused("Not enough dust", slot); return; }
 
             for (int k = 0; k < need.Length; k++) d.Dust[k] -= need[k];
+            data = Inventory.Data[slot] = data.Snapshot();
             data.Enchantments = EnchantRules.Roll(Enchanting, item.Labels ?? new string[0], rarity, data.Enchantments, lockMask, enchantRandom.NextDouble,
                 artifact != null ? artifact.List : slots.List, item.ObjectId);
             bool usedUp = artifact != null && enchantRandom.NextDouble() < artifact.ConsumeProb;
@@ -413,4 +415,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

@@ -1,6 +1,6 @@
 ﻿<Objects>
   <Object type="0x1720" id="Lord Ruthven">
-    <Labels>AMULET_ADEPT,HPSCALEONENTRY</Labels>
+    <Labels>ENEMY,BOSS,BOSSFIGHT,QUEST,STASISIMMUNE,TRACKLOOT,HUMANOID,GOD,HPSCALEONENTRY,AMULET_ADEPT</Labels>
     <Enemy />
     <Class>Character</Class>
     <Group>Vampires</Group>
@@ -67,6 +67,8 @@
 
   <Object type="0x1722" id="Coffin Creature">
     <Enemy />
+    <Labels>ENEMY</Labels>
+    <StasisImmune/>
     <Class>Character</Class>
     <Texture>
       <File>exaltLofiObjBig</File><Index>0x22</Index>
@@ -144,6 +146,7 @@
 
   <Object type="0x1727" id="Vampire Bat Swarmer">
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rEncounters</File><Index>26</Index>
@@ -172,6 +175,7 @@
 
   <Object type="0x1728" id="Nosferatu">
     <Enemy />
+    <Labels>ENEMY,MINION,TRACKLOOT,UNDEAD,MINION_MID</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -208,6 +212,7 @@
 
   <Object type="0x1729" id="Armor Guard">
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,MINION_WEAK</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -271,6 +276,7 @@
 
   <Object type="0x172b" id="Hellhound">
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,MINION_WEAK</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -299,6 +305,7 @@
 
   <Object type="0x172c" id="Lesser Bald Vampire">
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -326,6 +333,7 @@
 
   <Object type="0x172d" id="Helmet Head">
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,MINION_WEAK</Labels>
     <Class>Character</Class>
 
     <Texture>
@@ -425,6 +433,8 @@
 
   <Object type="0x1737" id="Coffin">
     <Enemy />
+    <Labels>ENEMY,MINION,TRACKLOOT,MINION_STRONG</Labels>
+    <StasisImmune/>
     <Class>Character</Class>
     <Texture>
       <File>exaltLofiObjBig</File><Index>0x22</Index>
@@ -442,6 +452,7 @@
 
   <Object type="0x1738" id="Lil Feratu">
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -467,4 +478,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

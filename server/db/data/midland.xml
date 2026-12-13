@@ -3,6 +3,7 @@
   <Object type="0x620" id="Tawny Warg">
     <Group>Wargs</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>31</Index>
@@ -25,6 +26,7 @@
   <Object type="0x622" id="Demon Warg">
     <Group>Wargs</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>30</Index>
@@ -47,6 +49,7 @@
 
   <Object type="0x623" id="Desert Werewolf">
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,QUEST,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>23</Index>
@@ -82,6 +85,7 @@
   <Object type="0x632" id="Fire Golem">
     <Group>Golems</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>21</Index>
@@ -115,6 +119,7 @@
   <Object type="0x633" id="Darkness Golem">
     <Group>Golems</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>20</Index>
@@ -148,6 +153,7 @@
   <Object type="0x6d2" id="Red Satellite">
     <Group>Golem Satellites</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>25</Index>
@@ -163,6 +169,7 @@
   <Object type="0x6d3" id="Green Satellite">
     <Group>Golem Satellites</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>28</Index>
@@ -178,6 +185,7 @@
   <Object type="0x6d4" id="Blue Satellite">
     <Group>Golem Satellites</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>26</Index>
@@ -193,6 +201,7 @@
   <Object type="0x6d5" id="Gray Satellite 1">
     <DisplayId>Gray Satellite</DisplayId>
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>27</Index>
@@ -217,6 +226,7 @@
   <Object type="0x6d6" id="Gray Satellite 2">
     <DisplayId>Gray Satellite</DisplayId>
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>27</Index>
@@ -241,6 +251,7 @@
   <Object type="0x6d7" id="Gray Satellite 3">
     <DisplayId>Gray Satellite</DisplayId>
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>27</Index>
@@ -266,6 +277,7 @@
   <Object type="0x6c5" id="Sand Phantom">
     <Group>SandPhantoms</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,NATURE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>24</Index>
@@ -291,6 +303,7 @@
   <Object type="0x7F22" id="Sand Phantom Wisp">
     <Group>SandPhantoms</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,NATURE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8dBeach</File><Index>2</Index>
@@ -316,6 +329,7 @@
   <Object type="0x6c6" id="Nomadic Shaman">
     <Group>Nomads</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>24</Index>
@@ -349,6 +363,7 @@
   <Object type="0x0952" id="Great Lizard">
     <Group>Large Lizards</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,QUEST,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_16x16</File><Index>0x15</Index>
@@ -384,6 +399,7 @@
   <Object type="0x624" id="Fire Sprite">
     <Group>Sprites</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,NATURE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>spriteWorldChars8x8</File><Index>0x0</Index>
@@ -408,6 +424,7 @@
   <Object type="0x625" id="Ice Sprite">
     <Group>Sprites</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,NATURE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>spriteWorldChars8x8</File><Index>0x5</Index>
@@ -434,6 +451,7 @@
   <Object type="0x626" id="Magic Sprite">
     <Group>Sprites</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,NATURE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>spriteWorldChars8x8</File><Index>0x3</Index>
@@ -459,6 +477,7 @@
   <Object type="0x629" id="Orc Warrior">
     <Group>Orcs</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>35</Index>
@@ -482,6 +501,7 @@
   <Object type="0x62a" id="Orc Mage">
     <Group>Orcs</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>36</Index>
@@ -505,6 +525,7 @@
   <Object type="0x62b" id="Orc Queen">
     <Group>Orcs</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>37</Index>
@@ -521,6 +542,7 @@
   <Object type="0x62c" id="Orc King">
     <Group>OrcKings</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>38</Index>
@@ -546,6 +568,7 @@
   <Object type="0x62f" id="Earth Golem">
     <Group>Golems</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>22</Index>
@@ -572,6 +595,7 @@
   <Object type="0x631" id="Paper Golem">
     <Group>Golems</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>18</Index>
@@ -597,6 +621,7 @@
 
   <Object type="0x0205" id="Pink Blob">
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>5</Index>
@@ -622,6 +647,7 @@
   <Object type="0x020d" id="Gray Blob">
     <Class>Character</Class>
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_WEAK</Labels>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>10</Index>
     </AnimatedTexture>
@@ -657,6 +683,7 @@
       <Mean>5</Mean><StdDev>2</StdDev><Min>3</Min><Max>10</Max>
     </Spawn>
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_WEAK</Labels>
     <Projectile id="0">
       <ObjectId>Red Fire</ObjectId>
       <Speed>70</Speed>
@@ -676,6 +703,7 @@
     <Size>75</Size>
     <Terrain>MidPlains</Terrain>
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_WEAK</Labels>
     <Projectile id="0">
       <ObjectId>Red Fire</ObjectId>
       <Speed>70</Speed>
@@ -687,6 +715,7 @@
   <Object type="0x0947" id="Wasp Queen">
     <Group>Wasps</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,QUEST,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>28</Index>
@@ -716,6 +745,7 @@
   <Object type="0x0948" id="Worker Wasp">
     <Group>Wasps</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>29</Index>
@@ -741,6 +771,7 @@
   <Object type="0x0949" id="Warrior Wasp">
     <Group>Wasps</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>30</Index>
@@ -766,6 +797,7 @@
   <Object type="0x0950" id="Shambling Sludge">
     <Group>Sludges</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,QUEST,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_16x16</File><Index>26</Index>
@@ -796,6 +828,7 @@
   <Object type="0x0951" id="Sludget">
     <Group>Sludges</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_16x16</File><Index>26</Index>
@@ -820,6 +853,7 @@
   <Object type="0x0955" id="Swarm">
     <Group>Swarms</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,QUEST,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>34</Index>
@@ -849,6 +883,7 @@
   <Object type="0x61c" id="Dwarf Axebearer">
     <Group>Dwarves</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>68</Index>
@@ -873,6 +908,7 @@
   <Object type="0x61d" id="Dwarf Mage">
     <Group>Dwarves</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>0x45</Index>
@@ -899,6 +935,7 @@
   <Object type="0x61e" id="Dwarf Veteran">
     <Group>Dwarves</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>0x46</Index>
@@ -922,6 +959,7 @@
 
   <Object type="0x61f" id="Dwarf King">
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,QUEST,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>71</Index>
@@ -950,6 +988,7 @@
   <Object type="0x62d" id="Metal Golem">
     <Group>Golems</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>19</Index>
@@ -976,6 +1015,7 @@
   <Object type="0x62e" id="Clockwork Golem">
     <Group>Golems</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>17</Index>
@@ -1003,6 +1043,7 @@
   <Object type="0x635" id="Weretiger">
     <Group>Werecats</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rMid2</File><Index>0</Index>
@@ -1029,6 +1070,7 @@
   <Object type="0x636" id="Wereleopard">
     <Group>Werecats</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rMid2</File><Index>1</Index>
@@ -1054,6 +1096,7 @@
   <Object type="0x639" id="Werepanther">
     <Group>Werecats</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>6</Index>
@@ -1078,6 +1121,7 @@
 
   <Object type="0x637" id="Werelion">
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rMid2</File><Index>2</Index>
@@ -1111,6 +1155,7 @@
   <Object type="0x0945" id="Horned Drake">
     <Group>Drakes</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,QUEST,MINION_MID</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_16x16</File><Index>24</Index>
@@ -1140,6 +1185,7 @@
   <Object type="0x0946" id="Drake Baby">
     <Group>Drakes</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>48</Index>
@@ -1150,7 +1196,6 @@
     <MaxHitPoints>700</MaxHitPoints>
     <Defense>0</Defense>
     <XpMult>0.5</XpMult>
-    <Flying />
     <Terrain>MidForest</Terrain>
 
     <Projectile id="0">
@@ -1173,6 +1218,7 @@
     <Size>50</Size>
     <MaxHitPoints>150</MaxHitPoints>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <BloodProb>0.5</BloodProb>
     <BloodColor>0x50d71b</BloodColor>
     <Terrain>MidForest</Terrain>
@@ -1199,6 +1245,7 @@
     <DeathSound>monster/bats_death</DeathSound>
     <MaxHitPoints>50</MaxHitPoints>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Size>50</Size>
     <Z>0.3</Z>
     <BloodProb>0.5</BloodProb>
@@ -1218,4 +1265,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

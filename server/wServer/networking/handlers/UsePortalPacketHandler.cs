@@ -312,6 +312,11 @@ namespace wServer.networking.handlers
                     }
                     if (setInstance)
                     {
+                        if (world != null && world.Manager == null)
+                        {
+                            world.TakeOpenersModifiers(player);
+                            if (world.Modifiers.Text.Length == 0 && world.TakesModifiers) world.Modifiers = portal.Modifiers;
+                        }
                         portal.WorldInstance = world;
                         RememberSource(world, portal.Owner);
                         wServer.realm.commands.BazaarKick.Made(portal, world);
@@ -370,4 +375,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

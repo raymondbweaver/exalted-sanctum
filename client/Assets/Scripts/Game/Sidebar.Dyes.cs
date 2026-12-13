@@ -408,7 +408,7 @@ namespace ExaltedSanctum.Game
             GUI.EndGroup();
             if (count == 0)
                 MenuUi.Text(new Rect(view.x, view.y + StyleCell, view.width, 30f), "No results for \"" + (dyeSearch ?? "").Trim() + "\"", 16f, MenuUi.Grey, TextAnchor.MiddleCenter);
-            if (most > 0f) DrawPetScrollbar(new Rect(area.xMax - 6f, area.y + 4f, 4.3f, area.height - 8f), dyeScroll, most, view.height);
+            if (most > 0f) dyeScroll = DrawPetScrollbar("dyes.dyeScroll.481", new Rect(area.xMax - 6f, area.y + 4f, 4.3f, area.height - 8f), dyeScroll, most, view.height);
             if (under >= 0)
             {
                 var h = cells[under];
@@ -460,4 +460,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

@@ -35,6 +35,7 @@
     <StasisImmune />
     <Static />
     <Enemy />
+    <Labels>ENEMY,MINION,STASISIMMUNE,TRACKLOOT,MINION_STRONG</Labels>
     <XpMult>0.0</XpMult>
   </Object>
 
@@ -47,10 +48,12 @@
     <HitSound>monster/stone_walls_hit</HitSound>
     <DeathSound>monster/stone_walls_death</DeathSound>
     <MaxHitPoints>4000</MaxHitPoints>
+    <Exp>0</Exp>
     <Size>120</Size>
     <Static />
     <OccupySquare />
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,MINION_STRONG</Labels>
     <XpMult>0.0</XpMult>
   </Object>
 
@@ -171,10 +174,11 @@
 
   <Object type="0x0d78" id="Oryx Stone Guardian Right">
     <MinimapIcon piece="Miniboss" />
-    <Labels>AMULET_ROOKIE</Labels>
+    <Labels>ENEMY,MINIBOSS,BOSSFIGHT,QUEST,STASISIMMUNE,TRACKLOOT,CONSTRUCT,GOD,AMULET_ROOKIE</Labels>
     <DisplayId>Stone Guardian</DisplayId>
     <Group>Oryx Minions</Group>
     <Enemy />
+    <KeepDamageRecord/>
     <Class>Character</Class>
     <StasisImmune />
     <StunImmune />
@@ -255,10 +259,11 @@
 
   <Object type="0x0d79" id="Oryx Stone Guardian Left">
     <MinimapIcon piece="Miniboss" />
-    <Labels>AMULET_ROOKIE</Labels>
+    <Labels>ENEMY,MINIBOSS,BOSSFIGHT,QUEST,STASISIMMUNE,TRACKLOOT,CONSTRUCT,GOD,AMULET_ROOKIE</Labels>
     <DisplayId>Stone Guardian</DisplayId>
     <Group>Oryx Minions</Group>
     <Enemy />
+    <KeepDamageRecord/>
     <Class>Character</Class>
     <StasisImmune />
     <StunImmune />
@@ -373,6 +378,7 @@
     <DisplayId>Stone Guardian Sword</DisplayId>
     <Group>Oryx Minions</Group>
     <Enemy />
+    <Labels>ENEMY,STASISIMMUNE</Labels>
     <Class>Character</Class>
     <StasisImmune />
     <StunImmune />
@@ -426,6 +432,7 @@
     <DisplayId>Haunted Armor</DisplayId>
     <Group>Oryx Minions</Group>
     <Enemy />
+    <Labels>ENEMY,CONSTRUCT</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -473,6 +480,7 @@
     <DisplayId>Commander of Oryx</DisplayId>
     <Group>Oryx Minions</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,STASISIMMUNE,TRACKLOOT,BEAST,MINION_STRONG</Labels>
     <Class>Character</Class>
     <StasisImmune />
 
@@ -503,6 +511,7 @@
     <DisplayId>Insect Minion</DisplayId>
     <Group>Oryx Minions</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -550,6 +559,7 @@
     <DisplayId>Warrior of Oryx</DisplayId>
     <Group>Oryx Minions</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_MID</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -586,6 +596,7 @@
     <DisplayId>Brute of Oryx</DisplayId>
     <Group>Oryx Minions</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,STASISIMMUNE,TRACKLOOT,HUMANOID,MINION_STRONG</Labels>
     <Class>Character</Class>
     <StasisImmune />
 
@@ -638,6 +649,7 @@
     <DisplayId>Knight of Oryx</DisplayId>
     <Group>Oryx Minions</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_MID</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -690,6 +702,7 @@
     <DisplayId>Pet of Oryx</DisplayId>
     <Group>Oryx Minions</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -722,6 +735,7 @@
     <Group>Oryx's Minions</Group>
     <Class>GameObject</Class>
     <Enemy />
+    <Labels>ENEMY</Labels>
     <HitSound>monster/stone_walls_hit</HitSound>
     <DeathSound>monster/stone_walls_death</DeathSound>
     <MaxHitPoints>2600</MaxHitPoints>
@@ -759,8 +773,9 @@
   <Object type="0x0d86" id="Quiet Bomb">
     <Group>Oryx's Minions</Group>
     <Class>Character</Class>
-    <StasisImmune />
     <Enemy />
+    <Labels>ENEMY</Labels>
+    <Invincible/>
     <NoMiniMap />
 
     <MaxHitPoints>100</MaxHitPoints>
@@ -803,6 +818,7 @@
     <Group>Oryx's Minions</Group>
     <Class>GameObject</Class>
     <Enemy />
+    <Labels>ENEMY</Labels>
     <HitSound>monster/stone_walls_hit</HitSound>
     <DeathSound>monster/stone_walls_death</DeathSound>
     <MaxHitPoints>2600</MaxHitPoints>
@@ -836,4 +852,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

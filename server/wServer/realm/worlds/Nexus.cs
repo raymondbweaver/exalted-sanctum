@@ -22,6 +22,50 @@ namespace wServer.realm.worlds
             SightRadius = ExtendedSightRadius;
         }
 
+        private readonly bool chosen;
+        private readonly byte[] chosenMap;
+        private long retiredAt;
+        private const int RetiredKeptMs = 60000;
+
+        internal Nexus(byte[] wmap) : this()
+        {
+            chosen = true;
+            chosenMap = wmap;
+        }
+
+        internal bool Retired { get { return retiredAt != 0; } }
+
+        protected override bool LoadPromoted()
+        {
+            if (!chosen) return base.LoadPromoted();
+            if (chosenMap == null) return false;
+            FromWorldMap(new System.IO.MemoryStream(chosenMap));
+            MapName = "the promoted Nexus";
+            return true;
+        }
+
+        internal void Retire()
+        {
+            retiredAt = Environment.TickCount64;
+            foreach (var p in Players.Values) p.SendInfo("The Nexus has changed: you are being moved to the new one.");
+        }
+
+        private void MoveOn(RealmTime time)
+        {
+            if (time.tickCount % Manager.Logic.TicksFor(1000) != 0) return;
+            foreach (var p in Players.Values)
+            {
+                var c = p.Client;
+                if (c == null || c.IsReconnecting || c.Stage != ProtocalStage.Ready) continue;
+                c.Reconnect(new ReconnectPacket { Host = "", Port = Program.Port, GameId = NEXUS_ID, Name = "Nexus", Key = Empty<byte>.Array });
+            }
+            if (PlayerCount > 0 || Environment.TickCount64 - retiredAt < RetiredKeptMs) return;
+            foreach (var c in Manager.Clients.Values)
+                if (c.targetInstance == this && c.Player == null && c.Stage != ProtocalStage.Disconnected) return;
+            isDisposing = true;
+            Manager.RemoveWorld(this);
+        }
+
         protected override void Init()
         {
             LoadMap(Program.Settings.GetValue<bool>("winterNexus", "false") ? WinterNexus.MAP : EXALTNEXUSMAP, MapType.Json);
@@ -43,6 +87,11 @@ namespace wServer.realm.worlds
         public override void Tick(RealmTime time)
         {
             base.Tick(time);
+            if (Retired)
+            {
+                MoveOn(time);
+                return;
+            }
 
             CheckDupers();
             UpdatePortals();
@@ -125,4 +174,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

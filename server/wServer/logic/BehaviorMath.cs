@@ -62,7 +62,7 @@ namespace wServer.logic
         public static void OrbitStep(float hx, float hy, float cx, float cy, float radius, float tilesPerSec, int ms, bool reverse,
             double jitterX, double jitterY, out float dx, out float dy)
         {
-            double angle = hx == cx && hy == cy ? Math.Atan2(jitterY, jitterX) : Math.Atan2(hy - cy, hx - cx);
+            double angle = Math.Abs(hx - cx) < 1e-6f && Math.Abs(hy - cy) < 1e-6f ? Math.Atan2(jitterY, jitterX) : Math.Atan2(hy - cy, hx - cx);
             angle += (reverse ? -1 : 1) * tilesPerSec / radius * (ms / 1000f);
             double tx = cx + Math.Cos(angle) * radius - hx, ty = cy + Math.Sin(angle) * radius - hy;
             double len = Math.Sqrt(tx * tx + ty * ty);
@@ -113,7 +113,7 @@ namespace wServer.logic
 
         public static bool Outranks(double distSqA, int idA, double distSqB, int idB)
         {
-            return distSqA < distSqB || distSqA == distSqB && idA < idB;
+            return distSqA < distSqB || distSqA.CompareTo(distSqB) == 0 && idA < idB;
         }
 
         public static bool TimerDue(ref int remain, int ms)
@@ -160,4 +160,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

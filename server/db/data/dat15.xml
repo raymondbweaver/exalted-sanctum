@@ -2,6 +2,7 @@
   <Object type="0x1700" id="Fishman Warrior">
     <Group>Ocean Trench</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,TRACKLOOT,BEAST,MINION_STRONG</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -116,9 +117,8 @@
     <Group>Ocean Trench</Group>
     <Enemy />
     <Invincible />
-    <Labels>ENEMY</Labels>
+    <Labels>ENEMY,MINIBOSS,BOSSFIGHT,QUEST,HUMANOID,GOD</Labels>
     <Class>Character</Class>
-    <StasisImmune />
 
     <AnimatedTexture>
       <File>exaltChars16x16dEncounters2</File><Index>18</Index>
@@ -210,7 +210,7 @@
 
   <Object type="0x1706" id="Thessal the Mermaid Goddess">
     <MinimapIcon piece="Boss" />
-    <Labels>AMULET_ADEPT,HPSCALEONENTRY</Labels>
+    <Labels>ENEMY,BOSS,BOSSFIGHT,QUEST,STASISIMMUNE,TRACKLOOT,HUMANOID,GOD,HPSCALEONENTRY,AMULET_ADEPT</Labels>
     <Group>Ocean Trench</Group>
     <Enemy />
     <Class>Character</Class>
@@ -278,6 +278,7 @@
   <Object type="0x1707" id="Deep Sea Beast">
     <Group>Ocean Trench</Group>
     <Enemy />
+    <Labels>ENEMY,STASISIMMUNE,BEAST</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -333,6 +334,7 @@
   <Object type="0x1708" id="Fishman">
     <Group>Ocean Trench</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,MINION_MID</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -368,6 +370,7 @@
   <Object type="0x1709" id="Sea Horse">
     <Group>Ocean Trench</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -398,6 +401,7 @@
   <Object type="0x170a" id="Sea Mare">
     <Group>Ocean Trench</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,MINION_STRONG</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -434,6 +438,7 @@
   <Object type="0x170b" id="Ink Bubble">
     <Group>Ocean Trench</Group>
     <Enemy />
+    <Labels>ENEMY,NATURE</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -464,6 +469,7 @@
   <Object type="0x170c" id="Giant Squid">
     <Group>Ocean Trench</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,MINION_STRONG</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -499,6 +505,7 @@
   <Object type="0x170d" id="Sea Slurp Home">
     <Group>Ocean Trench</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,NATURE,MINION_STRONG</Labels>
     <Class>Character</Class>
     <Texture>
       <File>exaltLofiChar216x8</File><Index>0x1b</Index>
@@ -538,6 +545,7 @@
   <Object type="0x170e" id="Grey Sea Slurp">
     <Group>Ocean Trench</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -661,4 +669,4 @@
     <BlocksSight />
   </Object>
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

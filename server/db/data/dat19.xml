@@ -1,64 +1,5 @@
 ﻿<Objects>
 
-  <Object type="0x023b" id="Test Chicken">
-    <Group>Test Chickens</Group>
-    <Enemy />
-    <Class>Character</Class>
-    <Texture>
-      <File>lofiChar8x8</File><Index>0xcd</Index>
-    </Texture>
-    <HitSound>monster/chicken_hit</HitSound>
-    <DeathSound>monster/chicken_death</DeathSound>
-    <Sound id="0">monster/chicken_hit</Sound>
-    <MaxHitPoints>300</MaxHitPoints>
-    <Projectile id="0">
-      <ObjectId>Cyan Magic</ObjectId>
-      <Speed>120</Speed>
-      <Damage>1</Damage>
-      <LifetimeMS>2000</LifetimeMS>
-    </Projectile>
-    <Projectile id="1">
-      <ObjectId>Green Star</ObjectId>
-      <Speed>80</Speed>
-      <Damage>1</Damage>
-      <ConditionEffect duration="3">Slowed</ConditionEffect>
-      <LifetimeMS>2000</LifetimeMS>
-    </Projectile>
-    <Size>100</Size>
-    <Defense>0</Defense>
-    <XpMult>0.0</XpMult>
-
-  </Object>
-
-  <Object type="0x023c" id="Test Chicken Minions">
-    <Group>Test Chickens</Group>
-    <Enemy />
-    <Class>Character</Class>
-    <Texture>
-      <File>lofiChar8x8</File><Index>0xcd</Index>
-    </Texture>
-    <HitSound>monster/chicken_hit</HitSound>
-    <DeathSound>monster/chicken_death</DeathSound>
-    <MaxHitPoints>300</MaxHitPoints>
-    <Projectile id="0">
-      <ObjectId>Cyan Magic</ObjectId>
-      <Speed>120</Speed>
-      <Damage>1</Damage>
-      <LifetimeMS>2000</LifetimeMS>
-    </Projectile>
-    <Projectile id="1">
-      <ObjectId>Green Star</ObjectId>
-      <Speed>80</Speed>
-      <Damage>1</Damage>
-      <ConditionEffect duration="3">Slowed</ConditionEffect>
-      <LifetimeMS>2000</LifetimeMS>
-    </Projectile>
-    <Size>60</Size>
-    <Defense>0</Defense>
-    <XpMult>0.0</XpMult>
-
-  </Object>
-
   <Object type="0x01ff" id="Sheep">
     <Group>Sheep</Group>
     <Class>Character</Class>
@@ -960,4 +901,4 @@
   
   
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

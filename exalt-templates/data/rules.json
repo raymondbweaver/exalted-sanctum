@@ -2007,7 +2007,7 @@
   "exalt_shaitan_ground.xml": {
    "profile": "data",
    "layout": "indent",
-   "rename": false
+   "rename": true
   },
   "exalt_shaitan_objects.xml": {
    "profile": "data",
@@ -2032,12 +2032,12 @@
   "exalt_shatters_rework_live_objects.xml": {
    "profile": "data",
    "layout": "tails",
-   "rename": false
+   "rename": true
   },
   "exalt_shatters_rework_objects.xml": {
    "profile": "data",
    "layout": "tails",
-   "rename": false
+   "rename": true
   },
   "exalt_skins.xml": {
    "profile": "data",

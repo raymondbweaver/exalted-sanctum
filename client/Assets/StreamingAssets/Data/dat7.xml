@@ -3,6 +3,7 @@
   <Object type="0x60a" id="Sandsman Archer">
     <Group>Sandsmen</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>22</Index>
@@ -25,6 +26,7 @@
   <Object type="0x60c" id="Sandsman Sorcerer">
     <Group>Sandsmen</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>0x17</Index>
@@ -55,6 +57,7 @@
 
   <Object type="0x60d" id="Sandsman King">
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,QUEST,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>21</Index>
@@ -81,6 +84,7 @@
 
   <Object type="0x6c4" id="Giant Crab">
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,QUEST,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_16x16</File><Index>7</Index>
@@ -137,6 +141,7 @@
 
   <Object type="0x6c7" id="Sand Devil">
     <Enemy />
+    <Labels>ENEMY,MINION,NATURE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>14</Index>
@@ -165,6 +170,7 @@
   <Object type="0x615" id="Hobbit Rogue">
     <Group>Hobbits</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>11</Index>
@@ -187,6 +193,7 @@
   <Object type="0x616" id="Hobbit Archer">
     <Group>Hobbits</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>12</Index>
@@ -208,6 +215,7 @@
 
   <Object type="0x617" id="Hobbit Mage">
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,QUEST,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>10</Index>
@@ -247,6 +255,7 @@
   <Object type="0x618" id="Undead Hobbit Rogue">
     <Group>Undead Hobbits</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>3</Index>
@@ -269,6 +278,7 @@
   <Object type="0x619" id="Undead Hobbit Archer">
     <Group>Undead Hobbits</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>5</Index>
@@ -290,6 +300,7 @@
 
   <Object type="0x61a" id="Undead Hobbit Mage">
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,QUEST,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>4</Index>
@@ -337,6 +348,7 @@
   <Object type="0x7F00" id="Sumo Master">
     <Group>Sumo</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -397,6 +409,7 @@
   <Object type="0x7F01" id="Lil Sumo">
     <Group>Sumo</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -423,6 +436,7 @@
   <Object type="0x605" id="Elf Archer">
     <Group>Elves</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>0xe</Index>
@@ -446,6 +460,7 @@
   <Object type="0x606" id="Elf Swordsman">
     <Group>Elves</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>0xf</Index>
@@ -469,6 +484,7 @@
   <Object type="0x607" id="Elf Mage">
     <Group>Elves</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>16</Index>
@@ -490,6 +506,7 @@
 
   <Object type="0x609" id="Elf Wizard">
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,QUEST,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>13</Index>
@@ -518,6 +535,7 @@
   <Object type="0x612" id="Goblin Rogue">
     <Group>Goblins</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>0x1</Index>
@@ -541,6 +559,7 @@
   <Object type="0x613" id="Goblin Warrior">
     <Group>Goblins</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>2</Index>
@@ -563,6 +582,7 @@
 
   <Object type="0x614" id="Goblin Mage">
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,QUEST,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>0</Index>
@@ -598,6 +618,7 @@
 
   <Object type="0x6c8" id="Easily Enraged Bunny">
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rLow2</File><Index>4</Index>
@@ -615,6 +636,7 @@
 
   <Object type="0x6c9" id="Enraged Bunny">
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rLow2</File><Index>5</Index>
@@ -638,6 +660,7 @@
 
   <Object type="0x6d1" id="Forest Nymph">
     <Enemy />
+    <Labels>ENEMY,MINION,NATURE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>19</Index>
@@ -670,4 +693,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

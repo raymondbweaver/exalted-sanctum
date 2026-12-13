@@ -480,10 +480,12 @@ namespace wServer.logic.behaviors
             {
                 if (!Interregnum.StepTo(host, time, s.Tx, s.Ty, 5)) return;
                 s.Out = true;
-                s.Next = s.Ms;
+                s.Next = -1;
                 s.Tx = host.X;
                 s.Ty = host.Y;
+                return;
             }
+            if (s.Next < 0) s.Next = s.Ms;
             double speed = Math.Sqrt((s.Tx - s.Ox) * (s.Tx - s.Ox) + (s.Ty - s.Oy) * (s.Ty - s.Oy)) * 5;
             if (s.Ms < s.Next)
             {
@@ -506,4 +508,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

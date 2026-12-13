@@ -2,6 +2,7 @@
   <Object type="0x65a" id="Skeleton">
     <Group>Skeletons</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rHero1</File><Index>0x01</Index>
@@ -9,7 +10,7 @@
     <HitSound>monster/skeletons_hit</HitSound>
     <DeathSound>monster/skeletons_death</DeathSound>
     <Size>100</Size>
-    <MaxHitPoints>150</MaxHitPoints>
+    <MaxHitPoints>50</MaxHitPoints>
     <Defense>0</Defense>
     <XpMult>0.1</XpMult>
     <Projectile id="0">
@@ -22,6 +23,7 @@
   <Object type="0x65b" id="Skeleton Swordsman">
     <Group>Skeletons</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rHero1</File><Index>0x02</Index>
@@ -42,6 +44,7 @@
   <Object type="0x65c" id="Skeleton Veteran">
     <Group>Skeletons</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rHero1</File><Index>0x03</Index>
@@ -62,6 +65,7 @@
   <Object type="0x65d" id="Skeleton Mage">
     <Group>Skeletons</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rHero1</File><Index>0x04</Index>
@@ -82,6 +86,7 @@
   <Object type="0x65e" id="Skeleton King">
     <Group>Skeletons</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rHero1</File><Index>0x05</Index>
@@ -102,6 +107,7 @@
   <Object type="0x65f" id="Mummy">
     <Group>Mummies</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>44</Index>
@@ -122,6 +128,7 @@
   <Object type="0x660" id="Mummy King">
     <Group>Mummies</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>45</Index>
@@ -142,6 +149,7 @@
   <Object type="0x661" id="Mummy Pharaoh">
     <Group>Mummies</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>46</Index>
@@ -162,6 +170,7 @@
   <Object type="0x662" id="Ghost Archer">
     <Group>Ghosts</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rHero1</File><Index>0x0b</Index>
@@ -182,6 +191,7 @@
   <Object type="0x663" id="Ghost Warrior">
     <Group>Ghosts</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rHero1</File><Index>0x0c</Index>
@@ -202,6 +212,7 @@
   <Object type="0x664" id="Ghost Mage">
     <Group>Ghosts</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rHero1</File><Index>0x0d</Index>
@@ -222,6 +233,7 @@
   <Object type="0x665" id="Ghost Rogue">
     <Group>Ghosts</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rHero1</File><Index>0x0e</Index>
@@ -242,6 +254,7 @@
   <Object type="0x666" id="Ghost Paladin">
     <Group>Ghosts</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rHero1</File><Index>0x0f</Index>
@@ -262,6 +275,7 @@
   <Object type="0x667" id="Ghost Knight">
     <Group>Ghosts</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rHero1</File><Index>0x10</Index>
@@ -282,6 +296,8 @@
   <Object type="0x668" id="Red Demon">
     <Group>Heros</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,HERO,GOD,QUEST,TRACKLOOT,MINION_STRONG</Labels>
+    <StasisImmune/>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>exaltChars16x16dMountains1</File><Index>11</Index>
@@ -319,6 +335,7 @@
   <Object type="0x669" id="Imp">
     <Group>Demons</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>abyssOfDemonsChars8x8</File><Index>0</Index>
@@ -340,6 +357,7 @@
   <Object type="0x66a" id="Demon">
     <Group>Demons</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>abyssOfDemonsChars8x8</File><Index>1</Index>
@@ -360,6 +378,7 @@
   <Object type="0x66b" id="Demon Warrior">
     <Group>Demons</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>abyssOfDemonsChars8x8</File><Index>2</Index>
@@ -381,6 +400,8 @@
   <Object type="0x678" id="Oasis Giant">
     <Group>Heros</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,HERO,GOD,QUEST,TRACKLOOT,MINION_MID</Labels>
+    <StasisImmune/>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_16x16</File><Index>25</Index>
@@ -402,6 +423,7 @@
   <Object type="0x679" id="Oasis Ruler">
     <Group>Oasis</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>exaltChars8x8rHero2</File><Index>0x00</Index>
@@ -421,6 +443,7 @@
   <Object type="0x67a" id="Oasis Soldier">
     <Group>Oasis</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>exaltChars8x8rHero2</File><Index>0x01</Index>
@@ -439,6 +462,7 @@
   <Object type="0x67b" id="Oasis Creature">
     <Group>Oasis</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>exaltChars8x8rHero2</File><Index>0x02</Index>
@@ -457,6 +481,7 @@
   <Object type="0x67c" id="Oasis Monster">
     <Group>Oasis</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rHero2</File><Index>0x03</Index>
@@ -476,6 +501,8 @@
   <Object type="0x67d" id="Cyclops God">
     <Group>Heros</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,HERO,GOD,QUEST,TRACKLOOT,MINION_STRONG</Labels>
+    <StasisImmune/>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_16x16</File><Index>0x6</Index>
@@ -533,6 +560,7 @@
   <Object type="0x67e" id="Cyclops">
     <Group>Cyclopes</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>0x23</Index>
@@ -553,6 +581,7 @@
   <Object type="0x67f" id="Cyclops Warrior">
     <Group>Cyclopes</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>0x22</Index>
@@ -573,6 +602,7 @@
   <Object type="0x680" id="Cyclops Noble">
     <Group>Cyclopes</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>36</Index>
@@ -593,6 +623,7 @@
   <Object type="0x681" id="Cyclops Prince">
     <Group>Cyclopes</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>0x21</Index>
@@ -613,6 +644,7 @@
   <Object type="0x682" id="Cyclops King">
     <Group>Cyclopes</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>32</Index>
@@ -719,6 +751,8 @@
   <Object type="0x675" id="Phoenix Lord">
     <Group>Heros</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,HERO,GOD,QUEST,MINION_MID</Labels>
+    <StasisImmune/>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_16x16</File><Index>3</Index>
@@ -744,6 +778,7 @@
   <Object type="0x676" id="Birdman Chief">
     <Group>Pyre</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>39</Index>
@@ -765,6 +800,7 @@
   <Object type="0x677" id="Birdman">
     <Group>Pyre</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>38</Index>
@@ -786,6 +822,8 @@
   <Object type="0x6c1" id="Phoenix Reborn">
     <Group>Heros</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,QUEST,TRACKLOOT,MINION_STRONG</Labels>
+    <StasisImmune/>
     <Class>Character</Class>
     <Texture>
       <File>lofiChar216x16</File><Index>0x2a</Index>
@@ -816,6 +854,8 @@
 
   <Object type="0x6c2" id="Phoenix Egg">
     <Enemy />
+    <Labels>ENEMY,MINION,NATURE,MINION_STRONG</Labels>
+    <StasisImmune/>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>50</Index>
@@ -830,6 +870,7 @@
   <Object type="0x6da" id="Specter Mine">
     <Class>Character</Class>
     <Enemy />
+    <Labels>ENEMY,MINION,MINION_WEAK</Labels>
     <Texture>
       <File>exaltLofiObj2</File><Index>0x2a</Index>
     </Texture>
@@ -871,6 +912,8 @@
 
   <Object type="0x6db" id="Kage Kami">
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_MID</Labels>
+    <StasisImmune/>
     <NoMiniMap />
     <Class>Character</Class>
     <Group>Heros</Group>
@@ -935,4 +978,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

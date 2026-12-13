@@ -2,6 +2,7 @@
 
   <Object type="0x0e56" id="Masked Party God">
     <Enemy />
+    <Labels>ENEMY,BOSS,HUMANOID,GOD</Labels>
     <Class>Character</Class>
 
     <Texture>
@@ -35,6 +36,7 @@
 
   <Object type="0x0e55" id="Beach Bum">
     <Enemy />
+    <Labels>ENEMY,ENCOUNTER</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -277,6 +279,8 @@
 
   <Object type="0x0e37" id="Ghost Ship">
     <Enemy />
+    <StunImmune/>
+    <ParalyzeImmune/>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>exaltChars16x16rEncounters</File><Index>37</Index>
@@ -332,9 +336,11 @@
 
   <Object type="0x0e32" id="Davy Jones">
     <MinimapIcon piece="Boss" />
-    <Labels>AMULET_ADEPT,HPSCALEONENTRY</Labels>
+    <Labels>ENEMY,BOSS,BOSSFIGHT,QUEST,STASISIMMUNE,TRACKLOOT,UNDEAD,GOD,HPSCALEONENTRY,AMULET_ADEPT</Labels>
     <Class>Character</Class>
     <Enemy />
+    <StunImmune/>
+    <PetrifyImmune/>
     <AnimatedTexture>
       <File>chars16x16rEncounters</File><Index>26</Index>
     </AnimatedTexture>
@@ -452,6 +458,7 @@
   <Object type="0x0e50" id="Ghost Pirate Sr">
     <Class>Character</Class>
     <Enemy />
+    <Labels>ENEMY,UNDEAD</Labels>
     <AnimatedTexture>
       <File>chars16x16rEncounters</File><Index>31</Index>
     </AnimatedTexture>
@@ -492,7 +499,6 @@
     <Enemy />
     <Invincible />
     <NoMiniMap />
-    <StasisImmune />
     <Group>GhostShip Lamps</Group>
 
     <Texture>
@@ -524,6 +530,7 @@
     <MinimapIcon piece="DangerSmall" />
     <Class>Character</Class>
     <Enemy />
+    <Labels>ENEMY,STASISIMMUNE</Labels>
     <StasisImmune />
     <Group>GhostShip Lamps</Group>
 
@@ -694,6 +701,7 @@
     <MaxHitPoints>1200</MaxHitPoints>
     <XpMult>0</XpMult>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_MID</Labels>
     <Size>0</Size>
     <Z>0.3</Z>
 
@@ -755,6 +763,7 @@
     <Class>Character</Class>
     <Group>GhostShip Group</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_MID</Labels>
     <AnimatedTexture>
       <File>chars16x16rEncounters</File><Index>33</Index>
     </AnimatedTexture>
@@ -801,6 +810,7 @@
     <Class>Character</Class>
     <Group>GhostShip Group</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <AnimatedTexture>
       <File>chars8x8rEncounters</File><Index>30</Index>
     </AnimatedTexture>
@@ -828,6 +838,7 @@
     <Class>Character</Class>
     <Group>GhostShip Group</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_MID</Labels>
     <AnimatedTexture>
       <File>chars8x8rEncounters</File><Index>31</Index>
     </AnimatedTexture>
@@ -854,6 +865,7 @@
     <Class>Character</Class>
     <Group>GhostShip Group</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_MID</Labels>
     <AnimatedTexture>
       <File>chars16x16rEncounters</File><Index>34</Index>
     </AnimatedTexture>
@@ -893,6 +905,7 @@
     <Class>Character</Class>
     <Group>GhostShip Group</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <AnimatedTexture>
       <File>chars8x8rEncounters</File><Index>32</Index>
     </AnimatedTexture>
@@ -921,6 +934,7 @@
     <Class>Character</Class>
     <Group>GhostShip Group</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <AnimatedTexture>
       <File>chars8x8rEncounters</File><Index>33</Index>
     </AnimatedTexture>
@@ -959,6 +973,7 @@
   <Object type="0x0e2f" id="GhostShip Rat">
     <Class>Character</Class>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <DisplayId>Ghost Ship Rat</DisplayId>
     <AnimatedTexture>
       <File>chars8x8rEncounters</File><Index>34</Index>
@@ -984,4 +999,4 @@
   </Object>
 
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

@@ -78,7 +78,7 @@ namespace ExaltedSanctum.Game
                 if (whole && price > 0 && MenuUi.Clicked(buy)) { AskEmotePurchase(o, price); continue; }
                 if (whole && MenuUi.Clicked(r)) ChooseWardEmote(sets, o);
             }
-            if (most > 0f) DrawPetScrollbar(new Rect(box.xMax - 10f, box.y + 6f, 5f, box.height - 12f), wardScroll, most, box.height);
+            if (most > 0f) wardScroll = DrawPetScrollbar("wardrobeemotes.wardScroll.96", new Rect(box.xMax - 10f, box.y + 6f, 5f, box.height - 12f), wardScroll, most, box.height);
         }
 
         private static void EmoteBuyButton(Rect r, Rect at, int price, bool enough)
@@ -175,4 +175,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

@@ -28,6 +28,7 @@ namespace wServer.realm.worlds
         private ForgeStorage forgeChest;
         public ForgeStorage ForgeChest { get { return forgeChest; } }
         private int forgeSent = -1;
+        private bool potionBuying, forgeBuying;
         private int sentCount = -1;
 
         public const string VAULTMAP = "wServer.realm.worlds.vault.jm";
@@ -59,6 +60,7 @@ namespace wServer.realm.worlds
         private sealed class VaultRows
         {
             public ushort[] Potions;
+            public int PotionSize;
             public List<Database.Gift> Gifts, Spoils;
             public int[] ForgeTypes;
             public ItemData[] ForgeDatas;
@@ -69,7 +71,7 @@ namespace wServer.realm.worlds
         {
             var acc = client.Account;
             var rows = new VaultRows();
-            rows.Potions = db.ReadPotions(acc);
+            rows.Potions = db.ReadPotions(acc, out rows.PotionSize);
             rows.Gifts = db.ReadGifts(acc.AccountId);
             db.ReadForgeChest(acc.AccountId, Manager.GameData.ForgeSettings.ChestSlots, out rows.ForgeTypes, out rows.ForgeDatas);
             try { rows.Levels = db.ReadExaltationLevels(acc.AccountId); }
@@ -93,7 +95,7 @@ namespace wServer.realm.worlds
                     }
                     else if (Map[x, y].Region == TileRegion.Potion_Chest && potions == null)
                     {
-                        potions = new PotionStorage(Manager, rows.Potions, SavedItem);
+                        potions = new PotionStorage(Manager, rows.Potions, rows.PotionSize, SavedItem);
                         potions.Move(x + 0.5f, y + 0.5f);
                         EnterWorld(potions);
                     }
@@ -193,6 +195,7 @@ namespace wServer.realm.worlds
             string refusal = null;
             if (forgeChest == null || player.Dist(forgeChest) > VaultStorage.Range) refusal = "Stand at the Forge Chest to add storage.";
             else if (forgeChest.Full) refusal = "Your Materials Storage is as big as it gets.";
+            else if (forgeBuying) refusal = "The Vault is busy, try again.";
             else if (!player.NameChosen) refusal = "Not enough Gold";
             if (refusal != null)
             {
@@ -201,17 +204,51 @@ namespace wServer.realm.worlds
             }
             Account acc = player.Client.Account;
             int price = Manager.GameData.ForgeSettings.ChestUpgradeCost;
-            player.DatabaseStep(db => db.TrySpend(acc, false, price), (left, error) =>
+            int from = forgeChest.Inventory.Length, to = forgeChest.NextSize;
+            forgeBuying = true;
+            player.DatabaseStep(db => db.UpgradeForgeChest(acc.AccountId, price, from, to), (left, error) =>
             {
+                forgeBuying = false;
                 if (error != null || left < 0)
                 {
-                    player.Client.SendPacket(new BuyResultPacket { Result = error != null ? 1 : 3, Message = error != null ? "The Vault is busy, try again." : "Not enough Gold" });
+                    player.Client.SendPacket(new BuyResultPacket { Result = left == -1 && error == null ? 3 : 1, Message = left == -1 && error == null ? "Not enough Gold" : "The Vault is busy, try again." });
                     return;
                 }
                 player.Credits = acc.Credits = left;
                 player.UpdateCount++;
-                if (forgeChest != null && !forgeChest.Full) forgeChest.Grow();
+                if (forgeChest.Inventory.Length == from) forgeChest.Grow();
                 player.Client.SendPacket(new BuyResultPacket { Result = 0, Message = "New material chest unlocked successfully!" });
+            });
+        }
+
+        public void AddPotionStorage(Player player)
+        {
+            string refusal = null;
+            if (potions == null || player.Dist(potions) > VaultStorage.Range) refusal = "Stand at the Potion Rack to add storage.";
+            else if (potions.Full) refusal = "Your Potion Rack is as big as it gets.";
+            else if (potionBuying) refusal = "The Vault is busy, try again.";
+            else if (!player.NameChosen) refusal = "Not enough Gold";
+            if (refusal != null)
+            {
+                player.Client.SendPacket(new BuyResultPacket { Result = refusal == "Not enough Gold" ? 3 : 1, Message = refusal });
+                return;
+            }
+            Account acc = player.Client.Account;
+            int price = Manager.GameData.PotionRackUpgradeCost;
+            int from = potions.Inventory.Length, to = potions.NextSize;
+            potionBuying = true;
+            player.DatabaseStep(db => db.UpgradePotionRack(acc, price, from, to), (left, error) =>
+            {
+                potionBuying = false;
+                if (error != null || left < 0)
+                {
+                    player.Client.SendPacket(new BuyResultPacket { Result = left == -1 && error == null ? 3 : 1, Message = left == -1 && error == null ? "Not enough Gold" : "The Vault is busy, try again." });
+                    return;
+                }
+                player.Credits = acc.Credits = left;
+                player.UpdateCount++;
+                if (potions.Inventory.Length == from) potions.Grow();
+                player.Client.SendPacket(new BuyResultPacket { Result = 0, Message = "" });
             });
         }
 
@@ -288,17 +325,36 @@ namespace wServer.realm.worlds
             public static readonly ushort[] Greater = { 0x2368, 0x2369, 0x236a, 0x236d, 0x236b, 0x236c, 0x236e, 0x236f };
 
             private string saved;
+            private readonly XmlData data;
 
-            public PotionStorage(RealmManager manager, ushort[] types, Func<ushort, Item> item)
+            public PotionStorage(RealmManager manager, ushort[] types, int size, Func<ushort, Item> item)
                 : base(manager, 0x0743, null, false, true)
             {
-                Resize(Database.PotionSlots);
-                for (int i = 0; i < types.Length && i < Inventory.Length; i++)
+                data = manager.GameData;
+                var kept = new Item[types.Length];
+                int last = -1;
+                for (int i = 0; i < types.Length; i++)
                 {
                     Item it = item(types[i]);
-                    Inventory[i] = it != null && Accepts(it) ? it : null;
+                    kept[i] = it != null && Accepts(it) ? it : null;
+                    if (kept[i] != null) last = i;
                 }
-                saved = Utils.GetCommaSepString(Types());
+                int slots = size > 0 ? size : data.PotionRackSizes[0];
+                if (last >= slots) slots = data.PotionRackSizeFor(last);
+                Resize(Math.Min(Database.PotionSlots, slots));
+                for (int i = 0; i < kept.Length && i < Inventory.Length; i++) Inventory[i] = kept[i];
+                saved = slots == size ? Utils.GetCommaSepString(Types()) : null;
+            }
+
+            public int NextSize { get { return data.NextPotionRackSize(Inventory.Length); } }
+
+            public bool Full { get { return NextSize < 0; } }
+
+            public void Grow()
+            {
+                if (Full) return;
+                Resize(NextSize);
+                UpdateCount++;
             }
 
             protected override bool SlotsAsStats { get { return false; } }
@@ -326,7 +382,9 @@ namespace wServer.realm.worlds
                 return new PotionContentPacket
                 {
                     ObjectId = Id,
-                    Items = Enumerable.Range(0, Inventory.Length).Select(i => Inventory[i] == null ? -1 : (int)Inventory[i].ObjectType).ToArray()
+                    Items = Enumerable.Range(0, Inventory.Length).Select(i => Inventory[i] == null ? -1 : (int)Inventory[i].ObjectType).ToArray(),
+                    NextMax = NextSize,
+                    UpgradeCost = Full ? -1 : data.PotionRackUpgradeCost
                 };
             }
         }
@@ -377,9 +435,11 @@ namespace wServer.realm.worlds
 
             public bool Full { get { return Inventory.Length >= settings.ChestSlotsMax; } }
 
+            public int NextSize { get { return Math.Min(settings.ChestSlotsMax, Inventory.Length + settings.ChestUpgradeSlots); } }
+
             public void Grow()
             {
-                Resize(Math.Min(settings.ChestSlotsMax, Inventory.Length + settings.ChestUpgradeSlots));
+                Resize(NextSize);
                 UpdateCount++;
             }
 
@@ -578,4 +638,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

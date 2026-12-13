@@ -274,9 +274,12 @@ namespace wServer.logic.behaviors
     {
         private static readonly ILog log = LogManager.GetLogger(typeof (ShotCheck));
 
+        internal static readonly List<string> Missing = new List<string>();
+
         public static void Run(BehaviorDb db)
         {
             int missing = 0;
+            Missing.Clear();
             foreach (var def in db.Definitions)
             {
                 ObjectDesc desc;
@@ -286,6 +289,7 @@ namespace wServer.logic.behaviors
                     {
                         if (desc.ProjectileById(id) != null) continue;
                         log.WarnFormat("Shot check: {0} ({1}) fires projectile id {2}, which it does not have", desc.ObjectId, b.GetType().Name, id);
+                        Missing.Add(desc.ObjectId + " (" + b.GetType().Name + ") " + id);
                         missing++;
                     }
             }
@@ -357,4 +361,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

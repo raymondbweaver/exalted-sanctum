@@ -130,6 +130,75 @@ namespace wServer.realm
                     }
         }
 
+        private static readonly Dictionary<int, IntPoint[][]> lineOffsets = new Dictionary<int, IntPoint[][]>();
+
+        private static IntPoint[][] LineOffsets(int radius)
+        {
+            lock (lineOffsets)
+            {
+                IntPoint[][] lines;
+                if (lineOffsets.TryGetValue(radius, out lines)) return lines;
+                var circle = CircleOffsets(radius);
+                lines = new IntPoint[circle.Length][];
+                var list = new List<IntPoint>();
+                for (int i = 0; i < circle.Length; i++)
+                {
+                    int tx = circle[i].X, ty = circle[i].Y;
+                    double len2 = (double)tx * tx + (double)ty * ty;
+                    list.Clear();
+                    for (int y = Math.Min(0, ty) - 1; y <= Math.Max(0, ty) + 1; y++)
+                        for (int x = Math.Min(0, tx) - 1; x <= Math.Max(0, tx) + 1; x++)
+                        {
+                            if ((x == 0 && y == 0) || (x == tx && y == ty) || len2 <= 0) continue;
+                            double t = Math.Max(0, Math.Min(1, (x * tx + y * ty) / len2)), ex = x - t * tx, ey = y - t * ty;
+                            if (ex * ex + ey * ey < 0.25) list.Add(new IntPoint(x, y));
+                        }
+                    lines[i] = list.ToArray();
+                }
+                lineOffsets[radius] = lines;
+                return lines;
+            }
+        }
+
+        public static void SeeLines(Wmap map, int px, int py, int radius, List<IntPoint> into, HashSet<IntPoint> set,
+            HashSet<IntPoint> floor, IDictionary<int, int> blockers = null)
+        {
+            into.Clear();
+            set.Clear();
+            floor.Clear();
+            var circle = CircleOffsets(radius);
+            var lines = LineOffsets(radius);
+            for (int i = 0; i < circle.Length; i++)
+            {
+                int x = px + circle[i].X, y = py + circle[i].Y;
+                if (x < 0 || y < 0 || x >= map.Width || y >= map.Height) continue;
+                bool hidden = false;
+                foreach (var o in lines[i])
+                    if (Blocks(map, px + o.X, py + o.Y, blockers)) { hidden = true; break; }
+                if (hidden) continue;
+                var n = new IntPoint(x, y);
+                if (!Blocks(map, x, y, blockers) || (x == px && y == py)) floor.Add(n);
+                if (map[x, y].TileId != 0xff && set.Add(n)) into.Add(n);
+            }
+            int r2 = radius * radius;
+            foreach (var q in floor)
+                for (int y = q.Y - 1; y <= q.Y + 1; y++)
+                    for (int x = q.X - 1; x <= q.X + 1; x++)
+                    {
+                        if (x < 0 || y < 0 || x >= map.Width || y >= map.Height || (x - px) * (x - px) + (y - py) * (y - py) > r2) continue;
+                        var n = new IntPoint(x, y);
+                        if (Blocks(map, x, y, blockers) && set.Add(n)) into.Add(n);
+                    }
+        }
+
+        private static bool Blocks(Wmap map, int x, int y, IDictionary<int, int> blockers)
+        {
+            if (x < 0 || y < 0 || x >= map.Width || y >= map.Height) return false;
+            var tile = map[x, y];
+            if (tile.ObjType != 0 && tile.ObjectDesc != null && tile.ObjectDesc.BlocksSight) return true;
+            return blockers != null && blockers.ContainsKey(x << 16 | y);
+        }
+
         private static bool Open(WmapTile tile)
         {
             if (tile.TileId == 0xff) return false;
@@ -137,4 +206,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

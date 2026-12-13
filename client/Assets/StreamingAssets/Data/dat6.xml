@@ -38,6 +38,7 @@
 
   <Object type="0x0e5b" id="Snow Bat Mama">
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,MINION_STRONG</Labels>
     <Class>Character</Class>
     <RemoteTexture>
       <Instance>testing</Instance><Id>7776164</Id>
@@ -89,6 +90,7 @@
 
   <Object type="0x0e5a" id="Snow Bat">
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>exaltChars8x8rEncounters</File><Index>119</Index>
@@ -118,6 +120,7 @@
 
   <Object type="0x0e59" id="Mini Yeti">
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_MID</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -143,6 +146,7 @@
 
   <Object type="0x0e58" id="Big Yeti">
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,MINION_STRONG</Labels>
     <Class>Character</Class>
 
     <RemoteTexture>
@@ -301,132 +305,6 @@
     <MaxHitPoints>10</MaxHitPoints>
     <XpMult>0.3</XpMult>
     <Size>0</Size>
-
-  </Object>
-
-  <Object type="0x0e14" id="FireMakerUp">
-    <Class>Character</Class>
-    <Enemy />
-    <Texture>
-      <File>invisible</File><Index>0</Index>
-    </Texture>
-
-    <MaxHitPoints>10</MaxHitPoints>
-    <XpMult>1</XpMult>
-    <Size>140</Size>
-    <ShadowSize>0</ShadowSize>
-    <Flying />
-
-  </Object>
-
-  <Object type="0x0e13" id="FireMakerDn">
-    <Class>Character</Class>
-    <Enemy />
-    <Texture>
-      <File>invisible</File><Index>0</Index>
-    </Texture>
-
-    <MaxHitPoints>10</MaxHitPoints>
-    <XpMult>1</XpMult>
-    <Size>140</Size>
-    <ShadowSize>0</ShadowSize>
-    <Flying />
-
-  </Object>
-
-  <Object type="0x0e12" id="FireMakerLf">
-    <Class>Character</Class>
-    <Enemy />
-    <Texture>
-      <File>invisible</File><Index>0</Index>
-    </Texture>
-
-    <MaxHitPoints>10</MaxHitPoints>
-    <XpMult>1</XpMult>
-    <Size>140</Size>
-    <ShadowSize>0</ShadowSize>
-    <Flying />
-
-  </Object>
-
-  <Object type="0x0e11" id="FireMakerRt">
-    <Class>Character</Class>
-    <Enemy />
-    <Texture>
-      <File>invisible</File><Index>0</Index>
-    </Texture>
-
-    <MaxHitPoints>10</MaxHitPoints>
-    <XpMult>1</XpMult>
-    <Size>140</Size>
-    <ShadowSize>0</ShadowSize>
-    <Flying />
-
-  </Object>
-
-  <Object type="0x0e10" id="TestFire">
-    <Class>Character</Class>
-    <Enemy />
-    <RemoteTexture>
-      <Instance>testing</Instance><Id>4759176</Id><Right />
-    </RemoteTexture>
-
-    <Animation prob="1" period="0">
-      <Frame time="0.1">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4759176</Id><Right />
-        </RemoteTexture>
-      </Frame>
-      <Frame time="0.1">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4774177</Id><Right />
-        </RemoteTexture>
-      </Frame>
-
-      <Frame time="0.1">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4774178</Id><Right />
-        </RemoteTexture>
-      </Frame>
-      <Frame time="0.1">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4776161</Id><Right />
-        </RemoteTexture>
-      </Frame>
-
-      <Frame time="0.1">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4804019</Id><Right />
-        </RemoteTexture>
-      </Frame>
-      <Frame time="0.1">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4804021</Id><Right />
-        </RemoteTexture>
-      </Frame>
-      <Frame time="0.1">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4758169</Id><Right />
-        </RemoteTexture>
-      </Frame>
-      <Frame time="0.1">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4759176</Id><Right />
-        </RemoteTexture>
-      </Frame>
-
-      <Frame time="2">
-        <Texture>
-          <File>invisible</File><Index>0</Index>
-        </Texture>
-      </Frame>
-    </Animation>
-
-    <MaxHitPoints>10</MaxHitPoints>
-    <XpMult>1</XpMult>
-    <Size>140</Size>
-    <ShadowSize>0</ShadowSize>
-    <Flying />
 
   </Object>
 
@@ -594,4 +472,4 @@
   </Object>
 
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

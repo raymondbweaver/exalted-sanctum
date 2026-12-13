@@ -2,6 +2,7 @@
 
   <Object type="0x646" id="Minotaur">
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,QUEST,MINION_WEAK,GOD</Labels>
     <Class>Character</Class>
     <Texture>
       <File>lofiChar16x16</File><Index>0x48</Index>
@@ -50,6 +51,7 @@
   <Object type="0x647" id="Flayer">
     <Group>Flayers</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>47</Index>
@@ -71,6 +73,7 @@
   <Object type="0x648" id="Flayer Veteran">
     <Group>Flayers</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>48</Index>
@@ -92,6 +95,7 @@
   <Object type="0x649" id="Flayer God">
     <Group>Flayers</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_MID,GOD</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_16x16</File><Index>1</Index>
@@ -123,6 +127,7 @@
   <Object type="0x0903" id="Flamer King">
     <Group>Flamers</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_WEAK</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -154,6 +159,7 @@
   <Object type="0x0904" id="Flamer">
     <Group>Flamers</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_WEAK</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -184,6 +190,7 @@
   <Object type="0x63a" id="Undead Dwarf Warrior">
     <Group>Undead Dwarves</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>52</Index>
@@ -205,6 +212,7 @@
   <Object type="0x63b" id="Undead Dwarf Axebearer">
     <Group>Undead Dwarves</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rHigh</File><Index>0x01</Index>
@@ -226,6 +234,7 @@
   <Object type="0x63c" id="Undead Dwarf Mage">
     <Group>Undead Dwarves</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>51</Index>
@@ -249,6 +258,7 @@
   <Object type="0x63e" id="Undead Dwarf King">
     <Group>Undead Dwarves</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>53</Index>
@@ -270,6 +280,7 @@
   <Object type="0x63f" id="Soulless Dwarf">
     <Group>Undead Dwarves</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>54</Index>
@@ -292,6 +303,7 @@
   <Object type="0x640" id="Undead Dwarf God">
     <Group>Undead Dwarves</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,GOD</Labels>
     <Class>Character</Class>
     <Texture>
       <File>lofiChar16x16</File><Index>0x4b</Index>
@@ -322,6 +334,7 @@
   <Object type="0x0900" id="Shield Orc Key">
     <Group>Shield Orcs</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <DisplayId>Shield Orc Queen</DisplayId>
 
@@ -351,6 +364,7 @@
   <Object type="0x0901" id="Shield Orc Flooder">
     <Group>Shield Orcs</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_MID</Labels>
     <Class>Character</Class>
     <DisplayId>Shield Orc King</DisplayId>
 
@@ -379,6 +393,7 @@
   <Object type="0x0902" id="Shield Orc Shield">
     <Group>Shield Orcs</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_STRONG</Labels>
     <Class>Character</Class>
     <DisplayId>Shield Orc Warrior</DisplayId>
 
@@ -407,6 +422,7 @@
   <Object type="0x0957" id="Urgle">
     <Group>Traptossers</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,QUEST,MINION_MID</Labels>
     <Class>Character</Class>
     <Terrain>HighPlains</Terrain>
     <Quest />
@@ -446,6 +462,7 @@
     <Size>100</Size>
     <StasisImmune />
     <Enemy />
+    <Labels>ENEMY,MINION,STASISIMMUNE,MINION_STRONG</Labels>
 
     <Projectile id="1">
       <ObjectId>Web Thread</ObjectId>
@@ -491,6 +508,7 @@
     <Size>100</Size>
     <StasisImmune />
     <Enemy />
+    <Labels>ENEMY,MINION,STASISIMMUNE,MINION_STRONG</Labels>
 
     <Projectile id="1">
       <ObjectId>Web Thread</ObjectId>
@@ -536,6 +554,7 @@
     <Size>100</Size>
     <StasisImmune />
     <Enemy />
+    <Labels>ENEMY,MINION,STASISIMMUNE,MINION_STRONG</Labels>
 
     <Projectile id="1">
       <ObjectId>Web Thread</ObjectId>
@@ -581,6 +600,7 @@
     <Size>100</Size>
     <StasisImmune />
     <Enemy />
+    <Labels>ENEMY,MINION,STASISIMMUNE,MINION_STRONG</Labels>
 
     <Projectile id="1">
       <ObjectId>Web Thread</ObjectId>
@@ -618,6 +638,7 @@
   <Object type="0x642" id="Ogre Mage">
     <Group>Ogres</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>56</Index>
@@ -640,6 +661,7 @@
   <Object type="0x643" id="Ogre Warrior">
     <Group>Ogres</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>57</Index>
@@ -662,6 +684,7 @@
   <Object type="0x644" id="Ogre Wizard">
     <Group>Ogres</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>58</Index>
@@ -684,6 +707,7 @@
 
   <Object type="0x645" id="Ogre King">
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>59</Index>
@@ -707,6 +731,7 @@
   <Object type="0x64a" id="Night Elf Archer">
     <Group>Night Elves</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>60</Index>
@@ -727,6 +752,7 @@
   <Object type="0x64b" id="Night Elf Warrior">
     <Group>Night Elves</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>61</Index>
@@ -747,6 +773,7 @@
   <Object type="0x64c" id="Night Elf Mage">
     <Group>Night Elves</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>62</Index>
@@ -768,6 +795,7 @@
   <Object type="0x64d" id="Night Elf Veteran">
     <Group>Night Elves</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>63</Index>
@@ -790,6 +818,7 @@
   <Object type="0x64f" id="Night Elf King">
     <Group>Night Elves</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>65</Index>
@@ -811,6 +840,7 @@
   <Object type="0x650" id="Lizard God">
     <Group>Night Elves</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,GOD,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_16x16</File><Index>83</Index>
@@ -842,6 +872,7 @@
     <DeathSound>monster/eggs_death</DeathSound>
     <MaxHitPoints>75</MaxHitPoints>
     <Enemy />
+    <Labels>ENEMY,MINION,NATURE,MINION_WEAK</Labels>
     <BloodProb>0.5</BloodProb>
     <BloodColor>0x50d71b</BloodColor>
     <Terrain>HighForest</Terrain>
@@ -858,6 +889,7 @@
     <DeathSound>monster/dragons_death</DeathSound>
     <MaxHitPoints>240</MaxHitPoints>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <BloodProb>0.5</BloodProb>
     <BloodColor>0x50d71b</BloodColor>
     <Terrain>HighForest</Terrain>
@@ -883,6 +915,7 @@
     <DeathSound>monster/dragons_death</DeathSound>
     <MaxHitPoints>300</MaxHitPoints>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,MINION_WEAK</Labels>
     <BloodProb>0.5</BloodProb>
     <BloodColor>0x50d71b</BloodColor>
     <Terrain>HighForest</Terrain>
@@ -909,6 +942,7 @@
     <MaxHitPoints>400</MaxHitPoints>
     <Terrain>HighForest</Terrain>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,MINION_WEAK</Labels>
 
     <Projectile>
       <ObjectId>Red Fire</ObjectId>
@@ -920,4 +954,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

@@ -2,9 +2,10 @@
 
   <Object type="0x0932" id="Oryx the Mad God 2">
     <MinimapIcon piece="Boss" />
-    <Labels>AMULET_VETERAN,HPSCALEONENTRY</Labels>
+    <Labels>ENEMY,BOSS,BOSSFIGHT,QUEST,STASISIMMUNE,TRACKLOOT,GOD,HPSCALEONENTRY,AMULET_VETERAN</Labels>
     <DisplayId>Oryx the Mad God</DisplayId>
     <Enemy />
+    <PetrifyImmune/>
     <Class>Character</Class>
     <Texture>
       <File>lofiChar16x16</File><Index>0x54</Index>
@@ -143,6 +144,7 @@
 
   <Object type="0x0944" id="Henchman of Oryx">
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_MID</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>exaltChars16x16dEncounters2</File><Index>20</Index>
@@ -173,6 +175,8 @@
   <Object type="0x0928" id="Ghost King">
     <Group>Heros</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,HERO,GOD,QUEST,STASISIMMUNE,MINION_STRONG</Labels>
+    <StasisImmune/>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -200,6 +204,8 @@
   <Object type="0x0929" id="Ghost Master">
     <Group>Ghosts</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,STASISIMMUNE,MINION_STRONG</Labels>
+    <StasisImmune/>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -227,6 +233,8 @@
     <DisplayId>Ghost King</DisplayId>
     <Group>Heros</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,HERO,GOD,QUEST,STASISIMMUNE,TRACKLOOT,MINION_STRONG</Labels>
+    <StasisImmune/>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -254,6 +262,7 @@
   <Object type="0x092a" id="Small Ghost">
     <Group>Ghosts</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -279,6 +288,7 @@
   <Object type="0x092b" id="Medium Ghost">
     <Group>Ghosts</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_STRONG</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -304,6 +314,7 @@
   <Object type="0x092c" id="Large Ghost">
     <Group>Ghosts</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_STRONG</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -330,6 +341,8 @@
   <Object type="0x091b" id="Lich">
     <Group>Heros</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,HERO,GOD,QUEST,STASISIMMUNE,MINION_STRONG</Labels>
+    <StasisImmune/>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8rHero1</File><Index>0x06</Index>
@@ -367,6 +380,8 @@
     <DisplayId>Lich</DisplayId>
     <Group>Heros</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,HERO,GOD,QUEST,STASISIMMUNE,MINION_MID</Labels>
+    <StasisImmune/>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>42</Index>
@@ -403,6 +418,8 @@
   <Object type="0x091d" id="Phylactery Bearer">
     <Group>Ghosts</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,STASISIMMUNE,TRACKLOOT,MINION_STRONG</Labels>
+    <StasisImmune/>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -436,6 +453,7 @@
   <Object type="0x091e" id="Haunted Spirit">
     <Group>Ghosts</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,TRACKLOOT,MINION_STRONG</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -462,6 +480,8 @@
   <Object type="0x091f" id="Ent Ancient">
     <Group>Heros</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,NATURE,HERO,GOD,QUEST,STASISIMMUNE,TRACKLOOT,MINION_STRONG</Labels>
+    <StasisImmune/>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8dHero1</File><Index>0</Index>
@@ -490,6 +510,9 @@
     <DisplayId>Ent Ancient</DisplayId>
     <Group>Heros</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,NATURE,HERO,GOD,QUEST,STASISIMMUNE,MINION_MID</Labels>
+    <KeepDamageRecord/>
+    <StasisImmune/>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_16x16</File><Index>28</Index>
@@ -580,6 +603,7 @@
   <Object type="0x0921" id="Ent">
     <Group>Ents</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,NATURE,MINION_STRONG</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>7</Index>
@@ -604,6 +628,7 @@
   <Object type="0x0922" id="Ent Sapling">
     <Group>Ents</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,NATURE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>9</Index>
@@ -627,6 +652,8 @@
   <Object type="0x0923" id="Greater Nature Sprite">
     <Group>Greater Nature Sprites</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,NATURE,STASISIMMUNE,MINION_STRONG</Labels>
+    <StasisImmune/>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>spriteWorldChars16x16</File><Index>7</Index>
@@ -654,6 +681,8 @@
     <DisplayId>Greater Nature Sprite</DisplayId>
     <Group>Greater Nature Sprites</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,NATURE,STASISIMMUNE,TRACKLOOT,MINION_STRONG</Labels>
+    <StasisImmune/>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>spriteWorldChars16x16</File><Index>7</Index>
@@ -667,9 +696,9 @@
     <XpMult>0.4</XpMult>
 
     <Projectile id="0">
-      <ObjectId>Green Bolt</ObjectId>
-      <Damage>55</Damage>
-      <Speed>80</Speed>
+      <ObjectId>Green Sprite Bolt</ObjectId>
+      <Damage>25</Damage>
+      <Speed>70</Speed>
       <LifetimeMS>1700</LifetimeMS>
       <Size>70</Size>
       <PassesCover />
@@ -680,6 +709,8 @@
   <Object type="0x0925" id="Deathmage">
     <Group>Heros</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,QUEST,TRACKLOOT,MINION_WEAK</Labels>
+    <StasisImmune/>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>40</Index>
@@ -729,7 +760,7 @@
   </Object>
 
   <Object type="0x0927" id="Dreadstump the Pirate King">
-    <Labels>AMULET_ROOKIE,HPSCALEONENTRY</Labels>
+    <Labels>ENEMY,BOSS,BOSSFIGHT,QUEST,STASISIMMUNE,TRACKLOOT,HUMANOID,GOD,HPSCALEONENTRY,AMULET_ROOKIE</Labels>
     <Enemy />
     <Class>Character</Class>
     <AnimatedTexture>
@@ -776,6 +807,7 @@
 
   <Object type="0x0941" id="Crystal Prisoner">
     <Enemy />
+    <Labels>ENEMY,MINIBOSS,HUMANOID,GOD,STASISIMMUNE,TRACKLOOT</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars16x16dEncounters</File><Index>6</Index>
@@ -828,6 +860,7 @@
 
   <Object type="0x0942" id="Crystal Prisoner Clone">
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_STRONG</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars16x16dEncounters</File><Index>6</Index>
@@ -854,6 +887,7 @@
 
   <Object type="0x0943" id="Crystal Prisoner Steed">
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,MINION_STRONG</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>exaltChars16x16dMountains1</File><Index>4</Index>
@@ -889,4 +923,4 @@
   </Object>
 
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

@@ -2,6 +2,7 @@
   <Object type="0x0d50" id="Lord of the Lost Lands">
     <Group>Knights of the Lost Lands</Group>
     <Enemy />
+    <Labels>ENCOUNTER,Lord of the Lost Lands</Labels>
     <Class>Character</Class>
     <Hero />
     <Quest />
@@ -159,6 +160,7 @@
 
   <Object type="0x0d54" id="Grand Sphinx">
     <Enemy />
+    <Labels>ENCOUNTER,Grand Sphinx</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>exaltChars16x16rEncounters</File><Index>4</Index>
@@ -193,6 +195,7 @@
       <Damage>150</Damage>
       <Size>130</Size>
       <LifetimeMS>1900</LifetimeMS>
+      <ConditionEffect duration="4">Blind</ConditionEffect>
       <MultiHit />
       <PassesCover />
     </Projectile>
@@ -251,6 +254,7 @@
     <MaxHitPoints>45000</MaxHitPoints>
     <Defense>40</Defense>
     <Enemy />
+    <Labels>ENCOUNTER,Skull Shrine</Labels>
     <Hero />
     <Quest />
     <God />
@@ -341,6 +345,7 @@
     </Projectile>
     <Defense>40</Defense>
     <Enemy />
+    <Labels>ENCOUNTER,Cube God</Labels>
     <HealthBarBoss />
   </Object>
 
@@ -507,6 +512,7 @@
 
   <Object type="0x0d5f" id="Pentaract">
     <Enemy />
+    <Labels>ENCOUNTER</Labels>
     <Invincible />
     <Class>Character</Class>
     <Texture>
@@ -604,6 +610,7 @@
   <Object type="0x0d61" id="Hermit God">
     <Group>Hermit God Encounter</Group>
     <Enemy />
+    <Labels>Hermit God</Labels>
     <Class>Character</Class>
     <Hero />
     <Quest />
@@ -659,6 +666,7 @@
       <Damage>45</Damage>
       <Size>90</Size>
       <LifetimeMS>3000</LifetimeMS>
+      <ConditionEffect duration="2.6">Blind</ConditionEffect>
     </Projectile>
     <Projectile id="1">
       <ObjectId>OctoBlast</ObjectId>
@@ -797,7 +805,6 @@
   <Object type="0x0d65" id="Hermit God Tentacle Spawner">
     <Group>Hermit God Encounter</Group>
     <Class>Character</Class>
-    <StasisImmune />
     <ShadowSize>0</ShadowSize>
     <Size>0</Size>
     <Enemy />
@@ -838,4 +845,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

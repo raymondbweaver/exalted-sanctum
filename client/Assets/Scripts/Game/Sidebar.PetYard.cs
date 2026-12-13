@@ -487,16 +487,18 @@ namespace ExaltedSanctum.Game
                 CutRowEnd(cut, e);
             }
             if (shown.Count == 0) MenuUi.Text(grid, pets.Count == 0 ? "No pets in your yard" : "No pets found", 16f, MenuUi.Grey, TextAnchor.MiddleCenter);
-            if (most > 0f) DrawPetScrollbar(new Rect(view.xMax - 12f, grid.y, 6f, grid.height), petScroll, most, grid.height);
+            if (most > 0f) petScroll = DrawPetScrollbar("petyard.petScroll.562", new Rect(view.xMax - 12f, grid.y, 6f, grid.height), petScroll, most, grid.height);
         }
 
         internal string PetGridForCheck = "";
 
-        private static void DrawPetScrollbar(Rect track, float at, float most, float shown)
+        private static float DrawPetScrollbar(string key, Rect track, float at, float most, float shown)
         {
-            MenuUi.Fill(track, new Color32(0x1F, 0x1F, 0x1F, 255));
             float h = Mathf.Max(20f, track.height * shown / (shown + most));
-            MenuUi.Fill(new Rect(track.x, track.y + (track.height - h) * (at / most), track.width, h), new Color32(0x7B, 0x7C, 0x7D, 255));
+            at = ScrollDrag.Update(key, track, ScrollDrag.Handle(track, h, at, most, true), at, most, shown, true, MenuUi.Mouse);
+            MenuUi.Fill(track, new Color32(0x1F, 0x1F, 0x1F, 255));
+            MenuUi.Fill(ScrollDrag.Handle(track, h, at, most, true), new Color32(0x7B, 0x7C, 0x7D, 255));
+            return at;
         }
 
         private List<int> FeedSlots(WorldObject me)
@@ -544,7 +546,6 @@ namespace ExaltedSanctum.Game
         }
 
         private const float FoodStep = 48f, FoodSize = 41.7f;
-        private float feedGrab = -1f;
 
         private void DrawFoodList(WorldObject me, Rect food, Event e)
         {
@@ -554,19 +555,9 @@ namespace ExaltedSanctum.Game
             float total = cols == 0 ? 0f : 16f + cols * FoodStep - 4f + 8f, most = Mathf.Max(0f, total - food.width);
             if (e.type == EventType.ScrollWheel && food.Contains(MenuUi.Mouse)) feedScroll += e.delta.y * 20f;
             var track = new Rect(food.x + 5f, food.yMax - 10f, food.width - 10f, 5f);
-            float hw = most > 0f ? Mathf.Max(20f, track.width * food.width / total) : 0f, run = track.width - hw;
-            if (most > 0f)
-            {
-                if (MenuUi.Clicked(new Rect(track.x, track.y - 3f, track.width, 11f)))
-                {
-                    float handleX = track.x + run * Mathf.Clamp01(feedScroll / most), at = MenuUi.Mouse.x - handleX;
-                    feedGrab = at >= 0f && at <= hw ? at : hw / 2f;
-                    feedScroll = (MenuUi.Mouse.x - feedGrab - track.x) / run * most;
-                }
-                else if (feedGrab >= 0f && e.type == EventType.MouseDrag) feedScroll = (MenuUi.Mouse.x - feedGrab - track.x) / run * most;
-            }
-            if (most <= 0f || e.rawType == EventType.MouseUp) feedGrab = -1f;
+            float hw = most > 0f ? Mathf.Max(20f, track.width * food.width / total) : 0f;
             feedScroll = Mathf.Clamp(feedScroll, 0f, most);
+            feedScroll = ScrollDrag.Update("petyard.feed", track, ScrollDrag.Handle(track, hw, feedScroll, most, false), feedScroll, most, food.width, false, MenuUi.Mouse);
 
             var view = new Rect(food.x, food.y, food.width, food.height - 2f);
             FeedGridForCheck = string.Join(" ", slots.Select(s => ItemFeedPower(SlotItem(me, s)).ToString()).ToArray());
@@ -582,7 +573,7 @@ namespace ExaltedSanctum.Game
             }
             ForgeImage(new Rect(view.x, view.y + 1f, 16f, view.height - 2f), "scrollView_gradient_left");
             ForgeImage(new Rect(view.xMax - 16f, view.y + 1f, 16f, view.height - 2f), "scrollView_gradient_right");
-            if (most > 0f) MenuUi.Fill(new Rect(track.x + run * (feedScroll / most), track.y, hw, track.height), new Color32(0x66, 0x66, 0x66, 255));
+            if (most > 0f) MenuUi.Fill(ScrollDrag.Handle(track, hw, feedScroll, most, false), new Color32(0x66, 0x66, 0x66, 255));
         }
 
         private void DrawFoodCell(WorldObject me, int s, Rect r, bool off)
@@ -795,4 +786,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

@@ -59,7 +59,7 @@ namespace ExaltedSanctum.Protocol
             turnClamp = TurnClamp * rad;
             double stopDefault = hasCircle ? CircleTurnDelay : LifetimeMS;
             stopMs = TurnStopTime != 0 ? TurnStopTime : stopDefault;
-            hasStop = stopMs != stopDefault;
+            hasStop = Math.Abs(stopMs - stopDefault) > 1e-9;
         }
 
         public double Distance(double ms)
@@ -77,7 +77,7 @@ namespace ExaltedSanctum.Protocol
 
         public ProjectilePath Boosted(float speedMult, float lifeMult)
         {
-            if (speedMult == 1f && lifeMult == 1f) return this;
+            if (Math.Abs(speedMult - 1f) < 1e-6f && Math.Abs(lifeMult - 1f) < 1e-6f) return this;
             var p = (ProjectilePath)MemberwiseClone();
             p.SpeedMult = SpeedMult * speedMult;
             p.LifetimeMS = LifetimeMS * lifeMult;
@@ -184,4 +184,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

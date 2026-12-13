@@ -720,7 +720,8 @@ namespace wServer.realm.commands
         {
             if (!HasPermission(player)) return BazaarKick.Kick(player, args);
             int maxRank = MaxTargetRank(player);
-            foreach (Client i in player.Manager.Clients.Values.Where(_ => _.Account.Name.EqualsIgnoreCase(args) && _.Account.Rank <= maxRank))
+            Client i = player.Manager.Clients.Values.FirstOrDefault(_ => _.Account.Name.EqualsIgnoreCase(args) && _.Account.Rank <= maxRank);
+            if (i != null)
             {
                 i.Disconnect("kicked by " + player.Name);
                 i.Save();
@@ -858,7 +859,8 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            foreach (var i in player.Manager.Clients.Values.Where(_ => _.Account.Name.EqualsIgnoreCase(args)))
+            var i = player.Manager.Clients.Values.FirstOrDefault(_ => _.Account.Name.EqualsIgnoreCase(args));
+            if (i != null)
             {
                 i.Player.HP = 0;
                 i.Player.Death("Moderator");
@@ -1580,4 +1582,4 @@ namespace wServer.realm.commands
     }
 #endif
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

@@ -3,6 +3,7 @@
   <Object type="0x651" id="White Demon">
     <Group>Greater Demons</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,GOD,MINION_WEAK,HALLOWEEN</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars16x16dMountains1</File><Index>0x00</Index>
@@ -33,6 +34,7 @@
 
   <Object type="0x652" id="Sprite God">
     <Enemy />
+    <Labels>ENEMY,MINION,NATURE,GOD,MINION_MID,HALLOWEEN</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>exaltChars16x16dMountains1</File><Index>0x2b</Index>
@@ -40,7 +42,7 @@
     <HitSound>monster/sprite_god_hit</HitSound>
     <DeathSound>monster/sprite_god_death</DeathSound>
     <Size>100</Size>
-    <MaxHitPoints>1500</MaxHitPoints>
+    <MaxHitPoints>2000</MaxHitPoints>
     <Defense>12</Defense>
     <Terrain>Mountains</Terrain>
     <SpawnProb>1.0</SpawnProb>
@@ -66,6 +68,7 @@
 
   <Object type="0x653" id="Sprite Child">
     <Enemy />
+    <Labels>ENEMY,MINION,NATURE,GOD,MINION_WEAK</Labels>
     <Class>Character</Class>
     <Texture>
       <File>exaltLofiChar8x8</File><Index>155</Index>
@@ -82,6 +85,7 @@
   <Object type="0x654" id="Medusa">
     <Group>Gods</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,GOD,MINION_MID,HALLOWEEN</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars16x16dMountains1</File><Index>0x02</Index>
@@ -109,6 +113,7 @@
   <Object type="0x655" id="Ent God">
     <Group>Gods</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,NATURE,GOD,MINION_WEAK,HALLOWEEN</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars16x16dMountains1</File><Index>0x04</Index>
@@ -137,6 +142,7 @@
   <Object type="0x656" id="Beholder">
     <Group>Gods</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,GOD,MINION_MID,HALLOWEEN</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars16x16dMountains1</File><Index>0x05</Index>
@@ -173,6 +179,7 @@
   <Object type="0x657" id="Flying Brain">
     <Group>Gods</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,GOD,MINION_WEAK,HALLOWEEN</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars16x16dMountains1</File><Index>0x06</Index>
@@ -201,6 +208,7 @@
   <Object type="0x658" id="Slime God">
     <Group>Gods</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,GOD,MINION_WEAK,HALLOWEEN</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>exaltChars16x16dMountains1</File><Index>0x31</Index>
@@ -232,6 +240,7 @@
   <Object type="0x659" id="Ghost God">
     <Group>Gods</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,GOD,MINION_WEAK,HALLOWEEN</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars16x16dMountains2</File><Index>0</Index>
@@ -261,6 +270,7 @@
   <Object type="0x0905" id="Rock Bot">
     <Group>Rocks</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,GOD,MINION_MID,HALLOWEEN</Labels>
     <Class>Character</Class>
     <DisplayId>Rock Construct</DisplayId>
 
@@ -271,15 +281,15 @@
     <DeathSound>monster/stone_walls_death</DeathSound>
 
     <Projectile id="0">
-      <ObjectId>White Bullet</ObjectId>
+      <ObjectId>Construct Rock Ball</ObjectId>
       <Speed>70</Speed>
-      <Damage>80</Damage>
-      <Size>80</Size>
+      <Damage>120</Damage>
+      <Size>90</Size>
       <LifetimeMS>2000</LifetimeMS>
       <MultiHit />
     </Projectile>
 
-    <MaxHitPoints>2000</MaxHitPoints>
+    <MaxHitPoints>1800</MaxHitPoints>
     <Exp>150</Exp>
     <Size>70</Size>
     <Defense>20</Defense>
@@ -293,6 +303,7 @@
   <Object type="0x0906" id="Paper Bot">
     <Group>Papers</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,GOD,MINION_MID,HALLOWEEN</Labels>
     <Class>Character</Class>
     <DisplayId>Wood Construct</DisplayId>
 
@@ -303,15 +314,15 @@
     <DeathSound>monster/wooden_walls_death</DeathSound>
 
     <Projectile id="0">
-      <ObjectId>White Bullet</ObjectId>
-      <Speed>30</Speed>
-      <Damage>50</Damage>
-      <Size>50</Size>
-      <LifetimeMS>4000</LifetimeMS>
+      <ObjectId>Construct Wood Bolt</ObjectId>
+      <Speed>60</Speed>
+      <Damage>80</Damage>
+      <Size>80</Size>
+      <LifetimeMS>2000</LifetimeMS>
       <MultiHit />
     </Projectile>
 
-    <MaxHitPoints>2000</MaxHitPoints>
+    <MaxHitPoints>1600</MaxHitPoints>
     <Exp>150</Exp>
     <Size>70</Size>
     <Defense>20</Defense>
@@ -323,6 +334,7 @@
   <Object type="0x0907" id="Steel Bot">
     <Group>Steels</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,GOD,MINION_MID,HALLOWEEN</Labels>
     <Class>Character</Class>
     <DisplayId>Steel Construct</DisplayId>
 
@@ -336,7 +348,7 @@
       <ObjectId>Construct Steel Blast</ObjectId>
       <Speed>40</Speed>
       <Damage>50</Damage>
-      <Size>50</Size>
+      <Size>80</Size>
       <LifetimeMS>2000</LifetimeMS>
       <ArmorPiercing/>
       <MultiHit />
@@ -354,6 +366,7 @@
   <Object type="0x091a" id="Djinn">
     <Group>Gods</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,GOD,MINION_WEAK,HALLOWEEN</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars16x16dMountains1</File><Index>0x03</Index>
@@ -385,6 +398,9 @@
   <Object type="0x0935" id="Mysterious Crystal">
     <Group>Crystals</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,GOD,STASISIMMUNE,MINION_STRONG</Labels>
+    <AlwaysPositiveHealth/>
+    <StasisImmune/>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -414,6 +430,7 @@
   <Object type="0x6d8" id="Leviathan">
     <Group>Gods</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,GOD,MINION_MID,HALLOWEEN</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>exaltChars16x16dMountains1</File><Index>51</Index>
@@ -442,4 +459,4 @@
     <DontFaceAttacks />
   </Object>
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

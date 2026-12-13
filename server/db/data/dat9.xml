@@ -2,6 +2,7 @@
   <Object type="0x683" id="Pirate Lieutenant">
     <Group>Cave Pirate Bosses</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>pirateCaveChars8x8</File><Index>3</Index>
@@ -21,6 +22,7 @@
   <Object type="0x684" id="Pirate Commander">
     <Group>Cave Pirate Bosses</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>pirateCaveChars8x8</File><Index>4</Index>
@@ -40,6 +42,7 @@
   <Object type="0x685" id="Pirate Captain">
     <Group>Cave Pirate Bosses</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>pirateCaveChars8x8</File><Index>5</Index>
@@ -66,6 +69,7 @@
   <Object type="0x686" id="Pirate Admiral">
     <Group>Cave Pirate Bosses</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>pirateCaveChars8x8</File><Index>6</Index>
@@ -92,6 +96,7 @@
   <Object type="0x687" id="Cave Pirate Brawler">
     <Group>Cave Pirates</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>pirateCaveChars8x8</File><Index>0</Index>
@@ -111,6 +116,7 @@
   <Object type="0x688" id="Cave Pirate Sailor">
     <Group>Cave Pirates</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>pirateCaveChars8x8</File><Index>1</Index>
@@ -130,6 +136,7 @@
   <Object type="0x689" id="Cave Pirate Veteran">
     <Group>Cave Pirates</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>pirateCaveChars8x8</File><Index>2</Index>
@@ -149,6 +156,7 @@
   <Object type="0x68a" id="Cave Pirate Moll">
     <Group>Cave Pirate Pets</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>pirateCaveChars8x8</File><Index>8</Index>
@@ -162,6 +170,7 @@
   <Object type="0x68b" id="Cave Pirate Parrot">
     <Group>Cave Pirate Pets</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>pirateCaveChars8x8</File><Index>9</Index>
@@ -175,6 +184,7 @@
   <Object type="0x68c" id="Cave Pirate Macaw">
     <Group>Cave Pirate Pets</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>pirateCaveChars8x8</File><Index>10</Index>
@@ -188,6 +198,7 @@
   <Object type="0x68d" id="Cave Pirate Monkey">
     <Group>Cave Pirate Pets</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>pirateCaveChars8x8</File><Index>11</Index>
@@ -201,6 +212,7 @@
   <Object type="0x68e" id="Cave Pirate Hunchback">
     <Group>Cave Pirate Pets</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>pirateCaveChars8x8</File><Index>12</Index>
@@ -214,6 +226,7 @@
   <Object type="0x68f" id="Cave Pirate Cabin Boy">
     <Group>Cave Pirate Pets</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>pirateCaveChars8x8</File><Index>7</Index>
@@ -252,4 +265,4 @@
     <Labels>ENEMY</Labels>
   </Object>
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

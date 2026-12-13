@@ -270,15 +270,16 @@ namespace ExaltedSanctum.Game
             var e = Event.current;
             if (e.type == EventType.ScrollWheel && MenuUi.Over(area)) { newsTextScroll += e.delta.y * 24f; e.Use(); }
             newsTextScroll = Mathf.Clamp(newsTextScroll, 0f, max);
+            var textTrack = new Rect(area.xMax - 6f, area.y, 4f, area.height);
+            float barH = max > 0f ? Mathf.Max(24f, area.height * area.height / full) : 0f;
+            newsTextScroll = ScrollDrag.Update("news.text", textTrack, ScrollDrag.Handle(textTrack, barH, newsTextScroll, max, true), newsTextScroll, max, area.height, true, MenuUi.Mouse);
             GUI.BeginGroup(MenuUi.Px(area));
             MenuUi.Text(new Rect(0f, -newsTextScroll, area.width - (max > 0f ? 12f : 0f), full), text, NewsTextSize, new Color32(0xCC, 0xCC, 0xCC, 255), TextAnchor.UpperCenter, true);
             GUI.EndGroup();
             if (max > 0f)
             {
-                float barH = Mathf.Max(24f, area.height * area.height / full);
-                float barY = area.y + (area.height - barH) * newsTextScroll / max;
-                MenuUi.Fill(new Rect(area.xMax - 6f, area.y, 4f, area.height), new Color32(0x2F, 0x2F, 0x2F, 255));
-                MenuUi.Fill(new Rect(area.xMax - 6f, barY, 4f, barH), new Color32(0x88, 0x88, 0x88, 255));
+                MenuUi.Fill(textTrack, new Color32(0x2F, 0x2F, 0x2F, 255));
+                MenuUi.Fill(ScrollDrag.Handle(textTrack, barH, newsTextScroll, max, true), new Color32(0x88, 0x88, 0x88, 255));
             }
         }
 
@@ -506,6 +507,9 @@ namespace ExaltedSanctum.Game
             var e = Event.current;
             if (e.type == EventType.ScrollWheel && MenuUi.Over(inner)) { skinScroll += e.delta.y * 20f; e.Use(); }
             skinScroll = Mathf.Clamp(skinScroll, 0f, max);
+            var skinTrack = new Rect(inner.xMax - 7f, inner.y, 4f, inner.height);
+            float skinH = Mathf.Max(20f, inner.height * inner.height / (inner.height + max));
+            skinScroll = ScrollDrag.Update("create.skins", skinTrack, ScrollDrag.Handle(skinTrack, skinH, skinScroll, max, true), skinScroll, max, inner.height, true, MenuUi.Mouse);
             GUI.BeginGroup(MenuUi.Px(inner));
             for (int i = 0; i <= owned.Count; i++)
             {
@@ -524,11 +528,7 @@ namespace ExaltedSanctum.Game
                 }
             }
             GUI.EndGroup();
-            if (max > 0f)
-            {
-                float hh = Mathf.Max(20f, inner.height * inner.height / (inner.height + max));
-                MenuUi.Fill(new Rect(inner.xMax - 7f, inner.y + (inner.height - hh) * (skinScroll / max), 4f, hh), new Color(1f, 1f, 1f, 0.6f));
-            }
+            if (max > 0f) MenuUi.Fill(ScrollDrag.Handle(skinTrack, skinH, skinScroll, max, true), new Color(1f, 1f, 1f, 0.6f));
         }
 
         private static string SkinName(ObjectInfo skin)
@@ -594,12 +594,11 @@ namespace ExaltedSanctum.Game
             var e = Event.current;
             if (e.type == EventType.ScrollWheel && MenuUi.Over(r)) { createScroll += (e.delta.x + e.delta.y) * 20f; e.Use(); }
             createScroll = Mathf.Clamp(createScroll, 0f, max);
+            var barTrack = new Rect(view.x, r.y + 5f, view.width, 5f);
+            float hw = max > 0f ? Mathf.Max(20f, view.width * view.width / total) : 0f;
+            createScroll = ScrollDrag.Update("create.classes", barTrack, ScrollDrag.Handle(barTrack, hw, createScroll, max, false), createScroll, max, view.width, false, MenuUi.Mouse);
             float start = max > 0f ? view.x - createScroll : view.center.x - total / 2f;
-            if (max > 0f)
-            {
-                float hw = view.width * view.width / total;
-                MenuUi.Fill(new Rect(view.x + (view.width - hw) * (createScroll / max), r.y + 5f, hw, 5f), new Color(1f, 1f, 1f, 0.6f));
-            }
+            if (max > 0f) MenuUi.Fill(ScrollDrag.Handle(barTrack, hw, createScroll, max, false), new Color(1f, 1f, 1f, 0.6f));
             hoverClass = -1;
             GUI.BeginGroup(MenuUi.Px(view));
             for (int i = 0; i < classes.Count; i++)
@@ -708,4 +707,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

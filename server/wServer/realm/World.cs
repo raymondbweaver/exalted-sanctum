@@ -39,6 +39,7 @@ namespace wServer.realm
         private int entityInc;
         private RealmManager manager;
         public bool FloorFillSight = false;
+        public bool LineSight = false;
         public bool KeepSentWalls = false;
         internal readonly ConcurrentDictionary<int, int> SightBlockers = new ConcurrentDictionary<int, int>();
         public int SightRadius = 15;
@@ -770,6 +771,7 @@ namespace wServer.realm
         {
             if (embeddedResource == null) return;
             if (MapName == null) MapName = embeddedResource.Replace("wServer.realm.worlds.", "");
+            if (!(this is Test) && !FolderWorlds.CanBeReplaced(Name)) log.Warn(Name + " loads an embedded map but is not in FolderWorlds' list of replaceable worlds");
             if (LoadPromoted()) return;
             var stream = typeof(RealmManager).Assembly.GetManifestResourceStream(embeddedResource);
             if (stream == null) throw new InvalidOperationException(string.Format("{0}: map resource {1} not found in the wServer assembly (not embedded or misnamed)", Name, embeddedResource));
@@ -786,7 +788,7 @@ namespace wServer.realm
                     throw new ArgumentException("Invalid MapType");
             }
         }
-        private bool LoadPromoted()
+        protected virtual bool LoadPromoted()
         {
             if (this is Test || Manager == null) return false;
             var promoted = FolderWorlds.Replacing(Manager, Name);
@@ -816,4 +818,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 1:40 AM EST December 12th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

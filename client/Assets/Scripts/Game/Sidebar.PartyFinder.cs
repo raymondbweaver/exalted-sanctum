@@ -309,6 +309,11 @@ namespace ExaltedSanctum.Game
             if (partyTab != 1) { pfOpenId = 0; return; }
             var list = PfListRect();
             float view = list.height - 8f, content = pfOpenOptions.Length * PfItemH;
+            if (content > view)
+            {
+                var bar = new Rect(list.xMax - 5f, list.y + 6f, 5f, list.height - 12f);
+                pfOpenScroll = ScrollDrag.Update("partyfinder", bar, ScrollDrag.Handle(bar, bar.height * view / content, pfOpenScroll, content - view, true), pfOpenScroll, content - view, view, true, mouse);
+            }
             if (e.type == EventType.ScrollWheel && list.Contains(mouse))
             {
                 pfOpenScroll = Mathf.Clamp(pfOpenScroll + (e.delta.y > 0 ? PfItemH : -PfItemH), 0f, Mathf.Max(0f, content - view));
@@ -510,4 +515,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

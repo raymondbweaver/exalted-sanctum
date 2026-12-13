@@ -1,7 +1,7 @@
 <Objects>
   <Object type="0x1740" id="Oryx the Mad God 1">
     <MinimapIcon piece="Boss" />
-    <Labels>AMULET_ADEPT,HPSCALEONENTRY</Labels>
+    <Labels>ENEMY,BOSS,BOSSFIGHT,QUEST,STASISIMMUNE,TRACKLOOT,GOD,HPSCALEONENTRY,AMULET_ADEPT</Labels>
     <DisplayId>Oryx the Mad God</DisplayId>
     <Enemy />
     <Class>Character</Class>
@@ -180,6 +180,7 @@
   <Object type="0x1741" id="Assassin of Oryx">
     <Class>Character</Class>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_STRONG</Labels>
     <AnimatedTexture>
       <File>chars16x16rEncounters</File><Index>23</Index>
     </AnimatedTexture>
@@ -215,6 +216,7 @@
   <Object type="0x1742" id="White Moon">
     <Class>Character</Class>
     <Enemy />
+    <Labels>ENEMY</Labels>
     <Texture>
       <File>exaltLofiObj2</File><Index>0x78</Index>
     </Texture>
@@ -248,6 +250,7 @@
   <Object type="0x1743" id="White Planet">
     <Class>Character</Class>
     <Enemy />
+    <Labels>ENEMY</Labels>
     <Texture>
       <File>lofiCharBig</File><Index>0x04</Index>
     </Texture>
@@ -330,6 +333,7 @@
     <MaxHitPoints>100000</MaxHitPoints>
     <Defense>1000</Defense>
     <Enemy />
+    <Labels>ENEMY</Labels>
 
     <Texture>
       <File>exaltLofiObj2</File><Index>0x5f</Index>
@@ -381,6 +385,7 @@
   <Object type="0x1745" id="Black Moon">
     <Group>Vagrant Repellent</Group>
     <Enemy />
+    <Labels>ENEMY,STASISIMMUNE</Labels>
     <Class>Character</Class>
     <Texture>
       <File>exaltLofiObj2</File><Index>0x5f</Index>
@@ -407,6 +412,7 @@
   <Object type="0x1746" id="Black Planet">
     <Group>Vagrant Repellent</Group>
     <Enemy />
+    <Labels>ENEMY,STASISIMMUNE</Labels>
     <Class>Character</Class>
     <Texture>
       <File>lofiCharBig</File><Index>0x09</Index>
@@ -439,6 +445,7 @@
   <Object type="0x1747" id="Anti-Spectator">
     <Group>Vagrant Repellent</Group>
     <Enemy />
+    <Labels>ENEMY,STASISIMMUNE</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars8x8dEncounters</File><Index>7</Index>
@@ -467,6 +474,7 @@
     <MaxHitPoints>100000</MaxHitPoints>
     <Defense>1000</Defense>
     <Enemy />
+    <Labels>ENEMY</Labels>
 
     <Texture>
       <File>exaltLofiObj2</File><Index>0x48</Index>
@@ -502,6 +510,7 @@
     <MaxHitPoints>4000</MaxHitPoints>
     <Defense>12</Defense>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_STRONG</Labels>
 
     <AnimatedTexture>
       <File>exaltChars16x16dEncounters2</File><Index>38</Index>
@@ -542,6 +551,7 @@
     <MaxHitPoints>100000</MaxHitPoints>
     <Defense>1000</Defense>
     <Enemy />
+    <Labels>ENEMY,STASISIMMUNE</Labels>
     <StasisImmune />
 
     <Texture>
@@ -579,6 +589,7 @@
     <MaxHitPoints>100000</MaxHitPoints>
     <Defense>1000</Defense>
     <Enemy />
+    <Labels>ENEMY,STASISIMMUNE</Labels>
     <StasisImmune />
 
     <Texture>
@@ -616,6 +627,7 @@
     <MaxHitPoints>100000</MaxHitPoints>
     <Defense>1000</Defense>
     <Enemy />
+    <Labels>ENEMY,STASISIMMUNE</Labels>
     <StasisImmune />
 
     <Texture>
@@ -653,6 +665,7 @@
     <MaxHitPoints>100000</MaxHitPoints>
     <Defense>1000</Defense>
     <Enemy />
+    <Labels>ENEMY,STASISIMMUNE</Labels>
     <StasisImmune />
 
     <Texture>
@@ -690,6 +703,7 @@
     <MaxHitPoints>100000</MaxHitPoints>
     <Defense>1000</Defense>
     <Enemy />
+    <Labels>ENEMY,STASISIMMUNE</Labels>
     <StasisImmune />
 
     <Texture>
@@ -710,4 +724,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

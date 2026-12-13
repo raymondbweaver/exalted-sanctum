@@ -1,7 +1,7 @@
 <Objects>
-  <!--@exalt Object id="Everyone Barrier" type="0x988" from="sTesting" sha="f68b6237" -->
-  <!--@exalt Object id="Player Barrier Full" type="0x98a" from="sTesting" sha="01554a2a" -->
-  <!--@exalt Object id="Everyone Barrier Full" type="0x98b" from="sTesting" sha="77f07cf0" -->
+  <!--@exalt Object id="Everyone Barrier" type="0x988" from="sTesting" sha="83774cda" -->
+  <!--@exalt Object id="Player Barrier Full" type="0x98a" from="sTesting" sha="d40ad69e" -->
+  <!--@exalt Object id="Everyone Barrier Full" type="0x98b" from="sTesting" sha="8023d917" -->
   <!--@exalt Object id="Shatters Pine Tree" type="0x717d" from="theShattersObjects" sha="64e1da41" -->
   <!--@exalt Object id="Shatters Gatehouse Wall" type="0x810d" from="theShattersObjects" sha="6020a4aa" -->
   <!--@exalt Object id="Shatters Castle Stone" type="0x810f" from="theShattersObjects" sha="870ff2e5" -->
@@ -58,4 +58,4 @@
   <!--@exalt Object id="Shatters Trail Sign" type="0x82a3" from="theShattersObjects" sha="95cc7a51" -->
   <!--@exalt Object id="Shatters Coastline Rock" type="0x82a4" from="theShattersObjects" sha="7c708fb9" -->
 </Objects>
-<!-- Last modified by raymond at 1:04 AM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

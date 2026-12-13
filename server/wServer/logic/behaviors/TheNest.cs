@@ -1489,11 +1489,11 @@ namespace wServer.logic.behaviors
             if (entity == null) return;
             entity.Move(host.X, host.Y);
             var door = entity as Portal;
-            if (door != null && door.Descriptor.DungeonName != null) door.Open(door.Descriptor.TimeoutTime * 1000);
+            if (door != null && door.Descriptor.DungeonName != null) SpawnOnDeath.OpenDropped(door);
             host.Owner.EnterWorld(entity);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

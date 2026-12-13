@@ -156,7 +156,7 @@ namespace wServer.realm
             foreach (var c in manager.Clients.Values)
             {
                 var p = c.Player;
-                if (p == null || p.Owner == null || p.Owner.Id != World.NEXUS_ID || c.IsReconnecting || c.Stage != ProtocalStage.Ready) continue;
+                if (p == null || !(p.Owner is worlds.Nexus) || c.IsReconnecting || c.Stage != ProtocalStage.Ready) continue;
                 c.Reconnect(ToPartner(port));
                 moved++;
             }
@@ -252,4 +252,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

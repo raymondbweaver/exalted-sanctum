@@ -44,6 +44,7 @@ namespace wServer.realm.entities
             {
                 newPortal.Usable = true;
                 if (oldPortal != null && oldPortal.LeftMs > 0) newPortal.Open(oldPortal.LeftMs);
+                if (oldPortal != null) newPortal.Modifiers = oldPortal.Modifiers;
             }
             var world = Owner;
             world.LeaveWorld(target);
@@ -87,4 +88,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

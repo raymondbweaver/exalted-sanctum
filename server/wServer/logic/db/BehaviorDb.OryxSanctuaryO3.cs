@@ -10,7 +10,7 @@ namespace wServer.logic
         private const string O3 = "Oryx the Mad God 3";
         private const string Portal = "O3 Oryx Portal";
 
-        private const double PreStagger = 0.04, PreLimit = 0.051, PostStagger = 0.034, PostLimit = 0.051;
+        private const double PreStagger = 0.04, PreLimit = 0.051, PostStagger = 0.04, PostLimit = 0.051;
 
         private enum Guard { Guard, Stagger }
 
@@ -537,4 +537,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

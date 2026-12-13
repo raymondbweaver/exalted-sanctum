@@ -18,6 +18,12 @@ namespace wServer.realm.entities
         public PortalDesc Descriptor { get; set; }
         public bool Usable { get; set; }
         public World WorldInstance { get; set; }
+        public db.DungeonModifiers Modifiers
+        {
+            get { return modifiers; }
+            set { modifiers = value ?? db.DungeonModifiers.None; UpdateCount++; }
+        }
+        db.DungeonModifiers modifiers = db.DungeonModifiers.None;
         public string FolderMap { get; set; }
 
         int lifetimeMs, closesAt, openedAt;
@@ -89,6 +95,7 @@ namespace wServer.realm.entities
             stats[StatsType.PortalUsable] = StatBox.Int(Usable ? 1 : 0);
             if (difficulty <= 0) difficulty = Math.Max(WorldLimits.DifficultyOfName(Descriptor.DungeonName), WorldLimits.DifficultyOfName(WorldInstance?.Name));
             if (difficulty > 0) stats[StatsType.PortalDifficulty] = difficultyBox ?? (difficultyBox = difficulty);
+            if (modifiers.Text.Length > 0) stats[StatsType.DungeonModifiers] = modifiers.Text;
             if (openedAt > 0) stats[StatsType.PortalOpenedAt] = openedBox != null && (int) openedBox == openedAt ? openedBox : (openedBox = openedAt);
             base.ExportStats(stats);
         }
@@ -120,4 +127,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

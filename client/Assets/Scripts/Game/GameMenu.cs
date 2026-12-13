@@ -152,7 +152,6 @@ namespace ExaltedSanctum.Game
         private float scroll;
         private bool listening; private Act listenAct;
         private string dragSlider;
-        private bool dragThumb; private float dragThumbOffset;
         private OptionRow openRow;
         private Rect openRect;
         private Vector2 viewOrigin;
@@ -341,7 +340,7 @@ namespace ExaltedSanctum.Game
 
             GUI.BeginGroup(view);
             var local = new Vector2(mouse.x - view.x, mouse.y - view.y);
-            bool inView = view.Contains(mouse) && openRow == null && !dragThumb;
+            bool inView = view.Contains(mouse) && openRow == null && !ScrollDrag.Busy("options");
             float y = 8f - scroll;
             foreach (var r in rows)
             {
@@ -363,15 +362,11 @@ namespace ExaltedSanctum.Game
             if (maxScroll > 0f)
             {
                 float th = Mathf.Max(60f, track.height * view.height / contentH);
-                var thumb = new Rect(track.x, track.y + (track.height - th) * (scroll / maxScroll), track.width, th);
-                Fill(thumb, thumb.Contains(mouse) || dragThumb ? new Color32(0x5A, 0x5A, 0x5A, 255) : new Color32(0x48, 0x48, 0x48, 255));
-                if (e.type == EventType.MouseDown && e.button == 0 && openRow == null && thumb.Contains(mouse)) { dragThumb = true; dragThumbOffset = mouse.y - thumb.y; e.Use(); }
-                if (dragThumb && (e.type == EventType.MouseDrag || e.type == EventType.MouseDown))
-                {
-                    scroll = Mathf.Clamp((mouse.y - dragThumbOffset - track.y) / Mathf.Max(1f, track.height - th) * maxScroll, 0f, maxScroll); e.Use();
-                }
+                if (openRow == null) scroll = ScrollDrag.Update("options", track, ScrollDrag.Handle(track, th, scroll, maxScroll, true), scroll, maxScroll, view.height, true, mouse);
+                var thumb = ScrollDrag.Handle(track, th, scroll, maxScroll, true);
+                Fill(thumb, thumb.Contains(mouse) || ScrollDrag.Busy("options") ? new Color32(0x5A, 0x5A, 0x5A, 255) : new Color32(0x48, 0x48, 0x48, 255));
             }
-            if (e.type == EventType.MouseUp && e.button == 0) { dragSlider = null; dragThumb = false; }
+            if (e.type == EventType.MouseUp && e.button == 0) dragSlider = null;
 
             if (openRow != null)
             {
@@ -555,4 +550,4 @@ namespace ExaltedSanctum.Game
         private static void Apply(string name) { OptionRows.Apply(name); }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

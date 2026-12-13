@@ -346,6 +346,7 @@ namespace ExaltedSanctum.Game
             if (max > 0f) ForgeSliced(handle, "attributes_stats_list_dynamic", new Color32(0xB3, 0xB3, 0xB3, 255));
             if (MenuUi.Clicked(up)) scroll -= stepSize;
             else if (MenuUi.Clicked(down)) scroll += stepSize;
+            else scroll = ScrollDrag.Update("enchant", track, handle, Mathf.Clamp(scroll, 0f, max), max, view, true, MenuUi.Mouse);
             return Mathf.Clamp(scroll, 0f, max);
         }
 
@@ -701,4 +702,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

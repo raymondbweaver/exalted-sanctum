@@ -50,7 +50,7 @@ namespace ExaltedSanctum.Protocol
             {
                 var type = (StatsType)r.ReadByte();
                 var v = new StatValue { Type = type };
-                if (type == StatsType.Guild || type == StatsType.Name || type == StatsType.Effect || type == StatsType.BackpackData || (type >= StatsType.InvData0 && type <= StatsType.InvData11))
+                if (type == StatsType.Guild || type == StatsType.Name || type == StatsType.Effect || type == StatsType.BackpackData || type == StatsType.DungeonModifiers || (type >= StatsType.InvData0 && type <= StatsType.InvData11))
                     v.Str = r.ReadUTF();
                 else
                 {
@@ -658,12 +658,16 @@ namespace ExaltedSanctum.Protocol
     {
         public int ObjectId;
         public int[] Items;
+        public int NextMax = -1;
+        public int UpgradeCost = -1;
         public override PacketId Id { get { return PacketId.PotionContent; } }
         public override void Read(PacketReader r)
         {
             ObjectId = r.ReadInt32();
             Items = new int[r.ReadInt16()];
             for (int i = 0; i < Items.Length; i++) Items[i] = r.ReadInt32();
+            NextMax = r.ReadInt32();
+            UpgradeCost = r.ReadInt32();
         }
     }
 
@@ -1242,6 +1246,7 @@ namespace ExaltedSanctum.Protocol
             { PacketId.EmoteShow, () => new EmoteShowPacket() },
             { PacketId.EnchantState, () => new EnchantStatePacket() },
             { PacketId.EnchantResult, () => new EnchantResultPacket() },
+            { PacketId.KeyRefineResult, () => new KeyRefineResultPacket() },
             { PacketId.QuestFetchResponse, () => new QuestFetchResponsePacket() },
             { PacketId.QuestRedeemResponse, () => new QuestRedeemResponsePacket() },
             { PacketId.LoginCalendar, () => new LoginCalendarPacket() },
@@ -1268,4 +1273,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

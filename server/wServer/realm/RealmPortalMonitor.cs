@@ -13,7 +13,7 @@ namespace wServer.realm
         private static readonly ILog log = LogManager.GetLogger(typeof (RealmPortalMonitor));
 
         private readonly RealmManager manager;
-        private readonly Nexus nexus;
+        private Nexus nexus;
         private readonly Random rand = new Random();
         private readonly object worldLock = new object();
         public Dictionary<World, Portal> portals = new Dictionary<World, Portal>();
@@ -26,7 +26,7 @@ namespace wServer.realm
             log.Info("Initalizing Portal Monitor...");
             this.manager = manager;
             nexus = manager.Worlds[World.NEXUS_ID] as Nexus;
-            Wanted = Program.Settings.GetValue<bool>("hasRealm") ? Math.Max(1, Program.Settings.GetValue<int>("realms", "2")) : 0;
+            Wanted = WantedRealms();
             lock (worldLock)
                 foreach (var i in manager.Worlds)
                 {
@@ -34,6 +34,32 @@ namespace wServer.realm
                         WorldAdded(i.Value);
                 }
             log.Info("Portal Monitor initialized.");
+        }
+
+        internal static int WantedRealms()
+        {
+            return Program.Settings.GetValue<bool>("hasRealm") ? Math.Max(1, Program.Settings.GetValue<int>("realms", "2")) : 0;
+        }
+
+        internal void MoveTo(Nexus fresh)
+        {
+            lock (worldLock)
+            {
+                nexus = fresh;
+                pads = null;
+                var old = portals.ToArray();
+                portals.Clear();
+                foreach (var i in old)
+                {
+                    Position pos = GetRandPosition();
+                    var portal = new Portal(manager, i.Value.ObjectType, null) { Size = i.Value.Size, WorldInstance = i.Key, Name = i.Value.Name };
+                    var realm = i.Key as GameWorld;
+                    if (realm != null) portal.MarkOpened(DateTimeOffset.FromUnixTimeSeconds(realm.OpenedAt).UtcDateTime);
+                    portal.Move((int)pos.X + 0.5f, (int)pos.Y + 0.5f);
+                    nexus.EnterWorld(portal);
+                    portals.Add(i.Key, portal);
+                }
+            }
         }
 
         private List<Position> pads;
@@ -45,7 +71,7 @@ namespace wServer.realm
                 for (int y = 0; y < nexus.Map.Height; y++)
                     for (int x = 0; x < nexus.Map.Width; x++)
                         if (nexus.Map[x, y].Region == TileRegion.Realm_Portals) pads.Add(new Position { X = x, Y = y });
-                if (pads.Count == 0) { log.Error("The Nexus map has no Realm Portals region: realm portals go on its middle tile"); pads.Add(new Position { X = nexus.Map.Width / 2, Y = nexus.Map.Height / 2 }); }
+                if (pads.Count == 0) { log.Error("The Nexus map has no Realm Portals region: realm portals go on its middle tile"); pads.Add(new Position { X = (float)(nexus.Map.Width / 2), Y = (float)(nexus.Map.Height / 2) }); }
             }
             var free = pads.Where(p => !portals.Values.Any(_ => (int)_.X == (int)p.X && (int)_.Y == (int)p.Y)).ToList();
             if (free.Count == 0) { log.Warn("Every Realm Portals tile holds a portal (" + pads.Count + " pads, " + portals.Count + " portals): one is shared"); free = pads; }
@@ -186,4 +212,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 10:32 PM EST December 10th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

@@ -10,8 +10,10 @@
   </Object>
 
   <Object type="0x0976" id="Dr Terrible">
-    <Labels>AMULET_ADEPT,HPSCALEONENTRY</Labels>
+    <Labels>ENEMY,BOSS,BOSSFIGHT,QUEST,STASISIMMUNE,TRACKLOOT,HUMANOID,GOD,HPSCALEONENTRY,AMULET_ADEPT</Labels>
     <Enemy />
+    <ParalyzeImmune/>
+    <PetrifyImmune/>
     <God/>
     <Quest/>
     <Class>Character</Class>
@@ -111,7 +113,6 @@
     <OccupySquare />
     <MaxHitPoints>100</MaxHitPoints>
     <Size>100</Size>
-    <StasisImmune />
 
     <Projectile id="0">
       <ObjectId>Red Gas</ObjectId>
@@ -137,7 +138,6 @@
     <OccupySquare />
     <MaxHitPoints>100</MaxHitPoints>
     <Size>100</Size>
-    <StasisImmune />
 
     <Projectile id="0">
       <ObjectId>Red Gas</ObjectId>
@@ -163,7 +163,6 @@
     <OccupySquare />
     <MaxHitPoints>100</MaxHitPoints>
     <Size>100</Size>
-    <StasisImmune />
 
     <Projectile id="0">
       <ObjectId>Red Gas</ObjectId>
@@ -189,7 +188,6 @@
     <OccupySquare />
     <MaxHitPoints>100</MaxHitPoints>
     <Size>100</Size>
-    <StasisImmune />
 
     <Projectile id="0">
       <ObjectId>Red Gas</ObjectId>
@@ -203,6 +201,7 @@
 
   <Object type="0x0978" id="Green Potion">
     <Enemy />
+    <Labels>ENEMY</Labels>
     <Class>Character</Class>
     <Group>Mad Lab</Group>
     <Texture>
@@ -230,6 +229,7 @@
 
   <Object type="0x984" id="Turret Attack">
     <Enemy />
+    <Labels>ENEMY,STASISIMMUNE</Labels>
     <Model>Tower</Model>
     <Class>Character</Class>
     <Group>Mad Lab</Group>
@@ -260,6 +260,7 @@
 
   <Object type="0x0979" id="Mini Bot">
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,MINION_MID</Labels>
     <Class>Character</Class>
     <Group>Mad Lab</Group>
     <AnimatedTexture>
@@ -286,6 +287,7 @@
 
   <Object type="0x1e25" id="Dr Terrible Mini Bot">
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,MINION_MID</Labels>
     <DisplayId>Mini Bot</DisplayId>
     <Class>Character</Class>
     <Group>Mad Lab</Group>
@@ -314,6 +316,7 @@
 
   <Object type="0x0980" id="Rampage Cyborg">
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,MINION_MID</Labels>
     <Class>Character</Class>
     <Group>Mad Lab</Group>
     <AnimatedTexture>
@@ -357,6 +360,7 @@
 
   <Object type="0x1e24" id="Dr Terrible Rampage Cyborg">
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,MINION_MID</Labels>
     <DisplayId>Rampage Cyborg</DisplayId>
     <Class>Character</Class>
     <Group>Mad Lab</Group>
@@ -402,6 +406,7 @@
 
   <Object type="0x0981" id="Escaped Experiment">
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_MID</Labels>
     <Class>Character</Class>
     <Group>Mad Lab</Group>
     <AnimatedTexture>
@@ -427,6 +432,7 @@
 
   <Object type="0x1e23" id="Dr Terrible Escaped Experiment">
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_MID</Labels>
     <DisplayId>Escaped Experiment</DisplayId>
     <Class>Character</Class>
     <Group>Mad Lab</Group>
@@ -454,6 +460,7 @@
 
   <Object type="0x0982" id="Enforcer Bot 3000">
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,MINION_STRONG</Labels>
     <Class>Character</Class>
     <Group>Mad Lab</Group>
     <AnimatedTexture>
@@ -487,6 +494,7 @@
 
   <Object type="0x0983" id="Crusher Abomination">
     <Enemy />
+    <Labels>ENEMY,MINION,TRACKLOOT,GROTESQUE,MINION_STRONG</Labels>
     <Class>Character</Class>
     <Group>Mad Lab</Group>
     <AnimatedTexture>
@@ -537,11 +545,12 @@
   <Object type="0x0990" id="West Automated Defense Turret">
     <Class>GameObject</Class>
     <Enemy />
+    <Labels>ENEMY</Labels>
+    <Invincible/>
     <Model>Tower</Model>
     <Texture>
       <File>lofiObj3</File><Index>0x1aa</Index>
     </Texture>
-    <StasisImmune />
 
     <Projectile>
       <ObjectId>Green Star</ObjectId>
@@ -555,11 +564,12 @@
   <Object type="0x0991" id="East Automated Defense Turret">
     <Class>GameObject</Class>
     <Enemy />
+    <Labels>ENEMY</Labels>
+    <Invincible/>
     <Model>Tower</Model>
     <Texture>
       <File>lofiObj3</File><Index>0x1aa</Index>
     </Texture>
-    <StasisImmune />
 
     <Projectile>
       <ObjectId>Green Star</ObjectId>
@@ -597,6 +607,9 @@
 
   <Object type="0x5e1c" id="Horrific Creation">
     <Enemy />
+    <Labels>ENEMY,MINIBOSS,BOSSFIGHT,STASISIMMUNE,TRACKLOOT,GROTESQUE,GOD</Labels>
+    <ParalyzeImmune/>
+    <PetrifyImmune/>
     <God/>
     <Class>Character</Class>
     <Group>Mad Lab</Group>
@@ -734,8 +747,14 @@
 
   <Object type="0x099a" id="F.E.R.A.L.">
     <MinimapIcon piece="Boss"/>
-    <Labels>AMULET_VETERAN,HPSCALEONENTRY</Labels>
+    <Labels>ENEMY,BOSS,BOSSFIGHT,QUEST,STASISIMMUNE,TRACKLOOT,GROTESQUE,GOD,HPSCALEONENTRY,STGEMDROP,AMULET_VETERAN</Labels>
     <Enemy/>
+    <AlwaysPositiveHealth/>
+    <SlowImmune/>
+    <StunImmune/>
+    <ParalyzeImmune/>
+    <PetrifyImmune/>
+    <StasisImmune/>
     <God/>
     <Quest/>
     <Class>Character</Class>
@@ -1134,7 +1153,6 @@
     <ShadowSize>0</ShadowSize>
     <MaxHitPoints>100000</MaxHitPoints>
     <Defense>30</Defense>
-    <Flying/>
     <Z>1</Z>
     <Projectile id="1">
       <ObjectId>Goo Attack</ObjectId>
@@ -1269,4 +1287,4 @@
   </Object>
 
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

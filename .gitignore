@@ -730,6 +730,7 @@ site/downloads/
 /client/Assets/StreamingAssets/UI/YellowLock.png
 /client/Assets/StreamingAssets/UI/arrow_enemy.png
 /client/Assets/StreamingAssets/UI/arrow_guild.png
+/client/Assets/StreamingAssets/UI/arrow_left.png
 /client/Assets/StreamingAssets/UI/arrow_merchant_green.png
 /client/Assets/StreamingAssets/UI/arrow_merchant_red.png
 /client/Assets/StreamingAssets/UI/arrow_normal.png
@@ -822,6 +823,7 @@ site/downloads/
 /client/Assets/StreamingAssets/UI/icon_invite.png
 /client/Assets/StreamingAssets/UI/icon_kick.png
 /client/Assets/StreamingAssets/UI/icon_lock.png
+/client/Assets/StreamingAssets/UI/icon_lock_with_bg_dungeonmods.png
 /client/Assets/StreamingAssets/UI/icon_menu.png
 /client/Assets/StreamingAssets/UI/icon_mute.png
 /client/Assets/StreamingAssets/UI/icon_nexus.png
@@ -840,6 +842,7 @@ site/downloads/
 /client/Assets/StreamingAssets/UI/icon_trade.png
 /client/Assets/StreamingAssets/UI/icon_unignore.png
 /client/Assets/StreamingAssets/UI/icon_unlock.png
+/client/Assets/StreamingAssets/UI/icon_unlock_with_bg_dungeonmods.png
 /client/Assets/StreamingAssets/UI/icon_unmute.png
 /client/Assets/StreamingAssets/UI/icon_whisper.png
 /client/Assets/StreamingAssets/UI/keybg1.png
@@ -1202,6 +1205,8 @@ site/downloads/
 /server/db/data/exalt_deadwater_ground.xml
 /server/db/data/exalt_deadwater_objects.xml
 /server/db/data/exalt_decoys.xml
+/server/db/data/exalt_dungeon_mod_rolls.xml
+/server/db/data/exalt_dungeon_modifier_text.xml
 /server/db/data/exalt_dungeon_modifiers.xml
 /server/db/data/exalt_dungeon_portals.xml
 /server/db/data/exalt_dungeon_shots.xml
@@ -1335,6 +1340,7 @@ site/downloads/
 /server/db/data/exalt_pirate_cave_ground.xml
 /server/db/data/exalt_pirate_cave_objects.xml
 /server/db/data/exalt_player_stats.xml
+/server/db/data/exalt_potion_rack.xml
 /server/db/data/exalt_proc_objects.xml
 /server/db/data/exalt_puppet_encore_enemies_objects.xml
 /server/db/data/exalt_puppet_encore_ground.xml
@@ -1482,6 +1488,8 @@ site/downloads/
 /client/Assets/StreamingAssets/Data/exalt_deadwater_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_deadwater_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_decoys.xml
+/client/Assets/StreamingAssets/Data/exalt_dungeon_mod_rolls.xml
+/client/Assets/StreamingAssets/Data/exalt_dungeon_modifier_text.xml
 /client/Assets/StreamingAssets/Data/exalt_dungeon_modifiers.xml
 /client/Assets/StreamingAssets/Data/exalt_dungeon_portals.xml
 /client/Assets/StreamingAssets/Data/exalt_dungeon_shots.xml
@@ -1615,6 +1623,7 @@ site/downloads/
 /client/Assets/StreamingAssets/Data/exalt_pirate_cave_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_pirate_cave_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_player_stats.xml
+/client/Assets/StreamingAssets/Data/exalt_potion_rack.xml
 /client/Assets/StreamingAssets/Data/exalt_proc_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_puppet_encore_enemies_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_puppet_encore_ground.xml

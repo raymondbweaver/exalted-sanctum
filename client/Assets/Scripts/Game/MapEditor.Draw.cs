@@ -448,6 +448,9 @@ namespace ExaltedSanctum.Game
             int cols = Columns, rows = (list.Count + cols - 1) / cols, visible = VisibleRows, last = Mathf.Max(0, rows - visible);
             if (live && l.Contains(mouse) && e.type == EventType.ScrollWheel) { listScroll += e.delta.y > 0 ? 1f : -1f; e.Use(); }
             listScroll = Mathf.Clamp(listScroll, 0f, last);
+            var chooserBar = new Rect(l.xMax - 10f, l.y + 6f, 5f, l.height - 12f);
+            float barH = rows > 0 ? Mathf.Max(12f, chooserBar.height * visible / rows) : 0f;
+            if (live) listScroll = Mathf.Round(ScrollDrag.Update("editor.chooser", chooserBar, ScrollDrag.Handle(chooserBar, barH, Mathf.Floor(listScroll), last, true), listScroll, last, visible, true, mouse));
             int first = (int)listScroll * cols;
             for (int n = first; n < list.Count && n < first + visible * cols; n++)
             {
@@ -466,8 +469,7 @@ namespace ExaltedSanctum.Game
             HudArt.Draw(new Rect(l.x + 1f, l.yMax - 17f, l.width - 2f, 16f), "scrollView_gradient_bottom");
             if (last > 0)
             {
-                float track = l.height - 12f, handle = Mathf.Max(12f, track * visible / rows);
-                Fill(new Rect(l.xMax - 10f, l.y + 6f + (track - handle) * listScroll / last, 5f, handle), new Color32(0x7B, 0x7B, 0x7B, 255));
+                Fill(ScrollDrag.Handle(chooserBar, barH, listScroll, last, true), new Color32(0x7B, 0x7B, 0x7B, 255));
             }
             string chosen = selected[layer];
             HudArt.Text(new Rect(win.x + 12f, win.yMax - 44f, win.width - 24f, 20f), chosen ?? "Choose a " + (layer == Ground ? "ground" : layer == Objects ? "object" : "region"),
@@ -787,4 +789,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 10:32 PM EST December 10th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

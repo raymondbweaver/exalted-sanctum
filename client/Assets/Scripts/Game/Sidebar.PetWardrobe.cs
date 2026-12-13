@@ -319,7 +319,7 @@ namespace ExaltedSanctum.Game
                 y += h + gap;
             }
             if (lines.Count == 0) MenuUi.Text(view, "No skins", 16f, MenuUi.Grey, TextAnchor.MiddleCenter);
-            DrawPetScrollbar(new Rect(r.xMax - 14f, view.y + 12f, 8f, view.height - 24f), skinScroll, Mathf.Max(1f, most), view.height);
+            skinScroll = Mathf.Min(Mathf.Max(0f, most), DrawPetScrollbar("petwardrobe.skinScroll.361", new Rect(r.xMax - 14f, view.y + 12f, 8f, view.height - 24f), skinScroll, Mathf.Max(1f, most), view.height));
             if (rarityTip != null) SkinRarityTip(rarityTip);
             else if (hover != null) PetSkinTip(hover, null, hoverAt);
         }
@@ -443,7 +443,7 @@ namespace ExaltedSanctum.Game
                 y += h + gap;
             }
             if (lines.Count == 0) MenuUi.Text(view, "No styles found", 16f, MenuUi.Grey, TextAnchor.MiddleCenter);
-            DrawPetScrollbar(new Rect(r.xMax - 14f, view.y + 12f, 8f, view.height - 24f), petStyleScroll, Mathf.Max(1f, most), view.height);
+            petStyleScroll = Mathf.Min(Mathf.Max(0f, most), DrawPetScrollbar("petwardrobe.petStyleScroll.509", new Rect(r.xMax - 14f, view.y + 12f, 8f, view.height - 24f), petStyleScroll, Mathf.Max(1f, most), view.height));
             if (hoverName != null)
             {
                 float tw = MenuUi.TextWidth(hoverName, 15f) + 24f;
@@ -503,7 +503,7 @@ namespace ExaltedSanctum.Game
             }
             ChoosePetForCheck = pets.Count + " pets, " + cols + " a row";
             if (pets.Count == 0) MenuUi.Text(view, "No pets in your yard", 16f, MenuUi.Grey, TextAnchor.MiddleCenter);
-            if (most > 0f) DrawPetScrollbar(new Rect(r.xMax - 16f, view.y, 6f, view.height), chooseScroll, most, view.height);
+            if (most > 0f) chooseScroll = DrawPetScrollbar("petwardrobe.chooseScroll.578", new Rect(r.xMax - 16f, view.y, 6f, view.height), chooseScroll, most, view.height);
             if (hover != null) PetTipAt(hover, MenuUi.Mouse);
         }
 
@@ -518,4 +518,4 @@ namespace ExaltedSanctum.Game
         internal int PetStyleCountForCheck;
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

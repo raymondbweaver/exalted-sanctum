@@ -19,7 +19,7 @@ namespace ExaltedSanctum.Game
             get
             {
                 return FullScreenOpen || CentredPopupOpen || ModalOpen || VaultOpen || GiftOpen || ForgeChestOpen || PotionOpen || MarketOpen || PartyFinderOpen
-                    || attrWindow || exaltWindow || petOverview || upgradeOpen || forgeUpgradeOpen || trading != null;
+                    || attrWindow || exaltWindow || petOverview || upgradeOpen || forgeUpgradeOpen || potionUpgradeOpen || trading != null;
             }
         }
 
@@ -76,4 +76,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

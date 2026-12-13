@@ -77,7 +77,7 @@ namespace wServer.networking.handlers
                 {
                     client.Preload = pre;
                     log.InfoFormat("Character loaded: {0} class {1} level {2}", client.Describe(), ClassName(client, client.Character.ObjectType), client.Character.Level);
-                    client.EnterWorldThenReady(client.Manager.Worlds[client.targetWorld]);
+                    client.EnterWorldThenReady(client.EntryWorld());
                 }
             }
             else
@@ -88,4 +88,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

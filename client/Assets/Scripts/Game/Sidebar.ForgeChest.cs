@@ -140,6 +140,9 @@ namespace ExaltedSanctum.Game
             for (int i = matLines.Count - 1; i >= 0 && below + VaultLineStep(matLines[i]) <= room; i--) { below += VaultLineStep(matLines[i]); last = i; }
             if (list.Contains(mouse) && e.type == EventType.ScrollWheel && !forgeUpgradeOpen) { matScroll += e.delta.y > 0 ? 1f : -1f; e.Use(); }
             matScroll = Mathf.Clamp(matScroll, 0f, last);
+            var barTrack = new Rect(list.xMax - 10f, list.y + 6f, 5f, list.height - 12f);
+            float barH = last > 0 ? barTrack.height * (matLines.Count - last) / matLines.Count : 0f;
+            if (!forgeUpgradeOpen) { matScroll = Mathf.Round(ScrollDrag.Update("forgechest", barTrack, ScrollDrag.Handle(barTrack, barH, Mathf.Floor(matScroll), last, true), matScroll, last, matLines.Count - last, true, mouse)); }
             int first = (int)matScroll;
             if (forgeChestRects.Length != forgeChestItems.Length) forgeChestRects = new Rect[forgeChestItems.Length];
             for (int n = 0; n < forgeChestRects.Length; n++) forgeChestRects[n] = new Rect(-1000, -1000, 0, 0);
@@ -225,4 +228,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

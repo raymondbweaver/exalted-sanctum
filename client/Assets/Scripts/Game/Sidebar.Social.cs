@@ -875,10 +875,17 @@ namespace ExaltedSanctum.Game
                 if (count > fits)
                 {
                     float track = list.height - 48f, handle = Mathf.Max(20f, track * fits / count);
+                    var bar = new Rect(list.xMax - 5f - 14f, list.y + 26f, 12f, track - 4f);
+                    var up = new Rect(list.xMax - 5f - 16f, list.y + 4f, 16f, 16f);
+                    var down = new Rect(list.xMax - 5f - 16f, list.yMax - 20f, 16f, 16f);
+                    bool press = e.type == EventType.MouseDown && e.button == 0;
+                    if (press && up.Contains(mouse)) { membersScroll = Mathf.Max(0f, first - 1); e.Use(); }
+                    else if (press && down.Contains(mouse)) { membersScroll = Mathf.Min(count - fits, first + 1); e.Use(); }
+                    else membersScroll = Mathf.Round(ScrollDrag.Update("guild.members", bar, ScrollDrag.Handle(bar, handle, first, count - fits, true), membersScroll, count - fits, fits, true, mouse));
                     HudArt.Sliced(new Rect(list.xMax - 5f - 16f, list.y + 24f, 16f, track), "attributes_stats_list");
-                    Fill(new Rect(list.xMax - 5f - 14f, list.y + 26f + (track - 4f - handle) * membersScroll / (count - fits), 12f, handle), new Color(0.7f, 0.7f, 0.7f, 1f));
-                    HudArt.Draw(new Rect(list.xMax - 5f - 16f, list.y + 4f, 16f, 16f), "scroll_up");
-                    HudArt.Draw(new Rect(list.xMax - 5f - 16f, list.yMax - 20f, 16f, 16f), "scroll_down");
+                    Fill(ScrollDrag.Handle(bar, handle, membersScroll, count - fits, true), new Color(0.7f, 0.7f, 0.7f, 1f));
+                    HudArt.Draw(up, "scroll_up");
+                    HudArt.Draw(down, "scroll_down");
                 }
             }
             if (tip != null) DrawTip(tip, mouse, text);
@@ -935,4 +942,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

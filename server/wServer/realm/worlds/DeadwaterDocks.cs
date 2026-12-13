@@ -41,12 +41,18 @@ namespace wServer.realm.worlds
             var map = DeadwaterDocksMapGenerator.Generate(mapSeed, out summary);
             Layout = summary;
             FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
-            var spot = GetRandomTile(TileRegion.Enemy);
-            if (spot.X == 0 && spot.Y == 0) return;
-            var crab = Entity.Resolve(Manager, "DWD Mr Krabs");
-            crab.Move(spot.X + 0.5f, spot.Y + 0.5f);
-            EnterWorld(crab);
+            bool rave = Modifiers.Has("CRABRAVE") || Modifiers.Has("CRABRAVE_1");
+            for (int i = 0; i < (rave ? CrabRaveCrabs : 1); i++)
+            {
+                var spot = GetRandomTile(TileRegion.Enemy);
+                if (spot.X == 0 && spot.Y == 0) return;
+                var crab = Entity.Resolve(Manager, rave ? "DWD Mini Krabs" : "DWD Mr Krabs");
+                crab.Move(spot.X + 0.5f, spot.Y + 0.5f);
+                EnterWorld(crab);
+            }
         }
+
+        public const int CrabRaveCrabs = 6;
 
         public override void LeaveWorld(Entity entity)
         {
@@ -66,4 +72,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

@@ -249,6 +249,19 @@ namespace wServer.realm.worlds
             return floor2;
         }
 
+        internal double LaserRow(double x, double wanted)
+        {
+            var floor = Floor2();
+            if (floor == null) return wanted;
+            int col = (int)x, row = (int)wanted;
+            var rows = floor.FindAll(c => c[0] == col).ConvertAll(c => c[1]);
+            if (rows.Count == 0 || rows.Contains(row)) return wanted;
+            int best = rows[0];
+            foreach (int r in rows)
+                if (Math.Abs(r - row) < Math.Abs(best - row)) best = r;
+            return best + 0.5;
+        }
+
         internal void Ether(Func<int, int, bool> on)
         {
             var floor = Floor2();
@@ -322,4 +335,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

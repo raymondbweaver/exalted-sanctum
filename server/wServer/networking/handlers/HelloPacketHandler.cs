@@ -270,6 +270,7 @@ namespace wServer.networking.handlers
             client.Random = new wRandom(seed);
             client.ShotSeed = seed; client.ShotsReceived = 0;
             client.targetWorld = world.Id;
+            client.targetInstance = world;
             hlog.InfoFormat("Hello accepted: {0} rank {1} -> {2}({3})", client.Describe(), acc.Rank, world.Name, world.Id);
             int wait = 0, handoffAt;
             if (client.Manager.TransferTimes.TryRemove(acc.AccountId, out handoffAt))
@@ -312,4 +313,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

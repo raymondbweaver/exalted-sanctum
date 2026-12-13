@@ -1673,9 +1673,18 @@ namespace wServer.logic.behaviors
                 {
                     case Kind.Decoy: f.Inherited = TdFire.Make(w, "3D Inherited Decoy", f.Cx, f.Cy); break;
                     case Kind.Cubytes: f.Inherited = TdFire.Make(w, "3D Inherited Cubyte", f.Cx, f.Cy); break;
-                    default: f.Inherited = TdFire.Make(w, "3D Inherited Laser", f.Cx, f.Cy - 12); break;
+                    default: f.Inherited = TdFire.Make(w, "3D Inherited Laser", f.Cx, InheritedRow(w, f)); break;
                 }
             }
+        }
+
+        private static double InheritedRow(World w, Fight f)
+        {
+            double wanted = f.Cy - 12;
+            var td = w as ThirdDimension;
+            double row = td == null ? wanted : td.LaserRow(f.Cx, wanted);
+            if (Math.Abs(row - wanted) > 0.01) TdFire.Log("Inherited Laser moved to row " + row + " (no floor 12 north)");
+            return row;
         }
 
         private const int LaserFirstMs = 4200;
@@ -2256,4 +2265,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

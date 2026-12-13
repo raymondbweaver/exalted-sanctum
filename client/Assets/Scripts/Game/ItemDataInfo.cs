@@ -22,6 +22,7 @@ namespace ExaltedSanctum.Game
         public double Range;
         public uint ParticleTrail = 0xFFFFFF;
         public int MPCost;
+        public string DungeonMods;
 
         public static ItemDataInfo Parse(string json)
         {
@@ -31,4 +32,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

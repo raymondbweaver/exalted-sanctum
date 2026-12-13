@@ -21,6 +21,121 @@
     <Item>2-Bit Kensei Skin</Item>
     <Item>2-Bit Druid Skin</Item>
   </Chest>
+  <Chest id="3ST Alchemist Assassin Selection Chest" kind="choose" wiki="alchemist-assassin-set" note="Exalt's Description: select 1 item from the Alchemist Assassin 3ST Set; the pieces are the set page's, as Gen 3 Mystery Assassin ST Crate holds">
+    <Item>3AssassinST0</Item>
+    <Item>3AssassinST1</Item>
+    <Item>3AssassinST2</Item>
+    <Item>3AssassinST3</Item>
+  </Chest>
+  <Chest id="3ST Ancestral Shaman Bard Selection Chest" kind="choose" wiki="ancestral-shaman-set" note="Exalt's Description: select 1 item from the Ancestral Shaman Bard 3ST Set; the pieces are the set page's, as Gen 3 Mystery Bard ST Crate holds">
+    <Item>3BardST0</Item>
+    <Item>3BardST1</Item>
+    <Item>3BardST2</Item>
+    <Item>3BardST3</Item>
+  </Chest>
+  <Chest id="3ST Astral Arcanist Mystic Selection Chest" kind="choose" wiki="astral-arcanist-set" note="Exalt's Description: select 1 item from the Astral Arcanist Mystic 3ST Set; the pieces are the set page's, as Gen 3 Mystery Mystic ST Crate holds">
+    <Item>3MysticST0</Item>
+    <Item>3MysticST1</Item>
+    <Item>3MysticST2</Item>
+    <Item>3MysticST3</Item>
+  </Chest>
+  <Chest id="3ST Class Selection Chest" kind="choose" note="Exalt's Description: obtain 1 of the 16 class-specific selection chests">
+    <Item>3ST Alchemist Assassin Selection Chest</Item>
+    <Item>3ST Ancestral Shaman Bard Selection Chest</Item>
+    <Item>3ST Astral Arcanist Mystic Selection Chest</Item>
+    <Item>3ST Frost Advisor Samurai Selection Chest</Item>
+    <Item>3ST Frost Harbinger Paladin Selection Chest</Item>
+    <Item>3ST Killbilly Warrior Selection Chest</Item>
+    <Item>3ST Kogbold Pyrotechnician Wizard Selection Chest</Item>
+    <Item>3ST Kogbold Turretsmith Archer Selection Chest</Item>
+    <Item>3ST Mad Minotaur Knight Selection Chest</Item>
+    <Item>3ST Onmyoji Ninja Selection Chest</Item>
+    <Item>3ST Plague Doctor Priest Selection Chest</Item>
+    <Item>3ST Resurrected Huntress Selection Chest</Item>
+    <Item>3ST Shaman Necromancer Selection Chest</Item>
+    <Item>3ST Spectral Sentry Rogue Selection Chest</Item>
+    <Item>3ST Spellbound Soulthief Trickster Selection Chest</Item>
+    <Item>3ST Storm Shaman Sorcerer Selection Chest</Item>
+  </Chest>
+  <Chest id="3ST Frost Advisor Samurai Selection Chest" kind="choose" wiki="frost-advisor-set" note="Exalt's Description: select 1 item from the Frost Advisor Samurai 3ST Set; the pieces are the set page's, as Gen 3 Mystery Samurai ST Crate holds">
+    <Item>3SamuraiST0</Item>
+    <Item>3SamuraiST1</Item>
+    <Item>3SamuraiST2</Item>
+    <Item>3SamuraiST3</Item>
+  </Chest>
+  <Chest id="3ST Frost Harbinger Paladin Selection Chest" kind="choose" wiki="frost-harbinger-set" note="Exalt's Description: select 1 item from the Frost Harbinger Paladin 3ST Set; the pieces are the set page's, as Gen 3 Mystery Paladin ST Crate holds">
+    <Item>3PaladinST0</Item>
+    <Item>3PaladinST1</Item>
+    <Item>3PaladinST2</Item>
+    <Item>3PaladinST3</Item>
+  </Chest>
+  <Chest id="3ST Killbilly Warrior Selection Chest" kind="choose" wiki="killbilly-warrior-set" note="Exalt's Description: select 1 item from the Killbilly Warrior 3ST Set; the pieces are the set page's, as Gen 3 Mystery Warrior ST Crate holds">
+    <Item>3WarriorST0</Item>
+    <Item>3WarriorST1</Item>
+    <Item>3WarriorST2</Item>
+    <Item>3WarriorST3</Item>
+  </Chest>
+  <Chest id="3ST Kogbold Pyrotechnician Wizard Selection Chest" kind="choose" wiki="kogbold-pyrotechnician-wizard-set" note="Exalt's Description: select 1 item from the Kogbold Pyrotechnician Wizard 3ST Set; the pieces are the set page's, as Gen 3 Mystery Wizard ST Crate holds">
+    <Item>3WizardST0</Item>
+    <Item>3WizardST1</Item>
+    <Item>3WizardST2</Item>
+    <Item>3WizardST3</Item>
+  </Chest>
+  <Chest id="3ST Kogbold Turretsmith Archer Selection Chest" kind="choose" wiki="kogbold-turretsmith-archer-set" note="Exalt's Description: select 1 item from the Kogbold Turretsmith Archer 3ST Set; the pieces are the set page's, as Gen 3 Mystery Archer ST Crate holds">
+    <Item>3ArcherST0</Item>
+    <Item>3ArcherST1</Item>
+    <Item>3ArcherST2</Item>
+    <Item>3ArcherST3</Item>
+  </Chest>
+  <Chest id="3ST Mad Minotaur Knight Selection Chest" kind="choose" wiki="mad-minotaur-set" note="Exalt's Description: select 1 item from the Mad Minotaur Knight 3ST Set; the pieces are the set page's, as Gen 3 Mystery Knight ST Crate holds">
+    <Item>3KnightST0</Item>
+    <Item>3KnightST1</Item>
+    <Item>3KnightST2</Item>
+    <Item>3KnightST3</Item>
+  </Chest>
+  <Chest id="3ST Onmyoji Ninja Selection Chest" kind="choose" wiki="onmyoji-ninja-set" note="Exalt's Description: select 1 item from the Onmyoji Ninja 3ST Set; the pieces are the set page's, as Gen 3 Mystery Ninja ST Crate holds">
+    <Item>3NinjaST0</Item>
+    <Item>3NinjaST1</Item>
+    <Item>3NinjaST2</Item>
+    <Item>3NinjaST3</Item>
+  </Chest>
+  <Chest id="3ST Plague Doctor Priest Selection Chest" kind="choose" wiki="plague-doctor-priest-set" note="Exalt's Description: select 1 item from the Plague Doctor Priest 3ST Set; the pieces are the set page's, as Gen 3 Mystery Priest ST Crate holds">
+    <Item>3PriestST0</Item>
+    <Item>3PriestST1</Item>
+    <Item>3PriestST2</Item>
+    <Item>3PriestST3</Item>
+  </Chest>
+  <Chest id="3ST Resurrected Huntress Selection Chest" kind="choose" wiki="resurrected-huntress-set" note="Exalt's Description: select 1 item from the Resurrected Huntress 3ST Set; the pieces are the set page's, as Gen 3 Mystery Huntress ST Crate holds">
+    <Item>3HuntressST0</Item>
+    <Item>3HuntressST1</Item>
+    <Item>3HuntressST2</Item>
+    <Item>3HuntressST3</Item>
+  </Chest>
+  <Chest id="3ST Shaman Necromancer Selection Chest" kind="choose" wiki="shaman-necromancer-set" note="Exalt's Description: select 1 item from the Shaman Necromancer 3ST Set; the pieces are the set page's, as Gen 3 Mystery Necro ST Crate holds">
+    <Item>3NecroST0</Item>
+    <Item>3NecroST1</Item>
+    <Item>3NecroST2</Item>
+    <Item>3NecroST3</Item>
+    <Item>3NecroST4</Item>
+  </Chest>
+  <Chest id="3ST Spectral Sentry Rogue Selection Chest" kind="choose" wiki="spectral-sentry-rogue-set" note="Exalt's Description: select 1 item from the Spectral Sentry Rogue 3ST Set; the pieces are the set page's, as Gen 3 Mystery Rogue ST Crate holds">
+    <Item>3RogueST0</Item>
+    <Item>3RogueST1</Item>
+    <Item>3RogueST2</Item>
+    <Item>3RogueST3</Item>
+  </Chest>
+  <Chest id="3ST Spellbound Soulthief Trickster Selection Chest" kind="choose" wiki="spellbound-soulthief-set" note="Exalt's Description: select 1 item from the Spellbound Soulthief Trickster 3ST Set; the pieces are the set page's, as Gen 3 Mystery Trickster ST Crate holds">
+    <Item>3TricksterST0</Item>
+    <Item>3TricksterST1</Item>
+    <Item>3TricksterST2</Item>
+    <Item>3TricksterST3</Item>
+  </Chest>
+  <Chest id="3ST Storm Shaman Sorcerer Selection Chest" kind="choose" wiki="storm-shaman-set" note="Exalt's Description: select 1 item from the Storm Shaman Sorcerer 3ST Set; the pieces are the set page's, as Gen 3 Mystery Sorcerer ST Crate holds">
+    <Item>3SorcererST0</Item>
+    <Item>3SorcererST1</Item>
+    <Item>3SorcererST2</Item>
+    <Item>3SorcererST3</Item>
+  </Chest>
   <Chest id="3STMysteryChest" kind="random" wiki="mythical-st-chest" odds="unknown">
     <Item>3STToken</Item>
     <Item>Mystery ST Chest</Item>
@@ -89,6 +204,31 @@
     <Item>Gaseous Glaive Shiny</Item>
     <Item>Blazon Bow</Item>
   </Chest>
+  <Chest id="Ancient Chest" kind="choose" wiki="ancient-chest" note="the page's Superior Mystery Character Skin is Exalt's Superior Mystery Skin (the character one beside the Pet Skin)">
+    <Item>Cursed Canopic Jar</Item>
+    <Item>An Ancient's Embrace</Item>
+    <Item>Cobra Serpentis Scroll</Item>
+    <Item>Geb's Lost Hedjet</Item>
+    <Item>Crescent Dagger</Item>
+    <Item>Blue Falcon</Item>
+    <Item>Staff of the Eclipse</Item>
+    <Item>Rod of Radiance</Item>
+    <Item>Khopesh</Item>
+    <Item>Shining Blade</Item>
+    <Item>Superior Mystery Skin</Item>
+    <Item>Superior Mystery Pet Skin</Item>
+    <Item>Mystery ST Shard x5</Item>
+    <Item>Legendary Mystery Key</Item>
+    <Item>Ambrosia</Item>
+    <Item>Candy of Extreme Life</Item>
+    <Item>Candy of Extreme Mana</Item>
+    <Item>Candy of Extreme Attack</Item>
+    <Item>Candy of Extreme Defense</Item>
+    <Item>Candy of Extreme Speed</Item>
+    <Item>Candy of Extreme Dexterity</Item>
+    <Item>Candy of Extreme Vitality</Item>
+    <Item>Candy of Extreme Wisdom</Item>
+  </Chest>
   <Chest id="Antinomy Collection Chest" kind="choose" wiki="antinomy-collection-chest">
     <Item>Antinomy Rogue Skin</Item>
     <Item>Antinomy Archer Skin</Item>
@@ -109,6 +249,26 @@
     <Item>Antinomy Summoner Skin</Item>
     <Item>Antinomy Kensei Skin</Item>
     <Item>Antinomy Druid Skin</Item>
+  </Chest>
+  <Chest id="April Fools Skin Bag" kind="random" wiki="april-fools-skin-bag" odds="unknown" note="the page's eighteen Mystery class skins (Summoner and Kensei are Exalt's April Fools Summoner and Kensei Skin items)">
+    <Item>Mystery Rogue Skin</Item>
+    <Item>Mystery Archer Skin</Item>
+    <Item>Mystery Wizard Skin</Item>
+    <Item>Mystery Priest Skin</Item>
+    <Item>Mystery Warrior Skin</Item>
+    <Item>Mystery Knight Skin</Item>
+    <Item>Mystery Paladin Skin</Item>
+    <Item>Mystery Assassin Skin</Item>
+    <Item>Mystery Necromancer Skin</Item>
+    <Item>Mystery Huntress Skin</Item>
+    <Item>Mystery Mystic Skin</Item>
+    <Item>Mystery Trickster Skin</Item>
+    <Item>Mystery Sorcerer Skin</Item>
+    <Item>Mystery Ninja Skin</Item>
+    <Item>Mystery Samurai Skin</Item>
+    <Item>Mystery Bard Skin</Item>
+    <Item>April Fools Summoner Skin</Item>
+    <Item>April Fools Kensei Skin</Item>
   </Chest>
   <Chest id="Beginner Ability Selection Chest" kind="choose" wiki="beginner-ability-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor (#1331, #1299); abilities by the same rule, not captured">
     <Item>Cloak of the Night Thief (SB)</Item>
@@ -191,8 +351,8 @@
     <Item>Lucky Clover</Item>
     <Item>Adventurer's Belt</Item>
     <Item>Backpack</Item>
-    <Missing>Furious Bunny (emote)</Missing>
-    <Missing>Evil Bunny (emote)</Missing>
+    <Item>Furious Bunny Emote</Item>
+    <Item>Evil Bunny Emote</Item>
   </Chest>
   <Chest id="Class Mystery Skin Chest" kind="choose" wiki="class-mystery-skin-chest">
     <Item>Rogue Mystery Skin</Item>
@@ -385,6 +545,29 @@
     <Item>HNinjaST2</Item>
     <Item>HNinjaST3</Item>
   </Chest>
+  <Chest id="Enchantment's Secrets" kind="random" wiki="enchantment-s-secrets" odds="unknown">
+    <Item>Green Dust Shard</Item>
+    <Item>Green Dust Essence</Item>
+    <Item>Green Dust Gem</Item>
+    <Item>Red Dust Shard</Item>
+    <Item>Red Dust Essence</Item>
+    <Item>Red Dust Gem</Item>
+    <Item>Purple Dust Shard</Item>
+    <Item>Purple Dust Essence</Item>
+    <Item>Purple Dust Gem</Item>
+    <Item>The Tower Tarot Card</Item>
+    <Item>The Moon Tarot Card</Item>
+    <Item>The Devil Tarot Card</Item>
+    <Item>Death Tarot Card</Item>
+    <Item>The Chariot Tarot Card</Item>
+    <Item>The Sun Tarot Card</Item>
+    <Item>The World Tarot Card</Item>
+    <Item>The Magician Tarot Card</Item>
+    <Item>The Fool Tarot Card</Item>
+    <Item>The Wheel of Fortune Tarot Card</Item>
+    <Item>Premium Silver Card x1</Item>
+    <Item>Premium Gold Card x1</Item>
+  </Chest>
   <Chest id="Epic Mystery Key" kind="random" wiki="epic-mystery-key" odds="unknown">
     <Item>Heroic Undead Lair Key</Item>
     <Item>Infernal Abyss of Demons Key</Item>
@@ -406,6 +589,36 @@
     <Item>Parasite Chambers Key</Item>
     <Item>Draconis Key</Item>
     <Item>The Tavern Key</Item>
+  </Chest>
+  <Chest id="Epic Mystery Skin" kind="random" wiki="epic-mystery-skin" odds="unknown" source="Exalt's Description list (the page's Elf Archer Skin is the Description's Elven Archer Skin); Wind Flower Skin is Wind Flower Ninja Skin, the only Wind Flower skin">
+    <Item>Wind Flower Ninja Skin</Item>
+    <Item>Kabuki Ninja Skin</Item>
+    <Item>Gnome Trickster Skin</Item>
+    <Item>Soubrette Trickster Skin</Item>
+    <Item>Mini Phylactery Skin</Item>
+    <Item>Icicle Dial Mystic Skin</Item>
+    <Item>Necro of Christmas Yet-to-Come Skin</Item>
+    <Item>Hollow Prince Necromancer Skin</Item>
+    <Item>Patriot Paladin Skin</Item>
+    <Item>Mini Swoll Skin</Item>
+    <Item>Misery Ghost Bride Huntress Skin</Item>
+    <Item>Mini Queen Bee Huntress Skin</Item>
+    <Item>Turkey Rogue Skin</Item>
+    <Item>Ordinary Box Rogue Skin</Item>
+    <Item>Dragon Tamer Skin</Item>
+    <Item>Explorer Skin</Item>
+    <Item>Antique Diver Knight Skin</Item>
+    <Item>Mini Oryx Skin</Item>
+    <Item>Guerilla Archer Skin</Item>
+    <Item>Elven Archer Skin</Item>
+    <Item>Mini Twilight Skin</Item>
+    <Item>Gentleman Skin</Item>
+    <Item>Plague Doctor Assassin Skin</Item>
+    <Item>Redcoat Assassin Skin</Item>
+    <Item>Mini Geb Skin</Item>
+    <Item>Shrine Priestess Skin</Item>
+    <Item>Blizzard Sorcerer Skin</Item>
+    <Item>Jester Skin</Item>
   </Chest>
   <Chest id="Exalted Mystery Key" kind="random" wiki="exalted-mystery-key" odds="unknown">
     <Item>Moonlight Village Key</Item>
@@ -439,7 +652,7 @@
     <Item>Robe of the Star Mother (SB)</Item>
     <Item>Dominion Armor (SB)</Item>
   </Chest>
-  <Chest id="Expert Ring Chest" kind="random" wiki="expert-ring-chest" odds="unknown">
+  <Chest id="Expert Ring Chest" kind="choose" wiki="expert-ring-chest" source="lotsofuistuff capture, 19 November 2026: ChestContents kind 2 (choose), one row">
     <Item>Ring of Unbound Health (SB)</Item>
   </Chest>
   <Chest id="Expert Weapon Selection Chest" kind="choose" wiki="expert-weapon-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor (#1331, #1299); no alternate weapon has an (SB) copy, and the captured chest had none">
@@ -559,6 +772,24 @@
     <Item>3SorcererST2</Item>
     <Item>3SorcererST3</Item>
   </Chest>
+  <Chest id="Gen 3 Mystery ST Crate" kind="choose" wiki="gen-3-mystery-st-crate" note="Exalt's Description: redeem for a Mystery Gen 3 Class Crate of choice (the sixteen in this file)">
+    <Item>Gen 3 Mystery Archer ST Crate</Item>
+    <Item>Gen 3 Mystery Assassin ST Crate</Item>
+    <Item>Gen 3 Mystery Bard ST Crate</Item>
+    <Item>Gen 3 Mystery Huntress ST Crate</Item>
+    <Item>Gen 3 Mystery Knight ST Crate</Item>
+    <Item>Gen 3 Mystery Mystic ST Crate</Item>
+    <Item>Gen 3 Mystery Necro ST Crate</Item>
+    <Item>Gen 3 Mystery Ninja ST Crate</Item>
+    <Item>Gen 3 Mystery Paladin ST Crate</Item>
+    <Item>Gen 3 Mystery Priest ST Crate</Item>
+    <Item>Gen 3 Mystery Rogue ST Crate</Item>
+    <Item>Gen 3 Mystery Samurai ST Crate</Item>
+    <Item>Gen 3 Mystery Sorcerer ST Crate</Item>
+    <Item>Gen 3 Mystery Trickster ST Crate</Item>
+    <Item>Gen 3 Mystery Warrior ST Crate</Item>
+    <Item>Gen 3 Mystery Wizard ST Crate</Item>
+  </Chest>
   <Chest id="Gen 3 Mystery Trickster ST Crate" kind="random" wiki="spellbound-soulthief-set" odds="unknown" note="the crate names its set; the pieces are the set page's">
     <Item>3TricksterST0</Item>
     <Item>3TricksterST1</Item>
@@ -665,6 +896,27 @@
     <Item>Shard of the Advisor x7</Item>
     <Item>Shard of the Doorwarden x7</Item>
   </Chest>
+  <Chest id="Glory and Insight Skin Collection Chest" kind="choose" wiki="glory-and-insight-collection-chest" note="the page is the chest's (same Description); each skin's unlock item">
+    <Item>Glory Rogue Skin</Item>
+    <Item>Glory Archer Skin</Item>
+    <Item>Insight Wizard Skin</Item>
+    <Item>Insight Priest Skin</Item>
+    <Item>Glory Warrior Skin</Item>
+    <Item>Glory Knight Skin</Item>
+    <Item>Glory Paladin Skin</Item>
+    <Item>Glory Assassin Skin</Item>
+    <Item>Insight Necromancer Skin</Item>
+    <Item>Insight Huntress Skin</Item>
+    <Item>Insight Mystic Skin</Item>
+    <Item>Insight Trickster Skin</Item>
+    <Item>Insight Sorcerer Skin</Item>
+    <Item>Glory Ninja Skin</Item>
+    <Item>Glory Samurai Skin</Item>
+    <Item>Insight Bard Skin</Item>
+    <Item>Insight Summoner Skin</Item>
+    <Item>Glory Kensei Skin</Item>
+    <Item>Insight Druid Skin</Item>
+  </Chest>
   <Chest id="Golden Zodiac Mystery Chest" kind="random" wiki="golden-zodiac-mystery-chest" odds="unknown">
     <Item>Joker Timbrel</Item>
     <Item>Dragon Mace</Item>
@@ -721,6 +973,26 @@
     <Item>Greater Ore</Item>
     <Missing>Halloween Mystery ST Shard</Missing>
   </Chest>
+  <Chest id="Halloween Mystery Chest" kind="random" wiki="halloween-mystery-chest" odds="unknown">
+    <Item>Mystery Cloth (Large)</Item>
+    <Item>Mystery Cloth (Small)</Item>
+    <Item>Mystery Dye (Clothing)</Item>
+    <Item>Mystery Dye (Accessory)</Item>
+    <Item>Lucky Clover</Item>
+    <Item>Loot Tier Potion</Item>
+    <Item>Loot Drop Potion</Item>
+    <Item>Potion of Max Level 1</Item>
+    <Item>Backpack</Item>
+    <Item>Adventurer's Belt</Item>
+    <Item>Epic Mystery Key</Item>
+    <Item>Mystery Stat Pot</Item>
+    <Item>Bloody Ambrosia</Item>
+    <Item>Grapes of Wrath</Item>
+    <Item>Power Pizza</Item>
+    <Item>Haunted Halloween Mystery Chest</Item>
+    <Item>Greater Mystery Skin</Item>
+    <Item>Greater Mystery Pet Skin</Item>
+  </Chest>
   <Chest id="Halloween Mystery Pet Skin" kind="random" wiki="halloween-mystery-pet-skin" odds="unknown">
     <Item>Mini Ghost King Pet Stone</Item>
     <Item>Pumpking's Head Pet Stone</Item>
@@ -731,28 +1003,28 @@
     <Item>Doom's Steed Pet Stone</Item>
     <Item>Lichwyrm Pet Stone</Item>
     <Item>Twilight Angler Pet Stone</Item>
-    <Item>Mini Ghost God Pet Skin</Item>
-    <Item>Skelly Penguin Pet Skin</Item>
-    <Item>Skelephant Pet Skin</Item>
-    <Item>Phantom Tea Set Pet Skin</Item>
-    <Item>Phantom Ghost Pet Skin</Item>
-    <Item>UFO Bot Pet Skin</Item>
-    <Item>Blue Flaming Pumpkin Pet Skin</Item>
-    <Item>Orange Flaming Pumpkin Pet Skin</Item>
+    <Item>Mini Ghost God Pet Stone</Item>
+    <Item>Skelly Penguin Pet Stone</Item>
+    <Item>Skelephant Pet Stone</Item>
+    <Item>Phantom Tea Set Pet Stone</Item>
+    <Item>Phantom Ghost Pet Stone</Item>
+    <Item>UFO Bot Pet Stone</Item>
+    <Item>Blue Flaming Pumpkin Pet Stone</Item>
+    <Item>Orange Flaming Pumpkin Pet Stone</Item>
     <Item>Void Hound Pet Stone</Item>
-    <Item>Autumn Guide Pet Skin</Item>
-    <Item>Demon Cat Pet Skin</Item>
-    <Item>Giant Zombie Feet Pet Skin</Item>
-    <Item>Skeleton Drake Pet Skin</Item>
-    <Item>Zombie Drake Pet Skin</Item>
-    <Item>Nightray Pegasus Pet Skin</Item>
+    <Item>Autumn Guide Pet Stone</Item>
+    <Item>Demon Cat Pet Stone</Item>
+    <Item>Giant Zombie Feet Pet Stone</Item>
+    <Item>Skeleton Drake Pet Stone</Item>
+    <Item>Zombie Drake Pet Stone</Item>
+    <Item>Nightray Pegasus Pet Stone</Item>
     <Item>Infernal Archdragon Pet Stone</Item>
-    <Item>Garlic Buddy Pet Skin</Item>
-    <Item>Ghastly Penguin Pet Skin</Item>
+    <Item>Garlic Buddy Pet Stone</Item>
+    <Item>Ghastly Penguin Pet Stone</Item>
     <Item>Cursed Portrait Pet Stone</Item>
-    <Item>Bloodthirsty Penguin Pet Skin</Item>
+    <Item>Bloodthirsty Penguin Pet Stone</Item>
     <Item>Eldritch Clown Pet Stone</Item>
-    <Item>Autumn Ent Pet Skin</Item>
+    <Item>Autumn Ent Pet Stone</Item>
     <Item>Reaper Pet Stone</Item>
   </Chest>
   <Chest id="Halloween Mystery ST Chest" kind="random" wiki="halloween-mystery-st-chest" odds="unknown">
@@ -1081,14 +1353,24 @@
     <Item>Cheese x1</Item>
     <Item>Acc Dust Chance Day</Item>
     <Item>Medium Dust Chest</Item>
-    <Missing>Shady Craig (emote)</Missing>
-    <Missing>Vagrant Thumbs Up (emote)</Missing>
-    <Missing>Unfazed Graveyard Guardian (emote)</Missing>
-    <Missing>Fired Up Hell Guardian (emote)</Missing>
-    <Missing>Stoic Colonel (emote)</Missing>
-    <Missing>Big Crown Commissioner (emote)</Missing>
-    <Missing>Upset Missionary (emote)</Missing>
-    <Missing>Smirking Principal (emote)</Missing>
+    <Item>Shady Craig Emote</Item>
+    <Item>Vagrant Thumbs Up Emote</Item>
+    <Item>Unfazed Graveyard Guardian Emote</Item>
+    <Item>Fired Up Hell Guardian Emote</Item>
+    <Item>Stoic Colonel Emote</Item>
+    <Item>Big Crown Commissioner Emote</Item>
+    <Item>Upset Missionary Emote</Item>
+    <Item>Smirking Principal Emote</Item>
+  </Chest>
+  <Chest id="Leprechaun's Lucky Hat" kind="random" wiki="leprechaun-s-lucky-hat" odds="unknown">
+    <Item>Clover Bow</Item>
+    <Item>Sword of the Rainbow's End</Item>
+    <Item>Katana of Good Fortune</Item>
+    <Item>Clover Star</Item>
+    <Item>Prismatic Slasher</Item>
+    <Item>Staff of the Saint</Item>
+    <Item>Rainbow Rod</Item>
+    <Item>Painbow</Item>
   </Chest>
   <Chest id="Love Witch Necromancer ST Chest" kind="choose" wiki="love-witch-necromancer-st-chest">
     <Item>3VNecroST0</Item>
@@ -1118,6 +1400,37 @@
     <Item>Purple Dust Shard</Item>
     <Item>Red Dust Essence</Item>
     <Item>Green Dust Gem</Item>
+  </Chest>
+  <Chest id="Mystery Ancient Chest" kind="random" wiki="mystery-ancient-chest" odds="unknown" note="the page's Superior Mystery Character Skin is Exalt's Superior Mystery Skin">
+    <Item>Cursed Canopic Jar</Item>
+    <Item>An Ancient's Embrace</Item>
+    <Item>Cobra Serpentis Scroll</Item>
+    <Item>Geb's Lost Hedjet</Item>
+    <Item>Crescent Dagger</Item>
+    <Item>Blue Falcon</Item>
+    <Item>Staff of the Eclipse</Item>
+    <Item>Rod of Radiance</Item>
+    <Item>Khopesh</Item>
+    <Item>Shining Blade</Item>
+    <Item>Superior Mystery Skin</Item>
+    <Item>Superior Mystery Pet Skin</Item>
+    <Item>Potion of Max Level 1</Item>
+    <Item>Legendary Mystery Key</Item>
+    <Item>Mystery ST Shard x5</Item>
+    <Item>Lucky Clover</Item>
+    <Item>Loot Tier Potion</Item>
+    <Item>Loot Drop Potion</Item>
+    <Item>Backpack</Item>
+    <Item>Adventurer's Belt</Item>
+    <Item>Shard of the Intern x5</Item>
+    <Item>Shard of the Doorwarden x7</Item>
+    <Item>Shard of the Mad God x7</Item>
+    <Item>Shard of the Advisor x9</Item>
+    <Item>Mystery Stat Pot</Item>
+    <Item>Ambrosia</Item>
+    <Item>Grapes of Wrath</Item>
+    <Item>Power Pizza</Item>
+    <Item>Ancient Chest</Item>
   </Chest>
   <Chest id="Mystery Archer ST Crate" kind="random" wiki="mystery-archer-st-crate" odds="unknown">
     <Item>2ArcherST0</Item>
@@ -1202,6 +1515,27 @@
     <Item>Ambrosia</Item>
     <Item>Mystery ST Shard x5</Item>
     <Item>Golden Lucky Clover</Item>
+  </Chest>
+  <Chest id="Mystery Mystery Skin" kind="choose" wiki="mystery-mystery-skin" note="the page's list: nineteen Mystery class skins with Druid (its sentence says 18, written before the Druid)">
+    <Item>Mystery Rogue Skin</Item>
+    <Item>Mystery Archer Skin</Item>
+    <Item>Mystery Wizard Skin</Item>
+    <Item>Mystery Priest Skin</Item>
+    <Item>Mystery Warrior Skin</Item>
+    <Item>Mystery Knight Skin</Item>
+    <Item>Mystery Paladin Skin</Item>
+    <Item>Mystery Assassin Skin</Item>
+    <Item>Mystery Necromancer Skin</Item>
+    <Item>Mystery Huntress Skin</Item>
+    <Item>Mystery Mystic Skin</Item>
+    <Item>Mystery Trickster Skin</Item>
+    <Item>Mystery Sorcerer Skin</Item>
+    <Item>Mystery Ninja Skin</Item>
+    <Item>Mystery Samurai Skin</Item>
+    <Item>Mystery Bard Skin</Item>
+    <Item>April Fools Summoner Skin</Item>
+    <Item>April Fools Kensei Skin</Item>
+    <Item>Mystery Druid Skin</Item>
   </Chest>
   <Chest id="Mystery Mystic ST Crate" kind="random" wiki="mystery-mystic-st-crate" odds="unknown">
     <Item>2MysticST0</Item>
@@ -1325,7 +1659,7 @@
     <Item>Wizard Supreme Skin</Item>
     <Item>Sheep Wizard Skin</Item>
   </Chest>
-  <Chest id="Mystery Skin (Silver)" kind="random" wiki="mystery-skin-silver" odds="unknown">
+  <Chest id="Mystery Skin (Silver)" kind="random" wiki="mystery-skin-silver" odds="unknown" note="the page's Platinum Skin is Platinum Warrior Skin in Exalt's Description list">
     <Item>Silver Ninja Skin</Item>
     <Item>Dark Elf Assassin Skin</Item>
     <Item>Ice King Priest Skin</Item>
@@ -1339,7 +1673,7 @@
     <Item>Platinum Knight Skin</Item>
     <Item>Huntsman Skin</Item>
     <Item>The Flamingo Wizard Skin</Item>
-    <Missing>Platinum Skin</Missing>
+    <Item>Platinum Warrior Skin</Item>
   </Chest>
   <Chest id="Mystery Sorcerer ST Crate" kind="random" wiki="mystery-sorcerer-st-crate" odds="unknown">
     <Item>2SorcererST0</Item>
@@ -1450,6 +1784,18 @@
     <Item>Potion of Dexterity (SB)</Item>
     <Item>Potion of Vitality (SB)</Item>
     <Item>Potion of Wisdom (SB)</Item>
+  </Chest>
+  <Chest id="Mystery Summer Skin" kind="random" wiki="mystery-summer-skin" odds="unknown">
+    <Item>Beach Party Necromancer Skin</Item>
+    <Item>Snorkeler Knight Skin</Item>
+    <Item>Tennis Player Archer Skin</Item>
+    <Item>Hermit Wizard Skin</Item>
+    <Item>Beach Assassin Skin</Item>
+    <Item>Banana Boat Paladin Skin</Item>
+    <Item>Buckethead Warrior Skin</Item>
+    <Item>Summer Vacation Wizard Skin</Item>
+    <Item>Baywatch Samurai Skin</Item>
+    <Item>Shark Hunter Ninja Skin</Item>
   </Chest>
   <Chest id="Mystery Summoner ST Crate" kind="random" wiki="mystery-summoner-st-crate" odds="unknown">
     <Item>2SummonerST0</Item>
@@ -1580,6 +1926,11 @@
     <Item>Snowman's Sheath</Item>
     <Item>Sigil of the Reindeer</Item>
   </Chest>
+  <Chest id="Oryxmas Mystery Armor" kind="random" wiki="oryxmas-mystery-armor" odds="unknown">
+    <Item>Frost Drake Hide Armor</Item>
+    <Item>Frost Elementalist Robe</Item>
+    <Item>Frost Citadel Armor</Item>
+  </Chest>
   <Chest id="Oryxmas Mystery Gift" kind="random" wiki="oryxmas-mystery-gift" odds="unknown">
     <Item>Rare Mystery Skin</Item>
     <Item>Shard of the Advisor x1</Item>
@@ -1615,17 +1966,17 @@
     <Item>Mystery Cloth (Large)</Item>
     <Item>Mystery Cloth (Small)</Item>
   </Chest>
-  <Chest id="Oryxmas Mystery Pet Skin" kind="random" wiki="oryxmas-mystery-pet-skin" odds="unknown">
-    <Item>Red Nose Skin</Item>
+  <Chest id="Oryxmas Mystery Pet Skin" kind="random" wiki="oryxmas-mystery-pet-skin" odds="unknown" note="Pet Stone items (the PetSkin objects are not items)">
+    <Item>Red Nose Pet Stone</Item>
     <Item>Helper Bagston Pet Stone</Item>
     <Item>Red Helper Bagston Pet Stone</Item>
-    <Item>Gingerbread Man Skin</Item>
-    <Item>Festive Slurp Skin</Item>
-    <Item>Holiday Penguin Skin</Item>
-    <Item>Young Elk Skin</Item>
-    <Item>Krampus Skin</Item>
+    <Item>Gingerbread Man Pet Stone</Item>
+    <Item>Festive Slurp Pet Stone</Item>
+    <Item>Holiday Penguin Pet Stone</Item>
+    <Item>Young Elk Pet Stone</Item>
+    <Item>Krampus Pet Stone</Item>
     <Item>Christmas Tree Pet Stone</Item>
-    <Missing>Mini Polaris</Missing>
+    <Item>Mini Polaris Pet Stone</Item>
   </Chest>
   <Chest id="Painted Egg Archer ST Chest" kind="choose" wiki="painted-egg-archer-st-chest">
     <Item>E2ArcherST0</Item>
@@ -1731,7 +2082,7 @@
     <Item>Green Dust Gem</Item>
     <Item>Green Dust Gem</Item>
   </Chest>
-  <Chest id="Rare Mystery Key" kind="random" wiki="rare-mystery-key" odds="unknown">
+  <Chest id="Rare Mystery Key" kind="random" wiki="rare-mystery-key" odds="unknown" note="the page's Cemetery Key Key is the Cemetery Key">
     <Item>Sprite World Key</Item>
     <Item>Abyss of Demons Key</Item>
     <Item>Theatre Key</Item>
@@ -1745,7 +2096,7 @@
     <Item>Cursed Library Key</Item>
     <Item>Lab Key</Item>
     <Item>The Machine Key</Item>
-    <Missing>Cemetery Key Key</Missing>
+    <Item>Cemetery Key</Item>
   </Chest>
   <Chest id="Reindeer Mystery Bag" kind="random" wiki="reindeer-mystery-bag" odds="unknown">
     <Item>Vixen's Reins</Item>
@@ -1922,16 +2273,16 @@
     <Item>Rose Brooch</Item>
   </Chest>
   <Chest id="Serpent Pet Skin Collection Chest" kind="choose" wiki="serpent-pet-skin-collection-chest">
-    <Item>Blue Serpent Pet Skin</Item>
-    <Item>Green Serpent Pet Skin</Item>
-    <Item>Orange Serpent Pet Skin</Item>
-    <Item>Pink Serpent Pet Skin</Item>
-    <Item>Purple Serpent Pet Skin</Item>
-    <Item>Red Serpent Pet Skin</Item>
-    <Item>White Serpent Pet Skin</Item>
-    <Item>Yellow Serpent Pet Skin</Item>
+    <Item>Blue Serpent Pet Stone</Item>
+    <Item>Green Serpent Pet Stone</Item>
+    <Item>Orange Serpent Pet Stone</Item>
+    <Item>Pink Serpent Pet Stone</Item>
+    <Item>Purple Serpent Pet Stone</Item>
+    <Item>Red Serpent Pet Stone</Item>
+    <Item>White Serpent Pet Stone</Item>
+    <Item>Yellow Serpent Pet Stone</Item>
   </Chest>
-  <Chest id="Shards of Destiny" kind="random" wiki="shards-of-destiny" odds="unknown">
+  <Chest id="Shards of Destiny" kind="random" wiki="shards-of-destiny" odds="unknown" note="the bare Agents of Oryx Shard heads the x2 to x15 rows: x1">
     <Item>Agents of Oryx Shard x2</Item>
     <Item>Agents of Oryx Shard x3</Item>
     <Item>Agents of Oryx Shard x4</Item>
@@ -1946,7 +2297,7 @@
     <Item>Agents of Oryx Shard x13</Item>
     <Item>Agents of Oryx Shard x14</Item>
     <Item>Agents of Oryx Shard x15</Item>
-    <Missing>Agents of Oryx Shard</Missing>
+    <Item>Agents of Oryx Shard x1</Item>
   </Chest>
   <Chest id="Silver Urn" kind="random" wiki="silver-urn" odds="unknown">
     <Item>HWarriorST0</Item>
@@ -2026,6 +2377,18 @@
     <Item>Key to Oryx's Armory</Item>
     <Item>Mirror of Vanity</Item>
   </Chest>
+  <Chest id="ST Master's Chest" kind="choose" wiki="st-master-s-chest">
+    <Item>3WarriorSTToken</Item>
+    <Item>3HuntressSTToken</Item>
+    <Item>3AssassinSTToken</Item>
+    <Item>3NecroSTToken</Item>
+    <Item>3NinjaSTToken</Item>
+    <Item>3PriestSTToken</Item>
+    <Item>3ArcherSTToken</Item>
+    <Item>3WizardSTToken</Item>
+    <Item>3SorcererSTToken</Item>
+    <Item>3KnightSTToken</Item>
+  </Chest>
   <Chest id="Stat Potion Choice Chest" kind="choose" wiki="stat-potion-choice-chest">
     <Item>Potion of Attack (SB)</Item>
     <Item>Potion of Defense (SB)</Item>
@@ -2094,6 +2457,40 @@
     <Item>The Fool Tarot Card x1</Item>
     <Item>The Wheel of Fortune Tarot Card x1</Item>
   </Chest>
+  <Chest id="The Legion's Armaments" kind="choose" wiki="the-legion-s-armaments">
+    <Item>Legion Elite Dagger</Item>
+    <Item>Legion Elite Bow</Item>
+    <Item>Legion Elite Staff</Item>
+    <Item>Legion Elite Wand</Item>
+    <Item>Legion Elite Sword</Item>
+    <Item>Legion Elite Katana</Item>
+  </Chest>
+  <Chest id="The Legion's Armory" kind="choose" wiki="the-legion-s-armory">
+    <Item>Legion Elite Leather Armor</Item>
+    <Item>Legion Elite Robe</Item>
+    <Item>Legion Elite Plate Armor</Item>
+  </Chest>
+  <Chest id="The Legion's Reliquary" kind="choose" wiki="the-legion-s-reliquary">
+    <Item>Legion Elite Cloak</Item>
+    <Item>Legion Elite Quiver</Item>
+    <Item>Legion Elite Spell</Item>
+    <Item>Legion Elite Tome</Item>
+    <Item>Legion Elite Helm</Item>
+    <Item>Legion Elite Shield</Item>
+    <Item>Legion Elite Seal</Item>
+    <Item>Legion Elite Poison</Item>
+    <Item>Legion Elite Skull</Item>
+    <Item>Legion Elite Trap</Item>
+    <Item>Legion Elite Orb</Item>
+    <Item>Legion Elite Prism</Item>
+    <Item>Legion Elite Scepter</Item>
+    <Item>Legion Elite Star</Item>
+    <Item>Legion Elite Wakizashi</Item>
+    <Item>Legion Elite Drums</Item>
+    <Item>Legion Elite Mace</Item>
+    <Item>Legion Elite Sheath</Item>
+    <Item>Legion Elite Sigil</Item>
+  </Chest>
   <Chest id="The Mystery Chest" kind="choose" wiki="the-mystery-chest">
     <Item>Adventurers' Arsenal</Item>
     <Item>Enchantment's Secrets</Item>
@@ -2123,6 +2520,24 @@
     <Item>Aphrodite's Shot Engraving</Item>
     <Item>Rose Thorns Engraving</Item>
   </Chest>
+  <Chest id="Valentine UT Set Selection Chest" kind="choose" wiki="belladonna-s-gilded-armory" note="Exalt's DisplayId Belladonna's Gilded Armory">
+    <Item>Heartstruck Bow</Item>
+    <Item>Quiver of Dazing Love</Item>
+    <Item>Cupid's Garments</Item>
+    <Item>Ring of Unbound Love</Item>
+    <Item>Heartseeker Katana</Item>
+    <Item>Eternal Star</Item>
+    <Item>Chocolate Armor</Item>
+    <Item>Sweetener Ring</Item>
+    <Item>Sweetcut Wakizashi</Item>
+    <Item>Heavy Cream Armor</Item>
+  </Chest>
+  <Chest id="Valentine's Mystery Item" kind="random" wiki="valentine-s-mystery-item" odds="unknown">
+    <Item>Heartstruck Bow</Item>
+    <Item>Quiver of Dazing Love</Item>
+    <Item>Cupid's Garments</Item>
+    <Item>Ring of Unbound Love</Item>
+  </Chest>
   <Chest id="Vindication Collection Chest" kind="choose" wiki="vindication-collection-chest">
     <Item>Syndicate Henchman Rogue Skin</Item>
     <Item>Syndicate Henchman Archer Skin</Item>
@@ -2144,7 +2559,17 @@
     <Item>Syndicate Henchman Kensei Skin</Item>
     <Item>Syndicate Henchman Druid Skin</Item>
   </Chest>
-  <Chest id="Wooden Zodiac Mystery Chest" kind="random" wiki="wooden-zodiac-mystery-chest" odds="unknown">
+  <Chest id="Witch's Skull" kind="random" wiki="witch-s-skull" odds="unknown" note="the Reanimated Archer and Totalia Mystic sets' eight pieces, as the page and Exalt's Description say">
+    <Item>HArcherST0</Item>
+    <Item>HArcherST1</Item>
+    <Item>HArcherST2</Item>
+    <Item>HArcherST3</Item>
+    <Item>HMysticST0</Item>
+    <Item>HMysticST1</Item>
+    <Item>HMysticST2</Item>
+    <Item>HMysticST3</Item>
+  </Chest>
+  <Chest id="Wooden Zodiac Mystery Chest" kind="random" wiki="wooden-zodiac-mystery-chest" odds="unknown" note="the bare Agents of Oryx Shard heads the x2 and x3 rows: x1">
     <Item>Superior Mystery Skin</Item>
     <Item>Superior Mystery Pet Skin</Item>
     <Item>Golden Zodiac Mystery Chest</Item>
@@ -2160,7 +2585,7 @@
     <Item>Mystery Stat Pot</Item>
     <Item>Backpack</Item>
     <Item>Adventurer's Belt</Item>
-    <Missing>Agents of Oryx Shard</Missing>
+    <Item>Agents of Oryx Shard x1</Item>
   </Chest>
 </ChestContents>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

@@ -1101,30 +1101,34 @@ SELECT souls FROM stats WHERE accId=@accId;";
             if (potionTable) return;
             using (var cmd = CreateQuery())
             {
-                cmd.CommandText = "CREATE TABLE IF NOT EXISTS potion_storage (accId INT NOT NULL PRIMARY KEY, items MEDIUMTEXT NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8;";
+                cmd.CommandText = "CREATE TABLE IF NOT EXISTS potion_storage (accId INT NOT NULL PRIMARY KEY, items MEDIUMTEXT NOT NULL, size INT NOT NULL DEFAULT 16) ENGINE=InnoDB DEFAULT CHARSET=utf8;";
                 cmd.ExecuteNonQuery();
             }
             potionTable = true;
         }
 
-        public ushort[] ReadPotions(Account acc)
+        public ushort[] ReadPotions(Account acc, out int size)
         {
             EnsurePotionTable();
+            size = 0;
             var items = Enumerable.Repeat((ushort)0xffff, PotionSlots).ToArray();
             using (var cmd = CreateQuery())
             {
-                cmd.CommandText = "SELECT items FROM potion_storage WHERE accId=@accId;";
+                cmd.CommandText = "SELECT items, size FROM potion_storage WHERE accId=@accId;";
                 cmd.Parameters.AddWithValue("@accId", acc.AccountId);
-                object text = cmd.ExecuteScalar();
-                if (text == null) return items;
-                try
+                using (var rdr = cmd.ExecuteReader())
                 {
-                    ushort[] saved = Utils.FromCommaSepString16((string)text);
-                    Array.Copy(saved, items, Math.Min(saved.Length, items.Length));
-                }
-                catch (Exception ex)
-                {
-                    log.WarnFormat("potion storage of account {0} is unreadable ({1}); it reads as empty", acc.AccountId, ex.Message);
+                    if (!rdr.Read()) return items;
+                    size = rdr.GetInt32("size");
+                    try
+                    {
+                        ushort[] saved = Utils.FromCommaSepString16(rdr.GetString("items"));
+                        Array.Copy(saved, items, Math.Min(saved.Length, items.Length));
+                    }
+                    catch (Exception ex)
+                    {
+                        log.WarnFormat("potion storage of account {0} is unreadable ({1}); it reads as empty", acc.AccountId, ex.Message);
+                    }
                 }
             }
             return items;
@@ -1135,11 +1139,43 @@ SELECT souls FROM stats WHERE accId=@accId;";
             EnsurePotionTable();
             using (var cmd = CreateQuery())
             {
-                cmd.CommandText = "INSERT INTO potion_storage(accId, items) VALUES(@accId, @items) ON DUPLICATE KEY UPDATE items=@items;";
+                cmd.CommandText = "INSERT INTO potion_storage(accId, items, size) VALUES(@accId, @items, @size) ON DUPLICATE KEY UPDATE items=@items, size=GREATEST(size, @size);";
                 cmd.Parameters.AddWithValue("@accId", acc.AccountId);
                 cmd.Parameters.AddWithValue("@items", Utils.GetCommaSepString(items));
+                cmd.Parameters.AddWithValue("@size", items.Length);
                 cmd.ExecuteNonQuery();
             }
+        }
+
+        public int UpgradePotionRack(Account acc, int price, int from, int to)
+        {
+            EnsurePotionTable();
+            using (var tx = BeginTransaction())
+            using (var cmd = CreateQuery())
+            {
+                cmd.Transaction = tx;
+                cmd.Parameters.AddWithValue("@accId", acc.AccountId);
+                cmd.Parameters.AddWithValue("@items", Utils.GetCommaSepString(Enumerable.Repeat((ushort)0xffff, from).ToArray()));
+                cmd.Parameters.AddWithValue("@from", from);
+                cmd.Parameters.AddWithValue("@to", to);
+                cmd.Parameters.AddWithValue("@price", price);
+                return GrowAndSpend(tx, cmd, "INSERT IGNORE INTO potion_storage(accId, items, size) VALUES(@accId, @items, @from);",
+                    "UPDATE potion_storage SET size=@to WHERE accId=@accId AND size=@from;");
+            }
+        }
+
+        private static int GrowAndSpend(MySqlTransaction tx, MySqlCommand cmd, string ensureRow, string grow)
+        {
+            cmd.CommandText = ensureRow;
+            cmd.ExecuteNonQuery();
+            cmd.CommandText = grow;
+            if (cmd.ExecuteNonQuery() == 0) { tx.Rollback(); return -2; }
+            cmd.CommandText = "UPDATE stats SET credits = credits - @price WHERE accId=@accId AND credits >= @price;";
+            if (cmd.ExecuteNonQuery() == 0) { tx.Rollback(); return -1; }
+            cmd.CommandText = "SELECT credits FROM stats WHERE accId=@accId;";
+            int left = Convert.ToInt32(cmd.ExecuteScalar());
+            tx.Commit();
+            return left;
         }
 
         private const string GiftTable = "CREATE TABLE IF NOT EXISTS gifts (id INT NOT NULL AUTO_INCREMENT PRIMARY KEY, accId INT NOT NULL, " +
@@ -2166,4 +2202,4 @@ VALUES(@accId, 0, @offerItems, @offerData, @requestItems, @requestData);";
         public UncertainWriteException(string message, Exception inner) : base(message, inner) { }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

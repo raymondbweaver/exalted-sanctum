@@ -4,6 +4,8 @@ namespace wServer.networking.svrPackets
     {
         public int ObjectId { get; set; }
         public int[] Items { get; set; }
+        public int NextMax { get; set; } = -1;
+        public int UpgradeCost { get; set; } = -1;
 
         public override PacketID ID
         {
@@ -20,6 +22,8 @@ namespace wServer.networking.svrPackets
             ObjectId = rdr.ReadInt32();
             Items = new int[rdr.ReadInt16()];
             for (int i = 0; i < Items.Length; i++) Items[i] = rdr.ReadInt32();
+            NextMax = rdr.ReadInt32();
+            UpgradeCost = rdr.ReadInt32();
         }
 
         protected override void Write(NWriter wtr)
@@ -27,7 +31,9 @@ namespace wServer.networking.svrPackets
             wtr.Write(ObjectId);
             wtr.Write((short)Items.Length);
             for (int i = 0; i < Items.Length; i++) wtr.Write(Items[i]);
+            wtr.Write(NextMax);
+            wtr.Write(UpgradeCost);
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

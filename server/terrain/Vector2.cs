@@ -169,7 +169,7 @@ namespace Mono.Game
 
         public bool Equals(Vector2 other)
         {
-            return (X == other.X) && (Y == other.Y);
+            return X.CompareTo(other.X) == 0 && Y.CompareTo(other.Y) == 0;
         }
 
         public static Vector2 Reflect(Vector2 vector, Vector2 normal)
@@ -325,12 +325,12 @@ namespace Mono.Game
 
         public static bool operator ==(Vector2 value1, Vector2 value2)
         {
-            return value1.X == value2.X && value1.Y == value2.Y;
+            return value1.Equals(value2);
         }
 
         public static bool operator !=(Vector2 value1, Vector2 value2)
         {
-            return value1.X != value2.X || value1.Y != value2.Y;
+            return !value1.Equals(value2);
         }
 
         public static Vector2 operator +(Vector2 value1, Vector2 value2)
@@ -386,4 +386,4 @@ namespace Mono.Game
         #endregion Operators
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

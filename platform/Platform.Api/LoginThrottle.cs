@@ -53,7 +53,9 @@ namespace ExaltedSanctum.Platform
             {
                 if (now() - lastPrune >= PruneEvery) { lastPrune = now(); Prune(); }
                 if (streaks.Count < MaxTracked) return;
+#pragma warning disable S1751
                 foreach (var pair in streaks) { streaks.TryRemove(pair.Key, out _); break; }
+#pragma warning restore S1751
             }
         }
 
@@ -67,4 +69,4 @@ namespace ExaltedSanctum.Platform
         public int Tracked => streaks.Count;
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

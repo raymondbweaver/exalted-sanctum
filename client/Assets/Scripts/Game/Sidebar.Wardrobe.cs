@@ -157,7 +157,7 @@ namespace ExaltedSanctum.Game
                 if (priced && buy.y >= list.y && buy.yMax <= list.yMax && MenuUi.Clicked(buy)) { AskSkinPurchase(me, s, price); wardSkin = type; continue; }
                 if (MenuUi.Clicked(Rect.MinMaxRect(row.x, Mathf.Max(row.y, list.y), row.xMax, Mathf.Min(row.yMax, list.yMax)))) { wardSkin = type; }
             }
-            if (most > 0f) DrawPetScrollbar(new Rect(list.xMax - 10f, list.y + 6f, 5f, list.height - 12f), wardScroll, most, list.height);
+            if (most > 0f) wardScroll = DrawPetScrollbar("wardrobe.wardScroll.184", new Rect(list.xMax - 10f, list.y + 6f, 5f, list.height - 12f), wardScroll, most, list.height);
             MenuUi.Image(new Rect(list.x, list.yMax - 16f, list.width, 16f), "scrollView_gradient_bottom");
 
             var d = new Rect(c.x + 0.65f * c.width, c.y, 0.33f * c.width, c.height);
@@ -226,4 +226,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

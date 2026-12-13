@@ -842,7 +842,22 @@
   <!--@exalt Object id="New Kogbold Hard Creator" type="0x5658" from="encounters" sha="2577d338" -->
   <!--@exalt Object id="New GC Encounter Gauntlet Controller" type="0x5679" from="encounters" sha="a998846b" -->
   <!--@exalt Object id="New GC Enc Boss" type="0x567A" from="encounters" sha="be37e038" -->
-  <!--@exalt Object id="New EH Event Hive Summoner" type="0x567B" from="encounters" sha="b2139b73" -->
+  <Object type="0x567B" id="New EH Event Hive Summoner">
+      <Class>Character</Class>
+      <Texture>
+        <File>invisible</File>
+        <Index>0</Index>
+      </Texture>
+      <NoMiniMap />
+      <Size>0</Size>
+      <ShadowSize>0</ShadowSize>
+      <Enemy />
+      <Encounter terrain="FloralEscape,SanguineForest" aliveMax="1" />
+      <PerRealmMax>1</PerRealmMax>
+      <Hero />
+      <Invincible />
+      <Labels>ENEMY,MINION,ENCOUNTER,EH Event Hive Summoner</Labels>
+    </Object>
   <!--@exalt Object id="New EH Red Loot" type="0x567C" from="encounters" sha="a60f28b9" -->
   <!--@exalt Object id="New EH Blue Loot" type="0x567D" from="encounters" sha="03c16a61" -->
   <!--@exalt Object id="New EH Yellow Loot" type="0x567E" from="encounters" sha="91dd1c19" -->
@@ -855,4 +870,4 @@
   <!--@exalt Object id="New Jade Statue" type="0x5685" from="encounters" sha="40e04490" -->
   <!--@exalt Object id="New Garnet Statue" type="0x5686" from="encounters" sha="4411a8f6" -->
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

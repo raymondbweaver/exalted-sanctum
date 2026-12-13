@@ -68,6 +68,8 @@ namespace wServer.realm.worlds
             public bool Treasure;
             public int SpawnX, SpawnY, BossX, BossY, IdolX = -1, IdolY = -1;
             public double StreakAngle;
+            public double StreakSpread, StreakCoherence;
+            public int CoolRooms, CoolCorridors;
             public readonly List<int> CorridorLengths = new List<int>();
             public readonly List<int> RoomCrowds = new List<int>();
             public readonly List<int> CorridorCrowds = new List<int>();
@@ -433,8 +435,15 @@ namespace wServer.realm.worlds
                 if (room.Piece == null) Fill(ground, plain, room.Area, room.Kind == RoomKind.Round);
 
             Rect s = layout.Spawn.Area;
+            var cool = new bool[Width, Height];
+            int coolRooms = 0, coolCorridors = 0;
+            foreach (Room room in layout.Rooms)
+                if (room.Piece == null && room.Kind != RoomKind.Spawn && random.Next(100) < CoolRoomOdds) { Mark(cool, room.Area); coolRooms++; }
+            foreach (Corridor corridor in layout.Corridors)
+                if (random.Next(100) < CoolCorridorOdds) { Mark(cool, corridor.Area); coolCorridors++; }
             LavaField field = null;
-            for (int attempt = 0; attempt < 40; attempt++)
+            double spread = 0, coherence = 0;
+            for (int attempt = 0; attempt < 200; attempt++)
             {
                 field = new LavaField(random);
                 int hot = 0;
@@ -449,13 +458,15 @@ namespace wServer.realm.worlds
                     Rect r = room.Area;
                     for (int y = r.Y; y < r.Y + r.H; y++)
                         for (int x = r.X; x < r.X + r.W; x++)
-                            if (plain[x, y]) { rooms++; if (field.IsLava(x, y)) roomLava++; }
+                            if (plain[x, y]) { rooms++; if (field.IsLava(x, y) && !cool[x, y]) roomLava++; }
                 }
-                if (roomLava * 100 >= rooms * 28 && roomLava * 100 <= rooms * 38) break;
+                if (roomLava * 100 < rooms * 28 || roomLava * 100 > rooms * 38) continue;
+                Streaks(layout, plain, cool, field, out spread, out coherence);
+                if (spread >= 18 && spread <= 36 && coherence >= 0.85 && coherence <= 0.97) break;
             }
             for (int y = 0; y < Height; y++)
                 for (int x = 0; x < Width; x++)
-                    if (plain[x, y] && field.IsLava(x, y)) ground[x, y] = Lava;
+                    if (plain[x, y] && field.IsLava(x, y) && !cool[x, y]) ground[x, y] = Lava;
             if (layout.Spawn.Piece == null)
                 for (int y = -1; y <= 1; y++)
                     for (int x = -1; x <= 1; x++)
@@ -487,7 +498,11 @@ namespace wServer.realm.worlds
                 Route = layout.Route,
                 Corridors = layout.Corridors.Count,
                 Treasure = layout.Treasure != null,
-                StreakAngle = field.Angle
+                StreakAngle = field.Angle,
+                StreakSpread = spread,
+                StreakCoherence = coherence,
+                CoolRooms = coolRooms,
+                CoolCorridors = coolCorridors
             };
             summary.CorridorLengths.AddRange(layout.CorridorLengths);
             summary.Plain = new bool[Width * Height];
@@ -513,6 +528,61 @@ namespace wServer.realm.worlds
             summary.BossBox = new[] { b.X + 1, b.Y + 1, b.X + b.W - 2, b.Y + b.H - 2 };
             summary.Enemies = AddEnemies(map, layout, random, summary, v);
             return map;
+        }
+
+        private const int CoolRoomOdds = 7, CoolCorridorOdds = 11;
+
+        private static void Mark(bool[,] cells, Rect area)
+        {
+            for (int y = area.Y; y < area.Y + area.H; y++)
+                for (int x = area.X; x < area.X + area.W; x++)
+                    cells[x, y] = true;
+        }
+
+        private static void Streaks(Layout layout, bool[,] plain, bool[,] cool, LavaField field, out double spread, out double coherence)
+        {
+            var angles = new List<double>();
+            var scores = new List<double>();
+            var lava = new HashSet<int>();
+            foreach (Room room in layout.Rooms)
+            {
+                if (room.Piece != null) continue;
+                Rect r = room.Area;
+                lava.Clear();
+                for (int y = r.Y; y < r.Y + r.H; y++)
+                    for (int x = r.X; x < r.X + r.W; x++)
+                        if (plain[x, y] && !cool[x, y] && field.IsLava(x, y)) lava.Add(x << 16 | y);
+                if (lava.Count < 12) continue;
+                double best = -1;
+                int bestDeg = 0;
+                for (int deg = 0; deg < 180; deg += 5)
+                {
+                    double ux = Math.Cos(deg * Math.PI / 180), uy = Math.Sin(deg * Math.PI / 180);
+                    int hit = 0, tot = 0;
+                    foreach (int c in lava)
+                        for (int k = 2; k <= 4; k++)
+                        {
+                            int qx = (c >> 16) + (int)Math.Round(ux * k), qy = (c & 0xffff) + (int)Math.Round(uy * k);
+                            if (qx < r.X || qy < r.Y || qx >= r.X + r.W || qy >= r.Y + r.H || !plain[qx, qy]) continue;
+                            tot++;
+                            if (lava.Contains(qx << 16 | qy)) hit++;
+                        }
+                    double score = hit / (double)Math.Max(1, tot);
+                    if (score > best) { best = score; bestDeg = deg; }
+                }
+                angles.Add(bestDeg);
+                scores.Add(best);
+            }
+            spread = 0;
+            coherence = 1;
+            if (angles.Count == 0) return;
+            double cx = 0, sy = 0;
+            foreach (double a in angles) { cx += Math.Cos(2 * a * Math.PI / 180); sy += Math.Sin(2 * a * Math.PI / 180); }
+            double len = Math.Sqrt(cx * cx + sy * sy) / angles.Count;
+            spread = len < 1 ? Math.Sqrt(-2 * Math.Log(Math.Max(len, 1e-9))) * 180 / Math.PI / 2 : 0;
+            scores.Sort();
+            int n = scores.Count;
+            coherence = n % 2 == 1 ? scores[n / 2] : (scores[n / 2 - 1] + scores[n / 2]) / 2;
         }
 
         private static void Fill(string[,] ground, bool[,] plain, Rect area, bool round)
@@ -582,9 +652,9 @@ namespace wServer.realm.worlds
         {
             Rect a = corridor.Area;
             if (corridor.Vertical)
-                Walk(ground, a.X + 1 + random.Next(2), a.Y, a.X + 1 + random.Next(2), a.Y + a.H - 1, new Rect(a.X, a.Y, CorridorWidth - 1, a.H), 6, random);
+                Walk(ground, a.X + 1 + random.Next(2), a.Y, a.X + 1 + random.Next(2), a.Y + a.H - 1, new Rect(a.X, a.Y, CorridorWidth - 1, a.H), 6, random, true);
             else
-                Walk(ground, a.X, a.Y + 1 + random.Next(2), a.X + a.W - 1, a.Y + 1 + random.Next(2), new Rect(a.X, a.Y, a.W, CorridorWidth - 1), 6, random);
+                Walk(ground, a.X, a.Y + 1 + random.Next(2), a.X + a.W - 1, a.Y + 1 + random.Next(2), new Rect(a.X, a.Y, a.W, CorridorWidth - 1), 6, random, true);
         }
 
         private static void CrossRoom(string[,] ground, Room room, Random random)
@@ -599,16 +669,28 @@ namespace wServer.realm.worlds
                 Walk(ground, door[0], door[1], wx, wy, bounds, 2, random);
         }
 
-        private static void Walk(string[,] ground, int x, int y, int toX, int toY, Rect bounds, int wander, Random random)
+        private static void Walk(string[,] ground, int x, int y, int toX, int toY, Rect bounds, int wander, Random random, bool aroundLava = false)
         {
             Pave(ground, x, y, Math.Abs(toX - x) >= Math.Abs(toY - y));
             for (int steps = 0; x != toX || y != toY; steps++)
             {
                 int dx = toX - x, dy = toY - y;
                 bool mainX = Math.Abs(dx) >= Math.Abs(dy);
-                if (steps < 200 && random.Next(wander) == 0 && Math.Max(Math.Abs(dx), Math.Abs(dy)) > Math.Min(Math.Abs(dx), Math.Abs(dy)) + 1)
+                int dodge = 0;
+                if (aroundLava && steps < 200 && Math.Max(Math.Abs(dx), Math.Abs(dy)) > Math.Min(Math.Abs(dx), Math.Abs(dy)) + 1)
                 {
-                    int side = random.Next(2) == 0 ? -1 : 1;
+                    int ax = mainX ? x + Math.Sign(dx) : x, ay = mainX ? y : y + Math.Sign(dy);
+                    if (Hot(ground, ax, ay, mainX))
+                        foreach (int side in random.Next(2) == 0 ? new[] { -1, 1 } : new[] { 1, -1 })
+                        {
+                            int sx = mainX ? x : x + side, sy = mainX ? y + side : y;
+                            if (sx < bounds.X || sy < bounds.Y || sx >= bounds.X + bounds.W || sy >= bounds.Y + bounds.H) continue;
+                            if (!Hot(ground, mainX ? sx + Math.Sign(dx) : sx, mainX ? sy : sy + Math.Sign(dy), mainX)) { dodge = side; break; }
+                        }
+                }
+                if (dodge != 0 || (steps < 200 && random.Next(wander) == 0 && Math.Max(Math.Abs(dx), Math.Abs(dy)) > Math.Min(Math.Abs(dx), Math.Abs(dy)) + 1))
+                {
+                    int side = dodge != 0 ? dodge : random.Next(2) == 0 ? -1 : 1;
                     int sx = mainX ? x : x + side, sy = mainX ? y + side : y;
                     if (sx >= bounds.X && sy >= bounds.Y && sx < bounds.X + bounds.W && sy < bounds.Y + bounds.H)
                     {
@@ -623,6 +705,16 @@ namespace wServer.realm.worlds
                 else y += Math.Sign(dy);
                 Pave(ground, x, y, stepX);
             }
+        }
+
+        private static bool Hot(string[,] ground, int x, int y, bool alongX)
+        {
+            for (int k = 0; k < 2; k++)
+            {
+                int px = alongX ? x : x + k, py = alongX ? y + k : y;
+                if (px >= 0 && py >= 0 && px < Width && py < Height && ground[px, py] == Lava) return true;
+            }
+            return false;
         }
 
         private static void Pave(string[,] ground, int x, int y, bool alongX)
@@ -978,4 +1070,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

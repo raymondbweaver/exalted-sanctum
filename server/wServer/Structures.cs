@@ -248,7 +248,7 @@ namespace wServer
             for (int i = 0; i < ret.Stats.Length; i++)
             {
                 var type = (StatsType) rdr.ReadByte();
-                if (type == StatsType.Guild || type == StatsType.Name || type == StatsType.BackpackData || (type >= StatsType.InvData0 && type <= StatsType.InvData11) )
+                if (type == StatsType.Guild || type == StatsType.Name || type == StatsType.BackpackData || type == StatsType.DungeonModifiers || (type >= StatsType.InvData0 && type <= StatsType.InvData11) )
                     ret.Stats[i] = new KeyValuePair<StatsType, object>(type, rdr.ReadUTF());
                 else if (IsQuickSlot(type))
                     ret.Stats[i] = new KeyValuePair<StatsType, object>(type, new QuickSlotStat(rdr.ReadCompressed(), rdr.ReadCompressed()));
@@ -280,4 +280,4 @@ namespace wServer
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

@@ -56,6 +56,8 @@ namespace wServer.realm
         private static readonly long[] pauseUsSum = new long[3], pauseUsMax = new long[3];
         private static int stalls; private static long stallUsMax;
         private static int memLoadMax;
+        private const int HighMemoryLoad = 90;
+        private static DateTime lastMemoryWarn = DateTime.MinValue;
         [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
         private struct MemoryStatus { public uint Length, MemoryLoad; public ulong TotalPhys, AvailPhys, TotalPageFile, AvailPageFile, TotalVirtual, AvailVirtual, AvailExtendedVirtual; }
         [System.Runtime.InteropServices.DllImport("kernel32.dll")]
@@ -199,6 +201,11 @@ namespace wServer.realm
                 }
                 log.InfoFormat("[perf] tick lateness: {0} ticks, p50 {1:F1} ms, p99 {2:F1} ms, max {3:F1} ms, over {4} ms: {5}; fell behind: {6} | GC stops: {7} | other stops over 5 ms: {8} (longest {9:F1} ms) | PC memory load up to {10}%",
                     lateCount, pct(50), pct(99), lateMax / 1000.0, LateLimitMs, lateOver, fellBehindWindow, gc, st, stMax / 1000.0, mem);
+                if (mem >= HighMemoryLoad && DateTime.UtcNow - lastMemoryWarn > TimeSpan.FromMinutes(10))
+                {
+                    lastMemoryWarn = DateTime.UtcNow;
+                    log.WarnFormat("[perf] PC memory load reached {0}%: from {1}% every gen2 is a blocking one; keep the host under 85% under play (gc-report.ps1)", mem, HighMemoryLoad);
+                }
                 if (threadAllocated != null && processAllocatedAt >= 0 && processAllocated >= 0)
                 {
                     Func<long, double> mbs = b => b / seconds / (1 << 20);
@@ -237,4 +244,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

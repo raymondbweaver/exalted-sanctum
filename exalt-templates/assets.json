@@ -5637,6 +5637,12 @@
     "match": "bytes",
     "sha1": "9b34840cee0eb0b16b4cd1d387aa641a1fc7c85f"
    },
+   "client/Assets/StreamingAssets/UI/arrow_left.png": {
+    "kind": "sprite",
+    "name": "arrow_left",
+    "match": "bytes",
+    "sha1": "68cc69c7e23591195cccd2ae24ce43b6bd881183"
+   },
    "client/Assets/StreamingAssets/UI/arrow_merchant_green.png": {
     "kind": "sprite",
     "name": "arrow_merchant_green",
@@ -6189,6 +6195,12 @@
     "match": "bytes",
     "sha1": "4cab519ebc3fed31856a3d7a4b505ddc4b09bd29"
    },
+   "client/Assets/StreamingAssets/UI/icon_lock_with_bg_dungeonmods.png": {
+    "kind": "sprite",
+    "name": "icon_lock_with_bg_dungeonmods",
+    "match": "bytes",
+    "sha1": "08e218b7cdb2eed4b33cb768e8e436b6d19c8d1c"
+   },
    "client/Assets/StreamingAssets/UI/icon_menu.png": {
     "kind": "sprite",
     "name": "icon_menu",
@@ -6296,6 +6308,12 @@
     "name": "icon_unlock",
     "match": "bytes",
     "sha1": "11936ffda32ae79fbd9359d7ba1443cdb60f10ff"
+   },
+   "client/Assets/StreamingAssets/UI/icon_unlock_with_bg_dungeonmods.png": {
+    "kind": "sprite",
+    "name": "icon_unlock_with_bg_dungeonmods",
+    "match": "bytes",
+    "sha1": "343a16990e69e3f807a2977fc85ae5c6c8ec062e"
    },
    "client/Assets/StreamingAssets/UI/icon_unmute.png": {
     "kind": "sprite",
@@ -10357,11 +10375,11 @@
   ]
  },
  "data": {
-  "entries": 43578,
-  "from_client": 42757,
-  "overrides": 821,
-  "lines_from_client": 619184,
-  "lines_override": 19071,
+  "entries": 43576,
+  "from_client": 42764,
+  "overrides": 812,
+  "lines_from_client": 619212,
+  "lines_override": 19055,
   "files": [
    {
     "name": "exalt_abyss_ground.xml",
@@ -10433,7 +10451,7 @@
     "from_client": 11,
     "overrides": 6,
     "lines_from_client": 219,
-    "lines_override": 210
+    "lines_override": 214
    },
    {
     "name": "exalt_boss_gods_shots.xml",
@@ -10679,6 +10697,24 @@
     "lines_override": 8
    },
    {
+    "name": "exalt_dungeon_mod_rolls.xml",
+    "profile": "data/tails",
+    "entries": 0,
+    "from_client": 0,
+    "overrides": 0,
+    "lines_from_client": 0,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_dungeon_modifier_text.xml",
+    "profile": "data/tails",
+    "entries": 0,
+    "from_client": 0,
+    "overrides": 0,
+    "lines_from_client": 0,
+    "lines_override": 0
+   },
+   {
     "name": "exalt_dungeon_modifiers.xml",
     "profile": "data/tails",
     "entries": 0,
@@ -10799,19 +10835,19 @@
     "name": "exalt_encounters_new_objects.xml",
     "profile": "data/tails",
     "entries": 93,
-    "from_client": 87,
-    "overrides": 6,
-    "lines_from_client": 3718,
-    "lines_override": 767
+    "from_client": 86,
+    "overrides": 7,
+    "lines_from_client": 3702,
+    "lines_override": 783
    },
    {
     "name": "exalt_enemy_exp.xml",
     "profile": "data/tails",
     "entries": 463,
-    "from_client": 451,
-    "overrides": 12,
-    "lines_from_client": 451,
-    "lines_override": 12
+    "from_client": 459,
+    "overrides": 4,
+    "lines_from_client": 459,
+    "lines_override": 4
    },
    {
     "name": "exalt_enemy_realmscore.xml",
@@ -11420,10 +11456,10 @@
     "name": "exalt_legacy_heroic_abyss_objects.xml",
     "profile": "data/tails",
     "entries": 8,
-    "from_client": 7,
-    "overrides": 1,
-    "lines_from_client": 254,
-    "lines_override": 22
+    "from_client": 8,
+    "overrides": 0,
+    "lines_from_client": 276,
+    "lines_override": 0
    },
    {
     "name": "exalt_legacy_heroic_udl_objects.xml",
@@ -11869,10 +11905,19 @@
    {
     "name": "exalt_player_stats.xml",
     "profile": "data/tails",
-    "entries": 1716,
-    "from_client": 1716,
+    "entries": 1714,
+    "from_client": 1714,
     "overrides": 0,
-    "lines_from_client": 1716,
+    "lines_from_client": 1714,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_potion_rack.xml",
+    "profile": "data/tails",
+    "entries": 0,
+    "from_client": 0,
+    "overrides": 0,
+    "lines_from_client": 0,
     "lines_override": 0
    },
    {
@@ -12368,7 +12413,7 @@
     "from_client": 3,
     "overrides": 10,
     "lines_from_client": 24,
-    "lines_override": 257
+    "lines_override": 267
    },
    {
     "name": "exalt_realm_setpieces_objects.xml",
@@ -12444,7 +12489,7 @@
    },
    {
     "name": "exalt_shaitan_ground.xml",
-    "profile": "data/indent/norename",
+    "profile": "data/indent",
     "entries": 4,
     "from_client": 4,
     "overrides": 0,
@@ -12455,10 +12500,10 @@
     "name": "exalt_shaitan_objects.xml",
     "profile": "data/indent",
     "entries": 29,
-    "from_client": 27,
-    "overrides": 2,
-    "lines_from_client": 965,
-    "lines_override": 36
+    "from_client": 29,
+    "overrides": 0,
+    "lines_from_client": 1001,
+    "lines_override": 0
    },
    {
     "name": "exalt_shatters_rework_bridge_objects.xml",
@@ -12489,16 +12534,16 @@
    },
    {
     "name": "exalt_shatters_rework_live_objects.xml",
-    "profile": "data/tails/norename",
+    "profile": "data/tails",
     "entries": 49,
-    "from_client": 49,
-    "overrides": 0,
-    "lines_from_client": 2954,
-    "lines_override": 0
+    "from_client": 48,
+    "overrides": 1,
+    "lines_from_client": 2934,
+    "lines_override": 20
    },
    {
     "name": "exalt_shatters_rework_objects.xml",
-    "profile": "data/tails/norename",
+    "profile": "data/tails",
     "entries": 58,
     "from_client": 58,
     "overrides": 0,

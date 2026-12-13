@@ -29,11 +29,25 @@ namespace wServer.logic.behaviors
                         entity.Move(e.Host.X, e.Host.Y);
                         var portal = entity as Portal;
                         if (portal != null && !Portal.IsExit(portal.ObjectType))
-                            portal.Open(portal.Descriptor.TimeoutTime * 1000);
+                        {
+                            OpenDropped(portal);
+                        }
                         e.Host.Owner.EnterWorld(entity);
                     }
                 }
             };
+        }
+
+        internal static void OpenDropped(Portal portal)
+        {
+            portal.Open(portal.Descriptor.TimeoutTime * 1000);
+            portal.Modifiers = RollModifiers(portal.Manager.GameData, portal.Descriptor.DungeonName);
+        }
+
+        internal static db.DungeonModifiers RollModifiers(XmlData data, string dungeon)
+        {
+            if (!data.ModRolls.Rolls(dungeon)) return db.DungeonModifiers.None;
+            return db.DungeonModifiers.Parse(data.ModRolls.Roll(dungeon, Random.NextDouble), data);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -41,4 +55,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

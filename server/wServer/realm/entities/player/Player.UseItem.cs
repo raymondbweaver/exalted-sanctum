@@ -1143,7 +1143,14 @@ namespace wServer.realm.entities
                             int TimeoutTime = Manager.GameData.Portals[objType].TimeoutTime;
                             string DungeonName = Manager.GameData.Portals[objType].DungeonName;
 
-                            if (entity is Portal opened) opened.Open(TimeoutTime * 1000);
+                            if (entity is Portal opened)
+                            {
+                                opened.Open(TimeoutTime * 1000);
+                                if (data != null && !string.IsNullOrEmpty(data.DungeonMods))
+                                    opened.Modifiers = db.DungeonModifiers.Parse(data.DungeonMods, Manager.GameData);
+                                else if (!string.IsNullOrEmpty(eff.PredefinedDungeonMods))
+                                    opened.Modifiers = db.DungeonModifiers.Parse(db.DungeonModRolls.FromKey(eff.PredefinedDungeonMods), Manager.GameData);
+                            }
                             commands.BazaarKick.Opened(entity as Portal, this);
                             Owner.EnterWorld(entity);
                             portalOpened = true;
@@ -1402,4 +1409,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

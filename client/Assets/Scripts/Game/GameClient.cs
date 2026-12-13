@@ -1001,6 +1001,7 @@ namespace ExaltedSanctum.Game
                 case ForgeResultPacket fr: sidebar.SetForgeResult(fr); break;
                 case EnchantStatePacket es: sidebar.SetEnchantState(es); break;
                 case EnchantResultPacket er: sidebar.SetEnchantResult(er); break;
+                case KeyRefineResultPacket kr: sidebar.SetKeyRefineResult(kr); break;
                 case HatchPetPacket hp: sidebar.OnHatchPet(hp); break;
                 case ActivePetPacket ap: sidebar.ActivePetId = ap.InstanceId; break;
                 case PetYardUpdatePacket py: sidebar.OnPetYardUpdate(py); break;
@@ -2173,6 +2174,7 @@ namespace ExaltedSanctum.Game
                 sidebar.DrawHatchPopup();
                 sidebar.DrawPetScreens(me);
                 sidebar.DrawSkinRecyclePopup();
+                sidebar.DrawKeyRefinePopup(me);
                 sidebar.DrawChestChoicePopup();
                 sidebar.DrawInfoPopup();
                 sidebar.DrawAccountUnlockPopup(me);
@@ -2458,4 +2460,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

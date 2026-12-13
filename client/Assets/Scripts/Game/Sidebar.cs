@@ -358,7 +358,8 @@ namespace ExaltedSanctum.Game
                 {
                     bool shift = e.shift || Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
                     bool ctrl = e.control || Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
-                    if (ctrl && SwitchToFromBackpack(me, myPos, i)) dragSlot = -1;
+                    if (ctrl && OpenKeyRefine(i)) dragSlot = -1;
+                    else if (ctrl && SwitchToFromBackpack(me, myPos, i)) dragSlot = -1;
                     else if ((e.clickCount >= 2 && Options.Bool("contextualClick", true)) || shift) { if (!StorePotionOnClick(myPos, i)) ActivateSlot(i, myPos, shift); dragSlot = -1; }
                     else { dragSlot = i; dragItem = ItemAt(i); AudioManager.QuietClick = true; }
                     e.Use();
@@ -714,6 +715,8 @@ namespace ExaltedSanctum.Game
                 float b = Mathf.Round(r.width * ShinyBadgeSize);
                 GuiBatch.DrawTexture(new Rect(r.x + Mathf.Round(r.width * ShinyBadgeInset), r.y + Mathf.Round(r.width * ShinyBadgeInset), b, b), sheets.ShinyBadge, ScaleMode.StretchToFill);
             }
+            Color keyGrade;
+            if (r.width >= 30f && KeyGradeColour(custom, out keyGrade)) KeyCorner(r, keyGrade);
             if (info.Quantity > 0 && r.width >= 30f)
             {
                 float k = r.width / 48f;
@@ -906,7 +909,9 @@ namespace ExaltedSanctum.Game
             if (vaultSearching) { vaultSearching = false; vaultSearch = ""; return true; }
             if (upgradeOpen) { upgradeOpen = false; return true; }
             if (forgeUpgradeOpen) { forgeUpgradeOpen = false; return true; }
+            if (potionUpgradeOpen) { potionUpgradeOpen = false; return true; }
             if (recycleSlot >= 0) { recycleSlot = -1; return true; }
+            if (refineSlot >= 0) { CloseKeyRefine(); return true; }
             if (ritualOpen) { ritualOpen = false; return true; }
             if (forgeOpen) { forgeOpen = false; return true; }
             if (enchantOpen) { enchantOpen = false; return true; }
@@ -1026,6 +1031,7 @@ namespace ExaltedSanctum.Game
                     HudArt.Text(new Rect(8, Height - 21f - 32f, 184, 32), AccountLevels.PetYardLocked, 14f, Color.red, TextAnchor.MiddleCenter, HudArt.Look.Plain, 0f, FontStyle.Normal, true);
                 else if (PortalUsable(o)) { if (Button(button, "Enter", text, mouse, e, true)) Interact(); }
                 else HudArt.Text(button, o.Info.Locked ? "Locked" : "Full", 18f, Color.red, TextAnchor.MiddleCenter, HudArt.Look.Plain);
+                DrawPendingPortalTip();
             }
             else if (o.Info.Class == "Container")
             {
@@ -1040,7 +1046,7 @@ namespace ExaltedSanctum.Game
                 }
             }
             else if (o.Info.Class == "VaultContainer") DrawVaultPanel(y, text, mouse, e);
-            else if (o.Info.Class == "PremiumVaultContainer") DrawPotionPanel(y, text);
+            else if (o.Info.Class == "PremiumVaultContainer") DrawPotionPanel(y, mouse, e);
             else if (IsGiftChest(o.Info)) DrawGiftPanel(y);
             else if (o.Info.Class == "VaultForgeContainer") DrawForgeChestPanel(y, mouse, e);
             else if (o.Info.Class == "GuildRegister") DrawGuildRegister(me, y, centered, text, mouse, e);
@@ -1159,6 +1165,7 @@ namespace ExaltedSanctum.Game
             if (VaultOpen) DrawVaultWindow(mouse, e, text);
             else { upgradeOpen = vaultSearching = false; vaultSearch = ""; for (int n = 0; n < VaultMax; n++) slotRects[VaultFirst + n] = new Rect(-1000, -1000, 0, 0); }
             if (PotionOpen) DrawPotionWindow(me, myPos, mouse, e, text);
+            else potionUpgradeOpen = false;
             if (attrWindow && !VaultOpen) DrawAttrWindow(me, mouse, e, text);
             if (exaltWindow && !VaultOpen) DrawExaltWindow(me, mouse, e, text);
             if (petOverview && !VaultOpen) DrawPetOverview(me, mouse, e);
@@ -1242,4 +1249,4 @@ namespace ExaltedSanctum.Game
         public void Reset() { spent.Clear(); server = -1; }
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

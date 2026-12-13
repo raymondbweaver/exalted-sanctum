@@ -19,10 +19,10 @@
   <!--@exalt Enemy id="Basilisk" type="0x0dcf" from="forbiddenJungle" sha="de96f0ef" -->
   <!--@exalt Enemy id="Basilisk Baby" type="0x0dce" from="forbiddenJungle" sha="5a9bff78" -->
   <!--@exalt Enemy id="Beach Bum" type="0x0e55" from="encounters" sha="1f2ccacc" -->
-  <!--@exalt Enemy id="Beach Spectre" type="0x0e3d" from="encounters" sha="12bf6339" -->
+  <Enemy type="0x0e3d" id="Beach Spectre" exp="0" />
   <!--@exalt Enemy id="Beam Priest" type="0x0d2a" from="tombOfTheAncients" sha="06e1f568" -->
   <!--@exalt Enemy id="Beam Priestess" type="0x0d2b" from="tombOfTheAncients" sha="986b37c4" -->
-  <Enemy type="0x656" id="Beholder" exp="200" />
+  <!--@exalt Enemy id="Beholder" type="0x656" from="oldMountains" sha="c660ea2a" -->
   <!--@exalt Enemy id="Big Green Slime" type="0x020e" from="mid" sha="967013fe" -->
   <!--@exalt Enemy id="Big Yeti" type="0x0e58" from="iceCitadelObjects" sha="5bb3962c" -->
   <!--@exalt Enemy id="Bile of Oryx" type="0x0df1" from="oryxWineCellar" sha="c45115a2" -->
@@ -81,7 +81,7 @@
   <!--@exalt Enemy id="Demon Warg" type="0x622" from="mid" sha="721729cc" -->
   <!--@exalt Enemy id="Demon Warrior" type="0x66b" from="oldHeroes" sha="7a4f01bc" -->
   <!--@exalt Enemy id="Desert Werewolf" type="0x623" from="mid" sha="6a271762" -->
-  <Enemy type="0x091a" id="Djinn" exp="200" />
+  <!--@exalt Enemy id="Djinn" type="0x091a" from="oldMountains" sha="5da41aca" -->
   <!--@exalt Enemy id="Dr Terrible" type="0x0976" from="madLab" sha="73278700" -->
   <!--@exalt Enemy id="Dr Terrible Escaped Experiment" type="0x1e23" from="madLab" sha="8b30194d" -->
   <!--@exalt Enemy id="Dr Terrible Mini Bot" type="0x1e25" from="madLab" sha="4f6f7cf9" -->
@@ -104,7 +104,7 @@
   <!--@exalt Enemy id="Enraged Bunny" type="0x6c9" from="oldLow" sha="574a1f4e" -->
   <!--@exalt Enemy id="Ent" type="0x0921" from="oldHeroes" sha="68e82b3c" -->
   <!--@exalt Enemy id="Ent Ancient" type="0x091f" from="oldHeroes" sha="8a92e770" -->
-  <Enemy type="0x655" id="Ent God" exp="200" />
+  <!--@exalt Enemy id="Ent God" type="0x655" from="oldMountains" sha="e7102191" -->
   <!--@exalt Enemy id="Ent Sapling" type="0x0922" from="oldHeroes" sha="2f3d0454" -->
   <!--@exalt Enemy id="Escaped Experiment" type="0x0981" from="madLab" sha="d7b182a6" -->
   <!--@exalt Enemy id="F.E.R.A.L." type="0x099a" from="highTechTerrorObjects" sha="972f272f" -->
@@ -118,10 +118,10 @@
   <!--@exalt Enemy id="Flayer" type="0x647" from="high" sha="fa78e91c" -->
   <!--@exalt Enemy id="Flayer God" type="0x649" from="high" sha="c4e7b2f6" -->
   <!--@exalt Enemy id="Flayer Veteran" type="0x648" from="high" sha="319491eb" -->
-  <Enemy type="0x657" id="Flying Brain" exp="200" />
+  <!--@exalt Enemy id="Flying Brain" type="0x657" from="oldMountains" sha="4bd53aa8" -->
   <!--@exalt Enemy id="Forest Nymph" type="0x6d1" from="oldLow" sha="3c4f8034" -->
   <!--@exalt Enemy id="Ghost Archer" type="0x662" from="oldHeroes" sha="c0247526" -->
-  <Enemy type="0x659" id="Ghost God" exp="200" />
+  <!--@exalt Enemy id="Ghost God" type="0x659" from="oldMountains" sha="11444143" -->
   <!--@exalt Enemy id="Ghost King" type="0x0928" from="oldHeroes" sha="64009371" -->
   <!--@exalt Enemy id="Ghost Knight" type="0x667" from="oldHeroes" sha="ed034fcd" -->
   <!--@exalt Enemy id="Ghost Lanturn Off" type="0x0e35" from="ghostShip" sha="59335e36" -->
@@ -226,7 +226,7 @@
   <!--@exalt Enemy id="Large Ghost" type="0x092c" from="oldHeroes" sha="c1556620" -->
   <!--@exalt Enemy id="Left Horizontal Trap" type="0x0958" from="high" sha="858f4f12" -->
   <!--@exalt Enemy id="Lesser Bald Vampire" type="0x172c" from="manorOfTheImmortals" sha="a6b3ec0f" -->
-  <Enemy type="0x6d8" id="Leviathan" exp="600" />
+  <!--@exalt Enemy id="Leviathan" type="0x6d8" from="oldMountains" sha="3ac021a1" -->
   <!--@exalt Enemy id="Lich" type="0x091b" from="oldHeroes" sha="ca9cf58a" -->
   <!--@exalt Enemy id="Lil Feratu" type="0x1738" from="manorOfTheImmortals" sha="f610616c" -->
   <!--@exalt Enemy id="Lil Sumo" type="0x7F01" from="oldLow" sha="329288e6" -->
@@ -245,7 +245,7 @@
   <!--@exalt Enemy id="Mask Warrior" type="0x0dd1" from="forbiddenJungle" sha="e529bc77" -->
   <!--@exalt Enemy id="Masked Party God" type="0x0e56" from="encounters" sha="b46fd1d0" -->
   <!--@exalt Enemy id="Medium Ghost" type="0x092b" from="oldHeroes" sha="7cd7063e" -->
-  <Enemy type="0x654" id="Medusa" exp="200" />
+  <!--@exalt Enemy id="Medusa" type="0x654" from="oldMountains" sha="783b7512" -->
   <!--@exalt Enemy id="MegaRototo" type="0xfd79" from="candyLand" sha="ff074d8f" -->
   <!--@exalt Enemy id="Metal Golem" type="0x62d" from="mid" sha="83a783a3" -->
   <!--@exalt Enemy id="Mini Bot" type="0x0979" from="madLab" sha="c818179c" -->
@@ -395,7 +395,7 @@
   <!--@exalt Enemy id="Skeleton Swordsman" type="0x65b" from="oldHeroes" sha="086076f6" -->
   <!--@exalt Enemy id="Skeleton Veteran" type="0x65c" from="oldHeroes" sha="b5a23851" -->
   <!--@exalt Enemy id="Skull Shrine" type="0x0d56" from="encounters" sha="f61566b8" -->
-  <Enemy type="0x658" id="Slime God" exp="200" />
+  <!--@exalt Enemy id="Slime God" type="0x658" from="oldMountains" sha="c6019451" -->
   <!--@exalt Enemy id="Sludget" type="0x0951" from="mid" sha="d355d6f6" -->
   <!--@exalt Enemy id="Small Ghost" type="0x092a" from="oldHeroes" sha="6dad7fff" -->
   <!--@exalt Enemy id="Snake" type="0x602" from="shore" sha="be6329d8" -->
@@ -410,8 +410,8 @@
   <!--@exalt Enemy id="Sphinx Artifact 3" type="0x0d1e" from="tombOfTheAncients" sha="9d6fd597" -->
   <!--@exalt Enemy id="Spider Egg Sac" type="0x21b" from="spiderDenObjects" sha="3bab4127" -->
   <!--@exalt Enemy id="Spoiled Creampuff" type="0xfd75" from="candyLand" sha="3aeeb411" -->
-  <Enemy type="0x653" id="Sprite Child" exp="20" />
-  <Enemy type="0x652" id="Sprite God" exp="200" />
+  <!--@exalt Enemy id="Sprite Child" type="0x653" from="oldMountains" sha="7798b834" -->
+  <!--@exalt Enemy id="Sprite God" type="0x652" from="oldMountains" sha="92e4e84c" -->
   <!--@exalt Enemy id="Stheno Pet" type="0x0918" from="snakePit" sha="cd02008d" -->
   <!--@exalt Enemy id="Stheno Swarm" type="0x0919" from="snakePit" sha="1ecf89fb" -->
   <!--@exalt Enemy id="Stheno the Snake Queen" type="0x0917" from="snakePit" sha="9044bb6a" -->
@@ -446,14 +446,14 @@
   <!--@exalt Enemy id="Violent Spirit" type="0x0e3a" from="ghostShip" sha="1d427c0f" -->
   <!--@exalt Enemy id="Warrior Wasp" type="0x0949" from="mid" sha="b704b87b" -->
   <!--@exalt Enemy id="Wasp Queen" type="0x0947" from="mid" sha="67faa5db" -->
-  <!--@exalt Enemy id="Water Mine" type="0x0e4f" from="encounters" sha="3ec0d25d" -->
-  <!--@exalt Enemy id="Water Mine Path" type="0x0e4e" from="encounters" sha="81c343d8" -->
+  <Enemy type="0x0e4f" id="Water Mine" exp="0" />
+  <Enemy type="0x0e4e" id="Water Mine Path" exp="0" />
   <!--@exalt Enemy id="Wereleopard" type="0x636" from="mid" sha="c4b5348c" -->
   <!--@exalt Enemy id="Werelion" type="0x637" from="mid" sha="4cdd8811" -->
   <!--@exalt Enemy id="Werepanther" type="0x639" from="mid" sha="625099db" -->
   <!--@exalt Enemy id="Weretiger" type="0x635" from="mid" sha="6e94399b" -->
   <!--@exalt Enemy id="Whirlpool" type="0x0d63" from="encounters" sha="8bc45fc3" -->
-  <Enemy type="0x651" id="White Demon" exp="200" />
+  <!--@exalt Enemy id="White Demon" type="0x651" from="oldMountains" sha="3fe11107" -->
   <!--@exalt Enemy id="White Dragon Whelp" type="0x0207" from="high" sha="decb13b9" -->
   <!--@exalt Enemy id="White Moon" type="0x1742" from="oryxChamber" sha="5fc27d5b" -->
   <!--@exalt Enemy id="White Planet" type="0x1743" from="oryxChamber" sha="1f710569" -->
@@ -464,4 +464,4 @@
   <!--@exalt Enemy id="Zombie Pirate Jr" type="0x0e42" from="ghostShip" sha="33d1678a" -->
   <!--@exalt Enemy id="Zombie Pirate Sr" type="0x0e43" from="ghostShip" sha="99930f69" -->
 </EnemyExp>
-<!-- Last modified by raymond at 11:23 AM EST December 11th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

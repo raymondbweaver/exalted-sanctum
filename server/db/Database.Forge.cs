@@ -120,12 +120,30 @@ namespace db
             using (var cmd = CreateQuery())
             {
                 cmd.CommandText = "INSERT INTO forgechest(accId, slots, items, datas) VALUES(@accId, @slots, @items, @datas) " +
-                                  "ON DUPLICATE KEY UPDATE slots=@slots, items=@items, datas=@datas;";
+                                  "ON DUPLICATE KEY UPDATE slots=GREATEST(slots, @slots), items=@items, datas=@datas;";
                 cmd.Parameters.AddWithValue("@accId", accId);
                 cmd.Parameters.AddWithValue("@slots", items.Length);
                 cmd.Parameters.AddWithValue("@items", string.Join(",", items));
                 cmd.Parameters.AddWithValue("@datas", ItemDataList.GetJson(datas));
                 cmd.ExecuteNonQuery();
+            }
+        }
+
+        public int UpgradeForgeChest(int accId, int price, int from, int to)
+        {
+            EnsureForgeTable();
+            using (var tx = BeginTransaction())
+            using (var cmd = CreateQuery())
+            {
+                cmd.Transaction = tx;
+                cmd.Parameters.AddWithValue("@accId", accId);
+                cmd.Parameters.AddWithValue("@items", string.Join(",", Enumerable.Repeat(-1, from)));
+                cmd.Parameters.AddWithValue("@datas", ItemDataList.GetJson(new ItemData[from]));
+                cmd.Parameters.AddWithValue("@from", from);
+                cmd.Parameters.AddWithValue("@to", to);
+                cmd.Parameters.AddWithValue("@price", price);
+                return GrowAndSpend(tx, cmd, "INSERT IGNORE INTO forgechest(accId, slots, items, datas) VALUES(@accId, @from, @items, @datas);",
+                    "UPDATE forgechest SET slots=@to WHERE accId=@accId AND slots=@from;");
             }
         }
 
@@ -147,4 +165,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

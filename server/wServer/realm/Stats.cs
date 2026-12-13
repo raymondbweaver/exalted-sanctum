@@ -125,6 +125,7 @@ namespace wServer.realm
         PortalLifetime = 127,
         PresentationStyle = 125,
         PresentationStyleTime = 126,
+        DungeonModifiers = 121,
         PortalDifficulty = 122,
         PowerLevel = 124,
         RealmScore = 200,
@@ -172,4 +173,4 @@ namespace wServer.realm
         Backpack15 = 146
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

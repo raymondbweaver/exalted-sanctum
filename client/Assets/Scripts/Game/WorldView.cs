@@ -30,6 +30,7 @@ namespace ExaltedSanctum.Game
         public int ShownStyle;
         public int StyleAlt = -1;
         public string StyleArcane;
+        public string DungeonMods;
         public bool StyleOffMap;
         public AnimDef StyleAnim;
         public int StyleAnimPlays;
@@ -1771,6 +1772,7 @@ namespace ExaltedSanctum.Game
                     if (v.Type == StatsType.Name) o.Name = v.Str;
                     else if (v.Type == StatsType.InvData9 && o.Info != null && o.Info.Class == "Pet") o.Name = v.Str;
                     else if (v.Type == StatsType.Guild) o.Guild = v.Str ?? "";
+                    else if (v.Type == StatsType.DungeonModifiers) o.DungeonMods = v.Str;
                     else if (v.Type >= StatsType.InvData0 && v.Type <= StatsType.InvData11)
                     {
                         int slot = v.Type - StatsType.InvData0;
@@ -2651,4 +2653,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

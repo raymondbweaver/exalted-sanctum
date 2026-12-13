@@ -136,7 +136,7 @@ server's `server.log`.
 To stop everything:
 
 ```powershell
-.\scripts\stop-servers.ps1
+.\scripts\stop-servers.ps1 -Set 0
 ```
 
 ## 8. Build the client
@@ -294,7 +294,7 @@ The server is written to be played over the internet, and these are the rules it
 ## Updating
 
 ```powershell
-.\scripts\stop-servers.ps1
+.\scripts\stop-servers.ps1 -Set 0
 git pull
 .\scripts\build-server.ps1
 .\scripts\start-servers.ps1

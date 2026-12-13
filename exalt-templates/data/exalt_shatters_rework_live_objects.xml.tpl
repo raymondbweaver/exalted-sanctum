@@ -23,18 +23,37 @@
   <!--@exalt Object id="Shatters Stone Gargoyle" type="0x80ff" from="theShattersObjects" sha="ef0f791f" -->
   <!--@exalt Object id="Shatters Void Phantasm" type="0x82a5" from="theShattersObjects" sha="59db1888" -->
   <!--@exalt Object id="Shatters Bridge Horizontal Wall S" type="0xb655" from="theShattersObjects" sha="85bad237" -->
-  <!--@exalt Object id="Shatters Bridge Horizontal Bridge S" type="0xb65c" from="theShattersObjects" sha="f3b4ce3c" -->
+  <!--@exalt Object id="Shatters Bridge Horizontal Bridge S" type="0xb65c" from="theShattersObjects" sha="717ebb52" -->
   <!--@exalt Object id="Shatters Bridge Vertical Wall S" type="0xb656" from="theShattersObjects" sha="da411a06" -->
-  <!--@exalt Object id="Shatters Bridge Vertical Barrier S" type="0xb65d" from="theShattersObjects" sha="01248f84" -->
-  <!--@exalt Object id="Shatters Bridge Vertical Particle S" type="0xb65e" from="theShattersObjects" sha="67bfcc3d" -->
-  <!--@exalt Object id="Shatters Bridge Vertical Particle Mini S" type="0x837c" from="theShattersObjects" sha="738f9a11" -->
+  <!--@exalt Object id="Shatters Bridge Vertical Barrier S" type="0xb65d" from="theShattersObjects" sha="17c1f444" -->
+  <!--@exalt Object id="Shatters Bridge Vertical Particle S" type="0xb65e" from="theShattersObjects" sha="e51ffb68" -->
+  <!--@exalt Object id="Shatters Bridge Vertical Particle Mini S" type="0x837c" from="theShattersObjects" sha="08fee983" -->
   <!--@exalt Object id="Shatters Obelisk Claymore Summoner" type="0xb659" from="theShattersObjects" sha="f1494761" -->
   <!--@exalt Object id="Shatters Sentinel Claymore Summoner" type="0xb660" from="theShattersObjects" sha="97a5b3df" -->
   <!--@exalt Object id="Shatters Sentinel Claymore Summoner Long" type="0xb65f" from="theShattersObjects" sha="87c28035" -->
   <!--@exalt Object id="Shatters Bridge Center Anchor" type="0xb65b" from="theShattersObjects" sha="7d9a39dd" -->
   <!--@exalt Object id="Shatters Generator TL" type="0x811e" from="theShattersObjects" sha="3fffff77" -->
   <!--@exalt Object id="Shatters Village Switch" type="0x717e" from="theShattersObjects" sha="fe2c2cbd" -->
-  <!--@exalt Object id="Shatters Switch Revealer" type="0x734b" from="theShattersObjects" sha="ab931a22" -->
+  <Object type="0x734b" id="Shatters Switch Revealer">
+      <Class>Character</Class>
+      <Enemy />
+      <Texture>
+        <File>lofiEnvironment</File>
+        <Index>0xa4</Index>
+      </Texture>
+      <Size>0</Size>
+      <ShadowSize>0</ShadowSize>
+      <Color>0xE56DFF</Color>
+      <Invincible />
+      <Projectile id="0">
+        <ObjectId>Cardgage Curse</ObjectId>
+        <Damage>1</Damage>
+        <Speed>0</Speed>
+        <Size>0</Size>
+        <LifetimeMS>0</LifetimeMS>
+      </Projectile>
+      <Labels>ENEMY,SHATTERS</Labels>
+    </Object>
   <!--@exalt Object id="Shatters Bridge Warp" type="0x717b" from="theShattersObjects" sha="e58920df" -->
   <!--@exalt Object id="Shatters Bridge Warp Point" type="0x728e" from="theShattersObjects" sha="f3c016ad" -->
   <!--@exalt Object id="Shatters Bridge Warp Point Active" type="0x733a" from="theShattersObjects" sha="7fdb6f0d" -->
@@ -49,4 +68,4 @@
   <!--@exalt Object id="Shatters Accursed Raven Flock" type="0x829d" from="theShattersObjects" sha="0ea055cc" -->
   <!--@exalt Object id="Shatters Accursed Mrunibro" type="0x829c" from="theShattersObjects" sha="3f1df8eb" -->
 </Objects>
-<!-- Last modified by raymond at 1:04 AM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

@@ -38,8 +38,32 @@ namespace wServer.realm
             public ushort PortalType;
         }
 
-        private static readonly object sync = new object();
+        private static readonly object sync = new object(), edit = new object();
         private static Dictionary<string, Live> live;
+
+        private static readonly string[] None = new string[0], Pads = { "Realm Portals" };
+        private static readonly Dictionary<string, string[]> Replaceable = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase)
+        {
+            { "Nexus", Pads }, { "Winter Nexus", Pads },
+            { "Vault", new[] { "Vault", "Potion Chest", "Gifting Chest", "Forge Chest" } },
+            { "Arena", None }, { "Beachzone", None }, { "Cloth Bazaar", None }, { "Cnidarian Reef", None }, { "Daily Quest Room", None },
+            { "Guild Hall", None }, { "Guild Hall 2", None }, { "Guild Hall 3", None }, { "Guild Hall 4", None }, { "Haunted Cemetery", None },
+            { "Hidden Interregnum", None }, { "Kitchen", None }, { "Lair of Draconis", None }, { "Lair of Shaitan", None },
+            { "Legacy Heroic Abyss of Demons", None }, { "Legacy Heroic Undead Lair", None }, { "Legacy Shatters", None },
+            { "Moonlight Village", None }, { "Oryx Mania Sanctuary", None }, { "Oryx's Castle", None }, { "Oryx's Chamber", None },
+            { "Oryx's Sanctuary", None }, { "Pet Yard", None }, { "Puppet Master's Encore", None }, { "Secluded Thicket", None },
+            { "The Crawling Depths", None }, { "The Inner Workings", None }, { "The Machine", None }, { "The Shatters", None },
+            { "The Tavern", None }, { "The Void", None }, { "Tomb of the Ancients", None }, { "Treasure Room", None }, { "Wine Cellar", None }
+        };
+
+        private static readonly string[] NexusPortals = { "Vault Portal", "Guild Hall Portal", "Cloth Bazaar Portal", "Pet Yard Portal", "Daily Quest Portal" };
+
+        private static bool IsNexus(Live entry)
+        {
+            return entry != null && string.Equals(entry.Reg.Replaces, "Nexus", StringComparison.OrdinalIgnoreCase);
+        }
+
+        public static bool CanBeReplaced(string worldName) { return worldName != null && Replaceable.ContainsKey(worldName); }
 
         public static string LiveFolder { get { return Path.Combine(MapStore.EditorFolder, "live"); } }
         public static string HistoryFolder { get { return Path.Combine(LiveFolder, "history"); } }
@@ -67,7 +91,19 @@ namespace wServer.realm
                 string refusal = PortalRefusal(manager, reg.Portal, mapName);
                 if (refusal != null) errors.Add(refusal);
             }
-            if (replaces && (reg.Replaces == "Editor" || reg.Replaces.Length > 40)) errors.Add("replaces: the Name of a built-in world, such as Nexus or Vault");
+            if (replaces && !CanBeReplaced(reg.Replaces))
+                errors.Add("replaces: \"" + reg.Replaces + "\" is not a world a map can replace; the worlds are: " + string.Join(", ", Replaceable.Keys));
+            else if (replaces)
+            {
+                Live other;
+                lock (sync)
+                {
+                    other = Loaded(manager).Values.FirstOrDefault(l => string.Equals(l.Reg.Replaces, reg.Replaces, StringComparison.OrdinalIgnoreCase) &&
+                        !string.Equals(l.Map, mapName, StringComparison.OrdinalIgnoreCase));
+                }
+                if (other != null)
+                    errors.Add("replaces: the live map " + other.Map + " already replaces the " + reg.Replaces + "; /rollback " + other.Map + " first, or save this one under that name");
+            }
             if (reg.Capacity < 1 || reg.Capacity > RealmManager.MaxInRealm) errors.Add("capacity: 1 to " + RealmManager.MaxInRealm + " players");
             if (reg.Lifetime < 0 || reg.Lifetime > MapRegistration.MaxLifetime) errors.Add("lifetime: 0 to " + MapRegistration.MaxLifetime + " seconds");
             if (map == null) return errors;
@@ -75,8 +111,12 @@ namespace wServer.realm
             var catalog = MapStore.Catalog(manager);
             var issues = JmValidator.Check(map, catalog);
             errors.AddRange(issues.Where(i => i.IsError || i.Message == JmValidator.NoSpawn).Select(i => i.ToString()));
-            if (replaces && string.Equals(reg.Replaces, "Nexus", StringComparison.OrdinalIgnoreCase) && !map.Region.Any(r => r == "Realm Portals"))
-                errors.Add("A Nexus needs a Realm Portals region: the realm portals stand on it");
+            string[] needs;
+            if (replaces && Replaceable.TryGetValue(reg.Replaces, out needs))
+                foreach (var region in needs.Where(n => !map.Region.Any(r => r != null && r.Replace('_', ' ') == n)))
+                    errors.Add("A " + reg.Replaces + " needs a " + region + " region");
+            if (replaces && string.Equals(reg.Replaces, "Nexus", StringComparison.OrdinalIgnoreCase) && !issues.Any(i => i.IsError))
+                errors.AddRange(NexusLacks(map, catalog));
             if (hasPortal && !issues.Any(i => i.IsError))
             {
                 string path = ExitPath(manager, map, catalog);
@@ -107,18 +147,24 @@ namespace wServer.realm
             var exitIds = new HashSet<string>(manager.GameData.IdToObjectType.Where(p => Portal.IsExit(p.Value) || p.Value == GateOfDeparture).Select(p => p.Key),
                 StringComparer.OrdinalIgnoreCase);
             var exits = new List<int>();
+            for (int i = 0; i < map.Width * map.Height; i++)
+                if (map.Object[i] != null && exitIds.Contains(map.Object[i])) exits.Add(i);
+            if (exits.Count == 0) return "A dungeon needs an exit: place a Portal of Cowardice or a Realm Portal";
+            var seen = FromSpawn(map, catalog);
+            if (exits.Any(e => Reached(map, seen, e))) return null;
+            int first = exits[0];
+            return "No walkable path from the Spawn to an exit (the first exit is at " + first % map.Width + "," + first / map.Width + ")";
+        }
+
+        private static bool[] FromSpawn(JmMap map, JmCatalog catalog)
+        {
             var queue = new Queue<int>();
             var seen = new bool[map.Width * map.Height];
             for (int i = 0; i < seen.Length; i++)
-            {
-                if (map.Object[i] != null && exitIds.Contains(map.Object[i])) exits.Add(i);
                 if (map.Region[i] == "Spawn" && Walkable(map, catalog, i)) { seen[i] = true; queue.Enqueue(i); }
-            }
-            if (exits.Count == 0) return "A dungeon needs an exit: place a Portal of Cowardice or a Realm Portal";
             while (queue.Count > 0)
             {
                 int i = queue.Dequeue(), x = i % map.Width, y = i / map.Width;
-                if (exits.Any(e => Math.Abs(e % map.Width - x) <= 1 && Math.Abs(e / map.Width - y) <= 1)) return null;
                 for (int d = 0; d < 4; d++)
                 {
                     int nx = x + StepX[d], ny = y + StepY[d];
@@ -129,8 +175,34 @@ namespace wServer.realm
                     queue.Enqueue(n);
                 }
             }
-            int first = exits[0];
-            return "No walkable path from the Spawn to an exit (the first exit is at " + first % map.Width + "," + first / map.Width + ")";
+            return seen;
+        }
+
+        private static bool Reached(JmMap map, bool[] seen, int i)
+        {
+            int x = i % map.Width, y = i / map.Width;
+            for (int dy = -1; dy <= 1; dy++)
+                for (int dx = -1; dx <= 1; dx++)
+                    if (map.Contains(x + dx, y + dy) && seen[map.Index(x + dx, y + dy)]) return true;
+            return false;
+        }
+
+        private static List<string> NexusLacks(JmMap map, JmCatalog catalog)
+        {
+            var lacks = new List<string>();
+            var seen = FromSpawn(map, catalog);
+            var tiles = Enumerable.Range(0, map.Width * map.Height).ToList();
+            var pads = tiles.Where(i => map.Region[i] != null && map.Region[i].Replace('_', ' ') == "Realm Portals").ToList();
+            int wanted = RealmPortalMonitor.WantedRealms(), reached = pads.Count(i => Reached(map, seen, i));
+            if (pads.Count > 0 && reached < wanted)
+                lacks.Add("A Nexus needs " + wanted + " Realm Portals tiles that can be walked to, one for each realm kept open; this has " + reached);
+            foreach (var portal in NexusPortals)
+            {
+                var placed = tiles.Where(i => map.Object[i] == portal).ToList();
+                if (placed.Count == 0) lacks.Add("A Nexus needs a " + portal);
+                else if (!placed.Any(i => Reached(map, seen, i))) lacks.Add("The " + portal + " cannot be walked to from the Spawn");
+            }
+            return lacks;
         }
 
         private static bool Walkable(JmMap map, JmCatalog catalog, int i)
@@ -197,60 +269,200 @@ namespace wServer.realm
         {
             ok = false;
             if (map == null || !MapStore.ValidName.IsMatch(map)) return "A map name has only letters, digits, - and _.";
-            List<string> errors;
-            var entry = Prepare(manager, map, MapStore.PathOf(map), RegistrationPath(map), out errors);
-            if (entry == null) return "Not promoted: " + string.Join("; ", errors);
-            lock (sync)
+            lock (edit)
             {
-                Loaded(manager);
-                Directory.CreateDirectory(HistoryFolder);
-                string liveMap = Path.Combine(LiveFolder, map + ".jm"), liveReg = Path.Combine(LiveFolder, map + ".reg.json");
-                if (File.Exists(liveMap))
+                List<string> errors;
+                var entry = Prepare(manager, map, MapStore.PathOf(map), RegistrationPath(map), out errors);
+                if (entry == null) return "Not promoted: " + string.Join("; ", errors);
+                Live before;
+                lock (sync) Loaded(manager).TryGetValue(map, out before);
+                Nexus nexus = null;
+                using var pending = new PendingNexus();
+                if (IsNexus(entry) || IsNexus(before))
                 {
-                    string stamp = DateTime.UtcNow.ToString("yyyyMMddHHmmssfff", CultureInfo.InvariantCulture);
-                    File.Move(liveMap, Path.Combine(HistoryFolder, map + "." + stamp + ".jm"));
-                    if (File.Exists(liveReg)) File.Move(liveReg, Path.Combine(HistoryFolder, map + "." + stamp + ".reg.json"));
+                    string why;
+                    pending.Nexus = nexus = BuildNexus(manager, IsNexus(entry) ? entry : null, out why);
+                    if (nexus == null) return "Not promoted: " + why;
                 }
-                File.WriteAllText(liveMap + ".tmp", entry.Json);
-                File.Move(liveMap + ".tmp", liveMap, true);
-                File.WriteAllText(liveReg, WriteRegistration(entry.Reg));
-                foreach (var old in Versions(map).Skip(KeepVersions)) DeleteVersion(map, old);
-                live[map] = entry;
+                string stamp = DateTime.UtcNow.ToString("yyyyMMddHHmmssfff", CultureInfo.InvariantCulture);
+                try
+                {
+                    Directory.CreateDirectory(HistoryFolder);
+                    ReplacePair(map, entry, VersionPath(map, stamp, ".jm"), VersionPath(map, stamp, ".reg.json"));
+                }
+                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+                {
+                    log.Error("Could not write the live pair of " + map, e);
+                    return "Not promoted: the new version could not be written (" + e.Message + "); " + StillLive(map);
+                }
+                lock (sync) live[map] = entry;
+                pending.HandTo(manager);
+                try { foreach (var old in Versions(map).Skip(KeepVersions)) DeleteVersion(map, old); }
+                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { log.Warn("Could not prune the old versions of " + map, e); }
+                ok = true;
+                if (nexus != null)
+                    return map + " is live as " + entry.Reg.World + (IsNexus(entry) ? ": it is the Nexus now" : ": the built-in Nexus is back") +
+                        ", and whoever stood in the old one is being moved there";
+                return map + " is live as " + entry.Reg.World + (entry.PortalType != 0 ? ": /mapportal " + map + " opens its portal" :
+                    " (it replaces " + entry.Reg.Replaces + "'s map in every " + entry.Reg.Replaces + " opened from now on; one open since the server started keeps its map until a restart)");
             }
+        }
+
+        private static Nexus BuildNexus(RealmManager manager, Live entry, out string why)
+        {
+            why = null;
+            try { return manager.BuildNexus(entry == null ? null : entry.Wmap); }
+            catch (Exception e)
+            {
+                log.Error("A Nexus could not be built" + (entry == null ? "" : " from " + entry.Map), e);
+                why = "the Nexus could not be built from it (" + e.Message + "); the Nexus stays as it is";
+                return null;
+            }
+        }
+
+        private sealed class PendingNexus : IDisposable
+        {
+            public Nexus Nexus;
+            private bool handed;
+
+            public void HandTo(RealmManager manager)
+            {
+                if (Nexus == null) return;
+                manager.ReplaceNexus(Nexus);
+                handed = true;
+            }
+
+            public void Dispose()
+            {
+                if (!handed) Nexus?.Dispose();
+            }
+        }
+
+        private static string TakeOut(RealmManager manager, string map, Live before, string because, out bool ok)
+        {
+            ok = false;
+            Nexus nexus = null;
+            using var pending = new PendingNexus();
+            if (IsNexus(before))
+            {
+                string why;
+                pending.Nexus = nexus = BuildNexus(manager, null, out why);
+                if (nexus == null) return "Not rolled back: " + why;
+            }
+            string liveMap = Path.Combine(LiveFolder, map + ".jm"), liveReg = Path.Combine(LiveFolder, map + ".reg.json");
+            try
+            {
+                Directory.CreateDirectory(HistoryFolder);
+                if (File.Exists(liveMap)) File.Copy(liveMap, VersionPath(map, "removed", ".jm"), true);
+                if (File.Exists(liveReg)) File.Copy(liveReg, VersionPath(map, "removed", ".reg.json"), true);
+                File.Delete(liveMap);
+            }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                log.Warn("Could not take " + map + " out of the game", e);
+                return "Not rolled back: " + map + " could not be taken out (" + e.Message + "); " + StillLive(map);
+            }
+            TryDelete(liveReg);
+            lock (sync) live.Remove(map);
+            pending.HandTo(manager);
             ok = true;
-            return map + " is live as " + entry.Reg.World + (entry.PortalType != 0 ? ": /mapportal " + map + " opens its portal" :
-                " (it replaces " + entry.Reg.Replaces + "'s map in every " + entry.Reg.Replaces + " opened from now on; one open since the server started keeps its map until a restart)");
+            return map + " is out of the game: " + because +
+                (nexus != null ? " The built-in Nexus is back, and whoever stood in the old one is being moved there." : "");
         }
 
         public static string Rollback(RealmManager manager, string map, out bool ok)
         {
             ok = false;
             if (map == null || !MapStore.ValidName.IsMatch(map)) return "A map name has only letters, digits, - and _.";
-            lock (sync)
+            lock (edit)
             {
-                Loaded(manager);
                 string liveMap = Path.Combine(LiveFolder, map + ".jm"), liveReg = Path.Combine(LiveFolder, map + ".reg.json");
-                var stamp = Versions(map).FirstOrDefault();
-                if (stamp == null)
+                Live before;
+                lock (sync) Loaded(manager).TryGetValue(map, out before);
+                var stamps = Versions(map);
+                if (stamps.Count == 0)
                 {
-                    if (!File.Exists(liveMap) && !live.ContainsKey(map)) return map + " is not live and has no kept version.";
-                    File.Delete(liveMap);
-                    File.Delete(liveReg);
-                    live.Remove(map);
-                    ok = true;
-                    return map + " is out of the game: no version was kept before it.";
+                    if (before == null && !File.Exists(liveMap)) return map + " is not live and has no kept version.";
+                    return TakeOut(manager, map, before, "no version was kept before it.", out ok);
                 }
-                string oldMap = Path.Combine(HistoryFolder, map + "." + stamp + ".jm"), oldReg = Path.Combine(HistoryFolder, map + "." + stamp + ".reg.json");
-                List<string> errors;
-                var entry = Prepare(manager, map, oldMap, oldReg, out errors);
-                if (entry == null) return "The kept version of " + stamp + " cannot go live (" + string.Join("; ", errors) + "); nothing changed.";
-                File.Copy(oldMap, liveMap, true);
-                File.Copy(oldReg, liveReg, true);
-                DeleteVersion(map, stamp);
-                live[map] = entry;
-                ok = true;
-                return map + " is back to the version of " + stamp + " UTC, live as " + entry.Reg.World + ".";
+                var skipped = new List<string>();
+                foreach (var stamp in stamps)
+                {
+                    List<string> errors;
+                    var entry = Prepare(manager, map, VersionPath(map, stamp, ".jm"), VersionPath(map, stamp, ".reg.json"), out errors);
+                    if (entry == null) { skipped.Add(stamp + " (" + string.Join("; ", errors) + ")"); continue; }
+                    Nexus nexus = null;
+                    using var pending = new PendingNexus();
+                    if (IsNexus(entry) || IsNexus(before))
+                    {
+                        string why;
+                        pending.Nexus = nexus = BuildNexus(manager, IsNexus(entry) ? entry : null, out why);
+                        if (nexus == null) { skipped.Add(stamp + " (" + why + ")"); continue; }
+                    }
+                    string backMap = liveMap + ".bak", backReg = liveReg + ".bak";
+                    try { ReplacePair(map, entry, backMap, backReg); }
+                    catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+                    {
+                        log.Error("Could not write the live pair of " + map, e);
+                        return "Not rolled back: the version of " + stamp + " could not be written (" + e.Message + "); " + StillLive(map);
+                    }
+                    lock (sync) live[map] = entry;
+                    pending.HandTo(manager);
+                    TryDelete(backMap);
+                    TryDelete(backReg);
+                    try { DeleteVersion(map, stamp); }
+                    catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { log.Warn("Could not remove the kept version " + stamp + " of " + map, e); }
+                    ok = true;
+                    return map + " is back to the version of " + stamp + " UTC, live as " + entry.Reg.World + "." +
+                        (nexus != null ? " Whoever stood in the old Nexus is being moved to it." : "") +
+                        (skipped.Count > 0 ? " Skipped, newer and unable to go live: " + string.Join(", ", skipped) : "");
+                }
+                if (before != null && !string.IsNullOrWhiteSpace(before.Reg.Replaces))
+                    return TakeOut(manager, map, before, "no kept version can go live: " + string.Join(", ", skipped) + ".", out ok);
+                return "No kept version can go live: " + string.Join(", ", skipped) + "; nothing changed.";
             }
+        }
+
+        private static void ReplacePair(string map, Live entry, string keepMap, string keepReg)
+        {
+            string liveMap = Path.Combine(LiveFolder, map + ".jm"), liveReg = Path.Combine(LiveFolder, map + ".reg.json");
+            string tmpMap = liveMap + ".tmp", tmpReg = liveReg + ".tmp";
+            bool had = File.Exists(liveMap), swapped = false;
+            try
+            {
+                File.WriteAllText(tmpMap, entry.Json);
+                File.WriteAllText(tmpReg, WriteRegistration(entry.Reg));
+                if (had) File.Copy(liveMap, keepMap, true);
+                if (File.Exists(liveReg)) File.Copy(liveReg, keepReg, true);
+                File.Move(tmpMap, liveMap, true);
+                swapped = true;
+                File.Move(tmpReg, liveReg, true);
+            }
+            catch
+            {
+                if (swapped) { if (had) File.Copy(keepMap, liveMap, true); else File.Delete(liveMap); }
+                TryDelete(tmpMap);
+                TryDelete(tmpReg);
+                TryDelete(keepMap);
+                TryDelete(keepReg);
+                throw;
+            }
+        }
+
+        private static string StillLive(string map)
+        {
+            return File.Exists(Path.Combine(LiveFolder, map + ".jm")) ? "the version live before is still live." : "nothing is live.";
+        }
+
+        private static void TryDelete(string path)
+        {
+            try { File.Delete(path); }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { log.Warn("Could not delete " + path, e); }
+        }
+
+        private static string VersionPath(string map, string stamp, string extension)
+        {
+            return Path.Combine(HistoryFolder, map + "." + stamp + extension);
         }
 
         public static List<string> Versions(string map)
@@ -293,4 +505,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

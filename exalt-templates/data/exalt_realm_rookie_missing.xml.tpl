@@ -3,6 +3,7 @@
   <Object type="0x094b" id="Scout Bee">
     <Group>Bees</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File>
@@ -29,6 +30,7 @@
   <Object type="0x094c" id="Fighter Bee">
     <Group>Bees</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File>
@@ -55,6 +57,7 @@
   <Object type="0x094a" id="Warrior Bee">
     <Group>Bees</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,QUEST,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File>
@@ -84,6 +87,7 @@
   <Object type="0x5518" id="New Low Skeleton">
     <DisplayId>Skeleton</DisplayId>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
     <Exp>56</Exp>
     <BXP>133</BXP>
@@ -116,6 +120,7 @@
     <Exp>320</Exp>
     <BXP>760</BXP>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,QUEST,MINION_MID</Labels>
     <BloodProb>0.5</BloodProb>
     <BloodColor>0x50d71b</BloodColor>
     <Level>12</Level>
@@ -141,6 +146,7 @@
   <Object type="0x716a" id="Dark Elf Scout">
     <Group>Dark Elves</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Exp>50</Exp>
     <Class>Character</Class>
     <AnimatedTexture>
@@ -164,6 +170,7 @@
   <Object type="0x7fca" id="Dark Elf Swordsman">
     <Group>Dark Elves</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Exp>68</Exp>
     <Class>Character</Class>
     <AnimatedTexture>
@@ -187,6 +194,7 @@
   <Object type="0x7fd5" id="Dark Elf Cleric">
     <Group>Dark Elves</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Exp>52</Exp>
     <Class>Character</Class>
     <AnimatedTexture>
@@ -212,6 +220,7 @@
   <Object type="0x73cb" id="Dark Elf Royal Guard">
     <Group>Dark Elves</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Exp>90</Exp>
     <Class>Character</Class>
     <AnimatedTexture>
@@ -234,6 +243,7 @@
   </Object>
   <Object type="0x748f" id="Dark Elf Queen">
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,QUEST,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File>
@@ -261,4 +271,4 @@
   <!--@exalt Object id="Beer Shockwave" type="0x211a" from="projectiles" sha="e7e94616" -->
   <!--@exalt Object id="Blue Magic Attack" type="0x214c" from="projectiles" sha="00b5a94f" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

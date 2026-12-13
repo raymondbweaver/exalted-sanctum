@@ -115,7 +115,7 @@ namespace ExaltedSanctum.Game
                     wardEntrance = i; entranceShownAt = Time.unscaledTime;
                 }
             }
-            if (most > 0f) DrawPetScrollbar(new Rect(list.xMax - 10f, list.y + 6f, 5f, list.height - 12f), wardScroll, most, list.height);
+            if (most > 0f) wardScroll = DrawPetScrollbar("wardrobeentrances.wardScroll.140", new Rect(list.xMax - 10f, list.y + 6f, 5f, list.height - 12f), wardScroll, most, list.height);
             MenuUi.Image(new Rect(list.x, list.yMax - 16f, list.width, 16f), "scrollView_gradient_bottom");
 
             wardEntrance = Mathf.Clamp(wardEntrance, 0, rows - 1);
@@ -272,4 +272,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

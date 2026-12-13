@@ -232,9 +232,9 @@ namespace wServer.realm.entities
 
         private void MakeVulnerable(ProjectileDesc shot)
         {
-            if (shot == null || shot.VulnerableMult == 1f || shot.VulnerableMS <= 0) return;
+            if (shot == null || Math.Abs(shot.VulnerableMult - 1f) < 1e-6f || shot.VulnerableMS <= 0) return;
             int until = Environment.TickCount + shot.VulnerableMS;
-            if (VulnerableMult == 1f || shot.VulnerableMult > vulnerableMult) vulnerableMult = shot.VulnerableMult;
+            if (Math.Abs(VulnerableMult - 1f) < 1e-6f || shot.VulnerableMult > vulnerableMult) vulnerableMult = shot.VulnerableMult;
             if (until - vulnerableUntil > 0) vulnerableUntil = until;
         }
 
@@ -242,7 +242,7 @@ namespace wServer.realm.entities
         {
             if (mult <= 1f || ms <= 0) return;
             int until = Environment.TickCount + ms;
-            if (VulnerableMult == 1f || mult > vulnerableMult) vulnerableMult = mult;
+            if (Math.Abs(VulnerableMult - 1f) < 1e-6f || mult > vulnerableMult) vulnerableMult = mult;
             if (until - vulnerableUntil > 0) vulnerableUntil = until;
         }
 
@@ -467,4 +467,4 @@ namespace wServer.realm.entities
         private bool hexSent;
     }
 }
-// Last modified by raymond at 1:40 AM EST December 12th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

@@ -7,6 +7,9 @@ namespace ExaltedSanctum.Game
     {
         private const string UnlockPopupKey = "accountUnlockPopup";
         private int unlockSeenLevel = -1;
+        private int unlockSeenAccount = -1;
+
+        private static string UnlockKey(int account) { return UnlockPopupKey + "_" + account; }
 
         private struct UnlockPopup
         {
@@ -25,6 +28,13 @@ namespace ExaltedSanctum.Game
             return default(UnlockPopup);
         }
 
+        internal static System.Collections.Generic.List<string> UnlockedBetween(int from, int to)
+        {
+            var got = new System.Collections.Generic.List<string>();
+            for (int l = from + 1; l <= to; l++) { string f = UnlockedAt(l); if (f != null) got.Add(f); }
+            return got;
+        }
+
         internal static string UnlockedAt(int level)
         {
             if (level == AccountLevels.Forge) return "forge";
@@ -37,17 +47,26 @@ namespace ExaltedSanctum.Game
         public void DrawAccountUnlockPopup(WorldObject me)
         {
             if (me == null) return;
-            int level = AccountLevelOf(me);
+            int level = AccountLevelOf(me), account = Stat(me, StatsType.AccountId);
+            if (account != unlockSeenAccount) { unlockSeenAccount = account; unlockSeenLevel = -1; PlayerPrefs.DeleteKey(UnlockPopupKey); }
+            string key = UnlockKey(account);
             if (unlockSeenLevel >= 0 && level > unlockSeenLevel)
             {
-                string got = UnlockedAt(level);
-                if (got != null) { PlayerPrefs.SetString(UnlockPopupKey, got); PlayerPrefs.Save(); }
+                var got = UnlockedBetween(unlockSeenLevel, level);
+                if (got.Count > 0)
+                {
+                    string queued = PlayerPrefs.GetString(key, "");
+                    foreach (var f in got) if (System.Array.IndexOf(queued.Split(','), f) < 0) queued = queued.Length == 0 ? f : queued + "," + f;
+                    PlayerPrefs.SetString(key, queued); PlayerPrefs.Save();
+                }
             }
             unlockSeenLevel = level;
-            string feature = PlayerPrefs.GetString(UnlockPopupKey, "");
-            if (feature.Length == 0) return;
+            string all = PlayerPrefs.GetString(key, "");
+            if (all.Length == 0) return;
+            int comma = all.IndexOf(',');
+            string feature = comma < 0 ? all : all.Substring(0, comma), rest = comma < 0 ? "" : all.Substring(comma + 1);
             var p = UnlockFor(feature);
-            if (p.Title == null) { PlayerPrefs.DeleteKey(UnlockPopupKey); return; }
+            if (p.Title == null) { SetUnlockQueue(key, rest); return; }
 
             var e = Event.current;
             var saved = GUI.matrix;
@@ -60,10 +79,16 @@ namespace ExaltedSanctum.Game
             DrawUnlockIcons(r, p);
             if (MenuUi.Button(new Rect(r.center.x - 60f, r.center.y + 112f - 16f, 120f, 32f), "Got It!"))
             {
-                PlayerPrefs.DeleteKey(UnlockPopupKey); PlayerPrefs.Save();
+                SetUnlockQueue(key, rest);
             }
             if ((e.type == EventType.MouseDown || e.type == EventType.ScrollWheel) && new Rect(0, 0, W, H).Contains(MenuUi.Mouse)) e.Use();
             GUI.matrix = saved;
+        }
+
+        private static void SetUnlockQueue(string key, string queued)
+        {
+            if (queued.Length == 0) PlayerPrefs.DeleteKey(key); else PlayerPrefs.SetString(key, queued);
+            PlayerPrefs.Save();
         }
 
         private void DrawUnlockIcons(Rect r, UnlockPopup p)
@@ -91,4 +116,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

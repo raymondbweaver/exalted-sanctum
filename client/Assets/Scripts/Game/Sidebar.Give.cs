@@ -188,8 +188,10 @@ namespace ExaltedSanctum.Game
             HudArt.Draw(new Rect(list.x + 1f, list.yMax - 17f, list.width - 2f, 16f), "scrollView_gradient_bottom");
             if (last > 0)
             {
-                float track = list.height - 12f, handle = Mathf.Max(12f, track * shownLines / giveLines.Count);
-                Fill(new Rect(list.xMax - 10f, list.y + 6f + (track - handle) * first / last, 5f, handle), new Color32(0x7B, 0x7B, 0x7B, 255));
+                var barTrack = new Rect(list.xMax - 10f, list.y + 6f, 5f, list.height - 12f);
+                float handle = Mathf.Max(12f, barTrack.height * shownLines / giveLines.Count);
+                giveScroll = Mathf.Round(ScrollDrag.Update("give", barTrack, ScrollDrag.Handle(barTrack, handle, first, last, true), giveScroll, last, Mathf.Max(1, shownLines), true, mouse));
+                Fill(ScrollDrag.Handle(barTrack, handle, first, last, true), new Color32(0x7B, 0x7B, 0x7B, 255));
             }
             var foot = new Rect(list.x + 4f, list.yMax + 2f, list.width - 8f, 18f);
             HudArt.Text(foot, giveCount, 14f, new Color32(0xB4, 0xB4, 0xB4, 255), TextAnchor.MiddleLeft, HudArt.Look.Plain);
@@ -212,4 +214,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

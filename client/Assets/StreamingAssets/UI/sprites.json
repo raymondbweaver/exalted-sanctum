@@ -263,6 +263,17 @@
   ],
   "ppu": 50.0
  },
+ "arrow_left": {
+  "w": 9,
+  "h": 18,
+  "border": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "ppu": 150.0
+ },
  "arrow_merchant_green": {
   "w": 26,
   "h": 28,
@@ -560,6 +571,17 @@
   ],
   "ppu": 48.0
  },
+ "icon_lock_with_bg_dungeonmods": {
+  "w": 26,
+  "h": 30,
+  "border": [
+   4,
+   4,
+   4,
+   4
+  ],
+  "ppu": 48.0
+ },
  "icon_mute": {
   "w": 48,
   "h": 48,
@@ -645,6 +667,17 @@
    0,
    0,
    0
+  ],
+  "ppu": 48.0
+ },
+ "icon_unlock_with_bg_dungeonmods": {
+  "w": 26,
+  "h": 30,
+  "border": [
+   4,
+   4,
+   4,
+   4
   ],
   "ppu": 48.0
  },

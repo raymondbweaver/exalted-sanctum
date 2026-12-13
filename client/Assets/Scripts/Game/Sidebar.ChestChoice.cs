@@ -153,10 +153,10 @@ namespace ExaltedSanctum.Game
                 if (i == lit) ForgeSliced(row, "gui_inventory_inUse", new Color(1f, 1f, 1f, 0x64 / 255f));
                 if (row.Contains(mouse) && over < 0) over = i;
             }
-            if (most > 0f) DrawPetScrollbar(new Rect(box.xMax - 10.21f, box.y + 4f, 6f, box.height - 8f), scroll, most, bottom - top);
+            if (most > 0f) scroll = DrawPetScrollbar("chestchoice.scroll.186", new Rect(box.xMax - 10.21f, box.y + 4f, 6f, box.height - 8f), scroll, most, bottom - top);
             return over;
         }
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

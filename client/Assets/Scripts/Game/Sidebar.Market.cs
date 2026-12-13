@@ -631,11 +631,13 @@ namespace ExaltedSanctum.Game
             }
             if (maxScroll > 0)
             {
-                float track = grid.height, handle = track * rows / (rows + maxScroll);
-                Fill(new Rect(grid.xMax - 4f, grid.y + (track - handle) * marketFindScroll / maxScroll, 4f, handle), new Color32(0x7B, 0x7B, 0x7B, 255));
+                var barTrack = new Rect(grid.xMax - 4f, grid.y, 4f, grid.height);
+                float handle = barTrack.height * rows / (rows + maxScroll);
+                marketFindScroll = Mathf.RoundToInt(ScrollDrag.Update("market.find", barTrack, ScrollDrag.Handle(barTrack, handle, marketFindScroll, maxScroll, true), marketFindScroll, maxScroll, rows, true, mouse));
+                Fill(ScrollDrag.Handle(barTrack, handle, marketFindScroll, maxScroll, true), new Color32(0x7B, 0x7B, 0x7B, 255));
             }
         }
 
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

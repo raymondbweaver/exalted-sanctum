@@ -723,6 +723,8 @@ public class ActivateEffect
         TargetId = (string)elem.Attribute("targetId");
         NewId = (string)elem.Attribute("newId");
         OnlyInArea = (string)elem.Attribute("onlyInArea");
+        PredefinedDungeonMods = (string)elem.Attribute("predefinedDungeonMods");
+        ReadOnlyMods = (string)elem.Attribute("readonlymods") == "true";
         CustomString = (string)elem.Attribute("customString");
         RetainItem = (string)elem.Attribute("retainItem") == "true";
         MaterialType = (string)elem.Attribute("materialType");
@@ -978,6 +980,8 @@ public class ActivateEffect
     public string TargetId { get; private set; }
     public string NewId { get; private set; }
     public string OnlyInArea { get; private set; }
+    public string PredefinedDungeonMods { get; private set; }
+    public bool ReadOnlyMods { get; private set; }
     public string CustomString { get; private set; }
     public bool RetainItem { get; private set; }
     public string MaterialType { get; private set; }
@@ -1799,4 +1803,4 @@ public class SkinDesc
     public int UnlockLevel { get; private set; }
     public bool NoSkinSelect { get; private set; }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

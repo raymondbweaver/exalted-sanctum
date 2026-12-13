@@ -247,6 +247,9 @@ namespace ExaltedSanctum.Game
             for (int i = vaultLines.Count - 1; i >= 0 && below + VaultLineStep(vaultLines[i]) <= room; i--) { below += VaultLineStep(vaultLines[i]); last = i; }
             if (list.Contains(mouse) && e.type == EventType.ScrollWheel) { vaultScroll += e.delta.y > 0 ? 1f : -1f; e.Use(); }
             vaultScroll = Mathf.Clamp(vaultScroll, 0f, last);
+            var barTrack = new Rect(list.xMax - 10f, list.y + 6f, 5f, list.height - 12f);
+            float barH = last > 0 ? barTrack.height * (vaultLines.Count - last) / vaultLines.Count : 0f;
+            if (!filling) { vaultScroll = Mathf.Round(ScrollDrag.Update("vault", barTrack, ScrollDrag.Handle(barTrack, barH, Mathf.Floor(vaultScroll), last, true), vaultScroll, last, vaultLines.Count - last, true, mouse)); }
             int first = filling ? vaultLines.Count : (int)vaultScroll;
             float left = list.x + 3f + VaultPad, y = list.y + VaultPad;
             for (int n = 0; n < VaultMax; n++) slotRects[VaultFirst + n] = new Rect(-1000, -1000, 0, 0);
@@ -444,4 +447,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

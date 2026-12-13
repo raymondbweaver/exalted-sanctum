@@ -6,27 +6,6 @@
   <!--@exalt Object id="Heroic Archdemon Summoner" type="0x20a3" from="abyssOfDemons" sha="ac55ba9b" -->
   <!--@exalt Object id="Heroic White Demon of the Abyss" type="0x20a4" from="abyssOfDemons" sha="4a155276" -->
   <!--@exalt Object id="Legacy Heroic Abyss of Demons Portal" type="0x246c" from="portals" sha="cdd52f29" -->
-  <Object type="0x2154" id="Fire Storm">
-      <Class>Projectile</Class>
-      <RandomTexture>
-        <Texture>
-          <File>lofiObjBig</File>
-          <Index>0xb3</Index>
-        </Texture>
-        <Texture>
-          <File>lofiObjBig</File>
-          <Index>0xb4</Index>
-        </Texture>
-        <Texture>
-          <File>lofiObjBig</File>
-          <Index>0xb4</Index>
-        </Texture>
-        <Texture>
-          <File>lofiObjBig</File>
-          <Index>0xba</Index>
-        </Texture>
-      </RandomTexture>
-      <Rotation>80</Rotation>
-    </Object>
+  <!--@exalt Object id="Fire Storm" type="0x2154" from="projectiles" sha="0f04bfee" -->
 </Objects>
-<!-- Last modified by raymond at 11:23 AM EST December 11th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

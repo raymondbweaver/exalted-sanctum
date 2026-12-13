@@ -212,22 +212,22 @@ namespace wServer.realm
 
             public float NextSingle()
             {
-                return Reseed() / 2147483647;
+                return Reseed() / 2147483647f;
             }
 
             public static float NextSingleStatic()
             {
-                return ReseedStatic(NextUInt()) / 2147483647;
+                return ReseedStatic(NextUInt()) / 2147483647f;
             }
 
             public float NextSingle2(float @base = 0.0f, float range = 1.0f)
             {
-                return @base + (float)Math.Sqrt(-2 * (float)Math.Log(Reseed() / 2147483647)) * (float)Math.Cos(2 * (Reseed() / 2147483647) * Math.PI) * range;
+                return @base + (float)Math.Sqrt(-2 * (float)Math.Log(Reseed() / 2147483647f)) * (float)Math.Cos(2 * (Reseed() / 2147483647f) * Math.PI) * range;
             }
 
             public static float NextSingle2Static(float @base = 0.0f, float range = 1.0f)
             {
-                return @base + (float)Math.Sqrt(-2 * (float)Math.Log(ReseedStatic(NextUInt()) / 2147483647)) * (float)Math.Cos(2 * (ReseedStatic(NextUInt()) / 2147483647) * Math.PI) * range;
+                return @base + (float)Math.Sqrt(-2 * (float)Math.Log(ReseedStatic(NextUInt()) / 2147483647f)) * (float)Math.Cos(2 * (ReseedStatic(NextUInt()) / 2147483647f) * Math.PI) * range;
             }
 
             public uint NextUInt2(uint min, uint max)
@@ -254,4 +254,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

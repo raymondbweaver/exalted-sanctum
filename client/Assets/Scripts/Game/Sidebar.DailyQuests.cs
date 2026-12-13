@@ -172,7 +172,7 @@ namespace ExaltedSanctum.Game
             }
             if (shown.Count == 0)
                 MenuUi.Text(rows, questEvents ? "No events right now" : quests.Length == 0 ? "Asking the Tinkerer..." : "No quests today", 18f, MenuUi.Grey, TextAnchor.MiddleCenter, true);
-            if (most > 0f) DrawPetScrollbar(new Rect(view.xMax - 5f - 16f + 5f, view.y + 24f, 6f, view.height - 48f), questScroll, most, rows.height);
+            if (most > 0f) questScroll = DrawPetScrollbar("dailyquests.questScroll.211", new Rect(view.xMax - 5f - 16f + 5f, view.y + 24f, 6f, view.height - 48f), questScroll, most, rows.height);
 
             var infoBox = new Rect(content.x + 309f, content.y, content.width - 309f, content.height);
             ForgeSliced(infoBox, "options_volume_slider", QuestBox);
@@ -274,4 +274,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

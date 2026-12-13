@@ -113,6 +113,9 @@ namespace ExaltedSanctum.Game
             float total = 5f + rows * (rowH + gap), max = Mathf.Max(0f, total - list.height);
             if (e.type == EventType.ScrollWheel && list.Contains(mouse) && !orderOpen) { scroll += e.delta.y * 20f; e.Use(); }
             scroll = Mathf.Clamp(scroll, 0f, max);
+            var barTrack = new Rect(list.xMax - 5f - 5f, list.y + 6f, 5f, list.height - 12f);
+            float hh = max > 0f ? Mathf.Max(20f, list.height * list.height / total) : 0f;
+            if (!orderOpen) scroll = ScrollDrag.Update("chars", barTrack, ScrollDrag.Handle(barTrack, hh, scroll, max, true), scroll, max, list.height, true, mouse);
 
             bool inList = list.Contains(mouse) && !orderOpen && GUI.enabled;
             GUI.BeginGroup(MenuUi.Px(list));
@@ -129,11 +132,7 @@ namespace ExaltedSanctum.Game
                 else DrawBuySlot(r, abs, acc, hot);
             }
             GUI.EndGroup();
-            if (max > 0f)
-            {
-                float hh = Mathf.Max(20f, list.height * list.height / total);
-                MenuUi.Fill(new Rect(list.xMax - 5f - 5f, list.y + 6f + (list.height - 12f - hh) * (scroll / max), 5f, hh), Color.white);
-            }
+            if (max > 0f) MenuUi.Fill(ScrollDrag.Handle(barTrack, hh, scroll, max, true), Color.white);
             MenuUi.Image(new Rect(list.x + 1f, list.yMax - 16f, list.width - 2f, 16f), "scrollView_gradient_bottom");
             if (rows == 0) MenuUi.Text(new Rect(list.x, list.y + 10f, list.width, 20f), "No dead characters.", 16f, MenuUi.Grey, TextAnchor.MiddleCenter);
             if (Refreshing) Status = "Refreshing characters...";
@@ -387,4 +386,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

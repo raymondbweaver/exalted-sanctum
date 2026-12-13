@@ -60,7 +60,7 @@ namespace wServer.realm
             "Squall", "Frontier", "Reverie", "Horizon", "Lumen", "Cronus", "Mesa", "Zephyr", "Meridian"
         };
 
-        public static List<string> realmNames = new List<string>(AllRealmNames);
+        public static readonly List<string> realmNames = new List<string>(AllRealmNames);
 
         public static bool IsRealmName(string name)
         {
@@ -215,6 +215,28 @@ namespace wServer.realm
             lock (handOver)
                 if (Logic == null) { beforeLogic.Add(work); return; }
             Logic.AddPromptAction(work);
+        }
+
+        internal Nexus BuildNexus(byte[] wmap)
+        {
+            var nexus = new Nexus(wmap);
+            nexus.Manager = this;
+            return nexus;
+        }
+
+        internal void ReplaceNexus(Nexus fresh)
+        {
+            OnLogicThread(t =>
+            {
+                var old = (Nexus)Worlds[World.NEXUS_ID];
+                old.Id = Interlocked.Increment(ref nextWorldId);
+                Worlds[old.Id] = old;
+                Worlds[World.NEXUS_ID] = fresh;
+                Worlds[0] = fresh;
+                Monitor.MoveTo(fresh);
+                old.Retire();
+                log.InfoFormat("The Nexus changed: {0} players to move from the old one, now world {1}", old.Players.Count, old.Id);
+            });
         }
 
         public void CloseWorld(World world)
@@ -374,4 +396,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

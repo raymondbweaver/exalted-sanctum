@@ -237,7 +237,8 @@ namespace wServer.realm.entities
                 int fx = (int)X, fy = (int)Y;
                 if (fx != fillX || fy != fillY || ++fillDelay >= Manager.Logic.UpdatesFor(500))
                 {
-                    Sight.FillFloor(Owner.Map, fx, fy, Radius, fillTiles, sightFillSet, fillFloor, fillQueue, Owner.SightBlockers);
+                    if (Owner.LineSight) Sight.SeeLines(Owner.Map, fx, fy, Radius, fillTiles, sightFillSet, fillFloor, Owner.SightBlockers);
+                    else Sight.FillFloor(Owner.Map, fx, fy, Radius, fillTiles, sightFillSet, fillFloor, fillQueue, Owner.SightBlockers);
                     fillX = fx;
                     fillY = fy;
                     fillDelay = 0;
@@ -466,4 +467,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

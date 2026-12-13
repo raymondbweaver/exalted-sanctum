@@ -204,3 +204,6 @@ purplekey	100	0 0 0 0
 greenkey	100	0 0 0 0
 redkey	100	0 0 0 0
 yellowkey	100	0 0 0 0
+arrow_left	150	0 0 0 0
+icon_lock_with_bg_dungeonmods	48	4 4 4 4
+icon_unlock_with_bg_dungeonmods	48	4 4 4 4

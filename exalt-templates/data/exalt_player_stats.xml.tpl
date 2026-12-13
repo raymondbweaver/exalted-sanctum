@@ -1011,8 +1011,6 @@
   <!--@exalt Enemy id="Tavern Table Xuo" type="" from="rollerRinkObjects" sha="5ab6689d" -->
   <!--@exalt Enemy id="Tawny Warg" type="" from="mid" sha="cb0a32ed" -->
   <!--@exalt Enemy id="Tesla Coil" type="" from="madLab" sha="b04b0ec3" -->
-  <!--@exalt Enemy id="Test Chicken" type="" from="_helpers" sha="43cf927b" -->
-  <!--@exalt Enemy id="Test Chicken Minions" type="" from="_helpers" sha="60cd7fdb" -->
   <!--@exalt Enemy id="TestChicken 2" type="" from="oryxChickenChamber" sha="22f33c62" -->
   <!--@exalt Enemy id="TestChicken Small" type="" from="oryxChickenChamber" sha="fe26fed1" -->
   <!--@exalt Enemy id="TH Fat Bees" type="" from="thehive" sha="37d87bf4" -->
@@ -1716,4 +1714,4 @@
   <!--@exalt FameBonus id="NeoKatalundConqueror" type="" from="players" sha="1685dbbf" -->
   <!--@exalt FameBonus id="NeoKatalundMaster" type="" from="players" sha="b30730c8" -->
 </PlayerStats>
-<!-- Last modified by raymond at 11:23 AM EST December 11th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

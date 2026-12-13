@@ -3,6 +3,7 @@
   <Object type="0x600" id="Pirate">
     <Group>Pirates</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>7</Index>
@@ -25,6 +26,7 @@
   <Object type="0x601" id="Piratess">
     <Group>Pirates</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>8</Index>
@@ -49,6 +51,7 @@
   <Object type="0x602" id="Snake">
     <Group>Snakes</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>exaltChars8x8dBeach</File><Index>0</Index>
@@ -75,6 +78,7 @@
   <Object type="0x603" id="Poison Scorpion">
     <Group>Scorpions</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>9</Index>
@@ -98,6 +102,7 @@
   <Object type="0x604" id="Scorpion Queen">
     <Group>Scorpions</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,QUEST,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>0</Index>
@@ -118,6 +123,7 @@
   <Object type="0x0953" id="Bandit Leader">
     <Group>Bandits</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,QUEST,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>17</Index>
@@ -146,6 +152,7 @@
   <Object type="0x0954" id="Bandit Enemy">
     <Group>Bandits</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>18</Index>
@@ -177,6 +184,7 @@
     <DisplayId>Little Blue Jelly</DisplayId>
     <Group>Cubes</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CUBE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>27</Index>
@@ -206,6 +214,7 @@
     <DisplayId>Little Pink Jelly</DisplayId>
     <Group>Cubes</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CUBE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>26</Index>
@@ -235,6 +244,7 @@
     <DisplayId>Little Green Jelly</DisplayId>
     <Group>Cubes</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CUBE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>25</Index>
@@ -260,4 +270,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

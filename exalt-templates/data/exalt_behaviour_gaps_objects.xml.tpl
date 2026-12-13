@@ -3,6 +3,7 @@
   <Object type="0x5e46" id="Desire Troll">
     <Group>Candy Boss</Group>
     <Enemy />
+    <Labels>ENEMY,NATURE,GOD,QUEST,STASISIMMUNE,TRACKLOOT,BOSSFIGHT,SHORTMINIBOSS</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>exaltChars16x16rEncounters</File>
@@ -57,6 +58,7 @@
   <Object type="0x5e45" id="Swoll Fairy">
     <Group>Candy Boss</Group>
     <Enemy />
+    <Labels>ENEMY,NATURE,GOD,QUEST,STASISIMMUNE,TRACKLOOT</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>exaltChars16x16rEncounters</File>
@@ -99,7 +101,7 @@
     <HealthBarBoss radius="30" />
   </Object>
   <Object type="0x5e41" id="Cupcake">
-    <Labels>HPSCALEONENTRY</Labels>
+    <Labels>ENEMY,BOSS,BOSSFIGHT,CONSTRUCT,GOD,QUEST,STASISIMMUNE,TRACKLOOT,HPSCALEONENTRY,AMULET_ROOKIE</Labels>
     <Group>Candy Boss</Group>
     <Enemy />
     <Class>Character</Class>
@@ -145,6 +147,7 @@
   <Object type="0x5e42" id="Gumball Machine">
     <Class>Character</Class>
     <Enemy />
+    <Labels>ENEMY,MINION,TRACKLOOT</Labels>
     <OccupySquare />
     <EnemyOccupySquare />
     <NoMiniMap />
@@ -165,6 +168,7 @@
   <Object type="0x5e38" id="Fairy">
     <Group>Candy Creature</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,NATURE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>exaltChars8x8rEncounters</File>
@@ -223,4 +227,4 @@
   <!--@exalt Object id="Small Creampuff" type="0x5e34" from="candyLand" sha="2998f848" -->
   <!--@exalt Object id="Cream Ball" type="0x2120" from="projectiles" sha="705e1c7d" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

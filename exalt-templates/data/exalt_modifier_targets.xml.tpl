@@ -1372,8 +1372,6 @@
   <Minion id="Swarm" />
   <Minion id="Target Strong" />
   <Minion id="Tawny Warg" />
-  <Minion id="Test Chicken" />
-  <Minion id="Test Chicken Minions" />
   <Minion id="TH Fat Bees" />
   <Minion id="TH Fat Bees 2" />
   <Minion id="TH Maggots" />
@@ -1467,4 +1465,4 @@
   <Minion id="Zombie Pirate Jr" />
   <Minion id="Zombie Pirate Sr" />
 </ModifierTargets>
-<!-- Last modified by raymond at 1:04 AM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

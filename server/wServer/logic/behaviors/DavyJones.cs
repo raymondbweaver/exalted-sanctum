@@ -66,7 +66,7 @@ namespace wServer.logic.behaviors
             int quiet = state == null ? 0 : (int)state;
             bool near = false;
             foreach (var p in host.Owner.Players.Values)
-                if ((p.X - host.X) * (p.X - host.X) + (p.Y - host.Y) * (p.Y - host.Y) < range * range) { near = true; break; }
+                if ((p.X - host.X) * (p.X - host.X) + (p.Y - host.Y) * (p.Y - host.Y) < range * range || p.HasOnClient(host)) { near = true; break; }
             quiet = near ? 0 : quiet + time.thisTickTimes;
             state = quiet;
             if (quiet < quietMs) return false;
@@ -512,4 +512,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

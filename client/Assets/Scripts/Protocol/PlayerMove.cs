@@ -39,8 +39,8 @@ namespace ExaltedSanctum.Protocol
         private static void Step(Func<int, int, bool> walkable, Func<int, int, bool> fullOccupy, int homeX, int homeY,
             double x, double y, double tx, double ty, out double nx, out double ny)
         {
-            bool crossX = (x % 0.5 == 0 && tx != x) || (int)(x / 0.5) != (int)(tx / 0.5);
-            bool crossY = (y % 0.5 == 0 && ty != y) || (int)(y / 0.5) != (int)(ty / 0.5);
+            bool crossX = ((x % 0.5).CompareTo(0.0) == 0 && tx.CompareTo(x) != 0) || (int)(x / 0.5) != (int)(tx / 0.5);
+            bool crossY = ((y % 0.5).CompareTo(0.0) == 0 && ty.CompareTo(y) != 0) || (int)(y / 0.5) != (int)(ty / 0.5);
             if ((!crossX && !crossY) || Valid(walkable, fullOccupy, homeX, homeY, tx, ty)) { nx = tx; ny = ty; return; }
             double lineX = 0, lineY = 0;
             if (crossX)
@@ -70,4 +70,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

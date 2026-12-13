@@ -31,11 +31,16 @@ namespace ExaltedSanctum.Game
         private Rect potionDepositAll;
         private readonly Queue<int> potionDeposits = new Queue<int>();
         private float potionNextDeposit;
+        private int potionNext = -1, potionCost = -1;
+        private bool potionUpgradeOpen;
 
         public void SetPotions(PotionContentPacket p)
         {
             potionId = p.ObjectId;
             potionItems = p.Items ?? new int[0];
+            potionNext = p.NextMax;
+            potionCost = p.UpgradeCost;
+            if (potionCost < 0) potionUpgradeOpen = false;
         }
 
         public bool PotionOpen { get { return interactive != null && interactive.Id == potionId && interactive.Info != null && interactive.Info.Class == "PremiumVaultContainer"; } }
@@ -112,10 +117,49 @@ namespace ExaltedSanctum.Game
             potionNextDeposit = Time.unscaledTime + PotionDepositGap;
         }
 
-        private void DrawPotionPanel(float y, GUIStyle text)
+        private void DrawPotionPanel(float y, Vector2 mouse, Event e)
         {
             HudArt.Text(new Rect(6, y + 14f, 188, 26), "Potion Rack", 25f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
-            HudArt.Text(new Rect(6, y + 50f, 188, 22), "Fully Maxed", 20f, new Color32(0x14, 0xF8, 0x0C, 255), TextAnchor.MiddleCenter, HudArt.Look.Plain);
+            if (potionCost < 0)
+            {
+                HudArt.Text(new Rect(6, y + 50f, 188, 22), "Fully Maxed", 20f, new Color32(0x14, 0xF8, 0x0C, 255), TextAnchor.MiddleCenter, HudArt.Look.Plain);
+                return;
+            }
+            var b = new Rect(12f, y + 48f, 176f, 30f);
+            HudArt.Sliced(b, "button_buy", b.Contains(mouse) ? new Color(0.85f, 0.85f, 0.85f) : Color.white);
+            string label = "Upgrade " + potionCost;
+            float tw = HudArt.Width(label, 18f), x = b.center.x - (tw + 26f) / 2f;
+            HudArt.Text(new Rect(x, b.y, tw + 2f, b.height - 2f), label, 18f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Plain);
+            HudArt.Draw(new Rect(x + tw + 4f, b.center.y - 11f, 22f, 22f), "gold_icon");
+            if (TakePanelKey()) { potionUpgradeOpen = true; AudioManager.Play("button_click"); }
+            else if (e.type == EventType.MouseDown && e.button == 0 && b.Contains(mouse)) { potionUpgradeOpen = true; AudioManager.Play("button_click"); e.Use(); }
+        }
+
+        private void DrawPotionUpgradePopup(Vector2 mouse, Event e)
+        {
+            var p = UpgradePopup;
+            HudArt.Sliced(new Rect(p.x + 2f, p.y + 2f, p.width - 4f, 42f), "popup_back_top");
+            HudArt.Sliced(new Rect(p.x, p.y + 43f, p.width, p.height - 43f), "popup_back_bottom");
+            HudArt.Text(new Rect(p.x, p.y + 8f, p.width, 32f), "Upgrade Potions", 32f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain, 20f);
+            HudArt.Text(new Rect(p.x + 20f, p.y + 100f, p.width - 40f, 40f), "Upgrade your Potions Storage to store more potions", 18f, new Color32(0xCC, 0xCC, 0xCC, 255), TextAnchor.MiddleCenter, HudArt.Look.Plain, 12f);
+            var row = new Rect(p.x + 20f, p.y + p.height / 2f + 9.2f - 16f + 40f, p.width - 40f, 32f);
+            HudArt.Sliced(row, "attributes_stats_list");
+            HudArt.Text(new Rect(row.center.x - 12f - 90f, row.y + 3f, 90f, 25f), potionItems.Length.ToString(), 24f, new Color32(0xB4, 0xB4, 0xB4, 255), TextAnchor.MiddleRight, HudArt.Look.Plain);
+            HudArt.Text(new Rect(row.center.x - 6f, row.y + 13f, 12f, 6f), ">", 16f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
+            HudArt.Text(new Rect(row.center.x + 12f, row.y + 3f, 90f, 25f), potionNext.ToString(), 20f, new Color32(0x80, 0xFF, 0x00, 255), TextAnchor.MiddleLeft, HudArt.Look.Plain);
+
+            var buy = new Rect(p.center.x - 60f, p.yMax - 35f - 16f, 120f, 32f);
+            HudArt.Sliced(buy, "button_buy", buy.Contains(mouse) ? new Color(0.85f, 0.85f, 0.85f) : Color.white);
+            HudArt.Text(new Rect(buy.x - 10f, buy.y, buy.width, buy.height), potionCost.ToString(), 18f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
+            HudArt.Draw(new Rect(buy.center.x + 14f, buy.y + 4f, 24f, 24f), "gold_icon");
+            var close = new Rect(p.xMax - 22f - 14f, p.y + 22f - 15f, 27.33f, 30f);
+            HudArt.Sliced(close, "button_red");
+            HudArt.Text(close, "X", 18f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
+
+            if (e.type != EventType.MouseDown || e.button != 0 || !p.Contains(mouse)) return;
+            if (buy.Contains(mouse)) { host.Send(new BuyPacket { ObjectId = potionId }); potionUpgradeOpen = false; AudioManager.Play("button_click"); }
+            else if (close.Contains(mouse)) { potionUpgradeOpen = false; AudioManager.Click(); }
+            e.Use();
         }
 
         private int PotionAmount(int type)
@@ -186,6 +230,8 @@ namespace ExaltedSanctum.Game
         private void DrawPotionWindow(WorldObject me, Vector2 myPos, Vector2 mouse, Event e, GUIStyle text)
         {
             TickPotionDeposits(myPos);
+            Event top = e; Vector2 topMouse = mouse;
+            if (potionUpgradeOpen) { e = IdleEvent; mouse = new Vector2(-9999f, -9999f); }
             var w = PotionWindow;
             Fill(new Rect(w.x + 4f, w.y + 4f, w.width - 8f, w.height - 8f), new Color32(0x33, 0x33, 0x33, 255));
             HudArt.Sliced(w, "side_back");
@@ -234,6 +280,7 @@ namespace ExaltedSanctum.Game
                 over ? new Color(0.12f, 0.12f, 0.12f) : PotionButtonText, TextAnchor.MiddleCenter, HudArt.Look.Plain);
             if (e.type == EventType.MouseDown && e.button == 0 && over) { DepositAllPotions(); AudioManager.Click(); e.Use(); }
 
+            if (potionUpgradeOpen) { DrawPotionUpgradePopup(topMouse, top); KeyboardMouseInput.Dragging = true; return; }
             if (dragSlot >= 0 || dragQuick >= 0) return;
             if (hover >= 0) DrawPotionTip(me, hover / 2, hover % 2 == 1, mouse);
             else if (info.Contains(mouse)) DrawVaultTip(PotionInfo, mouse, 260f);
@@ -365,4 +412,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

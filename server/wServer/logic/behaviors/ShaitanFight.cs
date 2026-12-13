@@ -14,6 +14,7 @@ namespace wServer.logic.behaviors
         internal const string PhaseKey = "ShaitanPhase";
         internal const float Cx = 32.5f, Cy = 41.5f;
         internal const float LeftX = 24.5f, RightX = 40.5f;
+        internal const float SouthY = 46.6f;
         internal const string Head = "md2 Head of Shaitan", LeftHand = "md2 Left Hand of Shaitan", RightHand = "md2 Right Hand of Shaitan",
             CreepyHands = "md2 CreepyHands", CreepyHead = "md2 CreepyHead";
         internal const int FireStorm = 0, Firewave = 1, FireBall = 2, Web = 4, LaserBody = 5, LaserTail = 7, LaserHead = 8;
@@ -266,7 +267,7 @@ namespace wServer.logic.behaviors
                 f.ArmorAt = -1;
                 Cond(host, ConditionEffectIndex.ArmorBroken, false);
                 Say(host, FistsLine, 1);
-                SpawnHands(host, f, ShaitanHand.Mode.Still);
+                SpawnHands(host, f, ShaitanHand.Mode.Patrol);
                 f.Next = 0.5;
             }
         }
@@ -572,7 +573,7 @@ namespace wServer.logic.behaviors
     internal class ShaitanHand : Behavior
     {
         internal const string ModeKey = "ShaitanHandMode", HeadKey = "ShaitanHandHead";
-        internal enum Mode { Swing, Still, Orbit, Slide }
+        internal enum Mode { Swing, Patrol, Orbit, Slide }
         private static readonly int[] Gaps = { 20, 35, 40, 50, 70, 90, 110, 130 };
 
         private sealed class S { public int Ms; public double Angle, Turn; public int Gap; public bool Left; public float HomeX; public int Dir = 1; }
@@ -621,15 +622,17 @@ namespace wServer.logic.behaviors
                     else if (every(800, 200)) Pair(host, time, s, c - dt < 800);
                     break;
                 }
-                case Mode.Still:
+                case Mode.Patrol:
                 {
+                    if (host.Y < ShaitanFight.SouthY - 0.01f) ShaitanFight.MoveTo(host, s.HomeX, ShaitanFight.SouthY, 1.5, dt);
+                    else if (ShaitanFight.MoveTo(host, s.Dir > 0 ? (s.Left ? ShaitanFight.RightX : ShaitanFight.LeftX) : s.HomeX, ShaitanFight.SouthY, 1.5, dt)) s.Dir = -s.Dir;
                     int c = (now - 200) % 1200;
                     if (now >= 200 && c < 1000 && every(200, 200)) Pair(host, time, s, c < 200);
                     break;
                 }
                 case Mode.Slide:
                 {
-                    float to = s.Dir > 0 ? 46.6f : ShaitanFight.Cy;
+                    float to = s.Dir > 0 ? ShaitanFight.SouthY : ShaitanFight.Cy;
                     if (ShaitanFight.MoveTo(host, s.HomeX, to, 1.5, dt)) s.Dir = -s.Dir;
                     if (every(0, 1200)) ShaitanFight.Fan(host, time, 0, 180, 4, 90);
                     if (every(400, 1200)) ShaitanFight.Fan(host, time, 0, 225, 4, 90);
@@ -723,4 +726,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

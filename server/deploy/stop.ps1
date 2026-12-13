@@ -1,4 +1,6 @@
 param([int]$Set = -1, [switch]$All, [int]$Drain = -1, [ValidateSet('', 'a', 'b')][string]$Slot = '')
+$callLine = if ($MyInvocation.Line) { $MyInvocation.Line } else { [Environment]::CommandLine }
+if ($Set -eq 0 -and $callLine -notmatch '(?i)-Set(\s+|\s*:\s*)0(?![\d.])') { throw 'Set 0 is stopped only when "-Set 0" is typed in the call, never from a variable that came out empty or 0. Nothing was stopped (#2446).' }
 function Get-SlotSuffix($process) { if ($process.CommandLine -match '--slot\s+([ab])\b') { return '-' + $Matches[1] } else { return '' } }
 function Stop-Draining($worlds) {
     $worlds = @($worlds | Where-Object { $_ })
@@ -88,4 +90,4 @@ if ($left.Count) { throw "Still running: $($left.Name -join ', ')" }
 $platforms = Get-CimInstance Win32_Process -Filter "Name = 'dotnet.exe'" | Where-Object { $_.CommandLine -like '*Platform.Api.dll*' -and (& $ours $_.CommandLine) }
 foreach ($p in $platforms) { Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue }
 Write-Host $(if ($All) { 'Servers stopped (every folder).' } else { "Servers stopped ($PSScriptRoot)." })
-# Last modified by raymond at 11:41 AM EST December 8th, 2026
+# Last modified by raymond at 5:17 PM EST December 12th, 2026

@@ -1,40 +1,6 @@
 <Objects>
-  <Object type="0x196b" id="Earthy Red Rock">
-    <Class>GameObject</Class>
-    <RandomTexture>
-      <Texture>
-        <File>lofiEnvironment3</File>
-        <Index>0x120</Index>
-      </Texture>
-      <Texture>
-        <File>lofiEnvironment3</File>
-        <Index>0x121</Index>
-      </Texture>
-    </RandomTexture>
-    <Size>120</Size>
-    <ShadowSize>100</ShadowSize>
-    <Static />
-    <OccupySquare />
-  </Object>
-  <Object type="0x196c" id="Earthy Red Rock Lighter">
-    <Class>GameObject</Class>
-    <RandomTexture>
-      <Texture>
-        <File>lofiEnvironment3</File>
-        <Index>0x142</Index>
-      </Texture>
-      <Texture>
-        <File>lofiEnvironment3</File>
-        <Index>0x143</Index>
-      </Texture>
-    </RandomTexture>
-    <MinSize>90</MinSize>
-    <MaxSize>120</MaxSize>
-    <SizeStep>5</SizeStep>
-    <ShadowSize>100</ShadowSize>
-    <Static />
-    <OccupySquare />
-  </Object>
+  <!--@exalt Object id="Earthy Red Rock" type="0x196b" from="staticobjects" sha="7352d51a" -->
+  <!--@exalt Object id="Earthy Red Rock Lighter" type="0x196c" from="staticobjects" sha="528e72a8" -->
   <!--@exalt Object id="Oryx Horde Small Dark Burst" type="0x2037" from="oryxHordeObjects" sha="aec3263d" -->
   <!--@exalt Object id="Fire Storm" type="0x2154" from="projectiles" sha="8e7ec65b" -->
   <!--@exalt Object id="Dragon Attack Red Firewave" type="0x2155" from="projectiles" sha="4961ed17" -->
@@ -63,4 +29,4 @@
   <!--@exalt Object id="md2 laser head" type="0x6fce" from="projectiles" sha="94308265" -->
   <!--@exalt Object id="md2 laser tail" type="0x6fcf" from="projectiles" sha="0ea2b274" -->
 </Objects>
-<!-- Last modified by raymond at 11:23 AM EST December 11th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

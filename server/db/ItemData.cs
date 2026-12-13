@@ -26,6 +26,8 @@ namespace db
         public int Rarity = 0;
         public int[] Enchantments = null;
 
+        public string DungeonMods = null;
+
         #region Stats
 
         #endregion
@@ -58,8 +60,8 @@ namespace db
         {
             if (o == null || Name != o.Name || Description != o.Description || ExtraStat != o.ExtraStat || Soulbound != o.Soulbound ||
                 MultiUse != o.MultiUse || TextureFile != o.TextureFile || TextureIndex != o.TextureIndex || Doses != o.Doses ||
-                Meter != o.Meter || Rarity != o.Rarity || FameBonus != o.FameBonus || MinDamage != o.MinDamage || MaxDamage != o.MaxDamage ||
-                Range != o.Range || ParticleTrail != o.ParticleTrail || MPCost != o.MPCost)
+                Meter != o.Meter || Rarity != o.Rarity || DungeonMods != o.DungeonMods || FameBonus != o.FameBonus || MinDamage != o.MinDamage || MaxDamage != o.MaxDamage ||
+                Range.CompareTo(o.Range) != 0 || ParticleTrail != o.ParticleTrail || MPCost != o.MPCost)
                 return false;
             if (Enchantments == o.Enchantments) return true;
             if (Enchantments == null || o.Enchantments == null || Enchantments.Length != o.Enchantments.Length) return false;
@@ -72,7 +74,7 @@ namespace db
             private ItemData snap;
             private string json;
 
-            private static readonly bool complete = typeof(ItemData).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance).Length == 17;
+            private static readonly bool complete = typeof(ItemData).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance).Length == 18;
 
             public string Get(ItemData data)
             {
@@ -161,4 +163,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

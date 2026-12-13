@@ -256,7 +256,7 @@ namespace wServer.logic
                         new Follow(0.76, acquireRange: 10, range: 7),
                         new Wander(0.23)
                         ),
-                    new Shoot(10, 3, 30, predictive: 1, coolDown: 600)
+                    new Shoot(10, 3, 30, coolDown: 600, leadMs: 800)
                     ),
                 new ItemLoot("Health Potion", 0.1),
                 new ItemLoot("Magic Potion", 0.1),
@@ -387,4 +387,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

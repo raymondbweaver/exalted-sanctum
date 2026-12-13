@@ -63,7 +63,7 @@ namespace ExaltedSanctum.Protocol
             int d = afterDefense;
             if (currentHealthDamage > 0) d += RoundToInt((float)hp * currentHealthDamage);
             if (maxHealthDamage > 0) d += RoundToInt((float)maxHp * maxHealthDamage);
-            if (takenMult != 1f) d = (int)(d * takenMult);
+            if (Math.Abs(takenMult - 1f) > 1e-6f) d = (int)(d * takenMult);
             return d;
         }
 
@@ -78,4 +78,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

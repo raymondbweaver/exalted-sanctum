@@ -1,6 +1,6 @@
 ﻿<Objects>
   <Object type="0x0d90" id="Septavius the Ghost God">
-    <Labels>AMULET_ROOKIE,HPSCALEONENTRY</Labels>
+    <Labels>ENEMY,BOSS,BOSSFIGHT,QUEST,STASISIMMUNE,TRACKLOOT,UNDEAD,GOD,HPSCALEONENTRY,AMULET_ROOKIE</Labels>
     <Enemy />
     <Class>Character</Class>
     <AnimatedTexture>
@@ -141,6 +141,7 @@
   <Object type="0x0d91" id="Lair Skeleton">
     <Group>Lair Skeletons</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,UDLBASE</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0xd</Index>
@@ -160,6 +161,7 @@
   <Object type="0x0d92" id="Lair Skeleton Swordsman">
     <Group>Lair Skeletons</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,UDLBASELOW</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0xe</Index>
@@ -179,6 +181,7 @@
   <Object type="0x0d93" id="Lair Skeleton Veteran">
     <Group>Lair Skeletons</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,UDLBASELOW</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0xf</Index>
@@ -198,6 +201,7 @@
   <Object type="0x0d94" id="Lair Skeleton Mage">
     <Group>Lair Skeletons</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,UDLBASELOW</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0x10</Index>
@@ -217,6 +221,7 @@
   <Object type="0x0d95" id="Lair Skeleton King">
     <Group>Lair Skeletons</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,UDLBASELOW</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0x11</Index>
@@ -236,6 +241,7 @@
   <Object type="0x0d96" id="Lair Mummy">
     <Group>Lair Mummies</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,UDLBASELOW</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0x8</Index>
@@ -261,6 +267,7 @@
   <Object type="0x0d97" id="Lair Mummy King">
     <Group>Lair Mummies</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,UDLBASELOW</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0x9</Index>
@@ -280,6 +287,7 @@
   <Object type="0x0d98" id="Lair Mummy Pharaoh">
     <Group>Lair Mummies</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,UDLBASELOW</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0xa</Index>
@@ -299,6 +307,7 @@
   <Object type="0x0d99" id="Lair Construct Giant">
     <Group>Lair Constructs</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,MINION_WEAK,UDLBASELOW</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars16x16</File><Index>0x5</Index>
@@ -326,6 +335,7 @@
   <Object type="0x0d9a" id="Lair Construct Titan">
     <Group>Lair Constructs</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CONSTRUCT,MINION_WEAK,UDLBASELOW</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars16x16</File><Index>0x6</Index>
@@ -352,6 +362,7 @@
   <Object type="0x0d9b" id="Lair Big Black Slime">
     <Group>Lair Slimes</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_WEAK,UDLBASE</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0x6</Index>
@@ -371,6 +382,7 @@
   </Object>
   <Object type="0x0d9c" id="Lair Medium Black Slime">
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_WEAK,UDLBASE</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0x6</Index>
@@ -390,6 +402,7 @@
   </Object>
   <Object type="0x0d9d" id="Lair Little Black Slime">
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_WEAK,UDLBASE</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0x6</Index>
@@ -410,6 +423,7 @@
   <Object type="0x0d9e" id="Lair Big Brown Slime">
     <Group>Lair Slimes</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_WEAK,UDLBASE</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0x7</Index>
@@ -429,6 +443,7 @@
   </Object>
   <Object type="0x0d9f" id="Lair Little Brown Slime">
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_WEAK,UDLBASE</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0x7</Index>
@@ -449,6 +464,7 @@
   <Object type="0x0da0" id="Lair Brown Bat">
     <Group>Lair Bats</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK,UDLBASELOW</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0xc</Index>
@@ -469,6 +485,7 @@
   <Object type="0x0da1" id="Lair Ghost Bat">
     <Group>Lair Bats</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK,UDLBASE</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0xb</Index>
@@ -579,6 +596,7 @@
   <Object type="0x0da4" id="Lair Reaper">
     <Group>Lair Reapers</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,UDLBASELOW</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0x0</Index>
@@ -598,6 +616,7 @@
   <Object type="0x0da5" id="Lair Vampire">
     <Group>Lair Vampires</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,UDLBASE</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0x1</Index>
@@ -624,6 +643,7 @@
   <Object type="0x0da6" id="Lair Vampire King">
     <Group>Lair Vampires</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,UDLBASE</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0x2</Index>
@@ -650,6 +670,7 @@
   <Object type="0x0da7" id="Lair Grey Spectre">
     <Group>Lair Spectres</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,UDLBASE</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0x3</Index>
@@ -670,6 +691,7 @@
   <Object type="0x0da8" id="Lair Blue Spectre">
     <Group>Lair Spectres</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,UDLBASE</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0x4</Index>
@@ -691,6 +713,7 @@
   <Object type="0x0da9" id="Lair White Spectre">
     <Group>Lair Spectres</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,UDLBASE</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0x5</Index>
@@ -711,6 +734,7 @@
   <Object type="0x0daa" id="Lair Ghost Archer">
     <Group>Lair Ghosts</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,UDLBASESEPT</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0x12</Index>
@@ -731,6 +755,7 @@
   <Object type="0x0dab" id="Lair Ghost Warrior">
     <Group>Lair Ghosts</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,UDLBASESEPT</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0x13</Index>
@@ -750,6 +775,7 @@
   <Object type="0x0dac" id="Lair Ghost Mage">
     <Group>Lair Ghosts</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,UDLBASESEPT</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0x14</Index>
@@ -769,6 +795,7 @@
   <Object type="0x0dad" id="Lair Ghost Rogue">
     <Group>Lair Ghosts</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,UDLBASESEPT</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0x15</Index>
@@ -788,6 +815,7 @@
   <Object type="0x0dae" id="Lair Ghost Paladin">
     <Group>Lair Ghosts</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,UDLBASESEPT</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0x16</Index>
@@ -807,6 +835,7 @@
   <Object type="0x0daf" id="Lair Ghost Knight">
     <Group>Lair Ghosts</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,UDLBASESEPT</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0x17</Index>
@@ -826,6 +855,8 @@
   <Object type="0x0db0" id="Ghost Warrior of Septavius">
     <Group>Lair Ghosts</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,UDLBASESEPT</Labels>
+    <StasisImmune/>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0x13</Index>
@@ -846,6 +877,8 @@
   <Object type="0x0db1" id="Ghost Mage of Septavius">
     <Group>Lair Ghosts</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,UDLBASESEPT</Labels>
+    <StasisImmune/>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0x14</Index>
@@ -866,6 +899,8 @@
   <Object type="0x0db2" id="Ghost Rogue of Septavius">
     <Group>Lair Ghosts</Group>
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,UDLBASESEPT</Labels>
+    <StasisImmune/>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>undeadLairChars8x8</File><Index>0x15</Index>
@@ -884,4 +919,4 @@
     </Projectile>
   </Object>
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

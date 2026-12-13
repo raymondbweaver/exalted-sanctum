@@ -362,7 +362,9 @@ namespace ExaltedSanctum.Game
                 var track = new Rect(MenuUi.W - 41f, view.y, 12f, view.height);
                 MenuUi.Fill(track, new Color32(0x14, 0x14, 0x14, 255));
                 float hh = Mathf.Max(30f, track.height * view.height / height);
-                MenuUi.Fill(new Rect(track.x + 2f, track.y + (track.height - hh) * (shopScroll / most), track.width - 4f, hh), new Color32(0x5A, 0x5A, 0x5A, 255));
+                shopScroll = ScrollDrag.Update("shop", track, ScrollDrag.Handle(track, hh, shopScroll, most, true), shopScroll, most, view.height, true, MenuUi.Mouse);
+                var handle = ScrollDrag.Handle(track, hh, shopScroll, most, true);
+                MenuUi.Fill(new Rect(handle.x + 2f, handle.y, handle.width - 4f, hh), new Color32(0x5A, 0x5A, 0x5A, 255));
             }
         }
 
@@ -813,4 +815,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

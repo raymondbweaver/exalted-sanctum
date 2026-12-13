@@ -29,6 +29,7 @@
       <MinDamage>250</MinDamage>
       <MaxDamage>250</MaxDamage>
       <LifetimeMS>5000</LifetimeMS>
+      <Size>80</Size>
       <MultiHit/>
     </Projectile>
     <Projectile id="1">
@@ -51,6 +52,7 @@
   </Object>
   <Object type="0x735a" id="shtrs Pillar 2">
     <Enemy/>
+    <StunImmune/>
     <Class>Character</Class>
     <StasisImmune/>
     <HitSound>monster/golems_hit</HitSound>
@@ -68,6 +70,7 @@
       <MinDamage>250</MinDamage>
       <MaxDamage>250</MaxDamage>
       <LifetimeMS>5000</LifetimeMS>
+      <Size>80</Size>
       <MultiHit/>
     </Projectile>
     <Projectile id="1">
@@ -90,6 +93,7 @@
   </Object>
   <Object type="0x735b" id="shtrs Pillar 3">
     <Enemy/>
+    <StunImmune/>
     <Class>Character</Class>
     <StasisImmune/>
     <HitSound>monster/golems_hit</HitSound>
@@ -107,6 +111,7 @@
       <MinDamage>250</MinDamage>
       <MaxDamage>250</MaxDamage>
       <LifetimeMS>5000</LifetimeMS>
+      <Size>80</Size>
       <MultiHit/>
     </Projectile>
     <Projectile id="1">
@@ -129,6 +134,7 @@
   </Object>
   <Object type="0x735c" id="shtrs Pillar 4">
     <Enemy/>
+    <StunImmune/>
     <Class>Character</Class>
     <StasisImmune/>
     <HitSound>monster/golems_hit</HitSound>
@@ -146,6 +152,7 @@
       <MinDamage>250</MinDamage>
       <MaxDamage>250</MaxDamage>
       <LifetimeMS>5000</LifetimeMS>
+      <Size>80</Size>
       <MultiHit/>
     </Projectile>
     <Projectile id="1">
@@ -178,6 +185,8 @@
     <DisplayId>Blobomb</DisplayId>
     <Class>Character</Class>
     <Enemy/>
+    <Labels>ENEMY,NATURE,SHATTERS</Labels>
+    <AlwaysPositiveHealth/>
     <Texture>
       <File>theShattersObjects16x16</File><Index>461</Index>
     </Texture>
@@ -226,6 +235,8 @@
   <Object type="0x735f" id="shtrs eyeswarmer">
     <DisplayId>Eyeswarmer</DisplayId>
     <Enemy/>
+    <StunImmune/>
+    <ParalyzeImmune/>
     <Class>Character</Class>
     <StasisImmune/>
     <HitSound>monster/golems_hit</HitSound>
@@ -244,6 +255,7 @@
       <MinDamage>110</MinDamage>
       <MaxDamage>110</MaxDamage>
       <LifetimeMS>5000</LifetimeMS>
+      <Size>95</Size>
       <MultiHit/>
     </Projectile>
   </Object>
@@ -577,4 +589,4 @@
   
 
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

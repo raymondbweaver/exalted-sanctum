@@ -369,10 +369,12 @@ public class XmlData : IDisposable
         AddAppSettings(root);
         if (root.Name == "Exaltations") Exaltations = ExaltedSanctum.Protocol.ExaltationTable.Parse(root);
         AddForge(root);
+        AddPotionRack(root);
         AddPetAbilities(root);
         AddPetEggDrops(root);
         AddBossMarks(root);
         AddDungeonModifiers(root);
+        ModRolls.Add(root);
         Enchant.Add(root);
         Entrances.Add(root);
         SkinPrices.Add(root);
@@ -500,6 +502,32 @@ public class XmlData : IDisposable
         }
     }
 
+    public int[] PotionRackSizes = { 16, 64, 128, 192, 256 };
+    public int PotionRackUpgradeCost = 500;
+
+    private void AddPotionRack(XElement root)
+    {
+        if (root.Name != "PotionRack") return;
+        var s = root.Element("PotionRackSettings");
+        if (s == null) return;
+        var sizes = ((string)s.Attribute("sizes") ?? "").Split(',').Select(v => { int n; return int.TryParse(v.Trim(), out n) ? n : 0; }).Where(n => n > 0).ToArray();
+        if (sizes.Length > 0 && sizes.Last() <= 256 && sizes.Zip(sizes.Skip(1), (x, y) => y > x).All(b => b)) PotionRackSizes = sizes;
+        int cost;
+        if (int.TryParse((string)s.Attribute("upgradeCost"), out cost) && cost >= 0) PotionRackUpgradeCost = cost;
+    }
+
+    public int NextPotionRackSize(int size)
+    {
+        foreach (int n in PotionRackSizes) if (n > size) return n;
+        return -1;
+    }
+
+    public int PotionRackSizeFor(int slot)
+    {
+        foreach (int n in PotionRackSizes) if (n > slot) return n;
+        return PotionRackSizes.Last();
+    }
+
     public readonly Dictionary<string, ushort> PetAbilities = new Dictionary<string, ushort>(StringComparer.InvariantCultureIgnoreCase);
 
     public readonly Dictionary<string, XElement> PetBehaviors = new Dictionary<string, XElement>(StringComparer.InvariantCultureIgnoreCase);
@@ -567,6 +595,7 @@ public class XmlData : IDisposable
     public readonly Dictionary<string, DungeonModifierDef> DungeonModifiers = new Dictionary<string, DungeonModifierDef>(StringComparer.OrdinalIgnoreCase);
     public readonly HashSet<string> ModifierBosses = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
     public readonly HashSet<string> ModifierMinions = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+    public readonly db.DungeonModRolls ModRolls = new db.DungeonModRolls();
 
     private void AddDungeonModifiers(XElement root)
     {
@@ -723,4 +752,4 @@ public class FameBonusDesc
     public bool FirstCharacter;
     public int[] Stats, Thresholds;
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

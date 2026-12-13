@@ -2,6 +2,7 @@
   <Object type="0x0dc0" id="Great Temple Snake">
     <Class>Character</Class>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Size>100</Size>
     <ShadowSize>90</ShadowSize>
     <MaxHitPoints>100</MaxHitPoints>
@@ -36,6 +37,7 @@
   <Object type="0x0dc1" id="Great Snake Egg">
     <Class>Character</Class>
     <Enemy />
+    <Labels>ENEMY,MINION,NATURE,MINION_WEAK</Labels>
     <Size>100</Size>
     <ShadowSize>90</ShadowSize>
     <MaxHitPoints>50</MaxHitPoints>
@@ -76,6 +78,8 @@
   <Object type="0x0dc2" id="Great Coil Snake">
     <Class>Character</Class>
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,QUEST,MINION_WEAK</Labels>
+    <StasisImmune/>
     <Group>Heros</Group>
     <Size>100</Size>
     <ShadowSize>90</ShadowSize>
@@ -111,7 +115,7 @@
   </Object>
 
   <Object type="0x0dc3" id="Mixcoatl the Masked God">
-    <Labels>AMULET_ROOKIE,HPSCALEONENTRY</Labels>
+    <Labels>ENEMY,BOSS,BOSSFIGHT,QUEST,STASISIMMUNE,TRACKLOOT,HUMANOID,GOD,HPSCALEONENTRY,AMULET_ROOKIE</Labels>
     <Enemy />
     <Class>Character</Class>
     <Group>Jungle Men</Group>
@@ -367,6 +371,7 @@
 
   <Object type="0x0dcc" id="Totem Spirit">
     <Enemy />
+    <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -396,6 +401,7 @@
 
   <Object type="0x0dcd" id="Jungle Totem">
     <Enemy />
+    <Labels>ENEMY,MINION,MINION_WEAK</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -422,6 +428,7 @@
 
   <Object type="0x0dce" id="Basilisk Baby">
     <Enemy />
+    <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -449,6 +456,7 @@
 
   <Object type="0x0dcf" id="Basilisk">
     <Enemy />
+    <Labels>ENEMY,MINION,BEAST,MINION_WEAK</Labels>
     <Class>Character</Class>
 
     <AnimatedTexture>
@@ -503,6 +511,7 @@
 
   <Object type="0x0dd0" id="Mask Shaman">
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <Group>Jungle Men</Group>
 
@@ -531,6 +540,7 @@
 
   <Object type="0x0dd1" id="Mask Warrior">
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <Group>Jungle Men</Group>
 
@@ -557,6 +567,7 @@
 
   <Object type="0x0dd2" id="Mask Hunter">
     <Enemy />
+    <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
     <Group>Jungle Men</Group>
 
@@ -583,6 +594,7 @@
 
   <Object type="0x0dd3" id="Jungle Fire">
     <Enemy />
+    <Labels>ENEMY,MINION,NATURE,MINION_WEAK</Labels>
     <Class>Character</Class>
 
     <Texture>
@@ -737,6 +749,7 @@
     <Exp>0</Exp>
     <StasisImmune />
     <Enemy />
+    <Labels>ENEMY,STASISIMMUNE</Labels>
     <XpMult>0.0</XpMult>
     <HitSound>monster/trees_hit</HitSound>
     <DeathSound>monster/trees_death</DeathSound>
@@ -786,4 +799,4 @@
     <DeathSound>monster/trees_death</DeathSound>
   </Object>
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

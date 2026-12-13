@@ -32,6 +32,13 @@ namespace wServer.networking
         public static readonly string Version = "reborn x2.3.0";
 
         internal int targetWorld = -1;
+        internal World targetInstance;
+
+        internal World EntryWorld()
+        {
+            var seen = targetInstance as realm.worlds.Nexus;
+            return seen != null && seen.Retired && seen.Manager != null ? seen : Manager.Worlds[targetWorld];
+        }
         bool reconnected = false;
 
         public bool IsReconnecting { get { return reconnected; } }
@@ -567,4 +574,4 @@ namespace wServer.networking
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

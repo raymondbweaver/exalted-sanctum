@@ -1,6 +1,7 @@
 <Objects>
   <Object type="0x0de0" id="Abomination of Oryx">
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>exaltChars16x16dEncounters2</File><Index>21</Index>
@@ -45,6 +46,7 @@
 
   <Object type="0x0de1" id="Monstrosity of Oryx">
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>exaltChars16x16dEncounters2</File><Index>22</Index>
@@ -59,6 +61,7 @@
 
   <Object type="0x0de2" id="Monstrosity Scarab">
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <Texture>
       <File>lofiChar28x8</File><Index>0xa0</Index>
@@ -79,6 +82,7 @@
 
   <Object type="0x0de3" id="Aberrant of Oryx">
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_WEAK</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>exaltChars16x16dEncounters2</File><Index>23</Index>
@@ -94,7 +98,7 @@
   <Object type="0x0de4" id="Aberrant Blaster">
     <Enemy />
     <Invincible />
-    <Labels>ENEMY</Labels>
+    <Labels>ENEMY,GROTESQUE</Labels>
     <Class>Character</Class>
     <Texture>
       <File>lofiObj</File><Index>0x97</Index>
@@ -134,6 +138,7 @@
     <Exp>0</Exp>
     <StasisImmune />
     <Enemy />
+    <Labels>ENEMY,STASISIMMUNE</Labels>
     <XpMult>0.0</XpMult>
   </Object>
 
@@ -282,6 +287,7 @@
   <Object type="0x0df1" id="Bile of Oryx">
 
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_MID</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>exaltChars16x16dEncounters2</File><Index>24</Index>
@@ -299,6 +305,7 @@
   <Object type="0x0df2" id="Vintner of Oryx">
 
     <Enemy />
+    <Labels>ENEMY,MINION,GROTESQUE,MINION_MID</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
       <File>chars16x16rEncounters</File><Index>1</Index>
@@ -319,4 +326,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->

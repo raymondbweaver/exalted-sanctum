@@ -384,6 +384,7 @@ namespace ExaltedSanctum.Game
                 SetH, SetTitleH, ChestH, StripH, H, BigW;
             public EquipmentSetInfo Set; public string[][] SetLines;
             public Texture2D Badge, Material; public ItemExtraInfo Extra;
+            public DungeonModList KeyMods; public float KeyH;
         }
         private ItemTip itemTip;
         private static readonly string[] SetTierNames = { "2 Pieces", "3 Pieces", "Full Set" };
@@ -603,7 +604,9 @@ namespace ExaltedSanctum.Game
             float levelH = info.LevelReq > 0 ? 15f : 0f;
             float descH = string.IsNullOrEmpty(desc) ? 0f : TmpGui.CalcHeight(line, desc, inner) + 4f;
             const float rule = 9f;
-            float h = headerH + 4f + soulH + levelH + (big != null ? 46f : 0f) + descH;
+            var keyMods = KeyPortal(itemType) != null ? DungeonModList.Parse(custom != null ? custom.DungeonMods : null) : null;
+            float keyH = KeyTipHeight(keyMods, TmpGui.LineHeight(line), w);
+            float h = headerH + 4f + soulH + levelH + (big != null ? 46f : 0f) + descH + keyH;
             float lineH = TmpGui.LineHeight(line);
             if (rows.Count > 0)
             {
@@ -673,6 +676,7 @@ namespace ExaltedSanctum.Game
             }
             t.Rows = rows; t.Foot = foot; t.EquipLines = equipLines; t.Bonuses = bonuses; t.Cols = cols; t.BonusRows = bonusRows;
             t.NameW = nameW; t.NameH = nameH; t.RarityH = rarityH; t.PowerH = powerH; t.Head = head; t.Classes = classes; t.ClassH = classH;
+            t.KeyMods = keyMods; t.KeyH = keyH;
             t.HeaderH = headerH; t.Desc = desc; t.SoulH = soulH; t.LevelH = levelH; t.DescH = descH; t.BonusH = bonusH; t.EquipHeaderH = equipHeaderH;
             t.EquipBoxH = equipBoxH; t.EnchantH = enchantH; t.Set = set; t.SetH = setH; t.ChestH = chestH; t.StripH = stripH; t.H = h;
             t.TierTint = ItemTierColor(info);
@@ -755,6 +759,11 @@ namespace ExaltedSanctum.Game
                 ly += 46f;
             }
             if (t.DescH > 0f) { UiText.Flat(new Rect(x + pad, ly, inner, t.DescH), t.Desc, line, Faint); ly += t.DescH; }
+            if (t.KeyH > 0f)
+            {
+                ly = DrawKeyTip(x, ly, w, t.KeyMods, line, divider);
+                if (t.KeyMods.Grade.Length > 0) DrawPortalGrade(new Rect(x, y, w, t.HeaderH), t.KeyMods);
+            }
             var rows = t.Rows;
             if (rows.Count > 0)
             {
@@ -859,4 +868,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

@@ -99,6 +99,8 @@ namespace ExaltedSanctum.Protocol
         ShotCount = 102,
         EmoteRequest = 108,
         EmoteShow = 109,
+        KeyRefineResult = 135,
+        KeyRefine = 136,
         DashStart = 137,
         VaultContent = 117,
         PotionContent = 160,
@@ -149,4 +151,4 @@ namespace ExaltedSanctum.Protocol
         EntranceResult = 215,
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

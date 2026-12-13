@@ -122,7 +122,7 @@ namespace ExaltedSanctum.Game
                     host.Send(new LoginCalendarRequestPacket { Action = LoginCalendarRequestPacket.Claim, Day = day });
                 CutRowEnd(cut, e);
             }
-            if (most > 0f) DrawPetScrollbar(new Rect(box.xMax - 4f - 16f + 5f, box.y + 24f, 6f, box.height - 48f), calendarScroll, most, view.height);
+            if (most > 0f) calendarScroll = DrawPetScrollbar("logincalendar.calendarScroll.150", new Rect(box.xMax - 4f - 16f + 5f, box.y + 24f, 6f, box.height - 48f), calendarScroll, most, view.height);
 
             ForgeImage(new Rect(box.x + 16f - 15.3f, box.yMax + 20f - 15.3f, 30.67f, 30.67f), "calendar_claim");
             MenuUi.Text(new Rect(box.x + 36f, box.yMax + 10f, 214f, 20f), "Reward ready to claim", 20f, MenuUi.Grey, TextAnchor.MiddleLeft);
@@ -163,4 +163,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

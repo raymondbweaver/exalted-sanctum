@@ -29,7 +29,7 @@
     <Rule Id="S907" Action="None" />
     <Rule Id="S927" Action="None" />
     <Rule Id="S1006" Action="None" />
-    <Rule Id="S1048" Action="None" />
+    <Rule Id="S1048" Action="Error" />
     <Rule Id="S1066" Action="None" />
     <Rule Id="S1067" Action="None" />
     <Rule Id="S1075" Action="None" />
@@ -58,7 +58,7 @@
     <Rule Id="S1192" Action="None" />
     <Rule Id="S1199" Action="None" />
     <Rule Id="S1200" Action="None" />
-    <Rule Id="S1206" Action="None" />
+    <Rule Id="S1206" Action="Error" />
     <Rule Id="S1210" Action="None" />
     <Rule Id="S1215" Action="None" />
     <Rule Id="S1226" Action="None" />
@@ -77,19 +77,19 @@
     <Rule Id="S1541" Action="None" />
     <Rule Id="S1607" Action="None" />
     <Rule Id="S1643" Action="None" />
-    <Rule Id="S1656" Action="None" />
+    <Rule Id="S1656" Action="Warning" />
     <Rule Id="S1659" Action="None" />
     <Rule Id="S1694" Action="None" />
     <Rule Id="S1696" Action="None" />
     <Rule Id="S1698" Action="None" />
     <Rule Id="S1699" Action="None" />
-    <Rule Id="S1751" Action="None" />
-    <Rule Id="S1764" Action="None" />
+    <Rule Id="S1751" Action="Warning" />
+    <Rule Id="S1764" Action="Error" />
     <Rule Id="S1821" Action="None" />
-    <Rule Id="S1848" Action="None" />
+    <Rule Id="S1848" Action="Error" />
     <Rule Id="S1854" Action="None" />
     <Rule Id="S1858" Action="None" />
-    <Rule Id="S1862" Action="None" />
+    <Rule Id="S1862" Action="Error" />
     <Rule Id="S1871" Action="None" />
     <Rule Id="S1905" Action="None" />
     <Rule Id="S1939" Action="None" />
@@ -101,33 +101,33 @@
     <Rule Id="S2077" Action="None" />
     <Rule Id="S2092" Action="None" />
     <Rule Id="S2094" Action="None" />
-    <Rule Id="S2114" Action="None" />
+    <Rule Id="S2114" Action="Error" />
     <Rule Id="S2115" Action="None" />
-    <Rule Id="S2123" Action="None" />
+    <Rule Id="S2123" Action="Warning" />
     <Rule Id="S2139" Action="None" />
     <Rule Id="S2148" Action="None" />
     <Rule Id="S2156" Action="None" />
     <Rule Id="S2166" Action="None" />
     <Rule Id="S2178" Action="Error" />
-    <Rule Id="S2183" Action="None" />
-    <Rule Id="S2184" Action="None" />
+    <Rule Id="S2183" Action="Error" />
+    <Rule Id="S2184" Action="Error" />
     <Rule Id="S2187" Action="None" />
-    <Rule Id="S2190" Action="None" />
+    <Rule Id="S2190" Action="Warning" />
     <Rule Id="S2197" Action="None" />
     <Rule Id="S2198" Action="None" />
-    <Rule Id="S2201" Action="None" />
+    <Rule Id="S2201" Action="Error" />
     <Rule Id="S2219" Action="None" />
     <Rule Id="S2221" Action="None" />
     <Rule Id="S2222" Action="None" />
     <Rule Id="S2223" Action="None" />
-    <Rule Id="S2225" Action="None" />
+    <Rule Id="S2225" Action="Error" />
     <Rule Id="S2234" Action="None" />
     <Rule Id="S2245" Action="Warning" />
-    <Rule Id="S2251" Action="None" />
-    <Rule Id="S2252" Action="None" />
+    <Rule Id="S2251" Action="Error" />
+    <Rule Id="S2252" Action="Error" />
     <Rule Id="S2257" Action="None" />
     <Rule Id="S2259" Action="Error" />
-    <Rule Id="S2275" Action="None" />
+    <Rule Id="S2275" Action="Error" />
     <Rule Id="S2290" Action="None" />
     <Rule Id="S2291" Action="None" />
     <Rule Id="S2292" Action="None" />
@@ -136,13 +136,13 @@
     <Rule Id="S2325" Action="None" />
     <Rule Id="S2326" Action="None" />
     <Rule Id="S2327" Action="None" />
-    <Rule Id="S2328" Action="None" />
+    <Rule Id="S2328" Action="Error" />
     <Rule Id="S2330" Action="None" />
     <Rule Id="S2333" Action="None" />
     <Rule Id="S2339" Action="None" />
     <Rule Id="S2342" Action="None" />
     <Rule Id="S2344" Action="None" />
-    <Rule Id="S2345" Action="None" />
+    <Rule Id="S2345" Action="Error" />
     <Rule Id="S2346" Action="None" />
     <Rule Id="S2357" Action="None" />
     <Rule Id="S2360" Action="None" />
@@ -154,17 +154,17 @@
     <Rule Id="S2387" Action="None" />
     <Rule Id="S2436" Action="None" />
     <Rule Id="S2437" Action="None" />
-    <Rule Id="S2445" Action="None" />
+    <Rule Id="S2445" Action="Error" />
     <Rule Id="S2479" Action="None" />
     <Rule Id="S2486" Action="None" />
-    <Rule Id="S2551" Action="None" />
+    <Rule Id="S2551" Action="Error" />
     <Rule Id="S2583" Action="Error" />
     <Rule Id="S2589" Action="None" />
     <Rule Id="S2612" Action="None" />
     <Rule Id="S2629" Action="None" />
-    <Rule Id="S2674" Action="None" />
+    <Rule Id="S2674" Action="Error" />
     <Rule Id="S2681" Action="None" />
-    <Rule Id="S2688" Action="None" />
+    <Rule Id="S2688" Action="Error" />
     <Rule Id="S2692" Action="None" />
     <Rule Id="S2696" Action="None" />
     <Rule Id="S2699" Action="None" />
@@ -172,33 +172,33 @@
     <Rule Id="S2737" Action="None" />
     <Rule Id="S2743" Action="None" />
     <Rule Id="S2755" Action="None" />
-    <Rule Id="S2757" Action="None" />
+    <Rule Id="S2757" Action="Error" />
     <Rule Id="S2760" Action="None" />
-    <Rule Id="S2761" Action="None" />
-    <Rule Id="S2857" Action="None" />
+    <Rule Id="S2761" Action="Error" />
+    <Rule Id="S2857" Action="Error" />
     <Rule Id="S2925" Action="None" />
-    <Rule Id="S2930" Action="None" />
+    <Rule Id="S2930" Action="Warning" />
     <Rule Id="S2931" Action="None" />
     <Rule Id="S2933" Action="None" />
-    <Rule Id="S2934" Action="None" />
+    <Rule Id="S2934" Action="Error" />
     <Rule Id="S2952" Action="None" />
     <Rule Id="S2953" Action="None" />
-    <Rule Id="S2955" Action="None" />
+    <Rule Id="S2955" Action="Error" />
     <Rule Id="S2970" Action="None" />
     <Rule Id="S2971" Action="None" />
-    <Rule Id="S2995" Action="None" />
-    <Rule Id="S2996" Action="None" />
-    <Rule Id="S2997" Action="None" />
-    <Rule Id="S3005" Action="None" />
+    <Rule Id="S2995" Action="Error" />
+    <Rule Id="S2996" Action="Error" />
+    <Rule Id="S2997" Action="Error" />
+    <Rule Id="S3005" Action="Error" />
     <Rule Id="S3010" Action="None" />
     <Rule Id="S3011" Action="None" />
     <Rule Id="S3052" Action="None" />
     <Rule Id="S3059" Action="None" />
     <Rule Id="S3060" Action="None" />
     <Rule Id="S3063" Action="None" />
-    <Rule Id="S3168" Action="None" />
+    <Rule Id="S3168" Action="Error" />
     <Rule Id="S3169" Action="None" />
-    <Rule Id="S3172" Action="None" />
+    <Rule Id="S3172" Action="Error" />
     <Rule Id="S3215" Action="None" />
     <Rule Id="S3216" Action="None" />
     <Rule Id="S3217" Action="None" />
@@ -211,7 +211,7 @@
     <Rule Id="S3240" Action="None" />
     <Rule Id="S3241" Action="None" />
     <Rule Id="S3242" Action="None" />
-    <Rule Id="S3244" Action="None" />
+    <Rule Id="S3244" Action="Error" />
     <Rule Id="S3246" Action="None" />
     <Rule Id="S3247" Action="None" />
     <Rule Id="S3249" Action="None" />
@@ -223,20 +223,20 @@
     <Rule Id="S3260" Action="None" />
     <Rule Id="S3261" Action="None" />
     <Rule Id="S3262" Action="None" />
-    <Rule Id="S3263" Action="None" />
+    <Rule Id="S3263" Action="Error" />
     <Rule Id="S3264" Action="None" />
     <Rule Id="S3265" Action="None" />
     <Rule Id="S3267" Action="None" />
     <Rule Id="S3329" Action="None" />
     <Rule Id="S3330" Action="None" />
-    <Rule Id="S3343" Action="None" />
-    <Rule Id="S3346" Action="None" />
+    <Rule Id="S3343" Action="Error" />
+    <Rule Id="S3346" Action="Error" />
     <Rule Id="S3353" Action="None" />
     <Rule Id="S3358" Action="None" />
-    <Rule Id="S3363" Action="None" />
+    <Rule Id="S3363" Action="Error" />
     <Rule Id="S3366" Action="None" />
     <Rule Id="S3376" Action="None" />
-    <Rule Id="S3397" Action="None" />
+    <Rule Id="S3397" Action="Error" />
     <Rule Id="S3398" Action="None" />
     <Rule Id="S3400" Action="None" />
     <Rule Id="S3415" Action="None" />
@@ -251,28 +251,28 @@
     <Rule Id="S3444" Action="None" />
     <Rule Id="S3445" Action="None" />
     <Rule Id="S3447" Action="None" />
-    <Rule Id="S3449" Action="None" />
+    <Rule Id="S3449" Action="Error" />
     <Rule Id="S3450" Action="None" />
     <Rule Id="S3451" Action="None" />
-    <Rule Id="S3453" Action="None" />
-    <Rule Id="S3456" Action="None" />
+    <Rule Id="S3453" Action="Error" />
+    <Rule Id="S3456" Action="Error" />
     <Rule Id="S3457" Action="None" />
     <Rule Id="S3458" Action="None" />
     <Rule Id="S3459" Action="None" />
-    <Rule Id="S3464" Action="None" />
-    <Rule Id="S3466" Action="None" />
+    <Rule Id="S3464" Action="Error" />
+    <Rule Id="S3466" Action="Error" />
     <Rule Id="S3532" Action="None" />
     <Rule Id="S3597" Action="None" />
-    <Rule Id="S3598" Action="None" />
+    <Rule Id="S3598" Action="Error" />
     <Rule Id="S3600" Action="None" />
-    <Rule Id="S3603" Action="None" />
+    <Rule Id="S3603" Action="Error" />
     <Rule Id="S3604" Action="None" />
-    <Rule Id="S3610" Action="None" />
+    <Rule Id="S3610" Action="Error" />
     <Rule Id="S3626" Action="None" />
     <Rule Id="S3655" Action="None" />
     <Rule Id="S3717" Action="None" />
     <Rule Id="S3776" Action="None" />
-    <Rule Id="S3869" Action="None" />
+    <Rule Id="S3869" Action="Error" />
     <Rule Id="S3871" Action="None" />
     <Rule Id="S3872" Action="None" />
     <Rule Id="S3874" Action="None" />
@@ -284,21 +284,21 @@
     <Rule Id="S3881" Action="None" />
     <Rule Id="S3884" Action="None" />
     <Rule Id="S3885" Action="None" />
-    <Rule Id="S3887" Action="None" />
-    <Rule Id="S3889" Action="None" />
+    <Rule Id="S3887" Action="Warning" />
+    <Rule Id="S3889" Action="Error" />
     <Rule Id="S3897" Action="None" />
     <Rule Id="S3898" Action="None" />
     <Rule Id="S3900" Action="None" />
     <Rule Id="S3902" Action="None" />
-    <Rule Id="S3903" Action="None" />
+    <Rule Id="S3903" Action="Warning" />
     <Rule Id="S3904" Action="None" />
     <Rule Id="S3906" Action="None" />
     <Rule Id="S3908" Action="None" />
     <Rule Id="S3909" Action="None" />
-    <Rule Id="S3923" Action="None" />
+    <Rule Id="S3923" Action="Warning" />
     <Rule Id="S3925" Action="None" />
-    <Rule Id="S3926" Action="None" />
-    <Rule Id="S3927" Action="None" />
+    <Rule Id="S3926" Action="Error" />
+    <Rule Id="S3927" Action="Error" />
     <Rule Id="S3928" Action="None" />
     <Rule Id="S3937" Action="None" />
     <Rule Id="S3949" Action="None" />
@@ -310,8 +310,8 @@
     <Rule Id="S3971" Action="None" />
     <Rule Id="S3972" Action="None" />
     <Rule Id="S3973" Action="None" />
-    <Rule Id="S3981" Action="None" />
-    <Rule Id="S3984" Action="None" />
+    <Rule Id="S3981" Action="Error" />
+    <Rule Id="S3984" Action="Error" />
     <Rule Id="S3990" Action="None" />
     <Rule Id="S3992" Action="None" />
     <Rule Id="S3993" Action="None" />
@@ -353,27 +353,27 @@
     <Rule Id="S4069" Action="None" />
     <Rule Id="S4070" Action="None" />
     <Rule Id="S4136" Action="None" />
-    <Rule Id="S4143" Action="None" />
+    <Rule Id="S4143" Action="Warning" />
     <Rule Id="S4144" Action="None" />
     <Rule Id="S4158" Action="None" />
-    <Rule Id="S4159" Action="None" />
+    <Rule Id="S4159" Action="Error" />
     <Rule Id="S4200" Action="None" />
     <Rule Id="S4201" Action="None" />
-    <Rule Id="S4210" Action="None" />
+    <Rule Id="S4210" Action="Error" />
     <Rule Id="S4211" Action="None" />
     <Rule Id="S4212" Action="None" />
     <Rule Id="S4214" Action="None" />
     <Rule Id="S4220" Action="None" />
     <Rule Id="S4225" Action="None" />
     <Rule Id="S4226" Action="None" />
-    <Rule Id="S4260" Action="None" />
+    <Rule Id="S4260" Action="Error" />
     <Rule Id="S4261" Action="None" />
-    <Rule Id="S4275" Action="None" />
-    <Rule Id="S4277" Action="None" />
+    <Rule Id="S4275" Action="Error" />
+    <Rule Id="S4277" Action="Error" />
     <Rule Id="S4347" Action="None" />
     <Rule Id="S4423" Action="None" />
     <Rule Id="S4426" Action="None" />
-    <Rule Id="S4428" Action="None" />
+    <Rule Id="S4428" Action="Error" />
     <Rule Id="S4433" Action="None" />
     <Rule Id="S4456" Action="None" />
     <Rule Id="S4457" Action="None" />
@@ -384,8 +384,8 @@
     <Rule Id="S4524" Action="None" />
     <Rule Id="S4545" Action="None" />
     <Rule Id="S4581" Action="None" />
-    <Rule Id="S4583" Action="None" />
-    <Rule Id="S4586" Action="None" />
+    <Rule Id="S4583" Action="Error" />
+    <Rule Id="S4586" Action="Error" />
     <Rule Id="S4635" Action="None" />
     <Rule Id="S4663" Action="None" />
     <Rule Id="S4790" Action="None" />
@@ -404,7 +404,7 @@
     <Rule Id="S5753" Action="None" />
     <Rule Id="S5766" Action="None" />
     <Rule Id="S5773" Action="None" />
-    <Rule Id="S5856" Action="None" />
+    <Rule Id="S5856" Action="Error" />
     <Rule Id="S6354" Action="None" />
     <Rule Id="S6377" Action="None" />
     <Rule Id="S6418" Action="None" />
@@ -444,17 +444,17 @@
     <Rule Id="S6670" Action="None" />
     <Rule Id="S6672" Action="None" />
     <Rule Id="S6673" Action="None" />
-    <Rule Id="S6674" Action="None" />
+    <Rule Id="S6674" Action="Error" />
     <Rule Id="S6675" Action="None" />
-    <Rule Id="S6677" Action="None" />
+    <Rule Id="S6677" Action="Error" />
     <Rule Id="S6678" Action="None" />
     <Rule Id="S6781" Action="None" />
-    <Rule Id="S6797" Action="None" />
-    <Rule Id="S6798" Action="None" />
-    <Rule Id="S6800" Action="None" />
+    <Rule Id="S6797" Action="Error" />
+    <Rule Id="S6798" Action="Error" />
+    <Rule Id="S6800" Action="Error" />
     <Rule Id="S6802" Action="None" />
     <Rule Id="S6803" Action="None" />
-    <Rule Id="S6930" Action="None" />
+    <Rule Id="S6930" Action="Error" />
     <Rule Id="S6931" Action="None" />
     <Rule Id="S6932" Action="None" />
     <Rule Id="S6934" Action="None" />
@@ -478,7 +478,7 @@
     <Rule Id="S8718" Action="None" />
     <Rule Id="S8733" Action="None" />
     <Rule Id="S8747" Action="None" />
-    <Rule Id="S8949" Action="None" />
+    <Rule Id="S8949" Action="Error" />
     <Rule Id="S8969" Action="None" />
     <Rule Id="S8970" Action="None" />
     <Rule Id="S9022" Action="None" />
@@ -488,7 +488,7 @@
     <Rule Id="S9414" Action="None" />
     <Rule Id="S9415" Action="None" />
     <Rule Id="S9422" Action="None" />
-    <Rule Id="S9426" Action="None" />
+    <Rule Id="S9426" Action="Error" />
     <Rule Id="S9999" Action="None" />
   </Rules>
 </RuleSet>

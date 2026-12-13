@@ -41,7 +41,7 @@ namespace wServer.networking.handlers
                 client.Character = made.Character;
                 client.Preload = made.Preload;
                 log.InfoFormat("Character created: {0} class {1}", client.Describe(), ClassName(client, packet.ObjectType));
-                client.EnterWorldThenReady(client.Manager.Worlds[client.targetWorld]);
+                client.EnterWorldThenReady(client.EntryWorld());
             });
         }
 
@@ -126,4 +126,4 @@ IFNULL((SELECT p.id FROM pets p JOIN accounts a ON a.favoritePet = p.id WHERE a.
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026

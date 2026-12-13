@@ -35,8 +35,6 @@ namespace ExaltedSanctum.Game
         private bool forgeOpen;
         private int forgeTab, forgeRecipe = -1;
         private float forgeScroll, dismantleScroll;
-        private int forgeDragBar;
-        private float forgeDragFrom, forgeDragScroll;
         private bool forgeSortDesc = true, forgeEquippable, forgeAvailable, forgeInventoryShut, forgeSearching;
         private int forgeClass = -1;
         private readonly bool[] forgeKinds = new bool[5];
@@ -212,7 +210,6 @@ namespace ExaltedSanctum.Game
             forgeOpen = false;
             forgeConfirm = 0;
             forgeSuccessItem = -1;
-            forgeDragBar = 0;
             if (forgeSearching) StopForgeSearch();
         }
 
@@ -401,7 +398,6 @@ namespace ExaltedSanctum.Game
                 e.Use();
                 return;
             }
-            if (e.rawType == EventType.MouseUp) forgeDragBar = 0;
             KeyboardMouseInput.Dragging = true;
             var saved = GUI.matrix;
             GUI.matrix = Matrix4x4.identity;
@@ -824,17 +820,7 @@ namespace ExaltedSanctum.Game
             if (!ForgeTakesInput) return Mathf.Clamp(scroll, 0f, max);
             if (MenuUi.Clicked(up)) scroll -= ForgeRowH;
             else if (MenuUi.Clicked(down)) scroll += ForgeRowH;
-            else if (max > 0f && e.type == EventType.MouseDown && e.button == 0 && track.Contains(mouse))
-            {
-                if (!handle.Contains(mouse)) scroll = (mouse.y - track.y - hh / 2f) / Mathf.Max(1f, track.height - hh) * max;
-                forgeDragBar = id; forgeDragFrom = mouse.y; forgeDragScroll = scroll;
-                e.Use();
-            }
-            else if (forgeDragBar == id && e.type == EventType.MouseDrag)
-            {
-                scroll = forgeDragScroll + (mouse.y - forgeDragFrom) / Mathf.Max(1f, track.height - hh) * max;
-                e.Use();
-            }
+            else scroll = ScrollDrag.Update("forge" + id, track, handle, Mathf.Clamp(scroll, 0f, max), max, view, true, mouse);
             return Mathf.Clamp(scroll, 0f, max);
         }
 
@@ -1007,4 +993,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 5:17 PM EST December 12th, 2026
