@@ -13,7 +13,7 @@ public sealed class LegacyProxy
         "/fame/list",
         "/guild/getBoard", "/guild/setBoard", "/guild/listMembers",
         "/friends/getList", "/friends/getRequests", "/friends/requestFriend", "/friends/acceptRequest", "/friends/rejectRequest",
-        "/friends/blockRequest", "/friends/removeFriend",
+        "/friends/blockRequest", "/friends/setNote", "/friends/removeFriend",
         "/map/list", "/map/get", "/map/save", "/map/delete",
         "/market/list"
     };
@@ -142,4 +142,4 @@ public sealed class LegacyProxy
         await context.Response.WriteAsync("<Error>The request is too large</Error>", context.RequestAborted);
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

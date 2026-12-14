@@ -98,6 +98,8 @@ namespace wServer.realm.entities
 
         public Enemy Maker { get; set; }
 
+        public string SpecialSpawnOf { get; set; }
+
         public Position LeashCentre
         {
             get
@@ -444,6 +446,8 @@ namespace wServer.realm.entities
 
         private List<Action> afterMove;
 
+        internal bool? ShotsAfterMove;
+
         internal void AfterMove(Action fire)
         {
             (afterMove ?? (afterMove = new List<Action>())).Add(fire);
@@ -467,4 +471,4 @@ namespace wServer.realm.entities
         private bool hexSent;
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

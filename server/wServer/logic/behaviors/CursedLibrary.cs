@@ -4,6 +4,7 @@ using wServer.networking.svrPackets;
 using wServer.realm;
 using wServer.realm.entities;
 using wServer.realm.worlds;
+using db;
 
 namespace wServer.logic.behaviors
 {
@@ -11,14 +12,14 @@ namespace wServer.logic.behaviors
     internal static class LibraryShots
     {
         internal static void Fire(Entity host, int id, double x, double y, double angle, RealmTime time, int count = 1, double gap = 0,
-            bool turning = false)
+            bool turning = false, bool afterMove = false)
         {
             ProjectileDesc desc = host.ObjectDesc.ProjectileById(id);
             if (desc == null || host.Owner == null) return;
             int dmg = Enemy.ScaleShot(host, new Random().Next(desc.MinDamage, desc.MaxDamage));
             double rad = angle * Math.PI / 180, step = gap * Math.PI / 180;
             double start = rad - step * (count - 1) / 2;
-            ShotStart.Fire(host, desc, x, y, at =>
+            Action<Position> fire = at =>
             {
                 double from = start;
                 int shots = DazedVolley.Cut(host, count, step, turning, ref from);
@@ -34,7 +35,9 @@ namespace wServer.logic.behaviors
                     BulletId = first, OwnerId = host.Id, Position = at, Angle = (float) from, Damage = (short) dmg,
                     BulletType = (byte) desc.BulletType, AngleIncrement = (float) step, NumShots = (byte) shots
                 }, null);
-            });
+            };
+            if (afterMove) ShotStart.Fire(host, true, fire);
+            else ShotStart.Fire(host, desc, x, y, fire);
         }
 
         internal static void Waves(Entity host, int id, double cx, double cy, int holeWidth, RealmTime time, Random random)
@@ -469,8 +472,8 @@ namespace wServer.logic.behaviors
             if (f.ShootCool <= 0)
             {
                 f.ShootCool += 200;
-                double way = f.Angle + (f.Turn > 0 ? 90 : -90);
-                if (f.Phase == 1) LibraryShots.Fire(host, Bolt, host.X, host.Y, way, time);
+                double way = f.Angle - 8 * Math.Sign(f.Turn);
+                if (f.Phase == 1) LibraryShots.Fire(host, Bolt, host.X, host.Y, way, time, afterMove: true);
                 else
                 {
                     f.Spiral += 10 * Math.Sign(f.Turn);
@@ -582,4 +585,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

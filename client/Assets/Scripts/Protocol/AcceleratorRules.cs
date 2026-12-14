@@ -43,6 +43,8 @@ namespace ExaltedSanctum.Protocol
             Bxp = "BXPBOOST", TierLoot = "TIEREDLOOTBOOST",
             LootDropPotion = "LOOTDROPPOTION", LootTierPotion = "LOOTTIERPOTION";
 
+        public const string SeasonError = "Accelerator activation error: Seasonal accelerator can not be activated without an active season";
+
         public static bool Runs(string id) { return id == DustVolume || id == ItemSlot || id == DropLoot || id == LootDropPotion || id == LootTierPotion; }
 
         public static string KeyOf(string id, string labels) { return string.IsNullOrEmpty(labels) ? id : id + ":" + labels; }
@@ -141,4 +143,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

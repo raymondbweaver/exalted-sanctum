@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using wServer.logic.behaviors;
 using wServer.logic.transitions;
 using wServer.realm;
+using db;
 
 namespace wServer.logic
 {
@@ -64,8 +65,8 @@ namespace wServer.logic
                     new ShootSequence(0, 4, 90, 330, new double[] { 15 }, 200, 1800),
                     new ShootSequence(1, 4, 90, 91, new double[] { -47, -16, 172, -82 }, 200, 1800)),
                 Exalted = () => A(new ReturnToSpawn(false, Sp(8)),
-                    new ShootTurning(30, 5, 72, projectileIndex: 30, turn: 15, coolDownOffset: 1800, coolDown: 200),
-                    new ShootTurning(30, 5, 72, projectileIndex: 31, turn: -24, coolDownOffset: 1800, coolDown: 200)) },
+                    new ShootSequence(30, 6, 60, 345, new double[] { 15 }, 200, 1800),
+                    new ShootSequence(31, 6, 60, 106, new double[] { -47, -16, 172, -82 }, 200, 1800)) },
             new O3Atk { Name = "Hide", Taunt = "There is nowhere to hide!", Insult = "Worthless scullions!",
                 Ms = 10200, XMs = 13100, Kind = Guard.Guard, Portals = new[] { "Triple16" }, Styles = new[] { "SetAlt33", "SetAnimUnholyTornadoOrbit" },
                 XStyles = new[] { "SetAlt37", "SetAnimHolyTornadoOrbit" },
@@ -190,9 +191,12 @@ namespace wServer.logic
                 {
                     case "StandBack":
                         m.Portals = new[] { "In16", "Angled10" };
-                        m.Normal = () => A(new TurnCircle(0.5, 230),
+                        m.Normal = () => A(new During(1600, 0, new TurnCircle(0.6, 130)),
                             new ShootSequence(0, 4, 90, 330, new double[] { 15 }, 200, 1800),
                             new ShootSequence(1, 4, 90, 91, new double[] { -47, -16, 172, -82 }, 200, 1800));
+                        m.Exalted = () => A(new During(1600, 0, new TurnCircle(0.6, 130)),
+                            new ShootSequence(30, 6, 60, 345, new double[] { 15 }, 200, 1800),
+                            new ShootSequence(31, 6, 60, 106, new double[] { -47, -16, 172, -82 }, 200, 1800));
                         break;
                     case "Strike":
                         m.Ms = 10440;
@@ -537,4 +541,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

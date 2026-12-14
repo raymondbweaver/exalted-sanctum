@@ -17,6 +17,12 @@ namespace ExaltedSanctum.Game
 
         public static Dictionary<int, Motion> Motions { get; } = new Dictionary<int, Motion>();
 
+        public static void Use(Dictionary<int, Motion> motions)
+        {
+            Motions.Clear();
+            foreach (var kv in motions) Motions[kv.Key] = kv.Value;
+        }
+
         public static bool Moves(int id) { return id != 0 && Motions.ContainsKey(id); }
 
         private sealed class Cloth
@@ -134,4 +140,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

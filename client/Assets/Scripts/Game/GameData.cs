@@ -403,6 +403,7 @@ namespace ExaltedSanctum.Game
         public List<WardrobeEntry> WardrobeTitles { get; } = new List<WardrobeEntry>();
         public List<WardrobeEntry> WardrobeGravestones { get; } = new List<WardrobeEntry>();
         public readonly ExaltedSanctum.Protocol.EntranceTable Entrances = new ExaltedSanctum.Protocol.EntranceTable();
+        public Dictionary<int, Dye.Motion> DyeMotions { get; } = new Dictionary<int, Dye.Motion>();
         public readonly ExaltedSanctum.Protocol.SkinPriceTable SkinPrices = new ExaltedSanctum.Protocol.SkinPriceTable();
         public readonly ExaltedSanctum.Protocol.EmotePriceTable EmotePrices = new ExaltedSanctum.Protocol.EmotePriceTable();
         public readonly ExaltedSanctum.Protocol.ShopCatalogue Shop = new ExaltedSanctum.Protocol.ShopCatalogue();
@@ -467,6 +468,7 @@ namespace ExaltedSanctum.Game
                 LastSource = "cache";
                 Debug.Log(string.Format(CultureInfo.InvariantCulture, "[load] data: from the cache, read {0:0} ms, hash {1:0} ms, cache {2:0} ms; {3} objects, {4} grounds",
                     d.ReadMs, hash, LoadTimes.Now - t, cached.Objects.Count, cached.Grounds.Count));
+                Dye.Use(cached.DyeMotions);
                 return cached;
             }
             Debug.Log("[load] data cache not used: " + why);
@@ -503,6 +505,7 @@ namespace ExaltedSanctum.Game
             Debug.Log(string.Format(CultureInfo.InvariantCulture, "[load] data: {0} files, read {1:0} ms, parse {2:0} ms, apply {3:0} ms, shop {4:0} ms; {5} objects, {6} grounds",
                 files, d.ReadMs, parse, apply, LoadTimes.Now - t, data.Objects.Count, data.Grounds.Count));
             data.Compact();
+            Dye.Use(data.DyeMotions);
             return data;
         }
 
@@ -718,8 +721,8 @@ namespace ExaltedSanctum.Game
                 if (moves != null)
                 {
                     var m = new Dye.Motion { Type = (int?)moves.Attribute("type") ?? 0, Speed = (int?)moves.Attribute("speed") ?? 0, PivotX = (float?)moves.Attribute("pivotX") ?? 0f, PivotY = (float?)moves.Attribute("pivotY") ?? 0f };
-                    if (info.HasTex1) Dye.Motions[info.Tex1] = m;
-                    if (info.HasTex2) Dye.Motions[info.Tex2] = m;
+                    if (info.HasTex1) DyeMotions[info.Tex1] = m;
+                    if (info.HasTex2) DyeMotions[info.Tex2] = m;
                 }
                 info.Connects = o.Element("Connects") != null;
                 info.Flying = o.Element("Flying") != null;
@@ -1310,4 +1313,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

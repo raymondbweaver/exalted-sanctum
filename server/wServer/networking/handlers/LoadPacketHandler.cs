@@ -1,5 +1,6 @@
 using System;
 using db;
+using Char = db.Char;
 using wServer.networking.cliPackets;
 using wServer.networking.svrPackets;
 using wServer.realm;
@@ -88,4 +89,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

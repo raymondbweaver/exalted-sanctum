@@ -74,10 +74,16 @@ namespace server.friends
         protected override string Act(Database db, Account acc, string targetName) { return db.BlockFriendRequest(acc, targetName); }
     }
 
+    [HttpUrlRequest("/friends/setNote")]
+    internal class setNote : FriendAction
+    {
+        protected override string Act(Database db, Account acc, string targetName) { return db.SetFriendNote(acc, targetName, NameValueCollection["noteContent"]); }
+    }
+
     [HttpUrlRequest("/friends/removeFriend")]
     internal class removeFriend : FriendAction
     {
         protected override string Act(Database db, Account acc, string targetName) { return db.RemoveFriend(acc, targetName); }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

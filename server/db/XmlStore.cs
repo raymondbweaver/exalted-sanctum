@@ -5,6 +5,8 @@ using System.IO;
 using System.Text;
 using System.Xml.Linq;
 
+namespace db
+{
 public class XmlStore : IDictionary<ushort, XElement>
 {
     private readonly Dictionary<ushort, byte[]> text = new Dictionary<ushort, byte[]>();
@@ -101,4 +103,5 @@ public class XmlStore : IDictionary<ushort, XElement>
     public bool Remove(KeyValuePair<ushort, XElement> item) { throw new NotSupportedException(); }
     public void Clear() { throw new NotSupportedException(); }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+}
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

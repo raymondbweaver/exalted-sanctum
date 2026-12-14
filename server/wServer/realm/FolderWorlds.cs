@@ -268,6 +268,7 @@ namespace wServer.realm
         public static void FollowPartner(RealmManager manager)
         {
             lock (edit) lock (sync) Loaded(manager);
+            log.Info("Following the other slot's promotes: the live folder " + LiveFolder + " is read every " + FollowMs + " ms");
             string last = null;
             follower = new System.Threading.Timer(_ =>
             {
@@ -289,9 +290,10 @@ namespace wServer.realm
             {
                 string now = FolderState();
                 if (now == seenState) return;
-                seenState = now;
                 var fresh = new Dictionary<string, Live>(StringComparer.OrdinalIgnoreCase);
                 ReadFolder(manager, fresh);
+                if (FolderState() != now) { log.Info("The live folder changed while it was read; it is read again at the next poll"); return; }
+                seenState = now;
                 Live before, after = fresh.Values.FirstOrDefault(IsNexus);
                 lock (sync) before = Loaded(manager).Values.FirstOrDefault(IsNexus);
                 Nexus nexus = null;
@@ -328,7 +330,15 @@ namespace wServer.realm
 
         private sealed class OwnWrite : IDisposable
         {
-            public void Dispose() { if (seenState != null) seenState = FolderState(); }
+            private readonly string before = FolderState();
+            private bool wrote;
+
+            public void Wrote() => wrote = true;
+
+            public void Dispose()
+            {
+                if (wrote && seenState != null && seenState == before) seenState = FolderState();
+            }
         }
 
         public static List<Live> All(RealmManager manager)
@@ -373,6 +383,7 @@ namespace wServer.realm
                     log.Error("Could not write the live pair of " + map, e);
                     return "Not promoted: the new version could not be written (" + e.Message + "); " + StillLive(map);
                 }
+                own.Wrote();
                 lock (sync) live[map] = entry;
                 pending.HandTo(manager);
                 try { foreach (var old in Versions(map).Skip(KeepVersions)) DeleteVersion(map, old); }
@@ -414,6 +425,12 @@ namespace wServer.realm
             {
                 if (!handed) Nexus?.Dispose();
             }
+        }
+
+        private static string Wrote(OwnWrite own, string message, bool ok)
+        {
+            if (ok) own.Wrote();
+            return message;
         }
 
         private static string TakeOut(RealmManager manager, string map, Live before, string because, out bool ok)
@@ -462,7 +479,7 @@ namespace wServer.realm
                 if (stamps.Count == 0)
                 {
                     if (before == null && !File.Exists(liveMap)) return map + " is not live and has no kept version.";
-                    return TakeOut(manager, map, before, "no version was kept before it.", out ok);
+                    return Wrote(own, TakeOut(manager, map, before, "no version was kept before it.", out ok), ok);
                 }
                 var skipped = new List<string>();
                 foreach (var stamp in stamps)
@@ -485,6 +502,7 @@ namespace wServer.realm
                         log.Error("Could not write the live pair of " + map, e);
                         return "Not rolled back: the version of " + stamp + " could not be written (" + e.Message + "); " + StillLive(map);
                     }
+                    own.Wrote();
                     lock (sync) live[map] = entry;
                     pending.HandTo(manager);
                     TryDelete(backMap);
@@ -497,7 +515,7 @@ namespace wServer.realm
                         (skipped.Count > 0 ? " Skipped, newer and unable to go live: " + string.Join(", ", skipped) : "");
                 }
                 if (before != null && !string.IsNullOrWhiteSpace(before.Reg.Replaces))
-                    return TakeOut(manager, map, before, "no kept version can go live: " + string.Join(", ", skipped) + ".", out ok);
+                    return Wrote(own, TakeOut(manager, map, before, "no kept version can go live: " + string.Join(", ", skipped) + ".", out ok), ok);
                 return "No kept version can go live: " + string.Join(", ", skipped) + "; nothing changed.";
             }
         }
@@ -584,4 +602,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

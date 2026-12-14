@@ -626,24 +626,33 @@ namespace ExaltedSanctum.Game
                 if (PetPriceButton(new Rect(act.x + 16f, act.yMax - 44f, 90f, 30f), fame, true, Stat(me, StatsType.CurrentFame) >= fame)) AskFuse(me, pet, PetRules.PayFame);
             }
 
-            var list = new Rect(act.x + 124f, act.y + 8f, act.width - 134f, act.height - 16f);
-            MenuUi.Fill(list, new Color32(0x26, 0x26, 0x26, 255));
+            var list = new Rect(act.x + 123.38f, act.y + 9.95f, act.width - 135.74f, 118.71f);
+            MenuUi.Sliced(list, "side_list_back");
             if (top || mates.Count == 0) return;
-            const float cell = 50f, size = 44f;
-            int cols = Mathf.Max(1, Mathf.FloorToInt((list.width - 8f) / cell));
-            int rows = (mates.Count + cols - 1) / cols;
-            float most = Mathf.Max(0f, rows * cell - (list.height - 8f));
-            if (e.type == EventType.ScrollWheel && list.Contains(MenuUi.Mouse)) fuseScroll = Mathf.Clamp(fuseScroll + e.delta.y * 20f, 0f, most);
+            int cols = (mates.Count + 1) / 2;
+            float total = 16f + cols * FoodStep - 4f + 8f, most = Mathf.Max(0f, total - list.width);
+            if (e.type == EventType.ScrollWheel && list.Contains(MenuUi.Mouse)) fuseScroll += e.delta.y * 20f;
+            var track = new Rect(list.x + 5f, list.yMax - 10f, list.width - 10f, 5f);
+            float hw = most > 0f ? Mathf.Max(20f, track.width * list.width / total) : 0f;
             fuseScroll = Mathf.Clamp(fuseScroll, 0f, most);
+            fuseScroll = ScrollDrag.Update("petyard.fuse", track, ScrollDrag.Handle(track, hw, fuseScroll, most, false), fuseScroll, most, list.width, false, MenuUi.Mouse);
+            var view = new Rect(list.x, list.y, list.width, list.height - 2f);
             for (int i = 0; i < mates.Count; i++)
             {
-                var r = new Rect(list.x + 6f + (i % cols) * cell, list.y + 4f + (i / cols) * cell - fuseScroll, size, size);
-                if (r.y < list.y || r.yMax > list.yMax) continue;
+                var r = new Rect(list.x + 16f + (i / 2) * FoodStep - fuseScroll, list.y + 8f + (i % 2) * FoodStep, 44f, 44f);
+                if (r.xMax <= view.x || r.x >= view.xMax) continue;
+                bool cut = r.x < view.x || r.xMax > view.xMax, off = cut && !view.Contains(MenuUi.Mouse);
+                if (cut && e.type == EventType.Repaint) BeginViewport(view);
                 int id = PetId(mates[i]);
                 PetSlot(r, mates[i], id == fusePick);
+                if (cut && e.type == EventType.Repaint) GUI.EndClip();
+                if (off) continue;
                 if (MenuUi.Clicked(r)) fusePick = fusePick == id ? 0 : id;
-                if (MenuUi.Over(r)) MenuUi.Text(new Rect(list.x, list.yMax - 18f, list.width, 16f), PetName(mates[i]), 14f, Color.white, TextAnchor.MiddleCenter);
+                if (MenuUi.Over(r)) MenuUi.Text(new Rect(list.x, list.yMax + 2f, list.width, 16f), PetName(mates[i]), 14f, Color.white, TextAnchor.MiddleCenter);
             }
+            ForgeImage(new Rect(view.x, view.y + 1f, 16f, view.height - 2f), "scrollView_gradient_left");
+            ForgeImage(new Rect(view.xMax - 16f, view.y + 1f, 16f, view.height - 2f), "scrollView_gradient_right");
+            if (most > 0f) MenuUi.Fill(ScrollDrag.Handle(track, hw, fuseScroll, most, false), new Color32(0x66, 0x66, 0x66, 255));
         }
 
         private static readonly Color[] FusionColors = { new Color32(0xE8, 0x1D, 0x1D, 255), new Color32(0xFF, 0x95, 0x00, 255), new Color32(0xF2, 0xD4, 0x2A, 255),
@@ -786,4 +795,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

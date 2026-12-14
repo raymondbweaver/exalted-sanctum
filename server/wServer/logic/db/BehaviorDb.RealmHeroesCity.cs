@@ -7,6 +7,7 @@ using wServer.logic.transitions;
 using wServer.networking.svrPackets;
 using wServer.realm;
 using wServer.realm.entities;
+using db;
 
 namespace wServer.logic
 {
@@ -326,4 +327,4 @@ namespace wServer.logic
                     new ItemLoot("Rock Candy", 0.1)));
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

@@ -3,6 +3,7 @@ using wServer.logic.behaviors;
 using wServer.logic.loot;
 using wServer.logic.transitions;
 using wServer.realm;
+using db;
 
 namespace wServer.logic
 {
@@ -459,4 +460,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

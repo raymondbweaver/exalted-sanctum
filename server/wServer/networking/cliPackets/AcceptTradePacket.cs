@@ -1,4 +1,5 @@
-﻿namespace wServer.networking.cliPackets
+﻿using db;
+namespace wServer.networking.cliPackets
 {
     public class AcceptTradePacket : ClientPacket
     {
@@ -37,4 +38,4 @@
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

@@ -134,15 +134,44 @@ namespace db
             return null;
         }
 
+        public const int MaxFriendNote = 100;
+
+        public string SetFriendNote(Account acc, string targetName, string note)
+        {
+            int other = FriendAccountId(targetName);
+            if (other == 0 || !AreFriends(acc.AccountId, other)) return FriendNotFound;
+            note = CleanFriendNote(note);
+            using (var cmd = CreateQuery())
+            {
+                cmd.CommandText = "UPDATE friends SET note=@n WHERE accId=@a AND friendId=@b;";
+                cmd.Parameters.AddWithValue("@n", note);
+                cmd.Parameters.AddWithValue("@a", acc.AccountId);
+                cmd.Parameters.AddWithValue("@b", other);
+                cmd.ExecuteNonQuery();
+            }
+            return null;
+        }
+
+        public static string CleanFriendNote(string note)
+        {
+            var sb = new StringBuilder();
+            foreach (char c in note ?? "")
+                if (c != '\\' && c != '<' && c != '>' && !char.IsControl(c)) sb.Append(c);
+            string s = sb.ToString().Trim();
+            if (s.Length <= MaxFriendNote) return s;
+            return s.Substring(0, char.IsHighSurrogate(s[MaxFriendNote - 1]) ? MaxFriendNote - 1 : MaxFriendNote);
+        }
+
         public const string FriendServerName = "Local";
 
         public string HttpFriendList(int accId)
         {
             var xml = new StringBuilder("<Friends>");
+            var notes = new StringBuilder();
             using (var cmd = CreateQuery())
             {
                 cmd.CommandText =
-                    "SELECT a.id, a.name, a.accountInUse, a.lastSeen, " +
+                    "SELECT a.id, a.name, a.accountInUse, a.lastSeen, f.note, " +
                     "(SELECT CONCAT_WS(',', c.charType, c.level, c.exp, c.fame) FROM characters c WHERE c.accId=a.id AND (c.charId=a.activeCharacterId OR c.dead=0) " +
                     " ORDER BY (c.charId=a.activeCharacterId) DESC, c.lastSeen DESC LIMIT 1) AS look " +
                     "FROM friends f JOIN accounts a ON a.id=f.friendId WHERE f.accId=@a ORDER BY a.name LIMIT " + MaxFriends + ";";
@@ -162,8 +191,13 @@ namespace db
                             xml.Append("<LastLogin>").Append(last.ToString("yyyy-MM-dd HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture)).Append("</LastLogin>");
                         AppendCharacter(xml, rdr);
                         xml.Append("</Account>");
+                        string note = rdr.IsDBNull(rdr.GetOrdinal("note")) ? "" : rdr.GetString("note");
+                        if (note.Length > 0)
+                            notes.Append("<Note id=\"").Append(SecurityElement.Escape(rdr.GetString("name"))).Append("\">")
+                                 .Append(SecurityElement.Escape(note)).Append("</Note>");
                     }
             }
+            if (notes.Length > 0) xml.Append("<Notes>").Append(notes).Append("</Notes>");
             return xml.Append("</Friends>").ToString();
         }
 
@@ -200,4 +234,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using wServer.networking;
 using wServer.networking.svrPackets;
+using db;
 
 namespace wServer.realm.entities
 {
@@ -152,4 +153,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

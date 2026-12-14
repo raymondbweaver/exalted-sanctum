@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Xml.Linq;
 using db;
+using ExaltedSanctum.Protocol;
 using wServer.networking.svrPackets;
 
 namespace wServer.realm.entities
@@ -15,6 +16,7 @@ namespace wServer.realm.entities
             public readonly List<Item> Items = new List<Item>();
             public readonly List<int> Weights = new List<int>();
             public bool Complete = true;
+            public int MinRarity;
         }
 
         private static Dictionary<string, ChestDef> chestDefs;
@@ -33,7 +35,7 @@ namespace wServer.realm.entities
                     if (root != null)
                         foreach (var c in root.Elements("Chest"))
                         {
-                            var def = new ChestDef { Kind = (string)c.Attribute("kind") ?? "random" };
+                            var def = new ChestDef { Kind = (string)c.Attribute("kind") ?? "random", MinRarity = (int?)c.Attribute("minRarity") ?? 0 };
                             foreach (var e in c.Elements())
                             {
                                 ushort type;
@@ -144,14 +146,21 @@ namespace wServer.realm.entities
                 return;
             }
             Inventory[slot] = gives[0];
-            Inventory.Data[slot] = null;
+            Inventory.Data[slot] = ChestRarity(gives[0], def);
             for (int i = 1; i < gives.Count; i++)
             {
                 Inventory[free[i - 1]] = gives[i];
-                Inventory.Data[free[i - 1]] = null;
+                Inventory.Data[free[i - 1]] = ChestRarity(gives[i], def);
             }
             UpdateCount++;
             Client.SendPacket(new ChestResultPacket { Items = gives.Select(g => (int)g.ObjectType).ToArray() });
+        }
+
+        private ItemData ChestRarity(Item item, ChestDef def)
+        {
+            EnchantSlotsDef slots;
+            if (def.MinRarity <= 0 || !Manager.GameData.Enchant.Slots.TryGetValue(item.ObjectType, out slots)) return null;
+            return Enchanted(Manager.GameData, item, null, EnchantRules.RollRarity(slots, 1f, enchantRandom.NextDouble, def.MinRarity));
         }
 
         private void ChestRefused(string why)
@@ -161,4 +170,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

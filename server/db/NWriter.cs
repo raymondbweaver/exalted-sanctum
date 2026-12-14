@@ -4,6 +4,8 @@ using System.Net;
 using System.Runtime.InteropServices;
 using System.Text;
 
+namespace db
+{
 public class NWriter : BinaryWriter
 {
     public NWriter(Stream s) : base(s, Encoding.UTF8)
@@ -112,4 +114,5 @@ public class NWriter : BinaryWriter
         Write(utf, 0, length);
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+}
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

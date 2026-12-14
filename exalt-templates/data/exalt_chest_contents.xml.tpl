@@ -693,6 +693,258 @@
     <Item>Shard of the Advisor x7</Item>
     <Item>Shard of the Doorwarden x7</Item>
   </Chest>
+  <Chest id="Gen 1 ST Ability Selection Chest" kind="choose" minRarity="1" wiki="gen-1-st-ability-selection-chest" note="Exalt's Description: select a Gen 1 ST Ability of choice with minimum Uncommon Rarity; the wiki page says TBA. The rows are Exalt's items labelled STGEN_1 and ST_ABILITY, less AdminOnly, unenchantable (Legacy) and set-less forms (tools/PcapDecode/export_st_selection_chests.py)">
+    <Item>Onyx Shield of the Mad God</Item>
+    <Item>PriestST1</Item>
+    <Item>MysticST1</Item>
+    <Item>RogueST1</Item>
+    <Item>WizardST1</Item>
+    <Item>WarriorST1</Item>
+    <Item>NecroST1</Item>
+    <Item>HuntressST1</Item>
+    <Item>TricksterST1</Item>
+    <Item>Quiver of Dazing Love</Item>
+    <Item>Spriteful Shield</Item>
+    <Item>SorcererST1</Item>
+    <Item>AssassinST1</Item>
+    <Item>SamuraiST1</Item>
+    <Item>KnightST1</Item>
+    <Item>Quintessential Quiver</Item>
+    <Item>NinjaST1</Item>
+    <Item>ArcherST1</Item>
+    <Item>PaladinST1</Item>
+    <Item>HTricksterST1</Item>
+    <Item>HArcherST1</Item>
+    <Item>HPaladinST1</Item>
+    <Item>HMysticST1</Item>
+    <Item>HWizardST1</Item>
+    <Item>BardST1</Item>
+    <Item>HNecroST1</Item>
+    <Item>SummonerST1</Item>
+    <Item>HSummonerST1</Item>
+    <Item>HBardST1</Item>
+    <Item>HNinjaST1</Item>
+    <Item>3BardST1</Item>
+  </Chest>
+  <Chest id="Gen 1 ST Armor Selection Chest" kind="choose" minRarity="1" wiki="gen-1-st-armor-selection-chest" note="Exalt's Description: select a Gen 1 ST Armor of choice with minimum Uncommon Rarity; the wiki page says TBA. The rows are Exalt's items labelled STGEN_1 and ST_ARMOR, less AdminOnly, unenchantable (Legacy) and set-less forms (tools/PcapDecode/export_st_selection_chests.py)">
+    <Item>Almandine Armor of Anger</Item>
+    <Item>PriestST2</Item>
+    <Item>MysticST2</Item>
+    <Item>RogueST2</Item>
+    <Item>WizardST2</Item>
+    <Item>WarriorST2</Item>
+    <Item>NecroST2</Item>
+    <Item>HuntressST2</Item>
+    <Item>TricksterST2</Item>
+    <Item>Cupid's Garments</Item>
+    <Item>Eggre Battle Armor</Item>
+    <Item>SorcererST2</Item>
+    <Item>AssassinST2</Item>
+    <Item>SamuraiST2</Item>
+    <Item>KnightST2</Item>
+    <Item>Luxurious Leather</Item>
+    <Item>NinjaST2</Item>
+    <Item>ArcherST2</Item>
+    <Item>PaladinST2</Item>
+    <Item>HTricksterST2</Item>
+    <Item>HArcherST2</Item>
+    <Item>HPaladinST2</Item>
+    <Item>HMysticST2</Item>
+    <Item>HWizardST2</Item>
+    <Item>BardST2</Item>
+    <Item>HNecroST2</Item>
+    <Item>SummonerST2</Item>
+    <Item>HSummonerST2</Item>
+    <Item>HBardST2</Item>
+    <Item>HNinjaST2</Item>
+    <Item>3BardST2</Item>
+  </Chest>
+  <Chest id="Gen 1 ST Ring Selection Chest" kind="choose" minRarity="1" wiki="gen-1-st-ring-selection-chest" note="Exalt's Description: select a Gen 1 ST Ring of choice with minimum Uncommon Rarity; the wiki page says TBA. The rows are Exalt's items labelled STGEN_1 and ST_RING, less AdminOnly, unenchantable (Legacy) and set-less forms (tools/PcapDecode/export_st_selection_chests.py)">
+    <Item>Almandine Ring of Wrath</Item>
+    <Item>PriestST3</Item>
+    <Item>MysticST3</Item>
+    <Item>RogueST3</Item>
+    <Item>WizardST3</Item>
+    <Item>WarriorST3</Item>
+    <Item>NecroST3</Item>
+    <Item>HuntressST3</Item>
+    <Item>TricksterST3</Item>
+    <Item>Ring of Unbound Love</Item>
+    <Item>Tiara of Eggscellent Sturdiness</Item>
+    <Item>SorcererST3</Item>
+    <Item>AssassinST3</Item>
+    <Item>SamuraiST3</Item>
+    <Item>KnightST3</Item>
+    <Item>Regal Ring</Item>
+    <Item>Omni-Impotence Ring</Item>
+    <Item>NinjaST3</Item>
+    <Item>ArcherST3</Item>
+    <Item>PaladinST3</Item>
+    <Item>HTricksterST3</Item>
+    <Item>HArcherST3</Item>
+    <Item>HPaladinST3</Item>
+    <Item>HMysticST3</Item>
+    <Item>HWizardST3</Item>
+    <Item>BardST3</Item>
+    <Item>HNecroST3</Item>
+    <Item>SummonerST3</Item>
+    <Item>HSummonerST3</Item>
+    <Item>HBardST3</Item>
+    <Item>HNinjaST3</Item>
+    <Item>3BardST3</Item>
+  </Chest>
+  <Chest id="Gen 1 ST Weapon Selection Chest" kind="choose" minRarity="1" wiki="gen-1-st-weapon-selection-chest" note="Exalt's Description: select a Gen 1 ST Weapon of choice with minimum Uncommon Rarity; the wiki page says TBA. The rows are Exalt's items labelled STGEN_1 and ST_WEAPON, less AdminOnly, unenchantable (Legacy) and set-less forms (tools/PcapDecode/export_st_selection_chests.py)">
+    <Item>Sword of the Mad God</Item>
+    <Item>PriestST0</Item>
+    <Item>MysticST0</Item>
+    <Item>RogueST0</Item>
+    <Item>WizardST0</Item>
+    <Item>WarriorST0</Item>
+    <Item>NecroST0</Item>
+    <Item>HuntressST0</Item>
+    <Item>TricksterST0</Item>
+    <Item>Heartstruck Bow</Item>
+    <Item>Eternal Graved Great Sword</Item>
+    <Item>SorcererST0</Item>
+    <Item>AssassinST0</Item>
+    <Item>SamuraiST0</Item>
+    <Item>KnightST0</Item>
+    <Item>Brilliance Bow</Item>
+    <Item>NinjaST0</Item>
+    <Item>ArcherST0</Item>
+    <Item>PaladinST0</Item>
+    <Item>HTricksterST0</Item>
+    <Item>HArcherST0</Item>
+    <Item>HPaladinST0</Item>
+    <Item>HMysticST0</Item>
+    <Item>HWizardST0</Item>
+    <Item>BardST0</Item>
+    <Item>HNecroST0</Item>
+    <Item>SummonerST0</Item>
+    <Item>HSummonerST0</Item>
+    <Item>HBardST0</Item>
+    <Item>HNinjaST0</Item>
+    <Item>3BardST0</Item>
+    <Item>DruidST0</Item>
+  </Chest>
+  <Chest id="Gen 2 ST Ability Selection Chest" kind="choose" minRarity="1" wiki="gen-2-st-ability-selection-chest" note="Exalt's Description: select a Gen 2 ST Ability of choice with minimum Uncommon Rarity; the wiki page says TBA. The rows are Exalt's items labelled STGEN_2 and ST_ABILITY, less AdminOnly, unenchantable (Legacy) and set-less forms (tools/PcapDecode/export_st_selection_chests.py)">
+    <Item>2PriestST1</Item>
+    <Item>2HuntressST1</Item>
+    <Item>2WarriorST1</Item>
+    <Item>2MysticST1</Item>
+    <Item>2NinjaST1</Item>
+    <Item>2AssassinST1</Item>
+    <Item>2SamuraiST1</Item>
+    <Item>2WizardST1</Item>
+    <Item>2SorcererST1</Item>
+    <Item>2RogueST1</Item>
+    <Item>2ArcherST1</Item>
+    <Item>2NecroST1</Item>
+    <Item>2KnightST1</Item>
+    <Item>2PaladinST1</Item>
+    <Item>2TricksterST1</Item>
+    <Item>HWarriorST1</Item>
+    <Item>HPriestST1</Item>
+    <Item>HHuntressST1</Item>
+    <Item>HSorcererST1</Item>
+    <Item>S15WizardST1</Item>
+    <Item>E2ArcherST1</Item>
+    <Item>E2PaladinST1</Item>
+    <Item>2HNecroST1</Item>
+    <Item>2HKnightST1</Item>
+  </Chest>
+  <Chest id="Gen 2 ST Armor Selection Chest" kind="choose" minRarity="1" wiki="gen-2-st-armor-selection-chest" note="Exalt's Description: select a Gen 2 ST Armor of choice with minimum Uncommon Rarity; the wiki page says TBA. The rows are Exalt's items labelled STGEN_2 and ST_ARMOR, less AdminOnly, unenchantable (Legacy) and set-less forms (tools/PcapDecode/export_st_selection_chests.py)">
+    <Item>2PriestST2</Item>
+    <Item>2HuntressST2</Item>
+    <Item>2WarriorST2</Item>
+    <Item>2MysticST2</Item>
+    <Item>2NinjaST2</Item>
+    <Item>2AssassinST2</Item>
+    <Item>2SamuraiST2</Item>
+    <Item>2WizardST2</Item>
+    <Item>2SorcererST2</Item>
+    <Item>2RogueST2</Item>
+    <Item>2ArcherST2</Item>
+    <Item>2NecroST2</Item>
+    <Item>2KnightST2</Item>
+    <Item>2PaladinST2</Item>
+    <Item>2TricksterST2</Item>
+    <Item>HWarriorST2</Item>
+    <Item>HPriestST2</Item>
+    <Item>HHuntressST2</Item>
+    <Item>HSorcererST2</Item>
+    <Item>S15WizardST2</Item>
+    <Item>E2ArcherST2</Item>
+    <Item>E2PaladinST2</Item>
+    <Item>2HNecroST2</Item>
+    <Item>2HKnightST2</Item>
+  </Chest>
+  <Chest id="Gen 2 ST Ring Selection Chest" kind="choose" minRarity="1" wiki="gen-2-st-ring-selection-chest" note="Exalt's Description: select a Gen 2 ST Ring of choice with minimum Uncommon Rarity; the wiki page says TBA. The rows are Exalt's items labelled STGEN_2 and ST_RING, less AdminOnly, unenchantable (Legacy) and set-less forms (tools/PcapDecode/export_st_selection_chests.py)">
+    <Item>2PriestST3</Item>
+    <Item>2HuntressST3</Item>
+    <Item>2WarriorST3</Item>
+    <Item>Ornaments of Unity</Item>
+    <Item>2MysticST3</Item>
+    <Item>2NinjaST3</Item>
+    <Item>2AssassinST3</Item>
+    <Item>2SamuraiST3</Item>
+    <Item>2WizardST3</Item>
+    <Item>2SorcererST3</Item>
+    <Item>2RogueST3</Item>
+    <Item>2ArcherST3</Item>
+    <Item>Laborer's Hard Hat</Item>
+    <Item>Operator's Hard Hat</Item>
+    <Item>Foreman's Hard Hat</Item>
+    <Item>Mayhem Medallion</Item>
+    <Item>Ring of Wrath</Item>
+    <Item>Autarch Amulet</Item>
+    <Item>2NecroST3</Item>
+    <Item>2KnightST3</Item>
+    <Item>2PaladinST3</Item>
+    <Item>2TricksterST3</Item>
+    <Item>MotMG Dark Ring</Item>
+    <Item>MotMG Light Ring</Item>
+    <Item>Antinomy Artifact</Item>
+    <Item>HWarriorST3</Item>
+    <Item>HPriestST3</Item>
+    <Item>HHuntressST3</Item>
+    <Item>HSorcererST3</Item>
+    <Item>S15WizardST3</Item>
+    <Item>E2ArcherST3</Item>
+    <Item>E2PaladinST3</Item>
+    <Item>Nightmatter Circlet</Item>
+    <Item>2HNecroST3</Item>
+    <Item>2HKnightST3</Item>
+    <Item>2DruidST3</Item>
+  </Chest>
+  <Chest id="Gen 2 ST Weapon Selection Chest" kind="choose" minRarity="1" wiki="gen-2-st-weapon-selection-chest" note="Exalt's Description: select a Gen 2 ST Weapon of choice with minimum Uncommon Rarity; the wiki page says TBA. The rows are Exalt's items labelled STGEN_2 and ST_WEAPON, less AdminOnly, unenchantable (Legacy) and set-less forms (tools/PcapDecode/export_st_selection_chests.py)">
+    <Item>2PriestST0</Item>
+    <Item>2HuntressST0</Item>
+    <Item>2WarriorST0</Item>
+    <Item>2MysticST0</Item>
+    <Item>2NinjaST0</Item>
+    <Item>2AssassinST0</Item>
+    <Item>2SamuraiST0</Item>
+    <Item>2WizardST0</Item>
+    <Item>2SorcererST0</Item>
+    <Item>2RogueST0</Item>
+    <Item>2ArcherST0</Item>
+    <Item>2NecroST0</Item>
+    <Item>2KnightST0</Item>
+    <Item>2PaladinST0</Item>
+    <Item>2TricksterST0</Item>
+    <Item>HWarriorST0</Item>
+    <Item>HPriestST0</Item>
+    <Item>HHuntressST0</Item>
+    <Item>HSorcererST0</Item>
+    <Item>S15WizardST0</Item>
+    <Item>E2ArcherST0</Item>
+    <Item>E2PaladinST0</Item>
+    <Item>2HNecroST0</Item>
+    <Item>2HKnightST0</Item>
+    <Item>3RogueST0</Item>
+    <Item>2DruidST0</Item>
+  </Chest>
   <Chest id="Gen 3 Mystery Archer ST Crate" kind="random" wiki="kogbold-turretsmith-archer-set" odds="unknown" note="the crate names its set; the pieces are the set page's">
     <Item>3ArcherST0</Item>
     <Item>3ArcherST1</Item>
@@ -807,6 +1059,160 @@
     <Item>3WizardST1</Item>
     <Item>3WizardST2</Item>
     <Item>3WizardST3</Item>
+  </Chest>
+  <Chest id="Gen 3 ST Ability Selection Chest" kind="choose" minRarity="1" wiki="gen-3-st-ability-selection-chest" note="Exalt's Description: select a Gen 3 ST Ability of choice with minimum Uncommon Rarity; the wiki page says TBA. The rows are Exalt's items labelled STGEN_3 and ST_ABILITY, less AdminOnly, unenchantable (Legacy) and set-less forms (tools/PcapDecode/export_st_selection_chests.py)">
+    <Item>3NecroST1</Item>
+    <Item>3AssassinST1</Item>
+    <Item>3NinjaST1</Item>
+    <Item>3PriestST1</Item>
+    <Item>3ArcherST1</Item>
+    <Item>3WizardST1</Item>
+    <Item>3KnightST1</Item>
+    <Item>3SorcererST1</Item>
+    <Item>3TricksterST1</Item>
+    <Item>3MysticST1</Item>
+    <Item>RMysticST1</Item>
+    <Item>3PaladinST1</Item>
+    <Item>3SamuraiST1</Item>
+    <Item>VoidPriestST1</Item>
+    <Item>3OArcherST1</Item>
+    <Item>3RogueST1</Item>
+    <Item>3VNecroST1</Item>
+  </Chest>
+  <Chest id="Gen 3 ST Armor Selection Chest" kind="choose" minRarity="1" wiki="gen-3-st-armor-selection-chest" note="Exalt's Description: select a Gen 3 ST Armor of choice with minimum Uncommon Rarity; the wiki page says TBA. The rows are Exalt's items labelled STGEN_3 and ST_ARMOR, less AdminOnly, unenchantable (Legacy) and set-less forms (tools/PcapDecode/export_st_selection_chests.py)">
+    <Item>3NecroST2</Item>
+    <Item>3AssassinST2</Item>
+    <Item>3NinjaST2</Item>
+    <Item>3PriestST2</Item>
+    <Item>3ArcherST2</Item>
+    <Item>3WizardST2</Item>
+    <Item>3KnightST2</Item>
+    <Item>3SorcererST2</Item>
+    <Item>3TricksterST2</Item>
+    <Item>3MysticST2</Item>
+    <Item>RMysticST2</Item>
+    <Item>3PaladinST2</Item>
+    <Item>3SamuraiST2</Item>
+    <Item>VoidPriestST2</Item>
+    <Item>3OArcherST2</Item>
+    <Item>3RogueST2</Item>
+    <Item>3VNecroST2</Item>
+  </Chest>
+  <Chest id="Gen 3 ST Ring Selection Chest" kind="choose" minRarity="1" wiki="gen-3-st-ring-selection-chest" note="Exalt's Description: select a Gen 3 ST Ring of choice with minimum Uncommon Rarity; the wiki page says TBA. The rows are Exalt's items labelled STGEN_3 and ST_RING, less AdminOnly, unenchantable (Legacy) and set-less forms (tools/PcapDecode/export_st_selection_chests.py)">
+    <Item>3NecroST3</Item>
+    <Item>3NecroST4</Item>
+    <Item>3AssassinST3</Item>
+    <Item>3NinjaST3</Item>
+    <Item>3PriestST3</Item>
+    <Item>3ArcherST3</Item>
+    <Item>3WizardST3</Item>
+    <Item>3KnightST3</Item>
+    <Item>3SorcererST3</Item>
+    <Item>3TricksterST3</Item>
+    <Item>3MysticST3</Item>
+    <Item>RMysticST3</Item>
+    <Item>3PaladinST3</Item>
+    <Item>3SamuraiST3</Item>
+    <Item>VoidPriestST3</Item>
+    <Item>3OArcherST3</Item>
+    <Item>3RogueST3</Item>
+    <Item>3VNecroST3</Item>
+    <Item>3VNecroST4</Item>
+    <Item>3DruidST3</Item>
+  </Chest>
+  <Chest id="Gen 3 ST Selection Chest" kind="choose" minRarity="1" note="Exalt's Description: select a Gen 3 ST equipment of choice with minimum Uncommon Rarity; the wiki page says TBA. The rows are Exalt's items labelled STGEN_3, less AdminOnly, unenchantable (Legacy) and set-less forms (tools/PcapDecode/export_st_selection_chests.py)">
+    <Item>3NecroST0</Item>
+    <Item>3NecroST1</Item>
+    <Item>3NecroST2</Item>
+    <Item>3NecroST3</Item>
+    <Item>3NecroST4</Item>
+    <Item>3AssassinST0</Item>
+    <Item>3AssassinST1</Item>
+    <Item>3AssassinST2</Item>
+    <Item>3AssassinST3</Item>
+    <Item>3NinjaST0</Item>
+    <Item>3NinjaST1</Item>
+    <Item>3NinjaST2</Item>
+    <Item>3NinjaST3</Item>
+    <Item>3PriestST0</Item>
+    <Item>3PriestST1</Item>
+    <Item>3PriestST2</Item>
+    <Item>3PriestST3</Item>
+    <Item>3ArcherST0</Item>
+    <Item>3ArcherST1</Item>
+    <Item>3ArcherST2</Item>
+    <Item>3ArcherST3</Item>
+    <Item>3WizardST0</Item>
+    <Item>3WizardST1</Item>
+    <Item>3WizardST2</Item>
+    <Item>3WizardST3</Item>
+    <Item>3KnightST0</Item>
+    <Item>3KnightST1</Item>
+    <Item>3KnightST2</Item>
+    <Item>3KnightST3</Item>
+    <Item>3SorcererST0</Item>
+    <Item>3SorcererST1</Item>
+    <Item>3SorcererST2</Item>
+    <Item>3SorcererST3</Item>
+    <Item>3TricksterST0</Item>
+    <Item>3TricksterST1</Item>
+    <Item>3TricksterST2</Item>
+    <Item>3TricksterST3</Item>
+    <Item>3MysticST0</Item>
+    <Item>3MysticST1</Item>
+    <Item>3MysticST2</Item>
+    <Item>3MysticST3</Item>
+    <Item>RMysticST0</Item>
+    <Item>RMysticST1</Item>
+    <Item>RMysticST2</Item>
+    <Item>RMysticST3</Item>
+    <Item>3PaladinST0</Item>
+    <Item>3PaladinST1</Item>
+    <Item>3PaladinST2</Item>
+    <Item>3PaladinST3</Item>
+    <Item>3SamuraiST0</Item>
+    <Item>3SamuraiST1</Item>
+    <Item>3SamuraiST2</Item>
+    <Item>3SamuraiST3</Item>
+    <Item>VoidPriestST0</Item>
+    <Item>VoidPriestST1</Item>
+    <Item>VoidPriestST2</Item>
+    <Item>VoidPriestST3</Item>
+    <Item>3OArcherST0</Item>
+    <Item>3OArcherST1</Item>
+    <Item>3OArcherST2</Item>
+    <Item>3OArcherST3</Item>
+    <Item>3RogueST1</Item>
+    <Item>3RogueST2</Item>
+    <Item>3RogueST3</Item>
+    <Item>3VNecroST0</Item>
+    <Item>3VNecroST1</Item>
+    <Item>3VNecroST2</Item>
+    <Item>3VNecroST3</Item>
+    <Item>3VNecroST4</Item>
+    <Item>3DruidST0</Item>
+    <Item>3DruidST1</Item>
+    <Item>3DruidST2</Item>
+    <Item>3DruidST3</Item>
+  </Chest>
+  <Chest id="Gen 3 ST Weapon Selection Chest" kind="choose" minRarity="1" wiki="gen-3-st-weapon-selection-chest" note="Exalt's Description: select a Gen 3 ST Weapon of choice with minimum Uncommon Rarity; the wiki page says TBA. The rows are Exalt's items labelled STGEN_3 and ST_WEAPON, less AdminOnly, unenchantable (Legacy) and set-less forms (tools/PcapDecode/export_st_selection_chests.py)">
+    <Item>3NecroST0</Item>
+    <Item>3AssassinST0</Item>
+    <Item>3NinjaST0</Item>
+    <Item>3PriestST0</Item>
+    <Item>3ArcherST0</Item>
+    <Item>3WizardST0</Item>
+    <Item>3KnightST0</Item>
+    <Item>3SorcererST0</Item>
+    <Item>3TricksterST0</Item>
+    <Item>3MysticST0</Item>
+    <Item>RMysticST0</Item>
+    <Item>3PaladinST0</Item>
+    <Item>3SamuraiST0</Item>
+    <Item>VoidPriestST0</Item>
+    <Item>3OArcherST0</Item>
+    <Item>3VNecroST0</Item>
+    <Item>3DruidST0</Item>
   </Chest>
   <Chest id="Gift of the Daeva" kind="random" wiki="gift-of-the-daeva" odds="unknown">
     <Item>Staff of MotMG</Item>
@@ -2941,4 +3347,4 @@
     <Item>Agents of Oryx Shard x1</Item>
   </Chest>
 </ChestContents>
-<!-- Last modified by raymond at 9:22 AM EST December 13th, 2026 -->
+<!-- Last modified by raymond at 1:10 AM EST December 14th, 2026 -->

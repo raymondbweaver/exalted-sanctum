@@ -5,6 +5,7 @@ using wServer.realm;
 using wServer.realm.entities;
 using wServer.networking.svrPackets;
 using wServer.realm.worlds;
+using db;
 
 namespace wServer.logic
 {
@@ -164,9 +165,11 @@ namespace wServer.logic
             foreach (var i in eligiblePlayers)
                 i.Item1.BossDust(enemy, i.Item2);
 
+            ModSpawnOnDeath.Death(enemy);
+
             if (enemy.Owner is GameWorld)
                 (enemy.Owner as GameWorld).EnemyKilled(enemy, (Parent ?? this).LastHitter);
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

@@ -7,6 +7,13 @@ namespace wServer.logic.loot
     {
         private static readonly ushort[] Objects = { 0x0500, 0x0506, 0x0507, 0x0508, 0x0509, 0x050B, 0x050C, 0x050E, 0x050F, 0x06AC };
 
+        private static readonly ushort[] BoostObjects = { 0x06AD, 0x06AE, 0x06BA, 0x06BB, 0x06BD, 0x06BE, 0x0510, 0x06BC, 0x06BF, 0x06C0 };
+
+        public static bool IsPublicBag(ushort objectType)
+        {
+            return objectType == Objects[0] || objectType == Objects[1] || objectType == BoostObjects[0] || objectType == BoostObjects[1];
+        }
+
         private static readonly int[] Ranks = { 0, 1, 2, 3, 4, 5, 9, 6, 7, 8 };
 
         public static bool IsPrivate(int bagType, bool soulbound)
@@ -32,9 +39,10 @@ namespace wServer.logic.loot
             return bagType >= 0 && bagType < Ranks.Length ? Ranks[bagType] : 0;
         }
 
-        public static ushort ObjectFor(int bagType)
+        public static ushort ObjectFor(int bagType, bool boost = false)
         {
-            return bagType >= 0 && bagType < Objects.Length ? Objects[bagType] : Objects[0];
+            var objects = boost ? BoostObjects : Objects;
+            return bagType >= 0 && bagType < objects.Length ? objects[bagType] : objects[0];
         }
 
         public static int Choose(int[] bagTypes, bool anySoulbound)
@@ -52,4 +60,4 @@ namespace wServer.logic.loot
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

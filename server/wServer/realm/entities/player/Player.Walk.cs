@@ -4,6 +4,7 @@ using System.Diagnostics;
 using ExaltedSanctum.Protocol;
 using wServer.networking.cliPackets;
 using wServer.networking.svrPackets;
+using db;
 
 namespace wServer.realm.entities
 {
@@ -137,4 +138,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

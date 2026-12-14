@@ -15,6 +15,7 @@ namespace wServer.realm.worlds
             Background = 0;
             AllowTeleport = true;
             SetMusic("Fountains");
+            if (Program.Settings.GetValue<bool>("winterNexus", "false")) SetMusic(WinterNexus.MUSIC);
         }
         protected override void Init()
         {
@@ -27,4 +28,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

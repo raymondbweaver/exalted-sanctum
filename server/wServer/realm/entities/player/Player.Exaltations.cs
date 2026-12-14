@@ -143,6 +143,8 @@ namespace wServer.realm.entities
             var table = Manager.GameData.Exaltations;
             var stats = table.StatsOfBoss(boss.ObjectDesc.ObjectId, req => Owner != null && Owner.EnteredWith.Contains(req)).ToList();
             if (boss.ObjectDesc.ExaltationBannerStat >= 0) stats.Add(boss.ObjectDesc.ExaltationBannerStat);
+            else if (boss.SpecialSpawnOf != null && boss.ObjectDesc.ObjectId == "ExaltationBanner")
+                stats.AddRange(table.StatsOfBoss(boss.SpecialSpawnOf, req => Owner != null && Owner.EnteredWith.Contains(req)));
             if (stats.Count == 0 || GetMaxed().Count < 8) return;
             foreach (int stat in stats)
             {
@@ -238,4 +240,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

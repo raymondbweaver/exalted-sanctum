@@ -54,13 +54,10 @@
   <Object type="0x1702" id="Coral Bomb Big">
     <Group>Ocean Trench</Group>
     <Enemy />
-    <Class>Character</Class>
+    <Class>GameObject</Class>
     <AnimatedTexture>
       <File>chars8x8dEncounters</File><Index>15</Index>
     </AnimatedTexture>
-
-    <HitSound>monster/skeletons_hit</HitSound>
-    <DeathSound>monster/dark_elves_death</DeathSound>
 
     <MaxHitPoints>1000</MaxHitPoints>
     <Exp>0</Exp>
@@ -91,9 +88,6 @@
     <AnimatedTexture>
       <File>exaltChars8x8dEncounters</File><Index>17</Index>
     </AnimatedTexture>
-
-    <HitSound>monster/skeletons_hit</HitSound>
-    <DeathSound>monster/dark_elves_death</DeathSound>
 
     <MaxHitPoints>1000</MaxHitPoints>
     <XpMult>0.0</XpMult>
@@ -669,4 +663,4 @@
     <BlocksSight />
   </Object>
 </Objects>
-<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 1:10 AM EST December 14th, 2026 -->

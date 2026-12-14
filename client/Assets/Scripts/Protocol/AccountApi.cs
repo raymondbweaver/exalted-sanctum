@@ -48,7 +48,7 @@ namespace ExaltedSanctum.Protocol
 
     public sealed class FriendInfo
     {
-        public string Name = "", Server = "";
+        public string Name = "", Server = "", Note = "";
         public int AccountId;
         public bool Online;
         public DateTime LastLogin = DateTime.MinValue;
@@ -369,11 +369,25 @@ namespace ExaltedSanctum.Protocol
             return ParseError(Post("/friends/" + action, new Dictionary<string, string> { { "guid", guid }, { "password", password }, { "targetName", targetName } }));
         }
 
+        public string SetFriendNote(string guid, string password, string targetName, string note)
+        {
+            return ParseError(Post("/friends/setNote", new Dictionary<string, string> { { "guid", guid }, { "password", password }, { "targetName", targetName }, { "noteContent", note } }));
+        }
+
         public static List<FriendInfo> ParseFriends(string xml)
         {
             ThrowOnError(xml);
             var list = new List<FriendInfo>();
-            foreach (var a in XDocument.Parse(xml).Root.Elements("Account"))
+            var root = XDocument.Parse(xml).Root;
+            var notes = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            var notesEl = root.Element("Notes");
+            if (notesEl != null)
+                foreach (var n in notesEl.Elements("Note"))
+                {
+                    string id = (string)n.Attribute("id");
+                    if (id != null) notes[id] = n.Value;
+                }
+            foreach (var a in root.Elements("Account"))
             {
                 var online = a.Element("Online");
                 var character = a.Element("Character");
@@ -385,6 +399,8 @@ namespace ExaltedSanctum.Protocol
                 if (last != null && last.Length >= 19 && DateTime.TryParseExact(last.Substring(0, 19), "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture,
                         DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out when))
                     f.LastLogin = when;
+                string note;
+                if (notes.TryGetValue(f.Name, out note)) f.Note = note;
                 list.Add(f);
             }
             return list;
@@ -493,4 +509,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

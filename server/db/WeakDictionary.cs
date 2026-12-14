@@ -3,6 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 
+namespace db
+{
 public class WeakReference<T> : WeakReference where T : class
 {
     protected WeakReference(T target)
@@ -412,4 +414,5 @@ public sealed class WeakDictionary<TKey, TValue> : BaseDictionary<TKey, TValue>
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+}
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

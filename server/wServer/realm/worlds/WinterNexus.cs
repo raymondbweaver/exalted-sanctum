@@ -9,6 +9,7 @@ namespace wServer.realm.worlds
     public class WinterNexus : World
     {
         public const string MAP = "wServer.realm.worlds.winternexus.jm";
+        public const string MUSIC = "Fountains_in_Winter";
 
         private readonly Dictionary<World, Portal> mirrors = new Dictionary<World, Portal>();
         private readonly Random rand = new Random();
@@ -18,7 +19,7 @@ namespace wServer.realm.worlds
             Name = "Winter Nexus";
             Background = 2;
             Difficulty = 0;
-            SetMusic("Nexus");
+            SetMusic(MUSIC);
             AllowNexus = true;
             PvP = false;
             SightRadius = ExtendedSightRadius;
@@ -68,4 +69,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

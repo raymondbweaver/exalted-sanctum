@@ -1,6 +1,7 @@
 using wServer.logic.behaviors;
 using wServer.logic.loot;
 using wServer.logic.transitions;
+using db;
 
 namespace wServer.logic
 {
@@ -231,7 +232,7 @@ namespace wServer.logic
                     new HeroicHealthScale(MinionShare),
                     new Prioritize(
                         new StayBack(CultSpeed(4.0), 6),
-                        new Follow(CultSpeed(4.0), 15, 6)
+                        new Follow(CultSpeed(4.0), 15, 7)
                         ),
                     new Shoot(20, 4, 90, projectileIndex: 0, fixedAngle: 225 + 135, coolDown: 2610),
                     new Shoot(20, 4, 90, projectileIndex: 0, fixedAngle: 225 + 135, coolDown: 2610, coolDownOffset: 200),
@@ -264,4 +265,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

@@ -25,6 +25,8 @@ namespace wServer.logic
                     new ItemLoot("Wine Cellar Incantation", 0.01),
                     new ItemLoot("Tarot Card Pack", 0.02),
                     new ItemLoot("Adamantine Ingot x1", 0.01),
+                    new ItemLoot("Horned Wyrm Pet Stone", 0.002),
+                    new ItemLoot("Demon Frog Pet Stone", 0.002),
                     new ItemLoot("2MysticST0", 0.005),
                     new ItemLoot("2MysticST1", 0.005),
                     new ItemLoot("Demon Blade", 0.01),
@@ -139,4 +141,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

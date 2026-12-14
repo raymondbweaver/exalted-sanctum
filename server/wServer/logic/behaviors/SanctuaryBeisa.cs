@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using wServer.networking.svrPackets;
 using wServer.realm;
 using wServer.realm.entities;
+using db;
 
 namespace wServer.logic.behaviors
 {
@@ -403,12 +404,13 @@ namespace wServer.logic.behaviors
     internal class BeisaTroops : Behavior
     {
         private readonly string child;
-        private readonly int count;
+        private readonly int count, afterMoveFirst;
 
-        public BeisaTroops(string child, int count)
+        public BeisaTroops(string child, int count, int afterMoveFirst = -1)
         {
             this.child = child;
             this.count = count;
+            this.afterMoveFirst = afterMoveFirst;
         }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
@@ -419,6 +421,7 @@ namespace wServer.logic.behaviors
             for (int i = w.Enemies.Values.Count(e => e.ObjectType == type); i < count; i++)
             {
                 var e = Entity.Resolve(w.Manager, type);
+                if (afterMoveFirst >= 0 && e is Enemy troop) troop.ShotsAfterMove = i < afterMoveFirst;
                 e.Move(host.X + (float)(Random.NextDouble() * 0.5), host.Y + (float)(Random.NextDouble() * 0.5));
                 w.EnterWorld(e);
             }
@@ -557,4 +560,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

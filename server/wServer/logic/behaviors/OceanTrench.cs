@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using wServer.realm;
 using wServer.realm.entities;
+using db;
 
 namespace wServer.logic.behaviors
 {
@@ -82,7 +83,7 @@ namespace wServer.logic.behaviors
             var guards = new List<Guard>();
             World world = host.Owner;
             if (world != null)
-                foreach (StaticObject v in world.StaticObjects.Values.Where(o => o.ObjectType == vent && o.Dist(host) < radius))
+                foreach (Entity v in world.StaticObjects.Values.Concat<Entity>(world.Enemies.Values).Where(o => o.ObjectType == vent && o.Dist(host) < radius))
                 {
                     var g = new Guard { Spot = new Position { X = v.X, Y = v.Y } };
                     g.Child = world.EnemiesCollision.HitTest(v.X, v.Y, 3)
@@ -112,4 +113,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

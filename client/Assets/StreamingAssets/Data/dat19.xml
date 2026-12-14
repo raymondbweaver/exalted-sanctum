@@ -733,7 +733,7 @@
   </Object>
 
   <Object type="0x0731" id="Ocean Vent">
-    <Class>GameObject</Class>
+    <Class>Character</Class>
     <DrawOnGround />
     <Effect>Vent</Effect>
     <Texture>
@@ -901,4 +901,4 @@
   
   
 </Objects>
-<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 1:10 AM EST December 14th, 2026 -->

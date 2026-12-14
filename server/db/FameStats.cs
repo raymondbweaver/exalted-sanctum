@@ -4,6 +4,8 @@ using System.IO;
 using System.Xml;
 using System.Xml.Serialization;
 
+namespace db
+{
 [Serializable, XmlRoot("Fame"), XmlType(TypeName = "Fame")]
 public class FameStats
 {
@@ -413,4 +415,5 @@ public class FameStats
         return result.ToString();
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+}
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

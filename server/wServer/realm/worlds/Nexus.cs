@@ -61,14 +61,13 @@ namespace wServer.realm.worlds
                 var o = kv.Value;
                 var bag = o as Container;
                 var portal = o as Portal;
-                StaticObject copy;
-                if (bag != null && bag.IsLootBag && !bag.Permanent && bag.Dying) copy = bag.CopyForSwap();
-                else if (portal != null && portal.Opened && !portal.Closed) copy = portal.CopyForSwap();
-                else continue;
+                bool isBag = bag != null && bag.IsLootBag && !bag.Permanent && bag.Dying;
+                if (!isBag && (portal == null || !portal.Opened || portal.Closed)) continue;
                 if (reach == null) reach = WalkableFromSpawn();
                 int x = (int)o.X, y = (int)o.Y, tile = NearestReached(reach, x, y);
-                old.LeaveWorld(o);
                 if (tile < 0) continue;
+                StaticObject copy = isBag ? (StaticObject)bag.CopyForSwap() : portal.CopyForSwap();
+                old.LeaveWorld(o);
                 if (tile == y * Map.Width + x) copy.Move(o.X, o.Y);
                 else copy.Move(tile % Map.Width + 0.5f, tile / Map.Width + 0.5f);
                 EnterWorld(copy);
@@ -104,16 +103,20 @@ namespace wServer.realm.worlds
         private int NearestReached(bool[] reach, int x, int y)
         {
             int w = Map.Width, h = Map.Height, best = -1;
-            for (int r = 0; r <= Math.Max(w, h) && best < 0; r++)
+            long bestD = long.MaxValue;
+            int maxR = Math.Max(Math.Max(x, w - 1 - x), Math.Max(y, h - 1 - y));
+            for (int r = 0; r <= maxR && (long)r * r <= bestD; r++)
             {
-                long bestD = long.MaxValue;
-                for (int ty = y - r; ty <= y + r; ty++)
-                    for (int tx = x - r; tx <= x + r; tx++)
+                for (int ty = Math.Max(0, y - r); ty <= Math.Min(h - 1, y + r); ty++)
+                {
+                    int step = ty == y - r || ty == y + r ? 1 : Math.Max(1, 2 * r);
+                    for (int tx = x - r; tx <= x + r; tx += step)
                     {
-                        if (Math.Max(Math.Abs(tx - x), Math.Abs(ty - y)) != r || tx < 0 || ty < 0 || tx >= w || ty >= h || !reach[ty * w + tx]) continue;
+                        if (tx < 0 || tx >= w || !reach[ty * w + tx]) continue;
                         long d = (long)(tx - x) * (tx - x) + (long)(ty - y) * (ty - y);
                         if (d < bestD) { bestD = d; best = ty * w + tx; }
                     }
+                }
             }
             return best;
         }
@@ -136,7 +139,9 @@ namespace wServer.realm.worlds
 
         protected override void Init()
         {
-            LoadMap(Program.Settings.GetValue<bool>("winterNexus", "false") ? WinterNexus.MAP : EXALTNEXUSMAP, MapType.Json);
+            var winter = Program.Settings.GetValue<bool>("winterNexus", "false");
+            LoadMap(winter ? WinterNexus.MAP : EXALTNEXUSMAP, MapType.Json);
+            if (winter) SetMusic(WinterNexus.MUSIC);
             foreach (var pair in PillarFlames)
             {
                 ushort pillar, flame;
@@ -242,4 +247,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

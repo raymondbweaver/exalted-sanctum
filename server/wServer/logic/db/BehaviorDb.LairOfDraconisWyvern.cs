@@ -4,6 +4,7 @@ using wServer.realm;
 using wServer.realm.entities;
 using wServer.realm.worlds;
 using Lod = wServer.realm.worlds.LairOfDraconis;
+using db;
 
 namespace wServer.logic
 {
@@ -270,4 +271,4 @@ namespace wServer.logic
             .Init("LOD Black Dragon Orb", LodOrb(new LodVolley { Id = 0, Count = 4, Gap = 90, PeriodMs = 800, Aim = LodAim.Turn, Turn = 15 }));
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

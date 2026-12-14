@@ -5,6 +5,7 @@ using wServer.networking.svrPackets;
 using wServer.realm;
 using wServer.realm.entities;
 using wServer.realm.worlds;
+using db;
 
 namespace wServer.logic.behaviors
 {
@@ -627,9 +628,10 @@ namespace wServer.logic.behaviors
     internal sealed class KaguyaRhythm : MvPhase
     {
         private const float CX = MoonlightVillage.CentreX, CY = MoonlightVillage.CentreY;
-        private Mv.Every streams, walls, stations, pulse, drift, beatsLine, beatsCross, runners;
+        private Mv.Every streams, walls, stations, pulse, beatsLine, beatsCross, runners;
         private Entity wheel4, wheel2, anchor, pulser;
-        private double anchorDeg, anchorTo, station0;
+        private double anchorDeg, anchorFrom, station0;
+        private int anchorDir, sinceWall;
 
         private const int SweepFrom = 1000;
         private readonly List<Entity> sweepX = new List<Entity>(), sweepY = new List<Entity>();
@@ -651,14 +653,15 @@ namespace wServer.logic.behaviors
             walls = new Mv.Every(2820);
             stations = new Mv.Every(5830, 8400);
             pulse = new Mv.Every(13700, 200);
-            drift = new Mv.Every(6000);
             beatsLine = new Mv.Every(3600);
             beatsCross = new Mv.Every(3600, 1000);
             runners = new Mv.Every(200);
             wheel4 = Helper("MV Pattern Helper 4", CX, CY);
             wheel2 = null;
             pulser = Helper("MV Pattern Helper D", CX, CY);
-            anchorDeg = anchorTo = Mv.Random(0, 360);
+            anchorDeg = anchorFrom = Mv.Random(0, 360);
+            anchorDir = 0;
+            sinceWall = 0;
             var a = Mv.Around(CX, CY, 3, anchorDeg);
             anchor = Helper("MV Pattern Helper 1", a.X, a.Y);
             station0 = Mv.Random(0, 360);
@@ -677,6 +680,7 @@ namespace wServer.logic.behaviors
             if (C.Lantern != null) Mv.Place(C.Lantern, Mv.Around(CX, CY, 3, 180 + secs * 360 / 21));
             var go = Mv.Around(CX, CY, 7, StationAt(T));
             Mv.Walk(C.Dancer, go.X, go.Y, 6, Ms);
+            sinceWall += Ms;
             Drift();
             bool came = wheel2 == null && T >= 2000;
             if (came) wheel2 = Helper("MV Pattern Helper 2", CX, CY);
@@ -685,7 +689,14 @@ namespace wServer.logic.behaviors
                 MvPlan.Pinwheel(wheel4, time, 0, 11, false);
                 if (wheel2 != null && !came) MvPlan.Pinwheel(wheel2, time, 13, 9, false);
             }
-            for (int n = walls.Due(Ms); n > 0; n--) Walls();
+            for (int n = walls.Due(Ms); n > 0; n--)
+            {
+                anchorFrom += 23 * anchorDir;
+                anchorDir = Interregnum.Rand.Next(2) == 0 ? -1 : 1;
+                sinceWall = 0;
+                Drift();
+                Walls();
+            }
             for (int n = stations.Due(Ms); n > 0; n--)
             {
                 Rings(20, 183);
@@ -717,9 +728,8 @@ namespace wServer.logic.behaviors
 
         private void Drift()
         {
-            for (int n = drift.Due(Ms); n > 0; n--) anchorTo = anchorDeg + Mv.Random(-90, 90);
-            double step = 12 * Ms / 1000.0, d = anchorTo - anchorDeg;
-            anchorDeg += Math.Abs(d) <= step ? d : Math.Sign(d) * step;
+            int steps = sinceWall < 1400 ? 0 : Math.Min(8, (sinceWall - 1400) / 200 + 1);
+            anchorDeg = anchorFrom + anchorDir * 23 * steps / 8.0;
             Mv.Place(anchor, Mv.Around(CX, CY, 3, anchorDeg));
         }
 
@@ -1637,4 +1647,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

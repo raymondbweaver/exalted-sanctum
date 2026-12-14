@@ -4,8 +4,9 @@ using System.Linq;
 using System.Xml;
 using System.Xml.Serialization;
 using Newtonsoft.Json;
-using db;
 
+namespace db
+{
 [Serializable, XmlRoot]
 public class Chars
 {
@@ -540,4 +541,5 @@ public class Offer
         set { _RequestData = ItemDataList.GetJson(value); }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+}
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

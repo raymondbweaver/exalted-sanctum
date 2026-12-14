@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using wServer.logic.behaviors;
 using wServer.logic.transitions;
 using wServer.realm;
+using db;
 
 namespace wServer.logic
 {
@@ -238,7 +239,7 @@ namespace wServer.logic
             var parts = new List<IStateChildren>
             {
                 new Prioritize(new Orbit(0.41, 4.5, 20, "Illegal Animal Anchor"), new StayCloseToSpawn(0.41, 5, true), new Wander(0.2)),
-                new ShootVolleys(6, new[] { V(0), V(1), V(2), V(3) }, 5400)
+                new ShootVolleys(6, new[] { V(0), V(1), V(2), V(3) }, 9640)
             };
             for (int p = 0; p < 4; p++)
                 parts.Add(new ShootTurning(10, 2, 180, p, startAngle: 97, turn: 30, coolDown: 1200));
@@ -649,7 +650,7 @@ namespace wServer.logic
                                 ),
                             new State("Flee",
                                 new StayBack(0.12, 12),
-                                new Shoot(8, 1, 0, 0, coolDown: 1000)
+                                new ShootVolleys(8, new[] { V(0), V(1), V(2), V(3) }, 2010)
                                 )
                             )
                         ),
@@ -720,4 +721,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

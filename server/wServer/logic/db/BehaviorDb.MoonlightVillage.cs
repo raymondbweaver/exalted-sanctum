@@ -1,6 +1,7 @@
 using wServer.logic.behaviors;
 using wServer.logic.loot;
 using wServer.realm;
+using db;
 
 namespace wServer.logic
 {
@@ -24,8 +25,9 @@ namespace wServer.logic
                     new ItemLoot("Elegant Parasol", 0.01 * k),
                     new ItemLoot("Festival Enjoyer Kensei Skin", 0.005 * k),
                     new ItemLoot("Festival Enjoyer Bard Skin", 0.005 * k),
-                    new TierLoot(13, ItemType.Weapon, 0.1 * k),
-                    new TierLoot(14, ItemType.Weapon, 0.04 * k))
+                    new OneOfLoot(0.1 * k, "MV Book 1", "MV Book 2", "MV Book 3", "MV Book 4", "MV Book 5", "MV Book 6"),
+                    new ItemLoot("3NinjaSTShard x15", 0.05 * k),
+                    new TierLoot(13, ItemType.Weapon, 0.1 * k))
             };
         }
 
@@ -42,4 +44,4 @@ namespace wServer.logic
             .Init("MV Regular Loot 4", new State(new MvIdle()), MoonlightLoot(4));
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

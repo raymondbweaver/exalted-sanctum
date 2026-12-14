@@ -702,6 +702,11 @@ namespace ExaltedSanctum.Game
             int itemType = t.ItemType, tipRarity = t.Rarity;
             float inner = w - pad * 2f, h = t.H, nameW = t.NameW, nameH = t.NameH, rarityH = t.RarityH, powerH = t.PowerH;
             float lineH = TmpGui.LineHeight(line);
+            float cut = Mathf.Max(0f, h - t.HeaderH - t.StripH - 2f - TipMaxContent);
+            h -= cut;
+            if (tipScrollOf != t) { tipScrollOf = t; tipScroll = 0f; }
+            if (cut > 0f && Event.current.type == EventType.Repaint) tipScroll -= Input.mouseScrollDelta.y * TipWheelStep;
+            tipScroll = Mathf.Clamp(tipScroll, 0f, cut);
 
             float minX = -(UnityEngine.Screen.width - Width * Scale) / Scale + 2f;
             var at = TipBesideCursor(mouse, w, h, minX);
@@ -748,6 +753,14 @@ namespace ExaltedSanctum.Game
             if (t.ClassH > 0f) UiText.Flat(new Rect(x + pad, ly, inner, t.ClassH), t.Classes, classLine, t.WrongClass ? Orange : ClassGrey);
             ly = y + t.HeaderH + 4f;
 
+            float x0 = x, y0 = y;
+            var view = new Rect(x + 2f, y + t.HeaderH, w - 4f, TipMaxContent);
+            if (cut > 0f)
+            {
+                GUI.BeginGroup(view);
+                x -= view.x; y -= view.y + tipScroll; ly -= view.y + tipScroll;
+            }
+
             if (t.Soulbound) { UiText.Flat(new Rect(x + pad, ly, inner, 15f), "Soulbound", line, SoulboundWhite); ly += t.SoulH; }
             if (t.LevelH > 0f) { UiText.Flat(new Rect(x + pad, ly, inner, 14f), t.LevelText, line, t.TooLow ? Orange : Label); ly += t.LevelH; }
             if (t.Big != null)
@@ -760,10 +773,7 @@ namespace ExaltedSanctum.Game
             }
             if (t.DescH > 0f) { UiText.Flat(new Rect(x + pad, ly, inner, t.DescH), t.Desc, line, Faint); ly += t.DescH; }
             if (t.KeyH > 0f)
-            {
                 ly = DrawKeyTip(x, ly, w, t.KeyMods, line, divider);
-                if (t.KeyMods.Grade.Length > 0) DrawPortalGrade(new Rect(x, y, w, t.HeaderH), t.KeyMods);
-            }
             var rows = t.Rows;
             if (rows.Count > 0)
             {
@@ -831,6 +841,13 @@ namespace ExaltedSanctum.Game
                     ly += rowH + 1f;
                 }
             }
+            if (cut > 0f)
+            {
+                GUI.EndGroup();
+                x = x0; y = y0;
+                DrawTipScrollBar(view, cut, blocked);
+            }
+            if (t.KeyH > 0f && t.KeyMods.Grade.Length > 0) DrawPortalGrade(new Rect(x, y, w, t.HeaderH), t.KeyMods);
             var extra = t.Extra;
             if (extra != null)
             {
@@ -845,6 +862,22 @@ namespace ExaltedSanctum.Game
                     UiText.Flat(new Rect(x + pad, strip.y, inner - icon - 4f, stripH), t.DismantleText, t.MidRight, Color.white);
                 }
             }
+        }
+
+        private const float TipMaxContent = 440f;
+        private const float TipWheelStep = 30f;
+        private ItemTip tipScrollOf;
+        private float tipScroll;
+
+        private void DrawTipScrollBar(Rect view, float cut, bool blocked)
+        {
+            var tint = blocked ? new Color32(0x27, 0x1B, 0x1D, 255) : new Color32(0x22, 0x22, 0x24, 255);
+            HudArt.Draw(new Rect(view.x, view.yMax - 12.01f + 0.41f, view.width, 12.01f), "scrollView_gradient_bottom_white", tint);
+            var track = new Rect(view.xMax - 11.21f, view.y + 2.56f, 8.45f, view.height - 21.34f);
+            HudArt.Sliced(track, "attributes_stats_list_dynamic", tint);
+            float handleH = track.height * view.height / (view.height + cut);
+            float top = track.y + (track.height - handleH) * (cut > 0f ? tipScroll / cut : 0f);
+            HudArt.Sliced(new Rect(track.x + 1f, top + 1f, track.width - 2f, handleH - 2f), "attributes_stats_list_dynamic");
         }
 
         private GUIStyle inspectionStyle;
@@ -868,4 +901,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

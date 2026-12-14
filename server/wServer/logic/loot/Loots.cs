@@ -127,18 +127,19 @@ namespace wServer.logic.loot
             int[] ownerIds = owners.Select(x => x.AccountId).ToArray();
             int bagType = LootBagPolicy.Choose(loots.Select(i => i.BagType).ToArray(), loots.Any(i => i.Soulbound));
             float slotMod = owners.Length == 0 ? 1f : owners.Max(o => o.SlotAccelerator);
+            bool boost = owners.Any(o => o.LootBoostRuns);
             foreach (var group in LootBagPolicy.Split(loots))
             {
                 var items = new Item[8];
                 group.CopyTo(items);
-                ShowBag(enemy, ownerIds, items, bagType, slotMod);
+                ShowBag(enemy, ownerIds, items, bagType, slotMod, boost);
             }
         }
 
         public static void DropAt(World world, float x, float y, Player owner, Item item)
         {
             int bagType = LootBagPolicy.Choose(new[] { item.BagType }, item.Soulbound);
-            var container = new Container(world.Manager, LootBagPolicy.ObjectFor(bagType), LootBagPolicy.LifetimeMs(bagType), true);
+            var container = new Container(world.Manager, LootBagPolicy.ObjectFor(bagType, owner.LootBoostRuns), LootBagPolicy.LifetimeMs(bagType), true);
             Fill(container, new[] { item }, owner.SlotAccelerator);
             container.BagOwners = new[] { owner.AccountId };
             container.Move(x, y);
@@ -146,9 +147,9 @@ namespace wServer.logic.loot
             world.EnterWorld(container);
         }
 
-        private static void ShowBag(Enemy enemy, int[] owners, Item[] items, int bagType, float slotMod)
+        private static void ShowBag(Enemy enemy, int[] owners, Item[] items, int bagType, float slotMod, bool boost)
         {
-            ushort bag = LootBagPolicy.ObjectFor(bagType);
+            ushort bag = LootBagPolicy.ObjectFor(bagType, boost);
             var container = new Container(enemy.Manager, bag, LootBagPolicy.LifetimeMs(bagType), true);
             Fill(container, items, slotMod);
             container.BagOwners = owners;
@@ -160,4 +161,4 @@ namespace wServer.logic.loot
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

@@ -1,6 +1,7 @@
 using System;
 using wServer.realm;
 using wServer.realm.entities;
+using db;
 
 namespace wServer.logic.behaviors
 {
@@ -8,12 +9,22 @@ namespace wServer.logic.behaviors
     {
         public static bool Deferred(Entity host, ProjectileDesc desc)
         {
+            if (host is Enemy en && en.ShotsAfterMove.HasValue) return desc != null && en.ShotsAfterMove.Value;
             return desc != null && desc.AfterMove && host is Enemy;
         }
 
         public static bool Deferred(Entity host, ProjectileDesc desc, int count, double gap)
         {
+            if (host is Enemy en && en.ShotsAfterMove.HasValue) return desc != null && en.ShotsAfterMove.Value;
             return desc != null && host is Enemy && desc.StartsAfterMove(count, gap);
+        }
+
+        public static void Fire(Entity host, bool afterMove, Action<Position> fire)
+        {
+            if (afterMove && host is Enemy enemy)
+                enemy.AfterMove(() => fire(new Position { X = host.X, Y = host.Y }));
+            else
+                fire(host.ShotOrigin);
         }
 
         public static void Fire(Entity host, ProjectileDesc desc, int count, double gap, Action<Position> fire)
@@ -46,4 +57,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

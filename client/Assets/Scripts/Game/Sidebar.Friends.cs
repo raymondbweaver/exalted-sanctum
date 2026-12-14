@@ -22,6 +22,11 @@ namespace ExaltedSanctum.Game
         private string friendFilter = "", friendsError = "";
         private float friendsPollAt, friendsScroll;
         private int friendOptionsSent = -1;
+        private const float FriendNoteH = 69f, NoteSavePace = 1.5f;
+        private const int NoteLimit = 100;
+        private string noteFor, noteText = "", noteBefore = "";
+        private float noteSaveAt;
+        private Rect noteRow;
 
         public bool SocialOpen { get { return socialOpen; } }
         public bool HasFriendInvites { get { return friendInvites.Count > 0; } }
@@ -30,6 +35,7 @@ namespace ExaltedSanctum.Game
         {
             socialOpen = !socialOpen;
             friendFilterFocus = false;
+            HideNoteEditor();
             if (!socialOpen) return;
             partyOpen = false;
             socialTab = 1;
@@ -125,7 +131,7 @@ namespace ExaltedSanctum.Game
                 var tab = new Rect(p.x + 8f + i * (tabW + 2f), p.y + 48f, tabW, 32f);
                 if (e.type == EventType.Repaint) PfSlice(tab, i == socialTab ? "tab_on" : "tab_off", 4, 4, 4, 9, Color.white);
                 HudArt.Text(new Rect(tab.x, tab.y - 1f, tab.width, tab.height), SocialTabs[i], 18f, i == socialTab ? Color.white : SocialOff, TextAnchor.MiddleCenter, HudArt.Look.Plain, 12f);
-                if (e.type == EventType.MouseDown && e.button == 0 && tab.Contains(mouse)) { socialTab = i; friendFilterFocus = false; e.Use(); }
+                if (e.type == EventType.MouseDown && e.button == 0 && tab.Contains(mouse)) { socialTab = i; friendFilterFocus = false; HideNoteEditor(); e.Use(); }
             }
             var back = new Rect(p.x + 8f, p.y + 80f, SocialW - 16f, p.height - 88f);
             if (e.type == EventType.Repaint) PfSlice(back, "side_list_back", 5, 1, 5, 5, Color.white);
@@ -140,6 +146,7 @@ namespace ExaltedSanctum.Game
             if (e.type == EventType.MouseDown && !over && mouse.x < 0f && !ModalOpen && menuFor == null && !menuBox.Contains(mouse))
             {
                 socialOpen = false; friendFilterFocus = false;
+                HideNoteEditor();
                 KeyboardMouseInput.Dragging = true;
                 e.Use();
             }
@@ -147,6 +154,16 @@ namespace ExaltedSanctum.Game
 
         private void DrawFriendsTab(Rect p, Vector2 mouse, Event e, ref string tip, ref FriendInfo tipFriend)
         {
+            if (noteFor != null)
+            {
+                if (e.type == EventType.MouseDown && !noteRow.Contains(mouse)) HideNoteEditor();
+                else if (e.type == EventType.KeyDown)
+                {
+                    if (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter) { HideNoteEditor(); e.Use(); }
+                    else if (e.keyCode == KeyCode.Escape) { noteText = noteBefore; HideNoteEditor(); e.Use(); }
+                    else TypeInto(e, ref noteText, NoteLimit, null, false);
+                }
+            }
             var filter = new Rect(p.x + SocialW / 2f - 128f, p.y + 84f, 256f, 32f);
             var add = new Rect(filter.x + 2f, filter.y + 2f, 28f, 30f);
             bool overAdd = add.Contains(mouse);
@@ -186,6 +203,7 @@ namespace ExaltedSanctum.Game
             list.Sort((a, b) => a.Online != b.Online ? (a.Online ? -1 : 1) : string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase));
             float rowW = view.width - 10f - 10f;
             float content = 5f + 16f + 2f + Math.Max(1, invites.Count) * (InviteH + 2f) + 5f + 16f + 2f + Math.Max(1, list.Count) * (FriendH + 2f) + 5f;
+            if (noteFor != null && list.Exists(f => f.Name == noteFor)) content += FriendNoteH - FriendH;
             friendsScroll = Mathf.Clamp(friendsScroll, 0f, Mathf.Max(0f, content - view.height));
             float friendsMax = Mathf.Max(0f, content - view.height);
             if (friendsMax > 0f)
@@ -212,8 +230,10 @@ namespace ExaltedSanctum.Game
             if (list.Count == 0) EmptyLine(view, x, ref y, FriendH, "No friends. Invite people to your friends list!");
             foreach (var f in list)
             {
-                var row = new Rect(x, y, rowW, FriendH);
-                y += FriendH + 2f;
+                float h = f.Name == noteFor ? FriendNoteH : FriendH;
+                var row = new Rect(x, y, rowW, h);
+                y += h + 2f;
+                if (f.Name == noteFor) noteRow = row;
                 if (row.y < view.y || row.yMax > view.yMax) continue;
                 DrawFriendSlot(row, f, mouse, e, ref tip, ref tipFriend);
             }
@@ -275,15 +295,17 @@ namespace ExaltedSanctum.Game
             if (over && tip == null && mouse.x < row.xMax - 5f - count * 22f) tipFriend = f;
         }
 
-        private void DrawFriendSlot(Rect row, FriendInfo f, Vector2 mouse, Event e, ref string tip, ref FriendInfo tipFriend)
+        private void DrawFriendSlot(Rect slot, FriendInfo f, Vector2 mouse, Event e, ref string tip, ref FriendInfo tipFriend)
         {
+            var row = new Rect(slot.x, slot.y, slot.width, FriendH);
             bool over = row.Contains(mouse);
             if (e.type == EventType.Repaint) PfSlice(row, "characters_list_normal", 64, 4, 4, 4, Color.white);
             FriendHead(row, f);
             string name = f.Name;
+            if (name == noteFor) DrawNoteEditor(slot);
             bool party = FriendPartyInvite(socialMe);
             var member = f.Online ? FriendInMyParty(name) : null;
-            int count = 1 + (f.Online ? 1 : 0) + (member != null ? 1 : 0) + (party ? 1 : 0), at = 0;
+            int count = 2 + (f.Online ? 1 : 0) + (member != null ? 1 : 0) + (party ? 1 : 0), at = 0;
             var shown = new List<string>();
             if (f.Online)
             {
@@ -300,6 +322,13 @@ namespace ExaltedSanctum.Game
                 shown.Add("Party");
                 if (GuildButton(SlotButton(row, at++, count), "icon_heart", false, mouse, e, "Invite player to your party", ref tip)) host.Send(new PartyInvitePacket { Name = name });
             }
+            shown.Add("Note");
+            if (GuildButton(SlotButton(row, at++, count), "icon_note", false, mouse, e, "Add a note", ref tip))
+            {
+                bool wasOpen = name == noteFor;
+                HideNoteEditor();
+                if (!wasOpen) OpenNoteEditor(f);
+            }
             shown.Add("Remove");
             if (GuildButton(SlotButton(row, at, count), "icon_remove", false, mouse, e, "Remove friend", ref tip))
                 OpenFriendAction("Remove Friend", string.Format("Are you sure you want to remove {0} from your friend list?", name), "Remove friend",
@@ -307,16 +336,67 @@ namespace ExaltedSanctum.Game
             if (over && tip == null && mouse.x < row.xMax - 5f - count * 22f) tipFriend = f;
         }
 
+        private void OpenNoteEditor(FriendInfo f)
+        {
+            noteFor = f.Name;
+            noteText = noteBefore = f.Note ?? "";
+            friendFilterFocus = false;
+        }
+
+        private void HideNoteEditor()
+        {
+            if (noteFor == null) return;
+            string name = noteFor;
+            noteFor = null;
+            if (noteText == noteBefore) return;
+            string note = noteText.Replace("\\", "").Replace("<", "").Replace(">", "");
+            var f = friends.Find(x => x.Name == name);
+            if (f != null) f.Note = note;
+            if (CallApi == null || Time.unscaledTime < noteSaveAt) return;
+            noteSaveAt = Time.unscaledTime + NoteSavePace;
+            CallApi((api, guid, pw) => api.SetFriendNote(guid, pw, name, note), (result, error) =>
+            {
+                string failed = error ?? (string)result;
+                if (failed != null) friendErrorText = failed;
+            });
+        }
+
+        private void DrawNoteEditor(Rect slot)
+        {
+            var field = new Rect(slot.x, slot.y + FriendH, slot.width, 23.43f);
+            if (Event.current.type == EventType.Repaint)
+            {
+                DeathUi.Sliced(field, "attributes_stats_list_dynamic", new Color32(0x15, 0x15, 0x15, 255));
+                var icon = HudArt.Texture("icon_note");
+                if (icon != null) GuiBatch.DrawTexture(new Rect(field.center.x - 121.3f - 7.5f, field.center.y - 7.5f, 15f, 15f), icon, ScaleMode.ScaleToFit, true, 0f, new Color(1f, 1f, 1f, 0x94 / 255f), 0f, 0f);
+            }
+            var area = new Rect(field.x + 18.4f, field.y + 5.3f, field.width - 28.4f, field.height - 7f);
+            bool empty = noteText.Length == 0;
+            HudArt.Text(area, empty ? "Note" : WithCaret(noteText), 16f, empty ? new Color(1f, 1f, 1f, 0.5f) : Color.white, TextAnchor.MiddleLeft, HudArt.Look.Plain, 10f);
+            HudArt.Text(new Rect(field.x, field.yMax, field.width, 16.21f), noteText.Length + "/" + NoteLimit, 14f, new Color(1f, 1f, 1f, 0.5f), TextAnchor.MiddleRight, HudArt.Look.Plain, 10f);
+        }
+
         private void DrawFriendTooltip(FriendInfo f, Vector2 mouse)
         {
             string line = FriendLastSeen(f, DateTime.UtcNow);
-            var r = new Rect(mouse.x + 10f, mouse.y + 20f, 234f, 36f + (line.Length > 0 ? 32f : 0f));
+            string note = f.Note ?? "";
+            float noteH = note.Length > 0 ? HudArt.Height(note, 16f, 234f - 45f) + 16f : 0f;
+            float infoH = line.Length > 0 ? 32f : 0f;
+            var r = new Rect(mouse.x + 10f, mouse.y + 20f, 234f, 36f + infoH + noteH);
             if (r.yMax > Height - 4f) r.y = Height - 4f - r.height;
             Fill(r, new Color32(0x2D, 0x2D, 0x2D, 255));
             Fill(new Rect(r.x, r.y, r.width, 36f), new Color32(0x22, 0x22, 0x24, 255));
             HudArt.Text(new Rect(r.x + 16f, r.y + 8f, r.width - 32f, 22f), f.Name, 18f, new Color32(0xCC, 0xCC, 0xCC, 255), TextAnchor.MiddleLeft, HudArt.Look.Plain, 12f);
             if (line.Length > 0)
                 HudArt.Text(new Rect(r.x + 16f, r.y + 42f, r.width - 32f, 20f), line, 16f, new Color32(0x6C, 0x6C, 0x6C, 255), TextAnchor.MiddleLeft, HudArt.Look.Plain, 12f);
+            if (noteH > 0f)
+            {
+                var n = new Rect(r.x, r.y + 36f + infoH, r.width, noteH);
+                Fill(n, new Color32(0x39, 0x39, 0x39, 255));
+                var icon = HudArt.Texture("icon_note");
+                if (icon != null) GuiBatch.DrawTexture(new Rect(n.x + 19.75f - 7.5f, n.y + 13.05f - 7.5f, 15f, 15f), icon, ScaleMode.ScaleToFit, true, 0f, new Color32(0xCC, 0xCC, 0xCC, 255), 0f, 0f);
+                HudArt.Text(new Rect(n.x + 29f, n.y + 8f, n.width - 45f, noteH - 16f), note, 16f, new Color32(0xCC, 0xCC, 0xCC, 255), TextAnchor.UpperLeft, HudArt.Look.Plain, 0f, FontStyle.Normal, true);
+            }
             HudArt.Sliced(new Rect(r.x - 5f, r.y - 5f, r.width + 13f, r.height + 16f), "tooltip_shadow");
             HudArt.Sliced(new Rect(r.x - 2f, r.y - 5f, r.width + 6f, r.height + 10f), "tooltip_small_normal");
         }
@@ -408,4 +488,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

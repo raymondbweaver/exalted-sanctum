@@ -93,8 +93,3 @@ dotnet_diagnostic.S6800.severity = error
 dotnet_diagnostic.S6930.severity = error
 dotnet_diagnostic.S8949.severity = error
 dotnet_diagnostic.S9426.severity = error
-
-# #2447 baseline: the files that held old hits of a bug rule when it became an error (12 December 2026). The rule stays a warning
-# in these files only; fix the hits and take the file off its list. A new file is held to the error.
-[{server/db/Descriptors.cs,server/db/FameStats.cs,server/db/Models.cs,server/db/NReader.cs,server/db/NWriter.cs,server/db/ProcEffect.cs,server/db/Utils.cs,server/db/WeakDictionary.cs,server/db/XmlData.cs,server/db/XmlStore.cs}]
-dotnet_diagnostic.S3903.severity = warning

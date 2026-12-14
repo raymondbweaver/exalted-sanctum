@@ -828,6 +828,7 @@ site/downloads/
 /client/Assets/StreamingAssets/UI/icon_menu.png
 /client/Assets/StreamingAssets/UI/icon_mute.png
 /client/Assets/StreamingAssets/UI/icon_nexus.png
+/client/Assets/StreamingAssets/UI/icon_note.png
 /client/Assets/StreamingAssets/UI/icon_open.png
 /client/Assets/StreamingAssets/UI/icon_pet.png
 /client/Assets/StreamingAssets/UI/icon_remove.png
@@ -874,12 +875,14 @@ site/downloads/
 /client/Assets/StreamingAssets/UI/quests_checkbox.png
 /client/Assets/StreamingAssets/UI/quests_checkbox_done.png
 /client/Assets/StreamingAssets/UI/quests_checkbox_done_mask.png
+/client/Assets/StreamingAssets/UI/quests_checkbox_small.png
 /client/Assets/StreamingAssets/UI/radialProgress_4.png
 /client/Assets/StreamingAssets/UI/radialProgress_5.png
 /client/Assets/StreamingAssets/UI/realmQuests_gradient.png
 /client/Assets/StreamingAssets/UI/realmScore_border.png
 /client/Assets/StreamingAssets/UI/redkey.png
 /client/Assets/StreamingAssets/UI/scrollView_gradient_bottom.png
+/client/Assets/StreamingAssets/UI/scrollView_gradient_bottom_white.png
 /client/Assets/StreamingAssets/UI/scroll_down.png
 /client/Assets/StreamingAssets/UI/scroll_up.png
 /client/Assets/StreamingAssets/UI/shop_competition_back.png
@@ -911,6 +914,7 @@ site/downloads/
 /client/Assets/StreamingAssets/UI/step_inactive.png
 /client/Assets/StreamingAssets/UI/tab_off.png
 /client/Assets/StreamingAssets/UI/tab_on.png
+/client/Assets/StreamingAssets/UI/tooltip_booster.png
 /client/Assets/StreamingAssets/UI/tooltip_character_statFrame.png
 /client/Assets/StreamingAssets/UI/tooltip_combat.png
 /client/Assets/StreamingAssets/UI/tooltip_normal.png
@@ -1206,6 +1210,7 @@ site/downloads/
 /server/db/data/exalt_deadwater_ground.xml
 /server/db/data/exalt_deadwater_objects.xml
 /server/db/data/exalt_decoys.xml
+/server/db/data/exalt_dungeon_credits.xml
 /server/db/data/exalt_dungeon_mod_effects.xml
 /server/db/data/exalt_dungeon_mod_rolls.xml
 /server/db/data/exalt_dungeon_modifier_text.xml
@@ -1297,6 +1302,7 @@ site/downloads/
 /server/db/data/exalt_lod_ground.xml
 /server/db/data/exalt_lod_objects.xml
 /server/db/data/exalt_login_calendar.xml
+/server/db/data/exalt_loot_bag_boost.xml
 /server/db/data/exalt_lost_halls_ground.xml
 /server/db/data/exalt_lost_halls_keys_objects.xml
 /server/db/data/exalt_lost_halls_objects.xml
@@ -1375,6 +1381,7 @@ site/downloads/
 /server/db/data/exalt_realm_event_spawners.xml
 /server/db/data/exalt_realm_events_mega2_ground.xml
 /server/db/data/exalt_realm_events_mega2_objects.xml
+/server/db/data/exalt_realm_fishing.xml
 /server/db/data/exalt_realm_floral_ground.xml
 /server/db/data/exalt_realm_floral_grove_ground.xml
 /server/db/data/exalt_realm_floral_grove_objects.xml
@@ -1491,6 +1498,7 @@ site/downloads/
 /client/Assets/StreamingAssets/Data/exalt_deadwater_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_deadwater_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_decoys.xml
+/client/Assets/StreamingAssets/Data/exalt_dungeon_credits.xml
 /client/Assets/StreamingAssets/Data/exalt_dungeon_mod_effects.xml
 /client/Assets/StreamingAssets/Data/exalt_dungeon_mod_rolls.xml
 /client/Assets/StreamingAssets/Data/exalt_dungeon_modifier_text.xml
@@ -1582,6 +1590,7 @@ site/downloads/
 /client/Assets/StreamingAssets/Data/exalt_lod_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_lod_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_login_calendar.xml
+/client/Assets/StreamingAssets/Data/exalt_loot_bag_boost.xml
 /client/Assets/StreamingAssets/Data/exalt_lost_halls_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_lost_halls_keys_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_lost_halls_objects.xml
@@ -1660,6 +1669,7 @@ site/downloads/
 /client/Assets/StreamingAssets/Data/exalt_realm_event_spawners.xml
 /client/Assets/StreamingAssets/Data/exalt_realm_events_mega2_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_realm_events_mega2_objects.xml
+/client/Assets/StreamingAssets/Data/exalt_realm_fishing.xml
 /client/Assets/StreamingAssets/Data/exalt_realm_floral_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_realm_floral_grove_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_realm_floral_grove_objects.xml

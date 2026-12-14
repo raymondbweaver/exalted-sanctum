@@ -5,6 +5,7 @@ using wServer.networking;
 using wServer.networking.svrPackets;
 using wServer.realm;
 using wServer.realm.entities;
+using db;
 
 namespace wServer.logic.behaviors
 {
@@ -295,4 +296,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

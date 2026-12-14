@@ -1,4 +1,5 @@
-﻿namespace wServer.networking.svrPackets
+﻿using db;
+namespace wServer.networking.svrPackets
 {
     public class TypedNotificationPacket : ServerPacket
     {
@@ -48,4 +49,4 @@
             FameBonus = 22, ForgeFire = 23, WindDirectionChange = 24, BloodRitualDataRefresh = 25;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

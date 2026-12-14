@@ -30,6 +30,15 @@ namespace wServer.realm.entities
 
         public bool TierPotionRuns { get { return AcceleratorRules.TierBoost(accelerators, AcceleratorRules.Now()); } }
 
+        public bool LootBoostRuns
+        {
+            get
+            {
+                long now = AcceleratorRules.Now();
+                return accelerators.Any(a => (a.Id == AcceleratorRules.LootDropPotion || a.Id == AcceleratorRules.LootTierPotion) && a.Running(now));
+            }
+        }
+
         internal Item BoostTier(Item item, int maxTier, System.Random rand)
         {
             if (item == null || item.Tier <= 0 || accelerators.Count == 0 || !AcceleratorRules.TierBoost(accelerators, AcceleratorRules.Now())) return item;
@@ -52,7 +61,12 @@ namespace wServer.realm.entities
 
         private bool UseAcceleratorItem(Item item, ItemData data, int slot, ActivateEffect eff)
         {
-            if (!AcceleratorRules.Runs(eff.AcceleratorId) || eff.DurationMS <= 0)
+            if (eff.DurationMS < 0)
+            {
+                SendError(AcceleratorRules.SeasonError);
+                return false;
+            }
+            if (!AcceleratorRules.Runs(eff.AcceleratorId) || eff.DurationMS == 0)
             {
                 SendError("This item cannot be used here yet.");
                 return false;
@@ -80,4 +94,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

@@ -4,6 +4,7 @@ using wServer.networking.svrPackets;
 using wServer.realm;
 using wServer.realm.entities;
 using wServer.realm.worlds;
+using db;
 
 namespace wServer.logic.behaviors
 {
@@ -393,11 +394,17 @@ namespace wServer.logic.behaviors
 
         private static void EnterTwo(Entity host, Fight f, RealmTime time)
         {
+            if (NestFire.Rand.Next(2) == 0) EnterTwoBlue(host, f, time);
+            else EnterTwoRed(host, f, time);
+        }
+
+        private static void EnterTwoBlue(Entity host, Fight f, RealmTime time)
+        {
             Enter(host, f, Phase.Two);
-            NestFire.On(host, ConditionEffectIndex.Invulnerable, false);
+            NestFire.Log("King Bee phase two is blue");
+            f.InvulnerableUntil = f.Ms + 2000;
             NestFire.On(host, ConditionEffectIndex.StunImmune, true);
-            NestFire.On(host, ConditionEffectIndex.Armored, true);
-            f.Rhythms.Add(new NestRhythm(2000, 0, n => NestFire.On(host, ConditionEffectIndex.Armored, false)));
+            f.Rhythms.Add(new NestRhythm(400, 0, n => NestFire.On(host, ConditionEffectIndex.Armored, true)));
             f.Bees.AddRange(f.BlueBees.Breed(host, "EH Blue Fat Bees", 4));
             f.Rhythms.Add(new NestRhythm(0, 2000, n => { if (NestFire.Nearest(host, BreedReach) != null) f.SmallBees.Breed(host, "EH Small Bees", 3); }));
             f.Rhythms.Add(new NestRhythm(5000, 5000, n => { if (NestFire.Nearest(host, BreedReach) != null) f.Bees.AddRange(f.BlueBees.Breed(host, "EH Blue Fat Bees", 1)); }));
@@ -405,6 +412,23 @@ namespace wServer.logic.behaviors
             f.Rhythms.Add(new NestRhythm(1800, 200, n => NestFire.Fan(host, time, BlueSmall, 240 - 15 * (n % 8) + 120, 3, 120, turning: true)));
             f.Rhythms.Add(new NestRhythm(1800, 800, n => NestFire.Fan(host, time, BlueStasis, 270 + 165, 12, 30)));
             f.Rhythms.Add(new NestRhythm(0, 800, n => BlueCross(host)));
+        }
+
+        private static void EnterTwoRed(Entity host, Fight f, RealmTime time)
+        {
+            Enter(host, f, Phase.Two);
+            NestFire.Log("King Bee phase two is red");
+            f.InvulnerableUntil = f.Ms + 1600;
+            NestFire.On(host, ConditionEffectIndex.StunImmune, true);
+            f.Bees.AddRange(f.BlueBees.Breed(host, "EH Red Fat Bees", 4));
+            f.Rhythms.Add(new NestRhythm(0, 2000, n => { if (NestFire.Nearest(host, BreedReach) != null) f.SmallBees.Breed(host, "EH Small Bees", 3); }));
+            f.Rhythms.Add(new NestRhythm(5000, 5000, n => { if (NestFire.Nearest(host, BreedReach) != null) f.Bees.AddRange(f.BlueBees.Breed(host, "EH Red Fat Bees", 1)); }));
+            f.Rhythms.Add(new NestRhythm(1000, 1000, n =>
+            {
+                NestFire.Aimed(host, time, Red, 12, 238);
+                NestFire.Aimed(host, time, RedBig, 5, 124);
+            }));
+            f.Rhythms.Add(new NestRhythm(0, 800, n => RedCross(host)));
         }
 
         private static void EnterThree(Entity host, Fight f, RealmTime time)
@@ -655,6 +679,12 @@ namespace wServer.logic.behaviors
         {
             foreach (var d in Cross)
                 NestFire.Bomb(host, host.X + 2 * d[0], host.Y + 2 * d[1], 0xff0000ff, 2, 80, ConditionEffectIndex.Quiet, 1000);
+        }
+
+        private static void RedCross(Entity host)
+        {
+            foreach (var d in Cross)
+                NestFire.Bomb(host, host.X + 2 * d[0], host.Y + 2 * d[1], 0xffff0000, 2, 80, ConditionEffectIndex.Unstable, 1000);
         }
 
         private static readonly int[][] Cross = { new[] { -1, 0 }, new[] { 0, -1 }, new[] { 0, 1 }, new[] { 1, 0 } };
@@ -1022,6 +1052,29 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 
+    internal class NestMinionHealth : Behavior
+    {
+        internal static int MaxHp(int baseHp, int players)
+        {
+            int past = Math.Max(0, players - 8);
+            long percent = 100 + 33 * Math.Min(past, 22) + 25 * Math.Max(0, past - 22);
+            return (int)(baseHp * percent / 100);
+        }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            var enemy = host as Enemy;
+            if (enemy == null || host.Owner == null || host.Owner.Players == null) return;
+            int players = host.Owner.Players.Count;
+            if (state != null && (int)state == players) return;
+            state = players;
+            int max = MaxHp(enemy.BaseMaxHP, players);
+            if (max == enemy.MaxHP || enemy.MaxHP <= 0) return;
+            enemy.HP = (int)Math.Max(1, (long)enemy.HP * max / enemy.MaxHP);
+            enemy.MaxHP = max;
+            enemy.UpdateCount++;
+        }
+    }
     internal class SoldierBee : Behavior
     {
         private readonly char color;
@@ -1496,4 +1549,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

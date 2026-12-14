@@ -102,6 +102,7 @@ namespace ExaltedSanctum.Game
         private static Rect ArtifactSelectorRect(Rect right) { return new Rect(right.x, right.y + 181.6f, right.width, 42f); }
 
         private struct ArtifactCell { public int Code; public bool Head; public int Section; public Rect R; }
+        private const float ArtifactRowStep = 44f + 4f;
 
         private List<ArtifactCell> ArtifactCells(WorldObject me, float width, out float height)
         {
@@ -132,21 +133,33 @@ namespace ExaltedSanctum.Game
         {
             if (!enchantArtifactsOpen) return;
             var e = Event.current;
-            if (draw ? e.type != EventType.Repaint : e.type != EventType.MouseDown && e.type != EventType.ScrollWheel) return;
+            if (draw && e.type != EventType.Repaint) return;
             var selector = ArtifactSelectorRect(right);
+            var box = new Rect(selector.x + 13.26f, selector.yMax, selector.width - 28.36f, Mathf.Min(229.4f, right.yMax - selector.yMax));
             float total;
-            var cells = ArtifactCells(me, selector.width - 8f, out total);
-            float listH = Mathf.Min(right.yMax - selector.yMax, total + 8f);
-            var box = new Rect(selector.x, selector.yMax, selector.width, listH);
-            enchantArtifactScroll = Mathf.Clamp(enchantArtifactScroll, 0f, Mathf.Max(0f, total + 8f - listH));
-            var clip = new Rect(box.x + 4f, box.y + 4f, box.width - 8f, box.height - 8f);
+            var cells = ArtifactCells(me, box.width - 48f, out total);
+            total += 16f;
+            float max = Mathf.Max(0f, total - box.height);
+            var track = new Rect(box.xMax - 5f - 16f, box.y + 24f, 16f, box.height - 48f);
+            var up = new Rect(track.center.x - 8f, track.y - 10f - 8f, 16f, 16f);
+            var down = new Rect(track.center.x - 8f, track.yMax + 10f - 8f, 16f, 16f);
+            float hh = Mathf.Max(20f, track.height * Mathf.Min(1f, box.height / Mathf.Max(1f, total)));
+            enchantArtifactScroll = Mathf.Clamp(enchantArtifactScroll, 0f, max);
+            var clip = new Rect(box.x + 8f, box.y, box.width - 48f, box.height);
             if (!draw)
             {
+                if (e.type == EventType.MouseDown && e.button == 0 && (up.Contains(mouse) || down.Contains(mouse)))
+                {
+                    enchantArtifactScroll = Mathf.Clamp(enchantArtifactScroll + (up.Contains(mouse) ? -ArtifactRowStep : ArtifactRowStep), 0f, max);
+                    e.Use(); return;
+                }
+                enchantArtifactScroll = ScrollDrag.Update("enchant.artifacts", track, ScrollDrag.Handle(track, hh, enchantArtifactScroll, max, true), enchantArtifactScroll, max, box.height, true, mouse);
+                if (e.type == EventType.Used) return;
                 if (box.Contains(mouse) && e.type == EventType.ScrollWheel) { enchantArtifactScroll += e.delta.y * 20f; e.Use(); return; }
                 if (e.type != EventType.MouseDown) return;
                 if (box.Contains(mouse))
                 {
-                    var at = new Vector2(mouse.x - clip.x, mouse.y - clip.y + enchantArtifactScroll);
+                    var at = new Vector2(mouse.x - clip.x, mouse.y - clip.y - 8f + enchantArtifactScroll);
                     var hit = cells.Where(c => !c.Head && c.R.Contains(at)).ToList();
                     if (hit.Count == 0 || !clip.Contains(mouse)) { e.Use(); return; }
                     enchantArtifact = hit[0].Code;
@@ -155,13 +168,15 @@ namespace ExaltedSanctum.Game
                 e.Use();
                 return;
             }
-            MenuUi.Fill(box, new Color32(0x1E, 0x1E, 0x1E, 0xF8));
-            MenuUi.Fill(new Rect(box.x, box.y, box.width, 1f), new Color32(0x6E, 0x6E, 0x6E, 255));
-            MenuUi.Fill(new Rect(box.x, box.yMax - 1f, box.width, 1f), new Color32(0x6E, 0x6E, 0x6E, 255));
+            ForgeSliced(box, "pet_collections_container", new Color32(0xCC, 0xCC, 0xCC, 255));
+            ForgeSliced(track, "attributes_stats_list_dynamic", new Color32(0x32, 0x32, 0x32, 255));
+            ForgeImage(up, "scroll_up");
+            ForgeImage(down, "scroll_down");
+            if (max > 0f) ForgeSliced(ScrollDrag.Handle(track, hh, enchantArtifactScroll, max, true), "attributes_stats_list_dynamic", new Color32(0xB3, 0xB3, 0xB3, 255));
             BeginViewport(clip);
             foreach (var c in cells)
             {
-                var r = new Rect(clip.x + c.R.x, clip.y + c.R.y - enchantArtifactScroll, c.R.width, c.R.height);
+                var r = new Rect(clip.x + c.R.x, clip.y + 8f + c.R.y - enchantArtifactScroll, c.R.width, c.R.height);
                 if (r.yMax < clip.y || r.y > clip.yMax) continue;
                 if (c.Head)
                 {
@@ -260,4 +275,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

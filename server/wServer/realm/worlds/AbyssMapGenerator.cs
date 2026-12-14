@@ -664,14 +664,42 @@ namespace wServer.realm.worlds
             Rect bounds = room.Kind == RoomKind.Round ? new Rect(a.X + a.W / 4, a.Y + a.H / 4, a.W / 2, a.H / 2) : new Rect(a.X + 1, a.Y + 1, a.W - 3, a.H - 3);
             var doors = room.Entries.ConvertAll(e => new[] { e[0] + e[2], e[1] + e[3] });
             int wx = bounds.X + random.Next(Math.Max(1, bounds.W)), wy = bounds.Y + random.Next(Math.Max(1, bounds.H));
-            if (room.Kind == RoomKind.Spawn) { wx = cx; wy = cy; }
+            if (room.Kind == RoomKind.Spawn || doors.Count < 2)
+            {
+                if (room.Kind == RoomKind.Spawn) { wx = cx; wy = cy; }
+                foreach (int[] door in doors)
+                    Walk(ground, door[0], door[1], wx, wy, bounds, 2, random);
+                return;
+            }
             foreach (int[] door in doors)
-                Walk(ground, door[0], door[1], wx, wy, bounds, 2, random);
+                Walk(ground, door[0], door[1], wx, wy, bounds, 2, random, false, 1);
+            var lava = new List<int[]>();
+            for (int y = a.Y; y < a.Y + a.H; y++)
+                for (int x = a.X; x < a.X + a.W; x++)
+                    if (ground[x, y] == Lava || ground[x, y] == LavaPath) lava.Add(new[] { x, y });
+            int want = (int)Math.Round(0.18 * lava.Count);
+            for (int tries = 0; want > 0 && tries < lava.Count * 4; tries++)
+            {
+                int[] c = lava[random.Next(lava.Count)];
+                if (ground[c[0], c[1]] != Lava) continue;
+                int length = 1 + random.Next(3);
+                bool alongX = random.Next(2) == 0;
+                for (int s = 0; s < length && want > 0; s++)
+                    for (int k = 0; k < 2 && want > 0; k++)
+                    {
+                        int nx = c[0] + (alongX ? s : k), ny = c[1] + (alongX ? k : s);
+                        if (nx >= a.X && ny >= a.Y && nx < a.X + a.W && ny < a.Y + a.H && ground[nx, ny] == Lava)
+                        {
+                            ground[nx, ny] = LavaPath;
+                            want--;
+                        }
+                    }
+            }
         }
 
-        private static void Walk(string[,] ground, int x, int y, int toX, int toY, Rect bounds, int wander, Random random, bool aroundLava = false)
+        private static void Walk(string[,] ground, int x, int y, int toX, int toY, Rect bounds, int wander, Random random, bool aroundLava = false, int lanes = 2)
         {
-            Pave(ground, x, y, Math.Abs(toX - x) >= Math.Abs(toY - y));
+            Pave(ground, x, y, Math.Abs(toX - x) >= Math.Abs(toY - y), lanes);
             for (int steps = 0; x != toX || y != toY; steps++)
             {
                 int dx = toX - x, dy = toY - y;
@@ -696,14 +724,14 @@ namespace wServer.realm.worlds
                     {
                         x = sx;
                         y = sy;
-                        Pave(ground, x, y, !mainX);
+                        Pave(ground, x, y, !mainX, lanes);
                         continue;
                     }
                 }
                 bool stepX = dy == 0 || (dx != 0 && random.Next(Math.Abs(dx) + Math.Abs(dy)) < Math.Abs(dx));
                 if (stepX) x += Math.Sign(dx);
                 else y += Math.Sign(dy);
-                Pave(ground, x, y, stepX);
+                Pave(ground, x, y, stepX, lanes);
             }
         }
 
@@ -717,9 +745,9 @@ namespace wServer.realm.worlds
             return false;
         }
 
-        private static void Pave(string[,] ground, int x, int y, bool alongX)
+        private static void Pave(string[,] ground, int x, int y, bool alongX, int lanes = 2)
         {
-            for (int k = 0; k < 2; k++)
+            for (int k = 0; k < lanes; k++)
             {
                 int px = alongX ? x : x + k, py = alongX ? y + k : y;
                 if (ground[px, py] == Lava) ground[px, py] = LavaPath;
@@ -1070,4 +1098,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

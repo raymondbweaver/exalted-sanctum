@@ -1,6 +1,7 @@
 using wServer.logic.behaviors;
 using wServer.logic.loot;
 using wServer.logic.transitions;
+using db;
 
 namespace wServer.logic
 {
@@ -44,6 +45,22 @@ namespace wServer.logic
         private static ILootDef[] VeteranHeavyLoot(string white, params string[] potions)
         {
             return VeteranTiers(white, WhiteHeavy, potions);
+        }
+
+        private static IStateChildren[] WizardShots(IStateChildren walk = null)
+        {
+            var shots = new IStateChildren[]
+            {
+                new Shoot(11, 1, projectileIndex: 0, coolDown: 1420),
+                new Shoot(11, 3, 120, 0, angleOffset: 60, coolDownOffset: 200, coolDown: 9970),
+                new Shoot(11, 3, 120, 0, angleOffset: 60, coolDownOffset: 4290, coolDown: 9970),
+                new Shoot(11, 3, 120, 0, angleOffset: 60, coolDownOffset: 8140, coolDown: 9970)
+            };
+            if (walk == null) return shots;
+            var all = new IStateChildren[shots.Length + 1];
+            all[0] = walk;
+            shots.CopyTo(all, 1);
+            return all;
         }
 
         private static ILootDef[] VeteranHeroLoot(string white, params string[] potions)
@@ -1082,6 +1099,7 @@ namespace wServer.logic
             )
             .Init("Deep Sea Kraken",
                 new State(
+                    new SpawnOnDeath("Parasite Chambers Portal", PortalHeavy),
                     new Shoot(28, 6, 60, 6, coolDown: 1830),
                     new Shoot(28, 6, 60, 7, angleOffset: 30, coolDown: 1830),
                     new State("Idle", Roam(0.137), new PlayerWithinTransition(9.5, "Combat")),
@@ -1324,10 +1342,11 @@ namespace wServer.logic
             )
             .Init("Sanguine Ooze",
                 new State(
+                    new SpawnOnDeath("Parasite Chambers Portal", PortalMinion),
                     Chase(0.77, 1, 10, 0.23),
                     new State("Idle", new PlayerWithinTransition(10, "Puddles")),
                     new State("Fans",
-                        new WeightedFan(11, new[] { new[] { 0, 5, 9.0, 2 }, new[] { 1, 4, 9.0, 1 } }, 600, 1),
+                        new WeightedFan(11, new[] { new[] { 0, 5, 9.0, 1 }, new[] { 1, 4, 9.0, 1 } }, 600, 1),
                         new NoPlayerWithinTransition(12, "Idle"),
                         new State("FansMin", new TimedTransition(4200, "FansMore")),
                         new State("FansMore", new TimedTransition(3600, "Choose", true))
@@ -1706,16 +1725,11 @@ namespace wServer.logic
             )
             .Init("Tundra Wizard",
                 new State(
-                    TundraShapes.GuardRing(() => new IStateChildren[]
-                        { new Shoot(11, 1, projectileIndex: 0, coolDown: 1420), new Shoot(11, 3, 120, 0, angleOffset: 60, coolDownOffset: 200, coolDown: 2940) }),
-                    new State("Charge",
-                        new Prioritize(new Follow(0.41, 15, 3), new Wander(0.137)),
-                        new Shoot(11, 1, projectileIndex: 0, coolDown: 1420),
-                        new Shoot(11, 3, 120, 0, angleOffset: 60, coolDownOffset: 200, coolDown: 2940)
-                        )
+                    TundraShapes.GuardRing(() => WizardShots()),
+                    new State("Charge", WizardShots(new Prioritize(new Follow(0.41, 15, 3), new Wander(0.137))))
                     ),
                 VeteranLoot("Runes of Knowledge", "Potion of Defense", "Potion of Mana", "Potion of Wisdom")
             );
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

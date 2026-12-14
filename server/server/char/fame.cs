@@ -4,6 +4,7 @@ using System.IO;
 using System.Net;
 using System.Web;
 using db;
+using Char = db.Char;
 using MySqlConnector;
 
 namespace server.@char
@@ -60,4 +61,4 @@ namespace server.@char
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

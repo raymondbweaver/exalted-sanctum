@@ -81,6 +81,7 @@ icon_socials_2	100	0 0 0 0
 icon_arrow	48	0 0 0 0
 icon_heart	48	0 0 0 0
 icon_remove	48	0 0 0 0
+icon_note	48	0 0 0 0
 scroll_up	200	0 0 0 0
 scroll_down	200	0 0 0 0
 button_red	150	4 8 4 4
@@ -207,3 +208,6 @@ yellowkey	100	0 0 0 0
 arrow_left	150	0 0 0 0
 icon_lock_with_bg_dungeonmods	48	4 4 4 4
 icon_unlock_with_bg_dungeonmods	48	4 4 4 4
+tooltip_booster	150	17 17 17 17
+quests_checkbox_small	100	3 3 3 3
+scrollView_gradient_bottom_white	150	0 0 0 0

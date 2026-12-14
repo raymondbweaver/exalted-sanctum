@@ -32,9 +32,10 @@ namespace ExaltedSanctum.Game
         internal void DrawDungeonModsView(float gameW, string mapName, bool input)
         {
             ModsViewRowsShown.Clear(); ModsViewShown = new Rect(); DungeonIconShown = new Rect();
+            float top = DrawCommunityButton(gameW, mapName, input);
             var mods = AreaModList();
             if (mods == null) { modsViewSince = -1f; return; }
-            var box = new Rect(gameW - 20.9f - DungeonIconW / 2f, DungeonColumnTop + DungeonColumnStep, DungeonIconW, DungeonIconH);
+            var box = new Rect(gameW - 20.9f - DungeonIconW / 2f, top, DungeonIconW, DungeonIconH);
             DungeonIconShown = box;
             var c = new Vector2(box.xMax - 25f, box.center.y);
             HudArt.Sliced(new Rect(c.x - 20f, c.y - 20f, 40f, 40f), "quests_checkbox");
@@ -98,4 +99,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

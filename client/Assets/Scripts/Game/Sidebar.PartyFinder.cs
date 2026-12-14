@@ -244,13 +244,20 @@ namespace ExaltedSanctum.Game
                 string search = (p.Description ?? "").ToLowerInvariant() + "\nactivity:" + (p.Activity ?? "").ToLowerInvariant() + "\nserver:" + PfServer.ToLowerInvariant();
                 return Array.TrueForAll(words, w => search.Contains(w));
             });
-            if (partyFilter != partyFilterShown) { partyFilterShown = partyFilter; partyPage = 0; }
+            if (partyFilter != partyFilterShown) { partyFilterShown = partyFilter; partyPage = 0; partyJoinScroll = 0f; }
             int pages = Math.Max(1, (shown.Count + PfPerPage - 1) / PfPerPage);
             partyPage = Mathf.Clamp(partyPage, 0, pages - 1);
             if (shown.Count == 0)
                 PfLabel(new Rect(body.x, body.y + 100, body.width, 40), "No parties found", text, 15, Grey, TextAnchor.MiddleCenter);
-            for (int i = 0; i < PfPerPage && partyPage * PfPerPage + i < shown.Count; i++)
-                PfPartyRow(new Rect(body.x + 8, body.y + 48 + i * 46, body.width - 16, 44), shown[partyPage * PfPerPage + i], false, text, mouse, e);
+            int onPage = Math.Min(PfPerPage, shown.Count - partyPage * PfPerPage);
+            if (partyPage != partyPageShown) { partyPageShown = partyPage; partyJoinScroll = 0f; }
+            var view = new Rect(body.x, body.y + 43.78f, body.width, body.height - 86.79f);
+            float y0 = PfScrollList("party.join", view, new Rect(view.xMax - 10f, view.y, 5f, body.height - 92.31f), ref partyJoinScroll, onPage, mouse, e);
+            for (int i = 0; i < onPage; i++)
+            {
+                var row = new Rect(view.x + 5f, y0 + i * (PfRowH + 5f), view.width - 20f, PfRowH);
+                if (row.y >= view.y - 0.5f && row.yMax <= view.yMax + 0.5f) PfPartyRow(row, shown[partyPage * PfPerPage + i], false, text, mouse, e);
+            }
 
             float py = body.yMax - 36, cx = body.center.x;
             if (PfButton(new Rect(cx - 106, py, 32, 28), "<<", partyPage > 0, false, mouse, e, text)) partyPage = 0;
@@ -258,6 +265,25 @@ namespace ExaltedSanctum.Game
             PfLabel(new Rect(cx - 36, py, 72, 28), (partyPage + 1) + " / " + pages, text, 14, Color.white, TextAnchor.MiddleCenter);
             if (PfButton(new Rect(cx + 38, py, 32, 28), ">", partyPage < pages - 1, false, mouse, e, text)) partyPage++;
             if (PfButton(new Rect(cx + 74, py, 32, 28), ">>", partyPage < pages - 1, false, mouse, e, text)) partyPage = pages - 1;
+        }
+
+        private const float PfRowH = 44f;
+        private float partyJoinScroll, partyInviteScroll;
+        private int partyPageShown;
+
+        private float PfScrollList(string key, Rect view, Rect track, ref float scroll, int rows, Vector2 mouse, Event e)
+        {
+            float content = rows <= 0 ? 0f : 5f + rows * PfRowH + (rows - 1) * 5f + 5f, max = Mathf.Max(0f, content - view.height);
+            if (view.Contains(mouse) && e.type == EventType.ScrollWheel) { scroll += e.delta.y > 0 ? PfRowH + 5f : -(PfRowH + 5f); e.Use(); }
+            scroll = Mathf.Clamp(scroll, 0f, max);
+            if (max > 0f)
+            {
+                float hl = Mathf.Max(10f, track.height * view.height / content);
+                scroll = ScrollDrag.Update(key, track, ScrollDrag.Handle(track, hl, scroll, max, true), scroll, max, view.height, true, mouse);
+                var grip = ScrollDrag.Handle(track, hl, scroll, max, true);
+                if (e.type == EventType.Repaint) Fill(grip, ScrollDrag.Tint(key, grip, true, mouse));
+            }
+            return view.y + 5f - scroll;
         }
 
         private int PfCycle(Rect r, int id, string title, string tip, string[] options, int index, float boxW, float boxRight, Vector2 mouse, Event e, GUIStyle text)
@@ -451,8 +477,14 @@ namespace ExaltedSanctum.Game
                 PfLabel(new Rect(body.x + 10, body.y + 8, body.width - 20, 24), "Invitations (" + n + ")", text, 15, Color.white);
                 if (n == 0)
                     PfLabel(new Rect(body.x + 10, body.y + 70, body.width - 20, 80), "You are not currently in a party\nCreate one, join one in the Join tab\nor ask a player to invite you", text, 14, Grey, TextAnchor.UpperCenter);
-                for (int i = 0; i < n && i < 6; i++)
-                    PfPartyRow(new Rect(body.x + 8, body.y + 36 + i * 46, body.width - 16, 44), info.Invitations[i], true, text, mouse, e);
+                var noParty = new Rect(body.x + 2.5f, body.y, body.width - 5f, body.height);
+                var view = new Rect(noParty.x, noParty.y + 43.05f, noParty.width, noParty.height - 43.05f);
+                float y0 = PfScrollList("party.invites", view, new Rect(noParty.xMax - 10f, noParty.y + 47.93f, 5f, noParty.height - 52.82f), ref partyInviteScroll, n, mouse, e);
+                for (int i = 0; i < n; i++)
+                {
+                    var row = new Rect(view.x + 5f, y0 + i * (PfRowH + 5f), view.width - 20f, PfRowH);
+                    if (row.y >= view.y - 0.5f && row.yMax <= view.yMax + 0.5f) PfPartyRow(row, info.Invitations[i], true, text, mouse, e);
+                }
                 return;
             }
             bool leader = Stat(me, StatsType.PartyLeader) != 0;
@@ -524,4 +556,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

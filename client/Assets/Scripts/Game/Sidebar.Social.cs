@@ -573,7 +573,7 @@ namespace ExaltedSanctum.Game
 
         private bool ModalOpen { get { return inputDone != null || confirmDo != null || membersOpen || dialogs.Count > 0 || giveOpen || FriendPopupOpen; } }
 
-        public bool WantsKeyboard { get { return ModalOpen || (partyOpen && partyField != 0) || (socialOpen && friendFilterFocus) || (vaultSearching && VaultOpen) || (matSearching && ForgeChestOpen) || GiftSearching || MarketTyping || dyesOpen || EnchantSearching || ShopTyping; } }
+        public bool WantsKeyboard { get { return ModalOpen || (partyOpen && partyField != 0) || (socialOpen && (friendFilterFocus || noteFor != null)) || (vaultSearching && VaultOpen) || (matSearching && ForgeChestOpen) || GiftSearching || MarketTyping || dyesOpen || EnchantSearching || ShopTyping; } }
 
         private static void ExaltPopup(Rect p, string title, float size)
         {
@@ -951,4 +951,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

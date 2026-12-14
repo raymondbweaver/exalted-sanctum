@@ -23,6 +23,7 @@ namespace wServer.logic.behaviors
                 var world = e.Host.Owner;
                 if (world == null) return;
                 OryxmaniaRumble.Place(world, "Realm Portal", e.Host.X, e.Host.Y + 2f);
+                world.BroadcastPacket(new ShowEffectPacket { EffectType = EffectType.Overlay, Color = new ARGB(50u << 24), Duration = 900 }, null);
                 foreach (var en in new List<Entity>(world.Enemies.Values))
                     if (en != e.Host && en.ObjectDesc != null && Helpers.Contains(en.ObjectDesc.ObjectId)) world.LeaveWorld(en);
             };
@@ -74,4 +75,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

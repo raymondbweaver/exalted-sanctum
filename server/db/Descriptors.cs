@@ -4,6 +4,8 @@ using System.Linq;
 using System.Xml.Linq;
 using ExaltedSanctum.Protocol;
 
+namespace db
+{
 [Flags]
 public enum ConditionEffects : ulong
 {
@@ -683,11 +685,11 @@ public class ActivateEffect
         OnlyIn = elem.Attribute("onlyIn")?.Value;
 
         ConditionEffectIndex condition;
-        if (elem.Attribute("effect") != null && global::ConditionEffect.TryParse(elem.Attribute("effect").Value.Split(',')[0], out condition))
+        if (elem.Attribute("effect") != null && global::db.ConditionEffect.TryParse(elem.Attribute("effect").Value.Split(',')[0], out condition))
             ConditionEffect = condition;
-        if (elem.Attribute("condEffect") != null && global::ConditionEffect.TryParse(elem.Attribute("condEffect").Value.Split(',')[0], out condition))
+        if (elem.Attribute("condEffect") != null && global::db.ConditionEffect.TryParse(elem.Attribute("condEffect").Value.Split(',')[0], out condition))
             ConditionEffect = condition;
-        if (elem.Attribute("conditionEffect") != null && global::ConditionEffect.TryParse(elem.Attribute("conditionEffect").Value, out condition))
+        if (elem.Attribute("conditionEffect") != null && global::db.ConditionEffect.TryParse(elem.Attribute("conditionEffect").Value, out condition))
             ConditionEffect = condition;
 
         if (elem.Attribute("condDuration") != null)
@@ -757,7 +759,7 @@ public class ActivateEffect
         HitsForSelfPuri = (int)f("hitsForSelfPuri");
         HitsForGroupPuri = (int)f("hitsForGroupPuri");
         HitsForSelfEffect = (int)f("hitsForSelfEffect");
-        if (elem.Attribute("allyCondEffect") != null && global::ConditionEffect.TryParse(elem.Attribute("allyCondEffect").Value, out condition))
+        if (elem.Attribute("allyCondEffect") != null && global::db.ConditionEffect.TryParse(elem.Attribute("allyCondEffect").Value, out condition))
             AllyCondEffect = condition;
         AllyCondDurationMS = (int)((elem.Attribute("allyCondDuration") != null ? f("allyCondDuration") : f("condDuration")) * 1000);
         CancelTimeMS = (int)(f("cancelTime") * 1000);
@@ -792,7 +794,7 @@ public class ActivateEffect
         BaseDamage = f("baseDamage");
         StackDamage = f("stackDamage");
         StackMultiplier = f("stackMultiplier");
-        if (elem.Attribute("checkExistingEffect") != null && global::ConditionEffect.TryParse(elem.Attribute("checkExistingEffect").Value, out condition))
+        if (elem.Attribute("checkExistingEffect") != null && global::db.ConditionEffect.TryParse(elem.Attribute("checkExistingEffect").Value, out condition))
             CheckExistingEffect = condition;
         SpeedBoost = elem.Attribute("speedBoost") != null ? f("speedBoost") : 1;
         LifeBoost = elem.Attribute("lifeBoost") != null ? f("lifeBoost") : 1;
@@ -813,7 +815,7 @@ public class ActivateEffect
         BombDamage = (int)f("bombDamage"); BombDelayMS = (int)(f("bombDelay") * 1000); BombRadius = f("bombRadius");
         BombCount = (int)f("bombCount"); BombTriggerCount = (int)f("bombTriggerCount"); BombTriggerPeriodMS = (int)(f("bombTriggerPeriod") * 1000);
         BombCondDurationMS = (int)(f("bombCondEffectDuration") * 1000);
-        if (elem.Attribute("bombCondEffect") != null && global::ConditionEffect.TryParse(elem.Attribute("bombCondEffect").Value.Split(',')[0], out condition))
+        if (elem.Attribute("bombCondEffect") != null && global::db.ConditionEffect.TryParse(elem.Attribute("bombCondEffect").Value.Split(',')[0], out condition))
             BombCondition = condition;
         TrapCondNone = elem.Attribute("condEffect") != null && ConditionEffect == null;
         DecrDamage = f("decrDamage");
@@ -821,7 +823,7 @@ public class ActivateEffect
         AoeDamage = (int)f("aoeDamage"); AoeRange = f("aoeRange"); AoeMaxTargets = (int)f("aoeMaxTargets");
         AoeTimeMS = (int)(f("aoeTime") * 1000); AoeActivationCount = (int)f("aoeActivationCount");
         AoeArmorPierce = elem.Attribute("aoeArmorPierce")?.Value == "true";
-        if (elem.Attribute("aoeEffect") != null && global::ConditionEffect.TryParse(elem.Attribute("aoeEffect").Value.Split(',')[0], out condition))
+        if (elem.Attribute("aoeEffect") != null && global::db.ConditionEffect.TryParse(elem.Attribute("aoeEffect").Value.Split(',')[0], out condition))
             AoeCondition = condition;
         WisMin = elem.Attribute("wisMin") != null ? f("wisMin") : 50;
         WisDamageBase = f("wisDamageBase"); WisPerTarget = f("wisPerTarget"); WisPerDuration = f("wisPerDuration");
@@ -1310,10 +1312,10 @@ public class Item
             }
         Procs = procs.ToArray();
         foreach (var a in ActivateEffects)
-            if (a.Effect == global::ActivateEffects.Unknown)
+            if (a.Effect == global::db.ActivateEffects.Unknown)
                 inert.Add("Activate " + a.Name);
         foreach (var a in StartUseEffects.Concat(EndUseEffects))
-            if (a.Effect == global::ActivateEffects.Unknown)
+            if (a.Effect == global::db.ActivateEffects.Unknown)
                 inert.Add("Dash: Activate " + a.Name);
 
         var abilities = new List<AbilityDesc>();
@@ -1324,7 +1326,7 @@ public class Item
             procIndex += block.Procs.Length;
             abilities.Add(block);
             foreach (var a in block.ActivateEffects)
-                if (a.Effect == global::ActivateEffects.Unknown)
+                if (a.Effect == global::db.ActivateEffects.Unknown)
                     inert.Add(block.Name + ": Activate " + a.Name);
             foreach (var p in block.Procs)
                 if (!p.Runs)
@@ -1541,6 +1543,11 @@ public class ObjectDesc
         Cube = elem.Element("Cube") != null;
         Quest = elem.Element("Quest") != null;
         Labels = (n = elem.Element("Labels")) != null ? n.Value.Split(',').Select(l => l.Trim()).ToArray() : new string[0];
+        foreach (var s in elem.Elements("SpecialSpawn"))
+        {
+            string cat = (string)s.Attribute("category"), id = s.Value.Trim();
+            if (!string.IsNullOrEmpty(cat) && id.Length > 0 && !SpecialSpawns.ContainsKey(cat)) SpecialSpawns[cat] = id;
+        }
         if ((n = elem.Element("Level")) != null)
             Level = Utils.FromString(n.Value);
         else
@@ -1673,6 +1680,8 @@ public class ObjectDesc
     public bool God { get; private set; }
     public bool Quest { get; private set; }
     public string[] Labels { get; private set; }
+    public Dictionary<string, string> SpecialSpawns { get; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+    public bool HasLabel(string label) { return label != null && Array.IndexOf(Labels, label) >= 0; }
     public int? Level { get; private set; }
     public bool StasisImmune { get; private set; }
     public bool StunImmune { get; private set; }
@@ -1803,4 +1812,5 @@ public class SkinDesc
     public int UnlockLevel { get; private set; }
     public bool NoSkinSelect { get; private set; }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+}
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

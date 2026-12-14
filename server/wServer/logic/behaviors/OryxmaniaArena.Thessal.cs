@@ -4,6 +4,7 @@ using wServer.networking.svrPackets;
 using wServer.realm;
 using wServer.realm.entities;
 using wServer.realm.worlds;
+using db;
 
 namespace wServer.logic.behaviors
 {
@@ -22,6 +23,7 @@ namespace wServer.logic.behaviors
         private sealed class Rules
         {
             public int Volleys, FirstGap, Gap, Rings, PerRing, RingGap, AimMs, DiagMs;
+            public bool Alternate;
         }
 
         private static readonly Rules[] PhaseRules =
@@ -29,7 +31,7 @@ namespace wServer.logic.behaviors
             null,
             new Rules { Volleys = 9, FirstGap = 600, Gap = 600, Rings = 4, PerRing = 8, RingGap = 1600, AimMs = 2600, DiagMs = 6820 },
             new Rules { Volleys = 11, FirstGap = 450, Gap = 450, Rings = 4, PerRing = 16, RingGap = 1600, AimMs = 1000, DiagMs = 4000 },
-            new Rules { Volleys = 13, FirstGap = 600, Gap = LogicTicker.ExaltTickMs, Rings = 5, PerRing = 16, RingGap = 1280, AimMs = 1000, DiagMs = 4000 },
+            new Rules { Volleys = 13, FirstGap = 600, Gap = LogicTicker.ExaltTickMs, Alternate = true, Rings = 5, PerRing = 16, RingGap = 1280, AimMs = 1000, DiagMs = 4000 },
         };
 
         private sealed class Fight
@@ -41,6 +43,7 @@ namespace wServer.logic.behaviors
             public bool Flag, ToMiddle;
             public int WallsFrom;
             public int InvUntil = -1;
+            public int InvFrom = -1;
             public int AimWait, DiagWait, WalkWait;
             public float SpotX, SpotY;
             public bool BeastsPlaced;
@@ -92,6 +95,12 @@ namespace wServer.logic.behaviors
             else if (f.Phase == Phase.First && hp <= 0.5) { Switch(host, f, Phase.Second); dt = 0; }
             f.Ms += dt;
             f.StepMs += dt;
+            if (f.InvFrom >= 0 && f.Ms >= f.InvFrom)
+            {
+                ThessalFight.On(host, ConditionEffectIndex.Invulnerable, true);
+                f.InvUntil = Math.Max(f.InvUntil, f.InvFrom + 2600);
+                f.InvFrom = -1;
+            }
             if (f.InvUntil >= 0 && f.Ms >= f.InvUntil)
             {
                 f.InvUntil = -1;
@@ -111,6 +120,7 @@ namespace wServer.logic.behaviors
         private static void Switch(Entity host, Fight f, Phase p)
         {
             Go(f, p);
+            f.InvFrom = -1;
             LibraryShots.Flash(host, 0.2f, 10f, 0x888800);
             ThessalFight.On(host, ConditionEffectIndex.StunImmune, false);
             if (p == Phase.Third)
@@ -136,8 +146,7 @@ namespace wServer.logic.behaviors
             f.Count = 0;
             f.Flag = false;
             ThessalFight.On(host, ConditionEffectIndex.StunImmune, false);
-            ThessalFight.On(host, ConditionEffectIndex.Invulnerable, true);
-            f.InvUntil = Math.Max(f.InvUntil, f.Ms + 2600);
+            f.InvFrom = f.Ms + 200;
         }
 
         private static void StartSwirls(Fight f)
@@ -160,6 +169,7 @@ namespace wServer.logic.behaviors
 
         private static int VolleyAt(Rules r, int n)
         {
+            if (r.Alternate) return (n + 1) / 2 * r.FirstGap + n / 2 * r.Gap;
             return n == 0 ? 0 : r.FirstGap + (n - 1) * r.Gap;
         }
 
@@ -201,7 +211,7 @@ namespace wServer.logic.behaviors
                         if (!stunned) ThessalFight.Fan(host, time, Swirl, 235, r.PerRing, 360.0 / r.PerRing);
                         f.Count++;
                     }
-                    if (f.StepMs >= (r.Rings - 1) * r.RingGap + 1600)
+                    if (f.StepMs >= (r.Rings - 1) * r.RingGap + (f.Phase == Phase.First ? 810 : 1600))
                     {
                         if (f.Phase == Phase.First) StartTridents(host, f);
                         else StartWalls(f, false);
@@ -401,4 +411,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

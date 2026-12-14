@@ -123,14 +123,9 @@ namespace wServer.networking.handlers
                     return;
                 }
 
-                var publicbags = new List<short>
-                {
-                    0x0500,
-                    0x0506,
-                    0x0501
-                };
+                Func<ushort, bool> publicBag = t => t == 0x0501 || wServer.logic.loot.LootBagPolicy.IsPublicBag(t);
 
-                if (!publicbags.Contains((short)en1.ObjectType) && !publicbags.Contains((short)en2.ObjectType) &&
+                if (!publicBag(en1.ObjectType) && !publicBag(en2.ObjectType) &&
                     Merge(client.Manager.GameData, con1, packet.Obj1.SlotId, con2, packet.Obj2.SlotId))
                 {
                     en1.UpdateCount++;
@@ -311,4 +306,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

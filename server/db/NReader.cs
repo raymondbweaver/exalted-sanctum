@@ -4,6 +4,8 @@ using System.Net;
 using System.Runtime.InteropServices;
 using System.Text;
 
+namespace db
+{
 public class NReader : BinaryReader
 {
     public NReader(Stream s) : base(s, Encoding.UTF8)
@@ -136,4 +138,5 @@ public class NReader : BinaryReader
         return Encoding.UTF8.GetString(ReadStringBytes(ReadInt32()));
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+}
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

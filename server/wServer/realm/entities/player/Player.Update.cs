@@ -230,7 +230,7 @@ namespace wServer.realm.entities
             int _x = (int)X;
             int _y = (int)Y;
             bool scanMap = _x != lastScanX || _y != lastScanY || ++mapScanDelay >= Manager.Logic.UpdatesFor(500)
-                || (Owner.RescanOnMapChange && Owner.Map.Version != lastScanVersion);
+                || (Owner.RescanOnMapChange && Owner.Map.ChangedSince(lastScanVersion, _x, _y, Radius));
             if (scanMap) { lastScanX = _x; lastScanY = _y; mapScanDelay = 0; lastScanVersion = Owner.Map.Version; }
             if (Owner.FloorFillSight)
             {
@@ -253,7 +253,7 @@ namespace wServer.realm.entities
                 if (scanMap)
                 {
                     var m = Owner.Map;
-                    if (m == scannedMap && m.Version == scannedVersion && Radius == scannedRadius && tiles == scannedTiles)
+                    if (m == scannedMap && !m.ChangedSince(scannedVersion, scannedX, scannedY, scannedRadius) && Radius == scannedRadius && tiles == scannedTiles)
                     {
                         Sight.FillSightCircleEntered(this, Radius, scannedX, scannedY, SightTiles);
                         enteredOnly = true;
@@ -467,4 +467,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

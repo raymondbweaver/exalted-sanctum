@@ -4,6 +4,7 @@ using System.Linq;
 using wServer.logic.behaviors;
 using wServer.logic.transitions;
 using wServer.realm;
+using db;
 
 namespace wServer.logic
 {
@@ -136,7 +137,7 @@ namespace wServer.logic
                         new Taunt(true, "Knights, to arms!")),
                     BeisaFixed("Positions", 0, 3200, Concat(Troops("Follow", "Fight", "Fight"),
                         new Taunt(true, "To your positions!"),
-                        new BeisaTroops("O3B Knight", 4),
+                        new BeisaTroops("O3B Knight", 4, afterMoveFirst: 2),
                         new RoomOrbit(SanctuaryRoom.Beisa, -65, 3.5, 4),
                         new HpLessTransition(0.95, "MoveIn"))),
                     BeisaFixed("MoveIn", 200, 3000, Concat(Troops("Follow", "Fight", "Fight"),
@@ -311,4 +312,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

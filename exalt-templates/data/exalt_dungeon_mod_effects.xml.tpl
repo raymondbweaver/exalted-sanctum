@@ -160,22 +160,22 @@
   <Mod id="LIVELY_2"><Stat stat="VIT" add="6" /> <Xp mult="1.04" reqLabels="" /> <Dust mult="1.02" /></Mod>
   <Mod id="LIVELY_3"><Stat stat="VIT" add="9" /> <Xp mult="1.06" reqLabels="" /> <Drop mult="1.01" itemId="" reqLabels="" excludeLabels="" /> <Dust mult="1.04" /></Mod>
   <Mod id="LIVELY_4"><Stat stat="VIT" add="12" /> <Xp mult="1.08" reqLabels="" /> <Drop mult="1.02" itemId="" reqLabels="" excludeLabels="" /> <Dust mult="1.04" /></Mod>
-  <Mod id="SPIDERSWARM_1"><Xp mult="1.15" reqLabels="" /> <Drop mult="1.03" itemId="" reqLabels="" excludeLabels="" /> <Dust mult="1.03" /></Mod>
-  <Mod id="SPIDERSWARM_2"><Xp mult="1.2" reqLabels="" /> <Drop mult="1.05" itemId="" reqLabels="" excludeLabels="" /> <Dust mult="1.05" /></Mod>
-  <Mod id="NOBLEBOSS"><Drop mult="1.2" itemId="" reqLabels="" excludeLabels="" /></Mod>
-  <Mod id="DIMITUS"><Dust mult="1.24" /></Mod>
-  <Mod id="PRISMIMIC"><Xp mult="1.15" reqLabels="" /> <Dust mult="1.15" /></Mod>
-  <Mod id="WANDERERBOSS"><Drop mult="1.16" itemId="" reqLabels="" excludeLabels="" /></Mod>
-  <Mod id="HEROICDEFENSE"><Xp mult="1.2" reqLabels="" /></Mod>
-  <Mod id="HEROICDAMAGE"><Xp mult="1.2" reqLabels="" /></Mod>
-  <Mod id="HEROICFRENZY"><Xp mult="1.2" reqLabels="" /></Mod>
-  <Mod id="HEROICREGENRATION"><Xp mult="1.2" reqLabels="" /></Mod>
-  <Mod id="SPIRIT_SNAKE_SWARM"><Xp mult="1.2" reqLabels="" /></Mod>
-  <Mod id="ALIEN_WORMHOLES"><Drop mult="1.15" itemId="" reqLabels="" excludeLabels="" /></Mod>
-  <Mod id="MERCA"><Xp mult="1.1" reqLabels="" /> <Dust mult="1.1" /></Mod>
-  <Mod id="MERCB"><Xp mult="1.14" reqLabels="" /> <Dust mult="1.14" /></Mod>
-  <Mod id="MERCC"><Xp mult="1.18" reqLabels="" /> <Dust mult="1.18" /></Mod>
-  <Mod id="MERCD"><Xp mult="1.22" reqLabels="" /> <Dust mult="1.22" /></Mod>
+  <Mod id="SPIDERSWARM_1"><SpecialSpawn category="Swarm_Spider_Low_Spawner" prob="0.1" reqLabels="MINION_WEAK" excludeLabels="SPECIAL" perPlayer="false" /> <SpecialSpawn category="Swarm_Spider_Mid_Spawner" prob="0.1" reqLabels="MINION_MID" excludeLabels="SPECIAL" perPlayer="false" /> <SpecialSpawn category="Swarm_Spider_High_Spawner" prob="0.1" reqLabels="MINION_STRONG" excludeLabels="SPECIAL" perPlayer="false" /> <Xp mult="1.15" reqLabels="" /> <Drop mult="1.03" itemId="" reqLabels="" excludeLabels="" /> <Dust mult="1.03" /></Mod>
+  <Mod id="SPIDERSWARM_2"><SpecialSpawn category="Swarm_Spider_Low_Spawner" prob="0.15" reqLabels="MINION_WEAK" excludeLabels="SPECIAL" perPlayer="false" /> <SpecialSpawn category="Swarm_Spider_Mid_Spawner" prob="0.15" reqLabels="MINION_MID" excludeLabels="SPECIAL" perPlayer="false" /> <SpecialSpawn category="Swarm_Spider_High_Spawner" prob="0.15" reqLabels="MINION_STRONG" excludeLabels="SPECIAL" perPlayer="false" /> <Xp mult="1.2" reqLabels="" /> <Drop mult="1.05" itemId="" reqLabels="" excludeLabels="" /> <Dust mult="1.05" /></Mod>
+  <Mod id="NOBLEBOSS"><SpecialSpawn category="NobleBoss" prob="1" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="false" /> <Drop mult="1.2" itemId="" reqLabels="" excludeLabels="" /></Mod>
+  <Mod id="DIMITUS"><SpecialSpawn category="Dimitus" prob="1" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="false" /> <Dust mult="1.24" /></Mod>
+  <Mod id="PRISMIMIC"><SpecialSpawn category="Prismimic" prob="1" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="false" /> <Xp mult="1.15" reqLabels="" /> <Dust mult="1.15" /></Mod>
+  <Mod id="WANDERERBOSS"><SpecialSpawn category="Wanderer_Boss" prob="1" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="false" /> <Drop mult="1.16" itemId="" reqLabels="" excludeLabels="" /></Mod>
+  <Mod id="HEROICDEFENSE"><SpecialSpawn category="Defense_Orb" prob="0.025" reqLabels="MINION" excludeLabels="SPECIAL" perPlayer="false" /> <Xp mult="1.2" reqLabels="" /></Mod>
+  <Mod id="HEROICDAMAGE"><SpecialSpawn category="Damage_Orb" prob="0.025" reqLabels="MINION" excludeLabels="SPECIAL" perPlayer="false" /> <Xp mult="1.2" reqLabels="" /></Mod>
+  <Mod id="HEROICFRENZY"><SpecialSpawn category="Frenzy_Orb" prob="0.025" reqLabels="MINION" excludeLabels="SPECIAL" perPlayer="false" /> <Xp mult="1.2" reqLabels="" /></Mod>
+  <Mod id="HEROICREGENRATION"><SpecialSpawn category="Heroic_Orb_Weak" prob="0.05" reqLabels="MINION_WEAK" excludeLabels="SPECIAL" perPlayer="false" /> <SpecialSpawn category="Heroic_Orb_Mid" prob="0.15" reqLabels="MINION_MID" excludeLabels="SPECIAL" perPlayer="false" /> <SpecialSpawn category="Heroic_Orb_Strong" prob="0.25" reqLabels="MINION_STRONG" excludeLabels="SPECIAL" perPlayer="false" /> <Xp mult="1.2" reqLabels="" /></Mod>
+  <Mod id="SPIRIT_SNAKE_SWARM"><SpecialSpawn category="Swarm_Spirit_Snake_Spawner" prob="0.15" reqLabels="MINION" excludeLabels="SPECIAL" perPlayer="false" /> <Xp mult="1.2" reqLabels="" /></Mod>
+  <Mod id="ALIEN_WORMHOLES"><SpecialSpawn category="Alien_Portals" prob="1" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="false" /> <Drop mult="1.15" itemId="" reqLabels="" excludeLabels="" /></Mod>
+  <Mod id="MERCA"><SpecialSpawn category="Mercenary_A" prob="1" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="false" /> <Xp mult="1.1" reqLabels="" /> <Dust mult="1.1" /></Mod>
+  <Mod id="MERCB"><SpecialSpawn category="Mercenary_B" prob="1" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="false" /> <Xp mult="1.14" reqLabels="" /> <Dust mult="1.14" /></Mod>
+  <Mod id="MERCC"><SpecialSpawn category="Mercenary_C" prob="1" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="false" /> <Xp mult="1.18" reqLabels="" /> <Dust mult="1.18" /></Mod>
+  <Mod id="MERCD"><SpecialSpawn category="Mercenary_D" prob="1" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="false" /> <Xp mult="1.22" reqLabels="" /> <Dust mult="1.22" /></Mod>
   <Mod id="MYSTERYEFFUSION"><Drop mult="1.2" itemId="" reqLabels="" excludeLabels="" /></Mod>
   <Mod id="BONUSCONSUMABLES"><Drop mult="1.2" itemId="" reqLabels="" excludeLabels="" /></Mod>
   <Mod id="NILDROPS"><Drop mult="1.2" itemId="" reqLabels="" excludeLabels="" /></Mod>
@@ -189,20 +189,20 @@
   <Mod id="LOOTING"><Drop mult="1.5" itemId="" reqLabels="" excludeLabels="" /></Mod>
   <Mod id="DUSTSTORM"><Dust mult="1.5" /></Mod>
   <Mod id="REWARDING"><Xp mult="1.25" reqLabels="" /> <Drop mult="1.25" itemId="" reqLabels="" excludeLabels="" /> <Dust mult="1.25" /></Mod>
-  <Mod id="GENEROUS"><Xp mult="1.18" reqLabels="" /></Mod>
-  <Mod id="PETCOLLECTOR"><Drop mult="1.14" itemId="" reqLabels="" excludeLabels="" /> <Dust mult="1.07" /></Mod>
-  <Mod id="CHEF"><Xp mult="1.1" reqLabels="" /> <Dust mult="1.14" /></Mod>
-  <Mod id="MYSTERYSTATPOTION"><Drop mult="1.18" itemId="" reqLabels="" excludeLabels="" /> <Dust mult="1.08" /></Mod>
+  <Mod id="GENEROUS"><SpecialSpawn category="Generous" prob="1" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="true" /> <Xp mult="1.18" reqLabels="" /></Mod>
+  <Mod id="PETCOLLECTOR"><SpecialSpawn category="PetCollector" prob="1" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="true" /> <Drop mult="1.14" itemId="" reqLabels="" excludeLabels="" /> <Dust mult="1.07" /></Mod>
+  <Mod id="CHEF"><SpecialSpawn category="Chef" prob="1" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="true" /> <Xp mult="1.1" reqLabels="" /> <Dust mult="1.14" /></Mod>
+  <Mod id="MYSTERYSTATPOTION"><SpecialSpawn category="MysteryStatPotion" prob="1" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="true" /> <Drop mult="1.18" itemId="" reqLabels="" excludeLabels="" /> <Dust mult="1.08" /></Mod>
   <Mod id="GUARANTEEDSTATPOTION"><Drop mult="100" itemId="Potion of Attack" reqLabels="BOSS" excludeLabels="" /> <Drop mult="100" itemId="Potion of Defense" reqLabels="BOSS" excludeLabels="" /> <Drop mult="100" itemId="Potion of Speed" reqLabels="BOSS" excludeLabels="" /> <Drop mult="100" itemId="Potion of Dexterity" reqLabels="BOSS" excludeLabels="" /> <Drop mult="100" itemId="Potion of Vitality" reqLabels="BOSS" excludeLabels="" /> <Drop mult="100" itemId="Potion of Wisdom" reqLabels="BOSS" excludeLabels="" /> <Drop mult="100" itemId="Potion of Life" reqLabels="BOSS" excludeLabels="" /> <Drop mult="100" itemId="Potion of Mana" reqLabels="BOSS" excludeLabels="" /> <Drop mult="100" itemId="Mystery Stat Pot" reqLabels="BOSS" excludeLabels="" /> <Drop mult="100" itemId="Potion of Attack" reqLabels="MINIBOSS" excludeLabels="SHORTMINIBOSS" /> <Drop mult="100" itemId="Potion of Defense" reqLabels="MINIBOSS" excludeLabels="SHORTMINIBOSS" /> <Drop mult="100" itemId="Potion of Speed" reqLabels="MINIBOSS" excludeLabels="SHORTMINIBOSS" /> <Drop mult="100" itemId="Potion of Dexterity" reqLabels="MINIBOSS" excludeLabels="SHORTMINIBOSS" /> <Drop mult="100" itemId="Potion of Vitality" reqLabels="MINIBOSS" excludeLabels="SHORTMINIBOSS" /> <Drop mult="100" itemId="Potion of Wisdom" reqLabels="MINIBOSS" excludeLabels="SHORTMINIBOSS" /> <Drop mult="100" itemId="Potion of Life" reqLabels="MINIBOSS" excludeLabels="SHORTMINIBOSS" /> <Drop mult="100" itemId="Potion of Mana" reqLabels="MINIBOSS" excludeLabels="SHORTMINIBOSS" /> <Drop mult="100" itemId="Mystery Stat Pot" reqLabels="MINIBOSS" excludeLabels="SHORTMINIBOSS" /> <Xp mult="1.18" reqLabels="" /> <Drop mult="1.18" itemId="" reqLabels="" excludeLabels="" /></Mod>
-  <Mod id="COLORFUL"><Drop mult="1.1" itemId="" reqLabels="" excludeLabels="" /> <Dust mult="1.18" /></Mod>
-  <Mod id="BIS"><Xp mult="1.15" reqLabels="" /> <Dust mult="1.06" /></Mod>
-  <Mod id="EXALTEDBANNER"><Xp mult="1.14" reqLabels="" /> <Dust mult="1.04" /></Mod>
+  <Mod id="COLORFUL"><SpecialSpawn category="Colorful" prob="1" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="true" /> <Drop mult="1.1" itemId="" reqLabels="" excludeLabels="" /> <Dust mult="1.18" /></Mod>
+  <Mod id="BIS"><SpecialSpawn category="Bis" prob="1" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="false" /> <Xp mult="1.15" reqLabels="" /> <Dust mult="1.06" /></Mod>
+  <Mod id="EXALTEDBANNER"><SpecialSpawn category="ExaltedBanner" prob="1" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="false" /> <Xp mult="1.14" reqLabels="" /> <Dust mult="1.04" /></Mod>
   <Mod id="AGENTOFORYX"><Drop mult="1.1" itemId="" reqLabels="" excludeLabels="" /> <Dust mult="1.1" /></Mod>
-  <Mod id="SKINHUNTER_1"><Xp mult="1.15" reqLabels="" /> <Dust mult="1.04" /></Mod>
-  <Mod id="SKINHUNTER"><Xp mult="1.2" reqLabels="" /> <Dust mult="1.06" /></Mod>
-  <Mod id="SOUVENIR_1"><Xp mult="1.08" reqLabels="" /> <Dust mult="1.12" /></Mod>
-  <Mod id="SOUVENIR"><Xp mult="1.1" reqLabels="" /> <Dust mult="1.15" /></Mod>
-  <Mod id="KEYFAIRY"><Xp mult="1.12" reqLabels="" /> <Drop mult="1.08" itemId="" reqLabels="" excludeLabels="" /></Mod>
+  <Mod id="SKINHUNTER_1"><SpecialSpawn category="SkinHunter" prob="0.028" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="true" /> <Xp mult="1.15" reqLabels="" /> <Dust mult="1.04" /></Mod>
+  <Mod id="SKINHUNTER"><SpecialSpawn category="SkinHunter" prob="0.042" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="true" /> <Xp mult="1.2" reqLabels="" /> <Dust mult="1.06" /></Mod>
+  <Mod id="SOUVENIR_1"><SpecialSpawn category="Souvenir_HIG" prob="0.011" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="true" /> <SpecialSpawn category="Souvenir_MID" prob="0.028" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="true" /> <SpecialSpawn category="Souvenir_LOW" prob="0.44" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="true" /> <Xp mult="1.08" reqLabels="" /> <Dust mult="1.12" /></Mod>
+  <Mod id="SOUVENIR"><SpecialSpawn category="Souvenir_HIG" prob="0.016" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="true" /> <SpecialSpawn category="Souvenir_MID" prob="0.042" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="true" /> <SpecialSpawn category="Souvenir_LOW" prob="0.66" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="true" /> <Xp mult="1.1" reqLabels="" /> <Dust mult="1.15" /></Mod>
+  <Mod id="KEYFAIRY"><SpecialSpawn category="Key_Fairy" prob="1" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="false" /> <Xp mult="1.12" reqLabels="" /> <Drop mult="1.08" itemId="" reqLabels="" excludeLabels="" /></Mod>
   <Mod id="MYSTERYSKIN"><Xp mult="1.05" reqLabels="" /> <Drop mult="1.12" itemId="" reqLabels="" excludeLabels="" /></Mod>
   <Mod id="FOOUNDTREASURE"><Xp mult="1.08" reqLabels="" /> <Drop mult="1.12" itemId="" reqLabels="" excludeLabels="" /> <Dust mult="1.08" /></Mod>
   <Mod id="FOOUNDTREASURE_2"><Xp mult="1.1" reqLabels="" /> <Drop mult="1.12" itemId="" reqLabels="" excludeLabels="" /> <Dust mult="1.1" /></Mod>
@@ -221,9 +221,13 @@
   <Mod id="SOULBOOST"><Xp mult="1.2" reqLabels="" /> <Drop mult="1.1" itemId="" reqLabels="" excludeLabels="" /> <Dust mult="1.2" /></Mod>
   <Mod id="SQUARED"><Drop mult="1.45" itemId="" reqLabels="BOSS" excludeLabels="" /> <Drop mult="1.45" itemId="" reqLabels="MINIBOSS" excludeLabels="" /> <Xp mult="1.15" reqLabels="" /> <Dust mult="1.1" /></Mod>
   <Mod id="FAST_WORMHOLE"><Xp mult="1.2" reqLabels="" /> <Drop mult="1.2" itemId="" reqLabels="" excludeLabels="" /> <Dust mult="1.2" /></Mod>
+  <Mod id="ORYXMANIA_PORTAL"><SpecialSpawn category="Oryxmania" prob="1" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="false" /></Mod>
+  <Mod id="EASTER_LOOT_BUNNY"><SpecialSpawn category="Easter_Loot" prob="1" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="false" /></Mod>
+  <Mod id="SHADOW_OF_THE_LEGION"><SpecialSpawn category="SHADOW_OF_THE_LEGION" prob="0.6" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="false" /></Mod>
   <Mod id="SHATTERS_SENTINEL_REHERSAL"><Drop mult="0" itemId="" reqLabels="SHATTERS" excludeLabels="" /> <Xp mult="0.7" reqLabels="SHATTERS" /></Mod>
   <Mod id="SHATTERS_ARCHMAGE_REHERSAL"><Drop mult="0" itemId="" reqLabels="SHATTERS" excludeLabels="" /> <Xp mult="0.7" reqLabels="SHATTERS" /></Mod>
   <Mod id="SHATTERS_KING_REHERSAL"><Drop mult="0" itemId="" reqLabels="SHATTERS" excludeLabels="" /> <Xp mult="0.7" reqLabels="SHATTERS" /></Mod>
+  <Mod id="SHATTERS_ENCORE"><SpecialSpawn category="ShattersEncore" prob="0.25" reqLabels="BOSS" excludeLabels="SPECIAL" perPlayer="false" /> <SpecialSpawn category="ShattersEncore" prob="0.25" reqLabels="MINIBOSS" excludeLabels="SPECIAL" perPlayer="false" /></Mod>
   <Mod id="POWEREDUP"><Xp mult="1.2" reqLabels="" /> <Drop mult="1.2" itemId="" reqLabels="" excludeLabels="" /> <Dust mult="1.2" /></Mod>
 </DungeonModEffects>
-<!-- Last modified by raymond at 9:22 AM EST December 13th, 2026 -->
+<!-- Last modified by raymond at 1:10 AM EST December 14th, 2026 -->

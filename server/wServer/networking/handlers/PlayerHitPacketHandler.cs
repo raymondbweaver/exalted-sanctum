@@ -2,6 +2,7 @@
 using wServer.networking.cliPackets;
 using wServer.realm.entities;
 using wServer.realm;
+using db;
 
 namespace wServer.networking.handlers
 {
@@ -74,4 +75,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

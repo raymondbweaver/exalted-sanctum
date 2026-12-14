@@ -4,6 +4,7 @@ using System.Net.Sockets;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using db;
+using Char = db.Char;
 using log4net;
 using log4net.Core;
 using wServer.networking.cliPackets;
@@ -574,4 +575,4 @@ namespace wServer.networking
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

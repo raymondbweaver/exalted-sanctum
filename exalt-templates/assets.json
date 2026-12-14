@@ -1,6 +1,6 @@
 {
  "build": "4cacd81d3",
- "made": "2026-12-13",
+ "made": "2026-12-14",
  "pictures": {
   "files": {
    "client/Assets/StreamingAssets/Sheets/RRProjectiles8x8Embed_.png": {
@@ -6236,6 +6236,12 @@
     "match": "bytes",
     "sha1": "f58d5a406abe30edcec67438fd9102cbc7216e2e"
    },
+   "client/Assets/StreamingAssets/UI/icon_note.png": {
+    "kind": "sprite",
+    "name": "icon_note",
+    "match": "bytes",
+    "sha1": "a637026ecc7a2b6e07cbc0db1e42975793772afd"
+   },
    "client/Assets/StreamingAssets/UI/icon_open.png": {
     "kind": "sprite",
     "name": "icon_open",
@@ -6512,6 +6518,12 @@
     "match": "bytes",
     "sha1": "40dddc52d53e2a55998c51e5e4e580723582d0c8"
    },
+   "client/Assets/StreamingAssets/UI/quests_checkbox_small.png": {
+    "kind": "sprite",
+    "name": "quests_checkbox_small",
+    "match": "bytes",
+    "sha1": "8ec468b6f8afffaadd86a2d4fdd257955f65ed95"
+   },
    "client/Assets/StreamingAssets/UI/radialProgress_4.png": {
     "kind": "sprite",
     "name": "radialProgress_4",
@@ -6547,6 +6559,12 @@
     "name": "scrollView_gradient_bottom",
     "match": "bytes",
     "sha1": "ac04693541864cea3213ea497aa7f722758e5dcb"
+   },
+   "client/Assets/StreamingAssets/UI/scrollView_gradient_bottom_white.png": {
+    "kind": "sprite",
+    "name": "scrollView_gradient_bottom_white",
+    "match": "bytes",
+    "sha1": "1e531eb5e1cd72dab3cfc302a10d7b43e9a3c0be"
    },
    "client/Assets/StreamingAssets/UI/scroll_down.png": {
     "kind": "sprite",
@@ -6733,6 +6751,12 @@
     "name": "tab_on",
     "match": "bytes",
     "sha1": "f7284e2d5d79a380749671d700d22f03dbfce1d7"
+   },
+   "client/Assets/StreamingAssets/UI/tooltip_booster.png": {
+    "kind": "sprite",
+    "name": "tooltip_booster",
+    "match": "bytes",
+    "sha1": "af88cde4ecd98cbb8d9de1392f126802f5de9d7c"
    },
    "client/Assets/StreamingAssets/UI/tooltip_character_statFrame.png": {
     "kind": "sprite",
@@ -10392,11 +10416,11 @@
   ]
  },
  "data": {
-  "entries": 43631,
-  "from_client": 42819,
-  "overrides": 812,
-  "lines_from_client": 620052,
-  "lines_override": 19059,
+  "entries": 43656,
+  "from_client": 42834,
+  "overrides": 822,
+  "lines_from_client": 620689,
+  "lines_override": 19188,
   "files": [
    {
     "name": "exalt_abyss_ground.xml",
@@ -10712,6 +10736,15 @@
     "overrides": 1,
     "lines_from_client": 79,
     "lines_override": 8
+   },
+   {
+    "name": "exalt_dungeon_credits.xml",
+    "profile": "data/tails",
+    "entries": 0,
+    "from_client": 0,
+    "overrides": 0,
+    "lines_from_client": 0,
+    "lines_override": 0
    },
    {
     "name": "exalt_dungeon_mod_effects.xml",
@@ -11533,6 +11566,15 @@
     "lines_override": 0
    },
    {
+    "name": "exalt_loot_bag_boost.xml",
+    "profile": "data/tails",
+    "entries": 10,
+    "from_client": 0,
+    "overrides": 10,
+    "lines_from_client": 0,
+    "lines_override": 129
+   },
+   {
     "name": "exalt_lost_halls_ground.xml",
     "profile": "data/tails",
     "entries": 34,
@@ -12232,6 +12274,15 @@
     "from_client": 1,
     "overrides": 0,
     "lines_from_client": 24,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_realm_fishing.xml",
+    "profile": "data/indent",
+    "entries": 15,
+    "from_client": 15,
+    "overrides": 0,
+    "lines_from_client": 637,
     "lines_override": 0
    },
    {

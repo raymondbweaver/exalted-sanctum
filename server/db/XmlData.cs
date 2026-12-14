@@ -6,9 +6,10 @@ using System.Linq;
 using System.Reflection;
 using System.Xml.Linq;
 using System.Xml.XPath;
-using db;
 using log4net;
 
+namespace db
+{
 public class XmlData : IDisposable
 {
     private static readonly ILog log = LogManager.GetLogger(typeof (XmlData));
@@ -754,4 +755,5 @@ public class FameBonusDesc
     public bool FirstCharacter;
     public int[] Stats, Thresholds;
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+}
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

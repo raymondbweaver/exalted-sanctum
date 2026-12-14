@@ -2,6 +2,7 @@ using System;
 using wServer.logic.behaviors;
 using wServer.logic.loot;
 using wServer.logic.transitions;
+using db;
 
 namespace wServer.logic
 {
@@ -142,6 +143,7 @@ namespace wServer.logic
             .Init("EH Maggot Egg3", Egg())
             .Init("EH Mini Hive",
                 new State(
+                    new NestMinionHealth(),
                     new SpawnOnDeath("EH Fake Hive", 1.0),
                     new NestHiveLitter.OnDeath(),
                     new Grenade(2, 50, range: 12, coolDown: 4000, flightMs: 1600, effect: ConditionEffectIndex.ArmorBroken, effectMs: 3000),
@@ -179,9 +181,9 @@ namespace wServer.logic
                     new ItemLoot("HuntressST2", 0.004),
                     new ItemLoot("HuntressST3", 0.004))
             )
-            .Init("EH Large Yellow Bee", new State(new SoldierBee('Y')), NestSoldierLoot())
-            .Init("EH Large Red Bee", new State(new SoldierBee('R')), NestSoldierLoot())
-            .Init("EH Large Blue Bee", new State(new SoldierBee('B')), NestSoldierLoot())
+            .Init("EH Large Yellow Bee", new State(new SoldierBee('Y'), new NestMinionHealth()), NestSoldierLoot())
+            .Init("EH Large Red Bee", new State(new SoldierBee('R'), new NestMinionHealth()), NestSoldierLoot())
+            .Init("EH Large Blue Bee", new State(new SoldierBee('B'), new NestMinionHealth()), NestSoldierLoot())
             .AddLoot("Corrupted Bramblethorn", new PortalDrop("The Epic Hive Portal", 1));
 
         private static NestScatter BeeHop() { return new NestScatter(200, 200, 6, 1000); }
@@ -254,4 +256,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026

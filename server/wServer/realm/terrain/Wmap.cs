@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using wServer.realm.entities;
+using db;
 
 namespace wServer.realm.terrain
 {
@@ -199,6 +200,7 @@ namespace wServer.realm.terrain
                 if (was != value.TileId) Changed(x, y, was);
                 tiles[i] = value;
                 Version++;
+                regionStamp[(y >> RegionShift) * regionsWide + (x >> RegionShift)] = Version;
             }
         }
 
@@ -209,6 +211,20 @@ namespace wServer.realm.terrain
         }
 
         public int Version { get; private set; }
+
+        private const int RegionShift = 5;
+        private int[] regionStamp;
+        private int regionsWide;
+
+        public bool ChangedSince(int version, int cx, int cy, int radius)
+        {
+            int x0 = Math.Max(0, cx - radius) >> RegionShift, x1 = Math.Min(Width - 1, cx + radius) >> RegionShift;
+            int y0 = Math.Max(0, cy - radius) >> RegionShift, y1 = Math.Min(Height - 1, cy + radius) >> RegionShift;
+            for (int ry = y0; ry <= y1; ry++)
+                for (int rx = x0; rx <= x1; rx++)
+                    if (regionStamp[ry * regionsWide + rx] > version) return true;
+            return false;
+        }
 
         private readonly Dictionary<long, KeyValuePair<ushort, int>> changed = new Dictionary<long, KeyValuePair<ushort, int>>();
         public const int GroundChangeGraceMs = 1000;
@@ -325,6 +341,9 @@ namespace wServer.realm.terrain
             int w = Width, h = Height;
             tiles = new WmapTile[w * h];
             Version++;
+            regionsWide = (w >> RegionShift) + 1;
+            regionStamp = new int[regionsWide * ((h >> RegionShift) + 1)];
+            Array.Fill(regionStamp, Version);
             int enCount = 0;
             var entities = new List<Tuple<IntPoint, ushort, string>>();
             for (int y = 0, k = 0, p = pos; y < h; y++)
@@ -413,4 +432,4 @@ namespace wServer.realm.terrain
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 1:10 AM EST December 14th, 2026
