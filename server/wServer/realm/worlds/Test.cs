@@ -5,6 +5,7 @@ namespace wServer.realm.worlds
     public class Test : World
     {
         protected override bool TakesPromotedMap { get { return false; } }
+        public override bool IsPrivate { get { return true; } }
 
         private readonly byte[] wmap;
 
@@ -26,4 +27,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

@@ -260,6 +260,7 @@
   <Object type="0x0717" id="Pirate Cave Portal">
     <DisplayId>Pirate Cave</DisplayId>
     <Class>Portal</Class>
+    <DungeonPortal />
     <IntergamePortal />
     <DungeonName>Pirate Cave</DungeonName>
     <Texture>
@@ -270,6 +271,7 @@
   <Object type="0x0718" id="Snake Pit Portal">
     <DisplayId>Snake Pit</DisplayId>
     <Class>Portal</Class>
+    <DungeonPortal />
     <IntergamePortal />
     <DungeonName>Snake Pit</DungeonName>
 
@@ -327,6 +329,7 @@
   <Object type="0x0719" id="Spider Den Portal">
     <DisplayId>Spider Den</DisplayId>
     <Class>Portal</Class>
+    <DungeonPortal />
     <IntergamePortal />
     <DungeonName>Spider Den</DungeonName>
     <Texture>
@@ -337,6 +340,7 @@
   <Object type="0x071a" id="Undead Lair Portal">
     <DisplayId>Undead Lair</DisplayId>
     <Class>Portal</Class>
+    <DungeonPortal />
     <IntergamePortal />
     <DungeonName>Undead Lair</DungeonName>
 
@@ -375,6 +379,7 @@
   <Object type="0x071b" id="Abyss of Demons Portal">
     <DisplayId>Abyss of Demons</DisplayId>
     <Class>Portal</Class>
+    <DungeonPortal />
     <IntergamePortal />
     <DungeonName>Abyss of Demons</DungeonName>
     <Texture>
@@ -450,6 +455,7 @@
   <Object type="0x0721" id="Locked Wine Cellar Portal">
     <DisplayId>Locked Wine Cellar</DisplayId>
     <Class>Portal</Class>
+    <DungeonPortal />
     <LockedPortal />
     <Texture>
       <File>exaltLofiEnvironment</File><Index>0x7d</Index>
@@ -547,6 +553,7 @@
   <Object type="0x0734" id="Tomb of the Ancients Portal">
     <DisplayId>Tomb of the Ancients</DisplayId>
     <Class>Portal</Class>
+    <DungeonPortal />
     <IntergamePortal />
     <DungeonName>Tomb of the Ancients</DungeonName>
     <Texture>
@@ -557,6 +564,7 @@
 
   <Object type="0x0735" id="Dreamscape Labyrinth Portal">
     <Class>Portal</Class>
+    <DungeonPortal />
     <IntergamePortal />
     <DungeonName>Dreamscape Labyrinth</DungeonName>
     <Texture>
@@ -591,10 +599,22 @@
     <ShadowSize>0</ShadowSize>
   </Object>
 
-  <Object type="0x0730" id="Ocean Trench Portal">
+  <Object type="0x0730" id="Legacy Ocean Trench Portal">
+    <Class>Portal</Class>
+    <IntergamePortal />
+    <DungeonPortal />
+    <DisplayId>Legacy Ocean Trench</DisplayId>
+    <DungeonName>Legacy Ocean Trench</DungeonName>
+    <Texture>
+      <File>exaltLofiEnvironment2</File><Index>0x9f</Index>
+    </Texture>
+  </Object>
+
+  <Object type="0xbd02" id="Ocean Trench Portal">
     <DisplayId>Ocean Trench</DisplayId>
     <Class>Portal</Class>
     <IntergamePortal />
+    <DungeonPortal />
     <DungeonName>Ocean Trench</DungeonName>
     <Texture>
       <File>oceanTrenchObjects8x8</File>
@@ -765,6 +785,7 @@
   <Object type="0x0733" id="Forbidden Jungle Portal">
     <DisplayId>Forbidden Jungle</DisplayId>
     <Class>Portal</Class>
+    <DungeonPortal />
     <IntergamePortal />
     <DungeonName>Forbidden Jungle</DungeonName>
     <Texture>
@@ -814,6 +835,7 @@
   <Object type="0x0739" id="Manor of the Immortals Portal">
     <DisplayId>Manor of the Immortals</DisplayId>
     <Class>Portal</Class>
+    <DungeonPortal />
     <IntergamePortal />
     <DungeonName>Manor of the Immortals</DungeonName>
     <Texture>
@@ -853,6 +875,7 @@
   <Object type="0x0741" id="Davy Jones' Locker Portal">
     <DisplayId>Davy Jones' Locker</DisplayId>
     <Class>Portal</Class>
+    <DungeonPortal />
     <IntergamePortal />
     <DungeonName>Davy Jones' Locker</DungeonName>
     <Texture>
@@ -891,6 +914,7 @@
   <Object type="0x0742" id="Beachzone Portal">
     <DisplayId>Beachzone</DisplayId>
     <Class>Portal</Class>
+    <DungeonPortal />
     <IntergamePortal />
     <DungeonName>Beachzone</DungeonName>
     <Texture>
@@ -901,4 +925,4 @@
   
   
 </Objects>
-<!-- Last modified by raymond at 1:10 AM EST December 14th, 2026 -->
+<!-- Last modified by raymond at 7:59 PM EST December 14th, 2026 -->

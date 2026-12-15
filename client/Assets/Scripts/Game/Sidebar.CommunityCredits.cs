@@ -17,14 +17,14 @@ namespace ExaltedSanctum.Game
             if (string.IsNullOrEmpty(mapName)) return null;
             if (dungeonCredits == null)
             {
-                dungeonCredits = new Dictionary<string, string>();
+                dungeonCredits = new Dictionary<string, string>(System.StringComparer.OrdinalIgnoreCase);
                 try
                 {
                     foreach (var e in XDocument.Parse(AssetFiles.ReadText("Data/exalt_dungeon_credits.xml")).Root.Elements("Credits"))
                     {
                         string key = (string)e.Attribute("key") ?? "";
-                        if (key.StartsWith("Dungeon_")) key = key.Substring("Dungeon_".Length);
-                        if (key.Length > 0) dungeonCredits[key] = (string)e.Attribute("text") ?? "";
+                        if (!key.StartsWith("Dungeon_") || key.Length == "Dungeon_".Length) continue;
+                        dungeonCredits[key.Substring("Dungeon_".Length)] = (string)e.Attribute("text") ?? "";
                     }
                 }
                 catch (System.Exception ex) { Debug.LogWarning("Dungeon credits: " + ex.Message); }
@@ -76,4 +76,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

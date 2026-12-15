@@ -165,7 +165,7 @@ namespace wServer.networking.handlers
                         case 0x0733:
                             world = new ForbiddenJungle();
                             break;
-                        case 0x0730:
+                        case 0xbd02:
                             world = new OceanTrench();
                             break;
                         case 0x0739:
@@ -375,4 +375,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

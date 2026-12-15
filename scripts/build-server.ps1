@@ -1,3 +1,4 @@
+param([switch]$Force, [switch]$Full)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $s    = "$root\server"
@@ -10,31 +11,70 @@ if ($madeCfg) {
     Write-Warning "The new cfg files hold CHANGE_ME as the database password. Set the real password in server\server\server.cfg and server\wServer\wServer.cfg before you start the servers. See README.md."
 }
 $rel = "$s\bin\Release"
-if (Test-Path $rel) { Get-ChildItem -Path "$rel\*", "$rel\platform\*" -File -Include *.dll, *.pdb -ErrorAction SilentlyContinue | Remove-Item -Force }
-foreach ($proj in 'server\AppEngine.csproj', 'wServer\World Server.csproj', 'ServiceHost\ServiceHost.csproj') {
-    & dotnet publish "$s\$proj" -c Release -o $rel --nologo -v q
-    if ($LASTEXITCODE -ne 0) { throw "Server build failed: $proj" }
+
+$log = Join-Path $root '_local\build-server.log'
+New-Item -ItemType Directory -Force (Split-Path $log) | Out-Null
+[IO.File]::WriteAllText($log, "build-server $(Get-Date -Format s) test=$([bool]$env:EXALTEDSANCTUM_TEST_SERVER)`r`n")
+$sw = [Diagnostics.Stopwatch]::StartNew()
+function Step([string]$what, [scriptblock]$run) {
+    $eap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    $out = @(& $run 2>&1 | ForEach-Object { "$_".Replace("$root\", '') })
+    $code = $LASTEXITCODE
+    $ErrorActionPreference = $eap
+    [IO.File]::AppendAllLines($log, [string[]](@("=== $what (exit $code)") + $out))
+    if ($Full) { $out | ForEach-Object { Write-Host $_ } }
+    if ($code -ne 0) {
+        $err = @($out | Where-Object { $_ -match '(:|^) *error ' } | ForEach-Object { $_ -replace ' \[[^\]]*\.csproj\]$', '' } | Select-Object -Unique -First 15)
+        if (-not $err.Count) { $err = @($out | Select-Object -Last 10) }
+        $err | ForEach-Object { Write-Host $_ }
+        Write-Host "BUILD FAILED: $what. server\bin\Release is not a good build now (old or missing files): test nothing on it. Whole log: $log"
+        exit 1
+    }
+    $global:LASTEXITCODE = 0
+    return @($out | Where-Object { $_ -match ': warning ' } | Select-Object -Unique).Count
 }
-& dotnet build "$s\Json2Wmap\JSON Map Converter.csproj" -c Release --nologo -v q
-if ($LASTEXITCODE -ne 0) { throw 'Map tools build failed' }
+
+function InputStamp {
+    $files = @(foreach ($d in $s, "$root\platform", "$root\site") { Get-ChildItem -LiteralPath $d -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '\\(bin|obj)\\' } }) +
+        @(Get-Item -LiteralPath "$root\VERSION", "$PSScriptRoot\build-server.ps1", "$PSScriptRoot\sync-data.ps1")
+    $ticks = [decimal]0; $bytes = [decimal]0
+    foreach ($f in $files) { $ticks += $f.LastWriteTimeUtc.Ticks; $bytes += $f.Length }
+    return "files=$($files.Count) bytes=$bytes ticks=$ticks test=$([bool]$env:EXALTEDSANCTUM_TEST_SERVER)"
+}
+$stampFile = Join-Path $rel '.build-stamp'
+$stamp = InputStamp
+$outputs = 'server.exe', 'wServer.exe', 'ExaltedSanctumService.exe', 'start.ps1', 'platform\Platform.Api.dll'
+if (-not $Force -and (Test-Path -LiteralPath $stampFile) -and ([IO.File]::ReadAllText($stampFile).Trim() -eq $stamp) -and
+    @($outputs | Where-Object { -not (Test-Path -LiteralPath (Join-Path $rel $_)) }).Count -eq 0) {
+    Write-Host "Server build up to date: nothing it reads changed since the last good build in $rel (-Force rebuilds)"
+    exit 0
+}
+Remove-Item -LiteralPath $stampFile -ErrorAction SilentlyContinue
+
+if (Test-Path $rel) { Get-ChildItem -Path "$rel\*", "$rel\platform\*" -File -Include *.dll, *.pdb -ErrorAction SilentlyContinue | Remove-Item -Force }
+$warnings = 0
+foreach ($proj in 'server\AppEngine.csproj', 'wServer\World Server.csproj', 'ServiceHost\ServiceHost.csproj') {
+    $warnings += Step "Server build: $proj" { & dotnet publish "$s\$proj" -c Release -o $rel --nologo -v q }
+}
+$warnings += Step 'Map tools build' { & dotnet build "$s\Json2Wmap\JSON Map Converter.csproj" -c Release --nologo -v q }
 foreach ($old in 'server.exe.config', 'wServer.exe.config', 'ExaltedSanctumService.exe.config', 'MySql.Data.dll', 'Ionic.Zlib.dll',
                  'Simplify.Resources.dll', 'Simplify.Windows.Forms.dll', 'Newtonsoft.Json.xml', 'log4net.xml') {
     Remove-Item -LiteralPath "$rel\$old" -ErrorAction SilentlyContinue
 }
-& "$PSScriptRoot\sync-data.ps1"
-& dotnet publish "$root\platform\Platform.Api" -c Release -o "$rel\platform" --nologo -v q
-if ($LASTEXITCODE -ne 0) { throw 'Platform build failed' }
+[void](Step 'sync-data' { & "$PSScriptRoot\sync-data.ps1" *>&1 })
+$warnings += Step 'Platform build' { & dotnet publish "$root\platform\Platform.Api" -c Release -o "$rel\platform" --nologo -v q }
 robocopy "$s\maps" "$rel\maps" /E /NFL /NDL /NJH /NJS /NP | Out-Null
-if ($LASTEXITCODE -ge 8) { throw 'Copying the maps failed' }
+if ($LASTEXITCODE -ge 8) { Write-Host "BUILD FAILED: copying the maps (robocopy $LASTEXITCODE)"; exit 1 }
 $global:LASTEXITCODE = 0
 robocopy "$s\db\migrations" "$rel\migrations" /MIR /XF README.md /NFL /NDL /NJH /NJS /NP | Out-Null
-if ($LASTEXITCODE -ge 8) { throw 'Copying the migrations folder failed' }
+if ($LASTEXITCODE -ge 8) { Write-Host "BUILD FAILED: copying the migrations folder (robocopy $LASTEXITCODE)"; exit 1 }
 Remove-Item -LiteralPath (Join-Path $rel 'schema') -Recurse -Force -ErrorAction SilentlyContinue
 $global:LASTEXITCODE = 0
 robocopy "$root\site" "$rel\site" /MIR /XD downloads .well-known news play /NFL /NDL /NJH /NJS /NP | Out-Null
-if ($LASTEXITCODE -ge 8) { throw 'Copying the site failed' }
+if ($LASTEXITCODE -ge 8) { Write-Host "BUILD FAILED: copying the site (robocopy $LASTEXITCODE)"; exit 1 }
 $global:LASTEXITCODE = 0
 Copy-Item "$s\deploy\*" $rel -Force
 Copy-Item "$root\VERSION" $rel -Force
-Write-Host "Built to $rel (servers, platform, site, maps, start.ps1 and stop.ps1)"
-# Last modified by raymond at 11:41 AM EST December 8th, 2026
+[IO.File]::WriteAllText($stampFile, $stamp)
+Write-Host ("Built to $rel (servers, platform, site, maps, start.ps1 and stop.ps1) in {0:0} s{1}; {2} warnings, log: {3}" -f $sw.Elapsed.TotalSeconds, $(if ($env:EXALTEDSANCTUM_TEST_SERVER) { ', the TEST build' } else { '' }), $warnings, $log)
+# Last modified by raymond at 7:59 PM EST December 14th, 2026

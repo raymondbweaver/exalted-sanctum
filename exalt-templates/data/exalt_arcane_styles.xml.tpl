@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ArcaneStyles>
+  <Price category="Pulse">150</Price>
+  <Price category="Inner Glow">150</Price>
   <Price category="Pulse and Glow">200</Price>
+  <Price category="Hologram">200</Price>
   <Price category="Flipbook">250</Price>
+  <Price category="Scroller">250</Price>
   <Offer category="Inner Glow" />
   <Offer category="Pulse and Glow" />
   <Offer category="Pulse" />
@@ -439,4 +443,4 @@
   <!--@exalt Style id="Egg Pattern Scroll Flipbook Style" type="0xFEED" from="shaders" sha="01f17cf5" -->
   <!--@exalt Style id="Cronus Inferno Flipbook Style" type="0x337f" from="shaders" sha="36dfc701" -->
 </ArcaneStyles>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:59 PM EST December 14th, 2026 -->

@@ -36,17 +36,51 @@ namespace ExaltedSanctum.Game
             if (!mine) return;
             bool following = owner == me.Id;
             float top = Height - 10f - 32f;
+            if (PetWaiting)
+            {
+                PetButtonsForCheck = "Wait a moment";
+                HudArt.Text(new Rect(0f, top, 200f, 32f), "Wait a moment", 18f, PetWaitRed, TextAnchor.MiddleCenter, HudArt.Look.Plain);
+                return;
+            }
             if (following)
             {
                 PetButtonsForCheck = "Unfollow";
                 if (InteractionButton(new Rect(16f, top, 168f, 32f), "Unfollow", mouse, e))
+                {
                     host.Send(new ActivePetUpdateRequestPacket { CommandType = ActivePetUpdateRequestPacket.Unfollow, InstanceId = id });
+                    PetWaitFrom(Time.unscaledTime);
+                }
                 return;
             }
             PetButtonsForCheck = "Follow, Release";
             if (InteractionButton(new Rect(16f, top, 80f, 32f), "Follow", mouse, e))
+            {
                 host.Send(new ActivePetUpdateRequestPacket { CommandType = ActivePetUpdateRequestPacket.Follow, InstanceId = id });
+                PetWaitFrom(Time.unscaledTime);
+            }
             if (InteractionButton(new Rect(104f, top, 80f, 32f), "Release", mouse, e) && id > 0) { petSelected = id; releaseOpen = true; }
+        }
+
+        private const float PetWaitSeconds = 0.8f, PetWaitGiveUp = 5f;
+        private static readonly Color PetWaitRed = new Color32(0xE8, 0x00, 0x00, 255);
+        private float petWaitFrom = -10f;
+        private bool petWaitAnswered = true;
+
+        private void PetWaitFrom(float now) { petWaitFrom = now; petWaitAnswered = false; }
+
+        private bool PetWaiting
+        {
+            get
+            {
+                float t = Time.unscaledTime - petWaitFrom;
+                return t < PetWaitGiveUp && (t < PetWaitSeconds || !petWaitAnswered);
+            }
+        }
+
+        public void OnActivePet(int instanceId)
+        {
+            ActivePetId = instanceId < 0 ? 0 : instanceId;
+            petWaitAnswered = true;
         }
 
         internal Rect PetIconForCheck;
@@ -139,53 +173,6 @@ namespace ExaltedSanctum.Game
 
         internal string PetPanelForCheck = "";
 
-        public void OnHatchPet(HatchPetPacket p)
-        {
-            hatched = p;
-            hatchedAt = Time.unscaledTime;
-            ownedSkins.Add(p.PetSkin);
-            AudioManager.Play("button_click");
-        }
-
-        public void DrawHatchPopup()
-        {
-            if (hatched == null) return;
-            var e = Event.current;
-            if (e.type == EventType.KeyDown && (e.keyCode == KeyCode.Escape || e.keyCode == KeyCode.Return)) { hatched = null; e.Use(); return; }
-            KeyboardMouseInput.Dragging = true;
-            var saved = GUI.matrix;
-            GUI.matrix = Matrix4x4.identity;
-
-            var r = new Rect(MenuUi.W / 2f - 250f, MenuUi.H / 2f - 180f, 500f, 360f);
-            MenuUi.Popup(r, "Pet hatching!");
-            float t = Time.unscaledTime - hatchedAt;
-            var c = r.center;
-            if (t < EggShakeSeconds)
-            {
-                ObjectInfo egg;
-                float shake = Mathf.Sin(t * 40f) * 6f * (t / EggShakeSeconds);
-                if (data.Objects.TryGetValue(hatched.ItemType, out egg))
-                {
-                    var sp = world.PictureOfInfo(egg);
-                    if (sp != null) MenuUi.Picture(new Rect(c.x - 48f + shake, c.y + 44f - 96f, 96f, 96f), sp.texture);
-                }
-            }
-            else
-            {
-                ObjectInfo skin;
-                if (data.Objects.TryGetValue(hatched.PetSkin, out skin))
-                {
-                    var sp = world.PictureOfInfo(skin);
-                    if (sp != null) MenuUi.Picture(new Rect(c.x - 48f, c.y - 4f - 48f, 96f, 96f), sp.texture);
-                }
-                MenuUi.Text(new Rect(r.x + 16f, c.y - 88f - 16f, r.width - 32f, 32f), hatched.PetName, 32f, Color.white, TextAnchor.MiddleCenter);
-                MenuUi.Text(new Rect(c.x - 200f, c.y + 80f - 30f, 400f, 60f), "New Pet Skin added to your Wardrobe!", 24f, Color.white, TextAnchor.MiddleCenter, true);
-                if (MenuUi.Button(new Rect(c.x - 90f, r.yMax - 40f - 16f, 180f, 32f), "Send to yard")) hatched = null;
-            }
-            if (e.type == EventType.MouseDown && r.Contains(MenuUi.Mouse)) e.Use();
-            GUI.matrix = saved;
-        }
-
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

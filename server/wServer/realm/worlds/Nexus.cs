@@ -9,6 +9,7 @@ namespace wServer.realm.worlds
     public class Nexus : World
     {
         public override bool TakesModifiers { get { return false; } }
+        protected override bool QuarantinedOnTickError { get { return false; } }
 
         public const string EXALTNEXUSMAP = "wServer.realm.worlds.exaltnexus.jm";
 
@@ -68,7 +69,7 @@ namespace wServer.realm.worlds
                 if (tile < 0) continue;
                 StaticObject copy = isBag ? (StaticObject)bag.CopyForSwap() : portal.CopyForSwap();
                 old.LeaveWorld(o);
-                if (tile == y * Map.Width + x) copy.Move(o.X, o.Y);
+                if (tile % Map.Width == x && tile / Map.Width == y) copy.Move(o.X, o.Y);
                 else copy.Move(tile % Map.Width + 0.5f, tile / Map.Width + 0.5f);
                 EnterWorld(copy);
                 moved++;
@@ -171,10 +172,11 @@ namespace wServer.realm.worlds
             HealAtFountains(time);
         }
 
-        public const int FountainHp = 69, FountainPeriodMs = 1000;
-        public const double FountainRadius = 8;
+        public const int FountainHp = 100, FountainPeriodMs = 1000;
+        public const double FountainRadius = 5;
         private static readonly string[][] PillarFlames = { new[] { "HN Gt Plr HF", "HN Htd Fr" }, new[] { "Nexus Gt Plr HF Gold", "Nexus Htd Fr Magenta" } };
-        private static readonly string[][] FountainKinds = { new[] { "Halloween Fountain", "91121c" }, new[] { "Nexus Fountain Purple", "b048f0" } };
+        private static readonly string[][] FountainKinds = { new[] { "Halloween Fountain", "91121c" }, new[] { "Nexus Fountain Purple", "b048f0" },
+            new[] { "XN Bengal Light Yellow", "fce977" } };
         private System.Collections.Generic.Dictionary<ushort, uint> fountainColours;
 
         private void HealAtFountains(RealmTime time)
@@ -202,6 +204,7 @@ namespace wServer.realm.worlds
                     if (d <= bestD) { best = p; bestD = d; }
                 }
                 if (best == null) continue;
+                int before = best.HP;
                 best.HP = Math.Min(best.Stats[0] + best.Boost[0], best.HP + FountainHp);
                 best.UpdateCount++;
                 var healer = f;
@@ -209,6 +212,7 @@ namespace wServer.realm.worlds
                 {
                     new ShowEffectPacket { EffectType = EffectType.Trail, TargetId = best.Id, PosA = new Position { X = healer.X, Y = healer.Y }, Color = new ARGB(fountainColours[healer.ObjectType]) },
                     new ShowEffectPacket { EffectType = EffectType.Potion, TargetId = best.Id, Color = new ARGB(0xffffffff) },
+                    new NotificationPacket { ObjectId = best.Id, Text = "+" + (best.HP - before), Color = new ARGB(0xff00ff00) },
                 }, p => p.Dist(healer) < 25);
             }
         }
@@ -247,4 +251,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

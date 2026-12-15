@@ -20,6 +20,7 @@ public class DungeonModRolls
     {
         public List<KeyValuePair<string, double>> Odds;
         public HashSet<string> Include, Exclude;
+        public int LockCost;
     }
 
     public sealed class Mod
@@ -35,6 +36,7 @@ public class DungeonModRolls
 
     private readonly Dictionary<string, Grade> grades = new Dictionary<string, Grade>();
     private readonly Dictionary<string, Template> templates = new Dictionary<string, Template>(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, Template> refines = new Dictionary<string, Template>(StringComparer.OrdinalIgnoreCase);
     private readonly List<Mod> mods = new List<Mod>();
     private readonly Dictionary<string, Mod> byId = new Dictionary<string, Mod>(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<int, Mod> byType = new Dictionary<int, Mod>();
@@ -67,6 +69,11 @@ public class DungeonModRolls
             }
             templates[(string)e.Attribute("dungeon")] = new Template { Odds = odds, Include = Labels(e, "include"), Exclude = Labels(e, "exclude") };
         }
+        foreach (var e in root.Elements("Refine"))
+            refines[(string)e.Attribute("dungeon")] = new Template
+            {
+                Odds = new List<KeyValuePair<string, double>>(), Include = Labels(e, "include"), Exclude = Labels(e, "exclude"), LockCost = (int?)e.Attribute("lockCost") ?? 0
+            };
         foreach (var e in root.Elements("Mod"))
         {
             var m = new Mod
@@ -99,22 +106,30 @@ public class DungeonModRolls
 
     public bool HasTemplate(string dungeon) { return dungeon != null && templates.ContainsKey(dungeon); }
 
+    public int LockCost(string dungeon)
+    {
+        Template t;
+        return dungeon != null && refines.TryGetValue(dungeon, out t) ? t.LockCost : 0;
+    }
+
     public bool CanRefine(string dungeon)
     {
-        if (!HasTemplate(dungeon)) return false;
+        Template t;
+        if (dungeon == null || !refines.TryGetValue(dungeon, out t) || t.LockCost <= 0) return false;
         var none = new List<Mod>();
-        return grades.Keys.Any(g => Candidates(dungeon, g, none).Count > 0);
+        return grades.Keys.Any(g => Candidates(t, g, none).Count > 0);
     }
 
     public List<Mod> Refine(string dungeon, string grade, IList<Mod> keep, Func<double> next)
     {
         Grade g;
-        if (!HasTemplate(dungeon) || grade == null || !grades.TryGetValue(grade, out g)) return null;
+        Template t;
+        if (dungeon == null || !refines.TryGetValue(dungeon, out t) || grade == null || !grades.TryGetValue(grade, out g)) return null;
         int count = g.Min + (int)Math.Floor(next() * (g.Max - g.Min + 1));
         var picked = new List<Mod>(keep ?? new Mod[0]);
         while (picked.Count < count)
         {
-            var c = Candidates(dungeon, grade, picked);
+            var c = Candidates(t, grade, picked);
             if (c.Count == 0) break;
             picked.Add(Pick(c, next()));
         }
@@ -154,9 +169,22 @@ public class DungeonModRolls
     public List<Mod> Candidates(string dungeon, string grade, IList<Mod> picked)
     {
         Template t;
+        if (dungeon == null || !templates.TryGetValue(dungeon, out t)) return new List<Mod>();
+        return Candidates(t, grade, picked);
+    }
+
+    public List<Mod> RefineCandidates(string dungeon, string grade, IList<Mod> picked)
+    {
+        Template t;
+        if (dungeon == null || !refines.TryGetValue(dungeon, out t)) return new List<Mod>();
+        return Candidates(t, grade, picked);
+    }
+
+    private List<Mod> Candidates(Template t, string grade, IList<Mod> picked)
+    {
         Grade g;
         var none = new List<Mod>();
-        if (dungeon == null || grade == null || !templates.TryGetValue(dungeon, out t) || !grades.TryGetValue(grade, out g)) return none;
+        if (grade == null || !grades.TryGetValue(grade, out g)) return none;
         return mods.Where(m => m.Weight > 0 && m.Labels.Overlaps(g.Include) && m.Labels.Overlaps(t.Include) && !m.Labels.Overlaps(g.Exclude) &&
             !m.Labels.Overlaps(t.Exclude) && !picked.Contains(m) && !picked.Any(p => p.Incompatible.Overlaps(m.Labels) || m.Incompatible.Overlaps(p.Labels))).ToList();
     }
@@ -215,4 +243,4 @@ public class DungeonModRolls
     }
 }
 }
-// Last modified by raymond at 11:55 PM EST December 12th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

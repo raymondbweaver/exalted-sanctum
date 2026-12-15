@@ -339,6 +339,7 @@ namespace ExaltedSanctum.Game
         public Dictionary<int, string> Sounds = new Dictionary<int, string>();
         public bool Loot;
         public bool NexusPortal;
+        public bool DungeonPortal;
         public bool TeleportingPortal;
         public string UseSound { get { string s; return Sounds.TryGetValue(0, out s) && !string.IsNullOrEmpty(s) ? s : !string.IsNullOrEmpty(OldSound) ? OldSound : null; } }
         public string ShotSound { get { return !string.IsNullOrEmpty(OldSound) ? OldSound : UseSound; } }
@@ -911,6 +912,7 @@ namespace ExaltedSanctum.Game
                 }
                 info.Loot = o.Element("Loot") != null;
                 info.NexusPortal = o.Element("NexusPortal") != null;
+                info.DungeonPortal = o.Element("DungeonPortal") != null;
                 info.TeleportingPortal = o.Element("TeleportingPortal") != null;
                 info.Cooldown = ReadFloat(o.Element("Cooldown"), 0.5f);
                 info.KeyDifficulty = ReadFloat(o.Element("DungeonDifficulty"), 0f);
@@ -1313,4 +1315,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

@@ -93,3 +93,7 @@ dotnet_diagnostic.S6800.severity = error
 dotnet_diagnostic.S6930.severity = error
 dotnet_diagnostic.S8949.severity = error
 dotnet_diagnostic.S9426.severity = error
+
+# #2515: a world's own rule is a virtual its class overrides, not `this is X` in World (S3060, a blocker on SonarCloud)
+[server/wServer/realm/{World*.cs,worlds/*.cs}]
+dotnet_diagnostic.S3060.severity = error

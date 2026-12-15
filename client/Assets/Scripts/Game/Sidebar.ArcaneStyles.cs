@@ -14,6 +14,7 @@ namespace ExaltedSanctum.Game
         private Material styleMaterial;
 
         private static readonly int[] StyleRemovers = { 0x300b, 0x3153 };
+        private static readonly int[] RemoverPrices = { 50, 300 };
         private const string StyleSheet = "exaltLofiObj3";
         private const int RemoverIcon = 0x5b9;
         private const float StyleCell = 40.27f, StyleIcon = 30f;
@@ -144,7 +145,7 @@ namespace ExaltedSanctum.Game
             dyeScroll = Mathf.Clamp(dyeScroll, 0f, most);
             int worn = Stat(me, StatsType.ArcaneStyle);
             ArcaneStyles.Style hover = null;
-            bool hoverRemover = false;
+            int hoverRemover = -1;
             Sprite remover = removers > 0 ? RemoverPicture() : null;
             for (int i = 0; i < count; i++)
             {
@@ -157,7 +158,7 @@ namespace ExaltedSanctum.Game
                     bool on = dyeStyle == DyeRules.Plain && styleRemoverPicked == i;
                     if (on) StylePickedSquare(c, view);
                     StylePicture(icon, remover, null, Color.white, false, view);
-                    if (over) hoverRemover = true;
+                    if (over) hoverRemover = i;
                     if (over && MenuUi.Clicked(c)) { styleRemoverPicked = i; SetStyleChoice(DyeRules.Plain); }
                     continue;
                 }
@@ -172,7 +173,7 @@ namespace ExaltedSanctum.Game
                 MenuUi.Text(new Rect(view.x, view.y + StyleCell, view.width, 30f), "No results for \"" + (dyeSearch ?? "").Trim() + "\"", 16f, MenuUi.Grey, TextAnchor.MiddleCenter);
             if (most > 0f) dyeScroll = DrawPetScrollbar("arcanestyles.dyeScroll.204", new Rect(area.xMax - 6f, area.y + 4f, 4.3f, area.height - 8f), dyeScroll, most, view.height);
             if (hover != null) StyleTooltip(hover.Name, ownedDyes.Contains(hover.Id) ? 0 : hover.Price);
-            else if (hoverRemover) StyleTooltip("Arcane Style Remover", 0);
+            else if (hoverRemover >= 0) StyleTooltip("Arcane Style Remover", RemoverPrices[hoverRemover], hoverRemover == 1);
             DrawStyleCategory(drop, e);
         }
 
@@ -189,7 +190,7 @@ namespace ExaltedSanctum.Game
             if (cut.width > 0f && cut.height > 0f) MenuUi.Fill(cut, colour);
         }
 
-        private static void StyleTooltip(string name, int price)
+        private static void StyleTooltip(string name, int price, bool fame = false)
         {
             const float pad = 15.6f, band = 30.6f, size = 17f;
             float w = MenuUi.TextWidth(name, size) + 2f * pad, h = price > 0 ? 2f * band : band;
@@ -204,7 +205,7 @@ namespace ExaltedSanctum.Game
             string p = price.ToString();
             float tw = MenuUi.TextWidth(p, 16f);
             MenuUi.Text(new Rect(low.x + pad, low.y, tw, band), p, 16f, StyleTipPrice);
-            ForgeImage(new Rect(low.x + pad + tw + 4f, low.center.y - 6.5f, 13f, 13f), "gold_icon");
+            ForgeImage(new Rect(low.x + pad + tw + 4f, low.center.y - 6.5f, 13f, 13f), fame ? "fame_icon" : "gold_icon");
         }
 
         private static GUIStyle styleFieldStyle;
@@ -264,4 +265,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

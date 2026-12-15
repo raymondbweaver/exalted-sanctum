@@ -424,6 +424,7 @@ namespace wServer.realm.entities
             chr.QuickSlots = QuickSlotsText();
             chr.BackpackSlots = BackpackSlots;
             chr.BloodRitual = BloodRitualLevel;
+            SaveHeldChest(chr);
         }
 
         public void CalculateBoost()
@@ -975,4 +976,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

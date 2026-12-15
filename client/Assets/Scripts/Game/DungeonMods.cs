@@ -52,6 +52,24 @@ namespace ExaltedSanctum.Game
             catch (System.Exception ex) { Debug.LogWarning("Dungeon modifier texts: " + ex.Message); }
         }
 
+        private static Dictionary<string, int> lockCosts;
+
+        public static int LockCost(string dungeon)
+        {
+            if (lockCosts == null)
+            {
+                lockCosts = new Dictionary<string, int>(System.StringComparer.OrdinalIgnoreCase);
+                try
+                {
+                    foreach (var e in XDocument.Parse(AssetFiles.ReadText("Data/exalt_dungeon_mod_rolls.xml")).Root.Elements("Refine"))
+                        lockCosts[(string)e.Attribute("dungeon") ?? ""] = (int?)e.Attribute("lockCost") ?? 0;
+                }
+                catch (System.Exception ex) { Debug.LogWarning("Dungeon refine costs: " + ex.Message); }
+            }
+            int cost;
+            return dungeon != null && lockCosts.TryGetValue(dungeon, out cost) ? cost : 0;
+        }
+
         public static string Total(List<Row> rows, System.Func<Row, string> pick)
         {
             float sum = 0f; bool any = false;
@@ -67,4 +85,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

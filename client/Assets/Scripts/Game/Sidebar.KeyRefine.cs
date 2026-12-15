@@ -6,20 +6,22 @@ namespace ExaltedSanctum.Game
 {
     public sealed partial class Sidebar
     {
-        private const float RefineW = 664f, RefineH = 472f, RefineFlashSeconds = 0.5f;
+        private const float RefineW = 664f, RefineH = 472f;
         private static readonly Color32 RefineNoGrade = new Color32(0x99, 0x99, 0x99, 255), RefineNoGradeDecor = new Color32(0x5A, 0x5A, 0x5A, 255),
             RefineStarBack = new Color32(0x1A, 0x1A, 0x1C, 255), RefineLockTint = new Color32(0x3C, 0x87, 0xA2, 0x23),
             RefinePanel = new Color32(0x2C, 0x2C, 0x2C, 255), RefinePanelEdge = new Color32(0x8C, 0x8C, 0x8C, 255),
-            RefineChangeBack = new Color32(32, 32, 32, 255), RefineError = new Color32(0xFF, 0x68, 0x63, 255);
+            RefineChangeBack = new Color32(32, 32, 32, 255), RefineError = new Color32(0xFF, 0x68, 0x63, 255),
+            RefineLockBorder = new Color32(0xDF, 0xC7, 0x6B, 255);
         private static readonly Color32 KeyTipNoGrade = new Color32(0x6B, 0x6B, 0x6B, 255), KeyTipNoGradeDecor = new Color32(0x4A, 0x4A, 0x4A, 255);
         private const string RefineUpgradeText = "Upgrade your key to access more and better mods! The dungeon mods that are currently unlocked will be changed";
         private const string RefineRerollText = "Reroll the active dungeon mods! The ones that are currently unlocked will be changed";
 
         private int refineSlot = -1, refineItem, refineLocks;
+        private int refineLockCost;
         private byte refineConfirm;
         private bool refineSending;
-        private float refineSentAt = -100f, refineFlashAt = -100f;
-        private string refineFlashGrade = "", refineError;
+        private float refineSentAt = -100f;
+        private string refineError;
 
         internal bool KeyRefineOpen { get { return refineSlot >= 0; } }
         private static Rect RefineRect { get { return new Rect(MenuUi.W / 2f - RefineW / 2f, MenuUi.H / 2f - RefineH / 2f, RefineW, RefineH); } }
@@ -36,14 +38,18 @@ namespace ExaltedSanctum.Game
 
         private bool OpenKeyRefine(int slot)
         {
-            if (!IsCarried(slot) || KeyPortal(ItemAt(slot)) == null) return false;
-            refineSlot = slot; refineItem = ItemAt(slot); refineLocks = 0; refineConfirm = 0;
-            refineSending = false; refineError = null; refineFlashAt = -100f;
+            var portal = IsCarried(slot) ? KeyPortal(ItemAt(slot)) : null;
+            int lockCost = portal == null ? 0 : DungeonMods.LockCost(portal.DungeonName);
+            if (lockCost <= 0) return false;
+            refineSlot = slot; refineItem = ItemAt(slot); refineLocks = 0; refineConfirm = 0; refineLockCost = lockCost;
+            refineSending = false; refineError = null; refineAnswerAt = -100f; refineOldList = null; refineFlashSounded = true;
+            refineOpenedAt = Time.realtimeSinceStartup;
+            for (int i = 0; i < refineLockAt.Length; i++) refineLockAt[i] = -100f;
             AudioManager.Play("button_click");
             return true;
         }
 
-        private void CloseKeyRefine() { refineSlot = -1; refineConfirm = 0; refineSending = false; refineError = null; }
+        private void CloseKeyRefine() { refineNoGold = false; refineSlot = -1; refineConfirm = 0; refineSending = false; refineError = null; refineOldList = null; refineFlashSounded = true; }
 
         private DungeonModList RefineList() { var d = DataAt(refineSlot); return DungeonModList.Parse(d == null ? null : d.DungeonMods); }
 
@@ -59,6 +65,7 @@ namespace ExaltedSanctum.Game
             var p = new KeyRefinePacket { ObjectId = me.Id, SlotId = IndexIn(refineSlot), ItemType = refineItem, Action = action };
             for (int i = 0; i < mods; i++) if (((refineLocks >> i) & 1) != 0) p.Locked.Add((byte)i);
             host.Send(p);
+            refineOldList = RefineList(); refineSentAction = action;
             refineSending = true; refineSentAt = Time.realtimeSinceStartup; refineError = null;
         }
 
@@ -66,17 +73,17 @@ namespace ExaltedSanctum.Game
         {
             refineSending = false;
             refineConfirm = 0;
-            if (!p.Success) { refineError = p.Data; AudioManager.Play("error"); return; }
+            if (!p.Success) { refineError = p.Data; refineOldList = null; AudioManager.Play("error"); return; }
             string grade; List<int> types;
             if (KeyRefine.Decode(p.Data, out grade, out types))
             {
                 int kept = 0;
                 for (int i = 0; i < 31; i++) if (((refineLocks >> i) & 1) != 0) kept++;
                 refineLocks = (1 << Mathf.Min(kept, types.Count)) - 1;
-                refineFlashGrade = grade; refineFlashAt = Time.realtimeSinceStartup;
+                RefineAnimStart();
             }
+            else refineOldList = null;
             refineError = null;
-            AudioManager.Play("button_click");
         }
 
         public void DrawKeyRefinePopup(WorldObject me)
@@ -86,32 +93,43 @@ namespace ExaltedSanctum.Game
             var e = Event.current;
             if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape)
             {
-                if (refineConfirm == 0) CloseKeyRefine(); else if (!refineSending) refineConfirm = 0;
+                if (refineNoGold) refineNoGold = false;
+                else if (refineConfirm == 0) CloseKeyRefine(); else if (!refineSending) refineConfirm = 0;
                 e.Use();
                 return;
             }
-            if (refineSending && Time.realtimeSinceStartup - refineSentAt > 5f) refineSending = false;
+            if (refineSending && Time.realtimeSinceStartup - refineSentAt > 5f) { refineSending = false; refineOldList = null; }
+            RefineAnimTick();
             var saved = GUI.matrix;
-            GUI.matrix = Matrix4x4.identity;
+            var savedColour = GUI.color;
+            float open = RefineOpenProgress;
+            GUI.matrix = Matrix4x4.Translate(new Vector3(0f, -15f * MenuUi.K * (1f - open), 0f));
+            GUI.color = new Color(savedColour.r, savedColour.g, savedColour.b, savedColour.a * Mathf.Lerp(0.3f, 1f, open));
             KeyboardMouseInput.Dragging = true;
             var held = EventType.Ignore;
-            if (refineConfirm != 0 && (e.isMouse || e.type == EventType.ScrollWheel)) { held = e.type; e.type = EventType.Ignore; }
-            var list = RefineList();
+            if ((refineConfirm != 0 || refineNoGold) && (e.isMouse || e.type == EventType.ScrollWheel)) { held = e.type; e.type = EventType.Ignore; }
+            var list = RefineShownList();
             var r = RefineRect;
             string title = "Refine: " + ItemName(refineItem);
             MenuUi.Popup(r, "");
             MenuUi.Text(new Rect(r.x + 40f, r.y + 8f, r.width - 80f, 32f), title, MenuUi.TextWidth(title, 32f) <= r.width - 90f ? 32f : 24f, Color.white, TextAnchor.MiddleCenter);
-            if (MenuUi.Button(RefineCloseRect(r), "X", "button_red", 18f)) { CloseKeyRefine(); GUI.matrix = saved; return; }
+            if (MenuUi.Button(RefineCloseRect(r), "X", "button_red", 18f, !RefineBusy)) { CloseKeyRefine(); GUI.matrix = saved; GUI.color = savedColour; return; }
             DrawRefineKey(r, list);
             if (list.Grade.Length > 0) DrawRefineMods(r, list);
             if (refineError != null)
                 MenuUi.Text(new Rect(r.x + 323f, r.yMax - 26f, 320f, 20f), refineError, 15f, RefineError, TextAnchor.MiddleCenter);
-            float flash = (Time.realtimeSinceStartup - refineFlashAt) / RefineFlashSeconds;
-            Color main, decor;
-            if (flash >= 0f && flash < 1f && GradeColours(refineFlashGrade, out main, out decor))
-                MenuUi.Fill(new Rect(r.x + 4f, r.y + 42f, r.width - 8f, r.height - 46f), new Color(main.r, main.g, main.b, 0.6f * (1f - flash)));
+            DrawRefineFlash(r);
             if (held != EventType.Ignore) e.type = held;
-            if (refineConfirm != 0) DrawRefineConfirm(me, list);
+            GUI.matrix = Matrix4x4.identity;
+            GUI.color = savedColour;
+            if (refineConfirm != 0)
+            {
+                var heldConfirm = EventType.Ignore;
+                if (refineNoGold && (e.isMouse || e.type == EventType.ScrollWheel)) { heldConfirm = e.type; e.type = EventType.Ignore; }
+                DrawRefineConfirm(me, list);
+                if (heldConfirm != EventType.Ignore) e.type = heldConfirm;
+            }
+            if (refineNoGold) DrawRefineNoGold();
             if ((e.type == EventType.MouseDown || e.type == EventType.ScrollWheel) && new Rect(0, 0, MenuUi.W, MenuUi.H).Contains(MenuUi.Mouse)) e.Use();
             GUI.matrix = saved;
         }
@@ -155,18 +173,22 @@ namespace ExaltedSanctum.Game
             AtlasDraw(star, "16x16 Dungeon Modifier Star Border UI Large outlines", decor, false);
             AtlasDraw(star, "16x16 Dungeon Modifier Star Border UI Medium fill", RefineStarBack, false);
             AtlasDraw(star, "16x16 Dungeon Modifier Star Border UI Large outlines 2", main, false);
+            DrawRefineOutline(star);
             Icon(MenuUi.Px(new Rect(cx - 42f, cy - 42f, 84f, 84f)), refineItem);
             var head = new Rect(cx - 112f, r.y + 270f, 224f, 24f);
             AtlasDraw(head, "attributes_stats_list_dynamic", main, true);
             InCanvas(() => ModBannerDeco(head, decor));
             MenuUi.Text(new Rect(head.x, head.y - 1f, head.width, head.height), g.Length > 0 ? "Grade " + g : "No Grade", 24f, Color.white, TextAnchor.MiddleCenter);
             int gi = KeyRefine.GradeIndex(g);
-            for (int k = 0; k < 5; k++) AtlasDraw(new Rect(cx - 48f + k * 20f, r.y + 300f, 16f, 16f), "0", k <= gi ? main : Color.white, false);
             string next = KeyRefine.NextGrade(g);
+            Color square = main, nextMain, nextDecor;
+            bool canUpgrade = next != null && !RefineBusy && refineConfirm == 0;
+            if (canUpgrade && MenuUi.Over(RefineUpgradeRect(r)) && GradeColours(next, out nextMain, out nextDecor)) { gi = KeyRefine.GradeIndex(next); square = nextMain; }
+            for (int k = 0; k < 5; k++) AtlasDraw(new Rect(cx - 48f + k * 20f, r.y + 300f, 16f, 16f), "0", k <= gi ? square : Color.white, false);
             if (next == null) return;
             int locks = RefineLockCount(list.Mods.Count);
-            if (RefineButton(RefineUpgradeRect(r), "Upgrade", KeyRefine.Price(KeyRefine.Upgrade, locks), !refineSending && refineConfirm == 0))
-                refineConfirm = KeyRefine.Upgrade;
+            if (RefineButton(RefineUpgradeRect(r), "Upgrade", KeyRefine.Price(KeyRefine.Upgrade, locks, refineLockCost), canUpgrade))
+                OpenRefineConfirm(KeyRefine.Upgrade);
             RefineGradeChange(cx, r.y + 387f, g, next);
         }
 
@@ -187,17 +209,20 @@ namespace ExaltedSanctum.Game
                 bool locked = ((refineLocks >> i) & 1) != 0;
                 var slot = slots[i];
                 InCanvas(() => DrawModSlot(slot, row));
-                if (locked) MenuUi.Fill(slot, RefineLockTint);
+                float overlay = RefineLockAlphaOf(i, locked);
+                if (overlay > 0f) MenuUi.Fill(slot, new Color(RefineLockTint.r / 255f, RefineLockTint.g / 255f, RefineLockTint.b / 255f, overlay));
                 var toggle = RefineLockRect(slot);
                 ForgeImage(toggle, locked ? "icon_lock_with_bg_dungeonmods" : "icon_unlock_with_bg_dungeonmods");
-                if (!refineSending && refineConfirm == 0 && MenuUi.Clicked(toggle)) { refineLocks ^= 1 << i; AudioManager.Click(); }
+                bool free = !RefineBusy && refineConfirm == 0;
+                if (free && (locked || MenuUi.Over(toggle))) RefineFrame(toggle, RefineLockBorder, 2f);
+                if (free && MenuUi.Clicked(toggle)) RefineToggleLock(i);
             }
             float y = slots.Count > 0 ? slots[slots.Count - 1].yMax + 4f : r.y + 83f;
             InCanvas(() => DrawBonuses(r.x + 608f, y, 12.88f, 15f, 12f, 11f, 16f, 8f,
                 DungeonMods.Total(rows, w => w.Loot), DungeonMods.Total(rows, w => w.Dust), DungeonMods.Total(rows, w => w.Xp), false));
             int locks = RefineLockCount(list.Mods.Count);
-            if (RefineButton(RefineRerollRect(r), "Reroll Mods", KeyRefine.Price(KeyRefine.Reroll, locks), !refineSending && refineConfirm == 0 && locks < list.Mods.Count))
-                refineConfirm = KeyRefine.Reroll;
+            if (RefineButton(RefineRerollRect(r), "Reroll Mods", KeyRefine.Price(KeyRefine.Reroll, locks, refineLockCost), !RefineBusy && refineConfirm == 0 && locks < list.Mods.Count))
+                OpenRefineConfirm(KeyRefine.Reroll);
         }
 
         private static bool RefineButton(Rect b, string label, int price, bool enabled)
@@ -240,6 +265,20 @@ namespace ExaltedSanctum.Game
         {
             var box = RefineConfirmRect;
             MenuUi.Fill(new Rect(0f, 0f, MenuUi.W, MenuUi.H), new Color(0f, 0f, 0f, 0x33 / 255f));
+            float scale, alpha;
+            RefineConfirmOpen(out scale, out alpha);
+            var pivot = new Vector3(box.center.x * MenuUi.K, box.center.y * MenuUi.K, 0f);
+            var oldMatrix = GUI.matrix; var oldColour = GUI.color;
+            GUI.matrix = Matrix4x4.Translate(pivot) * Matrix4x4.Scale(new Vector3(scale, scale, 1f)) * Matrix4x4.Translate(-pivot);
+            GUI.color = new Color(oldColour.r, oldColour.g, oldColour.b, oldColour.a * alpha);
+            try { DrawRefineConfirmBox(me, list, box); }
+            finally { GUI.matrix = oldMatrix; GUI.color = oldColour; }
+        }
+
+        private void OpenRefineConfirm(byte action) { refineConfirm = action; refineConfirmAt = Time.realtimeSinceStartup; }
+
+        private void DrawRefineConfirmBox(WorldObject me, DungeonModList list, Rect box)
+        {
             MenuUi.Popup(box, "Confirm Purchase", false);
             if (!refineSending && MenuUi.Button(RefineConfirmClose(box), "X", "button_red", 18f)) { refineConfirm = 0; return; }
             var pic = new Rect(box.center.x - 30f, box.y + 52f, 60f, 60f);
@@ -251,15 +290,19 @@ namespace ExaltedSanctum.Game
             RefineGradeChange(panel.center.x, panel.center.y, list.Grade, upgrade ? KeyRefine.NextGrade(list.Grade) : null);
             MenuUi.Text(new Rect(box.x + 24f, box.yMax - 104f, box.width - 48f, 48f), upgrade ? RefineUpgradeText : RefineRerollText, 15f,
                 new Color32(0xCC, 0xCC, 0xCC, 255), TextAnchor.MiddleCenter, true);
-            int price = KeyRefine.Price(refineConfirm, RefineLockCount(list.Mods.Count));
-            if (PurchasePriceButton(RefineConfirmPrice(box), price, 0, !refineSending) && !refineSending) SendKeyRefine(me, refineConfirm, list.Mods.Count);
+            int price = KeyRefine.Price(refineConfirm, RefineLockCount(list.Mods.Count), refineLockCost);
+            if (PurchasePriceButton(RefineConfirmPrice(box), price, 0, !refineSending) && !refineSending)
+            {
+                if (Stat(me, StatsType.Credits) < price) { refineNoGold = true; AudioManager.Play("error"); }
+                else SendKeyRefine(me, refineConfirm, list.Mods.Count);
+            }
             if (refineSending) PurchaseSendingFrame(box);
         }
 
         private static void InCanvas(System.Action draw)
         {
             var old = GUI.matrix;
-            GUI.matrix = Matrix4x4.Scale(new Vector3(MenuUi.K, MenuUi.K, 1f));
+            GUI.matrix = old * Matrix4x4.Scale(new Vector3(MenuUi.K, MenuUi.K, 1f));
             try { draw(); }
             finally { GUI.matrix = old; }
         }
@@ -335,4 +378,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

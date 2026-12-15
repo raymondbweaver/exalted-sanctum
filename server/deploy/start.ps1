@@ -82,7 +82,7 @@ else {
             Set-CfgValues (Join-Path $here 'server.cfg') @{ httpsPort = 8400 + $Set; certificate = 'dev-cert.pem'; certificateKey = 'dev-cert.key'; requireHttps = 'false' }
         }
     }
-    if ($Set -gt 0) { $platformArgs = '--urls', "http://127.0.0.1:$platformPort", "--Mail:ActionUrl=http://127.0.0.1:$platformPort/account-action.html", '--Play:Host=127.0.0.1', "--Play:WsPort=$wsPort", '--Play:Secure=false' }
+    if ($Set -gt 0) { $platformArgs = '--urls', "http://127.0.0.1:$platformPort", "--Mail:ActionUrl=http://127.0.0.1:$platformPort/account-action.html", '--Mail:Mode=LocalOutbox', '--Play:Host=127.0.0.1', "--Play:WsPort=$wsPort", '--Play:Secure=false' }
     Write-Host "Set ${Set}: world $gamePort, account $apiPort, platform $platformPort$(if ($wsPort) { ", WebSocket $wsPort" }), from $here"
 }
 
@@ -126,4 +126,4 @@ foreach ($exe in 'server.exe', 'wServer.exe') {
     Start-Process cmd.exe -ArgumentList '/k', ("`"$here\run-server.cmd`" $exe" + $extra) -WindowStyle $(if ($Hidden) { 'Hidden' } else { 'Normal' })
     Start-Sleep 5
 }
-# Last modified by raymond at 11:41 AM EST December 8th, 2026
+# Last modified by raymond at 7:59 PM EST December 14th, 2026

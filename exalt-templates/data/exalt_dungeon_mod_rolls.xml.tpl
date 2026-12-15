@@ -80,6 +80,81 @@
   <Template dungeon="Stromwell's Rift I" odds="D:1" include="NIGHTMATTER_RIFT_1" exclude="" />
   <Template dungeon="Stromwell's Rift II" odds="D:1" include="NIGHTMATTER_RIFT_2" exclude="" />
   <Template dungeon="Stromwell's Rift III" odds="D:1" include="NIGHTMATTER_RIFT_3" exclude="" />
+  <Refine dungeon="Pirate Cave" include="ANY,PCAVE,SKIN_HUNTER" exclude="" lockCost="2" />
+  <Refine dungeon="Forest Maze" include="ANY,FMAZE,SKIN_HUNTER" exclude="" lockCost="2" />
+  <Refine dungeon="Spider Den" include="ANY,SPIDERDEN,SKIN_HUNTER" exclude="" lockCost="2" />
+  <Refine dungeon="Forbidden Jungle" include="ANY,JUNGLE,SKIN_HUNTER,MERCA" exclude="" lockCost="2" />
+  <Refine dungeon="The Hive" include="ANY,HIVE,SKIN_HUNTER,MERCA" exclude="" lockCost="2" />
+  <Refine dungeon="Sprite World" include="ANY,SPRITE,SKIN_HUNTER,MERCA" exclude="" lockCost="2" />
+  <Refine dungeon="Snake Pit" include="ANY,SPIT,SKIN_HUNTER,MERCA,TROOM" exclude="" lockCost="2" />
+  <Refine dungeon="Magic Woods" include="ANY,MWOODS,SKIN_HUNTER,MERCA" exclude="" lockCost="2" />
+  <Refine dungeon="Cave of A Thousand Treasures" include="ANY,TCAVE" exclude="" lockCost="4" />
+  <Refine dungeon="Ancient Ruins" include="ANY,RUINS,SKIN_HUNTER,MERCA,TROOM" exclude="" lockCost="4" />
+  <Refine dungeon="Candyland Hunting Grounds" include="ANY,CLAND" exclude="" lockCost="4" />
+  <Refine dungeon="Undead Lair" include="ANY,UDL,SKIN_HUNTER,MERCB,TROOM" exclude="" lockCost="2" />
+  <Refine dungeon="Heroic Undead Lair" include="ANY,UDL,HUDL,SKIN_HUNTER,MERCD" exclude="" lockCost="4" />
+  <Refine dungeon="Manor of the Immortals" include="ANY,MANOR,SKIN_HUNTER,MERCB" exclude="" lockCost="2" />
+  <Refine dungeon="Mad Lab" include="ANY,LAB,SKIN_HUNTER,MERCB" exclude="" lockCost="4" />
+  <Refine dungeon="Abyss of Demons" include="ANY,ABYSS,SKIN_HUNTER,MERCB,TROOM" exclude="" lockCost="2" />
+  <Refine dungeon="Infernal Abyss of Demons" include="ANY,ABYSS,IABYSS,SKIN_HUNTER,MERCD,TROOM" exclude="" lockCost="4" />
+  <Refine dungeon="Puppet Master's Theatre" include="ANY,PUPPET,SKIN_HUNTER,MERCB,TROOM" exclude="" lockCost="2" />
+  <Refine dungeon="Toxic Sewers" include="ANY,SEWERS,SKIN_HUNTER,MERCB,TROOM" exclude="" lockCost="2" />
+  <Refine dungeon="Cursed Library" include="ANY,LIBRARY,SKIN_HUNTER,MERCB" exclude="" lockCost="4" />
+  <Refine dungeon="Haunted Cemetery" include="ANY,CEM,SKIN_HUNTER,MERCB" exclude="" lockCost="4" />
+  <Refine dungeon="Davy Jones' Locker" include="ANY,DAVY,SKIN_HUNTER,MERCC,TROOM" exclude="" lockCost="4" />
+  <Refine dungeon="Untaris" include="ANY,ALIEN,MERCC" exclude="" lockCost="4" />
+  <Refine dungeon="Neo Untaris" include="ANY,ALIEN,NEO_ALIEN,MERCD,EXALTATIONS" exclude="" lockCost="8" />
+  <Refine dungeon="The Machine" include="ANY,SKIN_HUNTER,MERCB" exclude="" lockCost="4" />
+  <Refine dungeon="The Inner Workings" include="" exclude="" lockCost="0" />
+  <Refine dungeon="The Inner Sanctum" include="" exclude="" lockCost="0" />
+  <Refine dungeon="The Third Dimension" include="ANY,3D,MERCC,TROOM" exclude="" lockCost="6" />
+  <Refine dungeon="Malogia" include="ANY,ALIEN,MERCC" exclude="" lockCost="4" />
+  <Refine dungeon="Neo Malogia" include="ANY,ALIEN,NEO_ALIEN,MERCD,EXALTATIONS" exclude="" lockCost="8" />
+  <Refine dungeon="The Crawling Depths" include="ANY,CDEPTHS,MERCC" exclude="" lockCost="4" />
+  <Refine dungeon="Ice Cave" include="ANY,MERCC" exclude="" lockCost="4" />
+  <Refine dungeon="Ice Citadel" include="ANY,ICITADEL,MERCD,EXALTATIONS" exclude="" lockCost="8" />
+  <Refine dungeon="Katalund" include="ANY,ALIEN,MERCC" exclude="" lockCost="4" />
+  <Refine dungeon="Neo Katalund" include="ANY,ALIEN,NEO_ALIEN,MERCD,EXALTATIONS" exclude="" lockCost="8" />
+  <Refine dungeon="Woodland Labyrinth" include="ANY,WLAB,SKIN_HUNTER,MERCC,TROOM" exclude="" lockCost="4" />
+  <Refine dungeon="Forax" include="ANY,ALIEN,MERCC" exclude="" lockCost="4" />
+  <Refine dungeon="Neo Forax" include="ANY,ALIEN,NEO_ALIEN,MERCD,EXALTATIONS" exclude="" lockCost="8" />
+  <Refine dungeon="Ocean Trench" include="ANY,TRENCH,SKIN_HUNTER,MERCC" exclude="" lockCost="6" />
+  <Refine dungeon="Puppet Master's Encore" include="ANY,ENCORE,SKIN_HUNTER,MERCC" exclude="" lockCost="6" />
+  <Refine dungeon="Mountain Temple" include="ANY,MTEMPLE,SKIN_HUNTER,MERCC" exclude="" lockCost="4" />
+  <Refine dungeon="Parasite Chambers" include="ANY,PARASITE,MERCC,TROOM" exclude="" lockCost="4" />
+  <Refine dungeon="Deadwater Docks" include="ANY,DDOCKS,MERCC,DDOCKS" exclude="" lockCost="4" />
+  <Refine dungeon="Cnidarian Reef" include="ANY,REEF,SKIN_HUNTER,MERCC" exclude="" lockCost="4" />
+  <Refine dungeon="Lair of Draconis" include="ANY,DRACONIS,SKIN_HUNTER,MERCC" exclude="" lockCost="8" />
+  <Refine dungeon="Belladonna's Garden" include="ANY,BELLA,SKIN_HUNTER" exclude="" lockCost="8" />
+  <Refine dungeon="Tomb of the Ancients" include="ANY,TOMB,SKIN_HUNTER,MERCC,TROOM" exclude="" lockCost="8" />
+  <Refine dungeon="Oryx Pandemonium Decaract" include="" exclude="MINION" lockCost="0" />
+  <Refine dungeon="Oryx's Chamber" include="" exclude="MINION" lockCost="0" />
+  <Refine dungeon="Oryx's Castle" include="" exclude="" lockCost="0" />
+  <Refine dungeon="High Tech Terror" include="ANY,HTT,SKIN_HUNTER,MERCC" exclude="" lockCost="6" />
+  <Refine dungeon="Battle for the Nexus" include="" exclude="MINION" lockCost="0" />
+  <Refine dungeon="Wine Cellar" include="" exclude="" lockCost="0" />
+  <Refine dungeon="Ice Tomb" include="ANY" exclude="" lockCost="8" />
+  <Refine dungeon="Legacy Heroic Undead Lair" include="" exclude="MINION" lockCost="0" />
+  <Refine dungeon="Lair of Shaitan" include="ANY,SHAITAN" exclude="" lockCost="4" />
+  <Refine dungeon="Wine Cellar Short" include="" exclude="" lockCost="0" />
+  <Refine dungeon="Secluded Thicket" include="ANY,THICKET,SKIN_HUNTER,MERCC" exclude="" lockCost="8" />
+  <Refine dungeon="Legacy Heroic Abyss of Demons" include="" exclude="MINION" lockCost="0" />
+  <Refine dungeon="The Shatters" include="ANY,SHATTERS,SKIN_HUNTER,MERCD,EXALTATIONS" exclude="" lockCost="16" />
+  <Refine dungeon="Crystal Cavern" include="ANY,FUNGAL,SKIN_HUNTER,MERCD,EXALTATIONS" exclude="" lockCost="0" />
+  <Refine dungeon="Cultist Hideout" include="ANY,LOSTHALLS,SKIN_HUNTER,MERCD,EXALTATIONS" exclude="" lockCost="0" />
+  <Refine dungeon="Fungal Cavern" include="ANY,FUNGAL,SKIN_HUNTER,MERCD,EXALTATIONS" exclude="" lockCost="8" />
+  <Refine dungeon="The Nest" include="ANY,NEST,SKIN_HUNTER,MERCD,TROOM,EXALTATIONS" exclude="" lockCost="8" />
+  <Refine dungeon="Lost Halls" include="ANY,LOSTHALLS,SKIN_HUNTER,MERCD,EXALTATIONS" exclude="" lockCost="8" />
+  <Refine dungeon="The Void" include="ANY,LOSTHALLS,SKIN_HUNTER,MERCD,EXALTATIONS" exclude="" lockCost="0" />
+  <Refine dungeon="Sulfurous Wetlands" include="ANY,WETLANDS,SKIN_HUNTER,MERCC,TROOM" exclude="" lockCost="4" />
+  <Refine dungeon="Kogbold Steamworks" include="ANY,STEAMWORKS,MERCD,EXALTATIONS" exclude="" lockCost="8" />
+  <Refine dungeon="Advanced Kogbold Steamworks" include="ANY,STEAMWORKS,ADVSTEAMWORKS,EXALTATIONS,ENGRAVINGS,MERCD" exclude="" lockCost="8" />
+  <Refine dungeon="Plagued Nest" include="ANY,NEST,PLAGUEDNEST,SKIN_HUNTER,MERCD,TROOM.EXALTATIONS,ENGRAVINGS" exclude="" lockCost="8" />
+  <Refine dungeon="The Tavern" include="ANY,TAVERN,MERCC" exclude="" lockCost="6" />
+  <Refine dungeon="Spectral Penitentiary" include="ANY,SPECPEN,MERCD,EXALTATIONS" exclude="" lockCost="8" />
+  <Refine dungeon="Shatters Sentinel Portal" include="" exclude="" lockCost="8" />
+  <Refine dungeon="Shatters Archmage Portal" include="" exclude="" lockCost="8" />
+  <Refine dungeon="Shatters King Portal" include="" exclude="" lockCost="8" />
   <Mod id="FEEBLEMINIONS_1" type="98" kind="standard" weight="20000" labels="ROLLABLE,ANY,ANY_ELITE,ENTITY,MINION,STAT,DEF,TIER1" incompatible="DEF" name="Feeble Minions I" text="Minions have 12.5% less DEF" />
   <Mod id="FEEBLEMINIONS_2" type="99" kind="standard" weight="30000" labels="ROLLABLE,ANY,ANY_ELITE,ENTITY,MINION,STAT,DEF,TIER2" incompatible="DEF" name="Feeble Minions II" text="Minions have 25% less DEF" />
   <Mod id="FEEBLEMINIONS_3" type="100" kind="standard" weight="30000" labels="ROLLABLE,ANY,ANY_ELITE,ENTITY,MINION,STAT,DEF,TIER3" incompatible="DEF" name="Feeble Minions III" text="Minions have 37.5% less DEF" />
@@ -330,4 +405,4 @@
   <Mod id="SHATTERS_ENCORE" type="316" kind="standard" weight="100" labels="REWARD,BOSS,LOOT,PORTAL,REWARD_HIGH" incompatible="" name="The Shatters Encore" text="Boss has a 25% chance of dropping a portal to The Shatters." />
   <Mod id="POWEREDUP" type="318" kind="dungeonunique" weight="50000" labels="ROLLABLE,POWEREDUP,FUNGAL" incompatible="POWEREDUP" name="Powered Up" text="The Dwarf Miner's Drill Starts Fully Charged." />
 </DungeonModRolls>
-<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 7:59 PM EST December 14th, 2026 -->

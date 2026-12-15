@@ -57,7 +57,7 @@ namespace wServer.realm.entities
                 if (string.IsNullOrEmpty(grade)) { KeyRefused(objectId, slot, itemType, "Upgrade the key before rerolling its mods."); return; }
                 if (locks.Count >= ids.Count) { KeyRefused(objectId, slot, itemType, "All mods are locked, no reroll will happen."); return; }
             }
-            int price = KeyRefine.Price(action, locks.Count);
+            int price = KeyRefine.Price(action, locks.Count, rolls.LockCost(dungeon));
             var keep = locks.OrderBy(l => l).Select(l => rolls.Find(ids[l])).Where(m => m != null).ToList();
 
             refiningKey = true;
@@ -98,4 +98,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:55 PM EST December 12th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

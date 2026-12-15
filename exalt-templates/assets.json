@@ -10416,11 +10416,11 @@
   ]
  },
  "data": {
-  "entries": 43656,
+  "entries": 43657,
   "from_client": 42834,
-  "overrides": 822,
+  "overrides": 823,
   "lines_from_client": 620689,
-  "lines_override": 19188,
+  "lines_override": 19220,
   "files": [
    {
     "name": "exalt_abyss_ground.xml",
@@ -12981,11 +12981,11 @@
    {
     "name": "exalt_winter_nexus_objects.xml",
     "profile": "data/tails",
-    "entries": 315,
+    "entries": 316,
     "from_client": 315,
-    "overrides": 0,
+    "overrides": 1,
     "lines_from_client": 5560,
-    "lines_override": 0
+    "lines_override": 32
    },
    {
     "name": "exalt_woodland_labyrinth_objects.xml",

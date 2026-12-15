@@ -544,6 +544,7 @@
   <Object type="0x74a" id="Candyland Portal">
     <DisplayId>Candyland Hunting Grounds</DisplayId>
     <Class>Portal</Class>
+    <DungeonPortal />
     <IntergamePortal />
     <DungeonName>Candyland</DungeonName>
     <Texture>
@@ -562,6 +563,7 @@
   <Object type="0x6d99" id="Lair of Shaitan Portal">
     <DisplayId>Lair of Shaitan</DisplayId>
     <Class>Portal</Class>
+    <DungeonPortal />
     <IntergamePortal />
     <DungeonName>Lair of Shaitan</DungeonName>
     <Texture>
@@ -589,4 +591,4 @@
   
 
 </Objects>
-<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 7:59 PM EST December 14th, 2026 -->

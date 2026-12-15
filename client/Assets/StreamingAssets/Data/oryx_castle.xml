@@ -367,6 +367,7 @@
   <Object type="0x0d7b" id="Oryx's Chamber Portal">
     <DisplayId>Oryx's Chamber</DisplayId>
     <Class>Portal</Class>
+    <DungeonPortal />
     <IntergamePortal />
     <DungeonName>Oryx's Chamber</DungeonName>
     <Texture>
@@ -852,4 +853,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 7:59 PM EST December 14th, 2026 -->

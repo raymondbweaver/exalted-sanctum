@@ -1,4 +1,4 @@
-#region
+﻿#region
 
 using System;
 using System.Collections.Generic;
@@ -15,6 +15,7 @@ namespace db
         public const int MaxFriends = 100;
         public const int MaxSentFriendRequests = 50;
         public const string FriendNotFound = "Player not found.";
+        public const string FriendUnnamed = "Only named players can be added as friends.";
 
         public int FriendAccountId(string name)
         {
@@ -72,7 +73,8 @@ namespace db
         {
             if (!acc.NameChosen) return "Choose a name first.";
             int target = FriendAccountId(targetName);
-            if (target == 0 || GetIgnoreds(acc.AccountId).Contains(target)) return FriendNotFound;
+            if (target == 0) return FriendUnnamed;
+            if (GetIgnoreds(acc.AccountId).Contains(target)) return FriendNotFound;
             if (target == acc.AccountId) return "You cannot add yourself.";
             if (AreFriends(acc.AccountId, target)) return "Already friends.";
             if (FriendCount(acc.AccountId) >= MaxFriends) return "You have reached the maximum number of friends.";
@@ -234,4 +236,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

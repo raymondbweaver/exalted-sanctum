@@ -89,6 +89,7 @@ namespace ExaltedSanctum.Game
             if (slot != 1 && RefusesKey(ItemAt(slot))) return;
             if (slot != 1 && RefusesSickHeal(ItemAt(slot))) return;
             host.SendNow(new UseItemPacket { Time = host.NowMs, Slot = MakeSlot(slot), Position = new Position(at.x, at.y), UseType = slot == 1 ? UseItemPacket.UseStart : (byte)0 });
+            chestUsedSlot = OwnerOf(slot) == host.Me ? IndexIn(slot) : -1; chestUsedType = ItemAt(slot);
             ObjectInfo used;
             if (slot == 1 && Combat != null && data.Objects.TryGetValue(ItemAt(slot), out used)) Combat.PredictAbility(ItemAt(slot), used, at);
             data.Objects.TryGetValue(ItemAt(slot), out used);
@@ -1249,4 +1250,4 @@ namespace ExaltedSanctum.Game
         public void Reset() { spent.Clear(); server = -1; }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

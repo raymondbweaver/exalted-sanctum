@@ -56,5 +56,30 @@ namespace wServer.logic.behaviors
             Fire(host, desc, p => fire(new Position { X = p.X + (float)dx, Y = p.Y + (float)dy }));
         }
     }
+
+    internal class ShotSide : Behavior
+    {
+
+        private readonly bool afterMove;
+
+        public ShotSide(bool afterMove)
+        {
+            this.afterMove = afterMove;
+        }
+
+        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
+        {
+            if (host is Enemy en) en.ShotsAfterMove = afterMove;
+        }
+
+        protected override void OnStateExit(Entity host, RealmTime time, ref object state)
+        {
+            if (host is Enemy en) en.ShotsAfterMove = null;
+        }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+        }
+    }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

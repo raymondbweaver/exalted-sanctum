@@ -568,7 +568,7 @@ namespace ExaltedSanctum.Game
         private Func<char, bool> inputAllow;
         private Action<string> inputDone;
         private Action inputCancelled;
-        private string confirmText, confirmYes;
+        private string confirmText, confirmYes, confirmTitle;
         private Action confirmDo;
 
         private bool ModalOpen { get { return inputDone != null || confirmDo != null || membersOpen || dialogs.Count > 0 || giveOpen || FriendPopupOpen; } }
@@ -614,9 +614,9 @@ namespace ExaltedSanctum.Game
             inputTitle = title; inputMax = max; inputAllow = allow; inputDone = done; inputCancelled = null; inputText = ""; inputError = "";
         }
 
-        private void Confirm(string question, string yes, Action act)
+        private void Confirm(string question, string yes, Action act, string title = "Confirm")
         {
-            confirmText = question; confirmYes = yes; confirmDo = act;
+            confirmText = question; confirmYes = yes; confirmDo = act; confirmTitle = title;
         }
 
         private static float GameCentreX { get { return -(UnityEngine.Screen.width - PixelWidth) / Scale / 2f; } }
@@ -655,7 +655,7 @@ namespace ExaltedSanctum.Game
         private void DrawConfirm(GUIStyle text, Vector2 mouse, Event e)
         {
             var w = Centred(340, 190);
-            ExaltPopup(w, "Confirm", 26f);
+            ExaltPopup(w, confirmTitle ?? "Confirm", 26f);
             HudArt.Text(new Rect(w.x + 16, w.y + 54, w.width - 32, 72), confirmText, 18f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain, 12f);
             bool no = ExaltButton(new Rect(w.x + 16, w.yMax - 52, 145, 34), "Cancel", "button_secondary", mouse, e);
             bool yes = ExaltButton(new Rect(w.xMax - 161, w.yMax - 52, 145, 34), confirmYes, "button_primary", mouse, e);
@@ -951,4 +951,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

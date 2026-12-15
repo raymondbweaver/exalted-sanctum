@@ -155,6 +155,38 @@
   <!--@exalt Object id="XN Fir Lights R" type="0x3edb" from="xmasNexusObjects" sha="6bbd2c57" -->
   <!--@exalt Object id="XN Fir Lights M" type="0x3edc" from="xmasNexusObjects" sha="11567631" -->
   <!--@exalt Object id="XN Fir Lights L" type="0x3edd" from="xmasNexusObjects" sha="bd663293" -->
+  <Object type="0x3ef8" id="XN Bengal Light Yellow">
+    <Class>GameObject</Class>
+    <Texture>
+      <File>xmasNexusObjects16x16</File>
+      <Index>0xac</Index>
+    </Texture>
+    <Animation sync="true" prob="1" period=".6">
+      <Frame time="0.2">
+        <Texture>
+          <File>xmasNexusObjects16x16</File>
+          <Index>0xac</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>xmasNexusObjects16x16</File>
+          <Index>0xad</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>xmasNexusObjects16x16</File>
+          <Index>0xae</Index>
+        </Texture>
+      </Frame>
+    </Animation>
+    <ShadowSize>100</ShadowSize>
+    <ShadowColor>0xFFEF96</ShadowColor>
+    <Size>100</Size>
+    <NoMiniMap />
+    <Effect color="0xFCE977">FountainSnowy</Effect>
+  </Object>
   <!--@exalt Object id="XN Bengal Light Golden" type="0x3ef9" from="xmasNexusObjects" sha="c77359fb" -->
   <!--@exalt Object id="XN GB Biscuit Fence W_E" type="0x3efa" from="xmasNexusObjects" sha="3ec7721d" -->
   <!--@exalt Object id="XN GB Dark Fence WE 01" type="0x3efd" from="xmasNexusObjects" sha="fb1a07a0" -->
@@ -315,4 +347,4 @@
   <!--@exalt Object id="lod Ice Cave Wall" type="0x7520" from="lairOfDraconis" sha="1e2f50cf" -->
   <!--@exalt Object id="Nexus Oryxmas Tree" type="0x9bc9" from="objects" sha="135e7c7b" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:59 PM EST December 14th, 2026 -->

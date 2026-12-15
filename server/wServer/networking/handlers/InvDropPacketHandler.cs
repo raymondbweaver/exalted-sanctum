@@ -35,7 +35,8 @@ namespace wServer.networking.handlers
         private void Handle(Player player, int slot, int objId)
         {
             const ushort NORM_BAG = 0x0500;
-            const ushort SOUL_BAG = 0x0507;
+            const ushort SOUL_BAG = 0x0503;
+            const int BAG_SIZE = 80;
 
             const ushort LIFETIME = 1000*60;
 
@@ -91,7 +92,7 @@ namespace wServer.networking.handlers
                 if (own) container.BagOwners = new[] {player.AccountId};
                 container.Move(player.X + (float) ((invRand.NextDouble()*2 - 1)*0.5),
                     player.Y + (float) ((invRand.NextDouble()*2 - 1)*0.5));
-                container.Size = 75;
+                container.Size = BAG_SIZE;
                 slotIn = 0;
                 container.Inventory[0] = item;
                 container.Inventory.Data[0] = data;
@@ -133,4 +134,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

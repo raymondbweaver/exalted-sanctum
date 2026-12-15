@@ -23,7 +23,7 @@ namespace wServer.realm
                 float dx = p.X - sx, dy = p.Y - sy, d2 = dx * dx + dy * dy;
                 if (d2 > ShotRadius * ShotRadius)
                 {
-                    if (seenEverywhere.Count == 0 || this is wServer.realm.worlds.GameWorld) { TickProfile.VolleysFar++; continue; }
+                    if (seenEverywhere.Count == 0 || EventBossesOnMinimap) { TickProfile.VolleysFar++; continue; }
                     if (owner == null) owner = GetEntity(ms.OwnerId);
                     if (owner == null || !seenEverywhere.Contains(owner)) { TickProfile.VolleysFar++; continue; }
                 }
@@ -64,4 +64,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

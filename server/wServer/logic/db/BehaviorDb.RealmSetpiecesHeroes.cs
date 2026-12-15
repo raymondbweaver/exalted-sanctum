@@ -532,6 +532,7 @@ namespace wServer.logic
                         new Order(20, "Beta Werewolf", "Hunt"),
                         new Order(20, "Gamma Werewolf", "Hunt"),
                         new State("Fight",
+                            new ShotSide(afterMove: true),
                             new ShootTurning(10, 4, 8, 0, startAngle: 71, turn: 30, coolDown: 1200, coolDownOffset: 3000),
                             new ShootTurning(10, 4, 8, 0, startAngle: 161, turn: 30, coolDown: 1200, coolDownOffset: 3000),
                             new ShootTurning(10, 4, 8, 0, startAngle: 251, turn: 30, coolDown: 1200, coolDownOffset: 3000),
@@ -721,4 +722,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

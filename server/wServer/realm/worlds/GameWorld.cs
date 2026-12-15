@@ -8,6 +8,8 @@ namespace wServer.realm.worlds
     internal class GameWorld : World
     {
         public override bool TakesModifiers { get { return false; } }
+        internal override bool EventBossesOnMinimap { get { return true; } }
+        protected override bool NeverDisposed { get { return true; } }
 
         private static readonly ILog log = LogManager.GetLogger(typeof (GameWorld));
 
@@ -148,4 +150,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

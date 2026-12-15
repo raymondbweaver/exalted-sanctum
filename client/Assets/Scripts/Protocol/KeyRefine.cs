@@ -7,7 +7,6 @@ namespace ExaltedSanctum.Protocol
     public static class KeyRefine
     {
         public const byte Upgrade = 1, Reroll = 3;
-        public const int UpgradePrice = 20, RerollPrice = 16, LockPrice = 8;
 
         public static readonly string[] Grades = { "D", "C", "B", "A", "S" };
 
@@ -20,9 +19,10 @@ namespace ExaltedSanctum.Protocol
             return i >= 0 && i + 1 < Grades.Length ? Grades[i + 1] : null;
         }
 
-        public static int Price(byte action, int locks)
+        public static int Price(byte action, int locks, int lockCost)
         {
-            return (action == Upgrade ? UpgradePrice : RerollPrice) + LockPrice * Math.Max(0, locks);
+            int c = Math.Max(0, lockCost);
+            return (action == Upgrade ? c * 5 / 2 : c * 2) + c * Math.Max(0, locks);
         }
 
         public static string Text(string grade, IEnumerable<string> ids)
@@ -76,4 +76,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

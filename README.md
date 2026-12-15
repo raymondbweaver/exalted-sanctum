@@ -23,7 +23,6 @@ Windows 10 or 11, 64-bit. Install, in this order:
 
 1. **Git**: <https://git-scm.com/download/win>.
 2. **.NET SDK 11.0** (x64): <https://dotnet.microsoft.com/download/dotnet/11.0>. It builds the servers and brings the runtimes they and the platform run on.
-   `dotnet --list-sdks` should print an 11.0 line afterwards.
    `dotnet --list-sdks` should print an 11.0 line afterwards. A PC that only runs a server built elsewhere needs the smaller
    **ASP.NET Core Runtime 11.0** (x64, same page) instead; `dotnet --list-runtimes` must show `Microsoft.AspNetCore.App 11.`
    or the platform does not start and nobody can sign in. The platform's own packages (MailKit 5, MySqlConnector 3) are
@@ -257,7 +256,7 @@ stay `false` while anyone still plays plain from your home network; `true` refus
 
 The server is written to be played over the internet, and these are the rules it is built around; keep them when you run one.
 
-- **Only three ports face the world:** the game (2050, TLS) and HTTPS (8443). Never forward 8080 or 8090; they are the plain
+- **Only two ports face the world:** the game (2050, TLS) and HTTPS (8443). Never forward 8080 or 8090; they are the plain
   ports for your own network, and the servers refuse public callers on them anyway.
 - **MariaDB listens on `127.0.0.1` only.** The servers connect locally; nothing outside needs the database. Keep its root
   password and the `exaltedsanctum` user's password out of git (steps 4 and 5 put them in ignored files).

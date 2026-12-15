@@ -74,7 +74,7 @@ namespace wServer.realm
 
         public bool IsLimbo { get; protected set; }
 
-        public bool IsPrivate { get { return this is worlds.Vault || this is worlds.PetYard || this is worlds.DailyQuestRoom || this is worlds.Test; } }
+        public virtual bool IsPrivate { get { return false; } }
         public bool PvP { get; protected set; }
 
         [ThreadStatic] internal static Player Opener;
@@ -82,6 +82,12 @@ namespace wServer.realm
         public virtual bool TakesModifiers { get { return !IsPrivate && !IsLimbo; } }
 
         protected virtual bool TakesPromotedMap { get { return true; } }
+
+        internal virtual bool EventBossesOnMinimap { get { return false; } }
+
+        protected virtual bool NeverDisposed { get { return IsLimbo; } }
+
+        protected virtual bool QuarantinedOnTickError { get { return true; } }
 
         internal void TakeOpenersModifiers(Player opener)
         {
@@ -332,7 +338,7 @@ namespace wServer.realm
                 if (entity.ObjectDesc.Quest)
                     Quests.TryAdd(entity.Id, entity as Enemy);
                 if (seenEverywhereIds.Contains(entity.ObjectDesc.ObjectId)) seenEverywhere.Add(entity);
-                else if (entity.ObjectDesc.Encounter && this is wServer.realm.worlds.GameWorld)
+                else if (entity.ObjectDesc.Encounter && EventBossesOnMinimap)
                 {
                     seenEverywhere.Add(entity);
                     log.InfoFormat("Event boss {0} ({1}) at {2},{3} is sent from anywhere", entity.ObjectDesc.ObjectId, entity.Id, (int)entity.X, (int)entity.Y);
@@ -518,7 +524,7 @@ namespace wServer.realm
 
         public void CheckDisposable()
         {
-            if (this is GameWorld || IsLimbo)
+            if (NeverDisposed)
             {
                 disposable = false;
                 return;
@@ -727,7 +733,7 @@ namespace wServer.realm
             }
             catch (Exception e)
             {
-                if (this is Nexus)
+                if (!QuarantinedOnTickError)
                     RepeatedErrors.Error(log, "world tick " + Name + "(" + Id + ")|" + e.GetType().Name + "|" + e.Message,
                         "World tick failed in " + Name + "(" + Id + ")", e);
                 else
@@ -770,7 +776,7 @@ namespace wServer.realm
         {
             if (embeddedResource == null) return;
             if (MapName == null) MapName = embeddedResource.Replace("wServer.realm.worlds.", "");
-            if (!(this is Test) && !FolderWorlds.CanBeReplaced(Name)) log.Warn(Name + " loads an embedded map but is not in FolderWorlds' list of replaceable worlds");
+            if (TakesPromotedMap && !FolderWorlds.CanBeReplaced(Name)) log.Warn(Name + " loads an embedded map but is not in FolderWorlds' list of replaceable worlds");
             if (LoadPromoted()) return;
             var stream = typeof(RealmManager).Assembly.GetManifestResourceStream(embeddedResource);
             if (stream == null) throw new InvalidOperationException(string.Format("{0}: map resource {1} not found in the wServer assembly (not embedded or misnamed)", Name, embeddedResource));
@@ -817,4 +823,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

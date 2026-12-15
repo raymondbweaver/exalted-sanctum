@@ -33,7 +33,7 @@ namespace wServer.realm.entities
             Owner.EnterWorld(spot);
             for (int k = 0; k < count; k++)
             {
-                Owner.Timers.Add(new WorldTimer(Math.Max(1, k * step), (w, t) =>
+                Owner.Timers.Add(new WorldTimer(1 + k * step,(w, t) =>
                 {
                     if (Owner == null) return;
                     w.BroadcastPacket(new ShowEffectPacket
@@ -182,4 +182,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

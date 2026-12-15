@@ -39,7 +39,7 @@ namespace wServer.logic
 
         private static State ArachnaRunning(string name, string next, params IStateChildren[] more)
         {
-            var parts = new List<IStateChildren>(more) { new RunSpokes() };
+            var parts = new List<IStateChildren>(more) { new ShotSide(afterMove: true), new RunSpokes() };
             if (next != null) parts.Add(new HpLessTransition(0.33, next));
             return new State(name, parts.ToArray());
         }
@@ -162,4 +162,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

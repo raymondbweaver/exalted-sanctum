@@ -44,6 +44,7 @@ namespace ExaltedSanctum.Game
 
         public void OnPartyInfo(PartyInfoPacket p)
         {
+            if (partyOpen && p.Mine != null && (partyInfo == null || partyInfo.Mine == null)) partyTab = 2;
             partyInfo = p;
             if (p.HasBrowse) partyBrowse = p.Browse;
         }
@@ -180,6 +181,7 @@ namespace ExaltedSanctum.Game
                 if (!me && square("icon_whisper", "PM", false) && PrefillChat != null) PrefillChat("/tell " + name + " ");
                 if (iAmLeader && !p.Leader && square("icon_filter_accessory", "Promote to party leader", false)) Confirm("Do you want to promote " + name + " to party leader?", "Promote", () => host.Send(new PartyActionPacket { Action = PartyActions.Promote, Name = name }));
                 if (!me) { JoinMemberButton(new Rect(x, r.y + 5, 22, 22), p, mouse, e); x -= 22; }
+                if (me && square("icon_remove", PfLeaveTip, false)) LeavePartyAsk();
             }
             else if (kind == 1)
             {
@@ -187,6 +189,13 @@ namespace ExaltedSanctum.Game
                 if (square("icon_accept", "Accept request to join", false)) host.Send(new PartyActionPacket { Action = PartyActions.AcceptRequest, Name = name });
             }
             else if (square("icon_remove", "Cancel the invitation", true)) host.Send(new PartyActionPacket { Action = PartyActions.CancelInvite, Name = name });
+        }
+
+        private const string PfNoParty = "You are not in any party", PfLeaveTip = "Leave party";
+
+        private void LeavePartyAsk()
+        {
+            Confirm("Do you want to leave the party?", "Proceed", () => host.Send(new PartyActionPacket { Action = PartyActions.Leave }), "Are you sure?");
         }
 
         private static void PfLabel(Rect r, string s, GUIStyle text, int size, Color c, TextAnchor a = TextAnchor.MiddleLeft)
@@ -474,9 +483,8 @@ namespace ExaltedSanctum.Game
             if (info == null || info.Mine == null)
             {
                 int n = info != null ? info.Invitations.Count : 0;
-                PfLabel(new Rect(body.x + 10, body.y + 8, body.width - 20, 24), "Invitations (" + n + ")", text, 15, Color.white);
-                if (n == 0)
-                    PfLabel(new Rect(body.x + 10, body.y + 70, body.width - 20, 80), "You are not currently in a party\nCreate one, join one in the Join tab\nor ask a player to invite you", text, 14, Grey, TextAnchor.UpperCenter);
+                PfLabel(new Rect(body.x + 10, body.y + 4, body.width - 20, 20), PfNoParty, text, 13, Color.white);
+                PfLabel(new Rect(body.x + 10, body.y + 22, body.width - 20, 20), "Invitations (" + n + ")", text, 13, Color.white);
                 var noParty = new Rect(body.x + 2.5f, body.y, body.width - 5f, body.height);
                 var view = new Rect(noParty.x, noParty.y + 43.05f, noParty.width, noParty.height - 43.05f);
                 float y0 = PfScrollList("party.invites", view, new Rect(noParty.xMax - 10f, noParty.y + 47.93f, 5f, noParty.height - 52.82f), ref partyInviteScroll, n, mouse, e);
@@ -489,9 +497,7 @@ namespace ExaltedSanctum.Game
             }
             bool leader = Stat(me, StatsType.PartyLeader) != 0;
             var mine = info.Mine;
-            PfLabel(new Rect(body.x + 10, body.y + 6, body.width - 100, 22), string.IsNullOrEmpty(mine.Description) ? mine.Leader + "'s party" : mine.Description, text, 14, Grey);
-            if (PfButton(new Rect(body.xMax - 92, body.y + 6, 84, 22), "Leave party", true, false, mouse, e, text, 11))
-                Confirm("Do you want to leave the party?", "Leave", () => host.Send(new PartyActionPacket { Action = PartyActions.Leave }));
+            PfLabel(new Rect(body.x + 10, body.y + 6, body.width - 20, 22), string.IsNullOrEmpty(mine.Description) ? mine.Leader + "'s party" : mine.Description, text, 14, Grey);
 
             var list = new Rect(body.x + 4, body.y + 32, body.width - 8, body.height - 32 - 78);
             float contentH = 24f + info.Members.Count * 36f;
@@ -556,4 +562,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

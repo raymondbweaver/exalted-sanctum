@@ -4,6 +4,7 @@ namespace wServer.realm.worlds
 {
     public class DailyQuestRoom : World
     {
+        public override bool IsPrivate { get { return true; } }
         public const string MAP = "wServer.realm.worlds.dailyquest.jm";
 
         public DailyQuestRoom(bool isLimbo)
@@ -30,4 +31,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

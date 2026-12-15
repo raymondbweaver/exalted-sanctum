@@ -66,7 +66,7 @@ namespace wServer.realm.entities
                 RemoveActivePet();
                 client.QueueDatabaseOperation(db => db.SetActivePet(accId, charId, 0));
                 yard?.AddPet(record);
-                client.SendPacket(new ActivePetPacket { InstanceId = 0 });
+                client.SendPacket(new ActivePetPacket { InstanceId = -1 });
                 SendInfo("Your Pet is no longer following you.");
                 return;
             }
@@ -88,26 +88,31 @@ namespace wServer.realm.entities
         {
             var e = Manager.GameData.ObjectTypeToElement[egg.ObjectType];
             string petId = e.Element("PetId")?.Value, petSkin = e.Element("PetSkin")?.Value;
-            if (petId != null || petSkin != null)
+            if (petSkin != null)
             {
-                ushort petType, skinType = 0;
-                PetData.Form one;
-                if (petSkin != null) Manager.GameData.IdToObjectType.TryGetValue(petSkin, out skinType);
-                else if (Manager.GameData.IdToObjectType.TryGetValue(petId, out petType) && Pets.Forms.TryGetValue(petType, out one)) skinType = one.DefaultSkin;
+                ushort skinType;
+                Manager.GameData.IdToObjectType.TryGetValue(petSkin, out skinType);
                 if (skinType == 0) { SendError("This egg cannot hatch here yet."); return false; }
                 return UnlockPetSkin(egg, slot, skinType);
             }
+            PetData.Form named = null;
+            if (petId != null)
+            {
+                ushort petType;
+                if (!Manager.GameData.IdToObjectType.TryGetValue(petId, out petType) || !Pets.Forms.TryGetValue(petType, out named))
+                { SendError("This egg cannot hatch here yet."); return false; }
+            }
             var yard = Owner as PetYard;
             if (yard == null) { SendError("You have to be in the pet yard to use this item"); return false; }
-            int rarity = PetData.EggRarity(e);
+            int rarity = named != null ? Math.Max(0, Array.IndexOf(PetData.Rarities, named.Rarity)) : PetData.EggRarity(e);
             if (!PetRules.CanHatch(yard.Type, rarity)) { SendError("Upgrade your pet yard first!"); return false; }
-            string family = e.Element("PetFamily")?.Value;
+            string family = named != null ? named.Family : e.Element("PetFamily")?.Value;
             if (string.IsNullOrEmpty(family))
             {
                 var families = Pets.HatchableFamilies(rarity);
                 family = families.Count == 0 ? "" : families[petRand.Next(families.Count)];
             }
-            var forms = Pets.Hatchable(family, rarity);
+            var forms = named != null ? new System.Collections.Generic.List<PetData.Form> { named } : Pets.Hatchable(family, rarity);
             if (forms.Count == 0) { SendError("This egg cannot hatch here yet."); return false; }
             int accId = AccountId;
 
@@ -177,4 +182,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

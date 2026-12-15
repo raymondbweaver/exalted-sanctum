@@ -1364,6 +1364,11 @@ namespace wServer.logic
             .Init("Sanguine Ooze Puddle",
                 new State(new OozePuddle(1.25, 10, 0.75, 25, 200, 25, ConditionEffectIndex.Slowed, 3000, 7270))
             )
+            .Init("New Scout Colony",
+                new State(
+                    new SpawnOnDeath("Parasite Chambers Portal", 1.0)
+                    )
+            )
             .Init("Sanguine Hound",
                 new State(
                     new SpawnOnDeath("The Crawling Depths", PortalMinion),
@@ -1732,4 +1737,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

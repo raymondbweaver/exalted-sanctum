@@ -133,14 +133,16 @@ namespace ExaltedSanctum.Protocol
             return false;
         }
 
+        public const long LeftDays = 86400, LeftHours = 3600;
+
         public static string Left(long seconds)
         {
             if (seconds < 0) return "until the end of the season";
-            if (seconds >= 86400) return (seconds / 86400) + "d " + (seconds % 86400 / 3600) + "h";
-            if (seconds >= 3600) return (seconds / 3600) + "h " + (seconds % 3600 / 60) + "m";
-            if (seconds >= 60) return (seconds / 60) + "m " + (seconds % 60) + "s";
-            return seconds + "s";
+            long d = seconds / 86400, h = seconds % 86400 / 3600, m = seconds % 3600 / 60;
+            if (seconds >= LeftDays) return d + "d" + (h == 0 && m == 0 ? "" : " " + h + "h");
+            if (seconds >= LeftHours) return (seconds / 3600) + "h" + (m == 0 ? "" : " " + m + "m");
+            return Math.Max(1, seconds / 60) + "m";
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

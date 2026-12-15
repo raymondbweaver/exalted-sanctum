@@ -79,7 +79,7 @@ namespace ExaltedSanctum.Game
             c.Add(K("Autofire Toggle", Act.Autofire)); c.Add(K("Attack", Act.Attack)); c.Add(K("Use Special Ability", Act.Ability));
             c.Add(K("Control Summons", Act.ControlSummons));
             c.Add(K("Interact/Buy", Act.Interact));
-            c.Add(Lacking(K("Contextual Interaction", Act.ContextualInteraction)));
+            c.Add(K("Contextual Interaction", Act.ContextualInteraction));
             c.Add(K("Escape To Nexus", Act.EscapeNexus));
             c.Add(K("Switch Tabs", Act.SwitchTabs));
             c.Add(K("Toggle HP Bars", Act.ToggleHpBars)); c.Add(K("Toggle Log Display", Act.ToggleLog));
@@ -120,7 +120,7 @@ namespace ExaltedSanctum.Game
             g.Add(T("Switch item to/from backpack", "switchBackpack", false));
             g.Add(Lacking(T("Pause Autofire during Sneak", "sneakAutofirePause", false)));
             g.Add(T("Show item set-based skins", WorldView.SetSkinsOption, true));
-            g.Add(Lacking(T("Always Show Items in Loot Bags", "showLootBagItems", false)));
+            g.Add(T("Always Show Items in Loot Bags", GameClient.ShowLootBagItemsOption, false));
             var shift = S("Additional Shift when Camera is Off-Center", "additionalCameraOffset", -6, 6, 0); shift.Suffix = "x"; g.Add(Lacking(shift));
             g.Add(Lacking(T("Show MP bar on player", "displayManaBar", false)));
             g.Add(H("Opacity"));
@@ -218,4 +218,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

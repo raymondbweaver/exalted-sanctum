@@ -1167,6 +1167,7 @@
   <Object type="0x0890" id="Mad Lab Portal">
     <DisplayId>Mad Lab</DisplayId>
     <Class>Portal</Class>
+    <DungeonPortal />
     <IntergamePortal />
     <DungeonName>Mad Lab</DungeonName>
     <Texture>
@@ -1279,4 +1280,4 @@
   </Object>
 
 </Objects>
-<!-- Last modified by raymond at 9:22 AM EST December 13th, 2026 -->
+<!-- Last modified by raymond at 7:59 PM EST December 14th, 2026 -->

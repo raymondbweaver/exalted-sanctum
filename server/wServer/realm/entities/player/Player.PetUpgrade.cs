@@ -213,7 +213,7 @@ namespace wServer.realm.entities
                 if (other == ActivePet)
                 {
                     RemoveActivePet();
-                    Client.SendPacket(new ActivePetPacket { InstanceId = 0 });
+                    Client.SendPacket(new ActivePetPacket { InstanceId = -1 });
                 }
                 else yard.TakePet(otherRec);
                 Client.SendPacket(new DeletePetPacket { PetId = otherRec });
@@ -388,4 +388,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

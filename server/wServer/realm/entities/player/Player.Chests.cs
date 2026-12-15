@@ -69,6 +69,11 @@ namespace wServer.realm.entities
                     SendError("You must move it to your inventory first.");
                     return false;
                 }
+                ReturnHeldChest();
+                heldChest = item; heldChestData = Inventory.Data[slot]; heldChestSlot = slot;
+                Inventory[slot] = null;
+                Inventory.Data[slot] = null;
+                UpdateCount++;
                 Client.SendPacket(Contents(item, def));
                 return false;
             }
@@ -115,13 +120,40 @@ namespace wServer.realm.entities
 
         private IContainer chestUseContainer;
 
+        private Item heldChest;
+        private ItemData heldChestData;
+        private int heldChestSlot = -1;
+
+        private void ReturnHeldChest()
+        {
+            if (heldChest == null) return;
+            var item = heldChest;
+            heldChest = null;
+            GiveOrGift(item, heldChestData, heldChestSlot);
+        }
+
+        private void SaveHeldChest(db.Char chr)
+        {
+            if (heldChest == null) return;
+            var equip = chr.Equipment;
+            int at = heldChestSlot >= 0 && heldChestSlot < equip.Length && equip[heldChestSlot] == 0xffff ? heldChestSlot : -1;
+            for (int i = 4; at < 0 && i < equip.Length; i++)
+                if (equip[i] == 0xffff) at = i;
+            if (at < 0) { ReturnHeldChest(); return; }
+            equip[at] = heldChest.ObjectType;
+            chr.Equipment = equip;
+            var data = (ItemData[])chr.EquipData.Clone();
+            data[at] = heldChestData;
+            chr.EquipData = data;
+        }
+
         internal void ConfirmChest(bool confirm, int objectId, int slot, int objectType, int choice)
         {
-            if (!confirm) return;
-            if (objectId != Id || slot < 0 || slot >= Inventory.Length) { ChestRefused("slot"); return; }
-            var item = Inventory[slot];
+            if (!confirm) { ReturnHeldChest(); return; }
+            if (heldChest == null || objectId != Id || slot != heldChestSlot) { ChestRefused("slot"); return; }
+            var item = heldChest;
             ChestDef def;
-            if (item == null || item.ObjectType != objectType || !ChestDefs.TryGetValue(item.ObjectId, out def) || !def.Complete ||
+            if (item.ObjectType != objectType || !ChestDefs.TryGetValue(item.ObjectId, out def) || !def.Complete ||
                 def.Items.Count == 0 || !Previewed(item, def) ||
                 !item.ActivateEffects.Any(e => e.Effect == ActivateEffects.OpenChest || e.Effect == ActivateEffects.MysteryDyes))
             {
@@ -137,20 +169,20 @@ namespace wServer.realm.entities
             else if (def.Kind == "all") gives = def.Items.ToList();
             else gives = new List<Item> { Roll(def) };
             var free = new List<int>();
-            for (int i = 4; i < Inventory.Length && free.Count < gives.Count - 1; i++)
+            if (Inventory[slot] == null) free.Add(slot);
+            for (int i = 4; i < Inventory.Length && free.Count < gives.Count; i++)
                 if (i != slot && Inventory[i] == null) free.Add(i);
-            if (free.Count < gives.Count - 1)
+            if (free.Count < gives.Count)
             {
                 SendError("Your inventory is full.");
                 ChestRefused("full");
                 return;
             }
-            Inventory[slot] = gives[0];
-            Inventory.Data[slot] = ChestRarity(gives[0], def);
-            for (int i = 1; i < gives.Count; i++)
+            heldChest = null;
+            for (int i = 0; i < gives.Count; i++)
             {
-                Inventory[free[i - 1]] = gives[i];
-                Inventory.Data[free[i - 1]] = ChestRarity(gives[i], def);
+                Inventory[free[i]] = gives[i];
+                Inventory.Data[free[i]] = ChestRarity(gives[i], def);
             }
             UpdateCount++;
             Client.SendPacket(new ChestResultPacket { Items = gives.Select(g => (int)g.ObjectType).ToArray() });
@@ -166,8 +198,9 @@ namespace wServer.realm.entities
         private void ChestRefused(string why)
         {
             log.InfoFormat("ChestConfirm from {0} refused: {1}", Name, why);
+            ReturnHeldChest();
             ResendSlots(this);
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

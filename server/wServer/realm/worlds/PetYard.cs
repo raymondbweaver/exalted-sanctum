@@ -12,6 +12,7 @@ namespace wServer.realm.worlds
 {
     public class PetYard : World
     {
+        public override bool IsPrivate { get { return true; } }
         private static readonly ILog log = LogManager.GetLogger(typeof(PetYard));
         public const string MAP = "wServer.realm.worlds.petyard.jm";
         private const string LevelMap = "wServer.realm.worlds.petyard{0}.jm";
@@ -166,4 +167,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

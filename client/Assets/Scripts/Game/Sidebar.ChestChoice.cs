@@ -8,6 +8,7 @@ namespace ExaltedSanctum.Game
     {
         private ChestContentsPacket chestOpen;
         private int chestSlot = -1;
+        private int chestUsedSlot = -1, chestUsedType = -1;
         private int chestPicked;
         private float chestScroll;
         private int[] chestDrops;
@@ -20,7 +21,7 @@ namespace ExaltedSanctum.Game
             chestKnown[p.ObjectType] = p;
             if (asked || p.Items.Length == 0) return;
             var me = host.Me;
-            int slot = me == null ? -1 : OwnSlotHolding(me, p.ObjectType);
+            int slot = chestUsedType == p.ObjectType && chestUsedSlot >= 4 ? chestUsedSlot : me == null ? -1 : OwnSlotHolding(me, p.ObjectType);
             if (slot < 0) return;
             chestOpen = p;
             chestSlot = slot;
@@ -56,7 +57,7 @@ namespace ExaltedSanctum.Game
             var p = chestOpen;
             if (p == null) return;
             var me = host.Me;
-            if (me == null || SlotItem(me, chestSlot) != p.ObjectType) { chestOpen = null; return; }
+            if (me == null) { chestOpen = null; return; }
             var e = Event.current;
             if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape) { CancelChest(); e.Use(); return; }
             var saved = GUI.matrix;
@@ -159,4 +160,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

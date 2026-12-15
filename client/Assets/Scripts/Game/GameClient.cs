@@ -1004,7 +1004,7 @@ namespace ExaltedSanctum.Game
                 case EnchantResultPacket er: sidebar.SetEnchantResult(er); break;
                 case KeyRefineResultPacket kr: sidebar.SetKeyRefineResult(kr); break;
                 case HatchPetPacket hp: sidebar.OnHatchPet(hp); break;
-                case ActivePetPacket ap: sidebar.ActivePetId = ap.InstanceId; break;
+                case ActivePetPacket ap: sidebar.OnActivePet(ap.InstanceId); break;
                 case PetYardUpdatePacket py: sidebar.OnPetYardUpdate(py); break;
                 case QuestFetchResponsePacket qf: sidebar.OnQuestFetch(qf); break;
                 case QuestRedeemResponsePacket qr: sidebar.OnQuestRedeem(qr); break;
@@ -2162,6 +2162,7 @@ namespace ExaltedSanctum.Game
             if (Options.Bool("playerNames", true) && !Options.Bool("hidePlayers", false)) DrawPlayerNames();
             FrameLog.Site("names:players");
             DrawPortalNames();
+            DrawHoverLabels();
             FrameLog.Site("names:portals");
             if (Options.Bool("bubbles", true)) DrawBubbles();
             DrawEmoteWheel();
@@ -2486,4 +2487,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

@@ -19,7 +19,7 @@ namespace wServer.realm.entities
         {
             var time = Manager.Logic.globalTime;
             var from = attacker != null && attacker != this ? attacker : null;
-            float angle = from != null ? (float)Math.Atan2(from.Y - Y, from.X - X) : 0f;
+            float angle = from != null && from.Owner != null ? (float)Math.Atan2(from.Y - Y, from.X - X) : 0f;
             procDamage = damage;
             try { RunProcs(time, "OnPlayerHitActivate", new Position { X = X, Y = Y }, angle, from); }
             finally { procDamage = int.MaxValue; }
@@ -108,4 +108,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:59 PM EST December 14th, 2026

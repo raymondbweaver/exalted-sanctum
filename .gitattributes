@@ -3,6 +3,13 @@
 
 *.cs diff=csharp
 
+# Notes every side session appends to: two branches' additions are both kept by git's union merge (ours, then theirs, line by
+# line, no conflict). scripts\batch-report.ps1 says which branch rewrote a line instead of appending.
+HANDOFF.md merge=union
+docs/lessons/*.md merge=union
+docs/TESTING.md merge=union
+docs/reference/exalt-reference-notes.md merge=union
+
 # Binary game data and assets: never touch line endings, never try to diff.
 *.png binary
 *.jpg binary
