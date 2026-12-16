@@ -237,7 +237,7 @@ namespace wServer.realm.worlds
         private string LayMap()
         {
             Cut();
-            int seed = OrderPick >= 0 ? OrderPick : new Random().Next();
+            int seed = OrderPick >= 0 ? OrderPick : wServer.logic.Behavior.Random.Next();
             List<Placed> chain = null;
             if (OrderPick != -2)
                 for (int attempt = 0; attempt < 20 && chain == null; attempt++) chain = Chain(new Random(seed + attempt * 7919), null);
@@ -294,4 +294,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 8:44 PM EST December 15th, 2026
