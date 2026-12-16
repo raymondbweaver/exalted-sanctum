@@ -248,6 +248,9 @@ namespace wServer.networking.handlers
                         case 0xb217:
                             world = new LairOfDraconis();
                             break;
+                        case 0x9cfd:
+                            world = new IceCitadel();
+                            break;
                         case 0x074b:
                             world = new HauntedCemetery();
                             break;
@@ -375,4 +378,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 7:34 PM EST December 15th, 2026

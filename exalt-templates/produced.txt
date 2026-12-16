@@ -274,6 +274,8 @@ client/Assets/StreamingAssets/Sheets/highTechTerrorChars8x8Embed_.png
 client/Assets/StreamingAssets/Sheets/highTechTerrorObjects16x16Embed_.png
 client/Assets/StreamingAssets/Sheets/highTechTerrorObjects8x8Embed_.png
 client/Assets/StreamingAssets/Sheets/iceCitadelChars16x16Embed_.png
+client/Assets/StreamingAssets/Sheets/iceCitadelChars32x32Embed_.png
+client/Assets/StreamingAssets/Sheets/iceCitadelChars8x8Embed_.png
 client/Assets/StreamingAssets/Sheets/iceCitadelObjects16x16Embed_.png
 client/Assets/StreamingAssets/Sheets/iceCitadelObjects32x32Embed_.png
 client/Assets/StreamingAssets/Sheets/iceCitadelObjects8x8Big16Embed_.png
@@ -641,6 +643,10 @@ client/Assets/StreamingAssets/UI/Menus/options_arrow.png
 client/Assets/StreamingAssets/UI/Menus/options_field_01.png
 client/Assets/StreamingAssets/UI/Menus/options_field_02.png
 client/Assets/StreamingAssets/UI/Menus/options_volume_slider.png
+client/Assets/StreamingAssets/UI/Menus/petYard_Divine.png
+client/Assets/StreamingAssets/UI/Menus/petYard_Legendary.png
+client/Assets/StreamingAssets/UI/Menus/petYard_Rare.png
+client/Assets/StreamingAssets/UI/Menus/petYard_Uncommon.png
 client/Assets/StreamingAssets/UI/Menus/popup frame.png
 client/Assets/StreamingAssets/UI/Menus/popup frame_mask.png
 client/Assets/StreamingAssets/UI/Menus/popup_back_bottom.png
@@ -1228,6 +1234,8 @@ server/db/data/exalt_hidden_interregnum_objects.xml
 server/db/data/exalt_hive_ground.xml
 server/db/data/exalt_hive_objects.xml
 server/db/data/exalt_ice_sculptor_objects.xml
+server/db/data/exalt_icecitadel_ground.xml
+server/db/data/exalt_icecitadel_objects.xml
 server/db/data/exalt_infernal_abyss_ground.xml
 server/db/data/exalt_infernal_abyss_objects.xml
 server/db/data/exalt_inner_workings_ground.xml
@@ -1516,6 +1524,8 @@ client/Assets/StreamingAssets/Data/exalt_hidden_interregnum_objects.xml
 client/Assets/StreamingAssets/Data/exalt_hive_ground.xml
 client/Assets/StreamingAssets/Data/exalt_hive_objects.xml
 client/Assets/StreamingAssets/Data/exalt_ice_sculptor_objects.xml
+client/Assets/StreamingAssets/Data/exalt_icecitadel_ground.xml
+client/Assets/StreamingAssets/Data/exalt_icecitadel_objects.xml
 client/Assets/StreamingAssets/Data/exalt_infernal_abyss_ground.xml
 client/Assets/StreamingAssets/Data/exalt_infernal_abyss_objects.xml
 client/Assets/StreamingAssets/Data/exalt_inner_workings_ground.xml

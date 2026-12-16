@@ -85,7 +85,9 @@ namespace wServer.realm.entities
             int next = yard.Type + 1;
             int price = PetRules.YardUpgradeCost(next, fame);
             System.Xml.Linq.XElement e;
-            if (yard.Caretaker != null && Manager.GameData.ObjectTypeToElement.TryGetValue(yard.Caretaker.ObjectType, out e))
+            ushort upgrader;
+            if (Manager.GameData.IdToObjectType.TryGetValue("Yard Upgrader " + yard.Type, out upgrader) &&
+                Manager.GameData.ObjectTypeToElement.TryGetValue(upgrader, out e))
             {
                 int v;
                 if (int.TryParse((string)e.Element(fame ? "Fame" : "Price"), out v)) price = v;
@@ -97,7 +99,7 @@ namespace wServer.realm.entities
                 Client.QueueDatabaseOperation(db => db.SetPetYardType(accId, next));
                 yard.Upgraded(next);
                 SendPetYard();
-                PetDone(PetRules.UpgradeYard, 0, "Your Pet Yard is now " + PetData.Rarities[next - 1] + ".");
+                PetDone(PetRules.UpgradeYard, 0, "Your Pet Yard is now " + PetData.Rarities[next - 1] + ".", false);
             });
         }
 
@@ -336,7 +338,7 @@ namespace wServer.realm.entities
                 var yard = Owner as PetYard;
                 if (yard != null)
                 {
-                    yard.Upgraded(type);
+                    yard.SetTypeByAdmin(type);
                     SendPetYard();
                 }
                 return "Pet Yard type " + type;
@@ -388,4 +390,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 7:34 PM EST December 15th, 2026

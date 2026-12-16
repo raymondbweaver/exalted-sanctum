@@ -17,6 +17,7 @@ namespace wServer.realm.worlds
         public const string MAP = "wServer.realm.worlds.petyard.jm";
         private const string LevelMap = "wServer.realm.worlds.petyard{0}.jm";
         private const int CaretakerDX = -1, ConsoleDX = 3, StandDY = -3;
+        private const int DivineCaretakerDX = 0, DivineConsoleDX = 4, DivineStandDY = -4;
         private int CaretakerX, CaretakerY, ConsoleX, ConsoleY;
         private const string ConsoleObject = "Pet Upgrader", TerminalObject = "Pet Upgrader Terminal";
 
@@ -84,8 +85,9 @@ namespace wServer.realm.worlds
             Manager.GameData.IdToObjectType.TryGetValue("Portal to Nexus", out portal);
             var exit = StaticObjects.Values.FirstOrDefault(o => o.ObjectType == portal);
             var from = exit != null ? new IntPoint((int)exit.X, (int)exit.Y) : new IntPoint(Map.Width / 2, Map.Height / 2);
-            CaretakerX = from.X + CaretakerDX; ConsoleX = from.X + ConsoleDX;
-            CaretakerY = ConsoleY = from.Y + StandDY;
+            bool divine = Type == PetRules.MaxYardType;
+            CaretakerX = from.X + (divine ? DivineCaretakerDX : CaretakerDX); ConsoleX = from.X + (divine ? DivineConsoleDX : ConsoleDX);
+            CaretakerY = ConsoleY = from.Y + (divine ? DivineStandDY : StandDY);
             var seen = new HashSet<IntPoint> { from };
             var open = new Queue<IntPoint>();
             open.Enqueue(from);
@@ -120,6 +122,11 @@ namespace wServer.realm.worlds
         }
 
         public void Upgraded(int type)
+        {
+            Type = type;
+        }
+
+        public void SetTypeByAdmin(int type)
         {
             Type = type;
             PlaceCaretaker();
@@ -167,4 +174,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 7:34 PM EST December 15th, 2026

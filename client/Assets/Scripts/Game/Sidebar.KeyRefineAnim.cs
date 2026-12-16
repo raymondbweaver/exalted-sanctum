@@ -8,6 +8,9 @@ namespace ExaltedSanctum.Game
         internal const float RefineOpenSeconds = 2f / 15f, RefineConfirmOpenSeconds = 3f / 15f, RefineHoldSeconds = 0.6f, RefineOutlineSeconds = 0.5f,
             RefineFlashAfter = 1.6f, RefineFlashFrameSeconds = 1f / 15f, RefineLockSeconds = 0.41666666f, RefineLockAlpha = 0.21568628f;
         private static readonly float[] RefineFlashAlpha = { 0.67f, 1f, 0.5f };
+        internal const float RefineRaysSeconds = 2.5f, RefineShinePeriod = 6.6f, RefineShineFirst = 0.37f, RefineShineSeconds = 2.2f;
+        private const float RefineShineSpeed = 1.2f, RefineShineAlpha = 0.85f;
+        private static float RefineFlashEnd { get { return RefineFlashAfter + RefineFlashAlpha.Length * RefineFlashFrameSeconds; } }
 
         private float refineOpenedAt = -100f, refineConfirmAt = -100f, refineAnswerAt = -100f;
         private byte refineSentAction;
@@ -56,9 +59,111 @@ namespace ExaltedSanctum.Game
             float t = RefineSince(refineAnswerAt) - RefineHoldSeconds;
             Color hi;
             if (refineSending || t < 0f || t >= RefineFlashAfter - RefineHoldSeconds || !GradeHighlight(RefineList().Grade, out hi)) return;
-            hi.a = Mathf.Clamp01(t / RefineOutlineSeconds);
-            AtlasDraw(star, "16x16 Dungeon Modifier Star Border UI Large outlines 2", hi, false);
-            AtlasDraw(star, "16x16 Dungeon Modifier Star Border UI Large outlines", hi, false);
+            float turned = Mathf.Clamp01(t / RefineOutlineSeconds);
+            AtlasDrawTurned(star, "16x16 Dungeon Modifier Star Border UI Large outlines 2", hi, turned);
+            AtlasDrawTurned(star, "16x16 Dungeon Modifier Star Border UI Large outlines", hi, turned);
+        }
+
+        private static void AtlasDrawTurned(Rect r, string name, Color tint, float turned)
+        {
+            if (turned >= 1f) { AtlasDraw(r, name, tint, false); return; }
+            var sp = ExaltedSanctum.UI.UiAtlas.Get(name);
+            if (sp == null || turned <= 0f) return;
+            var t = sp.texture;
+            var tr = sp.textureRect;
+            var px = MenuUi.Px(r);
+            var old = GUI.color; GUI.color = old * tint;
+            const int n = 48;
+            for (int row = 0; row < n; row++)
+            {
+                int from = -1;
+                for (int col = 0; col <= n; col++)
+                {
+                    bool lit = col < n && RefineTurnOf((col + 0.5f) / n, (row + 0.5f) / n) <= turned;
+                    if (lit && from < 0) from = col;
+                    if (lit || from < 0) continue;
+                    float u0 = from / (float)n, u1 = col / (float)n, v0 = row / (float)n, v1 = (row + 1) / (float)n;
+                    GuiBatch.DrawTextureWithTexCoords(new Rect(px.x + u0 * px.width, px.y + v0 * px.height, (u1 - u0) * px.width, px.height / n), t,
+                        new Rect((tr.x + u0 * tr.width) / t.width, (tr.yMax - v1 * tr.height) / t.height, (u1 - u0) * tr.width / t.width, tr.height / n / t.height));
+                    from = -1;
+                }
+            }
+            GUI.color = old;
+        }
+
+        internal static float RefineTurnOf(float x, float y)
+        {
+            float a = Mathf.Atan2(x - 0.5f, 0.5f - y) / (2f * Mathf.PI);
+            return a < 0f ? a + 1f : a;
+        }
+
+        private float RefineRaysAlpha()
+        {
+            float t = RefineSince(refineAnswerAt) - RefineFlashEnd;
+            if (refineSending || refineSentAction != KeyRefine.Upgrade || t < 0f || t >= RefineRaysSeconds) return 0f;
+            return 1f - t / RefineRaysSeconds;
+        }
+
+        private void DrawRefineRays(float cx, float cy)
+        {
+            float a = RefineRaysAlpha();
+            Color hi;
+            if (a <= 0f || !GradeHighlight(RefineList().Grade, out hi)) return;
+            hi.a = a;
+            AtlasDraw(new Rect(cx - 90f, cy - 90f, 180f, 180f), "animation_spiral", hi, false);
+        }
+
+        private float RefineShineTime()
+        {
+            if (RefineBusy) return -1f;
+            float since = refineAnswerAt > refineOpenedAt ? RefineSince(refineAnswerAt) - RefineFlashEnd : RefineSince(refineOpenedAt);
+            since -= RefineShineFirst;
+            if (since < 0f) return -1f;
+            float t = since % RefineShinePeriod;
+            return t < RefineShineSeconds ? t : -1f;
+        }
+
+        private Sprite shineSource;
+        private Color[] shinePixels;
+        private Color32[] shineOut;
+        private Texture2D shineTex;
+
+        private void DrawRefineShine(Rect icon, string grade)
+        {
+            float t = RefineShineTime();
+            Color hi;
+            if (t < 0f || Event.current.type != EventType.Repaint || !GradeHighlight(grade, out hi)) return;
+            ObjectInfo info;
+            if (!data.Objects.TryGetValue(refineItem, out info)) return;
+            var sp = sheets.Picture(info);
+            if (sp == null) return;
+            int w = sp.texture.width, h = sp.texture.height;
+            const int fine = 8;
+            if (sp != shineSource || shineTex == null)
+            {
+                shineSource = sp;
+                shinePixels = sp.texture.GetPixels();
+                shineOut = new Color32[w * fine * h * fine];
+                if (shineTex != null) Object.Destroy(shineTex);
+                shineTex = new Texture2D(w * fine, h * fine, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            }
+            float most = Mathf.Max(hi.r, Mathf.Max(hi.g, hi.b));
+            Color32 c = Color.Lerp(new Color(hi.r / most, hi.g / most, hi.b / most), Color.white, 0.2f);
+            c.a = (byte)(255f * RefineShineAlpha);
+            var clear = new Color32(c.r, c.g, c.b, 0);
+            float lead = -1f + RefineShineSpeed * t;
+            for (int y = 0; y < h * fine; y++)
+                for (int x = 0; x < w * fine; x++)
+                {
+                    float u = (x + 0.5f) / (w * fine) - (1f - (y + 0.5f) / (h * fine));
+                    float back = lead - u;
+                    bool on = shinePixels[y / fine * w + x / fine].a > 0.001f && ((back >= 0f && back < 0.26f) || (back >= 0.355f && back < 0.62f));
+                    shineOut[y * w * fine + x] = on ? c : clear;
+                }
+            shineTex.SetPixels32(shineOut);
+            shineTex.Apply(false, false);
+            var pic = new Rect(icon.x + 3f, icon.y + 3f, icon.width - 6f, icon.height - 6f);
+            GuiBatch.DrawTexture(pic, shineTex, ScaleMode.ScaleToFit);
         }
 
         private float RefineLockAlphaOf(int i, bool locked)
@@ -121,4 +226,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 7:34 PM EST December 15th, 2026

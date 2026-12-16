@@ -1,6 +1,6 @@
 {
  "build": "4cacd81d3",
- "made": "2026-12-14",
+ "made": "2026-12-15",
  "pictures": {
   "files": {
    "client/Assets/StreamingAssets/Sheets/RRProjectiles8x8Embed_.png": {
@@ -2296,6 +2296,30 @@
     ],
     "match": "pixels",
     "sha1": "30d507d0f47bd9f2e2378268ff9395f45b2088b0"
+   },
+   "client/Assets/StreamingAssets/Sheets/iceCitadelChars32x32Embed_.png": {
+    "kind": "chars",
+    "source": "iceCitadelChars32x32",
+    "part": null,
+    "centre": false,
+    "grid": [
+     32,
+     32
+    ],
+    "match": "bytes",
+    "sha1": "b5a7b9e2a45276b1122e2f23640ead7c95d945c3"
+   },
+   "client/Assets/StreamingAssets/Sheets/iceCitadelChars8x8Embed_.png": {
+    "kind": "chars",
+    "source": "iceCitadelChars8x8",
+    "part": null,
+    "centre": false,
+    "grid": [
+     8,
+     8
+    ],
+    "match": "pixels",
+    "sha1": "25a9f945af007d80ef7bba4056d3221372a3c645"
    },
    "client/Assets/StreamingAssets/Sheets/iceCitadelObjects16x16Embed_.png": {
     "kind": "sheet",
@@ -7094,6 +7118,30 @@
     "match": "bytes",
     "sha1": "36de7d4d6faf17697c1735960d61ca0ead374aea"
    },
+   "client/Assets/StreamingAssets/UI/Menus/petYard_Divine.png": {
+    "kind": "sprite",
+    "name": "petYard_Divine",
+    "match": "pixels",
+    "sha1": "1df8240866134610a4ada2d0d8c515c76a4116ce"
+   },
+   "client/Assets/StreamingAssets/UI/Menus/petYard_Legendary.png": {
+    "kind": "sprite",
+    "name": "petYard_Legendary",
+    "match": "pixels",
+    "sha1": "cea097801c647c788ca7301a79eae9f92f6a323b"
+   },
+   "client/Assets/StreamingAssets/UI/Menus/petYard_Rare.png": {
+    "kind": "sprite",
+    "name": "petYard_Rare",
+    "match": "pixels",
+    "sha1": "7b5f32cd3d311cb7796d07654a43e47ed06b3e2b"
+   },
+   "client/Assets/StreamingAssets/UI/Menus/petYard_Uncommon.png": {
+    "kind": "sprite",
+    "name": "petYard_Uncommon",
+    "match": "pixels",
+    "sha1": "81c5143de9a74a2e33cd1b46ba89b2490c6924ab"
+   },
    "client/Assets/StreamingAssets/UI/Menus/popup frame.png": {
     "kind": "sprite",
     "name": "popup frame",
@@ -10416,11 +10464,11 @@
   ]
  },
  "data": {
-  "entries": 43657,
-  "from_client": 42834,
-  "overrides": 823,
-  "lines_from_client": 620689,
-  "lines_override": 19220,
+  "entries": 43929,
+  "from_client": 43099,
+  "overrides": 830,
+  "lines_from_client": 626821,
+  "lines_override": 21909,
   "files": [
    {
     "name": "exalt_abyss_ground.xml",
@@ -11240,6 +11288,24 @@
     "overrides": 0,
     "lines_from_client": 303,
     "lines_override": 0
+   },
+   {
+    "name": "exalt_icecitadel_ground.xml",
+    "profile": "data/indent",
+    "entries": 39,
+    "from_client": 39,
+    "overrides": 0,
+    "lines_from_client": 940,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_icecitadel_objects.xml",
+    "profile": "data/indent",
+    "entries": 233,
+    "from_client": 226,
+    "overrides": 7,
+    "lines_from_client": 5192,
+    "lines_override": 2689
    },
    {
     "name": "exalt_infernal_abyss_ground.xml",

@@ -374,6 +374,8 @@ namespace wServer.realm.entities
 
             if (Owner is worlds.IUnderwater)
                 stats[StatsType.OxygenBar] = StatBox.Int(OxygenBar);
+            if (Owner is worlds.IceCitadel)
+                stats[StatsType.Blizzard] = StatBox.Int(Blizzard);
 
             stats[StatsType.HPBoost] = StatBox.Int(Boost[0]);
             stats[StatsType.MPBoost] = StatBox.Int(Boost[1]);
@@ -944,6 +946,7 @@ namespace wServer.realm.entities
             {
                 log.InfoFormat("Character died: {0} level {1} fame {2}, killed by {3}", client.Describe(), Level, Fame, killer);
                 client.Character.Dead = true;
+                heldChest = null;
                 SaveToCharacter();
                 var acc = client.Account;
                 var dead = client.Character.Snapshot();
@@ -976,4 +979,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 7:34 PM EST December 15th, 2026

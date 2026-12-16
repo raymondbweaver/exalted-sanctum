@@ -11000,5 +11000,30 @@
         "sheetH":  54,
         "facing":  "right",
         "walkFrames":  3
+    },
+    {
+        "name":  "iceCitadelChars8x8",
+        "file":  "iceCitadelChars8x8Embed_.png",
+        "mask":  null,
+        "cellW":  8,
+        "cellH":  8,
+        "kind":  "char",
+        "sheetW":  56,
+        "sheetH":  8,
+        "facing":  "right",
+        "walkFrames":  3
+    },
+    {
+        "name":  "iceCitadelChars32x32",
+        "file":  "iceCitadelChars32x32Embed_.png",
+        "mask":  null,
+        "cellW":  32,
+        "cellH":  32,
+        "kind":  "char",
+        "sheetW":  224,
+        "sheetH":  32,
+        "facing":  "right",
+        "walkFrames":  3,
+        "standSteps":  [20]
     }
 ]

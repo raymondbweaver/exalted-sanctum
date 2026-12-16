@@ -11,11 +11,13 @@ namespace wServer.logic.behaviors
     internal class KswTurret : Behavior
     {
         private readonly int periodMs, fireMs;
+        private readonly bool pairs;
 
-        public KswTurret(int periodMs, int fireMs)
+        public KswTurret(int periodMs, int fireMs, bool pairs = false)
         {
             this.periodMs = periodMs;
             this.fireMs = fireMs;
+            this.pairs = pairs;
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -27,8 +29,32 @@ namespace wServer.logic.behaviors
             long slot = (long)Math.Floor(t / 200);
             if (state != null && (long)state == slot) return;
             state = slot;
-            if (((t % periodMs) + periodMs) % periodMs < fireMs)
+            if (((t % periodMs) + periodMs) % periodMs >= fireMs) return;
+            if (!pairs || slot % 2 == 0)
+            {
                 LibraryShots.Fire(host, 0, host.X, host.Y, aim.Angle, time);
+                return;
+            }
+            double rad = aim.Angle * Math.PI / 180, ox = -Math.Sin(rad) * 0.5, oy = Math.Cos(rad) * 0.5;
+            LibraryShots.Fire(host, 0, host.X + ox, host.Y + oy, aim.Angle, time);
+            LibraryShots.Fire(host, 0, host.X - ox, host.Y - oy, aim.Angle, time);
+        }
+    }
+
+    internal class KswBoomerangTurret : Behavior
+    {
+        internal const int PeriodMs = 3020;
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            var w = host.Owner as KogboldSteamworks;
+            var aim = w != null ? w.AimOf(host) : null;
+            if (aim == null) return;
+            long slot = (long)Math.Floor((w.Clock - aim.Phase) / PeriodMs);
+            if (state == null) { state = slot; return; }
+            if ((long)state == slot) return;
+            state = slot;
+            LibraryShots.Fire(host, 0, host.X, host.Y, aim.Angle, time);
         }
     }
 
@@ -71,13 +97,13 @@ namespace wServer.logic.behaviors
 
     internal class KswStemwalkerBurst : Behavior
     {
-        private sealed class Burst { public double Clock = -1, Aim; public long Slot = -1; }
+        private sealed class Burst { public double Clock = -1, Aim; public long Slot = -1, Beat = -1; }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             var b = state as Burst ?? new Burst();
             state = b;
-            var p = host.GetNearestEntity(12, null) as Player;
+            var p = host.GetNearestEntity(9, null) as Player;
             if (b.Clock < 0)
             {
                 if (p == null) return;
@@ -87,6 +113,17 @@ namespace wServer.logic.behaviors
             }
             b.Clock += time.thisTickTimes;
             if (b.Clock >= 6100) { b.Clock = -1; return; }
+            if (b.Clock > 2600)
+            {
+                long beat = (long)((b.Clock - 2600) / 400);
+                if (beat != b.Beat && b.Clock <= 5800)
+                {
+                    b.Beat = beat;
+                    SanctuaryBlast.Burst(host.Owner, new Position { X = host.X, Y = host.Y }, 2, 120, ConditionEffectIndex.Nothing, 0, host);
+                }
+                return;
+            }
+            b.Beat = -1;
             if (b.Clock > 2400) return;
             long slot = (long)(b.Clock / 200);
             if (slot == b.Slot) return;
@@ -107,6 +144,8 @@ namespace wServer.logic.behaviors
             if (state != null || host.Owner == null) return;
             state = true;
             Entity ahead = host;
+            var segments = new System.Collections.Generic.List<Entity>();
+            host.StateStorage[KswSerpentHead.SegmentsKey] = segments;
             for (int i = 0; i < 6; i++)
             {
                 var e = Entity.Resolve(host.Manager, i < 5 ? "KSW Steam Serpent Body 1" : "KSW Steam Serpent Tail");
@@ -114,6 +153,7 @@ namespace wServer.logic.behaviors
                 e.Move(host.X, host.Y);
                 e.StateStorage[LeaderKey] = ahead;
                 host.Owner.EnterWorld(e);
+                segments.Add(e);
                 ahead = e;
             }
         }
@@ -153,7 +193,7 @@ namespace wServer.logic.behaviors
             s.Cool -= time.thisTickTimes;
             if (s.Cool > 0) return;
             s.Cool = everyMs;
-            if (host.GetNearestEntity(12, null) == null) return;
+            if (host.GetNearestEntity(30, null) == null) return;
             double middle = tail ? Random.Next(12) * 30 : s.Heading + 90;
             LibraryShots.Fire(host, 0, host.X, host.Y, middle, time, 2, 180);
         }
@@ -178,75 +218,109 @@ namespace wServer.logic.behaviors
 
     internal class KswBattlesmith : Behavior
     {
-        internal const int CycleMs = 7600;
-        private static readonly int[] RingAt = { 2800, 4400, 6000 };
+        internal const int RingsFromMs = 800, RingEveryMs = 1610, GuardMs = 1000;
+        internal const double RingsAt = 0.33, AimRange = 6;
         private static readonly int[][] Diagonals = { new[] { 3, 158 }, new[] { 3, 202 }, new[] { 4, 149 }, new[] { 4, 211 }, new[] { 5, 141 }, new[] { 5, 219 }, new[] { 6, 225 } };
         private static readonly int[][] Axes = { new[] { 7, 203 }, new[] { 7, 247 }, new[] { 8, 194 }, new[] { 8, 256 }, new[] { 9, 186 }, new[] { 9, 264 }, new[] { 10, 270 } };
 
-        private sealed class Cycle { public int Clock; }
-
-        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
-        {
-            state = new Cycle();
-        }
+        private sealed class Run { public int Aimed1, Aimed0 = 200, Ringing = -1, NextRing = RingsFromMs, Ring; }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
-            var c = state as Cycle ?? new Cycle();
-            state = c;
-            int from = c.Clock, to = c.Clock + time.thisTickTimes;
-            c.Clock = to % CycleMs;
-            var p = host.GetNearestEntity(12, null) as Player;
-            double aim = p == null ? 0 : Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
-            for (int at = 0; at < CycleMs * 2; at += 200)
+            var r = state as Run ?? new Run();
+            state = r;
+            var enemy = host as Enemy;
+            if (r.Ringing < 0 && enemy != null && enemy.MaxHP > 0 && (double)enemy.HP / enemy.MaxHP <= RingsAt)
             {
-                if (at < from || at >= to) continue;
-                int t = at % CycleMs;
-                if (p != null && t <= 1600 && t % 400 == 0) LibraryShots.Fire(host, 1, host.X, host.Y, aim, time, 1, 0, true);
-                if (p != null && (t == 200 || t == 800 || t == 1400)) LibraryShots.Fire(host, 0, host.X, host.Y, aim, time, 2, 15, true);
-                int ring = Array.IndexOf(RingAt, t);
-                if (ring >= 0)
-                    foreach (var v in ring == 1 ? Axes : Diagonals) LibraryShots.Fire(host, v[0], host.X, host.Y, v[1], time, 4, 90);
+                r.Ringing = 0;
+                KogboldSteamworks.Hold(host, ConditionEffectIndex.Invulnerable, true);
             }
+            int dt = time.thisTickTimes;
+            if (r.Ringing >= 0)
+            {
+                int was = r.Ringing;
+                r.Ringing += dt;
+                if (was < GuardMs && r.Ringing >= GuardMs) KogboldSteamworks.Hold(host, ConditionEffectIndex.Invulnerable, false);
+                while (r.Ringing >= r.NextRing)
+                {
+                    foreach (var v in r.Ring++ % 2 == 1 ? Axes : Diagonals) LibraryShots.Fire(host, v[0], host.X, host.Y, v[1], time, 4, 90);
+                    r.NextRing += RingEveryMs;
+                }
+                return;
+            }
+            var p = host.GetNearestEntity(AimRange, null);
+            r.Aimed1 -= dt;
+            r.Aimed0 -= dt;
+            double aim = p == null ? 0 : Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
+            if (r.Aimed1 <= 0)
+            {
+                r.Aimed1 += 400;
+                if (p != null) LibraryShots.Fire(host, 1, host.X, host.Y, aim, time, 1, 0, true);
+            }
+            if (r.Aimed0 <= 0)
+            {
+                r.Aimed0 += 600;
+                if (p != null) LibraryShots.Fire(host, 0, host.X, host.Y, aim, time, 2, 15, true);
+            }
+            if (r.Aimed1 < 0) r.Aimed1 = 0;
+            if (r.Aimed0 < 0) r.Aimed0 = 0;
         }
     }
 
     internal class KswWorker : Behavior
     {
-        internal const int CycleMs = 6000, SprayFromMs = 4800;
-        internal const double LineShare = 0.15;
+        internal const int SprayEveryMs = 400, ShootMs = 4800;
+        internal const double LineShare = 0.10, Range = 10;
 
-        private sealed class Cycle { public int Clock; public bool Lined; }
-
-        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
-        {
-            state = new Cycle();
-        }
+        private sealed class Run { public int Spray = -1, Left = -1, Shoot; public bool Lined, Started; }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
-            var c = state as Cycle ?? new Cycle();
-            state = c;
-            int from = c.Clock, to = c.Clock + time.thisTickTimes;
-            c.Clock = to % CycleMs;
-            var p = host.GetNearestEntity(12, null) as Player;
-            double aim = p == null ? 0 : Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
+            var r = state as Run ?? new Run();
+            state = r;
+            var p = host.GetNearestEntity(Range, null) as Player;
+            if (p == null) return;
+            double aim = Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
             var enemy = host as Enemy;
-            if (!c.Lined && p != null && enemy != null && enemy.MaxHP > 0 && enemy.HP < LineShare * enemy.MaxHP)
+            if (!r.Lined && enemy != null && enemy.MaxHP > 0 && enemy.HP < LineShare * enemy.MaxHP)
             {
-                c.Lined = true;
+                r.Lined = true;
+                KogboldSteamworks.Hold(host, ConditionEffectIndex.Armored, true);
+                KogboldSteamworks.Hold(host, ConditionEffectIndex.Speedy, true);
                 for (int id = 1; id <= 7; id++) LibraryShots.Fire(host, id, host.X, host.Y, aim, time, 1, 0, true);
             }
-            for (int at = 0; at < CycleMs * 2; at += 200)
+            int dt = time.thisTickTimes;
+            if (!r.Started)
             {
-                if (at < from || at >= to) continue;
-                int t = at % CycleMs;
-                if (t < SprayFromMs)
+                r.Started = true;
+                r.Left = 1 + Random.Next(9);
+                r.Spray = 0;
+                KogboldSteamworks.Hold(host, ConditionEffectIndex.Dazed, true);
+            }
+            if (r.Left > 0)
+            {
+                r.Spray -= dt;
+                while (r.Spray <= 0 && r.Left > 0)
                 {
-                    if (p != null) LibraryShots.Fire(host, 0, host.X, host.Y, aim, time, 1, 0, true);
-                }
-                else if ((t - SprayFromMs) % 400 == 0)
+                    r.Spray += SprayEveryMs;
+                    r.Left--;
                     for (int id = 9; id <= 12; id++) LibraryShots.Fire(host, id, host.X, host.Y, Random.NextDouble() * 360, time);
+                }
+                if (r.Left == 0)
+                {
+                    KogboldSteamworks.Hold(host, ConditionEffectIndex.Dazed, false);
+                    r.Shoot = 0;
+                }
+                return;
+            }
+            int was = r.Shoot;
+            r.Shoot += dt;
+            if (was / 200 != r.Shoot / 200 || was == 0) LibraryShots.Fire(host, 0, host.X, host.Y, aim, time, 1, 0, true);
+            if (r.Shoot >= ShootMs)
+            {
+                r.Left = 1 + Random.Next(9);
+                r.Spray = 0;
+                KogboldSteamworks.Hold(host, ConditionEffectIndex.Dazed, true);
             }
         }
     }
@@ -254,21 +328,44 @@ namespace wServer.logic.behaviors
     internal class KswMachine : Behavior
     {
         internal const int PhaseMs = 12300;
-        internal static readonly string[] Lines = { "You think you can keep up with me?", "I'll run you down!", "Evasive Manuevers!", "I'll run you down!" };
-        private static readonly int[] Modes = { 0, 1, 2, 1 };
-        internal const int WakeMs = 6230;
+        internal const string Intro = "I will not let you reach the core!";
+        internal static readonly string[] Lines = { "You think you can keep up with me?", "I'll run you down!", "Evasive Manuevers!", "Bot Barrage!", "Spray and Pray!" };
+        internal const int IntroMs = 1210, WakeMs = 6440;
         internal const int LineGuardMs = 200, MarkGuardMs = 4000;
         private static readonly double[] HealthMarks = { 0.8, 0.6, 0.4, 0.2 };
+        internal const int ArmorMs = 600, FirstMissileMs = 400;
+        internal const int SprayMs = 4400;
 
         private sealed class Run
         {
-            public bool Awake;
+            public bool Awake, IntroSaid;
             public double Entered = -1, GuardUntil = double.MaxValue;
             public int Marks;
-            public int Step;
+            public int Mode;
             public double Clock, Dx = -1, Dy = 0.35, Orbit = -1e9;
             public long Slot = -1;
-            public int Volley;
+            public int Volley, Missiles;
+            public double NextMissile;
+            public double SpotX, SpotY, Stood = -1;
+        }
+
+        private static int Pick(KogboldSteamworks w, int now)
+        {
+            if (w.MachinePhases.Count > 0) return w.MachinePhases.Dequeue();
+            if (now < 0) return Random.Next(Lines.Length);
+            int next = Random.Next(Lines.Length - 1);
+            return next >= now ? next + 1 : next;
+        }
+
+        private static void Begin(Run r, int mode)
+        {
+            r.Mode = mode;
+            r.Slot = -1;
+            r.Orbit = -1e9;
+            r.Missiles = 0;
+            r.NextMissile = FirstMissileMs;
+            r.Stood = -1;
+            r.SpotX = double.NaN;
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -284,21 +381,26 @@ namespace wServer.logic.behaviors
                 if (r.Entered < 0 && w.Players.Values.Any(q => q.Owner == w && q.X >= KogboldSteamworks.MachineLeft && q.X <= KogboldSteamworks.MachineRight &&
                     q.Y >= KogboldSteamworks.MachineTop && q.Y <= KogboldSteamworks.MachineBottom))
                     r.Entered = w.Clock;
-                if (r.Entered < 0 || w.Clock < r.Entered + WakeMs) return;
+                if (r.Entered < 0) return;
+                if (!r.IntroSaid && w.Clock >= r.Entered + IntroMs)
+                {
+                    r.IntroSaid = true;
+                    w.Say(host, Intro);
+                }
+                if (w.Clock < r.Entered + WakeMs) return;
                 r.Awake = true;
                 r.GuardUntil = w.Clock + LineGuardMs;
-                w.Say(host, Lines[0]);
+                Begin(r, Pick(w, -1));
+                w.Say(host, Lines[r.Mode]);
             }
             int dt = time.thisTickTimes;
             r.Clock += dt;
             if (r.Clock >= PhaseMs)
             {
                 r.Clock -= PhaseMs;
-                r.Step = (r.Step + 1) % Lines.Length;
-                r.Slot = -1;
-                r.Orbit = -1e9;
+                Begin(r, Pick(w, r.Mode));
                 r.GuardUntil = w.Clock + LineGuardMs;
-                w.Say(host, Lines[r.Step]);
+                w.Say(host, Lines[r.Mode]);
             }
             var enemy = host as Enemy;
             if (enemy != null && r.Marks < HealthMarks.Length && enemy.HP < HealthMarks[r.Marks] * enemy.MaxHP)
@@ -307,22 +409,19 @@ namespace wServer.logic.behaviors
                 r.GuardUntil = w.Clock + MarkGuardMs;
             }
             KogboldSteamworks.Hold(host, ConditionEffectIndex.Invulnerable, w.Clock < r.GuardUntil);
-            int mode = Modes[r.Step];
+            KogboldSteamworks.Hold(host, ConditionEffectIndex.Armored, r.Mode == 3 && r.Clock >= ArmorMs);
+            int mode = r.Mode;
             float cx = (KogboldSteamworks.MachineLeft + KogboldSteamworks.MachineRight) / 2, cy = (KogboldSteamworks.MachineTop + KogboldSteamworks.MachineBottom) / 2;
             double aim = p != null ? Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI : 0;
             long slot = (long)(r.Clock / 200);
             bool beat = slot != r.Slot;
             r.Slot = slot;
-            if (mode != 0)
+            if (mode == 1 || mode == 2 || mode == 3)
             {
-                double radius = mode == 1 ? 5 : 9, turn = (mode == 1 ? 5.6 : -6.3) * dt / 1000 / radius;
+                double radius = mode == 1 ? 5 : mode == 2 ? 9 : 4, turn = (mode == 1 ? 5.6 : mode == 2 ? -6.3 : 5.3) * dt / 1000 / radius;
                 if (r.Orbit < -1e8) r.Orbit = Math.Atan2(host.Y - cy, host.X - cx);
                 r.Orbit += turn;
-                double tx = cx + radius * Math.Cos(r.Orbit), ty = cy + radius * Math.Sin(r.Orbit);
-                double ddx = tx - host.X, ddy = ty - host.Y, d = Math.Sqrt(ddx * ddx + ddy * ddy), step = 7.0 * dt / 1000;
-                if (d > step) { ddx *= step / d; ddy *= step / d; }
-                host.Move(host.X + (float)ddx, host.Y + (float)ddy);
-                host.UpdateCount++;
+                MoveToward(host, cx + radius * Math.Cos(r.Orbit), cy + radius * Math.Sin(r.Orbit), 7.0 * dt / 1000);
             }
             switch (mode)
             {
@@ -356,7 +455,7 @@ namespace wServer.logic.behaviors
                     }
                     break;
                 }
-                default:
+                case 2:
                 {
                     if (!beat || slot % 5 != 0 || p == null) break;
                     bool odd = r.Volley++ % 2 == 1;
@@ -364,8 +463,102 @@ namespace wServer.logic.behaviors
                     LibraryShots.Fire(host, 7, host.X, host.Y, aim, time, odd ? 5 : 6, 23);
                     break;
                 }
+                case 3:
+                {
+                    long ring = (long)(r.Clock / 910);
+                    if (ring != r.Volley)
+                    {
+                        r.Volley = (int)ring;
+                        LibraryShots.Fire(host, 8, host.X, host.Y, aim, time, 8, 45);
+                    }
+                    if (r.Clock >= r.NextMissile)
+                    {
+                        double off = r.Missiles == 0 ? 0 : 1.05, a = Random.NextDouble() * Math.PI * 2;
+                        w.Add("KSW Mini Missile", host.X + (float)(off * Math.Cos(a)), host.Y + (float)(off * Math.Sin(a)));
+                        r.NextMissile += r.Missiles++ % 2 == 0 ? 1000 : 800;
+                    }
+                    break;
+                }
+                default:
+                {
+                    if (double.IsNaN(r.SpotX))
+                    {
+                        double a = Random.NextDouble() * Math.PI * 2, d = 7 + Random.NextDouble();
+                        r.SpotX = cx + d * Math.Cos(a);
+                        r.SpotY = cy + d * Math.Sin(a);
+                        if (!w.IsPassable((int)r.SpotX, (int)r.SpotY, true, true)) { r.SpotX = cx; r.SpotY = cy; }
+                    }
+                    if (r.Stood < 0)
+                    {
+                        if (MoveToward(host, r.SpotX, r.SpotY, 8.0 * dt / 1000)) { r.Stood = r.Clock; r.Volley = 0; }
+                        break;
+                    }
+                    double into = r.Clock - r.Stood;
+                    if (into >= SprayMs) { r.Stood = -1; r.SpotX = double.NaN; break; }
+                    if (!beat) break;
+                    double axis = Math.Atan2(cy - host.Y, cx - host.X) * 180 / Math.PI;
+                    double d2 = Swing(into, 0, 86, 72), d6 = Swing(into, 8, 94, 86);
+                    if (r.Volley++ % 3 == 0) LibraryShots.Fire(host, 0, host.X, host.Y, axis + 180, time, 5, 36);
+                    LibraryShots.Fire(host, 2, host.X, host.Y, axis + d2, time, 1, 0);
+                    LibraryShots.Fire(host, 2, host.X, host.Y, axis - d2, time, 1, 0);
+                    if (slot % 2 == 0)
+                    {
+                        LibraryShots.Fire(host, 6, host.X, host.Y, axis + d6, time, 1, 0);
+                        LibraryShots.Fire(host, 6, host.X, host.Y, axis - d6, time, 1, 0);
+                    }
+                    break;
+                }
             }
+        }
+
+        private static double Swing(double ms, double lo, double hi, double pace)
+        {
+            double span = hi - lo, at = ms / 1000 * pace % (2 * span);
+            return at < span ? hi - at : lo + (at - span);
+        }
+
+        private static bool MoveToward(Entity host, double x, double y, double step)
+        {
+            double ddx = x - host.X, ddy = y - host.Y, d = Math.Sqrt(ddx * ddx + ddy * ddy);
+            bool there = d <= step;
+            if (!there) { ddx *= step / d; ddy *= step / d; }
+            host.Move(host.X + (float)ddx, host.Y + (float)ddy);
+            host.UpdateCount++;
+            return there;
+        }
+    }
+
+    internal class KswMiniMissile : Behavior
+    {
+        internal const double Speed = 8.0, TurnPerSecond = 165;
+        internal const int RingMs = 3620, LifeMs = 4020;
+
+        private sealed class Flight { public double Heading = double.NaN, Age; public bool Rang; }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            var f = state as Flight ?? new Flight();
+            state = f;
+            int dt = time.thisTickTimes;
+            f.Age += dt;
+            var p = host.GetNearestEntity(20, null) as Player;
+            if (double.IsNaN(f.Heading)) f.Heading = p != null ? Math.Atan2(p.Y - host.Y, p.X - host.X) : Random.NextDouble() * Math.PI * 2;
+            if (p != null)
+            {
+                double want = Math.Atan2(p.Y - host.Y, p.X - host.X), diff = Math.IEEERemainder(want - f.Heading, 2 * Math.PI);
+                double most = TurnPerSecond * Math.PI / 180 * dt / 1000;
+                f.Heading += Math.Max(-most, Math.Min(most, diff));
+            }
+            double step = Speed * dt / 1000, nx = host.X + step * Math.Cos(f.Heading), ny = host.Y + step * Math.Sin(f.Heading);
+            if (host.Owner != null && host.Owner.IsPassable((int)nx, (int)ny, true, true)) host.Move((float)nx, (float)ny);
+            host.UpdateCount++;
+            if (!f.Rang && f.Age >= RingMs)
+            {
+                f.Rang = true;
+                LibraryShots.Fire(host, 0, host.X, host.Y, f.Heading * 180 / Math.PI, time, 10, 36);
+            }
+            if (f.Age >= LifeMs && host.Owner != null) host.Owner.LeaveWorld(host);
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:34 PM EST December 15th, 2026

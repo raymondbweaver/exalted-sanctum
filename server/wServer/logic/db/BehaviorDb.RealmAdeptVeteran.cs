@@ -1609,6 +1609,7 @@ namespace wServer.logic
             )
             .Init("Tundra Yeti",
                 new State(
+                    new SpawnOnDeath("Ice Citadel Portal", PortalHero),
                     KeepAway(0.137, 6, 0.137),
                     new ShootTurning(50, 9, 40, 0, randomEach: true, coolDown: 1400),
                     new ThrowBomb(6, 4.5, 230, 1400, 0x768, 0xFF0000, 2000)
@@ -1737,4 +1738,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 7:34 PM EST December 15th, 2026

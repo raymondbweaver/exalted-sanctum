@@ -359,6 +359,7 @@ namespace wServer.logic
 
             .Init("New Lord of the Lost Lands",
                 new State(
+                    new SpawnOnDeath("Ice Citadel Portal", 1),
                     new HpLessTransition(0.15, "IMDONELIKESOOOODONE!"),
                     new State("timetogeticey",
                         new PlayerWithinTransition(8, "startupandfireup")
@@ -738,4 +739,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:34 PM EST December 15th, 2026

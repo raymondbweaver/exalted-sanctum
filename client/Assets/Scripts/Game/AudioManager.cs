@@ -85,6 +85,7 @@ namespace ExaltedSanctum.Game
         private string musicKey;
         private string musicTrack = "";
         private int musicTicket;
+        private int musicStarted;
 
         private void Awake()
         {
@@ -282,11 +283,33 @@ namespace ExaltedSanctum.Game
             AudioClip clip = null; string error = null;
             yield return AssetFiles.LoadAudio(file, true, (c, e) => { clip = c; error = e; });
             if (clip == null || (clip.length < 1f && !Offload.NoThreads)) { Debug.LogWarning("Could not load " + file + ": " + error); yield break; }
-            if (ticket == musicTicket) Crossfade(clip); else AssetFiles.Release(clip);
+            if (ticket == musicTicket) { Crossfade(clip); musicStarted = ticket; } else AssetFiles.Release(clip);
+        }
+
+        public const float DeathPitchSeconds = 2f, ResumePitchSeconds = 1f;
+        private const float MinPitch = 0.01f;
+        private float pitchFrom = 1f, pitchTo = 1f, pitchSeconds = 1f, pitchElapsed = 1f;
+
+        public static void RampMusicPitch(float from, float to, float seconds)
+        {
+            if (instance == null) return;
+            instance.pitchFrom = from; instance.pitchTo = to; instance.pitchSeconds = Mathf.Max(0.001f, seconds); instance.pitchElapsed = 0f;
+            instance.ApplyPitch();
+        }
+
+        public static float MusicPitch { get { return instance == null ? 1f : instance.PitchNow(); } }
+
+        private float PitchNow() { return Mathf.Lerp(pitchFrom, pitchTo, Mathf.Clamp01(pitchElapsed / pitchSeconds)); }
+
+        private void ApplyPitch()
+        {
+            float p = Mathf.Max(MinPitch, PitchNow());
+            musicIn.pitch = p; musicOut.pitch = p;
         }
 
         private void Crossfade(AudioClip clip)
         {
+            if (clip != null && pitchTo < 1f) { pitchFrom = pitchTo = 1f; pitchElapsed = pitchSeconds; ApplyPitch(); }
             Release(musicOut);
             var old = musicOut; musicOut = musicIn; musicIn = old;
             levelOut = levelIn; levelIn = 0f;
@@ -305,6 +328,7 @@ namespace ExaltedSanctum.Game
             levelIn = Mathf.Min(MusicLevel, levelIn + step);
             levelOut = Mathf.Max(0f, levelOut - step);
             if (levelOut <= 0f && musicOut.clip != null) Release(musicOut);
+            if (pitchElapsed < pitchSeconds) { pitchElapsed += Time.unscaledDeltaTime; ApplyPitch(); }
             float music = Options.Bool("playMusic", true) ? Options.Float("music", DefaultMusic) / 100f : 0f;
             musicIn.volume = levelIn * music;
             musicOut.volume = levelOut * music;
@@ -320,4 +344,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:34 PM EST December 15th, 2026

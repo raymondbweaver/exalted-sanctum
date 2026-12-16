@@ -174,7 +174,10 @@ namespace ExaltedSanctum.Game
             AtlasDraw(star, "16x16 Dungeon Modifier Star Border UI Medium fill", RefineStarBack, false);
             AtlasDraw(star, "16x16 Dungeon Modifier Star Border UI Large outlines 2", main, false);
             DrawRefineOutline(star);
-            Icon(MenuUi.Px(new Rect(cx - 42f, cy - 42f, 84f, 84f)), refineItem);
+            DrawRefineRays(cx, cy);
+            var icon = MenuUi.Px(new Rect(cx - 42f, cy - 42f, 84f, 84f));
+            Icon(icon, refineItem);
+            if (g.Length > 0) DrawRefineShine(icon, g);
             var head = new Rect(cx - 112f, r.y + 270f, 224f, 24f);
             AtlasDraw(head, "attributes_stats_list_dynamic", main, true);
             InCanvas(() => ModBannerDeco(head, decor));
@@ -378,4 +381,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 7:34 PM EST December 15th, 2026

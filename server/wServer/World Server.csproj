@@ -48,6 +48,7 @@
     <EmbeddedResource Include="realm\worlds\petyard2.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\petyard3.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\petyard4.jm" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\petyard5.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\dailyquest.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\hauntedcemetery.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\puppetencore.jm" WithCulture="false" />
@@ -65,7 +66,9 @@
     <EmbeddedResource Include="realm\worlds\innerworkings.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\innerworkings.chatter.txt" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\kogbold.jm" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\kogbold-solo.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\kogbold.show.txt" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\kogbold-solo.show.txt" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\lairofdraconis.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\oryxmaniasanctuary.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\oryxmaniatreasure.jm" WithCulture="false" />
@@ -87,6 +90,7 @@
     <EmbeddedResource Include="realm\worlds\grandbazaar.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\cnidarianreef.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\crawlingdepths.jm" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\icecitadel.jm" WithCulture="false" />
   </ItemGroup>
   <ItemGroup>
     <None Include="log4net.config" CopyToOutputDirectory="PreserveNewest" />

@@ -9,71 +9,113 @@ namespace wServer.realm.worlds
 {
     public partial class KogboldSteamworks
     {
+        public const string SOLO_MAP = "wServer.realm.worlds.kogbold-solo.jm";
+
         private sealed class Piece
         {
-            public string Name;
+            public string Name, Kind;
             public bool Room;
+            public int Map;
             public int Left, Top, Right, Bottom;
             public int SeedX, SeedY;
-            public char In, Out;
-            public int InLine, InMid, OutLine, OutMid;
+            public Doorway[] Doors;
             public int[] Cells;
         }
 
-        private static Piece P(string name, bool room, int l, int t, int r, int b, int sx, int sy, string inDoor, string outDoor)
+        private sealed class Doorway
         {
-            var p = new Piece { Name = name, Room = room, Left = l, Top = t, Right = r, Bottom = b, SeedX = sx, SeedY = sy, In = '-', Out = '-' };
-            if (inDoor != null) { var f = inDoor.Split(','); p.In = f[0][0]; p.InLine = int.Parse(f[1]); p.InMid = int.Parse(f[2]); }
-            if (outDoor != null) { var f = outDoor.Split(','); p.Out = f[0][0]; p.OutLine = int.Parse(f[1]); p.OutMid = int.Parse(f[2]); }
-            return p;
+            public char Side;
+            public int Line, Mid;
+        }
+
+        private static Piece P(int map, string name, string kind, bool room, int l, int t, int r, int b, int sx, int sy, params string[] doors)
+        {
+            return new Piece
+            {
+                Name = name, Kind = kind, Room = room, Map = map, Left = l, Top = t, Right = r, Bottom = b, SeedX = sx, SeedY = sy,
+                Doors = doors.Select(d => d.Split(',')).Select(f => new Doorway { Side = f[0][0], Line = int.Parse(f[1]), Mid = int.Parse(f[2]) }).ToArray()
+            };
         }
 
         private static readonly Piece[] Pieces =
         {
-            P("start", true, 370, 255, 410, 292, 390, 278, null, "S,292,390"),
-            P("belts-south", false, 364, 293, 410, 330, 390, 300, "N,293,390", "W,364,318"),
-            P("x-room", true, 316, 285, 363, 350, 339, 318, "E,363,318", "W,316,318"),
-            P("laser-way", false, 258, 305, 315, 330, 290, 318, "E,315,318", "W,258,318"),
-            P("cross-room", true, 200, 294, 257, 350, 243, 318, "E,257,318", "N,294,243"),
-            P("belts-north", false, 230, 255, 269, 293, 243, 280, "S,293,243", "E,269,269"),
-            P("circle-room", true, 270, 210, 330, 285, 299, 248, "W,270,269", "W,270,227"),
-            P("belts-west", false, 241, 218, 269, 236, 255, 227, "E,269,227", "W,241,227"),
-            P("l-room", true, 205, 216, 240, 245, 225, 230, "E,240,227", "N,216,217"),
-            P("belts-bend", false, 191, 180, 230, 215, 217, 200, "S,215,217", "W,191,191"),
-            P("machine", true, 100, 160, 190, 220, 131, 191, "E,190,191", null),
+            P(0, "start", "start", true, 370, 255, 410, 292, 390, 278, "S,292,390"),
+            P(0, "belts-south", "belts-south", false, 364, 293, 410, 330, 390, 300, "N,293,390", "W,364,318"),
+            P(0, "x-room", "x-room", true, 316, 285, 363, 350, 339, 318, "E,363,318", "W,316,318"),
+            P(0, "laser-way", "laser-way", false, 258, 305, 315, 330, 290, 318, "E,315,318", "W,258,318"),
+            P(0, "cross-room", "cross-room", true, 200, 294, 257, 350, 243, 318, "E,257,318", "N,294,243"),
+            P(0, "belts-north", "belts-north", false, 230, 255, 269, 293, 243, 280, "S,293,243", "E,269,269"),
+            P(0, "circle-room", "circle-room", true, 270, 210, 330, 285, 299, 248, "W,270,269", "W,270,227"),
+            P(0, "belts-west", "belts-west", false, 241, 218, 269, 236, 255, 227, "E,269,227", "W,241,227"),
+            P(0, "l-room", "l-room", true, 205, 216, 240, 245, 225, 230, "E,240,227", "N,216,217"),
+            P(0, "belts-bend", "belts-bend", false, 191, 180, 230, 215, 217, 200, "S,215,217", "W,191,191"),
+            P(0, "machine", "machine", true, 100, 160, 190, 220, 131, 191, "E,190,191"),
+            P(1, "start-east", "start", true, 85, 300, 122, 352, 109, 330, "E,122,331"),
+            P(1, "green-room", "green-room", true, 152, 302, 215, 368, 180, 330, "W,152,331", "N,302,181"),
+            P(1, "dark-room", "dark-room", true, 208, 248, 237, 301, 220, 277, "W,208,277", "E,237,277"),
+            P(1, "belts-maze", "belts-maze", false, 238, 262, 255, 292, 245, 277, "W,238,277", "E,255,277"),
+            P(1, "cross-room-2", "cross-room", true, 256, 246, 285, 306, 270, 277, "W,256,277", "E,285,277"),
+            P(1, "laser-long", "laser-long", false, 286, 262, 388, 292, 330, 277, "W,286,277", "E,388,277"),
+            P(1, "l-room-2", "l-room", true, 389, 260, 424, 292, 400, 264, "W,389,277", "N,260,393"),
+            P(1, "belts-up", "belts-up", false, 380, 233, 406, 259, 393, 245, "S,259,393", "N,233,393"),
         };
 
-        private const int Size = 512;
+        private static readonly int[][] StartSpots = { new[] { 390, 278 }, new[] { 109, 330 } };
+        private const int Size = 512, Rooms = 4, Ways = 5;
 
         private static readonly object cutLock = new object();
-        private static JArray walkDict;
-        private static ushort[] walkIdx;
+        private static JArray dict;
+        private static ushort[][] idx;
         private static int emptyIdx;
-        private static List<Piece[]> fits;
-        internal static int Orders { get; private set; }
+        private static Piece machinePiece;
 
         internal string[] RoomOrder { get; private set; }
         private readonly Dictionary<string, IntPoint> moves = new Dictionary<string, IntPoint>();
+        private int tries;
 
         internal int OrderPick = -1;
+
+        internal readonly HashSet<string> Prefer = new HashSet<string>();
 
         private static void Cut()
         {
             lock (cutLock)
             {
-                if (fits != null) return;
-                string json;
-                using (var s = typeof(RealmManager).Assembly.GetManifestResourceStream(MAP))
-                using (var r = new StreamReader(s)) json = r.ReadToEnd();
-                var o = JObject.Parse(json);
-                walkDict = (JArray)o["dict"];
-                byte[] raw = db.Zlib.Decompress(Convert.FromBase64String((string)o["data"]));
-                walkIdx = new ushort[Size * Size];
-                for (int i = 0; i < walkIdx.Length; i++) walkIdx[i] = (ushort)((raw[2 * i] << 8) | raw[2 * i + 1]);
-                var filled = walkDict.Select(e => e is JObject && !string.IsNullOrEmpty((string)e["ground"])).ToArray();
-                emptyIdx = Array.FindIndex(filled, f => !f);
+                if (dict != null) return;
+                var merged = new JArray();
+                var at = new Dictionary<string, int>();
+                var maps = new[] { MAP, SOLO_MAP };
+                var all = new ushort[maps.Length][];
+                var filled = new List<bool>();
+                for (int m = 0; m < maps.Length; m++)
+                {
+                    string json;
+                    using (var s = typeof(RealmManager).Assembly.GetManifestResourceStream(maps[m]))
+                    using (var r = new StreamReader(s)) json = r.ReadToEnd();
+                    var o = JObject.Parse(json);
+                    var kinds = (JArray)o["dict"];
+                    var to = new int[kinds.Count];
+                    for (int k = 0; k < kinds.Count; k++)
+                    {
+                        string key = kinds[k].ToString(Formatting.None);
+                        int i;
+                        if (!at.TryGetValue(key, out i))
+                        {
+                            i = merged.Count;
+                            at[key] = i;
+                            merged.Add(kinds[k]);
+                            filled.Add(kinds[k] is JObject && !string.IsNullOrEmpty((string)kinds[k]["ground"]));
+                        }
+                        to[k] = i;
+                    }
+                    byte[] raw = db.Zlib.Decompress(Convert.FromBase64String((string)o["data"]));
+                    all[m] = new ushort[Size * Size];
+                    for (int i = 0; i < Size * Size; i++) all[m][i] = (ushort)to[(raw[2 * i] << 8) | raw[2 * i + 1]];
+                }
+                emptyIdx = filled.FindIndex(f => !f);
                 foreach (var p in Pieces)
                 {
+                    var map = all[p.Map];
                     var seen = new HashSet<int> { p.SeedX + p.SeedY * Size };
                     var queue = new Queue<int>(seen);
                     while (queue.Count > 0)
@@ -83,36 +125,16 @@ namespace wServer.realm.worlds
                         {
                             int n = c + d, nx = n % Size, ny = n / Size;
                             if (Math.Abs(nx - x) + Math.Abs(ny - y) != 1) continue;
-                            if (nx < p.Left || nx > p.Right || ny < p.Top || ny > p.Bottom || !filled[walkIdx[n]] || !seen.Add(n)) continue;
+                            if (nx < p.Left || nx > p.Right || ny < p.Top || ny > p.Bottom || !filled[map[n]] || !seen.Add(n)) continue;
                             queue.Enqueue(n);
                         }
                     }
                     p.Cells = seen.ToArray();
                 }
-                var all = new List<Piece[]>();
-                var rooms = Pieces.Where(p => p.Room && p.Name != "start" && p.Name != "machine").ToArray();
-                var ways = Pieces.Where(p => !p.Room).ToArray();
-                foreach (var ro in Permute(rooms))
-                    foreach (var wo in Permute(ways))
-                    {
-                        var seq = new List<Piece> { Pieces[0] };
-                        for (int i = 0; i < ways.Length; i++) { seq.Add(wo[i]); if (i < ro.Length) seq.Add(ro[i]); }
-                        seq.Add(Pieces[Pieces.Length - 1]);
-                        bool facing = true;
-                        for (int i = 0; i + 1 < seq.Count && facing; i++) facing = Opposite(seq[i].Out) == seq[i + 1].In;
-                        if (facing) all.Add(seq.ToArray());
-                    }
-                Orders = all.Count;
-                fits = all.Where(s => Place(s) != null).ToList();
+                machinePiece = Pieces.First(p => p.Name == "machine");
+                idx = all;
+                dict = merged;
             }
-        }
-
-        private static IEnumerable<Piece[]> Permute(Piece[] items)
-        {
-            if (items.Length <= 1) { yield return items; yield break; }
-            for (int i = 0; i < items.Length; i++)
-                foreach (var rest in Permute(items.Where((_, j) => j != i).ToArray()))
-                    yield return new[] { items[i] }.Concat(rest).ToArray();
         }
 
         private static char Opposite(char side)
@@ -120,9 +142,9 @@ namespace wServer.realm.worlds
             switch (side) { case 'N': return 'S'; case 'S': return 'N'; case 'E': return 'W'; case 'W': return 'E'; default: return '?'; }
         }
 
-        private static IntPoint Door(char side, int line, int mid)
+        private static IntPoint At(Doorway d)
         {
-            return side == 'E' || side == 'W' ? new IntPoint(line, mid) : new IntPoint(mid, line);
+            return d.Side == 'E' || d.Side == 'W' ? new IntPoint(d.Line, d.Mid) : new IntPoint(d.Mid, d.Line);
         }
 
         private static IntPoint Step(char side)
@@ -130,69 +152,134 @@ namespace wServer.realm.worlds
             switch (side) { case 'N': return new IntPoint(0, -1); case 'S': return new IntPoint(0, 1); case 'E': return new IntPoint(1, 0); default: return new IntPoint(-1, 0); }
         }
 
-        private static IntPoint[] Place(Piece[] seq)
+        private sealed class Placed
         {
-            var move = new IntPoint[seq.Length];
-            move[seq.Length - 1] = new IntPoint(0, 0);
-            for (int i = seq.Length - 2; i >= 0; i--)
+            public Piece Piece;
+            public Doorway In;
+            public IntPoint Move;
+        }
+
+        private List<Placed> Chain(Random rnd, IList<Piece> fixedOrder)
+        {
+            Cut();
+            var owner = new int[Size * Size];
+            var back = new List<Placed>();
+            var machine = new Placed { Piece = machinePiece, In = machinePiece.Doors[0], Move = new IntPoint(0, 0) };
+            if (Claim(owner, machine, 1) == null) return null;
+            back.Add(machine);
+            tries = 0;
+            return Extend(rnd, owner, back, fixedOrder) ? Enumerable.Reverse(back).ToList() : null;
+        }
+
+        private bool Extend(Random rnd, int[] owner, List<Placed> back, IList<Piece> fixedOrder)
+        {
+            int placed = back.Count - 1;
+            if (placed == Rooms + Ways + 1) return true;
+            if (++tries > 4000) return false;
+            bool wantStart = placed == Rooms + Ways, wantRoom = placed % 2 == 1;
+            var next = back[back.Count - 1];
+            var used = new HashSet<string>(back.Select(b => b.Piece.Room ? b.Piece.Kind : b.Piece.Name));
+            IEnumerable<Piece> pool;
+            if (fixedOrder != null) pool = new[] { fixedOrder[fixedOrder.Count - 2 - placed] };
+            else
+                pool = Pieces.Where(p => p != machinePiece && (wantStart ? p.Kind == "start" : p.Kind != "start" && p.Room == wantRoom)
+                        && !used.Contains(p.Room ? p.Kind : p.Name))
+                    .OrderBy(p => (Prefer.Contains(p.Name) ? 0 : 1) * 1000.0 + rnd.NextDouble()).ToList();
+            foreach (var p in pool)
             {
-                var next = seq[i + 1];
-                var into = Door(next.In, next.InLine, next.InMid);
-                var outOf = Door(seq[i].Out, seq[i].OutLine, seq[i].OutMid);
-                var step = Step(seq[i].Out);
-                move[i] = new IntPoint(into.X + move[i + 1].X - step.X - outOf.X, into.Y + move[i + 1].Y - step.Y - outOf.Y);
-            }
-            var owner = new Dictionary<int, int>();
-            for (int i = 0; i < seq.Length; i++)
-                foreach (int c in seq[i].Cells)
+                foreach (var outDoor in p.Doors.Where(d => d.Side == Opposite(next.In.Side)).OrderBy(d => rnd.Next()))
                 {
-                    int x = c % Size + move[i].X, y = c / Size + move[i].Y;
-                    if (x < 1 || y < 1 || x >= Size - 1 || y >= Size - 1) return null;
-                    owner[x + y * Size] = i;
-                }
-            foreach (var kv in owner)
-                for (int dx = -1; dx <= 1; dx++)
-                    for (int dy = -1; dy <= 1; dy++)
+                    Doorway inDoor = p.Kind == "start" ? null : p.Doors.FirstOrDefault(d => d != outDoor);
+                    if (p.Kind != "start" && inDoor == null) continue;
+                    var into = At(next.In);
+                    var from = At(outDoor);
+                    var step = Step(outDoor.Side);
+                    var cand = new Placed
                     {
-                        int j;
-                        if (owner.TryGetValue(kv.Key + dx + dy * Size, out j) && Math.Abs(j - kv.Value) > 1) return null;
+                        Piece = p, In = inDoor,
+                        Move = new IntPoint(into.X + next.Move.X - step.X - from.X, into.Y + next.Move.Y - step.Y - from.Y)
+                    };
+                    var took = Claim(owner, cand, back.Count + 1);
+                    if (took == null) continue;
+                    back.Add(cand);
+                    if (Extend(rnd, owner, back, fixedOrder)) return true;
+                    back.RemoveAt(back.Count - 1);
+                    foreach (int c in took) owner[c] = 0;
+                }
+            }
+            return false;
+        }
+
+        private static List<int> Claim(int[] owner, Placed p, int me)
+        {
+            var took = new List<int>(p.Piece.Cells.Length);
+            foreach (int c in p.Piece.Cells)
+            {
+                int x = c % Size + p.Move.X, y = c / Size + p.Move.Y;
+                bool ok = x >= 1 && y >= 1 && x < Size - 1 && y < Size - 1;
+                for (int dx = -1; dx <= 1 && ok; dx++)
+                    for (int dy = -1; dy <= 1 && ok; dy++)
+                    {
+                        int o = owner[x + dx + (y + dy) * Size];
+                        ok = o == 0 || o == me || (o == me - 1 && (dx != 0 || dy != 0));
                     }
-            return move;
+                if (!ok)
+                {
+                    foreach (int t in took) owner[t] = 0;
+                    return null;
+                }
+                owner[x + y * Size] = me;
+                took.Add(x + y * Size);
+            }
+            return took;
         }
 
         private string LayMap()
         {
             Cut();
-            Piece[] seq;
-            if (OrderPick == -2) seq = fits.First(s => s.SequenceEqual(Pieces));
-            else if (OrderPick >= 0) seq = fits[OrderPick % fits.Count];
-            else seq = fits[new Random().Next(fits.Count)];
-            var move = Place(seq);
-            RoomOrder = seq.Select(p => p.Name).ToArray();
+            int seed = OrderPick >= 0 ? OrderPick : new Random().Next();
+            List<Placed> chain = null;
+            if (OrderPick != -2)
+                for (int attempt = 0; attempt < 20 && chain == null; attempt++) chain = Chain(new Random(seed + attempt * 7919), null);
+            if (chain == null)
+            {
+                if (OrderPick != -2) log.Error("Kogbold Steamworks: no layout for seed " + seed + "; the party walk's");
+                chain = Chain(new Random(0), Pieces.Where(p => p.Map == 0).ToList());
+            }
+            RoomOrder = chain.Select(c => c.Piece.Name).ToArray();
             moves.Clear();
-            for (int i = 0; i < seq.Length; i++) moves[seq[i].Name] = move[i];
-            if (move[0].X != 0 || move[0].Y != 0) log.Error("Kogbold Steamworks: the start room moved by " + move[0].X + "," + move[0].Y);
+            foreach (var c in chain) moves[c.Piece.Name] = c.Move;
+            var start = chain[0];
+            SpawnX = StartSpots[start.Piece.Map][0] + start.Move.X + 0.5f;
+            SpawnY = StartSpots[start.Piece.Map][1] + start.Move.Y + 0.5f;
             var data = new byte[Size * Size * 2];
             for (int i = 0; i < Size * Size; i++) { data[2 * i] = (byte)(emptyIdx >> 8); data[2 * i + 1] = (byte)emptyIdx; }
-            for (int i = 0; i < seq.Length; i++)
-                foreach (int c in seq[i].Cells)
+            foreach (var c in chain)
+                foreach (int cell in c.Piece.Cells)
                 {
-                    int to = c + move[i].X + move[i].Y * Size;
-                    data[2 * to] = (byte)(walkIdx[c] >> 8);
-                    data[2 * to + 1] = (byte)walkIdx[c];
+                    int to = cell + c.Move.X + c.Move.Y * Size;
+                    ushort k = idx[c.Piece.Map][cell];
+                    data[2 * to] = (byte)(k >> 8);
+                    data[2 * to + 1] = (byte)k;
                 }
-            return JsonConvert.SerializeObject(new { width = Size, height = Size, dict = walkDict, data = db.Zlib.Compress(data) });
+            return JsonConvert.SerializeObject(new { width = Size, height = Size, dict, data = db.Zlib.Compress(data) });
         }
 
-        internal void Moved(ref float x, ref float y)
+        internal bool Moved(int map, ref float x, ref float y)
         {
             int tx = (int)x, ty = (int)y, c = tx + ty * Size;
-            var p = Pieces.FirstOrDefault(q => Array.IndexOf(q.Cells, c) >= 0)
-                ?? Pieces.FirstOrDefault(q => tx >= q.Left && tx <= q.Right && ty >= q.Top && ty <= q.Bottom);
+            var p = Pieces.FirstOrDefault(q => q.Map == map && Array.IndexOf(q.Cells, c) >= 0)
+                ?? Pieces.FirstOrDefault(q => q.Map == map && tx >= q.Left && tx <= q.Right && ty >= q.Top && ty <= q.Bottom);
             IntPoint m;
-            if (p == null || !moves.TryGetValue(p.Name, out m)) return;
+            if (p == null || !moves.TryGetValue(p.Name, out m)) return false;
             x += m.X;
             y += m.Y;
+            return true;
+        }
+
+        internal bool Moved(ref float x, ref float y)
+        {
+            return Moved(0, ref x, ref y);
         }
 
         internal string Layout()
@@ -203,9 +290,8 @@ namespace wServer.realm.worlds
         internal string Fits()
         {
             Cut();
-            int at = RoomOrder == null ? -1 : fits.FindIndex(s => s.Select(p => p.Name).SequenceEqual(RoomOrder));
-            return fits.Count + "/" + Orders + "@" + at;
+            return Pieces.Length + "/" + tries;
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:34 PM EST December 15th, 2026

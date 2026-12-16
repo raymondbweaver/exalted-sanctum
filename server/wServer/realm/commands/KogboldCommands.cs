@@ -37,7 +37,7 @@ namespace wServer.realm.commands
                 + " machine=" + (w.MachineDead ? "dead" : m != null ? m.HP + "/" + m.MaxHP : "none")
                 + " gate=" + (w.GateOpen ? "open" : "shut")
                 + " door=" + (w.DoorShut ? "shut" : "open")
-                + " stage=" + w.StageName + " laps=" + w.Laps
+                + " stage=" + w.StageName + " laps=" + w.Laps + " draw=" + w.ProtocolList
                 + " core=" + core + " name=" + (c != null && c.Name != null && c.Name.Length > 0 ? c.Name.Replace(' ', '_') : "-")
                 + " gens=" + w.GeneratorsAlive + " vents=" + w.VentTiles
                 + " layout=" + w.Layout() + " fits=" + w.Fits() + " bare=" + w.BareSpawns()
@@ -47,4 +47,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 7:34 PM EST December 15th, 2026

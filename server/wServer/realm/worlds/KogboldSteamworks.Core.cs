@@ -11,14 +11,64 @@ namespace wServer.realm.worlds
     public partial class KogboldSteamworks
     {
         internal const int InnerLeft = 110, InnerTop = 170, InnerRight = 152, InnerBottom = 212;
-        internal const int WakeVulnerableMs = 600, PresenceMs = 4030, WindupMs = 5240;
+        internal const int WakeVulnerableMs = 600, HitToLineMs = 2020, LineToWindupMs = 1210;
         internal const int DoorX = 153, DoorTop = 189, DoorBottom = 193, DoorMs = 23690;
 
-        private static readonly string[] Order = { "windup", "t90", "pushapart", "t70", "crush", "t48", "sawblade", "t33", "fury", "t17", "storm", "death" };
-        private static readonly Dictionary<string, double> Marks = new Dictionary<string, double>
+        private static readonly string[][] Tiers =
         {
-            { "windup", 0.90 }, { "pushapart", 0.70 }, { "crush", 0.48 }, { "sawblade", 0.33 }, { "fury", 0.17 }, { "storm", 0 }
+            new[] { "pushapart", "semispiral" }, new[] { "crush", "minefield", "sawblade" }, new[] { "fury", "storm", "riptear" }
         };
+        internal static readonly string[] AllProtocols = { "windup", "pushapart", "semispiral", "crush", "minefield", "sawblade", "fury", "storm", "riptear" };
+        private static readonly string[] Stages = { "t90", "t70", "t48", "t33", "t17", "death" };
+        private static readonly double[] SlotMarks = { 0.90, 0.70, 0.48, 0.33, 0.17, 0 };
+        private static readonly Dictionary<string, string> ProtocolLines = new Dictionary<string, string>
+        {
+            { "windup", "...Initiate defense protocol: Windup" }, { "pushapart", "Running defense protocol: Push Apart" },
+            { "semispiral", "Running defense protocol: Semi-Spiral" }, { "crush", "Running Enforcer protocol: Crush Them" },
+            { "minefield", "Running Enforcer protocol: Minefield" }, { "sawblade", "Running Enforcer protocol: Sawblade" },
+            { "fury", "Running Extermination protocol: Draconic Fury" }, { "storm", "Running Extermination protocol: Energy Storm" },
+            { "riptear", "Running Extermination protocol: Rip and Tear" }
+        };
+        private static readonly string[] PartyRun = { "windup", "pushapart", "crush", "sawblade", "fury", "storm" };
+        private static readonly string[] SoloRun = { "windup", "semispiral", "minefield", "crush", "riptear", "fury" };
+        private static readonly HashSet<string> FromSolo = new HashSet<string> { "windup", "semispiral", "minefield", "crush", "riptear", "fury" };
+        private static readonly Dictionary<string, int> LoopMs = new Dictionary<string, int>
+        {
+            { "windup", 30200 }, { "semispiral", 36300 }, { "minefield", 45450 }, { "crush", 48420 }, { "riptear", 14560 }, { "fury", 18000 }
+        };
+
+        internal string[] Protocols = Draw(wServer.logic.Behavior.Random);
+        private string[] order, keys;
+
+        internal static string[] Draw(Random rand)
+        {
+            var two = Tiers[1].OrderBy(x => rand.Next()).Take(2).ToArray();
+            var three = Tiers[2].OrderBy(x => rand.Next()).Take(2).ToArray();
+            return new[] { "windup", Tiers[0][rand.Next(Tiers[0].Length)], two[0], two[1], three[0], three[1] };
+        }
+
+        internal static bool CanDraw(string[] p)
+        {
+            return p.Length == 6 && p[0] == "windup" && Tiers[0].Contains(p[1]) && Tiers[1].Contains(p[2]) && Tiers[1].Contains(p[3]) && p[2] != p[3]
+                && Tiers[2].Contains(p[4]) && Tiers[2].Contains(p[5]) && p[4] != p[5];
+        }
+
+        private void Lay()
+        {
+            order = new string[12];
+            keys = new string[12];
+            for (int i = 0; i < 6; i++)
+            {
+                string p = Protocols[i];
+                order[2 * i] = p;
+                keys[2 * i] = FromSolo.Contains(p) ? p + ".solo" : p;
+                string next = i < 5 ? Protocols[i + 1] : null;
+                int solo = (SoloRun[i] == p ? 2 : 0) + (i < 5 && SoloRun[i + 1] == next ? 1 : 0);
+                int party = (PartyRun[i] == p ? 2 : 0) + (i < 5 && PartyRun[i + 1] == next ? 1 : 0);
+                order[2 * i + 1] = Stages[i];
+                keys[2 * i + 1] = solo > party ? Stages[i] + ".solo" : Stages[i];
+            }
+        }
 
         private sealed class Ev
         {
@@ -45,25 +95,28 @@ namespace wServer.realm.worlds
                 if (show != null) return show;
                 var all = new Dictionary<string, Segment>();
                 Segment seg = null;
-                using (var s = typeof(KogboldSteamworks).Assembly.GetManifestResourceStream("wServer.realm.worlds.kogbold.show.txt"))
-                using (var r = new System.IO.StreamReader(s))
+                foreach (var res in new[] { "wServer.realm.worlds.kogbold.show.txt", "wServer.realm.worlds.kogbold-solo.show.txt" })
                 {
-                    string line;
-                    while ((line = r.ReadLine()) != null)
+                    using (var s = typeof(KogboldSteamworks).Assembly.GetManifestResourceStream(res))
+                    using (var r = new System.IO.StreamReader(s))
                     {
-                        if (line.Length == 0) continue;
-                        if (line[0] == '#')
+                        string line;
+                        while ((line = r.ReadLine()) != null)
                         {
-                            var h = line.Substring(1).Trim().Split(' ');
-                            seg = new Segment { Name = h[0], Length = int.Parse(h[1]) };
-                            all[seg.Name] = seg;
-                            continue;
+                            if (line.Length == 0) continue;
+                            if (line[0] == '#')
+                            {
+                                var h = line.Substring(1).Trim().Split(' ');
+                                seg = new Segment { Name = h[0], Length = int.Parse(h[1]) };
+                                all[seg.Name] = seg;
+                                continue;
+                            }
+                            char kind = line[0];
+                            int keep = kind == 'S' ? 6 : kind == 'F' ? 4 : kind == 'T' ? 4 : kind == 'L' || kind == 'N' ? 2 : kind == 'A' ? 7 : 99;
+                            var parts = line.Substring(2).Split(new[] { ' ' }, keep);
+                            var ev = new Ev { Kind = kind, Ms = int.Parse(parts[0]), F = parts.Skip(1).ToArray() };
+                            (kind == 'F' ? seg.Floor : seg.Events).Add(ev);
                         }
-                        char kind = line[0];
-                        int keep = kind == 'S' ? 6 : kind == 'F' ? 4 : kind == 'T' ? 4 : kind == 'L' || kind == 'N' ? 2 : kind == 'A' ? 7 : 99;
-                        var parts = line.Substring(2).Split(new[] { ' ' }, keep);
-                        var ev = new Ev { Kind = kind, Ms = int.Parse(parts[0]), F = parts.Skip(1).ToArray() };
-                        (kind == 'F' ? seg.Floor : seg.Events).Add(ev);
                     }
                 }
                 foreach (var g in all.Values) g.Events.Sort((a, b) => a.Ms.CompareTo(b.Ms));
@@ -77,6 +130,8 @@ namespace wServer.realm.worlds
         private int nextEvent, lap;
         private double wokeAt = -1;
         private bool presenceSaid, finished;
+        private double hitAt = -1, lineAt;
+        private bool protocolSaid;
         private readonly Dictionary<int, Entity> helpers = new Dictionary<int, Entity>();
         private readonly List<Entity> generators = new List<Entity>();
         private double fightAt = -1;
@@ -84,7 +139,7 @@ namespace wServer.realm.worlds
         private double generatorsGoneAt = -1;
 
         internal Entity Core { get { return core; } }
-        internal string StageName { get { return stage < 0 ? (core == null ? "none" : wokeAt < 0 ? "asleep" : "waking") : finished ? "done" : Order[stage]; } }
+        internal string StageName { get { return stage < 0 ? (core == null ? "none" : wokeAt < 0 ? "asleep" : "waking") : finished ? "done" : order[stage]; } }
         internal int GeneratorsAlive { get { return generators.Count(g => g.Owner == this); } }
         internal int Laps { get { return lap; } }
 
@@ -93,7 +148,20 @@ namespace wServer.realm.worlds
             if (core != null) return;
             core = Add("KSW Factory Control Core", CoreX, CoreY);
             Hold(core, ConditionEffectIndex.Invulnerable, true);
+            Add("Steamworks Hardmode Loot", CoreX, CoreY - 4);
+            Add("Steamworks Vit Exaltation", CoreX + 1, CoreY);
         }
+
+        internal string ProtocolList { get { return string.Join(",", Protocols); } }
+
+        internal bool SetProtocols(string[] six)
+        {
+            if (order != null || !CanDraw(six)) return false;
+            Protocols = six;
+            return true;
+        }
+
+        internal readonly Queue<int> MachinePhases = new Queue<int>();
 
         internal static void Hold(Entity e, ConditionEffectIndex effect, bool on)
         {
@@ -114,14 +182,17 @@ namespace wServer.realm.worlds
                     return;
                 }
                 double since = Clock - wokeAt;
-                if (since >= WakeVulnerableMs && since < PresenceMs) Hold(core, ConditionEffectIndex.Invulnerable, false);
-                if (since >= PresenceMs && !presenceSaid)
+                if (since >= WakeVulnerableMs && !presenceSaid) Hold(core, ConditionEffectIndex.Invulnerable, false);
+                var hurt = core as Enemy;
+                if (hitAt < 0 && !presenceSaid && since >= WakeVulnerableMs && hurt != null && hurt.HP < hurt.MaxHP) hitAt = Clock;
+                if (hitAt >= 0 && Clock - hitAt >= HitToLineMs && !presenceSaid)
                 {
                     presenceSaid = true;
+                    lineAt = Clock;
                     Hold(core, ConditionEffectIndex.Invulnerable, true);
                     Say(core, "Hostile presence detected...");
                 }
-                if (since >= WindupMs)
+                if (presenceSaid && Clock - lineAt >= LineToWindupMs)
                 {
                     var c = core as Enemy;
                     if (c != null) c.HP = c.MaxHP;
@@ -132,7 +203,7 @@ namespace wServer.realm.worlds
                 return;
             }
             if (!DoorShut && Clock >= fightAt + DoorMs) Door(true);
-            var seg = Show()[Order[stage]];
+            var seg = Show()[keys[stage]];
             stageClock += time.thisTickTimes * Speed;
             while (nextEvent < seg.Events.Count && seg.Events[nextEvent].Ms <= stageClock)
                 Play(seg.Events[nextEvent++], time);
@@ -141,7 +212,7 @@ namespace wServer.realm.worlds
             if (stageClock >= seg.Length) Next(time);
         }
 
-        private bool IsProtocol { get { return stage >= 0 && Marks.ContainsKey(Order[stage]); } }
+        private bool IsProtocol { get { return stage >= 0 && stage % 2 == 0; } }
 
         private void Guard(Segment seg, RealmTime time)
         {
@@ -157,12 +228,12 @@ namespace wServer.realm.worlds
                 Hold(core, ConditionEffectIndex.Armored, false);
                 return;
             }
-            double mark = Marks[Order[stage]];
+            double mark = SlotMarks[stage / 2];
             c.HpFloor = Math.Max(1, (int)Math.Ceiling(mark * c.MaxHP));
             bool shielded = generators.Any(g => g.Owner == this);
             if (!shielded && generatorsGoneAt < 0 && generators.Count > 0) generatorsGoneAt = Clock;
             Hold(core, ConditionEffectIndex.Invulnerable, shielded || generators.Count == 0 && lap == 0 || generatorsGoneAt >= 0 && Clock < generatorsGoneAt + 200);
-            Hold(core, ConditionEffectIndex.Armored, Armored(Order[stage], stageClock));
+            Hold(core, ConditionEffectIndex.Armored, Armored(order[stage], stageClock));
             if (c.HP <= c.HpFloor)
             {
                 Hold(core, ConditionEffectIndex.Invulnerable, true);
@@ -175,7 +246,8 @@ namespace wServer.realm.worlds
             switch (stageName)
             {
                 case "pushapart": return ms >= 200;
-                case "crush": return ms >= 15080 && ms < 27130;
+                case "crush": return ms >= 15210 && (ms - 15210) % 24210 < 12100;
+                case "minefield": return ms >= 15120 && (ms - 15120) % 15145 < 3040;
                 case "sawblade": return ms >= 11840 && (ms - 11840) % 7840 < 2000;
                 default: return false;
             }
@@ -183,19 +255,28 @@ namespace wServer.realm.worlds
 
         private void Next(RealmTime time)
         {
-            string name = Order[stage];
+            string name = order[stage];
             var c = core as Enemy;
             bool passed = !IsProtocol || c != null && c.HP <= c.HpFloor;
+            if (!passed && LoopMs.ContainsKey(name))
+            {
+                stageClock -= LoopMs[name];
+                var events = Show()[keys[stage]].Events;
+                nextEvent = 0;
+                while (nextEvent < events.Count && events[nextEvent].Ms < stageClock) nextEvent++;
+                lap++;
+                return;
+            }
             if (!passed)
             {
                 ClearHelpers(true);
                 stageClock = 0;
                 nextEvent = 0;
                 lap++;
-                ApplyFloor(Show()[name]);
+                ApplyFloor(Show()[keys[stage]]);
                 return;
             }
-            if (name == "death")
+            if (stage == order.Length - 1)
             {
                 Finish(time);
                 return;
@@ -208,14 +289,16 @@ namespace wServer.realm.worlds
             ClearHelpers(false);
             generators.Clear();
             generatorsGoneAt = -1;
+            if (order == null) Lay();
             stage = index;
+            if (!IsProtocol) protocolSaid = false;
             stageClock = 0;
             nextEvent = 0;
             lap = 0;
             var c = core as Enemy;
-            if (c != null && Order[stage] == "death") c.HpFloor = Math.Max(1, c.HP);
+            if (c != null && order[stage] == "death") c.HpFloor = Math.Max(1, c.HP);
             Hold(core, ConditionEffectIndex.Invulnerable, true);
-            ApplyFloor(Show()[Order[stage]]);
+            ApplyFloor(Show()[keys[stage]]);
         }
 
         private void ApplyFloor(Segment seg)
@@ -280,8 +363,18 @@ namespace wServer.realm.worlds
             switch (ev.Kind)
             {
                 case 'L':
-                    if (lap == 0) Say(core, f[0]);
+                {
+                    if (lap > 0) break;
+                    string text = f[0];
+                    if (text.Contains(" protocol: "))
+                    {
+                        if (protocolSaid) break;
+                        protocolSaid = true;
+                        text = ProtocolLines[order[IsProtocol ? stage : stage + 1]];
+                    }
+                    Say(core, text);
                     break;
+                }
                 case 'N':
                     if (lap == 0) { core.Name = f[0]; core.UpdateCount++; }
                     break;
@@ -314,7 +407,7 @@ namespace wServer.realm.worlds
                         generators.Add(e);
                         e.ApplyConditionEffect(new ConditionEffect
                         {
-                            Effect = ConditionEffectIndex.Invulnerable, DurationMS = (int)((Order[stage] == "windup" ? 12850 : 6840) / Speed)
+                            Effect = ConditionEffectIndex.Invulnerable, DurationMS = (int)((order[stage] == "windup" ? 12850 : 6840) / Speed)
                         });
                     }
                     break;
@@ -382,4 +475,4 @@ namespace wServer.realm.worlds
 
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:34 PM EST December 15th, 2026

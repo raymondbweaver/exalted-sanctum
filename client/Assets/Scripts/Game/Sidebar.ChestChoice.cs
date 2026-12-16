@@ -14,6 +14,10 @@ namespace ExaltedSanctum.Game
         private int[] chestDrops;
         private float dropsScroll;
         private const float ChestRowH = 42f, ChestRowGap = 5f, ChestPopupW = 497.8f;
+        internal const float ChestOpenSeconds = 0.1f, ChestOpenScale = 1.1f;
+        private float chestOpenedAt = -100f;
+        private float chestTestSince = -1f;
+        private float ChestOpenProgress { get { return Mathf.Clamp01((chestTestSince >= 0f ? chestTestSince : Time.realtimeSinceStartup - chestOpenedAt) / ChestOpenSeconds); } }
 
         public void OnChestContents(ChestContentsPacket p)
         {
@@ -24,6 +28,7 @@ namespace ExaltedSanctum.Game
             int slot = chestUsedType == p.ObjectType && chestUsedSlot >= 4 ? chestUsedSlot : me == null ? -1 : OwnSlotHolding(me, p.ObjectType);
             if (slot < 0) return;
             chestOpen = p;
+            chestOpenedAt = Time.realtimeSinceStartup;
             chestSlot = slot;
             chestPicked = 0;
             chestScroll = 0f;
@@ -68,7 +73,15 @@ namespace ExaltedSanctum.Game
             bool choose = ChestKind.IsSelection(p.Kind);
             float h = 48f + 42.17f + 4f + 350f + 73f;
             var r = new Rect(W / 2f - ChestPopupW / 2f, H / 2f - h / 2f, ChestPopupW, h);
-            MenuUi.Popup(r, "Chest preview");
+            float open = ChestOpenProgress;
+            MenuUi.Fill(new Rect(0f, 0f, W, H), new Color(0f, 0f, 0f, open * 100f / 255f));
+            if (open < 1f)
+            {
+                float scale = Mathf.Lerp(ChestOpenScale, 1f, open);
+                var pivot = new Vector3(W / 2f * MenuUi.K, H / 2f * MenuUi.K, 0f);
+                GUI.matrix = Matrix4x4.Translate(pivot) * Matrix4x4.Scale(new Vector3(scale, scale, 1f)) * Matrix4x4.Translate(-pivot);
+            }
+            MenuUi.Popup(r, "Chest preview", false);
             var prompt = new Rect(r.x + 12f, r.y + 48f, r.width - 24f, 42.17f);
             MenuUi.Text(prompt, ChestPrompt(p.Kind), 18f, new Color32(0xCC, 0xCC, 0xCC, 255), TextAnchor.MiddleCenter, true, true);
             var box = new Rect(r.x + 12f, prompt.yMax + 4f, r.width - 24f, 350f);
@@ -82,6 +95,7 @@ namespace ExaltedSanctum.Game
                 chestOpen = null;
             }
             else if (MenuUi.Button(close, "Close", "button_red")) CancelChest();
+            GUI.matrix = Matrix4x4.identity;
             if (chestOpen != null && over >= 0 && e.type == EventType.Repaint) DrawScreenItemTooltip(p.Items[over]);
             if ((e.type == EventType.MouseDown || e.type == EventType.ScrollWheel) && new Rect(0, 0, W, H).Contains(mouse)) e.Use();
             GUI.matrix = saved;
@@ -160,4 +174,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 7:34 PM EST December 15th, 2026

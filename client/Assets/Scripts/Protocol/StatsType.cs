@@ -1,4 +1,4 @@
-namespace ExaltedSanctum.Protocol
+﻿namespace ExaltedSanctum.Protocol
 {
     public enum StatsType : byte
     {
@@ -123,6 +123,7 @@ namespace ExaltedSanctum.Protocol
         RealmScore = 200,
         RealmScoreGoal = 201,
         RealmHeroes = 202,
+        Blizzard = 150,
         HexStacks = 159,
         SetProjectile = 205,
         BaseSkin = 206,
@@ -165,4 +166,4 @@ namespace ExaltedSanctum.Protocol
         Backpack15 = 146
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 7:34 PM EST December 15th, 2026

@@ -18,7 +18,7 @@ namespace ExaltedSanctum.Game
 
         private static readonly Color PetBarMax = new Color32(0x5C, 0xB8, 0x4A, 255);
 
-        private bool petsOpen, wardrobeOpen, releaseOpen, choosePetOpen, yardUpgradeOpen;
+        private bool petsOpen, wardrobeOpen, releaseOpen, choosePetOpen, yardUpgradeOpen, yardLeaveOpen;
         private int petSelected, petTab, fusePick;
         private readonly List<int> feedPicked = new List<int>();
         private string petSearch = "";
@@ -55,6 +55,7 @@ namespace ExaltedSanctum.Game
         public void OnPetUpgradeResult(PetUpgradeResultPacket p)
         {
             if ((p.PetTransType == PetRules.Reskin || p.PetTransType == PetRules.AddInvSlot) && PurchaseAnswered(p.Success) && p.Success) { AudioManager.Play("button_click"); return; }
+            if (p.PetTransType == PetRules.UpgradeYard && p.Success) { yardUpgradeOpen = false; yardLeaveOpen = true; AudioManager.Play("button_click"); return; }
             petMessage = !string.IsNullOrEmpty(p.Message) ? p.Message
                 : p.Success ? (p.PetTransType == PetRules.Fuse ? "You have successfully fused your pet" : "Done") : "Refused";
             petMessageOk = p.Success;
@@ -342,21 +343,21 @@ namespace ExaltedSanctum.Game
 
         public void DrawPetScreens(WorldObject me)
         {
-            if (!petsOpen && !wardrobeOpen && !releaseOpen && evolved == null && !yardInfoOpen) return;
-            if (me == null || AreaName != "Pet Yard") { petsOpen = wardrobeOpen = releaseOpen = choosePetOpen = yardUpgradeOpen = yardInfoOpen = false; evolved = null; fuseWarning = null; return; }
+            if (!petsOpen && !wardrobeOpen && !releaseOpen && evolved == null && !yardInfoOpen && !yardUpgradeOpen && !yardLeaveOpen) return;
+            if (me == null || AreaName != "Pet Yard") { petsOpen = wardrobeOpen = releaseOpen = choosePetOpen = yardUpgradeOpen = yardLeaveOpen = yardInfoOpen = false; evolved = null; fuseWarning = null; return; }
             var e = Event.current;
             petScreenMe = me;
             KeyboardMouseInput.Dragging = true;
             var saved = GUI.matrix;
             GUI.matrix = Matrix4x4.identity;
-            bool modal = releaseOpen || choosePetOpen || yardUpgradeOpen || evolved != null || fuseWarning != null;
+            bool modal = releaseOpen || choosePetOpen || yardUpgradeOpen || yardLeaveOpen || evolved != null || fuseWarning != null;
             var held = HoldUnderPurchase(e);
             if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape)
             {
                 if (evolved != null) evolved = null;
                 else if (yardInfoOpen) yardInfoOpen = false;
                 else if (fuseWarning != null) fuseWarning = null;
-                else if (releaseOpen || choosePetOpen || yardUpgradeOpen) releaseOpen = choosePetOpen = yardUpgradeOpen = false;
+                else if (releaseOpen || choosePetOpen || yardUpgradeOpen || yardLeaveOpen) releaseOpen = choosePetOpen = yardUpgradeOpen = yardLeaveOpen = false;
                 else petsOpen = wardrobeOpen = false;
                 e.Use();
             }
@@ -370,6 +371,7 @@ namespace ExaltedSanctum.Game
                 if (releaseOpen) DrawReleasePopup(me);
                 if (choosePetOpen) DrawChoosePet(me);
                 if (yardUpgradeOpen) DrawYardUpgrade(me);
+                if (yardLeaveOpen) DrawYardLeave();
                 if (fuseWarning != null) DrawFuseWarning(me);
                 if (evolved != null) DrawEvolvedPopup();
                 if (yardInfoOpen) DrawYardInfo();
@@ -377,7 +379,7 @@ namespace ExaltedSanctum.Game
                     MenuUi.Text(new Rect(0f, MenuUi.H - 30f, MenuUi.W, 22f), petMessage, 16f, petMessageOk ? new Color32(0x91, 0xFF, 0x00, 255) : new Color(1f, 0.3f, 0.3f), TextAnchor.MiddleCenter);
             }
             DrawPurchase(me, e, held);
-            if ((e.type == EventType.MouseDown || e.type == EventType.ScrollWheel) && (petsOpen || wardrobeOpen || releaseOpen || evolved != null || yardInfoOpen)) e.Use();
+            if ((e.type == EventType.MouseDown || e.type == EventType.ScrollWheel) && (petsOpen || wardrobeOpen || releaseOpen || evolved != null || yardInfoOpen || yardUpgradeOpen || yardLeaveOpen)) e.Use();
             GUI.matrix = saved;
         }
 
@@ -391,7 +393,7 @@ namespace ExaltedSanctum.Game
             if (yardRarity < PetRarities.Length - 1)
             {
                 var up = new Rect(80f + PetTitle(new Rect(80f, 24f, 500f, 34f), title, false) + 24.5f - 16f, 41f + 2.76f - 16f, 32f, 32f);
-                if (MenuUi.Button(up, "", "button_secondary")) yardUpgradeOpen = true;
+                if (MenuUi.Button(up, "", "button_secondary")) { petsOpen = false; yardUpgradeOpen = true; }
                 ForgeImage(new Rect(up.center.x - 8f, up.center.y - 9f, 16f, 16f), "upgrade_icon");
             }
 
@@ -727,17 +729,46 @@ namespace ExaltedSanctum.Game
         private void DrawYardUpgrade(WorldObject me)
         {
             if (yardRarity >= PetRarities.Length - 1) { yardUpgradeOpen = false; return; }
-            var r = new Rect(MenuUi.W / 2f - 180f, MenuUi.H / 2f - 110f, 360f, 220f);
-            var body = MenuUi.Popup(r, "Upgrade Pet Yard");
-            MenuUi.Text(new Rect(r.x + 30f, body.y + 14f, r.width - 60f, 60f),
-                "Upgrade your yard to " + PetRarities[yardRarity + 1] + " to hatch and fuse rarer pets.", 16f, Color.white, TextAnchor.UpperCenter, true);
-            int fame = PetRules.YardUpgradeCost(yardRarity + 2, true);
-            if (PriceButton(new Rect(r.center.x - 130f, r.yMax - 48f, 120f, 32f), fame, true, Stat(me, StatsType.CurrentFame) >= fame))
-            {
-                host.Send(new PetUpgradeRequestPacket { PetTransType = PetRules.UpgradeYard, ObjectId = caretakerId, PaymentTransType = PetRules.PayFame });
-                yardUpgradeOpen = false;
-            }
-            if (MenuUi.Button(new Rect(r.center.x + 10f, r.yMax - 48f, 120f, 32f), "Cancel", "button_secondary")) yardUpgradeOpen = false;
+            var r = new Rect(MenuUi.W / 2f - 165f, MenuUi.H / 2f - 190f, 330f, 380f);
+            MenuUi.Popup(r, "Upgrade Pet Yard");
+            if (MenuUi.Button(new Rect(r.xMax - 22f - 13.7f, r.y + 22f - 15f, 27.33f, 30f), "X", "button_red", 18f)) { yardUpgradeOpen = false; return; }
+            MenuUi.Image(new Rect(r.center.x - 125f, r.y + 50f, 250f, 160f), "petYard_" + PetRarities[yardRarity + 1]);
+            MenuUi.Text(new Rect(r.x + 20f, r.y + 222f, r.width - 40f, 48f), "Upgrading your yard allows you to fuse\npets up to", 18f, Color.white, TextAnchor.UpperCenter, true);
+            var box = new Rect(r.x + 20f, r.y + 276f, r.width - 40f, 33f);
+            MenuUi.Fill(box, new Color32(0x3B, 0x3B, 0x3D, 255));
+            MenuUi.Text(box, PetRarities[yardRarity + 1], 18f, Color.white, TextAnchor.MiddleCenter);
+            int type = yardRarity + 2;
+            int gold = PetRules.YardUpgradeCost(type, false), fame = PetRules.YardUpgradeCost(type, true);
+            if (YardPriceButton(new Rect(r.x + 37f, r.y + 331f, 121f, 32f), gold, false)) BuyYardUpgrade(PetRules.PayGold);
+            if (YardPriceButton(new Rect(r.xMax - 37f - 121f, r.y + 331f, 121f, 32f), fame, true)) BuyYardUpgrade(PetRules.PayFame);
+        }
+
+        private void BuyYardUpgrade(byte payment)
+        {
+            host.Send(new PetUpgradeRequestPacket { PetTransType = PetRules.UpgradeYard, ObjectId = caretakerId, PaymentTransType = payment });
+            yardUpgradeOpen = false;
+        }
+
+        private bool YardPriceButton(Rect r, int price, bool fame)
+        {
+            bool hit = MenuUi.Button(r, "", "button_buy");
+            string s = price.ToString();
+            float tw = MenuUi.TextWidth(s, 16f);
+            float x = r.center.x - (tw + 24f) / 2f;
+            MenuUi.Text(new Rect(x, r.y - 1f, tw, r.height), s, 16f, Color.white);
+            ForgeImage(new Rect(x + tw + 4f, r.center.y - 10f, 20f, 20f), fame ? "fame_icon" : "gold_icon");
+            return hit;
+        }
+
+        private void DrawYardLeave()
+        {
+            var r = new Rect(MenuUi.W / 2f - 190f, MenuUi.H / 2f - 100f, 380f, 200f);
+            MenuUi.Popup(r, "");
+            MenuUi.Text(new Rect(r.x, r.y + 8f, r.width, 32f), "Please leave the pet yard", 30f, Color.white, TextAnchor.MiddleCenter);
+            MenuUi.Text(new Rect(r.x + 20f, r.y + 56f, r.width - 40f, 100f),
+                "The Caretaker needs a minute\nto upgrade your yard.\n\nPlease leave so we can begin construction!", 18f, Color.white, TextAnchor.UpperCenter, true);
+            if (MenuUi.Button(new Rect(r.center.x - 145f, r.yMax - 48f, 140f, 30f), "Leave", "button_primary")) { yardLeaveOpen = false; host.Send(new EscapePacket()); }
+            if (MenuUi.Button(new Rect(r.center.x + 5f, r.yMax - 48f, 140f, 30f), "Stay", "button_secondary")) yardLeaveOpen = false;
         }
 
         private void DrawEvolvedPopup()
@@ -795,4 +826,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:34 PM EST December 15th, 2026

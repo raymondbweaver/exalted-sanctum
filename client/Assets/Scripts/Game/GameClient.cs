@@ -751,6 +751,7 @@ namespace ExaltedSanctum.Game
                     world.SetWeather(m.Weather, m.Background);
                     world.PlayerOnTopOff = WorldView.PlayerOnTopSafeMap(m.Name);
                     cam.backgroundColor = Weather.ClearColor(m.Background);
+                    deathTrackHeld = false;
                     AudioManager.PlayMusic(m.Music, m.Name);
                     foreach (var xml in m.ClientXml) { try { data.AddXml(xml); } catch (Exception) { } }
                     foreach (var xml in m.ExtraXml) { try { data.AddXml(xml); } catch (Exception) { } }
@@ -1049,7 +1050,7 @@ namespace ExaltedSanctum.Game
                     };
                     chatOpen = false; KeyboardMouseInput.Typing = false; KeyboardMouseInput.Dragging = false;
                     CancelLeaving("died");
-                    AudioManager.StopMusic(); AudioManager.Play("death_screen");
+                    DeathAudioStart();
                     if (account != null && pendingCharId > 0) FetchFameDetails(dead, account.AccountId, pendingCharId);
                     Disconnect();
                     RefreshAccount();
@@ -1364,7 +1365,8 @@ namespace ExaltedSanctum.Game
             else if (legendsWasOpen) KeyboardMouseInput.Typing = false;
             legendsWasOpen = legends.Open || mapEditor.Open;
 
-            if ((screen == Screen.Login || screen == Screen.Characters) && dead == null) AudioManager.PlayMusic("Menu");
+            if (screen == Screen.Login) deathTrackHeld = false;
+            if ((screen == Screen.Login || screen == Screen.Characters) && dead == null && !deathTrackHeld) AudioManager.PlayMusic("Menu");
             if (switchId >= 0) { int id = switchId; switchId = -1; StartPlaying(id, -1, true); }
             if (switchCreateType >= 0) { int type = switchCreateType; switchCreateType = -1; StartPlaying(-1, type, true); }
             if (switchRetryAt >= 0f && Time.time >= switchRetryAt) { switchRetryAt = -1f; Connect(host, gamePort); }
@@ -1825,7 +1827,7 @@ namespace ExaltedSanctum.Game
                     DrawCharacterBox(r, alive[i], info);
                     GUI.color = old;
                     if (over) { hover = (info != null ? info.ClassName : "") + " " + LevelOrFame(alive[i].Level, alive[i].Fame); hoverChar = alive[i]; hoverAt = new Vector2(strip.x + r.center.x, strip.y); }
-                    if (over && Event.current.type == EventType.MouseDown && Event.current.button == 0) { StartPlaying(alive[i].Id, -1); Event.current.Use(); }
+                    if (over && Event.current.type == EventType.MouseDown && Event.current.button == 0) { DeathAudioLeave(); StartPlaying(alive[i].Id, -1); Event.current.Use(); }
                 }
                 GUI.EndGroup();
                 if (hover != null) DeathUi.Label(new Rect(0, y0 + 34f, cw, 18), hover, 16, new Color(0.85f, 0.85f, 0.85f, tail));
@@ -1837,7 +1839,7 @@ namespace ExaltedSanctum.Game
                 if (arrow != null) { GUI.color = white; GUIUtility.RotateAroundPivot(180f, new Vector2(cx, 444f + shift)); GuiBatch.DrawTexture(new Rect(cx - 5f, 440f + shift, 10, 8), arrow); GUI.matrix = Matrix4x4.Scale(new Vector3(k, k, 1f)); GUI.color = old; }
             }
             float by = 514f + shift;
-            if (DeathUi.Button(new Rect(cx - 93, by - 15, 186, 30), "New Character", "button_primary", mouse, tail)) { dead = null; RefreshAccount(); creating = true; createClass = -1; screen = Screen.Characters; }
+            if (DeathUi.Button(new Rect(cx - 93, by - 15, 186, 30), "New Character", "button_primary", mouse, tail)) { DeathAudioLeave(); dead = null; RefreshAccount(); creating = true; createClass = -1; screen = Screen.Characters; }
             else if (DeathUi.Button(new Rect(cx - 93, by + 25, 186, 30), "Legends", "button_secondary", mouse, tail)) { OpenLegends(); }
             GUI.matrix = matrix;
             DrawDeathCard();
@@ -2487,4 +2489,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 7:34 PM EST December 15th, 2026

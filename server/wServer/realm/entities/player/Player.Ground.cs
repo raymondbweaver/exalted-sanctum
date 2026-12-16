@@ -54,6 +54,12 @@ namespace wServer.realm.entities
                     OxygenBar = (int) Math.Ceiling(oxygen);
                     if (OxygenBar != before) UpdateCount++;
                 }
+                var citadel = Owner as worlds.IceCitadel;
+                if (citadel != null && !exitAccepted)
+                {
+                    StepBlizzard(citadel);
+                    if (Owner == null) return;
+                }
                 Owner.TileEvent(this, tile);
 
                 if (tileDesc.GroundEffects.Length > 0 && !Paused && !exitAccepted && !HasConditionEffect(ConditionEffects.Invisible))
@@ -86,4 +92,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:34 PM EST December 15th, 2026

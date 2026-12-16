@@ -1529,6 +1529,7 @@ namespace ExaltedSanctum.Game
         internal static readonly Color HpBarBack = new Color(0.2196f, 0.0627f, 0.0588f), HpBarFill = new Color32(0x20, 0xFE, 0x06, 255),
             HpBarHalf = new Color32(0xFF, 0x80, 0x10, 255), HpBarLow = new Color32(0xDE, 0x38, 0x3D, 255);
         internal static readonly Color BreathBarBack = new Color(0.1294f, 0.1569f, 0.3843f), BreathBarFill = new Color(0.149f, 0.7922f, 1f);
+        internal static readonly Color FrostBarFill = Color.white;
         internal static readonly Color HpBarCombat = new Color(0.996f, 0.827f, 0.188f);
 
         internal static bool HasHpBar(WorldObject e, WorldObject me, int option, out float scale)
@@ -1565,10 +1566,12 @@ namespace ExaltedSanctum.Game
         }
 
         internal Rect BreathBarDrawn;
+        internal Rect FrostBarDrawn;
 
         public void DrawOverlays(Camera cam)
         {
             BreathBarDrawn = new Rect();
+            FrostBarDrawn = new Rect();
             var white = Texture2D.whiteTexture;
             var old = GUI.color;
             DrawStatusIcons(cam);
@@ -1584,6 +1587,10 @@ namespace ExaltedSanctum.Game
                 bool hpBar = HasHpBar(e, host.Me, bars, out k);
                 int breath = 0;
                 bool breathBar = e == host.Me && e.Stats.TryGetValue(StatsType.OxygenBar, out breath);
+                int frost = 0;
+                bool frostBar = e == host.Me && e.Stats.TryGetValue(StatsType.Blizzard, out frost);
+                if (frostBar && !breathBar) { breathBar = true; breath = frost; }
+                else frostBar = false;
                 if (!hpBar && !breathBar) continue;
                 if (EntranceFx.Hiding(e)) continue;
                 int hp, max;
@@ -1608,8 +1615,9 @@ namespace ExaltedSanctum.Game
                     GUI.color = Color.black;
                     GuiBatch.DrawTexture(hpBar ? new Rect(x - ring, by, w + 2f * ring, h + ring) : new Rect(x - ring, by - ring, w + 2f * ring, h + 2f * ring), white);
                     GUI.color = BreathBarBack; GuiBatch.DrawTexture(new Rect(x, by, w, h), white);
-                    GUI.color = BreathBarFill; GuiBatch.DrawTexture(new Rect(x, by, w * Mathf.Clamp01(breath / 100f), h), white);
+                    GUI.color = frostBar ? FrostBarFill : BreathBarFill; GuiBatch.DrawTexture(new Rect(x, by, w * Mathf.Clamp01(breath / 100f), h), white);
                     BreathBarDrawn = new Rect(x, by, w, h);
+                    if (frostBar) FrostBarDrawn = new Rect(x, by, w * Mathf.Clamp01(breath / 100f), h);
                 }
             }
             FightPerf.End(FightPerf.Bars);
@@ -1650,4 +1658,4 @@ namespace ExaltedSanctum.Game
     }
 
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:34 PM EST December 15th, 2026

@@ -24,6 +24,7 @@ namespace wServer.realm
             { "Lair of Draconis", 6000 },
             { "Kogbold Steamworks", 8000 },
             { "Oryx's Castle", 4500 }, { "Oryx's Chamber", 4500 },
+            { "Ice Citadel", 7000 },
             { "Forest Maze", 1000 }, { "Sprite World", 2500 }, { "Glowing Portal", 2500 }, { "Cave of A Thousand Treasures", 2500 },
             { "Undead Lair", 3500 }, { "Candyland Hunting Grounds", 3500 }, { "Candyland", 3500 }, { "Manor of the Immortals", 4000 },
             { "Mad Lab", 4000 }, { "Cursed Library", 4000 }, { "Haunted Cemetery", 4500 }, { "Ocean Trench", 5000 }, { "Ice Cave", 5000 },
@@ -67,4 +68,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 7:34 PM EST December 15th, 2026

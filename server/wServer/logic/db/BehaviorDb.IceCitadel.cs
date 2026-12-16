@@ -1,0 +1,274 @@
+using wServer.logic.behaviors;
+using wServer.logic.loot;
+using wServer.logic.transitions;
+using wServer.realm;
+using db;
+
+namespace wServer.logic
+{
+    partial class BehaviorDb
+    {
+        private _ IceCitadel = () => Behav()
+            .Init("Citadel Snow Bat",
+                new State(
+                    new Prioritize(
+                        new Orbit(0.9, 7, 15, radiusVariance: 3),
+                        new Wander(0.5)),
+                    new Shoot(15, 1, fixedAngle: 90, coolDown: 1200)),
+                IcRoomLoot())
+            .Init("Citadel Mini Yeti",
+                new State(
+                    new Prioritize(
+                        new Follow(0.95, 8, 2),
+                        new Follow(0.1, 15, 2)),
+                    new Shoot(12, 1, projectileIndex: 0, coolDown: new Cooldown(1200, 400))),
+                IcRoomLoot())
+            .Init("Citadel Big Yeti",
+                new State(
+                    new Follow(0.32, 12, 4),
+                    new Shoot(12, 4, 20, projectileIndex: 0, coolDown: 1250),
+                    new Shoot(12, 2, 20, projectileIndex: 1, coolDown: 1250),
+                    new DeadwaterBlast(3, 200, new Cooldown(4000, 1000), range: 11, flightMs: 1400, color: 0xF0FFFF)),
+                IcRoomLoot())
+            .Init("Citadel Lizicle",
+                new State(
+                    new Wander(0.05),
+                    new Shoot(12, 4, 90, projectileIndex: 1, angleOffset: 45, coolDown: 1600),
+                    new Shoot(12, 4, 90, projectileIndex: 2, angleOffset: 45, coolDown: 1600),
+                    new Shoot(12, 4, 90, projectileIndex: 3, angleOffset: 45, coolDown: 1600),
+                    new Shoot(12, 5, 30, projectileIndex: 4, coolDown: 1600, coolDownOffset: 800)),
+                IcRoomLoot())
+            .Init("Citadel Lilzicle",
+                new State(
+                    new Wander(0.01),
+                    new Shoot(12, 4, 90, projectileIndex: 1, angleOffset: 45, coolDown: 1600),
+                    new Shoot(12, 4, 90, projectileIndex: 2, angleOffset: 45, coolDown: 1600),
+                    new Shoot(12, 5, 30, projectileIndex: 4, coolDown: 1600, coolDownOffset: 800)))
+            .Init("Citadel Rolly Polly Head",
+                new State(
+                    new IcPollyChain("Citadel Rolly Polly Body", "Citadel Rolly Polly Tail", 9, 0.8),
+                    new Prioritize(
+                        new Follow(0.77, 4, 0.5),
+                        new Follow(0.4, 15, 0.5))))
+            .Init("Citadel Rolly Polly Body",
+                new State(
+                    new IcPollySegment(),
+                    new Shoot(12, 1, projectileIndex: 0, coolDown: new Cooldown(600, 200)),
+                    new DeadwaterBlast(1.2, 0, 1015, effect: ConditionEffectIndex.Slowed, effectMs: 1000, color: 0xFFFFFF)))
+            .Init("Citadel Rolly Polly Tail",
+                new State(
+                    new IcPollySegment(609),
+                    new DeadwaterBlast(1.2, 0, 1015, effect: ConditionEffectIndex.Slowed, effectMs: 1000, color: 0xFFFFFF)))
+            .Init("Citadel Snom Polly Head",
+                new State(
+                    new IcPollyChain("Citadel Snom Polly Body", "Citadel Snom Polly Tail", 4, 0.6),
+                    new Prioritize(
+                        new Follow(1.11, 8, 0.5),
+                        new Follow(0.55, 15, 0.5)),
+                    new Shoot(8.4, 2, 25, projectileIndex: 0, coolDown: 200)))
+            .Init("Citadel Snom Polly Body", new State(new IcPollySegment()))
+            .Init("Citadel Snom Polly Tail", new State(new IcPollySegment()))
+            .Init("Minor Creepy Weird Dark Spirit Mental Manifestation 1", IcMinorSpirit(), IcRoomLoot())
+            .Init("Minor Creepy Weird Dark Spirit Mental Manifestation 2", IcMinorSpirit(), IcRoomLoot())
+            .Init("Minor Creepy Weird Dark Spirit Mental Manifestation 3", IcMinorSpirit(), IcRoomLoot())
+            .Init("Creepy Weird Dark Spirit Mental Manifestation 1", IcSpirit(0.14), IcRoomLoot())
+            .Init("Creepy Weird Dark Spirit Mental Manifestation 2", IcSpirit(0.5), IcRoomLoot())
+            .Init("Creepy Weird Dark Spirit Mental Manifestation 3", IcSpirit(0.3), IcRoomLoot())
+            .Init("Creepy Weird Dark Spirit Mental Manifestation 4", IcSpirit(0.14), IcRoomLoot())
+            .Init("Creepy Weird Dark Spirit Mental Manifestation 5", IcSpirit(0.5), IcRoomLoot())
+            .Init("ic Esben the Neurotic",
+                new State(
+                    new State("asleep",
+                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                        new PlayerWithinTransition(25, "taunt")),
+                    new State("taunt",
+                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                        new Taunt("GO AWAY! GO AWAY"),
+                        new TimedTransition(5240, "p1")),
+                    new State("p1",
+                        new Wander(0.05),
+                        new HpLessTransition(0.875, "p1end"),
+                        new State("bat",
+                            new Shoot(20, 36, 10, projectileIndex: 0, fixedAngle: 185, coolDown: 60000),
+                            new Shoot(20, 36, 10, projectileIndex: 0, fixedAngle: 180, coolDown: 60000, coolDownOffset: 400),
+                            new ShootTurning(20, 2, 180, projectileIndex: 1, startAngle: 180, turn: 10, coolDown: 200, coolDownOffset: 600),
+                            new TimedTransition(6640, "bone")),
+                        new State("bone",
+                            new ShootTurning(20, 8, 5.6, projectileIndex: 3, startAngle: 0, turn: 45, coolDown: 600),
+                            new ShootTurning(20, 8, 5.6, projectileIndex: 3, startAngle: 180, turn: 45, coolDown: 600),
+                            new TimedTransition(6640, "bat"))),
+                    new State("p1end",
+                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                        new IcShutDoors(),
+                        new Taunt("Quiet, QUIET! I told them to stop—stop crawling up my spine—why don't they ever listen?"),
+                        new Shoot(20, 8, 45, projectileIndex: 1, coolDown: 60000, coolDownOffset: 1000),
+                        new TimedTransition(2620, "bear")),
+                    new State("bear",
+                        new HpLessTransition(2 / 3.0, "p2start"),
+                        new State("charge",
+                            new ConditionalEffect(ConditionEffectIndex.Armored),
+                            new Charge(0.81, 15, 1600),
+                            new ShootTurning(20, 2, 180, projectileIndex: 1, turn: 10, coolDown: 200),
+                            new Shoot(20, 5, 72, projectileIndex: 0, coolDown: 600),
+                            new TimedTransition(1600, "stop")),
+                        new State("stop",
+                            new ConditionalEffect(ConditionEffectIndex.ArmorBroken),
+                            new TossObject("Ice Citadel Ceiling Crash", 6, coolDown: 200, randomToss: true),
+                            new TimedTransition(3000, "charge"))),
+                    new State("p2start",
+                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                        new ReturnToSpawn(true, 1),
+                        new Taunt("They think they're clever, hiding in my head—but I'll dig them out, root and all."),
+                        new TimedTransition(7640, "p2")),
+                    new State("p2",
+                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                        new IcPlace("ic Neurotic CreepyTime", 13, 0, 90, 180, 270),
+                        new IcEsbenP2Attacks(),
+                        new EntitiesNotExistsTransition(30, "p2open", "ic Neurotic CreepyTime")),
+                    new State("p2open",
+                        new IcEsbenP2Attacks(),
+                        new HpLessTransition(0.47, "p2end")),
+                    new State("p2end",
+                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                        new Taunt("H... help..."),
+                        new IcPlace("ic Esben the Neurotic Munin", 0, 0),
+                        new TimedTransition(5230, "munin")),
+                    new State("munin",
+                        new Wander(0.6),
+                        new Shoot(20, 5, 72, projectileIndex: 14, coolDown: 5030),
+                        new Shoot(20, 5, 72, projectileIndex: 15, coolDown: 5030, coolDownOffset: 2515),
+                        new Grenade(3, 60, 12, coolDown: 670, flightMs: 2600, effect: ConditionEffectIndex.Slowed, effectMs: 4000),
+                        new EntitiesNotExistsTransition(40, "p3", "ic Esben the Neurotic Munin")),
+                    new State("p3",
+                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                        new IcPlace("ic Neurotic CreepyTime N", 3, 270),
+                        new IcPlace("ic Neurotic CreepyTime S", 3, 90),
+                        new IcPlace("ic Neurotic CreepyTime E", 3, 0),
+                        new IcPlace("ic Neurotic CreepyTime W", 3, 180),
+                        new Wander(1.3),
+                        new ShootTurning(20, 2, 180, projectileIndex: 1, turn: 5, coolDown: 200),
+                        new EntitiesNotExistsTransition(40, "end", "ic Neurotic CreepyTime N", "ic Neurotic CreepyTime S",
+                            "ic Neurotic CreepyTime E", "ic Neurotic CreepyTime W")),
+                    new State("end",
+                        new Wander(0.05),
+                        new ShootTurning(20, 8, 5.6, projectileIndex: 3, startAngle: 0, turn: 45, coolDown: 600))),
+                IcEsbenLoot())
+            .Init("ic Esben the Neurotic Munin",
+                new State(
+                    new State("fly",
+                        new Orbit(1.45, 7, 20, "ic Esben the Neurotic"),
+                        new Shoot(20, 6, 60, projectileIndex: 9, coolDown: 4030),
+                        new Shoot(20, 6, 60, projectileIndex: 10, coolDown: 4030, coolDownOffset: 1210),
+                        new Shoot(20, 6, 60, projectileIndex: 11, coolDown: 4030, coolDownOffset: 2420),
+                        new Shoot(20, 6, 60, projectileIndex: 12, coolDown: 4030, coolDownOffset: 3220),
+                        new IcDrop("TM Nightmare Air Strike", 400),
+                        new HpLessTransition(0.061, "going")),
+                    new State("going",
+                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                        new Decay(14700))))
+            .Init("ic Neurotic CreepyTime",
+                new State(
+                    new ShootTurning(20, 3, 20, projectileIndex: 0, startAngle: 0, turn: 20, coolDown: 400),
+                    new ShootTurning(20, 3, 20, projectileIndex: 0, startAngle: 180, turn: 20, coolDown: 400),
+                    new SpawnOnDeath("ic Ase's Soul", 1)))
+            .Init("ic Neurotic CreepyTime N", IcCreepyCompass())
+            .Init("ic Neurotic CreepyTime S", IcCreepyCompass())
+            .Init("ic Neurotic CreepyTime E", IcCreepyCompass())
+            .Init("ic Neurotic CreepyTime W", IcCreepyCompass())
+            .Init("Ice Citadel Ceiling Crash",
+                new State(
+                    new State("wait", new TimedTransition(2200, "fall")),
+                    new State("fall",
+                        new Shoot(30, 6, 60, projectileIndex: 0, fixedAngle: 0, coolDown: 60000),
+                        new TimedTransition(400, "gone")),
+                    new State("gone", new Decay(0))))
+            .Init("TM Nightmare Air Strike",
+                new State(
+                    new State("wait", new TimedTransition(600, "hit")),
+                    new State("hit",
+                        new DeadwaterBlast(2, 60, 60000, color: 0x808080),
+                        new TimedTransition(600, "gone")),
+                    new State("gone", new Decay(0))));
+
+        private static State IcCreepyCompass()
+        {
+            return new State(
+                new Orbit(1, 6, 20, "ic Esben the Neurotic"),
+                new State("hold",
+                    new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                    new TimedTransition(4230, "fire")),
+                new State("fire",
+                    new Shoot(20, 6, 60, projectileIndex: 0, coolDown: 1000),
+                    new Shoot(20, 5, 72, projectileIndex: 1, coolDown: 1000, coolDownOffset: 500)));
+        }
+
+        private static ILootDef[] IcEsbenLoot()
+        {
+            return new ILootDef[]
+            {
+                new Threshold(0.001,
+                    new ItemLoot("Mark of Esben", 1),
+                    new ItemLoot("Sword Rune", 0.01),
+                    new ItemLoot("Potion of Life", 0.5),
+                    new OneOfLoot(1, "Greater Potion of Mana", "Greater Potion of Defense", "Greater Potion of Wisdom", "Greater Potion of Speed"),
+                    new TierLoot(12, ItemType.Weapon, 0.1),
+                    new TierLoot(12, ItemType.Armor, 0.1),
+                    new TierLoot(6, ItemType.Ability, 0.1),
+                    new TierLoot(6, ItemType.Ring, 0.05),
+                    new TierLoot(13, ItemType.Weapon, 0.05),
+                    new TierLoot(13, ItemType.Armor, 0.05),
+                    new ItemLoot("2KnightST0", 0.002), new ItemLoot("2KnightST1", 0.002),
+                    new ItemLoot("3PaladinST0", 0.002), new ItemLoot("3PaladinST1", 0.002),
+                    new ItemLoot("3PaladinST2", 0.002), new ItemLoot("3PaladinST3", 0.002),
+                    new ItemLoot("3SamuraiST0", 0.002), new ItemLoot("3SamuraiST1", 0.002),
+                    new ItemLoot("3SamuraiST2", 0.002), new ItemLoot("3SamuraiST3", 0.002),
+                    new ItemLoot("2KnightST2", 0.002), new ItemLoot("2KnightST3", 0.002),
+                    new ItemLoot("Staff of Esben", 0.005),
+                    new ItemLoot("Skullish Remains of Esben", 0.005),
+                    new ItemLoot("Esben's Vows", 0.005),
+                    new ItemLoot("Ase's Echo", 0.005),
+                    new ItemLoot("Esben's Shattered Heart", 0.005),
+                    new ItemLoot("Esben's Shaman Attire", 0.005),
+                    new ItemLoot("Esben's Wedding Ring", 0.005))
+            };
+        }
+
+        private static State IcMinorSpirit()
+        {
+            return new State(
+                new Prioritize(
+                    new Follow(0.23, 10, 3),
+                    new Wander(0.1)),
+                new State("open",
+                    new ShootTurning(12, 1, projectileIndex: 0, randomEach: true, coolDown: 200),
+                    new TimedTransition(1200, "loose")),
+                new State("loose",
+                    new ShootTurning(12, 1, projectileIndex: 0, randomEach: true, coolDown: new Cooldown(600, 400))));
+        }
+
+        private static State IcSpirit(double speed)
+        {
+            return new State(
+                new Follow(speed, 10, 4),
+                new State("wait", new PlayerWithinTransition(12, "ring")),
+                new State("ring",
+                    new Shoot(20, 15, 24, projectileIndex: 0, fixedAngle: 192, coolDown: 60000),
+                    new Shoot(20, 15, 24, projectileIndex: 1, fixedAngle: 204, coolDown: 60000),
+                    new TimedTransition(2000, "stream")),
+                new State("stream", new Shoot(15, 1, projectileIndex: 2, coolDown: 400)));
+        }
+
+        private static ILootDef[] IcRoomLoot()
+        {
+            return new ILootDef[]
+            {
+                new Threshold(0.01,
+                    new ItemLoot("Greater Health Potion", 0.05),
+                    new ItemLoot("Greater Magic Potion", 0.05),
+                    new ItemLoot("2KnightST2", 0.002),
+                    new ItemLoot("2KnightST3", 0.002))
+            };
+        }
+    }
+}
+// Last modified by raymond at 7:34 PM EST December 15th, 2026

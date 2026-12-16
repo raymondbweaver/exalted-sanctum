@@ -13,7 +13,7 @@ namespace wServer.realm.worlds
     {
         public const string MAP = "wServer.realm.worlds.kogbold.jm";
 
-        internal const float SpawnX = 390.5f, SpawnY = 278.5f;
+        internal float SpawnX = 390.5f, SpawnY = 278.5f;
         internal const int CowardiceMs = 15040;
         internal const float MachineX = 171.5f, MachineY = 191.5f, CoreX = 131.5f, CoreY = 191.5f;
         internal const int GateX = 166, GateTop = 189, GateBottom = 193, GateOpenMs = 200;
@@ -47,11 +47,14 @@ namespace wServer.realm.worlds
             LoadMap(laid);
             ushort gate = Manager.GameData.IdToObjectType["KSW Locked Wall 1"];
             for (int y = GateTop; y <= GateBottom; y++) PutObject(GateX, y, gate);
-            foreach (var line in Spawns) AddSpawn(line);
+            foreach (var line in Spawns) AddSpawn(line, 0);
+            foreach (var line in SoloSpawns) AddSpawn(line, 1);
+            SetAims();
             cowardice = Add("Tomb Portal of Cowardice", SpawnX, SpawnY);
             machine = Add("KSW Kogbold Flying Machine", MachineX, MachineY);
             controller = Add("KSW Boss Controller", CoreX, CoreY);
             FindVents();
+            FindWaves();
         }
 
         internal Entity Add(string name, float x, float y)
@@ -137,16 +140,15 @@ namespace wServer.realm.worlds
 
         private readonly List<KeyValuePair<Entity, string[]>> unaimed = new List<KeyValuePair<Entity, string[]>>();
 
-        private void AddSpawn(string line)
+        private void AddSpawn(string line, int map)
         {
             var f = line.Split('|');
             var xy = f[1].Split(',');
             float x = float.Parse(xy[0], CultureInfo.InvariantCulture), y = float.Parse(xy[1], CultureInfo.InvariantCulture);
-            Moved(ref x, ref y);
+            if (!Moved(map, ref x, ref y)) return;
             var e = Add(f[0], x, y);
             if (f[2] == "-" && f[3] == "-" && !IsTimed(f[0])) return;
             unaimed.Add(new KeyValuePair<Entity, string[]>(e, f));
-            if (unaimed.Count == Spawns.Count(s => IsTimed(s.Split('|')[0]))) SetAims();
         }
 
         private static bool IsTimed(string name)
@@ -214,7 +216,37 @@ namespace wServer.realm.worlds
             new[] { 313, 228, 1, 8000, 2000, 7400, 1 },
             new[] { 314, 268, 1, 8000, 2000, 3400, 0 },
             new[] { 314, 268, 1, 8000, 2000, 7400, 1 },
+            new[] { 174, 310, 0, 6000, 3000, 1600, -1, 1, 172, 308, 176, 312 },
+            new[] { 174, 314, 0, 6000, 3000, 1800, -1, 1, 172, 312, 176, 316 },
+            new[] { 174, 348, 0, 6000, 3000, 1200, -1, 1, 172, 346, 176, 350 },
+            new[] { 174, 352, 0, 6000, 3000, 1600, -1, 1, 172, 350, 176, 354 },
+            new[] { 188, 310, 0, 6000, 3000, 1800, -1, 1, 186, 308, 190, 312 },
+            new[] { 188, 314, 0, 6000, 3000, 1800, -1, 1, 186, 312, 190, 316 },
+            new[] { 188, 348, 0, 6000, 3000, 1800, -1, 1, 186, 346, 190, 350 },
+            new[] { 188, 352, 0, 6000, 3000, 1800, -1, 1, 186, 350, 190, 354 },
+            new[] { 271, 259, 0, 6000, 3000, 3900, -1, 1, 269, 257, 273, 261 },
+            new[] { 271, 277, 0, 6000, 3000, 3000, -1, 1, 269, 275, 273, 279 },
+            new[] { 271, 295, 0, 6000, 3000, 3900, -1, 1, 269, 293, 273, 297 },
         };
+
+        private static readonly int[][] WaveStrips =
+        {
+            new[] { 270, 1000, 1 },
+            new[] { 277, 2200, 0 },
+            new[] { 284, 1500, 1 },
+        };
+        private const int WaveLeft = 215, WaveRight = 231, WaveSeedX = 223;
+
+        private sealed class Wave
+        {
+            public ushort Off, On;
+            public int X0, Y0, OnAt;
+            public bool East;
+            public readonly bool[] Lit = new bool[WaveRight - WaveLeft + 1];
+            public bool Started;
+        }
+
+        private readonly List<Wave> waves = new List<Wave>();
 
         private readonly List<Vents> vents = new List<Vents>();
 
@@ -230,7 +262,7 @@ namespace wServer.realm.worlds
                     PeriodMs = g[3], OnMs = g[4], OnAt = g[5]
                 };
                 float sx = g[0], sy = g[1];
-                Moved(ref sx, ref sy);
+                if (!Moved(g.Length > 7 ? g[7] : 0, ref sx, ref sy)) continue;
                 int dx = (int)sx - g[0], dy = (int)sy - g[1];
                 var seen = new HashSet<IntPoint> { new IntPoint((int)sx, (int)sy) };
                 var queue = new Queue<IntPoint>(seen);
@@ -239,6 +271,7 @@ namespace wServer.realm.worlds
                     var p = queue.Dequeue();
                     ushort t = Map[p.X, p.Y].TileId;
                     if (t != v.Off && t != v.On) continue;
+                    if (g.Length > 8 && (p.X - dx < g[8] || p.X - dx > g[10] || p.Y - dy < g[9] || p.Y - dy > g[11])) continue;
                     if (g[6] < 0 || ((p.X - dx + p.Y - dy) & 1) == g[6]) v.Tiles.Add(p);
                     foreach (var d in new[] { new IntPoint(1, 0), new IntPoint(-1, 0), new IntPoint(0, 1), new IntPoint(0, -1) })
                     {
@@ -251,7 +284,22 @@ namespace wServer.realm.worlds
             }
         }
 
-        internal int VentTiles { get { return vents.Sum(v => v.Tiles.Count); } }
+        private void FindWaves()
+        {
+            var types = Manager.GameData.IdToTileType;
+            foreach (var s in WaveStrips)
+            {
+                float sx = WaveSeedX, sy = s[0];
+                if (!Moved(1, ref sx, ref sy)) continue;
+                waves.Add(new Wave
+                {
+                    Off = types["KSW Steam Vent"], On = types["KSW Steam Vent Active"], X0 = (int)sx - (WaveSeedX - WaveLeft), Y0 = (int)sy,
+                    OnAt = s[1], East = s[2] == 1
+                });
+            }
+        }
+
+        internal int VentTiles { get { return vents.Sum(v => v.Tiles.Count) + waves.Count * (WaveRight - WaveLeft + 1) * 5; } }
 
         private void StepVents()
         {
@@ -263,17 +311,32 @@ namespace wServer.realm.worlds
                 v.Lit = lit;
                 foreach (var p in v.Tiles) SetGround(p.X, p.Y, lit ? v.On : v.Off);
             }
+            foreach (var w in waves)
+                for (int c = 0; c < w.Lit.Length; c++)
+                {
+                    int x = WaveLeft + c;
+                    bool lit = w.East
+                        ? (((long)Clock - w.OnAt - 400 * (((x - 216) % 7 + 7) % 7)) % 2800 + 2800) % 2800 < 800
+                        : (((long)Clock - w.OnAt - 400 * (WaveRight - x)) % 6800 + 6800) % 6800 < 400;
+                    if (w.Started && lit == w.Lit[c]) continue;
+                    w.Lit[c] = lit;
+                    for (int y = w.Y0 - 2; y <= w.Y0 + 2; y++)
+                    {
+                        ushort g = Map[w.X0 + c, y].TileId;
+                        if (g == w.Off || g == w.On) SetGround(w.X0 + c, y, lit ? w.On : w.Off);
+                    }
+                }
+            foreach (var w in waves) w.Started = true;
         }
 
         internal int BareSpawns()
         {
             int n = 0;
-            foreach (var line in Spawns)
+            foreach (var line in Spawns.Select(l => new { l, m = 0 }).Concat(SoloSpawns.Select(l => new { l, m = 1 })))
             {
-                var xy = line.Split('|')[1].Split(',');
+                var xy = line.l.Split('|')[1].Split(',');
                 float x = float.Parse(xy[0], CultureInfo.InvariantCulture), y = float.Parse(xy[1], CultureInfo.InvariantCulture);
-                Moved(ref x, ref y);
-                if (Map[(int)x, (int)y].TileId == 0xff) n++;
+                if (Moved(line.m, ref x, ref y) && Map[(int)x, (int)y].TileId == 0xff) n++;
             }
             return n;
         }
@@ -347,4 +410,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:34 PM EST December 15th, 2026

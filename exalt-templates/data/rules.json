@@ -1322,6 +1322,16 @@
    "layout": "tails",
    "rename": true
   },
+  "exalt_icecitadel_ground.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_icecitadel_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
   "exalt_infernal_abyss_ground.xml": {
    "profile": "data",
    "layout": "tails",
