@@ -129,17 +129,22 @@ namespace wServer.realm.entities
             if (heldChest == null) return;
             var item = heldChest;
             heldChest = null;
-            GiveOrGift(item, heldChestData, heldChestSlot);
+            GiveOrGift(item, heldChestData, heldChestSlot, client.Character == null ? 0 : client.Character.CharacterId);
         }
 
         private void SaveHeldChest(db.Char chr)
         {
+            chr.HeldChest = "";
             if (heldChest == null) return;
             var equip = chr.Equipment;
             int at = heldChestSlot >= 0 && heldChestSlot < equip.Length && equip[heldChestSlot] == 0xffff ? heldChestSlot : -1;
             for (int i = 4; at < 0 && i < equip.Length; i++)
                 if (equip[i] == 0xffff) at = i;
-            if (at < 0) { ReturnHeldChest(); return; }
+            if (at < 0)
+            {
+                chr.HeldChest = heldChest.ObjectType + "," + (heldChestData == null ? "" : heldChestData.GetJson());
+                return;
+            }
             equip[at] = heldChest.ObjectType;
             chr.Equipment = equip;
             var data = (ItemData[])chr.EquipData.Clone();
@@ -203,4 +208,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

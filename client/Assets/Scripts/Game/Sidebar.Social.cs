@@ -27,6 +27,7 @@ namespace ExaltedSanctum.Game
             menuFor = null;
             CloseGuildWindows();
             friendOptionsSent = -1;
+            discoverSent = -1;
         }
 
         private const float TradeLockSeconds = 2.999f;
@@ -951,4 +952,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

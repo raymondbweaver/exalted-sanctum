@@ -46,6 +46,8 @@ namespace wServer.networking.handlers
                     }
                 }
                 db.CountLoginDay(acc.AccountId, LoginCalendarList.Today);
+                if (db.ClaimHeldChest(acc.AccountId, charId))
+                    log.InfoFormat("Character {0} of account {1} was saved with a held chest: it is in the Gift Chest", charId, acc.AccountId);
                 var chr = db.LoadCharacter(acc, charId);
                 var pre = chr != null && !chr.Dead && !acc.isBanned ? PlayerPreload.Read(db, acc, chr.ObjectType, forge, chr.CharacterId) : null;
                 return Tuple.Create(chr, pre);
@@ -89,4 +91,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

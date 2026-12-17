@@ -848,6 +848,7 @@ namespace ExaltedSanctum.Game
                 DrawTipScrollBar(view, cut, blocked);
             }
             if (t.KeyH > 0f && t.KeyMods.Grade.Length > 0) DrawPortalGrade(new Rect(x, y, w, t.HeaderH), t.KeyMods);
+            if (t.KeyH > 0f) DrawKeyEventTip(itemType, x, y + h);
             var extra = t.Extra;
             if (extra != null)
             {
@@ -901,4 +902,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

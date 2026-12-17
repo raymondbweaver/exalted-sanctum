@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News · Exalted Sanctum</title>
+<meta name="description" content="Exalted Sanctum's news: updates, events and fixes.">
+<meta name="theme-color" content="#120b1c">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
+<script src="/updates/news.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="inner">
+    <a class="home" href="/"><img src="/crest.png" alt="" width="30" height="30"><span>EXALTED SANCTUM</span></a>
+    <button class="menu" type="button" data-menu aria-expanded="false" aria-label="Menu">☰</button>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/updates/" aria-current="page">News</a>
+      <a href="/status/">Status</a>
+      <a href="/account/" data-account-link>Sign in</a>
+      <button class="link" type="button" data-sign-out hidden>Sign out</button>
+    </nav>
+  </div>
+</header>
+<main class="wide">
+  <div class="title-row">
+    <h1>News</h1>
+    <button class="button small-button admin-only" type="button" data-news-add hidden>Add news</button>
+  </div>
+  <p class="small lead">What the launcher shows, all of it, newest first.</p>
+  <div class="news-list" data-news-list><p class="small">Loading the news…</p></div>
+  <nav class="pager" data-pager hidden aria-label="Pages">
+    <button type="button" class="link" data-page-prev>‹ Newer</button>
+    <span data-page-at></span>
+    <button type="button" class="link" data-page-next>Older ›</button>
+  </nav>
+  <footer>
+    <p class="small"><a href="/">Back to the front page</a></p>
+  </footer>
+</main>
+<dialog class="editor" data-editor aria-label="Edit news">
+  <form method="dialog" data-editor-form>
+    <h2 data-editor-title>Edit news</h2>
+    <label>Title <input name="title" maxlength="128" required></label>
+    <label>Text <textarea name="text" maxlength="4000" rows="9"></textarea></label>
+    <div class="two">
+      <label>Link (optional) <input name="link" maxlength="256" placeholder="https://…"></label>
+      <label>Date <input name="date" type="datetime-local"></label>
+    </div>
+    <label>Launcher icon (when there is no picture) <input name="icon" maxlength="16"></label>
+    <fieldset data-editor-picture>
+      <legend>Picture</legend>
+      <img data-editor-image alt="" hidden>
+      <label>PNG or JPEG, at most 3 MB <input name="picture" type="file" accept="image/png,image/jpeg"></label>
+      <button type="button" class="link danger" data-editor-remove-picture hidden>Remove the picture</button>
+    </fieldset>
+    <p class="error" data-editor-error hidden></p>
+    <div class="actions">
+      <button type="button" class="link danger" data-editor-delete>Delete this item</button>
+      <span class="spacer"></span>
+      <button type="button" class="link" data-editor-cancel>Cancel</button>
+      <button type="submit" class="button small-button" data-editor-save>Save</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
+<!-- Last modified by raymond at 6:35 PM EST December 17th, 2026 -->

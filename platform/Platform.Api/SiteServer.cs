@@ -117,6 +117,7 @@ public sealed partial class SiteServer
             await next(context);
         });
         play.MapFiles(site);
+        site.UseResponseCompression();
         var files = new PhysicalFileProvider(folder);
         site.UseDefaultFiles(new DefaultFilesOptions { FileProvider = files });
         site.UseStaticFiles(new StaticFileOptions { FileProvider = files });
@@ -180,4 +181,4 @@ public sealed partial class SiteServer
     private static bool Listening(int port) =>
         System.Net.NetworkInformation.IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners().Any(listener => listener.Port == port);
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

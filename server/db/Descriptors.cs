@@ -1216,6 +1216,9 @@ public class Item
             XpBoost = string.IsNullOrWhiteSpace(n.Value) ? 1 : Utils.FromString(n.Value);
         else
             XpBoost = null;
+        LootDropBoosted = elem.Element("LDBoosted") != null;
+        LootTierBoosted = elem.Element("LTBoosted") != null;
+        BoostTimer = (LootDropBoosted || LootTierBoosted) && (n = elem.Element("Timer")) != null ? Utils.FromString(n.Value) : 0;
         if ((n = elem.Element("Cooldown")) != null)
             Cooldown = float.Parse(n.Value);
         else
@@ -1402,6 +1405,9 @@ public class Item
     public int Texture1 { get; private set; }
     public int Texture2 { get; private set; }
     public int? XpBoost { get; private set; }
+    public bool LootDropBoosted { get; private set; }
+    public bool LootTierBoosted { get; private set; }
+    public int BoostTimer { get; private set; }
     public int LevelRequirement { get; private set; }
     public int Price { get; private set; }
     public int MaxStack { get; private set; }
@@ -1813,4 +1819,4 @@ public class SkinDesc
     public bool NoSkinSelect { get; private set; }
 }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

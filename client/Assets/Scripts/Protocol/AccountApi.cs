@@ -37,6 +37,8 @@ namespace ExaltedSanctum.Protocol
         public string Name;
         public int Rank, Fame;
         public int ObjectType, Tex1, Tex2, Skin = -1;
+        public bool Online;
+        public DateTime LastLogin = DateTime.MinValue;
     }
 
     public sealed class GuildInfo
@@ -346,11 +348,17 @@ namespace ExaltedSanctum.Protocol
         {
             var xml = Post("/guild/listMembers", new Dictionary<string, string> { { "guid", guid }, { "password", password }, { "num", num.ToString() }, { "offset", offset.ToString() } });
             ThrowOnError(xml);
+            return ParseGuild(xml);
+        }
+
+        public static GuildInfo ParseGuild(string xml)
+        {
             var root = XDocument.Parse(xml).Root;
             var g = new GuildInfo { Name = (string)root.Attribute("name") ?? "", CurrentFame = ElemInt(root, "CurrentFame"), TotalFame = ElemInt(root, "TotalFame") };
             foreach (var m in root.Elements("Member"))
                 g.Members.Add(new GuildMemberInfo { Name = (string)m.Element("Name") ?? "", Rank = ElemInt(m, "Rank"), Fame = ElemInt(m, "Fame"),
-                    ObjectType = ElemInt(m, "ObjectType"), Tex1 = ElemInt(m, "Tex1"), Tex2 = ElemInt(m, "Tex2"), Skin = m.Element("Skin") != null ? ElemInt(m, "Skin") : -1 });
+                    ObjectType = ElemInt(m, "ObjectType"), Tex1 = ElemInt(m, "Tex1"), Tex2 = ElemInt(m, "Tex2"), Skin = m.Element("Skin") != null ? ElemInt(m, "Skin") : -1,
+                    Online = m.Element("Online") != null, LastLogin = LastLoginOf(m) });
             return g;
         }
 
@@ -394,16 +402,22 @@ namespace ExaltedSanctum.Protocol
                 var f = new FriendInfo { Name = (string)a.Element("Name") ?? "", AccountId = ElemInt(a, "AccountId"), Online = online != null,
                     Server = online != null ? online.Value : "" };
                 if (character != null) { f.ObjectType = ElemInt(character, "ObjectType"); f.Level = ElemInt(character, "Level"); }
-                string last = (string)a.Element("LastLogin");
-                DateTime when;
-                if (last != null && last.Length >= 19 && DateTime.TryParseExact(last.Substring(0, 19), "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture,
-                        DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out when))
-                    f.LastLogin = when;
+                f.LastLogin = LastLoginOf(a);
                 string note;
                 if (notes.TryGetValue(f.Name, out note)) f.Note = note;
                 list.Add(f);
             }
             return list;
+        }
+
+        static DateTime LastLoginOf(XElement e)
+        {
+            string last = (string)e.Element("LastLogin");
+            DateTime when;
+            if (last != null && last.Length >= 19 && DateTime.TryParseExact(last.Substring(0, 19), "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture,
+                    DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out when))
+                return when;
+            return DateTime.MinValue;
         }
 
         private static void ThrowOnError(string reply)
@@ -509,4 +523,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

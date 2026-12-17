@@ -4,6 +4,12 @@ namespace wServer.realm.worlds
     {
         internal static readonly string[] SoloSpawns =
         {
+            "KSW Drone Spawner|225.99,298.49|-|-",
+            "KSW Drone Spawner|399.11,273.60|-|-",
+            "KSW Drone Spawner|173.25,323.43|-|-",
+            "KSW Drone Spawner|375.07,276.36|-|-",
+            "KSW Drone Spawner|377.37,278.73|-|-",
+            "KSW Drone Spawner|265.02,285.93|-|-",
             "KSW Automatic Steam Turret|265.5,254.5|90|7242",
             "KSW Automatic Steam Turret|265.5,300.5|270|6710",
             "KSW Automatic Steam Turret|287.5,273.5|180|579",
@@ -125,4 +131,4 @@ namespace wServer.realm.worlds
         };
     }
 }
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

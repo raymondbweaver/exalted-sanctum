@@ -359,6 +359,7 @@ namespace db
                             add += string.Format("<Fame>{0}</Fame>", rdr.GetInt32("guildFame"));
                             string portrait;
                             if (looks.TryGetValue(rdr.GetInt32("id"), out portrait)) add += portrait;
+                            add += GuildMemberSeen(rdr);
 
                             add += "</Member>";
 
@@ -402,6 +403,20 @@ namespace db
             return ret;
         }
 
+        static string GuildMemberSeen(MySqlDataReader rdr)
+        {
+            var s = new System.Text.StringBuilder();
+            int use = rdr.GetOrdinal("accountInUse");
+            if (!rdr.IsDBNull(use) && rdr.GetInt32(use) == 1) s.Append("<Online>").Append(FriendServerName).Append("</Online>");
+            int seen = rdr.GetOrdinal("lastSeen");
+            DateTime last;
+            try { last = rdr.IsDBNull(seen) ? DateTime.MinValue : rdr.GetDateTime(seen); }
+            catch (InvalidCastException) { last = DateTime.MinValue; }
+            if (last > DateTime.MinValue)
+                s.Append("<LastLogin>").Append(last.ToString("yyyy-MM-dd HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture)).Append("</LastLogin>");
+            return s.ToString();
+        }
+
         public int GetGuildFame(int id)
         {
             MySqlCommand cmd = CreateQuery();
@@ -437,4 +452,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

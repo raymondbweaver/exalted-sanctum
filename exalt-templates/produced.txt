@@ -764,6 +764,7 @@ client/Assets/StreamingAssets/UI/hud_player.png
 client/Assets/StreamingAssets/UI/icon_accept.png
 client/Assets/StreamingAssets/UI/icon_arrow.png
 client/Assets/StreamingAssets/UI/icon_backpack.png
+client/Assets/StreamingAssets/UI/icon_boost.png
 client/Assets/StreamingAssets/UI/icon_bxp.png
 client/Assets/StreamingAssets/UI/icon_combat.png
 client/Assets/StreamingAssets/UI/icon_combat_grey.png
@@ -1399,6 +1400,7 @@ server/db/data/exalt_snakepit_enemies_objects.xml
 server/db/data/exalt_snakepit_ground.xml
 server/db/data/exalt_snakepit_objects.xml
 server/db/data/exalt_soulbound_dust.xml
+server/db/data/exalt_special_spawns.xml
 server/db/data/exalt_specpen_objects.xml
 server/db/data/exalt_spiderden_ground.xml
 server/db/data/exalt_spiderden_objects.xml
@@ -1689,6 +1691,7 @@ client/Assets/StreamingAssets/Data/exalt_snakepit_enemies_objects.xml
 client/Assets/StreamingAssets/Data/exalt_snakepit_ground.xml
 client/Assets/StreamingAssets/Data/exalt_snakepit_objects.xml
 client/Assets/StreamingAssets/Data/exalt_soulbound_dust.xml
+client/Assets/StreamingAssets/Data/exalt_special_spawns.xml
 client/Assets/StreamingAssets/Data/exalt_specpen_objects.xml
 client/Assets/StreamingAssets/Data/exalt_spiderden_ground.xml
 client/Assets/StreamingAssets/Data/exalt_spiderden_objects.xml

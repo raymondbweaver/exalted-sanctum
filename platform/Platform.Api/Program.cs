@@ -102,6 +102,11 @@ var rateLimits = new RateLimits(builder.Configuration["RateLimit:TrustedProxy"] 
 builder.Services.AddSingleton(rateLimits);
 builder.Services.AddSingleton<LoginThrottle>();
 builder.Services.AddRateLimiter(rateLimits.Configure);
+builder.Services.AddResponseCompression(options =>
+{
+    options.EnableForHttps = true;
+    options.MimeTypes = ["application/json", "text/css", "text/javascript", "application/javascript", "text/html"];
+});
 var protocol = builder.Configuration["Compatibility:ProtocolVersion"];
 var minimumLauncher = builder.Configuration["Compatibility:MinimumLauncherVersion"];
 if (string.IsNullOrWhiteSpace(protocol) || !Version.TryParse(minimumLauncher, out var minimumVersion))
@@ -365,6 +370,7 @@ tickets.MapPost("/redeem-launch", async (RedeemLaunchRequest request, AdmissionT
     return tokens == null ? Results.Unauthorized() : Results.Ok(tokens);
 });
 NewsAdmin.Map(app, siteFolder);
+SiteSession.Map(app, rateLimits);
 app.MapGet("/api/v1/launcher/init", async (LauncherInfo launcher) => Results.Ok(await launcher.Init())).RequireRateLimiting("tickets");
 app.MapMethods("/downloads/build/{**path}", new[] { "GET", "HEAD" }, (string path, LauncherInfo launcher) => launcher.Download(path)).RequireRateLimiting("downloads");
 app.MapGet("/api/v1/compatibility", (string? protocolVersion, string? launcherVersion) =>
@@ -391,4 +397,4 @@ partial class Program
 {
     const string ClientUpdateMessage = "This client is out of date. You need to use the launcher to update (exaltedsanctum.com).";
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

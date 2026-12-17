@@ -28,5 +28,12 @@ namespace ExaltedSanctum.Protocol
             Success = r.ReadBool(); ObjectId = r.ReadInt32(); SlotId = r.ReadInt32(); ItemType = r.ReadInt32(); Data = r.ReadUTF();
         }
     }
+
+    public sealed class DungeonEventsPacket : ServerPacket
+    {
+        public string Text = "";
+        public override PacketId Id { get { return PacketId.DungeonEvents; } }
+        public override void Read(PacketReader r) { Text = r.ReadUTF(); }
+    }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

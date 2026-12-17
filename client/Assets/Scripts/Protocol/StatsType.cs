@@ -25,6 +25,7 @@
         Attack = 20,
         Defense = 21,
         Speed = 22,
+        Discoverable = 23,
         RealmOpenedAt = 24,
         Vitality = 26,
         Wisdom = 27,
@@ -67,8 +68,8 @@
         OxygenBar = 64,
         XpBoost = 65,
         Skin = 66,
-        PvP = 67,
-        Team = 68,
+        LootDropTimer = 67,
+        LootTierTimer = 68,
         Effects2 = 69,
         Effects3 = 70,
         Party = 71,
@@ -166,4 +167,4 @@
         Backpack15 = 146
     }
 }
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

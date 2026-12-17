@@ -1234,6 +1234,64 @@ SELECT souls FROM stats WHERE accId=@accId;";
             }
         }
 
+        public bool ClaimHeldChest(int accId, int charId)
+        {
+            using (var tx = BeginTransaction())
+            {
+                string held;
+                using (var cmd = CreateQuery())
+                {
+                    cmd.Transaction = tx;
+                    cmd.CommandText = "SELECT heldChest FROM characters WHERE accId=@accId AND charId=@charId AND dead=0 FOR UPDATE;";
+                    cmd.Parameters.AddWithValue("@accId", accId);
+                    cmd.Parameters.AddWithValue("@charId", charId);
+                    held = cmd.ExecuteScalar() as string;
+                }
+                ushort type;
+                string data;
+                if (!ParseHeldChest(held, out type, out data)) { tx.Rollback(); return false; }
+                GiftHeldChest(tx, accId, charId, type, data);
+                tx.Commit();
+            }
+            return true;
+        }
+
+        public void GiftHeldChest(int accId, int charId, ushort type, string data)
+        {
+            using (var tx = BeginTransaction())
+            {
+                GiftHeldChest(tx, accId, charId, type, data);
+                tx.Commit();
+            }
+            GiftAdded?.Invoke(accId);
+        }
+
+        private void GiftHeldChest(MySqlTransaction tx, int accId, int charId, ushort type, string data)
+        {
+            using (var cmd = CreateQuery())
+            {
+                cmd.Transaction = tx;
+                cmd.CommandText = "INSERT INTO gifts(accId, itemType, itemData) VALUES(@accId, @type, @data); " +
+                                  "UPDATE characters SET heldChest='' WHERE accId=@accId AND charId=@charId;";
+                cmd.Parameters.AddWithValue("@accId", accId);
+                cmd.Parameters.AddWithValue("@charId", charId);
+                cmd.Parameters.AddWithValue("@type", (int)type);
+                cmd.Parameters.AddWithValue("@data", string.IsNullOrEmpty(data) ? "{}" : data);
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+        public static bool ParseHeldChest(string held, out ushort type, out string data)
+        {
+            type = 0;
+            data = null;
+            if (string.IsNullOrEmpty(held)) return false;
+            int comma = held.IndexOf(',');
+            if (!ushort.TryParse(comma < 0 ? held : held.Substring(0, comma), out type)) return false;
+            data = comma < 0 ? "" : held.Substring(comma + 1);
+            return true;
+        }
+
         public int AddSpoils(int accId, ushort type, string data, int seconds)
         {
             using (var cmd = CreateQuery())
@@ -1753,6 +1811,8 @@ SELECT MAX(chestId) FROM vaults WHERE accId = @accId;UPDATE accounts SET vaultCo
                             BloodRitual = rdr.GetInt32("bloodRitual"),
                             Entrance = Column(rdr, "entrance"),
                             ArcaneStyle = rdr.GetInt32("arcaneStyle"),
+                            LootDropTimer = rdr.GetInt32("lootDropTimer"),
+                            LootTierTimer = rdr.GetInt32("lootTierTimer"),
                             _EquipData = rdr.GetString("itemDatas"),
                             MaxHitPoints = stats[0],
                             HitPoints = rdr.GetInt32("hp"),
@@ -1818,6 +1878,9 @@ quickSlots=@quickSlots,
 backpackSlots=@backpackSlots,
 bloodRitual=@bloodRitual,
 arcaneStyle=@arcaneStyle,
+heldChest=@heldChest,
+lootDropTimer=@lootDropTimer,
+lootTierTimer=@lootTierTimer,
 fameStats=@fameStats
 WHERE accId=@accId AND charId=@charId;";
             cmd.Parameters.AddWithValue("@accId", acc.AccountId);
@@ -1850,6 +1913,9 @@ WHERE accId=@accId AND charId=@charId;";
             cmd.Parameters.AddWithValue("@backpackSlots", chr.BackpackSlots);
             cmd.Parameters.AddWithValue("@bloodRitual", chr.BloodRitual);
             cmd.Parameters.AddWithValue("@arcaneStyle", chr.ArcaneStyle);
+            cmd.Parameters.AddWithValue("@heldChest", chr.HeldChest ?? "");
+            cmd.Parameters.AddWithValue("@lootDropTimer", chr.LootDropTimer);
+            cmd.Parameters.AddWithValue("@lootTierTimer", chr.LootTierTimer);
             using (var best = CreateQuery())
             {
                 best.Transaction = tx;
@@ -1991,7 +2057,8 @@ ON DUPLICATE KEY UPDATE name=VALUES(name), charType=VALUES(charType), level=VALU
             using (var cmd = CreateQuery())
             {
                 cmd.Transaction = tx;
-                cmd.CommandText = "UPDATE characters SET items=@items, itemDatas=@itemDatas WHERE accId=@accId AND charId=@charId;";
+                cmd.CommandText = "UPDATE characters SET items=@items, itemDatas=@itemDatas, heldChest=@heldChest WHERE accId=@accId AND charId=@charId;";
+                cmd.Parameters.AddWithValue("@heldChest", chr.HeldChest ?? "");
                 cmd.Parameters.AddWithValue("@items", chr._Equipment);
                 cmd.Parameters.AddWithValue("@itemDatas", chr._EquipData);
                 cmd.Parameters.AddWithValue("@accId", acc.AccountId);
@@ -2202,4 +2269,4 @@ VALUES(@accId, 0, @offerItems, @offerData, @requestItems, @requestData);";
         public UncertainWriteException(string message, Exception inner) : base(message, inner) { }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

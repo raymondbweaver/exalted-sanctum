@@ -1,4 +1,4 @@
-namespace wServer.networking
+﻿namespace wServer.networking
 {
     public enum PacketID : byte
     {
@@ -56,6 +56,7 @@ namespace wServer.networking
         Escape = 42,
         ShopRequest = 43,
         PlayerText = 69,
+        Discoverable = 71,
         Load = 45,
         InvSwap = 65,
         GotoAck = 14,
@@ -102,6 +103,7 @@ namespace wServer.networking
         EmoteShow = 109,
         KeyRefineResult = 135,
         KeyRefine = 136,
+        DungeonEvents = 72,
         DashStart = 137,
         DashEnd = 138,
         CreepMove = 126,
@@ -153,4 +155,4 @@ namespace wServer.networking
 
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

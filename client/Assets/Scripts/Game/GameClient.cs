@@ -1004,6 +1004,7 @@ namespace ExaltedSanctum.Game
                 case EnchantStatePacket es: sidebar.SetEnchantState(es); break;
                 case EnchantResultPacket er: sidebar.SetEnchantResult(er); break;
                 case KeyRefineResultPacket kr: sidebar.SetKeyRefineResult(kr); break;
+                case DungeonEventsPacket de: sidebar.SetDungeonEvents(de.Text); break;
                 case HatchPetPacket hp: sidebar.OnHatchPet(hp); break;
                 case ActivePetPacket ap: sidebar.OnActivePet(ap.InstanceId); break;
                 case PetYardUpdatePacket py: sidebar.OnPetYardUpdate(py); break;
@@ -1048,6 +1049,8 @@ namespace ExaltedSanctum.Game
                         Class = me != null ? me.Info : null, Picture = me != null ? world.PictureOf(me) : null, Fame = Stat(StatsType.Fame), Started = Time.time, When = DateTime.Now,
                         Shots = SessionStats.ShotsFired, Hits = SessionStats.Hits, Potions = SessionStats.PotionsDrunk
                     };
+                    int accountLevel;
+                    if (me != null && me.Stats.TryGetValue(StatsType.AccountLevel, out accountLevel)) dead.AccountLevel = accountLevel;
                     chatOpen = false; KeyboardMouseInput.Typing = false; KeyboardMouseInput.Dragging = false;
                     CancelLeaving("died");
                     DeathAudioStart();
@@ -1720,6 +1723,7 @@ namespace ExaltedSanctum.Game
         private sealed class DeathInfo
         {
             public string Killer, Name; public int Level, Fame, Shots, Hits, Potions; public ObjectInfo Class; public Sprite Picture; public float Started; public DateTime When;
+            public int AccountLevel = AccountLevels.Default;
             public FameDetails Details;
         }
 
@@ -1791,6 +1795,7 @@ namespace ExaltedSanctum.Game
                 var sp = dead.Picture ?? sheets.Get(dead.Class.Texture.Sheet, dead.Class.Texture.Index);
                 if (sp != null) { GUI.color = new Color(1f, 1f, 1f, a); GuiBatch.DrawTexture(r, sp.texture, ScaleMode.ScaleToFit); GUI.color = old; }
             });
+            DrawDeathAccountBar(dead.AccountLevel, first);
             bool open = deathView.Expanded;
             float shift = 0f;
             float tail = Mathf.Clamp01((t - 3.5f) / 0.5f);
@@ -1844,6 +1849,24 @@ namespace ExaltedSanctum.Game
             GUI.matrix = matrix;
             DrawDeathCard();
         }
+        private void DrawDeathAccountBar(int level, float fade)
+        {
+            var bar = new Rect(165.8f - 97.8f, 45.3f - 16.25f, 195.6f, 32.5f);
+            var white = new Color(1f, 1f, 1f, fade);
+            Hud.AtlasSliced(new Rect(bar.x - 2f, bar.y - 2f, bar.width + 4f, bar.height + 4f), "gui_bar_border", new Color32(0xF5, 0xC9, 0x09, (byte)(255 * fade)));
+            Hud.AtlasSliced(bar, "gui_bar_empty", new Color32(0x49, 0x49, 0x49, (byte)(255 * fade)));
+            var icon = new Rect(bar.x - 22f - 20f, bar.center.y + 0.5f - 20f, 40f, 40f);
+            var next = new Rect(bar.xMax + 22f - 20f, icon.y, 40f, 40f);
+            Hud.AtlasIconTinted(icon, "campaign_tierIcon", white);
+            Hud.AtlasIconTinted(next, "campaign_tierIcon_locked", white);
+            DeathUi.Label(icon, level.ToString(System.Globalization.CultureInfo.InvariantCulture), 18, white);
+            DeathUi.Label(next, (level + 1).ToString(System.Globalization.CultureInfo.InvariantCulture), 18, white);
+            DeathUi.Label(new Rect(bar.center.x - 74f, bar.yMax + 2f, 148f, 20f), "Account Level", 18, white);
+            DeathAccountBarForCheck = bar; DeathAccountLevelsForCheck = level + ">" + (level + 1);
+        }
+        internal Rect DeathAccountBarForCheck;
+        internal string DeathAccountLevelsForCheck = "";
+
         private float deathStrip;
         private ExaltedSanctum.Protocol.CharacterInfo hoverChar; private Vector2 hoverAt;
         private int deathHoverForced = -1;
@@ -2489,4 +2512,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

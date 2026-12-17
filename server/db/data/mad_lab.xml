@@ -38,11 +38,11 @@
     <StasisImmune />
 
     <Projectile id="0">
-      <ObjectId>Blade</ObjectId>
-      <Damage>150</Damage>
-      <Speed>50</Speed>
-      <Size>100</Size>
-      <LifetimeMS>1000</LifetimeMS>
+      <ObjectId>Invisible</ObjectId>
+      <Damage>0</Damage>
+      <Speed>0</Speed>
+      <Size>0</Size>
+      <LifetimeMS>0</LifetimeMS>
     </Projectile>
 
     <CustomHitbox scale="2.0"/>
@@ -1280,4 +1280,4 @@
   </Object>
 
 </Objects>
-<!-- Last modified by raymond at 7:59 PM EST December 14th, 2026 -->
+<!-- Last modified by raymond at 6:35 PM EST December 17th, 2026 -->

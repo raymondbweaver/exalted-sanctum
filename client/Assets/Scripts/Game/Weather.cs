@@ -12,6 +12,8 @@ namespace ExaltedSanctum.Game
         private const float Rate = 125f, Life = 1.9f, LineLength = 18f, SpeedMin = 8f, SpeedMax = 12f, Sideways = 2f, SizeMin = 0.1f, SizeMax = 0.4f;
         private const float FadeIn = 2699f / 65535f, FadeOut = 57247f / 65535f, SpinMax = 0.0872665f, AngleDegrees = 315f;
         private const int Flakes = 5, MaxFlakes = 400;
+        private const float BaseViewRadius = 7f;
+        private float snowScale = 1f;
 
         private struct Kind
         {
@@ -204,6 +206,8 @@ namespace ExaltedSanctum.Game
             {
                 StepSnow(Mathf.Min(dt, 0.1f));
                 DrawSnow(center);
+                snowScale = Mathf.Max(1f, tilesHigh / 2f / BaseViewRadius);
+                snowGo.transform.localScale = new Vector3(snowScale, snowScale, 1f);
             }
             if (behind != null) Step(behind, center, tilesHigh, dt);
             if (space != null) StepSpace(center);
@@ -368,4 +372,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

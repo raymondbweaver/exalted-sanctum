@@ -27,7 +27,9 @@ public static class NewsAdmin
     {
         var header = context.Request.Headers.Authorization.ToString();
         var token = header.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase) ? header.Substring(7) : null;
-        return await sessions.Authenticate(token);
+        if (token != null) return await sessions.Authenticate(token);
+        if (!HttpMethods.IsGet(context.Request.Method) && !SiteSession.SameSite(context)) return null;
+        return await SiteSession.Account(context, sessions);
     }
 
     private static IResult? Refuse(SessionAccount? account) =>
@@ -237,4 +239,4 @@ public static class NewsSchema
         finally { Lock.Release(); }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

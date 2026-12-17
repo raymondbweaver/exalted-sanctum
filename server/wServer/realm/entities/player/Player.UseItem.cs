@@ -142,6 +142,7 @@ namespace wServer.realm.entities
             {
                 if (item.XpBoost != null)
                     XpBoost = item.XpBoost;
+                UseLootBoost(item);
                 Item exchanged = ExchangeFor(item);
                 if (exchanged != null)
                 {
@@ -534,7 +535,7 @@ namespace wServer.realm.entities
                 !item.ActivateEffects.Any(a => a.Effect == ActivateEffects.RemoveNegativeConditions || a.Effect == ActivateEffects.RemoveNegativeConditionsSelf))
                 return false;
             if ((item.Consumable && item.ActivateEffects.Length > 0 && item.ActivateEffects.All(a => a.Effect == ActivateEffects.Unknown)) ||
-                (item.SlotType == 10 && item.ActivateEffects.Length == 0 && item.BackpackSlots == 0 && item.XpBoost == null && item.SuccessorId == null))
+                (item.SlotType == 10 && item.ActivateEffects.Length == 0 && item.BackpackSlots == 0 && item.XpBoost == null && item.BoostTimer == 0 && item.SuccessorId == null))
             {
                 System.Xml.Linq.XElement food;
                 bool petFood = Manager.GameData.ObjectTypeToElement.TryGetValue(item.ObjectType, out food) && food.Element("PetFood") != null;
@@ -1154,6 +1155,9 @@ namespace wServer.realm.entities
                                     opened.Modifiers = db.DungeonModifiers.Parse(data.DungeonMods, Manager.GameData);
                                 else if (!string.IsNullOrEmpty(eff.PredefinedDungeonMods))
                                     opened.Modifiers = db.DungeonModifiers.Parse(db.DungeonModRolls.FromKey(eff.PredefinedDungeonMods), Manager.GameData);
+                                var dungeonEvent = DungeonEventBoard.ActiveFor(DungeonName);
+                                if (dungeonEvent != null)
+                                    opened.Modifiers = db.DungeonModifiers.Parse(ExaltedSanctum.Protocol.DungeonEvents.WithEvent(opened.Modifiers.Text, dungeonEvent), Manager.GameData);
                             }
                             commands.BazaarKick.Opened(entity as Portal, this);
                             Owner.EnterWorld(entity);
@@ -1413,4 +1417,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

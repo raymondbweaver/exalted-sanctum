@@ -25,23 +25,18 @@ namespace wServer.realm.entities
 
         public float LootAccelerator(Item item)
         {
-            return item == null || accelerators.Count == 0 ? 1f : AcceleratorRules.LootMult(accelerators, item.Labels, AcceleratorRules.Now());
+            if (item == null) return 1f;
+            float m = accelerators.Count == 0 ? 1f : AcceleratorRules.LootMult(accelerators, item.Labels, AcceleratorRules.Now());
+            return LootDropTimer > 0 ? m + (LootDropRate - 1f) : m;
         }
 
-        public bool TierPotionRuns { get { return AcceleratorRules.TierBoost(accelerators, AcceleratorRules.Now()); } }
+        public bool TierPotionRuns { get { return LootTierTimer > 0; } }
 
-        public bool LootBoostRuns
-        {
-            get
-            {
-                long now = AcceleratorRules.Now();
-                return accelerators.Any(a => (a.Id == AcceleratorRules.LootDropPotion || a.Id == AcceleratorRules.LootTierPotion) && a.Running(now));
-            }
-        }
+        public bool LootBoostRuns { get { return LootDropTimer > 0 || LootTierTimer > 0; } }
 
         internal Item BoostTier(Item item, int maxTier, System.Random rand)
         {
-            if (item == null || item.Tier <= 0 || accelerators.Count == 0 || !AcceleratorRules.TierBoost(accelerators, AcceleratorRules.Now())) return item;
+            if (item == null || item.Tier <= 0 || LootTierTimer <= 0) return item;
             int delta = rand.Next(4);
             for (; delta > 0; delta--)
             {
@@ -68,14 +63,14 @@ namespace wServer.realm.entities
             }
             if (!AcceleratorRules.Runs(eff.AcceleratorId) || eff.DurationMS == 0)
             {
-                SendError("This item cannot be used here yet.");
+                SendError(AcceleratorRules.ActivateError);
                 return false;
             }
             long now = AcceleratorRules.Now();
             var add = new Accelerator { Id = eff.AcceleratorId, Labels = eff.AcceleratorLabels, DustTypes = eff.DustTypes, Mult = eff.Mult, Display = eff.DisplayText };
             if (!eff.TimeStack && accelerators.Any(a => a.Key == add.Key && a.Running(now)))
             {
-                SendError("This accelerator is already running.");
+                SendError(AcceleratorRules.ActivateError);
                 return false;
             }
             int minutes = eff.DurationMS / 1000, accId = AccountId;
@@ -85,7 +80,7 @@ namespace wServer.realm.entities
                 if (error != null || r.Item1 == AcceleratorRules.StartResult.AlreadyRunning) GiveOrGift(item, data, slot);
                 if (error != null) { SendError("The accelerator could not be started, try again."); return; }
                 accelerators = r.Item2;
-                if (r.Item1 == AcceleratorRules.StartResult.AlreadyRunning) { SendError("This accelerator is already running."); return; }
+                if (r.Item1 == AcceleratorRules.StartResult.AlreadyRunning) { SendError(AcceleratorRules.ActivateError); return; }
                 if (Owner == null) return;
                 SendAccelerators();
                 SendInfo("Accelerator activated");
@@ -94,4 +89,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

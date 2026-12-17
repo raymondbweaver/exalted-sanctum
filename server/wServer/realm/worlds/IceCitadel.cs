@@ -33,6 +33,7 @@ namespace wServer.realm.worlds
             SetMusic("Long Time Cold");
             Background = 0;
             AllowTeleport = true;
+            Weather = MapInfoPacket.Weather.Snowy;
             FloorFillSight = true;
             SetRemovalMS(60 * 1000);
         }
@@ -145,4 +146,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

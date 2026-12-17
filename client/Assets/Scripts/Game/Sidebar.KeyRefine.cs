@@ -114,11 +114,15 @@ namespace ExaltedSanctum.Game
             MenuUi.Popup(r, "");
             MenuUi.Text(new Rect(r.x + 40f, r.y + 8f, r.width - 80f, 32f), title, MenuUi.TextWidth(title, 32f) <= r.width - 90f ? 32f : 24f, Color.white, TextAnchor.MiddleCenter);
             if (MenuUi.Button(RefineCloseRect(r), "X", "button_red", 18f, !RefineBusy)) { CloseKeyRefine(); GUI.matrix = saved; GUI.color = savedColour; return; }
+            var ev = KeyEventOf(refineItem);
+            refineEventTip = false;
             DrawRefineKey(r, list);
-            if (list.Grade.Length > 0) DrawRefineMods(r, list);
+            if (ev != null) DrawRefineEventBonus(r);
+            if (list.Grade.Length > 0 || ev != null) DrawRefineMods(r, list, ev);
             if (refineError != null)
                 MenuUi.Text(new Rect(r.x + 323f, r.yMax - 26f, 320f, 20f), refineError, 15f, RefineError, TextAnchor.MiddleCenter);
             DrawRefineFlash(r);
+            if (refineEventTip && refineConfirm == 0) EventInfoTip(MenuUi.Mouse);
             if (held != EventType.Ignore) e.type = held;
             GUI.matrix = Matrix4x4.identity;
             GUI.color = savedColour;
@@ -140,10 +144,10 @@ namespace ExaltedSanctum.Game
         private static Rect RefineConfirmPrice(Rect box) { return new Rect(box.center.x - 76f, box.yMax - 32f - 16f, 152f, 32f); }
         private static Rect RefineConfirmClose(Rect box) { return new Rect(box.xMax - 22f - 13.7f, box.y + 22f - 15f, 27.33f, 30f); }
 
-        private static List<Rect> RefineSlots(Rect r, DungeonModList list)
+        private static List<Rect> RefineSlots(Rect r, DungeonModList list, DungeonEvent ev = null)
         {
             var slots = new List<Rect>();
-            float y = r.y + 83f;
+            float y = RefineEventSlotsEnd(r, ev);
             foreach (var m in list.Mods)
             {
                 var slot = new Rect(r.x + 328f, y, 280f, ModSlotHeight(DungeonMods.RowFor(m), 256f));
@@ -195,16 +199,17 @@ namespace ExaltedSanctum.Game
             RefineGradeChange(cx, r.y + 387f, g, next);
         }
 
-        private void DrawRefineMods(Rect r, DungeonModList list)
+        private void DrawRefineMods(Rect r, DungeonModList list, DungeonEvent ev)
         {
             Color main, decor;
-            GradeColours(list.Grade, out main, out decor);
+            if (!GradeColours(list.Grade, out main, out decor)) { main = RefineNoGrade; decor = RefineNoGradeDecor; }
             var head = new Rect(r.x + 323f, r.y + 50f, 320f, 24f);
             AtlasDraw(head, "attributes_stats_list_dynamic", main, true);
             InCanvas(() => ModBannerDeco(head, decor));
             MenuUi.Text(new Rect(head.x, head.y - 1f, head.width, head.height), "Dungeon Mods", 22f, Color.white, TextAnchor.MiddleCenter);
-            var slots = RefineSlots(r, list);
             var rows = new List<DungeonMods.Row>();
+            DrawRefineEventSlots(r, ev, rows);
+            var slots = RefineSlots(r, list, ev);
             for (int i = 0; i < slots.Count; i++)
             {
                 var row = DungeonMods.RowFor(list.Mods[i]);
@@ -220,9 +225,10 @@ namespace ExaltedSanctum.Game
                 if (free && (locked || MenuUi.Over(toggle))) RefineFrame(toggle, RefineLockBorder, 2f);
                 if (free && MenuUi.Clicked(toggle)) RefineToggleLock(i);
             }
-            float y = slots.Count > 0 ? slots[slots.Count - 1].yMax + 4f : r.y + 83f;
+            float y = slots.Count > 0 ? slots[slots.Count - 1].yMax + 4f : RefineEventSlotsEnd(r, ev) - 2f;
             InCanvas(() => DrawBonuses(r.x + 608f, y, 12.88f, 15f, 12f, 11f, 16f, 8f,
                 DungeonMods.Total(rows, w => w.Loot), DungeonMods.Total(rows, w => w.Dust), DungeonMods.Total(rows, w => w.Xp), false));
+            if (list.Grade.Length == 0) return;
             int locks = RefineLockCount(list.Mods.Count);
             if (RefineButton(RefineRerollRect(r), "Reroll Mods", KeyRefine.Price(KeyRefine.Reroll, locks, refineLockCost), !RefineBusy && refineConfirm == 0 && locks < list.Mods.Count))
                 OpenRefineConfirm(KeyRefine.Reroll);
@@ -381,4 +387,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

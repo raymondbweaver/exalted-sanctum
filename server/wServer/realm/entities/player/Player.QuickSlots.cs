@@ -176,6 +176,7 @@ namespace wServer.realm.entities
             }
             if (item.XpBoost != null)
                 XpBoost = item.XpBoost;
+            UseLootBoost(item);
             if (item.Potion)
                 fames.DrinkPot();
             if (--quickCounts[k] <= 0) { quickItems[k] = null; quickCounts[k] = 0; }
@@ -206,4 +207,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

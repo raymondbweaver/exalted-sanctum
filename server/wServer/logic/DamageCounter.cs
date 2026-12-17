@@ -165,11 +165,11 @@ namespace wServer.logic
             foreach (var i in eligiblePlayers)
                 i.Item1.BossDust(enemy, i.Item2);
 
-            ModSpawnOnDeath.Death(enemy);
+            ModSpawnOnDeath.Death(enemy, eligiblePlayers);
 
             if (enemy.Owner is GameWorld)
                 (enemy.Owner as GameWorld).EnemyKilled(enemy, (Parent ?? this).LastHitter);
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

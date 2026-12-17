@@ -62,6 +62,8 @@ namespace wServer.realm.entities
             Skin = client.Character.Skin;
             PermaSkin = client.Character.PermaSkin != 0;
             XpBoost = client.Character.XpBoost;
+            LootDropTimer = client.Character.LootDropTimer;
+            LootTierTimer = client.Character.LootTierTimer;
             Credits = client.Account.Credits;
             Keys = client.Account.Keys;
             NameChosen = client.Account.NameChosen;
@@ -320,6 +322,7 @@ namespace wServer.realm.entities
             stats[StatsType.Fame] = StatBox.Int(Fame);
             stats[StatsType.FameGoal] = StatBox.Int(FameGoal);
             stats[StatsType.Stars] = StatBox.Int(Stars);
+            ExportDiscoverable(stats);
 
             var guild = Guild.Of(accountKey ?? (accountKey = AccountId.ToString()));
             stats[StatsType.Guild] = guild.Name;
@@ -392,8 +395,8 @@ namespace wServer.realm.entities
             stats[StatsType.ProjectileSpeedMult] = StatBox.Int((int)System.Math.Round(ShotSpeedMult * 1000));
             stats[StatsType.ProjectileLifeMult] = StatBox.Int((int)System.Math.Round(ShotLifeMult * 1000));
 
-            stats[StatsType.PvP] = StatBox.Int(PvP ? 1 : 0);
-            stats[StatsType.Team] = StatBox.Int(Team);
+            stats[StatsType.LootDropTimer] = StatBox.Int(LootDropTimer);
+            stats[StatsType.LootTierTimer] = StatBox.Int(LootTierTimer);
             stats[StatsType.Party] = StatBox.Int(Party != null ? Party.ID : -1);
             stats[StatsType.PartyLeader] = StatBox.Int(Party != null ? (Party.Leader == this ? 1 : 0) : 0);
         }
@@ -423,6 +426,8 @@ namespace wServer.realm.entities
             chr.MpRegen = Stats[6];
             chr.Dexterity = Stats[7];
             chr.XpBoost = XpBoost;
+            chr.LootDropTimer = LootDropTimer;
+            chr.LootTierTimer = LootTierTimer;
             chr.QuickSlots = QuickSlotsText();
             chr.BackpackSlots = BackpackSlots;
             chr.BloodRitual = BloodRitualLevel;
@@ -605,6 +610,7 @@ namespace wServer.realm.entities
             AbilityTick(time);
             MissedHitTick();
             AoeTick();
+            LootBoostTick();
 
             if (cheatCount > 10)
             {
@@ -979,4 +985,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

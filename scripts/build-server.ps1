@@ -35,7 +35,7 @@ function Step([string]$what, [scriptblock]$run) {
 }
 
 function InputStamp {
-    $files = @(foreach ($d in $s, "$root\platform", "$root\site") { Get-ChildItem -LiteralPath $d -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '\\(bin|obj)\\' } }) +
+    $files = @(foreach ($d in $s, "$root\platform", "$root\site") { Get-ChildItem -LiteralPath $d -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '\\(bin|obj)\\' -and $_.FullName -notmatch '\\site\\game\\' } }) +
         @(Get-Item -LiteralPath "$root\VERSION", "$PSScriptRoot\build-server.ps1", "$PSScriptRoot\sync-data.ps1")
     $ticks = [decimal]0; $bytes = [decimal]0
     foreach ($f in $files) { $ticks += $f.LastWriteTimeUtc.Ticks; $bytes += $f.Length }
@@ -70,6 +70,10 @@ robocopy "$s\db\migrations" "$rel\migrations" /MIR /XF README.md /NFL /NDL /NJH 
 if ($LASTEXITCODE -ge 8) { Write-Host "BUILD FAILED: copying the migrations folder (robocopy $LASTEXITCODE)"; exit 1 }
 Remove-Item -LiteralPath (Join-Path $rel 'schema') -Recurse -Force -ErrorAction SilentlyContinue
 $global:LASTEXITCODE = 0
+$py = @("$env:LOCALAPPDATA\Python\bin\python.exe", 'python') | Where-Object { Get-Command $_ -ErrorAction SilentlyContinue } | Select-Object -First 1
+if ($py) { & $py -I "$PSScriptRoot\make-site-items.py" *>> $log; if ($LASTEXITCODE -ne 0) { Write-Host "WARNING: make-site-items.py failed (see $log); the site's Account tab has no item pictures" } }
+else { Write-Host 'WARNING: no python, so site\game (the Account tab''s item pictures) was not made' }
+$global:LASTEXITCODE = 0
 robocopy "$root\site" "$rel\site" /MIR /XD downloads .well-known news play /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { Write-Host "BUILD FAILED: copying the site (robocopy $LASTEXITCODE)"; exit 1 }
 $global:LASTEXITCODE = 0
@@ -77,4 +81,4 @@ Copy-Item "$s\deploy\*" $rel -Force
 Copy-Item "$root\VERSION" $rel -Force
 [IO.File]::WriteAllText($stampFile, $stamp)
 Write-Host ("Built to $rel (servers, platform, site, maps, start.ps1 and stop.ps1) in {0:0} s{1}; {2} warnings, log: {3}" -f $sw.Elapsed.TotalSeconds, $(if ($env:EXALTEDSANCTUM_TEST_SERVER) { ', the TEST build' } else { '' }), $warnings, $log)
-# Last modified by raymond at 7:59 PM EST December 14th, 2026
+# Last modified by raymond at 6:35 PM EST December 17th, 2026

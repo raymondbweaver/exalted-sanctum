@@ -1,6 +1,6 @@
 {
  "build": "4cacd81d3",
- "made": "2026-12-15",
+ "made": "2026-12-17",
  "pictures": {
   "files": {
    "client/Assets/StreamingAssets/Sheets/RRProjectiles8x8Embed_.png": {
@@ -6068,6 +6068,12 @@
     "match": "bytes",
     "sha1": "5386fe8d3a3cc7be1a48724ea4d09cba1635d1bd"
    },
+   "client/Assets/StreamingAssets/UI/icon_boost.png": {
+    "kind": "sprite",
+    "name": "icon_boost",
+    "match": "bytes",
+    "sha1": "cac2671ae72549dfbf87934cbc1b2c09066944fb"
+   },
    "client/Assets/StreamingAssets/UI/icon_bxp.png": {
     "kind": "sprite",
     "name": "icon_bxp",
@@ -10464,11 +10470,11 @@
   ]
  },
  "data": {
-  "entries": 43929,
-  "from_client": 43099,
-  "overrides": 830,
-  "lines_from_client": 626821,
-  "lines_override": 21909,
+  "entries": 44303,
+  "from_client": 43101,
+  "overrides": 1202,
+  "lines_from_client": 626867,
+  "lines_override": 25580,
   "files": [
    {
     "name": "exalt_abyss_ground.xml",
@@ -10708,10 +10714,10 @@
     "name": "exalt_daily_quest_items.xml",
     "profile": "data/indent",
     "entries": 81,
-    "from_client": 78,
-    "overrides": 3,
-    "lines_from_client": 1552,
-    "lines_override": 67
+    "from_client": 80,
+    "overrides": 1,
+    "lines_from_client": 1598,
+    "lines_override": 19
    },
    {
     "name": "exalt_daily_quest_room_objects.xml",
@@ -12773,6 +12779,15 @@
     "overrides": 4,
     "lines_from_client": 112,
     "lines_override": 4
+   },
+   {
+    "name": "exalt_special_spawns.xml",
+    "profile": "data/tails",
+    "entries": 374,
+    "from_client": 0,
+    "overrides": 374,
+    "lines_from_client": 0,
+    "lines_override": 3719
    },
    {
     "name": "exalt_specpen_objects.xml",

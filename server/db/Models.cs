@@ -401,6 +401,10 @@ public class Char
     public int Tex2 { get; set; }
     [XmlIgnore]
     public int ArcaneStyle { get; set; }
+    [XmlIgnore]
+    public int LootDropTimer { get; set; }
+    [XmlIgnore]
+    public int LootTierTimer { get; set; }
     public int? XpBoost { get; set; }
     public int Skin { get; set; }
     public int PermaSkin { get; set; }
@@ -408,6 +412,8 @@ public class Char
     public string PCStats { get; set; }
     [XmlIgnore]
     public string QuickSlots { get; set; }
+    [XmlIgnore]
+    public string HeldChest { get; set; }
 
     [XmlIgnore]
     public FameStats FameStats { get; set; }
@@ -542,4 +548,4 @@ public class Offer
     }
 }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your account · Exalted Sanctum</title>
+<meta name="theme-color" content="#120b1c">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
+<script src="/account/account.js" defer></script>
+</head>
+<body class="account-page">
+<header class="bar">
+  <div class="inner">
+    <a class="home" href="/"><img src="/crest.png" alt="" width="30" height="30"><span>EXALTED SANCTUM</span></a>
+    <button class="menu" type="button" data-menu aria-expanded="false" aria-label="Menu">☰</button>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/updates/">News</a>
+      <a href="/status/">Status</a>
+      <a href="/account/" data-account-link aria-current="page">Sign in</a>
+      <button class="link" type="button" data-sign-out hidden>Sign out</button>
+    </nav>
+  </div>
+</header>
+<main class="widest">
+  <section class="panel sign-in" data-sign-in hidden>
+    <h1>Sign in</h1>
+    <p class="small">With your game account: the name or email and the password you use in the launcher.</p>
+    <form data-sign-in-form>
+      <label>Account name or email <input name="username" autocomplete="username" maxlength="254" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
+      <p class="error" data-sign-in-error hidden></p>
+      <button type="submit" class="button small-button">Sign in</button>
+    </form>
+    <p class="small">No account yet? <a href="/">Download the launcher</a>: it makes one.</p>
+  </section>
+
+  <p class="small" data-loading>Loading your account…</p>
+
+  <div data-account hidden>
+    <div class="account-head">
+      <h1 data-account-name></h1>
+      <dl class="facts totals" data-totals></dl>
+    </div>
+    <div class="toolbar">
+      <label class="search">Find an item <input type="search" data-search placeholder="Name, e.g. Potion of Life" autocomplete="off"></label>
+      <div class="chips" data-filters role="group" aria-label="Show">
+        <button type="button" data-filter="all" aria-pressed="true">Everything</button>
+        <button type="button" data-filter="characters" aria-pressed="false">Characters</button>
+        <button type="button" data-filter="vault" aria-pressed="false">Vault</button>
+        <button type="button" data-filter="gifts" aria-pressed="false">Gifts</button>
+        <button type="button" data-filter="potions" aria-pressed="false">Potions</button>
+        <button type="button" data-filter="pets" aria-pressed="false">Pets</button>
+        <button type="button" data-filter="totals" aria-pressed="false">Item totals</button>
+      </div>
+      <label class="check"><input type="checkbox" data-hide-empty> Hide empty slots</label>
+    </div>
+    <p class="small found" data-found hidden></p>
+    <section data-section="characters"><h2>Characters</h2><div class="characters" data-characters></div></section>
+    <section data-section="vault"><h2>Vault <span class="count" data-vault-count></span></h2><div class="chests" data-vault></div></section>
+    <section data-section="gifts"><h2>Gift chest <span class="count" data-gift-count></span></h2><div class="slots wrap" data-gifts></div></section>
+    <section data-section="potions"><h2>Potion storage <span class="count" data-potion-count></span></h2><div class="slots wrap" data-potions></div></section>
+    <section data-section="pets"><h2>Pets <span class="count" data-pet-count></span></h2><div class="pets" data-pets></div></section>
+    <section data-section="totals" hidden><h2>Item totals</h2><p class="small">Every item the account owns, how many and where. Sort by any column heading.</p><div class="table-wrap"><table class="totals-table" data-totals-table></table></div></section>
+  </div>
+</main>
+<div class="tooltip" data-tooltip role="tooltip" hidden></div>
+</body>
+</html>
+<!-- Last modified by raymond at 6:35 PM EST December 17th, 2026 -->

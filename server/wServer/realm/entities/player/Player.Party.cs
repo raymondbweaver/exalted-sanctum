@@ -245,7 +245,7 @@ namespace wServer.realm.entities
             {
                 info.HasBrowse = true;
                 foreach (var p in Parties.Values)
-                    if (p != party && p.Privacy != (byte) PartyPrivacy.Private && info.Browse.Count < 200)
+                    if (p != party && info.Browse.Count < 200)
                         info.Browse.Add(p.Entry());
             }
             return info;
@@ -441,4 +441,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

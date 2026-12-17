@@ -157,7 +157,7 @@ namespace ExaltedSanctum.Game
             GuiBatch.DrawTextureWithTexCoords(r, t, new Rect(tr.x / t.width, tr.y / t.height, tr.width / t.width, tr.height / t.height));
         }
 
-        private static void AtlasIconTinted(Rect r, string name, Color tint)
+        internal static void AtlasIconTinted(Rect r, string name, Color tint)
         {
             var old = GUI.color; GUI.color = old * tint;
             AtlasIcon(r, name);
@@ -175,7 +175,7 @@ namespace ExaltedSanctum.Game
             GUI.color = old;
         }
 
-        private static void AtlasSliced(Rect r, string name, Color tint) { AtlasSlicedScaled(r, name, tint, 1f); }
+        internal static void AtlasSliced(Rect r, string name, Color tint) { AtlasSlicedScaled(r, name, tint, 1f); }
 
         private static readonly float[] sliceXs = new float[4], sliceYs = new float[4], sliceUs = new float[4], sliceVs = new float[4];
 
@@ -205,4 +205,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

@@ -83,7 +83,7 @@ namespace wServer.logic.loot
                 foreach (LootDef i in consideration)
                 {
                     double odds = dat.Item1.RitualLoot * dat.Item1.ExaltationLoot * dat.Item1.EnchantLoot * dat.Item1.LootAccelerator(i.Item);
-                    if (modFx != null) odds *= modFx.DropMult(i.Item.ObjectId, minion);
+                    if (modFx != null) odds *= modFx.DropMult(i.Item.ObjectId, minion, enemy.ObjectDesc);
                     if (rand.NextDouble() < i.Probabilty * odds)
                         playerLoot.Add(dat.Item1.BoostTier(i.Item, MaxTier(i.Item.SlotType), rand));
                 }
@@ -161,4 +161,4 @@ namespace wServer.logic.loot
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

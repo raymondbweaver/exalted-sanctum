@@ -12,6 +12,7 @@
   <ItemGroup>
     <Compile Include="..\..\client\Assets\Scripts\Protocol\Exaltation.cs" Link="Exaltation.cs" />
     <Compile Include="..\..\client\Assets\Scripts\Protocol\KeyRefine.cs" Link="KeyRefine.cs" />
+    <Compile Include="..\..\client\Assets\Scripts\Protocol\DungeonEvents.cs" Link="DungeonEvents.cs" />
     <Compile Include="..\..\shared\Authentication\PasswordHash.cs" Link="PasswordHash.cs" />
     <Compile Include="..\..\client\Assets\Scripts\Protocol\ProjectilePath.cs" Link="ProjectilePath.cs" />
     <Compile Include="..\..\client\Assets\Scripts\Protocol\ShotCover.cs" Link="ShotCover.cs" />

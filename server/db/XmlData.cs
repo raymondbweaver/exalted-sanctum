@@ -111,6 +111,7 @@ public class XmlData : IDisposable
         ApplyEnemyExp();
         ApplyEnemyRealmScore();
         ApplyEnemyShotStart();
+        ApplySpecialSpawns();
         dailyQuestsXml = loginCalendarXml = null;
         enemyExpXml.Clear(); enemyRealmScoreXml.Clear(); enemyShotStartXml.Clear();
         LoadShop();
@@ -392,6 +393,30 @@ public class XmlData : IDisposable
         if (root.Name == "EnemyExp") enemyExpXml.Add(root);
         if (root.Name == "EnemyRealmScore") enemyRealmScoreXml.Add(root);
         if (root.Name == "EnemyShotStart") enemyShotStartXml.Add(root);
+        if (root.Name == "SpecialSpawns") specialSpawnsXml.Add(root);
+    }
+
+    private readonly List<XElement> specialSpawnsXml = new List<XElement>();
+
+    private void ApplySpecialSpawns()
+    {
+        int set = 0;
+        foreach (var root in specialSpawnsXml)
+            foreach (var e in root.Elements("Enemy"))
+            {
+                ushort type;
+                ObjectDesc desc;
+                if (!IdToObjectType.TryGetValue((string)e.Attribute("id"), out type) || !objDescs.TryGetValue(type, out desc)) continue;
+                foreach (var s in e.Elements("SpecialSpawn"))
+                {
+                    string cat = (string)s.Attribute("category"), id = s.Value.Trim();
+                    if (string.IsNullOrEmpty(cat) || id.Length == 0 || desc.SpecialSpawns.ContainsKey(cat)) continue;
+                    desc.SpecialSpawns[cat] = id;
+                    set++;
+                }
+            }
+        specialSpawnsXml.Clear();
+        if (set > 0) log.InfoFormat("{0} SpecialSpawn tags added to enemies (exalt_special_spawns.xml)", set);
     }
 
     private readonly List<XElement> enemyShotStartXml = new List<XElement>();
@@ -756,4 +781,4 @@ public class FameBonusDesc
     public int[] Stats, Thresholds;
 }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

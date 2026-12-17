@@ -69,7 +69,7 @@ namespace wServer.realm.entities
             client.QueueDatabaseOperation(db => db.SaveCharacter(acc, before));
         }
 
-        internal void GiveOrGift(Item item, ItemData data, int slot = -1)
+        internal void GiveOrGift(Item item, ItemData data, int slot = -1, int heldChestOf = 0)
         {
             if (Owner != null && slot >= 0 && slot < Inventory.Length && Inventory[slot] == null && this.AuditItem(item, slot))
             {
@@ -90,7 +90,10 @@ namespace wServer.realm.entities
             int accId = AccountId;
             string json = data == null ? null : data.GetJson();
             log.WarnFormat("{0}: no room for {1}, sent to the Gift Chest", client.Describe(), item.ObjectId);
-            client.QueueDatabaseOperation(db => db.AddGift(accId, item.ObjectType, json));
+            if (heldChestOf > 0)
+                client.QueueDatabaseOperation(db => db.GiftHeldChest(accId, heldChestOf, item.ObjectType, json));
+            else
+                client.QueueDatabaseOperation(db => db.AddGift(accId, item.ObjectType, json));
         }
     }
 
@@ -135,4 +138,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

@@ -1158,9 +1158,9 @@ namespace ExaltedSanctum.Game
             minimap.AllowTeleport = AllowTeleport;
             minimap.DrawHoverList(text, e);
             FrameLog.Site("sidebar:hoverlist");
-            DrawPlayerMenu(text, mouse, e);
             DrawPartyFinder(me, text, mouse, e);
             DrawSocialPanel(me, text, mouse, e);
+            DrawPlayerMenu(text, mouse, e);
             FrameLog.Site("sidebar:menus");
 
             if (VaultOpen) DrawVaultWindow(mouse, e, text);
@@ -1196,6 +1196,7 @@ namespace ExaltedSanctum.Game
                 else if (hoverIcon == "exaltation" && !exaltWindow) DrawExaltBox(me);
                 else if (hoverIcon == "pet" && !petOverview) DrawPetBox(me, text);
                 else if (hoverIcon == "combat") DrawCombatBox(me);
+                else if (hoverIcon == "boost") DrawBoostBox(me, mouse);
                 else if (PetPortraitHovered(mouse)) DrawPetHoverCard(interactive, mouse);
                 else if (hovered != null && menuFor == null) DrawPlayerTooltip(hovered, mouse, text);
             }
@@ -1250,4 +1251,4 @@ namespace ExaltedSanctum.Game
         public void Reset() { spent.Clear(); server = -1; }
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

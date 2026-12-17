@@ -120,8 +120,10 @@ namespace ExaltedSanctum.Game
                 if (i == 2 && ev.type == EventType.MouseDown && ev.button == 0) { ToggleExaltations(); ev.Use(); }
             }
             bool inCombat = (Stat(me, StatsType.Effects) & CombatSystem.FxInCombat) != 0;
-            HudArt.Draw(new Rect(CombatX, NavY + 1f, 20f, 20f), inCombat ? "icon_combat" : "icon_combat_grey");
-            if (new Rect(CombatX - 1f, NavY, 22f, 22f).Contains(mouse)) over = "combat";
+            float combatX = CombatX;
+            if (DrawBoostIcon(me, mouse, ref combatX)) over = "boost";
+            HudArt.Draw(new Rect(combatX, NavY + 1f, 20f, 20f), inCombat ? "icon_combat" : "icon_combat_grey");
+            if (new Rect(combatX - 1f, NavY, 22f, 22f).Contains(mouse)) over = "combat";
 
             var buttons = navButtons;
             buttons.Clear();
@@ -328,4 +330,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

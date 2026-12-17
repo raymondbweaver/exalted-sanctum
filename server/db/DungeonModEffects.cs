@@ -58,7 +58,10 @@ public sealed class ModEffectTotals
     public IReadOnlyList<ModDrop> Drops { get { return drops; } }
     private readonly List<ModSpawn> spawns = new List<ModSpawn>();
     public IReadOnlyList<ModSpawn> Spawns { get { return spawns; } }
-    private static readonly HashSet<string> BuiltSpawns = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "ExaltedBanner" };
+    private static readonly HashSet<string> BuiltSpawns = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        { "ExaltedBanner", "Key_Fairy", "Bis", "ShattersEncore" };
+    private static readonly HashSet<string> ItemSpawns = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        { "Chef", "Colorful", "Generous", "PetCollector", "MysteryStatPotion", "SkinHunter", "Souvenir_LOW", "Souvenir_MID", "Souvenir_HIG" };
     public IReadOnlyList<string> Unapplied { get { return unapplied; } }
 
     public bool ChangesStats
@@ -124,13 +127,12 @@ public sealed class ModEffectTotals
                 case "Dust": DustMult *= D(e, "mult"); break;
                 case "Drop":
                     var d = new ModDrop { Mult = D(e, "mult"), ItemId = S(e, "itemId"), ReqLabel = S(e, "reqLabels"), ExcludeLabel = S(e, "excludeLabels") };
-                    if (d.ReqLabel != null && d.ReqLabel != "MINION") unapplied.Add(id + " Drop" + (d.ItemId != null ? " " + d.ItemId : "") + " for " + d.ReqLabel);
-                    else drops.Add(d);
+                    drops.Add(d);
                     break;
                 case "SpecialSpawn":
                     var s = new ModSpawn { Category = S(e, "category"), Prob = D(e, "prob"), ReqLabel = S(e, "reqLabels"), ExcludeLabel = S(e, "excludeLabels"),
                         PerPlayer = (string)e.Attribute("perPlayer") == "true" };
-                    if (s.Category != null && BuiltSpawns.Contains(s.Category) && !s.PerPlayer) spawns.Add(s);
+                    if (s.Category != null && (s.PerPlayer ? ItemSpawns : BuiltSpawns).Contains(s.Category)) spawns.Add(s);
                     else unapplied.Add(id + " SpecialSpawn " + s.Category);
                     break;
             }
@@ -158,13 +160,14 @@ public sealed class ModEffectTotals
         }
     }
 
-    public double DropMult(string itemId, bool minion)
+    public double DropMult(string itemId, bool minion, ObjectDesc enemy)
     {
         double m = 1;
         for (int i = 0; i < drops.Count; i++)
         {
             var d = drops[i];
-            if (d.ReqLabel == "MINION" && !minion) continue;
+            if (d.ReqLabel == "MINION" ? !minion : d.ReqLabel != null && (enemy == null || !enemy.HasLabel(d.ReqLabel))) continue;
+            if (d.ExcludeLabel != null && enemy != null && enemy.HasLabel(d.ExcludeLabel)) continue;
             if (d.ItemId != null && !string.Equals(d.ItemId, itemId, StringComparison.OrdinalIgnoreCase)) continue;
             m *= d.Mult;
         }
@@ -196,11 +199,11 @@ public sealed class ModEffectTotals
         foreach (var d in Drops)
             parts.Add("drop" + (d.ItemId != null ? "[" + d.ItemId + "]" : "") + (d.ReqLabel != null ? "{" + d.ReqLabel + "}" : "") + " x" + F(d.Mult));
         foreach (var s in Spawns)
-            parts.Add("spawn[" + s.Category + "]" + (s.ReqLabel != null ? "{" + s.ReqLabel + "}" : "") + " p" + F(s.Prob));
+            parts.Add((s.PerPlayer ? "drop[" : "spawn[") + s.Category + "]" + (s.ReqLabel != null ? "{" + s.ReqLabel + "}" : "") + " p" + F(s.Prob));
         return string.Join(" ", parts);
     }
 
     private static string F(double d) { return d.ToString("0.####", CultureInfo.InvariantCulture); }
 }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

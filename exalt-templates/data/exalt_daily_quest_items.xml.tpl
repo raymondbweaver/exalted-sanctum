@@ -1,53 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Objects>
-  <Object type="0xc68" id="Loot Tier Potion">
-    <Class>Equipment</Class>
-    <Item />
-    <Texture>
-      <File>d3LofiObjEmbed</File>
-      <Index>0x130</Index>
-    </Texture>
-    <SlotType>10</SlotType>
-    <Description>A potion that boosts the tier level of dropped loot. Up to +3 tiers! Lasts 30 minutes.</Description>
-    <Sound>use_potion</Sound>
-    <ExtraTooltipData>
-      <EffectInfo name="Duration" description="30 min" />
-    </ExtraTooltipData>
-    <Consumable />
-    <Soulbound />
-    <LTBoosted />
-    <Activate acceleratorId="LOOTTIERPOTION" duration="30" mult="0" display="Loot tier up to +3 (30 min)">StartAccelerator</Activate>
-    <Timer>1800</Timer>
-    <BagType>7</BagType>
-    <feedPower>150</feedPower>
-    <Track />
-    <Potion />
-    <Labels>EQUIPMENT,CONSUMABLE,UT</Labels>
-  </Object>
-  <Object type="0xc69" id="Loot Drop Potion">
-    <Class>Equipment</Class>
-    <Item />
-    <Texture>
-      <File>d3LofiObjEmbed</File>
-      <Index>0x131</Index>
-    </Texture>
-    <SlotType>10</SlotType>
-    <Description>A potion that causes enemies to drop more loot! Lasts 30 minutes.</Description>
-    <ExtraTooltipData>
-      <EffectInfo name="Duration" description="30 min" />
-    </ExtraTooltipData>
-    <Sound>use_potion</Sound>
-    <Consumable />
-    <Soulbound />
-    <LDBoosted />
-    <Activate acceleratorId="LOOTDROPPOTION" duration="30" mult="0.5" display="More loot drops (30 min)">StartAccelerator</Activate>
-    <Timer>1800</Timer>
-    <BagType>7</BagType>
-    <feedPower>150</feedPower>
-    <Track />
-    <Potion />
-    <Labels>EQUIPMENT,CONSUMABLE,UT</Labels>
-  </Object>
+  <!--@exalt Object id="Loot Tier Potion" type="0xc68" from="equip" sha="3e199f72" -->
+  <!--@exalt Object id="Loot Drop Potion" type="0xc69" from="equip" sha="70c76c20" -->
   <!--@exalt Object id="Lucky Clover" type="0xcc2" from="equip" sha="f8911a44" -->
   <!--@exalt Object id="Quest Chest Item" type="0xd8c" from="equip" sha="e26d291e" -->
   <!--@exalt Object id="Standard Quest Chest" type="0x0d8d" from="objects" sha="407c0410" -->
@@ -146,4 +100,4 @@
   <!--@exalt Object id="Steampunk Quest Chest Item" type="0xc180" from="equip" sha="c9d40a8d" -->
   <!--@exalt Object id="Steampunk Epic Quest Chest" type="0xc181" from="objects" sha="beaffc43" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 6:35 PM EST December 17th, 2026 -->

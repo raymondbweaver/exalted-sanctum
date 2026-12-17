@@ -17,7 +17,7 @@ namespace ExaltedSanctum.Game
             FriendInParty = new Color32(0xE6, 0xCD, 0xFF, 255);
 
         private bool socialOpen, friendFilterFocus, friendsBusy;
-        private int socialTab = 1;
+        private int socialTab;
         private List<FriendInfo> friends = new List<FriendInfo>(), friendInvites = new List<FriendInfo>();
         private string friendFilter = "", friendsError = "";
         private float friendsPollAt, friendsScroll;
@@ -38,8 +38,9 @@ namespace ExaltedSanctum.Game
             HideNoteEditor();
             if (!socialOpen) return;
             partyOpen = false;
-            socialTab = 1;
+            socialTab = 0;
             friendsPollAt = 0f;
+            discoverSorted = false; discoverPage = 0; discoverScroll = 0f; guildAsked = false; guildScroll = 0f;
         }
 
         private static Rect SocialRect { get { return new Rect(-(UnityEngine.Screen.width - PixelWidth) / Scale + 4f, SocialTop, SocialW, Height - SocialTop - SocialBottom); } }
@@ -114,6 +115,7 @@ namespace ExaltedSanctum.Game
         private void DrawSocialPanel(WorldObject me, GUIStyle text, Vector2 mouse, Event e)
         {
             SyncFriendOptions();
+            SyncDiscoverable();
             FriendsTick();
             if (!socialOpen) return;
             socialMe = me != null ? me.Name ?? "" : "";
@@ -135,14 +137,14 @@ namespace ExaltedSanctum.Game
             }
             var back = new Rect(p.x + 8f, p.y + 80f, SocialW - 16f, p.height - 88f);
             if (e.type == EventType.Repaint) PfSlice(back, "side_list_back", 5, 1, 5, 5, Color.white);
-            if (socialTab != 1)
-            {
-                HudArt.Text(new Rect(back.x + 10f, back.y + 10f, back.width - 20f, 60f), "Not in the game yet.", 16f, SocialOff, TextAnchor.UpperCenter, HudArt.Look.Plain, 12f, FontStyle.Normal, true);
-            }
+            WorldObject card = null;
+            if (socialTab == 0) DrawPlayingNowTab(me, p, mouse, e, ref tip, ref card);
+            else if (socialTab == 2) DrawGuildTab(me, p, mouse, e, ref tip, ref tipFriend);
             else DrawFriendsTab(p, mouse, e, ref tip, ref tipFriend);
 
             if (tipFriend != null) DrawFriendTooltip(tipFriend, mouse);
             else if (tip != null) DrawTip(tip, mouse, text);
+            else if (card != null && menuFor == null) DrawPlayerTooltip(card, mouse, text);
             if (e.type == EventType.MouseDown && !over && mouse.x < 0f && !ModalOpen && menuFor == null && !menuBox.Contains(mouse))
             {
                 socialOpen = false; friendFilterFocus = false;
@@ -488,4 +490,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

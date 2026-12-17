@@ -7,8 +7,6 @@ namespace ExaltedSanctum.Protocol
 {
     public sealed class ArcaneStyles
     {
-        public const int Price = 200;
-
         public sealed class Style
         {
             public int Id;
@@ -23,7 +21,7 @@ namespace ExaltedSanctum.Protocol
             public int Frames;
             public float Framerate = 6f, FlipScale = 1f, OffsetX, OffsetY;
             public float[] FlipTint = { 1f, 1f, 1f, 1f };
-            public int Price = ArcaneStyles.Price;
+            public int Price;
             public bool Drawable { get { return Sheet == "" || (Scroller ? ScrollerSheetKnown : Frames > 0); } }
             public bool Offered = true;
             internal bool ScrollerSheetKnown;
@@ -104,9 +102,8 @@ namespace ExaltedSanctum.Protocol
                     var tint = Colour(flip, "color") ?? new[] { 1f, 1f, 1f };
                     s.FlipTint = new[] { tint[0], tint[1], tint[2], Number(flip, "intensity", 1f) };
                 }
-                int price;
-                if (prices.TryGetValue(s.Category, out price)) s.Price = price;
-                s.Offered = offerCategories.Count + offerKinds.Count == 0 || offerCategories.Contains(s.Category) || offerKinds.Contains(Kind(s.Name));
+                prices.TryGetValue(s.Category, out s.Price);
+                s.Offered = s.Price > 0 && (offerCategories.Count + offerKinds.Count == 0 || offerCategories.Contains(s.Category) || offerKinds.Contains(Kind(s.Name)));
                 if (s.Scroller) s.ScrollerSheetKnown = scrollerSheets.Contains(s.Sheet);
                 else if (s.Sheet != "") flipbookFrames.TryGetValue(s.Sheet, out s.Frames);
                 if (byId.ContainsKey(id)) All.Remove(byId[id]);
@@ -155,4 +152,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

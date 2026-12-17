@@ -40,12 +40,15 @@ namespace ExaltedSanctum.Protocol
     public static class AcceleratorRules
     {
         public const string DustVolume = "DROPDUSTVOLUMEBOOST", ItemSlot = "ITEMSLOTCHANCE", DropLoot = "DROPLOOTBOOST",
-            Bxp = "BXPBOOST", TierLoot = "TIEREDLOOTBOOST",
-            LootDropPotion = "LOOTDROPPOTION", LootTierPotion = "LOOTTIERPOTION";
+            Bxp = "BXPBOOST", TierLoot = "TIEREDLOOTBOOST";
+
+        private static readonly string[] Retired = { "LOOTDROPPOTION", "LOOTTIERPOTION" };
+
+        public const string ActivateError = "Accelerator activation error";
 
         public const string SeasonError = "Accelerator activation error: Seasonal accelerator can not be activated without an active season";
 
-        public static bool Runs(string id) { return id == DustVolume || id == ItemSlot || id == DropLoot || id == LootDropPotion || id == LootTierPotion; }
+        public static bool Runs(string id) { return id == DustVolume || id == ItemSlot || id == DropLoot; }
 
         public static string KeyOf(string id, string labels) { return string.IsNullOrEmpty(labels) ? id : id + ":" + labels; }
 
@@ -61,6 +64,7 @@ namespace ExaltedSanctum.Protocol
                 long end;
                 if (f.Length < 6 || f[0].Length == 0 || !float.TryParse(f[3], NumberStyles.Float, CultureInfo.InvariantCulture, out mult) ||
                     !long.TryParse(f[4], NumberStyles.Integer, CultureInfo.InvariantCulture, out end) || end <= nowUnix) continue;
+                if (Array.IndexOf(Retired, f[0]) >= 0) continue;
                 list.Add(new Accelerator { Id = f[0], Labels = f[1], DustTypes = f[2], Mult = mult, EndUnix = end, Display = f[5] });
             }
             return list;
@@ -121,16 +125,7 @@ namespace ExaltedSanctum.Protocol
             if (list != null)
                 foreach (var a in list)
                     if (a.Id == DropLoot && a.Running(nowUnix) && a.Labels.Length > 0 && a.ForLabel(itemLabels)) m += a.Mult;
-                    else if (a.Id == LootDropPotion && a.Running(nowUnix)) m += a.Mult;
             return m;
-        }
-
-        public static bool TierBoost(List<Accelerator> list, long nowUnix)
-        {
-            if (list != null)
-                foreach (var a in list)
-                    if (a.Id == LootTierPotion && a.Running(nowUnix)) return true;
-            return false;
         }
 
         public const long LeftDays = 86400, LeftHours = 3600;
@@ -145,4 +140,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

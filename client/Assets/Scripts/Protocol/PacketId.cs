@@ -1,4 +1,4 @@
-namespace ExaltedSanctum.Protocol
+﻿namespace ExaltedSanctum.Protocol
 {
     public enum PacketId : byte
     {
@@ -57,6 +57,7 @@ namespace ExaltedSanctum.Protocol
         Escape = 42,
         ShopRequest = 43,
         PlayerText = 69,
+        Discoverable = 71,
         Load = 45,
         InvSwap = 65,
         GotoAck = 14,
@@ -101,6 +102,7 @@ namespace ExaltedSanctum.Protocol
         EmoteShow = 109,
         KeyRefineResult = 135,
         KeyRefine = 136,
+        DungeonEvents = 72,
         DashStart = 137,
         VaultContent = 117,
         PotionContent = 160,
@@ -151,4 +153,4 @@ namespace ExaltedSanctum.Protocol
         EntranceResult = 215,
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026

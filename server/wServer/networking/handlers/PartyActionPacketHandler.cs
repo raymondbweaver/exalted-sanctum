@@ -57,6 +57,7 @@ namespace wServer.networking.handlers
                         {
                             if (!limits.Join.Ready) { player.SendInfo("Wait before applying to more parties"); return; }
                             limits.Join.Use();
+                            if (party.Privacy == (byte) PartyPrivacy.Public) player.SendInfo("Trying to join the party");
                         }
                         string why = party.CheckJoin(player);
                         if (why != null) { player.SendError(why); return; }
@@ -155,4 +156,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 6:35 PM EST December 17th, 2026
