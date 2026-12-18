@@ -390,11 +390,11 @@
       button.disabled = false;
       form.elements.password.value = '';
       if (result.error) { error.textContent = result.error; error.hidden = false; return; }
-      var next = /[?&]next=(\/[a-z]+\/)/.exec(location.search);
-      if (next) { location.href = next[1]; return; }
+      var next = /[?&]next=\/updates\/(&|$)/.test(location.search);
+      if (next) { location.href = '/updates/'; return; }
       load();
     });
   });
   Site.me().then(function (me) { if (me) load(); else showSignIn(); });
 })();
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 7:22 PM EST December 17th, 2026
