@@ -60,7 +60,7 @@
   }
   pager.querySelector('[data-page-prev]').addEventListener('click', function () { location.hash = 'page=' + (page - 1); });
   pager.querySelector('[data-page-next]').addEventListener('click', function () { location.hash = 'page=' + (page + 1); });
-  window.addEventListener('hashchange', function () { if (/page=/.test(location.hash)) load().then(function () { window.scrollTo(0, 0); }); });
+  window.addEventListener('hashchange', function () { if (/page=/.test(location.hash)) load().then(function () { window.scrollTo(0, 0); }).catch(function () { }); });
 
   var dialog = document.querySelector('[data-editor]');
   var form = document.querySelector('[data-editor-form]');
@@ -121,17 +121,17 @@
       if (!file) return;
       return Site.request('/api/v1/admin/news/' + newId + '/image', { method: 'POST', body: file, type: file.type || 'application/octet-stream' })
         .then(function (r) { return r.ok ? r : fail(r); });
-    }).then(function () { dialog.close(); load(); }).catch(function () { });
+    }).then(function () { dialog.close(); return load(); }).catch(function () { });
   });
   removePicture.addEventListener('click', function () {
     if (!editing) return;
     send('/api/v1/admin/news/' + editing.id + '/image', 'DELETE').then(function () {
-      preview.hidden = true; removePicture.hidden = true; editing.image = ''; load();
+      preview.hidden = true; removePicture.hidden = true; editing.image = ''; return load();
     }).catch(function () { });
   });
   del.addEventListener('click', function () {
     if (!editing || !window.confirm('Delete "' + editing.title + '"? This cannot be undone.')) return;
-    send('/api/v1/admin/news/' + editing.id, 'DELETE').then(function () { dialog.close(); load(); }).catch(function () { });
+    send('/api/v1/admin/news/' + editing.id, 'DELETE').then(function () { dialog.close(); return load(); }).catch(function () { });
   });
   document.querySelector('[data-editor-cancel]').addEventListener('click', function () { dialog.close(); });
   var add = document.querySelector('[data-news-add]');
@@ -140,7 +140,7 @@
   Site.me().then(function (me) {
     admin = !!(me && me.admin);
     add.hidden = !admin;
-    load();
-  });
+    return load();
+  }).catch(function () { return load(); });
 })();
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 7:05 PM EST December 17th, 2026
