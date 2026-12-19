@@ -61,5 +61,6 @@
       <InteractInfo distance="2" title="DPS Dummy 50 Def" text="This DPS dummy has 50 defense. Say 'Start' to start a 5 second vulnerability period. The dummy will then heal to show you the amount of damage you did in that time!" />
       <NoMiniMap />
     </Object>
+    <!--@exalt Object id="G Door Opener" type="0x0749" from="objects" sha="a23222b4" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->

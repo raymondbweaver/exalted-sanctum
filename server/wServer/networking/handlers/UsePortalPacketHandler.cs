@@ -100,6 +100,7 @@ namespace wServer.networking.handlers
                         case 0x0750:
                             world = player.Manager.GetWorld(World.MARKET_ID);
                             break;
+                        case 0x027b:
                         case 0x071e:
                             world = new Kitchen();
                             break;
@@ -212,6 +213,16 @@ namespace wServer.networking.handlers
                         case 0xb26f:
                             world = new FungalCavern();
                             break;
+                        case 0x6392:
+                            world = new SulfurousWetlands();
+                            break;
+                        case 0x273a:
+                        case 0x65ee:
+                            world = new CrystalCavern();
+                            break;
+                        case 0x5c8b:
+                            world = new SpectralPenitentiary();
+                            break;
                         case 0x3a0d:
                             world = new InfernalAbyss();
                             break;
@@ -250,6 +261,15 @@ namespace wServer.networking.handlers
                             break;
                         case 0x9cfd:
                             world = new IceCitadel();
+                            break;
+                        case 0x7fb8:
+                            world = new IceTomb();
+                            break;
+                        case 0x3cce:
+                            world = new SantaWorkshop();
+                            break;
+                        case 0x3d72:
+                            world = new HighTechTerror();
                             break;
                         case 0x074b:
                             world = new HauntedCemetery();
@@ -336,6 +356,8 @@ namespace wServer.networking.handlers
                 }
             }
 
+            if (world != null && entity.ObjectType == 0x027b && player.Owner is Tutorial) player.ReachTutorialStage(Player.StageTutorial);
+
             if (world != null && (world.Building || world.Manager == null)) { GoWhenBuilt(player, world); return; }
             Go(player, world);
         }
@@ -378,4 +400,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

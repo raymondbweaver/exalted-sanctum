@@ -63,6 +63,7 @@ namespace wServer.networking.handlers
                 (player.Owner as wServer.realm.worlds.CursedLibrary)?.Hear(player, text);
                 (player.Owner as wServer.realm.worlds.OceanTrench)?.Hear(player, text);
                 (player.Owner as wServer.realm.worlds.TheNest)?.Hear(player, text);
+                (player.Owner as wServer.realm.worlds.SpectralPenitentiary)?.Hear(player, text);
             }
             if (text.Trim().Equals("start", System.StringComparison.OrdinalIgnoreCase))
                 foreach (var enemy in player.Owner.Enemies.Values)
@@ -70,4 +71,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

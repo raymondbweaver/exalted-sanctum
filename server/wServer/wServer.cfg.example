@@ -42,5 +42,6 @@ databaseQueue:1000
 afterDatabase:256
 maxClient:100
 winterNexus:false
+winter:auto
 schemaAhead:false
 parallelNewTick:true

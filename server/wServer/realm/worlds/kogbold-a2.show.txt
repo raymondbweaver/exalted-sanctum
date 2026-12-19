@@ -1,0 +1,1630 @@
+# t48.a2 8009 c4
+Q 0 114 180 KSW Steam Vent Active
+Q 0 114 181 KSW Steam Vent Active
+Q 0 114 182 KSW Steam Vent Active
+Q 0 114 183 KSW Steam Vent Active
+Q 0 114 184 KSW Steam Vent Active
+Q 0 114 185 KSW Steam Vent Active
+Q 0 114 186 KSW Steam Vent Active
+Q 0 114 187 KSW Steam Vent Active
+Q 0 114 188 KSW Steam Vent Active
+Q 0 114 189 KSW Steam Vent Active
+Q 0 114 190 KSW Steam Vent Active
+Q 0 114 191 KSW Steam Vent Active
+Q 0 114 192 KSW Steam Vent Active
+Q 0 114 193 KSW Steam Vent Active
+Q 0 114 194 KSW Steam Vent Active
+Q 0 114 195 KSW Steam Vent Active
+Q 0 114 196 KSW Steam Vent Active
+Q 0 114 197 KSW Steam Vent Active
+Q 0 114 198 KSW Steam Vent Active
+Q 0 114 199 KSW Steam Vent Active
+Q 0 114 200 KSW Steam Vent Active
+Q 0 114 201 KSW Steam Vent Active
+Q 0 115 179 KSW Steam Vent Active
+Q 0 115 180 KSW Steam Vent Active
+Q 0 115 181 KSW Steam Vent Active
+Q 0 115 182 KSW Steam Vent Active
+Q 0 115 183 KSW Steam Vent Active Fake
+Q 0 115 184 KSW Opening Ground Tile
+Q 0 115 185 KSW Steam Vent Active Fake
+Q 0 115 186 KSW Steam Vent Active Fake
+Q 0 115 187 KSW Steam Vent Active Fake
+Q 0 115 188 KSW Opening Ground Tile
+Q 0 115 189 KSW Steam Vent Active Fake
+Q 0 115 190 KSW Steam Vent Active Fake
+Q 0 115 191 KSW Opening Ground Tile
+Q 0 115 192 KSW Steam Vent Active Fake
+Q 0 115 193 KSW Steam Vent Active Fake
+Q 0 115 194 KSW Opening Ground Tile
+Q 0 115 195 KSW Steam Vent Active Fake
+Q 0 115 196 KSW Steam Vent Active Fake
+Q 0 115 197 KSW Steam Vent Active Fake
+Q 0 115 198 KSW Opening Ground Tile
+Q 0 115 199 KSW Steam Vent Active Fake
+Q 0 115 200 KSW Steam Vent Active
+Q 0 115 201 KSW Steam Vent Active
+Q 0 115 202 KSW Steam Vent Active
+Q 0 115 203 KSW Steam Vent Active
+Q 0 116 178 KSW Steam Vent Active
+Q 0 116 179 KSW Steam Vent Active
+Q 0 116 180 KSW Steam Vent Active
+Q 0 116 181 KSW Steam Vent Active
+Q 0 116 182 KSW Steam Vent Active Fake
+Q 0 116 183 KSW Steam Vent Active Fake
+Q 0 116 184 KSW Steam Vent Active Fake
+Q 0 116 185 KSW Steam Vent Active Fake
+Q 0 116 186 KSW Steam Vent Active Fake
+Q 0 116 187 KSW Steam Vent Active Fake
+Q 0 116 188 KSW Steam Vent Active Fake
+Q 0 116 189 KSW Steam Vent Active Fake
+Q 0 116 190 KSW Steam Vent Active Fake
+Q 0 116 191 KSW Steam Vent Active Fake
+Q 0 116 192 KSW Steam Vent Active Fake
+Q 0 116 193 KSW Steam Vent Active Fake
+Q 0 116 194 KSW Steam Vent Active Fake
+Q 0 116 195 KSW Steam Vent Active Fake
+Q 0 116 196 KSW Steam Vent Active Fake
+Q 0 116 197 KSW Steam Vent Active Fake
+Q 0 116 198 KSW Steam Vent Active Fake
+Q 0 116 199 KSW Steam Vent Active Fake
+Q 0 116 200 KSW Steam Vent Active Fake
+Q 0 116 201 KSW Steam Vent Active
+Q 0 116 202 KSW Steam Vent Active
+Q 0 116 203 KSW Steam Vent Active
+Q 0 116 204 KSW Steam Vent Active
+Q 0 117 177 KSW Steam Vent Active
+Q 0 117 178 KSW Steam Vent Active
+Q 0 117 179 KSW Steam Vent Active
+Q 0 117 180 KSW Steam Vent Active
+Q 0 117 181 KSW Steam Vent Active Fake
+Q 0 117 182 KSW Steam Vent Active Fake
+Q 0 117 183 KSW Steam Vent Active Fake
+Q 0 117 184 KSW Steam Vent Active Fake
+Q 0 117 185 KSW Steam Vent Active Fake
+Q 0 117 186 KSW Steam Vent Active Fake
+Q 0 117 187 KSW Steam Vent Active Fake
+Q 0 117 188 KSW Steam Vent Active Fake
+Q 0 117 189 KSW Steam Vent Active Fake
+Q 0 117 190 KSW Steam Vent Active Fake
+Q 0 117 191 KSW Steam Vent Active Fake
+Q 0 117 192 KSW Steam Vent Active Fake
+Q 0 117 193 KSW Steam Vent Active Fake
+Q 0 117 194 KSW Steam Vent Active Fake
+Q 0 117 195 KSW Steam Vent Active Fake
+Q 0 117 196 KSW Steam Vent Active Fake
+Q 0 117 197 KSW Steam Vent Active Fake
+Q 0 117 198 KSW Steam Vent Active Fake
+Q 0 117 199 KSW Steam Vent Active Fake
+Q 0 117 200 KSW Steam Vent Active Fake
+Q 0 117 201 KSW Steam Vent Active Fake
+Q 0 117 202 KSW Steam Vent Active
+Q 0 117 203 KSW Steam Vent Active
+Q 0 117 204 KSW Steam Vent Active
+Q 0 118 178 KSW Steam Vent Active
+Q 0 118 179 KSW Steam Vent Active
+Q 0 118 180 KSW Steam Vent Active Fake
+Q 0 118 181 KSW Steam Vent Active Fake
+Q 0 118 182 KSW Opening Ground Tile
+Q 0 118 183 KSW Opening Ground Tile
+Q 0 118 184 KSW Opening Ground Tile
+Q 0 118 185 KSW Opening Ground Tile
+Q 0 118 186 KSW Opening Ground Tile
+Q 0 118 187 KSW Opening Ground Tile
+Q 0 118 188 KSW Opening Ground Tile
+Q 0 118 189 KSW Opening Ground Tile
+Q 0 118 190 KSW Opening Ground Tile
+Q 0 118 191 KSW Opening Ground Tile
+Q 0 118 192 KSW Opening Ground Tile
+Q 0 118 193 KSW Opening Ground Tile
+Q 0 118 194 KSW Opening Ground Tile
+Q 0 118 195 KSW Opening Ground Tile
+Q 0 118 196 KSW Opening Ground Tile
+Q 0 118 197 KSW Opening Ground Tile
+Q 0 118 198 KSW Opening Ground Tile
+Q 0 118 199 KSW Opening Ground Tile
+Q 0 118 200 KSW Opening Ground Tile
+Q 0 118 201 KSW Steam Vent Active Fake
+Q 0 118 202 KSW Steam Vent Active Fake
+Q 0 118 203 KSW Steam Vent Active
+Q 0 119 179 KSW Steam Vent Active Fake
+Q 0 119 180 KSW Steam Vent Active Fake
+Q 0 119 181 KSW Opening Ground Tile
+Q 0 119 182 KSW Opening Ground Tile
+Q 0 119 183 KSW Opening Ground Tile
+Q 0 119 184 KSW Opening Ground Tile
+Q 0 119 185 KSW Opening Ground Tile
+Q 0 119 186 KSW Opening Ground Tile
+Q 0 119 187 KSW Opening Ground Tile
+Q 0 119 188 KSW Opening Ground Tile
+Q 0 119 189 KSW Opening Ground Tile
+Q 0 119 190 KSW Opening Ground Tile
+Q 0 119 191 KSW Opening Ground Tile
+Q 0 119 192 KSW Opening Ground Tile
+Q 0 119 193 KSW Opening Ground Tile
+Q 0 119 194 KSW Opening Ground Tile
+Q 0 119 195 KSW Opening Ground Tile
+Q 0 119 196 KSW Opening Ground Tile
+Q 0 119 197 KSW Opening Ground Tile
+Q 0 119 198 KSW Opening Ground Tile
+Q 0 119 199 KSW Opening Ground Tile
+Q 0 119 200 KSW Opening Ground Tile
+Q 0 119 201 KSW Opening Ground Tile
+Q 0 119 202 KSW Steam Vent Active Fake
+Q 0 120 180 KSW Opening Ground Tile
+Q 0 120 181 KSW Opening Ground Tile
+Q 0 120 182 KSW Opening Ground Tile
+Q 0 120 183 KSW Opening Ground Tile
+Q 0 120 184 KSW Opening Ground Tile
+Q 0 120 185 KSW Opening Ground Tile
+Q 0 120 186 KSW Opening Ground Tile
+Q 0 120 187 KSW Opening Ground Tile
+Q 0 120 188 KSW Opening Ground Tile
+Q 0 120 189 KSW Opening Ground Tile
+Q 0 120 190 KSW Opening Ground Tile
+Q 0 120 191 KSW Opening Ground Tile
+Q 0 120 192 KSW Opening Ground Tile
+Q 0 120 193 KSW Opening Ground Tile
+Q 0 120 194 KSW Opening Ground Tile
+Q 0 120 195 KSW Opening Ground Tile
+Q 0 120 196 KSW Opening Ground Tile
+Q 0 120 197 KSW Opening Ground Tile
+Q 0 120 198 KSW Opening Ground Tile
+Q 0 120 199 KSW Opening Ground Tile
+Q 0 120 200 KSW Opening Ground Tile
+Q 0 120 201 KSW Opening Ground Tile
+Q 0 121 181 KSW Conveyor Down
+Q 0 121 182 KSW Conveyor Down
+Q 0 121 183 KSW Conveyor Down
+Q 0 121 184 KSW Conveyor Down
+Q 0 121 185 KSW Conveyor Down
+Q 0 121 186 KSW Conveyor Down
+Q 0 121 187 KSW Conveyor Down
+Q 0 121 188 KSW Conveyor Down
+Q 0 121 189 KSW Conveyor Down
+Q 0 121 190 KSW Conveyor Down
+Q 0 121 191 KSW Conveyor Down
+Q 0 121 192 KSW Conveyor Down
+Q 0 121 193 KSW Conveyor Down
+Q 0 121 194 KSW Conveyor Down
+Q 0 121 195 KSW Conveyor Down
+Q 0 121 196 KSW Conveyor Down
+Q 0 121 197 KSW Conveyor Down
+Q 0 121 198 KSW Conveyor Down
+Q 0 121 199 KSW Conveyor Down
+Q 0 121 200 KSW Conveyor Right
+Q 0 122 182 KSW Conveyor Down
+Q 0 122 183 KSW Conveyor Down
+Q 0 122 184 KSW Conveyor Down
+Q 0 122 185 KSW Conveyor Down
+Q 0 122 186 KSW Conveyor Down
+Q 0 122 187 KSW Conveyor Down
+Q 0 122 188 KSW Conveyor Down
+Q 0 122 189 KSW Conveyor Down
+Q 0 122 190 KSW Conveyor Down
+Q 0 122 191 KSW Conveyor Down
+Q 0 122 192 KSW Conveyor Down
+Q 0 122 193 KSW Conveyor Down
+Q 0 122 194 KSW Conveyor Down
+Q 0 122 195 KSW Conveyor Down
+Q 0 122 196 KSW Conveyor Down
+Q 0 122 197 KSW Conveyor Down
+Q 0 122 198 KSW Conveyor Down
+Q 0 122 199 KSW Conveyor Down
+Q 0 123 183 KSW Opening Ground Tile
+Q 0 123 184 KSW Opening Ground Tile
+Q 0 123 185 KSW Opening Ground Tile
+Q 0 123 186 KSW Caution Tile
+Q 0 123 187 KSW Caution Tile
+Q 0 123 188 KSW Caution Tile
+Q 0 123 189 KSW Caution Tile
+Q 0 123 190 KSW Caution Tile
+Q 0 123 191 KSW Caution Tile
+Q 0 123 192 KSW Caution Tile
+Q 0 123 193 KSW Caution Tile
+Q 0 123 194 KSW Caution Tile
+Q 0 123 195 KSW Caution Tile
+Q 0 123 196 KSW Caution Tile
+Q 0 123 197 KSW Opening Ground Tile
+Q 0 123 198 KSW Opening Ground Tile
+Q 0 124 184 KSW Opening Ground Tile
+Q 0 124 185 KSW Caution Tile
+Q 0 124 186 KSW Caution Tile
+Q 0 124 187 *
+Q 0 124 188 *
+Q 0 124 189 *
+Q 0 124 190 *
+Q 0 124 191 *
+Q 0 124 192 *
+Q 0 124 193 *
+Q 0 124 194 *
+Q 0 124 195 *
+Q 0 124 196 KSW Caution Tile
+Q 0 124 197 KSW Caution Tile
+Q 0 125 185 KSW Caution Tile
+Q 0 125 186 KSW Conveyor Right
+Q 0 125 187 KSW Conveyor Right
+Q 0 125 188 KSW Conveyor Up
+Q 0 125 189 KSW Conveyor Up
+Q 0 125 190 KSW Conveyor Up
+Q 0 125 191 KSW Conveyor Up
+Q 0 125 192 KSW Conveyor Up
+Q 0 125 193 KSW Conveyor Up
+Q 0 125 194 KSW Conveyor Up
+Q 0 125 195 KSW Conveyor Up
+Q 0 125 196 KSW Conveyor Up
+Q 0 126 186 KSW Conveyor Right
+Q 0 126 187 KSW Conveyor Right
+Q 0 126 188 KSW Conveyor Up
+Q 0 126 189 KSW Conveyor Up
+Q 0 126 190 KSW Conveyor Up
+Q 0 126 191 KSW Conveyor Up
+Q 0 126 192 KSW Conveyor Up
+Q 0 126 193 KSW Conveyor Up
+Q 0 126 194 KSW Conveyor Up
+Q 0 126 195 KSW Conveyor Up
+Q 0 127 187 KSW Conveyor Right
+Q 0 127 188 KSW Conveyor Up
+Q 0 127 189 KSW Conveyor Up
+Q 0 127 190 KSW Conveyor Up
+Q 0 127 191 KSW Conveyor Up
+Q 0 127 192 KSW Conveyor Up
+Q 0 127 193 KSW Conveyor Up
+Q 0 127 194 KSW Conveyor Up
+Q 0 128 188 *
+Q 0 128 189 *
+Q 0 128 190 *
+Q 0 128 191 *
+Q 0 128 192 *
+Q 0 128 193 *
+F 0 129 189 KSW Rusty Iron Center
+F 0 129 190 KSW Iron Bend TL
+F 0 129 191 KSW Iron Edge Left
+F 0 129 192 KSW Iron Bend BL
+F 0 129 193 KSW Rusty Iron Center
+F 0 130 189 KSW Iron Bend TL
+F 0 130 190 KSW Iron Bend BR
+F 0 130 191 KSW Steel Plate
+F 0 130 192 KSW Iron Bend TR
+F 0 130 193 KSW Iron Bend BL
+F 0 131 189 KSW Iron Edge Top
+F 0 131 190 KSW Steel Plate
+F 0 131 191 KSW Iron Center
+F 0 131 192 KSW Steel Plate
+F 0 131 193 KSW Iron Edge Bottom
+F 0 132 189 KSW Iron Bend TR
+F 0 132 190 KSW Iron Bend BL
+F 0 132 191 KSW Steel Plate
+F 0 132 192 KSW Iron Bend TL
+F 0 132 193 KSW Iron Bend BR
+F 0 133 189 KSW Rusty Iron Center
+F 0 133 190 KSW Iron Bend TR
+F 0 133 191 KSW Iron Edge Right
+F 0 133 192 KSW Iron Bend BR
+F 0 133 193 KSW Rusty Iron Center
+Y 0 SetAlt4
+M 0 141.94 187.86
+M 0 142.19 189.04
+S 0 0 - 149.50 181.50 KSW Steam Ground Anim
+S 0 1 - 149.50 181.50 KSW Steam Blast Anim
+S 0 2 - 131.50 173.50 KSW Steam Blast Anim
+S 0 3 - 121.50 181.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 0 4 - 121.50 182.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 0 5 - 121.50 183.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 0 6 - 121.50 184.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 0 7 - 121.50 185.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 0 8 - 121.50 186.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 0 9 - 121.50 187.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 0 10 - 121.50 188.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 0 11 - 121.50 189.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 0 12 - 123.50 177.50 KSW Boss Ground Warn Reverse
+S 0 13 - 123.50 181.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 14 - 124.50 176.50 KSW Boss Ground Warn Reverse
+S 0 15 - 124.50 177.50 KSW Boss Ground Warn Reverse
+S 0 16 - 124.50 181.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 17 - 125.50 175.50 KSW Boss Ground Warn Reverse
+S 0 18 - 125.50 176.50 KSW Boss Ground Warn Reverse
+S 0 19 - 125.50 177.50 KSW Boss Ground Warn Reverse
+S 0 20 - 125.50 181.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 21 - 125.50 188.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 0 22 - 125.50 189.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 0 23 - 125.50 190.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 0 24 - 125.50 191.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 0 25 - 125.50 192.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 0 26 - 125.50 193.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 0 27 - 125.50 194.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 0 28 - 125.50 195.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 0 29 - 126.50 175.50 KSW Boss Ground Warn Reverse
+S 0 30 - 126.50 176.50 KSW Boss Ground Warn Reverse
+S 0 31 - 126.50 177.50 KSW Boss Ground Warn Reverse
+S 0 32 - 126.50 181.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 33 - 126.50 185.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 34 - 127.50 175.50 KSW Boss Ground Warn Reverse
+S 0 35 - 127.50 176.50 KSW Boss Ground Warn Reverse
+S 0 36 - 127.50 177.50 KSW Boss Ground Warn Reverse
+S 0 37 - 127.50 181.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 38 - 127.50 185.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 39 - 128.50 176.50 KSW Boss Ground Warn Reverse
+S 0 40 - 128.50 177.50 KSW Boss Ground Warn Reverse
+S 0 41 - 128.50 181.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 42 - 128.50 185.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 43 - 128.50 197.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 0 44 - 129.50 175.50 KSW Boss Ground Warn Reverse
+S 0 45 - 129.50 176.50 KSW Boss Ground Warn Reverse
+S 0 46 - 129.50 177.50 KSW Boss Ground Warn Reverse
+S 0 47 - 129.50 181.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 48 - 129.50 185.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 49 - 129.50 197.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 0 50 - 130.50 175.50 KSW Boss Ground Warn Reverse
+S 0 51 - 130.50 176.50 KSW Boss Ground Warn Reverse
+S 0 52 - 130.50 177.50 KSW Boss Ground Warn Reverse
+S 0 53 - 130.50 181.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 54 - 130.50 185.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 55 - 130.50 197.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 0 56 - 131.50 176.50 KSW Boss Ground Warn Reverse
+S 0 57 - 131.50 177.50 KSW Boss Ground Warn Reverse
+S 0 58 - 131.50 181.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 59 - 131.50 185.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 60 - 131.50 197.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 0 61 - 132.50 175.50 KSW Boss Ground Warn Reverse
+S 0 62 - 132.50 176.50 KSW Boss Ground Warn Reverse
+S 0 63 - 132.50 177.50 KSW Boss Ground Warn Reverse
+S 0 64 - 132.50 181.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 65 - 132.50 185.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 66 - 132.50 197.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 0 67 - 133.50 175.50 KSW Boss Ground Warn Reverse
+S 0 68 - 133.50 176.50 KSW Boss Ground Warn Reverse
+S 0 69 - 133.50 177.50 KSW Boss Ground Warn Reverse
+S 0 70 - 133.50 181.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 71 - 133.50 185.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 72 - 133.50 197.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 0 73 - 134.50 176.50 KSW Boss Ground Warn Reverse
+S 0 74 - 134.50 177.50 KSW Boss Ground Warn Reverse
+S 0 75 - 134.50 181.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 76 - 134.50 185.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 77 - 134.50 197.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 0 78 - 135.50 175.50 KSW Boss Ground Warn Reverse
+S 0 79 - 135.50 176.50 KSW Boss Ground Warn Reverse
+S 0 80 - 135.50 177.50 KSW Boss Ground Warn Reverse
+S 0 81 - 135.50 181.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 82 - 135.50 197.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 0 83 - 136.50 175.50 KSW Boss Ground Warn Reverse
+S 0 84 - 136.50 176.50 KSW Boss Ground Warn Reverse
+S 0 85 - 136.50 177.50 KSW Boss Ground Warn Reverse
+S 0 86 - 136.50 181.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 87 - 136.50 197.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 0 88 - 137.50 175.50 KSW Boss Ground Warn Reverse
+S 0 89 - 137.50 176.50 KSW Boss Ground Warn Reverse
+S 0 90 - 137.50 177.50 KSW Boss Ground Warn Reverse
+S 0 91 - 137.50 181.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 92 - 137.50 186.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 93 - 137.50 187.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 94 - 137.50 188.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 95 - 137.50 189.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 96 - 137.50 190.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 97 - 137.50 191.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 98 - 137.50 192.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 99 - 137.50 193.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 100 - 137.50 194.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 101 - 138.50 176.50 KSW Boss Ground Warn Reverse
+S 0 102 - 138.50 177.50 KSW Boss Ground Warn Reverse
+S 0 103 - 138.50 181.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 104 - 139.50 175.50 KSW Boss Ground Warn Reverse
+S 0 105 - 139.50 176.50 KSW Boss Ground Warn Reverse
+S 0 106 - 139.50 177.50 KSW Boss Ground Warn Reverse
+S 0 107 - 139.50 181.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 108 - 140.50 176.50 KSW Boss Ground Warn Reverse
+S 0 109 - 140.50 177.50 KSW Boss Ground Warn Reverse
+S 0 110 - 140.50 181.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 111 - 141.50 177.50 KSW Boss Ground Warn Reverse
+S 0 112 - 141.50 178.50 KSW Boss Ground Warn Reverse
+S 0 113 - 141.50 181.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 0 114 - 141.50 183.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 115 - 141.50 184.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 116 - 141.50 185.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 117 - 141.50 186.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 118 - 141.50 187.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 119 - 141.50 188.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 120 - 141.50 189.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 121 - 141.50 190.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 122 - 141.50 191.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 123 - 141.50 192.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 124 - 141.50 193.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 125 - 141.50 194.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 126 - 141.50 195.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 127 - 141.50 196.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 128 - 141.50 197.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 129 - 141.50 198.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 130 - 141.50 199.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 0 131 - 142.50 178.50 KSW Boss Ground Warn Reverse
+S 0 132 - 142.50 179.50 KSW Boss Ground Warn Reverse
+S 0 133 - 143.50 179.50 KSW Boss Ground Warn Reverse
+S 0 134 - 143.50 180.50 KSW Boss Ground Warn Reverse
+S 0 135 - 144.50 180.50 KSW Boss Ground Warn Reverse
+S 0 136 - 144.50 181.50 KSW Boss Ground Warn Reverse
+S 0 137 - 145.50 181.50 KSW Boss Ground Warn Reverse
+S 0 138 - 145.50 182.50 KSW Boss Ground Warn Reverse
+S 0 139 - 145.50 183.50 KSW Boss Ground Warn Reverse
+S 0 140 - 145.50 184.50 KSW Boss Ground Warn Reverse
+S 0 141 - 145.50 185.50 KSW Boss Ground Warn Reverse
+S 0 142 - 145.50 186.50 KSW Boss Ground Warn Reverse
+S 0 143 - 145.50 187.50 KSW Boss Ground Warn Reverse
+S 0 144 - 145.50 188.50 KSW Boss Ground Warn Reverse
+S 0 145 - 145.50 189.50 KSW Boss Ground Warn Reverse
+S 0 146 - 145.50 190.50 KSW Boss Ground Warn Reverse
+S 0 147 - 145.50 191.50 KSW Boss Ground Warn Reverse
+S 0 148 - 145.50 192.50 KSW Boss Ground Warn Reverse
+S 0 149 - 145.50 193.50 KSW Boss Ground Warn Reverse
+S 0 150 - 145.50 194.50 KSW Boss Ground Warn Reverse
+S 0 151 - 145.50 195.50 KSW Boss Ground Warn Reverse
+S 0 152 - 145.50 196.50 KSW Boss Ground Warn Reverse
+S 0 153 - 146.50 182.50 KSW Boss Ground Warn Reverse
+S 0 154 - 146.50 183.50 KSW Boss Ground Warn Reverse
+S 0 155 - 146.50 184.50 KSW Boss Ground Warn Reverse
+S 0 156 - 146.50 185.50 KSW Boss Ground Warn Reverse
+S 0 157 - 146.50 186.50 KSW Boss Ground Warn Reverse
+S 0 158 - 146.50 187.50 KSW Boss Ground Warn Reverse
+S 0 159 - 146.50 188.50 KSW Boss Ground Warn Reverse
+S 0 160 - 146.50 189.50 KSW Boss Ground Warn Reverse
+S 0 161 - 146.50 190.50 KSW Boss Ground Warn Reverse
+S 0 162 - 146.50 191.50 KSW Boss Ground Warn Reverse
+S 0 163 - 146.50 192.50 KSW Boss Ground Warn Reverse
+S 0 164 - 146.50 193.50 KSW Boss Ground Warn Reverse
+S 0 165 - 146.50 194.50 KSW Boss Ground Warn Reverse
+S 0 166 - 146.50 195.50 KSW Boss Ground Warn Reverse
+S 0 167 - 147.50 183.50 KSW Boss Ground Warn Reverse
+S 0 168 - 147.50 185.50 KSW Boss Ground Warn Reverse
+S 0 169 - 147.50 186.50 KSW Boss Ground Warn Reverse
+S 0 170 - 147.50 187.50 KSW Boss Ground Warn Reverse
+S 0 171 - 147.50 189.50 KSW Boss Ground Warn Reverse
+S 0 172 - 147.50 190.50 KSW Boss Ground Warn Reverse
+S 0 173 - 147.50 192.50 KSW Boss Ground Warn Reverse
+S 0 174 - 147.50 193.50 KSW Boss Ground Warn Reverse
+R 200 12
+R 200 17
+S 200 175 - 121.50 190.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 200 176 - 121.50 191.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 200 177 - 121.50 192.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 200 178 - 125.50 196.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 200 179 - 132.50 201.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 200 180 - 133.50 201.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 200 181 - 134.50 201.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 200 182 - 135.50 201.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 200 183 - 136.50 201.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 200 184 - 137.50 201.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 200 185 - 138.50 201.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 200 186 - 141.50 200.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 200 187 - 145.50 197.50 KSW Boss Ground Warn Reverse
+S 200 188 - 146.50 196.50 KSW Boss Ground Warn Reverse
+S 200 189 - 147.50 195.50 KSW Boss Ground Warn Reverse
+S 200 190 - 149.50 189.50 KSW Steam Ground Anim
+H 400 0 149.50 181.50
+H 400 1 149.50 181.50
+R 400 3
+R 400 4
+R 400 5
+R 400 6
+R 400 14
+R 400 15
+R 400 18
+R 400 29
+S 400 191 - 131.50 201.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 400 192 - 139.50 201.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 400 193 - 141.50 201.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 400 194 - 145.50 198.50 KSW Boss Ground Warn Reverse
+S 400 195 - 146.50 197.50 KSW Boss Ground Warn Reverse
+S 400 196 - 146.50 198.50 KSW Boss Ground Warn Reverse
+S 400 197 - 147.50 196.50 KSW Boss Ground Warn Reverse
+S 400 198 - 147.50 197.50 KSW Boss Ground Warn Reverse
+S 400 199 - 136.50 172.50 KSW Steam Ground Anim
+S 400 200 - 149.50 189.50 KSW Steam Blast Anim
+W 550 115 184 KSW Steam Vent Active
+R 600 0
+R 600 1
+R 600 2
+R 600 19
+R 600 30
+R 600 31
+R 600 34
+R 600 35
+R 600 44
+H 600 175 121.50 190.50
+H 600 176 121.50 191.50
+H 600 177 121.50 192.50
+R 600 199
+S 600 201 - 121.50 193.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 600 202 - 127.50 201.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 600 203 - 128.50 201.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 600 204 - 129.50 201.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 600 205 - 130.50 201.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 600 206 - 144.50 201.50 KSW Boss Ground Warn Reverse
+S 600 207 - 145.50 199.50 KSW Boss Ground Warn Reverse
+S 600 208 - 145.50 200.50 KSW Boss Ground Warn Reverse
+S 600 209 - 146.50 199.50 KSW Boss Ground Warn Reverse
+S 600 210 - 149.50 195.50 KSW Steam Ground Anim
+S 600 211 - 149.50 195.50 KSW Steam Blast Anim
+R 801 7
+R 801 8
+R 801 9
+R 801 10
+R 801 11
+R 801 13
+R 801 16
+R 801 36
+R 801 39
+R 801 40
+R 801 45
+R 801 46
+R 801 50
+R 801 51
+R 801 52
+R 801 56
+R 801 61
+R 801 62
+R 801 67
+R 801 68
+R 801 73
+R 801 78
+R 801 79
+R 801 83
+R 801 88
+R 801 89
+R 801 101
+R 801 104
+R 801 105
+R 801 108
+R 801 175
+R 801 176
+R 801 177
+R 801 201
+S 801 212 - 125.50 201.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 801 213 - 126.50 201.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 801 214 - 131.50 205.50 KSW Boss Ground Warn Reverse
+S 801 215 - 132.50 205.50 KSW Boss Ground Warn Reverse
+S 801 216 - 133.50 205.50 KSW Boss Ground Warn Reverse
+S 801 217 - 134.50 205.50 KSW Boss Ground Warn Reverse
+S 801 218 - 135.50 205.50 KSW Boss Ground Warn Reverse
+S 801 219 - 136.50 205.50 KSW Boss Ground Warn Reverse
+S 801 220 - 137.50 205.50 KSW Boss Ground Warn Reverse
+S 801 221 - 138.50 205.50 KSW Boss Ground Warn Reverse
+S 801 222 - 139.50 205.50 KSW Boss Ground Warn Reverse
+S 801 223 - 140.50 205.50 KSW Boss Ground Warn Reverse
+S 801 224 - 141.50 204.50 KSW Boss Ground Warn Reverse
+S 801 225 - 141.50 205.50 KSW Boss Ground Warn Reverse
+S 801 226 - 142.50 203.50 KSW Boss Ground Warn Reverse
+S 801 227 - 142.50 204.50 KSW Boss Ground Warn Reverse
+S 801 228 - 143.50 202.50 KSW Boss Ground Warn Reverse
+S 801 229 - 143.50 203.50 KSW Boss Ground Warn Reverse
+S 801 230 - 144.50 202.50 KSW Boss Ground Warn Reverse
+S 801 231 - 145.50 201.50 KSW Boss Ground Warn Reverse
+S 801 232 - 146.50 200.50 KSW Boss Ground Warn Reverse
+S 801 233 - 147.50 199.50 KSW Boss Ground Warn Reverse
+S 801 234 - 146.50 180.50 KSW Steam Ground Anim
+S 801 235 - 150.50 192.50 KSW Steam Ground Anim
+R 1001 20
+R 1001 21
+R 1001 22
+R 1001 23
+R 1001 24
+R 1001 25
+R 1001 26
+R 1001 27
+R 1001 28
+R 1001 32
+R 1001 33
+R 1001 37
+R 1001 38
+R 1001 41
+R 1001 42
+R 1001 43
+R 1001 47
+R 1001 48
+R 1001 49
+R 1001 53
+R 1001 54
+R 1001 55
+R 1001 57
+R 1001 58
+R 1001 59
+R 1001 60
+R 1001 63
+R 1001 64
+R 1001 65
+R 1001 66
+R 1001 69
+R 1001 70
+R 1001 71
+R 1001 72
+R 1001 74
+R 1001 75
+R 1001 76
+R 1001 77
+R 1001 80
+R 1001 81
+R 1001 82
+R 1001 84
+R 1001 85
+R 1001 86
+R 1001 87
+R 1001 90
+R 1001 91
+R 1001 92
+R 1001 93
+R 1001 94
+R 1001 95
+R 1001 96
+R 1001 97
+R 1001 98
+R 1001 99
+R 1001 100
+R 1001 102
+R 1001 103
+R 1001 106
+R 1001 107
+R 1001 109
+R 1001 110
+R 1001 111
+R 1001 112
+R 1001 113
+R 1001 114
+R 1001 115
+R 1001 116
+R 1001 117
+R 1001 118
+R 1001 119
+R 1001 120
+R 1001 121
+R 1001 122
+R 1001 123
+R 1001 124
+R 1001 125
+R 1001 126
+R 1001 127
+R 1001 128
+R 1001 129
+R 1001 130
+R 1001 131
+R 1001 178
+R 1001 179
+R 1001 180
+R 1001 181
+R 1001 182
+R 1001 183
+R 1001 184
+R 1001 185
+R 1001 186
+R 1001 191
+R 1001 192
+R 1001 193
+R 1001 202
+R 1001 203
+R 1001 204
+R 1001 205
+R 1001 212
+R 1001 213
+R 1001 234
+S 1001 236 - 129.50 205.50 KSW Boss Ground Warn Reverse
+S 1001 237 - 130.50 205.50 KSW Boss Ground Warn Reverse
+S 1001 238 - 131.50 206.50 KSW Boss Ground Warn Reverse
+S 1001 239 - 132.50 206.50 KSW Boss Ground Warn Reverse
+S 1001 240 - 133.50 206.50 KSW Boss Ground Warn Reverse
+S 1001 241 - 133.50 207.50 KSW Boss Ground Warn Reverse
+S 1001 242 - 134.50 206.50 KSW Boss Ground Warn Reverse
+S 1001 243 - 135.50 206.50 KSW Boss Ground Warn Reverse
+S 1001 244 - 135.50 207.50 KSW Boss Ground Warn Reverse
+S 1001 245 - 136.50 206.50 KSW Boss Ground Warn Reverse
+S 1001 246 - 136.50 207.50 KSW Boss Ground Warn Reverse
+S 1001 247 - 137.50 206.50 KSW Boss Ground Warn Reverse
+S 1001 248 - 137.50 207.50 KSW Boss Ground Warn Reverse
+S 1001 249 - 138.50 206.50 KSW Boss Ground Warn Reverse
+S 1001 250 - 139.50 206.50 KSW Boss Ground Warn Reverse
+S 1001 251 - 139.50 207.50 KSW Boss Ground Warn Reverse
+S 1001 252 - 140.50 206.50 KSW Boss Ground Warn Reverse
+S 1001 253 - 143.50 205.50 KSW Steam Ground Anim
+S 1001 254 - 146.50 202.50 KSW Steam Ground Anim
+S 1001 255 - 150.50 192.50 KSW Steam Blast Anim
+R 1201 133
+R 1201 190
+R 1201 200
+S 1201 256 - 130.50 206.50 KSW Boss Ground Warn Reverse
+S 1201 257 - 132.50 207.50 KSW Boss Ground Warn Reverse
+S 1201 258 - 146.50 202.50 KSW Steam Blast Anim
+S 1201 259 - 143.50 205.50 KSW Steam Blast Anim
+R 1401 132
+R 1401 135
+R 1401 210
+R 1401 211
+S 1401 260 - 128.50 205.50 KSW Boss Ground Warn Reverse
+S 1401 261 - 129.50 206.50 KSW Boss Ground Warn Reverse
+S 1401 262 - 125.50 187.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 1401 263 - 126.50 187.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 1401 264 - 127.50 187.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 1401 265 - 127.50 188.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 1401 266 - 127.50 189.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 1401 267 - 127.50 190.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 1401 268 - 127.50 191.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 1401 269 - 127.50 192.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 1401 270 - 127.50 193.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 1401 271 - 127.50 194.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 1401 272 - 127.50 195.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 1401 273 - 127.50 196.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 1401 274 - 127.50 197.50 KSW Boss Conveyor Ground Warn Reverse Left
+S 1401 275 - 128.50 187.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 1401 276 - 128.50 195.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 1401 277 - 129.50 187.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 1401 278 - 129.50 195.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 1401 279 - 130.50 187.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 1401 280 - 130.50 195.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 1401 281 - 131.50 187.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 1401 282 - 131.50 195.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 1401 283 - 132.50 187.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 1401 284 - 132.50 195.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 1401 285 - 133.50 187.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 1401 286 - 133.50 195.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 1401 287 - 134.50 187.50 KSW Boss Conveyor Ground Warn Reverse Up
+S 1401 288 - 134.50 195.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 1401 289 - 135.50 185.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 1401 290 - 135.50 186.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 1401 291 - 135.50 187.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 1401 292 - 135.50 188.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 1401 293 - 135.50 189.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 1401 294 - 135.50 190.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 1401 295 - 135.50 191.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 1401 296 - 135.50 192.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 1401 297 - 135.50 193.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 1401 298 - 135.50 194.50 KSW Boss Conveyor Ground Warn Reverse Right
+S 1401 299 - 135.50 195.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 1401 300 - 136.50 195.50 KSW Boss Conveyor Ground Warn Reverse Down
+S 1401 301 - 137.50 195.50 KSW Boss Conveyor Ground Warn Reverse Down
+W 1500 115 183 KSW Opening Ground Tile
+W 1500 115 184 KSW Opening Ground Tile
+W 1500 115 185 KSW Opening Ground Tile
+W 1500 115 186 KSW Opening Ground Tile
+W 1500 115 187 KSW Opening Ground Tile
+W 1500 115 189 KSW Opening Ground Tile
+W 1500 115 190 KSW Opening Ground Tile
+W 1500 115 192 KSW Opening Ground Tile
+W 1500 115 193 KSW Opening Ground Tile
+W 1500 115 195 KSW Opening Ground Tile
+W 1500 115 196 KSW Opening Ground Tile
+W 1500 115 197 KSW Opening Ground Tile
+W 1500 115 199 KSW Opening Ground Tile
+W 1500 116 182 KSW Opening Ground Tile
+W 1500 116 183 KSW Opening Ground Tile
+W 1500 116 184 KSW Opening Ground Tile
+W 1500 116 185 KSW Opening Ground Tile
+W 1500 116 186 KSW Opening Ground Tile
+W 1500 116 187 KSW Opening Ground Tile
+W 1500 116 188 KSW Opening Ground Tile
+W 1500 116 189 KSW Opening Ground Tile
+W 1500 116 190 KSW Opening Ground Tile
+W 1500 116 191 KSW Opening Ground Tile
+W 1500 116 192 KSW Opening Ground Tile
+W 1500 116 193 KSW Opening Ground Tile
+W 1500 116 194 KSW Opening Ground Tile
+W 1500 116 195 KSW Opening Ground Tile
+W 1500 116 196 KSW Opening Ground Tile
+W 1500 116 197 KSW Opening Ground Tile
+W 1500 116 198 KSW Opening Ground Tile
+W 1500 116 199 KSW Opening Ground Tile
+W 1500 116 200 KSW Opening Ground Tile
+W 1500 117 181 KSW Opening Ground Tile
+W 1500 117 182 KSW Opening Ground Tile
+W 1500 117 183 KSW Opening Ground Tile
+W 1500 117 184 KSW Opening Ground Tile
+W 1500 117 185 KSW Opening Ground Tile
+W 1500 117 186 KSW Opening Ground Tile
+W 1500 117 187 KSW Opening Ground Tile
+W 1500 117 188 KSW Opening Ground Tile
+W 1500 117 189 KSW Opening Ground Tile
+W 1500 117 190 KSW Opening Ground Tile
+W 1500 117 191 KSW Opening Ground Tile
+W 1500 117 192 KSW Opening Ground Tile
+W 1500 117 193 KSW Opening Ground Tile
+W 1500 117 194 KSW Opening Ground Tile
+W 1500 117 195 KSW Opening Ground Tile
+W 1500 117 196 KSW Opening Ground Tile
+W 1500 117 197 KSW Opening Ground Tile
+W 1500 117 198 KSW Opening Ground Tile
+W 1500 117 199 KSW Opening Ground Tile
+W 1500 117 200 KSW Opening Ground Tile
+W 1500 117 201 KSW Opening Ground Tile
+W 1500 118 180 KSW Opening Ground Tile
+W 1500 118 181 KSW Opening Ground Tile
+W 1500 118 201 KSW Opening Ground Tile
+W 1500 118 202 KSW Opening Ground Tile
+W 1500 119 179 KSW Opening Ground Tile
+W 1500 119 180 KSW Opening Ground Tile
+W 1500 119 202 KSW Opening Ground Tile
+W 1500 121 181 KSW Ground Cover
+W 1500 121 182 KSW Ground Cover
+W 1500 121 183 KSW Ground Cover
+W 1500 121 184 KSW Ground Cover
+W 1500 121 185 KSW Ground Cover
+W 1500 121 186 KSW Ground Cover
+W 1500 121 187 KSW Ground Cover
+W 1500 121 188 KSW Ground Cover
+W 1500 121 189 KSW Ground Cover
+W 1500 121 190 KSW Ground Cover
+W 1500 121 191 KSW Ground Cover
+W 1500 121 192 KSW Ground Cover
+W 1500 121 193 KSW Ground Cover
+W 1500 121 194 KSW Ground Cover
+W 1500 121 195 KSW Ground Cover
+W 1500 121 196 KSW Ground Cover
+W 1500 121 197 KSW Ground Cover
+W 1500 121 198 KSW Ground Cover
+W 1500 121 199 KSW Ground Cover
+W 1500 121 200 KSW Ground Cover
+W 1500 122 182 KSW Ground Cover
+W 1500 122 183 KSW Ground Cover
+W 1500 122 184 KSW Ground Cover
+W 1500 122 185 KSW Ground Cover
+W 1500 122 186 KSW Ground Cover
+W 1500 122 187 KSW Ground Cover
+W 1500 122 188 KSW Ground Cover
+W 1500 122 189 KSW Ground Cover
+W 1500 122 190 KSW Ground Cover
+W 1500 122 191 KSW Ground Cover
+W 1500 122 192 KSW Ground Cover
+W 1500 122 193 KSW Ground Cover
+W 1500 122 194 KSW Ground Cover
+W 1500 122 195 KSW Ground Cover
+W 1500 122 196 KSW Ground Cover
+W 1500 122 197 KSW Ground Cover
+W 1500 122 198 KSW Ground Cover
+W 1500 122 199 KSW Ground Cover
+W 1500 125 186 KSW Ground Cover
+W 1500 125 188 KSW Ground Cover
+W 1500 125 189 KSW Ground Cover
+W 1500 125 190 KSW Ground Cover
+W 1500 125 191 KSW Ground Cover
+W 1500 125 192 KSW Ground Cover
+W 1500 125 193 KSW Ground Cover
+W 1500 125 194 KSW Ground Cover
+W 1500 125 195 KSW Ground Cover
+W 1500 125 196 KSW Ground Cover
+W 1500 126 186 KSW Ground Cover
+W 1500 126 188 KSW Ground Cover
+W 1500 126 189 KSW Ground Cover
+W 1500 126 190 KSW Ground Cover
+W 1500 126 191 KSW Ground Cover
+W 1500 126 192 KSW Ground Cover
+W 1500 126 193 KSW Ground Cover
+W 1500 126 194 KSW Ground Cover
+W 1500 126 195 KSW Ground Cover
+R 1601 134
+R 1601 136
+R 1601 137
+R 1601 138
+R 1601 139
+R 1601 140
+R 1601 141
+R 1601 142
+R 1601 143
+R 1601 144
+R 1601 145
+R 1601 146
+R 1601 147
+R 1601 148
+R 1601 149
+R 1601 150
+R 1601 151
+R 1601 152
+R 1601 153
+R 1601 154
+R 1601 155
+R 1601 156
+R 1601 157
+R 1601 158
+R 1601 159
+R 1601 160
+R 1601 161
+R 1601 162
+R 1601 163
+R 1601 164
+R 1601 165
+R 1601 166
+R 1601 167
+R 1601 168
+R 1601 169
+R 1601 170
+R 1601 171
+R 1601 172
+R 1601 173
+R 1601 174
+R 1601 187
+R 1601 188
+R 1601 189
+R 1601 194
+R 1601 195
+R 1601 196
+R 1601 197
+R 1601 198
+R 1601 206
+R 1601 207
+R 1601 208
+R 1601 209
+R 1601 214
+R 1601 215
+R 1601 216
+R 1601 217
+R 1601 218
+R 1601 219
+R 1601 220
+R 1601 221
+R 1601 222
+R 1601 223
+R 1601 224
+R 1601 225
+R 1601 226
+R 1601 227
+R 1601 228
+R 1601 229
+R 1601 230
+R 1601 231
+R 1601 232
+R 1601 233
+R 1601 236
+R 1601 237
+R 1601 238
+R 1601 239
+R 1601 240
+R 1601 241
+R 1601 242
+R 1601 243
+R 1601 244
+R 1601 245
+R 1601 246
+R 1601 247
+R 1601 248
+R 1601 249
+R 1601 250
+R 1601 251
+R 1601 252
+R 1601 256
+R 1601 257
+R 1601 260
+R 1601 261
+S 1601 302 - 150.50 196.50 KSW Steam Ground Anim
+R 1801 235
+R 1801 253
+R 1801 255
+R 1801 259
+R 1801 302
+R 2001 254
+R 2001 258
+S 2201 303 - 125.50 187.50 KSW Boss Conveyor Ground Warn Up
+S 2201 304 - 126.50 187.50 KSW Boss Conveyor Ground Warn Up
+S 2201 305 - 127.50 187.50 KSW Boss Conveyor Ground Warn Up
+S 2201 306 - 127.50 188.50 KSW Boss Conveyor Ground Warn Left
+S 2201 307 - 127.50 189.50 KSW Boss Conveyor Ground Warn Left
+S 2201 308 - 127.50 190.50 KSW Boss Conveyor Ground Warn Left
+S 2201 309 - 127.50 191.50 KSW Boss Conveyor Ground Warn Left
+S 2201 310 - 127.50 192.50 KSW Boss Conveyor Ground Warn Left
+S 2201 311 - 127.50 193.50 KSW Boss Conveyor Ground Warn Left
+S 2201 312 - 127.50 194.50 KSW Boss Conveyor Ground Warn Left
+S 2201 313 - 127.50 195.50 KSW Boss Conveyor Ground Warn Left
+S 2201 314 - 127.50 196.50 KSW Boss Conveyor Ground Warn Left
+S 2201 315 - 127.50 197.50 KSW Boss Conveyor Ground Warn Left
+S 2201 316 - 128.50 187.50 KSW Boss Conveyor Ground Warn Up
+S 2201 317 - 128.50 195.50 KSW Boss Conveyor Ground Warn Down
+S 2201 318 - 129.50 187.50 KSW Boss Conveyor Ground Warn Up
+S 2201 319 - 129.50 195.50 KSW Boss Conveyor Ground Warn Down
+S 2201 320 - 130.50 187.50 KSW Boss Conveyor Ground Warn Up
+S 2201 321 - 130.50 195.50 KSW Boss Conveyor Ground Warn Down
+S 2201 322 - 131.50 187.50 KSW Boss Conveyor Ground Warn Up
+S 2201 323 - 131.50 195.50 KSW Boss Conveyor Ground Warn Down
+S 2201 324 - 132.50 187.50 KSW Boss Conveyor Ground Warn Up
+S 2201 325 - 132.50 195.50 KSW Boss Conveyor Ground Warn Down
+S 2201 326 - 133.50 187.50 KSW Boss Conveyor Ground Warn Up
+S 2201 327 - 133.50 195.50 KSW Boss Conveyor Ground Warn Down
+S 2201 328 - 134.50 187.50 KSW Boss Conveyor Ground Warn Up
+S 2201 329 - 134.50 195.50 KSW Boss Conveyor Ground Warn Down
+S 2201 330 - 135.50 185.50 KSW Boss Conveyor Ground Warn Right
+S 2201 331 - 135.50 186.50 KSW Boss Conveyor Ground Warn Right
+S 2201 332 - 135.50 187.50 KSW Boss Conveyor Ground Warn Right
+S 2201 333 - 135.50 188.50 KSW Boss Conveyor Ground Warn Right
+S 2201 334 - 135.50 189.50 KSW Boss Conveyor Ground Warn Right
+S 2201 335 - 135.50 190.50 KSW Boss Conveyor Ground Warn Right
+S 2201 336 - 135.50 191.50 KSW Boss Conveyor Ground Warn Right
+S 2201 337 - 135.50 192.50 KSW Boss Conveyor Ground Warn Right
+S 2201 338 - 135.50 193.50 KSW Boss Conveyor Ground Warn Right
+S 2201 339 - 135.50 194.50 KSW Boss Conveyor Ground Warn Right
+S 2201 340 - 135.50 195.50 KSW Boss Conveyor Ground Warn Down
+S 2201 341 - 136.50 195.50 KSW Boss Conveyor Ground Warn Down
+S 2201 342 - 137.50 195.50 KSW Boss Conveyor Ground Warn Down
+W 2300 125 187 *
+W 2300 126 187 *
+W 2300 127 187 *
+W 2300 127 188 *
+W 2300 127 189 *
+W 2300 127 190 *
+W 2300 127 191 *
+W 2300 127 192 *
+W 2300 127 193 *
+W 2300 127 194 *
+R 2602 262
+R 2602 263
+R 2602 264
+R 2602 265
+R 2602 266
+R 2602 267
+R 2602 268
+R 2602 269
+R 2602 270
+R 2602 271
+R 2602 272
+R 2602 273
+R 2602 274
+R 2602 275
+R 2602 276
+R 2602 277
+R 2602 278
+R 2602 279
+R 2602 280
+R 2602 281
+R 2602 282
+R 2602 283
+R 2602 284
+R 2602 285
+R 2602 286
+R 2602 287
+R 2602 288
+R 2602 289
+R 2602 290
+R 2602 291
+R 2602 292
+R 2602 293
+R 2602 294
+R 2602 295
+R 2602 296
+R 2602 297
+R 2602 298
+R 2602 299
+R 2602 300
+R 2602 301
+S 3002 343 - 122.50 187.50 KSW Boss Conveyor Ground Warn Left
+S 3002 344 - 122.50 188.50 KSW Boss Conveyor Ground Warn Left
+S 3002 345 - 122.50 189.50 KSW Boss Conveyor Ground Warn Left
+S 3002 346 - 122.50 190.50 KSW Boss Conveyor Ground Warn Left
+S 3002 347 - 122.50 191.50 KSW Boss Conveyor Ground Warn Left
+S 3002 348 - 122.50 192.50 KSW Boss Conveyor Ground Warn Left
+S 3002 349 - 122.50 193.50 KSW Boss Conveyor Ground Warn Left
+S 3002 350 - 122.50 194.50 KSW Boss Conveyor Ground Warn Left
+S 3002 351 - 122.50 195.50 KSW Boss Conveyor Ground Warn Left
+S 3002 352 - 122.50 196.50 KSW Boss Conveyor Ground Warn Left
+S 3002 353 - 124.50 200.50 KSW Boss Conveyor Ground Warn Down
+S 3002 354 - 125.50 182.50 KSW Boss Conveyor Ground Warn Up
+S 3002 355 - 125.50 186.50 KSW Boss Conveyor Ground Warn Up
+S 3002 356 - 125.50 200.50 KSW Boss Conveyor Ground Warn Down
+S 3002 357 - 126.50 182.50 KSW Boss Conveyor Ground Warn Up
+S 3002 358 - 126.50 186.50 KSW Boss Conveyor Ground Warn Up
+S 3002 359 - 126.50 188.50 KSW Boss Conveyor Ground Warn Left
+S 3002 360 - 126.50 189.50 KSW Boss Conveyor Ground Warn Left
+S 3002 361 - 126.50 190.50 KSW Boss Conveyor Ground Warn Left
+S 3002 362 - 126.50 191.50 KSW Boss Conveyor Ground Warn Left
+S 3002 363 - 126.50 192.50 KSW Boss Conveyor Ground Warn Left
+S 3002 364 - 126.50 193.50 KSW Boss Conveyor Ground Warn Left
+S 3002 365 - 126.50 194.50 KSW Boss Conveyor Ground Warn Left
+S 3002 366 - 126.50 195.50 KSW Boss Conveyor Ground Warn Left
+S 3002 367 - 126.50 196.50 KSW Boss Conveyor Ground Warn Left
+S 3002 368 - 126.50 197.50 KSW Boss Conveyor Ground Warn Left
+S 3002 369 - 126.50 200.50 KSW Boss Conveyor Ground Warn Down
+S 3002 370 - 127.50 182.50 KSW Boss Conveyor Ground Warn Up
+S 3002 371 - 127.50 186.50 KSW Boss Conveyor Ground Warn Up
+S 3002 372 - 127.50 200.50 KSW Boss Conveyor Ground Warn Down
+S 3002 373 - 128.50 182.50 KSW Boss Conveyor Ground Warn Up
+S 3002 374 - 128.50 186.50 KSW Boss Conveyor Ground Warn Up
+S 3002 375 - 128.50 196.50 KSW Boss Conveyor Ground Warn Down
+S 3002 376 - 128.50 200.50 KSW Boss Conveyor Ground Warn Down
+S 3002 377 - 129.50 182.50 KSW Boss Conveyor Ground Warn Up
+S 3002 378 - 129.50 186.50 KSW Boss Conveyor Ground Warn Up
+S 3002 379 - 129.50 196.50 KSW Boss Conveyor Ground Warn Down
+S 3002 380 - 129.50 200.50 KSW Boss Conveyor Ground Warn Down
+S 3002 381 - 130.50 182.50 KSW Boss Conveyor Ground Warn Up
+S 3002 382 - 130.50 186.50 KSW Boss Conveyor Ground Warn Up
+S 3002 383 - 130.50 196.50 KSW Boss Conveyor Ground Warn Down
+S 3002 384 - 130.50 200.50 KSW Boss Conveyor Ground Warn Down
+S 3002 385 - 131.50 182.50 KSW Boss Conveyor Ground Warn Up
+S 3002 386 - 131.50 186.50 KSW Boss Conveyor Ground Warn Up
+S 3002 387 - 131.50 196.50 KSW Boss Conveyor Ground Warn Down
+S 3002 388 - 131.50 200.50 KSW Boss Conveyor Ground Warn Down
+S 3002 389 - 132.50 182.50 KSW Boss Conveyor Ground Warn Up
+S 3002 390 - 132.50 186.50 KSW Boss Conveyor Ground Warn Up
+S 3002 391 - 132.50 196.50 KSW Boss Conveyor Ground Warn Down
+S 3002 392 - 132.50 200.50 KSW Boss Conveyor Ground Warn Down
+S 3002 393 - 133.50 182.50 KSW Boss Conveyor Ground Warn Up
+S 3002 394 - 133.50 186.50 KSW Boss Conveyor Ground Warn Up
+S 3002 395 - 133.50 196.50 KSW Boss Conveyor Ground Warn Down
+S 3002 396 - 133.50 200.50 KSW Boss Conveyor Ground Warn Down
+S 3002 397 - 134.50 182.50 KSW Boss Conveyor Ground Warn Up
+S 3002 398 - 134.50 186.50 KSW Boss Conveyor Ground Warn Up
+S 3002 399 - 134.50 196.50 KSW Boss Conveyor Ground Warn Down
+S 3002 400 - 134.50 200.50 KSW Boss Conveyor Ground Warn Down
+S 3002 401 - 135.50 182.50 KSW Boss Conveyor Ground Warn Up
+S 3002 402 - 135.50 196.50 KSW Boss Conveyor Ground Warn Down
+S 3002 403 - 135.50 200.50 KSW Boss Conveyor Ground Warn Down
+S 3002 404 - 136.50 182.50 KSW Boss Conveyor Ground Warn Up
+S 3002 405 - 136.50 185.50 KSW Boss Conveyor Ground Warn Right
+S 3002 406 - 136.50 186.50 KSW Boss Conveyor Ground Warn Right
+S 3002 407 - 136.50 187.50 KSW Boss Conveyor Ground Warn Right
+S 3002 408 - 136.50 188.50 KSW Boss Conveyor Ground Warn Right
+S 3002 409 - 136.50 189.50 KSW Boss Conveyor Ground Warn Right
+S 3002 410 - 136.50 190.50 KSW Boss Conveyor Ground Warn Right
+S 3002 411 - 136.50 191.50 KSW Boss Conveyor Ground Warn Right
+S 3002 412 - 136.50 192.50 KSW Boss Conveyor Ground Warn Right
+S 3002 413 - 136.50 193.50 KSW Boss Conveyor Ground Warn Right
+S 3002 414 - 136.50 194.50 KSW Boss Conveyor Ground Warn Right
+S 3002 415 - 136.50 196.50 KSW Boss Conveyor Ground Warn Down
+S 3002 416 - 136.50 200.50 KSW Boss Conveyor Ground Warn Down
+S 3002 417 - 137.50 182.50 KSW Boss Conveyor Ground Warn Up
+S 3002 418 - 137.50 196.50 KSW Boss Conveyor Ground Warn Down
+S 3002 419 - 137.50 200.50 KSW Boss Conveyor Ground Warn Down
+S 3002 420 - 138.50 182.50 KSW Boss Conveyor Ground Warn Up
+S 3002 421 - 138.50 200.50 KSW Boss Conveyor Ground Warn Down
+S 3002 422 - 139.50 182.50 KSW Boss Conveyor Ground Warn Up
+S 3002 423 - 139.50 200.50 KSW Boss Conveyor Ground Warn Down
+S 3002 424 - 140.50 182.50 KSW Boss Conveyor Ground Warn Up
+S 3002 425 - 140.50 183.50 KSW Boss Conveyor Ground Warn Right
+S 3002 426 - 140.50 184.50 KSW Boss Conveyor Ground Warn Right
+S 3002 427 - 140.50 185.50 KSW Boss Conveyor Ground Warn Right
+S 3002 428 - 140.50 186.50 KSW Boss Conveyor Ground Warn Right
+S 3002 429 - 140.50 187.50 KSW Boss Conveyor Ground Warn Right
+S 3002 430 - 140.50 188.50 KSW Boss Conveyor Ground Warn Right
+S 3002 431 - 140.50 189.50 KSW Boss Conveyor Ground Warn Right
+S 3002 432 - 140.50 190.50 KSW Boss Conveyor Ground Warn Right
+S 3002 433 - 140.50 191.50 KSW Boss Conveyor Ground Warn Right
+S 3002 434 - 140.50 192.50 KSW Boss Conveyor Ground Warn Right
+S 3002 435 - 140.50 193.50 KSW Boss Conveyor Ground Warn Right
+S 3002 436 - 140.50 194.50 KSW Boss Conveyor Ground Warn Right
+S 3002 437 - 140.50 195.50 KSW Boss Conveyor Ground Warn Right
+S 3002 438 - 140.50 196.50 KSW Boss Conveyor Ground Warn Right
+S 3002 439 - 140.50 197.50 KSW Boss Conveyor Ground Warn Right
+S 3002 440 - 140.50 198.50 KSW Boss Conveyor Ground Warn Right
+S 3002 441 - 140.50 199.50 KSW Boss Conveyor Ground Warn Right
+S 3002 442 - 140.50 200.50 KSW Boss Conveyor Ground Warn Right
+S 3002 443 - 140.50 201.50 KSW Boss Conveyor Ground Warn Right
+S 3002 444 - 141.50 182.50 KSW Boss Conveyor Ground Warn Up
+S 3002 445 - 149.50 191.50 KSW Steam Ground Anim
+W 3100 121 200 KSW Opening Ground Tile
+W 3100 122 182 KSW Opening Ground Tile
+W 3100 122 183 KSW Opening Ground Tile
+W 3100 122 184 KSW Opening Ground Tile
+W 3100 122 185 KSW Opening Ground Tile
+W 3100 122 186 KSW Opening Ground Tile
+W 3100 122 187 KSW Opening Ground Tile
+W 3100 122 188 KSW Opening Ground Tile
+W 3100 122 189 KSW Opening Ground Tile
+W 3100 122 190 KSW Opening Ground Tile
+W 3100 122 191 KSW Opening Ground Tile
+W 3100 122 192 KSW Opening Ground Tile
+W 3100 122 193 KSW Opening Ground Tile
+W 3100 122 194 KSW Opening Ground Tile
+W 3100 122 195 KSW Opening Ground Tile
+W 3100 122 196 KSW Opening Ground Tile
+W 3100 122 197 KSW Opening Ground Tile
+W 3100 122 198 KSW Opening Ground Tile
+W 3100 122 199 KSW Opening Ground Tile
+W 3100 125 186 *
+W 3100 126 186 *
+W 3100 126 188 *
+W 3100 126 189 *
+W 3100 126 190 *
+W 3100 126 191 *
+W 3100 126 192 *
+W 3100 126 193 *
+W 3100 126 194 *
+W 3100 126 195 *
+S 3203 446 - 149.50 191.50 KSW Steam Blast Anim
+R 3403 303
+R 3403 304
+R 3403 305
+R 3403 306
+R 3403 307
+R 3403 308
+R 3403 309
+R 3403 310
+R 3403 311
+R 3403 312
+R 3403 313
+R 3403 314
+R 3403 315
+R 3403 316
+R 3403 317
+R 3403 318
+R 3403 319
+R 3403 320
+R 3403 321
+R 3403 322
+R 3403 323
+R 3403 324
+R 3403 325
+R 3403 326
+R 3403 327
+R 3403 328
+R 3403 329
+R 3403 330
+R 3403 331
+R 3403 332
+R 3403 333
+R 3403 334
+R 3403 335
+R 3403 336
+R 3403 337
+R 3403 338
+R 3403 339
+R 3403 340
+R 3403 341
+R 3403 342
+H 3403 343 122.50 187.50
+H 3403 344 122.50 188.50
+H 3403 352 122.50 196.50
+H 3403 354 125.50 182.50
+S 3403 447 - 122.50 186.50 KSW Boss Conveyor Ground Warn Left
+S 3403 448 - 122.50 197.50 KSW Boss Conveyor Ground Warn Left
+S 3403 449 - 122.50 198.50 KSW Boss Conveyor Ground Warn Left
+S 3403 450 - 122.50 199.50 KSW Boss Conveyor Ground Warn Left
+S 3403 451 - 123.50 200.50 KSW Boss Conveyor Ground Warn Down
+R 3603 445
+R 3603 446
+S 3603 452 - 122.50 183.50 KSW Boss Conveyor Ground Warn Left
+S 3603 453 - 122.50 184.50 KSW Boss Conveyor Ground Warn Left
+S 3603 454 - 122.50 185.50 KSW Boss Conveyor Ground Warn Left
+S 3603 455 - 122.50 200.50 KSW Boss Conveyor Ground Warn Down
+S 3603 456 - 123.50 182.50 KSW Boss Conveyor Ground Warn Up
+S 3603 457 - 124.50 182.50 KSW Boss Conveyor Ground Warn Up
+S 3803 458 - 121.50 185.50 KSW Boss Conveyor Ground Warn Left
+S 3803 459 - 121.50 186.50 KSW Boss Conveyor Ground Warn Left
+S 3803 460 - 121.50 187.50 KSW Boss Conveyor Ground Warn Left
+S 3803 461 - 121.50 188.50 KSW Boss Conveyor Ground Warn Left
+S 3803 462 - 121.50 189.50 KSW Boss Conveyor Ground Warn Left
+S 3803 463 - 121.50 190.50 KSW Boss Conveyor Ground Warn Left
+S 3803 464 - 121.50 191.50 KSW Boss Conveyor Ground Warn Left
+S 3803 465 - 121.50 192.50 KSW Boss Conveyor Ground Warn Left
+S 3803 466 - 121.50 193.50 KSW Boss Conveyor Ground Warn Left
+S 3803 467 - 121.50 194.50 KSW Boss Conveyor Ground Warn Left
+S 3803 468 - 121.50 195.50 KSW Boss Conveyor Ground Warn Left
+S 3803 469 - 121.50 196.50 KSW Boss Conveyor Ground Warn Left
+S 3803 470 - 121.50 197.50 KSW Boss Conveyor Ground Warn Left
+S 3803 471 - 121.50 198.50 KSW Boss Conveyor Ground Warn Left
+S 3803 472 - 121.50 199.50 KSW Boss Conveyor Ground Warn Left
+S 3803 473 - 122.50 201.50 KSW Boss Conveyor Ground Warn Down
+S 3803 474 - 123.50 201.50 KSW Boss Conveyor Ground Warn Down
+S 3803 475 - 124.50 181.50 KSW Boss Conveyor Ground Warn Up
+S 3803 476 - 124.50 201.50 KSW Boss Conveyor Ground Warn Down
+S 3803 477 - 125.50 181.50 KSW Boss Conveyor Ground Warn Up
+S 3803 478 - 125.50 188.50 KSW Boss Conveyor Ground Warn Left
+S 3803 479 - 125.50 189.50 KSW Boss Conveyor Ground Warn Left
+S 3803 480 - 125.50 190.50 KSW Boss Conveyor Ground Warn Left
+S 3803 481 - 125.50 191.50 KSW Boss Conveyor Ground Warn Left
+S 3803 482 - 125.50 192.50 KSW Boss Conveyor Ground Warn Left
+S 3803 483 - 125.50 193.50 KSW Boss Conveyor Ground Warn Left
+S 3803 484 - 125.50 194.50 KSW Boss Conveyor Ground Warn Left
+S 3803 485 - 125.50 195.50 KSW Boss Conveyor Ground Warn Left
+S 3803 486 - 125.50 196.50 KSW Boss Conveyor Ground Warn Left
+S 3803 487 - 125.50 201.50 KSW Boss Conveyor Ground Warn Down
+S 3803 488 - 126.50 181.50 KSW Boss Conveyor Ground Warn Up
+S 3803 489 - 126.50 185.50 KSW Boss Conveyor Ground Warn Up
+S 3803 490 - 126.50 201.50 KSW Boss Conveyor Ground Warn Down
+S 3803 491 - 127.50 181.50 KSW Boss Conveyor Ground Warn Up
+S 3803 492 - 127.50 185.50 KSW Boss Conveyor Ground Warn Up
+S 3803 493 - 127.50 201.50 KSW Boss Conveyor Ground Warn Down
+S 3803 494 - 128.50 181.50 KSW Boss Conveyor Ground Warn Up
+S 3803 495 - 128.50 185.50 KSW Boss Conveyor Ground Warn Up
+S 3803 496 - 128.50 197.50 KSW Boss Conveyor Ground Warn Down
+S 3803 497 - 128.50 201.50 KSW Boss Conveyor Ground Warn Down
+S 3803 498 - 129.50 181.50 KSW Boss Conveyor Ground Warn Up
+S 3803 499 - 129.50 185.50 KSW Boss Conveyor Ground Warn Up
+S 3803 500 - 129.50 197.50 KSW Boss Conveyor Ground Warn Down
+S 3803 501 - 129.50 201.50 KSW Boss Conveyor Ground Warn Down
+S 3803 502 - 130.50 181.50 KSW Boss Conveyor Ground Warn Up
+S 3803 503 - 130.50 185.50 KSW Boss Conveyor Ground Warn Up
+S 3803 504 - 130.50 197.50 KSW Boss Conveyor Ground Warn Down
+S 3803 505 - 130.50 201.50 KSW Boss Conveyor Ground Warn Down
+S 3803 506 - 131.50 181.50 KSW Boss Conveyor Ground Warn Up
+S 3803 507 - 131.50 185.50 KSW Boss Conveyor Ground Warn Up
+S 3803 508 - 131.50 197.50 KSW Boss Conveyor Ground Warn Down
+S 3803 509 - 131.50 201.50 KSW Boss Conveyor Ground Warn Down
+S 3803 510 - 132.50 181.50 KSW Boss Conveyor Ground Warn Up
+S 3803 511 - 132.50 185.50 KSW Boss Conveyor Ground Warn Up
+S 3803 512 - 132.50 197.50 KSW Boss Conveyor Ground Warn Down
+S 3803 513 - 132.50 201.50 KSW Boss Conveyor Ground Warn Down
+S 3803 514 - 133.50 181.50 KSW Boss Conveyor Ground Warn Up
+S 3803 515 - 133.50 185.50 KSW Boss Conveyor Ground Warn Up
+S 3803 516 - 133.50 197.50 KSW Boss Conveyor Ground Warn Down
+S 3803 517 - 133.50 201.50 KSW Boss Conveyor Ground Warn Down
+S 3803 518 - 134.50 181.50 KSW Boss Conveyor Ground Warn Up
+S 3803 519 - 134.50 185.50 KSW Boss Conveyor Ground Warn Up
+S 3803 520 - 134.50 197.50 KSW Boss Conveyor Ground Warn Down
+S 3803 521 - 134.50 201.50 KSW Boss Conveyor Ground Warn Down
+S 3803 522 - 135.50 181.50 KSW Boss Conveyor Ground Warn Up
+S 3803 523 - 135.50 197.50 KSW Boss Conveyor Ground Warn Down
+S 3803 524 - 135.50 201.50 KSW Boss Conveyor Ground Warn Down
+S 3803 525 - 136.50 181.50 KSW Boss Conveyor Ground Warn Up
+S 3803 526 - 136.50 197.50 KSW Boss Conveyor Ground Warn Down
+S 3803 527 - 136.50 201.50 KSW Boss Conveyor Ground Warn Down
+S 3803 528 - 137.50 181.50 KSW Boss Conveyor Ground Warn Up
+S 3803 529 - 137.50 186.50 KSW Boss Conveyor Ground Warn Right
+S 3803 530 - 137.50 187.50 KSW Boss Conveyor Ground Warn Right
+S 3803 531 - 137.50 188.50 KSW Boss Conveyor Ground Warn Right
+S 3803 532 - 137.50 189.50 KSW Boss Conveyor Ground Warn Right
+S 3803 533 - 137.50 190.50 KSW Boss Conveyor Ground Warn Right
+S 3803 534 - 137.50 191.50 KSW Boss Conveyor Ground Warn Right
+S 3803 535 - 137.50 192.50 KSW Boss Conveyor Ground Warn Right
+S 3803 536 - 137.50 193.50 KSW Boss Conveyor Ground Warn Right
+S 3803 537 - 137.50 194.50 KSW Boss Conveyor Ground Warn Right
+S 3803 538 - 137.50 201.50 KSW Boss Conveyor Ground Warn Down
+S 3803 539 - 138.50 181.50 KSW Boss Conveyor Ground Warn Up
+S 3803 540 - 138.50 201.50 KSW Boss Conveyor Ground Warn Down
+S 3803 541 - 139.50 181.50 KSW Boss Conveyor Ground Warn Up
+S 3803 542 - 139.50 201.50 KSW Boss Conveyor Ground Warn Down
+S 3803 543 - 140.50 181.50 KSW Boss Conveyor Ground Warn Up
+S 3803 544 - 141.50 181.50 KSW Boss Conveyor Ground Warn Up
+S 3803 545 - 141.50 183.50 KSW Boss Conveyor Ground Warn Right
+S 3803 546 - 141.50 184.50 KSW Boss Conveyor Ground Warn Right
+S 3803 547 - 141.50 185.50 KSW Boss Conveyor Ground Warn Right
+S 3803 548 - 141.50 186.50 KSW Boss Conveyor Ground Warn Right
+S 3803 549 - 141.50 187.50 KSW Boss Conveyor Ground Warn Right
+S 3803 550 - 141.50 188.50 KSW Boss Conveyor Ground Warn Right
+S 3803 551 - 141.50 189.50 KSW Boss Conveyor Ground Warn Right
+S 3803 552 - 141.50 190.50 KSW Boss Conveyor Ground Warn Right
+S 3803 553 - 141.50 191.50 KSW Boss Conveyor Ground Warn Right
+S 3803 554 - 141.50 192.50 KSW Boss Conveyor Ground Warn Right
+S 3803 555 - 141.50 193.50 KSW Boss Conveyor Ground Warn Right
+S 3803 556 - 141.50 194.50 KSW Boss Conveyor Ground Warn Right
+S 3803 557 - 141.50 195.50 KSW Boss Conveyor Ground Warn Right
+S 3803 558 - 141.50 196.50 KSW Boss Conveyor Ground Warn Right
+S 3803 559 - 141.50 197.50 KSW Boss Conveyor Ground Warn Right
+S 3803 560 - 141.50 198.50 KSW Boss Conveyor Ground Warn Right
+S 3803 561 - 141.50 199.50 KSW Boss Conveyor Ground Warn Right
+S 3803 562 - 141.50 200.50 KSW Boss Conveyor Ground Warn Right
+S 3803 563 - 141.50 201.50 KSW Boss Conveyor Ground Warn Right
+W 3900 121 181 KSW Opening Ground Tile
+W 3900 121 182 KSW Opening Ground Tile
+W 3900 121 183 KSW Opening Ground Tile
+W 3900 121 184 KSW Opening Ground Tile
+W 3900 121 185 KSW Opening Ground Tile
+W 3900 121 186 KSW Opening Ground Tile
+W 3900 121 187 KSW Opening Ground Tile
+W 3900 121 188 KSW Opening Ground Tile
+W 3900 121 189 KSW Opening Ground Tile
+W 3900 121 190 KSW Opening Ground Tile
+W 3900 121 191 KSW Opening Ground Tile
+W 3900 121 192 KSW Opening Ground Tile
+W 3900 121 193 KSW Opening Ground Tile
+W 3900 121 194 KSW Opening Ground Tile
+W 3900 121 195 KSW Opening Ground Tile
+W 3900 121 196 KSW Opening Ground Tile
+W 3900 121 197 KSW Opening Ground Tile
+W 3900 121 198 KSW Opening Ground Tile
+W 3900 121 199 KSW Opening Ground Tile
+W 3900 125 188 *
+W 3900 125 189 *
+W 3900 125 190 *
+W 3900 125 191 *
+W 3900 125 192 *
+W 3900 125 193 *
+W 3900 125 194 *
+W 3900 125 195 *
+W 3900 125 196 *
+L 4003 Recalibrating...
+R 4203 343
+R 4203 344
+R 4203 345
+R 4203 346
+R 4203 347
+R 4203 348
+R 4203 349
+R 4203 350
+R 4203 351
+R 4203 352
+R 4203 353
+R 4203 354
+R 4203 355
+R 4203 356
+R 4203 357
+R 4203 358
+R 4203 359
+R 4203 360
+R 4203 361
+R 4203 362
+R 4203 363
+R 4203 364
+R 4203 365
+R 4203 366
+R 4203 367
+R 4203 368
+R 4203 369
+R 4203 370
+R 4203 371
+R 4203 372
+R 4203 373
+R 4203 374
+R 4203 375
+R 4203 376
+R 4203 377
+R 4203 378
+R 4203 379
+R 4203 380
+R 4203 381
+R 4203 382
+R 4203 383
+R 4203 384
+R 4203 385
+R 4203 386
+R 4203 387
+R 4203 388
+R 4203 389
+R 4203 390
+R 4203 391
+R 4203 392
+R 4203 393
+R 4203 394
+R 4203 395
+R 4203 396
+R 4203 397
+R 4203 398
+R 4203 399
+R 4203 400
+R 4203 401
+R 4203 402
+R 4203 403
+R 4203 404
+R 4203 405
+R 4203 406
+R 4203 407
+R 4203 408
+R 4203 409
+R 4203 410
+R 4203 411
+R 4203 412
+R 4203 413
+R 4203 414
+R 4203 415
+R 4203 416
+R 4203 417
+R 4203 418
+R 4203 419
+R 4203 420
+R 4203 421
+R 4203 422
+R 4203 423
+R 4203 424
+R 4203 425
+R 4203 426
+R 4203 427
+R 4203 428
+R 4203 429
+R 4203 430
+R 4203 431
+R 4203 432
+R 4203 433
+R 4203 434
+R 4203 435
+R 4203 436
+R 4203 437
+R 4203 438
+R 4203 439
+R 4203 440
+R 4203 441
+R 4203 442
+R 4203 443
+R 4203 444
+R 4203 447
+R 4203 448
+R 4203 449
+R 4203 450
+R 4203 451
+R 4203 452
+R 4203 453
+R 4203 454
+R 4203 455
+R 4203 456
+R 4203 457
+R 5004 458
+R 5004 459
+R 5004 460
+R 5004 461
+R 5004 462
+R 5004 463
+R 5004 464
+R 5004 465
+R 5004 466
+R 5004 467
+R 5004 468
+R 5004 469
+R 5004 470
+R 5004 471
+R 5004 472
+R 5004 473
+R 5004 474
+R 5004 475
+R 5004 476
+R 5004 477
+R 5004 478
+R 5004 479
+R 5004 480
+R 5004 481
+R 5004 482
+R 5004 483
+R 5004 484
+R 5004 485
+R 5004 486
+R 5004 487
+R 5004 488
+R 5004 489
+R 5004 490
+R 5004 491
+R 5004 492
+R 5004 493
+R 5004 494
+R 5004 495
+R 5004 496
+R 5004 497
+R 5004 498
+R 5004 499
+R 5004 500
+R 5004 501
+R 5004 502
+R 5004 503
+R 5004 504
+R 5004 505
+R 5004 506
+R 5004 507
+R 5004 508
+R 5004 509
+R 5004 510
+R 5004 511
+R 5004 512
+R 5004 513
+R 5004 514
+R 5004 515
+R 5004 516
+R 5004 517
+R 5004 518
+R 5004 519
+R 5004 520
+R 5004 521
+R 5004 522
+R 5004 523
+R 5004 524
+R 5004 525
+R 5004 526
+R 5004 527
+R 5004 528
+R 5004 529
+R 5004 530
+R 5004 531
+R 5004 532
+R 5004 533
+R 5004 534
+R 5004 535
+R 5004 536
+R 5004 537
+R 5004 538
+R 5004 539
+R 5004 540
+R 5004 541
+R 5004 542
+R 5004 543
+R 5004 544
+R 5004 545
+R 5004 546
+R 5004 547
+R 5004 548
+R 5004 549
+R 5004 550
+R 5004 551
+R 5004 552
+R 5004 553
+R 5004 554
+R 5004 555
+R 5004 556
+R 5004 557
+R 5004 558
+R 5004 559
+R 5004 560
+R 5004 561
+R 5004 562
+R 5004 563

@@ -61,6 +61,10 @@ namespace ExaltedSanctum.Game
                 return checkRun == 1;
             }
         }
+        public static int CheckFrameRate
+        {
+            get { int hz = Mathf.RoundToInt((float)Screen.currentResolution.refreshRateRatio.value); return hz >= 30 ? hz : 120; }
+        }
         public static bool OwnsWindow { get { return !Application.isEditor && !CheckRun && Application.platform != RuntimePlatform.WebGLPlayer; } }
 
         private static bool placePending;
@@ -122,7 +126,7 @@ namespace ExaltedSanctum.Game
 
         public static void ApplyFrameRate()
         {
-            if (CheckRun) return;
+            if (CheckRun) { QualitySettings.vSyncCount = 0; return; }
             ApplyFrameRateNow();
         }
 
@@ -231,4 +235,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 10:32 PM EST December 10th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

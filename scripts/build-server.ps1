@@ -1,6 +1,7 @@
 param([switch]$Force, [switch]$Full)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
+$env:MSBUILDDISABLENODEREUSE = '1'; $env:UseSharedCompilation = 'false'
 $s    = "$root\server"
 if ((Test-Path "$root\exalt-templates\data") -and -not (Test-Path "$s\db\data\exalt_items_weapons.xml")) { throw "The game data from Exalt is not here yet: run 'python get-exalt-assets.py' at the repository root first (README.md, step 3)." }
 $madeCfg = $false
@@ -81,4 +82,4 @@ Copy-Item "$s\deploy\*" $rel -Force
 Copy-Item "$root\VERSION" $rel -Force
 [IO.File]::WriteAllText($stampFile, $stamp)
 Write-Host ("Built to $rel (servers, platform, site, maps, start.ps1 and stop.ps1) in {0:0} s{1}; {2} warnings, log: {3}" -f $sw.Elapsed.TotalSeconds, $(if ($env:EXALTEDSANCTUM_TEST_SERVER) { ', the TEST build' } else { '' }), $warnings, $log)
-# Last modified by raymond at 6:35 PM EST December 17th, 2026
+# Last modified by raymond at 3:31 PM EST December 19th, 2026

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using ExaltedSanctum.Protocol;
 
 namespace wServer.realm.worlds
@@ -22,19 +23,31 @@ namespace wServer.realm.worlds
             new[] { 19.5f, 37.6f }, new[] { 43.5f, 51.5f }, new[] { 19.5f, 65.4f }, new[] { 35.5f, 37.6f }, new[] { 35.5f, 65.4f },
             new[] { 11.5f, 51.5f }, new[] { 23.5f, 44.6f }, new[] { 35.5f, 51.5f }, new[] { 23.5f, 58.4f }
         };
-        public static readonly double[] RoomRadii = { 10.3, 13.4, 11.3, 10.3, 13.3, 7.8, 9.8, 13.6 };
-        public static readonly double[] InnerGaps = { 32.9, 3.1, 34.5, 1.1, -0.9, 1.1, 8.6 };
-        public const double SpawnRadius = 5.4, SpawnGap = 1.8, MouthGap = 3.3, ArriveOut = 6;
-        private const double HallHalf = 4.5, OffAxis = 25, TurnChance = 5 / 7.0, SameWay = 4 / 5.0, MouthCone = 40;
-        private const double Rock = 11, HallRock = 4, RoomRough = 1.2, HallRough = 0.6;
-        public const int WalkMin = 190, WalkMax = 360, WalkPerTreasure = 40;
-        public const double TreasureChance = 1 / 3.0, SecondTreasureChance = 0.25, TreasureRadius = 13.6;
-        public const int GlowingMin = 16, GlowingMax = 24;
-        private static readonly double[] TreasureGaps = { 3.1, 1.1, -0.9, 1.1, 8.6 };
+        public static readonly double[] RoomRadii =
+        {
+            10.3, 13.4, 11.3, 10.3, 13.3, 7.8, 9.8, 13.6, 9.1, 13.3, 9.2, 9.9, 13.4, 11.7, 10.4, 9.9, 13.4, 8.2, 10.8
+        };
+        public static readonly double[] ShortGaps = { 3.1, 1.1, -0.9, 1.1, 8.6, 0.6, 8.2, 0.2, 1.5, 0.7, 9.9, -0.4, 7.3, 3.8 };
+        public static readonly double[] LongGaps = { 32.9, 34.5, 36.1, 34.5 };
+        public const double OneLongGap = 58.2, TwoLongChance = 2 / 3.0, ArrivalLongChance = 2 / 3.0, ArrivalShortGap = 1.8;
+        public const int RoomsMin = 4, RoomsMax = 8;
+        public static readonly double[] SpawnRadii = { 5.4, 6.3, 6.3 };
+        public static readonly double[] MouthGaps = { 3.3, 12.2, 3.5 };
+        public const double ArriveOut = 6;
+        private const double HallHalf = 4.5, OffAxis = 45, TurnChance = 5 / 7.0, SameWay = 4 / 5.0, MouthCone = 40;
+        private const double Rock = 9, HallRock = 4, RoomRough = 1.2, HallRough = 0.6;
+        public const int WalkMin = 200, WalkMax = 360, WalkPerTreasure = 40, CaveMin = 2800;
+        public const double TreasureChance = 1 / 3.0, SecondTreasureChance = 0.25;
+        public const int GlowingCount = 62, GlowingFirstKind = 36, GlowingReach = 7;
 
         public const string Dirt = "Crawling Spider Dirt", Clean = "Crawling Spider Dirt Clean", WebGround = "Crawling Spider Dirt Web";
         public const string GroundWeb = "Crawling Spider Ground Web", Egg = "Crawling Depths Egg Sac";
         public static readonly string[] Glowing = { "Glowing Egg", "Glowing Egg 2", "Glowing Egg 3" };
+        private static readonly string[] BigSpiderPool = Expand(new[]
+        {
+            "Crawling Hunter Spider", "5", "Crawling Weaver Spider", "7", "Crawling Stalker Spider", "2", "Crawling Goliath Spider", "3",
+            "Crawling Creeper Spider", "2"
+        });
         public static readonly string[] BigSpiders =
         {
             "Crawling Hunter Spider", "Crawling Weaver Spider", "Crawling Stalker Spider", "Crawling Goliath Spider", "Crawling Creeper Spider",
@@ -84,6 +97,14 @@ namespace wServer.realm.worlds
             }
         }
 
+        private static string[] Expand(string[] nameCount)
+        {
+            var list = new List<string>();
+            for (int i = 0; i < nameCount.Length; i += 2)
+                for (int k = 0; k < int.Parse(nameCount[i + 1], System.Globalization.CultureInfo.InvariantCulture); k++) list.Add(nameCount[i]);
+            return list.ToArray();
+        }
+
         private static int[] Expand(int[] sizeCount)
         {
             var list = new List<int>();
@@ -96,10 +117,15 @@ namespace wServer.realm.worlds
         {
             var roll = new Random(seed);
             int count = treasures ?? (roll.NextDouble() < TreasureChance ? (roll.NextDouble() < SecondTreasureChance ? 2 : 1) : 0);
+            var plan = new Plan
+            {
+                Rooms = RoomsMin + roll.Next(RoomsMax - RoomsMin + 1), TwoLong = roll.NextDouble() < TwoLongChance,
+                ArrivalLong = roll.NextDouble() < ArrivalLongChance
+            };
             for (int attempt = 0; attempt < 400; attempt++)
             {
                 var random = new Random(unchecked(seed + attempt * 7919));
-                var map = TryBuild(random, count, out summary, out things);
+                var map = TryBuild(random, count, plan, out summary, out things);
                 if (map == null) continue;
                 summary.Seed = seed;
                 summary.Attempts = attempt + 1;
@@ -108,7 +134,13 @@ namespace wServer.realm.worlds
             throw new InvalidOperationException("The Crawling Depths found no layout for seed " + seed + ".");
         }
 
-        private static JmMap TryBuild(Random random, int treasures, out Summary summary, out List<Thing> things)
+        private sealed class Plan
+        {
+            public int Rooms;
+            public bool TwoLong, ArrivalLong;
+        }
+
+        private static JmMap TryBuild(Random random, int treasures, Plan plan, out Summary summary, out List<Thing> things)
         {
             summary = null;
             things = null;
@@ -120,7 +152,7 @@ namespace wServer.realm.worlds
 
             List<Chamber> chain = null;
             for (int tries = 0; chain == null && tries < 300; tries++)
-                chain = Chain(random, treasures, mouthX, mouthY, bossX, bossY);
+                chain = Chain(random, treasures, plan, mouthX, mouthY, bossX, bossY);
             if (chain == null) return null;
 
             var floor = new bool[Size, Size];
@@ -165,29 +197,47 @@ namespace wServer.realm.worlds
             var map = new JmMap(Size, Size);
             things = new List<Thing>();
             Paint(map, floor, ground, objects, room, chain, random, s, things);
+            if (s.Cave < CaveMin) return null;
             int i0 = map.Index(ax, ay);
             map.Region[i0] = "Spawn";
             return map;
         }
 
-        private static List<Chamber> Chain(Random random, int treasures, double mouthX, double mouthY, double bossX, double bossY)
+        private static List<Chamber> Chain(Random random, int treasures, Plan plan, double mouthX, double mouthY, double bossX, double bossY)
         {
-            var radii = Shuffled(random, RoomRadii);
-            var gaps = Shuffled(random, InnerGaps);
+            int rooms = plan.Rooms;
             var kinds = new List<Kind>();
-            for (int i = 0; i < radii.Count; i++) kinds.Add(Kind.Room);
-            var rads = new List<double>(radii);
+            var rads = new List<double>();
+            var gaps = new List<double>();
+            for (int i = 0; i < rooms; i++)
+            {
+                kinds.Add(Kind.Room);
+                rads.Add(RoomRadii[random.Next(RoomRadii.Length)]);
+                if (i > 0) gaps.Add(ShortGaps[random.Next(ShortGaps.Length)]);
+            }
+            var longs = new List<double>();
+            if (plan.TwoLong)
+                for (int k = 0; k < 2; k++) longs.Add(LongGaps[random.Next(LongGaps.Length)]);
+            else longs.Add(OneLongGap);
+            double spawnGap = ArrivalShortGap;
+            if (plan.ArrivalLong)
+            {
+                spawnGap = longs[0];
+                longs.RemoveAt(0);
+            }
+            var joins = Shuffled(random, Enumerable.Range(0, gaps.Count).Select(k => (double)k).ToArray());
+            for (int k = 0; k < longs.Count && k < joins.Count; k++) gaps[(int)joins[k]] = longs[k];
             for (int t = 0; t < treasures; t++)
             {
                 int at = 1 + random.Next(kinds.Count - 1);
                 kinds.Insert(at, Kind.Treasure);
-                rads.Insert(at, TreasureRadius);
-                gaps.Insert(at - 1, TreasureGaps[random.Next(TreasureGaps.Length)]);
+                rads.Insert(at, RoomRadii[random.Next(RoomRadii.Length)]);
+                gaps.Insert(at - 1, ShortGaps[random.Next(ShortGaps.Length)]);
             }
             int n = kinds.Count;
             var built = new List<Chamber>();
             double cone = (random.NextDouble() * 2 - 1) * MouthCone * Math.PI / 180;
-            double lr = rads[n - 1] + MouthGap;
+            double lr = rads[n - 1] + MouthGaps[random.Next(MouthGaps.Length)];
             var lastRoom = Make(random, kinds[n - 1], mouthX + Math.Sin(cone) * lr, mouthY + Math.Cos(cone) * lr, rads[n - 1]);
             if (!Fits(lastRoom, built, bossX, bossY, true)) return null;
             built.Add(lastRoom);
@@ -201,7 +251,7 @@ namespace wServer.realm.worlds
                 else if (built.Count == 1 && axis == 3) axis = random.Next(3);
                 double heading = axis * Math.PI / 2 + (random.NextDouble() * 2 - 1) * OffAxis * Math.PI / 180;
                 bool isSpawn = i < 0;
-                double r = isSpawn ? SpawnRadius : rads[i], gap = isSpawn ? SpawnGap : gaps[i];
+                double r = isSpawn ? SpawnRadii[random.Next(SpawnRadii.Length)] : rads[i], gap = isSpawn ? spawnGap : gaps[i];
                 double step = prev.Radius + r + gap;
                 var c = Make(random, isSpawn ? Kind.Spawn : kinds[i], prev.X + Math.Cos(heading) * step, prev.Y + Math.Sin(heading) * step, r);
                 if (!Fits(c, built, bossX, bossY, false)) return null;
@@ -371,12 +421,14 @@ namespace wServer.realm.worlds
             foreach (var c in chain)
             {
                 if (c.Kind != Kind.Treasure) continue;
-                int count = GlowingMin + random.Next(GlowingMax - GlowingMin + 1), made = 0;
-                for (int tries = 0; made < count && tries < 2000; tries++)
+                double reach = Math.Min(GlowingReach, c.Radius - 1.5);
+                int made = 0;
+                for (int tries = 0; made < GlowingCount && tries < 4000; tries++)
                 {
-                    int x = c.X + random.Next(-(int)c.Radius, (int)c.Radius + 1), y = c.Y + random.Next(-(int)c.Radius, (int)c.Radius + 1);
-                    if (!In(x, y, 0) || Dist(x, y, c.X, c.Y) > c.Radius - 2 || !free(x, y) || Crowded(things, x, y, 2)) continue;
-                    put(Glowing[random.Next(Glowing.Length)], x, y);
+                    int x = c.X + random.Next(-GlowingReach, GlowingReach + 1), y = c.Y + random.Next(-GlowingReach, GlowingReach + 1);
+                    if (!In(x, y, 0) || Dist(x, y, c.X, c.Y) > reach || !free(x, y)) continue;
+                    put(Glowing[made < GlowingFirstKind ? 0 : 1], x, y);
+                    things[things.Count - 1].Size = 90 + 10 * random.Next(6);
                     made++;
                 }
                 s.GlowingCount += made;
@@ -421,14 +473,15 @@ namespace wServer.realm.worlds
                 pick[i] = pick[j];
                 pick[j] = t;
             }
-            for (int k = 0; k < BigSpiders.Length && k < pick.Count; k++)
+            for (int k = 0; k < pick.Count; k++)
             {
                 var c = pick[k];
+                string kind = BigSpiderPool[random.Next(BigSpiderPool.Length)];
                 for (int tries = 0; tries < 200; tries++)
                 {
                     int x = c.X + random.Next(-(int)c.Radius, (int)c.Radius + 1), y = c.Y + random.Next(-(int)c.Radius, (int)c.Radius + 1);
                     if (!In(x, y, 0) || Dist(x, y, c.X, c.Y) > c.Radius - 2 || !free(x, y)) continue;
-                    put(BigSpiders[k], x, y);
+                    put(kind, x, y);
                     break;
                 }
             }
@@ -562,4 +615,4 @@ namespace wServer.realm.worlds
         private static double Dist(double x0, double y0, double x1, double y1) { return Math.Sqrt((x0 - x1) * (x0 - x1) + (y0 - y1) * (y0 - y1)); }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

@@ -54,6 +54,7 @@ namespace wServer.realm.worlds
             if (!IsLimbo)
             {
                 LoadMap(VAULTMAP, MapType.Json);
+                VaultFloor.Redraw(this, wServer.logic.Behavior.Random);
                 InitVault();
             }
         }
@@ -639,4 +640,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

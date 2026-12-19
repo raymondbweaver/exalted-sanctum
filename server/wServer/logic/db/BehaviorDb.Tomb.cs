@@ -146,7 +146,13 @@ namespace wServer.logic
                     ),
                     new Spawn("Scarab", 5, 1, coolDown: 5000),
                     new Shoot(14, count: 3, shootAngle: 12, projectileIndex: 0, coolDown: 1300),
-                    new PlayerWithinTransition(2, "Explode")
+                    new PlayerWithinTransition(2, "Explode"),
+                        new State("Small",
+                            new PlayerWithinTransition(8, "Grow")
+                        ),
+                        new State("Grow",
+                            new ChangeSize(20, 160, 3000)
+                        )
                     ),
                     new State("Explode",
                         new Flash(0xFF0000, .1, 10),
@@ -717,4 +723,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

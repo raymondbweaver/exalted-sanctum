@@ -697,13 +697,17 @@ namespace wServer.realm.commands
             bool exact = args != null && args.StartsWith("=");
             string name = exact ? args.Substring(1) : args;
             bool all = string.IsNullOrEmpty(name);
+            var skipped = new System.Collections.Generic.List<string>();
             foreach (var i in player.Owner.Enemies.Values.Where(_ => _.ObjectDesc?.ObjectId != null && _.Dist(player) <= radius && (!all || _.ObjectDesc.Enemy) &&
                 (exact ? _.ObjectDesc.ObjectId.Equals(name, StringComparison.OrdinalIgnoreCase) : _.ObjectDesc.ObjectId.ContainsIgnoreCase(name))).ToList())
             {
-                i.AdminKill(player, time);
+                if (i.AdminKill(player, time) == 0 && i.Owner != null && !i.ObjectDesc.Invincible && i.ObjectDesc.MaxHP > 0)
+                    skipped.Add(i.ObjectDesc.ObjectId + " " + i.Id + (i.Owner == player.Owner ? "" : " (another world)"));
                 count++;
             }
-            player.SendInfo(string.Format("{0} of enemy '{1}' killed!", count, args));
+            if (skipped.Count > 0)
+                log4net.LogManager.GetLogger(typeof(KillAllCommand)).Warn("/killAll " + args + " by " + player.Name + " in " + player.Owner.Name + ": not killed, still in the world: " + string.Join(", ", skipped));
+            player.SendInfo(string.Format("{0} of enemy '{1}' killed!", count, args) + (skipped.Count > 0 ? " Not killed: " + string.Join(", ", skipped) : ""));
             return true;
         }
     }
@@ -1582,4 +1586,4 @@ namespace wServer.realm.commands
     }
 #endif
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

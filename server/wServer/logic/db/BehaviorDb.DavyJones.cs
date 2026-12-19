@@ -74,6 +74,10 @@ namespace wServer.logic
                     new DavyFight(),
                     new LockerDeath()),
                 new Threshold(0.01,
+                    new ItemLoot("Potion of Wisdom", 1),
+                    new ItemLoot("Potion of Attack", 1),
+                    new ItemLoot("Potion of Mana", 1),
+                    new ItemLoot("Ghost Pirate Rum", 1),
                     new TierLoot(8, ItemType.Weapon, 0.3),
                     new TierLoot(9, ItemType.Weapon, 0.2),
                     new TierLoot(3, ItemType.Ability, 0.2),
@@ -81,15 +85,11 @@ namespace wServer.logic
                     new TierLoot(7, ItemType.Armor, 0.3),
                     new TierLoot(8, ItemType.Armor, 0.2),
                     new TierLoot(4, ItemType.Ring, 0.15),
-                    new ItemLoot("Ghost Pirate Rum", 0.05),
                     new TierLoot(10, ItemType.Weapon, 0.05),
                     new TierLoot(5, ItemType.Ability, 0.05),
                     new TierLoot(9, ItemType.Armor, 0.1),
                     new TierLoot(10, ItemType.Armor, 0.05),
                     new ItemLoot("Wine Cellar Incantation", 0.01),
-                    new ItemLoot("Potion of Wisdom", 0.5),
-                    new ItemLoot("Potion of Attack", 0.3),
-                    new ItemLoot("Potion of Mana", 0.1),
                     new ItemLoot("Spirit Pet Stone", 0.002),
                     new ItemLoot("Lil' Davy Pet Stone", 0.002),
                     new ItemLoot("Spirit Dagger", 0.01),
@@ -232,4 +232,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

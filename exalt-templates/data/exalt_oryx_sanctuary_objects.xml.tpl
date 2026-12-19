@@ -278,7 +278,13 @@
   <!--@exalt Object id="O3 Planet B" type="0xb4bd" from="oryxSanctuaryObjects" sha="4fa17232" -->
   <!--@exalt Object id="O3 Planet C" type="0xb4be" from="oryxSanctuaryObjects" sha="6a3247ee" -->
   <!--@exalt Object id="O3 Potion Chest" type="0xb4dc" from="oryxSanctuaryObjects" sha="3fa2c2fa" -->
-  <!--@exalt Object id="O3 Benefactor" type="0xb4dd" from="oryxSanctuaryObjects" sha="b5858c18" -->
+  <Object type="0xb4dd" id="O3 Benefactor">
+      <Class>GameObject</Class>
+      <AnimatedTexture>
+        <File>d3Chars8x8rEmbed</File>
+        <Index>19</Index>
+      </AnimatedTexture>
+    </Object>
   <!--@exalt Object id="O3 Benefactor Portal" type="0xb4de" from="oryxSanctuaryObjects" sha="bf7b2904" -->
   <!--@exalt Object id="Arena DC RV" type="0xb4df" from="oryxSanctuaryObjects" sha="9ed44e20" -->
   <!--@exalt Object id="O3 Dynamic Arena Illegal Ground Placer" type="0x7031" from="oryxSanctuaryUObjects" sha="c31ec704" -->
@@ -817,4 +823,4 @@
   <!--@exalt Object id="LX Huge Mural 3" type="0x7370" from="oryxSanctuaryUObjects" sha="3912e440" -->
   <!--@exalt Object id="O3B Crusty Pathfinding" type="0x582" from="oryxSanctuaryUObjects" sha="19a8088d" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->

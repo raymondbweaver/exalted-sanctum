@@ -230,9 +230,14 @@ namespace wServer.logic
                     new State("Lunging",
                         new FungalFlash(FungalRed, 0.25, 4, 2400),
                         new FungalDash(6.8, 4, 2400, 1000, 12),
-                        new Shoot(12, 2, 60, 0, coolDownOffset: 1000, coolDown: 2400),
-                        new Shoot(12, 3, 15, 1, coolDownOffset: 1400, coolDown: 2400),
-                        new HpLessTransition(0.5, "Shift")
+                        new HpLessTransition(0.5, "Shift"),
+                        new State("LungeWait", new TimedTransition(1000, "LungeVs")),
+                        new State("LungeVs",
+                            new Shoot(12, 2, 60, 0, coolDown: 200),
+                            new Shoot(12, 4, 20, 1, coolDownOffset: 400, coolDown: 9999),
+                            new TimedTransition(1200, "LungeRest")
+                            ),
+                        new State("LungeRest", new TimedTransition(1200, "LungeVs"))
                         ),
                     FungalShift(2000, "Rage"),
                     new State("Rage",
@@ -371,4 +376,4 @@ namespace wServer.logic
         private const string FungalCavernDrill = "GC Drill";
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

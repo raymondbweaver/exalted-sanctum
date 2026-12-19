@@ -14,10 +14,9 @@ namespace wServer.realm.worlds
     {
         public override bool IsPrivate { get { return true; } }
         private static readonly ILog log = LogManager.GetLogger(typeof(PetYard));
-        public const string MAP = "wServer.realm.worlds.petyard.jm";
+        public const string MAP = "wServer.realm.worlds.petyard1.jm";
         private const string LevelMap = "wServer.realm.worlds.petyard{0}.jm";
-        private const int CaretakerDX = -1, ConsoleDX = 3, StandDY = -3;
-        private const int DivineCaretakerDX = 0, DivineConsoleDX = 4, DivineStandDY = -4;
+        private static readonly int[][] Stands = { null, new[] { 0, 2, -3 }, new[] { -1, 3, -3 }, new[] { -1, 3, -3 }, new[] { -1, 3, -3 }, new[] { 0, 4, -4 } };
         private int CaretakerX, CaretakerY, ConsoleX, ConsoleY;
         private const string ConsoleObject = "Pet Upgrader", TerminalObject = "Pet Upgrader Terminal";
 
@@ -85,9 +84,9 @@ namespace wServer.realm.worlds
             Manager.GameData.IdToObjectType.TryGetValue("Portal to Nexus", out portal);
             var exit = StaticObjects.Values.FirstOrDefault(o => o.ObjectType == portal);
             var from = exit != null ? new IntPoint((int)exit.X, (int)exit.Y) : new IntPoint(Map.Width / 2, Map.Height / 2);
-            bool divine = Type == PetRules.MaxYardType;
-            CaretakerX = from.X + (divine ? DivineCaretakerDX : CaretakerDX); ConsoleX = from.X + (divine ? DivineConsoleDX : ConsoleDX);
-            CaretakerY = ConsoleY = from.Y + (divine ? DivineStandDY : StandDY);
+            var stand = Stands[Type];
+            CaretakerX = from.X + stand[0]; ConsoleX = from.X + stand[1];
+            CaretakerY = ConsoleY = from.Y + stand[2];
             var seen = new HashSet<IntPoint> { from };
             var open = new Queue<IntPoint>();
             open.Enqueue(from);
@@ -174,4 +173,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

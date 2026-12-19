@@ -1042,6 +1042,12 @@ namespace ExaltedSanctum.Game
             return new Vector2((float)x, (float)y);
         }
 
+        private static float FacingAt(Bullet b, float t)
+        {
+            if (!b.Info.FaceDir && !b.Flight.TurnsSprite) return b.Angle;
+            return (float)b.Flight.Facing(b.Start.x, b.Start.y, b.Angle, b.BulletId, t * 1000.0, b.Info.FaceDir);
+        }
+
         public void Update()
         {
             FightPerf.Begin(FightPerf.Bullets);
@@ -1416,12 +1422,7 @@ namespace ExaltedSanctum.Game
         {
             float t = Time.time - b.StartTime;
             float spin = b.Spin != 0f ? t * 1000f / b.Spin * Mathf.Rad2Deg : 0f;
-            float angle = b.Angle;
-            if (b.Info.FaceDir)
-            {
-                var ahead = PositionAt(b, t + 0.01f) - PositionAt(b, t);
-                if (ahead.sqrMagnitude > 1e-10f) angle = Mathf.Atan2(ahead.y, ahead.x);
-            }
+            float angle = FacingAt(b, t);
             return WorldView.CamRotation * Quaternion.Euler(0, 0, -angle * Mathf.Rad2Deg - WorldView.Yaw - b.Correction - spin);
         }
 
@@ -1435,12 +1436,7 @@ namespace ExaltedSanctum.Game
             }
             float t = Time.time - b.StartTime;
             float spin = b.Spin != 0f ? t * 1000f / b.Spin * Mathf.Rad2Deg : 0f;
-            float angle = b.Angle;
-            if (b.Info.FaceDir)
-            {
-                var ahead = PositionAt(b, t + 0.01f) - PositionAt(b, t);
-                if (ahead.sqrMagnitude > 1e-10f) angle = Mathf.Atan2(ahead.y, ahead.x);
-            }
+            float angle = FacingAt(b, t);
             b.Go.transform.rotation = WorldView.CamRotation * Quaternion.Euler(0, 0, -angle * Mathf.Rad2Deg - WorldView.Yaw - b.Correction - spin);
         }
 
@@ -1658,4 +1654,4 @@ namespace ExaltedSanctum.Game
     }
 
 }
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

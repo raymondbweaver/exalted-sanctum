@@ -80,15 +80,16 @@ namespace wServer.logic.behaviors
     internal sealed class FungalChain
     {
         private readonly List<double[]> path = new List<double[]>();
-        private readonly double spacing, first;
+        private readonly double spacing, first, catchUp;
         private double headAt;
         private readonly Dictionary<Entity, double> at = new Dictionary<Entity, double>();
         internal readonly List<Entity> Pieces = new List<Entity>();
         internal double Heading;
 
-        internal FungalChain(Entity head, double spacing, double first, double stackX, double stackY)
+        internal FungalChain(Entity head, double spacing, double first, double stackX, double stackY, double catchUp)
         {
             this.spacing = spacing;
+            this.catchUp = catchUp;
             this.first = first;
             path.Add(new[] { stackX, stackY, 0.0 });
             double d = Math.Sqrt(Math.Pow(head.X - stackX, 2) + Math.Pow(head.Y - stackY, 2));
@@ -122,7 +123,7 @@ namespace wServer.logic.behaviors
                 path.Add(new[] { (double)head.X, (double)head.Y, headAt });
                 moved = d;
             }
-            double extra = 0.4 * time.thisTickTimes / 1000.0;
+            double extra = catchUp * time.thisTickTimes / 1000.0;
             int rank = 0;
             double min = headAt;
             foreach (var p in Alive())
@@ -478,7 +479,7 @@ namespace wServer.logic.behaviors
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
             var s = new S();
-            s.Chain = new FungalChain(host, 1.2, 1.2, host.X - 1, host.Y);
+            s.Chain = new FungalChain(host, 1.2, 1.2, host.X - 1, host.Y, 2);
             for (int i = 0; i < bodies; i++) s.Chain.Add(NestFire.Make(host.Owner, body, host.X - 1, host.Y));
             s.Chain.Add(NestFire.Make(host.Owner, tail, host.X - 1, host.Y));
             s.Heading = 0;
@@ -600,15 +601,15 @@ namespace wServer.logic.behaviors
     {
         internal static void Started(FungalCavern w, Entity drill, Entity dwarf)
         {
-            w.Place("GC Mushroom Charger Leader", dwarf.X - 2.8, dwarf.Y + 1.5);
-            w.Place("GC Mushroom Circler Leader", dwarf.X + 4.0, dwarf.Y - 4.3);
+            w.PlaceFromDwarf("GC Mushroom Charger Leader", -2.8, 1.5);
+            w.PlaceFromDwarf("GC Mushroom Circler Leader", 4.0, -4.3);
         }
 
         internal const int SlammerStep = 3;
 
         internal static void Step(FungalCavern w, Entity dwarf, int step)
         {
-            if (step == SlammerStep) w.Place("GC Mushroom Slammer Leader", dwarf.X + 10.8, dwarf.Y + 3.4);
+            if (step == SlammerStep) w.PlaceFromDwarf("GC Mushroom Slammer Leader", 10.8, 3.4);
         }
 
         internal static void Finished(FungalCavern w, Entity drill) { }
@@ -634,7 +635,7 @@ namespace wServer.logic.behaviors
         internal sealed class Fight
         {
             public Phase Phase = Phase.Idle;
-            public int Ms, PhaseMs, InRoomMs, HeadCool, BodyCool, Slot, Offset, Deaths, Silent, BombCool, RedCool, BlueCool;
+            public int Ms, PhaseMs, InRoomMs, HeadCool, BodyCool, Slot, Offset, Deaths, Silent, BombCool, RedCool, BlueCool, RushLeft;
             public double CX, CY, Heading;
             public FungalChain Chain;
             public Entity Tail, Father, Child;
@@ -659,7 +660,7 @@ namespace wServer.logic.behaviors
             var f = new Fight();
             f.CX = w?.BossCentreX ?? host.X;
             f.CY = w?.BossCentreY ?? host.Y;
-            f.Chain = new FungalChain(host, Spacing, First, f.CX, f.CY);
+            f.Chain = new FungalChain(host, Spacing, First, f.CX, f.CY, 0.4);
             for (int i = 1; i <= Segments; i++)
             {
                 bool weak = Array.IndexOf(WeakpointPositions, i) >= 0;
@@ -730,11 +731,11 @@ namespace wServer.logic.behaviors
                 case Phase.Rush: Vulnerable(f, host, false, true, true, false); break;
                 case Phase.Tail:
                     Vulnerable(f, host, false, false, false, true);
-                    f.Silent = 2000;
+                    f.Silent = 1200;
                     break;
                 case Phase.Last:
                     Vulnerable(f, host, false, false, false, false);
-                    f.Silent = 2000;
+                    f.Silent = 1200;
                     break;
             }
         }
@@ -953,7 +954,12 @@ namespace wServer.logic.behaviors
                 else if (ph == Phase.Rush)
                 {
                     var p = host.GetNearestEntity(20, null);
-                    if (p != null) LibraryShots.Fire(host, 2, host.X, host.Y, FungalFire.Bearing(host, p.X, p.Y), time);
+                    if (p != null)
+                    {
+                        if (f.RushLeft <= 0) f.RushLeft = 5;
+                        LibraryShots.Fire(host, 2, host.X, host.Y, FungalFire.Bearing(host, p.X, p.Y), time);
+                        f.HeadCool += --f.RushLeft > 0 ? -200 : 1400;
+                    }
                 }
             }
             if (ph == Phase.Tail || ph == Phase.Last) LastShots(f, host, time);
@@ -1003,13 +1009,15 @@ namespace wServer.logic.behaviors
             f.BlueCool -= dt;
             if (p == null) return;
             double aim = FungalFire.Bearing(host, p.X, p.Y);
-            if (f.BombCool <= 0) { f.BombCool += 2400; FungalFire.Throw(host, p.X, p.Y, 4, 150, 0xFF0000, 2000, true); }
+            bool last = f.Phase == Phase.Last;
+            if (f.BombCool <= 0) { f.BombCool += last ? 1000 : 2000; FungalFire.Throw(host, p.X, p.Y, 4, 150, 0xFF0000, 2400, true); }
             if (f.RedCool <= 0)
             {
-                f.RedCool += 1200;
-                for (int id = 3; id <= 5; id++) LibraryShots.Fire(host, id, host.X, host.Y, aim, time, 3, 20);
+                f.RedCool += last ? 2000 : 1200;
+                for (int id = 3; id <= 5; id++)
+                    for (int k = -1; k <= 1; k++) LibraryShots.Fire(host, id, host.X, host.Y, aim + 20 * k, time, 3, 120);
             }
-            if (f.Phase == Phase.Last && f.BlueCool <= 0) { f.BlueCool += 400; LibraryShots.Fire(host, 0, host.X, host.Y, aim, time, 5, 15); }
+            if (last && f.BlueCool <= 0) { f.BlueCool += 400; LibraryShots.Fire(host, 0, host.X, host.Y, f.Heading, time, 7, 30); }
         }
 
         private static void TailShots(Fight f, RealmTime time)
@@ -1026,6 +1034,14 @@ namespace wServer.logic.behaviors
 
     internal class ChildFight : Behavior
     {
+        private readonly string body, tail;
+
+        public ChildFight(string body = "GC Boss Child Body", string tail = "GC Boss Child Tail")
+        {
+            this.body = body;
+            this.tail = tail;
+        }
+
         private sealed class S
         {
             public FungalChain Chain;
@@ -1036,9 +1052,9 @@ namespace wServer.logic.behaviors
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            var s = new S { Chain = new FungalChain(host, 1.2, 1.2, host.X, host.Y) };
-            for (int i = 0; i < 5; i++) s.Chain.Add(NestFire.Make(host.Owner, "GC Boss Child Body", host.X, host.Y));
-            s.Chain.Add(NestFire.Make(host.Owner, "GC Boss Child Tail", host.X, host.Y));
+            var s = new S { Chain = new FungalChain(host, 1.2, 1.2, host.X, host.Y, 2) };
+            for (int i = 0; i < 5; i++) s.Chain.Add(NestFire.Make(host.Owner, body, host.X, host.Y));
+            s.Chain.Add(NestFire.Make(host.Owner, tail, host.X, host.Y));
             FungalFire.Shield(host, true);
             state = s;
         }
@@ -1120,4 +1136,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

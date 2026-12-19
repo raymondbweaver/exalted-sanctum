@@ -517,7 +517,7 @@
     <XpMult>0.0</XpMult>
     <Size>120</Size>
     <ShadowColor>0xfec937a</ShadowColor>
-    <MaxHitPoints>600</MaxHitPoints>
+    <MaxHitPoints>100</MaxHitPoints>
     <Defense>0</Defense>
 
     <Labels>ENEMY</Labels>
@@ -727,7 +727,7 @@
     <XpMult>0</XpMult>
     <Size>90</Size>
     <ShadowSize>80</ShadowSize>
-    <MaxHitPoints>500</MaxHitPoints>
+    <MaxHitPoints>100</MaxHitPoints>
     <Defense>0</Defense>
     <Z>0.33</Z>
 
@@ -979,4 +979,4 @@
   </Object>
 
 </Objects>
-<!-- Last modified by raymond at 9:22 AM EST December 13th, 2026 -->
+<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->

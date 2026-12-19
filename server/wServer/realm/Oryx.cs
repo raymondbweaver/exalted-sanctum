@@ -102,7 +102,8 @@ namespace wServer.realm
         {
             this.world = world;
             table = RealmMap.Configured != null ? RealmMap.Spawns(world.Manager) : spawn;
-            events = AllEncounters();
+            if (RealmMap.Configured != null && world.Winter) RealmMap.AddWinterSpawns(world.Manager, table);
+            events = EncountersFor(world.Winter);
             eventNames = new HashSet<string>(events.ConvertAll(e => e.Name));
             keptBy = events.Where(e => e.AliveWith != null).SelectMany(e => e.AliveWith.Select(k => new { Kind = k, e.Name }))
                 .ToDictionary(x => x.Kind, x => x.Name);
@@ -612,6 +613,7 @@ namespace wServer.realm
             }
             if (!ClosingStarted && Score >= ScoreGoal) Close(CloseCountdownMs);
             InvasionTick();
+            WinterTick(time);
         }
 
         public const int CloseCountdownMs = 120 * 1000;
@@ -747,6 +749,8 @@ namespace wServer.realm
         private IntPoint? FindSpot(Encounter evt, Random rnd, List<worlds.RealmSetpieces.Footprint> taken, bool dry)
         {
             bool fixedRealm = RealmMap.Configured != null;
+            IntPoint? jotunnSpot = fixedRealm ? JotunnSpot(evt) : null;
+            if (jotunnSpot != null) { lastOnSpot = true; offSpots = null; noGround = null; return jotunnSpot; }
             int near = 0, spots = fixedRealm ? SpotsOf(evt.Biome).Count : 0;
             IntPoint? fixedSpot = fixedRealm ? FixedSpot(evt, rnd, taken, dry, out near) : null;
             lastOnSpot = fixedSpot != null;
@@ -754,6 +758,8 @@ namespace wServer.realm
                 string.Format("{0} taken, {1} with a player within 16 tiles", spots - near, near);
             noGround = null;
             if (fixedSpot != null) return fixedSpot;
+            IntPoint? winterSpot = fixedRealm ? WinterSpot(evt, taken) : null;
+            if (winterSpot != null) return winterSpot;
             int size = evt.SetPiece.Size, half = (size - 1) / 2;
             for (int attempt = 0; ; attempt++)
             {
@@ -862,6 +868,7 @@ namespace wServer.realm
             { "Plains", WmapTerrain.RealmMidPlains }, { "Nature", WmapTerrain.RealmNatureRuins }, { "MidDesert", WmapTerrain.RealmDesert },
             { "HighDesert", WmapTerrain.RealmHighDesert }, { "HigherForest", WmapTerrain.RealmHighForest },
             { "HigherPlains", WmapTerrain.RealmHighPlains },
+            { "EternalFrost", WmapTerrain.RealmEternalFrost },
         };
         private static readonly HashSet<WmapTerrain> VeteranBiomes = new HashSet<WmapTerrain>
         {
@@ -1466,4 +1473,4 @@ namespace wServer.realm
         #endregion
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

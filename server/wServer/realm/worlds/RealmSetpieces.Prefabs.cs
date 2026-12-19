@@ -117,6 +117,7 @@ namespace wServer.realm.worlds
                     return null;
                 }
                 var t = JsonConvert.DeserializeObject<PrefabTable>(File.ReadAllText(path));
+                AddBossPieces(t, mapName);
                 foreach (Prefab p in t.pieces ?? new List<Prefab>())
                 {
                     var cells = (p.tiles ?? new object[0][]).Select(g => new[] { Convert.ToInt32(g[0]), Convert.ToInt32(g[1]) })
@@ -684,4 +685,4 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

@@ -14,6 +14,7 @@ namespace wServer.networking.handlers
             if (ThirdDimTeleport(player, packet)) return true;
             if (DraconisTeleport(player, packet)) return true;
             if (ShattersTeleport(player, packet)) return true;
+            if (SpecPenTeleport(player, packet)) return true;
             Entity entity = player.Owner.GetEntity(packet.ObjectId);
             var lair = player.Owner as HeroicUndeadLair;
             ushort teleporter;
@@ -26,8 +27,9 @@ namespace wServer.networking.handlers
 
         private static bool HasTeleporters(World world)
         {
-            return world is HauntedCemetery || world is ThirdDimension || world is HeroicUndeadLair || world is LairOfDraconis || world is Shatters;
+            return world is HauntedCemetery || world is ThirdDimension || world is HeroicUndeadLair || world is LairOfDraconis || world is Shatters
+                || world is SpectralPenitentiary;
         }
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

@@ -89,6 +89,8 @@ namespace wServer.logic
         }
 
         private _ Kogbold = () => Behav()
+            .AddLoot("Aerial Warship", new PortalDrop("Kogbold Steamworks Portal", 1))
+            .AddLoot("New Train Encounter", new PortalDrop("Kogbold Steamworks Portal", 1))
             .Init("KSW Automatic Steam Turret", new State(new KswTurret(8000, 3000, true)))
             .Init("KSW Automatic Steam Turret Offset", new State(new KswTurret(8000, 3000, true)))
             .Init("KSW Automatic Fire Turret", new State(new KswTurret(4000, 1000)))
@@ -112,25 +114,25 @@ namespace wServer.logic
                     new TimedTransition(500, "boom")),
                 new State("boom", new Suicide())))
             .Init("KSW Drone Explo", new State(new KswBurst(1, 12, 30), new Decay(400)))
-            .Init("Small Kogbold 4", KswFighter(3.5, 6.4, 12, 30, 2.5, new KswSupervisor(30)))
+            .Init("Small Kogbold 4", KswFighter(3.5, 6.4, 12, 30, 2.0, new KswSupervisor(30)))
             .Init("KSW Battlesmith", KswFighter(4.5, 2.9, 10, 12, 1.5, new KswBattlesmith()), LargeLoot())
             .Init("KSW Overseer", KswRoom(14, new Prioritize(new Follow(EncoreSpeed(7.0), 6, 4.0), new Follow(EncoreSpeed(4.4), 14, 4.0), new Wander(EncoreSpeed(2.5))),
                 new Shoot(8.4, 6, 9, 0, coolDown: 1400)), LargeLoot())
-            .Init("Small Kogbold 1", KswFighter(6.0, 7.0, 22, 24, 2.1,
+            .Init("Small Kogbold 1", KswFighter(6.0, 7.0, 22, 24, 1.5,
                 new EncoreVolleys(new[]
                 {
                     new EncoreVolley(0, 0, 5, 15, -30), new EncoreVolley(0, 0, 5, 15, 150),
                     new EncoreVolley(1600, 1, 5, 15, 60), new EncoreVolley(0, 1, 5, 15, 240)
                 }, loopMs: 1600)))
-            .Init("KSW Stemwalker", KswFighter(3.0, 9.0, 10, 12, 1.0, new KswStemwalkerBurst()), LargeLoot())
-            .Init("Small Kogbold 3", KswFighter(7.0, 6.3, 18, 30, 2.8,
+            .Init("KSW Stemwalker", KswFighter(3.0, 9.0, 10, 12, 3.0, new KswStemwalkerBurst()), LargeLoot())
+            .Init("Small Kogbold 3", KswFighter(7.0, 6.3, 18, 30, 2.0,
                 new EncoreVolleys(new[]
                 {
                     new EncoreVolley(0, 0, 2, 45, null, -90), new EncoreVolley(0, 0, 2, 45, null), new EncoreVolley(0, 0, 2, 45, null, 90)
                 }, loopMs: 2000),
                 new KswAoeSpot(2, 80, 200, 30, ConditionEffectIndex.Quiet, 5000)))
-            .Init("Small Kogbold 2", KswFighter(6.0, 5.1, 18, 26, 2.0, new KswWelder(26)))
-            .Init("KSW Worker", KswFighter(7.0, 4.6, 10, 12, 2.4, new KswWorker()), LargeLoot())
+            .Init("Small Kogbold 2", KswFighter(6.0, 5.1, 18, 26, 2.5, new KswWelder(26)))
+            .Init("KSW Worker", KswFighter(7.0, 4.6, 10, 12, 2.0, new KswWorker()), LargeLoot())
             .Init("KSW Steam Serpent Head", new State(new KswSerpentChain(), new KswSerpentHead(),
                 new State("idle", new Wander(EncoreSpeed(1.0)), new PlayerWithinTransition(20, "fight")),
                 new State("fight", new Prioritize(new Follow(EncoreSpeed(5.0), 20, 4.5), new Wander(EncoreSpeed(2.5))),
@@ -144,4 +146,4 @@ namespace wServer.logic
             .Init("KSW Shield Generator", new State(new HeroicHealthScale(HeroicHealthScale.DungeonBossShare)));
     }
 }
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

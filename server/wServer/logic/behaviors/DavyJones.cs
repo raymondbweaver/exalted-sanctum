@@ -154,7 +154,7 @@ namespace wServer.logic.behaviors
     internal class DavyFight : Behavior
     {
         public const double WakeRange = 7, ChaseSpeed = 6.0, WalkSpeed = 2.75;
-        public const int RiseMs = 1200, BreathStartMs = 400, BreathMs = 2000, BreathStepMs = 400, ResetMs = 400, ChaseAgainMs = 1600;
+        public const int RiseMs = 1200, ChaseLeadMs = 200, BreathStartMs = 400, BreathMs = 2000, BreathStepMs = 400, ResetMs = 400, ChaseAgainMs = 1600;
         public const int VulnerableCapMs = 10000;
         public const int Squad = 4;
         private static readonly string[] Lines = { "On your knees ye slimy sea slurp!", "Be gone with ye!", "Avast, ye filthy mongrel!" };
@@ -166,7 +166,8 @@ namespace wServer.logic.behaviors
         {
             public Phase Phase = Phase.Hidden;
             public int Ms;
-            public int ShotA, ShotB, SecondVolley = -1, PirateWait;
+            public int ShotA, ShotB, SecondVolley = -1, ChaseSecond = -1, PirateWait;
+            public int SpinAngle, SlashStep;
             public double Line;
             public bool Taunted;
             public readonly List<Entity> Pirates = new List<Entity>();
@@ -204,17 +205,14 @@ namespace wServer.logic.behaviors
                     return;
                 case Phase.Rising:
                     if (f.Ms >= LogicTicker.ExaltTickMs && host.Size != 120) { host.Size = 120; host.UpdateCount++; }
+                    if (f.Ms - dt < RiseMs - ChaseLeadMs && f.Ms >= RiseMs - ChaseLeadMs) ChaseVolley(host, e, f, time);
                     if (f.Ms >= RiseMs) Chase(host, f, time);
                     return;
                 case Phase.Chase:
-                    if (lit > 0) { Go(f, Phase.Walk); host.SetPresentationStyle("SetAlt2", time); f.ShotA = f.ShotB = 0; return; }
+                    if (lit > 0) { Walk(host, e, f, time); return; }
                     Step(host, ChaseSpeed, dt);
-                    if ((f.ShotA -= dt) <= 0)
-                    {
-                        bool high = e.HP > e.MaxHP * 0.75;
-                        AtNearest(host, time, Slash, high ? 3 : 7, high ? 15 : 20);
-                        f.ShotA = high ? 2000 : 2300;
-                    }
+                    if (f.ChaseSecond >= 0 && (f.ChaseSecond -= dt) < 0) AtNearest(host, time, Slash, 7, 20);
+                    if ((f.ShotA -= dt) <= 0) ChaseVolley(host, e, f, time);
                     return;
                 case Phase.Walk:
                     if (lit >= 8) { AllLit(host, f, time); return; }
@@ -253,6 +251,7 @@ namespace wServer.logic.behaviors
                     return;
                 case Phase.Reset:
                     if (f.Ms - dt < ResetMs && f.Ms >= ResetMs) PutOut(host, time);
+                    if (f.Ms - dt < ChaseAgainMs - ChaseLeadMs && f.Ms >= ChaseAgainMs - ChaseLeadMs) ChaseVolley(host, e, f, time);
                     if (f.Ms >= ChaseAgainMs) Chase(host, f, time);
                     return;
             }
@@ -262,9 +261,30 @@ namespace wServer.logic.behaviors
 
         private static void Chase(Entity host, Fight f, RealmTime time)
         {
+            if (f.Phase == Phase.Walk) f.ShotA = 1000;
             Go(f, Phase.Chase);
             host.SetPresentationStyle("SetAlt3", time);
-            f.ShotA = 1000;
+        }
+
+        private static void ChaseVolley(Entity host, Enemy e, Fight f, RealmTime time)
+        {
+            double hp = e.HP / (double)e.MaxHP;
+            if (hp > 0.75) { AtNearest(host, time, Slash, 3, 15); f.ShotA = 2000; }
+            else if (hp > 0.5) { AtNearest(host, time, Slash, 5, 15); f.ShotA = 1000; }
+            else if (hp > 0.25) { AtNearest(host, time, Slash, 7, 20); f.ShotA = 1000; }
+            else { AtNearest(host, time, Slash, 5, 12); f.ChaseSecond = 400; f.ShotA = 1200; }
+        }
+
+        private static void Walk(Entity host, Enemy e, Fight f, RealmTime time)
+        {
+            Go(f, Phase.Walk);
+            host.SetPresentationStyle("SetAlt2", time);
+            bool low = e.HP <= e.MaxHP * 0.5;
+            f.ShotA = low ? 2000 : 1000;
+            f.ShotB = low ? 1600 : 800;
+            f.SpinAngle = 0;
+            f.SlashStep = 0;
+            f.SecondVolley = f.ChaseSecond = -1;
         }
 
         private static void AllLit(Entity host, Fight f, RealmTime time)
@@ -313,10 +333,15 @@ namespace wServer.logic.behaviors
             f.ShotB -= dt;
             if (hp > 0.75)
             {
-                if (f.ShotA <= 0) { AtNearest(host, time, Slash, 1, 0); f.ShotA = 400; }
+                if (f.ShotA <= 0) { AtNearest(host, time, Slash, 1, 0); f.ShotA += f.SlashStep++ % 2 == 0 ? 600 : 400; }
                 return;
             }
-            if (f.ShotB <= 0) { AtNearest(host, time, Spinner, 1, 0, true); f.ShotB = hp > 0.5 ? 1200 : 600; }
+            if (f.ShotB <= 0)
+            {
+                LibraryShots.Fire(host, Spinner, host.X, host.Y, f.SpinAngle, time, 1, 0);
+                f.SpinAngle = (f.SpinAngle + (hp > 0.5 ? 90 : 45)) % 360;
+                f.ShotB += hp > 0.5 ? 1200 : 600;
+            }
             if (hp > 0.5)
             {
                 if (f.ShotA <= 0) { AtNearest(host, time, Slash, 3, 9); f.ShotA = 1500; }
@@ -364,7 +389,7 @@ namespace wServer.logic.behaviors
             host.UpdateCount++;
         }
 
-        private static void AtNearest(Entity host, RealmTime time, int id, int count, double gap, bool lead = false)
+        private static void AtNearest(Entity host, RealmTime time, int id, int count, double gap)
         {
             var p = host.GetNearestEntity(16, null);
             if (p == null) return;
@@ -514,4 +539,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

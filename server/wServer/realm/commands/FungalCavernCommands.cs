@@ -50,6 +50,7 @@ namespace wServer.realm.commands
                 s.DrillWalls.Count, cavern.WallsLeft, s.DrillWalls.Count == 0 ? "none" :
                 s.DrillWalls.Min(w => w[0]) + "," + s.DrillWalls.Max(w => w[0]) + "," + (s.DrillWalls.Min(w => w[1]) + s.DrillWalls.Max(w => w[1])) / 2);
             b.AppendFormat(c, " drill={0} drillx={1:0.00}", cavern.DrillDone ? "done" : cavern.DrillStarted ? "on" : "off", cavern.DrillX);
+            b.AppendFormat(c, " drilldir={0},{1} drillpiece={2} deadends={3}", s.DrillDX, s.DrillDY, s.DrillPiece, s.DeadEnds);
             var crystal = cavern.FirstCrystal();
             b.AppendFormat(c, " crystal={0} centre={1:0.0},{2:0.0} sealx={3} sealed={4} goop={5} cavernportal={6}", crystal == null ? "none" : (int)crystal.X + "," + (int)crystal.Y,
                 cavern.BossCentreX, cavern.BossCentreY, cavern.SealX, cavern.BossSealed ? 1 : 0, cavern.GoopTiles, cavern.CavernPortal ? 1 : 0);
@@ -69,4 +70,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

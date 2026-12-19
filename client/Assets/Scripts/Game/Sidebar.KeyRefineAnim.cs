@@ -185,8 +185,8 @@ namespace ExaltedSanctum.Game
         {
             var box = new Rect(MenuUi.W / 2f - 160f, MenuUi.H / 2f - 90f, 320f, 180f);
             MenuUi.Fill(new Rect(0f, 0f, MenuUi.W, MenuUi.H), new Color(0f, 0f, 0f, 0x33 / 255f));
-            MenuUi.Popup(box, "Not Enough Gold", false);
-            MenuUi.Text(new Rect(box.x + 20f, box.y + 56f, box.width - 40f, 56f), "You do not have enough Gold for this item.", 16f, Color.white, TextAnchor.MiddleCenter, true);
+            MenuUi.Popup(box, "Not enough Gold", false);
+            MenuUi.Text(new Rect(box.x + 20f, box.y + 56f, box.width - 40f, 72f), GoldText, 16f, Color.white, TextAnchor.MiddleCenter, true);
             if (MenuUi.Button(RefineNoGoldOk(box), "OK", "button_primary", 18f)) refineNoGold = false;
         }
 
@@ -226,4 +226,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

@@ -59,6 +59,8 @@ public class Account
 {
     public int Rank;
     [XmlIgnore] public int AccountLevel = 30;
+    [XmlIgnore] public long AccountXp = -1;
+    [XmlIgnore] public int TutorialStage;
     private XmlSerializerNamespaces _namespaces;
 
     public Account()
@@ -548,4 +550,4 @@ public class Offer
     }
 }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

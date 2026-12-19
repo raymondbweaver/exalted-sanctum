@@ -10,6 +10,8 @@ namespace wServer.realm.worlds
     public partial class KogboldSteamworks
     {
         public const string SOLO_MAP = "wServer.realm.worlds.kogbold-solo.jm";
+        public const string A1_MAP = "wServer.realm.worlds.kogbold-a1.jm";
+        public const string A2_MAP = "wServer.realm.worlds.kogbold-a2.jm";
 
         private sealed class Piece
         {
@@ -58,9 +60,21 @@ namespace wServer.realm.worlds
             P(1, "laser-long", "laser-long", false, 286, 262, 388, 292, 330, 277, "W,286,277", "E,388,277"),
             P(1, "l-room-2", "l-room", true, 389, 260, 424, 292, 400, 264, "W,389,277", "N,260,393"),
             P(1, "belts-up", "belts-up", false, 380, 233, 406, 259, 393, 245, "S,259,393", "N,233,393"),
+            P(2, "start-west", "start", true, 457, 249, 490, 301, 470, 279, "W,457,280"),
+            P(2, "green-room-3", "green-room", true, 342, 251, 398, 317, 370, 279, "E,398,280", "N,251,371"),
+            P(2, "belt-hall", "belt-hall", true, 308, 212, 344, 240, 326, 226, "W,308,226", "E,344,226"),
+            P(2, "belts-long", "belts-long", false, 242, 212, 307, 240, 270, 226, "W,242,226", "E,307,226"),
+            P(2, "vent-round", "vent-round", true, 141, 205, 182, 248, 160, 226, "W,141,226", "E,182,226"),
+            P(2, "belts-gate", "belts-gate", false, 110, 205, 140, 248, 125, 226, "W,110,226", "E,140,226"),
+            P(3, "circle-room-3", "circle-room", true, 218, 198, 278, 265, 247, 228, "N,198,267", "W,218,249"),
+            P(3, "x-room-3", "x-room", true, 152, 216, 199, 273, 175, 249, "E,199,249", "S,273,175"),
+            P(3, "belts-down", "belts-down", false, 169, 274, 183, 299, 176, 286, "N,274,175", "S,299,175"),
+            P(3, "ring-room", "ring-room", true, 146, 300, 201, 356, 175, 315, "N,300,175", "E,201,327"),
+            P(3, "u-room", "u-room", true, 231, 315, 252, 356, 240, 327, "W,231,327", "E,252,327"),
+            P(3, "belts-east", "belts-east", false, 253, 318, 282, 336, 268, 327, "W,253,327", "E,282,327"),
         };
 
-        private static readonly int[][] StartSpots = { new[] { 390, 278 }, new[] { 109, 330 } };
+        private static readonly int[][] StartSpots = { new[] { 390, 278 }, new[] { 109, 330 }, new[] { 470, 279 }, new[] { 227, 172 } };
         private const int Size = 512, Rooms = 4, Ways = 5;
 
         private static readonly object cutLock = new object();
@@ -84,7 +98,7 @@ namespace wServer.realm.worlds
                 if (dict != null) return;
                 var merged = new JArray();
                 var at = new Dictionary<string, int>();
-                var maps = new[] { MAP, SOLO_MAP };
+                var maps = new[] { MAP, SOLO_MAP, A1_MAP, A2_MAP };
                 var all = new ushort[maps.Length][];
                 var filled = new List<bool>();
                 for (int m = 0; m < maps.Length; m++)
@@ -294,4 +308,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 8:44 PM EST December 15th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

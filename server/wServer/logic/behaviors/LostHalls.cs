@@ -11,12 +11,9 @@ namespace wServer.logic.behaviors
 
     internal static class Halls
     {
-        internal const string Brought = "LH brought";
-
         internal static Entity Bring(Entity host, string name, double x, double y)
         {
             Entity e = Entity.Resolve(host.Manager, name);
-            e.StateStorage[Brought] = true;
             e.Move((float)x, (float)y);
             host.Owner.EnterWorld(e);
             return e;
@@ -40,7 +37,7 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             var enemy = host as Enemy;
-            if (enemy == null || host.Owner == null || host.StateStorage.ContainsKey(Halls.Brought)) return;
+            if (enemy == null || host.Owner == null) return;
             host.StateStorage[HeroicHealthScale.Key] = true;
             int players = Math.Max(1, host.Owner.Players.Count);
             if (state != null && (int)state == players) return;
@@ -462,4 +459,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

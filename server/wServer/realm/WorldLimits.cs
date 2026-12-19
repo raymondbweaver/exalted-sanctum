@@ -18,6 +18,7 @@ namespace wServer.realm
             { "Oryx Mania Sanctuary", 8000 },
             { "The Tavern", 5500 },
             { "Cnidarian Reef", 5500 },
+            { "High Tech Terror", 6500 },
             { "Parasite Chambers", 5500 },
             { "The Third Dimension", 6000 },
             { "The Inner Workings", 5000 },
@@ -25,6 +26,9 @@ namespace wServer.realm
             { "Kogbold Steamworks", 8000 },
             { "Oryx's Castle", 4500 }, { "Oryx's Chamber", 4500 },
             { "Ice Citadel", 7000 },
+            { "Spectral Penitentiary", 8000 },
+            { "Santa Workshop", 0 },
+            { "Sulfurous Wetlands", 6000 },
             { "Forest Maze", 1000 }, { "Sprite World", 2500 }, { "Glowing Portal", 2500 }, { "Cave of A Thousand Treasures", 2500 },
             { "Undead Lair", 3500 }, { "Candyland Hunting Grounds", 3500 }, { "Candyland", 3500 }, { "Manor of the Immortals", 4000 },
             { "Mad Lab", 4000 }, { "Cursed Library", 4000 }, { "Haunted Cemetery", 4500 }, { "Ocean Trench", 5000 }, { "Ice Cave", 5000 },
@@ -54,9 +58,13 @@ namespace wServer.realm
             if (w is GameWorld || w is GuildHall) return 85;
             if (w is Nexus) return 300;
             if (w is Vault || w is PetYard) return 1;
+            if (w is SantaWorkshop) return 1;
+            if (w is DailyQuestRoom) return 1;
             if (w is PuppetEncore) return 25;
             if (w is SecludedThicket) return 25;
             if (w is CnidarianReef) return 25;
+            if (w is SpectralPenitentiary) return 25;
+            if (w is HighTechTerror) return 25;
             if (w is MoonlightVillage) return 50;
             if (w is XolotlArena) return 60;
             if (w is OryxmaniaArenaWorld) return 60;
@@ -68,4 +76,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

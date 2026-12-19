@@ -79,6 +79,28 @@ namespace wServer.logic
                 );
         }
 
+        private static State MinotaurFans(string name, double angle, string next)
+        {
+            var parts = new System.Collections.Generic.List<IStateChildren>();
+            for (int k = 0; k < 4; k++)
+                parts.Add(new Shoot(20, 6, 13, 2, fixedAngle: angle + 90 * k, coolDown: 1000));
+            parts.Add(new TimedTransition(2000, next));
+            return new State(name, parts.ToArray());
+        }
+
+        private static IStateChildren[] MinotaurCircle(IStateChildren extra)
+        {
+            return new IStateChildren[]
+            {
+                new ConditionalEffect(ConditionEffectIndex.Armored),
+                new Orbit(0.6, 6, 20, "Maze Minotaur Anchor"),
+                new ShootVolleys(14, new[] { V(3), V(4), V(5) }, 400),
+                new Shoot(14, 3, 25, 6, angleOffset: 180, coolDown: 800, coolDownOffset: 200),
+                new Shoot(20, 1, projectileIndex: 7, fixedAngle: 90, coolDown: 200),
+                extra
+            };
+        }
+
         private static State LegionAnchor(string boss)
         {
             return new State(
@@ -192,25 +214,33 @@ namespace wServer.logic
                             new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                             new ConditionalEffect(ConditionEffectIndex.Armored),
                             new Spawn("Maze Minotaur Anchor", 1, 1, coolDown: 999999),
-                            new TimedTransition(2400, "Phase 1")
+                            new TimedTransition(2000, "Phase 1")
                             ),
                         new State("Phase 1",
                             new SetAltTexture(0),
                             new TimedTransition(13000, "Pause"),
                             new HpLessTransition(0.192, "Rage start"),
-                            new State("Roam",
+                            new State("Pick",
                                 new ConditionalEffect(ConditionEffectIndex.Armored),
-                                new Prioritize(new StayCloseToSpawn(0.4, 9, true), new Wander(0.4)),
-                                new ShootVolleys(10, new[] { V(1, 4, 12, 90), V(1, 4, 12, -90) }, 800),
-                                new RandomTransition(6500, "Roam", "Circle")
+                                new RandomTransition(0, "Stand", "Circle")
+                                ),
+                            new State("Stand",
+                                new ConditionalEffect(ConditionEffectIndex.Armored),
+                                new ShootVolleys(14, new[] { V(3, 2, 40), V(4, 2, 40), V(5, 2, 40) }, 1500),
+                                MinotaurFans("Stand 321", 321, "Stand 351"),
+                                MinotaurFans("Stand 351", 351, "Stand 21"),
+                                MinotaurFans("Stand 21", 21, "Stand 321")
                                 ),
                             new State("Circle",
-                                new ConditionalEffect(ConditionEffectIndex.Speedy),
-                                new Orbit(0.6, 6, 20, "Maze Minotaur Anchor"),
-                                new ShootVolleys(14, new[] { V(3), V(4), V(5) }, 400),
-                                new Shoot(14, 3, 25, 6, angleOffset: 180, coolDown: 800, coolDownOffset: 200),
-                                new Shoot(20, 1, projectileIndex: 7, fixedAngle: 0, coolDown: 400),
-                                new RandomTransition(6500, "Roam", "Circle")
+                                new State("Circle orbit", MinotaurCircle(new TimedTransition(5800, "Circle run"))),
+                                new State("Circle run",
+                                    new SetAltTexture(1),
+                                    new ConditionalEffect(ConditionEffectIndex.Speedy),
+                                    new Charge(1.0, 20, coolDown: 2400),
+                                    new Shoot(20, 12, 30, 0, coolDown: 1200, coolDownOffset: 600),
+                                    new TimedTransition(2400, "Circle again")
+                                    ),
+                                new State("Circle again", MinotaurCircle(new SetAltTexture(0)))
                                 )
                             ),
                         new State("Pause",
@@ -262,4 +292,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

@@ -24,13 +24,16 @@ namespace ExaltedSanctum.Game
             dialogs.Enqueue(new DialogBox { Title = title, Body = body, Button1 = button1, Button2 = button2, Done = done });
         }
 
+        internal const string FameText = "You do not have enough Fame for this item. You gain Fame when your character dies after having accomplished great things.";
+        internal const string GoldText = "You do not have enough Gold for this item. Would you like to buy Gold?";
+
         public void OnBuyRefused(BuyResultPacket p)
         {
             string message = p.Message ?? "";
             string lower = message.ToLowerInvariant();
             if (lower.Contains("guild fame")) ShowDialog("Not Enough Guild Fame", "Your guild earns Fame when its members die after having accomplished great things.");
-            else if (lower.Contains("fame")) ShowDialog("Not Enough Fame", "You gain Fame when your character dies after having accomplished great things.");
-            else if (lower.Contains("gold")) ShowDialog("Not Enough Gold", "You do not have enough Gold for this item.");
+            else if (lower.Contains("fame")) ShowDialog("Not Enough Fame", FameText);
+            else if (lower.Contains("gold")) ShowDialog("Not enough Gold", GoldText);
             else if (lower.Contains("key")) ShowDialog("Not Enough Keys", "You gain Keys when you kill Bosses in Dungeons!");
             else ShowDialog("Could Not Buy", message.Length > 0 ? message : "The shop refused the sale.");
         }
@@ -88,4 +91,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

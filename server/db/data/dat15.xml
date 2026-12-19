@@ -59,7 +59,7 @@
       <File>chars8x8dEncounters</File><Index>15</Index>
     </AnimatedTexture>
 
-    <MaxHitPoints>1000</MaxHitPoints>
+    <MaxHitPoints>100</MaxHitPoints>
     <Exp>0</Exp>
     <XpMult>0.0</XpMult>
     <Size>120</Size>
@@ -89,7 +89,7 @@
       <File>exaltChars8x8dEncounters</File><Index>17</Index>
     </AnimatedTexture>
 
-    <MaxHitPoints>1000</MaxHitPoints>
+    <MaxHitPoints>100</MaxHitPoints>
     <XpMult>0.0</XpMult>
     <Size>60</Size>
     <Defense>0</Defense>
@@ -663,4 +663,4 @@
     <BlocksSight />
   </Object>
 </Objects>
-<!-- Last modified by raymond at 1:10 AM EST December 14th, 2026 -->
+<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->

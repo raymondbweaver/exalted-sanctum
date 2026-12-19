@@ -69,166 +69,1054 @@
   <!--@exalt Object id="Teleport Beacon Sanguine Forest" type="0xCEFC" from="beacons" sha="54cf0fb2" -->
   <!--@exalt Object id="Teleport Beacon Runic Tundra" type="0xCEFD" from="beacons" sha="03939f31" -->
   <!--@exalt Object id="Beacon Guardian Shore" type="0xCEFE" from="beacons" sha="ecc6903d" -->
-  <!--@exalt Object id="Beacon Guardian Forest" type="0xCEFF" from="beacons" sha="c08b18b5" -->
-  <!--@exalt Object id="Beacon Guardian Undead Forest" type="0xCF00" from="beacons" sha="9387335f" -->
-  <!--@exalt Object id="Beacon Guardian Desert" type="0xCF01" from="beacons" sha="39214f06" -->
-  <!--@exalt Object id="Beacon Guardian Plains" type="0xCF02" from="beacons" sha="16022277" -->
-  <!--@exalt Object id="Beacon Guardian Abandoned City" type="0xCF03" from="beacons" sha="3d46aa8e" -->
+  <Object id="Beacon Guardian Forest" type="0xCEFF">
+    <DisplayId>Legion Nature Ruins Guard</DisplayId>
+    <Class>Character</Class>
+    <Enemy />
+    <AnimatedTexture>
+      <File>Rookie_8x8</File>
+      <Index>64</Index>
+    </AnimatedTexture>
+    <Color>0xD50065</Color>
+    <MinimapIcon piece="Miniboss" />
+    <Size>110</Size>
+    <HitSound>monster/minion_of_oryx_hit</HitSound>
+    <DeathSound>monster/minion_of_oryx_death</DeathSound>
+    <MaxHitPoints>2800</MaxHitPoints>
+    <Defense>5</Defense>
+    <Exp>250</Exp>
+    <BXP>1250</BXP>
+    <RealmScore>250</RealmScore>
+    <TrackLoot />
+    <StasisImmune />
+    <Labels>ENEMY,STASISIMMUNE,BEACON_GUARDIAN</Labels>
+    <Projectile id="0">
+      <ObjectId>UDL White Slash</ObjectId>
+      <Damage>20</Damage>
+      <Speed>60</Speed>
+      <LifetimeMS>3000</LifetimeMS>
+      <Size>110</Size>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>LOD White Shot</ObjectId>
+      <Damage>30</Damage>
+      <Speed>45</Speed>
+      <LifetimeMS>4000</LifetimeMS>
+      <Size>110</Size>
+    </Projectile>
+  </Object>
+  <Object id="Beacon Guardian Undead Forest" type="0xCF00">
+    <DisplayId>Legion Undead Forest Guard</DisplayId>
+    <Class>Character</Class>
+    <Enemy />
+    <AnimatedTexture>
+      <File>Rookie_8x8</File>
+      <Index>64</Index>
+    </AnimatedTexture>
+    <Color>0xD50065</Color>
+    <MinimapIcon piece="Miniboss" />
+    <Size>110</Size>
+    <HitSound>monster/minion_of_oryx_hit</HitSound>
+    <DeathSound>monster/minion_of_oryx_death</DeathSound>
+    <MaxHitPoints>2400</MaxHitPoints>
+    <Defense>5</Defense>
+    <Exp>250</Exp>
+    <BXP>1250</BXP>
+    <RealmScore>250</RealmScore>
+    <TrackLoot />
+    <StasisImmune />
+    <Labels>ENEMY,STASISIMMUNE,BEACON_GUARDIAN</Labels>
+    <Projectile>
+      <ObjectId>UDL White Slash</ObjectId>
+      <Damage>15</Damage>
+      <Speed>50</Speed>
+      <LifetimeMS>3000</LifetimeMS>
+      <Size>110</Size>
+    </Projectile>
+  </Object>
+  <Object id="Beacon Guardian Desert" type="0xCF01">
+    <DisplayId>Legion Desert Guard</DisplayId>
+    <Class>Character</Class>
+    <Enemy />
+    <AnimatedTexture>
+      <File>Rookie_8x8</File>
+      <Index>65</Index>
+    </AnimatedTexture>
+    <Color>0xD50065</Color>
+    <MinimapIcon piece="Miniboss" />
+    <Size>110</Size>
+    <HitSound>monster/minion_of_oryx_hit</HitSound>
+    <DeathSound>monster/minion_of_oryx_death</DeathSound>
+    <MaxHitPoints>2800</MaxHitPoints>
+    <Defense>5</Defense>
+    <Exp>250</Exp>
+    <BXP>1250</BXP>
+    <RealmScore>250</RealmScore>
+    <TrackLoot />
+    <StasisImmune />
+    <Labels>ENEMY,STASISIMMUNE,BEACON_GUARDIAN</Labels>
+    <Projectile id="0">
+      <ObjectId>UDL White Slash</ObjectId>
+      <Damage>20</Damage>
+      <Speed>60</Speed>
+      <LifetimeMS>3000</LifetimeMS>
+      <Size>110</Size>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Yellow Star</ObjectId>
+      <Damage>0</Damage>
+      <Speed>55</Speed>
+      <LifetimeMS>4000</LifetimeMS>
+      <Size>80</Size>
+      <ConditionEffect duration="2.6">Slowed</ConditionEffect>
+    </Projectile>
+  </Object>
+  <Object id="Beacon Guardian Plains" type="0xCF02">
+    <DisplayId>Legion Plains Guard</DisplayId>
+    <Class>Character</Class>
+    <Enemy />
+    <AnimatedTexture>
+      <File>Rookie_8x8</File>
+      <Index>66</Index>
+    </AnimatedTexture>
+    <Color>0xD50065</Color>
+    <MinimapIcon piece="Miniboss" />
+    <Size>110</Size>
+    <HitSound>monster/minion_of_oryx_hit</HitSound>
+    <DeathSound>monster/minion_of_oryx_death</DeathSound>
+    <MaxHitPoints>7200</MaxHitPoints>
+    <Defense>5</Defense>
+    <Exp>250</Exp>
+    <BXP>1250</BXP>
+    <RealmScore>250</RealmScore>
+    <TrackLoot />
+    <StasisImmune />
+    <Labels>ENEMY,STASISIMMUNE,BEACON_GUARDIAN</Labels>
+    <Projectile>
+      <ObjectId>UDL White Slash</ObjectId>
+      <Damage>30</Damage>
+      <Speed>50</Speed>
+      <LifetimeMS>3000</LifetimeMS>
+      <Size>110</Size>
+    </Projectile>
+  </Object>
+  <Object id="Beacon Guardian Abandoned City" type="0xCF03">
+    <DisplayId>Legion City Guardian</DisplayId>
+    <Class>Character</Class>
+    <Enemy />
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>46</Index>
+    </AnimatedTexture>
+    <Color>0xD50065</Color>
+    <MinimapIcon piece="Miniboss" />
+    <Size>110</Size>
+    <HitSound>monster/minion_of_oryx_hit</HitSound>
+    <DeathSound>monster/minion_of_oryx_death</DeathSound>
+    <MaxHitPoints>18000</MaxHitPoints>
+    <Defense>10</Defense>
+    <Exp>2500</Exp>
+    <BXP>12500</BXP>
+    <RealmScore>500</RealmScore>
+    <TrackLoot />
+    <StasisImmune />
+    <Hero />
+    <Labels>ENEMY,STASISIMMUNE,BEACON_GUARDIAN</Labels>
+    <Projectile id="0">
+      <ObjectId>O3 Pike</ObjectId>
+      <Damage>40</Damage>
+      <Speed>60</Speed>
+      <Size>160</Size>
+      <LifetimeMS>3000</LifetimeMS>
+      <MultiHit />
+      <ArmorPiercing />
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>O3 Pike</ObjectId>
+      <Damage>40</Damage>
+      <Speed>50</Speed>
+      <Size>140</Size>
+      <LifetimeMS>3000</LifetimeMS>
+      <MultiHit />
+      <ArmorPiercing />
+    </Projectile>
+    <Projectile id="2">
+      <ObjectId>O3 Pike</ObjectId>
+      <Damage>40</Damage>
+      <Speed>40</Speed>
+      <Size>120</Size>
+      <LifetimeMS>3000</LifetimeMS>
+      <MultiHit />
+      <ArmorPiercing />
+    </Projectile>
+    <Projectile id="3">
+      <ObjectId>O3 Claymore</ObjectId>
+      <Damage>75</Damage>
+      <Speed>40</Speed>
+      <Acceleration>-200</Acceleration>
+      <AccelerationDelay>300</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <Size>100</Size>
+      <LifetimeMS>6000</LifetimeMS>
+      <MultiHit />
+    </Projectile>
+  </Object>
   <!--@exalt Object id="Beacon Guardian Coral Reefs" type="0xCF04" from="beacons" sha="6d83fb2d" -->
-  <!--@exalt Object id="Beacon Guardian Dead Church" type="0xCF05" from="beacons" sha="382a6c5a" -->
-  <!--@exalt Object id="Beacon Guardian Dead Church Minion" type="0xCF06" from="beacons" sha="092fb21e" -->
-  <!--@exalt Object id="Beacon Guardian Haunted Hallows" type="0xCF07" from="beacons" sha="ff0c6107" -->
-  <!--@exalt Object id="Beacon Guardian Risen Hell" type="0xCF08" from="beacons" sha="5a88a494" -->
-  <!--@exalt Object id="Beacon Guardian Shipwreck Cove" type="0xCF09" from="beacons" sha="2b467a0f" -->
-  <!--@exalt Object id="Beacon Guardian Sprite Forest" type="0xCF0A" from="beacons" sha="b50951a3" -->
-  <!--@exalt Object id="Beacon Guardian Carboniferous" type="0xCF0B" from="beacons" sha="1cf6aae9" -->
+  <Object id="Beacon Guardian Dead Church" type="0xCF05">
+    <DisplayId>Legion Church Guardian</DisplayId>
+    <Class>Character</Class>
+    <Enemy />
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>39</Index>
+    </AnimatedTexture>
+    <Color>0xD50065</Color>
+    <MinimapIcon piece="Miniboss" />
+    <Size>110</Size>
+    <HitSound>monster/minion_of_oryx_hit</HitSound>
+    <DeathSound>monster/minion_of_oryx_death</DeathSound>
+    <MaxHitPoints>18000</MaxHitPoints>
+    <Defense>10</Defense>
+    <Exp>2500</Exp>
+    <BXP>12500</BXP>
+    <RealmScore>500</RealmScore>
+    <TrackLoot />
+    <StasisImmune />
+    <Hero />
+    <Labels>ENEMY,STASISIMMUNE,BEACON_GUARDIAN</Labels>
+    <Projectile id="0">
+      <ObjectId>O3 Green Big Shockwave</ObjectId>
+      <Damage>40</Damage>
+      <Speed>90</Speed>
+      <LifetimeMS>2000</LifetimeMS>
+      <Size>160</Size>
+      <MultiHit />
+      <ArmorPiercing />
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>O3 Green Big Shockwave</ObjectId>
+      <Damage>75</Damage>
+      <Speed>60</Speed>
+      <LifetimeMS>3000</LifetimeMS>
+      <Size>100</Size>
+      <MultiHit />
+      <ArmorPiercing />
+    </Projectile>
+  </Object>
+  <Object id="Beacon Guardian Dead Church Minion" type="0xCF06">
+    <DisplayId>Reanimated Legion Minion</DisplayId>
+    <Class>Character</Class>
+    <Enemy />
+    <AnimatedTexture>
+      <File>Rookie_8x8</File>
+      <Index>70</Index>
+    </AnimatedTexture>
+    <Size>100</Size>
+    <HitSound>monster/mummies_hit</HitSound>
+    <DeathSound>monster/mummies_death</DeathSound>
+    <MaxHitPoints>360</MaxHitPoints>
+    <Defense>5</Defense>
+    <Exp>40</Exp>
+    <BXP>200</BXP>
+    <Projectile id="0">
+      <ObjectId>O3 Red Stake</ObjectId>
+      <Damage>50</Damage>
+      <Speed>50</Speed>
+      <LifetimeMS>3000</LifetimeMS>
+      <MultiHit />
+    </Projectile>
+  </Object>
+  <Object id="Beacon Guardian Haunted Hallows" type="0xCF07">
+    <DisplayId>Legion Graveyard Guardian</DisplayId>
+    <Class>Character</Class>
+    <Enemy />
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>44</Index>
+    </AnimatedTexture>
+    <Color>0xD50065</Color>
+    <MinimapIcon piece="Miniboss" />
+    <Size>110</Size>
+    <HitSound>monster/minion_of_oryx_hit</HitSound>
+    <DeathSound>monster/minion_of_oryx_death</DeathSound>
+    <MaxHitPoints>18000</MaxHitPoints>
+    <Defense>10</Defense>
+    <Exp>2500</Exp>
+    <BXP>12500</BXP>
+    <RealmScore>500</RealmScore>
+    <TrackLoot />
+    <StasisImmune />
+    <Hero />
+    <Labels>ENEMY,STASISIMMUNE,BEACON_GUARDIAN</Labels>
+    <Projectile id="0">
+      <ObjectId>Accursed Villager Arrow</ObjectId>
+      <Speed>70</Speed>
+      <Damage>60</Damage>
+      <LifetimeMS>2000</LifetimeMS>
+      <Size>100</Size>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Guard Arrow Orange</ObjectId>
+      <Speed>60</Speed>
+      <Damage>100</Damage>
+      <LifetimeMS>2000</LifetimeMS>
+      <Size>140</Size>
+      <MultiHit />
+      <ConditionEffect duration="3">Slowed</ConditionEffect>
+    </Projectile>
+  </Object>
+  <Object id="Beacon Guardian Risen Hell" type="0xCF08">
+    <DisplayId>Legion Hell Guardian</DisplayId>
+    <Class>Character</Class>
+    <Enemy />
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>38</Index>
+    </AnimatedTexture>
+    <Color>0xD50065</Color>
+    <MinimapIcon piece="Miniboss" />
+    <Size>110</Size>
+    <HitSound>monster/minion_of_oryx_hit</HitSound>
+    <DeathSound>monster/minion_of_oryx_death</DeathSound>
+    <MaxHitPoints>18000</MaxHitPoints>
+    <Defense>10</Defense>
+    <Exp>2500</Exp>
+    <BXP>12500</BXP>
+    <RealmScore>500</RealmScore>
+    <TrackLoot />
+    <StasisImmune />
+    <Hero />
+    <Labels>ENEMY,STASISIMMUNE,BEACON_GUARDIAN</Labels>
+    <Projectile id="0">
+      <ObjectId>O3 Red Stake</ObjectId>
+      <Damage>80</Damage>
+      <Speed>20</Speed>
+      <Acceleration>200</Acceleration>
+      <AccelerationDelay>1500</AccelerationDelay>
+      <SpeedClamp>80</SpeedClamp>
+      <LifetimeMS>4500</LifetimeMS>
+      <Size>100</Size>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>O3 Red Big Shockwave</ObjectId>
+      <Damage>40</Damage>
+      <Speed>30</Speed>
+      <LifetimeMS>6000</LifetimeMS>
+      <Acceleration>10</Acceleration>
+      <SpeedClamp>50</SpeedClamp>
+      <Amplitude>0.5</Amplitude>
+      <Frequency>2</Frequency>
+      <Size>140</Size>
+      <MultiHit />
+      <ArmorPiercing />
+    </Projectile>
+  </Object>
+  <Object id="Beacon Guardian Shipwreck Cove" type="0xCF09">
+    <DisplayId>Legion Cove Guardian</DisplayId>
+    <Class>Character</Class>
+    <Enemy />
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>43</Index>
+    </AnimatedTexture>
+    <AltTexture id="1">
+      <AnimatedTexture>
+        <File>Rookie_16x16</File>
+        <Index>41</Index>
+      </AnimatedTexture>
+    </AltTexture>
+    <Presentation>
+      <Style id="gun">
+        <StyleStep altTextureId="0">SetAltTexture</StyleStep>
+      </Style>
+      <Style id="sword">
+        <StyleStep altTextureId="1">SetAltTexture</StyleStep>
+      </Style>
+    </Presentation>
+    <Color>0xD50065</Color>
+    <MinimapIcon piece="Miniboss" />
+    <Size>110</Size>
+    <HitSound>monster/minion_of_oryx_hit</HitSound>
+    <DeathSound>monster/minion_of_oryx_death</DeathSound>
+    <MaxHitPoints>18000</MaxHitPoints>
+    <Defense>10</Defense>
+    <Exp>2500</Exp>
+    <BXP>12500</BXP>
+    <RealmScore>500</RealmScore>
+    <TrackLoot />
+    <StasisImmune />
+    <Hero />
+    <Labels>ENEMY,STASISIMMUNE,BEACON_GUARDIAN</Labels>
+    <Projectile id="0">
+      <ObjectId>Deadwater Flintlock Shot</ObjectId>
+      <Damage>60</Damage>
+      <Speed>100</Speed>
+      <LifetimeMS>3000</LifetimeMS>
+      <Size>100</Size>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Bilgewater Cutlass</ObjectId>
+      <Damage>60</Damage>
+      <Speed>80</Speed>
+      <Size>100</Size>
+      <LifetimeMS>2000</LifetimeMS>
+      <MultiHit />
+    </Projectile>
+  </Object>
+  <Object id="Beacon Guardian Sprite Forest" type="0xCF0A">
+    <DisplayId>Legion Fey Guardian</DisplayId>
+    <Class>Character</Class>
+    <Enemy />
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>42</Index>
+    </AnimatedTexture>
+    <Color>0xD50065</Color>
+    <MinimapIcon piece="Miniboss" />
+    <Size>110</Size>
+    <HitSound>monster/minion_of_oryx_hit</HitSound>
+    <DeathSound>monster/minion_of_oryx_death</DeathSound>
+    <MaxHitPoints>18000</MaxHitPoints>
+    <Defense>10</Defense>
+    <Exp>2500</Exp>
+    <BXP>12500</BXP>
+    <RealmScore>500</RealmScore>
+    <TrackLoot />
+    <StasisImmune />
+    <Hero />
+    <Labels>ENEMY,STASISIMMUNE,BEACON_GUARDIAN</Labels>
+    <Projectile id="0">
+      <ObjectId>O3 Battleaxe MRot</ObjectId>
+      <Damage>80</Damage>
+      <Speed>40</Speed>
+      <LifetimeMS>3000</LifetimeMS>
+      <Acceleration>-200</Acceleration>
+      <AccelerationDelay>1000</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <Size>160</Size>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>O3 Battleaxe MRot</ObjectId>
+      <Damage>80</Damage>
+      <Speed>60</Speed>
+      <LifetimeMS>3000</LifetimeMS>
+      <Acceleration>-200</Acceleration>
+      <AccelerationDelay>1000</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <Size>160</Size>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="2">
+      <ObjectId>O3 Battleaxe MRot</ObjectId>
+      <Damage>80</Damage>
+      <Speed>80</Speed>
+      <LifetimeMS>4000</LifetimeMS>
+      <Acceleration>-200</Acceleration>
+      <AccelerationDelay>1000</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <Size>160</Size>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="3">
+      <ObjectId>O3 White Big Spinner MRot</ObjectId>
+      <Damage>40</Damage>
+      <Speed>50</Speed>
+      <LifetimeMS>8000</LifetimeMS>
+      <MultiHit />
+      <Boomerang />
+      <ArmorPiercing />
+    </Projectile>
+  </Object>
+  <Object id="Beacon Guardian Carboniferous" type="0xCF0B">
+    <DisplayId>Legion Colonel</DisplayId>
+    <Class>Character</Class>
+    <Enemy />
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>33</Index>
+    </AnimatedTexture>
+    <AltTexture id="1">
+      <AnimatedTexture>
+        <File>Rookie_16x16</File>
+        <Index>35</Index>
+      </AnimatedTexture>
+    </AltTexture>
+    <Presentation>
+      <Style id="Exalt">
+        <StyleStep altTextureId="1">SetAltTexture</StyleStep>
+      </Style>
+    </Presentation>
+    <Color>0xD50065</Color>
+    <MinimapIcon piece="Miniboss" />
+    <Size>110</Size>
+    <HitSound>monster/minion_of_oryx_hit</HitSound>
+    <DeathSound>monster/minion_of_oryx_death</DeathSound>
+    <MaxHitPoints>75000</MaxHitPoints>
+    <Defense>25</Defense>
+    <Exp>20000</Exp>
+    <BXP>100000</BXP>
+    <RealmScore>750</RealmScore>
+    <TrackLoot />
+    <HealthBarBoss />
+    <AlwaysPositiveHealth />
+    <ParalyzeImmune />
+    <PetrifyImmune />
+    <StunImmune />
+    <StasisImmune />
+    <Hero />
+    <Labels>ENEMY,STASISIMMUNE,BEACON_GUARDIAN</Labels>
+    <Projectile id="0">
+      <ObjectId>O3 Red Big Wave</ObjectId>
+      <Size>120</Size>
+      <Damage>145</Damage>
+      <Speed>5</Speed>
+      <LifetimeMS>3500</LifetimeMS>
+      <Acceleration>50</Acceleration>
+      <AccelerationDelay>200</AccelerationDelay>
+      <SpeedClamp>65</SpeedClamp>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>O3 White Wave</ObjectId>
+      <Size>110</Size>
+      <Damage>115</Damage>
+      <Speed>50</Speed>
+      <LifetimeMS>3000</LifetimeMS>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="2">
+      <ObjectId>O3 Battleaxe MRot</ObjectId>
+      <Size>150</Size>
+      <Damage>180</Damage>
+      <Speed>30</Speed>
+      <LifetimeMS>6000</LifetimeMS>
+      <MultiHit />
+      <Boomerang />
+    </Projectile>
+    <Projectile id="3">
+      <ObjectId>O3 White Big Wave</ObjectId>
+      <Size>120</Size>
+      <Damage>155</Damage>
+      <Speed>70</Speed>
+      <LifetimeMS>3000</LifetimeMS>
+      <Amplitude>0.45</Amplitude>
+      <Frequency>1</Frequency>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="4">
+      <ObjectId>O3 Exalted Spear</ObjectId>
+      <Size>100</Size>
+      <Damage>135</Damage>
+      <Speed>45</Speed>
+      <LifetimeMS>4000</LifetimeMS>
+      <MultiHit />
+    </Projectile>
+  </Object>
   <!--@exalt Object id="Beacon Guardian Carboniferous Attack Anchor" type="0xCF0C" from="beacons" sha="795c6bc7" -->
   <!--@exalt Object id="Beacon Guardian Carboniferous Patrol Point" type="0xCF0D" from="beacons" sha="e2632857" -->
   <!--@exalt Object id="Beacon Guardian Carboniferous Patrol Point Helper" type="0xCF0E" from="beacons" sha="c60aaf66" -->
   <!--@exalt Object id="Beacon Guardian Carboniferous Minion" type="0xCF0F" from="beacons" sha="a840b8d0" -->
   <!--@exalt Object id="Beacon Guardian Deep Sea Abyss" type="0xCF10" from="beacons" sha="f6602eee" -->
-  <!--@exalt Object id="Beacon Guardian Floral Escape" type="0xCF11" from="beacons" sha="bb08d246" -->
+  <Object id="Beacon Guardian Floral Escape" type="0xCF11">
+    <DisplayId>Legion Commissioner</DisplayId>
+    <Class>Character</Class>
+    <Enemy />
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>37</Index>
+    </AnimatedTexture>
+    <AltTexture id="1">
+      <Texture>
+        <File>invisible</File>
+        <Index>0</Index>
+      </Texture>
+    </AltTexture>
+    <Presentation>
+      <Style id="Visible">
+        <StyleStep altTextureId="0">SetAltTexture</StyleStep>
+      </Style>
+      <Style id="Invisible">
+        <StyleStep altTextureId="1">SetAltTexture</StyleStep>
+      </Style>
+    </Presentation>
+    <Color>0xD50065</Color>
+    <MinimapIcon piece="Miniboss" />
+    <Size>110</Size>
+    <HitSound>monster/minion_of_oryx_hit</HitSound>
+    <DeathSound>monster/minion_of_oryx_death</DeathSound>
+    <MaxHitPoints>65000</MaxHitPoints>
+    <Defense>20</Defense>
+    <Exp>20000</Exp>
+    <BXP>100000</BXP>
+    <RealmScore>750</RealmScore>
+    <TrackLoot />
+    <HealthBarBoss />
+    <StunImmune />
+    <DazedImmune />
+    <SlowImmune />
+    <ParalyzeImmune />
+    <PetrifyImmune />
+    <StasisImmune />
+    <Hero />
+    <AlwaysPositiveHealth />
+    <Labels>ENEMY,STASISIMMUNE,BEACON_GUARDIAN</Labels>
+    <Projectile id="0">
+      <ObjectId>O3 Purple Wave</ObjectId>
+      <Damage>100</Damage>
+      <Speed>30</Speed>
+      <LifetimeMS>2600</LifetimeMS>
+      <Acceleration>9999999</Acceleration>
+      <AccelerationDelay>1600</AccelerationDelay>
+      <SpeedClamp>100</SpeedClamp>
+      <Size>110</Size>
+      <MultiHit />
+      <PassesCover />
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>O3 Purple Wave</ObjectId>
+      <Damage>100</Damage>
+      <Speed>30</Speed>
+      <LifetimeMS>2600</LifetimeMS>
+      <Acceleration>9999999</Acceleration>
+      <AccelerationDelay>1400</AccelerationDelay>
+      <SpeedClamp>100</SpeedClamp>
+      <Size>110</Size>
+      <MultiHit />
+      <PassesCover />
+    </Projectile>
+    <Projectile id="2">
+      <ObjectId>O3 Purple Wave</ObjectId>
+      <Damage>100</Damage>
+      <Speed>30</Speed>
+      <LifetimeMS>2600</LifetimeMS>
+      <Acceleration>9999999</Acceleration>
+      <AccelerationDelay>1200</AccelerationDelay>
+      <SpeedClamp>100</SpeedClamp>
+      <Size>110</Size>
+      <MultiHit />
+      <PassesCover />
+    </Projectile>
+    <Projectile id="3">
+      <ObjectId>O3 Purple Wave</ObjectId>
+      <Damage>100</Damage>
+      <Speed>30</Speed>
+      <LifetimeMS>2600</LifetimeMS>
+      <Acceleration>9999999</Acceleration>
+      <AccelerationDelay>1000</AccelerationDelay>
+      <SpeedClamp>100</SpeedClamp>
+      <Size>110</Size>
+      <MultiHit />
+      <PassesCover />
+    </Projectile>
+    <Projectile id="4">
+      <ObjectId>O3 Purple Wave</ObjectId>
+      <Damage>100</Damage>
+      <Speed>30</Speed>
+      <LifetimeMS>2600</LifetimeMS>
+      <Acceleration>9999999</Acceleration>
+      <AccelerationDelay>800</AccelerationDelay>
+      <SpeedClamp>100</SpeedClamp>
+      <Size>110</Size>
+      <MultiHit />
+      <PassesCover />
+    </Projectile>
+    <Projectile id="5">
+      <ObjectId>O3 Purple Wave</ObjectId>
+      <Damage>100</Damage>
+      <Speed>30</Speed>
+      <LifetimeMS>2600</LifetimeMS>
+      <Acceleration>9999999</Acceleration>
+      <AccelerationDelay>600</AccelerationDelay>
+      <SpeedClamp>100</SpeedClamp>
+      <Size>110</Size>
+      <MultiHit />
+      <PassesCover />
+    </Projectile>
+    <Projectile id="6">
+      <ObjectId>O3 Purple Wave</ObjectId>
+      <Damage>100</Damage>
+      <Speed>30</Speed>
+      <LifetimeMS>2600</LifetimeMS>
+      <Acceleration>9999999</Acceleration>
+      <AccelerationDelay>400</AccelerationDelay>
+      <SpeedClamp>100</SpeedClamp>
+      <Size>110</Size>
+      <MultiHit />
+      <PassesCover />
+    </Projectile>
+  </Object>
   <!--@exalt Object id="Beacon Guardian Floral Escape Attack Anchor" type="0xCF12" from="beacons" sha="4d2f44db" -->
   <!--@exalt Object id="Beacon Guardian Floral Escape Teleport Point" type="0xCF13" from="beacons" sha="444fc6d2" -->
-  <!--@exalt Object id="Beacon Guardian Floral Escape Decoy" type="0xCF14" from="beacons" sha="1735bd8d" -->
-  <!--@exalt Object id="Beacon Guardian Sanguine Forest" type="0xCF15" from="beacons" sha="44e1c6f7" -->
+  <Object id="Beacon Guardian Floral Escape Decoy" type="0xCF14">
+    <DisplayId>Legion Commissioner</DisplayId>
+    <Class>Character</Class>
+    <Enemy />
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>37</Index>
+    </AnimatedTexture>
+    <Size>110</Size>
+    <HitSound>monster/minion_of_oryx_hit</HitSound>
+    <DeathSound>monster/minion_of_oryx_death</DeathSound>
+    <MaxHitPoints>65000</MaxHitPoints>
+    <Defense>20</Defense>
+    <Exp>0</Exp>
+    <SlowImmune />
+    <ParalyzeImmune />
+    <PetrifyImmune />
+    <AlwaysPositiveHealth />
+    <Projectile>
+      <ObjectId>O3 Purple Big Spike</ObjectId>
+      <Damage>100</Damage>
+      <Speed>30</Speed>
+      <LifetimeMS>2600</LifetimeMS>
+      <Acceleration>9999999</Acceleration>
+      <AccelerationDelay>1600</AccelerationDelay>
+      <SpeedClamp>100</SpeedClamp>
+      <Size>110</Size>
+      <MultiHit />
+      <PassesCover />
+    </Projectile>
+  </Object>
+  <Object id="Beacon Guardian Sanguine Forest" type="0xCF15">
+    <DisplayId>Legion Missionary</DisplayId>
+    <Class>Character</Class>
+    <Enemy />
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>34</Index>
+    </AnimatedTexture>
+    <Color>0xD50065</Color>
+    <MinimapIcon piece="Miniboss" />
+    <Size>110</Size>
+    <HitSound>monster/minion_of_oryx_hit</HitSound>
+    <DeathSound>monster/minion_of_oryx_death</DeathSound>
+    <MaxHitPoints>50000</MaxHitPoints>
+    <Defense>25</Defense>
+    <Exp>20000</Exp>
+    <BXP>100000</BXP>
+    <RealmScore>750</RealmScore>
+    <TrackLoot />
+    <HealthBarBoss />
+    <AlwaysPositiveHealth />
+    <ParalyzeImmune />
+    <PetrifyImmune />
+    <StunImmune />
+    <StasisImmune />
+    <Hero />
+    <Labels>ENEMY,STASISIMMUNE,BEACON_GUARDIAN</Labels>
+    <Projectile id="0">
+      <ObjectId>O3 Red Star SRot</ObjectId>
+      <Size>120</Size>
+      <Damage>140</Damage>
+      <Speed>50</Speed>
+      <LifetimeMS>4000</LifetimeMS>
+      <TurnRate>-90</TurnRate>
+      <MultiHit />
+      <PassesCover />
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>O3 Red Star SRot</ObjectId>
+      <Size>120</Size>
+      <Damage>140</Damage>
+      <Speed>50</Speed>
+      <LifetimeMS>4000</LifetimeMS>
+      <TurnRate>90</TurnRate>
+      <MultiHit />
+      <PassesCover />
+    </Projectile>
+    <Projectile id="2">
+      <ObjectId>O3 Red Wave</ObjectId>
+      <Size>110</Size>
+      <Damage>120</Damage>
+      <Speed>50</Speed>
+      <LifetimeMS>4000</LifetimeMS>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="3">
+      <ObjectId>O3 Red Wave</ObjectId>
+      <Size>110</Size>
+      <Damage>120</Damage>
+      <Speed>70</Speed>
+      <LifetimeMS>2860</LifetimeMS>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="4">
+      <ObjectId>O3 Red Wave</ObjectId>
+      <Size>110</Size>
+      <Damage>120</Damage>
+      <Speed>90</Speed>
+      <LifetimeMS>2222</LifetimeMS>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="5">
+      <ObjectId>O3 Purple Star SRot</ObjectId>
+      <Size>120</Size>
+      <Damage>160</Damage>
+      <Speed>50</Speed>
+      <LifetimeMS>4000</LifetimeMS>
+      <TurnRate>-90</TurnRate>
+      <MultiHit />
+      <PassesCover />
+    </Projectile>
+    <Projectile id="6">
+      <ObjectId>O3 Purple Star SRot</ObjectId>
+      <Size>120</Size>
+      <Damage>160</Damage>
+      <Speed>50</Speed>
+      <LifetimeMS>4000</LifetimeMS>
+      <TurnRate>90</TurnRate>
+      <MultiHit />
+      <PassesCover />
+    </Projectile>
+    <Projectile id="7">
+      <ObjectId>O3 Purple Wave</ObjectId>
+      <Size>110</Size>
+      <Damage>140</Damage>
+      <Speed>50</Speed>
+      <LifetimeMS>4000</LifetimeMS>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="8">
+      <ObjectId>O3 Purple Wave</ObjectId>
+      <Size>110</Size>
+      <Damage>140</Damage>
+      <Speed>70</Speed>
+      <LifetimeMS>2860</LifetimeMS>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="9">
+      <ObjectId>O3 Purple Wave</ObjectId>
+      <Size>110</Size>
+      <Damage>140</Damage>
+      <Speed>90</Speed>
+      <LifetimeMS>2222</LifetimeMS>
+      <MultiHit />
+    </Projectile>
+  </Object>
   <!--@exalt Object id="Beacon Guardian Sanguine Forest Attack Anchor" type="0xCF16" from="beacons" sha="1b5309ab" -->
   <!--@exalt Object id="Beacon Guardian Sanguine Forest Patrol Point" type="0xCF17" from="beacons" sha="76afe1c3" -->
   <!--@exalt Object id="Beacon Guardian Sanguine Forest Orb Helper" type="0xCF18" from="beacons" sha="d378da59" -->
-  <!--@exalt Object id="Beacon Guardian Sanguine Forest Light Orb" type="0xCF19" from="beacons" sha="1ef864e9" -->
-  <!--@exalt Object id="Beacon Guardian Sanguine Forest Dark Orb" type="0xCF1A" from="beacons" sha="c2ea0716" -->
-  <!--@exalt Object id="Beacon Guardian Sanguine Forest Light Beam" type="0xCF1B" from="beacons" sha="a8c12545" -->
-  <!--@exalt Object id="Beacon Guardian Sanguine Forest Dark Beam" type="0xCF1C" from="beacons" sha="3cb47d58" -->
-  <!--@exalt Object id="Beacon Guardian Runic Tundra" type="0xCF1D" from="beacons" sha="8be52f16" -->
-  <!--@exalt Object id="Beacon Guardian Runic Tundra Attack Anchor" type="0xCF1E" from="beacons" sha="84a06b19" -->
-  <Object id="Beacon Guardian Runic Tundra Portal" type="0xCF1F">
-    <DisplayId>Legion Principal Portal</DisplayId>
+  <Object id="Beacon Guardian Sanguine Forest Light Orb" type="0xCF19">
+    <DisplayId>Legion Missionary Holy Orb</DisplayId>
     <Class>Character</Class>
     <Enemy />
     <Texture>
-      <File>Rookie_16x16Stills</File>
-      <Index>6</Index>
+      <File>archbishopObjects16x16</File>
+      <Index>0x50</Index>
     </Texture>
     <Animation prob="1" period="1.6">
-      <Frame time="0.1">
+      <Frame time="0.2">
         <Texture>
-          <File>Rookie_16x16Stills</File>
-          <Index>6</Index>
+          <File>archbishopObjects16x16</File>
+          <Index>0x50</Index>
         </Texture>
       </Frame>
-      <Frame time="0.1">
+      <Frame time="0.2">
         <Texture>
-          <File>Rookie_16x16Stills</File>
-          <Index>7</Index>
+          <File>archbishopObjects16x16</File>
+          <Index>0x51</Index>
         </Texture>
       </Frame>
-      <Frame time="0.1">
+      <Frame time="0.2">
         <Texture>
-          <File>Rookie_16x16Stills</File>
-          <Index>8</Index>
+          <File>archbishopObjects16x16</File>
+          <Index>0x52</Index>
         </Texture>
       </Frame>
-      <Frame time="0.1">
+      <Frame time="0.2">
         <Texture>
-          <File>Rookie_16x16Stills</File>
-          <Index>9</Index>
+          <File>archbishopObjects16x16</File>
+          <Index>0x53</Index>
         </Texture>
       </Frame>
-      <Frame time="0.1">
+      <Frame time="0.2">
         <Texture>
-          <File>Rookie_16x16Stills</File>
-          <Index>10</Index>
+          <File>archbishopObjects16x16</File>
+          <Index>0x54</Index>
         </Texture>
       </Frame>
-      <Frame time="0.1">
+      <Frame time="0.2">
         <Texture>
-          <File>Rookie_16x16Stills</File>
-          <Index>11</Index>
+          <File>archbishopObjects16x16</File>
+          <Index>0x55</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>archbishopObjects16x16</File>
+          <Index>0x56</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>archbishopObjects16x16</File>
+          <Index>0x57</Index>
         </Texture>
       </Frame>
     </Animation>
-    <Size>50</Size>
-    <Invincible />
-    <Projectile>
-      <ObjectId>O3 Red Wave</ObjectId>
+    <HitSound>monster/sprites_hit</HitSound>
+    <DeathSound>monster/sprites_death</DeathSound>
+    <Size>90</Size>
+    <Projectile id="0">
+      <ObjectId>O3 Red Big Spike</ObjectId>
       <Size>110</Size>
-      <Speed>40</Speed>
+      <Damage>90</Damage>
+      <Speed>50</Speed>
       <LifetimeMS>4000</LifetimeMS>
-      <Acceleration>5</Acceleration>
-      <AccelerationDelay>0</AccelerationDelay>
-      <SpeedClamp>60</SpeedClamp>
-      <Damage>115</Damage>
+      <MultiHit />
     </Projectile>
+    <MaxHitPoints>12500</MaxHitPoints>
+    <Defense>5</Defense>
+    <Exp>1000</Exp>
+    <BXP>5000</BXP>
+    <StunImmune />
+    <DazedImmune />
+    <SlowImmune />
+    <ParalyzeImmune />
+    <PetrifyImmune />
+    <StasisImmune />
   </Object>
-  <Object id="Beacon Guardian Runic Tundra Big Portal" type="0xCF20">
-    <DisplayId>Legion Principal Portal</DisplayId>
+  <Object id="Beacon Guardian Sanguine Forest Dark Orb" type="0xCF1A">
+    <DisplayId>Legion Missionary Chaos Orb</DisplayId>
     <Class>Character</Class>
     <Enemy />
     <Texture>
-      <File>Rookie_24x24Stills</File>
-      <Index>29</Index>
+      <File>archbishopObjects16x16</File>
+      <Index>0x60</Index>
     </Texture>
-    <Size>50</Size>
-    <Animation period="0" prob="1">
-      <Frame time="0.1">
+    <Animation prob="1" period="1.6">
+      <Frame time="0.2">
         <Texture>
-          <File>Rookie_24x24Stills</File>
-          <Index>29</Index>
+          <File>archbishopObjects16x16</File>
+          <Index>0x60</Index>
         </Texture>
       </Frame>
-      <Frame time="0.1">
+      <Frame time="0.2">
         <Texture>
-          <File>Rookie_24x24Stills</File>
-          <Index>24</Index>
+          <File>archbishopObjects16x16</File>
+          <Index>0x61</Index>
         </Texture>
       </Frame>
-      <Frame time="0.1">
+      <Frame time="0.2">
         <Texture>
-          <File>Rookie_24x24Stills</File>
-          <Index>25</Index>
+          <File>archbishopObjects16x16</File>
+          <Index>0x62</Index>
         </Texture>
       </Frame>
-      <Frame time="0.1">
+      <Frame time="0.2">
         <Texture>
-          <File>Rookie_24x24Stills</File>
-          <Index>26</Index>
+          <File>archbishopObjects16x16</File>
+          <Index>0x63</Index>
         </Texture>
       </Frame>
-      <Frame time="0.1">
+      <Frame time="0.2">
         <Texture>
-          <File>Rookie_24x24Stills</File>
-          <Index>27</Index>
+          <File>archbishopObjects16x16</File>
+          <Index>0x64</Index>
         </Texture>
       </Frame>
-      <Frame time="0.1">
+      <Frame time="0.2">
         <Texture>
-          <File>Rookie_24x24Stills</File>
-          <Index>28</Index>
+          <File>archbishopObjects16x16</File>
+          <Index>0x65</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>archbishopObjects16x16</File>
+          <Index>0x66</Index>
+        </Texture>
+      </Frame>
+      <Frame time="0.2">
+        <Texture>
+          <File>archbishopObjects16x16</File>
+          <Index>0x67</Index>
         </Texture>
       </Frame>
     </Animation>
-    <Invincible />
+    <HitSound>monster/sprites_hit</HitSound>
+    <DeathSound>monster/sprites_death</DeathSound>
+    <Size>90</Size>
     <Projectile id="0">
-      <ObjectId>O3 Blue Wave</ObjectId>
-      <Size>125</Size>
-      <Speed>20</Speed>
-      <LifetimeMS>6000</LifetimeMS>
-      <Acceleration>5</Acceleration>
-      <AccelerationDelay>0</AccelerationDelay>
-      <SpeedClamp>40</SpeedClamp>
-      <TurnRate>75</TurnRate>
-      <Damage>125</Damage>
-      <ConditionEffect target="1" duration="4">Stasis</ConditionEffect>
+      <ObjectId>O3 Purple Big Spike</ObjectId>
+      <Size>110</Size>
+      <Damage>110</Damage>
+      <Speed>60</Speed>
+      <LifetimeMS>3080</LifetimeMS>
+      <MultiHit />
+    </Projectile>
+    <MaxHitPoints>17500</MaxHitPoints>
+    <Defense>5</Defense>
+    <Exp>1000</Exp>
+    <BXP>5000</BXP>
+    <StunImmune />
+    <DazedImmune />
+    <SlowImmune />
+    <ParalyzeImmune />
+    <PetrifyImmune />
+    <StasisImmune />
+  </Object>
+  <!--@exalt Object id="Beacon Guardian Sanguine Forest Light Beam" type="0xCF1B" from="beacons" sha="a8c12545" -->
+  <!--@exalt Object id="Beacon Guardian Sanguine Forest Dark Beam" type="0xCF1C" from="beacons" sha="3cb47d58" -->
+  <Object id="Beacon Guardian Runic Tundra" type="0xCF1D">
+    <DisplayId>Legion Principal</DisplayId>
+    <Class>Character</Class>
+    <Enemy />
+    <AnimatedTexture>
+      <File>Rookie_16x16</File>
+      <Index>47</Index>
+    </AnimatedTexture>
+    <Color>0xD50065</Color>
+    <MinimapIcon piece="Miniboss" />
+    <Size>110</Size>
+    <HitSound>monster/minion_of_oryx_hit</HitSound>
+    <DeathSound>monster/minion_of_oryx_death</DeathSound>
+    <MaxHitPoints>100000</MaxHitPoints>
+    <Defense>25</Defense>
+    <Exp>20000</Exp>
+    <BXP>100000</BXP>
+    <RealmScore>750</RealmScore>
+    <TrackLoot />
+    <HealthBarBoss />
+    <ParalyzeImmune />
+    <PetrifyImmune />
+    <StasisImmune />
+    <AlwaysPositiveHealth />
+    <Hero />
+    <Labels>ENEMY,STASISIMMUNE,BEACON_GUARDIAN</Labels>
+    <Projectile id="0">
+      <ObjectId>O3 Red Magic MRot</ObjectId>
+      <Damage>115</Damage>
+      <Speed>100</Speed>
+      <LifetimeMS>3500</LifetimeMS>
+      <Acceleration>-1000000</Acceleration>
+      <AccelerationDelay>500</AccelerationDelay>
+      <SpeedClamp>50</SpeedClamp>
+      <Size>110</Size>
+      <MultiHit />
+      <PassesCover />
     </Projectile>
     <Projectile id="1">
-      <ObjectId>O3 Blue Big Spinner SRot</ObjectId>
-      <Size>185</Size>
-      <Speed>25</Speed>
-      <LifetimeMS>6000</LifetimeMS>
-      <Damage>150</Damage>
-      <ConditionEffect duration="4">Quiet</ConditionEffect>
+      <ObjectId>O3 Purple Magic MRot</ObjectId>
+      <Damage>65</Damage>
+      <Speed>100</Speed>
+      <LifetimeMS>6100</LifetimeMS>
+      <Acceleration>-1000000</Acceleration>
+      <AccelerationDelay>250</AccelerationDelay>
+      <SpeedClamp>30</SpeedClamp>
+      <Size>110</Size>
+      <MultiHit />
+      <PassesCover />
+      <ArmorPiercing />
     </Projectile>
   </Object>
+  <!--@exalt Object id="Beacon Guardian Runic Tundra Attack Anchor" type="0xCF1E" from="beacons" sha="84a06b19" -->
+  <!--@exalt Object id="Beacon Guardian Runic Tundra Portal" type="0xCF1F" from="beacons" sha="1e0d5e65" -->
+  <!--@exalt Object id="Beacon Guardian Runic Tundra Big Portal" type="0xCF20" from="beacons" sha="63e5dc76" -->
   <!--@exalt Object id="Beacon Guardian Runic Tundra Invul Helper" type="0xCF21" from="beacons" sha="e9889f48" -->
   <!--@exalt Object id="Accursed Villager Arrow" type="0x82d0" from="theShattersObjects" sha="9205df4b" -->
   <!--@exalt Object id="Bilgewater Cutlass" type="0xb5bf" from="deadwaterDocksObjects" sha="48e0f757" -->
@@ -269,4 +1157,4 @@
   <!--@exalt Object id="Villager Gold Dagger" type="0x81ec" from="theShattersObjects" sha="d6ba8c21" -->
   <!--@exalt Object id="Villager Silver Dagger" type="0x81ea" from="theShattersObjects" sha="083aaeb0" -->
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->

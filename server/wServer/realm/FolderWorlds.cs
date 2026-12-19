@@ -51,7 +51,7 @@ namespace wServer.realm
             { "Hidden Interregnum", None }, { "Kitchen", None }, { "Lair of Draconis", None }, { "Lair of Shaitan", None },
             { "Legacy Heroic Abyss of Demons", None }, { "Legacy Heroic Undead Lair", None }, { "Legacy Shatters", None },
             { "Moonlight Village", None }, { "Oryx Mania Sanctuary", None }, { "Oryx's Castle", None }, { "Oryx's Chamber", None },
-            { "Oryx's Sanctuary", None }, { "Pet Yard", None }, { "Puppet Master's Encore", None }, { "Secluded Thicket", None },
+            { "Oryx's Sanctuary", None }, { "Pet Yard", None }, { "Puppet Master's Encore", None }, { "Secluded Thicket", None }, { "Spectral Penitentiary", None },
             { "The Crawling Depths", None }, { "The Inner Workings", None }, { "The Machine", None }, { "The Shatters", None },
             { "The Tavern", None }, { "The Void", None }, { "Tomb of the Ancients", None }, { "Treasure Room", None }, { "Wine Cellar", None }
         };
@@ -602,4 +602,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

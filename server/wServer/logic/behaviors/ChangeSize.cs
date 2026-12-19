@@ -7,11 +7,13 @@ namespace wServer.logic.behaviors
 
         private readonly int rate;
         private readonly int target;
+        private readonly int periodMs;
 
-        public ChangeSize(int rate, int target)
+        public ChangeSize(int rate, int target, int periodMs = 150)
         {
             this.rate = rate;
             this.target = target;
+            this.periodMs = periodMs;
         }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
@@ -33,11 +35,11 @@ namespace wServer.logic.behaviors
                         host.Size = target;
                     host.UpdateCount++;
                 }
-                cool = Cooldown.Rearm(cool, 150, time);
+                cool = Cooldown.Rearm(cool, periodMs, time);
             }
 
             state = cool;
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

@@ -50,6 +50,8 @@ namespace wServer.realm.entities
             Name = client.Account.Name;
             AccountId = client.Account.AccountId;
             AccountLevel = client.Account.AccountLevel;
+            LoadAccountXp(client.Account.AccountXp);
+            TutorialStage = client.Account.TutorialStage;
 
             Name = client.Account.Name;
             Level = client.Character.Level;
@@ -333,6 +335,7 @@ namespace wServer.realm.entities
             stats[StatsType.NameChosen] = StatBox.Int(NameChosen ? 1 : 0);
             stats[StatsType.BloodRitual] = StatBox.Int(BloodRitualLevel);
             stats[StatsType.AccountLevel] = StatBox.Int(AccountLevel);
+            stats[StatsType.AccountXp] = StatBox.Int((int)Math.Min(AccountXp, int.MaxValue));
             ExportExaltationStats(stats);
             ExportTitleStats(stats);
             stats[StatsType.Texture1] = StatBox.Int(Texture1);
@@ -985,4 +988,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

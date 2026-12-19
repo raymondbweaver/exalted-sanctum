@@ -78,6 +78,7 @@ namespace wServer.realm.worlds
                     wmap = Json2Wmap.Convert(manager, File.ReadAllText(path));
                     biomes = ReadBiomes(Path.ChangeExtension(path, ".biomes.json"));
                     decor = ReadDecor(Path.ChangeExtension(path, ".decor.json"));
+                    ReadWinter(path);
                     picks = null;
                     loadedName = name;
                     log.InfoFormat("Realm map {0} read and converted in {1} ms", path, watch.ElapsedMilliseconds);
@@ -147,4 +148,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

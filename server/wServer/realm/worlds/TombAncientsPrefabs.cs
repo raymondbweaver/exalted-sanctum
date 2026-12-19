@@ -2208,7 +2208,61 @@ namespace wServer.realm.worlds
                 },
                 Doors = new[] { new Door { Side = 'N', Along = 11 }, new Door { Side = 'W', Along = 5 } },
             },
+            new Piece
+            {
+                Name = "w3.1", Kind = Kind.Boss, Width = 37, Height = 37, CaptureX = 57, CaptureY = 163,
+                SpawnX = 18, SpawnY = 23,
+                Rows = new[]
+                {
+                    "qqqqm,.,.....,.########...qqq.,.mqqqq",
+                    "qqqqm,..............m....qqq....mqqqq",
+                    "qqqqmm,.............,m..qqqq...mmqqqq",
+                    "qqqqqm......s.......mm..qqq....mqqqqq",
+                    "mmmq###m........,.,..mmqq,...m###qmmm",
+                    "..mm# #mmmmmmmmmmmmmmmmmmmmmmm# #mm..",
+                    "...q###mqqqqqqqqqqqqqqqqqqqqqm###....",
+                    "....mmmqqqqqqqqqqqqqqqqqqqqqqqmmm....",
+                    ".....mqqqqqqqqqqqqqqqqqqqqqqqqqm.....",
+                    ".....mqqq,,.qqqqq...qqqqq...qqqm.,...",
+                    ".....mqqq,#.....,...qqq.mm#.qqqm.....",
+                    ".....mqqqqqq,......qqq,,mm..qqqm.....",
+                    "..,..mqqqqqqq.....qqqq.,.mmqqqqm....,",
+                    ".....mqqqq.qqq....qqq,....mqqqqm,....",
+                    ".....mqqqq..qqqq..qqq.....mqqqqm.,..#",
+                    "#....mqqqq...qqqqqqq.......qqqqmqqqq#",
+                    "#....mqqqq....qqqqqqqqqqqqqqqqqmqqqq#",
+                    "#....mqqqq.....,qqqqqqqqqqqqqqqmq...#",
+                    "#....mqqqqm...,qqqqqq......qqqqm....#",
+                    "#....mqqqqm...qqqqqqq......qqqqm....#",
+                    "#....mqqqqmmqqqqqqqqq......qqqqm....#",
+                    "#.,.,mqqqqmqqqqq.,qq,......qqqqmm,..#",
+                    "#....mqqqqqqqq....qq.......qqqqm,....",
+                    "....,mqqqqqmqmm...qqq..,...qqqqmmm...",
+                    ".....mqqqqqqmmmm...qq.,....qqqqm.mm..",
+                    ".,...mqqqq,..mmmm..qq.......qqqm..m..",
+                    ".....mqqqq#...mmmm.qqq....#.qqqm..mm.",
+                    ".....mqqq,,.qqqqqqqqqqqqq...qqqm.,.m.",
+                    ".....mqqqqqqqqqqqqqqqqqqqqqqqqqm...mm",
+                    "....mmmqqqqqqqqqqqqqqqqqqqqqqqmmm..mm",
+                    "...q###mqqqqqqqqqqqqqqqqqqqqqm###...m",
+                    "..mm# #mmmmmmmmmmmmmmmmmmmmmmm# #mm.m",
+                    "mmmq###m....,.......mmqq...,.m###qmmm",
+                    "qqqqqm...............mmq..,....mqqqqq",
+                    "qqqqmm...............mqqq,.....mmqqqq",
+                    "qqqqm.................qqs.......mqqqq",
+                    "qqqqm.........#  #####mqq.......mqqqq",
+                },
+                Things = new[]
+                {
+                    new Thing { Name = "Tomb Support Statue", X = 13.50, Y = 23.50 },
+                    new Thing { Name = "Tomb Attacker Statue", X = 14.50, Y = 13.50 },
+                    new Thing { Name = "Tomb Portal of Cowardice", X = 18.50, Y = 9.50 },
+                    new Thing { Name = "Tomb Boss Anchor", X = 18.50, Y = 18.50 },
+                    new Thing { Name = "Tomb Defender Statue", X = 24.50, Y = 18.50 },
+                },
+                Doors = new[] { new Door { Side = 'N', Along = 2 }, new Door { Side = 'N', Along = 28 }, new Door { Side = 'S', Along = 15 } },
+            },
         };
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

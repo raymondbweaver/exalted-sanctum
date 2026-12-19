@@ -289,6 +289,7 @@ namespace wServer.realm.entities
                 }
                 fames.Killed(enemy, killer, slotId);
                 FillMeters(enemy, exp);
+                AccountXpKilled(enemy);
                 return CheckLevelUp();
             }
             catch (Exception e)
@@ -299,4 +300,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

@@ -27,9 +27,9 @@
     <Compile Include="..\terrain\Vector2.cs" Link="Vector2.cs" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="realm\worlds\Kitchen.wmap" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\kitchen.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\NexusLimbo.wmap" WithCulture="false" />
-    <EmbeddedResource Include="realm\worlds\Tutorial.wmap" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\tutorial.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\world1.wmap" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\tomb1.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\tomb2.jm" WithCulture="false" />
@@ -44,7 +44,7 @@
     <EmbeddedResource Include="realm\worlds\chamber_infested.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\cellar_infested.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\vault.jm" WithCulture="false" />
-    <EmbeddedResource Include="realm\worlds\petyard.jm" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\petyard1.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\petyard2.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\petyard3.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\petyard4.jm" WithCulture="false" />
@@ -67,8 +67,12 @@
     <EmbeddedResource Include="realm\worlds\innerworkings.chatter.txt" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\kogbold.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\kogbold-solo.jm" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\kogbold-a1.jm" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\kogbold-a2.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\kogbold.show.txt" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\kogbold-solo.show.txt" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\kogbold-a1.show.txt" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\kogbold-a2.show.txt" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\lairofdraconis.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\oryxmaniasanctuary.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\oryxmaniatreasure.jm" WithCulture="false" />
@@ -89,8 +93,15 @@
     <EmbeddedResource Include="realm\worlds\winternexus.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\grandbazaar.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\cnidarianreef.jm" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\hightechterror.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\crawlingdepths.jm" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\crystalcavern.jm" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\crystalcavern2.jm" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\spectralpenitentiary.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\icecitadel.jm" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\icetomb.jm" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\icetomb.fight.txt" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\santaworkshop.jm" WithCulture="false" />
   </ItemGroup>
   <ItemGroup>
     <None Include="log4net.config" CopyToOutputDirectory="PreserveNewest" />

@@ -109,6 +109,9 @@ namespace ExaltedSanctum.Game
         }
         private const float FrameEdge = 2f;
 
+        internal static bool KeptOnEdge(string piece) { return piece == "Beacon" || piece.StartsWith("Ghost", System.StringComparison.Ordinal); }
+        public int EdgeIconsDrawn { get; private set; }
+
         private bool DrawIcon(WorldObject o, Rect panel, float cx, float cy, float s)
         {
             Vector2 at;
@@ -132,7 +135,8 @@ namespace ExaltedSanctum.Game
             bool outside = Mathf.Abs(px - panel.center.x) > hw || Mathf.Abs(py - panel.center.y) > hh;
             if (outside)
             {
-                if (o.Info.MiniIcon != "Beacon" && !keepInView && !o.Info.Encounter) return true;
+                if (!KeptOnEdge(o.Info.MiniIcon) && !keepInView && !o.Info.Encounter) return true;
+                EdgeIconsDrawn++;
                 float dx = px - panel.center.x, dy = py - panel.center.y;
                 float k = Mathf.Min(hw / Mathf.Max(0.001f, Mathf.Abs(dx)), hh / Mathf.Max(0.001f, Mathf.Abs(dy)));
                 px = panel.center.x + dx * k; py = panel.center.y + dy * k;
@@ -351,6 +355,7 @@ namespace ExaltedSanctum.Game
             hits.Clear();
             if (!pinned) beaconHit = null;
             int beaconIcons = 0;
+            EdgeIconsDrawn = 0;
             var mouse = Sidebar.LocalMouse;
             foreach (var o in world.Players)
             {
@@ -437,4 +442,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

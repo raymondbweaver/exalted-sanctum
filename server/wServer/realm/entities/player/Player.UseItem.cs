@@ -129,6 +129,7 @@ namespace wServer.realm.entities
                 ResendSlots(this);
                 return;
             }
+            if (abilitySlot) pos = CastAim(ActivatesOf(item, slot), pos);
             createdForSlot = null;
             chestUseContainer = container;
             bool use = Activate(time, item, itemData, slot, pos);
@@ -1136,6 +1137,13 @@ namespace wServer.realm.entities
                                 success = false;
                                 break;
                             }
+                            string offSeason = wServer.networking.handlers.UsePortalPacketHandler.SeasonRefusal(objType, Manager);
+                            if (offSeason != null)
+                            {
+                                SendError(offSeason);
+                                success = false;
+                                break;
+                            }
                             string tooClose = wServer.networking.handlers.UsePortalPacketHandler.KeyRefusal(this);
                             if (tooClose != null)
                             {
@@ -1417,4 +1425,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

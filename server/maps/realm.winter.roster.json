@@ -1,0 +1,54 @@
+{
+ "about": "The Eternal Frost roster: every kind's share, and the tiles of snow per enemy.",
+ "tiles": 99,
+ "enemies": [
+  [
+   "RSM Chill Snowman God",
+   0.1129
+  ],
+  [
+   "RSM Cold Snowman God",
+   0.1129
+  ],
+  [
+   "RSM Cool Snowman God",
+   0.1129
+  ],
+  [
+   "RSM Frost Snowman God",
+   0.1129
+  ],
+  [
+   "RSM Icy Snowman God",
+   0.1129
+  ],
+  [
+   "Oryxmas Clown",
+   0.0903
+  ],
+  [
+   "Oryxmas Presents Golem",
+   0.0903
+  ],
+  [
+   "Oryxmas Reindeer",
+   0.0903
+  ],
+  [
+   "Oryxmas Susuwatari",
+   0.0903
+  ],
+  [
+   "Oryxmas Archer Enemy",
+   0.0564
+  ],
+  [
+   "Eternal Frost Present Misc",
+   0.009
+  ],
+  [
+   "RSM Snowman Body Generator",
+   0.009
+  ]
+ ]
+}

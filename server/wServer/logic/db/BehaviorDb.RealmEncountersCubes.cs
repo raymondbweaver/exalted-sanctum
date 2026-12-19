@@ -112,6 +112,10 @@ namespace wServer.logic
                         OneHp(125000),
                         new DeitySpawn("Deity Overseer", 40, 6, 12000, near: 0, far: 3.5, initial: 6),
                         new DeitySpawn("Deity Defender", 25, 4, 6000, near: 1, far: 2),
+                        new State("Arrive",
+                            new ConditionalEffect(ConditionEffectIndex.Invincible),
+                            new TimedTransition(3200, "Calm")
+                            ),
                         new State("Calm",
                             new Prioritize(new StayCloseToSpawn(0.047, 1, true), new Wander(0.047)),
                             new FlashRepeat(0xFF0019, 0.2, 5, 7000),
@@ -224,4 +228,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

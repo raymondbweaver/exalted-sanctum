@@ -442,7 +442,32 @@ namespace wServer.realm.worlds
                 "Tomb Bomb Trap|19.50,156.50",
                 "Active Sarcophagus|16.50,29.50",
             },
+            new[]
+            {
+                "Tomb Support Statue|70.50,186.50",
+                "Tomb Attacker Statue|71.50,176.50",
+                "Tomb Portal of Cowardice|75.50,172.50",
+                "Tomb Boss Anchor|75.50,181.50",
+                "Tomb Defender Statue|81.50,181.50",
+                "Active Sarcophagus|173.50,112.50",
+                "Active Sarcophagus|51.50,70.50",
+                "Active Sarcophagus|213.50,63.50",
+                "Bloated Mummy|82.01,128.58",
+                "Lion Archer|77.90,145.24",
+                "Lion Archer|92.40,147.83",
+                "Jackal Priest|81.44,138.39",
+                "Tomb Bomb Trap Switch|88.50,140.50",
+                "Eagle Sentry|81.38,145.39",
+                "Bloated Mummy|94.50,134.50",
+                "Tomb Frost Turret|98.50,147.50",
+                "Tomb Bomb Trap|94.50,140.50",
+                "Tomb Bomb Trap|91.50,146.50",
+                "Tomb Bomb Trap|85.50,146.50",
+                "Tomb Bomb Trap|83.50,140.50",
+                "Tomb Bomb Trap|85.50,135.50",
+                "Tomb Bomb Trap|92.50,133.50",
+            },
         };
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

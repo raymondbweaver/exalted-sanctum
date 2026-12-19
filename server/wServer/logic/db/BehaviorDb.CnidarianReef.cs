@@ -46,6 +46,12 @@ namespace wServer.logic
                     new ReefOrbit(2.7, 7.2),
                     centreShot()
                     ),
+                new State("inBfirst", Kids(
+                    new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                    new ReefOrbit(2.7, 2.2),
+                    pink ? new ReefBurst(once: true) : null,
+                    new TimedTransition(2000, "inB"))
+                    ),
                 new State("inB",
                     new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                     new ReefOrbit(2.7, 2.2)
@@ -122,10 +128,10 @@ namespace wServer.logic
                     new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                     new ReefFlashOff(),
                     new ReefOrder("settle"),
-                    new TimedTransition(2200, "p2")
+                    new RandomTransition(2200, "p2A", "p2Bfirst")
                     ),
                 new State("p2",
-                    new HpLessTransition(0.58, "p2end"),
+                    new HpLessTransition(0.56, "p2end"),
                     new ReefLightning(),
                     new State("p2A",
                         new Flash(0xB200FF, 1.5, 10),
@@ -136,6 +142,15 @@ namespace wServer.logic
                         ReefAimed(4, 3, 30, 3000),
                         new ReefPinkRing(2000),
                         new TimedTransition(7650, "p2B")
+                        ),
+                    new State("p2Bfirst",
+                        new Flash(0xB2FFFF, 1.5, 10),
+                        new ReefOrder("inBfirst"),
+                        new State("p2Binv", new ConditionalEffect(ConditionEffectIndex.Invulnerable), new TimedTransition(1000, "p2Bon")),
+                        new State("p2Bon"),
+                        ReefAimed(2, 3, 10, 1000),
+                        new ReefPeachBomb(2.0, 2000),
+                        new TimedTransition(7650, "p2A2")
                         ),
                     new State("p2B",
                         new Flash(0xB2FFFF, 1.5, 10),
@@ -216,7 +231,7 @@ namespace wServer.logic
                     new State("p6on"),
                     new Follow(EncoreSpeed(2.5), 30, 0),
                     ReefAimed(2, 4, 15, 1000),
-                    new ReefLightning(continuous: true),
+                    new ReefLightning(once: true, chance: 1.0 / 3),
                     new ReefPeachBomb(3.0, 1600),
                     new HpLessTransition(0.07, "dying")
                     ),
@@ -244,6 +259,7 @@ namespace wServer.logic
                     new TierLoot(10, ItemType.Armor, 0.1),
                     new TierLoot(11, ItemType.Armor, 0.05),
                     new TierLoot(5, ItemType.Ring, 0.05),
+                    new TierLoot(5, ItemType.Ability, 0.05),
                     new ItemLoot("Wine Cellar Incantation", 0.01),
                     new ItemLoot("Shield Rune", 0.02),
                     new ItemLoot("Jellyhead Trickster Skin", 0.005),
@@ -251,9 +267,9 @@ namespace wServer.logic
                     new ItemLoot("Cnidaria Rod", 0.01)
                 )
             )
-            .Init("CR Blue Cnidarian", ReefMinion(() => new Shoot(2, 1, projectileIndex: 1, coolDown: 400), () => new ReefShootCentre(1, 1, 0, 400), false),
+            .Init("CR Blue Cnidarian", ReefMinion(() => new Shoot(2, 1, projectileIndex: 1, coolDown: 1000), () => new ReefShootCentre(1, 1, 0, 600), false),
                 ReefMinionLoot())
-            .Init("CR Green Cnidarian", ReefMinion(() => new Shoot(2, 1, projectileIndex: 1, coolDown: 800), () => new ReefShootCentre(1, 1, 0, 800), false),
+            .Init("CR Green Cnidarian", ReefMinion(() => new Shoot(2, 1, projectileIndex: 1, coolDown: 1600), () => new ReefShootCentre(1, 1, 0, 800), false),
                 ReefMinionLoot())
             .Init("CR Pink Cnidarian", ReefMinion(() => new Shoot(3, 2, 10, 1, coolDown: 1000), () => new ReefShootCentre(1, 2, 10, 1000), true),
                 ReefMinionLoot())
@@ -279,4 +295,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

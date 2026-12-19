@@ -36,10 +36,10 @@ namespace wServer.realm.commands
             player.SendInfo("KOGBOLD speed=" + w.Speed.ToString(CultureInfo.InvariantCulture)
                 + " machine=" + (w.MachineDead ? "dead" : m != null ? m.HP + "/" + m.MaxHP : "none")
                 + " gate=" + (w.GateOpen ? "open" : "shut")
-                + " door=" + (w.DoorShut ? "shut" : "open")
-                + " stage=" + w.StageName + " laps=" + w.Laps + " draw=" + w.ProtocolList
+                + " door=" + (w.DoorShut ? "shut" : "open") + " walkway=" + (w.WalkwayVented ? "vents" : "floor")
+                + " stage=" + w.StageName + " segment=" + w.SegmentName + " laps=" + w.Laps + " stale=" + w.StaleHelpers + " draw=" + w.ProtocolList
                 + " core=" + core + " name=" + (c != null && c.Name != null && c.Name.Length > 0 ? c.Name.Replace(' ', '_') : "-")
-                + " gens=" + w.GeneratorsAlive + " vents=" + w.VentTiles
+                + " gens=" + w.GeneratorsAlive + " shielded=" + w.GeneratorsShielded + " vents=" + w.VentTiles + " band=" + w.ActiveNear.ToString("0", CultureInfo.InvariantCulture)
                 + " layout=" + w.Layout() + " fits=" + w.Fits() + " bare=" + w.BareSpawns()
                 + (args != null && args.Contains("reach") ? " reach=" + w.Reach() : ""));
             return true;
@@ -47,4 +47,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

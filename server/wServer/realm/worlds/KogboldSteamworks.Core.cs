@@ -12,26 +12,42 @@ namespace wServer.realm.worlds
     {
         internal const int InnerLeft = 110, InnerTop = 170, InnerRight = 152, InnerBottom = 212;
         internal const int WakeVulnerableMs = 600, HitToLineMs = 2020, LineToWindupMs = 1210;
-        internal const int DoorX = 153, DoorTop = 189, DoorBottom = 193, DoorMs = 23690;
+        internal const int DoorX = 153, DoorTop = 189, DoorBottom = 193, DoorMs = 14300;
+        internal const int WalkwayLeft = 148, WalkwayRight = 152;
 
         private static readonly string[][] Tiers =
         {
-            new[] { "pushapart", "semispiral" }, new[] { "crush", "minefield", "sawblade" }, new[] { "fury", "storm", "riptear" }
+            new[] { "pushapart", "semispiral", "scatter" }, new[] { "crush", "minefield", "sawblade" }, new[] { "fury", "storm", "riptear" }
         };
-        internal static readonly string[] AllProtocols = { "windup", "pushapart", "semispiral", "crush", "minefield", "sawblade", "fury", "storm", "riptear" };
+        internal static readonly string[] AllProtocols = { "windup", "pushapart", "semispiral", "scatter", "crush", "minefield", "sawblade", "fury", "storm", "riptear" };
         private static readonly string[] Stages = { "t90", "t70", "t48", "t33", "t17", "death" };
         private static readonly double[] SlotMarks = { 0.90, 0.70, 0.48, 0.33, 0.17, 0 };
         private static readonly Dictionary<string, string> ProtocolLines = new Dictionary<string, string>
         {
             { "windup", "...Initiate defense protocol: Windup" }, { "pushapart", "Running defense protocol: Push Apart" },
-            { "semispiral", "Running defense protocol: Semi-Spiral" }, { "crush", "Running Enforcer protocol: Crush Them" },
+            { "semispiral", "Running defense protocol: Semi-Spiral" }, { "scatter", "Running defense protocol: Scatter" },
+            { "crush", "Running Enforcer protocol: Crush Them" },
             { "minefield", "Running Enforcer protocol: Minefield" }, { "sawblade", "Running Enforcer protocol: Sawblade" },
             { "fury", "Running Extermination protocol: Draconic Fury" }, { "storm", "Running Extermination protocol: Energy Storm" },
             { "riptear", "Running Extermination protocol: Rip and Tear" }
         };
-        private static readonly string[] PartyRun = { "windup", "pushapart", "crush", "sawblade", "fury", "storm" };
-        private static readonly string[] SoloRun = { "windup", "semispiral", "minefield", "crush", "riptear", "fury" };
-        private static readonly HashSet<string> FromSolo = new HashSet<string> { "windup", "semispiral", "minefield", "crush", "riptear", "fury" };
+        private static readonly Dictionary<string, string> ProtocolKeys = new Dictionary<string, string>
+        {
+            { "windup", "windup.solo" }, { "pushapart", "pushapart" }, { "semispiral", "semispiral.solo" }, { "scatter", "scatter.a1" },
+            { "crush", "crush.solo" }, { "minefield", "minefield.solo" }, { "sawblade", "sawblade" }, { "fury", "fury.solo" },
+            { "storm", "storm" }, { "riptear", "riptear.solo" }
+        };
+        private static readonly Dictionary<string, string[]> StageRuns = new Dictionary<string, string[]>
+        {
+            { "", new[] { "windup", "pushapart", "crush", "sawblade", "fury", "storm" } },
+            { ".solo", new[] { "windup", "semispiral", "minefield", "crush", "riptear", "fury" } },
+            { ".a1", new[] { "windup", "scatter", "crush", "sawblade", "riptear", "fury" } },
+            { ".a2", new[] { "windup", "pushapart", "sawblade", "crush", "fury", "storm" } }
+        };
+        private static readonly Dictionary<string, string[]> StageKept = new Dictionary<string, string[]>
+        {
+            { ".a1", new[] { "t70" } }, { ".a2", new[] { "t48" } }
+        };
         private static readonly Dictionary<string, int> LoopMs = new Dictionary<string, int>
         {
             { "windup", 30200 }, { "semispiral", 36300 }, { "minefield", 45450 }, { "crush", 48420 }, { "riptear", 14560 }, { "fury", 18000 }
@@ -61,12 +77,19 @@ namespace wServer.realm.worlds
             {
                 string p = Protocols[i];
                 order[2 * i] = p;
-                keys[2 * i] = FromSolo.Contains(p) ? p + ".solo" : p;
+                keys[2 * i] = ProtocolKeys[p];
                 string next = i < 5 ? Protocols[i + 1] : null;
-                int solo = (SoloRun[i] == p ? 2 : 0) + (i < 5 && SoloRun[i + 1] == next ? 1 : 0);
-                int party = (PartyRun[i] == p ? 2 : 0) + (i < 5 && PartyRun[i + 1] == next ? 1 : 0);
+                string best = "";
+                int bestScore = -1;
+                foreach (var run in StageRuns)
+                {
+                    string[] kept;
+                    if (StageKept.TryGetValue(run.Key, out kept) && !kept.Contains(Stages[i])) continue;
+                    int score = (run.Value[i] == p ? 2 : 0) + (i < 5 && run.Value[i + 1] == next ? 1 : 0);
+                    if (score > bestScore) { best = run.Key; bestScore = score; }
+                }
                 order[2 * i + 1] = Stages[i];
-                keys[2 * i + 1] = solo > party ? Stages[i] + ".solo" : Stages[i];
+                keys[2 * i + 1] = Stages[i] + best;
             }
         }
 
@@ -75,12 +98,68 @@ namespace wServer.realm.worlds
             public char Kind;
             public int Ms;
             public string[] F;
+            public Ev Next;
+        }
+
+        private const int GlideMs = 450;
+
+        private sealed class Glide
+        {
+            public float X0, Y0, X1, Y1;
+            public double T0, T1;
+        }
+
+        private readonly Dictionary<Entity, Glide> glides = new Dictionary<Entity, Glide>();
+
+        private static float[] MoveTo(Ev ev)
+        {
+            int at = ev.Kind == 'M' ? 0 : 1;
+            return new[] { F(ev.F[at]), F(ev.F[at + 1]) };
+        }
+
+        private static string Mover(Ev ev) { return ev.Kind == 'M' ? "C" : ev.F[0]; }
+
+        private static void LinkMoves(Segment seg)
+        {
+            var last = new Dictionary<string, Ev>();
+            foreach (var ev in seg.Events)
+            {
+                if (ev.Kind == 'S' || ev.Kind == 'R') { last.Remove(ev.F[0]); continue; }
+                if (ev.Kind != 'M' && ev.Kind != 'H') continue;
+                string who = Mover(ev);
+                Ev prev;
+                if (last.TryGetValue(who, out prev) && ev.Ms - prev.Ms <= GlideMs) prev.Next = ev;
+                last[who] = ev;
+            }
+        }
+
+        private void StartGlide(Entity e, Ev ev)
+        {
+            if (ev.Next == null) { glides.Remove(e); return; }
+            var to = MoveTo(ev.Next);
+            glides[e] = new Glide { X0 = e.X, Y0 = e.Y, X1 = to[0], Y1 = to[1], T0 = ev.Ms, T1 = ev.Next.Ms };
+        }
+
+        private void StepGlides()
+        {
+            if (glides.Count == 0) return;
+            foreach (var kv in glides.ToArray())
+            {
+                var e = kv.Key;
+                var g = kv.Value;
+                if (e.Owner != this) { glides.Remove(e); continue; }
+                double f = g.T1 > g.T0 ? Math.Max(0, Math.Min(1, (stageClock - g.T0) / (g.T1 - g.T0))) : 1;
+                e.Move((float)(g.X0 + (g.X1 - g.X0) * f), (float)(g.Y0 + (g.Y1 - g.Y0) * f));
+                e.UpdateCount++;
+                if (f >= 1) glides.Remove(e);
+            }
         }
 
         private sealed class Segment
         {
             public string Name;
             public int Length;
+            public string Group;
             public readonly List<Ev> Floor = new List<Ev>();
             public readonly List<Ev> Events = new List<Ev>();
         }
@@ -95,7 +174,7 @@ namespace wServer.realm.worlds
                 if (show != null) return show;
                 var all = new Dictionary<string, Segment>();
                 Segment seg = null;
-                foreach (var res in new[] { "wServer.realm.worlds.kogbold.show.txt", "wServer.realm.worlds.kogbold-solo.show.txt" })
+                foreach (var res in new[] { "kogbold", "kogbold-solo", "kogbold-a1", "kogbold-a2" }.Select(n => "wServer.realm.worlds." + n + ".show.txt"))
                 {
                     using (var s = typeof(KogboldSteamworks).Assembly.GetManifestResourceStream(res))
                     using (var r = new System.IO.StreamReader(s))
@@ -107,19 +186,23 @@ namespace wServer.realm.worlds
                             if (line[0] == '#')
                             {
                                 var h = line.Substring(1).Trim().Split(' ');
-                                seg = new Segment { Name = h[0], Length = int.Parse(h[1]) };
+                                seg = new Segment { Name = h[0], Length = int.Parse(h[1]), Group = h.Length > 2 ? h[2] : null };
                                 all[seg.Name] = seg;
                                 continue;
                             }
                             char kind = line[0];
-                            int keep = kind == 'S' ? 6 : kind == 'F' ? 4 : kind == 'T' ? 4 : kind == 'L' || kind == 'N' ? 2 : kind == 'A' ? 7 : 99;
+                            int keep = kind == 'S' ? 6 : kind == 'F' || kind == 'Q' ? 4 : kind == 'T' || kind == 'W' ? 4 : kind == 'L' || kind == 'N' ? 2 : kind == 'A' ? 7 : 99;
                             var parts = line.Substring(2).Split(new[] { ' ' }, keep);
                             var ev = new Ev { Kind = kind, Ms = int.Parse(parts[0]), F = parts.Skip(1).ToArray() };
-                            (kind == 'F' ? seg.Floor : seg.Events).Add(ev);
+                            (kind == 'F' || kind == 'Q' ? seg.Floor : seg.Events).Add(ev);
                         }
                     }
                 }
-                foreach (var g in all.Values) g.Events.Sort((a, b) => a.Ms.CompareTo(b.Ms));
+                foreach (var g in all.Values)
+                {
+                    g.Events.Sort((a, b) => a.Ms.CompareTo(b.Ms));
+                    LinkMoves(g);
+                }
                 return show = all;
             }
         }
@@ -134,6 +217,7 @@ namespace wServer.realm.worlds
         private bool protocolSaid;
         private readonly Dictionary<int, Entity> helpers = new Dictionary<int, Entity>();
         private readonly List<Entity> generators = new List<Entity>();
+        private readonly Dictionary<Entity, double> shieldUntil = new Dictionary<Entity, double>();
         private double fightAt = -1;
         internal bool DoorShut { get; private set; }
         private double generatorsGoneAt = -1;
@@ -141,6 +225,8 @@ namespace wServer.realm.worlds
         internal Entity Core { get { return core; } }
         internal string StageName { get { return stage < 0 ? (core == null ? "none" : wokeAt < 0 ? "asleep" : "waking") : finished ? "done" : order[stage]; } }
         internal int GeneratorsAlive { get { return generators.Count(g => g.Owner == this); } }
+        internal int GeneratorsShielded { get { return generators.Count(g => g.Owner == this && g.HasConditionEffect(ConditionEffects.Invulnerable)); } }
+        internal bool WalkwayVented { get { return walkwayAt >= 0; } }
         internal int Laps { get { return lap; } }
 
         private void AddCore()
@@ -153,6 +239,8 @@ namespace wServer.realm.worlds
         }
 
         internal string ProtocolList { get { return string.Join(",", Protocols); } }
+
+        internal string SegmentName { get { return keys == null || stage < 0 || finished ? "-" : keys[stage]; } }
 
         internal bool SetProtocols(string[] six)
         {
@@ -202,11 +290,19 @@ namespace wServer.realm.worlds
                 }
                 return;
             }
-            if (!DoorShut && Clock >= fightAt + DoorMs) Door(true);
+            if (!DoorShut)
+            {
+                if (Clock >= fightAt + DoorMs)
+                {
+                    Walkway();
+                    Door(true);
+                }
+            }
             var seg = Show()[keys[stage]];
             stageClock += time.thisTickTimes * Speed;
             while (nextEvent < seg.Events.Count && seg.Events[nextEvent].Ms <= stageClock)
                 Play(seg.Events[nextEvent++], time);
+            StepGlides();
             Guard(seg, time);
             if (finished) return;
             if (stageClock >= seg.Length) Next(time);
@@ -228,6 +324,12 @@ namespace wServer.realm.worlds
                 Hold(core, ConditionEffectIndex.Armored, false);
                 return;
             }
+            foreach (var kv in shieldUntil.ToArray())
+                if (kv.Key.Owner != this || Clock >= kv.Value)
+                {
+                    if (kv.Key.Owner == this) Hold(kv.Key, ConditionEffectIndex.Invulnerable, false);
+                    shieldUntil.Remove(kv.Key);
+                }
             double mark = SlotMarks[stage / 2];
             c.HpFloor = Math.Max(1, (int)Math.Ceiling(mark * c.MaxHP));
             bool shielded = generators.Any(g => g.Owner == this);
@@ -261,6 +363,12 @@ namespace wServer.realm.worlds
             if (!passed && LoopMs.ContainsKey(name))
             {
                 stageClock -= LoopMs[name];
+                glides.Clear();
+                foreach (var h in helpers.Where(h => !(h.Value is Enemy)).ToArray())
+                {
+                    Remove(h.Value);
+                    helpers.Remove(h.Key);
+                }
                 var events = Show()[keys[stage]].Events;
                 nextEvent = 0;
                 while (nextEvent < events.Count && events[nextEvent].Ms < stageClock) nextEvent++;
@@ -270,6 +378,7 @@ namespace wServer.realm.worlds
             if (!passed)
             {
                 ClearHelpers(true);
+                glides.Clear();
                 stageClock = 0;
                 nextEvent = 0;
                 lap++;
@@ -288,6 +397,8 @@ namespace wServer.realm.worlds
         {
             ClearHelpers(false);
             generators.Clear();
+            shieldUntil.Clear();
+            glides.Clear();
             generatorsGoneAt = -1;
             if (order == null) Lay();
             stage = index;
@@ -303,7 +414,11 @@ namespace wServer.realm.worlds
 
         private void ApplyFloor(Segment seg)
         {
-            foreach (var ev in seg.Floor) SetGround(int.Parse(ev.F[0]), int.Parse(ev.F[1]), Ground(ev.F[2]));
+            foreach (var ev in seg.Floor)
+            {
+                if (ev.Kind == 'Q') SetFloor(int.Parse(ev.F[0]), int.Parse(ev.F[1]), ev.F[2], seg.Group);
+                else SetGround(int.Parse(ev.F[0]), int.Parse(ev.F[1]), Ground(ev.F[2]));
+            }
         }
 
         private ushort Ground(string name)
@@ -320,6 +435,17 @@ namespace wServer.realm.worlds
                 Remove(h.Value);
                 helpers.Remove(h.Key);
             }
+        }
+
+        private double walkwayAt = -1;
+
+        private void Walkway()
+        {
+            walkwayAt = Clock;
+            ushort vent = Ground("KSW Steam Vent Active");
+            for (int x = WalkwayLeft; x <= WalkwayRight; x++)
+                for (int y = DoorTop; y <= DoorBottom; y++)
+                    SetGround(x, y, vent);
         }
 
         private void Door(bool shut)
@@ -384,9 +510,13 @@ namespace wServer.realm.worlds
                 case 'M':
                     core.Move(F(f[0]), F(f[1]));
                     core.UpdateCount++;
+                    StartGlide(core, ev);
                     break;
                 case 'T':
                     SetGround(int.Parse(f[0]), int.Parse(f[1]), Ground(f[2]));
+                    break;
+                case 'W':
+                    SetFloor(int.Parse(f[0]), int.Parse(f[1]), f[2], Show()[keys[stage]].Group);
                     break;
                 case 'S':
                 {
@@ -405,17 +535,18 @@ namespace wServer.realm.worlds
                     if (generator)
                     {
                         generators.Add(e);
-                        e.ApplyConditionEffect(new ConditionEffect
-                        {
-                            Effect = ConditionEffectIndex.Invulnerable, DurationMS = (int)((order[stage] == "windup" ? 12850 : 6840) / Speed)
-                        });
+                        Hold(e, ConditionEffectIndex.Invulnerable, true);
+                        shieldUntil[e] = Clock + (order[stage] == "windup" ? 12850 : 6840) / Speed;
                     }
                     break;
                 }
                 case 'H':
                 {
                     var e = Actor(f[0]);
-                    if (e != null && !generators.Contains(e)) e.Move(F(f[1]), F(f[2]));
+                    if (e == null || generators.Contains(e)) break;
+                    e.Move(F(f[1]), F(f[2]));
+                    e.UpdateCount++;
+                    StartGlide(e, ev);
                     break;
                 }
                 case 'Z':
@@ -475,4 +606,4 @@ namespace wServer.realm.worlds
 
     }
 }
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

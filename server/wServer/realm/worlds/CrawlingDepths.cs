@@ -48,6 +48,13 @@ namespace wServer.realm.worlds
 
         internal string Webbed = Sacs[new Random().Next(Sacs.Length)];
 
+        internal bool SacsSwapped = new Random().Next(2) == 0;
+
+        internal int SacSpot(int i)
+        {
+            return SacsSwapped && (i == 1 || i == 3) ? 4 - i : i;
+        }
+
         internal const float ArenaReach = 20f, ArenaBand = 40f;
 
         protected override float ActiveReach
@@ -84,11 +91,15 @@ namespace wServer.realm.worlds
                 FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
                 foreach (var t in things)
                     if (t.Colour >= 0) AddEgg((float)t.X, (float)t.Y, t.Colour, t.Size);
-                    else Add(t.Name, (float)t.X, (float)t.Y);
+                    else
+                    {
+                        var e = Add(t.Name, (float)t.X, (float)t.Y);
+                        if (t.Size > 0) e.Size = t.Size;
+                    }
             }
             foreach (var s in CrawlingDepthsSpots.Gate) Add("Spider Web Wall", s[0] + ShiftX, s[1] + ShiftY);
             for (int i = 0; i < Sacs.Length; i++)
-                Add(Sacs[i], CrawlingDepthsMapGenerator.WalkSacSpots[i][0] + ShiftX, CrawlingDepthsMapGenerator.WalkSacSpots[i][1] + ShiftY)
+                Add(Sacs[i], CrawlingDepthsMapGenerator.WalkSacSpots[SacSpot(i)][0] + ShiftX, CrawlingDepthsMapGenerator.WalkSacSpots[SacSpot(i)][1] + ShiftY)
                     .ApplyConditionEffect(new ConditionEffect { Effect = ConditionEffectIndex.Invulnerable, DurationMS = -1 });
             Add(Boss, BossX, BossY);
             Add("Portal of Cowardice", ArriveX, ArriveY);
@@ -139,4 +150,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

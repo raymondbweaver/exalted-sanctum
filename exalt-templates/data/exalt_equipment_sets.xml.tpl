@@ -126,8 +126,28 @@
   <!--@exalt EquipmentSet id="Swamp Hermit Druid Set" type="0xe08a" from="equipmentsets" sha="ce8d2fc5" -->
   <!--@exalt EquipmentSet id="Extra Dimensional Druid Set" type="0xe08b" from="equipmentsets" sha="bc586c84" -->
   <!--@exalt EquipmentSet id="Timekeeper Mystic" type="0xFE1F" from="equipmentsets" sha="f5cebf0e" -->
-  <!--@exalt EquipmentSet id="Heirlooms" type="0xe089" from="equipmentsets" sha="33cc7a41" -->
+  <EquipmentSet type="0xe089" id="Heirlooms">
+    <Setpiece slot="0" itemtype="0xbcc2">Equipment</Setpiece>
+    <Setpiece slot="0" itemtype="0xbcc3">Equipment</Setpiece>
+    <Setpiece slot="0" itemtype="0xbcc4">Equipment</Setpiece>
+    <Setpiece slot="1" itemtype="0xbefa">Equipment</Setpiece>
+    <Setpiece slot="2" itemtype="0xbbf8">Equipment</Setpiece>
+    <Setpiece slot="2" itemtype="0xbcc5">Equipment</Setpiece>
+    <Setpiece slot="3" itemtype="0xbcc1">Equipment</Setpiece>
+    <ActivateOnEquipAll stat="MAXHP" amount="-250">IncrementStat</ActivateOnEquipAll>
+    <ActivateOnEquipAll stat="MAXMP" amount="-150">IncrementStat</ActivateOnEquipAll>
+    <ActivateOnEquipAll stat="DEF" amount="-20">IncrementStat</ActivateOnEquipAll>
+    <ActivateOnEquipAll stat="SPD" amount="-20">IncrementStat</ActivateOnEquipAll>
+    <ActivateOnEquip3 stat="MAXHP" amount="-250">IncrementStat</ActivateOnEquip3>
+    <ActivateOnEquip3 stat="MAXMP" amount="-150">IncrementStat</ActivateOnEquip3>
+    <ActivateOnEquip3 stat="VIT" amount="-20">IncrementStat</ActivateOnEquip3>
+    <ActivateOnEquip3 stat="WIS" amount="-20">IncrementStat</ActivateOnEquip3>
+    <ActivateOnEquip2 stat="MAXHP" amount="-250">IncrementStat</ActivateOnEquip2>
+    <ActivateOnEquip2 stat="MAXMP" amount="-150">IncrementStat</ActivateOnEquip2>
+    <ActivateOnEquip2 stat="ATT" amount="-20">IncrementStat</ActivateOnEquip2>
+    <ActivateOnEquip2 stat="DEX" amount="-20">IncrementStat</ActivateOnEquip2>
+  </EquipmentSet>
   <!--@exalt EquipmentSet id="Sweettreats Set" type="0xF92F" from="equipmentsets" sha="542a1845" -->
   <!--@exalt EquipmentSet id="Skeletosaur Druid Set" type="0xF990" from="equipmentsets" sha="75035816" -->
 </EquipmentSets>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->

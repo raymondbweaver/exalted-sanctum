@@ -327,33 +327,39 @@ namespace wServer.logic.behaviors
 
     internal class ArachnaJoin : Behavior
     {
-        private readonly string name;
-        private readonly int ms;
-        private readonly float x, y;
+        private readonly string[] names;
+        private readonly int[] ms;
+        private readonly float[] xs, ys;
 
         public ArachnaJoin(string name, int ms, double x, double y)
+            : this(new[] { name }, new[] { ms }, new[] { x }, new[] { y })
         {
-            this.name = name;
+        }
+
+        public ArachnaJoin(string[] names, int[] ms, double[] xs, double[] ys)
+        {
+            this.names = names;
             this.ms = ms;
-            this.x = (float)x;
-            this.y = (float)y;
+            this.xs = xs.Select(v => (float)v).ToArray();
+            this.ys = ys.Select(v => (float)v).ToArray();
         }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            state = ms;
+            int k = Arachna.Rand.Next(names.Length);
+            state = new[] { k, ms[k] };
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
-            if (state == null || host.Owner == null) return;
-            int left = (int)state - time.thisTickTimes;
-            state = left;
-            if (left > 0) return;
+            var s = state as int[];
+            if (s == null || host.Owner == null) return;
+            s[1] -= time.thisTickTimes;
+            if (s[1] > 0) return;
             state = null;
-            var e = Entity.Resolve(host.Manager, name);
+            var e = Entity.Resolve(host.Manager, names[s[0]]);
             var cd = host.Owner as CrawlingDepths;
-            e.Move(x + (cd?.ShiftX ?? 0), y + (cd?.ShiftY ?? 0));
+            e.Move(xs[s[0]] + (cd?.ShiftX ?? 0), ys[s[0]] + (cd?.ShiftY ?? 0));
             host.Owner.EnterWorld(e);
         }
     }
@@ -380,10 +386,10 @@ namespace wServer.logic.behaviors
                 int count;
                 switch (host.PresentationStyle)
                 {
-                    case "SetAlt1": sac = "Grey"; spider = "Crawling Grey Spider"; count = 2; break;
-                    case "SetAlt2": sac = "Spotted"; spider = "Crawling Grey Spotted Spider"; count = 1; break;
-                    case "SetAlt3": sac = "Green"; spider = "Crawling Green Spider"; count = 2; break;
-                    case "SetAlt4": sac = "Red"; spider = "Crawling Red Spotted Spider"; count = 2; break;
+                    case "SetAlt1": sac = "Grey"; spider = "Crawling Grey Spider"; count = 1 + Arachna.Rand.Next(2); break;
+                    case "SetAlt2": sac = "Spotted"; spider = "Crawling Grey Spotted Spider"; count = 1 + Arachna.Rand.Next(2); break;
+                    case "SetAlt3": sac = "Green"; spider = "Crawling Green Spider"; count = 1 + Arachna.Rand.Next(2); break;
+                    case "SetAlt4": sac = "Red"; spider = "Crawling Red Spotted Spider"; count = 1 + Arachna.Rand.Next(2); break;
                     default: sac = "Blue"; spider = "Crawling Spider Hatchling"; count = 3 + Arachna.Rand.Next(3); break;
                 }
                 Spawn(host, "Crawling Spider Broken Sac " + sac);
@@ -403,7 +409,7 @@ namespace wServer.logic.behaviors
 
     internal class GlowingEggBreak : Behavior
     {
-        internal const double HatchlingChance = 0.1;
+        internal const double HatchlingChance = 3 / 62.0;
 
         protected internal override void Resolve(State parent)
         {
@@ -412,7 +418,7 @@ namespace wServer.logic.behaviors
                 var host = e.Host;
                 if (host.Owner == null) return;
                 string id = host.ObjectDesc.ObjectId;
-                Spawn(host, "Crawling Spider Broken Sac Yellow" + (id.EndsWith(" 2") ? " 2" : id.EndsWith(" 3") ? " 3" : ""));
+                Spawn(host, "Crawling Spider Broken Sac Yellow" + (id.EndsWith(" 2") ? " 3" : id.EndsWith(" 3") ? " 2" : ""));
                 if (Arachna.Rand.NextDouble() < HatchlingChance) Spawn(host, "Crawling Spider Hatchling");
             };
         }
@@ -451,4 +457,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

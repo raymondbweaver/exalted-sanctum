@@ -243,6 +243,13 @@ namespace ExaltedSanctum.Protocol
         public override void Write(PacketWriter w) { w.Write(Visible); w.Write(Icon); }
     }
 
+    public sealed class ViewRadiusPacket : ClientPacket
+    {
+        public byte Radius;
+        public override PacketId Id { get { return PacketId.ViewRadius; } }
+        public override void Write(PacketWriter w) { w.Write(Radius); }
+    }
+
     public sealed class DashStartPacket : ClientPacket
     {
         public int Time;
@@ -1259,6 +1266,7 @@ namespace ExaltedSanctum.Protocol
             { PacketId.QuestFetchResponse, () => new QuestFetchResponsePacket() },
             { PacketId.QuestRedeemResponse, () => new QuestRedeemResponsePacket() },
             { PacketId.LoginCalendar, () => new LoginCalendarPacket() },
+            { PacketId.AccountLevelRewardResult, () => new AccountLevelRewardResultPacket() },
             { PacketId.CustomizeResult, () => new CustomizeResultPacket() },
             { PacketId.EntranceResult, () => new EntranceResultPacket() },
             { PacketId.InvitedToParty, () => new InvitedToPartyPacket() },
@@ -1282,4 +1290,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

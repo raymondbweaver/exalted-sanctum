@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using wServer.logic.behaviors;
+using wServer.logic.loot;
 using wServer.logic.transitions;
 using wServer.networking.svrPackets;
 using wServer.realm;
@@ -438,6 +439,119 @@ namespace wServer.logic
                 );
         }
 
+        private class GrizzlyZaps : HeroesShooter, IShootsProjectiles
+        {
+            private readonly int[] ids;
+            private readonly double[] offsets;
+            private readonly double range;
+            private readonly int period, offset;
+
+            public GrizzlyZaps(int[] ids, double[] offsets, double range, int period, int offset = 0)
+            {
+                this.ids = ids;
+                this.offsets = offsets;
+                this.range = range;
+                this.period = period;
+                this.offset = offset;
+            }
+
+            public IEnumerable<int> ProjectileIds { get { return ids; } }
+
+            protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
+            {
+                state = offset;
+            }
+
+            protected override void TickCore(Entity host, RealmTime time, ref object state)
+            {
+                int cool = (int) state - time.thisTickTimes;
+                if (cool <= 0 && host.Owner != null)
+                {
+                    Entity player = host.GetNearestEntity(range, null);
+                    if (player == null || host.HasConditionEffect(ConditionEffects.Stunned)) cool = 0;
+                    else
+                    {
+                        double aim = Math.Atan2(player.Y - host.Y, player.X - host.X);
+                        for (int i = 0; i < ids.Length; i++)
+                        {
+                            ProjectileDesc desc = host.ObjectDesc.ProjectileById(ids[i]);
+                            if (desc == null) continue;
+                            double a = aim + offsets[i] * Math.PI / 180;
+                            int dmg = Enemy.ScaleShot(host, Random.Next(desc.MinDamage, desc.MaxDamage));
+                            for (int line = -1; line <= 1; line++)
+                                DazedVolley.Send(host, desc, dmg, time, new Position
+                                {
+                                    X = host.X + (float) (0.35 * line * -Math.Sin(a)), Y = host.Y + (float) (0.35 * line * Math.Cos(a))
+                                }, a, 0, 1);
+                        }
+                        cool += period;
+                    }
+                }
+                state = cool;
+            }
+        }
+
+        private class GrizzlyBoulders : Behavior
+        {
+            private readonly int flightMs, effectMs;
+            private readonly float radius;
+            private readonly ConditionEffectIndex effect;
+
+            public GrizzlyBoulders(int flightMs, double radius, ConditionEffectIndex effect = ConditionEffectIndex.Nothing, int effectMs = 0)
+            {
+                this.flightMs = flightMs;
+                this.radius = (float) radius;
+                this.effect = effect;
+                this.effectMs = effectMs;
+            }
+
+            protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
+            {
+                state = 0;
+            }
+
+            protected override void TickCore(Entity host, RealmTime time, ref object state)
+            {
+                int cool = (int) state - time.thisTickTimes;
+                World w = host.Owner;
+                if (cool <= 0 && w != null)
+                {
+                    cool += 1400;
+                    var far = new List<Entity>();
+                    foreach (Entity p in host.GetNearestEntities(16, null))
+                        if (p.Dist(host) >= 8) far.Add(p);
+                    if (far.Count > 0 && !host.HasConditionEffect(ConditionEffects.Stunned))
+                    {
+                        Entity target = far[Random.Next(far.Count)];
+                        var at = new Position { X = target.X, Y = target.Y };
+                        w.BroadcastPacket(new ShowEffectPacket
+                        {
+                            EffectType = EffectType.Throw, Color = new ARGB(0xff005e3d), TargetId = host.Id,
+                            PosA = at, PosB = new Position { X = host.X, Y = host.Y }, Duration = flightMs / 1000f
+                        }, null);
+                        Entity thrower = host;
+                        int ms = effectMs;
+                        ConditionEffectIndex eff = effect;
+                        float r = radius;
+                        w.Timers.Add(new WorldTimer(flightMs, (world, t) =>
+                        {
+                            world.BroadcastPacket(new AOEPacket
+                            {
+                                Position = at, Radius = r, Damage = 80, Effects = eff, EffectDuration = ms / 1000f,
+                                OriginType = thrower.ObjectType, ArmorPierce = true
+                            }, null);
+                            world.FoesAOE(at, r, p =>
+                            {
+                                p.Damage(80, thrower, true);
+                                if (ms > 0) (p as Entity)?.ApplyConditionEffect(new ConditionEffect { Effect = eff, DurationMS = ms });
+                            });
+                        }));
+                    }
+                }
+                state = cool;
+            }
+        }
+
         private _ RealmHeroesMega2Bosses = () => Behav()
             .Init("Maiden of the Sea",
                 new State(
@@ -779,7 +893,87 @@ namespace wServer.logic
                 new State(
                     new ConditionalEffect(ConditionEffectIndex.Invulnerable)
                     )
+            )
+
+            .Init("Monstrous Grizzly",
+                new State(
+                    new SpawnOnDeath("Ice Citadel Portal", PortalHero),
+                    new State("Sleeping",
+                        new ConditionalEffect(ConditionEffectIndex.Invincible),
+                        new PlayerWithinTransition(10, "Spreads")
+                        ),
+                    new State("Awake",
+                        new HpLessTransition(0.22, "Rage"),
+                        new State("Spreads",
+                            new Prioritize(new StayCloseToSpawn(0.6, 22, true), new Follow(0.6, 15, 1)),
+                            new Shoot(12, 3, 23, 2, coolDown: 1200),
+                            new Shoot(12, 4, 23, 2, coolDown: 1200, coolDownOffset: 600),
+                            new GrizzlyZaps(new[] { 0, 1 }, new[] { -70.0, 70.0 }, 9, 600, 1000),
+                            new GrizzlyBoulders(1000, 3.5),
+                            new TimedTransition(8040, "Boomerangs"),
+                            new State("Spreads armored",
+                                new ConditionalEffect(ConditionEffectIndex.Armored),
+                                new TimedTransition(4020, "Spreads open")
+                                ),
+                            new State("Spreads open")
+                            ),
+                        new State("Boomerangs",
+                            new Prioritize(new StayCloseToSpawn(0.9, 22, true), new Follow(0.9, 15, 1)),
+                            new HeroesBurst(new[] { 3 }, 4, 90, period: 1200, range: 12),
+                            new HeroesBurst(new[] { 2 }, 6, 60, period: 1200, offset: 600, range: 12),
+                            new TimedTransition(8040, "Slashes"),
+                            new State("Boomerangs armored",
+                                new ConditionalEffect(ConditionEffectIndex.Armored),
+                                new TimedTransition(4020, "Boomerangs open")
+                                ),
+                            new State("Boomerangs open")
+                            ),
+                        new State("Slashes",
+                            new Prioritize(new StayCloseToSpawn(0.45, 22, true), new Follow(0.45, 15, 1)),
+                            new Shoot(12, 8, 35, 2, angleOffset: 180, coolDown: 800),
+                            new Shoot(12, 9, 35, 2, angleOffset: 180, coolDown: 800, coolDownOffset: 400),
+                            new GrizzlyZaps(new[] { 1 }, new[] { 35.0 }, 9, 800),
+                            new GrizzlyZaps(new[] { 0 }, new[] { -35.0 }, 9, 800, 400),
+                            new GrizzlyBoulders(800, 3.0, ConditionEffectIndex.Dazed, 2500),
+                            new TimedTransition(8040, "Spreads"),
+                            new State("Slashes armored",
+                                new ConditionalEffect(ConditionEffectIndex.Armored),
+                                new TimedTransition(4020, "Slashes open")
+                                ),
+                            new State("Slashes open")
+                            )
+                        ),
+                    new State("Rage",
+                        new Flash(0xFF0000, 0.6, 999999),
+                        new Prioritize(new StayCloseToSpawn(0.41, 22, true), new Follow(0.41, 15, 1)),
+                        new HeroesBurst(new[] { 3 }, 6, 60, volleys: 10, gapMs: 400, turn: 25, period: 4000, range: 12),
+                        new HeroesBurst(new[] { 2 }, 3, 12, period: 800, offset: 200, range: 12, groups: new[] { 0.0, 90, 180, 270 }, aimed: true),
+                        new GrizzlyZaps(new[] { 0, 1 }, new[] { -35.0, 35.0 }, 9, 600),
+                        new GrizzlyBoulders(800, 3.0, ConditionEffectIndex.Dazed, 2500),
+                        new State("Rage shield",
+                            new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                            new TimedTransition(3000, "Rage open")
+                            ),
+                        new State("Rage open")
+                        )
+                    ),
+                new Threshold(0.0001,
+                    new TierLoot(9, ItemType.Weapon, 0.04),
+                    new TierLoot(4, ItemType.Ability, 0.04),
+                    new TierLoot(4, ItemType.Ring, 0.02),
+                    new TierLoot(10, ItemType.Weapon, 0.02),
+                    new TierLoot(11, ItemType.Weapon, 0.05),
+                    new TierLoot(5, ItemType.Ability, 0.02),
+                    new TierLoot(9, ItemType.Armor, 0.03),
+                    new TierLoot(10, ItemType.Armor, 0.02),
+                    new TierLoot(11, ItemType.Armor, 0.045),
+                    new TierLoot(5, ItemType.Ring, 0.02),
+                    new ItemLoot("Wine Cellar Incantation", 0.002),
+                    new ItemLoot("Potion of Mana", 0.1),
+                    new ItemLoot("Potion of Defense", 0.05),
+                    new ItemLoot("Potion of Wisdom", 0.05),
+                    new ItemLoot("Runes of Knowledge", 0.0005))
             );
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

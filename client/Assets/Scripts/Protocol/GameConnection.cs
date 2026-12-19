@@ -290,8 +290,15 @@ namespace ExaltedSanctum.Protocol
             }
             var ex = q.Item as Exception;
             if (ex != null) throw new System.IO.IOException("Connection lost: " + ex.Message, ex);
+#if !UNITY_5_3_OR_NEWER
+            if (BotViewRadius > 0 && q.Item is CreateSuccessPacket) Send(new ViewRadiusPacket { Radius = BotViewRadius });
+#endif
             return (ServerPacket)q.Item;
         }
+
+#if !UNITY_5_3_OR_NEWER
+        public static byte BotViewRadius;
+#endif
 
         private ServerPacket PollPumped()
         {
@@ -466,4 +473,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

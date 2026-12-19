@@ -42,6 +42,7 @@ namespace wServer.realm.terrain
         RealmRunicTundra,
         RealmDeepSeaAbyss,
         RealmFloralEscape,
+        RealmEternalFrost,
     }
 
     public struct WmapTile
@@ -432,4 +433,4 @@ namespace wServer.realm.terrain
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

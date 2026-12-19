@@ -3,7 +3,7 @@ namespace wServer.realm.worlds
 {
     public static class HeroicUndeadLairPrefabs
     {
-        public static readonly int[] HallLengths = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5 };
+        public static readonly int[] HallLengths = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6 };
 
         public static readonly RoomPrefab Room1 = new RoomPrefab
         {
@@ -4072,9 +4072,258 @@ namespace wServer.realm.worlds
             }
         };
 
+        public static readonly RoomPrefab Room76 = new RoomPrefab
+        {
+            Name = "Room76",
+            Capture = "hudlmega",
+            CaptureX = 83,
+            CaptureY = 93,
+            SpotX = 10,
+            SpotY = 10,
+            Cells = new[]
+            {
+                "|",
+                "Space|HUDL Normal Wall",
+                "Space|HUDL Glow Wall",
+                "Space|HUDL Accent Wall",
+                "HUDL Normal Tile|",
+                "HUDL Split Tile|",
+                "HUDL Normal Tile|UDL Skull",
+                "Space|HUDL Ghost Wall",
+                "HUDL Normal Tile|Lair Mummy",
+                "Space|HUDL King Wall",
+                "HUDL Normal Tile|Lair Mummy King",
+                "HUDL Normal Tile|Lair Mummy Pharaoh",
+                "Space|HUDL Skull Wall",
+                "HUDL Normal Tile|UDL Living Skeleton Trigger",
+                "Space|HUDL Bat Wall",
+            },
+            Rows = new[]
+            {
+                ".........AAAAAAA....",
+                "...BACAAAADDDDDAA...",
+                ".AACEDDDDDDDDDDDCAA.",
+                ".ADDDDDDDDDDDDDDEDA.",
+                "AADDDDDDDDDDDDDDDDAA",
+                "ADDDDDDDDDDDDDDDDDDC",
+                "CDDFDDDDDDDDDDDDDFDA",
+                "ADDDDDABADDABADDDDDA",
+                "GDDDDDABADDABADDDDDA",
+                "ADDDDDDDDDDDDDDDDDDA",
+                "AEDDDDDDDDDDDDDDDDDA",
+                "ADDDHDDDDDDDDEDDDDDI",
+                "ADJJDKABADDABADDDDDA",
+                "ADDDDDABADDABADDDDDA",
+                "ADKKJDDDDDEDDDDEDDDA",
+                "LDDDDDDDDDDDDEDDDDDA",
+                "ACDHDMDDDDEDDEDDDDAC",
+                ".BDDFEDDDDDDDDEDDDA.",
+                ".AANDDEDDDDEDDEDBAA.",
+                "...AAAAADDDDDACAA...",
+                ".......AAAAAAA......",
+            }
+        };
+
+        public static readonly RoomPrefab Room77 = new RoomPrefab
+        {
+            Name = "Room77",
+            Capture = "hudlmega",
+            CaptureX = 87,
+            CaptureY = 45,
+            SpotX = 9,
+            SpotY = 10,
+            Cells = new[]
+            {
+                "|",
+                "Space|HUDL Normal Wall",
+                "Space|HUDL Accent Wall",
+                "Space|HUDL King Wall",
+                "HUDL Normal Tile|",
+                "HUDL Split Tile|",
+                "Space|HUDL Glow Wall",
+                "HUDL Normal Tile|Lair Reaper",
+                "HUDL Normal Tile|HUDL Wraith",
+                "HUDL Normal Tile|HUDL Silence Trap",
+                "HUDL Normal Tile|Lair Vampire King",
+                "HUDL Normal Tile|HUDL Burst Trap",
+                "HUDL Normal Tile|Lair Vampire",
+                "HUDL Normal Tile|UDL Candle",
+            },
+            Rows = new[]
+            {
+                "...AAAAAAA.........",
+                "ABCADDDDDAABABABAB.",
+                "ADDDDDDDDDDDDDDDDA.",
+                "ADDEDDDDDDDDDDDDDA.",
+                "ADDDDDDDDDDDDDDDDB.",
+                "BDDDDDDDDDDDDEDDDA.",
+                "ADDDDDDDDDDDDDDDDA.",
+                "CDDDDDDDDDDDDDDDDF.",
+                "BDDDDDDDDDDDDDDDDB.",
+                "FDDDDEEDDDDDDDDDDB.",
+                "ADDDDDDGDDDDDDDDDAA",
+                "ADDDDHDDGDDDDDDDDEA",
+                "ADDDDIDJGJDDKDDDDDA",
+                "ADDDDDDDLDDDDDDDDDA",
+                "ADDDDDDDDDDDDDDDDDA",
+                "BDDDDDDDDEDDDDDDDDA",
+                "ADDDDDDDDDDDDDDDEAA",
+                "BDDDDDDDDDMDDDDDDB.",
+                "BDDDDDDDDDDDDDDDMA.",
+                "ABBAFABAAAAAAAAAAA.",
+            }
+        };
+
+        public static readonly RoomPrefab Room78 = new RoomPrefab
+        {
+            Name = "Room78",
+            Capture = "hudlmega",
+            CaptureX = 89,
+            CaptureY = 74,
+            SpotX = 9,
+            SpotY = 9,
+            Cells = new[]
+            {
+                "|",
+                "Space|HUDL Accent Wall",
+                "Space|HUDL Normal Wall",
+                "HUDL Normal Tile|HUDL Skeletal Magistrate",
+                "HUDL Normal Tile|",
+                "HUDL Normal Tile|Lair Skeleton",
+                "HUDL Normal Tile|Lair Skeleton King",
+                "HUDL Normal Tile|UDL Arrow",
+                "HUDL Normal Tile|Lair Skeleton Veteran",
+                "HUDL Split Tile|",
+                "HUDL Normal Tile|Lair Skeleton Swordsman",
+                "HUDL Normal Tile|UDL Big Skull",
+                "HUDL Normal Tile|UDL Double Candle",
+                "Space|HUDL Glow Wall",
+                "HUDL Normal Tile|Lair Skeleton Mage",
+            },
+            Rows = new[]
+            {
+                "ABBBBBBBBABBBBBBB.",
+                "ACDDDEDDDDDDDDDDA.",
+                "ADEFDGDDDDDDDDDDBB",
+                "BDHDDDDDIDDDDDDDDB",
+                "BDDDDDDDDDDDDDDDDB",
+                "BDDDDDDIDDDDDDDDIB",
+                "BDJDDGDDIDDDDDDDDB",
+                "ADDKDDHDDIDDDDDIIB",
+                "BDDIDDDDDDDDDDDDBB",
+                "ADDDDDDDDDDIGDDDA.",
+                "BDDDDIDDLDDLDDDDB.",
+                "ADDDDDDDDDDDDDDDA.",
+                "BDDDDDDDDDDIDDDDB.",
+                "ADDDDDDDDDDDDDDDB.",
+                "MDIDDDDDDDDDDDDDA.",
+                "ADDDDDDDDDDNDDDDB.",
+                "BBBBDDDDIBBBBBABA.",
+                "...BBBBBBB........",
+            }
+        };
+
+        public static readonly RoomPrefab Room79 = new RoomPrefab
+        {
+            Name = "Room79",
+            Capture = "hudlmega",
+            CaptureX = 109,
+            CaptureY = 51,
+            SpotX = 8,
+            SpotY = 8,
+            Cells = new[]
+            {
+                "|",
+                "Space|HUDL Normal Wall",
+                "Space|HUDL Accent Wall",
+                "Space|HUDL Glow Wall",
+                "Space|HUDL Bat Wall",
+                "HUDL Normal Tile|",
+                "HUDL Split Tile|",
+                "HUDL Normal Tile|UDL Double Candle",
+                "HUDL Normal Tile|HUDL Burst Trap",
+                "HUDL Normal Tile|HUDL Boomerang Trap",
+                "HUDL Normal Tile|Lair Ghost Bat",
+                "HUDL Normal Tile|HUDL Giant Bat",
+                "Space|HUDL Skull Wall",
+                "HUDL Normal Tile|Lair Brown Bat",
+                "HUDL Normal Tile|UDL Big Candle 3",
+                "Space|HUDL Ghost Wall",
+            },
+            Rows = new[]
+            {
+                "........AAAAAAA.",
+                ".ABBACADAEEEEEAA",
+                ".AEEEEEEEEEEEEFA",
+                ".AEEEEEFEEEEEEEA",
+                "AAEEGEEEEEEEEFEA",
+                "AEEEEEEEEGEEEEEA",
+                "AEFEEEFEEEEEEEEA",
+                "AEEEEEEEHEIEEEAA",
+                "AEFEJEEEEEEEEEA.",
+                "AEEEEEEEEEEEEEA.",
+                "AAEJKFEEEEEEEEC.",
+                ".LEMEMEEFEEEEEB.",
+                ".BEEENEEEEEEEEA.",
+                ".BEEEEEMEEEEEEA.",
+                ".COAAAAAEEEEEAA.",
+                ".......AAAAAAA..",
+            }
+        };
+
+        public static readonly RoomPrefab Room80 = new RoomPrefab
+        {
+            Name = "Room80",
+            Capture = "hudlmega",
+            CaptureX = 109,
+            CaptureY = 69,
+            SpotX = 8,
+            SpotY = 9,
+            Cells = new[]
+            {
+                "|",
+                "Space|HUDL Normal Wall",
+                "Space|HUDL Accent Wall",
+                "Space|HUDL Skull Wall",
+                "HUDL Normal Tile|",
+                "HUDL Split Tile|",
+                "HUDL Normal Tile|UDL Double Candle",
+                "Space|HUDL Glow Wall",
+                "HUDL Normal Tile|UDL Skull",
+                "Space|HUDL King Wall",
+                "HUDL Normal Tile|UDL Arrow",
+                "HUDL Normal Tile|Lair Mummy King",
+                "HUDL Normal Tile|HUDL Hulking Mummy",
+                "HUDL Normal Tile|Lair Mummy",
+                "HUDL Normal Tile|HUDL Burst Trap",
+            },
+            Rows = new[]
+            {
+                ".......AAAAAAA...",
+                ".AABAACADDDDDAABA",
+                ".ADDDEEDDDDDDDDDA",
+                ".ADDDDDDDDDDDDDFA",
+                ".ADDDDDDDDDDDDDDG",
+                ".ADDDDDDDDEDDDDDA",
+                ".ADHDDDDDDDFEDDDI",
+                "AADDJDDDDDDDDKDHA",
+                "ADDDDDDDDDEDDKKDB",
+                "ADDDDEDDDDEDDDKKA",
+                "AEDDDDDEDEDDDLDDG",
+                "ADDDDDDDDDDMNMMKB",
+                "ADDDDDDDDDDDDKHDG",
+                "AADDDDEDDDDDDDHDA",
+                ".ADDDDDDDDDDDDDDB",
+                ".ADDDDDDDDDDDDDDB",
+                ".BDDDDDDDDDDDDDDA",
+                ".AEJHDDDDDDDDDDDA",
+                ".AAGAAABAAABABBAA",
+            }
+        };
+
         public static readonly RoomPrefab[] Spawns = { Spawn1, Spawn2, Spawn3 };
         public static readonly RoomPrefab[] Bosses = { Boss1, Boss2, Boss3 };
-        public static readonly RoomPrefab[] Rooms = { Room1, Room2, Room3, Room4, Room5, Room6, Room7, Room8, Room9, Room10, Room11, Room12, Room13, Room14, Room15, Room16, Room17, Room18, Room19, Room20, Room21, Room22, Room23, Room24, Room25, Room26, Room27, Room28, Room29, Room30, Room31, Room32, Room33, Room34, Room35, Room36, Room37, Room38, Room39, Room40, Room41, Room42, Room43, Room44, Room45, Room46, Room47, Room48, Room49, Room50, Room51, Room52, Room53, Room54, Room55, Room56, Room57, Room58, Room59, Room60, Room61, Room62, Room63, Room64, Room65, Room66, Room67, Room68, Room69, Room70, Room71, Room72, Room73, Room74, Room75 };
+        public static readonly RoomPrefab[] Rooms = { Room1, Room2, Room3, Room4, Room5, Room6, Room7, Room8, Room9, Room10, Room11, Room12, Room13, Room14, Room15, Room16, Room17, Room18, Room19, Room20, Room21, Room22, Room23, Room24, Room25, Room26, Room27, Room28, Room29, Room30, Room31, Room32, Room33, Room34, Room35, Room36, Room37, Room38, Room39, Room40, Room41, Room42, Room43, Room44, Room45, Room46, Room47, Room48, Room49, Room50, Room51, Room52, Room53, Room54, Room55, Room56, Room57, Room58, Room59, Room60, Room61, Room62, Room63, Room64, Room65, Room66, Room67, Room68, Room69, Room70, Room71, Room72, Room73, Room74, Room75, Room76, Room77, Room78, Room79, Room80 };
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

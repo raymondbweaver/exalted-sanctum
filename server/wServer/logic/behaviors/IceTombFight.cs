@@ -1,0 +1,305 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using wServer.realm;
+using wServer.realm.entities;
+using wServer.realm.worlds;
+using db;
+
+namespace wServer.logic.behaviors
+{
+    internal sealed class IceTombScript
+    {
+        internal sealed class Phase
+        {
+            public double Line;
+            public bool Artifacts;
+            public int Length;
+            public string Text = "";
+            public readonly List<(int ms, int id, int count, double gap, bool aimed, double first)> Volleys =
+                new List<(int, int, int, double, bool, double)>();
+            public readonly List<(int ms, int length, ConditionEffectIndex effect)> Windows = new List<(int, int, ConditionEffectIndex)>();
+            public readonly List<(int ms, string text)> Lines = new List<(int, string)>();
+            public readonly List<(int ms, string name)> Helpers = new List<(int, string)>();
+            public readonly List<(int ms, double dx, double dy)> Path = new List<(int, double, double)>();
+            public int Turn = -1;
+        }
+
+        internal const string Resource = "wServer.realm.worlds.icetomb.fight.txt";
+        private static Dictionary<string, List<Phase>> all;
+
+        internal static List<Phase> Of(string boss)
+        {
+            if (all == null) all = Read();
+            return all.TryGetValue(boss, out var p) ? p : null;
+        }
+
+        private static Dictionary<string, List<Phase>> Read()
+        {
+            var d = new Dictionary<string, List<Phase>>();
+            List<Phase> boss = null;
+            Phase ph = null;
+            var inv = CultureInfo.InvariantCulture;
+            using (var s = typeof(RealmManager).Assembly.GetManifestResourceStream(Resource))
+            using (var r = new StreamReader(s))
+            {
+                string line;
+                while ((line = r.ReadLine()) != null)
+                {
+                    if (line.Length == 0 || line[0] == '#') continue;
+                    var w = line.Split(' ');
+                    if (w[0] == "boss") { d[line.Substring(5)] = boss = new List<Phase>(); continue; }
+                    if (w[0] == "phase" && boss != null)
+                    {
+                        boss.Add(ph = new Phase
+                        {
+                            Line = double.Parse(w[2], inv), Artifacts = w[3] == "1", Length = int.Parse(w[4]),
+                            Text = string.Join(" ", w.Skip(5))
+                        });
+                        continue;
+                    }
+                    if (ph == null) continue;
+                    switch (w[0])
+                    {
+                        case "v":
+                            ph.Volleys.Add((int.Parse(w[1]), int.Parse(w[2]), int.Parse(w[3]), double.Parse(w[4], inv), w[5] == "a",
+                                double.Parse(w[6], inv)));
+                            break;
+                        case "c":
+                            ph.Windows.Add((int.Parse(w[1]), int.Parse(w[2]),
+                                w[3] == "Armored" ? ConditionEffectIndex.Armored : ConditionEffectIndex.Invulnerable));
+                            break;
+                        case "s":
+                            ph.Lines.Add((int.Parse(w[1]), string.Join(" ", w.Skip(2))));
+                            break;
+                        case "a":
+                            ph.Helpers.Add((int.Parse(w[1]), string.Join(" ", w.Skip(2))));
+                            break;
+                        case "m":
+                            ph.Path.Add((int.Parse(w[1]), double.Parse(w[2], inv), double.Parse(w[3], inv)));
+                            break;
+                    }
+                }
+            }
+            foreach (var b in d.Values)
+                foreach (var p in b)
+                {
+                    p.Volleys.Sort((a, c) => a.ms.CompareTo(c.ms));
+                    p.Helpers.Sort((a, c) => a.ms.CompareTo(c.ms));
+                    double turned = 0;
+                    for (int i = 1; i < p.Path.Count; i++)
+                    {
+                        double a0 = Math.Atan2(p.Path[i - 1].dy, p.Path[i - 1].dx), a1 = Math.Atan2(p.Path[i].dy, p.Path[i].dx);
+                        turned += Math.IEEERemainder(a1 - a0, 2 * Math.PI);
+                    }
+                    if (Math.Abs(turned) > 0.1) p.Turn = Math.Sign(turned);
+                }
+            return d;
+        }
+    }
+
+    internal class IceTombFight : Behavior
+    {
+        internal static readonly Dictionary<string, (string name, string artifact)> Who = new Dictionary<string, (string, string)>
+        {
+            { "Ice Tomb Defender", ("Frimar", "Shard Artifact") },
+            { "Ice Tomb Support", ("Polaris", "Ice Artifact") },
+            { "Ice Tomb Attacker", ("Glacius", "Aqua Artifact") },
+        };
+        private const int Bubble = 10, SpawnLinesBy = 400;
+        internal const double AimRange = 20, PathSpeed = 8, CircleSpeed = 3.5, MinRadius = 3, MaxRadius = 8, DashOver = 6;
+        internal const int StillAfterWaking = 200;
+
+        internal sealed class Fight
+        {
+            public List<IceTombScript.Phase> Phases;
+            public string Name, Artifact;
+            public bool Engaged;
+            public int Phase, Ms, Loop, NextVolley, NextLine, NextHelper, SinceWake, Turn;
+            public double AnchorX, AnchorY;
+            public bool Invulnerable, Armored;
+            public int Volleys, Helpers;
+            public readonly List<string> Fired = new List<string>();
+        }
+
+        private static readonly ConditionalWeakTable<Entity, Fight> fights = new ConditionalWeakTable<Entity, Fight>();
+
+        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
+        {
+            state = null;
+        }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            var me = host as Enemy;
+            if (me == null || host.Owner == null) return;
+            var f = state as Fight;
+            if (f == null)
+            {
+                state = f = Start(host);
+                if (f == null) return;
+            }
+            f.SinceWake += time.thisTickTimes;
+            if (!f.Engaged)
+            {
+                if (me.HP >= me.MaxHP)
+                {
+                    Walk(host, f, f.Phases[0], time);
+                    return;
+                }
+                f.Engaged = true;
+                IceTomb.Log(f.Name + " engaged at " + me.HP + "/" + me.MaxHP);
+            }
+            double share = NestFire.Share(host) * 100;
+            while (f.Phase + 1 < f.Phases.Count && share < f.Phases[f.Phase + 1].Line)
+                Enter(host, f, f.Phase + 1);
+
+            var ph = f.Phases[f.Phase];
+            int from = f.Ms, to = f.Ms + time.thisTickTimes;
+            Play(host, f, ph, from, to, time);
+            f.Ms = to;
+            if (ph.Length > 0 && f.Ms >= ph.Length)
+            {
+                f.Ms -= ph.Length;
+                f.Loop++;
+                f.NextVolley = f.NextLine = f.NextHelper = 0;
+                Play(host, f, ph, 0, f.Ms, time);
+            }
+            Windows(host, f, ph);
+            Walk(host, f, ph, time);
+        }
+
+        private static Fight Start(Entity host)
+        {
+            string boss = host.ObjectDesc.ObjectId;
+            var phases = IceTombScript.Of(boss);
+            if (phases == null || phases.Count == 0 || !Who.ContainsKey(boss)) return null;
+            var tomb = host.Owner as IceTomb;
+            var f = new Fight
+            {
+                Phases = phases, Name = Who[boss].name, Artifact = Who[boss].artifact, Turn = phases[0].Turn,
+                AnchorX = tomb?.Anchor?.X ?? host.X, AnchorY = tomb?.Anchor?.Y ?? host.Y
+            };
+            fights.Remove(host);
+            fights.Add(host, f);
+            foreach (var l in phases[0].Lines.Where(l => l.ms <= SpawnLinesBy)) NestFire.Say(host, f.Name, l.text, Bubble);
+            f.NextLine = phases[0].Lines.Count(l => l.ms <= SpawnLinesBy);
+            IceTomb.Log(f.Name + " wakes at " + host.X + "," + host.Y);
+            return f;
+        }
+
+        private static void Enter(Entity host, Fight f, int phase)
+        {
+            f.Phase = phase;
+            f.Ms = f.Loop = f.NextVolley = f.NextLine = f.NextHelper = 0;
+            var ph = f.Phases[phase];
+            f.Turn = ph.Turn;
+            if (ph.Text.Length > 0) NestFire.Say(host, f.Name, ph.Text, Bubble);
+            if (ph.Artifacts)
+                for (int i = 1; i <= 3; i++)
+                    Make(host, f, f.Artifact + " " + i);
+            IceTomb.Log(f.Name + " phase " + phase + " at " + (NestFire.Share(host) * 100).ToString("0.0") + "%"
+                + (ph.Artifacts ? " with artifacts" : ""));
+        }
+
+        private static void Make(Entity host, Fight f, string name)
+        {
+            NestFire.Make(host.Owner, name, host.X, host.Y);
+            f.Helpers++;
+        }
+
+        private static void Play(Entity host, Fight f, IceTombScript.Phase ph, int from, int to, RealmTime time)
+        {
+            while (f.NextVolley < ph.Volleys.Count && ph.Volleys[f.NextVolley].ms < to)
+            {
+                var v = ph.Volleys[f.NextVolley++];
+                if (v.ms < from) continue;
+                double aim = v.aimed ? TdFire.Aim(host, AimRange) : double.NaN;
+                if (double.IsNaN(aim)) TdFire.First(host, time, v.id, v.first, v.count, v.gap);
+                else LibraryShots.Fire(host, v.id, host.X, host.Y, aim, time, v.count, v.gap);
+                f.Volleys++;
+                if (f.Fired.Count < 400) f.Fired.Add(v.id + "x" + v.count);
+            }
+            while (f.NextLine < ph.Lines.Count && ph.Lines[f.NextLine].ms < to)
+            {
+                var l = ph.Lines[f.NextLine++];
+                if (l.ms >= from && f.Loop == 0) NestFire.Say(host, f.Name, l.text, Bubble);
+            }
+            while (f.NextHelper < ph.Helpers.Count && ph.Helpers[f.NextHelper].ms < to)
+            {
+                var h = ph.Helpers[f.NextHelper++];
+                if (h.ms >= from) Make(host, f, h.name);
+            }
+        }
+
+        private static void Windows(Entity host, Fight f, IceTombScript.Phase ph)
+        {
+            bool inv = false, arm = false;
+            foreach (var w in ph.Windows)
+                if (f.Ms >= w.ms && f.Ms < w.ms + w.length)
+                {
+                    if (w.effect == ConditionEffectIndex.Armored) arm = true;
+                    else inv = true;
+                }
+            if (inv != f.Invulnerable) NestFire.On(host, ConditionEffectIndex.Invulnerable, f.Invulnerable = inv);
+            if (arm != f.Armored) NestFire.On(host, ConditionEffectIndex.Armored, f.Armored = arm);
+        }
+
+        private static void Walk(Entity host, Fight f, IceTombScript.Phase ph, RealmTime time)
+        {
+            if (ph.Path.Count == 0 || f.SinceWake <= StillAfterWaking) return;
+            if (host.HasConditionEffect(ConditionEffects.Paralyzed) || host.HasConditionEffect(ConditionEffects.Petrified)) return;
+            int ms = f.Phase == 0 ? f.SinceWake : f.Ms;
+            if (ph.Length > 0) ms %= ph.Length;
+            int i = Math.Max(0, Math.Min(ph.Path.Count - 1, ms / 200));
+            var a = ph.Path[i];
+            var b = i + 1 < ph.Path.Count ? ph.Path[i + 1] : a;
+            double t = b.ms > a.ms ? Math.Max(0, Math.Min(1, (ms - a.ms) / (double)(b.ms - a.ms))) : 0;
+            double px = a.dx + (b.dx - a.dx) * t, py = a.dy + (b.dy - a.dy) * t;
+            double pathSpeed = b.ms > a.ms ? Math.Sqrt((b.dx - a.dx) * (b.dx - a.dx) + (b.dy - a.dy) * (b.dy - a.dy)) * 1000 / (b.ms - a.ms) : 0;
+            if (pathSpeed > DashOver)
+            {
+                NestFire.Toward(host, time, f.AnchorX + px, f.AnchorY + py, PathSpeed);
+                return;
+            }
+            Circle(host, f, Math.Max(MinRadius, Math.Min(MaxRadius, Math.Sqrt(px * px + py * py))), time);
+        }
+
+        private static void Circle(Entity host, Fight f, double radius, RealmTime time)
+        {
+            double dx = host.X - f.AnchorX, dy = host.Y - f.AnchorY, r = Math.Sqrt(dx * dx + dy * dy);
+            double step = CircleSpeed * time.thisTickTimes / 1000.0;
+            double angle = r < 0.01 ? 0 : Math.Atan2(dy, dx);
+            double dr = Math.Max(-step / 2, Math.Min(step / 2, radius - r));
+            double nr = Math.Max(0.5, r + dr);
+            double dAngle = f.Turn * Math.Sqrt(Math.Max(0, step * step - dr * dr)) / nr;
+            for (int tries = 0; tries < 2; tries++)
+            {
+                double na = angle + dAngle;
+                if (host.ValidateAndMove((float)(f.AnchorX + nr * Math.Cos(na)), (float)(f.AnchorY + nr * Math.Sin(na))))
+                {
+                    host.UpdateCount++;
+                    return;
+                }
+                f.Turn = -f.Turn;
+                dAngle = -dAngle;
+            }
+        }
+
+        internal static string Describe(Entity e)
+        {
+            if (!fights.TryGetValue(e, out var f)) return "asleep";
+            return (f.Engaged ? "p" + f.Phase + "@" + f.Ms + (f.Loop > 0 ? "L" + f.Loop : "") : "idle") + "/v" + f.Volleys + "/h" + f.Helpers
+                + (f.Invulnerable ? "/inv" : "") + (f.Armored ? "/arm" : "");
+        }
+
+        internal static IReadOnlyList<string> Fired(Entity e)
+        {
+            return fights.TryGetValue(e, out var f) ? f.Fired : (IReadOnlyList<string>)new string[0];
+        }
+    }
+}
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

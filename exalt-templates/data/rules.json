@@ -1,6 +1,6 @@
 {
- "build": "4cacd81d3",
- "version": "7.3.0.2.0",
+ "build": "512c0bba0",
+ "version": "7.3.1.0.0",
  "profiles": {
   "data": {
    "drop": [],
@@ -96,6 +96,7 @@
   "chars16x16dEncounters": "exaltChars16x16dEncounters",
   "chars16x16dEncounters2": "exaltChars16x16dEncounters2",
   "chars16x16dMountains1": "exaltChars16x16dMountains1",
+  "chars16x16dMountains2": "exaltChars16x16dMountains2",
   "chars16x16rEncounters": "exaltChars16x16rEncounters",
   "chars16x8dEncounters": "exaltChars16x8dEncounters",
   "chars8x8dBeach": "exaltChars8x8dBeach",
@@ -1037,6 +1038,16 @@
    "layout": "tails",
    "rename": true
   },
+  "exalt_crystal_cavern_ground.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_crystal_cavern_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
   "exalt_cultist_hideout_ground.xml": {
    "profile": "data",
    "layout": "tails",
@@ -1136,6 +1147,11 @@
    "profile": "data",
    "layout": "indent",
    "rename": true
+  },
+  "exalt_encounters_b53.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": false
   },
   "exalt_encounters_heroes.xml": {
    "profile": "items",
@@ -1237,6 +1253,11 @@
    "layout": "indent",
    "rename": true
   },
+  "exalt_guildhall_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
   "exalt_guill_objects.xml": {
    "profile": "data",
    "layout": "indent",
@@ -1307,6 +1328,16 @@
    "layout": "tails",
    "rename": true
   },
+  "exalt_high_tech_terror_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_high_tech_terror_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": false
+  },
   "exalt_hive_ground.xml": {
    "profile": "data",
    "layout": "tails",
@@ -1328,6 +1359,16 @@
    "rename": true
   },
   "exalt_icecitadel_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_icetomb_ground.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_icetomb_objects.xml": {
    "profile": "data",
    "layout": "indent",
    "rename": true
@@ -1472,7 +1513,17 @@
    "layout": "tails",
    "rename": true
   },
+  "exalt_jotunn_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
   "exalt_key_fairies.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_kitchen.xml": {
    "profile": "data",
    "layout": "indent",
    "rename": true
@@ -1564,6 +1615,11 @@
   },
   "exalt_nexus_info_objects.xml": {
    "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_nexus_npcs_objects.xml": {
+   "profile": "items",
    "layout": "tails",
    "rename": true
   },
@@ -1805,7 +1861,7 @@
   "exalt_realm_beacons.xml": {
    "profile": "data",
    "layout": "indent",
-   "rename": false
+   "rename": true
   },
   "exalt_realm_biomes_ground.xml": {
    "profile": "data",
@@ -1886,6 +1942,16 @@
    "profile": "data",
    "layout": "tails",
    "rename": true
+  },
+  "exalt_realm_grizzly_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_realm_grizzly_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": false
   },
   "exalt_realm_ground.xml": {
    "profile": "data",
@@ -2002,6 +2068,11 @@
    "layout": "tails",
    "rename": true
   },
+  "exalt_realm_winter.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
   "exalt_retro_forest_objects.xml": {
    "profile": "data",
    "layout": "tails",
@@ -2015,6 +2086,16 @@
   "exalt_retro_spiderden_objects.xml": {
    "profile": "data",
    "layout": "tails",
+   "rename": true
+  },
+  "exalt_santa_workshop_ground.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_santa_workshop_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
    "rename": true
   },
   "exalt_secluded_thicket_ground.xml": {
@@ -2092,9 +2173,14 @@
    "layout": "tails",
    "rename": true
   },
+  "exalt_specpen_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
   "exalt_specpen_objects.xml": {
    "profile": "data",
-   "layout": "indent",
+   "layout": "tails",
    "rename": true
   },
   "exalt_spiderden_ground.xml": {
@@ -2207,6 +2293,16 @@
    "layout": "tails",
    "rename": true
   },
+  "exalt_tutorial_world.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": false
+  },
+  "exalt_tutorial_world_ground.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
   "exalt_undead_lair_enemies_objects.xml": {
    "profile": "data",
    "layout": "tails",
@@ -2237,6 +2333,21 @@
    "layout": "tails",
    "rename": true
   },
+  "exalt_wetlands_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_wetlands_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": false
+  },
+  "exalt_winter_events_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
   "exalt_winter_nexus_ground.xml": {
    "profile": "data",
    "layout": "tails",
@@ -2245,6 +2356,16 @@
   "exalt_winter_nexus_objects.xml": {
    "profile": "data",
    "layout": "tails",
+   "rename": true
+  },
+  "exalt_winter_realm_ground.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_winter_realm_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
    "rename": true
   },
   "exalt_woodland_labyrinth_objects.xml": {

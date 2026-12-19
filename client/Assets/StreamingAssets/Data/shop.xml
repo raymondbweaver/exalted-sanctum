@@ -167,6 +167,7 @@
   <Offer tab="Keys" item="Neo Katalund Key" gold="150" />
   <Offer tab="Keys" item="Bella&#x27;s Key" gold="200" />
   <Offer tab="Keys" item="Ice Tomb Key" gold="200" />
+  <Offer tab="Keys" item="Crystal Cave Key" gold="200" />
   <Offer tab="Food" item="Soft Drink" gold="30" />
   <Offer tab="Food" item="Ear of Corn" gold="70" />
   <Offer tab="Food" item="Egg Omelette" gold="100" />
@@ -377,4 +378,4 @@
   <Offer tab="Forge" item="Large Dust Chest" gold="1000" />
   <Offer tab="Forge" item="Gigantic Dust Chest" gold="2000" />
 </Shop>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->

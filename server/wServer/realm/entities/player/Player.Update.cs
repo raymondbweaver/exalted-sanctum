@@ -10,7 +10,7 @@ namespace wServer.realm.entities
     {
         public const int RADIUS = 15;
 
-        int Radius { get { var w = Owner; return w != null ? w.SightRadius : RADIUS; } }
+        int Radius { get { var w = Owner; return w != null ? Math.Max(w.SightRadius, ViewRadius) : RADIUS; } }
 
         int mapWidth, mapHeight;
 
@@ -27,12 +27,28 @@ namespace wServer.realm.entities
         readonly Queue<IntPoint> fillQueue = new Queue<IntPoint>();
         int fillX = int.MinValue, fillY, fillDelay;
 
+        int SightInner
+        {
+            get
+            {
+                var w = Owner;
+                if (w == null) return RADIUS;
+                return w.SightRadius < World.ExtendedSightRadius && !w.LineSight ? w.SightRadius : Radius;
+            }
+        }
+        int circleRadius = RADIUS;
+        bool ringOn;
+        readonly List<IntPoint> ringTiles = new List<IntPoint>();
+        readonly HashSet<IntPoint> ringSet = new HashSet<IntPoint>(new IntPointComparer());
+        readonly HashSet<IntPoint> ringFloor = new HashSet<IntPoint>(new IntPointComparer());
+        byte[] ringClosed;
+
         bool SightContains(int x, int y)
         {
             if (sightIsCircle)
             {
                 int dx = x - sightCX, dy = y - sightCY;
-                return dx * dx + dy * dy <= Radius * Radius;
+                return dx * dx + dy * dy <= circleRadius * circleRadius || ringOn && ringSet.Contains(new IntPoint(x, y));
             }
             return sightFillSet.Contains(new IntPoint(x, y));
         }
@@ -46,9 +62,10 @@ namespace wServer.realm.entities
 
         bool LeftSight(Entity e)
         {
-            if (!sightIsCircle) return !SightContains((int)e.X, (int)e.Y) && !TouchesFillFloor((int)e.X, (int)e.Y);
-            int keep = Radius + 1;
-            return MathsUtils.DistSqr(e.X, e.Y, X, Y) > keep * keep;
+            if (!sightIsCircle) return !SightContains((int)e.X, (int)e.Y) && !Touches(fillFloor, (int)e.X, (int)e.Y);
+            int keep = circleRadius + 1;
+            if (MathsUtils.DistSqr(e.X, e.Y, X, Y) <= keep * keep) return false;
+            return !ringOn || !ringSet.Contains(new IntPoint((int)e.X, (int)e.Y)) && !Touches(ringFloor, (int)e.X, (int)e.Y);
         }
 
         bool OverGround(Entity e)
@@ -59,11 +76,11 @@ namespace wServer.realm.entities
             return x >= 0 && y >= 0 && x < map.Width && y < map.Height && map[x, y].TileId != 0xff;
         }
 
-        bool TouchesFillFloor(int x, int y)
+        static bool Touches(HashSet<IntPoint> floor, int x, int y)
         {
             for (int dy = -1; dy <= 1; dy++)
                 for (int dx = -1; dx <= 1; dx++)
-                    if (fillFloor.Contains(new IntPoint(x + dx, y + dy))) return true;
+                    if (floor.Contains(new IntPoint(x + dx, y + dy))) return true;
             return false;
         }
 
@@ -84,8 +101,7 @@ namespace wServer.realm.entities
             {
                 TickProfile.EntitiesVisited++;
                 if (!World.OnPlayerSide(i)) continue;
-                if (clientEntities.Add(i))
-                    into.Add(i);
+                Bring(i, into);
             }
             foreach (Entity i in Owner.EnemiesCollision.HitTest(X, Y, Radius))
             {
@@ -94,15 +110,14 @@ namespace wServer.realm.entities
                 if (owners?.Length > 0 && Array.IndexOf(owners, AccountId) == -1)
                     continue;
 
-                if (((SightContains((int)i.X, (int)i.Y) && OverGround(i)) || (Owner.SeenPastFloorFill(i) && !PastSightCircle((int)i.X, (int)i.Y)))
-                    && clientEntities.Add(i))
-                    into.Add(i);
+                if ((SightContains((int)i.X, (int)i.Y) && OverGround(i)) || (Owner.SeenPastFloorFill(i) && !PastSightCircle((int)i.X, (int)i.Y)))
+                    Bring(i, into);
             }
             foreach (Entity i in Owner.PetsCollision.HitTest(X, Y, Radius))
             {
                 TickProfile.EntitiesVisited++;
-                if (SightContains((int)i.X, (int)i.Y) && clientEntities.Add(i))
-                    into.Add(i);
+                if (SightContains((int)i.X, (int)i.Y))
+                    Bring(i, into);
             }
             if (questEntity != null && questEntity.Owner != null && clientEntities.Add(questEntity))
                 into.Add(questEntity);
@@ -112,6 +127,24 @@ namespace wServer.realm.entities
             foreach (var b in Owner.BeaconArray)
                 if (SeesFromAfar(b) && clientEntities.Add(b))
                     into.Add(b);
+        }
+
+        void Bring(Entity i, HashSet<Entity> into)
+        {
+            if (!clientEntities.Add(i)) return;
+            if (DroppedAtOnce(i)) clientEntities.Remove(i);
+            else into.Add(i);
+        }
+
+        private static int addedAndRemovedSaid;
+
+        bool DroppedAtOnce(Entity e)
+        {
+            if (e.Owner == null) return true;
+            if (e is Player || e == questEntity || Owner.SeenEverywhere.Contains(e)) return false;
+            var st = e as StaticObject;
+            if (st != null && st.Static) return PastSightCircle((int)e.X, (int)e.Y);
+            return LeftSight(e) && !SeesFromAfar(e) && !KeptForShot(e);
         }
 
         private void Drop(int id) { if (dropIds.Add(id)) dropList.Add(id); }
@@ -232,13 +265,18 @@ namespace wServer.realm.entities
             bool scanMap = _x != lastScanX || _y != lastScanY || ++mapScanDelay >= Manager.Logic.UpdatesFor(500)
                 || (Owner.RescanOnMapChange && Owner.Map.ChangedSince(lastScanVersion, _x, _y, Radius));
             if (scanMap) { lastScanX = _x; lastScanY = _y; mapScanDelay = 0; lastScanVersion = Owner.Map.Version; }
+            int inner = SightInner;
             if (Owner.FloorFillSight)
             {
                 int fx = (int)X, fy = (int)Y;
                 if (fx != fillX || fy != fillY || ++fillDelay >= Manager.Logic.UpdatesFor(500))
                 {
                     if (Owner.LineSight) Sight.SeeLines(Owner.Map, fx, fy, Radius, fillTiles, sightFillSet, fillFloor, Owner.SightBlockers);
-                    else Sight.FillFloor(Owner.Map, fx, fy, Radius, fillTiles, sightFillSet, fillFloor, fillQueue, Owner.SightBlockers);
+                    else
+                    {
+                        Sight.FillFloor(Owner.Map, fx, fy, inner, fillTiles, sightFillSet, fillFloor, fillQueue, Owner.SightBlockers);
+                        if (Radius > inner) Sight.SeeRing(Owner.Map, fx, fy, inner, Radius, fillTiles, sightFillSet, fillFloor, Owner.SightBlockers, false, ref ringClosed);
+                    }
                     fillX = fx;
                     fillY = fy;
                     fillDelay = 0;
@@ -253,15 +291,21 @@ namespace wServer.realm.entities
                 if (scanMap)
                 {
                     var m = Owner.Map;
-                    if (m == scannedMap && !m.ChangedSince(scannedVersion, scannedX, scannedY, scannedRadius) && Radius == scannedRadius && tiles == scannedTiles)
+                    if (m == scannedMap && !m.ChangedSince(scannedVersion, scannedX, scannedY, scannedRadius) && inner == scannedRadius && tiles == scannedTiles)
                     {
-                        Sight.FillSightCircleEntered(this, Radius, scannedX, scannedY, SightTiles);
+                        Sight.FillSightCircleEntered(this, inner, scannedX, scannedY, SightTiles);
                         enteredOnly = true;
                     }
                     else
-                        Sight.FillSightCircle(this, Radius, SightTiles);
-                    scannedMap = m; scannedVersion = m.Version; scannedRadius = Radius; scannedTiles = tiles; scannedX = _x; scannedY = _y;
+                        Sight.FillSightCircle(this, inner, SightTiles);
+                    scannedMap = m; scannedVersion = m.Version; scannedRadius = inner; scannedTiles = tiles; scannedX = _x; scannedY = _y;
+                    ringTiles.Clear(); ringSet.Clear(); ringFloor.Clear();
+                    if (Radius > inner) Sight.SeeRing(m, _x, _y, inner, Radius, ringTiles, ringSet, ringFloor, Owner.SightBlockers, true, ref ringClosed);
+                    SightTiles.AddRange(ringTiles);
                 }
+                ringOn = Radius > inner;
+                if (!ringOn) { ringTiles.Clear(); ringSet.Clear(); ringFloor.Clear(); }
+                circleRadius = inner;
                 sightIsCircle = true;
                 sightCX = (int)X;
                 sightCY = (int)Y;
@@ -292,7 +336,13 @@ namespace wServer.realm.entities
             if (dropList.Count > 0)
             {
                 foreach (var e in sendEntities)
-                    if (dropIds.Contains(e.Id)) networking.UpdateOrder.Count(ref networking.UpdateOrder.AddedAndRemoved);
+                    if (dropIds.Contains(e.Id))
+                    {
+                        networking.UpdateOrder.Count(ref networking.UpdateOrder.AddedAndRemoved);
+                        if (System.Threading.Interlocked.Exchange(ref addedAndRemovedSaid, 1) == 0)
+                            log.WarnFormat("[perf] updates: {0} {1} at {2:0.00},{3:0.00} added and removed in one Update for {4} at {5:0.00},{6:0.00} (owner {7})",
+                                e.ObjectDesc?.ObjectId, e.Id, e.X, e.Y, Name, X, Y, e.Owner == null ? "none" : e.Owner.Name);
+                    }
                 foreach (var e in clientEntities) if (dropIds.Contains(e.Id)) { ForgetRecord(e); shotKept.Remove(e); if (e is Player) playerDropped = true; }
                 clientEntities.RemoveWhere(droppedMatch ?? (droppedMatch = e => dropIds.Contains(e.Id)));
             }
@@ -467,4 +517,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

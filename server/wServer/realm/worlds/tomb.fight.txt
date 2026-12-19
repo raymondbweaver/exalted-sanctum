@@ -1,8 +1,9 @@
 boss Tomb Defender
 phase 0 100 0 20852
-h 99 @bes:2/2 Impudence! I am an immortal, I needn't waste time on you.
+h 99 @bes:2/3 Impudence! I am an immortal, I needn't waste time on you.
 s 200 THIS WILL NOW BE YOUR TOMB!
-s 200 @bes:1/2 You shall awe at my wonderous defense!
+s 200 @bes:1/3 You shall awe at my wonderous defense!
+s 200 @bes:3/3 The others use tricks, but I shall stun you with brute strength!
 v 2601 3 20 18 f 270.0
 v 3402 0 6 60 f 270.0
 v 3603 3 20 18 f 270.0
@@ -468,7 +469,7 @@ m 18200 -6.05 -0.98
 m 18400 -6.05 -0.98
 m 18600 -6.05 -0.98
 m 18800 -6.05 -0.98
-phase 5 6 1 5012 The end of your path is here!
+phase 5 6 1 5012 @0.667 The end of your path is here!
 v 0 0 6 60 f 270.0
 v 0 0 1 0 a 86.4
 v 0 4 12 6 a 53.4
@@ -633,6 +634,7 @@ m 17600 -0.95 6.81
 m 17800 -0.95 6.81
 m 18000 -0.95 6.81
 phase 1 90 0 13231
+s 6000 @protect:3/3 Bes, protect me at once!
 v 0 5 1 0 a 338.0
 v 404 0 6 60 f 270.0
 v 5422 0 6 60 f 270.0
@@ -704,7 +706,7 @@ m 12600 -0.58 6.13
 m 12800 -0.36 5.81
 m 13000 -0.10 5.51
 m 13200 -0.10 5.51
-phase 2 70 0 17428 @0.5 Geb, eradicate these cretins from our tomb!
+phase 2 70 0 17428 @0.667 Geb, eradicate these cretins from our tomb!
 v 0 3 5 72 f 306.0
 v 0 6 1 0 a 340.9
 v 0 5 1 0 a 340.9
@@ -1228,7 +1230,7 @@ m 22800 -2.29 7.54
 m 23000 -2.29 7.54
 m 23200 -2.29 7.54
 m 23400 -2.29 7.54
-phase 1 72.5 0 16229 Bes, protect me at once!
+phase 1 72.5 0 16229 @protect:1-2/3 Bes, protect me at once!
 v 0 0 2 40 a 325.9
 v 0 1 8 45 f 270.0
 v 0 2 4 80 a 225.9
@@ -1708,4 +1710,4 @@ m 3400 -5.68 -2.98
 m 3600 -5.68 -2.98
 m 3800 -5.68 -2.98
 m 4000 -5.68 -2.98
-# Last modified by raymond at 11:23 AM EST December 11th, 2026
+# Last modified by raymond at 3:31 PM EST December 19th, 2026

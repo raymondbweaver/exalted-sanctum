@@ -168,10 +168,11 @@ namespace wServer.logic
             {
                 ushort type;
                 Tuple<State, Loot> def;
-                if (!dat.IdToObjectType.TryGetValue(add.Item1, out type) || !Definitions.TryGetValue(type, out def))
+                if (!dat.IdToObjectType.TryGetValue(add.Item1, out type)) { log.WarnFormat("Added loot: no object '{0}'", add.Item1); continue; }
+                if (!Definitions.TryGetValue(type, out def))
                 {
-                    log.WarnFormat("Added loot: no behaviour for '{0}', so it drops nothing", add.Item1);
-                    continue;
+                    def = new Tuple<State, Loot>(new State(), null);
+                    Definitions[type] = def;
                 }
                 var loot = def.Item2;
                 if (loot == null)
@@ -279,4 +280,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

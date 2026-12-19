@@ -212,3 +212,5 @@ icon_unlock_with_bg_dungeonmods	48	4 4 4 4
 tooltip_booster	150	17 17 17 17
 quests_checkbox_small	100	3 3 3 3
 scrollView_gradient_bottom_white	150	0 0 0 0
+highlight	100	16 16 16 16
+tutorial_arrow	100	0 0 0 0

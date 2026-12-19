@@ -126,12 +126,6 @@ namespace wServer.networking.handlers
                 client.Disconnect("Hello rejected: " + Who(acc) + ", rank " + acc.Rank + " above 7");
                 return;
             }
-            if (!acc.NameChosen)
-            {
-                SendFailure(client, "Please choose a name!");
-                client.Disconnect("Hello rejected: " + Who(acc) + ", no name chosen");
-                return;
-            }
             if (acc.isGuest)
             {
                 SendFailure(client, "Guests have been disabled, Please register in order to play.", 7);
@@ -269,8 +263,13 @@ namespace wServer.networking.handlers
             uint seed = (uint)((long)Environment.TickCount * packet.GUID.GetHashCode()) % uint.MaxValue;
             client.Random = new wRandom(seed);
             client.ShotSeed = seed; client.ShotsReceived = 0;
-            client.targetWorld = world.Id;
             client.targetInstance = world;
+            if (world.Manager == null)
+            {
+                hlog.InfoFormat("Hello: {0} was removed, {1} goes to the Nexus", world.Name, Who(acc));
+                client.targetInstance = world = client.Manager.GetWorld(World.NEXUS_ID);
+            }
+            client.targetWorld = world.Id;
             hlog.InfoFormat("Hello accepted: {0} rank {1} -> {2}({3})", client.Describe(), acc.Rank, world.Name, world.Id);
             int wait = 0, handoffAt;
             if (client.Manager.TransferTimes.TryRemove(acc.AccountId, out handoffAt))
@@ -313,4 +312,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

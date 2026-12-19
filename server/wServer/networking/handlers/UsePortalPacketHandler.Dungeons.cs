@@ -37,6 +37,10 @@ namespace wServer.networking.handlers
             0x09fa,
             0x072e,
             0xb26f,
+            0x5c8b,
+            0x6392,
+            0x273a,
+            0x65ee,
             0x3a0d,
             0x087c,
             0x2353,
@@ -52,6 +56,8 @@ namespace wServer.networking.handlers
             0xb217,
             0x074b,
             0x9cfd,
+            0x7fb8,
+            0x3d72,
             0x0717,
             0x0742,
             0x246c,
@@ -65,7 +71,18 @@ namespace wServer.networking.handlers
             0xb063,
             0x4c03,
             0xb013,
+            0x3cce,
         };
+
+        internal static readonly HashSet<ushort> WinterOnly = new HashSet<ushort> { 0x3cce };
+        internal static string WinterSetting;
+
+        internal static string SeasonRefusal(ushort portal, wServer.realm.RealmManager manager)
+        {
+            if (!WinterOnly.Contains(portal)) return null;
+            bool winter = WinterSetting == null ? wServer.realm.Season.WinterActive : wServer.realm.Season.WinterAt(System.DateTime.UtcNow, WinterSetting);
+            return winter ? null : manager.GameData.Portals[portal].DungeonName + " opens only in winter.";
+        }
 
         internal static string NotInGame(string dungeon)
         {
@@ -73,4 +90,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

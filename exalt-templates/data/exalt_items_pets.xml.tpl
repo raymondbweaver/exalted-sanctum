@@ -42,14 +42,151 @@
   <!--@exalt Object id="Old Firecracker" type="0xc81" from="equip" sha="741feff6" -->
   <!--@exalt Object id="Wooden Box" type="0x0d41" from="equip" sha="c73d951e" -->
   <!--@exalt Object id="Snowball Generator" type="0xddd" from="permapets" sha="d90ddcd1" -->
-  <!--@exalt Object id="Dasher's Reins" type="0xe5d" from="equip" sha="b430b45d" -->
-  <!--@exalt Object id="Dancer's Reins" type="0xe5e" from="equip" sha="5a36d37a" -->
-  <!--@exalt Object id="Prancer's Reins" type="0xe5f" from="equip" sha="eb786ce8" -->
-  <!--@exalt Object id="Vixen's Reins" type="0xe60" from="equip" sha="dbb317b0" -->
-  <!--@exalt Object id="Cupid's Reins" type="0xe61" from="equip" sha="4bd0f4e9" -->
-  <!--@exalt Object id="Comet's Reins" type="0xe62" from="equip" sha="7998c219" -->
-  <!--@exalt Object id="Donner's Reins" type="0xe63" from="equip" sha="db1edcde" -->
-  <!--@exalt Object id="Rudolph's Reins" type="0xe64" from="equip" sha="82cff88a" -->
+  <Object type="0xe5d" id="Dasher's Reins">
+      <Class>Equipment</Class>
+      <Item />
+      <Texture>
+        <File>oryxHordeObjects8x8</File>
+        <Index>0xb0</Index>
+      </Texture>
+      <SlotType>10</SlotType>
+      <Description>Summon Dasher the Flying Reindeer. During the holiday season Dasher's magic increases the user's stats.</Description>
+      <Sound>spell/light_heal</Sound>
+      <InvUse />
+      <Cooldown>900</Cooldown>
+      <BagType>2</BagType>
+      <Activate hideEffect="true" cooldown="900" objectId="Dasher">Pet</Activate>
+      <OldSound>use_potion</OldSound>
+      <Soulbound />
+      <Labels>MISC,COOLDOWN</Labels>
+    </Object>
+  <Object type="0xe5e" id="Dancer's Reins">
+      <Class>Equipment</Class>
+      <Item />
+      <Texture>
+        <File>oryxHordeObjects8x8</File>
+        <Index>0xb1</Index>
+      </Texture>
+      <SlotType>10</SlotType>
+      <Description>Summon Dancer the Flying Reindeer. During the holiday season Dancer's magic increases the user's stats.</Description>
+      <Sound>spell/light_heal</Sound>
+      <InvUse />
+      <Cooldown>900</Cooldown>
+      <BagType>2</BagType>
+      <Activate hideEffect="true" cooldown="900" objectId="Dancer">Pet</Activate>
+      <OldSound>use_potion</OldSound>
+      <Soulbound />
+      <Labels>COOLDOWN</Labels>
+    </Object>
+  <Object type="0xe5f" id="Prancer's Reins">
+      <Class>Equipment</Class>
+      <Item />
+      <Texture>
+        <File>oryxHordeObjects8x8</File>
+        <Index>0xb2</Index>
+      </Texture>
+      <SlotType>10</SlotType>
+      <Description>Summon Prancer the Flying Reindeer. During the holiday season Prancer's magic increases the user's stats.</Description>
+      <Sound>spell/light_heal</Sound>
+      <InvUse />
+      <Cooldown>900</Cooldown>
+      <BagType>2</BagType>
+      <Activate hideEffect="true" cooldown="900" objectId="Prancer">Pet</Activate>
+      <OldSound>use_potion</OldSound>
+      <Soulbound />
+      <Labels>COOLDOWN</Labels>
+    </Object>
+  <Object type="0xe60" id="Vixen's Reins">
+      <Class>Equipment</Class>
+      <Item />
+      <Texture>
+        <File>oryxHordeObjects8x8</File>
+        <Index>0xb3</Index>
+      </Texture>
+      <SlotType>10</SlotType>
+      <Description>Summon Vixen the Flying Reindeer. During the holiday season Vixen's magic increases the user's stats.</Description>
+      <Sound>spell/light_heal</Sound>
+      <InvUse />
+      <Cooldown>900</Cooldown>
+      <BagType>2</BagType>
+      <Activate hideEffect="true" cooldown="900" objectId="Vixen">Pet</Activate>
+      <OldSound>use_potion</OldSound>
+      <Soulbound />
+      <Labels>COOLDOWN</Labels>
+    </Object>
+  <Object type="0xe61" id="Cupid's Reins">
+      <Class>Equipment</Class>
+      <Item />
+      <PowerLevel>66</PowerLevel>
+      <Texture>
+        <File>oryxHordeObjects8x8</File>
+        <Index>0xb4</Index>
+      </Texture>
+      <SlotType>10</SlotType>
+      <Description>Summon Cupid the Flying Reindeer. During the holiday season Cupid's magic increases the user's stats.</Description>
+      <Sound>spell/light_heal</Sound>
+      <InvUse />
+      <Cooldown>900</Cooldown>
+      <BagType>2</BagType>
+      <Activate hideEffect="true" cooldown="900" objectId="CupidReindeer">Pet</Activate>
+      <OldSound>use_potion</OldSound>
+      <Soulbound />
+      <Labels>COOLDOWN</Labels>
+    </Object>
+  <Object type="0xe62" id="Comet's Reins">
+      <Class>Equipment</Class>
+      <Item />
+      <Texture>
+        <File>oryxHordeObjects8x8</File>
+        <Index>0xb5</Index>
+      </Texture>
+      <SlotType>10</SlotType>
+      <Description>Summon Comet the Flying Reindeer. During the holiday season Comet's magic increases the user's stats.</Description>
+      <Sound>spell/light_heal</Sound>
+      <InvUse />
+      <Cooldown>900</Cooldown>
+      <BagType>2</BagType>
+      <Activate hideEffect="true" cooldown="900" objectId="Comet">Pet</Activate>
+      <OldSound>use_potion</OldSound>
+      <Soulbound />
+      <Labels>COOLDOWN</Labels>
+    </Object>
+  <Object type="0xe63" id="Donner's Reins">
+      <Class>Equipment</Class>
+      <Item />
+      <Texture>
+        <File>oryxHordeObjects8x8</File>
+        <Index>0xb6</Index>
+      </Texture>
+      <SlotType>10</SlotType>
+      <Description>Summon Donner the Flying Reindeer. During the holiday season Donner's magic increases the user's stats.</Description>
+      <Sound>spell/light_heal</Sound>
+      <InvUse />
+      <Cooldown>900</Cooldown>
+      <BagType>2</BagType>
+      <Activate hideEffect="true" cooldown="900" objectId="Donner">Pet</Activate>
+      <OldSound>use_potion</OldSound>
+      <Soulbound />
+      <Labels>COOLDOWN</Labels>
+    </Object>
+  <Object type="0xe64" id="Rudolph's Reins">
+      <Class>Equipment</Class>
+      <Item />
+      <Texture>
+        <File>oryxHordeObjects8x8</File>
+        <Index>0xb7</Index>
+      </Texture>
+      <SlotType>10</SlotType>
+      <Description>Summon Rudolph the Flying Reindeer. During the holiday season Rudolph's magic increases the user's stats.</Description>
+      <Sound>spell/light_heal</Sound>
+      <InvUse />
+      <Cooldown>900</Cooldown>
+      <BagType>2</BagType>
+      <Activate hideEffect="true" cooldown="900" objectId="Rudolph">Pet</Activate>
+      <OldSound>use_potion</OldSound>
+      <Soulbound />
+      <Labels>COOLDOWN</Labels>
+    </Object>
   <!--@exalt Object id="Snowflake Item" type="0x10c3" from="permapets" sha="bae59a2b" -->
   <!--@exalt Object id="Trick White Bag" type="0x1411" from="equip" sha="11be1e63" -->
   <!--@exalt Object id="Black Cat Egg" type="0x1500" from="permapets" sha="56906230" -->
@@ -242,4 +379,4 @@
   <!--@exalt Object id="Hearticles" type="0x222" from="permapets" sha="8d964199" -->
   <!--@exalt Object id="Fame Chicken Spawner" type="0x219" from="_helpers" sha="1acdd518" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->

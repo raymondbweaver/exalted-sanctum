@@ -59,6 +59,8 @@ namespace wServer.realm.worlds
                 MapName = realmMap;
                 base.FromWorldMap(RealmMap.Open(Manager, realmMap));
                 RealmMap.SetTerrain(this);
+                Winter = Season.WinterActive && RealmMap.HasWinter;
+                if (Winter) RealmMap.LayWinter(this);
                 RealmSetpieces.KeepBareMap(this, realmMap);
                 RealmMap.Strew(this);
                 log.InfoFormat("Realm map {0} loaded in {1} ms", realmMap, watch.ElapsedMilliseconds);
@@ -93,6 +95,8 @@ namespace wServer.realm.worlds
                 Overseer.Tick(time);
         }
         
+
+        public bool Winter { get; private set; }
 
         public bool Closed { get { return Overseer != null && Overseer.ClosingStarted; } }
 
@@ -150,4 +154,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

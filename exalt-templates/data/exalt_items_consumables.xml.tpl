@@ -730,6 +730,43 @@
   <!--@exalt Object id="Stromwell's Rift III Key" type="0x3D9F" from="equipKeys" sha="08023c07" -->
   <!--@exalt Object id="Candy of Ominous Spells" type="0x41ea" from="autumnNexusObjects" sha="5bc35b57" -->
   <!--@exalt Object id="tD Consumable" type="0x4239" from="equip" sha="4106731f" -->
+    <Object id="SulfW Potion 1" type="0x63e7">
+      <DisplayId>Sulfuric Concoction</DisplayId>
+      <Class>Equipment</Class>
+      <Item />
+      <Texture>
+        <File>wetlandsObjects8x8</File>
+        <Index>0xc0</Index>
+      </Texture>
+      <SlotType>10</SlotType>
+      <Description>A vial of purified bog water from the Sulfurous Wetlands. Though safe to drink, erratic magic has befouled this liquid to an unsavable state.</Description>
+      <Sound>use_potion</Sound>
+      <Activate duration="4" effect="Berserk">ConditionEffectSelf</Activate>
+      <Activate duration="3" effect="Sick">ConditionEffectSelf</Activate>
+      <Consumable />
+      <Potion />
+      <BagType>2</BagType>
+      <QuickslotAllowed maxstack="3" />
+    </Object>
+    <Object id="SulfW Potion 2" type="0x6400">
+      <DisplayId>Bloodroot Extract</DisplayId>
+      <Class>Equipment</Class>
+      <Item />
+      <Texture>
+        <File>wetlandsObjects8x8</File>
+        <Index>0xc8</Index>
+      </Texture>
+      <SlotType>10</SlotType>
+      <Description>A bottle containing a mixture of ground Bloodflower petals and cleansed swamp water. Those who drink it feel rather invigorated yet feel chased by an ever-growing, ominous aura.</Description>
+      <Sound>use_potion</Sound>
+      <Activate heal="50" ignoreDef="50" wisPerRad="15" radius="3.0" totalDamage="50" wisDamageBase="15" healRange="2" wisMin="35">VampireBlast</Activate>
+      <Activate amount="20" duration="5" stat="VIT" channel="statConsumables">StatBoostSelf</Activate>
+      <Activate duration="3" effect="Curse">ConditionEffectSelf</Activate>
+      <Consumable />
+      <Potion />
+      <BagType>2</BagType>
+      <QuickslotAllowed maxstack="5" />
+    </Object>
   <!--@exalt Object id="Advanced Nest Key" type="0x44a0" from="equipKeys" sha="3f68c5aa" -->
   <!--@exalt Object id="Advanced Nest Solo Key" type="0x4514" from="equipKeys" sha="2cd2b777" -->
   <!--@exalt Object id="The Tavern Key" type="0x451a" from="equipKeys" sha="8a0fb017" -->
@@ -824,4 +861,4 @@
   <!--@exalt Object id="White Snake Invasion III Key" type="0xEA41" from="equipKeys" sha="7c600052" -->
   <!--@exalt Object id="Solo White Snake Invasion III Key" type="0xFDAB" from="equipKeys" sha="f9a1d154" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->

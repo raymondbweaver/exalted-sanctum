@@ -461,6 +461,7 @@ namespace wServer.logic
                         new Wander(0.3)
                         )
                     ),
+                new ItemLoot("Health Potion", 0.05),
                 new TierLoot(5, ItemType.Armor, 0.2),
                 new Threshold(0.5,
                     new TierLoot(6, ItemType.Weapon, 0.2),
@@ -593,4 +594,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

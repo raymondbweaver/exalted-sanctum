@@ -5,7 +5,7 @@ namespace ExaltedSanctum.Protocol
     public static class AccountLevels
     {
         public const int PetYard = 5, Enchanter = 17, Forge = 23, Crucible = 27;
-        public const int Default = 30, Max = 99;
+        public const int Default = 30, Max = 50;
 
         public static string LockedText(string feature, int level)
         {
@@ -20,4 +20,4 @@ namespace ExaltedSanctum.Protocol
         public static bool Unlocked(int accountLevel, int needed) { return accountLevel >= needed; }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

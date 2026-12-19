@@ -166,6 +166,18 @@ namespace ExaltedSanctum.Protocol
             y = startY + d * Math.Sin(a);
         }
 
+        public bool TurnsSprite { get { return TurnRate != 0 || CircleTurnDelay != 0; } }
+
+        public double Facing(double startX, double startY, double angle, int bulletId, double ms, bool faceDir)
+        {
+            if (!faceDir && !TurnsSprite) return angle;
+            double x0, y0, x1, y1;
+            Position(startX, startY, angle, bulletId, ms, out x0, out y0);
+            Position(startX, startY, angle, bulletId, ms + 10, out x1, out y1);
+            double dx = x1 - x0, dy = y1 - y0;
+            return dx * dx + dy * dy > 1e-12 ? Math.Atan2(dy, dx) : angle;
+        }
+
         private double TurnAt(double ms, bool pastStop)
         {
             if (!pastStop && ms > stopMs) return 0;
@@ -184,4 +196,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

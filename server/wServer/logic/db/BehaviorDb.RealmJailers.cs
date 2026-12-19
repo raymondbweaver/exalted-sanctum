@@ -82,7 +82,7 @@ namespace wServer.logic
                         new Flash(0xFF0000, 0.2, 5),
                         new ShootTurning(15, 5, 72, 2, startAngle: 0, turn: 36, coolDown: 6030),
                         new ShootTurning(15, 10, 73, 3, startAngle: 0, turn: 3, coolDownOffset: 1010, coolDown: 200),
-                        new JailerBombs(6, new[] { 7.0, 3.0 }, 1610, 2030, 2.5, 100, 1200, ConditionEffectIndex.Silenced, 2000),
+                        new JailerBombs(6, new[] { 3.0, 7.0 }, 1610, 2030, 2.5, 100, 1200, ConditionEffectIndex.Silenced, 2000),
                         new NoPlayerWithinTransition(15, "IdleHurt"),
                         new State("Shield2",
                             new ConditionalEffect(ConditionEffectIndex.Invulnerable),
@@ -95,9 +95,9 @@ namespace wServer.logic
                         new Taunt("..."),
                         new Flash(0x000000, 1.0, 3),
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
-                        new TimedTransition(3200, "Dead")
+                        new TimedTransition(3000, "Dead")
                         ),
-                    new State("Dead", new Suicide())
+                    new State("Dead", new NestPortal("SpecPen Portal"), new Suicide())
                     ),
                 new Threshold(0.01,
                     new ItemLoot("Greater Health Potion", 0.5),
@@ -118,4 +118,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

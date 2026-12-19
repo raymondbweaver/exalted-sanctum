@@ -45,10 +45,13 @@ namespace wServer.realm.worlds
             string laid = LayMap();
             MapName = "kogbold.jm laid " + string.Join(" ", RoomOrder);
             LoadMap(laid);
+            KeepFloorBase();
             ushort gate = Manager.GameData.IdToObjectType["KSW Locked Wall 1"];
             for (int y = GateTop; y <= GateBottom; y++) PutObject(GateX, y, gate);
             foreach (var line in Spawns) AddSpawn(line, 0);
             foreach (var line in SoloSpawns) AddSpawn(line, 1);
+            foreach (var line in A1Spawns) AddSpawn(line, 2);
+            foreach (var line in A2Spawns) AddSpawn(line, 3);
             SetAims();
             cowardice = Add("Tomb Portal of Cowardice", SpawnX, SpawnY);
             machine = Add("KSW Kogbold Flying Machine", MachineX, MachineY);
@@ -74,6 +77,7 @@ namespace wServer.realm.worlds
         {
             var next = Map[x, y].Clone();
             next.ObjType = type;
+            if (type != 0 && next.ObjId == 0) next.ObjId = GetNextEntityId();
             Map[x, y] = next;
         }
 
@@ -118,6 +122,20 @@ namespace wServer.realm.worlds
                 StepCore(time);
             }
             catch (Exception ex) { log.Error("Kogbold Steamworks tick", ex); }
+        }
+
+        internal const float BossBand = 50f;
+
+        protected override float ActiveReach
+        {
+            get
+            {
+                bool fighting = machine != null && machine.Owner == this || core != null && !finished;
+                if (!fighting) return base.ActiveReach;
+                foreach (var p in Players.Values)
+                    if (p.Owner == this && Inside(p, ArenaLeft, ArenaTop, (int)MachineRight, ArenaBottom)) return BossBand;
+                return base.ActiveReach;
+            }
         }
 
         internal double Clock;
@@ -227,6 +245,27 @@ namespace wServer.realm.worlds
             new[] { 271, 259, 0, 6000, 3000, 3900, -1, 1, 269, 257, 273, 261 },
             new[] { 271, 277, 0, 6000, 3000, 3000, -1, 1, 269, 275, 273, 279 },
             new[] { 271, 295, 0, 6000, 3000, 3900, -1, 1, 269, 293, 273, 297 },
+            new[] { 364, 259, 0, 6000, 3000, 1600, -1, 2, 362, 257, 366, 261 },
+            new[] { 364, 263, 0, 6000, 3000, 1800, -1, 2, 362, 261, 366, 265 },
+            new[] { 364, 297, 0, 6000, 3000, 1200, -1, 2, 362, 295, 366, 299 },
+            new[] { 364, 301, 0, 6000, 3000, 1600, -1, 2, 362, 299, 366, 303 },
+            new[] { 378, 259, 0, 6000, 3000, 1800, -1, 2, 376, 257, 380, 261 },
+            new[] { 378, 263, 0, 6000, 3000, 1800, -1, 2, 376, 261, 380, 265 },
+            new[] { 378, 297, 0, 6000, 3000, 1800, -1, 2, 376, 295, 380, 299 },
+            new[] { 378, 301, 0, 6000, 3000, 1800, -1, 2, 376, 299, 380, 303 },
+            new[] { 312, 226, 3, 4000, 2000, 3350, -1, 2, 311, 222, 313, 230 },
+            new[] { 326, 226, 3, 4000, 2000, 3350, -1, 2, 325, 222, 327, 230 },
+            new[] { 340, 226, 3, 4000, 2000, 3350, -1, 2, 339, 222, 341, 230 },
+            new[] { 162, 214, 2, 6000, 3000, 4850, -1, 2, 141, 211, 182, 248 },
+            new[] { 172, 219, 2, 6000, 3000, 4850, -1, 2, 141, 211, 182, 248 },
+            new[] { 172, 229, 2, 6000, 3000, 4850, -1, 2, 141, 211, 182, 248 },
+            new[] { 162, 209, 2, 6000, 2000, 2860, -1, 2, 141, 205, 182, 210 },
+            new[] { 232, 206, 1, 4000, 2000, 3470, -1, 3, 220, 199, 245, 225 },
+            new[] { 232, 248, 1, 4000, 2000, 3350, -1, 3, 220, 235, 245, 262 },
+            new[] { 261, 208, 1, 8000, 2000, 3400, 0, 3, 252, 199, 276, 225 },
+            new[] { 261, 208, 1, 8000, 2000, 7400, 1, 3, 252, 199, 276, 225 },
+            new[] { 262, 248, 1, 8000, 2000, 3400, 0, 3, 252, 235, 276, 262 },
+            new[] { 262, 248, 1, 8000, 2000, 7400, 1, 3, 252, 235, 276, 262 },
         };
 
         private static readonly int[][] WaveStrips =
@@ -255,10 +294,15 @@ namespace wServer.realm.worlds
             var types = Manager.GameData.IdToTileType;
             foreach (var g in VentGroups)
             {
+                string[] offOn =
+                {
+                    "KSW Steam Vent", "KSW Steam Vent Active", "KSW Boss Steam Vent", "KSW Boss Steam Vent Active",
+                    "KSW Boss Steam Vent", "KSW Steam Vent Active", "KSW Conveyor Left", "KSW Conveyor Right"
+                };
                 var v = new Vents
                 {
-                    Off = types[g[2] == 1 ? "KSW Boss Steam Vent" : "KSW Steam Vent"],
-                    On = types[g[2] == 1 ? "KSW Boss Steam Vent Active" : "KSW Steam Vent Active"],
+                    Off = types[offOn[2 * g[2]]],
+                    On = types[offOn[2 * g[2] + 1]],
                     PeriodMs = g[3], OnMs = g[4], OnAt = g[5]
                 };
                 float sx = g[0], sy = g[1];
@@ -332,7 +376,8 @@ namespace wServer.realm.worlds
         internal int BareSpawns()
         {
             int n = 0;
-            foreach (var line in Spawns.Select(l => new { l, m = 0 }).Concat(SoloSpawns.Select(l => new { l, m = 1 })))
+            foreach (var line in Spawns.Select(l => new { l, m = 0 }).Concat(SoloSpawns.Select(l => new { l, m = 1 }))
+                .Concat(A1Spawns.Select(l => new { l, m = 2 })).Concat(A2Spawns.Select(l => new { l, m = 3 })))
             {
                 var xy = line.l.Split('|')[1].Split(',');
                 float x = float.Parse(xy[0], CultureInfo.InvariantCulture), y = float.Parse(xy[1], CultureInfo.InvariantCulture);
@@ -410,4 +455,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

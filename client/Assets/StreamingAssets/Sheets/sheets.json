@@ -11025,5 +11025,113 @@
         "facing":  "right",
         "walkFrames":  3,
         "standSteps":  [20]
+    },
+    {
+        "name":  "snowballRollingObjects16x16",
+        "file":  "snowballRollingObjects16x16Embed_.png",
+        "mask":  null,
+        "cellW":  16,
+        "cellH":  16,
+        "kind":  "static",
+        "sheetW":  0,
+        "sheetH":  0,
+        "facing":  "right"
+    },
+    {
+        "name":  "snowballRollingObjects32x32",
+        "file":  "snowballRollingObjects32x32Embed_.png",
+        "mask":  null,
+        "cellW":  32,
+        "cellH":  32,
+        "kind":  "static",
+        "sheetW":  0,
+        "sheetH":  0,
+        "facing":  "right"
+    },
+    {
+        "name":  "crystalCaveChars16x16",
+        "file":  "crystalCaveChars16x16Embed_.png",
+        "mask":  null,
+        "cellW":  16,
+        "cellH":  16,
+        "kind":  "char",
+        "sheetW":  112,
+        "sheetH":  16,
+        "facing":  "right",
+        "walkFrames":  3,
+        "standSteps":  [0,4,8,16,20,36,40,44,48,52,56,64,68,72,76,80,108,112,116,120]
+    },
+    {
+        "name":  "crystalCaveChars8x8",
+        "file":  "crystalCaveChars8x8Embed_.png",
+        "mask":  null,
+        "cellW":  8,
+        "cellH":  8,
+        "kind":  "char",
+        "sheetW":  56,
+        "sheetH":  8,
+        "facing":  "right",
+        "walkFrames":  3,
+        "standSteps":  [8,12,16,20,24,28]
+    },
+    {
+        "name":  "exaltChars16x16dMountains2",
+        "file":  "exaltChars16x16dMountains2Embed_.png",
+        "mask":  null,
+        "cellW":  16,
+        "cellH":  16,
+        "kind":  "char",
+        "sheetW":  112,
+        "sheetH":  16,
+        "facing":  "down",
+        "walkFrames":  3,
+        "standSteps":  [8,12,16,20,24,28,32,36,40,44]
+    },
+    {
+        "name":  "specPenObjects32x32",
+        "file":  "specPenObjects32x32Embed_.png",
+        "mask":  null,
+        "cellW":  32,
+        "cellH":  32,
+        "kind":  "static",
+        "sheetW":  0,
+        "sheetH":  0,
+        "facing":  "right"
+    },
+    {
+        "name":  "wetlandsChars8x8",
+        "file":  "wetlandsChars8x8Embed_.png",
+        "mask":  null,
+        "cellW":  8,
+        "cellH":  8,
+        "kind":  "char",
+        "sheetW":  56,
+        "sheetH":  8,
+        "facing":  "right",
+        "walkFrames":  3,
+        "standSteps":  [16,28,32,36]
+    },
+    {
+        "name":  "wetlandsChars32x32",
+        "file":  "wetlandsChars32x32Embed_.png",
+        "mask":  null,
+        "cellW":  32,
+        "cellH":  32,
+        "kind":  "char",
+        "sheetW":  224,
+        "sheetH":  32,
+        "facing":  "right",
+        "walkFrames":  3
+    },
+    {
+        "name":  "wetlandsObjects32x32",
+        "file":  "wetlandsObjects32x32Embed_.png",
+        "mask":  null,
+        "cellW":  32,
+        "cellH":  32,
+        "kind":  "static",
+        "sheetW":  0,
+        "sheetH":  0,
+        "facing":  "right"
     }
 ]

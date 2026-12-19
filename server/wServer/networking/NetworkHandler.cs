@@ -163,8 +163,18 @@ namespace wServer.networking
             if (ar.CompletedSynchronously) return;
             int got;
             try { got = ssl.EndRead(ar); }
-            catch (Exception ex) { OnError(ex, "receive"); return; }
+            catch (Exception ex) { ObserveRead(ar); OnError(ex, "receive"); return; }
             Received(SocketError.Success, got);
+        }
+
+        private static void ObserveRead(IAsyncResult ar)
+        {
+            System.Threading.Tasks.Task t;
+            try { t = System.Threading.Tasks.TaskToAsyncResult.Unwrap(ar); }
+            catch (ArgumentException) { t = ar as System.Threading.Tasks.Task; }
+            if (t == null) return;
+            if (t.IsCompleted) { _ = t.Exception; return; }
+            t.ContinueWith(d => _ = d.Exception, System.Threading.Tasks.TaskContinuationOptions.ExecuteSynchronously);
         }
 
         private void ReceiveCompleted(object sender, SocketAsyncEventArgs e)
@@ -479,7 +489,11 @@ namespace wServer.networking
             {
                 if (ssl != null)
                 {
-                    CloseStream().ContinueWith(t => { try { skt?.Shutdown(SocketShutdown.Send); } catch (Exception) { CloseNow(); } });
+                    CloseStream().ContinueWith(t =>
+                    {
+                        if (t.Exception != null) { CloseNow(); return; }
+                        try { skt?.Shutdown(SocketShutdown.Send); } catch (Exception) { CloseNow(); }
+                    });
                     return;
                 }
                 skt?.Shutdown(SocketShutdown.Send);
@@ -793,4 +807,4 @@ namespace wServer.networking
         private int disposedOnce;
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

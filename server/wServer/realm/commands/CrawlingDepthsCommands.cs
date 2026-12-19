@@ -22,6 +22,7 @@ namespace wServer.realm.commands
                 if (word == "walk") w.Walk = true;
                 else if (word.StartsWith("seed=") && int.TryParse(word.Substring(5), out var s)) w.Seed = s;
                 else if (word.StartsWith("treasure=") && int.TryParse(word.Substring(9), out var t) && t >= 0 && t <= 2) w.Treasures = t;
+                else if (word == "sacs=swapped" || word == "sacs=walk") w.SacsSwapped = word == "sacs=swapped";
             }
             CastleCommand.Go(player, player.Manager.AddWorld(w));
             return true;
@@ -96,6 +97,12 @@ namespace wServer.realm.commands
                 b.Append(s == null ? '0' : s.HasConditionEffect(ConditionEffects.Invulnerable) ? '2' : '1');
             }
             b.AppendFormat(" webbed={0}", w.Webbed.Substring(0, w.Webbed.IndexOf(' ')));
+            b.Append(" sacspots=");
+            foreach (var name in CrawlingDepths.Sacs)
+            {
+                var s = sacs.FirstOrDefault(e => e.ObjectDesc.ObjectId == name);
+                b.Append(s == null ? "x;" : string.Format(CultureInfo.InvariantCulture, "{0:+0;-0},{1:+0;-0};", s.X - w.BossX, s.Y - w.BossY));
+            }
             b.AppendFormat(" spokes={0} mode={1}", w.Enemies.Values.Count(CrawlingDepths.IsSpoke), w.SpokeMode);
             b.AppendFormat(" eggs={0}", Count(w, "Crawling Depths Egg Sac"));
             b.AppendFormat(" goliaths={0} stalkers={1} creepers={2}", Count(w, "Crawling Goliath Spider"), Count(w, "Crawling Stalker Spider"),
@@ -152,4 +159,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

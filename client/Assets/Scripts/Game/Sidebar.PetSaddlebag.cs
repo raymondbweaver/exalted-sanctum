@@ -18,14 +18,15 @@ namespace ExaltedSanctum.Game
         private void DrawEquipmentTab(WorldObject me, WorldObject pet, Rect act)
         {
             int have = PetInvSlots(pet);
-            const float cell = 50f, size = 44f;
-            float x0 = act.center.x - have * cell / 2f + (cell - size) / 2f;
-            for (int k = 0; k < have; k++)
+            const float cell = 32f, size = 30f;
+            float x0 = act.center.x - (PetRules.MaxInvSlots * cell - 2f) / 2f;
+            for (int k = 0; k < PetRules.MaxInvSlots; k++)
             {
-                var r = new Rect(x0 + k * cell, act.y + 14f, size, size);
-                int item = PetBagItem(pet, k);
-                MenuUi.Fill(r, new Color32(0x3A, 0x3A, 0x3A, 255));
-                if (!Empty(item)) Icon(MenuUi.Px(new Rect(r.x + 4f, r.y + 4f, 36f, 36f)), item);
+                var r = new Rect(x0 + k * cell, act.y + 20.2f, size, size);
+                bool bought = k < have;
+                ForgeSliced(r, "slot_off", bought ? (Color?)null : new Color(1f, 1f, 1f, 0.35f));
+                int item = bought ? PetBagItem(pet, k) : 0;
+                if (!Empty(item)) Icon(MenuUi.Px(new Rect(r.x + 4f, r.y + 4f, 22f, 22f)), item);
             }
 
             float y = act.yMax - 66f;
@@ -44,7 +45,7 @@ namespace ExaltedSanctum.Game
             ForgeTurned(arrow, 90f, () => ForgeImage(arrow, "icon_arrow", new Color(0.8f, 0.8f, 0.8f), true));
             MenuUi.Text(new Rect(lx + fw + 22f, y + 24f, tw, 34f), to, 28f, PetBarMax);
             int price = PetRules.InvSlotCost(have);
-            if (PetPriceButton(new Rect(act.x + act.width * 0.6f, y + 12f, act.width * 0.33f, 30f), price, false, Stat(me, StatsType.Credits) >= price))
+            if (PetPriceButton(new Rect(act.x + act.width * 0.6f + (act.width * 0.33f - 120f) / 2f, y + 11f, 120f, 32f), price, false, Stat(me, StatsType.Credits) >= price))
                 AskPetSlot(PetSprite(pet), PetId(pet), have, price);
         }
 
@@ -86,4 +87,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

@@ -1185,12 +1185,68 @@
   <!--@exalt Object id="Archmage Assassin Title Unlocker" type="0x9544" from="equipTitles" sha="8493a7b7" -->
   <!--@exalt Object id="Forgotten Kingslayer Title Unlocker" type="0x9545" from="equipTitles" sha="e0587802" -->
   <!--@exalt Object id="Destroyer of Shatters Title Unlocker" type="0x9546" from="equipTitles" sha="b67f6a99" -->
-  <!--@exalt Object id="Voodoo Queen Title Unlocker" type="0x9547" from="equipTitles" sha="4c96d5d0" -->
-  <!--@exalt Object id="Witch Doctor Title Unlocker" type="0x9548" from="equipTitles" sha="5f4ad20c" -->
+  <Object type="0x9547" id="Voodoo Queen Title Unlocker">
+      <Class>Equipment</Class>
+      <Item />
+      <Texture xOffset="-1" yOffset="0">
+        <File>interregnumObjects8x8</File>
+        <Index>0x4b</Index>
+      </Texture>
+      <SlotType>10</SlotType>
+      <Description>You can use this item to unlock the title 'the Voodoo Queen'.</Description>
+      <Activate titleType="0x9a1f">UnlockTitle</Activate>
+      <Consumable />
+      <Soulbound />
+      <BagType>7</BagType>
+      <Labels>TITLE,EQUIPMENT,CONSUMABLE,UT</Labels>
+    </Object>
+  <Object type="0x9548" id="Witch Doctor Title Unlocker">
+      <Class>Equipment</Class>
+      <Item />
+      <Texture xOffset="-1" yOffset="0">
+        <File>interregnumObjects8x8</File>
+        <Index>0x4b</Index>
+      </Texture>
+      <SlotType>10</SlotType>
+      <Description>You can use this item to unlock the title 'the Witch Doctor'.</Description>
+      <Activate titleType="0x9a20">UnlockTitle</Activate>
+      <Consumable />
+      <Soulbound />
+      <BagType>7</BagType>
+      <Labels>TITLE,EQUIPMENT,CONSUMABLE,UT</Labels>
+    </Object>
   <!--@exalt Object id="Sulfurous Speedster Title Unlocker" type="0x9549" from="equipTitles" sha="25148cb9" -->
   <!--@exalt Object id="Slayer of Simulacrums Title Unlocker" type="0x9550" from="equipTitles" sha="4f8fdf12" -->
-  <!--@exalt Object id="Revolutionary Meccano Title Unlocker" type="0x9551" from="equipTitles" sha="b1e36adf" -->
-  <!--@exalt Object id="Archivist of Valves Title Unlocker" type="0x9552" from="equipTitles" sha="2319e67f" -->
+  <Object type="0x9551" id="Revolutionary Meccano Title Unlocker">
+      <Class>Equipment</Class>
+      <Item />
+      <Texture xOffset="-1" yOffset="0">
+        <File>interregnumObjects8x8</File>
+        <Index>0x4b</Index>
+      </Texture>
+      <SlotType>10</SlotType>
+      <Description>You can use this item to unlock the title 'the Revolutionary Meccano'.</Description>
+      <Activate titleType="0x9a25">UnlockTitle</Activate>
+      <Consumable />
+      <Soulbound />
+      <BagType>7</BagType>
+      <Labels>TITLE,EQUIPMENT,CONSUMABLE,UT</Labels>
+    </Object>
+  <Object type="0x9552" id="Archivist of Valves Title Unlocker">
+      <Class>Equipment</Class>
+      <Item />
+      <Texture xOffset="-1" yOffset="0">
+        <File>interregnumObjects8x8</File>
+        <Index>0x4b</Index>
+      </Texture>
+      <SlotType>10</SlotType>
+      <Description>You can use this item to unlock the title 'the Archivist of Valves'.</Description>
+      <Activate titleType="0x9a26">UnlockTitle</Activate>
+      <Consumable />
+      <Soulbound />
+      <BagType>7</BagType>
+      <Labels>TITLE,EQUIPMENT,CONSUMABLE,UT</Labels>
+    </Object>
   <!--@exalt Object id="Hero of the Exoskeleton Title Unlocker" type="0x9553" from="equipTitles" sha="939dc573" -->
   <!--@exalt Object id="Wet Realmer Title Unlocker" type="0x9554" from="equipTitles" sha="a76108e3" -->
   <!--@exalt Object id="Factory Inspector Title Unlocker" type="0x9556" from="equipTitles" sha="25a32412" -->
@@ -5138,4 +5194,4 @@
   <!--@exalt Object id="Mining Title Unlocker" type="0xFFC1" from="equipTitles" sha="bb4f2b51" -->
   <!--@exalt Object id="Eggcellency Title Unlocker" type="0xFFFD" from="equipTitles" sha="e3716ebf" -->
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->

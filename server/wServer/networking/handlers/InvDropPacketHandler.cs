@@ -82,7 +82,7 @@ namespace wServer.networking.handlers
             bool soulbound = item.Soulbound || (data != null && data.Soulbound);
             bool own = LootBagPolicy.DropIsPrivate(soulbound, item.Tier,
                 Array.IndexOf(TierLoot.WeaponT, item.SlotType) >= 0 || Array.IndexOf(TierLoot.ArmorT, item.SlotType) >= 0,
-                Array.IndexOf(TierLoot.AbilityT, item.SlotType) >= 0 || Array.IndexOf(TierLoot.RingT, item.SlotType) >= 0);
+                Array.IndexOf(TierLoot.AbilityT, item.SlotType) >= 0 || Array.IndexOf(TierLoot.RingT, item.SlotType) >= 0, item.BagType);
 
             Container container = BagUnder(player, soulbound, own);
             int slotIn = container == null ? -1 : Array.IndexOf(container.Inventory.Take(8).ToArray(), null);
@@ -134,4 +134,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

@@ -991,6 +991,40 @@
   <!--@exalt Enemy id="Suit of Armor" type="" from="oryxCastle" sha="f210dde5" -->
   <!--@exalt Enemy id="Suit of Armor Sm" type="" from="oryxCastle" sha="5397c783" -->
   <!--@exalt Enemy id="Sumo Master" type="" from="low" sha="fcd4cfdd" -->
+  <!--@exalt Enemy id="SW Gift Boss" type="" from="santaWorkshopObjects" sha="6181400e" -->
+  <!--@exalt Enemy id="SW Gift Large R1T3 BlueWhite" type="" from="santaWorkshopObjects" sha="039b5ae0" -->
+  <!--@exalt Enemy id="SW Gift Large R1T3 GreenRed" type="" from="santaWorkshopObjects" sha="2781f71c" -->
+  <!--@exalt Enemy id="SW Gift Large R1T3 RedWhite" type="" from="santaWorkshopObjects" sha="6bb690b7" -->
+  <!--@exalt Enemy id="SW Gift Large R1T3 RedYellow" type="" from="santaWorkshopObjects" sha="743fc482" -->
+  <!--@exalt Enemy id="SW Gift Large R1T3 WhiteGreen" type="" from="santaWorkshopObjects" sha="2e3ec6bf" -->
+  <!--@exalt Enemy id="SW Gift Large R1T3 YellowGreen" type="" from="santaWorkshopObjects" sha="f271f569" -->
+  <!--@exalt Enemy id="SW Gift Large R2T3 BlueWhite" type="" from="santaWorkshopObjects" sha="9967d41c" -->
+  <!--@exalt Enemy id="SW Gift Large R2T3 GreenRed" type="" from="santaWorkshopObjects" sha="75ee546c" -->
+  <!--@exalt Enemy id="SW Gift Large R2T3 RedWhite" type="" from="santaWorkshopObjects" sha="7f35eb1d" -->
+  <!--@exalt Enemy id="SW Gift Large R2T3 RedYellow" type="" from="santaWorkshopObjects" sha="f7fa912c" -->
+  <!--@exalt Enemy id="SW Gift Large R2T3 WhiteGreen" type="" from="santaWorkshopObjects" sha="4062a70b" -->
+  <!--@exalt Enemy id="SW Gift Large R2T3 YellowGreen" type="" from="santaWorkshopObjects" sha="e360265f" -->
+  <!--@exalt Enemy id="SW Gift Large R3T3 BlueWhite" type="" from="santaWorkshopObjects" sha="7630a63d" -->
+  <!--@exalt Enemy id="SW Gift Large R3T3 GreenRed" type="" from="santaWorkshopObjects" sha="7de03778" -->
+  <!--@exalt Enemy id="SW Gift Large R3T3 RedWhite" type="" from="santaWorkshopObjects" sha="0eb533ea" -->
+  <!--@exalt Enemy id="SW Gift Large R3T3 RedYellow" type="" from="santaWorkshopObjects" sha="5413282d" -->
+  <!--@exalt Enemy id="SW Gift Large R3T3 WhiteGreen" type="" from="santaWorkshopObjects" sha="b7899e3d" -->
+  <!--@exalt Enemy id="SW Gift Large R3T3 YellowGreen" type="" from="santaWorkshopObjects" sha="25694bcd" -->
+  <!--@exalt Enemy id="SW Gift Large TutoT3R1" type="" from="santaWorkshopObjects" sha="f13ee452" -->
+  <!--@exalt Enemy id="SW Gift Large TutoT3R2" type="" from="santaWorkshopObjects" sha="bfef2def" -->
+  <!--@exalt Enemy id="SW Gift Large TutoT3R3" type="" from="santaWorkshopObjects" sha="365b6ba7" -->
+  <!--@exalt Enemy id="SW Gift Medium R1T2" type="" from="santaWorkshopObjects" sha="ee5a37d0" -->
+  <!--@exalt Enemy id="SW Gift Medium R2T2" type="" from="santaWorkshopObjects" sha="e7337138" -->
+  <!--@exalt Enemy id="SW Gift Medium R3T2" type="" from="santaWorkshopObjects" sha="04058c3e" -->
+  <!--@exalt Enemy id="SW Gift Medium TutoT2R1" type="" from="santaWorkshopObjects" sha="d7376db2" -->
+  <!--@exalt Enemy id="SW Gift Medium TutoT2R2" type="" from="santaWorkshopObjects" sha="dcf6242f" -->
+  <!--@exalt Enemy id="SW Gift Medium TutoT2R3" type="" from="santaWorkshopObjects" sha="e2377a99" -->
+  <!--@exalt Enemy id="SW Gift Small R1T1" type="" from="santaWorkshopObjects" sha="fdf39d32" -->
+  <!--@exalt Enemy id="SW Gift Small R2T1" type="" from="santaWorkshopObjects" sha="48fd3bc1" -->
+  <!--@exalt Enemy id="SW Gift Small R3T1" type="" from="santaWorkshopObjects" sha="7264ad71" -->
+  <!--@exalt Enemy id="SW Gift Small TutoT1R1" type="" from="santaWorkshopObjects" sha="15adfa9d" -->
+  <!--@exalt Enemy id="SW Gift Small TutoT1R2" type="" from="santaWorkshopObjects" sha="d6f0dcd2" -->
+  <!--@exalt Enemy id="SW Gift Small TutoT1R3" type="" from="santaWorkshopObjects" sha="9e61fd54" -->
   <!--@exalt Enemy id="Swarm" type="" from="mid" sha="90aed5d2" -->
   <!--@exalt Enemy id="Swoll Fairy" type="" from="candyLand" sha="b8f73838" -->
   <!--@exalt Enemy id="Tavern Barkeep Boss" type="" from="rollerRinkObjects" sha="546ff173" -->
@@ -1714,4 +1748,4 @@
   <!--@exalt FameBonus id="NeoKatalundConqueror" type="" from="players" sha="1685dbbf" -->
   <!--@exalt FameBonus id="NeoKatalundMaster" type="" from="players" sha="b30730c8" -->
 </PlayerStats>
-<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->

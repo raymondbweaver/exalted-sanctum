@@ -108,11 +108,12 @@ public class XmlData : IDisposable
         log.InfoFormat("{0} data files parsed in {1} ms, applied in {2} ms", xmls.Length, parseMs, watch.ElapsedMilliseconds - parseMs);
         DailyQuests = DailyQuestList.Parse(dailyQuestsXml, IdToObjectType);
         LoginCalendar = LoginCalendarList.Parse(loginCalendarXml, IdToObjectType);
+        AccountLevels = AccountLevelList.Parse(accountLevelsXml, IdToObjectType);
         ApplyEnemyExp();
         ApplyEnemyRealmScore();
         ApplyEnemyShotStart();
         ApplySpecialSpawns();
-        dailyQuestsXml = loginCalendarXml = null;
+        dailyQuestsXml = loginCalendarXml = accountLevelsXml = null;
         enemyExpXml.Clear(); enemyRealmScoreXml.Clear(); enemyShotStartXml.Clear();
         LoadShop();
         log.Info("Finish loading game data.");
@@ -390,6 +391,7 @@ public class XmlData : IDisposable
         if (root.Name == "QuestChests") QuestChests = root;
         if (root.Name == "ChestContents") ChestContents = root;
         if (root.Name == "LoginCalendar") loginCalendarXml = root;
+        if (root.Name == "AccountLevels") accountLevelsXml = root;
         if (root.Name == "EnemyExp") enemyExpXml.Add(root);
         if (root.Name == "EnemyRealmScore") enemyRealmScoreXml.Add(root);
         if (root.Name == "EnemyShotStart") enemyShotStartXml.Add(root);
@@ -586,6 +588,8 @@ public class XmlData : IDisposable
     public XElement ChestContents { get; private set; }
     public LoginCalendarList LoginCalendar { get; private set; }
     private XElement loginCalendarXml;
+    public AccountLevelList AccountLevels { get; private set; }
+    private XElement accountLevelsXml;
 
     public Dictionary<string, List<KeyValuePair<string, double>>> PetEggDrops { get; } =
         new Dictionary<string, List<KeyValuePair<string, double>>>(StringComparer.InvariantCultureIgnoreCase);
@@ -781,4 +785,4 @@ public class FameBonusDesc
     public int[] Stats, Thresholds;
 }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

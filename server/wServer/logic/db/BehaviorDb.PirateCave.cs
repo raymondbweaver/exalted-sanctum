@@ -57,7 +57,7 @@ namespace wServer.logic
 					new State("to the mast",
 						new ConditionalEffect(ConditionEffectIndex.Invulnerable),
 						new Taunt("I'll turn you into a hearth-rug!", "Ye trifle with the strongest fleet on the high seas!"),
-						new Orbit(0.77, 3, acquireRange: 40, target: "PC Large Boss Sail"),
+						new Prioritize(new DreadstumpToMidships(0.77), new Orbit(0.77, 3, acquireRange: 40, target: "PC Large Boss Sail")),
 						new TimedTransition(3200, "fire the cannons")
                         ),
 					new State("fire the cannons",
@@ -65,18 +65,18 @@ namespace wServer.logic
 						new Taunt("Fire the cannons!"),
 						new Order(40, "PC Dreadstump Cannon", "fire"),
 						new Order(40, "PC Dreadstump Cannon Stern", "fire"),
-						new Orbit(0.3, 3.5, acquireRange: 40, target: "PC Large Boss Sail"),
+						new Prioritize(new DreadstumpToMidships(0.3), new Orbit(0.3, 3.5, acquireRange: 40, target: "PC Large Boss Sail")),
 						new TimedTransition(2000, "at the mast")
                         ),
 					new State("at the mast",
-						new Orbit(0.3, 3.5, acquireRange: 40, target: "PC Large Boss Sail"),
+						new Prioritize(new DreadstumpToMidships(0.3), new Orbit(0.3, 3.5, acquireRange: 40, target: "PC Large Boss Sail")),
 						new Shoot(14, count: 2, shootAngle: 9, projectileIndex: 3, coolDownOffset: 1, coolDown: 1000),
 						new Shoot(14, count: 3, shootAngle: 15, projectileIndex: 1, coolDownOffset: 1, coolDown: 2400),
 						new HpLessTransition(0.25, "insult")
                         ),
 					new State("last stand",
 						new ConditionalEffect(ConditionEffectIndex.Armored),
-						new Orbit(0.3, 3.5, acquireRange: 40, target: "PC Large Boss Sail"),
+						new Prioritize(new DreadstumpToMidships(0.3), new Orbit(0.3, 3.5, acquireRange: 40, target: "PC Large Boss Sail")),
 						new State("insult",
 							new Flash(0xffff0000, 0.2, 8),
 							new Taunt("Macrocephalic baboon!", "Antediluvian jobbernowl!", "Ten thousand thundering typhoons!", "You odd-toed ungulate!", "Blue-blistering barnacles!"),
@@ -295,4 +295,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

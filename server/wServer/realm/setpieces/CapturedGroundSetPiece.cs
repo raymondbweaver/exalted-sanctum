@@ -8,6 +8,8 @@ namespace wServer.realm.setpieces
     {
         private readonly string name;
         private readonly string[] spawn;
+        private static readonly System.Collections.Generic.HashSet<string> LaidByFight =
+            new System.Collections.Generic.HashSet<string> { "Tower Obstacle Large", "Tower Obstacle Small" };
 
         public CapturedGroundSetPiece(string name, string[] spawn)
         {
@@ -51,7 +53,8 @@ namespace wServer.realm.setpieces
                     ushort kind;
                     double ox = pos.X + Convert.ToDouble(o[1]), oy = pos.Y + Convert.ToDouble(o[2]);
                     int wx = (int)ox, wy = (int)oy;
-                    if (!dat.IdToObjectType.TryGetValue((string)o[0], out kind) || wx < 0 || wy < 0 || wx >= world.Map.Width || wy >= world.Map.Height)
+                    if (LaidByFight.Contains((string)o[0]) ||
+                        !dat.IdToObjectType.TryGetValue((string)o[0], out kind) || wx < 0 || wy < 0 || wx >= world.Map.Width || wy >= world.Map.Height)
                         continue;
                     ObjectDesc desc;
                     if (dat.ObjectDescs.TryGetValue(kind, out desc) && desc.Enemy)
@@ -76,4 +79,4 @@ namespace wServer.realm.setpieces
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

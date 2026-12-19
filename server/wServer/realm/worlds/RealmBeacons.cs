@@ -42,7 +42,7 @@ namespace wServer.realm.worlds
         public static void Start(World world)
         {
             var platforms = new List<Platform>();
-            foreach (var b in RealmMap.Beacons)
+            foreach (var b in RealmMap.BeaconsOf(world))
             {
                 var p = new Platform { Beacon = b };
                 string guardian = "Beacon Guardian " + b.name;
@@ -212,4 +212,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

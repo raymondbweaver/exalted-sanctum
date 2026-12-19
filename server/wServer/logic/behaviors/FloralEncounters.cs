@@ -296,36 +296,29 @@ namespace wServer.logic.behaviors
     internal class WispRelease : Behavior
     {
         private readonly ushort child;
-        private readonly int periodMs, max;
+        private readonly int count;
         private readonly double minRange, maxRange;
 
-        public WispRelease(string child, int periodMs, int max, double minRange, double maxRange)
+        public WispRelease(string child, int count, double minRange, double maxRange)
         {
             this.child = BehaviorDb.InitGameData.IdToObjectType[child];
-            this.periodMs = periodMs;
-            this.max = max;
+            this.count = count;
             this.minRange = minRange;
             this.maxRange = maxRange;
         }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            state = Cooldown.OnEntry(0, time);
+            state = false;
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
-            int cool = (int) state;
-            if (!Cooldown.Elapse(ref cool, time))
-            {
-                state = cool;
-                return;
-            }
+            if (state is bool && (bool) state) return;
+            state = true;
             World world = host.Owner;
-            int outNow = 0;
-            foreach (var e in world.Enemies.Values)
-                if (e.ObjectType == child) outNow++;
-            for (int tries = 0; outNow < max && tries < 10; tries++)
+            int made = 0;
+            for (int tries = 0; made < count && tries < count * 10; tries++)
             {
                 double a = Random.NextDouble() * 2 * Math.PI, d = minRange + Random.NextDouble() * (maxRange - minRange);
                 int x = (int) (host.X + d * Math.Cos(a)), y = (int) (host.Y + d * Math.Sin(a));
@@ -335,9 +328,8 @@ namespace wServer.logic.behaviors
                 Entity wisp = Entity.Resolve(host.Manager, child);
                 wisp.Move(x + 0.5f, y + 0.5f);
                 world.EnterWorld(wisp);
-                break;
+                made++;
             }
-            state = Cooldown.Rearm(cool, periodMs, time);
         }
     }
 
@@ -349,6 +341,7 @@ namespace wServer.logic.behaviors
         private class Held
         {
             public Entity Target;
+            public bool Lost;
         }
 
         public DriftToward(string target, double tilesPerSec, double acquire = 600)
@@ -366,9 +359,14 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             var held = state as Held;
-            if (held == null || held.Target == null || held.Target.Owner == null || host.Owner.GetEntity(held.Target.Id) != held.Target)
+            if (held == null || held.Target == null)
             {
                 host.Owner.LeaveWorld(host);
+                return;
+            }
+            if (held.Lost || held.Target.Owner == null || host.Owner.GetEntity(held.Target.Id) != held.Target)
+            {
+                held.Lost = true;
                 return;
             }
             double dx = held.Target.X - host.X, dy = held.Target.Y - host.Y, d = Math.Sqrt(dx * dx + dy * dy);
@@ -419,4 +417,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

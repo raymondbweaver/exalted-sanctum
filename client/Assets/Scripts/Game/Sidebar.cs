@@ -83,7 +83,8 @@ namespace ExaltedSanctum.Game
                 }
                 ObjectInfo ab;
                 if (data.Objects.TryGetValue(ItemAt(slot), out ab) && Stat(me, StatsType.MP) < AbilityCost(ab)) { AudioManager.Play("no_mana"); return; }
-                if (data.Objects.TryGetValue(ItemAt(slot), out ab) && !CanTeleportTo(ab, at)) { AudioManager.Play("error"); return; }
+                if (data.Objects.TryGetValue(ItemAt(slot), out ab) && !CanTeleportTo(ab, ref at)) { AudioManager.Play("error"); return; }
+                if (ab != null) at = CastAim(ab, at);
                 if (data.Objects.TryGetValue(ItemAt(slot), out ab)) { abilityUntil = Time.time + Mathf.Max(0.3f, ab.Cooldown); abilityLength = Mathf.Max(0.3f, ab.Cooldown); }
             }
             if (slot != 1 && RefusesKey(ItemAt(slot))) return;
@@ -233,14 +234,38 @@ namespace ExaltedSanctum.Game
             }
         }
 
-        private const int SightRadius = 15;
-
-        private bool CanTeleportTo(ObjectInfo ability, Vector2 at)
+        private const float MaxAimRange = 12.499f;
+        private static readonly HashSet<string> CastRangeKinds = new HashSet<string>
         {
-            if (!ability.Activates.Exists(a => a.Kind == "Teleport")) return true;
+            "DamageNova", "BulletNova", "BulletCreate", "PoisonGrenade", "VampireBlast", "Trap", "StasisBlast", "EffectBlast",
+            "ObjectToss", "Lightning", "RaiseDead"
+        };
+
+        private Vector2 CastAim(ObjectInfo ability, Vector2 at)
+        {
+            return ability.Activates.Exists(a => CastRangeKinds.Contains(a.Kind)) ? PullBack(host.MyPosition, at, MaxAimRange) : at;
+        }
+
+        private static Vector2 PullBack(Vector2 from, Vector2 at, float range)
+        {
+            var d = at - from;
+            return d.sqrMagnitude <= range * range ? at : from + d.normalized * range;
+        }
+
+        private bool CanTeleportTo(ObjectInfo ability, ref Vector2 at)
+        {
+            var tp = ability.Activates.Find(a => a.Kind == "Teleport");
+            if (tp == null) return true;
             if (Input.mousePosition.x >= UnityEngine.Screen.width - Sidebar.PixelWidth) return false;
-            int dx = (int)at.x - (int)host.MyPosition.x, dy = (int)at.y - (int)host.MyPosition.y;
-            return dx * dx + dy * dy <= SightRadius * SightRadius && world.IsWalkable(at.x, at.y);
+            float range = tp.Number("maxDistance");
+            if (range <= 0) range = float.MaxValue;
+            var me = host.MyPosition;
+            for (int k = 0; k <= 3; k++)
+            {
+                var spot = PullBack(me, at, range - k);
+                if (world.IsWalkable(spot.x, spot.y)) { at = spot; return true; }
+            }
+            return false;
         }
 
         private void SwapSlots(WorldObject me, Vector2 myPos, int slotA, int slotB)
@@ -1204,6 +1229,7 @@ namespace ExaltedSanctum.Game
             if (dragSlot >= 0 || dragQuick >= 0 || dragBag >= 0) Icon(new Rect(mouse.x - 24, mouse.y - 24, 48, 48), dragItem, dragSlot >= 0 ? DataAt(dragSlot) : null, -1, dragSlot >= 0 && dragSlot < 4);
 
             FrameLog.Site("sidebar:tooltips");
+            DrawTutorialPrompts(me, myPos);
             if (ModalOpen) DrawModal(me, text, mouse, e);
             GUI.matrix = oldMatrix;
         }
@@ -1251,4 +1277,4 @@ namespace ExaltedSanctum.Game
         public void Reset() { spent.Clear(); server = -1; }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

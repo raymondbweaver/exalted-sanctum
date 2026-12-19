@@ -94,7 +94,7 @@ namespace wServer.realm.entities
             }
             PayForPet(fame, price, paid =>
             {
-                if (!paid) { PetRefused(PetRules.UpgradeYard, 0, NotEnough(fame)); return; }
+                if (!paid) { PetRefused(PetRules.UpgradeYard, 0, fame ? "Not enough Fame for purchase." : "Not enough Gold for purchase."); return; }
                 int accId = AccountId;
                 Client.QueueDatabaseOperation(db => db.SetPetYardType(accId, next));
                 yard.Upgraded(next);
@@ -390,4 +390,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

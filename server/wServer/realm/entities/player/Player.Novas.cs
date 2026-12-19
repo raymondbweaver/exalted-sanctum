@@ -18,6 +18,22 @@ namespace wServer.realm.entities
             return new Position { X = (float)Math.Floor(target.X) + 0.5f, Y = (float)Math.Floor(target.Y) + 0.5f };
         }
 
+        private static readonly HashSet<ActivateEffects> CastRangeKinds = new HashSet<ActivateEffects>
+        {
+            ActivateEffects.DamageNova, ActivateEffects.BulletNova, ActivateEffects.BulletCreate, ActivateEffects.PoisonGrenade,
+            ActivateEffects.VampireBlast, ActivateEffects.Trap, ActivateEffects.StasisBlast, ActivateEffects.EffectBlast,
+            ActivateEffects.ObjectToss, ActivateEffects.Lightning, ActivateEffects.RaiseDead
+        };
+
+        private Position CastAim(IEnumerable<ActivateEffect> effs, Position target)
+        {
+            bool ranged = false;
+            foreach (var e in effs) if (CastRangeKinds.Contains(e.Effect)) ranged = true;
+            float dx = target.X - X, dy = target.Y - Y, d = (float)Math.Sqrt(dx * dx + dy * dy);
+            if (!ranged || d <= MaxAimRange) return target;
+            return new Position { X = X + dx * MaxAimRange / d, Y = Y + dy * MaxAimRange / d };
+        }
+
         private static ARGB EffectColor(uint? color)
         {
             uint c = color ?? 0xffffff;
@@ -182,4 +198,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

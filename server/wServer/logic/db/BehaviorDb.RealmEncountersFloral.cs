@@ -204,10 +204,12 @@ namespace wServer.logic
                     new ConditionalEffect(ConditionEffectIndex.CurseImmune, true),
                     new State("Alive",
                         OneHp(115000),
-                        new State("Lay", new TimedTransition(5210, "Dormant")),
+                        new State("Lay",
+                            new WispRelease(FloralRealmWisp, 62, 40, 120),
+                            new TimedTransition(5210, "Dormant")
+                            ),
                         new State("Dormant",
                             new ConditionalEffect(ConditionEffectIndex.Invincible),
-                            new WispRelease(FloralRealmWisp, 20000, 12, 40, 120),
                             new WispWakeTransition(FloralCounter, 600000, 3250, "Wake")
                             ),
                         new State("Wake",
@@ -544,4 +546,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

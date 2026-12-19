@@ -90,6 +90,9 @@ namespace wServer.logic.behaviors
                 foreach (var p in b)
                 {
                     p.Volleys.Sort((a, c) => a.ms.CompareTo(c.ms));
+                    var lines = p.Lines.OrderBy(l => l.ms).ToList();
+                    p.Lines.Clear();
+                    p.Lines.AddRange(lines);
                     double turned = 0;
                     for (int i = 1; i < p.Path.Count; i++)
                     {
@@ -135,10 +138,12 @@ namespace wServer.logic.behaviors
             public bool Invulnerable, Armored;
             public int Volleys;
             public readonly List<string> Fired = new List<string>();
-            public readonly Dictionary<string, int> Picks = new Dictionary<string, int>();
+            public Dictionary<string, int> Picks;
         }
 
         internal static int ForcedLines;
+
+        private static readonly ConditionalWeakTable<World, Dictionary<string, int>> picks = new ConditionalWeakTable<World, Dictionary<string, int>>();
 
         private static bool Says(Fight f, string odds)
         {
@@ -151,7 +156,8 @@ namespace wServer.logic.behaviors
             var pick = o.Substring(colon + 1).Split('/');
             if (!f.Picks.TryGetValue(group, out int mine))
                 f.Picks[group] = mine = ForcedLines > 0 ? Math.Min(ForcedLines, int.Parse(pick[1])) : 1 + Random.Next(int.Parse(pick[1]));
-            return mine == int.Parse(pick[0]);
+            var run = pick[0].Split('-');
+            return mine >= int.Parse(run[0]) && mine <= int.Parse(run[run.Length - 1]);
         }
 
         private static readonly ConditionalWeakTable<Entity, Fight> fights = new ConditionalWeakTable<Entity, Fight>();
@@ -224,7 +230,8 @@ namespace wServer.logic.behaviors
             var f = new Fight
             {
                 Phases = phases, Name = Who[boss].name, Artifact = Who[boss].artifact, Turn = phases[0].Turn,
-                AnchorX = tomb?.Anchor?.X ?? host.X, AnchorY = tomb?.Anchor?.Y ?? host.Y
+                AnchorX = tomb?.Anchor?.X ?? host.X, AnchorY = tomb?.Anchor?.Y ?? host.Y,
+                Picks = host.Owner != null ? picks.GetValue(host.Owner, _ => new Dictionary<string, int>()) : new Dictionary<string, int>()
             };
             fights.Remove(host);
             fights.Add(host, f);
@@ -459,4 +466,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

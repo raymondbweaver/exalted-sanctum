@@ -1,10 +1,23 @@
-﻿using wServer.networking;
+﻿using System.Linq;
+using wServer.networking;
+using wServer.realm.entities;
 
 namespace wServer.realm.worlds
 {
     public class Tutorial : World
     {
         public override bool TakesModifiers { get { return false; } }
+
+        internal const string MAP = "wServer.realm.worlds.tutorial.jm";
+        internal const float SpawnX = 127.5f, SpawnY = 232.5f;
+        internal const float PortalX = 128.5f, PortalY = 24.5f;
+        internal const float GodX = 128.5f, GodY = 58.5f;
+        internal const float GodWakeRange = 8;
+        internal const float AggregateWakeX = 125.3f;
+        internal const int DoorRowNorth = 56, DoorRowSouth = 70;
+        private const int OpenAfterMs = 200;
+
+        private bool clustersPlaced, roomShut, roomOpen;
 
         public Tutorial(bool isLimbo)
         {
@@ -20,14 +33,72 @@ namespace wServer.realm.worlds
         protected override void Init()
         {
             if (!IsLimbo)
-                base.FromWorldMap(
-                    typeof (RealmManager).Assembly.GetManifestResourceStream("wServer.realm.worlds.Tutorial.wmap"));
+                LoadMap(MAP, MapType.Json);
         }
 
         public override World GetInstance(Client client)
         {
             return Manager.AddWorld(new Tutorial(false));
         }
+
+        public override void Tick(RealmTime time)
+        {
+            base.Tick(time);
+            if (IsLimbo || Players.Count == 0) return;
+            if (!clustersPlaced && Players.Values.Any(p => p.Y > 128.5f && p.Y < 132f && p.X <= AggregateWakeX))
+                PlaceClusters();
+            if (!roomShut && Players.Values.Any(p => (p.X - GodX) * (p.X - GodX) + (p.Y - GodY) * (p.Y - GodY) <= GodWakeRange * GodWakeRange))
+                ShutRoom();
+            if (roomShut && !roomOpen && !Enemies.Values.Any(e => e.ObjectDesc.ObjectId == "Evil Chicken God"))
+            {
+                roomOpen = true;
+                Timers.Add(new WorldTimer(OpenAfterMs, (w, t) => OpenRoom()));
+            }
+        }
+
+        private void PlaceClusters()
+        {
+            clustersPlaced = true;
+            foreach (var placer in Enemies.Values.Where(e => e.ObjectDesc.ObjectId == "Tutorial Aggregate Placer").ToList())
+            {
+                for (int dx = -1; dx <= 1; dx++)
+                    for (int dy = -1; dy <= 1; dy++)
+                        Add(dx == 0 && dy == 0 ? "Tutorial Aggregate Gun" :
+                            dx == 0 || dy == 0 ? "Tutorial Straight Aggregate Gun" : "Tutorial Diagonal Aggregate Gun",
+                            placer.X + dx, placer.Y + dy);
+                LeaveWorld(placer);
+            }
+        }
+
+        private void ShutRoom()
+        {
+            roomShut = true;
+            for (int x = 127; x <= 129; x++) Add("Grey Wall", x + 0.5f, DoorRowSouth + 0.5f);
+        }
+
+        private void OpenRoom()
+        {
+            foreach (var wall in StaticObjects.Values.Where(s => s.ObjectDesc != null && s.ObjectDesc.ObjectId == "Grey Wall" &&
+                                                                  ((int)s.Y == DoorRowNorth || (int)s.Y == DoorRowSouth)).ToList())
+            {
+                var tile = Map[(int)wall.X, (int)wall.Y];
+                if (tile.ObjType == wall.ObjectType)
+                {
+                    var open = tile.Clone();
+                    open.ObjType = 0;
+                    Map[(int)wall.X, (int)wall.Y] = open;
+                }
+                LeaveWorld(wall);
+            }
+        }
+
+        private Entity Add(string name, float x, float y)
+        {
+            Entity e = Entity.Resolve(Manager, name);
+            e.Move(x, y);
+            EnterWorld(e);
+            return e;
+        }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

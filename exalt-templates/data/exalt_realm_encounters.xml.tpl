@@ -445,9 +445,91 @@
     <DamageBasedXP />
     <Labels>ENCOUNTER,Cube God,ADEPT_ENCOUNTER</Labels>
   </Object>
-  <!--@exalt Object id="New Cube Overseer" type="0x55fa" from="encounters" sha="1c515a7b" -->
-  <!--@exalt Object id="New Cube Defender" type="0x55fb" from="encounters" sha="47c82efa" -->
-  <!--@exalt Object id="New Cube Blaster" type="0x55fc" from="encounters" sha="11717f0d" -->
+  <Object type="0x55fa" id="New Cube Overseer">
+    <Class>Character</Class>
+    <Enemy />
+    <DisplayId>Cube Overseer</DisplayId>
+    <AnimatedTexture>
+      <File>Rookie_8x8</File>
+      <Index>54</Index>
+    </AnimatedTexture>
+    <HitSound>monster/cubes_hit</HitSound>
+    <DeathSound>monster/cubes_death</DeathSound>
+    <MaxHitPoints>1500</MaxHitPoints>
+    <Cube />
+    <Projectile id="0">
+      <ObjectId>Orange Magic</ObjectId>
+      <Speed>100</Speed>
+      <Damage>60</Damage>
+      <LifetimeMS>2400</LifetimeMS>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Fire Bolt</ObjectId>
+      <Speed>80</Speed>
+      <Damage>100</Damage>
+      <LifetimeMS>2500</LifetimeMS>
+    </Projectile>
+    <Size>130</Size>
+    <Exp>15</Exp>
+    <BXP>71</BXP>
+    <KillStat stat="CubeKills" />
+  </Object>
+  <Object type="0x55fb" id="New Cube Defender">
+    <Group>New Cube Minions</Group>
+    <Class>Character</Class>
+    <Enemy />
+    <DisplayId>Cube Defender</DisplayId>
+    <AnimatedTexture>
+      <File>Rookie_8x8</File>
+      <Index>51</Index>
+    </AnimatedTexture>
+    <HitSound>monster/cubes_hit</HitSound>
+    <DeathSound>monster/cubes_death</DeathSound>
+    <MaxHitPoints>1000</MaxHitPoints>
+    <Cube />
+    <Projectile id="0">
+      <ObjectId>Yellow Magic</ObjectId>
+      <Speed>100</Speed>
+      <Damage>50</Damage>
+      <LifetimeMS>2400</LifetimeMS>
+      <Wavy />
+    </Projectile>
+    <Size>100</Size>
+    <Exp>10</Exp>
+    <BXP>47</BXP>
+    <KillStat stat="CubeKills" />
+  </Object>
+  <Object type="0x55fc" id="New Cube Blaster">
+    <Group>New Cube Minions</Group>
+    <Class>Character</Class>
+    <Enemy />
+    <DisplayId>Cube Blaster</DisplayId>
+    <AnimatedTexture>
+      <File>Rookie_8x8</File>
+      <Index>52</Index>
+    </AnimatedTexture>
+    <HitSound>monster/cubes_hit</HitSound>
+    <DeathSound>monster/cubes_death</DeathSound>
+    <MaxHitPoints>500</MaxHitPoints>
+    <Cube />
+    <Projectile id="0">
+      <ObjectId>Green Star</ObjectId>
+      <Speed>60</Speed>
+      <Damage>10</Damage>
+      <ConditionEffect duration="3">Slowed</ConditionEffect>
+      <LifetimeMS>2700</LifetimeMS>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Cyan Magic</ObjectId>
+      <Speed>100</Speed>
+      <Damage>40</Damage>
+      <LifetimeMS>2400</LifetimeMS>
+    </Projectile>
+    <Size>80</Size>
+    <Exp>5</Exp>
+    <BXP>23</BXP>
+    <KillStat stat="CubeKills" />
+  </Object>
   <!--@exalt Object id="Maze Minotaur" type="0x8705" from="encounters" sha="b786d864" -->
   <!--@exalt Object id="Maze Minotaur Pillar Object" type="0x8706" from="encounters" sha="77c32e39" -->
   <!--@exalt Object id="Maze Minotaur Wall Object" type="0x8709" from="encounters" sha="3cfd1f5e" -->
@@ -603,4 +685,4 @@
   <!--@exalt Object id="Villager Gold Sword" type="0x81eb" from="theShattersObjects" sha="3ee5d468" -->
   <!--@exalt Object id="steamworks Fire Shield" type="0xc0e2" from="steamworksObjects" sha="e99d72a4" -->
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->

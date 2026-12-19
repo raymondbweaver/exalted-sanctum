@@ -220,6 +220,7 @@ namespace wServer.logic
 
             .Init("Artificial Slop",
                 new State(
+                    new SpawnOnDeath("High Tech Terror Portal", 1),
                     new State("Asleep",
                         new PlayerWithinTransition(12, "Goo spew"),
                         new DamageTakenTransition(0.00001, "Goo spew")
@@ -248,4 +249,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

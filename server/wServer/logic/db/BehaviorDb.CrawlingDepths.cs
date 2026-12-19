@@ -77,6 +77,12 @@ namespace wServer.logic
             {
                 new Threshold(0.0001,
                     new ItemLoot(potion, 0.5),
+                    new ItemLoot("Health Potion", 0.25),
+                    new ItemLoot("Magic Potion", 0.25),
+                    new TierLoot(10, ItemType.Weapon, 0.1),
+                    new TierLoot(10, ItemType.Armor, 0.1),
+                    new TierLoot(11, ItemType.Weapon, 0.04),
+                    new TierLoot(11, ItemType.Armor, 0.04),
                     new ItemLoot("Spider Silk Bow", 0.004),
                     new ItemLoot("Doku No Ken", 0.004),
                     new ItemLoot("Mace of the Depths", 0.004),
@@ -90,7 +96,7 @@ namespace wServer.logic
             return new ILootDef[]
             {
                 new Threshold(0.001,
-                    new ItemLoot("Healing Ichor", 0.05),
+                    new ItemLoot("Healing Ichor", 0.1),
                     new ItemLoot("Potion of Wisdom", 0.02),
                     new ItemLoot("Potion of Speed", 0.02),
                     new ItemLoot("Potion of Vitality", 0.02),
@@ -105,7 +111,15 @@ namespace wServer.logic
 
         private static ILootDef[] CrawlingSpiderLoot(double ichor)
         {
-            return new ILootDef[] { new Threshold(0.001, new ItemLoot("Healing Ichor", ichor)) };
+            return new ILootDef[]
+            {
+                new Threshold(0.001,
+                    new ItemLoot("Healing Ichor", ichor),
+                    new ItemLoot("Health Potion", 0.05),
+                    new ItemLoot("Magic Potion", 0.05),
+                    new TierLoot(9, ItemType.Weapon, 0.01),
+                    new TierLoot(9, ItemType.Armor, 0.01))
+            };
         }
 
         private _ CrawlingDepths = () => Behav()
@@ -128,7 +142,8 @@ namespace wServer.logic
                         new State("Boss1", Kids(new ArachnaSacs(false), ArachnaStill(), new PhaseFloor(0.75), new HpLessTransition(0.75, "Eggs2")).Concat(ArachnaSetA()).ToArray()),
                         new State("Eggs2",
                             new ConditionalEffect(ConditionEffectIndex.Invulnerable), new ArachnaSacs(true), new ArachnaMode(2), ArachnaRoams(),
-                            new ArachnaJoin("Crawling Goliath Spider", 4800, 26.6, 45.6),
+                            new ArachnaJoin(new[] { "Crawling Goliath Spider", "Crawling Hunter Spider" }, new[] { 4800, 6000 },
+                                new[] { 26.6, 21.7 }, new[] { 45.6, 53.3 }),
                             ArachnaRing(6, 2000, 1600),
                             new ArachnaScatter(7, 2, 180, false, 1600, 600),
                             ArachnaAimed(8, 1, 0, 3000, 2400),
@@ -190,10 +205,10 @@ namespace wServer.logic
                     new TierLoot(5, ItemType.Ring, 0.05)
                     )
             )
-            .Init("Green Son of Arachna Giant Egg Sac", ArachnaSac("Green Egg Summoner", "Crawling Green Spider", 2), ArachnaSacLoot("Potion of Speed"))
-            .Init("Red Son of Arachna Giant Egg Sac", ArachnaSac("Red Egg Summoner", "Crawling Red Spotted Spider", 2), ArachnaSacLoot("Potion of Vitality"))
-            .Init("Silver Son of Arachna Giant Egg Sac", ArachnaSac("Silver Egg Summoner", "Crawling Grey Spider", 3), ArachnaSacLoot("Potion of Defense"))
-            .Init("Blue Son of Arachna Giant Egg Sac", ArachnaSac("Blue Egg Summoner", "Crawling Spider Hatchling", 5), ArachnaSacLoot("Potion of Wisdom"))
+            .Init("Green Son of Arachna Giant Egg Sac", ArachnaSac("Green Egg Summoner", "Crawling Green Spider", 2, 2), ArachnaSacLoot("Potion of Speed"))
+            .Init("Red Son of Arachna Giant Egg Sac", ArachnaSac("Red Egg Summoner", "Crawling Red Spotted Spider", 2, 2), ArachnaSacLoot("Potion of Vitality"))
+            .Init("Silver Son of Arachna Giant Egg Sac", ArachnaSac("Silver Egg Summoner", "Crawling Grey Spider", 3, 0), ArachnaSacLoot("Potion of Defense"))
+            .Init("Blue Son of Arachna Giant Egg Sac", ArachnaSac("Blue Egg Summoner", "Crawling Spider Hatchling", 5, 1), ArachnaSacLoot("Potion of Wisdom"))
             .Init("Epic Arachna Web Spoke 1", new State(new ArachnaSpoke()))
             .Init("Epic Arachna Web Spoke 2", new State(new ArachnaSpoke()))
             .Init("Epic Arachna Web Spoke 3", new State(new ArachnaSpoke()))
@@ -208,7 +223,8 @@ namespace wServer.logic
             .Init("Glowing Egg 2", new State(new GlowingEggBreak()), GlowingEggLoot())
             .Init("Glowing Egg 3", new State(new GlowingEggBreak()), GlowingEggLoot())
             .Init("Crawling Spider Hatchling",
-                new State(new Prioritize(new Follow(0.37, 10, 4), new Wander(0.2)), new Shoot(9, 1, 0, 0, coolDown: 600)))
+                new State(new Prioritize(new Follow(0.37, 10, 4), new Wander(0.2)), new Shoot(9, 1, 0, 0, coolDown: 600)),
+                CrawlingSpiderLoot(0.01))
             .Init("Crawling Green Spider",
                 new State(new Prioritize(new Follow(0.59, 10, 4), new Wander(0.3)), new Shoot(9, 3, 9, 0, coolDown: 600)),
                 CrawlingSpiderLoot(0.01))
@@ -246,13 +262,12 @@ namespace wServer.logic
 
         internal const string CrawlingDepthsBoss = "Son of Arachna";
 
-        private static State ArachnaSac(string summoner, string spider, int count)
+        private static State ArachnaSac(string summoner, string spider, int count, int more)
         {
-            return new State(
-                new SpawnOnDeath(summoner, 1),
-                new SpawnOnDeath(spider, 1, count)
-                );
+            return more == 0
+                ? new State(new SpawnOnDeath(summoner, 1), new SpawnOnDeath(spider, 1, count))
+                : new State(new SpawnOnDeath(summoner, 1), new SpawnOnDeath(spider, 1, count), new SpawnOnDeath(spider, 0.5, more));
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

@@ -19,6 +19,7 @@ namespace ExaltedSanctum.Game
         {
             var i = o.Info;
             if (i == null || !(i.IsEnemy || i.Class == "Container") || i.Encounter) return false;
+            if (Minimap.KeptOnEdge(i.MiniIcon)) return false;
             return QuestShown == null || !QuestShown(o.Id);
         }
 
@@ -31,4 +32,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

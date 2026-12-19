@@ -673,6 +673,7 @@
     <Size>80</Size>
     <MaxHitPoints>5</MaxHitPoints>
     <Defense>0</Defense>
+    <Exp>1</Exp>
   </Object>
   <Object type="0x6b0" id="Evil Chicken Minion">
     <Enemy />
@@ -685,6 +686,14 @@
     <Size>100</Size>
     <MaxHitPoints>30</MaxHitPoints>
     <Defense>0</Defense>
+    <Exp>3</Exp>
+    <Projectile id="0">
+      <ObjectId>Feather</ObjectId>
+      <Speed>25</Speed>
+      <Damage>3</Damage>
+      <LifetimeMS>1500</LifetimeMS>
+      <Size>80</Size>
+    </Projectile>
   </Object>
   <Object type="0x6b1" id="Evil Chicken God">
     <Enemy />
@@ -697,20 +706,36 @@
     <Size>100</Size>
     <MaxHitPoints>150</MaxHitPoints>
     <Defense>0</Defense>
+    <Exp>15</Exp>
     <Quest />
     <Level>1</Level>
+    <Projectile id="0">
+      <ObjectId>Feather</ObjectId>
+      <Speed>35</Speed>
+      <Damage>6</Damage>
+      <LifetimeMS>2000</LifetimeMS>
+      <Size>100</Size>
+    </Projectile>
   </Object>
   <Object type="0x6b2" id="Evil Hen HP">
     <Enemy />
     <Class>Character</Class>
     <AnimatedTexture>
-      <File>chars8x8rBeach</File><Index>9</Index>
+      <File>exaltChars8x8rBeach</File><Index>9</Index>
     </AnimatedTexture>
     <HitSound>monster/chicken_hit</HitSound>
     <DeathSound>monster/chicken_death</DeathSound>
     <Size>80</Size>
     <MaxHitPoints>5</MaxHitPoints>
     <Defense>0</Defense>
+    <Exp>1</Exp>
+    <Projectile>
+      <ObjectId>Feather</ObjectId>
+      <Speed>25</Speed>
+      <Damage>3</Damage>
+      <LifetimeMS>1500</LifetimeMS>
+      <Size>80</Size>
+    </Projectile>
   </Object>
   <Object type="0x6b3" id="Kitchen Guard">
     <Enemy />
@@ -723,9 +748,10 @@
     <Size>100</Size>
     <MaxHitPoints>15</MaxHitPoints>
     <Defense>5</Defense>
+    <Exp>2</Exp>
     <Projectile id="0">
       <ObjectId>Blade</ObjectId>
-      <Damage>2</Damage>
+      <Damage>5</Damage>
       <Speed>120</Speed>
       <LifetimeMS>400</LifetimeMS>
     </Projectile>
@@ -734,16 +760,17 @@
     <Enemy />
     <Class>Character</Class>
     <AnimatedTexture>
-      <File>chars8x8rBeach</File><Index>7</Index>
+      <File>exaltChars8x8rBeach</File><Index>7</Index>
     </AnimatedTexture>
     <HitSound>monster/pirates_hit</HitSound>
     <DeathSound>monster/pirates_death</DeathSound>
     <Size>100</Size>
     <MaxHitPoints>30</MaxHitPoints>
     <Defense>0</Defense>
+    <Exp>3</Exp>
     <Projectile id="0">
       <ObjectId>Blade</ObjectId>
-      <Damage>5</Damage>
+      <Damage>6</Damage>
       <Speed>120</Speed>
       <LifetimeMS>400</LifetimeMS>
     </Projectile>
@@ -978,4 +1005,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->

@@ -9,7 +9,8 @@ namespace wServer.realm.worlds
         public const int Width = 256, Height = 256;
         public const int WayRooms = FungalCavernPrefabs.WalkWayRooms;
         public const int MinCrystals = 25;
-        private const int BranchDepth = 2;
+        private const int BranchDepth = 3;
+        private const double SpawnBranchOdds = 2.0 / 6, WayBranchOdds = 8.0 / 9;
         public const string Wall = "GC Wall", WallGround = "Composite", HallFloor = "GC Stone";
         public const string Portal = "Portal of Cowardice", Dwarf = "GC Drill Dwarf", Boss = "GC Boss", Crystal = "GC Crystal";
         public const string DrillWall = "GC Drill Wall", BossFloor = "Crystal Main Floor Dungeon";
@@ -22,9 +23,12 @@ namespace wServer.realm.worlds
 
         public sealed class Summary
         {
-            public int Rooms, Halls, Crystals, Enemies, WayRooms;
+            public int Rooms, Halls, Crystals, Enemies, WayRooms, DeadEnds;
             public double SpawnX, SpawnY;
             public int DwarfX, DwarfY, BossX, BossY;
+            public double BossMiddleX, BossMiddleY;
+            public int DrillDX, DrillDY;
+            public string DrillPiece;
             public string WayOut;
             public List<int> BranchDepths { get; } = new List<int>();
             public List<string> RoomNames { get; } = new List<string>();
@@ -76,6 +80,7 @@ namespace wServer.realm.worlds
             public readonly List<int> Depths = new List<int>();
             public Room Spawn, Drill;
             public char WayOut;
+            public int DeadEnds;
         }
 
         public static JmMap Generate(int seed)
@@ -86,10 +91,12 @@ namespace wServer.realm.worlds
 
         public static JmMap Generate(int seed, out Summary summary)
         {
+            var drills = Of(FungalCavernPrefabs.Kind.Drill);
+            var drillPiece = drills[new Random(seed).Next(drills.Length)];
             for (int attempt = 0; attempt < 2000; attempt++)
             {
                 var random = new Random(unchecked(seed + attempt * 7919));
-                Plan plan = Lay(random);
+                Plan plan = Lay(random, drillPiece);
                 if (plan != null && CrystalsIn(plan) >= MinCrystals) return Paint(plan, out summary);
             }
             throw new InvalidOperationException("The Fungal Cavern found no layout for seed " + seed + ".");
@@ -140,7 +147,7 @@ namespace wServer.realm.worlds
             return n;
         }
 
-        private static Plan Lay(Random random)
+        private static Plan Lay(Random random, FungalCavernPrefabs.Piece drillPiece)
         {
             var plan = new Plan();
             var spawnPiece = Of(FungalCavernPrefabs.Kind.Spawn)[0];
@@ -148,7 +155,6 @@ namespace wServer.realm.worlds
             plan.Spawn = new Room { Piece = spawnPiece, Copy = spawnCopy, X = spawnCopy.CaptureX, Y = spawnCopy.CaptureY };
             plan.Rooms.Add(plan.Spawn);
             var plain = Of(FungalCavernPrefabs.Kind.Room);
-            var drillPiece = Of(FungalCavernPrefabs.Kind.Drill)[0];
             var drillEntry = Slots(drillPiece)[0];
 
             var spawnSlots = Slots(spawnPiece);
@@ -183,7 +189,8 @@ namespace wServer.realm.worlds
             froms.AddRange(plan.Way);
             var starts = new List<KeyValuePair<Room, Slot>>();
             foreach (var r in froms)
-                foreach (var s in Free(r)) starts.Add(new KeyValuePair<Room, Slot>(r, s));
+                foreach (var s in Free(r))
+                    if (random.NextDouble() < (r == plan.Spawn ? SpawnBranchOdds : WayBranchOdds)) starts.Add(new KeyValuePair<Room, Slot>(r, s));
             for (int i = starts.Count - 1; i > 0; i--)
             {
                 int j = random.Next(i + 1);
@@ -195,6 +202,7 @@ namespace wServer.realm.worlds
                 int depth = Branch(plan, kv.Key, kv.Value, random);
                 if (depth > 0) plan.Depths.Add(depth);
             }
+            DeadEnds(plan);
             return plan;
         }
 
@@ -226,6 +234,30 @@ namespace wServer.realm.worlds
                 if (exit == null) return d + 1;
             }
             return BranchDepth;
+        }
+
+        private static void DeadEnds(Plan plan)
+        {
+            foreach (var r in plan.Rooms)
+                foreach (var slot in Free(r))
+                {
+                    FungalCavernPrefabs.Door end = null;
+                    foreach (var c in r.Piece.Copies)
+                        foreach (var d in c.Doors)
+                            if (d.Strip >= 0 && d.Side == slot.Side && d.Lane == slot.Lane) end = d;
+                    if (end == null) continue;
+                    var strip = FungalCavernPrefabs.Strips[end.Strip];
+                    bool vertical = slot.Side == 'N' || slot.Side == 'S';
+                    int lane = (vertical ? r.X : r.Y) + slot.Lane, mouth = (vertical ? r.Y : r.X) + end.Mouth, length = strip.Rows.Length;
+                    bool high = slot.Side == 'S' || slot.Side == 'E';
+                    var hall = new Hall { From = r, Strip = strip, Lane = lane, Start = high ? mouth : mouth - length + 1, End = high ? mouth + length - 1 : mouth };
+                    int[] hb = hall.Box;
+                    if (hb[0] < 2 || hb[1] < 2 || hb[2] > Width - 3 || hb[3] > Height - 3) continue;
+                    if (plan.Rooms.Exists(o => o != r && Touch(hb, o.Box, 0)) || plan.Halls.Exists(h => Touch(hb, h.Box, 1))) continue;
+                    r.Open.Add(slot.Key);
+                    plan.Halls.Add(hall);
+                    plan.DeadEnds++;
+                }
         }
 
         private static Room Attach(Plan plan, Room from, Slot exit, FungalCavernPrefabs.Piece piece, Slot entry, Random random)
@@ -305,6 +337,7 @@ namespace wServer.realm.worlds
             var s = summary = new Summary { Rooms = plan.Rooms.Count, Halls = plan.Halls.Count, WayOut = plan.WayOut.ToString() };
             s.BranchDepths.AddRange(plan.Depths);
             s.WayRooms = plan.Way.Count;
+            s.DeadEnds = plan.DeadEnds;
             s.SpawnX = plan.Spawn.X + FungalCavernPrefabs.SpawnX;
             s.SpawnY = plan.Spawn.Y + FungalCavernPrefabs.SpawnY;
             foreach (var r in plan.Rooms)
@@ -326,14 +359,13 @@ namespace wServer.realm.worlds
                 if (r == plan.Drill)
                 {
                     s.DrillBox = r.Box;
-                    int x0 = int.MaxValue, y0 = int.MaxValue, x1 = -1, y1 = -1;
-                    for (int y = r.Y; y < r.Y + r.Piece.Height; y++)
-                        for (int x = r.X; x < r.X + r.Piece.Width; x++)
-                            if (map.Ground[map.Index(x, y)] == BossFloor && x > s.DwarfX + 20)
-                            {
-                                x0 = Math.Min(x0, x); y0 = Math.Min(y0, y); x1 = Math.Max(x1, x); y1 = Math.Max(y1, y);
-                            }
-                    s.BossBox = new[] { x0, y0, x1, y1 };
+                    s.DrillPiece = r.Copy.Name;
+                    s.BossMiddleX = r.X + r.Copy.BossX;
+                    s.BossMiddleY = r.Y + r.Copy.BossY;
+                    s.BossBox = new[] { (int)Math.Floor(s.BossMiddleX - 15.5), (int)Math.Floor(s.BossMiddleY - 15.5),
+                                        (int)Math.Ceiling(s.BossMiddleX + 15.5) - 1, (int)Math.Ceiling(s.BossMiddleY + 15.5) - 1 };
+                    double ax = s.BossMiddleX - (s.DwarfX + 0.5), ay = s.BossMiddleY - (s.DwarfY + 0.5);
+                    if (Math.Abs(ax) >= Math.Abs(ay)) s.DrillDX = Math.Sign(ax); else s.DrillDY = Math.Sign(ay);
                 }
             }
             foreach (var h in plan.Halls)
@@ -407,4 +439,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

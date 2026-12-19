@@ -22,6 +22,25 @@ namespace wServer.realm.commands
             return true;
         }
     }
+
+    internal class AccountXpCommand : Command
+    {
+        public AccountXpCommand() : base("accountxp", 7) { }
+
+        protected override bool Process(Player player, RealmTime time, string args)
+        {
+            int amount;
+            if (string.IsNullOrWhiteSpace(args)) { player.SendInfo("Account XP " + player.AccountXp + ": level " + player.EarnedAccountLevel + " earned, " + player.AccountLevel + " claimed"); return true; }
+            if (!int.TryParse(args.Trim(), out amount) || amount <= 0)
+            {
+                player.SendHelp("Usage: /accountxp <amount>");
+                return false;
+            }
+            player.GainAccountXp(amount);
+            player.SendInfo("Account XP " + player.AccountXp + ": level " + player.EarnedAccountLevel + " earned, " + player.AccountLevel + " claimed");
+            return true;
+        }
+    }
 }
 #endif
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

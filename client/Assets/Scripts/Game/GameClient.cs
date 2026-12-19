@@ -237,7 +237,7 @@ namespace ExaltedSanctum.Game
 
         private void Start()
         {
-            if (VideoSettings.CheckRun) { Application.targetFrameRate = 120; UnityEngine.Screen.SetResolution(2560, 1600, FullScreenMode.FullScreenWindow); }
+            if (VideoSettings.CheckRun) { QualitySettings.vSyncCount = 0; Application.targetFrameRate = VideoSettings.CheckFrameRate; UnityEngine.Screen.SetResolution(2560, 1600, FullScreenMode.FullScreenWindow); }
             BeginSplash();
             StartCoroutine(BootAfterFirstFrame());
             Notices.DeathIcon = DeathNoticeIcon;
@@ -382,6 +382,7 @@ namespace ExaltedSanctum.Game
                         var last = LastPlayed(acc);
                         Debug.Log("Launch ticket redeemed for " + user + (last != null ? ", playing character " + last.Id : ", no living character"));
                         if (last != null) StartPlaying(last.Id, -1);
+                        else OpenCreateIfNoCharacter();
                     });
                 }
                 catch (Exception ex) { mainThread.Enqueue(() => { busy = false; status = Short(ex); if (ex is ClientUpdateRequiredException) { statusTitle = "Update needed"; statusLink = Website; } }); }
@@ -407,6 +408,7 @@ namespace ExaltedSanctum.Game
                         SaveLogin();
                         screen = Screen.Characters;
                         if (autoPlay) AutoPlay();
+                        else OpenCreateIfNoCharacter();
                     });
                 }
                 catch (Exception ex) { mainThread.Enqueue(() => { busy = false; status = Short(ex); }); }
@@ -574,8 +576,8 @@ namespace ExaltedSanctum.Game
         {
             dead = null;
             AudioManager.Play("char_select");
-            pendingGameId = NexusId; pendingCharId = charId; pendingCreateType = createType;
-            if (!screenUp) { BeginLoading("Exalted Sanctum"); LoadTimes.Begin("play from the character screen"); }
+            pendingGameId = FirstWorld(createType); pendingCharId = charId; pendingCreateType = createType;
+            if (!screenUp) { BeginLoading(pendingGameId == TutorialId ? "Tutorial" : "Exalted Sanctum"); LoadTimes.Begin("play from the character screen"); }
             Connect(host, gamePort);
         }
 
@@ -763,6 +765,7 @@ namespace ExaltedSanctum.Game
 
                 case CreateSuccessPacket cs:
                     myObjectId = cs.ObjectId; pendingCharId = cs.CharacterId;
+                    viewRadiusSent = 0;
                     RefreshAccount();
                     break;
 
@@ -1424,6 +1427,7 @@ namespace ExaltedSanctum.Game
                 Options.SetInt("zoomIdx", Mathf.Clamp(Options.ZoomIndex + controls.ZoomStep, 0, Options.ZoomLevels.Length - 1));
             }
             WorldView.Zoom = Options.ZoomFactor(Options.ZoomIndex);
+            SyncViewRadius();
             motionBlur.enabled = Options.Bool("motionBlur", false) && GraphicsPreset.Current == GraphicsPreset.High;
             if (controls.ResetViewPressed) WorldView.Yaw = Options.DefaultYaw;
 
@@ -1609,17 +1613,7 @@ namespace ExaltedSanctum.Game
             FrameLog.Site("gui:end");
         }
 
-        private static readonly string[] Tips =
-        {
-            "Do you have what it takes to defeat Oryx?", "Press R at any time to return to the Nexus.",
-            "Character slots let you have extra characters!", "Fountains in the Nexus heal wounded adventurers.",
-            "Items left in the Vault are safe when a character dies.", "Press Q and E to turn the camera around you.",
-            "Walk onto a portal and press F to enter it.", "Dreadstump is the king of all pirates!",
-            "Get potions to boost your stats!", "Type /tell for private chat!", "You must have 10 stars to use keys!",
-            "Every Rogue needs the Cloak of the Planewalker", "Mana pots can drop in the Carboniferous!",
-            "Are you ready to face the mysteries of the Realm?"
-        };
-        private string loadTitle = "Exalted Sanctum", loadTip = Tips[0];
+        private string loadTitle = "Exalted Sanctum", loadTip = MapTips["Init Game"][0];
         private float loadStarted;
 
         private MapLoad mapLoad;
@@ -1627,7 +1621,7 @@ namespace ExaltedSanctum.Game
         private void BeginLoading(string title)
         {
             loadTitle = string.IsNullOrEmpty(title) ? "Exalted Sanctum" : title;
-            loadTip = Tips[UnityEngine.Random.Range(0, Tips.Length)];
+            loadTip = PickTip(loadTitle);
             loadStarted = Time.time; loadTextHeld = 0f;
             loadDifficulty = -1;
             mapLoad.Reset();
@@ -2512,4 +2506,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

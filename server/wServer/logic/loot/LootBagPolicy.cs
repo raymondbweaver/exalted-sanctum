@@ -21,9 +21,12 @@ namespace wServer.logic.loot
             return soulbound || Rank(bagType) >= Rank(2);
         }
 
-        public static bool DropIsPrivate(bool soulbound, int tier, bool weaponOrArmor, bool abilityOrRing)
+        public static bool DropIsPrivate(bool soulbound, int tier, bool weaponOrArmor, bool abilityOrRing, int bagType)
         {
-            return soulbound || (weaponOrArmor && tier >= 12) || (abilityOrRing && tier >= 6);
+            if (soulbound) return true;
+            if (weaponOrArmor && tier >= 0) return tier >= 12;
+            if (abilityOrRing && tier >= 0) return tier >= 6;
+            return Rank(bagType) >= Rank(2);
         }
 
         public static List<List<T>> Split<T>(IList<T> items)
@@ -60,4 +63,4 @@ namespace wServer.logic.loot
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

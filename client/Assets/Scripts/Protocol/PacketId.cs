@@ -11,6 +11,7 @@
         GroundDamage = 64,
         File = 55,
         Pic = 28,
+        ClaimAccountLevelReward = 29,
         Text = 25,
         Update = 26,
         AOE = 68,
@@ -57,7 +58,9 @@
         Escape = 42,
         ShopRequest = 43,
         PlayerText = 69,
+        AccountLevelRewardResult = 70,
         Discoverable = 71,
+        ViewRadius = 73,
         Load = 45,
         InvSwap = 65,
         GotoAck = 14,
@@ -153,4 +156,4 @@
         EntranceResult = 215,
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

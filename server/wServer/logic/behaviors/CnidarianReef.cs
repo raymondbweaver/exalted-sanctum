@@ -249,25 +249,28 @@ namespace wServer.logic.behaviors
     internal class ReefLightning : Behavior
     {
         private const string NextKey = "ReefLightningNext";
-        internal const int Cycle = 13650;
+        internal const int CycleMin = 12000, CycleMax = 13700;
         private static readonly int[] Gaps = { 600, 400, 600, 400 };
-        private readonly bool continuous;
+        private readonly bool once;
         private readonly int firstMs;
+        private readonly double chance;
 
-        public ReefLightning(bool continuous = false, int firstMs = 0)
+        public ReefLightning(bool once = false, int firstMs = 0, double chance = 1)
         {
-            this.continuous = continuous;
+            this.once = once;
             this.firstMs = firstMs;
+            this.chance = chance;
         }
 
         private sealed class Burst
         {
             public int Left, Step, Cool;
+            public bool Once, Done;
         }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            if (continuous) { state = new Burst { Left = int.MaxValue, Cool = 0 }; return; }
+            if (once) { state = new Burst { Left = 5, Cool = 0, Once = true, Done = Random.NextDouble() >= chance }; return; }
             if (!host.StateStorage.ContainsKey(NextKey)) host.StateStorage[NextKey] = time.tickTimes + firstMs;
             state = null;
         }
@@ -275,6 +278,7 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             var b = state as Burst;
+            if (b != null && b.Done) return;
             if (b == null)
             {
                 long next = (long)host.StateStorage[NextKey];
@@ -284,14 +288,18 @@ namespace wServer.logic.behaviors
                         EffectType = EffectType.Flashing, PosA = new Position { X = 1, Y = 1 }, TargetId = host.Id, Color = new ARGB(0xFFFFA172)
                     }, null);
                 if (time.tickTimes < next) return;
-                host.StateStorage[NextKey] = next + Cycle;
+                host.StateStorage[NextKey] = next + CycleMin + Random.Next(CycleMax - CycleMin + 1);
                 state = b = new Burst { Left = 5, Cool = 0 };
             }
             b.Cool -= time.thisTickTimes;
             if (b.Cool > 0) return;
             NestFire.Aimed(host, time, 3, 1, 0);
             b.Cool += Gaps[b.Step++ % Gaps.Length];
-            if (--b.Left == 0) state = null;
+            if (--b.Left == 0)
+            {
+                if (b.Once) b.Done = true;
+                else state = null;
+            }
         }
     }
 
@@ -466,4 +474,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

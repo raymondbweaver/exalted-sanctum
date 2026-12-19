@@ -12,6 +12,7 @@ namespace wServer.realm.worlds
         public const int Size = 256;
         public const int RoomCount = 24, Ends = 4, HallLength = 10, HallWidth = 2;
         public const double TreasureChance = 0.5;
+        public const double BossForkChance = 1.0 / 3;
         public const string Wall = "Tomb Wall", WallGround = "Black", HallGround = "Sandstone Tile No Replace";
         public const string Sarcophagus = "Active Sarcophagus", TreasureSarcophagus = "Inactive Sarcophagus", Anchor = "Tomb Boss Anchor";
         private static readonly string[] Priests = { "Beam Priest", "Beam Priestess" };
@@ -78,10 +79,11 @@ namespace wServer.realm.worlds
 
         public static JmMap Generate(int seed, out Summary summary, out List<Thing> things, bool? treasure = null)
         {
+            bool bossFork = new Random(seed).NextDouble() < BossForkChance;
             for (int attempt = 0; attempt < 4000; attempt++)
             {
                 var random = new Random(unchecked(seed + attempt * 7919));
-                Node boss = Shape(random, treasure);
+                Node boss = Shape(random, treasure, bossFork);
                 Plan plan = Lay(random, boss);
                 if (plan == null) continue;
                 var map = Paint(plan, random, out summary, out things);
@@ -106,13 +108,23 @@ namespace wServer.realm.worlds
             return from;
         }
 
-        private static Node Shape(Random random, bool? forced)
+        private static Node Shape(Random random, bool? forced, bool bossFork)
         {
             var boss = Add(null, Kind.Boss);
-            int trunk = 2 + random.Next(2);
+            int trunk = bossFork ? 0 : 2 + random.Next(2);
             var fork = Chain(boss, trunk);
-            int[] arms = random.Next(2) == 0 ? new[] { 1, 3 } : new[] { 2, 2 };
-            if (random.Next(2) == 0) Array.Reverse(arms);
+            int[] arms;
+            if (bossFork)
+            {
+                arms = new[] { 1, 1, 2 };
+                int turn = random.Next(3);
+                arms = new[] { arms[turn], arms[(turn + 1) % 3], arms[(turn + 2) % 3] };
+            }
+            else
+            {
+                arms = random.Next(2) == 0 ? new[] { 1, 3 } : new[] { 2, 2 };
+                if (random.Next(2) == 0) Array.Reverse(arms);
+            }
             int stems = 0;
             var starts = new List<Node>();
             foreach (int ends in arms)
@@ -205,7 +217,20 @@ namespace wServer.realm.worlds
             {
                 char c = side == 'N' ? p.Rows[0][a + k] : side == 'S' ? p.Rows[p.Height - 1][a + k]
                        : side == 'W' ? p.Rows[a + k][0] : p.Rows[a + k][p.Width - 1];
-                if (!Floor(c)) return false;
+                if (!Floor(c)) return p.Kind == Kind.Boss && Notch(p, side, a);
+            }
+            return true;
+        }
+
+        private static bool Notch(Piece p, char side, int a)
+        {
+            for (int k = 0; k < HallWidth; k++)
+            {
+                int x = side == 'N' || side == 'S' ? a + k : side == 'W' ? 0 : p.Width - 1;
+                int y = side == 'W' || side == 'E' ? a + k : side == 'N' ? 0 : p.Height - 1;
+                int ix = side == 'W' ? 1 : side == 'E' ? p.Width - 2 : x, iy = side == 'N' ? 1 : side == 'S' ? p.Height - 2 : y;
+                char edge = p.Rows[y][x];
+                if ((edge != '#' && edge != ' ') || !Floor(p.Rows[iy][ix])) return false;
             }
             return true;
         }
@@ -232,6 +257,13 @@ namespace wServer.realm.worlds
                 var ring = room.Ring;
                 if (ring[0] < 0 || ring[1] < 0 || ring[2] >= Size || ring[3] >= Size) continue;
                 if (!Free(plan, ring, hall.Box)) continue;
+                if (from.Piece.Kind == Kind.Boss && Notch(from.Piece, side, a))
+                {
+                    if (side == 'S') hall.Y0--;
+                    else if (side == 'N') hall.Y1++;
+                    else if (side == 'E') hall.X0--;
+                    else hall.X1++;
+                }
                 plan.Rooms.Add(room);
                 plan.Halls.Add(hall);
                 return room;
@@ -359,4 +391,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

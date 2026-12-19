@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using wServer.networking.svrPackets;
 using wServer.realm;
 using wServer.realm.entities;
 using wServer.realm.worlds;
@@ -60,18 +61,39 @@ namespace wServer.logic.behaviors
 
     internal class KswCrusher : Behavior
     {
-        internal const int PeriodMs = 3000;
+        internal const int PeriodMs = 3000, RiseMs = 1000;
+
+        private sealed class Beat { public long Slam = -1; public bool Risen; }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             var w = host.Owner as KogboldSteamworks;
             var aim = w != null ? w.AimOf(host) : null;
             if (aim == null) return;
-            long slam = (long)Math.Floor((w.Clock - aim.Phase) / PeriodMs);
-            if (state == null) { state = slam; return; }
-            if ((long)state == slam) return;
-            state = slam;
-            IceSculptorFire.Blast(w, host, host.ObjectType, host.X, host.Y, 2.0f, 100, 0x808080);
+            double into = w.Clock - aim.Phase;
+            long slam = (long)Math.Floor(into / PeriodMs);
+            var b = state as Beat;
+            if (b == null)
+            {
+                state = new Beat { Slam = slam, Risen = true };
+                host.SetPresentationStyle("SetAlt1", time);
+                return;
+            }
+            if (b.Slam != slam)
+            {
+                b.Slam = slam;
+                b.Risen = false;
+                host.SetPresentationStyle("SetAlt0", time);
+                IceSculptorFire.Blast(w, host, host.ObjectType, host.X, host.Y, 2.0f, 100, 0x808080);
+                return;
+            }
+            if (b.Risen || into - slam * (double)PeriodMs < RiseMs) return;
+            b.Risen = true;
+            host.SetPresentationStyle("SetAlt1", time);
+            w.BroadcastPacket(new ShowEffectPacket
+            {
+                EffectType = EffectType.CircleTelegraph, TargetId = host.Id, PosA = new Position { X = 1.8f, Y = 1.0f }
+            }, null);
         }
     }
 
@@ -137,13 +159,12 @@ namespace wServer.logic.behaviors
     internal class KswSerpentChain : Behavior
     {
         internal const string LeaderKey = "KswLeader";
-        internal const double Spacing = 0.75;
+        internal const double Spacing = 1.2;
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             if (state != null || host.Owner == null) return;
             state = true;
-            Entity ahead = host;
             var segments = new System.Collections.Generic.List<Entity>();
             host.StateStorage[KswSerpentHead.SegmentsKey] = segments;
             for (int i = 0; i < 6; i++)
@@ -151,10 +172,9 @@ namespace wServer.logic.behaviors
                 var e = Entity.Resolve(host.Manager, i < 5 ? "KSW Steam Serpent Body 1" : "KSW Steam Serpent Tail");
                 if (e == null) return;
                 e.Move(host.X, host.Y);
-                e.StateStorage[LeaderKey] = ahead;
+                ChainLink.Join(host, e, LeaderKey);
                 host.Owner.EnterWorld(e);
                 segments.Add(e);
-                ahead = e;
             }
         }
     }
@@ -170,23 +190,26 @@ namespace wServer.logic.behaviors
             this.everyMs = everyMs;
         }
 
-        private sealed class Seg { public double Heading; public int Cool = -1; }
+        internal const double CatchUp = 2.5;
+
+        internal const double MinGap = 0.2, Close = 4.0;
+
+        private sealed class Seg { public readonly ChainLink Link = new ChainLink(); public int Cool = -1; }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             var s = state as Seg ?? new Seg();
             state = s;
-            object o;
-            var ahead = host.StateStorage.TryGetValue(KswSerpentChain.LeaderKey, out o) ? o as Entity : null;
-            if (ahead != null && ahead.Owner == host.Owner)
+            var ahead = ChainLink.Ahead(host, KswSerpentChain.LeaderKey);
+            if (ahead != null)
             {
+                s.Link.Keep(host, ahead, KswSerpentChain.Spacing, CatchUp, time);
                 double dx = ahead.X - host.X, dy = ahead.Y - host.Y, d = Math.Sqrt(dx * dx + dy * dy);
-                if (d > KswSerpentChain.Spacing)
+                if (d > MinGap + 0.01)
                 {
-                    double k = (d - KswSerpentChain.Spacing) / d;
-                    host.ValidateAndMove(host.X + (float)(dx * k), host.Y + (float)(dy * k));
+                    double step = Math.Min(d - MinGap, Close * time.thisTickTimes / 1000.0);
+                    host.ValidateAndMove(host.X + (float)(dx / d * step), host.Y + (float)(dy / d * step));
                     host.UpdateCount++;
-                    s.Heading = Math.Atan2(dy, dx) * 180 / Math.PI;
                 }
             }
             if (s.Cool < 0) s.Cool = Random.Next(everyMs);
@@ -194,7 +217,7 @@ namespace wServer.logic.behaviors
             if (s.Cool > 0) return;
             s.Cool = everyMs;
             if (host.GetNearestEntity(30, null) == null) return;
-            double middle = tail ? Random.Next(12) * 30 : s.Heading + 90;
+            double middle = tail ? Random.Next(12) * 30 : s.Link.Heading + 90;
             LibraryShots.Fire(host, 0, host.X, host.Y, middle, time, 2, 180);
         }
     }
@@ -561,4 +584,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

@@ -402,8 +402,8 @@ namespace ExaltedSanctum.Game
             MenuUi.Sliced(new Rect(W - 24f - 16f, 10f, 32f, H - 20f), "fullscreen_deco", null, true);
             MenuUi.Text(new Rect(80f, 41f - 17f, 600f, 34f), "Create New Character", 40f, Color.white);
             var esc = Event.current;
-            bool close = MenuUi.Button(new Rect(W - 130f - 50f, 41f - 17f, 100f, 34f), "Close", "button_red")
-                || (!busy && !popup && esc.type == EventType.KeyDown && esc.keyCode == KeyCode.Escape);
+            bool close = CreateHasClose && (MenuUi.Button(new Rect(W - 130f - 50f, 41f - 17f, 100f, 34f), "Close", "button_red")
+                || (!busy && !popup && esc.type == EventType.KeyDown && esc.keyCode == KeyCode.Escape));
             if (close)
             {
                 if (esc.type == EventType.KeyDown) esc.Use();
@@ -707,4 +707,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

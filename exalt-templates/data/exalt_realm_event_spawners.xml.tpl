@@ -6,7 +6,22 @@
   <!--@exalt Object id="Void Heralds Spawner Sprite Forest" type="0x9A3" from="newEventChestObjects" sha="6ebd31d2" -->
   <!--@exalt Object id="Void Heralds Spawner Haunted Hallows" type="0x9A4" from="newEventChestObjects" sha="215fcd36" -->
   <!--@exalt Object id="Void Heralds Spawner Shipwreck" type="0x9A5" from="newEventChestObjects" sha="8766d916" -->
-  <!--@exalt Object id="New Keyper Spawner" type="0x4636" from="newEventChestObjects" sha="64c4313b" -->
+  <Object type="0x4636" id="New Keyper Spawner">
+    <DisplayId>The Keyper</DisplayId>
+    <Class>GameObject</Class>
+    <Enemy />
+    <Invincible />
+    <Texture>
+      <File>invisible</File>
+      <Index>0</Index>
+    </Texture>
+    <Size>0</Size>
+    <ShadowSize>0</ShadowSize>
+    <NoMiniMap />
+    <Terrain>Abandoned</Terrain>
+    <SpawnProb>1</SpawnProb>
+    <PerRealmMax>1</PerRealmMax>
+  </Object>
   <!--@exalt Object id="New The Appetizer Spawner" type="0x4637" from="newEventChestObjects" sha="6a4bf579" -->
   <!--@exalt Object id="New Merc A Spawner 1" type="0xca7c" from="newEventChestObjects" sha="a19c5b4c" -->
   <!--@exalt Object id="New Merc A Spawner 2" type="0xca7d" from="newEventChestObjects" sha="aab4e550" -->
@@ -162,4 +177,4 @@
   <!--@exalt Object id="Water Bubbles Spawner Coral Reefs" type="0xD6CA" from="newEventChestObjects" sha="c631aec6" -->
   <!--@exalt Object id="Water Bubbles Spawner Ship Wreck" type="0xD6CB" from="newEventChestObjects" sha="0390d70c" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->

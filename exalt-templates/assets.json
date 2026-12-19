@@ -1,6 +1,6 @@
 {
- "build": "4cacd81d3",
- "made": "2026-12-17",
+ "build": "512c0bba0",
+ "made": "2026-12-19",
  "pictures": {
   "files": {
    "client/Assets/StreamingAssets/Sheets/RRProjectiles8x8Embed_.png": {
@@ -78,7 +78,7 @@
      8,
      8
     ],
-    "match": "bytes",
+    "match": "pixels",
     "sha1": "49f411647f74bce7b4c4032918d97fa153d8e732"
    },
    "client/Assets/StreamingAssets/Sheets/Rookie_12x12Embed_.png": {
@@ -120,7 +120,7 @@
      18,
      18
     ],
-    "match": "bytes",
+    "match": "pixels",
     "sha1": "5fc2c4e2b62674cd0df55a91e2a49a1742d4b45f"
    },
    "client/Assets/StreamingAssets/Sheets/Rookie_16x16Big25Embed_.png": {
@@ -135,7 +135,7 @@
      25,
      25
     ],
-    "match": "bytes",
+    "match": "pixels",
     "sha1": "16c88dc847135b4042ab573585475591abbb34a5"
    },
    "client/Assets/StreamingAssets/Sheets/Rookie_16x16StillsEmbed_.png": {
@@ -554,7 +554,7 @@
      16,
      16
     ],
-    "match": "bytes",
+    "match": "pixels",
     "sha1": "2a1138e2e8b2e8b6939bff035bb096e1bb902eff"
    },
    "client/Assets/StreamingAssets/Sheets/archbishopObjects16x16Embed_.png": {
@@ -840,6 +840,30 @@
     "match": "bytes",
     "sha1": "a840382bf6b19525be6be7d46bcccc33e69611d8"
    },
+   "client/Assets/StreamingAssets/Sheets/crystalCaveChars16x16Embed_.png": {
+    "kind": "chars",
+    "source": "crystalCaveChars16x16",
+    "part": null,
+    "centre": false,
+    "grid": [
+     16,
+     16
+    ],
+    "match": "pixels",
+    "sha1": "5110d883277ba74d9160e8bddc6066961e06be52"
+   },
+   "client/Assets/StreamingAssets/Sheets/crystalCaveChars8x8Embed_.png": {
+    "kind": "chars",
+    "source": "crystalCaveChars8x8",
+    "part": null,
+    "centre": false,
+    "grid": [
+     8,
+     8
+    ],
+    "match": "bytes",
+    "sha1": "fd9bd03a7df65ae1346be4abf36daaf15fad9e3b"
+   },
    "client/Assets/StreamingAssets/Sheets/crystalCaveObjects16x16Embed_.png": {
     "kind": "sheet",
     "source": "crystalCaveObjects16x16",
@@ -863,7 +887,7 @@
      8,
      8
     ],
-    "match": "bytes",
+    "match": "pixels",
     "sha1": "4655882f2dd3d7b219cee3ee99087eaa63b37442"
    },
    "client/Assets/StreamingAssets/Sheets/cursedLibraryChars16x16Embed_.png": {
@@ -937,7 +961,7 @@
      16,
      16
     ],
-    "match": "bytes",
+    "match": "pixels",
     "sha1": "d0bff44325b8ec82dbea3c28f9d0777816f2c749"
    },
    "client/Assets/StreamingAssets/Sheets/d2LofiObjBigEmbedEmbed_.png": {
@@ -963,7 +987,7 @@
      8,
      8
     ],
-    "match": "bytes",
+    "match": "cells",
     "sha1": "31d58607ba6e31683639d4d406a9e2d935f8b58f"
    },
    "client/Assets/StreamingAssets/Sheets/d2LofiObjEmbedBig16Embed_.png": {
@@ -1064,7 +1088,7 @@
      16,
      16
     ],
-    "match": "pixels",
+    "match": "bytes",
     "sha1": "b0ca84fc4855ca29657c38742c0a7d447f197cb4"
    },
    "client/Assets/StreamingAssets/Sheets/deadChurchChars8x8Embed_.png": {
@@ -1423,7 +1447,7 @@
      25,
      25
     ],
-    "match": "bytes",
+    "match": "pixels",
     "sha1": "564619be8844177e689e77ae128ef2b27664e7a8"
    },
    "client/Assets/StreamingAssets/Sheets/exaltChars16x16dEncounters2Embed_.png": {
@@ -1449,6 +1473,18 @@
     ],
     "match": "pixels",
     "sha1": "451fe44c2c0efcfd69f004f78324435be7ae0bc3"
+   },
+   "client/Assets/StreamingAssets/Sheets/exaltChars16x16dMountains2Embed_.png": {
+    "kind": "chars",
+    "source": "chars16x16dMountains2",
+    "part": null,
+    "centre": false,
+    "grid": [
+     16,
+     16
+    ],
+    "match": "pixels",
+    "sha1": "353c4f4c624b180414fd98e3d5ea1ecb7834bffe"
    },
    "client/Assets/StreamingAssets/Sheets/exaltChars16x16rEncountersEmbed_.png": {
     "kind": "chars",
@@ -1520,7 +1556,7 @@
      8,
      8
     ],
-    "match": "bytes",
+    "match": "pixels",
     "sha1": "9ba74873ab487a4d8d7b68716da3ee58e9f7a017"
    },
    "client/Assets/StreamingAssets/Sheets/exaltChars8x8rEncountersEmbed_.png": {
@@ -1568,7 +1604,7 @@
      8,
      8
     ],
-    "match": "bytes",
+    "match": "pixels",
     "sha1": "1e69612697f6e80738db471e674e8e7a47d5060c"
    },
    "client/Assets/StreamingAssets/Sheets/exaltChars8x8rPets1Embed_.png": {
@@ -1704,7 +1740,7 @@
      8,
      8
     ],
-    "match": "bytes",
+    "match": "pixels",
     "sha1": "be5fa6ff813340e6155e1aa9897173f6bdfc9310"
    },
    "client/Assets/StreamingAssets/Sheets/exaltLofiEnvironment3Embed_.png": {
@@ -1873,7 +1909,7 @@
      8,
      8
     ],
-    "match": "pixels",
+    "match": "cells",
     "sha1": "acc875acd76cab7cfed92548dfda1d809831abac"
    },
    "client/Assets/StreamingAssets/Sheets/exaltLofiObjBigEmbed_.png": {
@@ -2003,7 +2039,7 @@
      18,
      18
     ],
-    "match": "bytes",
+    "match": "pixels",
     "sha1": "2f3c63bdd7be427e32de768affb40629b4b4b9c2"
    },
    "client/Assets/StreamingAssets/Sheets/fungalCavernChars8x8Embed_.png": {
@@ -2306,7 +2342,7 @@
      32,
      32
     ],
-    "match": "bytes",
+    "match": "pixels",
     "sha1": "b5a7b9e2a45276b1122e2f23640ead7c95d945c3"
    },
    "client/Assets/StreamingAssets/Sheets/iceCitadelChars8x8Embed_.png": {
@@ -2460,7 +2496,7 @@
      8,
      8
     ],
-    "match": "pixels",
+    "match": "bytes",
     "sha1": "b81efcec53cfd4b5af8d1b439258e41d82b1b8b8"
    },
    "client/Assets/StreamingAssets/Sheets/lairOfDraconisChars16x16Embed_.png": {
@@ -2600,7 +2636,7 @@
      8,
      8
     ],
-    "match": "bytes",
+    "match": "cells",
     "sha1": "4d4cbd37bbed9cc6fa50c0a99227a8875ed68a3e"
    },
    "client/Assets/StreamingAssets/Sheets/lofiObjShinyBig16Embed_.png": {
@@ -2742,7 +2778,7 @@
      16,
      16
     ],
-    "match": "bytes",
+    "match": "pixels",
     "sha1": "eea35868a932635fd9097bf38563da7556bb853e"
    },
    "client/Assets/StreamingAssets/Sheets/lostHallsChars8x8Embed_.png": {
@@ -2894,7 +2930,7 @@
      16,
      16
     ],
-    "match": "bytes",
+    "match": "pixels",
     "sha1": "087aebe2eea07923f73bc4fee92e2af076207010"
    },
    "client/Assets/StreamingAssets/Sheets/moonlightVillageChars32x32Embed_.png": {
@@ -2906,7 +2942,7 @@
      32,
      32
     ],
-    "match": "bytes",
+    "match": "pixels",
     "sha1": "5f76bd2f15fe21a5ff5bff5eeae74650bf3255c1"
    },
    "client/Assets/StreamingAssets/Sheets/moonlightVillageChars8x8Embed_.png": {
@@ -2918,7 +2954,7 @@
      13,
      13
     ],
-    "match": "bytes",
+    "match": "pixels",
     "sha1": "b5aed42003af6a07a8bceef4c3af8750dba90566"
    },
    "client/Assets/StreamingAssets/Sheets/moonlightVillageObjects16x16Embed_.png": {
@@ -3086,7 +3122,7 @@
      16,
      16
     ],
-    "match": "bytes",
+    "match": "pixels",
     "sha1": "13a924f0142c33c1e9cd43edac1878bacf7ec818"
    },
    "client/Assets/StreamingAssets/Sheets/newRealmSetPieceChars24x24Embed_.png": {
@@ -3135,7 +3171,7 @@
      16,
      16
     ],
-    "match": "bytes",
+    "match": "pixels",
     "sha1": "fdcf7e6e1db598ac2c745ec07b2905dfba8e8912"
    },
    "client/Assets/StreamingAssets/Sheets/newThirdDimensionChars8x8Embed_.png": {
@@ -3238,7 +3274,7 @@
      8,
      8
     ],
-    "match": "bytes",
+    "match": "pixels",
     "sha1": "e67d51e7445b173acabafdf778fe089bad72ca8a"
    },
    "client/Assets/StreamingAssets/Sheets/nightmatterRiftObjects8x8Embed_.png": {
@@ -3277,7 +3313,7 @@
      32
     ],
     "swing": "body",
-    "match": "bytes",
+    "match": "pixels",
     "sha1": "97933c5a8abb639c09e2bf5b5359da4d07102ef6"
    },
    "client/Assets/StreamingAssets/Sheets/oceanTrenchChars8x8Embed_.png": {
@@ -3340,7 +3376,7 @@
      16,
      16
     ],
-    "match": "pixels",
+    "match": "cells",
     "sha1": "e51c5196e3c61b3477d127dd179a2fb79f86e011"
    },
    "client/Assets/StreamingAssets/Sheets/oryxHordeChars8x8Embed_.png": {
@@ -3467,7 +3503,7 @@
      8,
      8
     ],
-    "match": "pixels",
+    "match": "bytes",
     "sha1": "fb58955a492d7822063d62f17246d7971fd1cb34"
    },
    "client/Assets/StreamingAssets/Sheets/parasiteDenChars16x16Embed_.png": {
@@ -3674,9 +3710,9 @@
      8
     ],
     "swing": "body",
-    "match": "bytes",
+    "match": "cells",
     "mask": "client/Assets/StreamingAssets/Sheets/playerskinsMaskEmbed_.png",
-    "maskMatch": "bytes",
+    "maskMatch": "cells",
     "sha1": "7feb19f17d9e629b3d9096d602f37d83cb1db612"
    },
    "client/Assets/StreamingAssets/Sheets/playerskins16Embed_.png": {
@@ -3691,9 +3727,9 @@
      16,
      16
     ],
-    "match": "pixels",
+    "match": "cells",
     "mask": "client/Assets/StreamingAssets/Sheets/playerskins16MaskEmbed_.png",
-    "maskMatch": "pixels",
+    "maskMatch": "cells",
     "sha1": "1d789a92b0e3ff260d9aacfc2cbe20bfc6e23151"
    },
    "client/Assets/StreamingAssets/Sheets/playerskins16Big18Embed_.png": {
@@ -3710,7 +3746,7 @@
     ],
     "match": "bytes",
     "mask": "client/Assets/StreamingAssets/Sheets/playerskins16Big18MaskEmbed_.png",
-    "maskMatch": "bytes",
+    "maskMatch": "pixels",
     "sha1": "d7c3cf643b0d7ca1cc8aaf7e6c7e8f6dcb15db3f"
    },
    "client/Assets/StreamingAssets/Sheets/playerskins16Big21Embed_.png": {
@@ -3761,7 +3797,7 @@
     ],
     "match": "pixels",
     "mask": "client/Assets/StreamingAssets/Sheets/playerskins16Big24MaskEmbed_.png",
-    "maskMatch": "bytes",
+    "maskMatch": "pixels",
     "sha1": "6dfe9362637248ac8d092d727e2257b781178586"
    },
    "client/Assets/StreamingAssets/Sheets/playerskins16Big32Embed_.png": {
@@ -3879,9 +3915,9 @@
      16
     ],
     "swing": "body",
-    "match": "bytes",
+    "match": "pixels",
     "mask": "client/Assets/StreamingAssets/Sheets/playerskinsBig16MaskEmbed_.png",
-    "maskMatch": "bytes",
+    "maskMatch": "pixels",
     "sha1": "76fe608db76af676633f2bbd291015113be18532"
    },
    "client/Assets/StreamingAssets/Sheets/playerskinsBig24Embed_.png": {
@@ -3897,9 +3933,9 @@
      24
     ],
     "swing": "body",
-    "match": "bytes",
+    "match": "pixels",
     "mask": "client/Assets/StreamingAssets/Sheets/playerskinsBig24MaskEmbed_.png",
-    "maskMatch": "bytes",
+    "maskMatch": "pixels",
     "sha1": "50261fe231a746195c6799962d0793d53aa071c6"
    },
    "client/Assets/StreamingAssets/Sheets/playerskinsBig9Embed_.png": {
@@ -3914,9 +3950,9 @@
      9,
      9
     ],
-    "match": "bytes",
+    "match": "pixels",
     "mask": "client/Assets/StreamingAssets/Sheets/playerskinsBig9MaskEmbed_.png",
-    "maskMatch": "bytes",
+    "maskMatch": "pixels",
     "sha1": "2ea210bb12d1820ee2e75f7d7d17b8dcec942b27"
    },
    "client/Assets/StreamingAssets/Sheets/queenBunnyObjects8x8Embed_.png": {
@@ -3929,7 +3965,7 @@
      8,
      8
     ],
-    "match": "pixels",
+    "match": "bytes",
     "sha1": "3991d277c871f7e80ac6b75b2822451914624d66"
    },
    "client/Assets/StreamingAssets/Sheets/risenHellChars16x16Embed_.png": {
@@ -4054,7 +4090,7 @@
      8,
      8
     ],
-    "match": "pixels",
+    "match": "bytes",
     "sha1": "0db2cf35b96969fae3b827620c650cd99899fcf3"
    },
    "client/Assets/StreamingAssets/Sheets/runicTundraObjects16x16Embed_.png": {
@@ -4194,7 +4230,7 @@
      8,
      8
     ],
-    "match": "bytes",
+    "match": "pixels",
     "sha1": "725944a89107fe1de9b04afd913d64ae90d3fae5"
    },
    "client/Assets/StreamingAssets/Sheets/shipwreckCoveChars16x16Embed_.png": {
@@ -4247,6 +4283,32 @@
     "match": "pixels",
     "sha1": "e62e2f1ae946e64e3562336c732b9b1a29ff7fe4"
    },
+   "client/Assets/StreamingAssets/Sheets/snowballRollingObjects16x16Embed_.png": {
+    "kind": "sheet",
+    "source": "snowballRollingObjects16x16",
+    "cell": 16,
+    "over": 0,
+    "bottom": false,
+    "grid": [
+     16,
+     16
+    ],
+    "match": "bytes",
+    "sha1": "70396f60dd406ff8536b834917994c381d273fc1"
+   },
+   "client/Assets/StreamingAssets/Sheets/snowballRollingObjects32x32Embed_.png": {
+    "kind": "sheet",
+    "source": "snowballRollingObjects32x32",
+    "cell": 32,
+    "over": 0,
+    "bottom": false,
+    "grid": [
+     32,
+     32
+    ],
+    "match": "bytes",
+    "sha1": "f03e4416da0b84c958142c00260e6a4b8afc3774"
+   },
    "client/Assets/StreamingAssets/Sheets/snowballRollingObjects8x8Embed_.png": {
     "kind": "sheet",
     "source": "snowballRollingObjects8x8",
@@ -4269,7 +4331,7 @@
      16,
      16
     ],
-    "match": "bytes",
+    "match": "pixels",
     "sha1": "1427adebadb4d1d998bcc77c61e92bc8ddc3af62"
    },
    "client/Assets/StreamingAssets/Sheets/sorcEncountersChars8x8Embed_.png": {
@@ -4320,7 +4382,7 @@
      8,
      8
     ],
-    "match": "bytes",
+    "match": "pixels",
     "sha1": "a9b8bbbe62c66600eb60f28a3f52d1432a3af730"
    },
    "client/Assets/StreamingAssets/Sheets/specPenChars16x16Embed_.png": {
@@ -4371,6 +4433,19 @@
     ],
     "match": "pixels",
     "sha1": "087c7582706f0f90786d2b714fdede7276f109ab"
+   },
+   "client/Assets/StreamingAssets/Sheets/specPenObjects32x32Embed_.png": {
+    "kind": "sheet",
+    "source": "specPenObjects32x32",
+    "cell": 32,
+    "over": 0,
+    "bottom": false,
+    "grid": [
+     32,
+     32
+    ],
+    "match": "bytes",
+    "sha1": "1b7f9a6d3e04b6f745a2db780c0452d843b1b32b"
    },
    "client/Assets/StreamingAssets/Sheets/specPenObjects8x8Embed_.png": {
     "kind": "sheet",
@@ -5091,6 +5166,30 @@
     "match": "pixels",
     "sha1": "effcb9c7b5748314572cb43f3448b658b385b725"
    },
+   "client/Assets/StreamingAssets/Sheets/wetlandsChars32x32Embed_.png": {
+    "kind": "chars",
+    "source": "wetlandsChars32x32",
+    "part": null,
+    "centre": false,
+    "grid": [
+     32,
+     32
+    ],
+    "match": "pixels",
+    "sha1": "cb35a4b086acae74915d145927f65858724df9e3"
+   },
+   "client/Assets/StreamingAssets/Sheets/wetlandsChars8x8Embed_.png": {
+    "kind": "chars",
+    "source": "wetlandsChars8x8",
+    "part": null,
+    "centre": false,
+    "grid": [
+     8,
+     8
+    ],
+    "match": "pixels",
+    "sha1": "75b1d93d3a98d6bc584d563916b718802d482b4d"
+   },
    "client/Assets/StreamingAssets/Sheets/wetlandsObjects16x16Embed_.png": {
     "kind": "sheet",
     "source": "wetlandsObjects16x16",
@@ -5103,6 +5202,19 @@
     ],
     "match": "pixels",
     "sha1": "746ad5ebc5d989fede220ce82b122930a99eb15a"
+   },
+   "client/Assets/StreamingAssets/Sheets/wetlandsObjects32x32Embed_.png": {
+    "kind": "sheet",
+    "source": "wetlandsObjects32x32",
+    "cell": 32,
+    "over": 0,
+    "bottom": false,
+    "grid": [
+     32,
+     32
+    ],
+    "match": "bytes",
+    "sha1": "63820ad8e8be0c7961c798f1fa4997530ef35a34"
    },
    "client/Assets/StreamingAssets/Sheets/wetlandsObjects8x8Embed_.png": {
     "kind": "sheet",
@@ -6032,6 +6144,12 @@
     "match": "bytes",
     "sha1": "a4fd8f0ba1ef8c278ccc33a79ad2b39afc7afeb2"
    },
+   "client/Assets/StreamingAssets/UI/highlight.png": {
+    "kind": "sprite",
+    "name": "highlight",
+    "match": "bytes",
+    "sha1": "205c9934640bb8af2090ef93815f4426b092f61e"
+   },
    "client/Assets/StreamingAssets/UI/hud_events.png": {
     "kind": "sprite",
     "name": "hud_events",
@@ -6823,6 +6941,12 @@
     "name": "tooltip_small_normal",
     "match": "bytes",
     "sha1": "0260471c063d2714be2673caf9c0f054866056a9"
+   },
+   "client/Assets/StreamingAssets/UI/tutorial_arrow.png": {
+    "kind": "sprite",
+    "name": "tutorial_arrow",
+    "match": "bytes",
+    "sha1": "9f7c34d38ff6845c823f8d505834d3be00ebfe91"
    },
    "client/Assets/StreamingAssets/UI/white_shiny_item_icon_0.png": {
     "kind": "sprite",
@@ -7970,6 +8094,12 @@
     "match": "geometry",
     "sha1": "6ae091c5036a7279e500bbb7e3f9d43df89418cb"
    },
+   "client/Assets/StreamingAssets/Models/Monument 3.obj": {
+    "kind": "model",
+    "name": "Monument 3",
+    "match": "text",
+    "sha1": "de5f91adc353ee0af423ab5643a89b4fa81b0e99"
+   },
    "client/Assets/StreamingAssets/Models/Obelisk.obj": {
     "kind": "model",
     "name": "Obelisk",
@@ -8185,9 +8315,9 @@
    "client/Assets/StreamingAssets/Models/Table Edge.obj"
   ],
   "notes": [
-   "client/Assets/StreamingAssets/Sheets/textile10x10BigEmbed_.png: the client (build 4cacd81d3) has no sheet textile10x10Big",
-   "client/Assets/StreamingAssets/Sheets/textile4x4BigEmbed_.png: the client (build 4cacd81d3) has no sheet textile4x4Big",
-   "client/Assets/StreamingAssets/Sheets/textile9x9BigEmbed_.png: the client (build 4cacd81d3) has no sheet textile9x9Big",
+   "client/Assets/StreamingAssets/Sheets/textile10x10BigEmbed_.png: the client (build 512c0bba0) has no sheet textile10x10Big",
+   "client/Assets/StreamingAssets/Sheets/textile4x4BigEmbed_.png: the client (build 512c0bba0) has no sheet textile4x4Big",
+   "client/Assets/StreamingAssets/Sheets/textile9x9BigEmbed_.png: the client (build 512c0bba0) has no sheet textile9x9Big",
    "client/Assets/StreamingAssets/Sheets/sanctumNexusEmbed_.png: our own recolouring of Exalt pictures (tools/nexuslook/nexuslook.py build)",
    "client/Assets/StreamingAssets/Sheets/sanctumWinterEmbed_.png: our own recolouring of Exalt pictures (tools/nexuslook/winternexus.py build)",
    "UI pictures that are ours (named so, or no Exalt asset of their name), left alone: Logo.png, Splash.png, TitleBackground.png, TitleForeground.png, TitleMiddleground.png",
@@ -10470,11 +10600,11 @@
   ]
  },
  "data": {
-  "entries": 44303,
-  "from_client": 43101,
-  "overrides": 1202,
-  "lines_from_client": 626867,
-  "lines_override": 25580,
+  "entries": 46526,
+  "from_client": 45267,
+  "overrides": 1259,
+  "lines_from_client": 686687,
+  "lines_override": 30592,
   "files": [
    {
     "name": "exalt_abyss_ground.xml",
@@ -10492,6 +10622,15 @@
     "from_client": 64,
     "overrides": 0,
     "lines_from_client": 1459,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_account_levels.xml",
+    "profile": "data/tails",
+    "entries": 0,
+    "from_client": 0,
+    "overrides": 0,
+    "lines_from_client": 0,
     "lines_override": 0
    },
    {
@@ -10672,6 +10811,24 @@
     "from_client": 1,
     "overrides": 0,
     "lines_from_client": 10,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_crystal_cavern_ground.xml",
+    "profile": "data/indent",
+    "entries": 24,
+    "from_client": 24,
+    "overrides": 0,
+    "lines_from_client": 431,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_crystal_cavern_objects.xml",
+    "profile": "data/indent",
+    "entries": 224,
+    "from_client": 224,
+    "overrides": 0,
+    "lines_from_client": 4425,
     "lines_override": 0
    },
    {
@@ -10936,6 +11093,15 @@
     "lines_override": 0
    },
    {
+    "name": "exalt_encounters_b53.xml",
+    "profile": "data/indent/norename",
+    "entries": 19,
+    "from_client": 15,
+    "overrides": 4,
+    "lines_from_client": 619,
+    "lines_override": 105
+   },
+   {
     "name": "exalt_encounters_heroes.xml",
     "profile": "items/indent",
     "entries": 132,
@@ -10948,10 +11114,10 @@
     "name": "exalt_encounters_new_objects.xml",
     "profile": "data/tails",
     "entries": 93,
-    "from_client": 86,
-    "overrides": 7,
-    "lines_from_client": 3702,
-    "lines_override": 783
+    "from_client": 64,
+    "overrides": 29,
+    "lines_from_client": 2701,
+    "lines_override": 1784
    },
    {
     "name": "exalt_enemy_exp.xml",
@@ -10993,10 +11159,10 @@
     "name": "exalt_equipment_sets.xml",
     "profile": "data/tails",
     "entries": 130,
-    "from_client": 130,
-    "overrides": 0,
-    "lines_from_client": 2737,
-    "lines_override": 0
+    "from_client": 129,
+    "overrides": 1,
+    "lines_from_client": 2716,
+    "lines_override": 21
    },
    {
     "name": "exalt_exaltation_banners_objects.xml",
@@ -11073,11 +11239,11 @@
    {
     "name": "exalt_forge.xml",
     "profile": "data/tails",
-    "entries": 1737,
-    "from_client": 1706,
-    "overrides": 31,
-    "lines_from_client": 1706,
-    "lines_override": 31
+    "entries": 2134,
+    "from_client": 2134,
+    "overrides": 0,
+    "lines_from_client": 2134,
+    "lines_override": 0
    },
    {
     "name": "exalt_form_skins.xml",
@@ -11135,11 +11301,11 @@
    },
    {
     "name": "exalt_guildhall_objects.xml",
-    "profile": "data/tails",
-    "entries": 4,
-    "from_client": 0,
+    "profile": "data/indent",
+    "entries": 5,
+    "from_client": 1,
     "overrides": 4,
-    "lines_from_client": 0,
+    "lines_from_client": 9,
     "lines_override": 62
    },
    {
@@ -11269,6 +11435,24 @@
     "lines_override": 0
    },
    {
+    "name": "exalt_high_tech_terror_ground.xml",
+    "profile": "data/tails",
+    "entries": 5,
+    "from_client": 5,
+    "overrides": 0,
+    "lines_from_client": 99,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_high_tech_terror_objects.xml",
+    "profile": "data/tails/norename",
+    "entries": 92,
+    "from_client": 88,
+    "overrides": 4,
+    "lines_from_client": 4354,
+    "lines_override": 192
+   },
+   {
     "name": "exalt_hive_ground.xml",
     "profile": "data/tails",
     "entries": 2,
@@ -11312,6 +11496,24 @@
     "overrides": 7,
     "lines_from_client": 5192,
     "lines_override": 2689
+   },
+   {
+    "name": "exalt_icetomb_ground.xml",
+    "profile": "data/indent",
+    "entries": 2,
+    "from_client": 2,
+    "overrides": 0,
+    "lines_from_client": 26,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_icetomb_objects.xml",
+    "profile": "data/indent",
+    "entries": 27,
+    "from_client": 27,
+    "overrides": 0,
+    "lines_from_client": 1024,
+    "lines_override": 0
    },
    {
     "name": "exalt_infernal_abyss_ground.xml",
@@ -11388,20 +11590,20 @@
    {
     "name": "exalt_items_consumables.xml",
     "profile": "items/tails",
-    "entries": 751,
+    "entries": 753,
     "from_client": 747,
-    "overrides": 4,
+    "overrides": 6,
     "lines_from_client": 14897,
-    "lines_override": 77
+    "lines_override": 114
    },
    {
     "name": "exalt_items_cosmetics.xml",
     "profile": "items/tails",
     "entries": 538,
-    "from_client": 506,
-    "overrides": 32,
-    "lines_from_client": 7790,
-    "lines_override": 4632
+    "from_client": 502,
+    "overrides": 36,
+    "lines_from_client": 7730,
+    "lines_override": 4692
    },
    {
     "name": "exalt_items_crystals.xml",
@@ -11461,10 +11663,10 @@
     "name": "exalt_items_pets.xml",
     "profile": "items/tails",
     "entries": 197,
-    "from_client": 195,
-    "overrides": 2,
-    "lines_from_client": 3107,
-    "lines_override": 47
+    "from_client": 187,
+    "overrides": 10,
+    "lines_from_client": 2962,
+    "lines_override": 192
    },
    {
     "name": "exalt_items_procs.xml",
@@ -11506,10 +11708,10 @@
     "name": "exalt_items_skins.xml",
     "profile": "items/tails",
     "entries": 1272,
-    "from_client": 1246,
-    "overrides": 26,
-    "lines_from_client": 18796,
-    "lines_override": 431
+    "from_client": 1245,
+    "overrides": 27,
+    "lines_from_client": 18781,
+    "lines_override": 446
    },
    {
     "name": "exalt_items_styles.xml",
@@ -11566,6 +11768,15 @@
     "lines_override": 231
    },
    {
+    "name": "exalt_jotunn_ground.xml",
+    "profile": "data/tails",
+    "entries": 2,
+    "from_client": 2,
+    "overrides": 0,
+    "lines_from_client": 29,
+    "lines_override": 0
+   },
+   {
     "name": "exalt_key_fairies.xml",
     "profile": "data/indent",
     "entries": 3,
@@ -11573,6 +11784,15 @@
     "overrides": 0,
     "lines_from_client": 69,
     "lines_override": 0
+   },
+   {
+    "name": "exalt_kitchen.xml",
+    "profile": "data/indent",
+    "entries": 19,
+    "from_client": 15,
+    "overrides": 4,
+    "lines_from_client": 159,
+    "lines_override": 94
    },
    {
     "name": "exalt_kogbold_ground.xml",
@@ -11773,6 +11993,15 @@
     "lines_override": 18
    },
    {
+    "name": "exalt_nexus_npcs_objects.xml",
+    "profile": "items/tails",
+    "entries": 7,
+    "from_client": 6,
+    "overrides": 1,
+    "lines_from_client": 60,
+    "lines_override": 10
+   },
+   {
     "name": "exalt_nexus_objects.xml",
     "profile": "data/tails",
     "entries": 154,
@@ -11893,10 +12122,10 @@
     "name": "exalt_oryx_sanctuary_objects.xml",
     "profile": "data/tails",
     "entries": 802,
-    "from_client": 801,
-    "overrides": 1,
-    "lines_from_client": 18753,
-    "lines_override": 16
+    "from_client": 800,
+    "overrides": 2,
+    "lines_from_client": 18746,
+    "lines_override": 23
    },
    {
     "name": "exalt_oryx_sanctuary_shots_objects.xml",
@@ -12054,10 +12283,10 @@
    {
     "name": "exalt_player_stats.xml",
     "profile": "data/tails",
-    "entries": 1714,
-    "from_client": 1714,
+    "entries": 1748,
+    "from_client": 1748,
     "overrides": 0,
-    "lines_from_client": 1714,
+    "lines_from_client": 1748,
     "lines_override": 0
    },
    {
@@ -12233,12 +12462,12 @@
    },
    {
     "name": "exalt_realm_beacons.xml",
-    "profile": "data/indent/norename",
+    "profile": "data/indent",
     "entries": 142,
-    "from_client": 140,
-    "overrides": 2,
-    "lines_from_client": 4325,
-    "lines_override": 128
+    "from_client": 124,
+    "overrides": 18,
+    "lines_from_client": 3421,
+    "lines_override": 1032
    },
    {
     "name": "exalt_realm_biomes_ground.xml",
@@ -12289,10 +12518,10 @@
     "name": "exalt_realm_encounters.xml",
     "profile": "items/indent",
     "entries": 164,
-    "from_client": 160,
-    "overrides": 4,
-    "lines_from_client": 6026,
-    "lines_override": 442
+    "from_client": 157,
+    "overrides": 7,
+    "lines_from_client": 5941,
+    "lines_override": 527
    },
    {
     "name": "exalt_realm_event_ground.xml",
@@ -12325,10 +12554,10 @@
     "name": "exalt_realm_event_spawners.xml",
     "profile": "data/indent",
     "entries": 148,
-    "from_client": 147,
-    "overrides": 1,
-    "lines_from_client": 2131,
-    "lines_override": 15
+    "from_client": 146,
+    "overrides": 2,
+    "lines_from_client": 2115,
+    "lines_override": 31
    },
    {
     "name": "exalt_realm_events_mega2_ground.xml",
@@ -12382,6 +12611,24 @@
     "from_client": 5,
     "overrides": 0,
     "lines_from_client": 130,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_realm_grizzly_ground.xml",
+    "profile": "data/tails",
+    "entries": 5,
+    "from_client": 5,
+    "overrides": 0,
+    "lines_from_client": 120,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_realm_grizzly_objects.xml",
+    "profile": "data/tails/norename",
+    "entries": 2,
+    "from_client": 2,
+    "overrides": 0,
+    "lines_from_client": 78,
     "lines_override": 0
    },
    {
@@ -12592,6 +12839,15 @@
     "lines_override": 0
    },
    {
+    "name": "exalt_realm_winter.xml",
+    "profile": "data/indent",
+    "entries": 22,
+    "from_client": 18,
+    "overrides": 4,
+    "lines_from_client": 462,
+    "lines_override": 180
+   },
+   {
     "name": "exalt_retro_forest_objects.xml",
     "profile": "data/tails",
     "entries": 6,
@@ -12616,6 +12872,24 @@
     "from_client": 17,
     "overrides": 0,
     "lines_from_client": 358,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_santa_workshop_ground.xml",
+    "profile": "data/indent",
+    "entries": 2,
+    "from_client": 2,
+    "overrides": 0,
+    "lines_from_client": 14,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_santa_workshop_objects.xml",
+    "profile": "data/indent",
+    "entries": 111,
+    "from_client": 111,
+    "overrides": 0,
+    "lines_from_client": 2239,
     "lines_override": 0
    },
    {
@@ -12790,13 +13064,22 @@
     "lines_override": 3719
    },
    {
-    "name": "exalt_specpen_objects.xml",
-    "profile": "data/indent",
-    "entries": 1,
-    "from_client": 1,
+    "name": "exalt_specpen_ground.xml",
+    "profile": "data/tails",
+    "entries": 252,
+    "from_client": 252,
     "overrides": 0,
-    "lines_from_client": 14,
+    "lines_from_client": 5568,
     "lines_override": 0
+   },
+   {
+    "name": "exalt_specpen_objects.xml",
+    "profile": "data/tails",
+    "entries": 747,
+    "from_client": 741,
+    "overrides": 6,
+    "lines_from_client": 34670,
+    "lines_override": 1960
    },
    {
     "name": "exalt_spiderden_ground.xml",
@@ -12997,6 +13280,24 @@
     "lines_override": 0
    },
    {
+    "name": "exalt_tutorial_world.xml",
+    "profile": "data/indent/norename",
+    "entries": 14,
+    "from_client": 9,
+    "overrides": 5,
+    "lines_from_client": 90,
+    "lines_override": 86
+   },
+   {
+    "name": "exalt_tutorial_world_ground.xml",
+    "profile": "data/indent",
+    "entries": 1,
+    "from_client": 1,
+    "overrides": 0,
+    "lines_from_client": 10,
+    "lines_override": 0
+   },
+   {
     "name": "exalt_undead_lair_enemies_objects.xml",
     "profile": "data/tails",
     "entries": 3,
@@ -13051,6 +13352,33 @@
     "lines_override": 0
    },
    {
+    "name": "exalt_wetlands_ground.xml",
+    "profile": "data/tails",
+    "entries": 77,
+    "from_client": 77,
+    "overrides": 0,
+    "lines_from_client": 1081,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_wetlands_objects.xml",
+    "profile": "data/tails/norename",
+    "entries": 119,
+    "from_client": 119,
+    "overrides": 0,
+    "lines_from_client": 5688,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_winter_events_objects.xml",
+    "profile": "data/tails",
+    "entries": 6,
+    "from_client": 5,
+    "overrides": 1,
+    "lines_from_client": 69,
+    "lines_override": 125
+   },
+   {
     "name": "exalt_winter_nexus_ground.xml",
     "profile": "data/tails",
     "entries": 76,
@@ -13067,6 +13395,24 @@
     "overrides": 1,
     "lines_from_client": 5560,
     "lines_override": 32
+   },
+   {
+    "name": "exalt_winter_realm_ground.xml",
+    "profile": "data/indent",
+    "entries": 1,
+    "from_client": 1,
+    "overrides": 0,
+    "lines_from_client": 26,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_winter_realm_objects.xml",
+    "profile": "data/indent",
+    "entries": 10,
+    "from_client": 10,
+    "overrides": 0,
+    "lines_from_client": 276,
+    "lines_override": 0
    },
    {
     "name": "exalt_woodland_labyrinth_objects.xml",
@@ -13096,7 +13442,7 @@
     "lines_override": 0
    }
   ],
-  "build": "4cacd81d3",
-  "version": "7.3.0.2.0"
+  "build": "512c0bba0",
+  "version": "7.3.1.0.0"
  }
 }

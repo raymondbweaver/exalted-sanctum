@@ -28,6 +28,7 @@ namespace db
         };
 
         public static int NewAccountFame = 0;
+        public const int NewAccountGold = 40;
         public static bool NewAccountClassesUnlocked = false;
 
         public readonly MySqlConnection con;
@@ -304,7 +305,7 @@ accessKey = @accessKey;";
             using (var cmd = CreateQuery())
             {
                 cmd.CommandText =
-                    "SELECT id, password, name, rank, tag, namechosen, verified, guild, guildRank, guildFame, maxCharSlot, locked, ignored, guest, banned, muted, beginnerPackageTimeLeft, accountLevel FROM accounts WHERE uuid=@uuid ORDER BY id LIMIT 1;";
+                    "SELECT id, password, name, rank, tag, namechosen, verified, guild, guildRank, guildFame, maxCharSlot, locked, ignored, guest, banned, muted, beginnerPackageTimeLeft, accountLevel, alxp, tutorialStage FROM accounts WHERE uuid=@uuid ORDER BY id LIMIT 1;";
                 cmd.Parameters.AddWithValue("@uuid", uuid);
 
                 using (MySqlDataReader rdr = cmd.ExecuteReader())
@@ -324,6 +325,8 @@ accessKey = @accessKey;";
                             Staff = rdr.GetInt32("rank") >= 6,
                             Rank = rdr.GetInt32("rank"),
                             AccountLevel = rdr.GetInt32("accountLevel"),
+                            AccountXp = rdr.GetInt64("alxp"),
+                            TutorialStage = rdr.GetInt32("tutorialStage"),
                             Tag = rdr.GetString("tag"),
                             Muted = rdr.GetBoolean("muted"),
                             BeginnerPackageTimeLeft = rdr.GetInt32("beginnerPackageTimeLeft"),
@@ -386,9 +389,10 @@ accessKey = @accessKey;";
                     {
                         cmd.Transaction = tx;
                         cmd.CommandText =
-                            "INSERT INTO stats(accId, fame, totalFame, credits, totalCredits, souls, totalSouls) VALUES(@accId, @fame, @fame, 49, 49, 0, 0);";
+                            "INSERT INTO stats(accId, fame, totalFame, credits, totalCredits, souls, totalSouls) VALUES(@accId, @fame, @fame, @gold, @gold, 0, 0);";
                         cmd.Parameters.AddWithValue("@accId", accId);
                         cmd.Parameters.AddWithValue("@fame", NewAccountFame);
+                        cmd.Parameters.AddWithValue("@gold", NewAccountGold);
                         cmd.ExecuteNonQuery();
                     }
                     using (var cmd = CreateQuery())
@@ -451,7 +455,7 @@ accessKey = @accessKey;";
             using (var cmd = CreateQuery())
             {
                 cmd.CommandText =
-                    "SELECT id, name, rank, tag, namechosen, verified, guild, guildRank, maxCharSlot, guest, banned, locked, ignored, muted, beginnerPackageTimeLeft, accountLevel FROM accounts WHERE id=@id;";
+                    "SELECT id, name, rank, tag, namechosen, verified, guild, guildRank, maxCharSlot, guest, banned, locked, ignored, muted, beginnerPackageTimeLeft, accountLevel, alxp, tutorialStage FROM accounts WHERE id=@id;";
                 cmd.Parameters.AddWithValue("@id", id);
                 using (MySqlDataReader rdr = cmd.ExecuteReader())
                 {
@@ -468,6 +472,8 @@ accessKey = @accessKey;";
                             Staff = rdr.GetInt32("rank") >= 6,
                             Rank = rdr.GetInt32("rank"),
                             AccountLevel = rdr.GetInt32("accountLevel"),
+                            AccountXp = rdr.GetInt64("alxp"),
+                            TutorialStage = rdr.GetInt32("tutorialStage"),
                             Tag = rdr.GetString("tag"),
                             Muted = rdr.GetBoolean("muted"),
                             BeginnerPackageTimeLeft = rdr.GetInt32("beginnerPackageTimeLeft"),
@@ -501,7 +507,7 @@ accessKey = @accessKey;";
             using (var cmd = CreateQuery())
             {
                 cmd.CommandText =
-                    "SELECT id, name, rank, tag, namechosen, verified, guild, guildRank, maxCharSlot, guest, banned, locked, ignored, muted, beginnerPackageTimeLeft, accountLevel FROM accounts WHERE name=@name;";
+                    "SELECT id, name, rank, tag, namechosen, verified, guild, guildRank, maxCharSlot, guest, banned, locked, ignored, muted, beginnerPackageTimeLeft, accountLevel, alxp, tutorialStage FROM accounts WHERE name=@name;";
                 cmd.Parameters.AddWithValue("@name", name);
                 using (MySqlDataReader rdr = cmd.ExecuteReader())
                 {
@@ -518,6 +524,8 @@ accessKey = @accessKey;";
                             Staff = rdr.GetInt32("rank") >= 6,
                             Rank = rdr.GetInt32("rank"),
                             AccountLevel = rdr.GetInt32("accountLevel"),
+                            AccountXp = rdr.GetInt64("alxp"),
+                            TutorialStage = rdr.GetInt32("tutorialStage"),
                             Tag = rdr.GetString("tag"),
                             Muted = rdr.GetBoolean("muted"),
                             BeginnerPackageTimeLeft = rdr.GetInt32("beginnerPackageTimeLeft"),
@@ -653,6 +661,68 @@ SELECT souls FROM stats WHERE accId=@accId;";
                 cmd.Parameters.AddWithValue("@id", accId);
                 cmd.Parameters.AddWithValue("@level", level);
                 cmd.ExecuteNonQuery();
+            }
+        }
+
+        public void SetAccountXp(int accId, long alxp)
+        {
+            using (var cmd = CreateQuery())
+            {
+                cmd.CommandText = "UPDATE accounts SET alxp = @alxp WHERE id=@id;";
+                cmd.Parameters.AddWithValue("@id", accId);
+                cmd.Parameters.AddWithValue("@alxp", alxp);
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+        public void RaiseTutorialStage(int accId, int stage)
+        {
+            using (var cmd = CreateQuery())
+            {
+                cmd.CommandText = "UPDATE accounts SET tutorialAt = IF(@stage >= 1, COALESCE(tutorialAt, UTC_TIMESTAMP()), tutorialAt), " +
+                                  "kitchenAt = IF(@stage >= 2, COALESCE(kitchenAt, UTC_TIMESTAMP()), kitchenAt), " +
+                                  "tutorialStage = GREATEST(tutorialStage, @stage) WHERE id=@id;";
+                cmd.Parameters.AddWithValue("@id", accId);
+                cmd.Parameters.AddWithValue("@stage", stage);
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+        public void SetTutorialStage(int accId, int stage)
+        {
+            using (var cmd = CreateQuery())
+            {
+                cmd.CommandText = "UPDATE accounts SET tutorialAt = IF(@stage >= 1, COALESCE(tutorialAt, UTC_TIMESTAMP()), NULL), " +
+                                  "kitchenAt = IF(@stage >= 2, COALESCE(kitchenAt, UTC_TIMESTAMP()), NULL), tutorialStage = @stage WHERE id=@id;";
+                cmd.Parameters.AddWithValue("@id", accId);
+                cmd.Parameters.AddWithValue("@stage", stage);
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+        public string GetTutorialStage(int accId)
+        {
+            using (var cmd = CreateQuery())
+            {
+                cmd.CommandText = "SELECT tutorialStage, IFNULL(DATE_FORMAT(tutorialAt, '%Y-%m-%d %H:%i:%s'), '-') AS t, " +
+                                  "IFNULL(DATE_FORMAT(kitchenAt, '%Y-%m-%d %H:%i:%s'), '-') AS k FROM accounts WHERE id=@id;";
+                cmd.Parameters.AddWithValue("@id", accId);
+                using (MySqlDataReader rdr = cmd.ExecuteReader())
+                {
+                    if (!rdr.Read()) return null;
+                    return "Tutorial stage " + rdr.GetInt32("tutorialStage") + " (Tutorial " + rdr.GetString("t") + ", Kitchen " + rdr.GetString("k") + " UTC)";
+                }
+            }
+        }
+
+        public bool ClaimAccountLevel(int accId, int level)
+        {
+            using (var cmd = CreateQuery())
+            {
+                cmd.CommandText = "UPDATE accounts SET accountLevel = @level WHERE id=@id AND accountLevel = @level - 1;";
+                cmd.Parameters.AddWithValue("@id", accId);
+                cmd.Parameters.AddWithValue("@level", level);
+                return cmd.ExecuteNonQuery() == 1;
             }
         }
 
@@ -1012,7 +1082,7 @@ SELECT souls FROM stats WHERE accId=@accId;";
                 }
                 if (missing && acc.AccountId > 0 && HealStats(acc.AccountId))
                 {
-                    acc.Credits = 49;
+                    acc.Credits = NewAccountGold;
                     acc.Stats.Fame = acc.Stats.TotalFame = NewAccountFame;
                 }
                 acc.Stats.ClassStates = ReadClassStates(acc);
@@ -1027,9 +1097,10 @@ SELECT souls FROM stats WHERE accId=@accId;";
         {
             using (var cmd = CreateQuery())
             {
-                cmd.CommandText = "INSERT IGNORE INTO stats(accId, fame, totalFame, credits, totalCredits, souls, totalSouls) VALUES(@accId, @fame, @fame, 49, 49, 0, 0);";
+                cmd.CommandText = "INSERT IGNORE INTO stats(accId, fame, totalFame, credits, totalCredits, souls, totalSouls) VALUES(@accId, @fame, @fame, @gold, @gold, 0, 0);";
                 cmd.Parameters.AddWithValue("@accId", accId);
                 cmd.Parameters.AddWithValue("@fame", NewAccountFame);
+                cmd.Parameters.AddWithValue("@gold", NewAccountGold);
                 if (cmd.ExecuteNonQuery() <= 0) return false;
             }
             log.WarnFormat("Account {0} had no stats row; the default row was written", accId);
@@ -2269,4 +2340,4 @@ VALUES(@accId, 0, @offerItems, @offerData, @requestItems, @requestData);";
         public UncertainWriteException(string message, Exception inner) : base(message, inner) { }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

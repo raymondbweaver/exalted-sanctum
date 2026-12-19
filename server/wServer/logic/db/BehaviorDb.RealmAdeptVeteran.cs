@@ -37,6 +37,14 @@ namespace wServer.logic
                 new TierLoot(3, ItemType.Ability, 0.04), new TierLoot(3, ItemType.Ring, 0.03));
         }
 
+        private static ILootDef[] RockBotLoot(string white, params string[] potions)
+        {
+            var defs = new System.Collections.Generic.List<ILootDef>(ConstructLoot(white, potions));
+            defs.Add(new TierLoot(8, ItemType.Weapon, 0.01));
+            defs.Add(new TierLoot(7, ItemType.Armor, 0.02));
+            return defs.ToArray();
+        }
+
         private static ILootDef[] VeteranLoot(string white, params string[] potions)
         {
             return VeteranTiers(white, WhiteMinion, potions);
@@ -52,9 +60,7 @@ namespace wServer.logic
             var shots = new IStateChildren[]
             {
                 new Shoot(11, 1, projectileIndex: 0, coolDown: 1420),
-                new Shoot(11, 3, 120, 0, angleOffset: 60, coolDownOffset: 200, coolDown: 9970),
-                new Shoot(11, 3, 120, 0, angleOffset: 60, coolDownOffset: 4290, coolDown: 9970),
-                new Shoot(11, 3, 120, 0, angleOffset: 60, coolDownOffset: 8140, coolDown: 9970)
+                new Shoot(11, 3, 120, 0, angleOffset: 60, coolDownOffset: 200, coolDown: 2000)
             };
             if (walk == null) return shots;
             var all = new IStateChildren[shots.Length + 1];
@@ -159,6 +165,7 @@ namespace wServer.logic
             )
             .Init("Reef Turtle",
                 new State(
+                    new SpawnOnDeath("Cnidarian Reef Portal", PortalMinion),
                     new State("Shell",
                         Roam(0.05),
                         TurtleVolley(0), TurtleVolley(1), TurtleVolley(2), TurtleVolley(3),
@@ -454,12 +461,12 @@ namespace wServer.logic
                     new State("Nova",
                         Roam(0.317),
                         new Shoot(5, 10, 36, 1, fixedAngle: 0, coolDown: 1200),
-                        new TimedTransition(2400, "Chase")
+                        new TimedTransition(2200, "Chase")
                         ),
                     new State("Chase",
                         Chase(0.407, 1),
                         new Shoot(12, 1, projectileIndex: 2, coolDown: 400),
-                        new TimedTransition(2400, "Nova")
+                        new TimedTransition(2200, "Nova")
                         )
                     ),
                 AdeptLoot("Cavalry Lance", "Potion of Attack")
@@ -581,6 +588,7 @@ namespace wServer.logic
             )
             .Init("City Steel Bot",
                 new State(
+                    new SpawnOnDeath("The Machine Portal", PortalMinion),
                     new Spawn("City Rock Bot", 1, 1, 10000),
                     new Spawn("City Paper Bot", 1, 1, 10000),
                     Roam(0.407),
@@ -591,14 +599,16 @@ namespace wServer.logic
             )
             .Init("City Rock Bot",
                 new State(
+                    new SpawnOnDeath("The Machine Portal", PortalMinion),
                     new Prioritize(new Orbit(0.4, 3, 15, "City Steel Bot"), Home(0.3), new Wander(0.3)),
                     new Shoot(14, coolDown: 1400),
                     new Heal(8, "Steels", 1000, chain: true)
                     ),
-                ConstructLoot("Cavalry Lance", "Potion of Attack")
+                RockBotLoot("Cavalry Lance", "Potion of Attack")
             )
             .Init("City Paper Bot",
                 new State(
+                    new SpawnOnDeath("The Machine Portal", PortalMinion),
                     new Prioritize(new Orbit(0.5, 4, 15, "City Steel Bot"), Home(0.3), new Wander(0.3)),
                     new Shoot(12, 3, 20, coolDown: 1000),
                     new Heal(8, "Rocks", 1000, chain: true)
@@ -1118,6 +1128,7 @@ namespace wServer.logic
             )
             .Init("Deep Sea Jellyfish",
                 new State(
+                    new SpawnOnDeath("Cnidarian Reef Portal", PortalMinion),
                     Chase(0.416, 2.5, wander: 0.047, skip: 0.093),
                     new Shoot(15, 1, projectileIndex: 0, predictive: 1, coolDown: 1000),
                     new State("Tentacles",
@@ -1131,6 +1142,7 @@ namespace wServer.logic
             )
             .Init("Deep Sea Submarine",
                 new State(
+                    new SpawnOnDeath("High Tech Terror Portal", PortalHero),
                     new State("Active",
                         new Prioritize(new StayBack(0.4, 7.5), new Orbit(0.25, 7.5, 14), Home(0.2), new Wander(0.2)),
                         new Shoot(15, 3, 12, 3, coolDown: 1000),
@@ -1196,6 +1208,7 @@ namespace wServer.logic
             )
             .Init("Carboniferous Dinosaur",
                 new State(
+                    new SpawnOnDeath("Secluded Thicket Portal", PortalMinion),
                     new Prioritize(new Follow(0.89, acquireRange: 7, range: 4), Home(0.08), new Wander(0.08)),
                     new Shoot(8.2, 6, 15, 0, coolDown: 1210),
                     new Shoot(8.2, 6, 15, 1, angleOffset: 10, coolDown: 1210, coolDownOffset: 400)
@@ -1237,6 +1250,7 @@ namespace wServer.logic
             )
             .Init("Carboniferous Spider",
                 new State(
+                    new SpawnOnDeath("The Tavern Portal", PortalMinion),
                     new Prioritize(new Follow(0.41, acquireRange: 9, range: 2.4, skip: 0.51), Home(0.19), new Wander(0.19)),
                     new Shoot(17, 5, 72, 0, fixedAngle: -8, coolDown: 800),
                     new Shoot(17, 5, 72, 0, fixedAngle: 0, coolDown: 800),
@@ -1470,6 +1484,7 @@ namespace wServer.logic
             )
             .Init("Floral Sunflower",
                 new State(
+                    new SpawnOnDeath("Infernal Abyss of Demons Portal", PortalMinion),
                     new Prioritize(new Follow(0.768, 10, 3.5, skip: 0.45), Home(0.1), new Wander(0.1)),
                     new State("Pick", new RandomTransition(0, "Clockwise", "Back")),
                     new State("Clockwise",
@@ -1533,6 +1548,7 @@ namespace wServer.logic
             )
             .Init("Floral Rhino",
                 new State(
+                    new SpawnOnDeath("Secluded Thicket Portal", PortalMinion),
                     new Prioritize(new Charge(0.587, 10, new Cooldown(1800, 800)), new Follow(0.227, 10, 3, skip: 0.1), Home(0.2), new Wander(0.2)),
                     new ShootSpots(9, 0, new[] { new[] { 0.0, 0, 0 }, new[] { 1.0, 1, 0 }, new[] { 1.0, -1, 0 } }, 606)
                     ),
@@ -1738,4 +1754,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

@@ -1514,7 +1514,21 @@
   <!--@exalt Object id="Seabed Enchanter Mystic Skin" type="0xC972" from="equipSkins" sha="fb276027" -->
   <!--@exalt Object id="Tidecaller Sorcerer Skin" type="0xC9D6" from="equipSkins" sha="a58d4b58" -->
   <!--@exalt Object id="Squid Ninja Skin" type="0xC9D9" from="equipSkins" sha="6c8929a0" -->
-  <!--@exalt Object id="Deep Sea Diver Skin" type="0xCA0B" from="equipSkins" sha="f2313de0" -->
+  <Object type="0xCA0B" id="Deep Sea Diver Skin">
+      <Class>Equipment</Class>
+      <ItemTier>6</ItemTier>
+      <Item />
+      <AnimatedTexture>
+        <File>playerskins16</File>
+        <Index>113</Index>
+      </AnimatedTexture>
+      <SlotType>10</SlotType>
+      <Description>An expert explorer of the ocean depths, nothing stops this fearless diver from uncovering the realms hidden secrets and forgotten relics buried deep in the sea.\n\nSkin Class: Paladin</Description>
+      <Activate skinType="51722">UnlockSkin</Activate>
+      <Consumable />
+      <BagType>7</BagType>
+      <Soulbound />
+      </Object>
   <!--@exalt Object id="Sun-Kissed Ronin Skin" type="0xCA0D" from="equipSkins" sha="f6ed5ce4" -->
   <!--@exalt Object id="Aquatic Archer Skin" type="0xCA0F" from="equipSkins" sha="a46b871c" -->
   <!--@exalt Object id="Glorious Legend Warrior Skin" type="0xCA4F" from="equipSkins" sha="8e3235c7" -->
@@ -1677,4 +1691,4 @@
   <!--@exalt Object id="Frost Vial Assassin Skin" type="0xFD8C" from="equipSkins" sha="6fd4d56b" -->
   <!--@exalt Object id="Winter Bell Necromancer Skin" type="0xFD8E" from="equipSkins" sha="9099c0ab" -->
 </Objects>
-<!-- Last modified by raymond at 9:22 AM EST December 13th, 2026 -->
+<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->

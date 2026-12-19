@@ -408,6 +408,16 @@ namespace ExaltedSanctum.Game
         public static float PlayerScreenY { get { return UnityEngine.Screen.height * (Options.Bool("centerOnPlayer", true) ? 0.5f : 0.5f - OffCentre); } }
         public const float OffCentre = 3f / Options.ZoomTilesHigh;
 
+        public static int ViewRadiusNeeded()
+        {
+            float ppt = PixelsPerTile * Zoom;
+            if (ppt <= 0f) return MapSightRadius;
+            float halfW = (UnityEngine.Screen.width - Sidebar.PixelWidth) / 2f / ppt;
+            float up = PlayerScreenY / ppt, down = (UnityEngine.Screen.height - PlayerScreenY) / ppt;
+            float v = Mathf.Max(up, down);
+            return Mathf.CeilToInt(Mathf.Sqrt(halfW * halfW + v * v) + 1f);
+        }
+
         public static void AimCamera(Camera cam, Vector3 target)
         {
             if (QuakeStart >= 0f)
@@ -522,7 +532,7 @@ namespace ExaltedSanctum.Game
         {
             if (o.ModelRenderer == null) return;
             int x = Mathf.FloorToInt(o.Position.x), y = Mathf.FloorToInt(o.Position.y), turn;
-            int shape = WallShapes.Pick(joinedWalls.ContainsKey(Key(x, y - 1)), joinedWalls.ContainsKey(Key(x + 1, y)), joinedWalls.ContainsKey(Key(x, y + 1)), joinedWalls.ContainsKey(Key(x - 1, y)), out turn);
+            int shape = WallShapes.Pick(JoinsTo(o, x, y - 1), JoinsTo(o, x + 1, y), JoinsTo(o, x, y + 1), JoinsTo(o, x - 1, y), out turn);
             int code = shape * 4 + turn;
             if (code == o.ConnectShape) return;
             o.ConnectShape = code;
@@ -535,6 +545,21 @@ namespace ExaltedSanctum.Game
             var topRef = o.Info.ShapeTops[shape].IsValid ? o.Info.ShapeTops[shape] : o.Info.TopFor(o.Id);
             var top = sheets.Get(topRef.Sheet, topRef.Index) ?? side;
             o.ModelRenderer.sharedMaterials = new[] { ModelData.ModelMaterial(side.texture, null), ModelData.ModelMaterial(top.texture, null) };
+        }
+
+        private bool JoinsTo(WorldObject o, int x, int y)
+        {
+            if (joinedWalls.ContainsKey(Key(x, y))) return true;
+            return o.Info.Class == "ConnectedWall" && o.Info.BaseHalf < 0.45f && wallTiles.Contains(Key(x, y));
+        }
+
+        private void RejoinBeside(int x, int y)
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                long k = Key(x + (i == 1 ? 1 : i == 3 ? -1 : 0), y + (i == 0 ? -1 : i == 2 ? 1 : 0));
+                if (joinedWalls.ContainsKey(k)) { rejoin.Add(k); wallsDirty = true; }
+            }
         }
 
         private void JoinWall(int x, int y)
@@ -727,7 +752,7 @@ namespace ExaltedSanctum.Game
         {
             if (wide)
             {
-                int r = Mathf.Clamp(MapSightRadius, 10, 25);
+                int r = Mathf.Max(Mathf.Clamp(MapSightRadius, 10, 25), ViewRadiusNeeded());
                 r1 = r; r2 = r + 5f;
                 return;
             }
@@ -1582,7 +1607,7 @@ namespace ExaltedSanctum.Game
                 blocked.Add(bk);
                 int stacked; staticBlockers.TryGetValue(bk, out stacked); staticBlockers[bk] = stacked + 1;
                 if (o.Info.FullOccupy) fullOccupied.Add(Key(Mathf.FloorToInt(o.Position.x), Mathf.FloorToInt(o.Position.y)));
-                if (o.Info.IsWall) { long wk = Key(Mathf.FloorToInt(o.Position.x), Mathf.FloorToInt(o.Position.y)); wallTiles.Add(wk); SightKnown(wk, SightWallBit, true); }
+                if (o.Info.IsWall) { long wk = Key(Mathf.FloorToInt(o.Position.x), Mathf.FloorToInt(o.Position.y)); wallTiles.Add(wk); SightKnown(wk, SightWallBit, true); RejoinBeside(Mathf.FloorToInt(o.Position.x), Mathf.FloorToInt(o.Position.y)); }
                 if (!o.Info.NoMiniMap && o.Info.Texture.Sheet != "invisible") SetMini(Mathf.FloorToInt(o.Position.x), Mathf.FloorToInt(o.Position.y), (Color32)MapColor(o.Info));
             }
             if (o.Info != null && o.Info.Static && o.Info.ShotStopMask != 0) shotStops[Key(Mathf.FloorToInt(o.Position.x), Mathf.FloorToInt(o.Position.y))] = o.Info.ShotStopMask;
@@ -2657,4 +2682,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

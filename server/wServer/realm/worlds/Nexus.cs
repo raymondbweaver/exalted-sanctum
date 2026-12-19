@@ -13,6 +13,8 @@ namespace wServer.realm.worlds
 
         public const string EXALTNEXUSMAP = "wServer.realm.worlds.exaltnexus.jm";
 
+        public static bool WinterLive { get { return Program.Settings.GetValue<bool>("winterNexus", "false") || Season.WinterActive; } }
+
         public Nexus()
         {
             Id = NEXUS_ID;
@@ -140,7 +142,7 @@ namespace wServer.realm.worlds
 
         protected override void Init()
         {
-            var winter = Program.Settings.GetValue<bool>("winterNexus", "false");
+            var winter = WinterLive;
             LoadMap(winter ? WinterNexus.MAP : EXALTNEXUSMAP, MapType.Json);
             if (winter) SetMusic(WinterNexus.MUSIC);
             foreach (var pair in PillarFlames)
@@ -251,4 +253,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

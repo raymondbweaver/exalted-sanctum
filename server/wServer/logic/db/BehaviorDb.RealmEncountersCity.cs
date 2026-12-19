@@ -393,8 +393,8 @@ namespace wServer.logic
             .Init(CityTemple,
                 new State(
                     new State("Raise",
-                        new SpawnAt(CityJade, -4, 0),
-                        new SpawnAt(CityGarnet, 4, 0),
+                        new SpawnAt(CityJade, -3, 2),
+                        new SpawnAt(CityGarnet, 3, 2),
                         new SpawnAt("Encounter Altar", 0, 2),
                         new TimedTransition(1000, "Watch")
                         ),
@@ -512,4 +512,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

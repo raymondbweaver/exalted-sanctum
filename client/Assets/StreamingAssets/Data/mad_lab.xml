@@ -1146,19 +1146,646 @@
     <MaxHitPoints>100000</MaxHitPoints>
     <Defense>30</Defense>
     <Z>1</Z>
-    <Projectile id="1">
-      <ObjectId>Goo Attack</ObjectId>
+    <Exp>40000</Exp>
+    <Sound id="0">laser_build</Sound>
+    <Sound id="1">laser_hold</Sound>
+    <Sound id="2">laser_end</Sound>
+    <Sound id="3">monster/flying_brain_death</Sound>
+    <Projectile id="0">
+      <ObjectId>Goo Splat</ObjectId>
+      <Damage>110</Damage>
       <Speed>50</Speed>
-      <Damage>1</Damage>
-      <LifetimeMS>1500</LifetimeMS>
+      <Acceleration>45</Acceleration>
+      <AccelerationDelay>700</AccelerationDelay>
+      <SpeedClamp>100</SpeedClamp>
+      <LifetimeMS>10000</LifetimeMS>
       <Size>100</Size>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Psychic Spinner</ObjectId>
+      <Damage>130</Damage>
+      <Speed>40</Speed>
+      <Acceleration>40</Acceleration>
+      <AccelerationDelay>2000</AccelerationDelay>
+      <SpeedClamp>80</SpeedClamp>
+      <LifetimeMS>5000</LifetimeMS>
+      <Amplitude>1</Amplitude>
+      <Frequency>10</Frequency>
+      <Size>100</Size>
+      <MultiHit />
     </Projectile>
     <Projectile id="2">
-      <ObjectId>Psychic Attack</ObjectId>
-      <Speed>50</Speed>
-      <Damage>1</Damage>
-      <LifetimeMS>1500</LifetimeMS>
+      <ObjectId>Psychic Shot</ObjectId>
+      <Damage>110</Damage>
+      <Speed>80</Speed>
+      <Acceleration>-45</Acceleration>
+      <AccelerationDelay>2000</AccelerationDelay>
+      <SpeedClamp>30</SpeedClamp>
+      <LifetimeMS>5000</LifetimeMS>
+      <Amplitude>1</Amplitude>
+      <Frequency>10</Frequency>
       <Size>100</Size>
+      <MultiHit />
+      <FaceDir />
+    </Projectile>
+    <Projectile id="3">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>400</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>9400</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="4">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>900</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>9600</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="5">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>1400</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>9800</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="6">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>1900</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>10000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="7">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>400</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>8400</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="8">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>900</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>8600</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="9">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>1400</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>8800</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="10">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>1900</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>9000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="11">
+      <ObjectId>Goo Wave</ObjectId>
+      <Speed>150</Speed>
+      <Damage>0</Damage>
+      <Size>100</Size>
+      <LifetimeMS>4000</LifetimeMS>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="12">
+      <ObjectId>Energy Spike</ObjectId>
+      <Speed>130</Speed>
+      <Damage>0</Damage>
+      <Size>100</Size>
+      <LifetimeMS>4000</LifetimeMS>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="13">
+      <ObjectId>Energy Splat</ObjectId>
+      <Damage>110</Damage>
+      <Speed>50</Speed>
+      <Acceleration>45</Acceleration>
+      <AccelerationDelay>700</AccelerationDelay>
+      <SpeedClamp>100</SpeedClamp>
+      <LifetimeMS>10000</LifetimeMS>
+      <Size>100</Size>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="14">
+      <ObjectId>Psychic Spike</ObjectId>
+      <Damage>140</Damage>
+      <Speed>85</Speed>
+      <Acceleration>30</Acceleration>
+      <AccelerationDelay>2000</AccelerationDelay>
+      <SpeedClamp>110</SpeedClamp>
+      <LifetimeMS>10000</LifetimeMS>
+      <Size>110</Size>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="15">
+      <ObjectId>Psychic Wheel</ObjectId>
+      <Damage>160</Damage>
+      <Speed>60</Speed>
+      <Acceleration>30</Acceleration>
+      <AccelerationDelay>2000</AccelerationDelay>
+      <SpeedClamp>110</SpeedClamp>
+      <LifetimeMS>10000</LifetimeMS>
+      <Size>100</Size>
+      <MultiHit />
+      <ConditionEffect duration="2">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="16">
+      <ObjectId>Psychic Blob</ObjectId>
+      <Damage>130</Damage>
+      <Speed>35</Speed>
+      <Acceleration>30</Acceleration>
+      <AccelerationDelay>2000</AccelerationDelay>
+      <SpeedClamp>110</SpeedClamp>
+      <LifetimeMS>10000</LifetimeMS>
+      <Size>110</Size>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="17">
+      <ObjectId>Psychic Spike</ObjectId>
+      <Damage>140</Damage>
+      <Speed>35</Speed>
+      <Acceleration>60</Acceleration>
+      <AccelerationDelay>500</AccelerationDelay>
+      <SpeedClamp>85</SpeedClamp>
+      <LifetimeMS>10000</LifetimeMS>
+      <Size>110</Size>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="18">
+      <ObjectId>Psychic Wheel</ObjectId>
+      <Damage>160</Damage>
+      <Speed>60</Speed>
+      <LifetimeMS>10000</LifetimeMS>
+      <Size>100</Size>
+      <MultiHit />
+      <ConditionEffect duration="2">Slowed</ConditionEffect>
+    </Projectile>
+    <Projectile id="19">
+      <ObjectId>Psychic Blob</ObjectId>
+      <Damage>130</Damage>
+      <Speed>85</Speed>
+      <Acceleration>-60</Acceleration>
+      <AccelerationDelay>500</AccelerationDelay>
+      <SpeedClamp>35</SpeedClamp>
+      <LifetimeMS>10000</LifetimeMS>
+      <Size>110</Size>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="20">
+      <ObjectId>Goo Blast</ObjectId>
+      <Damage>115</Damage>
+      <Speed>50</Speed>
+      <Acceleration>20</Acceleration>
+      <AccelerationDelay>500</AccelerationDelay>
+      <SpeedClamp>60</SpeedClamp>
+      <LifetimeMS>15000</LifetimeMS>
+      <Size>130</Size>
+      <MultiHit />
+      <ArmorPiercing />
+    </Projectile>
+    <Projectile id="21">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>400</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>11000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="22">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>190</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>11000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="23">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>120</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>11000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="24">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>100</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>11000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="25">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>400</AccelerationDelay>
+      <SpeedClamp>20</SpeedClamp>
+      <LifetimeMS>9000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="26">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>190</AccelerationDelay>
+      <SpeedClamp>20</SpeedClamp>
+      <LifetimeMS>9000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="27">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>120</AccelerationDelay>
+      <SpeedClamp>20</SpeedClamp>
+      <LifetimeMS>9000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="28">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>100</AccelerationDelay>
+      <SpeedClamp>20</SpeedClamp>
+      <LifetimeMS>9000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="29">
+      <ObjectId>Psychic Shot Red</ObjectId>
+      <Damage>120</Damage>
+      <Speed>25</Speed>
+      <Acceleration>170</Acceleration>
+      <AccelerationDelay>1000</AccelerationDelay>
+      <SpeedClamp>100</SpeedClamp>
+      <LifetimeMS>10000</LifetimeMS>
+      <Size>100</Size>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="30">
+      <ObjectId>Psychic Shot Yellow</ObjectId>
+      <Damage>120</Damage>
+      <Speed>25</Speed>
+      <Acceleration>170</Acceleration>
+      <AccelerationDelay>1000</AccelerationDelay>
+      <SpeedClamp>100</SpeedClamp>
+      <LifetimeMS>10000</LifetimeMS>
+      <Size>100</Size>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="31">
+      <ObjectId>Psychic Shot Green</ObjectId>
+      <Damage>120</Damage>
+      <Speed>25</Speed>
+      <Acceleration>170</Acceleration>
+      <AccelerationDelay>1000</AccelerationDelay>
+      <SpeedClamp>100</SpeedClamp>
+      <LifetimeMS>10000</LifetimeMS>
+      <Size>100</Size>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="32">
+      <ObjectId>Psychic Shot Cyan</ObjectId>
+      <Damage>120</Damage>
+      <Speed>25</Speed>
+      <Acceleration>170</Acceleration>
+      <AccelerationDelay>1000</AccelerationDelay>
+      <SpeedClamp>100</SpeedClamp>
+      <LifetimeMS>10000</LifetimeMS>
+      <Size>100</Size>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="33">
+      <ObjectId>Psychic Shot Blue</ObjectId>
+      <Damage>120</Damage>
+      <Speed>25</Speed>
+      <Acceleration>170</Acceleration>
+      <AccelerationDelay>1000</AccelerationDelay>
+      <SpeedClamp>100</SpeedClamp>
+      <LifetimeMS>10000</LifetimeMS>
+      <Size>100</Size>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="34">
+      <ObjectId>Psychic Shot Pink</ObjectId>
+      <Damage>120</Damage>
+      <Speed>25</Speed>
+      <Acceleration>170</Acceleration>
+      <AccelerationDelay>1000</AccelerationDelay>
+      <SpeedClamp>100</SpeedClamp>
+      <LifetimeMS>10000</LifetimeMS>
+      <Size>100</Size>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="35">
+      <ObjectId>Psychic Shot Pale</ObjectId>
+      <Damage>120</Damage>
+      <Speed>25</Speed>
+      <Acceleration>170</Acceleration>
+      <AccelerationDelay>1000</AccelerationDelay>
+      <SpeedClamp>100</SpeedClamp>
+      <LifetimeMS>10000</LifetimeMS>
+      <Size>100</Size>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="36">
+      <ObjectId>Goo Splat</ObjectId>
+      <Damage>160</Damage>
+      <Speed>60</Speed>
+      <Acceleration>40</Acceleration>
+      <AccelerationDelay>700</AccelerationDelay>
+      <SpeedClamp>120</SpeedClamp>
+      <LifetimeMS>10000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+    </Projectile>
+    <Projectile id="37">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>250</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-45</Acceleration>
+      <AccelerationDelay>90</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>6400</LifetimeMS>
+      <Size>180</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="38">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>200</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>5000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="39">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>400</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>5000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="40">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>600</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>5000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="41">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>800</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>5000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="42">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>1000</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>5000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="43">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>1200</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>5000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="44">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>1400</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>5000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="45">
+      <ObjectId>Energy Spike</ObjectId>
+      <Damage>100</Damage>
+      <Speed>25</Speed>
+      <Acceleration>160</Acceleration>
+      <AccelerationDelay>1000</AccelerationDelay>
+      <SpeedClamp>90</SpeedClamp>
+      <LifetimeMS>10000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ArmorPiercing />
+    </Projectile>
+    <Projectile id="46">
+      <ObjectId>Goo Wheel</ObjectId>
+      <Speed>25</Speed>
+      <Size>150</Size>
+      <Damage>200</Damage>
+      <LifetimeMS>2000</LifetimeMS>
+      <MultiHit />
+      <ArmorPiercing />
+    </Projectile>
+    <Projectile id="47">
+      <ObjectId>Goo Wheel</ObjectId>
+      <Speed>50</Speed>
+      <Size>150</Size>
+      <Damage>200</Damage>
+      <LifetimeMS>2000</LifetimeMS>
+      <MultiHit />
+      <ArmorPiercing />
+    </Projectile>
+    <Projectile id="48">
+      <ObjectId>Goo Wheel</ObjectId>
+      <Speed>75</Speed>
+      <Size>150</Size>
+      <Damage>200</Damage>
+      <LifetimeMS>2000</LifetimeMS>
+      <MultiHit />
+      <ArmorPiercing />
+    </Projectile>
+    <Projectile id="49">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-40</Acceleration>
+      <AccelerationDelay>0</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>5000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="50">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-60</Acceleration>
+      <AccelerationDelay>0</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>5000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="51">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-80</Acceleration>
+      <AccelerationDelay>0</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>5000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="52">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-100</Acceleration>
+      <AccelerationDelay>0</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>5000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="53">
+      <ObjectId>Energy Spinner</ObjectId>
+      <Damage>200</Damage>
+      <Speed>60</Speed>
+      <Acceleration>-120</Acceleration>
+      <AccelerationDelay>0</AccelerationDelay>
+      <SpeedClamp>0</SpeedClamp>
+      <LifetimeMS>5000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ConditionEffect duration="4">Stunned</ConditionEffect>
+    </Projectile>
+    <Projectile id="54">
+      <ObjectId>Energy Spike</ObjectId>
+      <Damage>100</Damage>
+      <Speed>50</Speed>
+      <LifetimeMS>5000</LifetimeMS>
+      <Size>120</Size>
+      <MultiHit />
+      <ArmorPiercing />
+    </Projectile>
+    <Projectile id="55">
+      <ObjectId>InvisibleLaser</ObjectId>
+      <Laser>100</Laser>
+      <Speed>0</Speed>
+      <Damage>150</Damage>
+      <Size>50</Size>
+      <LifetimeMS>200</LifetimeMS>
+      <MultiHit />
+      <ArmorPiercing />
     </Projectile>
     <CustomHitbox scale="2.0"/>
     <HealthBarBoss radius="50"/>
@@ -1280,4 +1907,4 @@
   </Object>
 
 </Objects>
-<!-- Last modified by raymond at 6:35 PM EST December 17th, 2026 -->
+<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->

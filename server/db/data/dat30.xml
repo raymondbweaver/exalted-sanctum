@@ -746,15 +746,23 @@
     <Defense>0</Defense>
     <Quest />
     <Level>1</Level>
-    <XpMult>0.7</XpMult>
+    <Exp>20</Exp>
     <NoArticle />
 
     <Projectile id="0">
       <ObjectId>Blade</ObjectId>
-      <Damage>6</Damage>
-      <Size>100</Size>
+      <Damage>8</Damage>
+      <Size>120</Size>
       <Speed>75</Speed>
       <LifetimeMS>800</LifetimeMS>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Bonegrind Cleaver</ObjectId>
+      <Damage>12</Damage>
+      <Size>140</Size>
+      <Speed>40</Speed>
+      <LifetimeMS>4000</LifetimeMS>
+      <Boomerang />
     </Projectile>
     <HealthBarBoss radius="25" />
   </Object>
@@ -923,4 +931,4 @@
   </Object>
 
 </Objects>
-<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->

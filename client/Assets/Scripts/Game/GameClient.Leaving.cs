@@ -36,6 +36,7 @@ namespace ExaltedSanctum.Game
             if (!Leaving) { BeginLoading(name); return; }
             Debug.Log(string.Format(CultureInfo.InvariantCulture, "Reconnect came {0:0.000} s after the loading screen went up", Time.time - leftAt));
             loadTitle = string.IsNullOrEmpty(name) ? "Exalted Sanctum" : name;
+            loadTip = PickTip(loadTitle);
             loadTextHeld = Mathf.Max(0f, LoadElapsed() - LoadTextDelay);
             leftAt = -1f;
             mapLoad.Reset();
@@ -61,4 +62,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

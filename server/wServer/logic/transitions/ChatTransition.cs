@@ -10,7 +10,7 @@ namespace wServer.logic.transitions
     {
         public static readonly object SpeakerKey = new object();
 
-        private static readonly ConcurrentDictionary<Entity, ChatTransition> listeners = new ConcurrentDictionary<Entity, ChatTransition>();
+        private static readonly ConcurrentDictionary<(Entity Host, ChatTransition T), byte> listeners = new ConcurrentDictionary<(Entity, ChatTransition), byte>();
 
         private readonly double dist;
         private readonly Regex words;
@@ -26,9 +26,9 @@ namespace wServer.logic.transitions
         {
             foreach (var kv in listeners)
             {
-                var host = kv.Key;
-                if (host.Owner == null) { ChatTransition gone; listeners.TryRemove(host, out gone); continue; }
-                var t = kv.Value;
+                var host = kv.Key.Host;
+                if (host.Owner == null) { byte gone; listeners.TryRemove(kv.Key, out gone); continue; }
+                var t = kv.Key.T;
                 if (host.Owner != speaker.Owner || host.CurrentState == null || !Listening(host.CurrentState, t)) continue;
                 if (host.Dist(speaker) > t.dist || !t.words.IsMatch(text)) continue;
                 host.StateStorage[t] = speaker;
@@ -44,7 +44,7 @@ namespace wServer.logic.transitions
 
         protected override bool TickCore(Entity host, RealmTime time, ref object state)
         {
-            listeners[host] = this;
+            listeners[(host, this)] = 0;
             var speaker = state as Player;
             if (speaker == null) return false;
             state = null;
@@ -54,4 +54,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

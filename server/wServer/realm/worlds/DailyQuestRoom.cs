@@ -13,6 +13,7 @@ namespace wServer.realm.worlds
             Name = "Daily Quest Room";
             Background = 0;
             Difficulty = 0;
+            AllowTeleport = false;
             IsLimbo = isLimbo;
             SetMusic("Whaity_Brise");
             SetRemovalMS(60 * 1000);
@@ -31,4 +32,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

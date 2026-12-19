@@ -66,7 +66,7 @@ namespace wServer.realm
 
         private static Tuple<string, TauntData>[] AllTaunts
         {
-            get { return allTaunts ?? (allTaunts = criticalEnemies.Concat(moreTaunts).Concat(guardianTaunts).ToArray()); }
+            get { return allTaunts ?? (allTaunts = criticalEnemies.Concat(moreTaunts).Concat(guardianTaunts).Concat(winterTaunts).ToArray()); }
         }
 
         private static readonly Tuple<string, TauntData>[] guardianTaunts =
@@ -303,4 +303,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

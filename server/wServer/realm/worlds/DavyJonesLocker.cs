@@ -128,9 +128,9 @@ namespace wServer.realm.worlds
             foreach (var p in Players.Values)
             {
                 if (p.Client == null || !told.Add(p.Id)) continue;
-                p.Client.SendPacket(new TypedNotificationPacket { Type = NoticeType.Global, Flag = KeyFlag, Text = "showKeyUI", A = 2 });
                 for (int k = 0; k < 4; k++)
-                    if (Held[k]) p.Client.SendPacket(new TypedNotificationPacket { Type = NoticeType.Global, Flag = KeyFlag, Text = Words[k], A = 3 });
+                    if (Held[k]) p.Client.SendPacket(new TypedNotificationPacket { Type = NoticeType.Global, Flag = KeyFlag, Text = Words[k], A = 2 });
+                p.Client.SendPacket(new TypedNotificationPacket { Type = NoticeType.Global, Flag = KeyFlag, Text = "showKeyUI", A = 2 });
             }
         }
 
@@ -247,4 +247,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

@@ -108,7 +108,7 @@ namespace ExaltedSanctum.Game
         private bool PetPriceButton(Rect r, int price, bool fame, bool enabled)
         {
             bool hit = MenuUi.Button(r, "", "button_buy", 18f, enabled);
-            string s = price.ToString("N0");
+            string s = price.ToString("N0", System.Globalization.CultureInfo.InvariantCulture);
             float tw = MenuUi.TextWidth(s, 18f);
             float x = r.center.x - (tw + 24f) / 2f;
             MenuUi.Text(new Rect(x, r.y - 1f, tw, r.height), s, 18f, Color.white);
@@ -518,4 +518,4 @@ namespace ExaltedSanctum.Game
         internal int PetStyleCountForCheck;
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

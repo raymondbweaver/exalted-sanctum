@@ -58,6 +58,7 @@ namespace wServer
 
             System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.SustainedLowLatency;
             wServer.realm.TickProfile.Start();
+            System.Threading.Tasks.Task.Run(() => wServer.realm.Sight.Warm());
 
             Thread.CurrentThread.CurrentCulture = CultureInfo.InvariantCulture;
             Thread.CurrentThread.Name = "Entry";
@@ -178,4 +179,4 @@ namespace wServer
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

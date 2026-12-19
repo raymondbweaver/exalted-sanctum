@@ -222,6 +222,7 @@
   <!--@exalt Recipe id="Ashen Talon Dagger" type="0x1c99" from="forgeProperties" sha="589fe3a7" -->
   <!--@exalt Recipe id="Shiny EH Queen's Stinger Dagger" type="0x9290" from="forgeProperties" sha="4378c7ed" -->
   <!--@exalt Recipe id="Combcutter Kunai" type="0xd876" from="forgeProperties" sha="5575007f" -->
+  <!--@exalt Recipe id="Combcutter Kunai Blueprint" type="0xd877" from="forgeProperties" sha="3a44c4d4" -->
   <!--@exalt Recipe id="EH Hivemaster Helm" type="0x08b1" from="forgeProperties" sha="2f359566" -->
   <!--@exalt Recipe id="EH Hivemaster Helm Shiny" type="0xffe6" from="forgeProperties" sha="f77edff4" -->
   <!--@exalt Recipe id="Freezing Quiver" type="0x1413" from="forgeProperties" sha="84222e8e" -->
@@ -279,6 +280,7 @@
   <!--@exalt Recipe id="Atavistic Soul Sabre" type="0xc13e" from="forgeProperties" sha="adb3b117" -->
   <!--@exalt Recipe id="Socket Blade" type="0xc13f" from="forgeProperties" sha="cb20bbaa" -->
   <!--@exalt Recipe id="Kogbold Multitool Shiny" type="0x0f91" from="forgeProperties" sha="80ebb19f" -->
+  <!--@exalt Recipe id="Kogbold Enhancement Core Shiny" type="0x0f90" from="forgeProperties" sha="2d56ade2" -->
   <!--@exalt Recipe id="Clockwork Repeater Shiny" type="0x0f8c" from="forgeProperties" sha="5f2335ba" -->
   <!--@exalt Recipe id="Mechanical Kogbold Limb Shiny" type="0x0f8d" from="forgeProperties" sha="1e68bb98" -->
   <!--@exalt Recipe id="Atavistic Soul Sabre Shiny" type="0x0f8e" from="forgeProperties" sha="a71a4965" -->
@@ -328,6 +330,17 @@
   <!--@exalt Recipe id="Boundless Vessel Shiny" type="0x14d8" from="forgeProperties" sha="24b1dd49" -->
   <!--@exalt Recipe id="Amulet of Restoration Shiny" type="0x14d9" from="forgeProperties" sha="9249544f" -->
   <!--@exalt Recipe id="Amulet of Desecration" type="0x5c4f" from="forgeProperties" sha="e6f1356b" -->
+  <!--@exalt Recipe id="Jailer's Scythe Blueprint" type="0xad77" from="forgeProperties" sha="ff5afe61" -->
+  <!--@exalt Recipe id="Tools of the Tarnished Blueprint" type="0xad78" from="forgeProperties" sha="82f5e482" -->
+  <!--@exalt Recipe id="Wretched Rags Blueprint" type="0xad79" from="forgeProperties" sha="8cd43490" -->
+  <!--@exalt Recipe id="Overwhelming Axehead Blueprint" type="0xad7a" from="forgeProperties" sha="3fb9bcd6" -->
+  <!--@exalt Recipe id="Motivational Megaphone Blueprint" type="0xad7b" from="forgeProperties" sha="6103075e" -->
+  <!--@exalt Recipe id="Sinister Syringes Blueprint" type="0xad7c" from="forgeProperties" sha="21f5a58a" -->
+  <!--@exalt Recipe id="Cackling Straitjacket Blueprint" type="0xad7d" from="forgeProperties" sha="d0fadec6" -->
+  <!--@exalt Recipe id="Command Cornea Blueprint" type="0xad7e" from="forgeProperties" sha="320de6f4" -->
+  <!--@exalt Recipe id="Ocular Entrapment Blueprint" type="0xad7f" from="forgeProperties" sha="44ce52c2" -->
+  <!--@exalt Recipe id="Damnation Blueprint" type="0xad80" from="forgeProperties" sha="df280678" -->
+  <!--@exalt Recipe id="Amulet of Desecration Blueprint" type="0xad81" from="forgeProperties" sha="3622116e" -->
   <!--@exalt Recipe id="Halloween 2024 Robe A" type="0x0eee" from="forgeProperties" sha="b8d1e708" -->
   <!--@exalt Recipe id="Halloween 2024 Robe B" type="0x0eef" from="forgeProperties" sha="f1e4703c" -->
   <!--@exalt Recipe id="Halloween 2024 Leather A" type="0x0ef0" from="forgeProperties" sha="3fabc9e5" -->
@@ -418,6 +431,7 @@
   <!--@exalt Recipe id="Vision of Draconis Shiny" type="0x149d" from="forgeProperties" sha="d7bedc9c" -->
   <!--@exalt Recipe id="Draconic Insignia" type="0x7b7b" from="forgeProperties" sha="190f3949" -->
   <!--@exalt Recipe id="Draconic Insignia Shiny" type="0x1675" from="forgeProperties" sha="dd47dd56" -->
+  <!--@exalt Recipe id="Vision of Draconis Blueprint" type="0x144c" from="forgeProperties" sha="a3b048fd" -->
   <!--@exalt Recipe id="Skull of Endless Torment" type="0x0911" from="forgeProperties" sha="ae8c773a" -->
   <!--@exalt Recipe id="Skull of Endless Torment Shiny" type="0xc9dc" from="forgeProperties" sha="21eedbb7" -->
   <!--@exalt Recipe id="pD Scepter" type="0x07b9" from="forgeProperties" sha="f2d6f53a" -->
@@ -445,6 +459,7 @@
   <!--@exalt Recipe id="E.Y.E. S.H.I.N.Y" type="0x07e7" from="forgeProperties" sha="9e5ea995" -->
   <!--@exalt Recipe id="S.H.E.A.T.H." type="0x1445" from="forgeProperties" sha="29a5af52" -->
   <!--@exalt Recipe id="S.H.E.A.T.H. S.H.I.N.Y." type="0x14c9" from="forgeProperties" sha="c1b219bc" -->
+  <!--@exalt Recipe id="S.H.E.A.T.H. Blueprint" type="0x1448" from="forgeProperties" sha="ccf01eef" -->
   <!--@exalt Recipe id="Celestial Blade" type="0x7565" from="forgeProperties" sha="b21d74f2" -->
   <!--@exalt Recipe id="Celestial Blade Shiny" type="0x0f57" from="forgeProperties" sha="1b76a4a6" -->
   <!--@exalt Recipe id="pD Spell" type="0x07a1" from="forgeProperties" sha="7a93eca6" -->
@@ -464,6 +479,7 @@
   <!--@exalt Recipe id="Hanagasaku" type="0x4b9a" from="forgeProperties" sha="d3ad973d" -->
   <!--@exalt Recipe id="Igneous Starblossom" type="0xd871" from="forgeProperties" sha="33574267" -->
   <!--@exalt Recipe id="Igneous Starblossom Shiny" type="0x16a6" from="forgeProperties" sha="39044d6e" -->
+  <!--@exalt Recipe id="Igneous Starblossom Blueprint" type="0xd872" from="forgeProperties" sha="97438e57" -->
   <!--@exalt Recipe id="Floral Corset" type="0x1cbc" from="forgeProperties" sha="09ae65bb" -->
   <!--@exalt Recipe id="Water Dragon Silk Robe" type="0x7563" from="forgeProperties" sha="649cdd0a" -->
   <!--@exalt Recipe id="Water Dragon Silk Robe Shiny" type="0x45b6" from="forgeProperties" sha="49c1bc39" -->
@@ -521,6 +537,7 @@
   <!--@exalt Recipe id="pD Tome Shiny" type="0x14ca" from="forgeProperties" sha="bdb99e18" -->
   <!--@exalt Recipe id="Maw of Malignance" type="0x1440" from="forgeProperties" sha="423f2fd4" -->
   <!--@exalt Recipe id="Maw of Malignance Shiny" type="0x1d32" from="forgeProperties" sha="f815f32f" -->
+  <!--@exalt Recipe id="Maw of Malignance Blueprint" type="0x1442" from="forgeProperties" sha="cb5d3df3" -->
   <!--@exalt Recipe id="Prism of Dire Instability" type="0x0d42" from="forgeProperties" sha="9b2fda3a" -->
   <!--@exalt Recipe id="Prism of Dire Instability Shiny" type="0x05fa" from="forgeProperties" sha="94fc300c" -->
   <!--@exalt Recipe id="Wakizashi of Eastern Winds" type="0x2322" from="forgeProperties" sha="64030ca1" -->
@@ -631,7 +648,9 @@
   <!--@exalt Recipe id="Neo Entropy Reactor" type="0xdc8e" from="forgeProperties" sha="7f5a2a47" -->
   <!--@exalt Recipe id="Neo Reality Reactor" type="0xdc8f" from="forgeProperties" sha="8c8a3093" -->
   <!--@exalt Recipe id="Teratoma" type="0xbefa" from="forgeProperties" sha="ca88ace9" -->
+  <!--@exalt Recipe id="Teratoma Blueprint" type="0xe08c" from="forgeProperties" sha="5679a881" -->
   <!--@exalt Recipe id="Stoneborn Husk" type="0xbbf8" from="forgeProperties" sha="58d1e313" -->
+  <!--@exalt Recipe id="Stoneborn Husk Blueprint" type="0xe08d" from="forgeProperties" sha="f7888888" -->
   <!--@exalt Recipe id="Decades Chronicle" type="0x96c2" from="forgeProperties" sha="3b0a1e42" -->
   <!--@exalt Recipe id="HTricksterST2" type="0x6485" from="forgeProperties" sha="ca361fe2" -->
   <!--@exalt Recipe id="HArcherST1" type="0x648b" from="forgeProperties" sha="8cce85c7" -->
@@ -812,6 +831,7 @@
   <!--@exalt Recipe id="Candy-Coated Armor" type="0x0c61" from="forgeProperties" sha="32d73b9a" -->
   <!--@exalt Recipe id="Candy-Coated Armor Shiny" type="0x04cb" from="forgeProperties" sha="02e30d9b" -->
   <!--@exalt Recipe id="Bubblegum Bucket" type="0x1443" from="forgeProperties" sha="3fea91bf" -->
+  <!--@exalt Recipe id="Bubblegum Bucket Blueprint" type="0x1444" from="forgeProperties" sha="37e0499b" -->
   <!--@exalt Recipe id="Scholar's Seal" type="0x057e" from="forgeProperties" sha="ccf84d47" -->
   <!--@exalt Recipe id="Scholar's Seal Shiny" type="0x9596" from="forgeProperties" sha="c12d2e27" -->
   <!--@exalt Recipe id="Tlatoani's Shroud" type="0x36fa" from="forgeProperties" sha="4b063b8b" -->
@@ -1062,37 +1082,37 @@
   <!--@exalt Recipe id="Snake Skin Armor Shiny" type="0x14bf" from="forgeProperties" sha="5361f361" -->
   <!--@exalt Recipe id="Snake Skin Shield" type="0x0a40" from="forgeProperties" sha="1e0efd88" -->
   <!--@exalt Recipe id="Shiny Snake Skin Shield" type="0x928f" from="forgeProperties" sha="ce9e8b20" -->
-  <Recipe type="0x65ef" id="Henchman's Claymore" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x65f0" id="Tyrant's Wand" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x65f1" id="Predator Bow" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x65f2" id="Bounty Hunter's Dagger" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x65f3" id="Oppressor's Staff" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x65f4" id="Blade of the Assailant" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x4b62" id="AoOScepter" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x4b5b" id="AoOStar" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x4b52" id="AoOSpell" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x520a" id="AoOWaki" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x51e2" id="AoOTrap" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x5212" id="AoOSkull" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x52da" id="AoOPrism" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x52eb" id="AoOTome" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x52ec" id="AoOCloak" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x4e01" id="AoOOrb" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x4e03" id="AoOLute" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x4e05" id="AoOSeal" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x1b1a" id="AoOHelm" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x4f33" id="AoOShield" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x4f34" id="AoOQuiver" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x1b19" id="AoOPoison" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x37a5" id="AoOMace" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x3944" id="AoOSheath" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x7ba2" id="AoO Sigil" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x06ec" id="Judge's Robe" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x06eb" id="Squadron Sheathing" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x06ea" id="Aegis Armor" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x7ea2" id="Autarch Amulet" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x7ea1" id="Ring of Wrath" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
-  <Recipe type="0x7ea0" id="Mayhem Medallion" can="dismantle,craft" gives="40,30,0,0" forgefire="100" tab="0" items="0x7b4d:1" hide="TAB_ST,TAB_UT,TIERED,ALIEN_ESSENCE" desc="Requires one full stack of 15 Agent of Oryx Shards" />
+  <!--@exalt Recipe id="Henchman's Claymore" type="0x65ef" from="forgeProperties" sha="25794c73" -->
+  <!--@exalt Recipe id="Tyrant's Wand" type="0x65f0" from="forgeProperties" sha="53c6397f" -->
+  <!--@exalt Recipe id="Predator Bow" type="0x65f1" from="forgeProperties" sha="743ce122" -->
+  <!--@exalt Recipe id="Bounty Hunter's Dagger" type="0x65f2" from="forgeProperties" sha="a89dd8fb" -->
+  <!--@exalt Recipe id="Oppressor's Staff" type="0x65f3" from="forgeProperties" sha="69a7b151" -->
+  <!--@exalt Recipe id="Blade of the Assailant" type="0x65f4" from="forgeProperties" sha="64023d61" -->
+  <!--@exalt Recipe id="AoOScepter" type="0x4b62" from="forgeProperties" sha="7e20e6fb" -->
+  <!--@exalt Recipe id="AoOStar" type="0x4b5b" from="forgeProperties" sha="a1105f30" -->
+  <!--@exalt Recipe id="AoOSpell" type="0x4b52" from="forgeProperties" sha="5cdb0b43" -->
+  <!--@exalt Recipe id="AoOWaki" type="0x520a" from="forgeProperties" sha="f2f0c7ea" -->
+  <!--@exalt Recipe id="AoOTrap" type="0x51e2" from="forgeProperties" sha="422a29d9" -->
+  <!--@exalt Recipe id="AoOSkull" type="0x5212" from="forgeProperties" sha="b36c2f3c" -->
+  <!--@exalt Recipe id="AoOPrism" type="0x52da" from="forgeProperties" sha="385e9c5a" -->
+  <!--@exalt Recipe id="AoOTome" type="0x52eb" from="forgeProperties" sha="edc69568" -->
+  <!--@exalt Recipe id="AoOCloak" type="0x52ec" from="forgeProperties" sha="3dc9d0e0" -->
+  <!--@exalt Recipe id="AoOOrb" type="0x4e01" from="forgeProperties" sha="3bb1139d" -->
+  <!--@exalt Recipe id="AoOLute" type="0x4e03" from="forgeProperties" sha="2414d7b3" -->
+  <!--@exalt Recipe id="AoOSeal" type="0x4e05" from="forgeProperties" sha="7cc3ae9d" -->
+  <!--@exalt Recipe id="AoOHelm" type="0x1b1a" from="forgeProperties" sha="6963af0f" -->
+  <!--@exalt Recipe id="AoOShield" type="0x4f33" from="forgeProperties" sha="1884ba13" -->
+  <!--@exalt Recipe id="AoOQuiver" type="0x4f34" from="forgeProperties" sha="a757c8e3" -->
+  <!--@exalt Recipe id="AoOPoison" type="0x1b19" from="forgeProperties" sha="ae66d749" -->
+  <!--@exalt Recipe id="AoOMace" type="0x37a5" from="forgeProperties" sha="cf754ef2" -->
+  <!--@exalt Recipe id="AoOSheath" type="0x3944" from="forgeProperties" sha="374ff532" -->
+  <!--@exalt Recipe id="AoO Sigil" type="0x7ba2" from="forgeProperties" sha="f1b070c0" -->
+  <!--@exalt Recipe id="Judge's Robe" type="0x06ec" from="forgeProperties" sha="cc76a58b" -->
+  <!--@exalt Recipe id="Squadron Sheathing" type="0x06eb" from="forgeProperties" sha="f91938e6" -->
+  <!--@exalt Recipe id="Aegis Armor" type="0x06ea" from="forgeProperties" sha="796148e7" -->
+  <!--@exalt Recipe id="Autarch Amulet" type="0x7ea2" from="forgeProperties" sha="75934429" -->
+  <!--@exalt Recipe id="Ring of Wrath" type="0x7ea1" from="forgeProperties" sha="ce26b6bf" -->
+  <!--@exalt Recipe id="Mayhem Medallion" type="0x7ea0" from="forgeProperties" sha="49940354" -->
   <!--@exalt Recipe id="Useless Katana" type="0x0914" from="forgeProperties" sha="abc89467" -->
   <!--@exalt Recipe id="Doctor Swordsworth" type="0x0cdf" from="forgeProperties" sha="80659709" -->
   <!--@exalt Recipe id="KoalaPOW" type="0x0cea" from="forgeProperties" sha="3e4e0952" -->
@@ -1205,6 +1225,26 @@
   <!--@exalt Recipe id="Omni-Impotence Ring" type="0x5b3f" from="forgeProperties" sha="d60a9f2a" -->
   <!--@exalt Recipe id="2WarriorST3" type="0x21dc" from="forgeProperties" sha="5cc64239" -->
   <!--@exalt Recipe id="HWarriorST3" type="0x39b8" from="forgeProperties" sha="5cced72e" -->
+  <!--@exalt Recipe id="The Fool Tarot Card x5" type="0x33db" from="forgeProperties" sha="53d1d21d" -->
+  <!--@exalt Recipe id="The Devil Tarot Card x5" type="0x33e6" from="forgeProperties" sha="2e7f2a39" -->
+  <!--@exalt Recipe id="The Sun Tarot Card x5" type="0x33f1" from="forgeProperties" sha="4890693b" -->
+  <!--@exalt Recipe id="The Tower Tarot Card x5" type="0x3407" from="forgeProperties" sha="8d275f73" -->
+  <!--@exalt Recipe id="The Magician Tarot Card x5" type="0x3412" from="forgeProperties" sha="004962ee" -->
+  <!--@exalt Recipe id="The Chariot Tarot Card x5" type="0x341d" from="forgeProperties" sha="3f19b7a8" -->
+  <!--@exalt Recipe id="The World Tarot Card x5" type="0x3428" from="forgeProperties" sha="7a0bcf82" -->
+  <!--@exalt Recipe id="The Moon Tarot Card x5" type="0x3433" from="forgeProperties" sha="1873c8d8" -->
+  <!--@exalt Recipe id="Death Tarot Card x5" type="0x33fc" from="forgeProperties" sha="a38df415" -->
+  <!--@exalt Recipe id="The Wheel of Fortune Tarot Card x5" type="0x3625" from="forgeProperties" sha="a4f6eaa5" -->
+  <!--@exalt Recipe id="The Fool Tarot Card x10" type="0x33e0" from="forgeProperties" sha="fa4df8d9" -->
+  <!--@exalt Recipe id="The Devil Tarot Card x10" type="0x33eb" from="forgeProperties" sha="e58d1641" -->
+  <!--@exalt Recipe id="The Sun Tarot Card x10" type="0x33f6" from="forgeProperties" sha="49e88f61" -->
+  <!--@exalt Recipe id="The Tower Tarot Card x10" type="0x340c" from="forgeProperties" sha="00b981a5" -->
+  <!--@exalt Recipe id="The Magician Tarot Card x10" type="0x3417" from="forgeProperties" sha="d2819dcc" -->
+  <!--@exalt Recipe id="The Chariot Tarot Card x10" type="0x3422" from="forgeProperties" sha="40e7e1b5" -->
+  <!--@exalt Recipe id="The World Tarot Card x10" type="0x342d" from="forgeProperties" sha="a874f682" -->
+  <!--@exalt Recipe id="The Moon Tarot Card x10" type="0x3438" from="forgeProperties" sha="f6735d9d" -->
+  <!--@exalt Recipe id="Death Tarot Card x10" type="0x3401" from="forgeProperties" sha="ed4ca71a" -->
+  <!--@exalt Recipe id="The Wheel of Fortune Tarot Card x10" type="0x362a" from="forgeProperties" sha="f5bc4026" -->
   <!--@exalt Recipe id="Force Nildrop" type="0xb579" from="forgeProperties" sha="4dfd0c73" -->
   <!--@exalt Recipe id="Cinder Nildrop" type="0xb57a" from="forgeProperties" sha="a763bcb6" -->
   <!--@exalt Recipe id="Blood Nildrop" type="0xb57b" from="forgeProperties" sha="04a6528f" -->
@@ -1229,36 +1269,387 @@
   <!--@exalt Recipe id="Minor Hazel Nildrop" type="0xb56a" from="forgeProperties" sha="80f68f24" -->
   <!--@exalt Recipe id="Minor Onyx Nildrop" type="0xb56f" from="forgeProperties" sha="eadb557b" -->
   <!--@exalt Recipe id="Minor Amaranth Nildrop" type="0xb570" from="forgeProperties" sha="397143fb" -->
+  <!--@exalt Recipe id="Legendary Nilshard x2" type="0xc4e5" from="forgeProperties" sha="5fba69df" -->
+  <!--@exalt Recipe id="Epic Nilshard x2" type="0xc4e8" from="forgeProperties" sha="285118e9" -->
+  <!--@exalt Recipe id="Rare Nilshard x2" type="0xc4eb" from="forgeProperties" sha="c27546d7" -->
+  <!--@exalt Recipe id="Common Nilshard x3" type="0xc4ef" from="forgeProperties" sha="ff5ac20c" -->
+  <!--@exalt Recipe id="Mark of Septavius" type="0x1e26" from="forgeProperties" sha="85e1a978" -->
+  <!--@exalt Recipe id="Mark of Malphas" type="0x1e27" from="forgeProperties" sha="2612c144" -->
+  <!--@exalt Recipe id="Mark of Gulpord" type="0x1e28" from="forgeProperties" sha="27ba61c5" -->
+  <!--@exalt Recipe id="Mark of Dr Terrible" type="0x1e29" from="forgeProperties" sha="577a3d07" -->
+  <!--@exalt Recipe id="Mark of the Puppet Master" type="0x1e2a" from="forgeProperties" sha="2a1b9a85" -->
+  <!--@exalt Recipe id="Mark of Skuld" type="0x1e2b" from="forgeProperties" sha="765a29d6" -->
+  <!--@exalt Recipe id="Mark of Ruthven" type="0x1e2c" from="forgeProperties" sha="9cce4fc0" -->
+  <!--@exalt Recipe id="Mark of Daichi" type="0x1e2d" from="forgeProperties" sha="ff39e1b7" -->
+  <!--@exalt Recipe id="Mark of Esben" type="0x1e2e" from="forgeProperties" sha="f4cce150" -->
+  <!--@exalt Recipe id="Mark of Limon" type="0x1e2f" from="forgeProperties" sha="b43fc1a5" -->
+  <!--@exalt Recipe id="Mark of Thessal" type="0x1e30" from="forgeProperties" sha="2e596d25" -->
+  <!--@exalt Recipe id="Mark of Geb" type="0x1e31" from="forgeProperties" sha="471b4b03" -->
+  <!--@exalt Recipe id="Mark of Oryx" type="0x1e32" from="forgeProperties" sha="c8b11c22" -->
+  <!--@exalt Recipe id="Mark of Janus" type="0x1e33" from="forgeProperties" sha="4361dd1c" -->
+  <!--@exalt Recipe id="Mark of the Wyvern" type="0x1e34" from="forgeProperties" sha="3f01b8ba" -->
+  <!--@exalt Recipe id="Mark of the Forgotten King" type="0x1e35" from="forgeProperties" sha="56c3777d" -->
+  <!--@exalt Recipe id="Mark of Shaitan" type="0x1e36" from="forgeProperties" sha="df9f80ea" -->
+  <!--@exalt Recipe id="Mark of Bilgewater" type="0x1e37" from="forgeProperties" sha="9e5f0b29" -->
+  <!--@exalt Recipe id="Mark of the Megamoth" type="0x1e38" from="forgeProperties" sha="8e07609f" -->
+  <!--@exalt Recipe id="Mark of the Killer Bee Queen" type="0x1e39" from="forgeProperties" sha="1d09372a" -->
+  <!--@exalt Recipe id="Mark of the Son of Arachna" type="0x1e3a" from="forgeProperties" sha="df1a8a85" -->
+  <!--@exalt Recipe id="Mark of Stheno" type="0x1e3b" from="forgeProperties" sha="f7c84b5b" -->
+  <!--@exalt Recipe id="Mark of Davy Jones" type="0x1e3c" from="forgeProperties" sha="3da56b65" -->
+  <!--@exalt Recipe id="Mark of Parasitic Horrors" type="0x1e3d" from="forgeProperties" sha="a90f4704" -->
+  <!--@exalt Recipe id="Mark of the Fountain Spirit" type="0x1e1a" from="forgeProperties" sha="0a3e876a" -->
+  <!--@exalt Recipe id="Mark of the Archivist" type="0x1e1c" from="forgeProperties" sha="40f76067" -->
+  <!--@exalt Recipe id="Mark of the Marble Colossus" type="0x17f7" from="forgeProperties" sha="e36d3811" -->
+  <!--@exalt Recipe id="Mark of the Void Entity" type="0x17f8" from="forgeProperties" sha="7fb93b3b" -->
+  <!--@exalt Recipe id="Mark of Malus" type="0x17f9" from="forgeProperties" sha="3bbceb46" -->
+  <!--@exalt Recipe id="Mark of the Effigy" type="0x17fa" from="forgeProperties" sha="b92ad5e1" -->
   <!--@exalt Recipe id="Mark of Dreadstump" type="0x17fb" from="forgeProperties" sha="a6dbce3c" -->
+  <!--@exalt Recipe id="Mark of Mama Megamoth" type="0x17fc" from="forgeProperties" sha="2d9eb255" -->
+  <!--@exalt Recipe id="Mark of Arachna" type="0x17fd" from="forgeProperties" sha="1d6e7eb8" -->
+  <!--@exalt Recipe id="Mark of the Queen Bee" type="0x17fe" from="forgeProperties" sha="ac390407" -->
+  <!--@exalt Recipe id="Mark of Mixcoatl" type="0x17ff" from="forgeProperties" sha="dbd31e9e" -->
+  <!--@exalt Recipe id="Mark of the Crystal Entity" type="0x65ed" from="forgeProperties" sha="47b0d6c4" -->
+  <!--@exalt Recipe id="Mark of the Sandstone Titan" type="0x70d0" from="forgeProperties" sha="d754ce34" -->
+  <!--@exalt Recipe id="Mark of the Exalted God" type="0xac1e" from="forgeProperties" sha="54731df6" -->
+  <!--@exalt Recipe id="Mark of the Tesseract Goddess" type="0x4231" from="forgeProperties" sha="3b5e6600" -->
+  <!--@exalt Recipe id="Mark of the Wetlands" type="0x65ca" from="forgeProperties" sha="2767d203" -->
+  <!--@exalt Recipe id="Mark of the Control Core" type="0xc140" from="forgeProperties" sha="5c3ed0a2" -->
+  <!--@exalt Recipe id="Kogbold Enhancement Core" type="0xc141" from="forgeProperties" sha="eaa2e2e8" -->
+  <!--@exalt Recipe id="Concentrated Soul Fire" type="0x513c" from="forgeProperties" sha="1d25a2b4" -->
+  <!--@exalt Recipe id="SpecPen Upgrade Token" type="0x5cbf" from="forgeProperties" sha="8474081b" -->
+  <!--@exalt Recipe id="SpecPen Upgrade Token Shiny" type="0x14da" from="forgeProperties" sha="006804db" -->
+  <!--@exalt Recipe id="Mark of the Soulwarden" type="0x5da0" from="forgeProperties" sha="7b9fa033" -->
+  <!--@exalt Recipe id="Mark of Moonlight" type="0x50b1" from="forgeProperties" sha="d51270f6" -->
+  <!--@exalt Recipe id="Mark of the Kitsune" type="0x516c" from="forgeProperties" sha="8bcea3c5" -->
+  <!--@exalt Recipe id="Mark of the Barkeep" type="0x44af" from="forgeProperties" sha="bc27f13f" -->
+  <!--@exalt Recipe id="Neo Essence" type="0xdb7e" from="forgeProperties" sha="95ff8606" -->
+  <!--@exalt Recipe id="Malogia Essence" type="0xdb7f" from="forgeProperties" sha="71422cf8" -->
+  <!--@exalt Recipe id="Untaris Essence" type="0xdb80" from="forgeProperties" sha="6e766be3" -->
+  <!--@exalt Recipe id="Forax Essence" type="0xdb81" from="forgeProperties" sha="3e7989ef" -->
+  <!--@exalt Recipe id="Katalund Essence" type="0xdb82" from="forgeProperties" sha="97edd850" -->
+  <!--@exalt Recipe id="3TricksterSTToken" type="0x57fe" from="forgeProperties" sha="fb3485f8" -->
+  <!--@exalt Recipe id="3MysticSTToken" type="0x57ff" from="forgeProperties" sha="3a692643" -->
+  <!--@exalt Recipe id="3PaladinSTToken" type="0x67c8" from="forgeProperties" sha="3754bf67" -->
+  <!--@exalt Recipe id="3SamuraiSTToken" type="0x67d1" from="forgeProperties" sha="9f4e261a" -->
+  <!--@exalt Recipe id="3SummonerSTToken" type="0xa43a" from="forgeProperties" sha="4fa6a87b" -->
+  <!--@exalt Recipe id="3KnightSTToken" type="0xff0b" from="forgeProperties" sha="3c89a18c" -->
+  <!--@exalt Recipe id="3SorcererSTToken" type="0xff0c" from="forgeProperties" sha="be46850d" -->
+  <!--@exalt Recipe id="3HuntressSTToken" type="0x7ed2" from="forgeProperties" sha="b3ee7783" -->
+  <!--@exalt Recipe id="3WarriorSTToken" type="0x7ed3" from="forgeProperties" sha="c7959cdc" -->
+  <!--@exalt Recipe id="3NecroSTToken" type="0x7ed8" from="forgeProperties" sha="62cdd5d1" -->
+  <!--@exalt Recipe id="3AssassinSTToken" type="0x7ed9" from="forgeProperties" sha="4cd3efb6" -->
+  <!--@exalt Recipe id="3NinjaSTToken" type="0x6875" from="forgeProperties" sha="17049607" -->
+  <!--@exalt Recipe id="3PriestSTToken" type="0x6876" from="forgeProperties" sha="dac3c80d" -->
+  <!--@exalt Recipe id="3ArcherSTToken" type="0xc686" from="forgeProperties" sha="9c161160" -->
+  <!--@exalt Recipe id="3WizardSTToken" type="0xc687" from="forgeProperties" sha="77fd409b" -->
+  <!--@exalt Recipe id="3RogueSTToken" type="0x14fb" from="forgeProperties" sha="706ce055" -->
+  <!--@exalt Recipe id="Mystery ST Shard x1" type="0x21c3" from="forgeProperties" sha="100f1e0c" -->
+  <!--@exalt Recipe id="Mystery ST Shard x2" type="0x21c4" from="forgeProperties" sha="e86ad954" -->
+  <!--@exalt Recipe id="Mystery ST Shard x3" type="0x21c5" from="forgeProperties" sha="789ae4d9" -->
+  <!--@exalt Recipe id="Mystery ST Shard x4" type="0x21c6" from="forgeProperties" sha="5866f7e1" -->
+  <!--@exalt Recipe id="Mystery ST Shard x5" type="0x21c7" from="forgeProperties" sha="f22411c8" -->
+  <!--@exalt Recipe id="Mystery ST Shard x6" type="0x21c8" from="forgeProperties" sha="7d512bf1" -->
+  <!--@exalt Recipe id="Mystery ST Shard x7" type="0x21c9" from="forgeProperties" sha="3f9549d7" -->
+  <!--@exalt Recipe id="Mystery ST Shard x8" type="0x21ca" from="forgeProperties" sha="c814d067" -->
+  <!--@exalt Recipe id="Mystery ST Shard x9" type="0x21cb" from="forgeProperties" sha="36c2acb2" -->
+  <!--@exalt Recipe id="Mystery ST Shard x10" type="0x21cc" from="forgeProperties" sha="be180e5d" -->
+  <!--@exalt Recipe id="Mystery ST Shard x11" type="0x21cd" from="forgeProperties" sha="8a36d98c" -->
+  <!--@exalt Recipe id="Mystery ST Shard x12" type="0x21ce" from="forgeProperties" sha="bc46567f" -->
+  <!--@exalt Recipe id="Mystery ST Shard x13" type="0x21cf" from="forgeProperties" sha="14ef11a4" -->
+  <!--@exalt Recipe id="Mystery ST Shard x14" type="0x21d0" from="forgeProperties" sha="2a53a696" -->
+  <!--@exalt Recipe id="Mystery ST Shard x15" type="0x21d1" from="forgeProperties" sha="04f51aec" -->
+  <!--@exalt Recipe id="Agents of Oryx Shard x15" type="0x7b4d" from="forgeProperties" sha="cd4a8f62" -->
+  <!--@exalt Recipe id="Mystery ST Chest" type="0x22a2" from="forgeProperties" sha="7e44c2f0" -->
+  <!--@exalt Recipe id="Blueprint_1" type="0xb8d0" from="forgeProperties" sha="e2333450" -->
+  <!--@exalt Recipe id="Blueprint_2" type="0xb8d1" from="forgeProperties" sha="53f3605a" -->
+  <!--@exalt Recipe id="Blueprint_3" type="0xb8d2" from="forgeProperties" sha="8fbb49cd" -->
+  <!--@exalt Recipe id="Blueprint_4" type="0xb8d3" from="forgeProperties" sha="7da80600" -->
+  <!--@exalt Recipe id="Blueprint_5" type="0xb8d4" from="forgeProperties" sha="d6607d66" -->
+  <!--@exalt Recipe id="Blueprint_6" type="0xb8d5" from="forgeProperties" sha="ef73d89c" -->
+  <!--@exalt Recipe id="Blueprint_7" type="0xb8d6" from="forgeProperties" sha="8b5ae357" -->
+  <!--@exalt Recipe id="Blueprint_8" type="0xb8d7" from="forgeProperties" sha="bab6cd1b" -->
+  <!--@exalt Recipe id="Blueprint_9" type="0xb8d8" from="forgeProperties" sha="1e273e04" -->
+  <!--@exalt Recipe id="Blueprint_10" type="0xb8d9" from="forgeProperties" sha="bb1635cf" -->
+  <!--@exalt Recipe id="Blueprint_11" type="0xb8da" from="forgeProperties" sha="eb3f1536" -->
+  <!--@exalt Recipe id="Blueprint_12" type="0xb8db" from="forgeProperties" sha="54b3435f" -->
+  <!--@exalt Recipe id="Blueprint_13" type="0xb8dc" from="forgeProperties" sha="cea62458" -->
+  <!--@exalt Recipe id="Blueprint_14" type="0xb8dd" from="forgeProperties" sha="530cc59f" -->
+  <!--@exalt Recipe id="Blueprint_15" type="0xb8de" from="forgeProperties" sha="8169680b" -->
+  <!--@exalt Recipe id="Blueprint_16" type="0xb8df" from="forgeProperties" sha="97455758" -->
+  <!--@exalt Recipe id="Blueprint_17" type="0xb8e0" from="forgeProperties" sha="21a00fd4" -->
+  <!--@exalt Recipe id="Blueprint_18" type="0xb8e1" from="forgeProperties" sha="acaafee4" -->
+  <!--@exalt Recipe id="Blueprint_19" type="0xb8e2" from="forgeProperties" sha="8f67f18f" -->
+  <!--@exalt Recipe id="Blueprint_20" type="0xb8e3" from="forgeProperties" sha="fc0b43e2" -->
+  <!--@exalt Recipe id="Blueprint_21" type="0xb8e4" from="forgeProperties" sha="4881a359" -->
+  <!--@exalt Recipe id="Blueprint_22" type="0xb8e5" from="forgeProperties" sha="81d3541a" -->
+  <!--@exalt Recipe id="Blueprint_23" type="0xb8e6" from="forgeProperties" sha="d07cf1d4" -->
+  <!--@exalt Recipe id="Blueprint_24" type="0xb8e7" from="forgeProperties" sha="e94c3d9f" -->
+  <!--@exalt Recipe id="Blueprint_25" type="0xb8e8" from="forgeProperties" sha="707bef23" -->
+  <!--@exalt Recipe id="Blueprint_26" type="0xb8e9" from="forgeProperties" sha="f49ad5d7" -->
+  <!--@exalt Recipe id="Blueprint_27" type="0xb8ea" from="forgeProperties" sha="ea8f9cc3" -->
+  <!--@exalt Recipe id="Blueprint_28" type="0xb8eb" from="forgeProperties" sha="cf9ba9e4" -->
+  <!--@exalt Recipe id="Blueprint_29" type="0xb8ec" from="forgeProperties" sha="dc0cbb8c" -->
+  <!--@exalt Recipe id="Blueprint_30" type="0xb8ed" from="forgeProperties" sha="9eb4a626" -->
+  <!--@exalt Recipe id="Blueprint_31" type="0xb8ee" from="forgeProperties" sha="8bcf7c06" -->
+  <!--@exalt Recipe id="Blueprint_32" type="0xb8ef" from="forgeProperties" sha="f7b0b5a1" -->
+  <!--@exalt Recipe id="Blueprint_33" type="0xb8f0" from="forgeProperties" sha="d6773c46" -->
+  <!--@exalt Recipe id="Blueprint_34" type="0xb8f1" from="forgeProperties" sha="8a3f30f3" -->
+  <!--@exalt Recipe id="Blueprint_35" type="0xb8f2" from="forgeProperties" sha="4067a8ee" -->
+  <!--@exalt Recipe id="Blueprint_36" type="0xb8f3" from="forgeProperties" sha="c5e7e48d" -->
+  <!--@exalt Recipe id="Blueprint_37" type="0xb8f4" from="forgeProperties" sha="30a25b8e" -->
+  <!--@exalt Recipe id="Blueprint_38" type="0xb8f5" from="forgeProperties" sha="f75d685b" -->
+  <!--@exalt Recipe id="Blueprint_39" type="0xb8f6" from="forgeProperties" sha="5ccfc6d4" -->
+  <!--@exalt Recipe id="Blueprint_40" type="0xb8f7" from="forgeProperties" sha="eba84a4c" -->
+  <!--@exalt Recipe id="Blueprint_41" type="0xb8f8" from="forgeProperties" sha="35bb712f" -->
+  <!--@exalt Recipe id="Blueprint_42" type="0xb8f9" from="forgeProperties" sha="ad409843" -->
+  <!--@exalt Recipe id="Blueprint_43" type="0xb8fa" from="forgeProperties" sha="76cbeab7" -->
+  <!--@exalt Recipe id="Blueprint_44" type="0xb8fb" from="forgeProperties" sha="ab302868" -->
+  <!--@exalt Recipe id="Blueprint_45" type="0xb8fc" from="forgeProperties" sha="ac88f4a4" -->
+  <!--@exalt Recipe id="Blueprint_46" type="0xb8fd" from="forgeProperties" sha="f6c761e8" -->
+  <!--@exalt Recipe id="Blueprint_47" type="0xb8fe" from="forgeProperties" sha="ae7f6556" -->
+  <!--@exalt Recipe id="Blueprint_48" type="0xb8ff" from="forgeProperties" sha="24740114" -->
+  <!--@exalt Recipe id="Blueprint_49" type="0xb920" from="forgeProperties" sha="75ad982c" -->
+  <!--@exalt Recipe id="Blueprint_50" type="0xb921" from="forgeProperties" sha="8f939eb0" -->
+  <!--@exalt Recipe id="Blueprint_51" type="0xb905" from="forgeProperties" sha="ecb695b5" -->
+  <!--@exalt Recipe id="Blueprint_52" type="0xb906" from="forgeProperties" sha="8bd5a995" -->
+  <!--@exalt Recipe id="Blueprint_53" type="0xb907" from="forgeProperties" sha="b28622d7" -->
+  <!--@exalt Recipe id="Blueprint_54" type="0xb908" from="forgeProperties" sha="672244ea" -->
+  <!--@exalt Recipe id="Blueprint_55" type="0xb909" from="forgeProperties" sha="c33003c8" -->
+  <!--@exalt Recipe id="Blueprint_56" type="0xb90a" from="forgeProperties" sha="991500a1" -->
+  <!--@exalt Recipe id="Blueprint_57" type="0xb90b" from="forgeProperties" sha="5d3253e0" -->
+  <!--@exalt Recipe id="Blueprint_58" type="0xb90c" from="forgeProperties" sha="57681bc9" -->
+  <!--@exalt Recipe id="Blueprint_59" type="0xb90d" from="forgeProperties" sha="eb58f5a9" -->
+  <!--@exalt Recipe id="Blueprint_60" type="0xb90e" from="forgeProperties" sha="7de49d32" -->
+  <!--@exalt Recipe id="Blueprint_61" type="0xb90f" from="forgeProperties" sha="81bc9bcd" -->
+  <!--@exalt Recipe id="Blueprint_62" type="0xb910" from="forgeProperties" sha="3f9a429f" -->
+  <!--@exalt Recipe id="Blueprint_63" type="0xb911" from="forgeProperties" sha="49fd525d" -->
+  <!--@exalt Recipe id="Blueprint_64" type="0xb912" from="forgeProperties" sha="1bf1e84c" -->
+  <!--@exalt Recipe id="Blueprint_65" type="0xb913" from="forgeProperties" sha="6712a175" -->
+  <!--@exalt Recipe id="Blueprint_66" type="0xb914" from="forgeProperties" sha="29dc88de" -->
+  <!--@exalt Recipe id="Blueprint_67" type="0xb915" from="forgeProperties" sha="89f8a7fe" -->
+  <!--@exalt Recipe id="Blueprint_68" type="0xb916" from="forgeProperties" sha="b7f30cf7" -->
+  <!--@exalt Recipe id="Blueprint_69" type="0xb917" from="forgeProperties" sha="6fb1de9a" -->
+  <!--@exalt Recipe id="Blueprint_70" type="0xb918" from="forgeProperties" sha="dabb7d87" -->
+  <!--@exalt Recipe id="Blueprint_71" type="0xb919" from="forgeProperties" sha="0fa8ef4f" -->
+  <!--@exalt Recipe id="Blueprint_72" type="0x72dd" from="forgeProperties" sha="df2f421a" -->
+  <!--@exalt Recipe id="Blueprint_73" type="0x72df" from="forgeProperties" sha="846d8690" -->
   <!--@exalt Recipe id="Blueprint_74" type="0x72e0" from="forgeProperties" sha="1049cca0" -->
+  <!--@exalt Recipe id="Blueprint_75" type="0x72e1" from="forgeProperties" sha="5499e874" -->
   <!--@exalt Recipe id="Blueprint_76" type="0x72e2" from="forgeProperties" sha="338ec9e2" -->
+  <!--@exalt Recipe id="Blueprint_77" type="0x72e3" from="forgeProperties" sha="d77dbaf8" -->
+  <!--@exalt Recipe id="Blueprint_78" type="0x72e4" from="forgeProperties" sha="5190e4bb" -->
+  <!--@exalt Recipe id="Blueprint_Santa's Arsenal" type="0xb904" from="forgeProperties" sha="998ebe4e" -->
+  <!--@exalt Recipe id="Blueprint_79" type="0xb610" from="forgeProperties" sha="9aed897c" -->
+  <!--@exalt Recipe id="Blueprint_80" type="0xb611" from="forgeProperties" sha="ce8cdcc4" -->
+  <!--@exalt Recipe id="Blueprint_81" type="0xb612" from="forgeProperties" sha="f8c1b55b" -->
+  <!--@exalt Recipe id="Blueprint_82" type="0xb613" from="forgeProperties" sha="6d166290" -->
+  <!--@exalt Recipe id="Blueprint_83" type="0xb614" from="forgeProperties" sha="5ef22a23" -->
+  <!--@exalt Recipe id="Blueprint_84" type="0xb615" from="forgeProperties" sha="cc14121d" -->
+  <!--@exalt Recipe id="Blueprint_85" type="0xb616" from="forgeProperties" sha="9558eaa6" -->
+  <!--@exalt Recipe id="Blueprint_86" type="0xb617" from="forgeProperties" sha="9ddb8be8" -->
+  <!--@exalt Recipe id="Blueprint_87" type="0xb618" from="forgeProperties" sha="e6bb739b" -->
+  <!--@exalt Recipe id="Blueprint_88" type="0xb619" from="forgeProperties" sha="03c8c900" -->
+  <!--@exalt Recipe id="Jade Storm Blueprint" type="0x2260" from="forgeProperties" sha="15c26dd0" -->
+  <!--@exalt Recipe id="Blueprint_89" type="0xb61a" from="forgeProperties" sha="c32f0be0" -->
+  <!--@exalt Recipe id="Blueprint_90" type="0xb61b" from="forgeProperties" sha="369858ab" -->
+  <!--@exalt Recipe id="Blueprint_91" type="0xb61c" from="forgeProperties" sha="28802ea9" -->
+  <!--@exalt Recipe id="Blueprint_92" type="0xb61d" from="forgeProperties" sha="1539b7b0" -->
+  <!--@exalt Recipe id="Blueprint_93" type="0xb61e" from="forgeProperties" sha="58e7df05" -->
   <!--@exalt Recipe id="Blueprint_94" type="0xb61f" from="forgeProperties" sha="fa2ed2cd" -->
+  <!--@exalt Recipe id="Blueprint_95" type="0xb620" from="forgeProperties" sha="cbedd196" -->
+  <!--@exalt Recipe id="Blueprint_96" type="0xb621" from="forgeProperties" sha="ebea138d" -->
+  <!--@exalt Recipe id="Blueprint_97" type="0xb622" from="forgeProperties" sha="d625b1a4" -->
+  <!--@exalt Recipe id="Blueprint_98" type="0xb623" from="forgeProperties" sha="859186f9" -->
+  <!--@exalt Recipe id="Blueprint_99" type="0xb624" from="forgeProperties" sha="471e6f23" -->
+  <!--@exalt Recipe id="Blueprint_100" type="0xb625" from="forgeProperties" sha="1478f436" -->
+  <!--@exalt Recipe id="Blueprint_101" type="0xb626" from="forgeProperties" sha="21319fe3" -->
+  <!--@exalt Recipe id="Blueprint_102" type="0xb627" from="forgeProperties" sha="8d94120d" -->
+  <!--@exalt Recipe id="Blueprint_103" type="0xb628" from="forgeProperties" sha="a36c0c60" -->
+  <!--@exalt Recipe id="Blueprint_104" type="0xb629" from="forgeProperties" sha="6fb96592" -->
+  <!--@exalt Recipe id="Blueprint_105" type="0xb62a" from="forgeProperties" sha="fa6f29e0" -->
+  <!--@exalt Recipe id="Blueprint_106" type="0xb62b" from="forgeProperties" sha="2a0baea4" -->
+  <!--@exalt Recipe id="Blueprint_107" type="0xb62c" from="forgeProperties" sha="25c4c29e" -->
+  <!--@exalt Recipe id="Blueprint_108" type="0xb62d" from="forgeProperties" sha="78083af4" -->
+  <!--@exalt Recipe id="Blueprint_109" type="0xb62e" from="forgeProperties" sha="26739f2c" -->
   <!--@exalt Recipe id="Blueprint_110" type="0xb62f" from="forgeProperties" sha="448cec78" -->
   <!--@exalt Recipe id="Blueprint_111" type="0xb630" from="forgeProperties" sha="549ee4cf" -->
+  <!--@exalt Recipe id="Blueprint_112" type="0xb631" from="forgeProperties" sha="e3e75186" -->
   <!--@exalt Recipe id="Blueprint_113" type="0xb632" from="forgeProperties" sha="9aea4546" -->
+  <!--@exalt Recipe id="Blueprint_114" type="0xb633" from="forgeProperties" sha="57f5c43d" -->
+  <!--@exalt Recipe id="Blueprint_115" type="0xb634" from="forgeProperties" sha="7ff4b36a" -->
+  <!--@exalt Recipe id="Blueprint_116" type="0xb635" from="forgeProperties" sha="3857109c" -->
+  <!--@exalt Recipe id="Blueprint_117" type="0xb636" from="forgeProperties" sha="6a6f8e08" -->
+  <!--@exalt Recipe id="Blueprint_118" type="0xb637" from="forgeProperties" sha="77880bb2" -->
+  <!--@exalt Recipe id="Blueprint_119" type="0xb638" from="forgeProperties" sha="96671bfb" -->
+  <!--@exalt Recipe id="Blueprint_120" type="0xb639" from="forgeProperties" sha="beef1e09" -->
+  <!--@exalt Recipe id="Blueprint_121" type="0xb63a" from="forgeProperties" sha="d7a88e0e" -->
+  <!--@exalt Recipe id="Blueprint_122" type="0xb63b" from="forgeProperties" sha="e62d6c98" -->
+  <!--@exalt Recipe id="Blueprint_123" type="0xb63c" from="forgeProperties" sha="fe2eff69" -->
+  <!--@exalt Recipe id="Blueprint_124" type="0xb63d" from="forgeProperties" sha="a0158d1b" -->
+  <!--@exalt Recipe id="Blueprint_125" type="0xb63e" from="forgeProperties" sha="a9ef1e01" -->
+  <!--@exalt Recipe id="Blueprint_126" type="0xb63f" from="forgeProperties" sha="ccca8b0c" -->
+  <!--@exalt Recipe id="Blueprint_127" type="0xb640" from="forgeProperties" sha="012e7ae8" -->
+  <!--@exalt Recipe id="Blueprint_128" type="0xb641" from="forgeProperties" sha="47089675" -->
+  <!--@exalt Recipe id="Blueprint_129" type="0xb642" from="forgeProperties" sha="d003db2c" -->
   <!--@exalt Recipe id="Blueprint_130" type="0xb643" from="forgeProperties" sha="80a887ef" -->
   <!--@exalt Recipe id="Blueprint_131" type="0xb644" from="forgeProperties" sha="67c5e7e8" -->
+  <!--@exalt Recipe id="Blueprint_132" type="0xb645" from="forgeProperties" sha="39ef44d2" -->
   <!--@exalt Recipe id="Blueprint_133" type="0xb646" from="forgeProperties" sha="00d2a1e3" -->
+  <!--@exalt Recipe id="Blueprint_134" type="0xb647" from="forgeProperties" sha="c0741a70" -->
   <!--@exalt Recipe id="Blueprint_135" type="0xb648" from="forgeProperties" sha="6808a21d" -->
   <!--@exalt Recipe id="Blueprint_136" type="0xb649" from="forgeProperties" sha="a45b2ec9" -->
+  <!--@exalt Recipe id="Blueprint_137" type="0xb64a" from="forgeProperties" sha="ee296f72" -->
+  <!--@exalt Recipe id="Blueprint_138" type="0xb64b" from="forgeProperties" sha="800186e2" -->
+  <!--@exalt Recipe id="Blueprint_139" type="0xb64c" from="forgeProperties" sha="aa09951c" -->
+  <!--@exalt Recipe id="Blueprint_140" type="0xb64d" from="forgeProperties" sha="ad42a2f1" -->
   <!--@exalt Recipe id="Blueprint_141" type="0xb64e" from="forgeProperties" sha="73af6896" -->
+  <!--@exalt Recipe id="Blueprint_142" type="0xb64f" from="forgeProperties" sha="fed57c6f" -->
+  <!--@exalt Recipe id="Blueprint_143" type="0xb650" from="forgeProperties" sha="78f2bed2" -->
+  <!--@exalt Recipe id="Blueprint_144" type="0xb651" from="forgeProperties" sha="f7338dd5" -->
+  <!--@exalt Recipe id="Blueprint_145" type="0xb652" from="forgeProperties" sha="6f0e5840" -->
+  <!--@exalt Recipe id="Blueprint_146" type="0xb653" from="forgeProperties" sha="ad40cf00" -->
+  <!--@exalt Recipe id="Blueprint_147" type="0xb654" from="forgeProperties" sha="c85935ef" -->
+  <!--@exalt Recipe id="Blueprint_148" type="0x38d0" from="forgeProperties" sha="9cf29702" -->
+  <!--@exalt Recipe id="Blueprint_149" type="0x38d1" from="forgeProperties" sha="bf875993" -->
+  <!--@exalt Recipe id="Blueprint_150" type="0x38d2" from="forgeProperties" sha="4ed1f0bd" -->
+  <!--@exalt Recipe id="Blueprint_151" type="0x38d3" from="forgeProperties" sha="f5c593a1" -->
+  <!--@exalt Recipe id="Blueprint_152" type="0x38d4" from="forgeProperties" sha="d9d2d022" -->
+  <!--@exalt Recipe id="Blueprint_153" type="0x38d5" from="forgeProperties" sha="53d0a045" -->
+  <!--@exalt Recipe id="Blueprint_154" type="0x38d6" from="forgeProperties" sha="cc80430b" -->
+  <!--@exalt Recipe id="Blueprint_155" type="0x38d7" from="forgeProperties" sha="b904410e" -->
+  <!--@exalt Recipe id="Blueprint_156" type="0x38d8" from="forgeProperties" sha="a0f198e6" -->
+  <!--@exalt Recipe id="Blueprint_157" type="0x38d9" from="forgeProperties" sha="52f78738" -->
+  <!--@exalt Recipe id="Blueprint_158" type="0x38da" from="forgeProperties" sha="adb26372" -->
+  <!--@exalt Recipe id="Blueprint_159" type="0x38db" from="forgeProperties" sha="15ae8db5" -->
+  <!--@exalt Recipe id="Blueprint_160" type="0x38dc" from="forgeProperties" sha="1dc4769b" -->
   <!--@exalt Recipe id="Blueprint_161" type="0x38dd" from="forgeProperties" sha="2e5ab804" -->
   <!--@exalt Recipe id="Blueprint_162" type="0x38de" from="forgeProperties" sha="9c6388c3" -->
+  <!--@exalt Recipe id="Blueprint_163" type="0x38df" from="forgeProperties" sha="e71b0570" -->
   <!--@exalt Recipe id="Blueprint_164" type="0x38e0" from="forgeProperties" sha="c794d3f3" -->
+  <!--@exalt Recipe id="Blueprint_165" type="0x38e1" from="forgeProperties" sha="d43f0cb7" -->
+  <!--@exalt Recipe id="Blueprint_166" type="0x38e2" from="forgeProperties" sha="4aa15fec" -->
   <!--@exalt Recipe id="Blueprint_167" type="0x38e3" from="forgeProperties" sha="9f3ccdd6" -->
+  <!--@exalt Recipe id="Blueprint_168" type="0x38e4" from="forgeProperties" sha="17e34cf5" -->
+  <!--@exalt Recipe id="Blueprint_169" type="0x38e5" from="forgeProperties" sha="f96b5b75" -->
   <!--@exalt Recipe id="Blueprint_170" type="0x38e6" from="forgeProperties" sha="de26dc70" -->
+  <!--@exalt Recipe id="Blueprint_171" type="0x38e7" from="forgeProperties" sha="a86b3e88" -->
+  <!--@exalt Recipe id="Blueprint_172" type="0x38e8" from="forgeProperties" sha="87e98698" -->
+  <!--@exalt Recipe id="Blueprint_173" type="0x38e9" from="forgeProperties" sha="e277232b" -->
   <!--@exalt Recipe id="Blueprint_174" type="0x38ea" from="forgeProperties" sha="43b14dce" -->
+  <!--@exalt Recipe id="Blueprint_175" type="0x38eb" from="forgeProperties" sha="52db3bc0" -->
   <!--@exalt Recipe id="Blueprint_176" type="0x38ec" from="forgeProperties" sha="415c4270" -->
   <!--@exalt Recipe id="Blueprint_177" type="0x38ed" from="forgeProperties" sha="9372037e" -->
+  <!--@exalt Recipe id="Blueprint_178" type="0x38ee" from="forgeProperties" sha="92b5d86c" -->
+  <!--@exalt Recipe id="Blueprint_179" type="0x38ef" from="forgeProperties" sha="19d75a15" -->
+  <!--@exalt Recipe id="Blueprint_180" type="0x38f0" from="forgeProperties" sha="13a039eb" -->
+  <!--@exalt Recipe id="Blueprint_181" type="0x38f1" from="forgeProperties" sha="37b3e55a" -->
+  <!--@exalt Recipe id="Blueprint_182" type="0x38f2" from="forgeProperties" sha="e050c847" -->
   <!--@exalt Recipe id="Blueprint_183" type="0x38f3" from="forgeProperties" sha="89e78dbe" -->
+  <!--@exalt Recipe id="Blueprint_184" type="0x38f4" from="forgeProperties" sha="3ee5b264" -->
+  <!--@exalt Recipe id="Blueprint_185" type="0x38f5" from="forgeProperties" sha="d5a061da" -->
   <!--@exalt Recipe id="Blueprint_186" type="0x38f6" from="forgeProperties" sha="c4ae3a0b" -->
+  <!--@exalt Recipe id="Blueprint_187" type="0x38f7" from="forgeProperties" sha="662e1221" -->
   <!--@exalt Recipe id="Blueprint_188" type="0x38f8" from="forgeProperties" sha="73853bcd" -->
+  <!--@exalt Recipe id="Blueprint_189" type="0x38f9" from="forgeProperties" sha="48ac449a" -->
+  <!--@exalt Recipe id="Blueprint_190" type="0x38fa" from="forgeProperties" sha="2bcf006e" -->
+  <!--@exalt Recipe id="Blueprint_191" type="0x38fb" from="forgeProperties" sha="3d3c6f00" -->
   <!--@exalt Recipe id="Blueprint_192" type="0x38fc" from="forgeProperties" sha="6443185a" -->
+  <!--@exalt Recipe id="Blueprint_193" type="0x38fd" from="forgeProperties" sha="e8456f10" -->
+  <!--@exalt Recipe id="Blueprint_194" type="0x38fe" from="forgeProperties" sha="ad2dc4ac" -->
   <!--@exalt Recipe id="Blueprint_195" type="0x38ff" from="forgeProperties" sha="19187b9f" -->
+  <!--@exalt Recipe id="Blueprint_196" type="0x3900" from="forgeProperties" sha="6b692cd5" -->
+  <!--@exalt Recipe id="Blueprint_197" type="0x3901" from="forgeProperties" sha="f2a5d86b" -->
+  <!--@exalt Recipe id="Blueprint_198" type="0x3902" from="forgeProperties" sha="09b2a12b" -->
+  <!--@exalt Recipe id="Blueprint_199" type="0x3903" from="forgeProperties" sha="ba6f6813" -->
+  <!--@exalt Recipe id="Blueprint_200" type="0x3904" from="forgeProperties" sha="33fbef10" -->
+  <!--@exalt Recipe id="Blueprint_201" type="0x3905" from="forgeProperties" sha="1efd5f5d" -->
   <!--@exalt Recipe id="Blueprint_202" type="0x8390" from="forgeProperties" sha="93164b02" -->
+  <!--@exalt Recipe id="Blueprint_203" type="0x8391" from="forgeProperties" sha="48c8de53" -->
+  <!--@exalt Recipe id="Blueprint_204" type="0x8392" from="forgeProperties" sha="14177e56" -->
+  <!--@exalt Recipe id="Blueprint_205" type="0x8393" from="forgeProperties" sha="cb613000" -->
+  <!--@exalt Recipe id="Blueprint_206" type="0x8394" from="forgeProperties" sha="78e40967" -->
   <!--@exalt Recipe id="Blueprint_207" type="0x7d6c" from="forgeProperties" sha="363d215c" -->
+  <!--@exalt Recipe id="Blueprint_208" type="0x7d6d" from="forgeProperties" sha="515c0d5d" -->
+  <!--@exalt Recipe id="Blueprint_209" type="0x7d6e" from="forgeProperties" sha="b26ee80f" -->
+  <!--@exalt Recipe id="Blueprint_210" type="0x7d6f" from="forgeProperties" sha="6819ee20" -->
+  <!--@exalt Recipe id="Blueprint_211" type="0x7d70" from="forgeProperties" sha="59cc453e" -->
+  <!--@exalt Recipe id="Blueprint_212" type="0x7d71" from="forgeProperties" sha="8edf9fef" -->
   <!--@exalt Recipe id="Blueprint_213" type="0x7d72" from="forgeProperties" sha="3db58280" -->
   <!--@exalt Recipe id="Tsunami" type="0x384d" from="forgeProperties" sha="ec8e3bba" -->
+  <!--@exalt Recipe id="Blueprint_215" type="0x87cd" from="forgeProperties" sha="775030c1" -->
+  <!--@exalt Recipe id="Blueprint_216" type="0x87ce" from="forgeProperties" sha="928f4b94" -->
+  <!--@exalt Recipe id="Blueprint_217" type="0x87cf" from="forgeProperties" sha="e146647b" -->
+  <!--@exalt Recipe id="Blueprint_218" type="0x87d0" from="forgeProperties" sha="d6f20bf6" -->
+  <!--@exalt Recipe id="Blueprint_219" type="0x87d1" from="forgeProperties" sha="e0f78f3e" -->
+  <!--@exalt Recipe id="Blueprint_220" type="0x87d2" from="forgeProperties" sha="91bc744e" -->
+  <!--@exalt Recipe id="Blueprint_221" type="0x87d3" from="forgeProperties" sha="44ec0c9f" -->
+  <!--@exalt Recipe id="Blueprint_222" type="0x87d4" from="forgeProperties" sha="3001bc38" -->
+  <!--@exalt Recipe id="Blueprint_223" type="0x87d5" from="forgeProperties" sha="9bceaf1a" -->
+  <!--@exalt Recipe id="Blueprint_224" type="0x87d6" from="forgeProperties" sha="b08ffa8a" -->
+  <!--@exalt Recipe id="Blueprint_225" type="0x87d7" from="forgeProperties" sha="657c79c3" -->
+  <!--@exalt Recipe id="Blueprint_226" type="0x87d8" from="forgeProperties" sha="88b5ad36" -->
+  <!--@exalt Recipe id="Blueprint_227" type="0x87d9" from="forgeProperties" sha="afbf12b6" -->
+  <!--@exalt Recipe id="Blueprint_228" type="0x87da" from="forgeProperties" sha="06fcece7" -->
+  <!--@exalt Recipe id="Blueprint_229" type="0x87db" from="forgeProperties" sha="373784c1" -->
+  <!--@exalt Recipe id="Blueprint_230" type="0x87dc" from="forgeProperties" sha="4e7f2d9e" -->
+  <!--@exalt Recipe id="Blueprint_231" type="0x87dd" from="forgeProperties" sha="7154b9e6" -->
+  <!--@exalt Recipe id="Blueprint_232" type="0x87de" from="forgeProperties" sha="d6fecbf0" -->
+  <!--@exalt Recipe id="Blueprint_233" type="0x87df" from="forgeProperties" sha="765aa28c" -->
+  <!--@exalt Recipe id="Blueprint_234" type="0x382a" from="forgeProperties" sha="c402fc43" -->
+  <!--@exalt Recipe id="Blueprint_235" type="0x3831" from="forgeProperties" sha="375d0124" -->
+  <!--@exalt Recipe id="Blueprint_236" type="0x385d" from="forgeProperties" sha="839548d3" -->
+  <!--@exalt Recipe id="Blueprint_237" type="0x3862" from="forgeProperties" sha="6b14c7dc" -->
+  <!--@exalt Recipe id="Blueprint_238" type="0x3869" from="forgeProperties" sha="3ed4bbed" -->
+  <!--@exalt Recipe id="Blueprint_239" type="0xc13b" from="forgeProperties" sha="3b90ce84" -->
+  <!--@exalt Recipe id="Blueprint_240" type="0xc135" from="forgeProperties" sha="d2f0d60c" -->
+  <!--@exalt Recipe id="Blueprint_241" type="0xc136" from="forgeProperties" sha="4bd6f50c" -->
+  <!--@exalt Recipe id="Blueprint_242" type="0xc137" from="forgeProperties" sha="ce3f8fed" -->
+  <!--@exalt Recipe id="Blueprint_243" type="0xc138" from="forgeProperties" sha="21a4246d" -->
+  <!--@exalt Recipe id="Blueprint_244" type="0xc139" from="forgeProperties" sha="1130242f" -->
+  <!--@exalt Recipe id="Blueprint_245" type="0xc13a" from="forgeProperties" sha="e3482e0f" -->
+  <!--@exalt Recipe id="Blueprint_246" type="0xc2b8" from="forgeProperties" sha="05c90e20" -->
+  <!--@exalt Recipe id="Blueprint_247" type="0xc2b9" from="forgeProperties" sha="e94a88cc" -->
+  <!--@exalt Recipe id="Blueprint_248" type="0xc2ba" from="forgeProperties" sha="3a5964b0" -->
+  <!--@exalt Recipe id="Blueprint_249" type="0xc2bb" from="forgeProperties" sha="95bbadf3" -->
+  <!--@exalt Recipe id="Blueprint_250" type="0xc2bc" from="forgeProperties" sha="58168066" -->
+  <!--@exalt Recipe id="Blueprint_251" type="0xc2bd" from="forgeProperties" sha="364a3a4c" -->
+  <!--@exalt Recipe id="Blueprint_252" type="0xc47c" from="forgeProperties" sha="d14b59f2" -->
+  <!--@exalt Recipe id="Blueprint_253" type="0xc1d0" from="forgeProperties" sha="3487a45f" -->
+  <!--@exalt Recipe id="Blueprint_254" type="0xc1d1" from="forgeProperties" sha="15e3fecc" -->
+  <!--@exalt Recipe id="Blueprint_255" type="0xc1d2" from="forgeProperties" sha="44dbc7ec" -->
+  <!--@exalt Recipe id="Blueprint_256" type="0xc1d3" from="forgeProperties" sha="534b02fb" -->
+  <!--@exalt Recipe id="Blueprint_257" type="0xc1d4" from="forgeProperties" sha="465eeb48" -->
+  <!--@exalt Recipe id="Blueprint_258" type="0xc1d5" from="forgeProperties" sha="98ab5778" -->
+  <!--@exalt Recipe id="Blueprint_259" type="0xc1d6" from="forgeProperties" sha="654a9007" -->
+  <!--@exalt Recipe id="Blueprint_260" type="0xc1d7" from="forgeProperties" sha="578db0a0" -->
+  <!--@exalt Recipe id="Blueprint_261" type="0xc1d8" from="forgeProperties" sha="582d2cc2" -->
+  <!--@exalt Recipe id="Blueprint_262" type="0xc1d9" from="forgeProperties" sha="b387619b" -->
+  <!--@exalt Recipe id="Blueprint_263" type="0xc1da" from="forgeProperties" sha="537a766f" -->
+  <!--@exalt Recipe id="Blueprint_264" type="0x450c" from="forgeProperties" sha="a1f91331" -->
+  <!--@exalt Recipe id="Blueprint_265" type="0x450d" from="forgeProperties" sha="2f525015" -->
+  <!--@exalt Recipe id="Blueprint_266" type="0x450e" from="forgeProperties" sha="8f195d65" -->
+  <!--@exalt Recipe id="Blueprint_267" type="0x450f" from="forgeProperties" sha="68b9c69e" -->
+  <!--@exalt Recipe id="Blueprint_268" type="0x4518" from="forgeProperties" sha="842e9130" -->
+  <!--@exalt Recipe id="Blueprint_269" type="0x4519" from="forgeProperties" sha="7852946c" -->
+  <!--@exalt Recipe id="Blueprint_272" type="0x66ad" from="forgeProperties" sha="d563b1b4" -->
+  <!--@exalt Recipe id="Blueprint_273" type="0x66ae" from="forgeProperties" sha="705ef8e4" -->
+  <!--@exalt Recipe id="Blueprint_274" type="0x66af" from="forgeProperties" sha="0634dbc0" -->
+  <!--@exalt Recipe id="Blueprint_275" type="0x66b0" from="forgeProperties" sha="0df29dff" -->
+  <!--@exalt Recipe id="Blueprint_276" type="0x0bd0" from="forgeProperties" sha="4aaaad5f" -->
+  <!--@exalt Recipe id="Blueprint_277" type="0x0bd1" from="forgeProperties" sha="3d4bdfeb" -->
+  <!--@exalt Recipe id="Blueprint_278" type="0xea60" from="forgeProperties" sha="2aeca19f" -->
+  <!--@exalt Recipe id="Blueprint_279" type="0xea61" from="forgeProperties" sha="424914ee" -->
+  <!--@exalt Recipe id="Blueprint_280" type="0xea62" from="forgeProperties" sha="a2b6d3e6" -->
+  <!--@exalt Recipe id="Blueprint_281" type="0xea63" from="forgeProperties" sha="4357e6a9" -->
+  <!--@exalt Recipe id="Blueprint_282" type="0xea64" from="forgeProperties" sha="da248ce5" -->
+  <!--@exalt Recipe id="Blueprint_283" type="0xea65" from="forgeProperties" sha="cde74db1" -->
+  <!--@exalt Recipe id="Blueprint_284" type="0xea66" from="forgeProperties" sha="69c50a9b" -->
+  <!--@exalt Recipe id="Blueprint_285" type="0xea67" from="forgeProperties" sha="3bb441f9" -->
+  <!--@exalt Recipe id="Blueprint_286" type="0xea68" from="forgeProperties" sha="ba5932f7" -->
+  <!--@exalt Recipe id="Blueprint_287" type="0xea69" from="forgeProperties" sha="b34b71ff" -->
+  <!--@exalt Recipe id="Blueprint_288" type="0xea6a" from="forgeProperties" sha="da2cee5b" -->
+  <!--@exalt Recipe id="Blueprint_289" type="0xea6b" from="forgeProperties" sha="b9d3a650" -->
+  <!--@exalt Recipe id="Mark of Belladonna" type="0x669d" from="forgeProperties" sha="43960304" -->
   <!--@exalt Recipe id="HBardST0" type="0xcb40" from="forgeProperties" sha="a9a238b2" -->
   <!--@exalt Recipe id="HBardST1" type="0xcb41" from="forgeProperties" sha="b03e17ef" -->
   <!--@exalt Recipe id="HBardST2" type="0xcb42" from="forgeProperties" sha="1f234203" -->
@@ -1721,6 +2112,12 @@
   <!--@exalt Recipe id="Frosted Great Bow" type="0xa572" from="forgeProperties" sha="d48a92e8" -->
   <!--@exalt Recipe id="Frosted Great Club" type="0xa573" from="forgeProperties" sha="4c7090a7" -->
   <!--@exalt Recipe id="Frosted Great Staff" type="0xa574" from="forgeProperties" sha="5bed955f" -->
+  <!--@exalt Recipe id="3BardSTToken" type="0xb80b" from="forgeProperties" sha="e212b06e" -->
+  <!--@exalt Recipe id="Sigil of the Dragon Blueprint" type="0xa33e" from="forgeProperties" sha="576c3589" -->
+  <!--@exalt Recipe id="Sharktooth Blueprint" type="0xa33f" from="forgeProperties" sha="d6b207ba" -->
+  <!--@exalt Recipe id="Silken Blueprint" type="0xa340" from="forgeProperties" sha="70968cd6" -->
+  <!--@exalt Recipe id="Swarmlord's Sigil Blueprint" type="0xa341" from="forgeProperties" sha="5ade79ef" -->
+  <!--@exalt Recipe id="Crystalline Sigil Blueprint" type="0xa342" from="forgeProperties" sha="2e31c6e9" -->
   <!--@exalt Recipe id="Eggstatic Conductor" type="0xffa1" from="forgeProperties" sha="35d9741c" -->
   <!--@exalt Recipe id="RWMysticST0" type="0xfe20" from="forgeProperties" sha="261d87c8" -->
   <!--@exalt Recipe id="RWMysticST1" type="0xfe21" from="forgeProperties" sha="4e252e00" -->
@@ -1738,4 +2135,4 @@
   <!--@exalt Recipe id="Sweettreats Katana" type="0xf91f" from="forgeProperties" sha="3abc10cd" -->
   <!--@exalt Recipe id="Sweettreats Ring" type="0xf92e" from="forgeProperties" sha="2ec34e5c" -->
 </Forge>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->

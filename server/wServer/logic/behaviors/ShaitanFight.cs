@@ -575,6 +575,7 @@ namespace wServer.logic.behaviors
     {
         internal const string ModeKey = "ShaitanHandMode", HeadKey = "ShaitanHandHead";
         internal enum Mode { Swing, Patrol, Orbit, Slide }
+        internal const int PatrolStillMs = 9000;
         private static readonly int[] Gaps = { 20, 35, 40, 50, 70, 90, 110, 130 };
 
         private sealed class S { public int Ms; public double Angle, Turn; public int Gap; public bool Left; public float HomeX; public int Dir = 1; }
@@ -625,8 +626,11 @@ namespace wServer.logic.behaviors
                 }
                 case Mode.Patrol:
                 {
-                    if (host.Y < ShaitanFight.SouthY - 0.01f) ShaitanFight.MoveTo(host, s.HomeX, ShaitanFight.SouthY, 1.5, dt);
-                    else if (ShaitanFight.MoveTo(host, s.Dir > 0 ? (s.Left ? ShaitanFight.RightX : ShaitanFight.LeftX) : s.HomeX, ShaitanFight.SouthY, 1.5, dt)) s.Dir = -s.Dir;
+                    if (now >= PatrolStillMs)
+                    {
+                        if (host.Y < ShaitanFight.SouthY - 0.01f) ShaitanFight.MoveTo(host, s.HomeX, ShaitanFight.SouthY, 1.5, dt);
+                        else if (ShaitanFight.MoveTo(host, s.Dir > 0 ? (s.Left ? ShaitanFight.RightX : ShaitanFight.LeftX) : s.HomeX, ShaitanFight.SouthY, 1.5, dt)) s.Dir = -s.Dir;
+                    }
                     int c = (now - 200) % 1200;
                     if (now >= 200 && c < 1000 && every(200, 200)) Pair(host, time, s, c < 200);
                     break;
@@ -727,4 +731,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

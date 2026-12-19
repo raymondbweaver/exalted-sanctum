@@ -217,7 +217,9 @@ namespace wServer.logic
                     new ItemLoot("Greater Potion of Wisdom", 1),
                     new ItemLoot("Greater Potion of Wisdom", 1),
                     new ItemLoot("Potion of Wisdom", 0.5),
+                    new TierLoot(10, ItemType.Weapon, 0.15),
                     new TierLoot(10, ItemType.Armor, 0.15),
+                    new TierLoot(4, ItemType.Ring, 0.15),
                     new TierLoot(5, ItemType.Ring, 0.15),
                     new ItemLoot("Wine Cellar Incantation", 0.02),
                     new ItemLoot("Tarot Card Pack", 0.05),
@@ -305,16 +307,14 @@ namespace wServer.logic
             )
             .Init("HUDL Ghost God",
                 new State(
-                    new Follow(0.23, 15, 8),
-                    new Wander(0.23),
+                    new Prioritize(new Follow(0.23, 15, 8), new Wander(0.23)),
                     new Shoot(16, 7, 25, 0, coolDown: 900)
                     ),
                 new ItemLoot("Potion of Wisdom", 0.05)
             )
             .Init("HUDL Spectre God",
                 new State(
-                    new Follow(0.23, 15, 4),
-                    new Wander(0.23),
+                    new Prioritize(new Follow(0.77, 15, 4), new Wander(0.23)),
                     new Shoot(12, 2, 0, 0, coolDown: 600),
                     new Shoot(12, 1, projectileIndex: 1, coolDownOffset: 600, coolDown: 1200)
                     ),
@@ -322,8 +322,7 @@ namespace wServer.logic
             )
             .Init("HUDL Phantom God",
                 new State(
-                    new Follow(0.37, 15, 3),
-                    new Wander(0.37),
+                    new Prioritize(new Follow(0.77, 15, 3), new Wander(0.23)),
                     new Shoot(12, 1, projectileIndex: 0, coolDown: 200),
                     new Shoot(12, 1, projectileIndex: 1, coolDownOffset: 800, coolDown: 1200)
                     ),
@@ -342,19 +341,25 @@ namespace wServer.logic
             )
             .Init("HUDL Giant Bat",
                 new State(
-                    new Prioritize(
-                        new Follow(0.77, 12, 4),
-                        new Wander(0.5)
+                    new State("dash",
+                        new Prioritize(
+                            new Follow(1.49, 12, 1),
+                            new Wander(0.23)
+                            ),
+                        new TimedTransition(1200, "shuffle")
+                        ),
+                    new State("shuffle",
+                        new Wander(0.23),
+                        new TimedTransition(1200, "dash")
                         ),
                     new Shoot(10, 1, projectileIndex: 0, coolDown: 600),
-                    new Shoot(10, 10, 36, 1, coolDownOffset: 1800, coolDown: 3000)
+                    new Shoot(10, 10, 36, 1, coolDownOffset: 1800, coolDown: 9000)
                     ),
                 new ItemLoot("Potion of Wisdom", 0.05)
             )
             .Init("HUDL Construct Colossus",
                 new State(
-                    new Follow(0.41, 12, 4),
-                    new Wander(0.2),
+                    new Prioritize(new Follow(0.41, 12, 4), new Wander(0.05)),
                     new Shoot(12, 3, 15, 0, coolDown: 1000),
                     new Shoot(12, 16, 22.5, 1, coolDownOffset: 600, coolDown: 1800)
                     ),
@@ -378,8 +383,11 @@ namespace wServer.logic
             )
             .Init("HUDL Skeletal Magistrate",
                 new State(
-                    new StayCloseToSpawn(0.37, 5),
-                    new Wander(0.37),
+                    new Prioritize(
+                        new StayBack(0.59, 6),
+                        new StayCloseToSpawn(0.23, 5),
+                        new Wander(0.23)
+                        ),
                     new Shoot(25, 10, 36, 1, fixedAngle: 270 + 162, coolDownOffset: 1, coolDown: 4400),
                     new Shoot(25, 10, 36, 2, fixedAngle: 288 + 162, coolDownOffset: 200, coolDown: 4400),
                     new Shoot(12, 1, projectileIndex: 0, coolDown: 400)
@@ -388,8 +396,7 @@ namespace wServer.logic
             )
             .Init("HUDL Brown Slime",
                 new State(
-                    new Follow(0.29, 12, 5),
-                    new Wander(0.2),
+                    new Prioritize(new StayCloseToSpawn(0.23, 6), new Wander(0.23)),
                     new Shoot(12, 3, 9, 0, coolDown: 1000),
                     new Shoot(12, 2, 50, 1, coolDown: 2000),
                     new SpawnOnDeath("Lair Big Brown Slime", 1.0, 3)
@@ -462,4 +469,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026

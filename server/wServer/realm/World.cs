@@ -44,6 +44,7 @@ namespace wServer.realm
         internal readonly ConcurrentDictionary<int, int> SightBlockers = new ConcurrentDictionary<int, int>();
         public int SightRadius = 15;
         public const int ExtendedSightRadius = 25;
+        public const int MaxViewRadius = 38;
         public const int ActiveRadius = 30;
         protected virtual float ActiveReach { get { return ActiveRadius; } }
         private const int LargeWorld = 1024;
@@ -211,6 +212,15 @@ namespace wServer.realm
             }, null);
         }
 
+        internal bool AwaitsLogin()
+        {
+            var m = Manager;
+            if (m == null) return false;
+            foreach (var c in m.Clients.Values)
+                if (c.targetInstance == this && c.Player == null && c.Stage != ProtocalStage.Disconnected) return true;
+            return false;
+        }
+
         public void SetRemovalMS(int ms)
         {
             RemovalMS = ms;
@@ -318,7 +328,7 @@ namespace wServer.realm
                 else
                     (entity as Player).PvP = false;
                 if (entity.Owner.Petless)
-                    (entity as Player).SendInfo("This dungeon does not allow Pet. Enjoy!");
+                    (entity as Player).Client.SendPacket(new TypedNotificationPacket { Type = NoticeType.Error, Text = "Pets are not allowed in the current map." });
                 log.InfoFormat("Entered: {0} ({1} players here)", (entity as Player).Client.Describe(), Players.Count);
             }
             else if (entity is Pet)
@@ -614,6 +624,7 @@ namespace wServer.realm
                     }
                     WorldTimer timer = new WorldTimer(RemovalMS, (w, t) =>
                     {
+                        if (w.AwaitsLogin()) { w.isDisposing = false; return; }
                         manager.RemoveWorld(w);
                     });
                     Timers.Add(timer);
@@ -823,4 +834,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 3:31 PM EST December 19th, 2026
