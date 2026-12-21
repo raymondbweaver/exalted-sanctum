@@ -262,19 +262,18 @@ namespace wServer.realm
         private byte[,] activeMark;
         private readonly List<int> marked = new List<int>();
 
-        private float NearestSq(float x, float y, float range)
+        private bool AnyWithinSq(float x, float y, float range, float sq)
         {
-            float best = float.MaxValue;
             int xl = Math.Max(0, (int) (x - range)/CHUNK_SIZE), xh = Math.Min(cW - 1, (int) (x + range)/CHUNK_SIZE);
             int yl = Math.Max(0, (int) (y - range)/CHUNK_SIZE), yh = Math.Min(cH - 1, (int) (y + range)/CHUNK_SIZE);
             for (int cy = yl; cy <= yh; cy++)
                 for (int cx = xl; cx <= xh; cx++)
                     for (CollisionNode<T> node = chunks[cx, cy]; node != null; node = node.Next)
                     {
-                        float dx = node.Parent.X - x, dy = node.Parent.Y - y, d = dx*dx + dy*dy;
-                        if (d < best) best = d;
+                        float dx = node.Parent.X - x, dy = node.Parent.Y - y;
+                        if (dx*dx + dy*dy <= sq) return true;
                     }
-            return best;
+            return false;
         }
 
         public int ChunksWide { get { return cW; } }
@@ -297,7 +296,20 @@ namespace wServer.realm
             return false;
         }
 
-        public void CollectActive(CollisionMap<T> from, List<T> inner, List<T> outer, float nearRange, float farRange)
+        public struct ViewReach { public float X, Y, R; }
+        private const byte VIEW_ONLY = 4;
+
+        private static bool InAnyView(List<ViewReach> views, float x, float y)
+        {
+            for (int i = 0; i < views.Count; i++)
+            {
+                float dx = x - views[i].X, dy = y - views[i].Y, r = views[i].R;
+                if (dx*dx + dy*dy <= r*r) return true;
+            }
+            return false;
+        }
+
+        public void CollectActive(CollisionMap<T> from, List<T> inner, List<T> outer, float nearRange, float farRange, List<ViewReach> views = null)
         {
             if (from.w != w || from.h != h)
                 throw new ArgumentException("from");
@@ -319,6 +331,16 @@ namespace wServer.realm
                             if (activeMark[xx, yy] < level) activeMark[xx, yy] = level;
                         }
                 }
+            bool anyView = views != null && views.Count > 0;
+            if (anyView)
+                foreach (var v in views)
+                {
+                    int xl = Math.Max(0, (int) ((v.X - v.R)/CHUNK_SIZE)), xh = Math.Min(cW - 1, (int) ((v.X + v.R)/CHUNK_SIZE));
+                    int yl = Math.Max(0, (int) ((v.Y - v.R)/CHUNK_SIZE)), yh = Math.Min(cH - 1, (int) ((v.Y + v.R)/CHUNK_SIZE));
+                    for (int yy = yl; yy <= yh; yy++)
+                        for (int xx = xl; xx <= xh; xx++)
+                            if (activeMark[xx, yy] == 0) { marked.Add(yy * cW + xx); activeMark[xx, yy] = VIEW_ONLY; }
+                }
             marked.Sort();
 
             float nearSq = nearRange*nearRange, farSq = farRange*farRange, range = Math.Max(nearRange, farRange);
@@ -327,10 +349,18 @@ namespace wServer.realm
                 int x = k % cW, y = k / cW;
                 byte level = activeMark[x, y];
                 CollisionNode<T> node = chunks[x, y];
+                if (level == VIEW_ONLY)
+                {
+                    for (; node != null; node = node.Next)
+                        if (InAnyView(views, node.Parent.X, node.Parent.Y)) inner.Add((T) node.Parent);
+                    continue;
+                }
+                float bandSq = level == 2 ? Math.Max(nearSq, farSq) : nearSq;
+                float band = level == 2 ? range : nearRange;
                 while (node != null)
                 {
-                    float d = from.NearestSq(node.Parent.X, node.Parent.Y, range);
-                    (d <= nearSq || (level == 2 && d <= farSq) ? inner : outer).Add((T) node.Parent);
+                    bool full = from.AnyWithinSq(node.Parent.X, node.Parent.Y, band, bandSq) || (anyView && InAnyView(views, node.Parent.X, node.Parent.Y));
+                    (full ? inner : outer).Add((T) node.Parent);
                     node = node.Next;
                 }
             }
@@ -364,4 +394,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

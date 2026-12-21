@@ -38,16 +38,21 @@ namespace wServer.networking.handlers
             return false;
         }
 
-        private void Handle(Player player, RealmTime time, string text)
+        internal static bool PassesChatLimits(Player player, string text)
         {
-            if (player == null || player.Owner == null || string.IsNullOrEmpty(text)) return;
             bool chat = text[0] != '/' || CarriesChat(text);
             if (chat && (text.Length > MaxChatCharacters || HasControl(text)))
             {
                 player.Client.Disconnect(text.Length > MaxChatCharacters ? "chat line of " + text.Length + " characters (at most " + MaxChatCharacters + ")" : "chat line with a control character");
-                return;
+                return false;
             }
-            if (chat && !ChatLimits.TakeLine(player)) return;
+            return !chat || ChatLimits.TakeLine(player);
+        }
+
+        private void Handle(Player player, RealmTime time, string text)
+        {
+            if (player == null || player.Owner == null || string.IsNullOrEmpty(text)) return;
+            if (!PassesChatLimits(player, text)) return;
             if ((!player.Client.Account.NameChosen) && (text[0] != '/'))
             {
                 player.SendInfo("Only named accounts may use chat");
@@ -71,4 +76,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

@@ -40,8 +40,14 @@ networkDrainPackets:1000
 logicDrainMs:200
 databaseQueue:1000
 afterDatabase:256
+packetsPerSecond:1000
+logicQueue:20000
+connectionsPerAddress:32
 maxClient:100
 winterNexus:false
 winter:auto
+tutorialRequired:true
 schemaAhead:false
 parallelNewTick:true
+activationToView:true
+fineTickWait:true

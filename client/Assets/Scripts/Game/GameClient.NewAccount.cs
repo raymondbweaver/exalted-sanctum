@@ -69,7 +69,10 @@ namespace ExaltedSanctum.Game
                 "Megamoths are fierce yet endangered creatures that thrive near druidic energies",
                 "Warrior Bees have battled for freedom since the Legion coveted their honey",
                 "Using divine powers, the Commander-Lord Carosburg once ruled the whole world", "Something slumbers deep beneath the surface of the Realm",
-                "The Divine Beasts were the heralds of approaching disaster" } },
+                "The Divine Beasts were the heralds of approaching disaster",
+                "What burden must Esben bear to keep, far away from prying eyes?", "To get by, Craig's been taking side gigs, like snowball mazes",
+                "Guill seeks to reignite the spirit of guild adventurers", "The Tinkerer wants to retire, someone must take his place",
+                "The Legion Intelligence is always watching" } },
         };
 
         private static string[] TipsFor(string title)
@@ -91,4 +94,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

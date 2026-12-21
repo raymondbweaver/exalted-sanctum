@@ -66,6 +66,16 @@ namespace wServer.realm
 
         public static int ServerMs { get { return (int)serverClock.ElapsedMilliseconds; } }
 
+        public int QueuedActions
+        {
+            get
+            {
+                int depth = prompts.Count + arrivals.Count;
+                foreach (var i in pendings) depth += i.Count;
+                return depth;
+            }
+        }
+
         public void AddPendingAction(Action<RealmTime> callback)
         {
             AddPendingAction(callback, PendingPriority.Normal);
@@ -95,6 +105,9 @@ namespace wServer.realm
 
         private readonly ConcurrentQueue<Pending> prompts = new ConcurrentQueue<Pending>();
         private readonly AutoResetEvent promptWake = new AutoResetEvent(false);
+        private TickTimer fine;
+        private WaitHandle[] fineWait;
+        public static bool FineWait = true;
 
         public void AddPromptAction(Action<RealmTime> callback)
         {
@@ -168,6 +181,9 @@ namespace wServer.realm
             watch.Start();
             globalTime = new RealmTime();
             long dueAt = watch.ElapsedMilliseconds;
+            fine = FineWait ? TickTimer.Create() : null;
+            if (fine != null) fineWait = new WaitHandle[] { promptWake, fine };
+            log.InfoFormat("Wait between ticks: {0}", fine != null ? "high-resolution timer, 0.6 ms spin" : "1 ms timer, 2 ms spin");
             TickJitter.Start();
             long allocAt = TickJitter.Allocated();
             do
@@ -189,7 +205,7 @@ namespace wServer.realm
                 globalTime.thisTickCounts = 1;
                 globalTime.thisTickTimes = MsPT;
 
-                long preTick = Stopwatch.GetTimestamp();
+                long preTick = Stopwatch.GetTimestamp(), tickCycles0 = TickCpu.Cycles();
                 int depth = prompts.Count + arrivals.Count;
                 foreach (var i in pendings) depth += i.Count;
                 if (depth > networking.TransportLimits.LogicDepthMax) networking.TransportLimits.LogicDepthMax = depth;
@@ -214,6 +230,7 @@ namespace wServer.realm
                 Phase = "updates between ticks";
                 long allocReport = TickJitter.Allocated();
                 TickJitter.AllocWorlds += allocReport - allocWorlds;
+                perfTickCycles += TickCpu.Cycles() - tickCycles0;
                 RecordPerf(watch.ElapsedMilliseconds - worldsStartMS, watch.ElapsedMilliseconds - loopStartMS, late);
                 allocAt = TickJitter.Allocated();
                 TickJitter.AllocReport += allocAt - allocReport;
@@ -239,6 +256,7 @@ namespace wServer.realm
 
         private void WaitUntil(Stopwatch watch, long deadline)
         {
+            if (fine != null && WaitUntilFine(watch, deadline)) return;
             long remaining;
             while ((remaining = deadline - watch.ElapsedMilliseconds) > 2)
                 if (promptWake.WaitOne((int)(remaining - 2)))
@@ -249,6 +267,24 @@ namespace wServer.realm
                 }
             while (watch.ElapsedMilliseconds < deadline)
                 Thread.SpinWait(50);
+        }
+
+        private bool WaitUntilFine(Stopwatch watch, long deadline)
+        {
+            long due = deadline * Stopwatch.Frequency / 1000, remaining;
+            while ((remaining = due - TickTimer.SpinTicks - watch.ElapsedTicks) > 0)
+            {
+                if (!fine.Arm(remaining)) { fine = null; return false; }
+                if (WaitHandle.WaitAny(fineWait) == 0)
+                {
+                    long r0 = watch.ElapsedMilliseconds;
+                    RunPrompts();
+                    if (busyThisTick >= 0) busyThisTick += watch.ElapsedMilliseconds - r0;
+                }
+            }
+            while (watch.ElapsedTicks < due)
+                Thread.SpinWait(50);
+            return true;
         }
 
         private void UpdateWorlds()
@@ -274,6 +310,9 @@ namespace wServer.realm
         private int perfTicks, perfOverruns, perfCatchUpTicks;
         private long perfWorldsSum, perfWorldsMax, perfLoopMax;
         private int perfGc0, perfGc1, perfGc2;
+        private long perfCpu0 = -1, perfCycles0 = -1, perfAlloc0 = -1;
+        private long perfContention0;
+        private long perfTickCycles;
         private int perfUpdates; private long perfUpdatesSum, perfUpdatesMax;
 
         private readonly System.Collections.Generic.List<long> perfBusy = new System.Collections.Generic.List<long>();
@@ -312,7 +351,8 @@ namespace wServer.realm
                     log.InfoFormat("[perf] {0} Updates between ticks: avg {1:F1} ms, max {2} ms", perfUpdates, perfUpdatesSum / (double)perfUpdates, perfUpdatesMax);
                 log.InfoFormat("[perf] where the time goes (per tick): players+updates {0:F1} ms, enemies {1:F1} ms, projectiles {2:F1} ms for {3:F0} live projectiles", World.PerfPlayersMs * 1000.0 / System.Diagnostics.Stopwatch.Frequency / Math.Max(1, perfTicks), World.PerfEnemiesMs * 1000.0 / System.Diagnostics.Stopwatch.Frequency / Math.Max(1, perfTicks), World.PerfProjectilesMs * 1000.0 / System.Diagnostics.Stopwatch.Frequency / Math.Max(1, perfTicks), World.PerfProjectileCount / (double)Math.Max(1, perfTicks));
                 double f = 1000.0 / System.Diagnostics.Stopwatch.Frequency / Math.Max(1, perfTicks);
-                var top = World.PerfTypes.OrderByDescending(kv => kv.Value[0]).Take(8).Select(kv => string.Format("{0} {1:F2}ms ({2:F0} ticked)", kv.Key, kv.Value[0] * f, kv.Value[1] / (double) Math.Max(1, perfTicks)));
+                var top = World.PerfTypes.GroupBy(kv => World.PerfTypeName(kv.Key)).Select(g => new { Name = g.Key, Ticks = g.Sum(kv => kv.Value[0]), Count = g.Sum(kv => kv.Value[1]) })
+                    .OrderByDescending(t => t.Ticks).Take(8).Select(t => string.Format("{0} {1:F2}ms ({2:F0} ticked)", t.Name, t.Ticks * f, t.Count / (double) Math.Max(1, perfTicks)));
                 log.Info("[perf] costliest per tick: " + string.Join(", ", top));
                 if (perfBusy.Count > 0)
                 {
@@ -322,6 +362,14 @@ namespace wServer.realm
                         perfBusy.Average(), perfBusy[perfBusy.Count / 2], perfBusy[(perfBusy.Count * 95) / 100], perfBusy[perfBusy.Count - 1], MsPT, realms,
                         GC.GetTotalMemory(false) >> 20, Environment.WorkingSet >> 20);
                 }
+                long cpu1 = TickCpu.Time(), cyc1 = TickCpu.Cycles(), al1 = TickJitter.Allocated();
+                if (perfCpu0 >= 0 && cpu1 >= 0)
+                    log.InfoFormat("[perf] logic thread own CPU per tick (b54): {0:F3} ms, {1:F3} M cycles, allocated {2:F1} KB | {3} ticks | the ticks' work {4:F3} M cycles (no waits, no spin) | NewTick workers {5:F3} M cycles, {6:F1} KB | lock contentions (process) {7:F1}",
+                        (cpu1 - perfCpu0) / 10000.0 / Math.Max(1, perfTicks), (cyc1 - perfCycles0) / 1e6 / Math.Max(1, perfTicks),
+                        (al1 - perfAlloc0) / 1024.0 / Math.Max(1, perfTicks), perfTicks, perfTickCycles / 1e6 / Math.Max(1, perfTicks),
+                        Interlocked.Read(ref ParallelNewTick.WorkerCycles) / 1e6 / Math.Max(1, perfTicks), Interlocked.Read(ref ParallelNewTick.WorkerAlloc) / 1024.0 / Math.Max(1, perfTicks),
+                        (Monitor.LockContentionCount - perfContention0) / (double) Math.Max(1, perfTicks));
+                Interlocked.Exchange(ref ParallelNewTick.WorkerCycles, 0); Interlocked.Exchange(ref ParallelNewTick.WorkerAlloc, 0);
                 log.Info("[perf] world ticks per tick: " + string.Join(", ", perfWorldTicks.OrderByDescending(kv => kv.Value).Take(6)
                     .Select(kv => string.Format("{0}({1}) {2:F2}ms", kv.Key.Name, kv.Key.Id, kv.Value * f))));
                 log.Info(networking.TransportLimits.Report(networking.TlsFront.HandshakesInProgress));
@@ -341,6 +389,7 @@ namespace wServer.realm
             perfWorldsSum = perfWorldsMax = perfLoopMax = 0;
             perfUpdates = 0; perfUpdatesSum = perfUpdatesMax = 0;
             perfGc0 = g0; perfGc1 = g1; perfGc2 = g2;
+            perfCpu0 = TickCpu.Time(); perfCycles0 = TickCpu.Cycles(); perfAlloc0 = TickJitter.Allocated(); perfTickCycles = 0; perfContention0 = Monitor.LockContentionCount;
             World.TickedEntities = 0;
         }
 
@@ -368,4 +417,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

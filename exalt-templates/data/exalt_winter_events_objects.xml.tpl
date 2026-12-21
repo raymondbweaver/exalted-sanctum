@@ -129,5 +129,20 @@
       <DamageBasedXP />
       <Labels>ENEMY,MINIBOSS,BOSSFIGHT,QUEST,STASISIMMUNE,TRACKLOOT,CONSTRUCT,GOD</Labels>
     </Object>
+  <Object id="RSM Snowman Body Generator" type="0xb3fa">
+    <Class>Character</Class>
+    <AnimatedTexture>
+      <File>exaltChars16x16rEncounters</File>
+      <Index>136</Index>
+    </AnimatedTexture>
+    <Size>-1</Size>
+    <Color>0xA2F3F5</Color>
+    <Enemy />
+    <Invincible />
+    <Terrain>EternalFrost</Terrain>
+    <SpawnProb>0.08</SpawnProb>
+    <PerRealmMax>1</PerRealmMax>
+    <Labels>ENEMY,MINION</Labels>
+  </Object>
 </Objects>
-<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->
+<!-- Last modified by raymond at 2:02 AM EST December 21st, 2026 -->

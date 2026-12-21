@@ -125,7 +125,7 @@ namespace wServer.realm.worlds
                 kinds.Add(new KeyValuePair<ushort, double>(type, upto));
             }
             if (kinds.Count == 0) return 0;
-            var rng = new Random(Environment.TickCount ^ (world.Id * 7919) ^ Guid.NewGuid().GetHashCode());
+            var rng = logic.Behavior.Random;
             int placed = 0;
             for (int y = w.y; y < Math.Min(world.Map.Height, w.y + w.height); y++)
                 for (int x = w.x; x < Math.Min(world.Map.Width, w.x + w.width); x++)
@@ -184,4 +184,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

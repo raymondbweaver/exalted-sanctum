@@ -48,6 +48,7 @@ namespace wServer.networking.handlers
                     if (renaming)
                         acc.Credits = db.UpdateCredit(acc, -RenameCredits);
                     acc.Name = name;
+                    acc.NameChosen = true;
                     return null;
                 }
             }, (failure, error) =>
@@ -82,4 +83,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

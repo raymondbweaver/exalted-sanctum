@@ -18,20 +18,25 @@ namespace db
 
     public partial class Database
     {
-        private static bool dustTable;
+        private static volatile bool dustTable;
+        private static readonly object dustTableLock = new object();
 
         public void EnsureDustTable()
         {
             if (dustTable) return;
-            using (var cmd = CreateQuery())
+            lock (dustTableLock)
             {
-                cmd.CommandText = "CREATE TABLE IF NOT EXISTS dust (accId INT NOT NULL PRIMARY KEY, dust VARCHAR(64) NOT NULL DEFAULT '0,0,0', " +
-                                  "capBonus VARCHAR(64) NOT NULL DEFAULT '0,0,0') ENGINE=InnoDB DEFAULT CHARSET=utf8;";
-                cmd.ExecuteNonQuery();
-                cmd.CommandText = "ALTER TABLE dust ADD COLUMN IF NOT EXISTS tutorial TINYINT NOT NULL DEFAULT 0;";
-                cmd.ExecuteNonQuery();
+                if (dustTable) return;
+                using (var cmd = CreateQuery())
+                {
+                    cmd.CommandText = "CREATE TABLE IF NOT EXISTS dust (accId INT NOT NULL PRIMARY KEY, dust VARCHAR(64) NOT NULL DEFAULT '0,0,0', " +
+                                      "capBonus VARCHAR(64) NOT NULL DEFAULT '0,0,0') ENGINE=InnoDB DEFAULT CHARSET=utf8;";
+                    cmd.ExecuteNonQuery();
+                    cmd.CommandText = "ALTER TABLE dust ADD COLUMN IF NOT EXISTS tutorial TINYINT NOT NULL DEFAULT 0;";
+                    cmd.ExecuteNonQuery();
+                }
+                dustTable = true;
             }
-            dustTable = true;
         }
 
         public DustState ReadDust(int accId)
@@ -75,4 +80,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

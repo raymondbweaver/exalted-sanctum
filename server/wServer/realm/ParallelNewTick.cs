@@ -25,15 +25,26 @@ namespace wServer.realm
             return On && Threads > 1 && w.PlayerCount >= MinPlayers;
         }
 
+        internal static long WorkerCycles, WorkerAlloc;
+        private static int logicThread;
+
         private static void BuildOne(Player p)
         {
+            bool worker = Environment.CurrentManagedThreadId != logicThread;
+            long c0 = worker ? TickCpu.Cycles() : 0, a0 = worker ? TickJitter.Allocated() : 0;
             try { p.BuildDueNewTick(); }
             catch (Exception e) { RepeatedErrors.Error(log, "parallel NewTick|" + e.GetType().Name + "|" + e.Message, "Building a NewTick failed for " + p.Name, e); }
+            if (worker)
+            {
+                System.Threading.Interlocked.Add(ref WorkerCycles, TickCpu.Cycles() - c0);
+                System.Threading.Interlocked.Add(ref WorkerAlloc, TickJitter.Allocated() - a0);
+            }
         }
 
         public static void Run(World w)
         {
             due.Clear();
+            logicThread = Environment.CurrentManagedThreadId;
             foreach (var kv in w.Players) due.Add(kv.Value);
             long t0 = Stopwatch.GetTimestamp(), a0 = TickJitter.Allocated();
             Entity.ParallelStats = true;
@@ -57,4 +68,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

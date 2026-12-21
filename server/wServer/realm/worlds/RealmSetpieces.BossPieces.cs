@@ -20,7 +20,7 @@ namespace wServer.realm.worlds
         private static BossPieceTable LoadBossPieces(string mapName)
         {
             string path = Path.Combine(MapStore.Folder, Path.GetFileNameWithoutExtension(mapName) + ".bosspieces.json");
-            return File.Exists(path) ? JsonConvert.DeserializeObject<BossPieceTable>(File.ReadAllText(path)) : null;
+            return File.Exists(path) ? JsonConvert.DeserializeObject<BossPieceTable>(File.ReadAllText(path), SharedRows.Settings()) : null;
         }
 
         private static void AddBossPieces(PrefabTable t, string mapName)
@@ -41,4 +41,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

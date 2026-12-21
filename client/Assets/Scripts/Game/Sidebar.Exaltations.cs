@@ -62,9 +62,9 @@ namespace ExaltedSanctum.Game
             int armor = slots.Length > 2 ? slots[2] : 0, weapon = slots.Length > 0 ? slots[0] : 0;
             n.Class = me.Info != null ? me.Info.Id : "Class";
             n.ClassType = me.Info != null ? me.Info.Type : 0; n.ArmorSlot = armor; n.WeaponSlot = weapon;
-            n.ArmorGroup = armor == 14 ? "Robes" : Exaltation.ArmorName(armor);
+            n.ArmorGroup = Exaltation.ArmorGroup(armor);
             n.ArmorClasses = armor == 14 ? "Robe-armored" : Exaltation.ArmorName(armor);
-            n.WeaponGroup = weapon == 17 ? "Staves" : Exaltation.WeaponName(weapon);
+            n.WeaponGroup = Exaltation.WeaponGroup(weapon);
             n.WeaponClasses = weapon == 17 ? "Stave" : Exaltation.WeaponName(weapon);
             return n;
         }
@@ -444,4 +444,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

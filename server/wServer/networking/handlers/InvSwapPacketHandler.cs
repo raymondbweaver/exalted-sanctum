@@ -262,7 +262,11 @@ namespace wServer.networking.handlers
             Client client)
         {
             if (con2 is Container)
-                return true;
+            {
+                if (!(con1 is Player) || con1.AuditItem(item2, packet.Obj1.SlotId)) return true;
+                log4net.LogManager.GetLogger(typeof(InvSwapPacketHandler)).WarnFormat("{0}: {1} from a container into equipment slot {2} failed the item audit", client.Describe(), item2.ObjectId, packet.Obj1.SlotId);
+                return false;
+            }
 
             bool ret = false;
 
@@ -306,4 +310,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

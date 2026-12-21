@@ -24,6 +24,8 @@ namespace wServer.realm.worlds
 
         internal double Speed = 1;
 
+        internal double LungeChance = logic.behaviors.KswStemwalkerLunge.Chance;
+
         public KogboldSteamworks()
         {
             Name = "Kogbold Steamworks";
@@ -47,15 +49,15 @@ namespace wServer.realm.worlds
             LoadMap(laid);
             KeepFloorBase();
             ushort gate = Manager.GameData.IdToObjectType["KSW Locked Wall 1"];
-            for (int y = GateTop; y <= GateBottom; y++) PutObject(GateX, y, gate);
+            for (int y = GateTop; y <= GateBottom; y++) BossObject(GateX, y, gate);
             foreach (var line in Spawns) AddSpawn(line, 0);
             foreach (var line in SoloSpawns) AddSpawn(line, 1);
             foreach (var line in A1Spawns) AddSpawn(line, 2);
             foreach (var line in A2Spawns) AddSpawn(line, 3);
             SetAims();
             cowardice = Add("Tomb Portal of Cowardice", SpawnX, SpawnY);
-            machine = Add("KSW Kogbold Flying Machine", MachineX, MachineY);
-            controller = Add("KSW Boss Controller", CoreX, CoreY);
+            machine = BossAdd("KSW Kogbold Flying Machine", MachineX, MachineY);
+            controller = BossAdd("KSW Boss Controller", CoreX, CoreY);
             FindVents();
             FindWaves();
         }
@@ -106,7 +108,7 @@ namespace wServer.realm.worlds
 
         internal bool AnyPlayerInArena()
         {
-            return Players.Values.Any(p => p.Owner == this && Inside(p, ArenaLeft, ArenaTop, ArenaRight, ArenaBottom));
+            return Players.Values.Any(p => p.Owner == this && InBoss(p, ArenaLeft, ArenaTop, ArenaRight, ArenaBottom));
         }
 
         public override void Tick(RealmTime time)
@@ -133,7 +135,7 @@ namespace wServer.realm.worlds
                 bool fighting = machine != null && machine.Owner == this || core != null && !finished;
                 if (!fighting) return base.ActiveReach;
                 foreach (var p in Players.Values)
-                    if (p.Owner == this && Inside(p, ArenaLeft, ArenaTop, (int)MachineRight, ArenaBottom)) return BossBand;
+                    if (p.Owner == this && InBoss(p, ArenaLeft, ArenaTop, (int)MachineRight, ArenaBottom)) return BossBand;
                 return base.ActiveReach;
             }
         }
@@ -388,7 +390,10 @@ namespace wServer.realm.worlds
 
         internal string Reach()
         {
-            bool machineShut = Flood(false, MachineX, MachineY), coreShut = Flood(false, CoreX, CoreY), coreOpen = Flood(true, CoreX, CoreY);
+            float mx = MachineX, my = MachineY, cx = CoreX, cy = CoreY;
+            ToWorld(ref mx, ref my);
+            ToWorld(ref cx, ref cy);
+            bool machineShut = Flood(false, mx, my), coreShut = Flood(false, cx, cy), coreOpen = Flood(true, cx, cy);
             return (machineShut ? "machine" : "!machine") + "," + (coreShut ? "core-shut" : "!core-shut") + "," + (coreOpen ? "core" : "!core");
         }
 
@@ -447,12 +452,14 @@ namespace wServer.realm.worlds
                 GateOpen = true;
                 for (int y = GateTop; y <= GateBottom; y++)
                 {
-                    var open = Map[GateX, y].Clone();
+                    int gx = GateX, gy = y;
+                    TileToWorld(ref gx, ref gy);
+                    var open = Map[gx, gy].Clone();
                     open.ObjType = 0;
-                    Map[GateX, y] = open;
+                    Map[gx, gy] = open;
                 }
             }
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

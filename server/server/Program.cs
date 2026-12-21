@@ -26,6 +26,16 @@ namespace server
             catch (Exception) { return "?"; }
         }
 
+        private static void CompactBeforeListening()
+        {
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+            long before = GC.GetTotalMemory(false);
+            System.Runtime.GCSettings.LargeObjectHeapCompactionMode = System.Runtime.GCLargeObjectHeapCompactionMode.CompactOnce;
+            GC.Collect(2, GCCollectionMode.Forced, true, true);
+            log.InfoFormat("Compacted the heap after the game data's load from {0} to {1} MB in {2} ms.",
+                before >> 20, GC.GetTotalMemory(false) >> 20, watch.ElapsedMilliseconds);
+        }
+
         private static void Main(string[] args)
         {
             GlobalContext.Properties["LogName"] = "server";
@@ -48,6 +58,7 @@ namespace server
 
                 RequestHandler.LoadHandlers();
                 clientError.add.StartSweeps();
+                CompactBeforeListening();
 
                 listener = new HttpListener();
                 var bindHost = Settings.GetValue<string>("bindHost", "+");
@@ -130,4 +141,4 @@ namespace server
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

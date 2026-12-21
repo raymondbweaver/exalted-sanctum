@@ -43,6 +43,19 @@ function InputStamp {
     return "files=$($files.Count) bytes=$bytes ticks=$ticks test=$([bool]$env:EXALTEDSANCTUM_TEST_SERVER)"
 }
 $stampFile = Join-Path $rel '.build-stamp'
+$startFile = Join-Path $rel '.build-start'
+if (Test-Path -LiteralPath $startFile) {
+    $prevTicks = 0L
+    if ([long]::TryParse(([IO.File]::ReadAllText($startFile).Trim()), [ref]$prevTicks)) {
+        $prev = [DateTime]::new($prevTicks, [DateTimeKind]::Utc)
+        foreach ($d in $s, "$root\platform") {
+            Get-ChildItem -LiteralPath $d -Recurse -File -Force -ErrorAction SilentlyContinue |
+                Where-Object { $_.Extension -in '.cs', '.csproj', '.props', '.targets', '.resx' -and $_.FullName -notmatch '\\(bin|obj)\\' -and $_.LastWriteTimeUtc -gt $prev } |
+                ForEach-Object { $_.LastWriteTimeUtc = [DateTime]::UtcNow }
+        }
+    }
+}
+$buildStart = [DateTime]::UtcNow
 $stamp = InputStamp
 $outputs = 'server.exe', 'wServer.exe', 'ExaltedSanctumService.exe', 'start.ps1', 'platform\Platform.Api.dll'
 if (-not $Force -and (Test-Path -LiteralPath $stampFile) -and ([IO.File]::ReadAllText($stampFile).Trim() -eq $stamp) -and
@@ -81,5 +94,6 @@ $global:LASTEXITCODE = 0
 Copy-Item "$s\deploy\*" $rel -Force
 Copy-Item "$root\VERSION" $rel -Force
 [IO.File]::WriteAllText($stampFile, $stamp)
+[IO.File]::WriteAllText($startFile, $buildStart.Ticks.ToString())
 Write-Host ("Built to $rel (servers, platform, site, maps, start.ps1 and stop.ps1) in {0:0} s{1}; {2} warnings, log: {3}" -f $sw.Elapsed.TotalSeconds, $(if ($env:EXALTEDSANCTUM_TEST_SERVER) { ', the TEST build' } else { '' }), $warnings, $log)
-# Last modified by raymond at 3:31 PM EST December 19th, 2026
+# Last modified by raymond at 2:02 AM EST December 21st, 2026

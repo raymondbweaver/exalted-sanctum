@@ -142,7 +142,7 @@
     <Missing>Mythical ST Shard</Missing>
     <Missing>Mystery ST Shard</Missing>
   </Chest>
-  <Chest id="Advanced Ability Selection Chest" kind="choose" wiki="advanced-ability-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor (#1331, #1299); abilities by the same rule, not captured">
+  <Chest id="Advanced Ability Selection Chest" kind="choose" wiki="advanced-ability-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor; abilities by the same rule, not captured">
     <Item>Cloak of Endless Twilight (SB)</Item>
     <Item>Golden Quiver (SB)</Item>
     <Item>Magic Nova Spell (SB)</Item>
@@ -163,7 +163,7 @@
     <Item>Serpentine Sheath (SB)</Item>
     <Item>Sigil of the Boar (SB)</Item>
   </Chest>
-  <Chest id="Advanced Armor Selection Chest" kind="choose" wiki="advanced-armor-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor (#1331, #1299)">
+  <Chest id="Advanced Armor Selection Chest" kind="choose" wiki="advanced-armor-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor">
     <Item>Hydra Skin Armor (SB)</Item>
     <Item>Robe of the Grand Sorcerer (SB)</Item>
     <Item>Acropolis Armor (SB)</Item>
@@ -171,7 +171,7 @@
   <Chest id="Advanced Ring Chest" kind="random" wiki="advanced-ring-chest" odds="unknown">
     <Item>Ring of Exalted Health (SB)</Item>
   </Chest>
-  <Chest id="Advanced Weapon Selection Chest" kind="choose" wiki="advanced-weapon-selection-chest" source="choicechestopening capture, 19 November 2026 (#1331)">
+  <Chest id="Advanced Weapon Selection Chest" kind="choose" wiki="advanced-weapon-selection-chest" source="choicechestopening capture, 19 November 2026">
     <Item>Dagger of Foul Malevolence (SB)</Item>
     <Item>Bow of Covert Havens (SB)</Item>
     <Item>Staff of the Cosmic Whole (SB)</Item>
@@ -270,7 +270,7 @@
     <Item>April Fools Summoner Skin</Item>
     <Item>April Fools Kensei Skin</Item>
   </Chest>
-  <Chest id="Beginner Ability Selection Chest" kind="choose" wiki="beginner-ability-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor (#1331, #1299); abilities by the same rule, not captured">
+  <Chest id="Beginner Ability Selection Chest" kind="choose" wiki="beginner-ability-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor; abilities by the same rule, not captured">
     <Item>Cloak of the Night Thief (SB)</Item>
     <Item>Elvencraft Quiver (SB)</Item>
     <Item>Scorching Blast Spell (SB)</Item>
@@ -291,7 +291,7 @@
     <Item>Haze Sheath (SB)</Item>
     <Item>Sigil of the Fox (SB)</Item>
   </Chest>
-  <Chest id="Beginner Armor Selection Chest" kind="choose" wiki="beginner-armor-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor (#1331, #1299)">
+  <Chest id="Beginner Armor Selection Chest" kind="choose" wiki="beginner-armor-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor">
     <Item>Roc Leather Armor (SB)</Item>
     <Item>Robe of the Shadow Magus (SB)</Item>
     <Item>Desolation Armor (SB)</Item>
@@ -299,7 +299,7 @@
   <Chest id="Beginner Ring Chest" kind="random" wiki="beginner-ring-chest" odds="unknown">
     <Item>Ring of Superior Health (SB)</Item>
   </Chest>
-  <Chest id="Beginner Weapon Selection Chest" kind="choose" wiki="beginner-weapon-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor (#1331, #1299); no alternate weapon has an (SB) copy, and the captured chest had none">
+  <Chest id="Beginner Weapon Selection Chest" kind="choose" wiki="beginner-weapon-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor; no alternate weapon has an (SB) copy, and the captured chest had none">
     <Item>Ragetalon Dagger (SB)</Item>
     <Item>Verdant Bow (SB)</Item>
     <Item>Staff of Necrotic Arcana (SB)</Item>
@@ -626,7 +626,7 @@
     <Item>Shatters Key</Item>
     <Item>Advanced Nest Key</Item>
   </Chest>
-  <Chest id="Expert Ability Selection Chest" kind="choose" wiki="expert-ability-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor (#1331, #1299); abilities by the same rule, not captured">
+  <Chest id="Expert Ability Selection Chest" kind="choose" wiki="expert-ability-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor; abilities by the same rule, not captured">
     <Item>Cloak of Ghostly Concealment (SB)</Item>
     <Item>Quiver of Elvish Mastery (SB)</Item>
     <Item>Elemental Detonation Spell (SB)</Item>
@@ -647,7 +647,7 @@
     <Item>Great Shinobi Sheath (SB)</Item>
     <Item>Sigil of the Horse (SB)</Item>
   </Chest>
-  <Chest id="Expert Armor Selection Chest" kind="choose" wiki="expert-armor-selection-chest" source="choicechestopening capture, 19 November 2026 (#1331)">
+  <Chest id="Expert Armor Selection Chest" kind="choose" wiki="expert-armor-selection-chest" source="choicechestopening capture, 19 November 2026">
     <Item>Wyrmhide Armor (SB)</Item>
     <Item>Robe of the Star Mother (SB)</Item>
     <Item>Dominion Armor (SB)</Item>
@@ -655,7 +655,7 @@
   <Chest id="Expert Ring Chest" kind="choose" wiki="expert-ring-chest" source="lotsofuistuff capture, 19 November 2026: ChestContents kind 2 (choose), one row">
     <Item>Ring of Unbound Health (SB)</Item>
   </Chest>
-  <Chest id="Expert Weapon Selection Chest" kind="choose" wiki="expert-weapon-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor (#1331, #1299); no alternate weapon has an (SB) copy, and the captured chest had none">
+  <Chest id="Expert Weapon Selection Chest" kind="choose" wiki="expert-weapon-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor; no alternate weapon has an (SB) copy, and the captured chest had none">
     <Item>Dagger of Sinister Deeds (SB)</Item>
     <Item>Bow of Mystical Energy (SB)</Item>
     <Item>Staff of the Vital Unity (SB)</Item>
@@ -1746,7 +1746,7 @@
     <Item>Red Dust Philosophers Geode</Item>
     <Item>Purple Dust Philosophers Geode</Item>
   </Chest>
-  <Chest id="Intermediate Ability Selection Chest" kind="choose" wiki="intermediate-ability-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor (#1331, #1299); abilities by the same rule, not captured">
+  <Chest id="Intermediate Ability Selection Chest" kind="choose" wiki="intermediate-ability-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor; abilities by the same rule, not captured">
     <Item>Cloak of the Red Agent (SB)</Item>
     <Item>Magesteel Quiver (SB)</Item>
     <Item>Destruction Sphere Spell (SB)</Item>
@@ -1767,15 +1767,15 @@
     <Item>Ichor Sheath (SB)</Item>
     <Item>Sigil of the Wolf (SB)</Item>
   </Chest>
-  <Chest id="Intermediate Armor Selection Chest" kind="choose" wiki="intermediate-armor-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor (#1331, #1299)">
+  <Chest id="Intermediate Armor Selection Chest" kind="choose" wiki="intermediate-armor-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor">
     <Item>Griffon Hide Armor (SB)</Item>
     <Item>Robe of the Elder Warlock (SB)</Item>
     <Item>Abyssal Armor (SB)</Item>
   </Chest>
-  <Chest id="Intermediate Ring Chest" kind="choose" wiki="intermediate-ring-chest" source="choicechestwithonechoice capture, 19 November 2026 (#1331)">
+  <Chest id="Intermediate Ring Chest" kind="choose" wiki="intermediate-ring-chest" source="choicechestwithonechoice capture, 19 November 2026">
     <Item>Ring of Paramount Health (SB)</Item>
   </Chest>
-  <Chest id="Intermediate Weapon Selection Chest" kind="choose" wiki="intermediate-weapon-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor (#1331, #1299); no alternate weapon has an (SB) copy, and the captured chest had none">
+  <Chest id="Intermediate Weapon Selection Chest" kind="choose" wiki="intermediate-weapon-selection-chest" source="tier group from our data (Exalt's Tier and SlotType, the (SB) copies, by object type) as the choicechestopening capture showed for Tier 12 Weapons and Tier 13 Armor; no alternate weapon has an (SB) copy, and the captured chest had none">
     <Item>Agateclaw Dagger (SB)</Item>
     <Item>Bow of Innocent Blood (SB)</Item>
     <Item>Staff of Astral Knowledge (SB)</Item>
@@ -1859,7 +1859,7 @@
     <Item>Fire Dragon Battle Armor Shiny</Item>
     <Item>Celestial Blade Shiny</Item>
   </Chest>
-  <Chest id="Legendary Mystery Key" kind="random" wiki="aspirant-exalted-mystery-key" odds="unknown" source="mysterykeyopening capture, 19 November 2026 (#1331)">
+  <Chest id="Legendary Mystery Key" kind="random" wiki="aspirant-exalted-mystery-key" odds="unknown" source="mysterykeyopening capture, 19 November 2026">
     <Item>The Nest Key</Item>
     <Item>Fungal Cavern Key</Item>
     <Item>Lost Halls Key</Item>
@@ -3347,4 +3347,4 @@
     <Item>Agents of Oryx Shard x1</Item>
   </Chest>
 </ChestContents>
-<!-- Last modified by raymond at 1:10 AM EST December 14th, 2026 -->
+<!-- Last modified by raymond at 2:02 AM EST December 21st, 2026 -->

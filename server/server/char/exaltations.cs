@@ -13,10 +13,11 @@ namespace server.@char
                 if (account == null) { WriteError("Please sign in again."); return; }
                 var xml = new System.Text.StringBuilder("<Exaltations>");
                 foreach (var kv in db.ReadExaltationLevels(account.AccountId))
-                    xml.Append("<Class type=\"" + kv.Key + "\">" + string.Join(",", kv.Value) + "</Class>");
+                    xml.Append("<Class type=\"" + kv.Key + "\" completions=\"" + string.Join(",", db.ReadExaltations(account.AccountId, kv.Key).Completions) + "\">"
+                        + string.Join(",", kv.Value) + "</Class>");
                 Write(xml.Append("</Exaltations>").ToString());
             }
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

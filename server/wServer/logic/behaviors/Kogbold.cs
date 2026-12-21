@@ -125,19 +125,21 @@ namespace wServer.logic.behaviors
         {
             var b = state as Burst ?? new Burst();
             state = b;
-            var p = host.GetNearestEntity(9, null) as Player;
+            var p = host.GetNearestEntity(12, null) as Player;
             if (b.Clock < 0)
             {
                 if (p == null) return;
                 b.Clock = 0;
                 b.Slot = -1;
                 b.Aim = Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
+                var w = host.Owner as KogboldSteamworks;
+                if (Random.NextDouble() < (w != null ? w.LungeChance : KswStemwalkerLunge.Chance)) KswStemwalkerLunge.Begin(host, p);
             }
             b.Clock += time.thisTickTimes;
             if (b.Clock >= 6100) { b.Clock = -1; return; }
-            if (b.Clock > 2600)
+            if (b.Clock > 3000)
             {
-                long beat = (long)((b.Clock - 2600) / 400);
+                long beat = (long)((b.Clock - 3000) / 400);
                 if (beat != b.Beat && b.Clock <= 5800)
                 {
                     b.Beat = beat;
@@ -146,13 +148,89 @@ namespace wServer.logic.behaviors
                 return;
             }
             b.Beat = -1;
-            if (b.Clock > 2400) return;
-            long slot = (long)(b.Clock / 200);
+            if (b.Clock < KswStemwalkerLunge.Ms || b.Clock > 2800) return;
+            long slot = (long)((b.Clock - KswStemwalkerLunge.Ms) / 200);
             if (slot == b.Slot) return;
+            if (b.Slot < 0 && p != null) b.Aim = Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
             b.Slot = slot;
             LibraryShots.Fire(host, 0, host.X, host.Y, b.Aim + 25, time, 1, 0);
             LibraryShots.Fire(host, 1, host.X, host.Y, b.Aim - 25, time, 1, 0);
             if (slot % 2 == 0) LibraryShots.Fire(host, 4, host.X, host.Y, b.Aim + 180, time, 6, 30);
+        }
+    }
+
+    internal class KswStemwalkerLunge : CycleBehavior
+    {
+        internal const double Chance = 0.45, Speed = 10.5, StopAt = 2.5;
+        internal const int Ms = 400;
+        private const string Key = "KswLunge";
+
+        private sealed class Lunge { public double Dx, Dy, Left, X0, Y0, From; public bool Blocked; public Entity Target; }
+
+        internal static void Begin(Entity host, Entity target)
+        {
+            double dx = target.X - host.X, dy = target.Y - host.Y, d = Math.Sqrt(dx * dx + dy * dy);
+            if (d <= StopAt)
+            {
+                Note(host, d.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + ":skip");
+                return;
+            }
+            host.StateStorage[Key] = new Lunge { Dx = dx / d, Dy = dy / d, Left = Ms, X0 = host.X, Y0 = host.Y, From = d, Target = target };
+        }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            Status = CycleStatus.NotStarted;
+            if (!host.StateStorage.TryGetValue(Key, out object o) || !(o is Lunge l)) return;
+            if (l.Left <= 0 || host.HasConditionEffect(ConditionEffects.Paralyzed))
+            {
+                End(host, l);
+                return;
+            }
+            double step = Speed * (host.HasConditionEffect(ConditionEffects.Slowed) ? 0.5 : 1) * Math.Min(time.thisTickTimes, l.Left) / 1000.0;
+            l.Left -= time.thisTickTimes;
+            double tx = l.Target.X - host.X, ty = l.Target.Y - host.Y;
+            step = Math.Min(step, tx * l.Dx + ty * l.Dy - StopAt);
+            if (l.Target.Owner != host.Owner || step <= 0)
+            {
+                End(host, l);
+                return;
+            }
+            float gx = host.X + (float)(l.Dx * step), gy = host.Y + (float)(l.Dy * step);
+            if (!host.ValidateAndMove(gx, gy) || Math.Abs(host.X - gx) > 0.001f || Math.Abs(host.Y - gy) > 0.001f) l.Blocked = true;
+            host.UpdateCount++;
+            Status = CycleStatus.InProgress;
+        }
+
+        private static void End(Entity host, Lunge l)
+        {
+            host.StateStorage.Remove(Key);
+            var c = System.Globalization.CultureInfo.InvariantCulture;
+            Note(host, l.From.ToString("0.0", c) + ":" + Math.Sqrt((host.X - l.X0) * (host.X - l.X0) + (host.Y - l.Y0) * (host.Y - l.Y0)).ToString("0.0", c) + ":" + (Ms - Math.Max(0, l.Left)).ToString("0", c) + (l.Blocked ? ":blocked" : ""));
+        }
+
+        private static void Note(Entity host, string what)
+        {
+        }
+
+        internal static bool Lunging(Entity host) { return host.StateStorage.ContainsKey(Key); }
+
+        internal sealed class Unless : Behavior
+        {
+            private readonly Behavior child;
+
+            public Unless(Behavior child) { this.child = child; }
+
+            protected internal override void Resolve(State parent) { child.Resolve(parent); }
+
+            protected override void OnStateEntry(Entity host, RealmTime time, ref object state) { child.OnStateEntry(host, time); }
+
+            protected override void OnStateExit(Entity host, RealmTime time, ref object state) { child.OnStateExit(host, time); }
+
+            protected override void TickCore(Entity host, RealmTime time, ref object state)
+            {
+                if (!Lunging(host)) child.Tick(host, time);
+            }
         }
     }
 
@@ -401,8 +479,8 @@ namespace wServer.logic.behaviors
             if (!r.Awake)
             {
                 KogboldSteamworks.Hold(host, ConditionEffectIndex.Invulnerable, true);
-                if (r.Entered < 0 && w.Players.Values.Any(q => q.Owner == w && q.X >= KogboldSteamworks.MachineLeft && q.X <= KogboldSteamworks.MachineRight &&
-                    q.Y >= KogboldSteamworks.MachineTop && q.Y <= KogboldSteamworks.MachineBottom))
+                if (r.Entered < 0 && w.Players.Values.Any(q => q.Owner == w && q.X >= w.RoomLeft && q.X <= w.RoomRight &&
+                    q.Y >= w.RoomTop && q.Y <= w.RoomBottom))
                     r.Entered = w.Clock;
                 if (r.Entered < 0) return;
                 if (!r.IntroSaid && w.Clock >= r.Entered + IntroMs)
@@ -434,7 +512,7 @@ namespace wServer.logic.behaviors
             KogboldSteamworks.Hold(host, ConditionEffectIndex.Invulnerable, w.Clock < r.GuardUntil);
             KogboldSteamworks.Hold(host, ConditionEffectIndex.Armored, r.Mode == 3 && r.Clock >= ArmorMs);
             int mode = r.Mode;
-            float cx = (KogboldSteamworks.MachineLeft + KogboldSteamworks.MachineRight) / 2, cy = (KogboldSteamworks.MachineTop + KogboldSteamworks.MachineBottom) / 2;
+            float cx = (w.RoomLeft + w.RoomRight) / 2, cy = (w.RoomTop + w.RoomBottom) / 2;
             double aim = p != null ? Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI : 0;
             long slot = (long)(r.Clock / 200);
             bool beat = slot != r.Slot;
@@ -452,8 +530,8 @@ namespace wServer.logic.behaviors
                 {
                     double v = 7.0 * dt / 1000, len = Math.Sqrt(r.Dx * r.Dx + r.Dy * r.Dy);
                     double nx = host.X + r.Dx / len * v, ny = host.Y + r.Dy / len * v;
-                    if (nx < KogboldSteamworks.MachineLeft || nx > KogboldSteamworks.MachineRight || !w.IsPassable((int)nx, (int)host.Y, true, true)) { r.Dx = -r.Dx; nx = host.X; }
-                    if (ny < KogboldSteamworks.MachineTop || ny > KogboldSteamworks.MachineBottom || !w.IsPassable((int)host.X, (int)ny, true, true)) { r.Dy = -r.Dy; ny = host.Y; }
+                    if (nx < w.RoomLeft || nx > w.RoomRight || !w.IsPassable((int)nx, (int)host.Y, true, true)) { r.Dx = -r.Dx; nx = host.X; }
+                    if (ny < w.RoomTop || ny > w.RoomBottom || !w.IsPassable((int)host.X, (int)ny, true, true)) { r.Dy = -r.Dy; ny = host.Y; }
                     host.Move((float)nx, (float)ny);
                     host.UpdateCount++;
                     if (!beat) break;
@@ -584,4 +662,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

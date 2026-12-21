@@ -49,7 +49,7 @@ namespace wServer.realm
         protected virtual float ActiveReach { get { return ActiveRadius; } }
         private const int LargeWorld = 1024;
         internal float ActiveNear;
-        internal int ActiveFull, ActiveSlow;
+        internal int ActiveFull, ActiveSlow, ActiveViews;
         public bool RescanOnMapChange = false;
         public bool Petless = false;
         private RealmTime time;
@@ -562,15 +562,18 @@ namespace wServer.realm
         }
 
         public static long TickedEntities;
-        public static Dictionary<string, long[]> PerfTypes { get; } = new Dictionary<string, long[]>();
+        public static Dictionary<object, long[]> PerfTypes { get; } = new Dictionary<object, long[]>(ReferenceEqualityComparer.Instance);
+        public static string PerfTypeName(object key) { return key is ObjectDesc d ? d.ObjectId : ((Type) key).Name; }
         private static void PerfByType(Entity e, long ticks)
         {
-            string n = e.ObjectDesc != null ? e.ObjectDesc.ObjectId : e.GetType().Name;
+            object n = (object) e.ObjectDesc ?? e.GetType();
             long[] v;
             if (!PerfTypes.TryGetValue(n, out v)) PerfTypes[n] = v = new long[2];
             v[0] += ticks; v[1]++;
         }
         private readonly List<Entity> activeInner = new List<Entity>(), activeOuter = new List<Entity>();
+        public static bool ActivateToView = true;
+        private readonly List<CollisionMap<Entity>.ViewReach> viewReach = new List<CollisionMap<Entity>.ViewReach>();
 
         internal long EntityTurn;
         private bool Unborn(Entity e) { return e.BornTurn == EntityTurn; }
@@ -665,12 +668,15 @@ namespace wServer.realm
             {
                 long t0 = System.Diagnostics.Stopwatch.GetTimestamp(), a0 = TickJitter.Allocated();
                 lastTimers = t0 - tTimers;
+                viewReach.Clear();
                 if (PlayerCount > 0)
                 foreach (var i in Players)
                 {
                     long p0 = System.Diagnostics.Stopwatch.GetTimestamp();
                     TickEntity(i.Value, time);
                     NoteTop(i.Value, System.Diagnostics.Stopwatch.GetTimestamp() - p0);
+                    if (ActivateToView && i.Value.ViewRadius > SightRadius + 2 && i.Value.Owner == this)
+                        viewReach.Add(new CollisionMap<Entity>.ViewReach { X = i.Value.X, Y = i.Value.Y, R = i.Value.ViewRadius });
                 }
                 foreach (var i in Pets)
                     if (i.Value is Pet) TickEntity(i.Value, time);
@@ -687,7 +693,9 @@ namespace wServer.realm
                 {
                     activeInner.Clear(); activeOuter.Clear();
                     float near = Map != null && Math.Max(Map.Width, Map.Height) >= LargeWorld ? SightRadius + 2 : Math.Max(SightRadius + 2, ActiveReach);
-                    EnemiesCollision.CollectActive(PlayersCollision, activeInner, activeOuter, near, ExtendedSightRadius + 3);
+                    for (int v = viewReach.Count - 1; v >= 0; v--)
+                        if (viewReach[v].R <= near) viewReach.RemoveAt(v);
+                    EnemiesCollision.CollectActive(PlayersCollision, activeInner, activeOuter, near, ExtendedSightRadius + 3, viewReach);
                     int stillInner = 0, stillOuter = 0;
                     for (int k = 0; k < activeInner.Count; k++)
                     {
@@ -718,7 +726,7 @@ namespace wServer.realm
                     }
                     foreach (var i in PlayerSideStatics)
                         if (!Unborn(i.Value)) TickEntity(i.Value, time);
-                    ActiveNear = near; ActiveFull = activeInner.Count - stillInner; ActiveSlow = activeOuter.Count - stillOuter;
+                    ActiveNear = near; ActiveFull = activeInner.Count - stillInner; ActiveSlow = activeOuter.Count - stillOuter; ActiveViews = viewReach.Count;
                 }
                 else
                 {
@@ -834,4 +842,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

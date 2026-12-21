@@ -95,8 +95,6 @@
     <EmbeddedResource Include="realm\worlds\cnidarianreef.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\hightechterror.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\crawlingdepths.jm" WithCulture="false" />
-    <EmbeddedResource Include="realm\worlds\crystalcavern.jm" WithCulture="false" />
-    <EmbeddedResource Include="realm\worlds\crystalcavern2.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\spectralpenitentiary.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\icecitadel.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\icetomb.jm" WithCulture="false" />

@@ -37,6 +37,7 @@
   <!--@exalt Object id="destnex Archer Grave" type="0x721f" from="nexusDestroyed" sha="3513006f" -->
   <!--@exalt Object id="destnex Ninja Grave" type="0x722a" from="nexusDestroyed" sha="0b3111c9" -->
   <Object type="0x7e94" id="Blacksmith">
+      <DisplayId>The Blacksmith</DisplayId>
       <Class>GameObject</Class>
       <ShadowSize>50</ShadowSize>
       <Size>100</Size>
@@ -135,4 +136,4 @@
     <SlotTypes>0, 0, 0, 0, 0, 0, 0, 0</SlotTypes>
   </Object>
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 2:02 AM EST December 21st, 2026 -->

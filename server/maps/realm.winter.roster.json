@@ -1,5 +1,5 @@
 {
- "about": "The Eternal Frost roster: every kind's share, and the tiles of snow per enemy.",
+ "about": "The Eternal Frost roster: Exalt's SpawnProb of every <Terrain>EternalFrost</Terrain> kind as its share, and the tiles of snow per enemy recorded walks saw.",
  "tiles": 99,
  "enemies": [
   [
@@ -44,10 +44,6 @@
   ],
   [
    "Eternal Frost Present Misc",
-   0.009
-  ],
-  [
-   "RSM Snowman Body Generator",
    0.009
   ]
  ]

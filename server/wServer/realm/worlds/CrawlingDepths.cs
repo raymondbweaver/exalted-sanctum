@@ -46,9 +46,9 @@ namespace wServer.realm.worlds
 
         internal bool BossDead { get; private set; }
 
-        internal string Webbed = Sacs[new Random().Next(Sacs.Length)];
+        internal string Webbed = Sacs[logic.Behavior.Random.Next(Sacs.Length)];
 
-        internal bool SacsSwapped = new Random().Next(2) == 0;
+        internal bool SacsSwapped = logic.Behavior.Random.Next(2) == 0;
 
         internal int SacSpot(int i)
         {
@@ -150,4 +150,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

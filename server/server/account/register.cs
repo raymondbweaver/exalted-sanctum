@@ -22,13 +22,28 @@ namespace server.account
             return regex.IsMatch(username);
         }
 
+        public static bool EmailAcceptable(string input)
+        {
+            var email = (input ?? "").Trim();
+            if (email.Length == 0) return true;
+            if (email.Length > 128) return false;
+            try
+            {
+                var parsed = new System.Net.Mail.MailAddress(email);
+                return parsed.Address == email && parsed.Host.Contains('.');
+            }
+            catch (System.FormatException) { return false; }
+        }
+
         protected override void HandleRequest()
         {
             using (var db = new Database(Program.Settings.GetValue("conn")))
             {
                 byte[] status;
                 string email = db.RegistrationEmail(NameValueCollection["email"]);
-                if (!ExaltedSanctum.Authentication.PasswordHash.Acceptable(NameValueCollection["newPassword"]))
+                if (!EmailAcceptable(NameValueCollection["email"]))
+                    status = Encoding.UTF8.GetBytes("<Error>Invalid email address</Error>");
+                else if (!ExaltedSanctum.Authentication.PasswordHash.Acceptable(NameValueCollection["newPassword"]))
                     status = Encoding.UTF8.GetBytes("<Error>Password must contain 8 to 128 characters</Error>");
                 else if (!IsUsername(NameValueCollection["newGUID"]))
                     status = Encoding.UTF8.GetBytes("<Error>Invalid username</Error>");
@@ -84,4 +99,4 @@ namespace server.account
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

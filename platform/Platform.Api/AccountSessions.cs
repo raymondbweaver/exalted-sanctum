@@ -59,8 +59,18 @@ public sealed class AccountSessions(PlatformDatabase database)
 
     private static bool IsEmail(string login) => login.Contains('@');
 
+    private static bool PlainName(string name) => name.Length is > 0 and <= 21 && name.All(c => c > ' ' && c <= '~');
+
+    public static string ThrottleKey(string login) => login.Trim().ToLowerInvariant();
+
     public async Task<SessionTokens?> Login(string login, string password)
     {
+        login = login.Trim();
+        if (!IsEmail(login) && !PlainName(login))
+        {
+            hasher.VerifyHashedPassword("", dummyHash, password);
+            return null;
+        }
         string username, storedHash;
         int accountId;
         bool usable;
@@ -135,6 +145,12 @@ public sealed class AccountSessions(PlatformDatabase database)
     public async Task<bool> ChangePassword(string login, string currentPassword, string newPassword)
     {
         if (!PasswordHash.Acceptable(newPassword)) return false;
+        login = login.Trim();
+        if (!IsEmail(login) && !PlainName(login))
+        {
+            hasher.VerifyHashedPassword("", dummyHash, currentPassword);
+            return false;
+        }
         await using var connection = await database.Open();
         var username = login;
         if (IsEmail(login)) username = (await ByEmail(connection, login, currentPassword)).Match?.Username ?? login;
@@ -251,4 +267,4 @@ public sealed class AccountSessions(PlatformDatabase database)
         return account;
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

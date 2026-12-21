@@ -122,6 +122,7 @@ namespace wServer.realm.entities
                 RefuseUse(UseRefusedCooldown, item.ObjectId + " used " + earlyMs + " ms before its cooldown ended");
                 return;
             }
+            if (item.Consumable && !ConsumableReady(item, arrivedMs)) { ResendSlots((Entity)container); return; }
             ItemData itemData = container.Inventory.Data[slot];
             int packSlots = item.BackpackSlots > 0 ? (container == this ? BackpackGrant(item) : -1) : 0;
             if (packSlots < 0)
@@ -132,7 +133,9 @@ namespace wServer.realm.entities
             if (abilitySlot) pos = CastAim(ActivatesOf(item, slot), pos);
             createdForSlot = null;
             chestUseContainer = container;
+            usedData = itemData;
             bool use = Activate(time, item, itemData, slot, pos);
+            usedData = null;
             chestUseContainer = null;
             Item created = createdForSlot;
             createdForSlot = null;
@@ -153,7 +156,7 @@ namespace wServer.realm.entities
                 else if (created != null)
                 {
                     container.Inventory[slot] = created;
-                    container.Inventory.Data[slot] = null;
+                    container.Inventory.Data[slot] = BoundAs(item, itemData, null);
                 }
                 else if (item.SuccessorId != null)
                     container.Inventory[slot] =
@@ -173,6 +176,7 @@ namespace wServer.realm.entities
             else if (use && container == this && slot == 1)
                 fames.UseAbility();
             if (use && abilitySlot && !item.Consumable) AbilityUsed(item, arrivedMs);
+            if (use && item.Consumable) ConsumableUsed(item, arrivedMs);
             if (use && container == this && slot == 1)
                 RunAbilityProcs(time, pos);
         }
@@ -1425,4 +1429,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

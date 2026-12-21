@@ -99,6 +99,7 @@ namespace wServer.realm.worlds
             public int Ms;
             public string[] F;
             public Ev Next;
+            public int Warn;
         }
 
         private const int GlideMs = 450;
@@ -137,6 +138,7 @@ namespace wServer.realm.worlds
         {
             if (ev.Next == null) { glides.Remove(e); return; }
             var to = MoveTo(ev.Next);
+            ToWorld(ref to[0], ref to[1]);
             glides[e] = new Glide { X0 = e.X, Y0 = e.Y, X1 = to[0], Y1 = to[1], T0 = ev.Ms, T1 = ev.Next.Ms };
         }
 
@@ -190,6 +192,7 @@ namespace wServer.realm.worlds
                                 all[seg.Name] = seg;
                                 continue;
                             }
+                            if (seg == null) throw new System.IO.InvalidDataException("kogbold show " + res + ": an event line before its first # segment header");
                             char kind = line[0];
                             int keep = kind == 'S' ? 6 : kind == 'F' || kind == 'Q' ? 4 : kind == 'T' || kind == 'W' ? 4 : kind == 'L' || kind == 'N' ? 2 : kind == 'A' ? 7 : 99;
                             var parts = line.Substring(2).Split(new[] { ' ' }, keep);
@@ -201,6 +204,7 @@ namespace wServer.realm.worlds
                 foreach (var g in all.Values)
                 {
                     g.Events.Sort((a, b) => a.Ms.CompareTo(b.Ms));
+                    RebuildCrushers(g);
                     LinkMoves(g);
                 }
                 return show = all;
@@ -232,10 +236,10 @@ namespace wServer.realm.worlds
         private void AddCore()
         {
             if (core != null) return;
-            core = Add("KSW Factory Control Core", CoreX, CoreY);
+            core = BossAdd("KSW Factory Control Core", CoreX, CoreY);
             Hold(core, ConditionEffectIndex.Invulnerable, true);
-            Add("Steamworks Hardmode Loot", CoreX, CoreY - 4);
-            Add("Steamworks Vit Exaltation", CoreX + 1, CoreY);
+            BossAdd("Steamworks Hardmode Loot", CoreX, CoreY - 4);
+            BossAdd("Steamworks Vit Exaltation", CoreX + 1, CoreY);
         }
 
         internal string ProtocolList { get { return string.Join(",", Protocols); } }
@@ -266,7 +270,7 @@ namespace wServer.realm.worlds
             {
                 if (wokeAt < 0)
                 {
-                    if (Players.Values.Any(p => p.Owner == this && Inside(p, InnerLeft, InnerTop, InnerRight, InnerBottom))) wokeAt = Clock;
+                    if (Players.Values.Any(p => p.Owner == this && InBoss(p, InnerLeft, InnerTop, InnerRight, InnerBottom))) wokeAt = Clock;
                     return;
                 }
                 double since = Clock - wokeAt;
@@ -303,6 +307,7 @@ namespace wServer.realm.worlds
             while (nextEvent < seg.Events.Count && seg.Events[nextEvent].Ms <= stageClock)
                 Play(seg.Events[nextEvent++], time);
             StepGlides();
+            StepCrushers(time);
             Guard(seg, time);
             if (finished) return;
             if (stageClock >= seg.Length) Next(time);
@@ -417,7 +422,7 @@ namespace wServer.realm.worlds
             foreach (var ev in seg.Floor)
             {
                 if (ev.Kind == 'Q') SetFloor(int.Parse(ev.F[0]), int.Parse(ev.F[1]), ev.F[2], seg.Group);
-                else SetGround(int.Parse(ev.F[0]), int.Parse(ev.F[1]), Ground(ev.F[2]));
+                else BossGround(int.Parse(ev.F[0]), int.Parse(ev.F[1]), TurnedGround(ev.F[2]));
             }
         }
 
@@ -445,7 +450,7 @@ namespace wServer.realm.worlds
             ushort vent = Ground("KSW Steam Vent Active");
             for (int x = WalkwayLeft; x <= WalkwayRight; x++)
                 for (int y = DoorTop; y <= DoorBottom; y++)
-                    SetGround(x, y, vent);
+                    BossGround(x, y, vent);
         }
 
         private void Door(bool shut)
@@ -454,8 +459,8 @@ namespace wServer.realm.worlds
             ushort wall = Manager.GameData.IdToObjectType["KSW Steel Wall"];
             for (int y = DoorTop; y <= DoorBottom; y++)
             {
-                if (shut) SetGround(DoorX, y, Ground("KSW Void No Walk"));
-                PutObject(DoorX, y, shut ? wall : (ushort)0);
+                if (shut) BossGround(DoorX, y, Ground("KSW Void No Walk"));
+                BossObject(DoorX, y, shut ? wall : (ushort)0);
             }
         }
 
@@ -508,12 +513,12 @@ namespace wServer.realm.worlds
                     core.SetPresentationStyle(f[0] == "-" ? "" : f[0], time);
                     break;
                 case 'M':
-                    core.Move(F(f[0]), F(f[1]));
+                    core.Move(WorldX(F(f[0]), F(f[1])), WorldY(F(f[0]), F(f[1])));
                     core.UpdateCount++;
                     StartGlide(core, ev);
                     break;
                 case 'T':
-                    SetGround(int.Parse(f[0]), int.Parse(f[1]), Ground(f[2]));
+                    BossGround(int.Parse(f[0]), int.Parse(f[1]), TurnedGround(f[2]));
                     break;
                 case 'W':
                     SetFloor(int.Parse(f[0]), int.Parse(f[1]), f[2], Show()[keys[stage]].Group);
@@ -529,9 +534,10 @@ namespace wServer.realm.worlds
                     ObjectDesc desc;
                     ushort type;
                     if (!Manager.GameData.IdToObjectType.TryGetValue(kind, out type) || !Manager.GameData.ObjectDescs.TryGetValue(type, out desc)) break;
-                    e = Add(kind, F(f[2]), F(f[3]));
+                    e = BossAdd(kind, F(f[2]), F(f[3]));
                     if (f[1] != "-") e.SetPresentationStyle(f[1], time);
                     helpers[h] = e;
+                    CrusherMade(h, e, ev);
                     if (generator)
                     {
                         generators.Add(e);
@@ -544,7 +550,7 @@ namespace wServer.realm.worlds
                 {
                     var e = Actor(f[0]);
                     if (e == null || generators.Contains(e)) break;
-                    e.Move(F(f[1]), F(f[2]));
+                    e.Move(WorldX(F(f[1]), F(f[2])), WorldY(F(f[1]), F(f[2])));
                     e.UpdateCount++;
                     StartGlide(e, ev);
                     break;
@@ -552,7 +558,9 @@ namespace wServer.realm.worlds
                 case 'Z':
                 {
                     var e = Actor(f[0]);
-                    if (e != null) e.SetPresentationStyle(f[1] == "-" ? "" : f[1], time);
+                    if (e == null) break;
+                    e.SetPresentationStyle(f[1] == "-" ? "" : f[1], time);
+                    CrusherStyled(e, f[1]);
                     break;
                 }
                 case 'R':
@@ -571,7 +579,7 @@ namespace wServer.realm.worlds
                     int id = int.Parse(f[1]), count = int.Parse(f[3]);
                     double first = double.Parse(f[2], CultureInfo.InvariantCulture), gap = double.Parse(f[4], CultureInfo.InvariantCulture);
                     bool aimed = f[5] == "1";
-                    double middle = first + gap * (count - 1) / 2;
+                    double middle = AngleToWorld(first + gap * (count - 1) / 2);
                     if (aimed)
                     {
                         var p = Nearest(e, 30);
@@ -584,7 +592,7 @@ namespace wServer.realm.worlds
                 {
                     ushort origin;
                     if (!Manager.GameData.IdToObjectType.TryGetValue(f[5].Trim(), out origin)) origin = core.ObjectType;
-                    IceSculptorFire.Blast(this, core, origin, F(f[0]), F(f[1]), F(f[2]), int.Parse(f[3]),
+                    IceSculptorFire.Blast(this, core, origin, WorldX(F(f[0]), F(f[1])), WorldY(F(f[0]), F(f[1])), F(f[2]), int.Parse(f[3]),
                         uint.Parse(f[4], NumberStyles.HexNumber));
                     break;
                 }
@@ -606,4 +614,4 @@ namespace wServer.realm.worlds
 
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

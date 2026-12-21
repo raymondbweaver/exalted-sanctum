@@ -1,6 +1,3 @@
-# The Ice Tomb fight; do not edit
-# by hand. As tomb.fight.txt (TombFight.cs), and: a MS NAME, a helper made at the boss MS into the phase. A phase marked
-# "# from the Tomb" is the Tomb Ancient's whose reskin this boss is (the capture did not reach it).
 boss Ice Tomb Defender
 phase 0 100 0 146538
 s 200 Hm? You who approach, flee or face our unbreakable resolve.
@@ -896,7 +893,6 @@ m 146000 2.99 -0.55
 m 146200 3.24 -1.07
 m 146400 3.10 -1.63
 phase 1 70 0 13828
-# from the Tomb
 v 0 0 6 60 f 270.0
 v 0 0 1 0 a 328.8
 v 0 2 9 40 f 290.0
@@ -979,7 +975,6 @@ m 13400 -0.65 7.39
 m 13600 -0.68 6.72
 m 13800 -0.69 6.38
 phase 2 55 0 5806
-# from the Tomb
 v 0 0 6 60 f 270.0
 v 0 0 2 5 f 256.4
 v 0 2 9 40 f 290.0
@@ -1021,7 +1016,6 @@ m 5400 -0.10 5.03
 m 5600 0.10 4.81
 m 5800 0.34 4.63
 phase 3 40 1 14859
-# from the Tomb
 v 0 0 2 5 a 349.8
 v 0 2 10 36 f 270.0
 v 0 1 6 24 a 294.4
@@ -1116,7 +1110,6 @@ m 14400 4.06 -2.13
 m 14600 3.87 -2.45
 m 14800 3.66 -2.76
 phase 4 25 1 18862
-# from the Tomb
 v 0 0 2 5 a 300.2
 v 0 2 10 36 f 270.0
 v 0 0 3 15 f 303.1
@@ -1242,7 +1235,6 @@ m 18400 -6.05 -0.98
 m 18600 -6.05 -0.98
 m 18800 -6.05 -0.98
 phase 5 6 1 5012 NO, NO! I SHALL ENCASE YOU IN THIS PRISON'S HEART!
-# from the Tomb
 v 0 0 6 60 f 270.0
 v 0 0 1 0 a 86.4
 v 0 4 12 6 a 53.4
@@ -1769,7 +1761,6 @@ m 42000 -2.94 -6.39
 m 42200 -3.52 -6.08
 m 42400 -4.08 -5.72
 phase 2 70 0 17428
-# from the Tomb
 v 0 3 5 72 f 306.0
 v 0 6 1 0 a 340.9
 v 0 5 1 0 a 340.9
@@ -2511,7 +2502,6 @@ m 30200 -5.62 2.73
 m 30400 -5.25 3.40
 m 30600 -4.80 4.01
 phase 5 6 1 2605 I'LL SHOW YOU A MELTDOWN!
-# from the Tomb (the capture saw 1811 ms of it)
 v 0 5 2 15 a 346.2
 v 0 6 2 10 a 359.1
 v 0 0 2 15 a 346.2
@@ -3715,7 +3705,6 @@ m 20400 3.25 6.16
 m 20600 4.16 5.59
 m 20800 4.97 4.88
 phase 4 20 1 7829
-# from the Tomb
 v 0 2 2 15 f 357.0
 v 0 0 4 35 a 213.4
 v 0 1 10 36 f 270.0
@@ -3796,7 +3785,6 @@ a 0 Ice Golem
 a 0 Ice Golem
 a 0 Ice Golem
 phase 5 6 1 4005 I... am... failing... you...... Geb...... I... am sorry...
-# from the Tomb
 v 3605 2 5 42 a 309.6
 v 3605 2 1 0 a 42.4
 v 3605 5 1 0 f 75.0
@@ -3826,3 +3814,4 @@ m 4000 -5.68 -2.98
 a 0 Ice Golem
 a 0 Ice Golem
 a 0 Ice Golem
+# Last modified by raymond at 2:02 AM EST December 21st, 2026

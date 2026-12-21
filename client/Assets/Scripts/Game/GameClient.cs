@@ -1014,6 +1014,7 @@ namespace ExaltedSanctum.Game
                 case QuestFetchResponsePacket qf: sidebar.OnQuestFetch(qf); break;
                 case QuestRedeemResponsePacket qr: sidebar.OnQuestRedeem(qr); break;
                 case LoginCalendarPacket lc: sidebar.OnLoginCalendar(lc); break;
+                case AccountLevelRewardResultPacket alr: sidebar.OnAccountLevelReward(alr); break;
                 case DeletePetPacket dp: sidebar.OnDeletePet(dp); break;
                 case EvolvedPetPacket ep: sidebar.OnEvolvedPet(ep); break;
                 case PetUpgradeResultPacket pr: sidebar.OnPetUpgradeResult(pr); break;
@@ -1054,6 +1055,13 @@ namespace ExaltedSanctum.Game
                     };
                     int accountLevel;
                     if (me != null && me.Stats.TryGetValue(StatsType.AccountLevel, out accountLevel)) dead.AccountLevel = accountLevel;
+                    int alxpNow;
+                    if (me != null && me.Stats.TryGetValue(StatsType.AccountXp, out alxpNow))
+                    {
+                        dead.AlxpAfter = alxpNow;
+                        long before = Hud.AccountXpBefore(Time.time);
+                        dead.AlxpBefore = before >= 0 && before <= alxpNow ? before : alxpNow;
+                    }
                     chatOpen = false; KeyboardMouseInput.Typing = false; KeyboardMouseInput.Dragging = false;
                     CancelLeaving("died");
                     DeathAudioStart();
@@ -1329,10 +1337,16 @@ namespace ExaltedSanctum.Game
                 var sp = DrunkBlur.Project(cam, WorldView.ToWorld(o.Position));
                 if (sp.z < 0 || sp.x < -300 || sp.x > UnityEngine.Screen.width + 300 || sp.y < -100 || sp.y > UnityEngine.Screen.height + 100) continue;
                 string text;
-                if (!signTexts.TryGetValue(o.Name, out text)) { if (signTexts.Count >= 256) signTexts.Clear(); signTexts[o.Name] = text = o.Name.Replace("|", "\n"); }
+                if (!signTexts.TryGetValue(o.Name, out text)) { if (signTexts.Count >= 256) signTexts.Clear(); signTexts[o.Name] = text = SignText(o.Name); }
                 var size = UiText.Measure(text, UiText.NameTag, px);
                 UiText.Draw(new Rect(sp.x - size.x / 2f, UnityEngine.Screen.height - sp.y - size.y / 2f, size.x + 4, size.y), text, UiText.NameTag, Color.white, px, TextAnchor.UpperCenter);
             }
+        }
+
+        internal static string SignText(string name)
+        {
+            return ExaltedSanctum.Protocol.SignKeys.Resolve(name, act => Options.KeyName(Options.Key((Act)System.Enum.Parse(typeof(Act), act))))
+                ?? name.Replace("|", "\n");
         }
 
         private void LateUpdate()
@@ -1718,6 +1732,8 @@ namespace ExaltedSanctum.Game
         {
             public string Killer, Name; public int Level, Fame, Shots, Hits, Potions; public ObjectInfo Class; public Sprite Picture; public float Started; public DateTime When;
             public int AccountLevel = AccountLevels.Default;
+            public long AlxpBefore = -1, AlxpAfter = -1;
+            public int BarLevelShown = -1;
             public FameDetails Details;
         }
 
@@ -1789,7 +1805,7 @@ namespace ExaltedSanctum.Game
                 var sp = dead.Picture ?? sheets.Get(dead.Class.Texture.Sheet, dead.Class.Texture.Index);
                 if (sp != null) { GUI.color = new Color(1f, 1f, 1f, a); GuiBatch.DrawTexture(r, sp.texture, ScaleMode.ScaleToFit); GUI.color = old; }
             });
-            DrawDeathAccountBar(dead.AccountLevel, first);
+            DrawDeathAccountBar(dead, t, first);
             bool open = deathView.Expanded;
             float shift = 0f;
             float tail = Mathf.Clamp01((t - 3.5f) / 0.5f);
@@ -1843,23 +1859,62 @@ namespace ExaltedSanctum.Game
             GUI.matrix = matrix;
             DrawDeathCard();
         }
-        private void DrawDeathAccountBar(int level, float fade)
+        private void DrawDeathAccountBar(DeathInfo d, float t, float fade)
         {
+            const float start = 2.6f, levelsPerSecond = 0.5f;
+            var track = Sidebar.AccountTrack;
+            int level = d.AccountLevel;
+            float frac = 0f;
+            long into = 0, span = 0;
+            bool points = d.AlxpAfter >= 0 && track.MaxLevel > 0;
+            if (points)
+            {
+                float from = DeathBarPos(track, d.AlxpBefore), to = DeathBarPos(track, d.AlxpAfter);
+                float pos = to <= from ? to : Mathf.Min(to, from + Mathf.Max(0f, t - start) * levelsPerSecond);
+                level = Mathf.Min(track.MaxLevel, Mathf.FloorToInt(pos + 1e-4f));
+                frac = level >= track.MaxLevel ? 1f : Mathf.Clamp01(pos - level);
+                span = level >= track.MaxLevel ? 0 : track.Threshold(level + 1) - track.Threshold(level);
+                into = pos >= to - 1e-4f ? Math.Max(0, d.AlxpAfter - track.Threshold(level)) : (long)(frac * span);
+                if (d.BarLevelShown < 0) d.BarLevelShown = Mathf.FloorToInt(from + 1e-4f);
+                if (level > d.BarLevelShown) { d.BarLevelShown = level; AudioManager.Play("loot_appears"); DeathBarCrossed = true; }
+            }
             var bar = new Rect(165.8f - 97.8f, 45.3f - 16.25f, 195.6f, 32.5f);
             var white = new Color(1f, 1f, 1f, fade);
             Hud.AtlasSliced(new Rect(bar.x - 2f, bar.y - 2f, bar.width + 4f, bar.height + 4f), "gui_bar_border", new Color32(0xF5, 0xC9, 0x09, (byte)(255 * fade)));
             Hud.AtlasSliced(bar, "gui_bar_empty", new Color32(0x49, 0x49, 0x49, (byte)(255 * fade)));
+            if (frac > 0f)
+                Hud.AtlasSliced(new Rect(bar.x, bar.y + 0.8f, bar.width * frac, bar.height - 1.6f), "gui_bar_masked", new Color32(0xCF, 0x97, 0x27, (byte)(255 * fade)));
             var icon = new Rect(bar.x - 22f - 20f, bar.center.y + 0.5f - 20f, 40f, 40f);
             var next = new Rect(bar.xMax + 22f - 20f, icon.y, 40f, 40f);
             Hud.AtlasIconTinted(icon, "campaign_tierIcon", white);
             Hud.AtlasIconTinted(next, "campaign_tierIcon_locked", white);
             DeathUi.Label(icon, level.ToString(System.Globalization.CultureInfo.InvariantCulture), 18, white);
             DeathUi.Label(next, (level + 1).ToString(System.Globalization.CultureInfo.InvariantCulture), 18, white);
+            string label = points && span > 0 ? DeathBarNumber(into) + "/" + DeathBarNumber(span) : "";
+            if (label.Length > 0) DeathUi.Label(new Rect(bar.x + 2f, bar.center.y - 1f - 10f, bar.width - 4f, 20f), label, 16, white);
             DeathUi.Label(new Rect(bar.center.x - 74f, bar.yMax + 2f, 148f, 20f), "Account Level", 18, white);
-            DeathAccountBarForCheck = bar; DeathAccountLevelsForCheck = level + ">" + (level + 1);
+            if (d.BarLevelShown >= 0 && level > Mathf.FloorToInt(DeathBarPos(track, d.AlxpBefore) + 1e-4f))
+                DeathUi.Label(new Rect(bar.center.x - 103.95f, bar.yMax + 35.1f - 10.25f, 207.9f, 20.5f), "New Reward Unlocked!", 18, new Color(1f, 0.8f, 0.1f, fade));
+            DeathAccountBarForCheck = bar; DeathAccountLevelsForCheck = level + ">" + (level + 1); DeathAccountPointsForCheck = label; DeathAccountFillForCheck = frac;
+        }
+
+        private static float DeathBarPos(AccountLevelTrack track, long alxp)
+        {
+            int level = track.LevelFor(alxp);
+            long into, span;
+            track.Progress(alxp, out into, out span);
+            return span > 0 ? level + (float)into / span : level;
+        }
+
+        internal static string DeathBarNumber(long v)
+        {
+            return v >= 100000 ? (v / 1000).ToString(System.Globalization.CultureInfo.InvariantCulture) + "K" : v.ToString(System.Globalization.CultureInfo.InvariantCulture);
         }
         internal Rect DeathAccountBarForCheck;
         internal string DeathAccountLevelsForCheck = "";
+        internal string DeathAccountPointsForCheck = "";
+        internal float DeathAccountFillForCheck;
+        internal bool DeathBarCrossed;
 
         private float deathStrip;
         private ExaltedSanctum.Protocol.CharacterInfo hoverChar; private Vector2 hoverAt;
@@ -1884,6 +1939,7 @@ namespace ExaltedSanctum.Game
             return account != null && account.ClassAvailability.TryGetValue(info.Id, out state) && state == "unrestricted";
         }
         private List<ObjectInfo> PlayableClasses() { return data.PlayableClasses(); }
+        private List<ObjectInfo> CreateClasses() { return data.CreateClasses(); }
 
         private static string UnlockText(ObjectInfo info)
         {
@@ -2149,6 +2205,7 @@ namespace ExaltedSanctum.Game
             var eventClicked = hud.DrawEvents(me, mapName, !frozen && !menu.Open);
             if (eventClicked == Hud.EventButton.Shop) sidebar.OpenShop();
             else if (eventClicked == Hud.EventButton.Customize) sidebar.ShowDyes();
+            else if (eventClicked == Hud.EventButton.AccountLevel) sidebar.OpenAccountLevels();
             FrameLog.Site("hud:giftshop");
             if (findObject == null) findObject = world.Find;
             if (Options.Bool(OptionRows.BossBarsOption, true)) hud.DrawBossBars(findObject, me, (UnityEngine.Screen.width - Sidebar.PixelWidth) / k);
@@ -2199,6 +2256,7 @@ namespace ExaltedSanctum.Game
             if (sidebar.OpenNews == null) sidebar.OpenNews = OpenGameNews;
             if (sidebar.OpenGold == null) sidebar.OpenGold = goldShop.Show;
             sidebar.NewsShown = InGameNewsUp;
+            sidebar.TutorialPromptsForCheck.DoneStage = account != null ? account.TutorialStage : 0;
             if (sidebar.PrefillChat == null) sidebar.PrefillChat = text => { chatOpen = true; chatFocus = true; chatText = text; };
             bool menuOpen = menu.Open;
             FrameLog.Site("sidebar:wiring");
@@ -2227,6 +2285,7 @@ namespace ExaltedSanctum.Game
                 sidebar.DrawPlayerWardrobe(me);
                 sidebar.DrawDailyQuests(me);
                 sidebar.DrawLoginCalendar(me);
+                sidebar.DrawAccountLevels(me);
                 sidebar.DrawShop(me);
                 DrawGameNews();
                 sidebar.DrawDyes(me);
@@ -2506,4 +2565,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

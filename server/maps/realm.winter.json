@@ -1,5 +1,5 @@
 {
- "about": "The Realm's winter biome. While Season.WinterActive a new Realm lays rows over realm.jm from (x, y) ('.' keeps the map's tile), gives the own grounds the biome's terrain, puts the objects at their tiles, strews decor (chance per own tile) and adds the beacon.",
+ "about": "The Realm's winter biome, generated from recorded play: do not edit. While Season.WinterActive a new Realm lays rows over realm.jm from (x, y) ('.' keeps the map's tile), gives the own grounds the biome's terrain, puts the objects at their tiles, strews decor (chance per own tile) and adds the beacon.",
  "biome": "Eternal Frost",
  "x": 578,
  "y": 736,

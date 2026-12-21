@@ -186,6 +186,7 @@ namespace ExaltedSanctum.Game
                 y += 2f;
             }
             else y = 70f;
+            y = DrawAccountLevelLines(me, mapName, y);
 
             var header = new Rect(4, y, 230, 28);
             var arrow = new Rect(header.x, header.y, 28, 28);
@@ -363,4 +364,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

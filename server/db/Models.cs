@@ -61,6 +61,8 @@ public class Account
     [XmlIgnore] public int AccountLevel = 30;
     [XmlIgnore] public long AccountXp = -1;
     [XmlIgnore] public int TutorialStage;
+    [XmlElement("TutorialStage")]
+    public int TutorialStageXml { get { return TutorialStage; } set { TutorialStage = value; } }
     private XmlSerializerNamespaces _namespaces;
 
     public Account()
@@ -550,4 +552,4 @@ public class Offer
     }
 }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

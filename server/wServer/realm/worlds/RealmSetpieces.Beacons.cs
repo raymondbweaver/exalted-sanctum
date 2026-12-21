@@ -150,11 +150,11 @@ namespace wServer.realm.worlds
                     heroesName = mapName;
                     heroes = null;
                     string path = Path.Combine(MapStore.Folder, Path.GetFileNameWithoutExtension(mapName) + ".heroes.json");
-                    if (File.Exists(path)) heroes = JsonConvert.DeserializeObject<HeroTable>(File.ReadAllText(path));
+                    if (File.Exists(path)) heroes = JsonConvert.DeserializeObject<HeroTable>(File.ReadAllText(path), SharedRows.Settings());
                 }
                 return heroes;
             }
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

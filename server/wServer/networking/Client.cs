@@ -40,7 +40,7 @@ namespace wServer.networking
             var seen = targetInstance as realm.worlds.Nexus;
             return seen != null && seen.Retired && seen.Manager != null ? seen : Manager.Worlds[targetWorld];
         }
-        bool reconnected = false;
+        volatile bool reconnected;
 
         public bool IsReconnecting { get { return reconnected; } }
 
@@ -54,6 +54,9 @@ namespace wServer.networking
         public Account Account { get; internal set; }
         internal bool CharacterReserved;
         internal bool AccountUnlockQueued;
+        internal System.Net.IPAddress CountedAddress;
+
+        internal bool SavesClosed { get { return disconnecting == 1 || Stage == ProtocalStage.Disconnected || AccountUnlockQueued; } }
 
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<int, int> releasesPending = new System.Collections.Concurrent.ConcurrentDictionary<int, int>();
         internal static bool ReleasePending(int accountId) { int n; return releasesPending.TryGetValue(accountId, out n) && n > 0; }
@@ -347,6 +350,24 @@ namespace wServer.networking
             });
         }
 
+        internal static bool WhileBothOpen(Client a, Client b, Action change)
+        {
+            Client first = a.ConnId < b.ConnId ? a : b, second = first == a ? b : a;
+            lock (first.stageLock)
+                lock (second.stageLock)
+                {
+                    if (a.SavesClosed || b.SavesClosed) return false;
+                    change();
+                    return true;
+                }
+        }
+
+        private int afterReconnect;
+        private void DropAfterReconnect(PacketID id)
+        {
+            if (++afterReconnect == 200) Disconnect("sent 200 packets after its world change (last " + id + ")");
+        }
+
         internal void ProcessPacket(Packet pkt)
         {
             if (loginWaiting)
@@ -370,6 +391,7 @@ namespace wServer.networking
                 if (log.Logger.IsEnabledFor(Level.Verbose))
                     log.Logger.Log(typeof(Client), Level.Verbose, $"Handling packet '{pkt.ID}' from {Describe()}", null);
                 if (pkt.ID == PacketID.Packet) return;
+                if (reconnected) { DropAfterReconnect(pkt.ID); return; }
                 IPacketHandler handler;
                 if (!PacketHandlers.Handlers.TryGetValue(pkt.ID, out handler))
                     RepeatedErrors.Error(log, "unhandled packet " + pkt.ID, "Unhandled packet " + pkt.ID + " from " + Describe(), null);
@@ -386,6 +408,7 @@ namespace wServer.networking
         public void Disconnect(string reason = null, [CallerFilePath] string file = "", [CallerLineNumber] int line = 0)
         {
             if (Interlocked.Exchange(ref disconnecting, 1) == 1) return;
+            TransportLimits.ReleaseAddress(CountedAddress);
             try
             {
                 lock (stageLock)
@@ -418,6 +441,7 @@ namespace wServer.networking
         public void Save(bool releaseAccount = false)
         {
             if (!releaseAccount && (Stage == ProtocalStage.Disconnected || disconnecting == 1)) return;
+            if (!releaseAccount && AccountUnlockQueued) return;
             if (releaseAccount && AccountUnlockQueued) return;
             try
             {
@@ -461,7 +485,8 @@ namespace wServer.networking
 
         internal void SaveWithPet(PetRecord pet)
         {
-            if (Stage == ProtocalStage.Disconnected || disconnecting == 1 || Player == null || Player.Owner == null || Character == null || Account == null)
+            if (SavesClosed) return;
+            if (Player == null || Player.Owner == null || Character == null || Account == null)
             {
                 QueueDatabaseOperation(db => db.SavePet(pet));
                 return;
@@ -527,6 +552,7 @@ namespace wServer.networking
                     if (Player.Party != null && Player.Party.Leader != Player)
                         Player.Party.Members.Remove(Player);
                     Player.SaveToCharacter();
+                    (Player.Owner as realm.worlds.Vault)?.SaveChangedRows(this);
                 }
                 Save(true);
                 var acc = Account;
@@ -541,7 +567,10 @@ namespace wServer.networking
                         return;
                     }
                     if (acc != null && !crossing)
+                    {
                         Manager.TransferTimes[acc.AccountId] = Environment.TickCount;
+                        Manager.Destinations[acc.AccountId] = pkt.GameId;
+                    }
                     SendPacket(pkt);
                 });
             });
@@ -576,4 +605,4 @@ namespace wServer.networking
         }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

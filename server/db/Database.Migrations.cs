@@ -114,13 +114,14 @@ namespace db
         private static void ApplyMigration(MySqlConnection con, string name, string text, string build)
         {
             var known = ReadSchemaObjects(con);
+            var rx = new SchemaRx();
             string current = null;
             try
             {
                 using (var cmd = new MySqlCommand("SET autocommit=0;", con)) cmd.ExecuteNonQuery();
                 foreach (var stmt in SplitStatements(text))
                 {
-                    if (AlreadyThere(stmt, known)) continue;
+                    if (AlreadyThere(stmt, known, rx)) continue;
                     current = stmt;
                     for (int attempt = 1; ; attempt++)
                     {
@@ -229,10 +230,13 @@ namespace db
             return string.Join("\n", stmt.Replace("\r\n", "\n").Split('\n').Where(l => !l.TrimStart().StartsWith("--") && !l.TrimStart().StartsWith("#")));
         }
 
-        private static readonly Regex AddColumnRx = new Regex(@"^\s*ALTER\s+TABLE\s+`?(\w+)`?\s+ADD\s+COLUMN\s+(?:IF\s+NOT\s+EXISTS\s+)?`?(\w+)`?", RegexOptions.IgnoreCase | RegexOptions.NonBacktracking);
-        private static readonly Regex CreateTableRx = new Regex(@"^\s*CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?`?(\w+)`?", RegexOptions.IgnoreCase | RegexOptions.NonBacktracking);
-        private static readonly Regex CreateIndexRx = new Regex(@"^\s*CREATE\s+INDEX\s+(?:IF\s+NOT\s+EXISTS\s+)?`?(\w+)`?\s+ON\s+`?(\w+)`?", RegexOptions.IgnoreCase | RegexOptions.NonBacktracking);
-        private static readonly Regex MoreClausesRx = new Regex(@",\s*(ADD|DROP|ALTER|MODIFY|CHANGE)\b", RegexOptions.IgnoreCase | RegexOptions.NonBacktracking);
+        private sealed class SchemaRx
+        {
+            internal readonly Regex AddColumnRx = new Regex(@"^\s*ALTER\s+TABLE\s+`?(\w+)`?\s+ADD\s+COLUMN\s+(?:IF\s+NOT\s+EXISTS\s+)?`?(\w+)`?", RegexOptions.IgnoreCase | RegexOptions.NonBacktracking);
+            internal readonly Regex CreateTableRx = new Regex(@"^\s*CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?`?(\w+)`?", RegexOptions.IgnoreCase | RegexOptions.NonBacktracking);
+            internal readonly Regex CreateIndexRx = new Regex(@"^\s*CREATE\s+INDEX\s+(?:IF\s+NOT\s+EXISTS\s+)?`?(\w+)`?\s+ON\s+`?(\w+)`?", RegexOptions.IgnoreCase | RegexOptions.NonBacktracking);
+            internal readonly Regex MoreClausesRx = new Regex(@",\s*(ADD|DROP|ALTER|MODIFY|CHANGE)\b", RegexOptions.IgnoreCase | RegexOptions.NonBacktracking);
+        }
 
         public const string NotLeftoverTable = @" AND TABLE_NAME NOT LIKE 'zz\_%' AND TABLE_NAME NOT LIKE '%\_backup\_%' AND TABLE_NAME NOT LIKE '%\_sbtax%'";
 
@@ -251,16 +255,16 @@ namespace db
             return known;
         }
 
-        private static bool AlreadyThere(string stmt, HashSet<string> known)
+        private static bool AlreadyThere(string stmt, HashSet<string> known, SchemaRx rx)
         {
             var s = StripComments(stmt);
-            var m = AddColumnRx.Match(s);
-            if (m.Success) return !MoreClausesRx.IsMatch(s) && known.Contains(m.Groups[1].Value + "." + m.Groups[2].Value);
-            m = CreateIndexRx.Match(s);
+            var m = rx.AddColumnRx.Match(s);
+            if (m.Success) return !rx.MoreClausesRx.IsMatch(s) && known.Contains(m.Groups[1].Value + "." + m.Groups[2].Value);
+            m = rx.CreateIndexRx.Match(s);
             if (m.Success) return known.Contains(m.Groups[2].Value + "#" + m.Groups[1].Value);
-            m = CreateTableRx.Match(s);
+            m = rx.CreateTableRx.Match(s);
             return m.Success && known.Contains(m.Groups[1].Value);
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

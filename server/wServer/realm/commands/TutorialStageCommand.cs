@@ -29,6 +29,27 @@ namespace wServer.realm.commands
             return true;
         }
     }
+
+    internal class TutorialRequiredCommand : Command
+    {
+        public TutorialRequiredCommand() : base("tutorialrequired", 7) { }
+
+        protected override bool Process(Player player, RealmTime time, string args)
+        {
+            string word = (args ?? "").Trim().ToLowerInvariant();
+            if (word.Length > 0)
+            {
+                if (word != "on" && word != "off")
+                {
+                    player.SendHelp("Usage: /tutorialrequired [on|off]");
+                    return false;
+                }
+                Program.Settings.SetValue("tutorialRequired", word == "on" ? "true" : "false");
+            }
+            player.SendInfo("Tutorial required: " + (worlds.Tutorial.Required ? "on" : "off"));
+            return true;
+        }
+    }
 }
 #endif
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

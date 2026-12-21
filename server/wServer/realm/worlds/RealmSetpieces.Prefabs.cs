@@ -116,7 +116,7 @@ namespace wServer.realm.worlds
                     log.WarnFormat("{0} is missing: the Realm's setpieces will not be laid", path);
                     return null;
                 }
-                var t = JsonConvert.DeserializeObject<PrefabTable>(File.ReadAllText(path));
+                var t = JsonConvert.DeserializeObject<PrefabTable>(File.ReadAllText(path), SharedRows.Settings());
                 AddBossPieces(t, mapName);
                 foreach (Prefab p in t.pieces ?? new List<Prefab>())
                 {
@@ -685,4 +685,4 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

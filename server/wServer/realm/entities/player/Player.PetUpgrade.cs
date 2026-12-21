@@ -145,6 +145,12 @@ namespace wServer.realm.entities
             PayForPet(fame, price, paid =>
             {
                 if (!paid) { PetRefused(PetRules.Feed, petId, NotEnough(fame)); return; }
+                if (Client.SavesClosed)
+                {
+                    Account payer = Client.Account;
+                    if (payer != null && price > 0) Client.QueueDatabaseOperation(db => db.TrySpend(payer, fame, -price));
+                    return;
+                }
                 foreach (int s in eaten)
                 {
                     Inventory[s] = null;
@@ -390,4 +396,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

@@ -34,6 +34,9 @@ server/setup/01-create-db-and-user.sql
 # The website's client download
 site/downloads/
 
+# The Account tab's item names and pictures, made by scripts/make-site-items.py when the server is built
+site/game/
+
 # Exalt's own pictures, sounds and game data, made by get-exalt-assets.py from your installed Exalt client. Never commit them.
 .exalt-venv/
 /client/Assets/Resources/ChronoType.ttf
@@ -1825,4 +1828,3 @@ site/downloads/
 /client/Assets/StreamingAssets/Data/exalt_woodland_labyrinth_puke_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_woodland_labyrinth_tiles_ground.xml
 /client/Assets/TextMesh Pro/Resources/Fonts & Materials/ChronoType SDF.asset
-site/game/

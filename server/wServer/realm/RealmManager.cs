@@ -108,6 +108,8 @@ namespace wServer.realm
 
         public ConcurrentDictionary<int, int> TransferTimes { get; } = new ConcurrentDictionary<int, int>();
 
+        public ConcurrentDictionary<int, int> Destinations { get; } = new ConcurrentDictionary<int, int>();
+
         public bool TryConnect(Client client)
         {
             if (Clients.TryAdd(client.Account.AccountId, client))
@@ -398,4 +400,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

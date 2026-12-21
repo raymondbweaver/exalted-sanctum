@@ -90,6 +90,18 @@ namespace wServer.realm.worlds
                 }
                 LeaveWorld(wall);
             }
+            ushort grey;
+            if (!Manager.GameData.IdToObjectType.TryGetValue("Grey Wall", out grey)) return;
+            foreach (int y in new[] { DoorRowNorth, DoorRowSouth })
+                for (int x = 127; x <= 129; x++)
+                {
+                    var tile = Map[x, y];
+                    if (tile.ObjType != grey) continue;
+                    var open = tile.Clone();
+                    open.ObjType = 0;
+                    open.ObjectDesc = null;
+                    Map[x, y] = open;
+                }
         }
 
         private Entity Add(string name, float x, float y)
@@ -99,6 +111,22 @@ namespace wServer.realm.worlds
             EnterWorld(e);
             return e;
         }
+
+        internal static bool Required
+        {
+            get
+            {
+                string v;
+                if (!Program.Settings.TryGetValue("tutorialRequired", out v) || v == null) return true;
+                v = v.Trim().ToLowerInvariant();
+                return v != "false" && v != "off" && v != "0";
+            }
+        }
+
+        internal static bool Holds(db.Account acc, World world)
+        {
+            return acc.TutorialStage < Player.StageTutorial && !(world is Tutorial) && !(world is Kitchen) && !(world is Test) && Required;
+        }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

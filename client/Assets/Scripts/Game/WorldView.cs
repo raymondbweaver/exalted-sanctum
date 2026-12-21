@@ -138,6 +138,13 @@ namespace ExaltedSanctum.Game
 
         public void Snap(Vector2 p) { Position = p; motion.Snap(p.x, p.y); }
 
+        public bool Settle()
+        {
+            if (!motion.Settle()) return false;
+            Position = new Vector2(motion.X, motion.Y);
+            return true;
+        }
+
         public void Step()
         {
             if (!motion.Moving) return;
@@ -223,6 +230,7 @@ namespace ExaltedSanctum.Game
                 }
                 else if (d > hide && o.Go != null)
                 {
+                    if (o.Settle() && (o.Position - center).sqrMagnitude <= hide) { near.Add(o); continue; }
                     if (!GroundAtOnce && (hidesWait || hiding > budget / 2)) buildsLeft = true;
                     else
                     {
@@ -2682,4 +2690,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

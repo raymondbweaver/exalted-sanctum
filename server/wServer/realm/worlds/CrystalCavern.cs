@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using db;
 using wServer.networking;
 using wServer.networking.svrPackets;
 using wServer.realm.entities;
+using wServer.realm.terrain;
 
 namespace wServer.realm.worlds
 {
@@ -12,16 +14,14 @@ namespace wServer.realm.worlds
         internal const string Boss = "mc", Dwarf = "CC Drill Dwarf", Crystal = "CC Crystal", DrillWall = "CC Drill Wall",
             DrillObject = "CC Drill", Water = "Crystal Cave Deep Water", Portal = "Portal of Cowardice";
 
-        internal readonly CrystalCavernLayout Layout;
-        internal readonly int LayoutIndex;
+        internal readonly int Seed;
+        internal CrystalCavernMapGenerator.Summary Layout { get; private set; }
 
-        public CrystalCavern() : this(-1) { }
+        public CrystalCavern() : this(Guid.NewGuid().GetHashCode()) { }
 
-        internal CrystalCavern(int layout)
+        internal CrystalCavern(int seed)
         {
-            var all = CrystalCavernSpots.Layouts;
-            LayoutIndex = layout >= 0 && layout < all.Length ? layout : (Guid.NewGuid().GetHashCode() & int.MaxValue) % all.Length;
-            Layout = all[LayoutIndex];
+            Seed = seed;
             Name = "Crystal Cavern";
             SetMusic("Gemstone Buster");
             Background = 0;
@@ -35,19 +35,23 @@ namespace wServer.realm.worlds
 
         protected override void Init()
         {
-            LoadMap(Layout.Map, MapType.Json);
-            Place(Portal, Layout.PortalX, Layout.PortalY);
-            dwarf = Place(Dwarf, Layout.DwarfX, Layout.DwarfY);
-            boss = Place(Boss, Layout.BossX, Layout.BossY);
-            foreach (var c in Layout.Crystals) crystals.Add(Place(Crystal, c[0], c[1]));
-            for (int i = 0; i < Layout.EnemyKinds.Length; i++)
-                Place(Layout.EnemyKinds[i], Layout.EnemySpots[i][0], Layout.EnemySpots[i][1]);
+            CrystalCavernMapGenerator.Summary summary;
+            var map = CrystalCavernMapGenerator.Generate(Seed, out summary);
+            Layout = summary;
+            FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
+            foreach (var t in summary.Things)
+            {
+                Entity e = Place(t.Name, t.X, t.Y);
+                if (t.Name == Dwarf) dwarf = e;
+                else if (t.Name == Boss) boss = e;
+                else if (t.Name == Crystal) crystals.Add(e);
+            }
             columns = Columns();
         }
 
         public override World GetInstance(Client client)
         {
-            return Manager.AddWorld(new CrystalCavern(-1));
+            return Manager.AddWorld(new CrystalCavern());
         }
 
         internal int CrystalsNeeded { get { return Math.Min(20, crystals.Count); } }
@@ -296,4 +300,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

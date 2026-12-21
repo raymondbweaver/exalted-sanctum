@@ -1101,9 +1101,13 @@ public class PortalDesc
         Party = elem.Element("Party") != null;
         if ((n = elem.Element("DungeonName")) != null)
             DungeonName = elem.Element("DungeonName").Value;
+        if (DungeonName != null && Array.IndexOf(KeyNamed, ObjectId) < 0)
+            DisplayId = (n = elem.Element("DisplayId")) != null && n.Value.Trim().Length > 0 ? n.Value.Trim() : DungeonName;
         Size = (n = elem.Element("Size")) != null ? Utils.FromString(n.Value) : 100;
         TimeoutTime = 30;
     }
+
+    private static readonly string[] KeyNamed = { "Vault Portal", "Pet Yard Portal", "Portal to Nexus" };
 
     public ushort ObjectType { get; private set; }
     public string DisplayId { get; private set; }
@@ -1819,4 +1823,4 @@ public class SkinDesc
     public bool NoSkinSelect { get; private set; }
 }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

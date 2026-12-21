@@ -203,7 +203,7 @@ namespace wServer.realm.entities
             {
                 if (tradeTarget.Owner == null || tradeTarget.Owner != Owner)
                     EndTrade("Other player left the trade.");
-                else if (tradeAccepted && tradeTarget.tradeAccepted)
+                else if (tradeAccepted && tradeTarget.tradeAccepted && !AwaitingDatabase && !tradeTarget.AwaitingDatabase)
                     DoTrade();
             }
             CheckTradeTimeout(time);
@@ -314,19 +314,22 @@ namespace wServer.realm.entities
                 return;
             }
 
-            var myItems = new List<Item>();
-            var myDatas = new List<ItemData>();
-            var yourItems = new List<Item>();
-            var yourDatas = new List<ItemData>();
-            TakeOffered(myItems, myDatas);
-            other.TakeOffered(yourItems, yourDatas);
-            PutTraded(yourItems, yourDatas);
-            other.PutTraded(myItems, myDatas);
+            bool done = networking.Client.WhileBothOpen(client, other.client, () =>
+            {
+                var myItems = new List<Item>();
+                var myDatas = new List<ItemData>();
+                var yourItems = new List<Item>();
+                var yourDatas = new List<ItemData>();
+                TakeOffered(myItems, myDatas);
+                other.TakeOffered(yourItems, yourDatas);
+                PutTraded(yourItems, yourDatas);
+                other.PutTraded(myItems, myDatas);
 
-            client.Save();
-            other.client.Save();
-            EndTrade("Trade successful!");
+                client.Save();
+                other.client.Save();
+            });
+            EndTrade(done ? "Trade successful!" : "Other player left the trade.");
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

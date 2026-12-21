@@ -14,7 +14,14 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            CastleCommand.Go(player, player.Manager.AddWorld(new SpectralPenitentiary()));
+            var pen = new SpectralPenitentiary();
+            var words = (args ?? "").Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            int seed;
+            if (words.Length > 0 && int.TryParse(words[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out seed)) pen.LayoutSeed = seed;
+            if (words.Length > 1) pen.LayoutSide = words[1] == "side" ? true : words[1] == "top" ? (bool?)false : null;
+            var world = player.Manager.AddWorld(pen);
+            player.SendInfo("SPECPENLAYOUT " + pen.Layout);
+            CastleCommand.Go(player, world);
             return true;
         }
     }
@@ -58,6 +65,16 @@ namespace wServer.realm.commands
             }
             var c = CultureInfo.InvariantCulture;
             var b = new StringBuilder("SPECPEN");
+            b.AppendFormat(c, " layout={0}", pen.Layout == null ? "none" : (pen.Layout.BossSide ? "side:" : "top:") + string.Join("", pen.Layout.Inner));
+            if (arg.StartsWith("layouts ", StringComparison.Ordinal) && pen.CapturedEast != null) b.Append(Layouts(pen, int.Parse(arg.Substring(8).Trim(), c)));
+            if (arg.StartsWith("render ", StringComparison.Ordinal) && pen.CapturedEast != null)
+            {
+                var w = arg.Substring(7).Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                var l = w[0] == "first" ? SpecPenLayout.FirstRun() : SpecPenLayout.Draw(int.Parse(w[0], c), pen.CapturedEast, SpectralPenitentiary.Branches[1].Spots, player.Manager.GameData,
+                    w.Length > 1 ? w[1] == "side" : (bool?)null);
+                log4net.LogManager.GetLogger(typeof(SpecPenInfoCommand)).Info("SPECPEN RENDER " + l + "\n" + l.Render(pen.CapturedEast, player.Manager.GameData));
+                b.Append(" rendered=" + l.ToString().Replace(' ', '/'));
+            }
             b.AppendFormat(c, " size={0},{1} npc={2}", pen.Map.Width, pen.Map.Height, Where(pen, SpectralPenitentiary.Npc));
             b.AppendFormat(c, " waiting={0} branch={1} done={2} dots={3} everywhere={4} boss={5} office={6}", pen.Waiting ? 1 : 0,
                 pen.Current == null ? "none" : pen.Current.Branch.ToString(), pen.BranchesDone, pen.Dots, pen.SeenEverywhere.Count,
@@ -94,6 +111,29 @@ namespace wServer.realm.commands
             }
             player.SendInfo(b.ToString());
             return true;
+        }
+
+        private static string Layouts(SpectralPenitentiary pen, int n)
+        {
+            var dat = pen.Manager.GameData;
+            var spots = SpectralPenitentiary.Branches[1].Spots;
+            int walk = 0, arrival = 0, arena = 0, side = 0, perm = 0;
+            string fail = "-";
+            for (int seed = 1; seed <= n; seed++)
+            {
+                var l = SpecPenLayout.Roll(seed);
+                string why = l.Check(pen.CapturedEast, spots, dat);
+                if (why == null) walk++; else if (fail == "-") fail = seed + ":" + why.Replace(' ', '_');
+                var g = l.Apply(pen.CapturedEast, dat);
+                if (SpecPenLayout.ArrivalKept(pen.CapturedEast, g)) arrival++;
+                if (SpecPenLayout.Arenas(g, dat) == 1) arena++;
+                if (l.BossSide) side++;
+                if (l.Allowed) perm++;
+            }
+            Func<SpecPenLayout, int> ok = l => l.Allowed && l.Check(pen.CapturedEast, spots, dat) == null &&
+                SpecPenLayout.Arenas(l.Apply(pen.CapturedEast, dat), dat) == 1 ? 1 : 0;
+            return string.Format(CultureInfo.InvariantCulture, " layouts={0} walkable={1} arrival={2} arena={3} allowed={4} side={5} first={6} second={7} fail={8}",
+                n, walk, arrival, arena, perm, side, ok(SpecPenLayout.FirstRun()), ok(SpecPenLayout.SecondRun()), fail);
         }
 
         private static string Where(World w, string name)
@@ -142,4 +182,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

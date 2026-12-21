@@ -352,7 +352,7 @@ accessKey = @accessKey;";
                     ReadOwnedSkins(ret);
                     ret.Guild.Name = GetGuildName(ret.Guild.Id);
                 }
-                else log.InfoFormat("Client tried to log in as \"{0}\", but had invalid credentials or the account does not exist.", uuid);
+                else log.Info("A password sign-in had invalid credentials or named no account.");
             }
             return ret;
         }
@@ -911,6 +911,59 @@ SELECT souls FROM stats WHERE accId=@accId;";
             public HashSet<int> Graves = new HashSet<int>();
             public HashSet<int> Favourites = new HashSet<int>();
             public int TitleA, TitleB;
+        }
+
+        public sealed class AccountPreloadRow
+        {
+            public HashSet<int> PetSkins, Emotes;
+            public string EmotePresets, Accelerators;
+            public WardrobeTabsRow WardrobeTabs;
+        }
+
+        public AccountPreloadRow ReadAccountPreload(int accId)
+        {
+            try
+            {
+                using (var cmd = CreateQuery())
+                {
+                    cmd.CommandText = "SELECT ownedPetSkins, ownedEmotes, emotePresets, accelerators, graveTheme, ownedTitles, titleA, titleB, " +
+                        "ownedGraves, favouriteTitles, graveChoice FROM accounts WHERE id=@accId;";
+                    cmd.Parameters.AddWithValue("@accId", accId);
+                    using (var rdr = cmd.ExecuteReader())
+                    {
+                        if (!rdr.Read()) return null;
+                        Func<int, string> text = i => rdr.IsDBNull(i) ? "" : rdr.GetString(i);
+                        var row = new AccountPreloadRow
+                        {
+                            PetSkins = IntSet(text(0)),
+                            Emotes = IntSet(text(1)),
+                            EmotePresets = text(2),
+                            Accelerators = text(3),
+                            WardrobeTabs = new WardrobeTabsRow
+                            {
+                                Theme = rdr.GetString(4),
+                                Owned = ExaltedSanctum.Protocol.WardrobeTabRules.ParseOwned(rdr.GetString(5)),
+                                TitleA = rdr.GetInt32(6),
+                                TitleB = rdr.GetInt32(7),
+                                Graves = ExaltedSanctum.Protocol.WardrobeTabRules.ParseOwned(rdr.GetString(8)),
+                                Favourites = ExaltedSanctum.Protocol.WardrobeTabRules.ParseOwned(rdr.GetString(9)),
+                            },
+                        };
+                        string choice = rdr.GetString(10);
+                        if (choice.Length > 0) row.WardrobeTabs.Choice = ExaltedSanctum.Protocol.WardrobeTabRules.ParseChoice(choice);
+                        return row;
+                    }
+                }
+            }
+            catch (Exception) { return null; }
+        }
+
+        private static HashSet<int> IntSet(string list)
+        {
+            var set = new HashSet<int>();
+            foreach (var part in list.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+            { int t; if (int.TryParse(part, out t)) set.Add(t); }
+            return set;
         }
 
         public WardrobeTabsRow ReadWardrobeTabs(int accId)
@@ -1636,16 +1689,23 @@ SELECT MAX(chestId) FROM vaults WHERE accId = @accId;UPDATE accounts SET vaultCo
                     });
                 };
                 Action<string, string> run = (what, sql) => step(what, () => { cmd.CommandText = sql; cmd.ExecuteNonQuery(); });
+                Action<string, string, string> runIf = (what, probe, sql) => step(what, () =>
+                {
+                    cmd.CommandText = probe;
+                    if (cmd.ExecuteScalar() == null) return;
+                    cmd.CommandText = sql;
+                    cmd.ExecuteNonQuery();
+                });
                 addTable("gifts", GiftTable);
                 addColumn("gifts", "spoils", "TINYINT(1) NOT NULL DEFAULT 0");
                 addColumn("gifts", "expires", "DATETIME NULL DEFAULT NULL");
-                run("the Crystal of Fortune gifts", "UPDATE gifts SET itemType=0x2f04 WHERE itemType=0xf1a0;");
-                run("the donor ranks 1 to 5 become 0", "UPDATE accounts SET rank=0 WHERE rank BETWEEN 1 AND 5;");
+                runIf("the Crystal of Fortune gifts", "SELECT 1 FROM gifts WHERE itemType=0xf1a0 LIMIT 1;", "UPDATE gifts SET itemType=0x2f04 WHERE itemType=0xf1a0;");
+                runIf("the donor ranks 1 to 5 become 0", "SELECT 1 FROM accounts WHERE rank BETWEEN 1 AND 5 LIMIT 1;", "UPDATE accounts SET rank=0 WHERE rank BETWEEN 1 AND 5;");
                 addTable("exaltations", ExaltationsTable);
                 if (tables.Contains("forge")) forgeTable = true; else step("create forge", EnsureForgeTable);
                 if (tables.Contains("potion_storage")) potionTable = true;
                 addTable("pets", PetsTable);
-                run("the Flying Carpet pets", "UPDATE pets SET petType=0xC616 WHERE petType=0x6136;");
+                runIf("the Flying Carpet pets", "SELECT 1 FROM pets WHERE petType=0x6136 LIMIT 1;", "UPDATE pets SET petType=0xC616 WHERE petType=0x6136;");
                 addColumn("characters", "activePet", "int(11) NOT NULL DEFAULT 0");
                 addColumn("accounts", "ownedPetSkins", "text NOT NULL DEFAULT ''");
                 addColumn("accounts", "petYardType", "int(11) NOT NULL DEFAULT 1");
@@ -1987,15 +2047,18 @@ WHERE accId=@accId AND charId=@charId;";
             cmd.Parameters.AddWithValue("@heldChest", chr.HeldChest ?? "");
             cmd.Parameters.AddWithValue("@lootDropTimer", chr.LootDropTimer);
             cmd.Parameters.AddWithValue("@lootTierTimer", chr.LootTierTimer);
-            using (var best = CreateQuery())
+            if (chr.FameStats.BeatBestLevel == 0 && chr.Level > 1)
             {
-                best.Transaction = tx;
-                best.CommandText = "SELECT bestLv FROM classstats WHERE accId=@accId AND objType=@objType;";
-                best.Parameters.AddWithValue("@accId", acc.AccountId);
-                best.Parameters.AddWithValue("@objType", chr.ObjectType);
-                object old = best.ExecuteScalar();
-                if (old != null && old != DBNull.Value && Convert.ToInt32(old) > 0 && chr.Level > Convert.ToInt32(old))
-                    chr.FameStats.BeatBestLevel = 1;
+                using (var best = CreateQuery())
+                {
+                    best.Transaction = tx;
+                    best.CommandText = "SELECT bestLv FROM classstats WHERE accId=@accId AND objType=@objType;";
+                    best.Parameters.AddWithValue("@accId", acc.AccountId);
+                    best.Parameters.AddWithValue("@objType", chr.ObjectType);
+                    object old = best.ExecuteScalar();
+                    if (old != null && old != DBNull.Value && Convert.ToInt32(old) > 0 && chr.Level > Convert.ToInt32(old))
+                        chr.FameStats.BeatBestLevel = 1;
+                }
             }
             chr.PCStats =
                 Convert.ToBase64String(Zlib.Compress(chr.FameStats.Write()))
@@ -2340,4 +2403,4 @@ VALUES(@accId, 0, @offerItems, @offerData, @requestItems, @requestData);";
         public UncertainWriteException(string message, Exception inner) : base(message, inner) { }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

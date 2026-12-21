@@ -118,24 +118,30 @@ namespace wServer.realm.entities
         {
             var p = new PlayerPreload();
             int accId = acc.AccountId;
-            try { p.Locked = db.GetLockeds(accId); p.Ignored = db.GetIgnoreds(accId); } catch { }
+            p.Locked = acc.Locked;
+            p.Ignored = acc.Ignored;
+            var row = db.ReadAccountPreload(accId);
             try
             {
                 p.Exaltations = db.ReadExaltations(accId, classType);
                 p.ClassExaltations = db.ReadExaltationLevels(accId);
-                p.OwnedPetSkins = db.ReadOwnedPetSkins(accId);
-                db.ReadOwnedSkins(acc);
+                p.OwnedPetSkins = row != null ? row.PetSkins : db.ReadOwnedPetSkins(accId);
             }
             catch (Exception) { p.Exaltations = null; }
             try { p.Gifts = db.CountGifts(accId); } catch { }
-            try { p.OwnedEmotes = db.ReadOwnedEmotes(accId); p.EmotePresets = db.ReadEmotePresets(accId); } catch { }
-            try { p.Accelerators = db.ReadAccelerators(accId); } catch { }
+            try
+            {
+                p.OwnedEmotes = row != null ? row.Emotes : db.ReadOwnedEmotes(accId);
+                p.EmotePresets = row != null ? row.EmotePresets : db.ReadEmotePresets(accId);
+            }
+            catch { }
+            try { p.Accelerators = row != null ? row.Accelerators : db.ReadAccelerators(accId); } catch { }
             try { p.Forge = db.ReadForge(accId, forge); } catch (Exception e) { p.ForgeError = e.GetType().Name + ": " + e.Message; }
-            try { p.WardrobeTabs = db.ReadWardrobeTabs(accId); } catch { }
+            try { p.WardrobeTabs = row != null ? row.WardrobeTabs : db.ReadWardrobeTabs(accId); } catch { }
             try { p.Dust = db.ReadDust(accId); } catch (Exception e) { p.DustError = e.GetType().Name + ": " + e.Message; }
             try { p.AccountCounters = db.ReadAccountCounters(accId, charId); } catch { }
             return p;
         }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

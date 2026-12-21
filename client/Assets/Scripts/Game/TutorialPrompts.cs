@@ -13,21 +13,22 @@ namespace ExaltedSanctum.Game
             public string[] Objects;
             public float Radius;
             public Target First, Second;
+            public int Part;
         }
 
         public static readonly Step[] Steps =
         {
-            new Step { Key = "Main_Health", Text = "The green bar|shows your|health.", Radius = 4f, First = Target.Health },
-            new Step { Key = "Main_NexusButton", Text = "By pressing R|or the Nexus icon.", Radius = 4f, First = Target.Nexus },
-            new Step { Key = "Main_Ability", Text = "Space|activates your|special power.", Radius = 4f, First = Target.SpecialPower },
-            new Step { Key = "Main_Equipment", Text = "This is your|equipment.", Radius = 4f, First = Target.Equipment },
-            new Step { Objects = new[] { "Tutorial Loot Bag" }, Radius = 1f, First = Target.LootBag, Second = Target.LootBag2 },
-            new Step { Objects = new[] { "Exalted Kitchen Portal", "Kitchen Portal" }, Radius = 1f, First = Target.EnterPortal },
-            new Step { Key = "Kitchen_Minimap", Text = "Use the minimap|to navigate.", Radius = 4f, First = Target.Minimap },
-            new Step { Key = "Kitchen_Potions", Text = "Never hesitate to|use health and magic potions|when you're in danger!", Radius = 4f, First = Target.Potions },
-            new Step { Objects = new[] { "Kitchen Captain Loot", "Kitchen Captain Loot " }, Radius = 1f, First = Target.ArmorBag, Second = Target.ArmorBag2 },
-            new Step { Objects = new[] { "Kitchen Loot Chest " }, Radius = 1f, First = Target.LootChest, Second = Target.LootChest2 },
-            new Step { Key = "Kitchen_Journal", Text = "These features |and many more are explained|in the Journal.", Radius = 4f, First = Target.Journal, Second = Target.JournalClick },
+            new Step { Part = 1, Key = "Main_Health", Text = "The green bar|shows your|health.", Radius = 4f, First = Target.Health },
+            new Step { Part = 1, Key = "Main_NexusButton", Text = "By pressing R|or the Nexus icon.", Radius = 4f, First = Target.Nexus },
+            new Step { Part = 1, Key = "Main_Ability", Text = "Space|activates your|special power.", Radius = 4f, First = Target.SpecialPower },
+            new Step { Part = 1, Key = "Main_Equipment", Text = "This is your|equipment.", Radius = 4f, First = Target.Equipment },
+            new Step { Part = 1, Objects = new[] { "Tutorial Loot Bag" }, Radius = 1f, First = Target.LootBag, Second = Target.LootBag2 },
+            new Step { Part = 1, Objects = new[] { "Exalted Kitchen Portal", "Kitchen Portal" }, Radius = 1f, First = Target.EnterPortal },
+            new Step { Part = 2, Key = "Kitchen_Minimap", Text = "Use the minimap|to navigate.", Radius = 4f, First = Target.Minimap },
+            new Step { Part = 2, Key = "Kitchen_Potions", Text = "Never hesitate to|use health and magic potions|when you're in danger!", Radius = 4f, First = Target.Potions },
+            new Step { Part = 2, Objects = new[] { "Kitchen Captain Loot", "Kitchen Captain Loot " }, Radius = 1f, First = Target.ArmorBag, Second = Target.ArmorBag2 },
+            new Step { Part = 2, Objects = new[] { "Kitchen Loot Chest " }, Radius = 1f, First = Target.LootChest, Second = Target.LootChest2 },
+            new Step { Part = 2, Key = "Kitchen_Journal", Text = "These features |and many more are explained|in the Journal.", Radius = 4f, First = Target.Journal, Second = Target.JournalClick },
         };
 
         public const float HeadIn = 0.2f, TailFrom = 0.2f, TailIn = 0.7f, HighlightAt = 0.7f, PlayEnd = 3.5f;
@@ -62,7 +63,9 @@ namespace ExaltedSanctum.Game
         public float PhaseStart;
 
         public void BeginFrame() { System.Array.Clear(insideNow, 0, insideNow.Length); }
-        public void Inside(int step) { if (step >= 0) insideNow[step] = true; }
+        public void Inside(int step) { if (step >= 0 && Steps[step].Part > DoneStage) insideNow[step] = true; }
+
+        public int DoneStage;
 
         public void EndFrame(float now)
         {
@@ -97,4 +100,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

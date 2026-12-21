@@ -10,7 +10,11 @@ var migrate = args.Contains("--migrate");
 var mailTestIndex = Array.IndexOf(args, "--mail-test");
 string? mailTest = mailTestIndex >= 0 && mailTestIndex + 1 < args.Length ? args[mailTestIndex + 1] : null;
 var builder = WebApplication.CreateBuilder(args.Where((arg, index) => arg != "--migrate" && (mailTestIndex < 0 || (index != mailTestIndex && index != mailTestIndex + 1))).ToArray());
-builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = LegacyProxy.BodyLimit);
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.Limits.MaxRequestBodySize = LegacyProxy.BodyLimit;
+    options.AddServerHeader = false;
+});
 builder.Logging.AddSimpleConsole(options => { options.SingleLine = true; options.TimestampFormat = "yyyy-MM-dd HH:mm:ss "; });
 builder.Logging.AddFilter("Microsoft.AspNetCore", LogLevel.Warning);
 var deployed = File.Exists(Path.GetFullPath("../server.cfg", builder.Environment.ContentRootPath));
@@ -238,7 +242,7 @@ app.UseStaticFiles();
 play.MapFiles(app);
 app.MapGet("/api/v1/play/config", (HttpContext context) => Results.Ok(play.Config(context))).RequireRateLimiting("tickets");
 
-var legacy = new LegacyProxy(accountPort, app.Logger);
+var legacy = new LegacyProxy(accountPort, app.Logger, rateLimits);
 foreach (var route in LegacyProxy.Routes)
     app.MapMethods(route, new[] { "GET", "POST" }, (HttpContext context, AccountSessions sessions) => legacy.Forward(context, sessions))
         .RequireRateLimiting(route == "/account/register" ? "auth" : "tickets");
@@ -277,15 +281,16 @@ auth.MapPost("/login", async (LoginRequest request, HttpContext context, Account
     if (string.IsNullOrWhiteSpace(request.Username) || request.Username.Length > 254 ||
         string.IsNullOrEmpty(request.Password) || request.Password.Length > 256)
         return Results.BadRequest(new { code = "invalid_request" });
-    var wait = throttle.Wait(request.Username);
+    var key = AccountSessions.ThrottleKey(request.Username);
+    var wait = throttle.Wait(key);
     if (wait > TimeSpan.Zero) return Throttled(context, wait);
     var tokens = await sessions.Login(request.Username, request.Password);
     if (tokens == null)
     {
-        throttle.Miss(request.Username);
+        throttle.Miss(key);
         app.Logger.LogWarning("Login failed (wrong name or password) from {Caller}", rateLimits.Caller(context));
     }
-    else throttle.Success(request.Username);
+    else throttle.Success(key);
     return tokens == null ? Results.Json(new { code = "invalid_credentials" }, statusCode: 401) : Results.Ok(tokens);
 });
 auth.MapPost("/change-password", async (ChangePasswordRequest request, HttpContext context, AccountSessions sessions, LoginThrottle throttle) =>
@@ -293,15 +298,16 @@ auth.MapPost("/change-password", async (ChangePasswordRequest request, HttpConte
     if (string.IsNullOrWhiteSpace(request.Username) || request.Username.Length > 254 ||
         string.IsNullOrEmpty(request.CurrentPassword) || request.CurrentPassword.Length > 256 || !PasswordHash.Acceptable(request.NewPassword!))
         return Results.BadRequest(new { code = "invalid_request", message = "New passwords must contain 8 to 128 characters." });
-    var wait = throttle.Wait(request.Username);
+    var key = AccountSessions.ThrottleKey(request.Username);
+    var wait = throttle.Wait(key);
     if (wait > TimeSpan.Zero) return Throttled(context, wait);
     var changed = await sessions.ChangePassword(request.Username, request.CurrentPassword, request.NewPassword!);
     if (!changed)
     {
-        throttle.Miss(request.Username);
+        throttle.Miss(key);
         app.Logger.LogWarning("Password change failed (wrong current password) from {Caller}", rateLimits.Caller(context));
     }
-    else throttle.Success(request.Username);
+    else throttle.Success(key);
     return changed ? Results.NoContent() : Results.Json(new { code = "invalid_credentials" }, statusCode: 401);
 });
 auth.MapPost("/refresh", async (RefreshRequest request, AccountSessions sessions) =>
@@ -332,6 +338,7 @@ accounts.MapPost("/request-verification", async (VerificationRequest request, Ht
     {
         VerificationResult.Accepted => Results.Accepted(value: new { message = "Check your email for verification instructions." }),
         VerificationResult.Unauthorized => Results.Unauthorized(),
+        VerificationResult.TooManyAttempts => Results.Json(new { code = "too_many_attempts", message = "Too many wrong passwords. Wait a few minutes and try again." }, statusCode: 429),
         VerificationResult.CurrentPasswordRequired => Results.BadRequest(new { code = "current_password_required", message = "Enter your current password to change your email address." }),
         _ => Results.BadRequest(new { code = "invalid_email", message = "Enter a valid email address." })
     };
@@ -397,4 +404,4 @@ partial class Program
 {
     const string ClientUpdateMessage = "This client is out of date. You need to use the launcher to update (exaltedsanctum.com).";
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

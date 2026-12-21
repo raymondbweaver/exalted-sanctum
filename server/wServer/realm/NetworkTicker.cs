@@ -66,6 +66,12 @@ namespace wServer.realm
                 }
                 Work work;
                 int handled = 0;
+                if (Manager.Logic != null && Manager.Logic.QueuedActions > TransportLimits.LogicQueue)
+                {
+                    TransportLimits.LogicHolds++;
+                    Thread.Sleep(5);
+                    budget = 0;
+                }
                 while (handled < budget && pendings.TryDequeue(out work))
                 {
                     handled++;
@@ -118,4 +124,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

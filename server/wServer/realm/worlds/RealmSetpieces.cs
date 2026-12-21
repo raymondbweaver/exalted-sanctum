@@ -82,7 +82,7 @@ namespace wServer.realm.worlds
                     log.WarnFormat("{0} is missing: the Realm's setpieces will have no fights", path);
                 else
                 {
-                    table = JsonConvert.DeserializeObject<Table>(File.ReadAllText(path));
+                    table = JsonConvert.DeserializeObject<Table>(File.ReadAllText(path), SharedRows.Settings());
                     AddBossFights(table, mapName);
                 }
                 return table;
@@ -179,4 +179,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

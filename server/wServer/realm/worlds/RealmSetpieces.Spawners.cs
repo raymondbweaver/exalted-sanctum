@@ -19,12 +19,17 @@ namespace wServer.realm.worlds
             { "RunicTundra", WmapTerrain.RealmRunicTundra }, { "DeepSea", WmapTerrain.RealmDeepSeaAbyss }, { "FloralEscape", WmapTerrain.RealmFloralEscape },
         };
 
+        private static readonly HashSet<string> winterOnce = new HashSet<string> { "RSM Snowman Body Generator" };
+
         private static void EventSpawners(World world)
         {
             var kinds = new List<ObjectDesc>();
+            bool winter = (world as GameWorld)?.Winter == true;
             foreach (ObjectDesc d in world.Manager.GameData.ObjectDescs.Values)
                 if (d.Enemy && d.Terrain != null && d.PerRealmMax != null && d.ObjectId != null && d.ObjectId.Contains(" Spawner") &&
                     exaltTerrains.ContainsKey(d.Terrain))
+                    kinds.Add(d);
+                else if (winter && d.PerRealmMax != null && d.ObjectId != null && winterOnce.Contains(d.ObjectId))
                     kinds.Add(d);
             if (kinds.Count == 0) return;
             var ground = new Dictionary<WmapTerrain, List<IntPoint>>();
@@ -42,7 +47,8 @@ namespace wServer.realm.worlds
             foreach (ObjectDesc d in kinds)
             {
                 List<IntPoint> list;
-                if (!ground.TryGetValue(exaltTerrains[d.Terrain], out list) || list.Count == 0) continue;
+                WmapTerrain terrain = winterOnce.Contains(d.ObjectId) ? WmapTerrain.RealmEternalFrost : exaltTerrains[d.Terrain];
+                if (!ground.TryGetValue(terrain, out list) || list.Count == 0) continue;
                 for (int i = 0; i < d.PerRealmMax.Value; i++)
                 {
                     IntPoint at = list[rand.Next(list.Count)];
@@ -59,4 +65,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

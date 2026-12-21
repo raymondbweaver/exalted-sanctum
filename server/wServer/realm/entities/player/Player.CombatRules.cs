@@ -28,6 +28,32 @@ namespace wServer.realm.entities
             abilityUsedOnce = true;
         }
 
+        private System.Collections.Generic.Dictionary<ushort, int> consumableDue;
+
+        internal bool ConsumableReady(Item item, int arrivedMs)
+        {
+            int due;
+            if (item.Cooldown <= 0 || consumableDue == null || !consumableDue.TryGetValue(item.ObjectType, out due) || due - arrivedMs <= AbilityJitterMs)
+                return true;
+            RefuseUse(UseRefusedCooldown, item.ObjectId + " used " + (due - arrivedMs) + " ms before its cooldown ended");
+            return false;
+        }
+
+        internal void ConsumableUsed(Item item, int arrivedMs)
+        {
+            if (item.Cooldown <= 0) return;
+            if (consumableDue == null) consumableDue = new System.Collections.Generic.Dictionary<ushort, int>();
+            consumableDue[item.ObjectType] = arrivedMs + (int)(item.Cooldown * 1000f);
+        }
+
+        internal static ItemData BoundAs(Item from, ItemData fromData, ItemData given)
+        {
+            if (!from.Soulbound && (fromData == null || !fromData.Soulbound)) return given;
+            var bound = given != null ? given.Snapshot() : new ItemData();
+            bound.Soulbound = true;
+            return bound;
+        }
+
         private readonly int[] ruleLineAt = { -100000, -100000, -100000 }, ruleCount = new int[3];
         internal const int UseRefusedCooldown = 0, UseRefusedSlot = 1, HitRefusedPath = 2;
 
@@ -140,4 +166,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

@@ -76,7 +76,15 @@ namespace wServer
 
         internal static void Start(RealmManager manager, Socket skt, string remoteAddress, System.IO.Stream ssl = null, string how = null)
         {
-            var client = new Client(manager, skt, remoteAddress, ssl);
+            var address = TransportLimits.AddressOf(skt);
+            if (!TransportLimits.TakeAddress(address))
+            {
+                log.WarnFormat("Refused connection from {0}: {1} connections from this address already (connectionsPerAddress)", remoteAddress ?? address?.ToString() ?? "?", TransportLimits.ConnectionsPerAddress);
+                try { ssl?.Dispose(); } catch (Exception) { }
+                try { skt.Close(); } catch (Exception) { }
+                return;
+            }
+            var client = new Client(manager, skt, remoteAddress, ssl) { CountedAddress = address };
             log.InfoFormat("Accepted conn {0} from {1}{2}", client.ConnId, client.RemoteAddress, how != null ? " (" + how + ")" : remoteAddress != null ? " (TLS)" : "");
             client.BeginProcess();
         }
@@ -91,4 +99,4 @@ namespace wServer
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

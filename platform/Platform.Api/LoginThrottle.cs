@@ -47,15 +47,25 @@ namespace ExaltedSanctum.Platform
 
         public void Success(string username) => streaks.TryRemove(username, out _);
 
+        private const int EvictSample = 64;
+
         private void MakeRoom()
         {
             lock (pruneLock)
             {
                 if (now() - lastPrune >= PruneEvery) { lastPrune = now(); Prune(); }
                 if (streaks.Count < MaxTracked) return;
-#pragma warning disable S1751
-                foreach (var pair in streaks) { streaks.TryRemove(pair.Key, out _); break; }
-#pragma warning restore S1751
+                string drop = "";
+                int fewest = int.MaxValue, seen = 0;
+                DateTime oldest = DateTime.MaxValue;
+                foreach (var pair in streaks)
+                {
+                    int misses = pair.Value.Misses;
+                    DateTime last = pair.Value.Last;
+                    if (misses < fewest || (misses == fewest && last < oldest)) { drop = pair.Key; fewest = misses; oldest = last; }
+                    if (++seen >= EvictSample) break;
+                }
+                if (seen > 0) streaks.TryRemove(drop, out _);
             }
         }
 
@@ -69,4 +79,4 @@ namespace ExaltedSanctum.Platform
         public int Tracked => streaks.Count;
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

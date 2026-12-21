@@ -109,6 +109,7 @@ namespace wServer.networking
         private volatile bool helloSeen;
 
         private int inQueued, overflowed;
+        private int rateFrom, rateCount;
         private long inBytes;
 
         private static readonly ConcurrentDictionary<NetworkHandler, byte> live = new ConcurrentDictionary<NetworkHandler, byte>();
@@ -354,7 +355,16 @@ namespace wServer.networking
                 int n = Interlocked.Increment(ref inQueued);
                 long bytes = Interlocked.Add(ref inBytes, len);
                 string flood = null;
-                if (n > TransportLimits.InboundPackets)
+                int now = Environment.TickCount;
+                if (unchecked(now - rateFrom) >= 1000)
+                {
+                    TransportLimits.Max(ref TransportLimits.RateMax, rateCount);
+                    rateFrom = now;
+                    rateCount = 0;
+                }
+                if (++rateCount > TransportLimits.PacketsPerSecond)
+                    flood = rateCount + " packets in a second (packetsPerSecond " + TransportLimits.PacketsPerSecond + ")";
+                else if (n > TransportLimits.InboundPackets)
                     flood = n + " packets not handled yet (inboundPackets " + TransportLimits.InboundPackets + ")";
                 else if (bytes > TransportLimits.InboundBytes)
                     flood = bytes + " bytes not handled yet (inboundBytes " + TransportLimits.InboundBytes + ")";
@@ -807,4 +817,4 @@ namespace wServer.networking
         private int disposedOnce;
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

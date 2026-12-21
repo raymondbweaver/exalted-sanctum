@@ -207,6 +207,19 @@ namespace wServer.networking.handlers
                 if (wServer.realm.commands.BazaarKick.Refusal(world, acc.AccountId) != null)
                     world = client.Manager.GetWorld(World.NEXUS_ID);
 
+                string entry = EntryRefusal(client.Manager, world, acc);
+                if (entry != null)
+                {
+                    hlog.WarnFormat("Hello: {0} may not enter {1}({2}): {3}; sent to the Nexus", Who(acc), world.Name, world.Id, entry);
+                    world = client.Manager.GetWorld(World.NEXUS_ID);
+                }
+
+                if (Tutorial.Holds(acc, world))
+                {
+                    hlog.InfoFormat("Hello: {0} has not finished the Tutorial (stage {1}), the Tutorial instead of {2}", Who(acc), acc.TutorialStage, world.Name);
+                    world = client.Manager.GetWorld(World.TUT_ID);
+                }
+
                 if (world is Test)
                 {
                     if (client.Account.Rank != 7)
@@ -248,6 +261,17 @@ namespace wServer.networking.handlers
             }
         }
 
+        internal static string EntryRefusal(RealmManager manager, World world, Account acc)
+        {
+            if (acc.Rank >= 7 || world is Test) return null;
+            if (world is PetYard && acc.AccountLevel < ExaltedSanctum.Protocol.AccountLevels.PetYard)
+                return "the Pet Yard needs account level " + ExaltedSanctum.Protocol.AccountLevels.PetYard;
+            if (world.IsLimbo || world.Id == World.NEXUS_ID || world is Nexus || world is GameWorld || world is Market) return null;
+            int sentTo;
+            if (manager.Destinations.TryGetValue(acc.AccountId, out sentTo) && sentTo == world.Id) return null;
+            return "no Reconnect named it";
+        }
+
         private void Enter(Client client, HelloPacket packet, Account acc, World world)
         {
             if (world.Quarantined)
@@ -269,6 +293,8 @@ namespace wServer.networking.handlers
                 hlog.InfoFormat("Hello: {0} was removed, {1} goes to the Nexus", world.Name, Who(acc));
                 client.targetInstance = world = client.Manager.GetWorld(World.NEXUS_ID);
             }
+            if (Tutorial.Holds(acc, world))
+                client.targetInstance = world = client.Manager.AddWorld(new Tutorial(false));
             client.targetWorld = world.Id;
             hlog.InfoFormat("Hello accepted: {0} rank {1} -> {2}({3})", client.Describe(), acc.Rank, world.Name, world.Id);
             int wait = 0, handoffAt;
@@ -312,4 +338,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

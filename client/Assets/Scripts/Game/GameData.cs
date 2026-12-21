@@ -1281,6 +1281,23 @@ namespace ExaltedSanctum.Game
             return playable;
         }
 
+        private List<ObjectInfo> createOrder;
+
+        private static readonly string[] CreateClassOrder =
+        {
+            "Rogue", "Archer", "Wizard", "Priest", "Warrior", "Knight", "Paladin", "Assassin", "Necromancer", "Huntress",
+            "Mystic", "Trickster", "Sorcerer", "Ninja", "Samurai", "Bard", "Summoner", "Kensei", "Druid"
+        };
+
+        public List<ObjectInfo> CreateClasses()
+        {
+            if (createOrder != null) return createOrder;
+            createOrder = new List<ObjectInfo>(PlayableClasses());
+            Func<ObjectInfo, int> place = c => { int at = Array.IndexOf(CreateClassOrder, c.Id); return at >= 0 ? at : CreateClassOrder.Length; };
+            createOrder.Sort((p, q) => place(p) != place(q) ? place(p).CompareTo(place(q)) : p.Type.CompareTo(q.Type));
+            return createOrder;
+        }
+
         private static Color32 Rgb(int rgb) { return new Color32((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, 255); }
 
         public static bool TryColor(string s, out int value)
@@ -1315,4 +1332,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

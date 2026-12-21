@@ -33,7 +33,6 @@ namespace wServer.networking.handlers
         {
             client.Player.connecting_Paused = 1;
             if (ExitAcceptable(client.Player, packet)) client.Player.AcceptExit();
-            client.Save();
             client.Manager.Logic.AddPromptAction(t => { if (client.Player != null && client.Player.Owner != null) Handle(client.Player, packet); });
         }
 
@@ -400,4 +399,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

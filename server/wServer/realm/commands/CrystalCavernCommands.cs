@@ -13,9 +13,9 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            int layout;
-            if (!int.TryParse((args ?? "").Trim(), out layout)) layout = -1;
-            CastleCommand.Go(player, player.Manager.AddWorld(new CrystalCavern(layout)));
+            int seed;
+            var cavern = int.TryParse((args ?? "").Trim(), out seed) ? new CrystalCavern(seed) : new CrystalCavern();
+            CastleCommand.Go(player, player.Manager.AddWorld(cavern));
             return true;
         }
     }
@@ -41,15 +41,18 @@ namespace wServer.realm.commands
             var c = CultureInfo.InvariantCulture;
             var b = new StringBuilder("CRYSTAL");
             var l = cavern.Layout;
-            b.AppendFormat(c, " layout={0} size={1},{2} portal={3:0.0},{4:0.0} dwarf={5:0.0},{6:0.0} boss={7:0.0},{8:0.0} wake={9:0}", cavern.LayoutIndex,
-                cavern.Map.Width, cavern.Map.Height, l.PortalX, l.PortalY, l.DwarfX, l.DwarfY, l.BossX, l.BossY, CrystalCavern.WakeReach);
+            b.AppendFormat(c, " seed={0} size={1},{2} rooms={3} way={4} portal={5:0.0},{6:0.0} dwarf={7:0.0},{8:0.0} boss={9:0.0},{10:0.0} wake={11:0}",
+                cavern.Seed, cavern.Map.Width, cavern.Map.Height, l.Rooms, string.Join("/", l.Way), l.PortalX, l.PortalY, l.DwarfX, l.DwarfY,
+                l.BossX, l.BossY, CrystalCavern.WakeReach);
             var crystal = cavern.FirstCrystal();
-            b.AppendFormat(c, " crystals={0} needed={1} broken={2} charge={3} crystal={4}", l.Crystals.Length, cavern.CrystalsNeeded,
+            b.AppendFormat(c, " crystals={0} needed={1} broken={2} charge={3} crystal={4}", l.Crystals, cavern.CrystalsNeeded,
                 cavern.Broken, cavern.Charge, crystal == null ? "none" : crystal.X.ToString("0.0", c) + "," + crystal.Y.ToString("0.0", c));
             b.AppendFormat(c, " drillwalls={0} wallsleft={1} drill={2} drillx={3:0.00}", cavern.DrillWalls, cavern.WallsLeft,
                 cavern.DrillDone ? "done" : cavern.DrillStarted ? "on" : "off", cavern.DrillX);
             b.AppendFormat(c, " path={0} closing={1} moved={2} sunk={3}/{4} bossdead={5}", cavern.IslandReachable() ? 1 : 0, cavern.Closing ? 1 : 0,
-                cavern.Moved ? 1 : 0, cavern.Sunk, l.Sink.Length, cavern.BossDead ? 1 : 0);
+                cavern.Moved ? 1 : 0, cavern.Sunk, l.Sink.Count, cavern.BossDead ? 1 : 0);
+            int[] drillBox = l.RoomBoxes[l.RoomPieces.IndexOf("drill")];
+            b.AppendFormat(c, " drillat={0},{1}", drillBox[0], drillBox[1]);
             if (gx >= 0 && gy >= 0 && gx < cavern.Map.Width && gy < cavern.Map.Height) b.AppendFormat(c, " ground={0}", cavern.GroundAt(gx, gy).Replace(' ', '_'));
             var alive = cavern.Alive();
             b.AppendFormat(c, " alive={0} ({1})", alive.Values.Sum(), string.Join(", ", alive.Select(kv => kv.Value + " " + kv.Key)));
@@ -59,4 +62,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

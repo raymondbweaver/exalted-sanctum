@@ -16,6 +16,13 @@ namespace ExaltedSanctum.Protocol
             vx = vy = 0f;
         }
 
+        public bool Settle()
+        {
+            if (!Moving) return false;
+            Snap(toX, toY);
+            return true;
+        }
+
         public void OnTick(float x, float y, int tickMs, int id, int lastTickId, int now)
         {
             if (tickId < lastTickId) { X = toX; Y = toY; }
@@ -35,4 +42,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

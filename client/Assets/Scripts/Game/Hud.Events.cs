@@ -39,6 +39,7 @@ namespace ExaltedSanctum.Game
 
         public EventButton DrawEvents(WorldObject me, string map, bool live)
         {
+            eventsMe = me;
             BuildEventRow(me, map);
             if (eventRow.Count == 0) return EventButton.None;
             var vm = new Vector2(Input.mousePosition.x, UnityEngine.Screen.height - Input.mousePosition.y) / Sidebar.Scale;
@@ -70,13 +71,14 @@ namespace ExaltedSanctum.Game
             return clicked;
         }
 
-        private static bool EventOpens(EventButton b) { return b == EventButton.Customize || b == EventButton.Shop; }
+        private static bool EventOpens(EventButton b) { return b == EventButton.Customize || b == EventButton.Shop || b == EventButton.AccountLevel; }
+        private WorldObject eventsMe;
 
-        private static void EventTip(EventButton b, out string title, out string text)
+        private void EventTip(EventButton b, out string title, out string text)
         {
             switch (b)
             {
-                case EventButton.AccountLevel: title = AccountLevelTitle; text = NotHereText; break;
+                case EventButton.AccountLevel: AccountLevelTip(eventsMe, out title, out text); break;
                 case EventButton.Customize: title = CustomizeTitle; text = ClickToOpen; break;
                 case EventButton.Shop: title = ShopTitle; text = ShopText; break;
                 case EventButton.Calendar: title = CalendarTitle; text = NotHereText; break;
@@ -89,7 +91,7 @@ namespace ExaltedSanctum.Game
         {
             switch (b)
             {
-                case EventButton.AccountLevel: AtlasIcon(new Rect(r.center.x - 14f, r.center.y - 14f, 28f, 28f), "8x8 Account Level icon stars yellow"); break;
+                case EventButton.AccountLevel: AtlasIcon(new Rect(r.center.x - 14f, r.center.y - 14f, 28f, 28f), "8x8 Account Level icon stars yellow"); DrawAccountBadge(r, me); break;
                 case EventButton.Customize: AtlasIcon(Icon32(r), "icon_customise"); break;
                 case EventButton.Shop: DrawShopIcon(r); break;
                 case EventButton.Calendar: AtlasIcon(Icon32(r), "icon_calendar"); break;
@@ -111,4 +113,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

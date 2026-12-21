@@ -187,7 +187,7 @@ namespace wServer.realm.entities
             for (int i = 0; i < gives.Count; i++)
             {
                 Inventory[free[i]] = gives[i];
-                Inventory.Data[free[i]] = ChestRarity(gives[i], def);
+                Inventory.Data[free[i]] = BoundAs(item, heldChestData, ChestRarity(gives[i], def));
             }
             UpdateCount++;
             Client.SendPacket(new ChestResultPacket { Items = gives.Select(g => (int)g.ObjectType).ToArray() });
@@ -208,4 +208,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

@@ -6,6 +6,7 @@ using wServer.logic.behaviors;
 using wServer.networking;
 using wServer.networking.svrPackets;
 using wServer.realm.entities;
+using wServer.realm.terrain;
 
 namespace wServer.realm.worlds
 {
@@ -74,6 +75,7 @@ namespace wServer.realm.worlds
         protected override void Init()
         {
             LoadMap(MAP, MapType.Json);
+            DrawEast();
             npc = Place(Npc, NpcX, NpcY);
             npc.SetPresentationStyle("Invis", default(RealmTime));
             Timers.Add(new WorldTimer(WelcomeMs - MaterializeMs, (w, t) => { if (current == null) Materialize(t); }));
@@ -120,10 +122,55 @@ namespace wServer.realm.worlds
             return Manager.AddWorld(new SpectralPenitentiary());
         }
 
+        private BranchInfo[] branches = Branches;
+        internal int? LayoutSeed { get; set; }
+        internal bool? LayoutSide { get; set; }
+        internal SpecPenLayout Layout { get; private set; }
+        internal SpecPenLayout.Grid CapturedEast { get; private set; }
+
+        private void DrawEast()
+        {
+            var dat = Manager.GameData;
+            var east = Branches[1];
+            if (MapName == null || !MapName.EndsWith("spectralpenitentiary.jm", StringComparison.Ordinal))
+            {
+                Layout = SpecPenLayout.FirstRun();
+                return;
+            }
+            CapturedEast = SpecPenLayout.Grid.Of(Map);
+            Layout = SpecPenLayout.Draw(LayoutSeed ?? logic.Behavior.Random.Next(), CapturedEast, east.Spots, dat, LayoutSide);
+            var g = Layout.Apply(CapturedEast, dat);
+            for (int y = SpecPenLayout.Y0; y < SpecPenLayout.Y1; y++)
+                for (int x = SpecPenLayout.X0; x < SpecPenLayout.X1; x++)
+                {
+                    WmapTile was = CapturedEast[x, y], t = g[x, y];
+                    if (was.TileId == t.TileId && was.ObjType == t.ObjType && was.ObjId == t.ObjId) continue;
+                    t.ObjId = t.ObjType == 0 ? 0 : GetNextEntityId();
+                    Map[x, y] = t;
+                }
+            var mine = StaticObjects.Values.Cast<Entity>().Concat(Enemies.Values)
+                .Where(e => e.X >= SpecPenLayout.X0 && e.X < SpecPenLayout.X1 && e.Y >= SpecPenLayout.Y0 && e.Y < SpecPenLayout.Y1).ToList();
+            foreach (var e in mine)
+            {
+                string id = e.ObjectDesc == null ? null : e.ObjectDesc.ObjectId;
+                var places = Layout.Places(id, e.X, e.Y).ToList();
+                if (places.Count == 0) { LeaveWorld(e); continue; }
+                e.Move(places[0].Key, places[0].Value);
+                foreach (var p in places.Skip(1)) if (id != null) Place(id, p.Key, p.Value);
+            }
+            var drawn = new BranchInfo
+            {
+                Branch = east.Branch, Tp = east.Tp, TpX = east.TpX, TpY = east.TpY, ArriveX = east.ArriveX, ArriveY = east.ArriveY,
+                Boss = east.Boss, BossX = Layout.BossX, BossY = Layout.BossY, DoorX = Layout.DoorX, DoorY = Layout.DoorY,
+                ReturnX = Layout.ReturnX, ReturnY = Layout.BossY, ReturnMs = east.ReturnMs, SecondMs = east.SecondMs,
+                Spots = Layout.Spots(east.Spots)
+            };
+            branches = new[] { Branches[0], drawn, Branches[2] };
+        }
+
         private readonly List<BranchInfo> done = new List<BranchInfo>();
         private BranchInfo current;
         private Entity branchTp, boss, murcian, npc, lastTp;
-        private readonly Random random = new Random();
         private readonly List<Entity> dots = new List<Entity>();
         private bool waiting = true, bossDead, officeOpen, realmPortal, tortureDone, gardenDone;
         private int checkMs;
@@ -143,9 +190,9 @@ namespace wServer.realm.worlds
         internal void Hear(Player player, string text)
         {
             if (!waiting || text == null || !string.Equals(text.Trim().TrimEnd('!', '.'), "ready", StringComparison.OrdinalIgnoreCase)) return;
-            var left = Branches.Where(b => !done.Contains(b)).ToList();
+            var left = branches.Where(b => !done.Contains(b)).ToList();
             if (left.Count == 0) return;
-            var drawn = left.FirstOrDefault(b => b.Branch == Draw) ?? left[left.Count == 1 ? 0 : random.Next(left.Count)];
+            var drawn = left.FirstOrDefault(b => b.Branch == Draw) ?? left[left.Count == 1 ? 0 : logic.Behavior.Random.Next(left.Count)];
             Draw = null;
             if (done.Count == 0 && ageMs < WelcomeEndMs)
             {
@@ -392,7 +439,7 @@ namespace wServer.realm.worlds
             if (!Manager.GameData.ObjectTypeToId.TryGetValue(teleporter.ObjectType, out id)) return false;
             if (id == TortureTp || id == CellTp || id == GardenTp)
             {
-                var b = Branches.First(i => i.Tp == id);
+                var b = branches.First(i => i.Tp == id);
                 x = b.ArriveX; y = b.ArriveY;
                 if (b.Branch == Branch.South) SpecPenGraves.Arrived(this);
                 return true;
@@ -538,4 +585,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

@@ -7,7 +7,7 @@ namespace wServer.logic.behaviors
 {
     internal class IceTombPortalDrop : Behavior
     {
-        internal const double Chance = 0.25;
+        internal const double Chance = 3.0 / 16;
 
         internal static bool ForceNext;
         internal static string WinterSetting;
@@ -40,4 +40,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

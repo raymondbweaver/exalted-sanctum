@@ -286,7 +286,7 @@
     <ShadowSize>0</ShadowSize>
     <StasisImmune />
     <XpMult>0.3</XpMult>
-    <Size>60</Size>
+    <Size>120</Size>
     <Defense>20</Defense>
 
     <Projectile id="0">
@@ -663,4 +663,4 @@
     <BlocksSight />
   </Object>
 </Objects>
-<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->
+<!-- Last modified by raymond at 2:02 AM EST December 21st, 2026 -->

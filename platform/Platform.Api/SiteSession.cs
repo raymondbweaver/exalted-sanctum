@@ -59,7 +59,8 @@ public static class SiteSession
             if (string.IsNullOrWhiteSpace(request.Username) || request.Username.Length > 254 ||
                 string.IsNullOrEmpty(request.Password) || request.Password.Length > 256)
                 return Results.BadRequest(new { code = "invalid_request" });
-            var wait = throttle.Wait(request.Username);
+            var key = AccountSessions.ThrottleKey(request.Username);
+            var wait = throttle.Wait(key);
             if (wait > TimeSpan.Zero)
             {
                 context.Response.Headers.RetryAfter = ((int)Math.Ceiling(wait.TotalSeconds)).ToString();
@@ -68,11 +69,11 @@ public static class SiteSession
             var tokens = await sessions.Login(request.Username, request.Password);
             if (tokens == null)
             {
-                throttle.Miss(request.Username);
+                throttle.Miss(key);
                 app.Logger.LogWarning("Site login failed (wrong name or password) from {Caller}", rateLimits.Caller(context));
                 return Results.Json(new { code = "invalid_credentials" }, statusCode: 401);
             }
-            throttle.Success(request.Username);
+            throttle.Success(key);
             Set(context, tokens);
             var account = await sessions.Authenticate(tokens.AccessToken);
             return account == null ? Results.Json(new { code = "invalid_credentials" }, statusCode: 401) : Results.Ok(Me(account));
@@ -108,4 +109,4 @@ public static class SiteSession
             .RequireRateLimiting("tickets");
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

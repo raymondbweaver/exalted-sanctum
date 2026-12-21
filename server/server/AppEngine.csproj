@@ -9,6 +9,7 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DefineConstants>$(DefineConstants)$(ExaltedSanctumTestDefine)</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\..\client\Assets\Scripts\Protocol\PrivateNetwork.cs" Link="PrivateNetwork.cs" />

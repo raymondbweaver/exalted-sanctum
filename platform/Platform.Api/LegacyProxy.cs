@@ -23,10 +23,12 @@ public sealed class LegacyProxy
 
     private readonly HttpClient client;
     private readonly ILogger? log;
+    private readonly RateLimits? limits;
 
-    public LegacyProxy(int accountPort, ILogger? log = null)
+    public LegacyProxy(int accountPort, ILogger? log = null, RateLimits? limits = null)
     {
         this.log = log;
+        this.limits = limits;
         client = new HttpClient(new SocketsHttpHandler { UseProxy = false, AllowAutoRedirect = false, UseCookies = false })
         {
             BaseAddress = new Uri("http://127.0.0.1:" + accountPort + "/"),
@@ -79,7 +81,7 @@ public sealed class LegacyProxy
             if (request.ContentType != null) forwarded.Content.Headers.TryAddWithoutValidation("Content-Type", request.ContentType);
         }
         if (authorization.Length > 0) forwarded.Headers.TryAddWithoutValidation("Authorization", authorization);
-        forwarded.Headers.TryAddWithoutValidation("X-Forwarded-For", context.Connection.RemoteIpAddress?.ToString() ?? "?");
+        forwarded.Headers.TryAddWithoutValidation("X-Forwarded-For", (limits?.Caller(context) ?? context.Connection.RemoteIpAddress)?.ToString() ?? "?");
         forwarded.Headers.TryAddWithoutValidation("X-Forwarded-Proto", request.IsHttps ? "https" : "http");
 
         HttpResponseMessage reply;
@@ -142,4 +144,4 @@ public sealed class LegacyProxy
         await context.Response.WriteAsync("<Error>The request is too large</Error>", context.RequestAborted);
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

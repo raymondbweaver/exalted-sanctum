@@ -1,6 +1,6 @@
 {
  "build": "512c0bba0",
- "made": "2026-12-19",
+ "made": "2026-12-21",
  "pictures": {
   "files": {
    "client/Assets/StreamingAssets/Sheets/RRProjectiles8x8Embed_.png": {
@@ -10600,11 +10600,11 @@
   ]
  },
  "data": {
-  "entries": 46526,
-  "from_client": 45267,
-  "overrides": 1259,
-  "lines_from_client": 686687,
-  "lines_override": 30592,
+  "entries": 47407,
+  "from_client": 46142,
+  "overrides": 1265,
+  "lines_from_client": 687594,
+  "lines_override": 30613,
   "files": [
    {
     "name": "exalt_abyss_ground.xml",
@@ -12283,11 +12283,11 @@
    {
     "name": "exalt_player_stats.xml",
     "profile": "data/tails",
-    "entries": 1748,
-    "from_client": 1748,
-    "overrides": 0,
-    "lines_from_client": 1748,
-    "lines_override": 0
+    "entries": 2626,
+    "from_client": 2621,
+    "overrides": 5,
+    "lines_from_client": 2621,
+    "lines_override": 5
    },
    {
     "name": "exalt_potion_rack.xml",
@@ -12553,10 +12553,10 @@
    {
     "name": "exalt_realm_event_spawners.xml",
     "profile": "data/indent",
-    "entries": 148,
-    "from_client": 146,
+    "entries": 150,
+    "from_client": 148,
     "overrides": 2,
-    "lines_from_client": 2115,
+    "lines_from_client": 2149,
     "lines_override": 31
    },
    {
@@ -13340,7 +13340,7 @@
     "from_client": 33,
     "overrides": 7,
     "lines_from_client": 555,
-    "lines_override": 102
+    "lines_override": 103
    },
    {
     "name": "exalt_wardrobe.xml",
@@ -13372,11 +13372,11 @@
    {
     "name": "exalt_winter_events_objects.xml",
     "profile": "data/tails",
-    "entries": 6,
+    "entries": 7,
     "from_client": 5,
-    "overrides": 1,
+    "overrides": 2,
     "lines_from_client": 69,
-    "lines_override": 125
+    "lines_override": 140
    },
    {
     "name": "exalt_winter_nexus_ground.xml",

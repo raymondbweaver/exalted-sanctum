@@ -87,6 +87,7 @@ namespace ExaltedSanctum.Protocol
         public bool Staff;
         public bool NameChosen;
         public int Credits;
+        public int TutorialStage;
         public List<int> OwnedSkins = new List<int>();
         public int MaxChars;
         public int NextCharId, ActiveCharacterId;
@@ -287,7 +288,7 @@ namespace ExaltedSanctum.Protocol
             return info;
         }
 
-        public Dictionary<int, int[]> GetExaltationLevels(string guid, string password)
+        public Dictionary<int, int[]> GetExaltationLevels(string guid, string password, Dictionary<int, int[]> completions = null)
         {
             var xml = Post("/char/exaltations", new Dictionary<string, string> { { "guid", guid }, { "password", password } });
             var error = ParseError(xml);
@@ -301,6 +302,11 @@ namespace ExaltedSanctum.Protocol
                 var parts = e.Value.Split(',');
                 for (int i = 0; i < l.Length && i < parts.Length; i++) int.TryParse(parts[i], out l[i]);
                 levels[type] = l;
+                if (completions == null) continue;
+                var c = new int[Exaltation.StatCount];
+                var counts = ((string)e.Attribute("completions") ?? "").Split(',');
+                for (int i = 0; i < c.Length && i < counts.Length; i++) int.TryParse(counts[i], out c[i]);
+                completions[type] = c;
             }
             return levels;
         }
@@ -460,6 +466,7 @@ namespace ExaltedSanctum.Protocol
                 info.Staff = acc.Element("Staff") != null;
                 info.NameChosen = acc.Element("NameChosen") != null;
                 info.Credits = ElemInt(acc, "Credits");
+                info.TutorialStage = ElemInt(acc, "TutorialStage");
                 foreach (var part in ((string)acc.Element("OwnedSkins") ?? "").Split(','))
                 { int v; if (int.TryParse(part.Trim(), out v)) info.OwnedSkins.Add(v); }
                 var stats = acc.Element("Stats");
@@ -523,4 +530,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

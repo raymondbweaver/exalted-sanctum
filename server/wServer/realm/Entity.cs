@@ -379,8 +379,23 @@ namespace wServer.realm
                     }
                 }
                 finally { exitingIntoEntry = false; }
+                PutOnEntryConditions();
             }
             return transited;
+        }
+
+        private void PutOnEntryConditions()
+        {
+            if (!stateEntry || Owner == null) return;
+            for (State s = CurrentState; s != null && s != stateEntryCommonRoot; s = s.Parent)
+                foreach (Behavior b in s.Behaviors)
+                {
+                    var c = b as logic.behaviors.ConditionalEffect;
+                    if (c == null) continue;
+                    c.PutOn(this);
+                    if (keptIntoEntry == null) keptIntoEntry = new List<KeyValuePair<ConditionEffectIndex, bool>>(2);
+                    keptIntoEntry.Add(new KeyValuePair<ConditionEffectIndex, bool>(c.Effect, c.IgnoreImmunity));
+                }
         }
 
         private bool exitingIntoEntry;
@@ -890,4 +905,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

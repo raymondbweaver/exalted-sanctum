@@ -25,6 +25,8 @@ namespace wServer.networking.handlers
             if (player == null || player.Owner == null) return;
             if (action == "sendCommand")
             {
+                if (string.IsNullOrEmpty(input) || input[0] != '/') { player.SendError("Invalid command"); return; }
+                if (!PlayerTextPacketHandler.PassesChatLimits(player, input)) return;
                 player.Manager.Commands.Execute(player, time, input);
                 return;
             }
@@ -32,4 +34,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

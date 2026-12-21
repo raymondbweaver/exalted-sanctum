@@ -91,6 +91,27 @@ namespace ExaltedSanctum.Protocol
             switch (slotType) { case 6: return "Leather"; case 7: return "Heavy"; case 14: return "Robe"; default: return "Armor"; }
         }
 
+        public static string ArmorGroup(int slotType) { return slotType == 14 ? "Robes" : ArmorName(slotType); }
+
+        public static string WeaponGroup(int slotType)
+        {
+            switch (slotType) { case 17: return "Staves"; case 2: return "Daggers"; default: return WeaponName(slotType); }
+        }
+
+        public static int NextStat(int[] levels, int[] completions, ExaltationTable table)
+        {
+            int best = -1, left = int.MaxValue;
+            foreach (int stat in PanelOrder)
+            {
+                int level = levels != null && stat < levels.Length ? levels[stat] : 0;
+                if (level >= table.MaxLevel) continue;
+                int done = completions != null && stat < completions.Length ? completions[stat] : 0;
+                int need = Math.Max(1, table.Needed(level + 1) - done);
+                if (need < left) { best = stat; left = need; }
+            }
+            return best;
+        }
+
         public static string WeaponName(int slotType)
         {
             switch (slotType)
@@ -205,4 +226,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

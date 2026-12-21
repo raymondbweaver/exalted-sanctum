@@ -24,7 +24,6 @@ namespace wServer.networking.handlers
             if (client.Player.connecting_Paused == 1) return;
             client.Player.connecting_Paused = 1;
             if (client.Player.Owner.AllowNexus) client.Player.AcceptExit();
-            client.Save();
             client.Manager.Logic.AddPromptAction(t => Handle(client.Player, packet));
         }
 
@@ -50,4 +49,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

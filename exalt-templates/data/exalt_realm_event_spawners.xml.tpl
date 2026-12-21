@@ -176,5 +176,7 @@
   <!--@exalt Object id="Jotunn Spawner" type="0xA588" from="newEventChestObjects" sha="7966e02b" -->
   <!--@exalt Object id="Water Bubbles Spawner Coral Reefs" type="0xD6CA" from="newEventChestObjects" sha="c631aec6" -->
   <!--@exalt Object id="Water Bubbles Spawner Ship Wreck" type="0xD6CB" from="newEventChestObjects" sha="0390d70c" -->
+  <!--@exalt Object id="Elf Spawner Shipwreck Cove" type="0x7b97" from="eventChestObjects" sha="f69590ec" -->
+  <!--@exalt Object id="Elf Spawner Haunted Hallows" type="0x7b98" from="eventChestObjects" sha="4d0bd6f1" -->
 </Objects>
-<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->
+<!-- Last modified by raymond at 2:02 AM EST December 21st, 2026 -->

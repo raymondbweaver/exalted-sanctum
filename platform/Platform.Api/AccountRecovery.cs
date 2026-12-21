@@ -13,9 +13,9 @@ public sealed record VerificationRequest(string? Email, string? CurrentPassword)
 public sealed record ResetRequest(string? Token, string? NewPassword);
 public sealed record ActionTokenRequest(string? Token);
 public sealed record AccountProfile(string Username, string Email, bool EmailVerified, string? PendingEmail, int VerificationRetryAfterSeconds);
-public enum VerificationResult { Accepted, Unauthorized, InvalidEmail, CurrentPasswordRequired }
+public enum VerificationResult { Accepted, Unauthorized, InvalidEmail, CurrentPasswordRequired, TooManyAttempts }
 
-public sealed class AccountRecovery(PlatformDatabase database, IAccountMail mail, ILogger<AccountRecovery>? log = null)
+public sealed class AccountRecovery(PlatformDatabase database, IAccountMail mail, ILogger<AccountRecovery>? log = null, LoginThrottle? throttle = null)
 {
     private const int AddressCooldownSeconds = 600;
     private const int AddressHourlyCap = 6;
@@ -88,20 +88,30 @@ public sealed class AccountRecovery(PlatformDatabase database, IAccountMail mail
         await using var connection = await database.Open();
         await using var transaction = await connection.BeginTransactionAsync(System.Data.IsolationLevel.ReadCommitted);
         int id;
-        string current, password;
+        string current, password, username;
         bool verified;
         await using (var command = Command(connection, transaction,
-            "SELECT a.id,a.email,a.password,a.verified FROM platform_sessions s JOIN platform_session_families f ON f.id=s.family_id JOIN accounts a ON a.id=f.account_id " +
+            "SELECT a.id,a.email,a.password,a.verified,a.uuid FROM platform_sessions s JOIN platform_session_families f ON f.id=s.family_id JOIN accounts a ON a.id=f.account_id " +
             "WHERE s.access_hash=@hash AND s.consumed=FALSE AND s.access_expires>UTC_TIMESTAMP(6) AND f.revoked=FALSE " +
             "AND a.banned=FALSE AND a.guest=FALSE AND a.rank BETWEEN 0 AND 7 AND BINARY f.credential_stamp=BINARY SHA2(a.password,256) FOR UPDATE", ("@hash", Hash(accessToken!))))
         await using (var reader = await command.ExecuteReaderAsync())
         {
             if (!await reader.ReadAsync()) return VerificationResult.Unauthorized;
-            id = reader.GetInt32(0); current = reader.GetString(1); password = reader.GetString(2); verified = reader.GetBoolean(3);
+            id = reader.GetInt32(0); current = reader.GetString(1); password = reader.GetString(2); verified = reader.GetBoolean(3); username = reader.GetString(4);
         }
         var changing = !string.Equals(current, target, StringComparison.OrdinalIgnoreCase);
-        if (changing && (string.IsNullOrEmpty(currentPassword) || !PasswordHash.Verify(password, currentPassword)))
-            return VerificationResult.CurrentPasswordRequired;
+        if (changing)
+        {
+            var key = AccountSessions.ThrottleKey(username);
+            if (throttle != null && throttle.Wait(key) > TimeSpan.Zero) return VerificationResult.TooManyAttempts;
+            if (string.IsNullOrEmpty(currentPassword)) return VerificationResult.CurrentPasswordRequired;
+            if (!PasswordHash.Verify(password, currentPassword))
+            {
+                throttle?.Miss(key);
+                return VerificationResult.CurrentPasswordRequired;
+            }
+            throttle?.Success(key);
+        }
         if (!changing && verified) return VerificationResult.Accepted;
         await Issue(connection, transaction, id, "verify", current, target, password);
         await transaction.CommitAsync();
@@ -213,4 +223,4 @@ public sealed class AccountRecovery(PlatformDatabase database, IAccountMail mail
         return true;
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

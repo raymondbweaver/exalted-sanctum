@@ -84,6 +84,8 @@ namespace wServer
                 serverMaxClients = Settings.GetValue<int>("maxClient", "100");
                 wServer.realm.worlds.OryxCastle.InfestedOn = Settings.GetValue<bool>("infestedCastle", "true");
                 wServer.realm.ParallelNewTick.On = Settings.GetValue<bool>("parallelNewTick", "true");
+                wServer.realm.World.ActivateToView = Settings.GetValue<bool>("activationToView", "true");
+                wServer.realm.LogicTicker.FineWait = Settings.GetValue<bool>("fineTickWait", "true");
                 if (!Database.MigrateAtStart(serverDatabaseConnString, Settings.GetValue<bool>("schemaAhead", "false"), ReleaseVersion()))
                 {
                     LogManager.Shutdown();
@@ -179,4 +181,4 @@ namespace wServer
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

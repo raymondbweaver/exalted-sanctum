@@ -165,7 +165,8 @@ namespace wServer.realm.entities
         public void UseQuickSlot(RealmTime time, int k, Position pos)
         {
             Item item = quickItems[k];
-            bool used = item != null &&
+            int now = LogicTicker.ServerMs;
+            bool used = item != null && ConsumableReady(item, now) &&
                         !(item.ForbidUseOnMaxHP && HP >= Stats[0] + Boost[0]) &&
                         !(item.ForbidUseOnMaxMP && MP >= Stats[1] + Boost[1]) &&
                         Activate(time, item, null, QuickSlotBase + k, pos);
@@ -179,6 +180,7 @@ namespace wServer.realm.entities
             UseLootBoost(item);
             if (item.Potion)
                 fames.DrinkPot();
+            ConsumableUsed(item, now);
             if (--quickCounts[k] <= 0) { quickItems[k] = null; quickCounts[k] = 0; }
             UpdateCount++;
         }
@@ -207,4 +209,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

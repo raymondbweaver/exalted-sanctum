@@ -9,6 +9,8 @@ namespace wServer.logic.behaviors
         private readonly ConditionEffectIndex effect;
         private readonly bool perm;
         private readonly bool ignoreImmunity;
+        internal ConditionEffectIndex Effect { get { return effect; } }
+        internal bool IgnoreImmunity { get { return ignoreImmunity; } }
 
         public ConditionalEffect(ConditionEffectIndex effect, bool perm = false, bool ignoreImmunity = false)
         {
@@ -18,6 +20,11 @@ namespace wServer.logic.behaviors
         }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
+        {
+            PutOn(host);
+        }
+
+        internal void PutOn(Entity host)
         {
             if (ignoreImmunity)
             {
@@ -65,4 +72,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

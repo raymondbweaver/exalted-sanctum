@@ -43,6 +43,7 @@ namespace wServer.networking.handlers
                 if (i < 4 || i >= player.Inventory.Length || player.Inventory[i] == null) { Refuse(player, "Invalid items for trade"); return; }
                 var data = player.Inventory.Data[i];
                 if (player.Inventory[i].Soulbound || (data != null && data.Soulbound)) { Refuse(player, "Soulbound items cannot be traded"); return; }
+                if (player.Inventory[i].AdminOnly) { Refuse(player, "Invalid items for trade"); return; }
                 if (player.Inventory[i].ObjectType == 0xa22 || player.Inventory[i].ObjectType == 0xa23) { Refuse(player, "Please don't use Health or Magic Pots!"); return; }
             }
             foreach (var i in items)
@@ -50,6 +51,7 @@ namespace wServer.networking.handlers
                 Item wanted;
                 if (i < 0 || i > ushort.MaxValue || !player.Manager.GameData.Items.TryGetValue((ushort)i, out wanted)) { Refuse(player, "Invalid items for trade"); return; }
                 if (wanted.Soulbound) { Refuse(player, "Soulbound items cannot be traded"); return; }
+                if (wanted.AdminOnly) { Refuse(player, "Invalid items for trade"); return; }
                 if (i == 0xa22 || i == 0xa23) { Refuse(player, "Please don't use Health or Magic Pots!"); return; }
             }
 
@@ -83,7 +85,7 @@ namespace wServer.networking.handlers
                 if (e != null)
                 {
                     log.Error("Market listing failed for " + player.Client.Describe(), e);
-                    if (player.Owner == null) { player.SaveAgain(acc, before); return; }
+                    if (player.Owner == null || player.Client.SavesClosed) { player.SaveAgain(acc, before); return; }
                     for (int n = 0; n < slots.Length; n++)
                     {
                         if (player.Inventory[slots[n]] == null)
@@ -112,4 +114,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

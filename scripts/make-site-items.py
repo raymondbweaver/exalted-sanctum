@@ -1,6 +1,3 @@
-"""The website's item pictures and names: site/game/items.json and site/game/sprites.png, made from the game data and the
-client's sprite sheets. Usage: python -I scripts/make-site-items.py [--force] [--out site/game]
-"""
 import json, os, sys
 import xml.etree.ElementTree as ET
 
@@ -11,7 +8,7 @@ DATA = os.path.join(ROOT, 'server', 'db', 'data')
 SHEETS = os.path.join(ROOT, 'client', 'Assets', 'StreamingAssets', 'Sheets')
 CELL = 16
 COLUMNS = 64
-STATS = ['MaxHitPoints', 'MaxMagicPoints', 'Attack', 'Defense', 'Speed', 'HpRegen', 'MpRegen', 'Dexterity']  # characters.stats order
+STATS = ['MaxHitPoints', 'MaxMagicPoints', 'Attack', 'Defense', 'Speed', 'HpRegen', 'MpRegen', 'Dexterity']
 EQUIP_STATS = {'MAXHP': 'HP', 'MAXMP': 'MP', 'ATT': 'ATT', 'DEF': 'DEF', 'SPD': 'SPD', 'VIT': 'VIT', 'WIS': 'WIS', 'DEX': 'DEX',
                'LUCK': 'Luck', 'CRIT': 'Crit'}
 
@@ -31,8 +28,8 @@ class Sprites:
         with open(os.path.join(SHEETS, 'sheets.json'), encoding='utf-8') as f:
             self.defs = {d['name']: d for d in json.load(f)}
         self.images = {}
-        self.cells = []      # 16 x 16 images, in atlas order
-        self.index = {}      # (sheet, index) -> atlas cell
+        self.cells = []
+        self.index = {}
 
     def image(self, d):
         if d['file'] not in self.images:
@@ -192,3 +189,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+# Last modified by raymond at 2:02 AM EST December 21st, 2026

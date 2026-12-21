@@ -124,7 +124,8 @@ namespace wServer.logic
                     new EncoreVolley(0, 0, 5, 15, -30), new EncoreVolley(0, 0, 5, 15, 150),
                     new EncoreVolley(1600, 1, 5, 15, 60), new EncoreVolley(0, 1, 5, 15, 240)
                 }, loopMs: 1600)))
-            .Init("KSW Stemwalker", KswFighter(3.0, 9.0, 10, 12, 3.0, new KswStemwalkerBurst()), LargeLoot())
+            .Init("KSW Stemwalker", KswRoom(12, new KswStemwalkerLunge(), new KswStemwalkerLunge.Unless(new Prioritize(new Follow(EncoreSpeed(3.0), 10, 9.0), new Wander(EncoreSpeed(3.0)))),
+                new KswStemwalkerBurst()), LargeLoot())
             .Init("Small Kogbold 3", KswFighter(7.0, 6.3, 18, 30, 2.0,
                 new EncoreVolleys(new[]
                 {
@@ -146,4 +147,4 @@ namespace wServer.logic
             .Init("KSW Shield Generator", new State(new HeroicHealthScale(HeroicHealthScale.DungeonBossShare)));
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

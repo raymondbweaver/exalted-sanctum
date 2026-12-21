@@ -22,6 +22,8 @@ namespace wServer.realm.worlds
             public int SeedX, SeedY;
             public Doorway[] Doors;
             public int[] Cells;
+            public int[] From;
+            public BossTurn Turn;
         }
 
         private sealed class Doorway
@@ -146,6 +148,28 @@ namespace wServer.realm.worlds
                     p.Cells = seen.ToArray();
                 }
                 machinePiece = Pieces.First(p => p.Name == "machine");
+                foreach (var t in Turns)
+                {
+                    t.Tiles = new Dictionary<ushort, ushort>();
+                    foreach (ushort k in machinePiece.Cells.Select(c => all[0][c]).Distinct())
+                    {
+                        var kind = merged[k] as JObject;
+                        string to;
+                        if (kind == null || (string)kind["ground"] == null || !t.Decor.TryGetValue((string)kind["ground"], out to)) continue;
+                        var turned = (JObject)kind.DeepClone();
+                        turned["ground"] = to;
+                        string key = turned.ToString(Formatting.None);
+                        int i;
+                        if (!at.TryGetValue(key, out i))
+                        {
+                            i = merged.Count;
+                            at[key] = i;
+                            merged.Add(turned);
+                            filled.Add(true);
+                        }
+                        t.Tiles[k] = (ushort)i;
+                    }
+                }
                 idx = all;
                 dict = merged;
             }
@@ -178,7 +202,8 @@ namespace wServer.realm.worlds
             Cut();
             var owner = new int[Size * Size];
             var back = new List<Placed>();
-            var machine = new Placed { Piece = machinePiece, In = machinePiece.Doors[0], Move = new IntPoint(0, 0) };
+            var boss = TurnedMachine(turn);
+            var machine = new Placed { Piece = boss, In = boss.Doors[0], Move = new IntPoint(0, 0) };
             if (Claim(owner, machine, 1) == null) return null;
             back.Add(machine);
             tries = 0;
@@ -253,11 +278,13 @@ namespace wServer.realm.worlds
             Cut();
             int seed = OrderPick >= 0 ? OrderPick : wServer.logic.Behavior.Random.Next();
             List<Placed> chain = null;
+            turn = OrderPick == -2 ? Turns[0] : PickTurn(new Random(seed));
             if (OrderPick != -2)
                 for (int attempt = 0; attempt < 20 && chain == null; attempt++) chain = Chain(new Random(seed + attempt * 7919), null);
             if (chain == null)
             {
-                if (OrderPick != -2) log.Error("Kogbold Steamworks: no layout for seed " + seed + "; the party walk's");
+                if (OrderPick != -2) log.Error("Kogbold Steamworks: no layout for seed " + seed + " (" + turn.Name + "); the party walk's");
+                turn = Turns[0];
                 chain = Chain(new Random(0), Pieces.Where(p => p.Map == 0).ToList());
             }
             RoomOrder = chain.Select(c => c.Piece.Name).ToArray();
@@ -269,10 +296,11 @@ namespace wServer.realm.worlds
             var data = new byte[Size * Size * 2];
             for (int i = 0; i < Size * Size; i++) { data[2 * i] = (byte)(emptyIdx >> 8); data[2 * i + 1] = (byte)emptyIdx; }
             foreach (var c in chain)
-                foreach (int cell in c.Piece.Cells)
+                for (int n = 0; n < c.Piece.Cells.Length; n++)
                 {
-                    int to = cell + c.Move.X + c.Move.Y * Size;
-                    ushort k = idx[c.Piece.Map][cell];
+                    int cell = c.Piece.Cells[n], to = cell + c.Move.X + c.Move.Y * Size;
+                    ushort k = idx[c.Piece.Map][c.Piece.From != null ? c.Piece.From[n] : cell], turned;
+                    if (c.Piece.Turn != null && c.Piece.Turn.Tiles.TryGetValue(k, out turned)) k = turned;
                     data[2 * to] = (byte)(k >> 8);
                     data[2 * to + 1] = (byte)k;
                 }
@@ -285,6 +313,11 @@ namespace wServer.realm.worlds
             var p = Pieces.FirstOrDefault(q => q.Map == map && Array.IndexOf(q.Cells, c) >= 0)
                 ?? Pieces.FirstOrDefault(q => q.Map == map && tx >= q.Left && tx <= q.Right && ty >= q.Top && ty <= q.Bottom);
             IntPoint m;
+            if (p != null && p == machinePiece)
+            {
+                ToWorld(ref x, ref y);
+                return true;
+            }
             if (p == null || !moves.TryGetValue(p.Name, out m)) return false;
             x += m.X;
             y += m.Y;
@@ -308,4 +341,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

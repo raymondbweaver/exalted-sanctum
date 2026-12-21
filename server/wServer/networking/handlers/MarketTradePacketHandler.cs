@@ -23,12 +23,12 @@ namespace wServer.networking.handlers
 
         private void Handle(Player player, RealmTime time, int tradeId)
         {
-            if (player == null || player.Owner == null) return;
+            if (player == null || player.Owner == null || player.trade != null) return;
 
             var acc = player.Client.Account;
             player.DatabaseStep(db => db.GetOffer(tradeId, acc), (offer, e) =>
             {
-                if (player.Owner == null) return;
+                if (player.Owner == null || player.trade != null) return;
                 if (e != null) MarketCreatePacketHandler.Refuse(player, "The marketplace is busy, try again");
                 else Trade(player, tradeId, offer);
             });
@@ -213,7 +213,7 @@ namespace wServer.networking.handlers
                     done();
                     return;
                 }
-                if (player.Owner == null) { player.SaveAgain(acc, saved); return; }
+                if (player.Owner == null || player.Client.SavesClosed) { player.SaveAgain(acc, saved); return; }
                 for (int i = 0; i < before.Items.Length; i++) { player.Inventory[i] = before.Items[i]; player.Inventory.Data[i] = before.Data[i]; }
                 player.SaveToCharacter();
                 player.UpdateCount++;
@@ -222,4 +222,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

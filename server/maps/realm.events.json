@@ -393,7 +393,7 @@
  },
  "grounds": {
   "Ghost Ship": {
-   "from": "realmclose-to-oryx3-and-i-died.pcapng at 1889,1615",
+   "from": "a recorded session at 1889,1615",
    "half": 20,
    "key": {
     "a": "Ghost Water Beach",
@@ -561,7 +561,7 @@
    ]
   },
   "Ghost Ship sunk": {
-   "from": "realmclose-to-oryx3-and-i-died.pcapng at 1889,1615",
+   "from": "a recorded session at 1889,1615",
    "half": 20,
    "key": {
     "a": "Ghost Water Beach"
@@ -611,7 +611,7 @@
    ]
   },
   "New shtrs Defense System": {
-   "from": "realmwalk-mega2.pcapng at 1563,720",
+   "from": "a recorded session at 1563,720",
    "half": 16,
    "key": {
     "a": "Shatters Bridge Decor",
@@ -735,7 +735,7 @@
    ]
   },
   "New shtrs Defense System cleansed": {
-   "from": "realmwalk-mega2.pcapng at 1563,720",
+   "from": "a recorded session at 1563,720",
    "half": 16,
    "key": {
     "a": "Shatters Gravel",
@@ -785,7 +785,7 @@
    ]
   },
   "New Hermit God": {
-   "from": "realmwalk-mega2.pcapng at 1968,971",
+   "from": "a recorded session at 1968,971",
    "half": 18,
    "key": {
     "a": "Dark Grass",
@@ -1172,7 +1172,7 @@
    ]
   },
   "New Hermit God drained": {
-   "from": "realmwalk-mega2.pcapng at 1968,971",
+   "from": "a recorded session at 1968,971",
    "half": 18,
    "key": {
     "a": "Shallow Water",
@@ -1219,7 +1219,7 @@
    ]
   },
   "New LOD Rock Dragon Head": {
-   "from": "realmwalk-mega2.pcapng at 1056,1228",
+   "from": "a recorded session at 1056,1228",
    "half": 25,
    "key": {
     "a": "Japanese Moss No Edge",
@@ -1281,7 +1281,7 @@
    ]
   },
   "Possessed Pumpkin": {
-   "from": "realmwalk-mega2.pcapng at 1231,1366",
+   "from": "a recorded session at 1231,1366",
    "half": 8,
    "key": {
     "a": "SulfW RandomReed1",
@@ -1309,7 +1309,7 @@
    ]
   },
   "Well of Souls": {
-   "from": "realmwalk-mega2.pcapng at 1029,1108",
+   "from": "a recorded session at 1029,1108",
    "half": 3,
    "key": {
     "a": "Japanese Rock Dark",
@@ -1348,7 +1348,7 @@
    ]
   },
   "Towering Perfection": {
-   "from": "realmwalk-mega2.pcapng at 1739,1018",
+   "from": "a recorded session at 1739,1018",
    "half": 13,
    "key": {
     "a": "Encounter Down",
@@ -1451,7 +1451,7 @@
    ]
   },
   "The Plague Doctor": {
-   "from": "realmwalk-mega2.pcapng at 1660,1257",
+   "from": "a recorded session at 1660,1257",
    "half": 26,
    "key": {
     "a": "Zombie Grass",
@@ -1981,7 +1981,7 @@
    ]
   },
   "Sentient Monolith": {
-   "from": "sentient-monolith1.pcapng at 1041,304",
+   "from": "a recorded session at 1041,304",
    "half": 16,
    "key": {
     "a": "DN CSq 2",
@@ -2024,7 +2024,7 @@
    ]
   },
   "Flying Behemoth": {
-   "from": "realm-events.pcapng at 610,700",
+   "from": "a recorded session at 610,700",
    "half": 17,
    "key": {
     "a": "SN Dry Gs",
@@ -2069,7 +2069,7 @@
    ]
   },
   "Bilgewater's Galleon": {
-   "from": "realm-events.pcapng at 1027,901",
+   "from": "a recorded session at 1027,901",
    "half": 18,
    "key": {
     "a": "XN Shallow Water",
@@ -2161,7 +2161,7 @@
    ]
   },
   "Bilgewater's Galleon draining": {
-   "from": "realm-to-o2.pcapng at 1935,1590",
+   "from": "a recorded session at 1935,1590",
    "half": 18,
    "key": {
     "a": "DWD Sand",
@@ -2209,7 +2209,7 @@
    ]
   },
   "Bilgewater's Galleon drained": {
-   "from": "realm-to-o2.pcapng at 1935,1590",
+   "from": "a recorded session at 1935,1590",
    "half": 18,
    "key": {
     "a": "DWD Sand"
@@ -2255,7 +2255,7 @@
    ]
   },
   "Goblin Patriarch": {
-   "from": "realm-events.pcapng at 1002,1269",
+   "from": "a recorded session at 1002,1269",
    "half": 15,
    "key": {
     "a": "Cemetery Dirt Pile",
@@ -2296,7 +2296,7 @@
    ]
   },
   "New Temple Encounter": {
-   "from": "realm-events.pcapng at 1140,1160",
+   "from": "a recorded session at 1140,1160",
    "half": 16,
    "key": {
     "a": "Hanami Grass 1 Light",
@@ -2746,7 +2746,7 @@
    ]
   },
   "New MV Event Shrine": {
-   "from": "realm-events.pcapng at 1071,688",
+   "from": "a recorded session at 1071,688",
    "half": 23,
    "key": {
     "a": "MV Leafy Ground",
@@ -3641,7 +3641,7 @@
    ]
   },
   "Artificial Slop": {
-   "from": "realm-events.pcapng at 1119,1367",
+   "from": "a recorded session at 1119,1367",
    "half": 13,
    "key": {
     "a": "Lab Floor",
@@ -3680,7 +3680,7 @@
    ]
   },
   "AI Alien Reactor ash 1": {
-   "from": "realm-abandonedcity.pcapng at 963,1300",
+   "from": "a recorded session at 963,1300",
    "half": 12,
    "key": {
     "a": "AI Alien Ashen Ground",
@@ -3829,7 +3829,7 @@
    ]
   },
   "AI Alien Reactor ash 2": {
-   "from": "more realm gameplay.pcapng at 1129,1190",
+   "from": "more realm a recorded session at 1129,1190",
    "half": 12,
    "key": {
     "a": "AI Alien Burnt Ground",
@@ -3985,7 +3985,7 @@
    ]
   },
   "New Beer God": {
-   "from": "realm-and-crawling-depths-withvideo.pcapng at 981,289",
+   "from": "a recorded session at 981,289",
    "half": 16,
    "key": {
     "a": "Tavern Grass Dark",
@@ -4029,7 +4029,7 @@
    ]
   },
   "The Lich King": {
-   "from": "realm-and-crawling-depths-withvideo.pcapng at 1029,1108",
+   "from": "a recorded session at 1029,1108",
    "half": 16,
    "key": {
     "a": "Shatters Village Grass"

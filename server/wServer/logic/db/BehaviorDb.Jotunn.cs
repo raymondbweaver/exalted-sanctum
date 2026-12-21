@@ -175,7 +175,13 @@ namespace wServer.logic
                         new TimedTransition(5300, "Open")
                         ),
                     new State("Open")
-                    )
+                    ),
+                new Threshold(0.0001,
+                    new ItemLoot("Mystery Cloth (Small)", 1),
+                    new ItemLoot("Mystery Stat Pot", 0.67),
+                    new ItemLoot("Mystery Cloth (Large)", 0.67),
+                    new ItemLoot("Agents of Oryx Shard x1", 0.33),
+                    new ItemLoot("Basic Ore", 0.33))
             );
 
         private _ EncounterPortals = () => Behav()
@@ -185,4 +191,4 @@ namespace wServer.logic
             .AddLoot("Big Barnacle", new PortalDrop("Cnidarian Reef Portal", 1));
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

@@ -31,7 +31,11 @@ namespace wServer.realm.worlds
             floorBase = new ushort[2 * FloorHalf + 1, 2 * FloorHalf + 1];
             for (int i = -FloorHalf; i <= FloorHalf; i++)
                 for (int j = -FloorHalf; j <= FloorHalf; j++)
-                    floorBase[i + FloorHalf, j + FloorHalf] = Map[CentreX + i, CentreY + j].TileId;
+                {
+                    int x = CentreX + i, y = CentreY + j;
+                    TileToWorld(ref x, ref y);
+                    floorBase[i + FloorHalf, j + FloorHalf] = Map[x, y].TileId;
+                }
         }
 
         private static int[] GroupOf(string name)
@@ -83,10 +87,10 @@ namespace wServer.realm.worlds
                 int tx = im.Key[0], ty = im.Key[1];
                 ushort g;
                 if (im.Value == "*") g = floorBase[tx - CentreX + FloorHalf, ty - CentreY + FloorHalf];
-                else if (!floorKinds.TryGetValue(im.Value, out g)) floorKinds[im.Value] = g = Ground(im.Value);
-                if (g != 0) SetGround(tx, ty, g);
+                else if (!floorKinds.TryGetValue(im.Value, out g)) floorKinds[im.Value] = g = TurnedGround(im.Value);
+                if (g != 0) BossGround(tx, ty, g);
             }
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

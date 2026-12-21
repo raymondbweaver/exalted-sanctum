@@ -7,7 +7,7 @@ namespace ExaltedSanctum.Game
     {
         private bool FullScreenOpen
         {
-            get { return NewsShown || forgeOpen || enchantOpen || questsOpen || calendarOpen || shopOpen || petsOpen || wardrobeOpen || yardInfoOpen || evolved != null; }
+            get { return NewsShown || forgeOpen || enchantOpen || questsOpen || calendarOpen || accountLevelsOpen || shopOpen || petsOpen || wardrobeOpen || yardInfoOpen || evolved != null; }
         }
 
         private bool CentredPopupOpen { get { return dyesOpen || playerWardrobeOpen || ritualOpen || hatched != null || recycleSlot >= 0 || refineSlot >= 0; } }
@@ -44,4 +44,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

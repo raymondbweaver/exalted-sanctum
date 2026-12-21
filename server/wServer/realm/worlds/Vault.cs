@@ -10,7 +10,7 @@ using wServer.networking.svrPackets;
 
 namespace wServer.realm.worlds
 {
-    public class Vault : World
+    public partial class Vault : World
     {
         public override bool IsPrivate { get { return true; } }
         private static readonly ILog log = LogManager.GetLogger(typeof(Vault));
@@ -268,9 +268,30 @@ namespace wServer.realm.worlds
             return Manager.AddWorld(new Vault(false, client));
         }
 
+        internal void SaveChangedRows(networking.Client c)
+        {
+            if (storage == null || c == null || account == null) return;
+            if (potions != null) { var now = potions.Types(); if (potions.TakeChanged(now)) c.QueueDatabaseOperation(db => db.SavePotions(account, now)); }
+            int[] types; ItemData[] datas;
+            if (forgeChest != null && forgeChest.TakeChanged(out types, out datas)) c.QueueDatabaseOperation(db => db.SaveForgeChest(account.AccountId, types, datas));
+            foreach (var chest in storage.TakeChanged())
+            {
+                var row = new VaultChest { ChestId = chest.ChestId, _Items = chest._Items, _Datas = chest._Datas };
+                c.QueueDatabaseOperation(db => db.SaveChest(account, row));
+            }
+        }
+
+        public override void LeaveWorld(Entity entity)
+        {
+            var plr = entity as Player;
+            if (plr != null && plr.Client != null && plr.AccountId == account?.AccountId) SaveChangedRows(plr.Client);
+            base.LeaveWorld(entity);
+        }
+
         public override void Tick(RealmTime time)
         {
             base.Tick(time);
+            TickTalk(time);
             if (storage == null) return;
 
             int count = 0;
@@ -640,4 +661,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

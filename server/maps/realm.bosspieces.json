@@ -41,7 +41,7 @@
    "biome": "Runic Tundra",
    "min": 1,
    "max": 1,
-   "why": "one seen in mega-capture.pcapng; how many a Realm holds is unknown (ours: 1)"
+   "why": "one seen in a recorded session; how many a Realm holds is unknown (ours: 1)"
   },
   {
    "kinds": [
@@ -60,7 +60,7 @@
    "kind": "Grizzly cave",
    "biome": "Runic Tundra",
    "verdict": "rolled",
-   "why": "mega-capture.pcapng at 1084,364 (realm_boss_pieces.py)",
+   "why": "a recorded session at 1084,364",
    "stripped": true,
    "laid": true,
    "origin": [
@@ -982,7 +982,7 @@
    "kind": "Assembled Giant",
    "biome": "Runic Tundra",
    "verdict": "rolled",
-   "why": "Assembled Giant's approved piece (realmwalk_mega.json) where realmwalk_mega.json saw its Assembled Giant Body at 1238,306 (realm_boss_pieces.py)",
+   "why": "Assembled Giant's approved piece where realmwalk_mega.json saw its Assembled Giant Body at 1238,306",
    "stripped": true,
    "laid": true,
    "origin": [
@@ -3829,7 +3829,7 @@
    "kind": "Assembled Giant",
    "biome": "Runic Tundra",
    "verdict": "rolled",
-   "why": "Assembled Giant's approved piece (realmwalk_mega.json) where realmplay.pcapng saw its Assembled Giant Body at 1036,236 (realm_boss_pieces.py)",
+   "why": "Assembled Giant's approved piece where a recorded session saw its Assembled Giant Body at 1036,236",
    "stripped": true,
    "laid": true,
    "origin": [
@@ -6676,7 +6676,7 @@
    "kind": "Assembled Giant",
    "biome": "Runic Tundra",
    "verdict": "rolled",
-   "why": "Assembled Giant's approved piece (realmwalk_mega.json) where realmplay.pcapng saw its Assembled Giant Body at 1034,314 (realm_boss_pieces.py)",
+   "why": "Assembled Giant's approved piece where a recorded session saw its Assembled Giant Body at 1034,314",
    "stripped": true,
    "laid": true,
    "origin": [
@@ -9523,7 +9523,7 @@
    "kind": "Assembled Giant",
    "biome": "Runic Tundra",
    "verdict": "rolled",
-   "why": "Assembled Giant's approved piece (realmwalk_mega.json) where realm-and-crawling-depths-withvideo.pcapng saw its Assembled Giant Body at 790,324 (realm_boss_pieces.py)",
+   "why": "Assembled Giant's approved piece where a recorded session saw its Assembled Giant Body at 790,324",
    "stripped": true,
    "laid": true,
    "origin": [
@@ -12370,7 +12370,7 @@
    "kind": "Assembled Giant",
    "biome": "Runic Tundra",
    "verdict": "rolled",
-   "why": "Assembled Giant's approved piece (realmwalk_mega.json) where realm-and-crawling-depths-withvideo.pcapng saw its Assembled Giant Body at 810,308 (realm_boss_pieces.py)",
+   "why": "Assembled Giant's approved piece where a recorded session saw its Assembled Giant Body at 810,308",
    "stripped": true,
    "laid": true,
    "origin": [
@@ -15217,7 +15217,7 @@
    "kind": "Assembled Giant",
    "biome": "Runic Tundra",
    "verdict": "rolled",
-   "why": "Assembled Giant's approved piece (realmwalk_mega.json) where realm-and-crawling-depths-withvideo.pcapng saw its Assembled Giant Body at 962,314 (realm_boss_pieces.py)",
+   "why": "Assembled Giant's approved piece where a recorded session saw its Assembled Giant Body at 962,314",
    "stripped": true,
    "laid": true,
    "origin": [
@@ -18064,7 +18064,7 @@
    "kind": "Assembled Giant",
    "biome": "Runic Tundra",
    "verdict": "rolled",
-   "why": "Assembled Giant's approved piece (realmwalk_mega.json) where mega-capture.pcapng saw its Assembled Giant Body at 1106,272 (realm_boss_pieces.py)",
+   "why": "Assembled Giant's approved piece where a recorded session saw its Assembled Giant Body at 1106,272",
    "stripped": true,
    "laid": true,
    "origin": [

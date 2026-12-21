@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using wServer.realm.entities;
 using wServer.realm.setpieces;
 using wServer.realm.terrain;
 using wServer.realm.worlds;
@@ -74,6 +75,11 @@ namespace wServer.realm
                 world.Winter ? "winter" : "not winter", frost(events), lord != null ? lord.Spawned : 0, lord != null ? lord.MaxPerRealm : 0,
                 permafrostPassed, permafrostDue, Score, ScoreGoal, BiomeScore(WmapTerrain.RealmEternalFrost)));
             lines.Add("Winter events other season: offered [" + frost(EncountersFor(!world.Winter)) + "]");
+            Func<string, List<Enemy>> standing = n => world.Enemies.Values.Where(e => e.ObjectDesc?.ObjectId == n).ToList();
+            var gens = standing("RSM Snowman Body Generator");
+            lines.Add(string.Format("Winter objects: generators {0} [{1}]; Elf Spawners Haunted Hallows {2}, Shipwreck Cove {3}", gens.Count,
+                string.Join(" ", gens.Select(g => (int)g.X + "," + (int)g.Y + ":" + world.Map[(int)g.X, (int)g.Y].Terrain)),
+                standing("Elf Spawner Haunted Hallows").Count, standing("Elf Spawner Shipwreck Cove").Count));
             return lines;
         }
 
@@ -89,4 +95,4 @@ namespace wServer.realm
         };
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

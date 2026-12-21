@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
+using System.Net;
 using System.Threading;
 
 namespace wServer.networking
@@ -14,6 +16,7 @@ namespace wServer.networking
         public static int NetworkDrainPackets = 1000;
         public static int LogicDrainMs = 200;
         public static int DatabaseQueue = 1000, AfterDatabase = 256;
+        public static int PacketsPerSecond = 1000, LogicQueue = 20000, ConnectionsPerAddress = 32;
 
         public static void Configure(db.SimpleSettings s)
         {
@@ -28,6 +31,47 @@ namespace wServer.networking
             LogicDrainMs = Math.Max(10, s.GetValue<int>("logicDrainMs", "200"));
             DatabaseQueue = Math.Max(64, s.GetValue<int>("databaseQueue", "1000"));
             AfterDatabase = Math.Max(16, s.GetValue<int>("afterDatabase", "256"));
+            PacketsPerSecond = Math.Max(100, s.GetValue<int>("packetsPerSecond", "1000"));
+            LogicQueue = Math.Max(10000, s.GetValue<int>("logicQueue", "20000"));
+            ConnectionsPerAddress = Math.Max(4, s.GetValue<int>("connectionsPerAddress", "32"));
+        }
+
+        private static readonly object addressLock = new object();
+        private static readonly Dictionary<IPAddress, int> liveByAddress = new Dictionary<IPAddress, int>();
+
+        public static bool TakeAddress(IPAddress address)
+        {
+            if (address == null) return true;
+            lock (addressLock)
+            {
+                int n;
+                liveByAddress.TryGetValue(address, out n);
+                if (n >= ConnectionsPerAddress && !IPAddress.IsLoopback(address)) { AddressRefusals++; return false; }
+                liveByAddress[address] = ++n;
+                Max(ref AddressMax, n);
+                return true;
+            }
+        }
+
+        public static void ReleaseAddress(IPAddress address)
+        {
+            if (address == null) return;
+            lock (addressLock)
+            {
+                int n;
+                if (!liveByAddress.TryGetValue(address, out n)) return;
+                if (n <= 1) liveByAddress.Remove(address); else liveByAddress[address] = n - 1;
+            }
+        }
+
+        public static IPAddress AddressOf(System.Net.Sockets.Socket skt)
+        {
+            try
+            {
+                var address = (skt.RemoteEndPoint as IPEndPoint)?.Address;
+                return address != null && address.IsIPv4MappedToIPv6 ? address.MapToIPv4() : address;
+            }
+            catch (Exception) { return null; }
         }
 
         public static long Now { get { return Stopwatch.GetTimestamp(); } }
@@ -36,15 +80,17 @@ namespace wServer.networking
         public static int InDepthMax, InConnMax, InOldestMax, OutDepthMax, OutConnMax, OutOldestMax, LogicDepthMax, LogicOldestMax;
         public static long InBytesMax;
         public static int LogicDrainsCut, NetworkDrainsCut, Floods, Stalls;
+        public static int RateMax, AddressMax, LogicHolds, AddressRefusals;
 
         public static void Max(ref int field, int value) { if (value > field) field = value; }
         public static void Max(ref long field, long value) { if (value > field) field = value; }
 
         public static string Report(int handshakes)
         {
-            var line = string.Format("[perf] queues (most in the window): inbound {0} packets, {1} KB, oldest {2} ms, one connection {3} | outbound {4} packets, one connection {5}, oldest {6} ms | logic actions {7}, oldest {8} ms, drains cut {9} | network drains cut {10} | TLS handshakes now {11} | disconnected: {12} flooding, {13} not reading",
+            var line = string.Format("[perf] queues (most in the window): inbound {0} packets, {1} KB, oldest {2} ms, one connection {3} | outbound {4} packets, one connection {5}, oldest {6} ms | logic actions {7}, oldest {8} ms, drains cut {9} | network drains cut {10} | TLS handshakes now {11} | disconnected: {12} flooding, {13} not reading | one connection {14} packets a second | one address {15} connections, {16} refused | network held for the logic queue {17} times",
                 InDepthMax, InBytesMax >> 10, InOldestMax, InConnMax, OutDepthMax, OutConnMax, OutOldestMax, LogicDepthMax, LogicOldestMax, LogicDrainsCut,
-                NetworkDrainsCut, handshakes, Floods, Stalls);
+                NetworkDrainsCut, handshakes, Floods, Stalls, RateMax, AddressMax, AddressRefusals, LogicHolds);
+            RateMax = AddressMax = LogicHolds = AddressRefusals = 0;
             InDepthMax = InConnMax = InOldestMax = OutDepthMax = OutConnMax = OutOldestMax = LogicDepthMax = LogicOldestMax = 0;
             InBytesMax = 0;
             LogicDrainsCut = NetworkDrainsCut = Floods = Stalls = 0;
@@ -52,4 +98,4 @@ namespace wServer.networking
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

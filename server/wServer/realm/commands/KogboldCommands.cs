@@ -30,6 +30,7 @@ namespace wServer.realm.commands
                 player.SendError("Not in Kogbold Steamworks.");
                 return false;
             }
+            string lunges = "";
             var m = w.Machine as Enemy;
             var c = w.Core as Enemy;
             string core = c == null ? "none" : c.Owner != w ? "gone" : c.HP + "/" + c.MaxHP + ":" + ((ulong)c.ConditionEffects).ToString(CultureInfo.InvariantCulture);
@@ -41,10 +42,10 @@ namespace wServer.realm.commands
                 + " core=" + core + " name=" + (c != null && c.Name != null && c.Name.Length > 0 ? c.Name.Replace(' ', '_') : "-")
                 + " gens=" + w.GeneratorsAlive + " shielded=" + w.GeneratorsShielded + " vents=" + w.VentTiles + " band=" + w.ActiveNear.ToString("0", CultureInfo.InvariantCulture)
                 + " layout=" + w.Layout() + " fits=" + w.Fits() + " bare=" + w.BareSpawns()
-                + (args != null && args.Contains("reach") ? " reach=" + w.Reach() : ""));
+                + (args != null && args.Contains("reach") ? " reach=" + w.Reach() : "") + lunges);
             return true;
         }
     }
 }
 #endif
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026

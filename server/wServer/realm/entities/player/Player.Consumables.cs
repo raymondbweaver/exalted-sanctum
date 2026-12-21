@@ -18,6 +18,7 @@ namespace wServer.realm.entities
         }
 
         private Item createdForSlot;
+        private ItemData usedData;
 
         private bool UseCreateObject(Item item)
         {
@@ -55,7 +56,7 @@ namespace wServer.realm.entities
             for (int i = ownSlot; i < gives.Count; i++)
             {
                 Inventory[free[i - ownSlot]] = gives[i];
-                Inventory.Data[free[i - ownSlot]] = null;
+                Inventory.Data[free[i - ownSlot]] = BoundAs(item, usedData, null);
             }
             if (ownSlot == 1) createdForSlot = gives[0];
             UpdateCount++;
@@ -165,4 +166,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 2:02 AM EST December 21st, 2026
