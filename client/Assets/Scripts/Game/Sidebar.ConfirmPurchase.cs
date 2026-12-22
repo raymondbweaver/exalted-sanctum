@@ -70,7 +70,7 @@ namespace ExaltedSanctum.Game
                 var a = purchase;
                 if (a.YesNo) { DrawPurchaseYesNo(a); if (e.type == EventType.MouseDown || e.type == EventType.ScrollWheel || e.type == EventType.KeyDown) e.Use(); return; }
                 bool closed;
-                var box = ConfirmPurchaseFrame(!purchaseSending, out closed);
+                var box = ConfirmPurchaseFrame(!purchaseSending, out closed, a.Old != null);
                 if (closed) { purchase = null; return; }
                 bool afford = Stat(me, StatsType.Credits) >= a.Gold && Stat(me, StatsType.CurrentFame) >= a.Fame;
                 bool hit;
@@ -135,12 +135,16 @@ namespace ExaltedSanctum.Game
             return MenuUi.Button(SkinOkRect, "OK", "button_secondary", 18f);
         }
 
-        private static Rect ConfirmPurchaseBox { get { return new Rect(MenuUi.W / 2f - 175.5f, MenuUi.H / 2f - 140f, 351f, 280f); } }
+        private static Rect ConfirmPurchaseBoxOf(bool pictures)
+        {
+            return pictures ? new Rect(MenuUi.W / 2f - 175f, MenuUi.H / 2f - 138.79f, 350f, 277.58f)
+                : new Rect(MenuUi.W / 2f - 175f, MenuUi.H / 2f - 24.03f - 142.305f, 350f, 284.61f);
+        }
         private static Rect PurchaseSuccessRect { get { return new Rect(MenuUi.W / 2f - 201f, MenuUi.H / 2f - 110.5f, 402f, 221f); } }
 
-        private static Rect ConfirmPurchaseFrame(bool closable, out bool closed)
+        private static Rect ConfirmPurchaseFrame(bool closable, out bool closed, bool pictures = true)
         {
-            var box = ConfirmPurchaseBox;
+            var box = ConfirmPurchaseBoxOf(pictures);
             MenuUi.Popup(box, "Confirm Purchase", false);
             closed = closable && MenuUi.Button(new Rect(box.xMax - 22f - 13.7f, box.y + 22f - 15f, 27.33f, 30f), "X", "button_red", 18f);
             return box;
@@ -148,27 +152,30 @@ namespace ExaltedSanctum.Game
 
         private static void PurchaseQuestion(Rect box)
         {
-            MenuUi.Text(new Rect(box.x + 10f, box.y + 74f - 12f, box.width - 20f, 24f), "Are you sure that you want to buy this item?", 15f, MenuUi.Light, TextAnchor.MiddleCenter);
+            MenuUi.Text(new Rect(box.center.x - 150f, box.y + 42f, 300f, 64.66f), "Are you sure that you want to buy this item?", 18f, new Color32(0xCC, 0xCC, 0xCC, 255), TextAnchor.MiddleCenter, true);
         }
 
         private static void PurchasePictures(Rect box, Action<Rect> old, Action<Rect> now, string name)
         {
-            float cy = box.y + 133f;
-            var was = new Rect(box.center.x - 50f - 29.5f, cy - 29.5f, 59f, 59f);
-            var next = new Rect(box.center.x + 50f - 29.5f, cy - 29.5f, 59f, 59f);
+            float cy = box.y + 132f;
+            var was = new Rect(box.center.x - 50f - 30f, cy - 30f, 60f, 60f);
+            var next = new Rect(box.center.x + 50f - 30f, cy - 30f, 60f, 60f);
             PurchasePictureBox(was);
             PurchasePictureBox(next);
-            if (old != null) old(new Rect(was.x + 7f, was.y + 7f, 45f, 45f));
-            if (now != null) now(new Rect(next.x + 7f, next.y + 7f, 45f, 45f));
-            PurchaseArrow(new Rect(box.center.x - 2.5f, cy - 5f, 5f, 10f));
-            MenuUi.Text(new Rect(next.center.x - 80f, next.yMax + 2f, 160f, 34f), name, 14f, Color.white, TextAnchor.UpperCenter, true);
+            if (old != null) old(new Rect(was.x + 6f, was.y + 6f, 48f, 48f));
+            if (now != null) now(new Rect(next.x + 6f, next.y + 6f, 48f, 48f));
+            PurchaseArrow(new Rect(box.center.x - 2.5f, box.y + 131.1f - 5f, 5f, 10f));
+            MenuUi.Text(new Rect(next.center.x - 50f, box.y + 191.79f - 22.5f, 100f, 45f), name, 18f, Color.white, TextAnchor.MiddleCenter, true);
+            PurchaseLayoutForCheck = box.width + "x" + box.height + " slots " + was.width + " at " + Mathf.Round(cy - box.y) + " gap " + (next.center.x - was.center.x);
         }
+
+        internal static string PurchaseLayoutForCheck = "";
 
         private static Rect PurchasePrice(Rect box, int gold, int fame)
         {
             float inner = PurchasePriceInner(gold, fame);
             float w = Mathf.Max(100f, inner + 24f);
-            return new Rect(box.center.x - w / 2f, box.y + 243f - 14f, w, 28f);
+            return new Rect(box.center.x - w / 2f, box.yMax - 36.5f - 16f, w, 32f);
         }
 
         private static float PurchasePriceInner(int gold, int fame)
@@ -212,11 +219,7 @@ namespace ExaltedSanctum.Game
             return MenuUi.Button(new Rect(box.center.x - 90.5f, box.y + 185f - 14.5f, 181f, 29f), "OK", "button_secondary", 18f);
         }
 
-        private static void PurchasePictureBox(Rect r)
-        {
-            MenuUi.Fill(r, StylePickedEdge);
-            MenuUi.Fill(new Rect(r.x + 2f, r.y + 2f, r.width - 4f, r.height - 4f), new Color32(62, 62, 62, 255));
-        }
+        private static void PurchasePictureBox(Rect r) { ForgeSliced(r, "slot_rarity_1"); }
 
         private static void PurchaseArrow(Rect r)
         {
@@ -240,4 +243,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

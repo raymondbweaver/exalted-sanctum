@@ -107,7 +107,7 @@ namespace ExaltedSanctum.Game
             int claimed = AccountLevelOf(me), earned = track.LevelFor(alxp);
             bool popup = alClaimedPopups.Count > 0;
             int hover = 0;
-            MenuUi.Fill(new Rect(0, 0, W, H), PetPanelBack);
+            FullScreenPanel.Menu(new Rect(0, 0, W, H));
             ForgeSliced(new Rect(24f - 16f, 10f, 32f, H - 20f), "fullscreen_deco");
             ForgeSliced(new Rect(W - 24f - 16f, 10f, 32f, H - 20f), "fullscreen_deco", null, true);
             const string title = "Account Levels";
@@ -317,4 +317,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

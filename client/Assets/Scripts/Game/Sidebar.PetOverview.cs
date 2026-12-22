@@ -70,11 +70,11 @@ namespace ExaltedSanctum.Game
 
             var head = new Rect(x, w.y + 2f, iw, PetOverviewHeader);
             Fill(head, PetHead);
-            HudArt.Text(new Rect(x + 6f, head.y + 7f, iw - 12f, 32f), PetName(pet), 26f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain, 14f);
+            HudArt.Text(new Rect(x + 6f, head.y + 7f, iw - 12f, 32f), PetName(pet), 32f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain, 14f);
 
             float iy = head.yMax;
             var pic = PetPicture(pet);
-            if (pic != null) GuiBatch.DrawTexture(new Rect(cx - 44f, iy + 40f - 44f, 88f, 88f), pic, ScaleMode.ScaleToFit);
+            if (pic != null) GuiBatch.DrawTexture(new Rect(cx - 48f, iy + 40f - 48f, 96f, 96f), pic, ScaleMode.ScaleToFit);
             int rarity = PetRarityOf(pet), cap = Mathf.Max(1, Stat(pet, StatsType.PetMaxLevel)), open = PetAbilitiesOpen(rarity);
             HudArt.Text(new Rect(x, iy + 84f, iw, 16f), PetRarities[rarity], 16f, PetRarityText, TextAnchor.MiddleCenter, HudArt.Look.Plain);
             var fam = new Rect(cx - 58.67f, iy + 110f - 9.33f, 117.33f, 18.67f);
@@ -174,4 +174,4 @@ namespace ExaltedSanctum.Game
         internal string PetOverviewForCheck = "";
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

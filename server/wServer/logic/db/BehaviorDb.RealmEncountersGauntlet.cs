@@ -654,7 +654,11 @@ namespace wServer.logic
             .Init("New Hermit God",
                 new State(
                     new SpawnOnDeath("Ocean Trench Portal", 1),
-                    new LayGroundOnDeath("New Hermit God drained", 1000),
+                    new LayGroundOnDeath("New Hermit God died", 0),
+                    new LayGroundOnDeath("New Hermit God drained 1", 10000),
+                    new LayGroundOnDeath("New Hermit God drained 2", 12000),
+                    new LayGroundOnDeath("New Hermit God drained 3", 14000),
+                    new LayGroundOnDeath("New Hermit God drained 4", 16000),
                     new State("Placed", GauntletJoin(
                         new SpawnAt("New Hermit God Tentacle Spawner", 5.5, 3),
                         new SpawnAt("New Hermit God Tentacle Spawner", 5.5, -3),
@@ -687,9 +691,8 @@ namespace wServer.logic
                         ),
                     new State("Surfaced", GauntletJoin(
                         new SetAltTexture(0),
-                        GauntletRing("New Whirlpool", 3.5, 8, 22.5),
-                        new Reproduce("New Hermit Minion", 20, 20, coolDown: 1000, spawnRadius: 16),
-                        new Shoot(16, 1, 0, 0, coolDown: 250),
+                        GauntletRing("New Hermit Minion", 11.5, 8, 0),
+                        new Shoot(16, 3, 10, 0, coolDown: 200),
                         new TimedTransition(12000, "Octo"))
                         ),
                     new State("Octo",
@@ -728,8 +731,9 @@ namespace wServer.logic
             .Init("New Hermit God Tentacle",
                 new State(
                     new State("Alive",
-                        new Prioritize(new Follow(0.45, 5, 1), new Orbit(0.35, 5, 20, "New Hermit God")),
-                        new Shoot(5, 8, 45, 0, coolDown: 1200),
+                        new Prioritize(new StayCloseToSpawn(0.23, 4), new Wander(0.23)),
+                        new Shoot(5, 8, 45, 0, coolDown: 4000),
+                        new Shoot(5, 8, 45, 0, coolDown: 4000, coolDownOffset: 400),
                         new EntityNotExistsTransition("New Hermit God", 40, "Burst")
                         ),
                     new State("Burst", new Shoot(10, 10, 36, 1, fixedAngle: 0, coolDown: 9999), new TimedTransition(200, "Dead")),
@@ -749,15 +753,15 @@ namespace wServer.logic
             .Init("New Hermit Minion",
                 new State(
                     new Shoot(9, 3, 12, 0, coolDown: 600),
-                    new Shoot(8, 2, 60, 1, coolDown: 2000),
+                    new Shoot(8, 2, 60, 1, coolDown: 3000),
                     new State("Guard",
-                        new Prioritize(new Follow(0.55, 6, 1), new Orbit(0.4, 8, 20, "New Hermit God")),
+                        new Prioritize(new Follow(0.46, 6, 1), new Orbit(0.14, 10.5, 20, "New Hermit God")),
                         new EntityNotExistsTransition("New Hermit God", 40, "Alone")
                         ),
-                    new State("Alone", new Follow(0.55, 6, 1))
+                    new State("Alone", new Follow(0.46, 6, 1))
                     )
             )
             ;
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

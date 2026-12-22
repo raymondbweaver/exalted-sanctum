@@ -86,7 +86,6 @@ namespace ExaltedSanctum.Game
         public static float DefaultYaw { get { return Int("camPreset", 0) == 0 ? 0f : 45f; } }
 
         private static readonly float[] RotationSpeeds = { 120f, 120f, 120f };
-        public static readonly string[] RotationSpeedNames = { "Slow", "Normal", "Fast" };
         public static float RotationSpeed { get { return RotationSpeeds[Mathf.Clamp(Int("camSpeed", 1), 0, RotationSpeeds.Length - 1)]; } }
 
         public static readonly float[] ZoomLevels = { 1f / 1.7f, 1f / 1.4f, 1f / 1.2f, 1f / 1.05f, 1f / 0.9f, 1f / 0.75f, 1f / 0.6f, 1f / 0.45f };
@@ -136,15 +135,16 @@ namespace ExaltedSanctum.Game
         }
     }
 
-    public sealed class GameMenu
+    public sealed partial class GameMenu
     {
-        private enum Mode { Closed, Menu, Options }
+        private enum Mode { Closed, Menu, Options, Journal }
         private Mode mode;
         public bool Open { get { return mode != Mode.Closed || ExaltedSanctum.UI.CanvasUi.BlocksGame; } }
         public bool Paused { get { return mode == Mode.Menu; } }
 
         public Action<string> Notify;
         public Action OpenAccount, OpenLegends, LeaveWorld;
+        public TutorialPrompts Tutorial;
 
         private static readonly string[] TabNames = { "Controls", "Gameplay", "Video", "Sound" };
         private readonly List<OptionRow>[] tabs;
@@ -162,7 +162,7 @@ namespace ExaltedSanctum.Game
             AudioListener.volume = Options.Float("master", AudioManager.DefaultMaster) / 100f;
         }
 
-        public void OpenMenu() { mode = Mode.Menu; listening = false; }
+        public void OpenMenu() { mode = Mode.Menu; listening = false; if (Tutorial != null) Tutorial.MenuOpened(Time.time); }
         public void OpenOptions()
         {
             if (ExaltedSanctum.UI.CanvasUi.Enabled) { mode = Mode.Closed; ExaltedSanctum.UI.OptionsPopup.CanGiveItems = CanGiveItems; ExaltedSanctum.UI.OptionsPopup.Open(); return; }
@@ -226,13 +226,14 @@ namespace ExaltedSanctum.Game
             float W = UnityEngine.Screen.width, H = UnityEngine.Screen.height;
 
             if (mode == Mode.Menu) DrawMenu(e, W, H);
+            else if (mode == Mode.Journal) DrawJournal(e);
             else DrawOptions(e, W, H);
         }
 
 #if UNITY_WEBGL && !UNITY_EDITOR
-        internal static readonly string[] PauseButtons = { "Options", "Legends", "Account", "Leave World" };
+        internal static readonly string[] PauseButtons = { "Options", "Journal", "Legends", "Account", "Leave World" };
 #else
-        internal static readonly string[] PauseButtons = { "Options", "Legends", "Account", "Quit" };
+        internal static readonly string[] PauseButtons = { "Options", "Journal", "Legends", "Account", "Quit" };
 #endif
         internal static Rect PauseButtonRect(int i, float cw) { return new Rect(cw - 184f, DeathUi.CanvasH / 2f - 24f + i * 36f, 168f, 32f); }
         internal static Rect PauseContinueRect(float cw) { return new Rect(cw - 184f, DeathUi.CanvasH - 46f, 168f, 32f); }
@@ -266,8 +267,9 @@ namespace ExaltedSanctum.Game
                 bool quit = i == PauseButtons.Length - 1;
                 if (!DeathUi.Button(PauseButtonRect(i, cw), PauseButtons[i], quit ? "button_red" : "button_secondary", mouse)) continue;
                 if (i == 0) { mode = Mode.Options; scroll = 0f; }
-                else if (i == 1 && OpenLegends != null) { Close(); OpenLegends(); }
-                else if (i == 2 && OpenAccount != null) { Close(); OpenAccount(); }
+                else if (i == 1) OpenJournal();
+                else if (i == 2 && OpenLegends != null) { Close(); OpenLegends(); }
+                else if (i == 3 && OpenAccount != null) { Close(); OpenAccount(); }
 #if UNITY_WEBGL && !UNITY_EDITOR
                 else if (quit && LeaveWorld != null) { Close(); LeaveWorld(); }
 #else
@@ -275,6 +277,7 @@ namespace ExaltedSanctum.Game
 #endif
             }
             if (DeathUi.Button(PauseContinueRect(cw), "Continue", "button_primary", mouse)) Close();
+            DrawJournalClick(cw);
 
             DeathUi.Label(new Rect(148f, ch - 48.8f - 12f, cw - 296f, 24f), "v " + Application.version, 24, Color.white);
             GUI.matrix = oldMatrix;
@@ -291,8 +294,7 @@ namespace ExaltedSanctum.Game
         {
             float s = H / PanelH;
             float ox = (W - PanelW * s) / 2f;
-            Fill(new Rect(0, 0, W, H), new Color32(0x15, 0x15, 0x15, 255));
-            Fill(new Rect(0, 0, W, H * 0.12f), new Color32(0x0F, 0x0F, 0x0F, 255));
+            FullScreenPanel.Background(new Rect(0, 0, W, H));
             var oldMatrix = GUI.matrix;
             GUI.matrix = Matrix4x4.TRS(new Vector3(ox, 0f, 0f), Quaternion.identity, new Vector3(s, s, 1f));
             var mouse = new Vector2((Input.mousePosition.x - ox) / s, (H - Input.mousePosition.y) / s);
@@ -550,4 +552,4 @@ namespace ExaltedSanctum.Game
         private static void Apply(string name) { OptionRows.Apply(name); }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

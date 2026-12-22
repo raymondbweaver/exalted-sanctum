@@ -178,7 +178,7 @@ namespace wServer.logic.behaviors
             public readonly List<Entity> Copies = new List<Entity>();
             public readonly List<KeyValuePair<int, Action>> Later = new List<KeyValuePair<int, Action>>();
             public double FlameX, FlameY;
-            public readonly Random R = new Random();
+            public Random R => wServer.logic.Behavior.Random;
         }
 
         private static readonly ConditionalWeakTable<Entity, Fight> fights = new ConditionalWeakTable<Entity, Fight>();
@@ -772,7 +772,7 @@ namespace wServer.logic.behaviors
             public double Spoke, Angle;
             public int Ms, Block = -1, BlockMs, C0, Step, SinkMs = -1;
             public bool Down, Out;
-            public readonly Random R = new Random();
+            public Random R => wServer.logic.Behavior.Random;
         }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
@@ -891,4 +891,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

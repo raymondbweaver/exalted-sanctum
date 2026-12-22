@@ -98,15 +98,6 @@ namespace ExaltedSanctum.Game
             sidebar.EmoteList = Emotes;
         }
 
-        private void ToggleEquipped(ObjectInfo o)
-        {
-            int at = Array.IndexOf(emotePreset, o.Id);
-            if (at >= 0) emotePreset[at] = "";
-            else if (emoteSets.Owns(o)) { int free = Array.IndexOf(emotePreset, ""); if (free >= 0) emotePreset[free] = o.Id; }
-            else return;
-            SaveEmotePreset();
-        }
-
         internal void SendEmote(ObjectInfo o)
         {
             if (o == null || con == null || !emoteSets.Owns(o)) return;
@@ -310,4 +301,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

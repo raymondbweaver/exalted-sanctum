@@ -162,7 +162,7 @@ namespace wServer.realm.worlds
         {
             base.SpawnEntity(entity);
             if (!(entity is Player) || alcoves.Count == 0) return;
-            int pick = new Random().Next(alcoves.Count + 1);
+            int pick = wServer.logic.Behavior.Random.Next(alcoves.Count + 1);
             if (pick < alcoves.Count) entity.Move(alcoves[pick].X, alcoves[pick].Y + 1);
         }
 
@@ -181,4 +181,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

@@ -11,7 +11,9 @@ namespace wServer.logic
         {
             get
             {
+#pragma warning disable S2245
                 if (rand == null) rand = new Random();
+#pragma warning restore S2245
                 return rand;
             }
         }
@@ -99,4 +101,4 @@ namespace wServer.logic
         internal virtual int HeadStartMs { get { return 0; } }
     }
 }
-// Last modified by raymond at 10:32 PM EST December 10th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

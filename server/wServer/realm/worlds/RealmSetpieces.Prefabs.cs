@@ -392,7 +392,7 @@ namespace wServer.realm.worlds
             var keepOut = new object();
             KeepOutHeroes(taken, world.MapName, keepOut);
             Oryx.KeepSpots(taken, keepOut);
-            var rand = new Random(Environment.TickCount ^ (world.Id * 7919) ^ Guid.NewGuid().GetHashCode());
+            var rand = wServer.logic.Behavior.Random;
             string[] biomeNames = RealmMap.BiomeNames;
             int found = 0, same = 0, total = 0, onBeacon = 0, byRoad = 0;
             CountPick pick = PickCounts(t, rand);
@@ -685,4 +685,4 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

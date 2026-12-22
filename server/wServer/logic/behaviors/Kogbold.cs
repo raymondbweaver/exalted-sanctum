@@ -165,7 +165,7 @@ namespace wServer.logic.behaviors
         internal const int Ms = 400;
         private const string Key = "KswLunge";
 
-        private sealed class Lunge { public double Dx, Dy, Left, X0, Y0, From; public bool Blocked; public Entity Target; }
+        private sealed class Lunge { public double Dx, Dy, Left, X0, Y0, From, TX0, TY0; public bool Blocked; public Entity Target; }
 
         internal static void Begin(Entity host, Entity target)
         {
@@ -175,7 +175,7 @@ namespace wServer.logic.behaviors
                 Note(host, d.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + ":skip");
                 return;
             }
-            host.StateStorage[Key] = new Lunge { Dx = dx / d, Dy = dy / d, Left = Ms, X0 = host.X, Y0 = host.Y, From = d, Target = target };
+            host.StateStorage[Key] = new Lunge { Dx = dx / d, Dy = dy / d, Left = Ms, X0 = host.X, Y0 = host.Y, From = d, TX0 = target.X, TY0 = target.Y, Target = target };
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -206,7 +206,8 @@ namespace wServer.logic.behaviors
         {
             host.StateStorage.Remove(Key);
             var c = System.Globalization.CultureInfo.InvariantCulture;
-            Note(host, l.From.ToString("0.0", c) + ":" + Math.Sqrt((host.X - l.X0) * (host.X - l.X0) + (host.Y - l.Y0) * (host.Y - l.Y0)).ToString("0.0", c) + ":" + (Ms - Math.Max(0, l.Left)).ToString("0", c) + (l.Blocked ? ":blocked" : ""));
+            Note(host, l.From.ToString("0.0", c) + ":" + Math.Sqrt((host.X - l.X0) * (host.X - l.X0) + (host.Y - l.Y0) * (host.Y - l.Y0)).ToString("0.0", c) + ":" + (Ms - Math.Max(0, l.Left)).ToString("0", c) + (l.Blocked ? ":blocked" : "")
+                + (Math.Abs(l.Target.X - l.TX0) + Math.Abs(l.Target.Y - l.TY0) > 1 ? ":moved" : ""));
         }
 
         private static void Note(Entity host, string what)
@@ -662,4 +663,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

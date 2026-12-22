@@ -31,17 +31,6 @@ namespace wServer.realm.entities
             });
         }
 
-        public void SendClientText(string text)
-        {
-            client.SendPacket(new TextPacket
-            {
-                BubbleTime = 0,
-                Stars = -1,
-                Name = "*Client*",
-                Text = text
-            });
-        }
-
         public void SendHelp(string text)
         {
             client.SendPacket(new TextPacket
@@ -75,29 +64,6 @@ namespace wServer.realm.entities
             });
         }
 
-        public void SendGuild(string text)
-        {
-            client.SendPacket(new TextPacket
-            {
-                BubbleTime = 0,
-                Stars = -1,
-                Name = "",
-                Recipient = "*Guild*",
-                Text = text
-            });
-        }
-
-        public void GuildRecieved(int objId, int stars, string from, string text)
-        {
-            client.SendPacket(new TextPacket
-            {
-                BubbleTime = 10,
-                Stars = stars,
-                Name = "*Guild*",
-                Recipient = from,
-                Text = text
-            });
-        }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

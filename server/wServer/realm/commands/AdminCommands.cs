@@ -598,44 +598,6 @@ namespace wServer.realm.commands
         }
     }
 
-#if EXALTEDSANCTUM_TEST
-    internal class DebugCommand : Command
-    {
-        public DebugCommand() : base("debug", 7)
-        {
-        }
-
-        protected override bool Process(Player player, RealmTime time, string args)
-        {
-            player.Owner.EnterWorld(new Locater(player));
-            return true;
-        }
-
-        private class Locater : Enemy
-        {
-            private readonly Player player;
-
-            public Locater(Player player) : base(player.Manager, 0x0d5d)
-            {
-                this.player = player;
-                Move(player.X, player.Y);
-                ApplyConditionEffect(new ConditionEffect
-                {
-                    Effect = ConditionEffectIndex.Invincible,
-                    DurationMS = -1
-                });
-            }
-
-            public override void Tick(RealmTime time)
-            {
-                Move(player.X, player.Y);
-                UpdateCount++;
-                base.Tick(time);
-            }
-        }
-    }
-#endif
-
     internal class AllOnlineCommand : Command
     {
         public AllOnlineCommand() : base("online", 7)
@@ -958,30 +920,6 @@ namespace wServer.realm.commands
         }
     }
 
-#if EXALTEDSANCTUM_TEST
-    internal class PlayerSizeCommand : Command
-    {
-        public PlayerSizeCommand(): base("size", 7) { }
-
-        protected override bool Process(Player player, RealmTime time, string args)
-        {
-            if (args.Length < 1)
-            {
-                player.SendHelp("Use /size <Size>");
-                return false;
-            }
-
-            var size = player.Size;
-            int.TryParse(args, out size);
-            player.Size = Math.Min(size, 500);
-            player.UpdateCount++;
-            player.SendInfo("Success!");
-
-            return true;
-        }
-    }
-#endif
-
     internal class VisitCommand : Command
     {
         public VisitCommand() : base("visit", 7) { }
@@ -1195,29 +1133,6 @@ namespace wServer.realm.commands
             return true;
         }
     }
-
-#if EXALTEDSANCTUM_TEST
-    internal class TeamCommand : Command
-    {
-        public TeamCommand() : base("team", 7)
-        {
-        }
-
-        protected override bool Process(Player player, RealmTime time, string args)
-        {
-            try
-            {
-                player.Team = Convert.ToInt32(args);
-                player.SendInfo("Updated to team #" + Convert.ToInt32(args));
-                return true;
-            }
-            catch
-            {
-                return false;
-            }
-        }
-    }
-#endif
 
     internal class StaffTarget
     {
@@ -1586,4 +1501,4 @@ namespace wServer.realm.commands
     }
 #endif
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

@@ -7,7 +7,7 @@ namespace wServer.realm.entities
 {
     public partial class Pet : Entity
     {
-        private static readonly Random rand = new Random();
+        private static Random rand => wServer.logic.Behavior.Random;
 
         private const float Trail = 0.8f, MaxSpeed = 15f, MinSpeed = 2f, CatchUp = 5f, JumpDistance = 15f;
         private const float WanderSpeed = 1.5f, WanderRange = 3f;
@@ -132,4 +132,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

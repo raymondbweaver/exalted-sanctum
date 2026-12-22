@@ -17,9 +17,9 @@ namespace wServer.logic.behaviors
             if (host.Owner == null || host.StateStorage.ContainsKey(MadeKey)) return;
             host.StateStorage[MadeKey] = true;
             var taken = new List<double>();
-            Place(host, "Assembled Giant Head", 5.2, 5.8, taken);
-            Place(host, "Assembled Giant Arm", 6.2, 7.8, taken);
-            Place(host, "Assembled Giant Arm", 6.2, 7.8, taken);
+            Place(host, "Assembled Giant Head", 5.15, 5.8, taken);
+            Place(host, "Assembled Giant Arm", 6.2, 8.0, taken);
+            Place(host, "Assembled Giant Arm", 6.2, 8.0, taken);
         }
 
         private static void Place(Entity host, string part, double near, double far, List<double> taken)
@@ -148,4 +148,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

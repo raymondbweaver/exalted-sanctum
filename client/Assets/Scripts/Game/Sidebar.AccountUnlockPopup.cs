@@ -9,7 +9,7 @@ namespace ExaltedSanctum.Game
         private int unlockSeenLevel = -1;
         private int unlockSeenAccount = -1;
 
-        private static string UnlockKey(int account) { return UnlockPopupKey + "_" + account; }
+        private static string UnlockKey(int account) { return UnlockPopupKey + TestPrefs.Scope + "_" + account; }
 
         private struct UnlockPopup
         {
@@ -116,4 +116,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

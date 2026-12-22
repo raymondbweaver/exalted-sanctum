@@ -20,9 +20,6 @@ namespace wServer.realm.entities
 
         public static bool IsQuickSlot(int slotId) { return slotId >= QuickSlotBase && slotId < QuickSlotBase + QuickSlotCount; }
 
-        public Item QuickItem(int k) { return quickItems[k]; }
-        public int QuickCount(int k) { return quickCounts[k]; }
-
         private void LoadQuickSlots(string saved)
         {
             var parts = (saved ?? "").Split(',');
@@ -209,4 +206,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

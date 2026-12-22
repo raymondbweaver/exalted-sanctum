@@ -74,7 +74,7 @@ namespace wServer.realm.commands
                     }
                     if (n < rarity) named[n++] = EnchantRules.Pack(def.Type, Math.Max(1, Math.Min(def.Levels, level)));
                 }
-                itemData.Enchantments = EnchantRules.Roll(data.Enchant, item.Labels ?? new string[0], rarity, named, (1 << n) - 1, new Random().NextDouble,
+                itemData.Enchantments = EnchantRules.Roll(data.Enchant, item.Labels ?? new string[0], rarity, named, (1 << n) - 1, wServer.logic.Behavior.Random.NextDouble,
                     data.Enchant.Slots[item.ObjectType].List, item.ObjectId);
             }
             player.Inventory.Data[slot] = itemData;
@@ -149,4 +149,4 @@ namespace wServer.realm.commands
 
 }
 #endif
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

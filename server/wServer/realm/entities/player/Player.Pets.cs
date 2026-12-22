@@ -10,7 +10,7 @@ namespace wServer.realm.entities
 {
     public partial class Player
     {
-        private static readonly Random petRand = new Random();
+        private static Random petRand => wServer.logic.Behavior.Random;
         private const int PetSpawnDelayMs = 500;
 
         public Pet ActivePet { get; private set; }
@@ -182,4 +182,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

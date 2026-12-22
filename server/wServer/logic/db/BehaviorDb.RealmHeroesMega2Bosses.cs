@@ -223,7 +223,7 @@ namespace wServer.logic
                     double a = ring ? i * 2 * Math.PI / count : Random.NextDouble() * 2 * Math.PI;
                     double r = ring ? (!s.Thrown && firstR > 0 ? firstR : maxR) : minR + Random.NextDouble() * (maxR - minR);
                     var at = new Position { X = host.X + (float) (r * Math.Cos(a)), Y = host.Y + (float) (r * Math.Sin(a)) };
-                    HeroesLob(host, at, flightMs, 0xff4fb8, radius, damage, effect, effectMs);
+                    HeroesLob(host, at, flightMs, 0xff0000, radius, damage, effect, effectMs);
                 }
                 s.Thrown = true;
                 s.Cool += period;
@@ -628,13 +628,13 @@ namespace wServer.logic
                     new SpawnOnDeath("Puppet Encore Portal", 0.5),
                     new State("Waiting",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new PlayerWithinTransition(7, "Harvest")
+                        new PlayerWithinTransition(8, "Harvest")
                         ),
                     new State("Harvest",
                         new Taunt("A fresh batch of organs has arrived!", "Come to donate your organs?", "Fresh meat ripe for the taking!"),
                         new ShootTurning(15, 5, 72, 8, startAngle: 0, turn: 17, coolDown: 400),
-                        new Shoot(10, 2, 21, 7, coolDown: 800),
-                        new HpLessTransition(0.6, "Snatch"),
+                        new Shoot(8, 2, 21, 7, coolDown: 800),
+                        new HpLessTransition(0.65, "Snatch"),
                         new State("Harvest shield",
                             new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                             new TimedTransition(2000, "Harvest open")
@@ -646,7 +646,7 @@ namespace wServer.logic
                         new Prioritize(new Follow(0.14, 12, 2), new Wander(0.1)),
                         new ShootTurning(9, 6, 60, 9, randomEach: true, coolDown: 400),
                         new HeroesBurst(new[] { 0, 1, 2, 3, 4, 5 }, 1, 0, period: 1200, range: 9, aimed: true),
-                        new HpLessTransition(0.2, "Spoiling"),
+                        new HpLessTransition(0.22, "Spoiling"),
                         new State("Snatch shield",
                             new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                             new TimedTransition(2000, "Snatch open")
@@ -663,12 +663,7 @@ namespace wServer.logic
                         new Shoot(10, 2, 21, 7, coolDown: 800, coolDownOffset: 400),
                         new Shoot(10, 2, 21, 7, angleOffset: 120, coolDown: 800, coolDownOffset: 400),
                         new Shoot(10, 2, 21, 7, angleOffset: 240, coolDown: 800, coolDownOffset: 400),
-                        new Shoot(9, 1, 0, 0, predictive: 1, coolDown: 1400),
-                        new Shoot(9, 1, 0, 1, predictive: 1, coolDown: 1400),
-                        new Shoot(9, 1, 0, 2, predictive: 1, coolDown: 1400),
-                        new Shoot(9, 1, 0, 3, predictive: 1, coolDown: 1400),
-                        new Shoot(9, 1, 0, 4, predictive: 1, coolDown: 1400),
-                        new Shoot(9, 1, 0, 5, predictive: 1, coolDown: 1400),
+                        new HeroesBurst(new[] { 0, 1, 2, 3, 4, 5 }, 1, 0, period: 1410, range: 20),
                         new State("Spoiling shield",
                             new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                             new TimedTransition(2000, "Spoiling open")
@@ -976,4 +971,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

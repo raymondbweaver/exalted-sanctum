@@ -58,6 +58,7 @@ namespace wServer.realm.commands
             b.AppendFormat(c, " mother={0}", mother == null ? "none" : wServer.logic.behaviors.FungalDrill.PhaseOf(mother) + "," +
                 (mother.MaxHP > 0 ? (100.0 * mother.HP / mother.MaxHP).ToString("0.0", c) : "?") + "," +
                 (mother.HasConditionEffect(ConditionEffects.Invulnerable) ? 1 : 0) + "," + wServer.logic.behaviors.MotherFight.Living(mother));
+            b.AppendFormat(c, " weak={0}", mother == null ? 0 : wServer.logic.behaviors.MotherFight.Weakpoints(mother));
             var alive = cavern.Alive();
             b.AppendFormat(c, " alive={0} ({1})", alive.Values.Sum(), string.Join(", ", alive.Select(kv => kv.Value + " " + kv.Key)));
             player.SendInfo(b.ToString());
@@ -70,4 +71,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

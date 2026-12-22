@@ -50,6 +50,38 @@ namespace db
             return t == null ? 0 : t.Alxp;
         }
 
+        public string[] StartWith(int claimed)
+        {
+            var slots = new string[4];
+            foreach (var t in tiers)
+            {
+                if (t.Level > claimed) break;
+                foreach (var r in t.Rewards)
+                {
+                    var p = r.Split(new[] { ':' }, 4);
+                    int slot;
+                    if (p.Length == 4 && p[0] == "char_start_with" && p[1] == "all" && int.TryParse(p[2], out slot) && slot >= 0 && slot < 4)
+                        slots[slot] = p[3];
+                }
+            }
+            return slots;
+        }
+
+        public int BoostExp(int claimed)
+        {
+            int sum = 0;
+            foreach (var t in tiers)
+            {
+                if (t.Level > claimed) break;
+                foreach (var r in t.Rewards)
+                {
+                    int n;
+                    if (r.StartsWith("boost_exp:") && int.TryParse(r.Substring(10), out n)) sum += n;
+                }
+            }
+            return sum;
+        }
+
         public int LevelFor(long alxp)
         {
             int level = 0;
@@ -60,4 +92,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

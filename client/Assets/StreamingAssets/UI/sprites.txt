@@ -214,3 +214,9 @@ quests_checkbox_small	100	3 3 3 3
 scrollView_gradient_bottom_white	150	0 0 0 0
 highlight	100	16 16 16 16
 tutorial_arrow	100	0 0 0 0
+gui_deco	100	0 0 0 0
+button_secondary	150	4 8 4 4
+mission_headerBackground	100	0 0 0 0
+mission_hud_open	160	7 7 7 7
+mission_hud_claim	160	6 6 6 6
+clock_repeat_icon	100	0 0 0 0

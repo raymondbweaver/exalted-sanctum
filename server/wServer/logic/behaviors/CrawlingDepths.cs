@@ -11,8 +11,7 @@ namespace wServer.logic.behaviors
 {
     internal static class Arachna
     {
-        [ThreadStatic] private static Random rand;
-        internal static Random Rand { get { return rand ?? (rand = new Random()); } }
+        internal static Random Rand => wServer.logic.Behavior.Random;
 
         internal static IEnumerable<Enemy> Sacs(World w)
         {
@@ -457,4 +456,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

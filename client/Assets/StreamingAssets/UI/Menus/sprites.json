@@ -1065,5 +1065,27 @@
    0
   ],
   "ppu": 100.0
+ },
+ "characters_list_inactive": {
+  "w": 76,
+  "h": 55,
+  "border": [
+   66,
+   4,
+   4,
+   4
+  ],
+  "ppu": 150.0
+ },
+ "characters_list_invite_inactive": {
+  "w": 30,
+  "h": 55,
+  "border": [
+   15,
+   4,
+   7,
+   4
+  ],
+  "ppu": 150.0
  }
 }

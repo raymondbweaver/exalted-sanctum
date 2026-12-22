@@ -96,16 +96,6 @@ public class DungeonModRolls
         return id != null && byId.TryGetValue(id, out m) ? m : null;
     }
 
-    public Mod FindType(int type)
-    {
-        Mod m;
-        return byType.TryGetValue(type, out m) ? m : null;
-    }
-
-    public bool IsGrade(string grade) { return grade != null && grades.ContainsKey(grade); }
-
-    public bool HasTemplate(string dungeon) { return dungeon != null && templates.ContainsKey(dungeon); }
-
     public int LockCost(string dungeon)
     {
         Template t;
@@ -173,13 +163,6 @@ public class DungeonModRolls
         return Candidates(t, grade, picked);
     }
 
-    public List<Mod> RefineCandidates(string dungeon, string grade, IList<Mod> picked)
-    {
-        Template t;
-        if (dungeon == null || !refines.TryGetValue(dungeon, out t)) return new List<Mod>();
-        return Candidates(t, grade, picked);
-    }
-
     private List<Mod> Candidates(Template t, string grade, IList<Mod> picked)
     {
         Grade g;
@@ -243,4 +226,4 @@ public class DungeonModRolls
     }
 }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

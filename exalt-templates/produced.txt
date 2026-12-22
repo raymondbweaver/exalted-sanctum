@@ -56,7 +56,6 @@ client/Assets/StreamingAssets/Models/Gate Entry.obj
 client/Assets/StreamingAssets/Models/Gate.obj
 client/Assets/StreamingAssets/Models/Ico.obj
 client/Assets/StreamingAssets/Models/Jacko.obj
-client/Assets/StreamingAssets/Models/Lab Tank.obj
 client/Assets/StreamingAssets/Models/Large Monument 1.obj
 client/Assets/StreamingAssets/Models/Monster Tank1.obj
 client/Assets/StreamingAssets/Models/Monster Tank2.obj
@@ -630,8 +629,10 @@ client/Assets/StreamingAssets/UI/Menus/character_classQuest_starOff.png
 client/Assets/StreamingAssets/UI/Menus/character_classQuest_starOn.png
 client/Assets/StreamingAssets/UI/Menus/character_classRank_star.png
 client/Assets/StreamingAssets/UI/Menus/characters_list_active.png
+client/Assets/StreamingAssets/UI/Menus/characters_list_inactive.png
 client/Assets/StreamingAssets/UI/Menus/characters_list_invite.png
 client/Assets/StreamingAssets/UI/Menus/characters_list_invite_active.png
+client/Assets/StreamingAssets/UI/Menus/characters_list_invite_inactive.png
 client/Assets/StreamingAssets/UI/Menus/characters_list_normal.png
 client/Assets/StreamingAssets/UI/Menus/characters_newChar_icon.png
 client/Assets/StreamingAssets/UI/Menus/characters_newSlot_icon.png
@@ -730,6 +731,7 @@ client/Assets/StreamingAssets/UI/character_classRank_star.png
 client/Assets/StreamingAssets/UI/circle.png
 client/Assets/StreamingAssets/UI/claim_gradient.png
 client/Assets/StreamingAssets/UI/clock_icon.png
+client/Assets/StreamingAssets/UI/clock_repeat_icon.png
 client/Assets/StreamingAssets/UI/death_deco.png
 client/Assets/StreamingAssets/UI/death_fame_arrow.png
 client/Assets/StreamingAssets/UI/death_fame_back.png
@@ -838,6 +840,9 @@ client/Assets/StreamingAssets/UI/material_rare.png
 client/Assets/StreamingAssets/UI/miniMapTile.png
 client/Assets/StreamingAssets/UI/miniMapTile_Player.png
 client/Assets/StreamingAssets/UI/miniMapTile_Portal.png
+client/Assets/StreamingAssets/UI/mission_headerBackground.png
+client/Assets/StreamingAssets/UI/mission_hud_claim.png
+client/Assets/StreamingAssets/UI/mission_hud_open.png
 client/Assets/StreamingAssets/UI/mouse_input.png
 client/Assets/StreamingAssets/UI/options_field_02.png
 client/Assets/StreamingAssets/UI/options_field_02_center.png
@@ -1305,6 +1310,7 @@ server/db/data/exalt_magicwoods_ground.xml
 server/db/data/exalt_magicwoods_objects.xml
 server/db/data/exalt_manor_objects.xml
 server/db/data/exalt_marble_colossus_objects.xml
+server/db/data/exalt_missions.xml
 server/db/data/exalt_modifier_targets.xml
 server/db/data/exalt_moonlight_village_ground.xml
 server/db/data/exalt_moonlight_village_objects.xml
@@ -1620,6 +1626,7 @@ client/Assets/StreamingAssets/Data/exalt_magicwoods_ground.xml
 client/Assets/StreamingAssets/Data/exalt_magicwoods_objects.xml
 client/Assets/StreamingAssets/Data/exalt_manor_objects.xml
 client/Assets/StreamingAssets/Data/exalt_marble_colossus_objects.xml
+client/Assets/StreamingAssets/Data/exalt_missions.xml
 client/Assets/StreamingAssets/Data/exalt_modifier_targets.xml
 client/Assets/StreamingAssets/Data/exalt_moonlight_village_ground.xml
 client/Assets/StreamingAssets/Data/exalt_moonlight_village_objects.xml

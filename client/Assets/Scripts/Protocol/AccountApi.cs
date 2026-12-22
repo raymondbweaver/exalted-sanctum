@@ -234,21 +234,20 @@ namespace ExaltedSanctum.Protocol
         {
             return ParseError(Post("/char/delete", new Dictionary<string, string> { { "guid", guid }, { "charId", charId.ToString(System.Globalization.CultureInfo.InvariantCulture) } }));
         }
+
         public static int NextSlotPrice(int maxChars) { return maxChars < 10 ? maxChars * 100 : 1000; }
 
         public AccountInfo ListCharacters(string guid, string password)
         {
             var xml = Post("/char/list", new Dictionary<string, string> { { "guid", guid }, { "password", password } });
-            var error = ParseError(xml);
-            if (error != null) throw new InvalidOperationException(error);
+            RequireSuccess(xml);
             return ParseChars(xml);
         }
 
         public FameDetails GetFame(int accountId, int charId)
         {
             var xml = Post("/char/fame", new Dictionary<string, string> { { "accountId", accountId.ToString() }, { "charId", charId.ToString() } });
-            var error = ParseError(xml);
-            if (error != null) throw new InvalidOperationException(error);
+            RequireSuccess(xml);
             var root = XDocument.Parse(xml).Root;
             var d = new FameDetails { BaseFame = ElemInt(root, "BaseFame"), TotalFame = ElemInt(root, "TotalFame"), SnapshotMissing = string.Equals((string)root.Element("SnapshotMissing"), "true", StringComparison.OrdinalIgnoreCase) };
             foreach (var b in root.Elements("Bonus"))
@@ -262,8 +261,7 @@ namespace ExaltedSanctum.Protocol
         public CharStatsInfo GetCharStats(string guid, string password, int charId)
         {
             var xml = Post("/char/stats", new Dictionary<string, string> { { "guid", guid }, { "password", password }, { "charId", charId.ToString() } });
-            var error = ParseError(xml);
-            if (error != null) throw new InvalidOperationException(error);
+            RequireSuccess(xml);
             var root = XDocument.Parse(xml).Root;
             long created; long.TryParse((string)root.Attribute("created"), out created);
             var info = new CharStatsInfo { Created = created };
@@ -291,8 +289,7 @@ namespace ExaltedSanctum.Protocol
         public Dictionary<int, int[]> GetExaltationLevels(string guid, string password, Dictionary<int, int[]> completions = null)
         {
             var xml = Post("/char/exaltations", new Dictionary<string, string> { { "guid", guid }, { "password", password } });
-            var error = ParseError(xml);
-            if (error != null) throw new InvalidOperationException(error);
+            RequireSuccess(xml);
             var levels = new Dictionary<int, int[]>();
             foreach (var e in XDocument.Parse(xml).Root.Elements("Class"))
             {
@@ -320,8 +317,7 @@ namespace ExaltedSanctum.Protocol
 
         public static List<LegendInfo> ParseLegends(string xml)
         {
-            var error = ParseError(xml);
-            if (error != null) throw new InvalidOperationException(error);
+            RequireSuccess(xml);
             var root = XDocument.Parse(xml).Root;
             if (root.Name != "FameList") throw new InvalidDataException("Invalid Legends response.");
             var result = new List<LegendInfo>(); int rank = 0;
@@ -424,6 +420,12 @@ namespace ExaltedSanctum.Protocol
                     DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out when))
                 return when;
             return DateTime.MinValue;
+        }
+
+        private static void RequireSuccess(string xml)
+        {
+            var error = ParseError(xml);
+            if (error != null) throw new InvalidOperationException(error);
         }
 
         private static void ThrowOnError(string reply)
@@ -530,4 +532,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

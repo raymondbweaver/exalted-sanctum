@@ -30,7 +30,7 @@ namespace wServer.realm.worlds
         private readonly HashSet<IntPoint> lawnTiles = new HashSet<IntPoint>();
 
         public bool IsLawn(int x, int y) { return lawnTiles.Contains(new IntPoint(x, y)); }
-        private readonly Random rand = new Random();
+        private Random rand => wServer.logic.Behavior.Random;
         private IntPoint? caretakerAt;
 
         public PetYard(bool isLimbo, Client client = null)
@@ -173,4 +173,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

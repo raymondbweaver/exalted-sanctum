@@ -6,7 +6,6 @@ namespace wServer.logic
 {
     public abstract class Transition : IStateChildren
     {
-        [ThreadStatic] private static Random rand;
         private readonly string targetStateName;
 
         public Transition(string targetState)
@@ -16,14 +15,7 @@ namespace wServer.logic
 
         public State TargetState { get; private set; }
 
-        protected static Random Random
-        {
-            get
-            {
-                if (rand == null) rand = new Random();
-                return rand;
-            }
-        }
+        protected static Random Random => Behavior.Random;
 
         public bool Tick(Entity host, RealmTime time)
         {
@@ -66,4 +58,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

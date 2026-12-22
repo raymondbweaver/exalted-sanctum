@@ -42,7 +42,7 @@ namespace wServer.realm.worlds
                     if (!ground.TryGetValue(tile.Terrain, out list)) ground[tile.Terrain] = list = new List<IntPoint>();
                     list.Add(new IntPoint(x, y));
                 }
-            var rand = new Random();
+            var rand = wServer.logic.Behavior.Random;
             int placed = 0;
             foreach (ObjectDesc d in kinds)
             {
@@ -65,4 +65,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

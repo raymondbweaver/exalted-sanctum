@@ -55,13 +55,13 @@ namespace wServer.realm
             new Encounter { Name = "Cube Deity", SetPiece = new EncounterSetPiece("Cube Deity"), Biome = WmapTerrain.RealmDeepSeaAbyss },
             new Encounter { Name = "New Train Encounter", SetPiece = new EncounterSetPiece("New Train Encounter"), Biome = WmapTerrain.RealmFloralEscape, MaxPerRealm = 1 },
             new Encounter { Name = "New Pentaract", SetPiece = new Pentaract(), Biome = WmapTerrain.RealmDeadChurch },
-            new Encounter { Name = "New Skull Shrine", SetPiece = new ElderSkullShrine(), Biome = WmapTerrain.RealmRisenHell },
+            new Encounter { Name = "New Skull Shrine", SetPiece = new CapturedGroundSetPiece("New Skull Shrine", new[] { "New Skull Shrine" }, 0f), Biome = WmapTerrain.RealmRisenHell },
             new Encounter { Name = "New Ghost Ship", SetPiece = WithGround("Ghost Ship", "New Ghost Ship", "New Ghost Ship Anchor"), Biome = WmapTerrain.RealmShipwreckCove, MaxPerRealm = 1 },
             new Encounter { Name = "New Grand Sphinx", SetPiece = new CapturedSetPiece("Grand Sphinx", "New Grand Sphinx"), Biome = WmapTerrain.RealmAbandonedCity, MaxPerRealm = 2 },
             new Encounter { Name = "New Lord of the Lost Lands", SetPiece = new ElderLostLands(), Biome = WmapTerrain.RealmRunicTundra, MaxPerRealm = 2 },
         };
 
-        private readonly Random rand = new Random();
+        private Random rand => wServer.logic.Behavior.Random;
 
         private GameWorld world;
         public bool ClosingStarted { get; private set; }
@@ -1473,4 +1473,4 @@ namespace wServer.realm
         #endregion
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

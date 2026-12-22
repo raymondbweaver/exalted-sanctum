@@ -6,8 +6,6 @@ namespace wServer.realm.entities
 {
     public class SellableObject : StaticObject
     {
-        private const int BUY_NO_GOLD = 3;
-        private const int BUY_NO_FAME = 6;
 
         public SellableObject(RealmManager manager, ushort objType)
             : base(manager, objType, null, true, false, false)
@@ -49,4 +47,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

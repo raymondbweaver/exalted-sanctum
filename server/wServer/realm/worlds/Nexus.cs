@@ -23,7 +23,6 @@ namespace wServer.realm.worlds
             Difficulty = 0;
             SetMusic("Nexus");
             AllowNexus = false;
-            PvP = false;
             SightRadius = ExtendedSightRadius;
         }
 
@@ -253,4 +252,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

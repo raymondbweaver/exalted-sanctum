@@ -66,7 +66,7 @@ namespace wServer.realm.worlds
 
         public override void SpawnEntity(Entity entity)
         {
-            var v = VentSpots[new Random().Next(VentSpots.Length)];
+            var v = VentSpots[wServer.logic.Behavior.Random.Next(VentSpots.Length)];
             entity.Move(v[0], v[1]);
         }
 
@@ -96,4 +96,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

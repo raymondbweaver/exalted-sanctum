@@ -64,6 +64,7 @@ namespace ExaltedSanctum.Game
         {
             host.Send(new EnchantRequestPacket { Mode = EnchantRules.Open });
             enchantOpen = true;
+            Hud.JourneyDone(Hud.Journey.OpenEnchanter);
             enchantLocks = 0;
             enchantError = null; enchantIncompatOpen = false; enchantAllLockedAt = -1f;
             enchantTut = 0; enchantTutRow = enchantTutButton = new Rect();
@@ -164,7 +165,7 @@ namespace ExaltedSanctum.Game
             }
             if (EnchantTutorialInput(me, W, H, mouse)) { GUI.matrix = saved; return; }
 
-            MenuUi.Fill(new Rect(0, 0, W, H), ForgeBack);
+            FullScreenPanel.Menu(new Rect(0, 0, W, H));
             ForgeSliced(new Rect(24f - 16f, 10f, 32f, H - 20f), "fullscreen_deco");
             ForgeSliced(new Rect(W - 24f - 16f, 10f, 32f, H - 20f), "fullscreen_deco", null, true);
             MenuUi.Text(new Rect(80f, 41f - 17f, 400f, 34f), "Enchantments", 34f, Color.white);
@@ -702,4 +703,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

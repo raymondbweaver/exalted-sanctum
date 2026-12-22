@@ -33,6 +33,7 @@
     <EmbeddedResource Include="realm\worlds\world1.wmap" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\tomb1.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\tomb2.jm" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\tomb3.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\tomb.fight.txt" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\oryxchamber.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\sanctuary.jm" WithCulture="false" />

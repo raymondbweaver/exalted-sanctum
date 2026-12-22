@@ -9,9 +9,8 @@ namespace wServer.logic.behaviors
 {
     internal static class MonolithFire
     {
-        [ThreadStatic] private static Random rand;
 
-        public static Random Rand { get { return rand ?? (rand = new Random()); } }
+        public static Random Rand => wServer.logic.Behavior.Random;
 
         public static void Volley(Entity host, RealmTime time, int projectileId, Position pos, double angleDeg, int count, double gapDeg)
         {
@@ -409,4 +408,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

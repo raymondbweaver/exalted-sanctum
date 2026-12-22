@@ -151,8 +151,9 @@ namespace ExaltedSanctum.Protocol
     {
         public ushort ObjectType;
         public ushort SkinType;
+        public bool Upgrades;
         public override PacketId Id { get { return PacketId.Create; } }
-        public override void Write(PacketWriter w) { w.Write(ObjectType); w.Write(SkinType); }
+        public override void Write(PacketWriter w) { w.Write(ObjectType); w.Write(SkinType); w.Write(false); w.Write(false); w.Write(Upgrades); }
     }
 
     public sealed class MovePacket : ClientPacket
@@ -1000,13 +1001,6 @@ namespace ExaltedSanctum.Protocol
         public override void Read(PacketReader r) { OwnerId = r.ReadInt32(); SoundId = r.ReadByte(); }
     }
 
-    public sealed class SwitchMusicPacket : ServerPacket
-    {
-        public string Music;
-        public override PacketId Id { get { return PacketId.SwitchMusic; } }
-        public override void Read(PacketReader r) { Music = r.ReadUTF(); }
-    }
-
     public sealed class NotificationPacket : ServerPacket
     {
         public int ObjectId;
@@ -1180,8 +1174,13 @@ namespace ExaltedSanctum.Protocol
     {
         public int AccountId, CharId;
         public string Killer;
+        public long AlxpBefore = -1, AlxpAfter = -1;
         public override PacketId Id { get { return PacketId.Death; } }
-        public override void Read(PacketReader r) { AccountId = r.ReadInt32(); CharId = r.ReadInt32(); Killer = r.ReadUTF(); }
+        public override void Read(PacketReader r)
+        {
+            AccountId = r.ReadInt32(); CharId = r.ReadInt32(); Killer = r.ReadUTF();
+            if (r.Remaining >= 16) { AlxpBefore = r.ReadInt64(); AlxpAfter = r.ReadInt64(); }
+        }
     }
 
     public sealed class ItemResultPacket : ServerPacket
@@ -1197,13 +1196,6 @@ namespace ExaltedSanctum.Protocol
         public string Name, Action;
         public override PacketId Id { get { return PacketId.GetTextInput; } }
         public override void Read(PacketReader r) { Name = r.ReadUTF(); Action = r.ReadUTF(); }
-    }
-
-    public sealed class TextBoxPacket : ServerPacket
-    {
-        public string Title, Message, Button1, Button2, Type;
-        public override PacketId Id { get { return PacketId.TextBox; } }
-        public override void Read(PacketReader r) { Title = r.ReadUTF(); Message = r.ReadUTF(); Button1 = r.ReadUTF(); Button2 = r.ReadUTF(); Type = r.ReadUTF(); }
     }
 
     public static class ServerPackets
@@ -1267,6 +1259,8 @@ namespace ExaltedSanctum.Protocol
             { PacketId.QuestRedeemResponse, () => new QuestRedeemResponsePacket() },
             { PacketId.LoginCalendar, () => new LoginCalendarPacket() },
             { PacketId.AccountLevelRewardResult, () => new AccountLevelRewardResultPacket() },
+            { PacketId.ClaimMissionResult, () => new ClaimMissionResultPacket() },
+            { PacketId.MissionList, () => new MissionListPacket() },
             { PacketId.CustomizeResult, () => new CustomizeResultPacket() },
             { PacketId.EntranceResult, () => new EntranceResultPacket() },
             { PacketId.InvitedToParty, () => new InvitedToPartyPacket() },
@@ -1277,10 +1271,8 @@ namespace ExaltedSanctum.Protocol
             { PacketId.AccountList, () => new AccountListPacket() },
             { PacketId.InvResult, () => new InvResultPacket() },
             { PacketId.PlaySound, () => new PlaySoundPacket() },
-            { PacketId.SwitchMusic, () => new SwitchMusicPacket() },
             { PacketId.ItemResult, () => new ItemResultPacket() },
             { PacketId.GetTextInput, () => new GetTextInputPacket() },
-            { PacketId.TextBox, () => new TextBoxPacket() },
         };
 
         public static ServerPacket Create(PacketId id)
@@ -1290,4 +1282,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

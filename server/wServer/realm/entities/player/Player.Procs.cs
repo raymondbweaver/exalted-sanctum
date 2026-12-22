@@ -10,7 +10,7 @@ namespace wServer.realm.entities
 {
     partial class Player
     {
-        private static readonly System.Random procRandom = new System.Random();
+        private static System.Random procRandom => wServer.logic.Behavior.Random;
 
         private readonly Dictionary<int, long> procReady = new Dictionary<int, long>();
         private readonly Projectile[] procShots = new Projectile[256];
@@ -276,4 +276,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

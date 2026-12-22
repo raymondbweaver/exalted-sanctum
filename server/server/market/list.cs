@@ -24,7 +24,7 @@ namespace server.market
             OfferList list = new OfferList();
             using (var db = new Database(Program.Settings.GetValue("conn")))
             {
-                var acc = ResolveAccount(db);
+                var acc = ResolveAccountRow(db);
 
                 bool mine = acc != null && NameValueCollection["filter"] == "mine";
                 string select = "SELECT m.*, a.name AS seller FROM market m LEFT JOIN accounts a ON a.id = m.accId WHERE " +
@@ -130,4 +130,4 @@ namespace server.market
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

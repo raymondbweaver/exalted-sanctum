@@ -181,7 +181,7 @@ namespace wServer.realm.worlds
 
         public static double SelfLitPercent = SelfLitDefault;
         private const double SelfLitDefault = 5;
-        private static readonly Random litRng = new Random();
+        private static Random litRng => wServer.logic.Behavior.Random;
 
         private Entity Monument(string kind, float dx, float dy)
         {
@@ -200,4 +200,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

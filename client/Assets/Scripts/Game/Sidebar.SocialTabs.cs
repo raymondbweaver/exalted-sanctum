@@ -233,30 +233,29 @@ namespace ExaltedSanctum.Game
                 bool over = row.Contains(mouse);
                 if (e.type == EventType.Repaint)
                 {
-                    PfSlice(row, "characters_list_normal", 64, 4, 4, 4, Color.white);
-                    if (self) Fill(row, new Color(1f, 1f, 1f, 0.12f));
+                    if (online) PfSlice(row, "characters_list_normal", 64, 4, 4, 4, Color.white);
+                    else PfSlice(row, "characters_list_inactive", 66, 4, 4, 4, Color.white);
                 }
                 ObjectInfo cls;
                 if (m.ObjectType != 0 && data.Objects.TryGetValue(m.ObjectType, out cls) && e.type == EventType.Repaint)
                 {
                     var sp = CharAnim.PortraitFor(sheets, data, cls, m.Skin, m.Tex1, m.Tex2);
-                    if (sp != null)
-                    {
-                        var old = GUI.color; if (!online) GUI.color = new Color(0.55f, 0.55f, 0.55f, 1f);
-                        GuiBatch.DrawTexture(new Rect(row.x + 4f, row.center.y - 16f, 32f, 32f), sp.texture, ScaleMode.ScaleToFit);
-                        GUI.color = old;
-                    }
+                    if (sp != null) SocialFace(new Rect(row.x + 4f, row.center.y - 16f, 32f, 32f), sp, online);
                 }
                 var rank = new Rect(row.x + 44f, row.center.y - 10f, 20f, 20f);
                 HudArt.Draw(rank, "icon_guild_" + (m.Rank >= 40 ? 40 : m.Rank >= 30 ? 30 : m.Rank >= 20 ? 20 : m.Rank >= 10 ? 10 : 0));
                 Color nameColor = !online ? FriendOffline : FriendInMyParty(m.Name) != null ? FriendInParty : FriendOnline;
                 HudArt.Text(new Rect(row.x + 67f, row.y + 1f, row.width - 72f, rowH - 2f), m.Name, 18f, nameColor, TextAnchor.MiddleLeft, HudArt.Look.Plain, 12f);
+                bool whisper = online && !self;
+                if (whisper && GuildButton(SlotButton(row, 0, 1), "icon_whisper", false, mouse, e, "Whisper", ref tip) && PrefillChat != null)
+                    PrefillChat("/tell " + m.Name + " ");
+                bool onButton = whisper && SlotButton(row, 0, 1).Contains(mouse);
                 if (rank.Contains(mouse)) tip = RankName(m.Rank);
-                else if (over) tipFriend = new FriendInfo { Name = m.Name, Online = online, LastLogin = m.LastLogin };
+                else if (over && !onButton) tipFriend = new FriendInfo { Name = m.Name, Online = online, LastLogin = m.LastLogin };
             }
             if (e.type == EventType.Repaint) ExaltUi.Draw(new Rect(view.x, view.yMax - 16f, view.width, 16f), "Menus/scrollView_gradient_bottom", Color.white);
         }
 
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

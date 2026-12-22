@@ -32,7 +32,7 @@ namespace wServer.realm.worlds
             { "Thessal", 5000 }, { "Xolotl", 5000 }, { "Puppet", 5500 }, { "Crab", 5000 }, { "Cnidaria", 5500 }
         };
 
-        private static readonly Random Rand = new Random();
+        private static Random Rand => wServer.logic.Behavior.Random;
 
         internal const string GatesLine = "FIGHTERS! The Gates of the next Arena welcome you!";
 
@@ -266,4 +266,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

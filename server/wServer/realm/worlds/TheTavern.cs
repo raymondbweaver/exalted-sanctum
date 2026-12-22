@@ -109,7 +109,7 @@ namespace wServer.realm.worlds
             LoadMap(MAP, MapType.Json);
             if (Order == null)
             {
-                var rand = new Random();
+                var rand = wServer.logic.Behavior.Random;
                 Order = Slots.Select(s => BrawlNamed(s[rand.Next(s.Length)])).ToList();
             }
             barkeep = Add("Tavern Barkeep", BarX, BarY);
@@ -268,4 +268,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

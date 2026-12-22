@@ -4,6 +4,7 @@ Nexus2 = Hadenfeer
 Nexus3 = Hadenfeer
 Vault = Hadenfeer
 Overworld = sorc
+Fountains_in_Winter = Fountains_in_Winter
 world:Nexus = Hadenfeer
 world:Vault = Hadenfeer
 
@@ -65,4 +66,4 @@ Island = Whaity_Brise
 Banana Phone = Sacarosa
 world:Forbidden Jungle = Quil_Willows
 world:Tomb of the Ancients = Mirage
-# Last modified by raymond at 12:52 AM EST December 6th, 2026
+# Last modified by raymond at 3:30 PM EST December 21st, 2026

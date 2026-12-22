@@ -12,7 +12,7 @@ namespace wServer.realm.entities
     public partial class Player
     {
         public const string EnchanterObject = "New Enchanter Vault";
-        private static readonly Random enchantRandom = new Random();
+        private static Random enchantRandom => wServer.logic.Behavior.Random;
 
         private DustState dust;
         private bool dustReading;
@@ -416,4 +416,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

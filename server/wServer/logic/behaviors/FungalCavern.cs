@@ -627,7 +627,7 @@ namespace wServer.logic.behaviors
 
         internal const string Body = "GC Boss Body", Weakpoint = "GC Boss Body Weakpoint", TailId = "GC Boss Tail", Bomb = "GC Boss Body Bomb",
             Support = "GC Boss Support", ChildId = "GC Boss Child";
-        internal static readonly int[] WeakpointPositions = { 8, 10, 14 };
+        internal const int MinWeakpoints = 1, MaxWeakpoints = 4;
         internal const int Segments = 15;
         internal const double Spacing = 1.80, First = 2.0, ChaseTurn = 13, FollowRange = 25;
         internal static readonly double[] GoopRings = { 14.6, 13.9, 13.0, 10.8, 8.9 };
@@ -635,14 +635,14 @@ namespace wServer.logic.behaviors
         internal sealed class Fight
         {
             public Phase Phase = Phase.Idle;
-            public int Ms, PhaseMs, InRoomMs, HeadCool, BodyCool, Slot, Offset, Deaths, Silent, BombCool, RedCool, BlueCool, RushLeft;
+            public int Ms, PhaseMs, InRoomMs, HeadCool, BodyCool, Slot, Offset, Deaths, Silent, BombCool, RedCool, BlueCool;
             public double CX, CY, Heading;
             public FungalChain Chain;
             public Entity Tail, Father, Child;
             public readonly List<Entity> Weak = new List<Entity>();
             public readonly HashSet<Entity> Counted = new HashSet<Entity>();
             public readonly Dictionary<Entity, int> ShieldUntil = new Dictionary<Entity, int>();
-            public int TailCool, TailAoe, WeakDead, Need;
+            public int TailCool, TailAoe, WeakDead, Need, Rings, RingTick = -1, RushStep;
             public bool Dashing;
         }
 
@@ -661,9 +661,18 @@ namespace wServer.logic.behaviors
             f.CX = w?.BossCentreX ?? host.X;
             f.CY = w?.BossCentreY ?? host.Y;
             f.Chain = new FungalChain(host, Spacing, First, f.CX, f.CY, 0.4);
+            var places = new List<int>();
+            for (int i = 1; i <= Segments; i++) places.Add(i);
+            var weakAt = new HashSet<int>();
+            for (int n = Random.Next(MinWeakpoints, MaxWeakpoints + 1); n > 0; n--)
+            {
+                int k = Random.Next(places.Count);
+                weakAt.Add(places[k]);
+                places.RemoveAt(k);
+            }
             for (int i = 1; i <= Segments; i++)
             {
-                bool weak = Array.IndexOf(WeakpointPositions, i) >= 0;
+                bool weak = weakAt.Contains(i);
                 var e = NestFire.Make(host.Owner, weak ? Weakpoint : Body, f.CX, f.CY);
                 f.Chain.Add(e);
                 if (weak) f.Weak.Add(e);
@@ -708,7 +717,7 @@ namespace wServer.logic.behaviors
                 case Phase.Bodies2:
                 case Phase.Bodies3:
                     Vulnerable(f, host, false, true, true, false);
-                    f.Need = Math.Min(phase == Phase.Bodies1 ? 2 : 4, LiveSegments(f));
+                    f.Need = Math.Min(phase == Phase.Bodies1 ? Math.Max(1, 4 - f.WeakDead) : 4, LiveSegments(f));
                     if (phase == Phase.Bodies1) Seal(host);
                     if (phase != Phase.Bodies1) f.Silent = 3000;
                     break;
@@ -718,7 +727,6 @@ namespace wServer.logic.behaviors
                     Vulnerable(f, host, true, false, false, false);
                     foreach (var b in f.Chain.Alive()) FungalFire.HealFull(b);
                     f.Dashing = phase != Phase.HeadOpen2;
-                    if (phase == Phase.HeadOpen2) { Goop(host, 2, 1000); Goop(host, 3, 2400); }
                     break;
                 case Phase.Father:
                     Vulnerable(f, host, false, false, false, false);
@@ -728,7 +736,11 @@ namespace wServer.logic.behaviors
                     Vulnerable(f, host, false, false, false, false);
                     f.Child = NestFire.Make(host.Owner, ChildId, f.CX, f.CY);
                     break;
-                case Phase.Rush: Vulnerable(f, host, false, true, true, false); break;
+                case Phase.Rush:
+                    Vulnerable(f, host, false, true, true, false);
+                    f.Silent = 1200;
+                    f.RushStep = 0;
+                    break;
                 case Phase.Tail:
                     Vulnerable(f, host, false, false, false, true);
                     f.Silent = 1200;
@@ -779,7 +791,7 @@ namespace wServer.logic.behaviors
                     break;
                 case Phase.Weak:
                     Chase(f, host, time, 2.20);
-                    if (f.WeakDead >= 2) Enter(f, host, Phase.HeadOpen1);
+                    if (f.WeakDead >= Math.Min(2, f.Weak.Count)) Enter(f, host, Phase.HeadOpen1);
                     break;
                 case Phase.HeadOpen1:
                     if (en != null) en.HpFloor = (int)(0.80 * en.MaxHP);
@@ -805,14 +817,15 @@ namespace wServer.logic.behaviors
                     break;
                 case Phase.Bodies2:
                 case Phase.Bodies3:
-                    Orbit(f, host, time, 8.6, 6.5, 6.5);
+                    if (f.Phase == Phase.Bodies2) Orbit(f, host, time, 8.6, 6.5, 6.5);
+                    else Orbit(f, host, time, 7.7, 7.3, 7.3);
                     if (f.Deaths >= f.Need) Enter(f, host, f.Phase == Phase.Bodies2 ? Phase.HeadOpen3 : Phase.HeadOpen4);
                     break;
                 case Phase.HeadOpen3:
                 case Phase.HeadOpen4:
                     double floor = f.Phase == Phase.HeadOpen3 ? 0.40 : 0.20;
                     if (en != null) en.HpFloor = (int)(floor * en.MaxHP);
-                    if (f.Dashing) Dash(f, host, time); else Chase(f, host, time, 2.41);
+                    if (f.Dashing) Dash(f, host, time); else Chase(f, host, time, f.Phase == Phase.HeadOpen3 ? 2.41 : 2.51);
                     if (share <= floor) Enter(f, host, f.Phase == Phase.HeadOpen3 ? Phase.Child : Phase.Rush);
                     break;
                 case Phase.Child:
@@ -820,18 +833,18 @@ namespace wServer.logic.behaviors
                     if (f.Child == null || f.Child.Owner == null) Enter(f, host, Phase.Bodies3);
                     break;
                 case Phase.Rush:
-                    Orbit(f, host, time, 7.5, 12.0, 12.0);
+                    Orbit(f, host, time, 7.0, 9.5, 9.5);
                     if (f.Chain.Alive().Count <= 1) Enter(f, host, Phase.Tail);
                     break;
                 case Phase.Tail:
-                    if (f.Silent <= 0) Chase(f, host, time, 2.0);
+                    if (f.Silent <= 0) Chase(f, host, time, 2.51);
                     if (f.Tail == null || f.Tail.Owner == null) Enter(f, host, Phase.Last);
                     break;
                 case Phase.Last:
                     if (f.Silent <= 0)
                     {
                         if (host.HasConditionEffect(ConditionEffects.Invulnerable)) FungalFire.Shield(host, false);
-                        Chase(f, host, time, 2.41);
+                        Chase(f, host, time, 2.51);
                     }
                     break;
             }
@@ -871,6 +884,12 @@ namespace wServer.logic.behaviors
             return f == null ? 0 : LiveSegments(f);
         }
 
+        internal static int Weakpoints(Entity mother)
+        {
+            var f = Of(mother);
+            return f == null ? 0 : f.Weak.Count;
+        }
+
         private static bool IsBodiesPhase(Phase p)
         {
             return p == Phase.Bodies1 || p == Phase.Bodies2 || p == Phase.Bodies3;
@@ -884,9 +903,11 @@ namespace wServer.logic.behaviors
                 if (e.Owner != null && !(e is Enemy en && en.HP <= 0)) continue;
                 f.Counted.Add(e);
                 NestFire.Make(host.Owner, Bomb, e.X, e.Y);
-                if (f.Weak.Contains(e) && f.Phase == Phase.Weak)
+                if (f.Weak.Contains(e) && f.Phase == Phase.Weak) f.WeakDead++;
+                if ((f.Phase == Phase.Weak || f.Phase == Phase.Bodies1) && f.Rings < 4)
                 {
-                    if (++f.WeakDead <= 2) Goop(host, f.WeakDead - 1, 1000);
+                    Goop(host, f.Rings++, f.RingTick == f.Ms ? 2400 : 1000);
+                    f.RingTick = f.Ms;
                 }
                 if (IsBodiesPhase(f.Phase) || f.Phase == Phase.Rush)
                 {
@@ -953,13 +974,12 @@ namespace wServer.logic.behaviors
                 }
                 else if (ph == Phase.Rush)
                 {
-                    var p = host.GetNearestEntity(20, null);
-                    if (p != null)
-                    {
-                        if (f.RushLeft <= 0) f.RushLeft = 5;
-                        LibraryShots.Fire(host, 2, host.X, host.Y, FungalFire.Bearing(host, p.X, p.Y), time);
-                        f.HeadCool += --f.RushLeft > 0 ? -200 : 1400;
-                    }
+                    f.HeadCool -= 200;
+                    int k = f.RushStep++ % 12;
+                    var at = host.ShotOrigin;
+                    double mid = Math.Atan2(f.CY - at.Y, f.CX - at.X) * 180 / Math.PI;
+                    if (k == 0 && f.RushStep > 1) LibraryShots.Fire(host, 2, at.X, at.Y, mid - 64, time);
+                    LibraryShots.Fire(host, 2, at.X, at.Y, mid + 32 - 8 * k, time);
                 }
             }
             if (ph == Phase.Tail || ph == Phase.Last) LastShots(f, host, time);
@@ -981,8 +1001,11 @@ namespace wServer.logic.behaviors
                 case Phase.HeadOpen2:
                 case Phase.HeadOpen3:
                 case Phase.HeadOpen4:
-                case Phase.Rush:
                     LibraryShots.Fire(e, 0, e.X, e.Y, h, time, 4, 90);
+                    break;
+                case Phase.Rush:
+                    LibraryShots.Fire(e, 1, e.X, e.Y, centre, time, 5, 40);
+                    LibraryShots.Fire(e, 1, e.X, e.Y, centre + 180, time, 5, 40);
                     break;
                 case Phase.Bodies1:
                     LibraryShots.Fire(e, 0, e.X, e.Y, centre, time, 5, 40);
@@ -1028,7 +1051,7 @@ namespace wServer.logic.behaviors
             f.TailCool -= dt;
             f.TailAoe -= dt;
             if (f.TailCool <= 0) { f.TailCool += 800; LibraryShots.Fire(t, 0, t.X, t.Y, f.Chain.HeadingOf(t) + 180, time, 3, 25); }
-            if (f.TailAoe <= 0) { f.TailAoe += 600; FungalFire.Aoe(t, t.X, t.Y, 3, 150, 0xFF0000); }
+            if (f.TailAoe <= 0) { f.TailAoe += f.Phase == Phase.Tail ? 400 : 600; FungalFire.Aoe(t, t.X, t.Y, 3, 150, 0xFF0000); }
         }
     }
 
@@ -1136,4 +1159,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

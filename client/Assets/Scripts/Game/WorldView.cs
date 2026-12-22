@@ -163,7 +163,6 @@ namespace ExaltedSanctum.Game
         private readonly Tilemap tilemap;
         private readonly Tilemap animTilemap;
         private readonly Material animMaterial;
-        private readonly Dictionary<int, TileBase> tileCache = new Dictionary<int, TileBase>();
         private readonly Dictionary<long, int> groundAt = new Dictionary<long, int>();
         private readonly HashSet<long> blocked = new HashSet<long>();
         private readonly Dictionary<long, int> staticBlockers = new Dictionary<long, int>();
@@ -358,7 +357,7 @@ namespace ExaltedSanctum.Game
         public static Vector2 GroundUp { get { float r = Yaw * Mathf.Deg2Rad; return new Vector2(-Mathf.Sin(r), Mathf.Cos(r)); } }
 
         private static Sprite shadowSprite;
-        private static Sprite ShadowSprite()
+        internal static Sprite ShadowSprite()
         {
             if (shadowSprite != null) return shadowSprite;
             const int n = 32;
@@ -489,7 +488,7 @@ namespace ExaltedSanctum.Game
         }
 
         private const int GroundOrder = -32000, FloorOrder = -30000, UnderOrder = -26100;
-        private const int ShadowOrder = -23190;
+        internal const int ShadowOrder = -23190;
 
         public static int DepthOrder(Vector3 world) { return -(int)(Vector2.Dot(new Vector2(world.x, world.y), GroundUp) * 8f); }
 
@@ -2099,11 +2098,6 @@ namespace ExaltedSanctum.Game
                 && ShotCover.AtObject(serverX, serverY, x + 0.5, y + 0.5, radius);
         }
 
-        public static Vector3 SnapToPixels(Vector3 p)
-        {
-            return new Vector3(Mathf.Round(p.x * PixelsPerTile) / PixelsPerTile, Mathf.Round(p.y * PixelsPerTile) / PixelsPerTile, p.z);
-        }
-
         private int Jitter(AnimDef d)
         {
             return d.JitterMs == 0 ? d.PeriodMs : (d.PeriodMs - d.JitterMs) + (int)(2f * Random.value * d.JitterMs);
@@ -2573,6 +2567,7 @@ namespace ExaltedSanctum.Game
 
         internal static bool OldPlace;
         private static bool drawShadows = true, hidePlayers;
+        internal static bool DrawShadows { get { return drawShadows; } }
 
         private static void PlaceAt(WorldObject o, Vector3 pos, Transform t = null)
         {
@@ -2690,4 +2685,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

@@ -140,11 +140,6 @@ namespace wServer
         }
         
 
-        public static Entity GetNearestEntityByGroup(this Entity entity, double dist, string group)
-        {
-            return entity.GetNearestEntitiesByGroup(dist, group).FirstOrDefault();
-        }
-
         public static IEnumerable<Entity> GetNearestEntitiesByGroup(this Entity entity, double dist, string group)
         {
             if (!entity.IsValid()) yield break;
@@ -318,4 +313,4 @@ namespace wServer
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

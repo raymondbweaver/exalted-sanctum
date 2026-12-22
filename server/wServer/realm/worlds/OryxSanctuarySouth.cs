@@ -54,7 +54,7 @@ namespace wServer.realm.worlds
         {
             wing = wing ?? NextWing;
             if (IsWing(wing)) return wing;
-            return new[] { "west", "south", "north", "east" }[new Random().Next(4)];
+            return new[] { "west", "south", "north", "east" }[wServer.logic.Behavior.Random.Next(4)];
         }
 
         public static bool IsWing(string wing)
@@ -233,4 +233,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

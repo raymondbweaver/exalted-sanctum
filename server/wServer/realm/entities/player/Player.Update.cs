@@ -157,7 +157,7 @@ namespace wServer.realm.entities
             foreach (Entity i in clientEntities)
             {
                 var player = i as Player;
-                if (player != null && (player.isNotVisible && i != this && !PvP))
+                if (player != null && (player.isNotVisible && i != this))
                 {
                     Drop(i.Id);
                 }
@@ -173,7 +173,7 @@ namespace wServer.realm.entities
                 else if (i.Owner == null)
                     Drop(i.Id);
                 if (!(i is Player)) continue;
-                if ((i as Player).isNotVisible && i != this && !PvP)
+                if ((i as Player).isNotVisible && i != this)
                     Drop(i.Id);
             }
         }
@@ -517,4 +517,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

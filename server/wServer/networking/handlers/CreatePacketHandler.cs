@@ -41,7 +41,7 @@ namespace wServer.networking.handlers
                 }
                 client.Character = made.Character;
                 client.Preload = made.Preload;
-                log.InfoFormat("Character created: {0} class {1}", client.Describe(), ClassName(client, packet.ObjectType));
+                log.InfoFormat("Character created: {0} class {1}{2}", client.Describe(), ClassName(client, packet.ObjectType), packet.Upgrades ? " with Upgrades (claimed " + acc.AccountLevel + "): " + made.Character._Equipment : "");
                 client.EnterWorldThenReady(client.EntryWorld());
             });
         }
@@ -77,6 +77,7 @@ namespace wServer.networking.handlers
 
             var chr = Database.CreateCharacter(data, packet.ObjectType, nextCharId);
             chr.Skin = skin;
+            if (packet.Upgrades) chr._Equipment = AccountStartWith.Apply(data, packet.ObjectType, chr._Equipment, data.AccountLevels.StartWith(acc.AccountLevel));
 
             int[] stats =
             {
@@ -127,4 +128,4 @@ IFNULL((SELECT p.id FROM pets p JOIN accounts a ON a.favoritePet = p.id WHERE a.
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

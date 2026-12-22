@@ -77,8 +77,7 @@ namespace wServer.realm.worlds
         }
 
         private static readonly ConditionalWeakTable<World, Game> games = new ConditionalWeakTable<World, Game>();
-        [ThreadStatic] private static Random rand;
-        private static Random Rand { get { return rand ?? (rand = new Random()); } }
+        private static Random Rand => wServer.logic.Behavior.Random;
 
         internal static Game Of(World world)
         {
@@ -392,4 +391,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

@@ -167,7 +167,7 @@ namespace wServer.logic.behaviors
             public long LastDone, FinalAt, NextWave;
             public int Waves;
             public readonly HashSet<string> SaidLines = new HashSet<string>();
-            public readonly Random Random = new Random();
+            public Random Random => wServer.logic.Behavior.Random;
         }
 
         private static readonly double[] Cuts = { 0.85, 0.65, 0.25 };
@@ -385,7 +385,7 @@ namespace wServer.logic.behaviors
             public double Threshold, TX, TY;
             public bool Done, Vulnerable, Spoke, FirstVolley;
             public int Round;
-            public readonly Random Random = new Random();
+            public Random Random => wServer.logic.Behavior.Random;
 
             public void StartRound(int shapes, double threshold, long now)
             {
@@ -704,7 +704,7 @@ namespace wServer.logic.behaviors
             public bool Late, Said, Moved;
             public double TX, TY, CX, CY, Turn;
             public int Fired;
-            public readonly Random Random = new Random();
+            public Random Random => wServer.logic.Behavior.Random;
         }
 
         private static readonly long[] RingAt = { 2400, 3600, 4800, 6000, 7200 };
@@ -1092,4 +1092,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

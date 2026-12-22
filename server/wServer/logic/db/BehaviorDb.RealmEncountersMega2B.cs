@@ -161,24 +161,23 @@ namespace wServer.logic
         {
             var parts = new List<IStateChildren>(entry);
             if (next != null) parts.Add(new HpLessTransition(below, next));
+            parts.Add(new State(name + " pick",
+                new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                new RandomTransition(0, name + " flames", name + " spirals", name + " bombs")
+                ));
             parts.Add(Mega2BPumpkinAttack(name + " flames", name + " spirals", name + " bombs",
                 new Shoot(12, 4, 24, 4, coolDown: 800),
                 new Shoot(12, 5, 24, 5, coolDown: 800)
                 ));
             parts.Add(Mega2BPumpkinAttack(name + " spirals", name + " flames", name + " bombs",
-                new ShootTurning(12, 2, 180, 2, startAngle: 0, turn: 38, coolDown: 600),
-                new ShootTurning(12, 2, 180, 3, startAngle: 19, turn: 38, coolDown: 600),
+                new ShootTurning(12, 2, 180, 2, startAngle: 218, turn: 38, coolDown: 600),
+                new ShootTurning(12, 2, 180, 3, startAngle: 237, turn: 38, coolDown: 600),
                 new Shoot(13, 1, projectileIndex: 0, coolDown: 200)
                 ));
             parts.Add(Mega2BPumpkinAttack(name + " bombs", name + " flames", name + " spirals",
                 new Shoot(12, 12, 30, 1, angleOffset: 15, coolDownOffset: 400, coolDown: 1600),
                 new Shoot(12, 12, 30, 1, coolDownOffset: 1200, coolDown: 1600),
-                new SanctuaryBlast(SanctuaryBlast.Where.Ring, 8, 1.75, 90, 1600, 3600, maxRange: 3.5,
-                    effect: ConditionEffectIndex.Bleeding, effectMs: 3000, color: 0xFF0000, ringStart: 0, throwMs: 1600),
-                new SanctuaryBlast(SanctuaryBlast.Where.Ring, 8, 1.75, 90, 1600, 7200, maxRange: 10.5,
-                    effect: ConditionEffectIndex.Bleeding, effectMs: 3000, coolDownOffset: 1800, color: 0xFF0000, ringStart: 0, throwMs: 1600),
-                new SanctuaryBlast(SanctuaryBlast.Where.Ring, 8, 1.75, 90, 1600, 7200, maxRange: 7,
-                    effect: ConditionEffectIndex.Bleeding, effectMs: 3000, coolDownOffset: 5400, color: 0xFF0000, ringStart: 0, throwMs: 1600)
+                new Mega2BPumpkinBombRings(1800)
                 ));
             return new State(name, parts.ToArray());
         }
@@ -198,16 +197,157 @@ namespace wServer.logic
             return new State(name, parts.ToArray());
         }
 
+        private class Mega2BSpawnAround : Behavior
+        {
+            private readonly ushort child;
+            private readonly int count;
+            private readonly double minR, maxR;
+
+            public Mega2BSpawnAround(string child, int count, double minR, double maxR)
+            {
+                this.child = BehaviorDb.InitGameData.IdToObjectType[child];
+                this.count = count;
+                this.minR = minR;
+                this.maxR = maxR;
+            }
+
+            protected override void OnStateEntry(wServer.realm.Entity host, wServer.realm.RealmTime time, ref object state)
+            {
+                if (host.Owner == null) return;
+                for (int i = 0; i < count; i++)
+                {
+                    double a = Random.NextDouble() * Math.PI * 2, r = minR + Random.NextDouble() * (maxR - minR);
+                    wServer.realm.Entity e = wServer.realm.Entity.Resolve(host.Manager, child);
+                    e.Move(host.X + (float)(r * Math.Cos(a)), host.Y + (float)(r * Math.Sin(a)));
+                    host.Owner.EnterWorld(e);
+                }
+            }
+
+            protected override void TickCore(wServer.realm.Entity host, wServer.realm.RealmTime time, ref object state)
+            {
+            }
+        }
+
+        private class Mega2BPumpkinBombRings : Behavior
+        {
+            private static readonly double[] Radii = { 3.5, 7, 10.5 };
+            private static readonly Tuple<int, bool> Look = Tuple.Create(0xFF0000, false);
+            private readonly Cooldown coolDown;
+
+            private class RingState { public int Cool; public int Last = -1; }
+
+            public Mega2BPumpkinBombRings(Cooldown coolDown)
+            {
+                this.coolDown = coolDown.Normalize();
+            }
+
+            protected override void OnStateEntry(wServer.realm.Entity host, wServer.realm.RealmTime time, ref object state)
+            {
+                state = new RingState();
+            }
+
+            protected override void TickCore(wServer.realm.Entity host, wServer.realm.RealmTime time, ref object state)
+            {
+                var s = state as RingState;
+                if (s == null) return;
+                s.Cool -= time.thisTickTimes;
+                if (s.Cool > 0) return;
+                s.Cool += coolDown.Next(Random);
+                int pick = s.Last < 0 ? Random.Next(Radii.Length) : (s.Last + 1 + Random.Next(Radii.Length - 1)) % Radii.Length;
+                double r = Radii[pick];
+                if (host.Owner == null || host.HasConditionEffect(ConditionEffects.Stunned) || host.GetNearestEntity(r + 10, null) == null) return;
+                s.Last = pick;
+                for (int i = 0; i < 8; i++)
+                {
+                    double a = i * Math.PI / 4;
+                    var at = new Position { X = host.X + (float)(r * Math.Cos(a)), Y = host.Y + (float)(r * Math.Sin(a)) };
+                    host.Owner.BroadcastPacket(new wServer.networking.svrPackets.ShowEffectPacket
+                    {
+                        EffectType = EffectType.Throw,
+                        Color = new ARGB(0xffff0000),
+                        TargetId = host.Id,
+                        PosA = at,
+                        PosB = new Position { X = host.X, Y = host.Y },
+                        Duration = 1.6f
+                    }, null);
+                    host.Owner.Timers.Add(new WorldTimer(1600, (w, t) =>
+                    {
+                        if (w == null || w.Players == null) return;
+                        SanctuaryBlast.Burst(w, at, 1.75f, 90, ConditionEffectIndex.Bleeding, 3000, host, 0, Look);
+                    }));
+                }
+            }
+        }
+
         private static IStateChildren[] Mega2BTowerBlue(bool rage)
         {
             int period = rage ? 1610 : 3220;
             return new IStateChildren[]
             {
-                new Shoot(15, 4, 90, 0, fixedAngle: 135, coolDown: period),
-                new Shoot(15, 4, 90, 1, fixedAngle: 180, coolDown: period),
-                new Shoot(15, 4, 90, 2, fixedAngle: 135, coolDown: period, coolDownOffset: period / 2),
-                new Shoot(15, 4, 90, 3, fixedAngle: 180, coolDown: period, coolDownOffset: period / 2)
+                new Mega2BStepShot(0, -90, period),
+                new Mega2BStepShot(1, -45, period),
+                new Mega2BStepShot(2, -90, period, period / 2),
+                new Mega2BStepShot(3, -45, period, period / 2)
             };
+        }
+
+        private class Mega2BStepHeading : Behavior
+        {
+            private class Step { public float X, Y; public double Heading; }
+
+            private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<wServer.realm.Entity, Step> steps =
+                new System.Runtime.CompilerServices.ConditionalWeakTable<wServer.realm.Entity, Step>();
+
+            public static double Get(wServer.realm.Entity host)
+            {
+                Step s;
+                return steps.TryGetValue(host, out s) ? s.Heading : 0;
+            }
+
+            protected override void TickCore(wServer.realm.Entity host, wServer.realm.RealmTime time, ref object state)
+            {
+                Step s = steps.GetValue(host, h => new Step { X = h.X, Y = h.Y });
+                float dx = host.X - s.X, dy = host.Y - s.Y;
+                if (dx * dx + dy * dy <= 1e-4f) return;
+                s.Heading = Math.Atan2(dy, dx);
+                s.X = host.X;
+                s.Y = host.Y;
+            }
+        }
+
+        private class Mega2BStepShot : Behavior, IShootsProjectiles
+        {
+            private readonly int projectile, coolDownOffset;
+            private readonly double offset;
+            private readonly Cooldown coolDown;
+
+            public Mega2BStepShot(int projectile, double offsetDeg, Cooldown coolDown, int coolDownOffset = 0)
+            {
+                this.projectile = projectile;
+                offset = offsetDeg * Math.PI / 180;
+                this.coolDown = coolDown.Normalize();
+                this.coolDownOffset = coolDownOffset;
+            }
+
+            public IEnumerable<int> ProjectileIds { get { yield return projectile; } }
+
+            protected override void OnStateEntry(wServer.realm.Entity host, wServer.realm.RealmTime time, ref object state)
+            {
+                state = Cooldown.OnEntry(coolDownOffset, time);
+            }
+
+            protected override void TickCore(wServer.realm.Entity host, wServer.realm.RealmTime time, ref object state)
+            {
+                int cool = (int)state;
+                if (Cooldown.Elapse(ref cool, time) && host.Owner != null && !host.HasConditionEffect(ConditionEffects.Stunned)
+                    && host.GetNearestEntity(15, null) != null)
+                {
+                    double centre = Mega2BStepHeading.Get(host) + offset + 1.5 * Math.PI / 2;
+                    ShootVolleys.Fire(host, time, p => centre, projectile, 4, 90);
+                    cool = Cooldown.Rearm(cool, coolDown.Next(Random), time);
+                }
+                state = cool;
+            }
         }
 
         private static IStateChildren[] Mega2BTowerYellow(bool rage)
@@ -332,10 +472,75 @@ namespace wServer.logic
             {
                 new ConditionalEffect(ConditionEffectIndex.Invincible),
                 new ReturnToSpawn(false, 1.5),
-                new TimedTransition(1600, "Tower Whole")
+                new Mega2BTowerGathered(Mega2BTowerPieces, 40, 4000, "Tower Whole")
             };
-            foreach (string piece in Mega2BTowerPieces) c.Add(new Order(25, piece, "Merge"));
+            foreach (string piece in Mega2BTowerPieces) c.Add(new Order(40, piece, "Merge"));
             return new State("Tower Regroup", c.ToArray());
+        }
+
+        private class Mega2BTowerGathered : Transition
+        {
+            private readonly ushort[] pieces;
+            private readonly double dist;
+            private readonly int capMs;
+
+            public Mega2BTowerGathered(string[] pieces, double dist, int capMs, string targetState) : base(targetState)
+            {
+                this.pieces = new ushort[pieces.Length];
+                for (int i = 0; i < pieces.Length; i++) this.pieces[i] = BehaviorDb.InitGameData.IdToObjectType[pieces[i]];
+                this.dist = dist;
+                this.capMs = capMs;
+            }
+
+            protected internal override void OnStateEntry(wServer.realm.Entity host, wServer.realm.RealmTime time, ref object state)
+            {
+                state = null;
+            }
+
+            protected override bool TickCore(wServer.realm.Entity host, wServer.realm.RealmTime time, ref object state)
+            {
+                int left = state == null ? capMs : (int)state - time.thisTickTimes;
+                state = left;
+                if (host.Owner == null) return false;
+                var found = new List<wServer.realm.entities.Enemy>();
+                bool away = false;
+                foreach (ushort type in pieces)
+                    foreach (wServer.realm.Entity e in host.GetNearestEntities(dist, type))
+                    {
+                        var piece = e as wServer.realm.entities.Enemy;
+                        if (piece == null) continue;
+                        found.Add(piece);
+                        if (piece.Dist(host) > 0.5) away = true;
+                    }
+                if (away && left > 0) return false;
+                foreach (wServer.realm.entities.Enemy piece in found) piece.Death(time);
+                state = null;
+                return true;
+            }
+        }
+
+        private class Mega2BFlyInto : Behavior
+        {
+            private readonly ushort target;
+            private readonly double dist, tps;
+
+            public Mega2BFlyInto(string target, double dist, double tps)
+            {
+                this.target = BehaviorDb.InitGameData.IdToObjectType[target];
+                this.dist = dist;
+                this.tps = tps;
+            }
+
+            protected override void TickCore(wServer.realm.Entity host, wServer.realm.RealmTime time, ref object state)
+            {
+                wServer.realm.Entity to = host.GetNearestEntity(dist, target);
+                if (to == null) return;
+                double dx = to.X - host.X, dy = to.Y - host.Y, d = Math.Sqrt(dx * dx + dy * dy), step = tps * time.thisTickTimes / 1000.0;
+                if (d < 1e-3) return;
+                if (d <= step) host.Move(to.X, to.Y);
+                else host.Move((float)(host.X + dx / d * step), (float)(host.Y + dy / d * step));
+                host.UpdateCount++;
+            }
         }
 
         private static IStateChildren Mega2BTowerPieceMove(bool circles)
@@ -351,6 +556,7 @@ namespace wServer.logic
             var up = new List<IStateChildren> { Mega2BTowerPieceMove(circles), new Flash(0xFF0000, 0.2, 10), new ChangeSize(15, 150) };
             up.AddRange(rage);
             return new State(
+                new Mega2BStepHeading(),
                 new State("Piece Alive",
                     new ShareHealth("Towering Perfection", 40),
                     new EntityNotExistsTransition("Towering Perfection", 40, "Piece Gone"),
@@ -358,9 +564,8 @@ namespace wServer.logic
                     new State("Piece Rage", up.ToArray()),
                     new State("Merge",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
-                        new Protect(1.13, "Towering Perfection", 40, 0.5, 0.3),
-                        new EntityExistsTransition("Towering Perfection", 1, "Piece Gone"),
-                        new TimedTransition(3000, "Piece Gone")
+                        new Mega2BFlyInto("Towering Perfection", 40, 7.5),
+                        new TimedTransition(5000, "Piece Gone")
                         )
                     ),
                 new State("Piece Gone", new Suicide())
@@ -712,13 +917,8 @@ namespace wServer.logic
                 new State(
                     new State("Asleep",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
-                        new SpawnAt("Possessed Small Pumpkin", 1.78, 3.80),
-                        new SpawnAt("Possessed Small Pumpkin", -2.84, 1.95),
-                        new SpawnAt("Possessed Small Pumpkin", 4.11, 0.24),
-                        new SpawnAt("Possessed Small Pumpkin", -5.37, -0.68),
-                        new SpawnAt("Possessed Small Pumpkin", -2.46, -1.86),
-                        new SpawnAt("Possessed Small Pumpkin", -1.11, -2.79),
-                        new PlayerWithinTransition(8, "Alive")
+                        new Mega2BSpawnAround("Possessed Small Pumpkin", 6, 2.6, 5.4),
+                        new PlayerWithinTransition(5, "Alive")
                         ),
                     new State("Alive", ChurchJoin(
                         OneHp(65000),
@@ -727,13 +927,14 @@ namespace wServer.logic
                             new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                             new TimedTransition(2000, "Harvest")
                             ),
-                        Mega2BPumpkinHalf("Harvest", null, 0, new Order(20, "Possessed Small Pumpkin", "Awake"))
+                        Mega2BPumpkinHalf("Harvest", null, 0, new Order(20, "Possessed Small Pumpkin", "Stirred"))
                         )),
                     new State("Dying",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
-                        new State("Dying burst",
-                            new Shoot(20, 9, 40, 2, fixedAngle: 0, coolDownOffset: 800, coolDown: 999999),
-                            new TimedTransition(1000, "Dying gone")
+                        new State("Dying burst", new TimedTransition(1000, "Dying ring")),
+                        new State("Dying ring",
+                            new Shoot(20, 9, 40, 2, fixedAngle: 0, coolDown: 999999),
+                            new TimedTransition(0, "Dying gone")
                             ),
                         new State("Dying gone", new Suicide())
                         )
@@ -744,17 +945,23 @@ namespace wServer.logic
                     new State("Here",
                         new EntityNotExistsTransition("Possessed Pumpkin", 30, "Orphaned"),
                         new State("Dormant", new ConditionalEffect(ConditionEffectIndex.Invincible)),
-                        new State("Awake",
-                            new State("Hunting",
-                                new Follow(0.32, acquireRange: 6, range: 1),
-                                new Shoot(6, 3, 19, 0, coolDown: 200),
-                                new State("Hunt min", new TimedTransition(2000, "Hunt check")),
-                                new State("Hunt check", new NoPlayerWithinTransition(6, "Hiding"))
-                                ),
-                            new State("Hiding",
+                        new State("Stirred",
+                            new State("Stirring",
                                 new ConditionalEffect(ConditionEffectIndex.Invincible),
-                                new State("Hide min", new TimedTransition(2000, "Hide check")),
-                                new State("Hide check", new PlayerWithinTransition(5, "Hunting"))
+                                new PlayerWithinTransition(6, "Awake")
+                                ),
+                            new State("Awake",
+                                new State("Hunting",
+                                    new Follow(0.32, acquireRange: 6, range: 1),
+                                    new Shoot(6, 3, 19, 0, coolDown: 200),
+                                    new State("Hunt min", new TimedTransition(2000, "Hunt check")),
+                                    new State("Hunt check", new NoPlayerWithinTransition(6, "Hiding"))
+                                    ),
+                                new State("Hiding",
+                                    new ConditionalEffect(ConditionEffectIndex.Invincible),
+                                    new State("Hide min", new TimedTransition(2000, "Hide check")),
+                                    new State("Hide check", new PlayerWithinTransition(5, "Hunting"))
+                                    )
                                 )
                             )
                         ),
@@ -765,6 +972,7 @@ namespace wServer.logic
 
             .Rework("Towering Perfection",
                 new State(
+                    new Mega2BStepHeading(),
                     new State("Tower Blocks",
                         new SpawnAt("Tower Obstacle Large", -8, 5),
                         new SpawnAt("Tower Obstacle Large", -4, 8),
@@ -1010,4 +1218,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

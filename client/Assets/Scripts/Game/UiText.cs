@@ -197,16 +197,6 @@ namespace ExaltedSanctum.Game
             GUI.color = old;
         }
 
-        public static void Outlined(Rect r, string text, GUIStyle style, Color color, Color outline, float radius)
-        {
-            var old = GUI.color;
-            GUI.color = outline;
-            RingCopies(r, radius, delegate (Rect rr) { TmpGui.Label(rr, text, style); });
-            GUI.color = color;
-            TmpGui.Label(r, text, style);
-            GUI.color = old;
-        }
-
         private static Rect Offset(Rect r, float dx, float dy) { return new Rect(r.x + dx, r.y + dy, r.width, r.height); }
 
         private static void Ring(Rect r, string text, Style s, GUIStyle g, Color c, float radius, float px)
@@ -259,4 +249,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

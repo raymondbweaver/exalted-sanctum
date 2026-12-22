@@ -18,7 +18,7 @@ namespace wServer.realm.entities
         private readonly bool orbits;
         private readonly int damageBonus;
         private readonly int[] scaleProjs;
-        private readonly Random rand = new Random();
+        private Random rand => wServer.logic.Behavior.Random;
         private int nextAttack;
         private byte nextBullet;
         private int health;
@@ -502,4 +502,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

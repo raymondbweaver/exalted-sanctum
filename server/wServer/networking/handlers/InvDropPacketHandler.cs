@@ -11,7 +11,7 @@ namespace wServer.networking.handlers
 {
     internal class InvDropPacketHandler : PacketHandlerBase<InvDropPacket>
     {
-        private static readonly Random invRand = new Random();
+        private static Random invRand => wServer.logic.Behavior.Random;
 
         public override PacketID ID
         {
@@ -134,4 +134,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

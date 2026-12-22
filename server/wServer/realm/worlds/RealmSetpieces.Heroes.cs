@@ -90,7 +90,7 @@ namespace wServer.realm.worlds
             var state = new HeroState { Table = t };
             heroStates.Remove(world);
             heroStates.Add(world, state);
-            var rand = new Random();
+            var rand = wServer.logic.Behavior.Random;
             int tiles = 0, props = 0, empty = 0;
             var lacking = new Dictionary<string, int>();
             foreach (HeroPlace p in t.places)
@@ -181,7 +181,7 @@ namespace wServer.realm.worlds
             r.NoSpawn = KeepSpawnsOff(world, walls, bx0, by0, bx1, by1);
         }
 
-        private static readonly Random aroundRand = new Random();
+        private static Random aroundRand => wServer.logic.Behavior.Random;
 
         private static void Around(Fight f, object[][] enemies)
         {
@@ -370,4 +370,4 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

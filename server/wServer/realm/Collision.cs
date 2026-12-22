@@ -59,7 +59,6 @@ namespace wServer.realm
     public class CollisionMap<T> where T : ICollidable<T>
     {
         public const int CHUNK_SIZE = 16;
-        private const int ACTIVE_RADIUS = 3;
         private readonly int cH;
         private readonly int cW;
         private readonly CollisionNode<T>[,] chunks;
@@ -366,32 +365,6 @@ namespace wServer.realm
             }
         }
 
-        public IEnumerable<T> GetActiveChunks(CollisionMap<T> from)
-        {
-            if (from.w != w || from.h != h)
-                throw new ArgumentException("from");
-
-            var ret = new HashSet<T>();
-            for (int y = 0; y < cH; y++)
-                for (int x = 0; x < cW; x++)
-                    if (from.chunks[x, y] != null)
-                    {
-                        for (int i = -ACTIVE_RADIUS; i <= ACTIVE_RADIUS; i++)
-                            for (int j = -ACTIVE_RADIUS; j <= ACTIVE_RADIUS; j++)
-                            {
-                                if (x + j < 0 || x + j >= cW || y + i < 0 || y + i >= cH)
-                                    continue;
-                                CollisionNode<T> node = chunks[x + j, y + i];
-                                while (node != null)
-                                {
-                                    ret.Add((T) node.Parent);
-                                    node = node.Next;
-                                }
-                            }
-                    }
-
-            return ret;
-        }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

@@ -242,7 +242,7 @@ namespace wServer.logic
             return Math.Max(0, (tilesPerSecond - 0.74) / 5.55);
         }
 
-        private static readonly Random TrenchRandom = new Random();
+        private static Random TrenchRandom => wServer.logic.Behavior.Random;
 
         private static void BigAxe(Entity h, RealmTime t)
         {
@@ -318,4 +318,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

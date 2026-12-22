@@ -13,7 +13,7 @@ namespace ExaltedSanctum.Game
         private static readonly Rect MarketCreateArea = new Rect(MarketWindow.x + 8f, MarketWindow.y + 80f, MarketWindow.width - 16f, MarketWindow.height - 134f);
         private static readonly Rect MarketTitle = new Rect(MarketWindow.x + (MarketWindow.width - 240f) / 2f, MarketWindow.y + 7f, 240f, 36f);
         private static readonly Rect MarketInfoButton = new Rect(MarketTitle.xMax + 6f, MarketTitle.center.y - 2.6f - 15.4f, 30.8f, 30.8f);
-        private static readonly Rect MarketClose = new Rect(MarketWindow.xMax - 14f - 27.33f, MarketWindow.y + 10f, 27.33f, 30f);
+        private static readonly Rect MarketClose = new Rect(MarketWindow.xMax - 22f - 13.67f, MarketWindow.y + 22f - 15f, 27.33f, 30f);
         private static readonly Rect MarketTabBar = new Rect(MarketWindow.x + 8f, MarketWindow.y + 48f, 316f, 28f);
         private static readonly Rect MarketSortBar = new Rect(MarketWindow.xMax - 8f - 244f, MarketWindow.y + 48f, 244f, 28f);
         private const float MarketSlot = 40f, MarketCell = 43f, MarketSearchRow = 38f, PickSlot = 44f, PickCell = 47f;
@@ -321,12 +321,10 @@ namespace ExaltedSanctum.Game
             if (!marketCreating && marketTab == 2 && marketSearch.Trim() != (marketSearchSent ?? "") && Time.unscaledTime - marketSearchAt > 0.5f) FetchMarket();
             if (w.Contains(mouse)) KeyboardMouseInput.Dragging = true;
 
-            Fill(new Rect(w.x + 4f, w.y + 4f, w.width - 8f, w.height - 8f), new Color32(0x33, 0x33, 0x33, 255));
-            HudArt.Sliced(w, "side_back");
-            HudArt.Text(MarketTitle, "Marketplace", 25f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
+            if (e.type == EventType.Repaint) PopupBase(w, "Marketplace");
             HudArt.Draw(MarketInfoButton, "icon_info");
-            HudArt.Sliced(MarketClose, "button_red", MarketClose.Contains(mouse) ? new Color(0.85f, 0.85f, 0.85f) : Color.white);
-            HudArt.Text(MarketClose, "X", 18f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
+            ExaltSliced(MarketClose, "button_red", MarketClose.Contains(mouse) ? new Color(0.85f, 0.85f, 0.85f) : Color.white);
+            HudArt.Text(new Rect(MarketClose.x, MarketClose.y - 1f, MarketClose.width, MarketClose.height), "X", 18f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain, 12f);
             if (Clicked(MarketClose, mouse, e)) { marketOpen = false; AudioManager.Play("button_click"); e.Use(); return; }
 
             MarketTabStrip(MarketTabBar, MarketTabs, marketCreating ? -1 : marketTab, mouse);
@@ -640,4 +638,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

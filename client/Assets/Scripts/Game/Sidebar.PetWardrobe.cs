@@ -270,12 +270,13 @@ namespace ExaltedSanctum.Game
             if (MenuUi.Clicked(new Rect(col.x, tick.y, col.width, 50f))) { skinOwnedOnly = !skinOwnedOnly; skinScroll = 0f; }
             var skins = WardrobeSkins();
             int owned = skins.Count(o => OwnsSkin(me, o.Type));
-            MenuUi.Text(new Rect(col.x - 4f, r.y + 392f, col.width + 8f, 18f), owned + "/" + skins.Count, 15f, Color.white, TextAnchor.MiddleCenter);
+            MenuUi.Text(new Rect(col.x - 4f, r.y + 392f, col.width + 8f, 18f), owned + "/" + skins.Count, 22.35f, new Color(1f, 1f, 1f, 0.9f), TextAnchor.MiddleCenter);
             SkinCountForCheck = owned + "/" + skins.Count;
 
             var view = new Rect(r.x + 70f, r.y + 2f, r.width - 70f - 26f, r.height - 2f);
-            const float pitch = 48.3f, cell = 41.3f, headH = 32.6f, gap = 13f;
-            int cols = Mathf.Max(1, Mathf.FloorToInt((view.width - 20f) / pitch));
+            const float pitch = 48f, cell = 44f, headH = 32.6f, gap = 10f;
+            int cols = Mathf.Max(1, Mathf.FloorToInt((view.width - 16f + (pitch - cell)) / pitch));
+            SkinGridForCheck = "cell " + cell + " pitch " + pitch + " gap " + gap;
             float left = view.x + (view.width - (cols - 1) * pitch - cell) / 2f;
             var lines = new List<KeyValuePair<string, List<ObjectInfo>>>();
             foreach (var g in skins.Where(o => (skinFamily < 0 || (o.Family ?? "") == PetFamilies[skinFamily]) && (!skinOwnedOnly || OwnsSkin(me, o.Type))
@@ -392,8 +393,8 @@ namespace ExaltedSanctum.Game
 
             string q = (petStyleSearch ?? "").Trim();
             var view = new Rect(r.x + 70f, bar.yMax + 8f, r.width - 70f - 26f, r.yMax - bar.yMax - 8f);
-            const float pitch = 48.3f, cell = 41.3f, headH = 32.6f, gap = 13f;
-            int cols = Mathf.Max(1, Mathf.FloorToInt((view.width - 20f) / pitch));
+            const float pitch = 48f, cell = 44f, headH = 32.6f, gap = 13f;
+            int cols = Mathf.Max(1, Mathf.FloorToInt((view.width - 16f + (pitch - cell)) / pitch));
             float left = view.x + (view.width - (cols - 1) * pitch - cell) / 2f;
             var lines = new List<KeyValuePair<string, List<int>>>();
             for (int s = 1; s < PetStyleSections.Length; s++)
@@ -480,30 +481,30 @@ namespace ExaltedSanctum.Game
         private void DrawChoosePet(WorldObject me)
         {
             var pets = YardPets(me);
-            var r = new Rect(MenuUi.W / 2f - 247.5f, 152f, 495f, 293f);
+            var r = new Rect(MenuUi.W / 2f - 250f, MenuUi.H / 2f - 150f, 500f, 300f);
             MenuUi.Popup(r, "Choose a Pet");
-            if (MenuUi.Button(new Rect(r.xMax - 33f, r.y + 6f, 27.33f, 30f), "X", "button_red", 18f)) { choosePetOpen = false; return; }
-            var view = new Rect(r.x + 22f, r.y + 54f, r.width - 44f, r.height - 70f);
-            const float pitch = 48.3f, cell = 42.6f;
-            int cols = 9;
+            if (MenuUi.Button(new Rect(r.xMax - 22f - 13.67f, r.y + 22f - 15f, 27.33f, 30f), "X", "button_red", 18f)) { choosePetOpen = false; return; }
+            var view = new Rect(r.center.x - 230f, r.center.y + 5f - 105f, 450f, 210f);
+            const float pitch = 48f, cell = 44f, pad = 8f;
+            int cols = Mathf.FloorToInt((view.width - 2f * pad + (pitch - cell)) / pitch);
             int rows = (pets.Count + cols - 1) / cols;
-            float most = Mathf.Max(0f, rows * pitch - view.height);
+            float most = Mathf.Max(0f, 2f * pad + rows * pitch - (pitch - cell) - view.height);
             var e = Event.current;
             if (e.type == EventType.ScrollWheel && view.Contains(MenuUi.Mouse)) chooseScroll = Mathf.Clamp(chooseScroll + e.delta.y * 20f, 0f, most);
             chooseScroll = Mathf.Clamp(chooseScroll, 0f, most);
             WorldObject hover = null;
             for (int i = 0; i < pets.Count; i++)
             {
-                var c = new Rect(view.x + (i % cols) * pitch, view.y + (i / cols) * pitch - chooseScroll, cell, cell);
+                var c = new Rect(view.x + pad + (i % cols) * pitch, view.y + pad + (i / cols) * pitch - chooseScroll, cell, cell);
                 if (c.y < view.y - 0.5f || c.yMax > view.yMax + 0.5f) continue;
                 PetSlot(c, pets[i], PetId(pets[i]) == petSelected);
-                if (PetId(pets[i]) == favoritePet) ForgeImage(new Rect(c.xMax - 18f, c.yMax - 18f, 16f, 16f), "character_classRank_star", Color.white, true);
+                if (PetId(pets[i]) == favoritePet) ForgeImage(new Rect(c.center.x + 9.92f - 10f, c.center.y - 9.92f - 10f, 20f, 20f), "character_classRank_star", Color.white, true);
                 if (MenuUi.Over(c)) hover = pets[i];
                 if (MenuUi.Clicked(c)) { petSelected = PetId(pets[i]); choosePetOpen = false; skinPicked = 0; }
             }
             ChoosePetForCheck = pets.Count + " pets, " + cols + " a row";
+            ChoosePetLayoutForCheck = r.width + "x" + r.height + " cell " + cell + " pitch " + pitch + " view " + view.width + "x" + view.height + " at " + Mathf.Round(view.center.y - r.center.y);
             if (pets.Count == 0) MenuUi.Text(view, "No pets in your yard", 16f, MenuUi.Grey, TextAnchor.MiddleCenter);
-            if (most > 0f) chooseScroll = DrawPetScrollbar("petwardrobe.chooseScroll.578", new Rect(r.xMax - 16f, view.y, 6f, view.height), chooseScroll, most, view.height);
             if (hover != null) PetTipAt(hover, MenuUi.Mouse);
         }
 
@@ -514,8 +515,8 @@ namespace ExaltedSanctum.Game
             PetSkinTip(skin, pet, at);
         }
 
-        internal string WardrobeCardForCheck = "", SkinCountForCheck = "", SkinSectionsForCheck = "", PetTipForCheck = "", ChoosePetForCheck = "";
+        internal string WardrobeCardForCheck = "", SkinCountForCheck = "", SkinSectionsForCheck = "", PetTipForCheck = "", ChoosePetForCheck = "", ChoosePetLayoutForCheck = "", SkinGridForCheck = "";
         internal int PetStyleCountForCheck;
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

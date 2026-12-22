@@ -13,7 +13,6 @@ namespace ExaltedSanctum.Game
         private static readonly string[] ForgeTabs = { "All", "UT", "ST", "Tiered", "Misc" };
         private static readonly int[] ForgeTabKinds = { -1, 0, 1, 3, 2 };
         private static readonly string[] MaterialSprites = { "material_common", "material_rare", "material_legendary", "material_mythical" };
-        private static readonly Color ForgeBack = new Color32(0x2D, 0x2D, 0x2D, 255);
         private static readonly Color ReqEnough = new Color32(0x91, 0xFF, 0x00, 255), ReqShort = new Color32(0xCF, 0x24, 0x3E, 255), ReqNone = new Color32(0x4D, 0x4D, 0x4D, 255);
         private static readonly Color ForgeError = new Color32(0xCF, 0x24, 0x3E, 255);
         private static readonly Color ForgeNameOff = new Color32(0x80, 0x80, 0x80, 255), ForgeNeedText = new Color32(0xF7, 0xC6, 0x08, 255);
@@ -426,7 +425,7 @@ namespace ExaltedSanctum.Game
                 if (forgeSearch != was) forgeScroll = 0f;
             }
 
-            MenuUi.Fill(new Rect(0, 0, W, H), ForgeBack);
+            FullScreenPanel.Menu(new Rect(0, 0, W, H));
             ForgeSliced(new Rect(24f - 16f, 10f, 32f, H - 20f), "fullscreen_deco");
             ForgeSliced(new Rect(W - 24f - 16f, 10f, 32f, H - 20f), "fullscreen_deco", null, true);
             MenuUi.Text(new Rect(80f, 41f - 17f, 400f, 34f), "Blacksmith", 40f, Color.white);
@@ -993,4 +992,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

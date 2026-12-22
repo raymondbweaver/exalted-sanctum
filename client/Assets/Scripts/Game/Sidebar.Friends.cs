@@ -261,10 +261,40 @@ namespace ExaltedSanctum.Game
             if (f.ObjectType != 0 && data.Objects.TryGetValue(f.ObjectType, out cls))
             {
                 var sp = CharAnim.PortraitFor(sheets, data, cls, -1, 0, 0);
-                if (sp != null) GuiBatch.DrawTexture(new Rect(row.x + 4f, row.center.y - 16f, 32f, 32f), sp.texture, ScaleMode.ScaleToFit);
+                if (sp != null) SocialFace(new Rect(row.x + 4f, row.center.y - 16f, 32f, 32f), sp, f.Online);
             }
             Color nameColor = !f.Online ? FriendOffline : FriendInMyParty(f.Name) != null ? FriendInParty : FriendOnline;
             HudArt.Text(new Rect(row.x + 48f, row.center.y - 15f + 2f, 120f, 30f), f.Name, 18f, nameColor, TextAnchor.MiddleLeft, HudArt.Look.Plain, 12f);
+        }
+
+        private static readonly Dictionary<Texture2D, Texture2D> greyFaces = new Dictionary<Texture2D, Texture2D>();
+
+        private static void SocialFace(Rect r, Sprite sp, bool online)
+        {
+            var tex = sp.texture;
+            if (!online)
+            {
+                Texture2D grey;
+                if (!greyFaces.TryGetValue(tex, out grey))
+                {
+                    grey = null;
+                    if (tex.isReadable)
+                    {
+                        var px = tex.GetPixels32();
+                        for (int i = 0; i < px.Length; i++)
+                        {
+                            byte l = (byte)Mathf.RoundToInt(0.299f * px[i].r + 0.587f * px[i].g + 0.114f * px[i].b);
+                            px[i] = new Color32(l, l, l, px[i].a);
+                        }
+                        grey = new Texture2D(tex.width, tex.height, TextureFormat.RGBA32, false) { filterMode = tex.filterMode, wrapMode = TextureWrapMode.Clamp };
+                        grey.SetPixels32(px);
+                        grey.Apply(false, true);
+                    }
+                    greyFaces[tex] = grey;
+                }
+                if (grey != null) tex = grey;
+            }
+            GuiBatch.DrawTexture(r, tex, ScaleMode.ScaleToFit);
         }
 
         private static Rect SlotButton(Rect row, int fromRight, int count)
@@ -275,7 +305,7 @@ namespace ExaltedSanctum.Game
         private void DrawInviteSlot(Rect row, FriendInfo f, Vector2 mouse, Event e, ref string tip, ref FriendInfo tipFriend)
         {
             bool over = row.Contains(mouse);
-            if (e.type == EventType.Repaint) PfSlice(row, over ? "characters_list_invite_active" : "characters_list_invite", 15, 4, 7, 4, Color.white);
+            if (e.type == EventType.Repaint) PfSlice(row, !f.Online ? "characters_list_invite_inactive" : over ? "characters_list_invite_active" : "characters_list_invite", 15, 4, 7, 4, Color.white);
             FriendHead(row, f);
             string name = f.Name;
             bool party = FriendPartyInvite(socialMe);
@@ -301,7 +331,11 @@ namespace ExaltedSanctum.Game
         {
             var row = new Rect(slot.x, slot.y, slot.width, FriendH);
             bool over = row.Contains(mouse);
-            if (e.type == EventType.Repaint) PfSlice(row, "characters_list_normal", 64, 4, 4, 4, Color.white);
+            if (e.type == EventType.Repaint)
+            {
+                if (f.Online) PfSlice(row, "characters_list_normal", 64, 4, 4, 4, Color.white);
+                else PfSlice(row, "characters_list_inactive", 66, 4, 4, 4, Color.white);
+            }
             FriendHead(row, f);
             string name = f.Name;
             if (name == noteFor) DrawNoteEditor(slot);
@@ -490,4 +524,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

@@ -76,7 +76,7 @@ namespace wServer.realm.commands
             string name = (args ?? "").Trim().ToLowerInvariant();
             if (name == "odds")
             {
-                var random = new System.Random();
+                var random = wServer.logic.Behavior.Random;
                 var b = new StringBuilder("CEMETERYODDS");
                 foreach (var arena in new[] { HauntedCemetery.Gates, HauntedCemetery.Graves })
                 {
@@ -101,4 +101,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

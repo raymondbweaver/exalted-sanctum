@@ -37,30 +37,6 @@ namespace db
             }
         }
 
-        public List<GuildStruct> GetGuilds()
-        {
-            MySqlCommand cmd = CreateQuery();
-            cmd.CommandText = "SELECT * FROM guilds";
-            List<GuildStruct> guilds = new List<GuildStruct>();
-            using (MySqlDataReader rdr = cmd.ExecuteReader())
-            {
-                if (!rdr.HasRows) return null;
-                while (rdr.Read())
-                {
-                    guilds.Add(new GuildStruct
-                    {
-                        Id = rdr.GetInt32("id"),
-                        Name = rdr.GetString("name"),
-                        Level = rdr.GetInt32("level"),
-                        Members = rdr.GetString("members").Split(','),
-                        GuildFame = rdr.GetInt32("guildFame"),
-                        TotalGuildFame = rdr.GetInt32("totalGuildFame")
-                    });
-                }
-            }
-            return guilds;
-        }
-
         public GuildStruct GetGuild(string name)
         {
             MySqlCommand cmd = CreateQuery();
@@ -179,61 +155,6 @@ namespace db
                 if (cmd.ExecuteNonQuery() == 0)
                 {
                     Console.WriteLine("Could not change player's guild in the SQL!");
-                }
-
-                UpdateGuild(guildid);
-
-                return guild;
-            }
-        }
-
-        public Guild EditGuild(string name, int guildid, int rank, int fame, bool renounce)
-        {
-            Guild guild;
-            if (renounce)
-            {
-                guild = new Guild
-                {
-                    Name = "",
-                    Id = 0,
-                    Rank = 0,
-                    Fame = 0
-                };
-
-                MySqlCommand cmd = CreateQuery();
-                cmd.CommandText = "UPDATE accounts SET guild=0, guildRank=0, guildFame=0 WHERE name=@name";
-                cmd.Parameters.AddWithValue("@name", name);
-                if (cmd.ExecuteNonQuery() == 0)
-                {
-                    Console.WriteLine("Player not found!");
-                }
-
-                UpdateGuild(guildid);
-
-                return guild;
-            }
-            else
-            {
-                guild = new Guild
-                {
-                    Id = guildid,
-                    Name = GetGuildName(guildid),
-                    Rank = rank,
-                    Fame = fame
-                };
-                if (guild.Name == "")
-                {
-                    Console.WriteLine("Guild not found!");
-                }
-                MySqlCommand cmd = CreateQuery();
-                cmd.CommandText = "UPDATE accounts SET guild=@gid, guildRank=@gr guildFame=@gf WHERE name=@name";
-                cmd.Parameters.AddWithValue("@gid", guildid);
-                cmd.Parameters.AddWithValue("@gr", rank);
-                cmd.Parameters.AddWithValue("@gf", fame);
-                cmd.Parameters.AddWithValue("@name", name);
-                if (cmd.ExecuteNonQuery() == 0)
-                {
-                    throw new Exception("Player not found!");
                 }
 
                 UpdateGuild(guildid);
@@ -417,32 +338,6 @@ namespace db
             return s.ToString();
         }
 
-        public int GetGuildFame(int id)
-        {
-            MySqlCommand cmd = CreateQuery();
-            cmd.CommandText = "SELECT guildFame FROM guilds WHERE id=@id";
-            cmd.Parameters.AddWithValue("@id", id);
-            return int.Parse(cmd.ExecuteScalar().ToString());
-        }
-
-        public void DetractGuildFame(int id, int quantity)
-        {
-            MySqlCommand cmd = CreateQuery();
-            cmd.CommandText = "UPDATE guilds SET guildFame=@fame WHERE id=@id";
-            cmd.Parameters.AddWithValue("@fame", GetGuildFame(id) - quantity);
-            cmd.Parameters.AddWithValue("@id", id);
-            cmd.ExecuteNonQuery();
-        }
-
-        public void ChangeGuildLevel(int id, int newLevel)
-        {
-            MySqlCommand cmd = CreateQuery();
-            cmd.CommandText = "UPDATE guilds SET level=@level WHERE id=@id";
-            cmd.Parameters.AddWithValue("@level", newLevel);
-            cmd.Parameters.AddWithValue("@id", id);
-            cmd.ExecuteNonQuery();
-        }
-
         public int GetGuildLevel(int id)
         {
             MySqlCommand cmd = CreateQuery();
@@ -452,4 +347,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

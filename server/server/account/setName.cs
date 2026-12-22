@@ -18,7 +18,7 @@ namespace server.account
 
             using (var db = new Database(Program.Settings.GetValue("conn")))
             {
-                Account acc = ResolveAccount(db);
+                Account acc = ResolveAccountRow(db);
                 if (acc == null)
                 {
                     status = Encoding.UTF8.GetBytes("<Error>Account credentials not valid</Error>");
@@ -59,4 +59,4 @@ namespace server.account
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

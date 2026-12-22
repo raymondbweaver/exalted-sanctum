@@ -296,7 +296,7 @@ namespace ExaltedSanctum.Game
             legends = new LegendsPanel(data, sheets, action => mainThread.Enqueue(action)) { ItemTooltip = (type, mouse, w, h) => sidebar.DrawInspectionTooltip(type, mouse, w, h) };
             LoadTimes.Phase("camera, world and panels", t); t = LoadTimes.Now;
             MakeMapEditor();
-            menu = new GameMenu { Notify = text => AddChat(text), CanGiveItems = () => CanGiveItems, OpenAccount = OpenAccount, OpenLegends = OpenLegends, LeaveWorld = () => Fail("") };
+            menu = new GameMenu { Notify = text => AddChat(text), CanGiveItems = () => CanGiveItems, OpenAccount = OpenAccount, OpenLegends = OpenLegends, LeaveWorld = () => Fail(""), Tutorial = sidebar.TutorialPromptsForCheck };
             accountPanel = new AccountPanel(action => mainThread.Enqueue(action),
                 () => { accountOpen = false; KeyboardMouseInput.Typing = false; if (screen != Screen.Playing) { screen = account != null ? Screen.Characters : Screen.Login; if (account != null) RefreshAccount(); } },
                 message =>
@@ -726,6 +726,7 @@ namespace ExaltedSanctum.Game
 
         private void Handle(ServerPacket p)
         {
+            Hud.JourneySaw(p);
             switch (p)
             {
                 case MapInfoPacket m:
@@ -758,7 +759,7 @@ namespace ExaltedSanctum.Game
                     foreach (var xml in m.ClientXml) { try { data.AddXml(xml); } catch (Exception) { } }
                     foreach (var xml in m.ExtraXml) { try { data.AddXml(xml); } catch (Exception) { } }
                     LoadTimes.Mark("MapInfo handled (" + m.ClientXml.Length + " + " + m.ExtraXml.Length + " XML)");
-                    if (pendingCreateType >= 0) { con.Send(new CreatePacket { ObjectType = (ushort)pendingCreateType, SkinType = (ushort)ChosenSkin(pendingCreateType) }); pendingCreateType = -1; }
+                    if (pendingCreateType >= 0) { con.Send(new CreatePacket { ObjectType = (ushort)pendingCreateType, SkinType = (ushort)ChosenSkin(pendingCreateType), Upgrades = createUpgrades }); pendingCreateType = -1; }
                     else con.Send(new LoadPacket { CharacterId = pendingCharId });
                     status = "Loading " + m.Name + "...";
                     break;
@@ -993,7 +994,6 @@ namespace ExaltedSanctum.Game
                 case AccountListPacket al: sidebar.OnAccountList(al); break;
                 case ItemResultPacket irs: sidebar.OnItemResult(irs); break;
                 case GetTextInputPacket gti: sidebar.OnGetTextInput(gti); break;
-                case TextBoxPacket tb: sidebar.OnTextBox(tb); break;
 
                 case VaultContentPacket vc: sidebar.SetVault(vc); break;
                 case PotionContentPacket pc: sidebar.SetPotions(pc); break;
@@ -1015,6 +1015,9 @@ namespace ExaltedSanctum.Game
                 case QuestRedeemResponsePacket qr: sidebar.OnQuestRedeem(qr); break;
                 case LoginCalendarPacket lc: sidebar.OnLoginCalendar(lc); break;
                 case AccountLevelRewardResultPacket alr: sidebar.OnAccountLevelReward(alr); break;
+                case MissionListPacket mlp: sidebar.OnMissionList(mlp); break;
+                case MissionProgressPacket mpp: sidebar.OnMissionProgress(mpp); break;
+                case ClaimMissionResultPacket cmr: sidebar.OnClaimMissionResult(cmr); break;
                 case DeletePetPacket dp: sidebar.OnDeletePet(dp); break;
                 case EvolvedPetPacket ep: sidebar.OnEvolvedPet(ep); break;
                 case PetUpgradeResultPacket pr: sidebar.OnPetUpgradeResult(pr); break;
@@ -1038,10 +1041,6 @@ namespace ExaltedSanctum.Game
                         break;
                     }
 
-                case SwitchMusicPacket sm:
-                    AudioManager.PlayMusic(sm.Music);
-                    break;
-
                 case QuestObjIdPacket qp:
                     hud.AddQuest(qp.ObjectId);
                     break;
@@ -1056,7 +1055,11 @@ namespace ExaltedSanctum.Game
                     int accountLevel;
                     if (me != null && me.Stats.TryGetValue(StatsType.AccountLevel, out accountLevel)) dead.AccountLevel = accountLevel;
                     int alxpNow;
-                    if (me != null && me.Stats.TryGetValue(StatsType.AccountXp, out alxpNow))
+                    if (d.AlxpAfter >= 0 && d.AlxpBefore >= 0 && d.AlxpBefore <= d.AlxpAfter)
+                    {
+                        dead.AlxpBefore = d.AlxpBefore; dead.AlxpAfter = d.AlxpAfter;
+                    }
+                    else if (me != null && me.Stats.TryGetValue(StatsType.AccountXp, out alxpNow))
                     {
                         dead.AlxpAfter = alxpNow;
                         long before = Hud.AccountXpBefore(Time.time);
@@ -1143,7 +1146,9 @@ namespace ExaltedSanctum.Game
 
         private const float ChatBoxW = 420f, ChatBoxH = 360f, ChatInputH = 22f, ChatInset = 4f, ChatMaxCharacters = 128;
 
-        private static float ChatUnit { get { return UnityEngine.Screen.height / 700f; } }
+        private static float ChatUnit { get { return UnityEngine.Screen.height / 600f; } }
+
+        private const float ChatPitch = 17.3f, ChatGap = 2.5f, ChatTextX = 8.5f, ChatStar = 12.6f, ChatStarX = 0.5f, ChatStarAdvance = 15.6f, ChatLinesOver = 10.5f;
 
         private static readonly Color32 ChatSystemInk = new Color32(0xD4, 0xDE, 0x09, 255);
         private static readonly Color32 ChatNameInk = new Color32(0xF0, 0xE8, 0x08, 255);
@@ -1196,7 +1201,7 @@ namespace ExaltedSanctum.Game
             float u = ChatUnit, H = UnityEngine.Screen.height;
             var box = new Rect(ChatInset * u, H - (ChatInset + ChatBoxH) * u, ChatBoxW * u, ChatBoxH * u);
             float inputTop = H - (ChatInset + ChatInputH) * u;
-            float linesBottom = inputTop - 5f * u;
+            float linesBottom = inputTop - ChatLinesOver * u;
             int chatPx = Mathf.RoundToInt(OptionRows.ChatFontSize * H / 600f);
             if (chatStyle == null || chatStyle.fontSize != chatPx || chatStyle.font == null)
             {
@@ -1204,10 +1209,10 @@ namespace ExaltedSanctum.Game
                 chatHint = new GUIStyle(chatStyle) { wordWrap = false, alignment = TextAnchor.MiddleLeft, fontSize = Mathf.RoundToInt(14f * H / 600f) };
             }
             var style = chatStyle;
-            float wrapW = (ChatBoxW - 10f) * u, pitch = 22f * u;
+            float wrapW = (ChatBoxW - ChatTextX - 1.5f) * u, pitch = ChatPitch * u;
             float areaH = linesBottom - box.y;
             string myName = me != null ? me.Name : "";
-            float starW = 17f * u;
+            float starW = ChatStarAdvance * u;
             int indent = Mathf.CeilToInt(starW / Mathf.Max(1f, TmpGui.CalcSize(style, " ").x));
 
             var shown = chatShown; var heights = chatHeights; float used = 0f;
@@ -1219,7 +1224,7 @@ namespace ExaltedSanctum.Game
                 float age = Time.time - line.Time;
                 if (!chatOpen && chatScroll == 0 && age > ChatShownSeconds) break;
                 bool star = line.Stars >= 0 && line.Name.Length > 0 && !line.Name.StartsWith("#") && !line.Name.StartsWith("*");
-                float h = Mathf.Max(pitch, TmpGui.CalcHeight(style, ChatRich(line, myName, star ? indent : 0, false), wrapW) + 2f * u);
+                float h = Mathf.Max(pitch, TmpGui.CalcHeight(style, ChatRich(line, myName, star ? indent : 0, false), wrapW) + ChatGap * u);
                 if (used + h > areaH && shown.Count > 0) break;
                 shown.Add(line); heights.Add(h); used += h;
             }
@@ -1253,7 +1258,7 @@ namespace ExaltedSanctum.Game
                 float alpha = chatOpen || chatScroll > 0 || age <= ChatShownSeconds ? 1f : 0f;
                 if (alpha <= 0f) continue;
                 bool star = line.Stars >= 0 && line.Name.Length > 0 && !line.Name.StartsWith("#") && !line.Name.StartsWith("*");
-                var r = new Rect(box.x + 5f * u, y + 1f * u, wrapW, h);
+                var r = new Rect(box.x + ChatTextX * u, y + 1f * u, wrapW, h);
                 string rich = ChatRich(line, myName, star ? indent : 0, false);
                 GUI.color = new Color(1f, 1f, 1f, alpha);
                 if (TmpGui.Enabled) TmpGui.Label(r, rich, style, UiText.UbuntuUnderlay);
@@ -1262,10 +1267,10 @@ namespace ExaltedSanctum.Game
                 if (star)
                 {
                     if (starTexture == null) MakeStarTextures();
-                    float s = 15f * u, sy = r.y + (pitch - 2f * u - s) / 2f - 3f * u;
-                    GUI.color = new Color(1f, 1f, 1f, alpha); GuiBatch.DrawTexture(new Rect(r.x, sy, s, s), starBackground);
+                    float s = ChatStar * u, sx = r.x + ChatStarX * u, sy = r.y + ((ChatPitch - ChatGap) * u - s) / 2f;
+                    GUI.color = new Color(1f, 1f, 1f, alpha); GuiBatch.DrawTexture(new Rect(sx, sy, s, s), starBackground);
                     var sc = Sidebar.StarColor(line.Stars, data); sc.a = alpha;
-                    GUI.color = sc; GuiBatch.DrawTexture(new Rect(r.x + 1, sy + 1, s - 2, s - 2), starTexture);
+                    GUI.color = sc; GuiBatch.DrawTexture(new Rect(sx + 1, sy + 1, s - 2, s - 2), starTexture);
                 }
             }
             GUI.color = old;
@@ -1546,6 +1551,7 @@ namespace ExaltedSanctum.Game
                 if (Options.Down(Act.ToggleLog)) hud.ToggleLog();
                 if (Options.Down(Act.ShowLegends)) OpenLegends();
                 if (Options.Down(Act.ShowPetInfo)) sidebar.TogglePetOverview(me);
+                if (Options.Down(Act.PeekMissions)) sidebar.ToggleMissions();
                 if (Options.Down(Act.PartyFinder)) sidebar.TogglePartyFinder();
                 if (!emoteWheelOpen) for (int i = 0; i < 8; i++) if (Options.Down(Act.Slot1 + i)) sidebar.ActivateTabSlot(i, myPos);
                 if (!emoteWheelOpen) for (int i = 0; i < 8; i++) if (Options.Down(Act.BackpackSlot1 + i)) sidebar.ActivateBackpackSlot(i, myPos);
@@ -1708,11 +1714,6 @@ namespace ExaltedSanctum.Game
             }
             if (elapsed > 10f)
                 UiText.Flat(new Rect(0, H - 90f * u, W, 40f * u), "Loading the character takes longer than usual...", DeathUi.S(Mathf.RoundToInt(18f * H / DeathUi.CanvasH)), new Color(0.6f, 0.6f, 0.6f, alpha));
-        }
-
-        private void DrawCenter(string text)
-        {
-            TmpGui.Label(new Rect(0, UnityEngine.Screen.height / 2 - 15, UnityEngine.Screen.width, 30), "<size=22>" + text + "</size>", new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, richText = true });
         }
 
         private float uiK = 1f;
@@ -1927,8 +1928,6 @@ namespace ExaltedSanctum.Game
             charsPanel.DrawCardAt(c, account, new Vector2(hoverAt.x - 191f, hoverAt.y - 262f - 12f));
         }
 
-        private int AliveCount() { int n = 0; if (account != null) foreach (var c in account.Characters) if (!c.Dead) n++; return n; }
-
         private bool creating;
         private int createClass = -1;
         private float createScroll;
@@ -2051,27 +2050,6 @@ namespace ExaltedSanctum.Game
         }
 
         private static readonly Dictionary<int, Texture2D> radialTextures = new Dictionary<int, Texture2D>();
-
-        private static Texture2D RadialTexture(float inner, float outer)
-        {
-            int key = Mathf.RoundToInt(inner * 100f) * 1000 + Mathf.RoundToInt(outer * 100f);
-            Texture2D t;
-            if (radialTextures.TryGetValue(key, out t) && t != null) return t;
-            const int n = 128;
-            t = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
-            var px = new Color32[n * n];
-            for (int y = 0; y < n; y++)
-                for (int x = 0; x < n; x++)
-                {
-                    float dx = (x + 0.5f) / n * 2f - 1f, dy = (y + 0.5f) / n * 2f - 1f;
-                    float r = Mathf.Sqrt(dx * dx + dy * dy);
-                    float a = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(inner, outer, r));
-                    px[y * n + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(a * 255f));
-                }
-            t.SetPixels32(px); t.Apply(false, true);
-            radialTextures[key] = t;
-            return t;
-        }
 
         private static Texture2D darknessTexture;
 
@@ -2286,6 +2264,7 @@ namespace ExaltedSanctum.Game
                 sidebar.DrawDailyQuests(me);
                 sidebar.DrawLoginCalendar(me);
                 sidebar.DrawAccountLevels(me);
+                sidebar.DrawMissionScreens(me);
                 sidebar.DrawShop(me);
                 DrawGameNews();
                 sidebar.DrawDyes(me);
@@ -2334,13 +2313,6 @@ namespace ExaltedSanctum.Game
             float size = 22f * Options.Float("cursorSize", 8f) / 8f;
             var m = Event.current.mousePosition;
             GuiBatch.DrawTexture(new Rect(m.x - size / 2f, m.y - size / 2f, size, size), GameMenu.CursorTexture(Options.Int("cursor", 0)));
-        }
-
-        private int PlayerClassCount()
-        {
-            int n = 0;
-            foreach (var info in data.Objects.Values) if (info.IsPlayer) n++;
-            return Mathf.Max(1, n);
         }
 
         private bool chatOpen, chatFocus;
@@ -2425,7 +2397,7 @@ namespace ExaltedSanctum.Game
             if (!chatOpen) return;
 
             float cu = ChatUnit, fu = UnityEngine.Screen.height / 600f;
-            var style = new GUIStyle(GUI.skin.textField) { font = UiText.GetFont(UiText.UbuntuFont), fontSize = Mathf.RoundToInt(14f * fu), alignment = TextAnchor.MiddleLeft, padding = new RectOffset(Mathf.RoundToInt(8f * cu), Mathf.RoundToInt(34f * cu), 0, 0) };
+            var style = new GUIStyle(GUI.skin.textField) { font = UiText.GetFont(UiText.UbuntuFont), fontSize = Mathf.RoundToInt(14f * fu), alignment = TextAnchor.MiddleLeft, padding = new RectOffset(Mathf.RoundToInt(4f * cu), Mathf.RoundToInt(34f * cu), 0, 0) };
             style.normal.background = null; style.focused.background = null; style.hover.background = null; style.active.background = null;
             style.normal.textColor = style.focused.textColor = style.hover.textColor = style.active.textColor = Color.white;
             var rect = new Rect(ChatInset * cu, UnityEngine.Screen.height - (ChatInset + ChatInputH) * cu, (ChatBoxW + 22.7f) * cu, ChatInputH * cu);
@@ -2565,4 +2537,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

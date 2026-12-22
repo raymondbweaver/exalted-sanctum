@@ -15,7 +15,7 @@ namespace server.guild
             byte[] status = Encoding.UTF8.GetBytes("<Error>Internal Error</Error>");
             using (var db = new Database(Program.Settings.GetValue("conn")))
             {
-                Account acc = ResolveAccount(db);
+                Account acc = ResolveAccountRow(db);
                 if (acc == null)
                     status = Encoding.UTF8.GetBytes("<Error>Account credentials not valid</Error>");
                 else if (acc.Guild.Id == 0 || acc.Guild.Rank < 20)
@@ -27,4 +27,4 @@ namespace server.guild
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

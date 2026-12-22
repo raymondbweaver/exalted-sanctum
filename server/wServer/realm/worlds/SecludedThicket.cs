@@ -172,7 +172,7 @@ namespace wServer.realm.worlds
             Map[x, y] = open;
         }
 
-        private static readonly System.Random Rng = new System.Random();
+        private static System.Random Rng => wServer.logic.Behavior.Random;
         private readonly List<string> tribesLeft = new List<string> { "Bird", "Insect", "Demon" };
         internal string ActiveMasks { get; private set; }
 
@@ -269,4 +269,4 @@ namespace wServer.realm.worlds
         };
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

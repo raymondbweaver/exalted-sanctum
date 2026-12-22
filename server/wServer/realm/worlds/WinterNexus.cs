@@ -12,7 +12,7 @@ namespace wServer.realm.worlds
         public const string MUSIC = "Fountains_in_Winter";
 
         private readonly Dictionary<World, Portal> mirrors = new Dictionary<World, Portal>();
-        private readonly Random rand = new Random();
+        private Random rand => wServer.logic.Behavior.Random;
 
         public WinterNexus()
         {
@@ -21,7 +21,6 @@ namespace wServer.realm.worlds
             Difficulty = 0;
             SetMusic(MUSIC);
             AllowNexus = true;
-            PvP = false;
             SightRadius = ExtendedSightRadius;
         }
 
@@ -69,4 +68,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

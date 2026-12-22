@@ -20,7 +20,7 @@ namespace wServer.realm.worlds
         private ushort bannerType, bigBannerType;
         private float oryxX, oryxY;
         private bool gateOpen, oryxDead;
-        private readonly Random rand = new Random();
+        private Random rand => wServer.logic.Behavior.Random;
         private readonly List<Tuple<int, int, ushort>> gate = new List<Tuple<int, int, ushort>>();
         private bool gateClosed;
 
@@ -393,4 +393,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

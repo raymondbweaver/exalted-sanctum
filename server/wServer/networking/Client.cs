@@ -336,6 +336,7 @@ namespace wServer.networking
                         Entry.Entered();
                         SendPacket(new CreateSuccessPacket { CharacterID = Character.CharacterId, ObjectID = id });
                         SendPacket(new MissionProgressPacket { Text = "pool/#" });
+                        Player.LoadMissions();
                         SendPacket(wServer.realm.DungeonEventBoard.Packet());
                         if (Stage != ProtocalStage.Disconnected) Stage = ProtocalStage.Ready;
                     }
@@ -594,15 +595,6 @@ namespace wServer.networking
             Player = null;
         }
 
-        public void InvalidWorld(HelloPacket packet)
-        {
-            World world = Manager.GetWorld(packet.GameId);
-            if (world == null)
-            {
-                Disconnect("no world " + packet.GameId);
-                return;
-            }
-        }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

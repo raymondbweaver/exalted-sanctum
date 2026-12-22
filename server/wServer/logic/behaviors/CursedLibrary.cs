@@ -16,7 +16,7 @@ namespace wServer.logic.behaviors
         {
             ProjectileDesc desc = host.ObjectDesc.ProjectileById(id);
             if (desc == null || host.Owner == null) return;
-            int dmg = Enemy.ScaleShot(host, new Random().Next(desc.MinDamage, desc.MaxDamage));
+            int dmg = Enemy.ScaleShot(host, wServer.logic.Behavior.Random.Next(desc.MinDamage, desc.MaxDamage));
             double rad = angle * Math.PI / 180, step = gap * Math.PI / 180;
             double start = rad - step * (count - 1) / 2;
             Action<Position> fire = at =>
@@ -585,4 +585,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

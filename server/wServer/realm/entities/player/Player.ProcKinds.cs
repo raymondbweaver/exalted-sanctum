@@ -39,7 +39,7 @@ namespace wServer.realm.entities
                     this.AOE(eff.Range, true, e =>
                     {
                         var plr = e as Player;
-                        if (plr == null || (PvP && (plr.Team == 0 || plr.Team != Team) && plr != this)) return;
+                        if (plr == null) return;
                         plr.ProcStatBoost(item, eff);
                     });
                     Blast(Id, eff.Range, eff.Color ?? DefaultColor);
@@ -176,4 +176,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

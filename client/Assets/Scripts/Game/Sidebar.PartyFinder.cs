@@ -138,22 +138,21 @@ namespace ExaltedSanctum.Game
 
         private float PfPartyRow(Rect r, PartyEntry p, bool invitation, GUIStyle text, Vector2 mouse, Event e)
         {
-            if (e.type == EventType.Repaint) PfSlice(r, "characters_list_normal", 64, 4, 4, 4, Color.white);
-            PfPicture(new Rect(r.x + 5, r.y + (r.height - 32) / 2, 32, 32), p.LeaderType);
-            float textW = r.width - 46 - (invitation ? 96 : 72);
+            if (e.type == EventType.Repaint) PfSlice(r, "attributes_stats_list", 4, 4, 4, 4, Color.white);
+            var go = new Rect(r.xMax - 5.5f - 55f - (invitation ? 26 : 0), r.y + 3.4f, 55f, 19.7f);
+            float textW = go.x - 6f - (r.x + 7f);
             string title = invitation ? "Invitation from " + p.Leader : "[" + p.Activity + "] " + p.Description;
-            var ts = new GUIStyle(text) { fontSize = 13 };
-            if (TmpGui.CalcSize(ts, title).x > textW) ts.fontSize = 10;
-            PlainLabel(new Rect(r.x + 44, r.y + 2, textW, 16), title, ts, Color.white);
+            var ts = new GUIStyle(text) { fontSize = 19 };
+            if (TmpGui.CalcSize(ts, title).x > textW) ts.fontSize = 14;
+            PlainLabel(new Rect(r.x + 7f, r.y + 13f - 9f, textW, 18f), title, ts, Color.white);
             string details = "Min. " + p.MaxedStats + "/8 required. Min. " + p.PowerLevel + " power level. " + PfServer;
-            var ds = new GUIStyle(text) { fontSize = 10 };
-            if (TmpGui.CalcSize(ds, details).x > textW) ds.fontSize = 9;
-            PlainLabel(new Rect(r.x + 44, r.y + 17, textW, 14), details, ds, Grey);
-            PlainLabel(new Rect(r.x + 44, r.y + 30, textW, 14), p.Count + " / " + p.Size, new GUIStyle(text) { fontSize = 10 }, Gold);
+            var ds = new GUIStyle(text) { fontSize = 15 };
+            if (TmpGui.CalcSize(ds, details).x > textW) ds.fontSize = 13;
+            PlainLabel(new Rect(r.x + 7f, r.y + 29f - 8f, textW, 16f), details, ds, PfDetailGrey);
+            PlainLabel(new Rect(go.x - 10f, r.y + 31f - 7f, go.width + 20f, 14f), p.Count + " / " + p.Size, new GUIStyle(text) { fontSize = 14, alignment = TextAnchor.MiddleCenter }, PfDetailGrey);
             bool full = p.Count >= p.Size;
             bool apply = !invitation && p.Privacy != PfPublic;
-            var go = new Rect(r.xMax - (invitation ? 92 : 68), r.y + (r.height - 26) / 2, 60, 26);
-            if (PfButton(go, apply ? "Apply" : "Join", !full, true, mouse, e, text, 13))
+            if (PfButton(go, apply ? "Apply" : "Join", !full, false, mouse, e, text, 17))
                 host.Send(new PartyActionPacket { Action = invitation ? PartyActions.AcceptInvite : PartyActions.Join, PartyId = p.Id });
             if (invitation && PfSquare(new Rect(r.xMax - 30, r.y + (r.height - 22) / 2, 22, 22), "icon_decline", "Reject request to join", mouse, e))
                 host.Send(new PartyActionPacket { Action = PartyActions.DeclineInvite, PartyId = p.Id });
@@ -239,9 +238,9 @@ namespace ExaltedSanctum.Game
         private void DrawPartyJoin(Rect body, GUIStyle text, Vector2 mouse, Event e)
         {
             var field = new Rect(body.x + 14.2f, body.y + 9.9f, 244.5f, 32);
-            if (e.type == EventType.Repaint) ExaltUi.Slice(field, "shop_competition_back", 5, 5, 5, 5, PfScale, Color.white);
+            if (e.type == EventType.Repaint) ExaltUi.Slice(field, "shop_competition_back", 5, 5, 5, 5, PfScale, new Color32(0x80, 0x80, 0x80, 255));
             if (e.type == EventType.Repaint) ExaltUi.Draw(new Rect(field.x + 5, field.y + 6, 20, 20), "icon_search", Color.white);
-            if (partyFilter.Length > 0 && PfSquare(new Rect(field.xMax - 25.1f, field.center.y - 11.1f, 22.1f, 22.1f), "icon_decline", "Clear", mouse, e, 22.1f)) partyFilter = "";
+            if (PfSquare(new Rect(field.xMax - 25.1f, field.center.y - 11.1f, 22.1f, 22.1f), "icon_decline", "Clear", mouse, e, 22.1f)) partyFilter = "";
             PfField(field, ref partyFilter, 1, 30, "Filter", mouse, e, text, null, false, 26f, 36f);
             var refresh = new Rect(body.x + 267.4f, body.y + 10, 38.2f, 32);
             if (PfButton(refresh, "", true, false, mouse, e, text)) { partyPollAt = 0f; }
@@ -268,15 +267,36 @@ namespace ExaltedSanctum.Game
                 if (row.y >= view.y - 0.5f && row.yMax <= view.yMax + 0.5f) PfPartyRow(row, shown[partyPage * PfPerPage + i], false, text, mouse, e);
             }
 
-            float py = body.yMax - 36, cx = body.center.x;
-            if (PfButton(new Rect(cx - 106, py, 32, 28), "<<", partyPage > 0, false, mouse, e, text)) partyPage = 0;
-            if (PfButton(new Rect(cx - 70, py, 32, 28), "<", partyPage > 0, false, mouse, e, text)) partyPage--;
-            PfLabel(new Rect(cx - 36, py, 72, 28), (partyPage + 1) + " / " + pages, text, 14, Color.white, TextAnchor.MiddleCenter);
-            if (PfButton(new Rect(cx + 38, py, 32, 28), ">", partyPage < pages - 1, false, mouse, e, text)) partyPage++;
-            if (PfButton(new Rect(cx + 74, py, 32, 28), ">>", partyPage < pages - 1, false, mouse, e, text)) partyPage = pages - 1;
+            const float k = 0.8f;
+            var pg = new Rect(body.center.x - 120f * k, body.yMax - 22.8f - 21.5f * k, 240f * k, 43f * k);
+            if (PfButton(PfPageButton(pg, 24f, 40f), "1", partyPage > 0, false, mouse, e, text)) partyPage = 0;
+            if (PfButton(PfPageButton(pg, 64f, 32f), "", partyPage > 0, false, mouse, e, text)) partyPage--;
+            PfPageArrow(PfPageButton(pg, 64f, 32f), true, partyPage > 0);
+            PfLabel(new Rect(pg.x + 82f * k, pg.y, pg.width - 164f * k, pg.height), (partyPage + 1).ToString(), text, 14, Color.white, TextAnchor.MiddleCenter);
+            if (PfButton(PfPageButton(pg, -64f, 32f), "", partyPage < pages - 1, false, mouse, e, text)) partyPage++;
+            PfPageArrow(PfPageButton(pg, -64f, 32f), false, partyPage < pages - 1);
+            if (PfButton(PfPageButton(pg, -24f, 40f), pages.ToString(), partyPage < pages - 1, false, mouse, e, text)) partyPage = pages - 1;
         }
 
-        private const float PfRowH = 44f;
+        private static Rect PfPageButton(Rect pg, float at, float w)
+        {
+            const float k = 0.8f;
+            float cx = at >= 0f ? pg.x + at * k : pg.xMax + at * k;
+            return new Rect(cx - w * k / 2f, pg.center.y - 1f * k - 18f * k, w * k, 36f * k);
+        }
+
+        private static void PfPageArrow(Rect b, bool left, bool enabled)
+        {
+            var t = ExaltUi.Tex("Menus/options_arrow");
+            if (t == null || Event.current.type != EventType.Repaint) return;
+            var r = new Rect(b.center.x - 1f * 0.8f - 3.84f, b.center.y - 6.72f, 7.68f, 13.44f);
+            var old = GUI.color; GUI.color = PfDim(enabled);
+            GuiBatch.DrawTextureWithTexCoords(r, t, left ? new Rect(0f, 0f, 1f, 1f) : new Rect(1f, 0f, -1f, 1f));
+            GUI.color = old;
+        }
+
+        private const float PfRowH = 38.5f;
+        private static readonly Color PfDetailGrey = new Color32(0xA4, 0xA4, 0xA4, 255);
         private float partyJoinScroll, partyInviteScroll;
         private int partyPageShown;
 
@@ -562,4 +582,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

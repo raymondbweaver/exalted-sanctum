@@ -48,6 +48,7 @@ namespace ExaltedSanctum.Protocol
             return v;
         }
         public uint ReadUInt32() { return (uint)ReadInt32(); }
+        public long ReadInt64() { long hi = (uint)ReadInt32(); return (hi << 32) | (uint)ReadInt32(); }
 
         public int ReadCompressed()
         {
@@ -171,4 +172,4 @@ namespace ExaltedSanctum.Protocol
         public byte[] ToArray() { return ms.ToArray(); }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

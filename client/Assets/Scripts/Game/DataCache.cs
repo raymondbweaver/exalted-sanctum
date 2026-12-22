@@ -45,7 +45,7 @@ namespace ExaltedSanctum.Game
             return (h << 29) | (h >> 35);
         }
 
-        private static uint StableHash(string s)
+        internal static uint StableHash(string s)
         {
             unchecked { uint h = 23; foreach (char c in s) h = h * 31 + c; return h; }
         }
@@ -747,95 +747,6 @@ namespace ExaltedSanctum.Game
             }
         }
 
-        public static bool SameData(object a, object b, out string diff, out int fields)
-        {
-            var seen = new Dictionary<object, object>(new RefComparer());
-            int count = 0;
-            diff = Compare(Info(a.GetType()), a, b, "data", seen, ref count);
-            fields = count;
-            return diff == null;
-        }
-
-        private static string Compare(TypeInfo i, object a, object b, string at, Dictionary<object, object> seen, ref int count)
-        {
-            count++;
-            if (i.Kind != Kind.Ref && i.Kind != Kind.Struct)
-                return Same(i, a, b) ? null : at + ": " + Show(a) + " against " + Show(b);
-            if (i.Kind == Kind.Struct)
-            {
-                for (int f = 0; f < i.Fields.Length; f++)
-                {
-                    var d = Compare(FieldType(i, f), i.Fields[f].GetValue(a), i.Fields[f].GetValue(b), at + "." + i.Fields[f].Name, seen, ref count);
-                    if (d != null) return d;
-                }
-                return null;
-            }
-            if (a == null || b == null) return a == null && b == null ? null : at + ": " + (a == null ? "null" : "set") + " against " + (b == null ? "null" : "set");
-            object pair;
-            if (seen.TryGetValue(a, out pair)) return ReferenceEquals(pair, b) ? null : at + ": shared differently";
-            seen[a] = b;
-            if (a.GetType() != b.GetType()) return at + ": " + a.GetType().Name + " against " + b.GetType().Name;
-            var ri = Info(a.GetType());
-            switch (ri.Ref)
-            {
-                case RefKind.Xml: return XNode.DeepEquals((XElement)a, (XElement)b) ? null : at + ": the XML differs";
-                case RefKind.Array:
-                {
-                    Array x = (Array)a, y = (Array)b;
-                    if (x.Rank != y.Rank || x.Length != y.Length) return at + ": " + x.Length + " items against " + y.Length;
-                    for (int d = 0; d < x.Rank; d++) if (x.GetLength(d) != y.GetLength(d)) return at + ": another shape";
-                    var e = Info(ri.Elem);
-                    IEnumerator ex = x.GetEnumerator(), ey = y.GetEnumerator();
-                    for (int n = 0; ex.MoveNext() && ey.MoveNext(); n++) { var d = Compare(e, ex.Current, ey.Current, at + "[" + n + "]", seen, ref count); if (d != null) return d; }
-                    return null;
-                }
-                case RefKind.List:
-                {
-                    IList x = (IList)a, y = (IList)b;
-                    if (x.Count != y.Count) return at + ": " + x.Count + " items against " + y.Count;
-                    var e = Info(ri.Elem);
-                    for (int n = 0; n < x.Count; n++) { var d = Compare(e, x[n], y[n], at + "[" + n + "]", seen, ref count); if (d != null) return d; }
-                    return null;
-                }
-                case RefKind.Dict:
-                {
-                    IDictionary x = (IDictionary)a, y = (IDictionary)b;
-                    if (ComparerCode(ri, a) != ComparerCode(ri, b)) return at + ": another comparer";
-                    if (x.Count != y.Count) return at + ": " + x.Count + " entries against " + y.Count;
-                    IDictionaryEnumerator ex = x.GetEnumerator(), ey = y.GetEnumerator();
-                    var k = Info(ri.Key); var e = Info(ri.Elem);
-                    while (ex.MoveNext() && ey.MoveNext())
-                    {
-                        var d = Compare(k, ex.Key, ey.Key, at + " key", seen, ref count) ?? Compare(e, ex.Value, ey.Value, at + "[" + Show(ex.Key) + "]", seen, ref count);
-                        if (d != null) return d;
-                    }
-                    return null;
-                }
-                case RefKind.Set:
-                {
-                    if (ComparerCode(ri, a) != ComparerCode(ri, b)) return at + ": another comparer";
-                    IEnumerator ex = ((IEnumerable)a).GetEnumerator(), ey = ((IEnumerable)b).GetEnumerator();
-                    var e = Info(ri.Elem);
-                    int n = 0;
-                    while (true)
-                    {
-                        bool mx = ex.MoveNext(), my = ey.MoveNext();
-                        if (mx != my) return at + ": another count";
-                        if (!mx) return null;
-                        var d = Compare(e, ex.Current, ey.Current, at + "{" + n++ + "}", seen, ref count);
-                        if (d != null) return d;
-                    }
-                }
-            }
-            for (int f = 0; f < ri.Fields.Length; f++)
-            {
-                var d = Compare(FieldType(ri, f), ri.Fields[f].GetValue(a), ri.Fields[f].GetValue(b), at + "." + ri.Fields[f].Name, seen, ref count);
-                if (d != null) return d;
-            }
-            return null;
-        }
-
-        private static string Show(object v) { return v == null ? "null" : v is string ? "\"" + v + "\"" : Convert.ToString(v, CultureInfo.InvariantCulture); }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

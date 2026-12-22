@@ -71,20 +71,30 @@ namespace server
 
         protected Account ResolveAccount(Database database)
         {
+            return ResolveAccount(database, true);
+        }
+
+        protected Account ResolveAccountRow(Database database)
+        {
+            return ResolveAccount(database, false);
+        }
+
+        private Account ResolveAccount(Database database, bool details)
+        {
             var authorization = ListenerContext.Request.Headers["Authorization"];
             if (!string.IsNullOrEmpty(authorization))
             {
                 auth = "bearer";
                 if (!authorization.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase)) return null;
-                return Remember(database.VerifyPlatformAccess(authorization.Substring(7), GUID));
+                return Remember(database.VerifyPlatformAccess(authorization.Substring(7), GUID, details));
             }
-            return VerifyPassword(database);
+            return VerifyPassword(database, details);
         }
 
-        protected Account VerifyPassword(Database database)
+        protected Account VerifyPassword(Database database, bool details = true)
         {
             if (!PasswordGate()) return Remember(null);
-            var acc = database.Verify(GUID, PASS);
+            var acc = database.Verify(GUID, PASS, details);
             PasswordResult(acc != null);
             return Remember(acc);
         }
@@ -365,4 +375,4 @@ namespace server
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

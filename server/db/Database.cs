@@ -80,30 +80,12 @@ namespace db
             }
         }
 
-        public void CheckConnection()
-        {
-            if (!con.Ping())
-            {
-                con.Open();
-                LimitLockWaits(LockWaitSeconds);
-            }
-        }
-
         public void Dispose()
         {
             if (disposed) return;
             disposed = true;
             try { con.Dispose(); }
             catch (Exception e) { log.Warn("closing a database connection failed: " + e.Message); }
-        }
-
-        public string UppercaseFirst(string s)
-        {
-            if (string.IsNullOrEmpty(s))
-            {
-                return string.Empty;
-            }
-            return char.ToUpper(s[0]) + s.Substring(1);
         }
 
         public MySqlCommand CreateQuery()
@@ -119,126 +101,6 @@ namespace db
         public static int DateTimeToUnixTimestamp(DateTime dateTime)
         {
             return (int)(dateTime - new DateTime(1970, 1, 1).ToLocalTime()).TotalSeconds;
-        }
-
-        public string GetAcc(string uuid, string password)
-        {
-            string ret;
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "SELECT email WHERE uuid=@uuid AND password=@pass LIMIT 1";
-                cmd.Parameters.AddWithValue("@uuid", uuid);
-                cmd.Parameters.AddWithValue("@pass", password);
-                using (MySqlDataReader rdr = cmd.ExecuteReader())
-                {
-                    if (!rdr.HasRows)
-                        ret = "";
-                    else
-                    {
-                        rdr.Read();
-                        ret = rdr.GetString("email");
-                    }
-                }
-            }
-            return ret;
-        }
-
-        public void InsertEmail(string uuid, string password, string hash)
-        {
-            if (string.IsNullOrEmpty(uuid) || string.IsNullOrEmpty(password) || string.IsNullOrEmpty(hash)) return;
-
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = @"INSERT INTO emails(accId, name, email, accessKey)
-VALUES(@accId, @name, @email, @accessKey) 
-ON DUPLICATE KEY UPDATE 
-accessKey = @accessKey;";
-                cmd.Parameters.AddWithValue("@accId", GetAccInfo(uuid, 1));
-                cmd.Parameters.AddWithValue("@name", uuid);
-                cmd.Parameters.AddWithValue("@email", GetAccInfo(uuid, 3));
-                cmd.Parameters.AddWithValue("@accessKey", hash);
-
-                cmd.ExecuteNonQuery();
-            }
-            return;
-        }
-
-        public string GetAccInfo(string guid, int type)
-        {
-            string info = "";
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "SELECT id, name, email FROM accounts WHERE uuid=@uuid LIMIT 1";
-                cmd.Parameters.AddWithValue("@uuid", guid);
-                using (MySqlDataReader rdr = cmd.ExecuteReader())
-                {
-                    if (!rdr.HasRows)
-                        info = "";
-                    else
-                    {
-                        rdr.Read();
-                        if (type == 1)
-                            info = rdr.GetInt32("id").ToString();
-                        if (type == 2)
-                            info = rdr.GetString("name");
-                        if (type == 3)
-                            info = rdr.GetString("email");
-                    }
-                }
-            }
-            return info;
-        }
-
-        public bool IsUserInLegends(int AccountId)
-        {
-            bool ret = false;
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "SELECT * FROM death WHERE (time >= DATE_SUB(NOW(), INTERVAL 1 WEEK)) ORDER BY totalFame DESC LIMIT 10;";
-                using (MySqlDataReader rdr = cmd.ExecuteReader())
-                    while (rdr.Read())
-                        if (rdr.GetInt32("accId") == AccountId) ret = true;
-            }
-            
-            if (!ret)
-                using (var cmd = CreateQuery())
-                {
-                    cmd.CommandText = "SELECT * FROM death WHERE (time >= DATE_SUB(NOW(), INTERVAL 1 MONTH)) ORDER BY totalFame DESC LIMIT 10;";
-                    using (MySqlDataReader rdr = cmd.ExecuteReader())
-                        while (rdr.Read())
-                            if (rdr.GetInt32("accId") == AccountId) ret = true;
-                }
-            
-            if (!ret)
-                using (var cmd = CreateQuery())
-                {
-                    cmd.CommandText = "SELECT * FROM death WHERE TRUE ORDER BY totalFame DESC LIMIT 10;";
-                    using (MySqlDataReader rdr = cmd.ExecuteReader())
-                        while (rdr.Read())
-                            if (rdr.GetInt32("accId") == AccountId) ret = true;
-                }
-            return ret;
-        }
-
-        public string GetUserEmail(string name)
-        {
-            string info = "";
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "SELECT email FROM accounts WHERE name=@name LIMIT 1";
-                cmd.Parameters.AddWithValue("@name", name);
-                using (MySqlDataReader rdr = cmd.ExecuteReader())
-                {
-                    if (!rdr.HasRows)
-                        info = "";
-                    else
-                    {
-                        rdr.Read();
-                        info = rdr.GetString("email");
-                    }
-                }
-            }
-            return info;
         }
 
         public List<NewsItem> GetNews(XmlData dat, Account acc)
@@ -296,64 +158,29 @@ accessKey = @accessKey;";
             };
         }
 
-        public Account Verify(string uuid, string password)
+        public Account Verify(string uuid, string password, bool details = true)
         {
             if (password == null || password == string.Empty || uuid == null || uuid == string.Empty || uuid.Length > 21) return null;
 
             Account ret = null;
-            string storedHash = null;
             using (var cmd = CreateQuery())
             {
-                cmd.CommandText =
-                    "SELECT id, password, name, rank, tag, namechosen, verified, guild, guildRank, guildFame, maxCharSlot, locked, ignored, guest, banned, muted, beginnerPackageTimeLeft, accountLevel, alxp, tutorialStage FROM accounts WHERE uuid=@uuid ORDER BY id LIMIT 1;";
+                cmd.CommandText = "SELECT password, " + AccountRowColumns + " FROM accounts WHERE uuid=@uuid ORDER BY id LIMIT 1;";
                 cmd.Parameters.AddWithValue("@uuid", uuid);
 
                 using (MySqlDataReader rdr = cmd.ExecuteReader())
                 {
-                    if (!rdr.HasRows)
-                        ret = null;
-                    else
+                    if (rdr.Read())
                     {
-                        rdr.Read();
-                        storedHash = rdr.GetString("password");
-                        if (!ExaltedSanctum.Authentication.PasswordHash.Verify(storedHash, password)) return null;
-                        ret = new Account
-                        {
-                            Name = rdr.GetString("name"),
-                            AccountId = rdr.GetInt32("id"),
-                            Admin = rdr.GetInt32("rank") >= 6,
-                            Staff = rdr.GetInt32("rank") >= 6,
-                            Rank = rdr.GetInt32("rank"),
-                            AccountLevel = rdr.GetInt32("accountLevel"),
-                            AccountXp = rdr.GetInt64("alxp"),
-                            TutorialStage = rdr.GetInt32("tutorialStage"),
-                            Tag = rdr.GetString("tag"),
-                            Muted = rdr.GetBoolean("muted"),
-                            BeginnerPackageTimeLeft = rdr.GetInt32("beginnerPackageTimeLeft"),
-                            Converted = false,
-                            Guild = new Guild
-                            {
-                                Id = rdr.GetInt32("guild"),
-                                Rank = rdr.GetInt32("guildRank")
-                            },
-                            NameChosen = rdr.GetBoolean("namechosen"),
-                            NextCharSlotPrice = (rdr.GetInt32("maxCharSlot") < 10) ? rdr.GetInt32("maxCharSlot") * 100 : 1000,
-                            VerifiedEmail = rdr.GetBoolean("verified"),
-                            _StarredAccounts = rdr.GetString("locked"),
-                            _IgnoredAccounts = rdr.GetString("ignored"),
-                            isGuest = rdr.GetBoolean("guest"),
-                            isBanned = rdr.GetBoolean("banned")
-                        };
+                        if (!ExaltedSanctum.Authentication.PasswordHash.Verify(rdr.GetString("password"), password)) return null;
+                        ret = ReadAccountRow(rdr);
                     }
                 }
-                if (ret != null)
-                {
-                    ReadStats(ret);
-                    ReadOwnedSkins(ret);
-                    ret.Guild.Name = GetGuildName(ret.Guild.Id);
-                }
-                else log.Info("A password sign-in had invalid credentials or named no account.");
             }
+            if (ret == null)
+                log.Info("A password sign-in had invalid credentials or named no account.");
+            else if (details)
+                ReadAccountDetails(ret);
             return ret;
         }
 
@@ -435,122 +262,77 @@ accessKey = @accessKey;";
 
         public Account GetAccountByName(string name, XmlData data)
         {
-            MySqlCommand cmd = CreateQuery();
-            cmd.CommandText =
-                "SELECT * FROM accounts WHERE name=@name;";
-            cmd.Parameters.AddWithValue("@name", name);
-            string accId = String.Empty;
-            using (MySqlDataReader rdr = cmd.ExecuteReader())
+            int accId;
+            using (var cmd = CreateQuery())
             {
-                if (!rdr.HasRows) return null;
-                rdr.Read();
-                accId = rdr.GetInt32("id").ToString();
+                cmd.CommandText = "SELECT id FROM accounts WHERE name=@name;";
+                cmd.Parameters.AddWithValue("@name", name);
+                using (MySqlDataReader rdr = cmd.ExecuteReader())
+                {
+                    if (!rdr.Read()) return null;
+                    accId = rdr.GetInt32("id");
+                }
             }
-            return GetAccount(int.Parse(accId));
+            return GetAccount(accId);
         }
 
         public Account GetAccount(int id)
         {
-            Account ret = null;
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText =
-                    "SELECT id, name, rank, tag, namechosen, verified, guild, guildRank, maxCharSlot, guest, banned, locked, ignored, muted, beginnerPackageTimeLeft, accountLevel, alxp, tutorialStage FROM accounts WHERE id=@id;";
-                cmd.Parameters.AddWithValue("@id", id);
-                using (MySqlDataReader rdr = cmd.ExecuteReader())
-                {
-                    if (!rdr.HasRows)
-                        ret = null;
-                    else
-                    {
-                        rdr.Read();
-                        ret = new Account
-                        {
-                            Name = rdr.GetString(UppercaseFirst("name")),
-                            AccountId = rdr.GetInt32("id"),
-                            Admin = rdr.GetInt32("rank") >= 6,
-                            Staff = rdr.GetInt32("rank") >= 6,
-                            Rank = rdr.GetInt32("rank"),
-                            AccountLevel = rdr.GetInt32("accountLevel"),
-                            AccountXp = rdr.GetInt64("alxp"),
-                            TutorialStage = rdr.GetInt32("tutorialStage"),
-                            Tag = rdr.GetString("tag"),
-                            Muted = rdr.GetBoolean("muted"),
-                            BeginnerPackageTimeLeft = rdr.GetInt32("beginnerPackageTimeLeft"),
-                            Converted = false,
-                            Guild = new Guild
-                            {
-                                Id = rdr.GetInt32("guild"),
-                                Rank = rdr.GetInt32("guildRank")
-                            },
-                            NameChosen = rdr.GetBoolean("namechosen"),
-                            NextCharSlotPrice = (rdr.GetInt32("maxCharSlot") < 10) ? rdr.GetInt32("maxCharSlot") * 100 : 1000,
-                            VerifiedEmail = rdr.GetBoolean("verified"),
-                            _StarredAccounts = rdr.GetString("locked"),
-                            _IgnoredAccounts = rdr.GetString("ignored"),
-                            isGuest = rdr.GetBoolean("guest"),
-                            isBanned = rdr.GetBoolean("banned")
-                        };
-                    }
-                }
-                if (ret == null) return null;
-                ReadStats(ret);
-                ReadOwnedSkins(ret);
-                ret.Guild.Name = GetGuildName(ret.Guild.Id);
-            }
-            return ret;
+            var acc = GetAccountRow(id);
+            if (acc != null) ReadAccountDetails(acc);
+            return acc;
         }
 
-        public Account GetAccount(string name)
+        public Account GetAccountRow(int id)
         {
-            Account ret = null;
             using (var cmd = CreateQuery())
             {
-                cmd.CommandText =
-                    "SELECT id, name, rank, tag, namechosen, verified, guild, guildRank, maxCharSlot, guest, banned, locked, ignored, muted, beginnerPackageTimeLeft, accountLevel, alxp, tutorialStage FROM accounts WHERE name=@name;";
-                cmd.Parameters.AddWithValue("@name", name);
+                cmd.CommandText = "SELECT " + AccountRowColumns + " FROM accounts WHERE id=@id;";
+                cmd.Parameters.AddWithValue("@id", id);
                 using (MySqlDataReader rdr = cmd.ExecuteReader())
-                {
-                    if (!rdr.HasRows)
-                        ret = null;
-                    else
-                    {
-                        rdr.Read();
-                        ret = new Account
-                        {
-                            Name = rdr.GetString(UppercaseFirst("name")),
-                            AccountId = rdr.GetInt32("id"),
-                            Admin = rdr.GetInt32("rank") >= 6,
-                            Staff = rdr.GetInt32("rank") >= 6,
-                            Rank = rdr.GetInt32("rank"),
-                            AccountLevel = rdr.GetInt32("accountLevel"),
-                            AccountXp = rdr.GetInt64("alxp"),
-                            TutorialStage = rdr.GetInt32("tutorialStage"),
-                            Tag = rdr.GetString("tag"),
-                            Muted = rdr.GetBoolean("muted"),
-                            BeginnerPackageTimeLeft = rdr.GetInt32("beginnerPackageTimeLeft"),
-                            Converted = false,
-                            Guild = new Guild
-                            {
-                                Id = rdr.GetInt32("guild"),
-                                Rank = rdr.GetInt32("guildRank")
-                            },
-                            NameChosen = rdr.GetBoolean("namechosen"),
-                            NextCharSlotPrice = (rdr.GetInt32("maxCharSlot") < 10) ? rdr.GetInt32("maxCharSlot") * 100 : 1000,
-                            VerifiedEmail = rdr.GetBoolean("verified"),
-                            _StarredAccounts = rdr.GetString("locked"),
-                            _IgnoredAccounts = rdr.GetString("ignored"),
-                            isGuest = rdr.GetBoolean("guest"),
-                            isBanned = rdr.GetBoolean("banned")
-                        };
-                    }
-                }
-                if (ret == null) return null;
-                ReadStats(ret);
-                ReadOwnedSkins(ret);
-                ret.Guild.Name = GetGuildName(ret.Guild.Id);
+                    return rdr.Read() ? ReadAccountRow(rdr) : null;
             }
-            return ret;
+        }
+
+        private const string AccountRowColumns = "id, name, rank, tag, namechosen, verified, guild, guildRank, maxCharSlot, guest, banned, locked, ignored, muted, beginnerPackageTimeLeft, accountLevel, alxp, tutorialStage";
+
+        private static Account ReadAccountRow(MySqlDataReader rdr)
+        {
+            int rank = rdr.GetInt32("rank");
+            return new Account
+            {
+                Name = rdr.GetString("name"),
+                AccountId = rdr.GetInt32("id"),
+                Admin = rank >= 6,
+                Staff = rank >= 6,
+                Rank = rank,
+                AccountLevel = rdr.GetInt32("accountLevel"),
+                AccountXp = rdr.GetInt64("alxp"),
+                TutorialStage = rdr.GetInt32("tutorialStage"),
+                Tag = rdr.GetString("tag"),
+                Muted = rdr.GetBoolean("muted"),
+                BeginnerPackageTimeLeft = rdr.GetInt32("beginnerPackageTimeLeft"),
+                Converted = false,
+                Guild = new Guild
+                {
+                    Id = rdr.GetInt32("guild"),
+                    Rank = rdr.GetInt32("guildRank")
+                },
+                NameChosen = rdr.GetBoolean("namechosen"),
+                NextCharSlotPrice = CharSlotPrice(rdr.GetInt32("maxCharSlot")),
+                VerifiedEmail = rdr.GetBoolean("verified"),
+                _StarredAccounts = rdr.GetString("locked"),
+                _IgnoredAccounts = rdr.GetString("ignored"),
+                isGuest = rdr.GetBoolean("guest"),
+                isBanned = rdr.GetBoolean("banned")
+            };
+        }
+
+        public void ReadAccountDetails(Account acc)
+        {
+            ReadStats(acc);
+            ReadOwnedSkins(acc);
+            acc.Guild.Name = GetGuildName(acc.Guild.Id);
         }
 
         public static int CharSlotPrice(int slots)
@@ -2390,12 +2172,6 @@ VALUES(@accId, 0, @offerItems, @offerData, @requestItems, @requestData);";
             if (LockOwner != null) cmd.Parameters.AddWithValue("@owner", LockOwner);
             cmd.ExecuteScalar();
         }
-        public void UnlockAllAccounts()
-        {
-            MySqlCommand cmd = CreateQuery();
-            cmd.CommandText = "UPDATE accounts SET accountInUse=0,activeCharacterId=NULL,lockOwner=NULL,lockHeartbeat=NULL WHERE accountInUse=1";
-            cmd.ExecuteScalar();
-        }
     }
 
     public class UncertainWriteException : Exception
@@ -2403,4 +2179,4 @@ VALUES(@accId, 0, @offerItems, @offerData, @requestItems, @requestData);";
         public UncertainWriteException(string message, Exception inner) : base(message, inner) { }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

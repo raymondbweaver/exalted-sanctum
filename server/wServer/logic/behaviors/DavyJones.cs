@@ -21,7 +21,7 @@ namespace wServer.logic.behaviors
                 var host = e.Host;
                 if (host.Owner == null || host.ObjectDesc == null) return;
                 var copy = Entity.Resolve(host.Manager, host.ObjectType);
-                var random = new Random();
+                var random = wServer.logic.Behavior.Random;
                 double a = random.NextDouble() * 2 * Math.PI, r = random.NextDouble();
                 copy.Move(host.X + (float)(Math.Cos(a) * r), host.Y + (float)(Math.Sin(a) * r));
                 copy.Size = 0;
@@ -171,7 +171,7 @@ namespace wServer.logic.behaviors
             public double Line;
             public bool Taunted;
             public readonly List<Entity> Pirates = new List<Entity>();
-            public readonly Random Random = new Random();
+            public Random Random => wServer.logic.Behavior.Random;
         }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
@@ -417,7 +417,7 @@ namespace wServer.logic.behaviors
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            state = new Rise { Wait = 4500 + new Random().Next(4001) };
+            state = new Rise { Wait = 4500 + wServer.logic.Behavior.Random.Next(4001) };
             DavyFight.Effect(host, ConditionEffectIndex.Invincible, true);
         }
 
@@ -539,4 +539,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

@@ -188,8 +188,6 @@ namespace wServer.realm.entities
             return null;
         }
 
-        public bool PvP { get; set; }
-        public int Team { get; set; }
         public bool CanNexus { get; set; }
         public int Floors { get; set; }
         public Party Party { get; set; }
@@ -854,12 +852,6 @@ namespace wServer.realm.entities
             }
         }
 
-        public void SaveToAcc()
-        {
-            var acc = Client.Account;
-            acc.Credits = Credits;
-        }
-
         private int GenerateGravestone()
         {
             int tier = WardrobeTabRules.Tier(Level, GetMaxed().Count);
@@ -881,16 +873,6 @@ namespace wServer.realm.entities
                 else return false;
             if (Name.Split(' ')[1].ToLower().StartsWith(rn)) return true;
             return false;
-        }
-
-        public string GetNameColor()
-        {
-            if (client.Account.Rank >= 6 && client.Account.Rank < 7)
-                return "0xE678CC";
-            if (client.Account.Rank == 7)
-                return "0x00796B";
-            else
-                return "0xFF0000";
         }
 
         public void Death(string killer)
@@ -972,7 +954,9 @@ namespace wServer.realm.entities
                 {
                     AccountId = AccountId,
                     CharId = dead.CharacterId,
-                    Killer = killer
+                    Killer = killer,
+                    AlxpBefore = AccountXpBefore(),
+                    AlxpAfter = AccountXp
                 };
                 Client.QueueAfterDatabaseWork(() =>
                 {
@@ -988,4 +972,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

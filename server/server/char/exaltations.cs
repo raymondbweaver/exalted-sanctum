@@ -9,7 +9,7 @@ namespace server.@char
         {
             using (var db = new Database(Program.Settings.GetValue("conn")))
             {
-                var account = ResolveAccount(db);
+                var account = ResolveAccountRow(db);
                 if (account == null) { WriteError("Please sign in again."); return; }
                 var xml = new System.Text.StringBuilder("<Exaltations>");
                 foreach (var kv in db.ReadExaltationLevels(account.AccountId))
@@ -20,4 +20,4 @@ namespace server.@char
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

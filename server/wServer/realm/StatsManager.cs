@@ -186,7 +186,7 @@ namespace wServer.realm
 
             public static uint NextUInt()
             {
-                return (uint)Math.Round(new Random().NextDouble() * (uint.MaxValue - 1) + 1);
+                return (uint)Math.Round(wServer.logic.Behavior.Random.NextDouble() * (uint.MaxValue - 1) + 1);
             }
 
             private uint Reseed()
@@ -221,38 +221,13 @@ namespace wServer.realm
                 return ReseedStatic(NextUInt()) / 2147483647f;
             }
 
-            public float NextSingle2(float @base = 0.0f, float range = 1.0f)
-            {
-                return @base + (float)Math.Sqrt(-2 * (float)Math.Log(Reseed() / 2147483647f)) * (float)Math.Cos(2 * (Reseed() / 2147483647f) * Math.PI) * range;
-            }
-
-            public static float NextSingle2Static(float @base = 0.0f, float range = 1.0f)
-            {
-                return @base + (float)Math.Sqrt(-2 * (float)Math.Log(ReseedStatic(NextUInt()) / 2147483647f)) * (float)Math.Cos(2 * (ReseedStatic(NextUInt()) / 2147483647f) * Math.PI) * range;
-            }
-
             public uint NextUInt2(uint min, uint max)
             {
                 if (min == max) return min;
                 return min + Reseed() % (max - min);
             }
 
-            public static uint NextUInt2Static(uint Seed, uint min, uint max)
-            {
-                if (min == max) return min;
-                return min + ReseedStatic(Seed) % (max - min);
-            }
-
-            public float NextSingle3(float min, float max)
-            {
-                return min + (max - min) * NextSingle();
-            }
-
-            public static float NextSingle3Static(float min, float max)
-            {
-                return min + (max - min) * NextSingleStatic();
-            }
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

@@ -285,16 +285,6 @@ namespace wServer.realm
                 select e.Value).FirstOrDefault();
         }
 
-        public Player FindPlayerRough(string name)
-        {
-            Player dummy;
-            foreach (var i in Worlds)
-                if (i.Key != 0)
-                    if ((dummy = i.Value.GetUniqueNamedPlayerRough(name)) != null)
-                        return dummy;
-            return null;
-        }
-
         private void OnWorldAdded(World world)
         {
             world.Manager = this;
@@ -400,4 +390,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

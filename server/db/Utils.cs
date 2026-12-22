@@ -32,11 +32,6 @@ public static class Utils
         return ret;
     }
 
-    public static string To4Hex(short x)
-    {
-        return "0x" + x.ToString("x4");
-    }
-
     public static string GetCommaSepString<T>(T[] arr)
     {
         var ret = new StringBuilder();
@@ -56,11 +51,6 @@ public static class Utils
     public static ushort[] FromCommaSepString16(string x)
     {
         return x.Split(',').Select(_ => (ushort) FromString(_.Trim())).ToArray();
-    }
-
-    public static string[] FromCommaSepString(string x)
-    {
-        return x.Split(',').Select(_ => _.Trim()).ToArray();
     }
 
     public static void Shuffle<T>(this IList<T> list)
@@ -163,4 +153,4 @@ public static class WordFilter
     }
 }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

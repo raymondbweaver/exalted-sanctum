@@ -231,20 +231,6 @@ namespace db
             }
         }
 
-        public List<int> GetOwnedPetSkins(int accId)
-        {
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "SELECT ownedPetSkins FROM accounts WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
-                var ret = new List<int>();
-                int v;
-                foreach (var s in ((cmd.ExecuteScalar() as string) ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
-                    if (int.TryParse(s, out v)) ret.Add(v);
-                return ret;
-            }
-        }
-
         public bool AddOwnedPetSkin(int accId, int skin)
         {
             using (var cmd = CreateQuery())
@@ -271,4 +257,4 @@ namespace db
             "created timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (id), KEY accId (accId)) ENGINE=InnoDB DEFAULT CHARSET=utf8;";
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

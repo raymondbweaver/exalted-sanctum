@@ -9,7 +9,7 @@ namespace wServer.realm.entities
         public const int DefaultEverySeconds = 60, MinEverySeconds = 5;
         public string[] Lines = new string[0];
         public int EverySeconds = DefaultEverySeconds;
-        static readonly Random rand = new Random();
+        static Random rand => wServer.logic.Behavior.Random;
 
         public Crier(RealmManager manager, ushort objType) : base(manager, objType, null, false, false, false)
         {
@@ -57,4 +57,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

@@ -99,20 +99,6 @@ namespace wServer.logic
                 return this;
             }
 
-            public ctor InitMany(string objTypeMin, string objTypeMax, Func<string, State> rootState,
-                params ILootDef[] defs)
-            {
-                XmlData dat = InitDb.Manager.GameData;
-                ushort idMin = dat.IdToObjectType[objTypeMin];
-                ushort idMax = dat.IdToObjectType[objTypeMax];
-                int count = idMax - idMin;
-                for (int i = 0; i <= count; i++)
-                    if (!InitDb.Definitions.ContainsKey((ushort) (idMin + i)))
-                        Init(dat.ObjectTypeToId[(ushort) (idMin + i)],
-                            rootState(dat.ObjectTypeToId[(ushort) (idMin + i)]), defs);
-                return this;
-            }
-
             public ctor AddLoot(string objType, params ILootDef[] defs)
             {
                 InitDb.addedLoot.Add(Tuple.Create(objType, defs));
@@ -280,4 +266,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

@@ -57,16 +57,6 @@ namespace db
             return p;
         }
 
-        public int ReadExaltationTotal(int accId)
-        {
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "SELECT COALESCE(SUM(level), 0) FROM exaltations WHERE accId=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
-                return Convert.ToInt32(cmd.ExecuteScalar());
-            }
-        }
-
         public Dictionary<int, int[]> ReadExaltationLevels(int accId)
         {
             var levels = new Dictionary<int, int[]>();
@@ -118,4 +108,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

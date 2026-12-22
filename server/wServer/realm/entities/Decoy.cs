@@ -8,7 +8,7 @@ namespace wServer.realm.entities
 {
     internal class Decoy : StaticObject, IPlayer
     {
-        private static readonly Random rand = new Random();
+        private static Random rand => wServer.logic.Behavior.Random;
 
         private readonly int duration;
         private readonly Player player;
@@ -103,4 +103,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

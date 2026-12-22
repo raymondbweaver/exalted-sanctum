@@ -156,7 +156,7 @@ namespace ExaltedSanctum.Game
         private bool PetScreenFrame(WorldObject me, string title)
         {
             float W = MenuUi.W, H = MenuUi.H;
-            MenuUi.Fill(new Rect(0, 0, W, H), PetPanelBack);
+            FullScreenPanel.Menu(new Rect(0, 0, W, H));
             ForgeSliced(new Rect(24f - 16f, 10f, 32f, H - 20f), "fullscreen_deco");
             ForgeSliced(new Rect(W - 24f - 16f, 10f, 32f, H - 20f), "fullscreen_deco", null, true);
             PetTitle(new Rect(80f, 41f - 17f, 500f, 34f), title);
@@ -197,6 +197,7 @@ namespace ExaltedSanctum.Game
 
         private const char EnDash = (char)0x2013;
         internal string PetTitleForCheck = "";
+        internal string EvolvedLayoutForCheck = "";
         internal Rect PetTitleDashForCheck;
 
         private float PetTitle(Rect r, string title, bool draw = true)
@@ -323,17 +324,6 @@ namespace ExaltedSanctum.Game
             return at;
         }
 
-        private bool PriceButton(Rect r, int price, bool fame, bool enabled)
-        {
-            bool hit = MenuUi.Button(r, "", "button_primary", 18f, enabled);
-            string s = price.ToString("N0");
-            float tw = MenuUi.TextWidth(s, 18f);
-            float x = r.center.x - (tw + 26f) / 2f;
-            MenuUi.Text(new Rect(x, r.y - 1f, tw, r.height), s, 18f, Color.white);
-            ForgeImage(new Rect(x + tw + 4f, r.center.y - 11f, 22f, 22f), fame ? "fame_icon" : "gold_icon", enabled ? (Color?)null : new Color(1f, 1f, 1f, 0.5f));
-            return hit;
-        }
-
         private static Rect PetContent()
         {
             float W = MenuUi.W, H = MenuUi.H;
@@ -343,14 +333,21 @@ namespace ExaltedSanctum.Game
 
         public void DrawPetScreens(WorldObject me)
         {
+            var held = HoldUnderPetTutorial(me, Event.current);
+            DrawPetScreensBody(me);
+            DrawPetTutorial(me, held);
+        }
+
+        private void DrawPetScreensBody(WorldObject me)
+        {
             if (!petsOpen && !wardrobeOpen && !releaseOpen && evolved == null && !yardInfoOpen && !yardUpgradeOpen && !yardLeaveOpen) return;
-            if (me == null || AreaName != "Pet Yard") { petsOpen = wardrobeOpen = releaseOpen = choosePetOpen = yardUpgradeOpen = yardLeaveOpen = yardInfoOpen = false; evolved = null; fuseWarning = null; feedConfirm = -1; return; }
+            if (me == null || AreaName != "Pet Yard") { petsOpen = wardrobeOpen = releaseOpen = choosePetOpen = yardUpgradeOpen = yardLeaveOpen = yardInfoOpen = false; evolved = null; fuseWarning = null; feedConfirm = fuseConfirm = -1; return; }
             var e = Event.current;
             petScreenMe = me;
             KeyboardMouseInput.Dragging = true;
             var saved = GUI.matrix;
             GUI.matrix = Matrix4x4.identity;
-            bool modal = releaseOpen || choosePetOpen || yardUpgradeOpen || yardLeaveOpen || evolved != null || fuseWarning != null || feedConfirm >= 0;
+            bool modal = releaseOpen || choosePetOpen || yardUpgradeOpen || yardLeaveOpen || evolved != null || fuseWarning != null || feedConfirm >= 0 || fuseConfirm >= 0;
             var held = HoldUnderPurchase(e);
             if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape)
             {
@@ -358,6 +355,7 @@ namespace ExaltedSanctum.Game
                 else if (yardInfoOpen) yardInfoOpen = false;
                 else if (fuseWarning != null) fuseWarning = null;
                 else if (feedConfirm >= 0) feedConfirm = -1;
+                else if (fuseConfirm >= 0) fuseConfirm = -1;
                 else if (releaseOpen || choosePetOpen || yardUpgradeOpen || yardLeaveOpen) releaseOpen = choosePetOpen = yardUpgradeOpen = yardLeaveOpen = false;
                 else petsOpen = wardrobeOpen = false;
                 e.Use();
@@ -375,6 +373,7 @@ namespace ExaltedSanctum.Game
                 if (yardLeaveOpen) DrawYardLeave();
                 if (fuseWarning != null) DrawFuseWarning(me);
                 if (feedConfirm >= 0) DrawFeedConfirm(me);
+                if (fuseConfirm >= 0) DrawFuseConfirm(me);
                 if (evolved != null) DrawEvolvedPopup();
                 if (yardInfoOpen) DrawYardInfo();
                 if (petMessage != "" && Time.unscaledTime - petMessageAt < 4f && (petsOpen || wardrobeOpen))
@@ -617,21 +616,22 @@ namespace ExaltedSanctum.Game
             var r = new Rect(MenuUi.W / 2f - 175f, MenuUi.H / 2f - 150f, 350f, 300f);
             MenuUi.Popup(r, "Confirm Feed");
             if (MenuUi.Button(new Rect(r.xMax - 22f - 13.7f, r.y + 22f - 15f, 27.33f, 30f), "X", "button_red", 18f)) { feedConfirm = -1; return; }
-            var box = new Rect(r.x + 30f, r.y + 52f, r.width - 60f, 72f);
-            MenuUi.Fill(box, new Color32(0x2B, 0x2B, 0x2D, 255));
-            float x0 = box.center.x - feedPicked.Count * 22f;
+            var box = new Rect(r.center.x - 137.18f, r.y + 57.5f, 274.35f, 115.8f);
+            ForgeSliced(box, "side_list_back");
             for (int i = 0; i < feedPicked.Count; i++)
             {
-                var c = new Rect(x0 + i * 44f + 1f, box.center.y - 21f, 42f, 42f);
+                var c = new Rect(box.x + 8f + (i / 2) * 48f, box.y + 8f + (i % 2) * 48f, 44f, 44f);
+                if (c.xMax > box.xMax - 4f) break;
                 ForgeSliced(c, "slot_off");
-                Icon(MenuUi.Px(new Rect(c.x + 5f, c.y + 5f, 32f, 32f)), SlotItem(me, feedPicked[i]));
+                Icon(MenuUi.Px(new Rect(c.x + 6f, c.y + 6f, 32f, 32f)), SlotItem(me, feedPicked[i]));
             }
-            MenuUi.Text(new Rect(r.x + 30f, box.yMax + 14f, r.width - 60f, 44f), "The selected items will disappear in order to feed the selected Pet.", 15f, MenuUi.Light, TextAnchor.UpperCenter, true);
-            MenuUi.Text(new Rect(r.x + 30f, box.yMax + 62f, r.width - 60f, 22f), "Feed Power: " + FeedTotal(me).ToString(CultureInfo.InvariantCulture), 16f, Color.white, TextAnchor.MiddleCenter);
+            var grey = new Color32(0xCC, 0xCC, 0xCC, 255);
+            MenuUi.Text(new Rect(r.center.x - 149.74f, r.y + 43f + 124.1f, 299.48f, 64.66f), "The selected items will disappear in order to feed the selected Pet.", 18f, grey, TextAnchor.MiddleCenter, true);
+            MenuUi.Text(new Rect(r.center.x - 149.74f, r.y + 43f + 155.2f, 299.48f, 64.66f), "Feed Power: " + FeedTotal(me).ToString(CultureInfo.InvariantCulture), 18f, grey, TextAnchor.MiddleCenter);
             bool fame = feedConfirm == PetRules.PayFame;
             int price = feedPicked.Count * PetRules.FeedCost(PetRarityOf(pet), fame);
             bool afford = Stat(me, fame ? StatsType.CurrentFame : StatsType.Credits) >= price;
-            if (PetPriceButton(new Rect(r.center.x - 75f, r.yMax - 36f - 32f, 150f, 32f), price, fame, afford))
+            if (PetPriceButton(new Rect(r.center.x - 75f, r.yMax - 36f - 16f, 150f, 32f), price, fame, afford))
             {
                 byte pay = (byte)feedConfirm;
                 feedConfirm = -1;
@@ -647,6 +647,7 @@ namespace ExaltedSanctum.Game
                 PetTransType = PetRules.Feed, PidOne = PetId(pet), PidTwo = 0, ObjectId = caretakerId, PaymentTransType = payment, Items = slots
             });
             feedPicked.Clear();
+            PetTutorialFed();
             AudioManager.Play("button_click");
         }
 
@@ -666,8 +667,8 @@ namespace ExaltedSanctum.Game
             bool can = !top && fusePick != 0;
             if (can)
             {
-                if (PetPriceButton(PriceButtonRect(act, 0), gold, false, Stat(me, StatsType.Credits) >= gold)) AskFuse(me, pet, PetRules.PayGold);
-                if (PetPriceButton(PriceButtonRect(act, 1), fame, true, Stat(me, StatsType.CurrentFame) >= fame)) AskFuse(me, pet, PetRules.PayFame);
+                if (PetPriceButton(PriceButtonRect(act, 0), gold, false, Stat(me, StatsType.Credits) >= gold)) { fuseConfirm = PetRules.PayGold; AudioManager.Play("button_click"); }
+                if (PetPriceButton(PriceButtonRect(act, 1), fame, true, Stat(me, StatsType.CurrentFame) >= fame)) { fuseConfirm = PetRules.PayFame; AudioManager.Play("button_click"); }
             }
 
             var list = new Rect(act.x + 123.38f, act.y + 9.95f, act.width - 135.74f, 118.71f);
@@ -731,12 +732,35 @@ namespace ExaltedSanctum.Game
         {
             var pet = PetById(me, petSelected);
             if (pet == null || fusePick == 0) { fuseWarning = null; return; }
-            float h = 150f + MenuUi.TextHeight(fuseWarning, 15f, 340f);
+            float th = MenuUi.TextHeight(fuseWarning, 18f, 360f);
+            float h = Mathf.Max(270f, 43f + th + 35f + 16f + 20f);
             var r = new Rect(MenuUi.W / 2f - 200f, MenuUi.H / 2f - h / 2f, 400f, h);
-            var body = MenuUi.Popup(r, "Warning");
-            MenuUi.Text(new Rect(r.x + 30f, body.y + 10f, r.width - 60f, h - 110f), fuseWarning, 15f, MenuUi.Light, TextAnchor.UpperCenter, true);
-            if (MenuUi.Button(new Rect(r.center.x - 150f, r.yMax - 48f, 140f, 32f), "Yes", "button_primary")) { fuseWarning = null; SendFuse(me, pet, fuseWarnPay); }
-            else if (MenuUi.Button(new Rect(r.center.x + 10f, r.yMax - 48f, 140f, 32f), "No", "button_secondary")) fuseWarning = null;
+            MenuUi.Popup(r, "Warning");
+            MenuUi.Text(new Rect(r.x + 20f, r.y + 43f, 360f, Mathf.Max(162.89f, th)), fuseWarning, 18f, new Color32(0xCC, 0xCC, 0xCC, 255), TextAnchor.MiddleCenter, true);
+            if (MenuUi.Button(new Rect(r.center.x - 75f - 70f, r.yMax - 35f - 16f, 140f, 32f), "Reject", "button_red")) fuseWarning = null;
+            else if (MenuUi.Button(new Rect(r.center.x + 75f - 70f, r.yMax - 35f - 16f, 140f, 32f), "Accept", "button_primary")) { fuseWarning = null; SendFuse(me, pet, fuseWarnPay); }
+        }
+
+        private int fuseConfirm = -1;
+
+        private void DrawFuseConfirm(WorldObject me)
+        {
+            var pet = PetById(me, petSelected);
+            if (pet == null || fusePick == 0 || !petsOpen || petTab != 1) { fuseConfirm = -1; return; }
+            var r = new Rect(MenuUi.W / 2f - 175f, MenuUi.H / 2f - 92.17f, 350f, 184.33f);
+            MenuUi.Popup(r, "Confirm Fuse");
+            if (MenuUi.Button(new Rect(r.xMax - 22f - 13.7f, r.y + 22f - 15f, 27.33f, 30f), "X", "button_red", 18f)) { fuseConfirm = -1; return; }
+            MenuUi.Text(new Rect(r.center.x - 149.74f, r.y + 43f + 13f, 299.48f, 64.66f), "The Pet selected for fusing will be destroyed during Fusion. Are you sure?",
+                18f, new Color32(0xCC, 0xCC, 0xCC, 255), TextAnchor.MiddleCenter, true);
+            bool fame = fuseConfirm == PetRules.PayFame;
+            int price = PetRules.FuseCost(PetRarityOf(pet), fame);
+            bool afford = Stat(me, fame ? StatsType.CurrentFame : StatsType.Credits) >= price;
+            if (PetPriceButton(new Rect(r.center.x - 75f, r.yMax - 36f - 16f, 150f, 32f), price, fame, afford))
+            {
+                byte pay = (byte)fuseConfirm;
+                fuseConfirm = -1;
+                AskFuse(me, pet, pay);
+            }
         }
 
         private void SendFuse(WorldObject me, WorldObject pet, byte payment)
@@ -815,16 +839,21 @@ namespace ExaltedSanctum.Game
 
         private void DrawEvolvedPopup()
         {
-            var r = new Rect(MenuUi.W / 2f - 250f, MenuUi.H / 2f - 180f, 500f, 360f);
+            var r = new Rect(MenuUi.W / 2f - 220f, MenuUi.H / 2f - 160f, 440f, 320f);
             MenuUi.Popup(r, "Your pet is evolving!");
             float t = Time.unscaledTime - evolvedAt;
-            var pic = SkinPicture(t < EggShakeSeconds ? evolved.InitialSkin : evolved.FinalSkin);
-            float shake = t < EggShakeSeconds ? Mathf.Sin(t * 40f) * 6f * (t / EggShakeSeconds) : 0f;
-            if (pic != null) MenuUi.Picture(new Rect(r.center.x - 48f + shake, r.center.y - 52f, 96f, 96f), pic);
+            bool after = t >= EggShakeSeconds;
+            var pic = SkinPicture(after ? evolved.FinalSkin : evolved.InitialSkin);
+            float shake = after ? 0f : Mathf.Sin(t * 40f) * 6f * (t / EggShakeSeconds);
+            float size = after ? 144f : 96f;
+            if (pic != null) MenuUi.Picture(new Rect(r.center.x - size / 2f + shake, r.center.y - size / 2f, size, size), pic);
             ObjectInfo skin;
-            if (t >= EggShakeSeconds && data.Objects.TryGetValue(evolved.FinalSkin, out skin))
-                MenuUi.Text(new Rect(r.x + 16f, r.center.y + 52f, r.width - 32f, 30f), !string.IsNullOrEmpty(skin.DisplayId) ? skin.DisplayId : skin.Id, 26f, Color.white, TextAnchor.MiddleCenter);
-            if (t >= EggShakeSeconds && MenuUi.Button(new Rect(r.center.x - 90f, r.yMax - 56f, 180f, 32f), "Send to yard")) evolved = null;
+            var name = new Rect(r.x + 16f, r.center.y - 84f - 16f, r.width - 32f, 32f);
+            var ok = new Rect(r.center.x - 90f, r.yMax - 40f - 16f, 180f, 32f);
+            EvolvedLayoutForCheck = r.width + "x" + r.height + " pet " + size + " name " + Mathf.Round(r.center.y - name.center.y) + " up ok " + ok.width + "x" + ok.height + " " + Mathf.Round(r.yMax - ok.center.y) + " up";
+            if (after && data.Objects.TryGetValue(evolved.FinalSkin, out skin))
+                MenuUi.Text(name, !string.IsNullOrEmpty(skin.DisplayId) ? skin.DisplayId : skin.Id, 32f, Color.white, TextAnchor.MiddleCenter);
+            if (after && MenuUi.Button(ok, "OK", "button_secondary")) evolved = null;
         }
 
         private void DrawPetBox(WorldObject me, GUIStyle text)
@@ -868,4 +897,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

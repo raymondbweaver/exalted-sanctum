@@ -29,7 +29,7 @@ namespace wServer.realm.commands
                 (eggs.Count == 0 ? "none" : string.Join(", ", eggs.Select(g => g.Rarity + " " + (g.Probability * 100).ToString("0.###") + "%"))));
             if (rolls == 0) return true;
 
-            var rand = new Random();
+            var rand = wServer.logic.Behavior.Random;
             var dat = Tuple.Create(player, Math.Max(enemy.MaxHP, enemy.ObjectDesc.MaxHP));
             var counts = new Dictionary<string, int>();
             var considered = new List<LootDef>();
@@ -53,4 +53,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

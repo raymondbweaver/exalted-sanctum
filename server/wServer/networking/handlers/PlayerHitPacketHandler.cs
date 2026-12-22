@@ -21,6 +21,15 @@ namespace wServer.networking.handlers
             client.Manager.Logic.AddPendingAction(work, client, packet);
         }
 
+        [System.Diagnostics.Conditional("EXALTEDSANCTUM_TEST")]
+        private static void Refused(Client client, PlayerHitPacket packet, string why)
+        {
+            if (System.Threading.Interlocked.Increment(ref refusedSaid) > 500) return;
+            log4net.LogManager.GetLogger(typeof(PlayerHitPacketHandler)).InfoFormat("[hit] refused for {0}: shot {1}/{2}, {3} (in {4})",
+                client.Player.Name, packet.ObjectId, packet.BulletId, why, client.Player.Owner?.Name);
+        }
+        private static int refusedSaid;
+
         private void Handle(Client client, PlayerHitPacket packet)
         {
             try
@@ -30,14 +39,17 @@ namespace wServer.networking.handlers
                     client.Player.NoteReportedHit(packet.ObjectId, packet.BulletId);
                     Projectile proj;
                     if (client.Player.Paused || client.Player.HasConditionEffect(ConditionEffects.Invincible) || client.Player.HasConditionEffect(ConditionEffects.Stasis))
+                    {
+                        Refused(client, packet, client.Player.Paused ? "paused" : client.Player.HasConditionEffect(ConditionEffects.Stasis) ? "Stasis" : "Invincible");
                         return;
+                    }
 
                     if (
                         client.Player.Owner.Projectiles.TryGetValue(
                             World.ShotKey(packet.ObjectId, packet.BulletId), out proj))
                     {
-                        if (client.Player.DashUnhittable) return;
-                        if (proj.WallBeforeReaching(client.Player.X, client.Player.Y)) return;
+                        if (client.Player.DashUnhittable) { Refused(client, packet, "dashing"); return; }
+                        if (proj.WallBeforeReaching(client.Player.X, client.Player.Y)) { Refused(client, packet, "a wall first"); return; }
                         foreach (ConditionEffect effect in proj.Descriptor.Effects)
                         {
                             client.Player.ApplyConditionEffect(effect);
@@ -46,7 +58,8 @@ namespace wServer.networking.handlers
                         client.Player.Damage(proj.Damage, proj.ProjectileOwner.Self, proj.Descriptor.ArmorPiercing, proj.Descriptor);
                     }
                     else
-                    if (packet.BulletId == 0)
+                        Refused(client, packet, "no such shot live");
+                    if (proj == null && packet.BulletId == 0)
                     {
                         var player = client.Player;
                         player.UnknownHits++;
@@ -75,4 +88,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

@@ -212,7 +212,7 @@ namespace wServer.realm
             lock (rand) return forms.Count == 0 ? from : forms[rand.Next(forms.Count)];
         }
 
-        private static readonly Random rand = new Random();
+        private static Random rand => wServer.logic.Behavior.Random;
 
         private readonly Dictionary<ushort, string> skinFamilies = new Dictionary<ushort, string>();
 
@@ -264,4 +264,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

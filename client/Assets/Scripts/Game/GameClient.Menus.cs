@@ -359,7 +359,6 @@ namespace ExaltedSanctum.Game
         private float skinScroll;
         private int hoverClass = -1;
         private int createHoverItem;
-        private Texture2D panelGradient;
 
         private int BestFame(ObjectInfo cls) { if (account != null) foreach (var c in account.ClassHistory) if (c.ObjectType == cls.Type) return c.BestFame; return 0; }
         private int BestLevel(ObjectInfo cls) { if (account != null) foreach (var c in account.ClassHistory) if (c.ObjectType == cls.Type) return c.BestLevel; return 0; }
@@ -392,12 +391,7 @@ namespace ExaltedSanctum.Game
             bool popup = deleteCharacter != null || (!busy && !string.IsNullOrEmpty(status));
             GUI.enabled = !busy && !popup;
 
-            if (panelGradient == null)
-            {
-                panelGradient = new Texture2D(1, 2, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
-                panelGradient.SetPixel(0, 1, new Color32(0x2D, 0x2D, 0x2D, 255)); panelGradient.SetPixel(0, 0, new Color32(0x0F, 0x0F, 0x0F, 255)); panelGradient.Apply();
-            }
-            GuiBatch.DrawTextureWithTexCoords(MenuUi.Px(new Rect(0, 0, W, H)), panelGradient, new Rect(0, 0.25f, 1, 0.5f));
+            FullScreenPanel.Menu(new Rect(0, 0, W, H));
             MenuUi.Sliced(new Rect(24f - 16f, 10f, 32f, H - 20f), "fullscreen_deco");
             MenuUi.Sliced(new Rect(W - 24f - 16f, 10f, 32f, H - 20f), "fullscreen_deco", null, true);
             MenuUi.Text(new Rect(80f, 41f - 17f, 600f, 34f), "Create New Character", 40f, Color.white);
@@ -692,4 +686,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

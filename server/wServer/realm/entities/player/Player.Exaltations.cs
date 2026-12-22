@@ -15,7 +15,7 @@ namespace wServer.realm.entities
         private int exaltationReward = Exaltation.NoReward;
         private bool exaltationClaimable;
         private HashSet<int> ownedPetSkins = new HashSet<int>();
-        private static readonly Random exaltRandom = new Random();
+        private static Random exaltRandom => wServer.logic.Behavior.Random;
 
         private sealed class ExaltClass { public ushort Type; public string Id; public int Weapon, Armor; }
         private static List<ExaltClass> exaltClasses;
@@ -95,8 +95,6 @@ namespace wServer.realm.entities
             ushort type;
             return !Manager.GameData.IdToObjectType.TryGetValue(r.PetSkin, out type) || ownedPetSkins.Contains(type);
         }
-
-        public int ExaltationLevel(int stat) { return exaltations.Level[stat]; }
 
         public float ExaltationDamage { get { return Exaltation.DamagePerMille(exaltations.Level) / 1000f; } }
 
@@ -240,4 +238,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

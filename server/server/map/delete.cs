@@ -10,7 +10,7 @@ namespace server.map
         {
             Account acc;
             using (var db = new Database(Program.Settings.GetValue("conn")))
-                if ((acc = MapFolder.Mapper(db, ResolveAccount, Output)) == null) return;
+                if ((acc = MapFolder.Mapper(db, ResolveAccountRow, Output)) == null) return;
             string name = NameValueCollection["name"];
             if (!MapFolder.IsValidName(name)) { MapFolder.Write(Output, "<Error>" + MapFolder.NameRule + "</Error>"); return; }
             if (MapFolder.EditorIsShipped) { MapFolder.Write(Output, "<Error>editorMapsFolder is the maps folder itself: a delete would remove a shipped map</Error>"); return; }
@@ -27,4 +27,4 @@ namespace server.map
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

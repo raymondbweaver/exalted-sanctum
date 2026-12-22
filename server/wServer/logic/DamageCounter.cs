@@ -156,6 +156,7 @@ namespace wServer.logic
                 foreach (var p in enemy.Owner.Players.Values)
                 {
                     p.FameCounter.DungeonCompleted(dungeon);
+                    p.MissionDungeonCompleted(enemy.Owner.Name);
                     p.Client.SendPacket(new TypedNotificationPacket { Type = NoticeType.Victory, Text = enemy.ObjectDesc.DisplayId ?? enemy.ObjectDesc.ObjectId });
                 }
 
@@ -172,4 +173,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

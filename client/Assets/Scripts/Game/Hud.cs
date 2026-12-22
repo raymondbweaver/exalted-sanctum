@@ -32,7 +32,6 @@ namespace ExaltedSanctum.Game
             questBars.Add(new QuestBar { Id = id });
         }
         public void ClearQuests() { QuestObjectId = -1; questBars.Clear(); }
-        public int[] QuestIds() { var r = new int[questBars.Count]; for (int i = 0; i < r.Length; i++) r[i] = questBars[i].Id; return r; }
         public bool IsQuest(int id) { if (id <= 0) return false; if (id == QuestObjectId) return true; foreach (var q in questBars) if (q.Id == id) return true; return false; }
         internal static bool BarVisible(bool inRange, float lastInRange, float now) { return inRange || now - lastInRange < HidingQuestTime; }
         public float EnteredAt;
@@ -66,12 +65,6 @@ namespace ExaltedSanctum.Game
         public Rect LogHeader;
 
         private void DrawToasts(float y) { Notices.Draw(y, NoticeCover); }
-
-        public static void TurnAbout(float degrees, Vector2 pivot)
-        {
-            var p = new Vector3(pivot.x, pivot.y, 0f);
-            GUI.matrix = GUI.matrix * Matrix4x4.TRS(p, Quaternion.Euler(0f, 0f, degrees), Vector3.one) * Matrix4x4.TRS(-p, Quaternion.identity, Vector3.one);
-        }
 
         private static void Fill(Rect r, Color c)
         {
@@ -156,17 +149,10 @@ namespace ExaltedSanctum.Game
             float y = 64f;
             bool castle = CastleState(mapName, realm);
             if (Event.current.type == EventType.Repaint) CastleLineShown = "";
-            bool step = levelNow > 0 && levelNow < 20, lines = (realm || step || castle) && !logClosed;
+            bool journey = HasJourney(me, levelNow), lines = (realm || castle) && !logClosed;
             if (lines && castle)
             {
                 y = DrawCastleLines(y);
-                if (step)
-                {
-                    y += 6f;
-                    HudArt.Sliced(new Rect(10, y - 1f, 18, 18), "quests_checkbox");
-                    HudArt.Text(new Rect(34, y - 2.5f, 300, 21), "Reach <color=#A862F4>Level 20</color> and become stronger.", 14f, white, TextAnchor.MiddleLeft, HudArt.Look.Numbers);
-                    y += 16f;
-                }
                 y += 2f;
             }
             else if (lines)
@@ -176,25 +162,19 @@ namespace ExaltedSanctum.Game
                 else y += 4f;
                 y += 2f;
                 if (realm) y = DrawRealmScore(me, y);
-                if (step)
-                {
-                    y += 6f;
-                    HudArt.Sliced(new Rect(10, y - 1f, 18, 18), "quests_checkbox");
-                    HudArt.Text(new Rect(34, y - 2.5f, 300, 21), "Reach <color=#A862F4>Level 20</color> and become stronger.", 14f, white, TextAnchor.MiddleLeft, HudArt.Look.Numbers);
-                    y += 16f;
-                }
                 y += 2f;
             }
             else y = 70f;
+            if (journey) y = DrawJourney(y, levelNow, vm) + 2f;
             y = DrawAccountLevelLines(me, mapName, y);
 
             var header = new Rect(4, y, 230, 28);
             var arrow = new Rect(header.x, header.y, 28, 28);
             var arrowArt = HudArt.Texture("quests_arrow_bordered");
             if (arrowArt != null) GuiBatch.DrawTextureWithTexCoords(new Rect(arrow.center.x - 18f, arrow.center.y - 18f, 36, 36), arrowArt, logClosed ? new Rect(1f, 1f, -1f, -1f) : new Rect(0f, 0f, 1f, 1f));
-            if (realm || step || castle) HudArt.Text(new Rect(header.x + 30.1f, header.y + 4.2f, 195, 24), "Log", 20f, white, TextAnchor.MiddleLeft, HudArt.Look.Numbers);
+            if (realm || castle) HudArt.Text(new Rect(header.x + 30.1f, header.y + 4.2f, 195, 24), "Log", 20f, white, TextAnchor.MiddleLeft, HudArt.Look.Numbers);
             else HudArt.Sliced(new Rect(header.x + 29.6f, header.y + 13.8f, 196.2f, 2f), "tooltip_separateLine", new Color32(0x7B, 0x7C, 0x7D, 255));
-            if ((realm || step || castle) && arrow.Contains(vm) && Event.current.type == EventType.MouseDown && Event.current.button == 0) { logClosed = !logClosed; Event.current.Use(); }
+            if ((realm || castle) && arrow.Contains(vm) && Event.current.type == EventType.MouseDown && Event.current.button == 0) { logClosed = !logClosed; Event.current.Use(); }
             LogHeader = header;
             float keys = DrawDavyKeys(header.yMax + 4f);
             keys += DrawDungeonProgress(header.yMax + 4f + keys);
@@ -274,6 +254,8 @@ namespace ExaltedSanctum.Game
             return triangle;
         }
 
+        private static readonly Color32 QuestMarkerRed = new Color32(0xDB, 0x27, 0x00, 161);
+
         public void DrawQuestMarker(Camera cam, WorldObject quest)
         {
             if (quest == null || cam == null) return;
@@ -282,7 +264,7 @@ namespace ExaltedSanctum.Game
             var sp = DrunkBlur.Project(cam, WorldView.ToWorld(quest.Position) + WorldView.Up * (WorldView.SpriteHeight(quest) * 0.5f));
             var target = new Vector2(sp.x, H - sp.y);
             var centre = new Vector2(gameW / 2f, H / 2f);
-            float margin = 34f * k, half = 15f * k;
+            float margin = 34f * k, half = 18f * k;
             var pos = target;
             bool outside = pos.x < margin || pos.x > gameW - margin || pos.y < margin + 40f * k || pos.y > H - margin;
             if (!outside) return;
@@ -293,17 +275,18 @@ namespace ExaltedSanctum.Game
                 if (100f * k + half - pos.y < 262f * k + half - pos.x) pos.y = 100f * k + half; else pos.x = 262f * k + half;
             }
             var box = new Rect(pos.x - half, pos.y - half, half * 2f, half * 2f);
-            Fill(box, new Color(0.45f, 0.1f, 0.08f, 0.9f));
-            float b = Mathf.Max(1f, 1.5f * k);
-            var edge = new Color32(0xC0, 0x30, 0x28, 255);
-            Fill(new Rect(box.x, box.y, box.width, b), edge); Fill(new Rect(box.x, box.yMax - b, box.width, b), edge);
-            Fill(new Rect(box.x, box.y, b, box.height), edge); Fill(new Rect(box.xMax - b, box.y, b, box.height), edge);
-            if (Options.Bool("questPortraits", true)) Portrait(new Rect(box.x + 3f * k, box.y + 3f * k, box.width - 6f * k, box.height - 6f * k), quest);
+            AtlasSlicedScaled(new Rect(box.x - k, box.y - k, box.width + 2f * k, box.height + 2f * k), "quests_border", QuestMarkerRed, k);
+            if (Options.Bool("questPortraits", true))
+            {
+                var oldPortrait = GUI.color; GUI.color = new Color(1f, 1f, 1f, 0.8f);
+                Portrait(new Rect(pos.x - 14f * k, pos.y - 14f * k, 28f * k, 28f * k), quest);
+                GUI.color = oldPortrait;
+            }
 
             var dir = (target - centre); if (dir.sqrMagnitude < 1f) dir = Vector2.up * -1f; dir.Normalize();
-            var tip = pos + dir * (half + 9f * k);
-            var oldColor = GUI.color; GUI.color = new Color32(0xE0, 0x30, 0x20, 255);
-            GuiBatch.DrawTextureRotated(new Rect(tip.x - 7f * k, tip.y - 7f * k, 14f * k, 14f * k), Triangle(), Mathf.Atan2(dir.x, -dir.y) * Mathf.Rad2Deg, tip);
+            var tip = pos + dir * (half + 1f * k + 4f * k + 7.5f * k);
+            var oldColor = GUI.color; GUI.color = new Color(QuestMarkerRed.r / 255f, QuestMarkerRed.g / 255f, QuestMarkerRed.b / 255f, 0.77f);
+            GuiBatch.DrawTextureRotated(new Rect(tip.x - 11f * k, tip.y - 7.5f * k, 22f * k, 15f * k), Triangle(), Mathf.Atan2(dir.x, -dir.y) * Mathf.Rad2Deg, tip);
             GUI.color = oldColor;
             QuestHover(box, quest, k, gameW, H);
         }
@@ -364,4 +347,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

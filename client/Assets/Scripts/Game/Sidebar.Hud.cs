@@ -26,7 +26,7 @@ namespace ExaltedSanctum.Game
         private static readonly Color HpHalf = new Color32(0xFF, 0x80, 0x10, 255), HpLow = new Color32(0xDE, 0x38, 0x3D, 255), HpPlain = new Color32(0xFA, 0x4D, 0x53, 255);
         private static readonly Color UnusableRed = new Color32(0xFF, 0x00, 0x00, 255);
 
-        private float hpDamage = -1f, mpDamage = -1f, hpDropAt, mpDropAt;
+        private float hpDamage = -1f, mpDamage = -1f, hpDropAt, mpDropAt, hpLast = -1f, mpLast = -1f;
 
         internal const float BarTextDy = 1.9f;
 
@@ -41,13 +41,14 @@ namespace ExaltedSanctum.Game
         private static float FollowDamage(ref float damage, ref float dropAt, float fraction)
         {
             if (damage < 0f || fraction >= damage) { damage = fraction; return damage; }
-            if (Time.time - dropAt > 0.35f) damage = Mathf.MoveTowards(damage, fraction, Time.deltaTime * 0.8f);
+            if (Event.current.type == EventType.Repaint && Time.time - dropAt > 0.35f) damage = Mathf.MoveTowards(damage, fraction, Time.deltaTime * 0.8f);
             return damage;
         }
 
-        private void NoteDrop(ref float damage, ref float dropAt, float fraction)
+        private static void NoteDrop(ref float last, ref float dropAt, float fraction)
         {
-            if (damage >= 0f && fraction < damage - 0.0001f && Time.time - dropAt > 0.35f) dropAt = Time.time;
+            if (last >= 0f && fraction < last - 0.0001f) dropAt = Time.time;
+            last = fraction;
         }
 
         private void Bar(Rect r, float fraction, Color fill, string label, string value, GUIStyle style, Color? valueColor = null, float damage = -1f, float valueWidth = 130f, float labelX = 2.5f, bool fameBar = false)
@@ -79,7 +80,7 @@ namespace ExaltedSanctum.Game
             int hp = Stat(me, StatsType.HP), maxHp = Mathf.Max(1, Stat(me, StatsType.MaximumHP));
             int mp = Stat(me, StatsType.MP), maxMp = Mathf.Max(1, Stat(me, StatsType.MaximumMP));
             float hf = Fraction(hp, maxHp), mf = Fraction(mp, maxMp);
-            NoteDrop(ref hpDamage, ref hpDropAt, hf); NoteDrop(ref mpDamage, ref mpDropAt, mf);
+            NoteDrop(ref hpLast, ref hpDropAt, hf); NoteDrop(ref mpLast, ref mpDropAt, mf);
             int hpBoost = Stat(me, StatsType.HPBoost), mpBoost = Stat(me, StatsType.MPBoost), percent = Options.Bool("barPercent", false) ? 1 : 0;
             string hpLine = hpText.Fresh(hp, maxHp, hpBoost, percent) ? hpText.Text : hpText.Set(BarText(hp, maxHp, hpBoost));
             string mpLine = mpText.Fresh(mp, maxMp, mpBoost, percent) ? mpText.Text : mpText.Set(BarText(mp, maxMp, mpBoost));
@@ -110,14 +111,15 @@ namespace ExaltedSanctum.Game
             for (int i = 0; i < NavX.Length; i++)
             {
                 var b = new Rect(NavX[i], NavY, 22f, 22f);
-                bool hot = b.Contains(mouse), selected = i == 0 && attrWindow || i == 1 && petOverview || i == 2 && exaltWindow;
+                bool hot = b.Contains(mouse), selected = i == 0 && attrWindow || i == 1 && petOverview || i == 2 && exaltWindow || i == 3 && missionsWindow;
                 if (selected || hot) HudArt.Sliced(b, "options_field_02", selected ? Color.white : new Color(1f, 1f, 1f, 0.6f));
                 HudArt.Draw(new Rect(b.x + 1f, b.y + 1f, 20f, 20f), NavIcons[i], i == 3 ? new Color32(0xFC, 0xC0, 0x00, 255) : Color.white);
                 if (!hot) continue;
-                over = i == 0 ? "stats" : i == 1 ? "pet" : i == 2 ? "exaltation" : null;
+                over = i == 0 ? "stats" : i == 1 ? "pet" : i == 2 ? "exaltation" : "missions";
                 if (i == 0 && ev.type == EventType.MouseDown && ev.button == 0) { attrWindow = !attrWindow; if (attrWindow) exaltWindow = petOverview = false; ev.Use(); }
                 if (i == 1 && ev.type == EventType.MouseDown && ev.button == 0) { TogglePetOverview(me); ev.Use(); }
                 if (i == 2 && ev.type == EventType.MouseDown && ev.button == 0) { ToggleExaltations(); ev.Use(); }
+                if (i == 3 && ev.type == EventType.MouseDown && ev.button == 0) { ToggleMissions(); ev.Use(); }
             }
             bool inCombat = (Stat(me, StatsType.Effects) & CombatSystem.FxInCombat) != 0;
             float combatX = CombatX;
@@ -330,4 +332,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

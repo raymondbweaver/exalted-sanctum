@@ -12,7 +12,7 @@ namespace server.map
         protected override void HandleRequest()
         {
             using (var db = new Database(Program.Settings.GetValue("conn")))
-                if (MapFolder.Mapper(db, ResolveAccount, Output) == null) return;
+                if (MapFolder.Mapper(db, ResolveAccountRow, Output) == null) return;
             var sb = new StringBuilder("<Maps>");
             var files = new System.Collections.Generic.Dictionary<string, FileInfo>(StringComparer.OrdinalIgnoreCase);
             foreach (var folder in new[] { MapFolder.EditorFolder, MapFolder.Folder })
@@ -34,4 +34,4 @@ namespace server.map
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

@@ -77,8 +77,14 @@ namespace ExaltedSanctum.Game
             if (Playing < 0) return;
             float t = now - PhaseStart;
             var step = Steps[Playing];
-            if (Phase == 0 && step.Second != Target.None && t >= SecondAfter) { Phase = 1; PhaseStart = now; }
+            if (Phase == 0 && step.Second != Target.None && step.Second != Target.JournalClick && t >= SecondAfter) { Phase = 1; PhaseStart = now; }
             else if (t >= PlayEnd) Playing = -1;
+        }
+
+        public void MenuOpened(float now)
+        {
+            for (int i = Steps.Length - 1; i >= 0; i--)
+                if (inside[i] && Steps[i].Second == Target.JournalClick) { Playing = i; Phase = 1; PhaseStart = now; return; }
         }
 
         public Target Current { get { return Playing < 0 ? Target.None : Phase == 0 ? Steps[Playing].First : Steps[Playing].Second; } }
@@ -100,4 +106,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

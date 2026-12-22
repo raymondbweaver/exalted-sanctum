@@ -19,7 +19,6 @@ namespace ExaltedSanctum.Game
             new Offer { Title = "Gold Casket", Gold = 5500, Price = "$49.99" },
             new Offer { Title = "Gold Hoard", Gold = 11500, Price = "$99.99", Extra = "Best Value", Legendary = true },
         };
-        public static int OfferCount { get { return Offers.Length; } }
 
         private const float SlotW = 198.93f, SlotH = 240f, Gap = 8f, Top = 55f, Side = 20f;
 
@@ -114,4 +113,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

@@ -12,7 +12,6 @@ namespace wServer.realm
         public static RealmTime CurrentTime;
         private readonly ConcurrentQueue<Action<RealmTime>>[] pendings;
         private static readonly ILog log = LogManager.GetLogger(typeof(AutoSave));
-        private bool Saved = true;
 
         public AutoSave(RealmManager manager)
         {
@@ -54,4 +53,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

@@ -21,7 +21,7 @@ namespace wServer.logic.loot
 
     public class Loot : List<ILootDef>
     {
-        private static readonly Random rand = new Random();
+        private static Random rand => wServer.logic.Behavior.Random;
 
         public Loot()
         {
@@ -161,4 +161,4 @@ namespace wServer.logic.loot
         }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

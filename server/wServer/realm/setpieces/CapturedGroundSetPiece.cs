@@ -11,10 +11,13 @@ namespace wServer.realm.setpieces
         private static readonly System.Collections.Generic.HashSet<string> LaidByFight =
             new System.Collections.Generic.HashSet<string> { "Tower Obstacle Large", "Tower Obstacle Small" };
 
-        public CapturedGroundSetPiece(string name, string[] spawn)
+        private readonly float at;
+
+        public CapturedGroundSetPiece(string name, string[] spawn, float at = 0.5f)
         {
             this.name = name;
             this.spawn = spawn;
+            this.at = at;
         }
 
         public int Size
@@ -73,10 +76,10 @@ namespace wServer.realm.setpieces
             foreach (string id in spawn)
             {
                 Entity e = Entity.Resolve(world.Manager, id);
-                e.Move(pos.X + size / 2 + 0.5f, pos.Y + size / 2 + 0.5f);
+                e.Move(pos.X + size / 2 + at, pos.Y + size / 2 + at);
                 world.EnterWorld(e);
             }
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

@@ -128,7 +128,7 @@ namespace wServer.realm.worlds
         internal StageBoss Boss { get; private set; }
 
         private readonly Dictionary<string, StageBoss> forced = new Dictionary<string, StageBoss>();
-        private static readonly System.Random draws = new System.Random();
+        private static System.Random draws => wServer.logic.Behavior.Random;
 
         internal void Force(Arena arena, StageBoss boss)
         {
@@ -351,4 +351,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

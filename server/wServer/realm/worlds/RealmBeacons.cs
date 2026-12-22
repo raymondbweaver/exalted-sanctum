@@ -177,7 +177,7 @@ namespace wServer.realm.worlds
         public static bool EntryPoint(World world, out float x, out float y)
         {
             var shores = RealmMap.Beacons.Where(b => b.name == "Shore").ToArray();
-            var rand = new Random();
+            var rand = wServer.logic.Behavior.Random;
             for (int i = 0; i < 100 && shores.Length > 0; i++)
             {
                 var b = shores[rand.Next(shores.Length)];
@@ -212,4 +212,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

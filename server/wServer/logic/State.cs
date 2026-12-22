@@ -98,12 +98,6 @@ namespace wServer.logic
                 j.Resolve(this);
         }
 
-        private void ResolveTransition(Dictionary<string, State> states)
-        {
-            foreach (Transition i in Transitions)
-                i.Resolve(states);
-        }
-
         public override string ToString()
         {
             return Name;
@@ -122,4 +116,4 @@ namespace wServer.logic
         public RealmTime Time { get; private set; }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

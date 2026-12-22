@@ -54,14 +54,10 @@ namespace ExaltedSanctum.Protocol
         {
             session.AccountRequest<Message>("/api/v1/recovery/verify-email", new Redemption { Token = token }, false);
         }
-        public void ResetPassword(string token, string password)
-        {
-            session.AccountRequest<Message>("/api/v1/recovery/reset-password", new Redemption { Token = token, Password = password }, false);
-        }
         public void ChangePassword(string username, string currentPassword, string newPassword)
         {
             session.AccountRequest<Message>("/api/v1/auth/change-password", new PasswordChange { Username = username, Current = currentPassword, Next = newPassword }, false);
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

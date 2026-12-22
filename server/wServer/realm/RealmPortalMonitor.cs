@@ -14,7 +14,7 @@ namespace wServer.realm
 
         private readonly RealmManager manager;
         private Nexus nexus;
-        private readonly Random rand = new Random();
+        private Random rand => wServer.logic.Behavior.Random;
         private readonly object worldLock = new object();
         public Dictionary<World, Portal> portals = new Dictionary<World, Portal>();
         public readonly int Wanted;
@@ -212,4 +212,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

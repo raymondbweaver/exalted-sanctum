@@ -135,7 +135,7 @@ namespace wServer.realm.entities
             this.AOE(MarkBlastRadius, true, e =>
             {
                 var plr = e as Player;
-                if (plr == null || (PvP && (plr.Team == 0 || plr.Team != Team) && plr != this)) return;
+                if (plr == null) return;
                 plr.ApplyConditionEffect(new ConditionEffect { Effect = ConditionEffectIndex.Armored, DurationMS = MarkArmoredMs });
             });
             BroadcastSync(new Packet[]
@@ -157,7 +157,6 @@ namespace wServer.realm.entities
                 foreach (var plr in w.Players.Values)
                 {
                     if (MathsUtils.DistSqr(plr.X, plr.Y, pos.X, pos.Y) > MarkAuraRadius * MarkAuraRadius) continue;
-                    if (PvP && (plr.Team == 0 || plr.Team != Team) && plr != this) continue;
                     plr.ApplyConditionEffect(new ConditionEffect { Effect = ConditionEffectIndex.Berserk, DurationMS = 1000 });
                 }
                 Manager.Logic.AddPendingAction(_ => w.Timers.Add(new WorldTimer(500, (w2, t) => pulse(w2))), PendingPriority.Creation);
@@ -166,4 +165,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

@@ -38,7 +38,6 @@ namespace wServer.logic.behaviors
 
     internal static class BeisaAims
     {
-        [ThreadStatic] private static Random rand;
 
         private static readonly HashSet<int> Boosted = new HashSet<int> { 2, 3, 4, 5, 6, 7, 8, 9, 13, 16, 17, 18, 19 };
 
@@ -66,14 +65,12 @@ namespace wServer.logic.behaviors
                 case BeisaAim.Fixed:
                     return 0;
                 case BeisaAim.Random:
-                    if (rand == null) rand = new Random();
-                    return rand.NextDouble() * 2 * Math.PI;
+                    return wServer.logic.Behavior.Random.NextDouble() * 2 * Math.PI;
                 case BeisaAim.AnyPlayer:
-                    if (rand == null) rand = new Random();
                     var all = SanctuaryRooms.PlayersIn(host.Owner, SanctuaryRoom.Beisa).ToList();
                     if (all.Count > 0)
                     {
-                        var p = all[rand.Next(all.Count)];
+                        var p = all[wServer.logic.Behavior.Random.Next(all.Count)];
                         return Math.Atan2(p.Y - host.Y, p.X - host.X);
                     }
                     goto default;
@@ -560,4 +557,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

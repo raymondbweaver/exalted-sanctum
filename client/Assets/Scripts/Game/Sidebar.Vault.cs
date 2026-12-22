@@ -68,7 +68,6 @@ namespace ExaltedSanctum.Game
             OwnerOf(slot).Stats[SlotStat(IndexIn(slot))] = item;
         }
 
-        private ObjectInfo VaultInfoOf(int n) { return ItemInfoOf(vaultItems[n]); }
         private string VaultName(int n) { return ItemNameOf(vaultItems[n]); }
         private ObjectInfo ItemInfoOf(int type) { ObjectInfo o; return data.Objects.TryGetValue(type, out o) ? o : null; }
         private string ItemNameOf(int type) { var o = ItemInfoOf(type); return o == null ? "" : !string.IsNullOrEmpty(o.DisplayId) ? o.DisplayId : o.Id; }
@@ -421,11 +420,9 @@ namespace ExaltedSanctum.Game
         private void DrawUpgradePopup(Vector2 mouse, Event e)
         {
             var p = UpgradePopup;
-            HudArt.Sliced(new Rect(p.x + 2f, p.y + 2f, p.width - 4f, 42f), "popup_back_top");
-            HudArt.Sliced(new Rect(p.x, p.y + 43f, p.width, p.height - 43f), "popup_back_bottom");
-            HudArt.Text(new Rect(p.x, p.y + 8f, p.width, 32f), "Upgrade Vault", 32f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain, 20f);
-            HudArt.Text(new Rect(p.x + 20f, p.y + 100f, p.width - 40f, 40f), "Upgrade your Vault Storage to store more items", 18f, new Color32(0xCC, 0xCC, 0xCC, 255), TextAnchor.MiddleCenter, HudArt.Look.Plain, 12f);
-            var row = new Rect(p.x + 20f, p.y + p.height / 2f + 9.2f - 16f + 40f, p.width - 40f, 32f);
+            PopupBase(p, "Upgrade Vault");
+            HudArt.Text(new Rect(p.x + 20f, p.y + 43f + 109.2f, p.width - 40f, 60f), "Upgrade your Vault Storage to store more items", 18f, new Color32(0xCC, 0xCC, 0xCC, 255), TextAnchor.MiddleCenter, HudArt.Look.Plain, 12f);
+            var row = new Rect(p.x + 20f, p.y + p.height / 2f + 9.2f - 16f, p.width - 40f, 32f);
             HudArt.Sliced(row, "attributes_stats_list");
             HudArt.Text(new Rect(row.center.x - 12f - 90f, row.y + 3f, 90f, 25f), vaultItems.Length.ToString(), 24f, new Color32(0xB4, 0xB4, 0xB4, 255), TextAnchor.MiddleRight, HudArt.Look.Plain);
             HudArt.Text(new Rect(row.center.x - 6f, row.y + 13f, 12f, 6f), ">", 16f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
@@ -447,4 +444,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

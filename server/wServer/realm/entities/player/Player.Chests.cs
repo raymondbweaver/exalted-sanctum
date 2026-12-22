@@ -21,7 +21,7 @@ namespace wServer.realm.entities
 
         private static Dictionary<string, ChestDef> chestDefs;
         private static readonly object chestLock = new object();
-        private static readonly Random ChestRoll = new Random();
+        private static Random ChestRoll => wServer.logic.Behavior.Random;
 
         private Dictionary<string, ChestDef> ChestDefs
         {
@@ -208,4 +208,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

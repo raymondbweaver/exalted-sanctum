@@ -31,7 +31,7 @@ namespace db
             }
         }
 
-        public Account VerifyPlatformAccess(string token, string username)
+        public Account VerifyPlatformAccess(string token, string username, bool details = true)
         {
             if (!ValidToken(token) || string.IsNullOrEmpty(username)) return null;
             int id;
@@ -46,7 +46,7 @@ namespace db
                 if (result == null) return null;
                 id = Convert.ToInt32(result);
             }
-            return GetAccount(id);
+            return details ? GetAccount(id) : GetAccountRow(id);
         }
 
         public Account ConsumeWorldTicket(string token, string username, string protocol, int world)
@@ -131,4 +131,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

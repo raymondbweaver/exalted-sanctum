@@ -18,7 +18,7 @@ namespace server.guild
             Account acc = null;
             using (var db = new Database(Program.Settings.GetValue("conn")))
             {
-                acc = ResolveAccount(db);
+                acc = ResolveAccountRow(db);
                 if (acc == null)
                     status = Encoding.UTF8.GetBytes("<Error>Account credentials not valid</Error>");
                 else
@@ -28,4 +28,4 @@ namespace server.guild
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

@@ -52,7 +52,7 @@
   }
 
   function showTip(target) {
-    var type = parseInt(target.dataset.type, 10);
+    var type = Number.parseInt(target.dataset.type, 10);
     var info = item(type);
     tooltip.textContent = '';
     var head = el('div', 'tip-head');
@@ -94,7 +94,7 @@
   function quickSlots(text) {
     return (text || '').split(',').filter(function (p) { return p.indexOf(':') > 0; }).slice(0, 3).map(function (p) {
       var parts = p.split(':');
-      return { type: parseInt(parts[0], 10), count: parseInt(parts[1], 10) || 0 };
+      return { type: Number.parseInt(parts[0], 10), count: Number.parseInt(parts[1], 10) || 0 };
     });
   }
 
@@ -292,7 +292,7 @@
     var rows = Object.keys(totals).map(function (t) {
       var info = item(t);
       var tier = info && info.t !== undefined ? (info.t === 'UT' ? 100 : info.t) : -1;
-      return { type: parseInt(t, 10), name: info ? info.n : 'Unknown item ' + t, tier: tier, count: totals[t].count, places: totals[t].places };
+      return { type: Number.parseInt(t, 10), name: info ? info.n : 'Unknown item ' + t, tier: tier, count: totals[t].count, places: totals[t].places };
     });
     rows.sort(function (a, b) {
       var v = sortBy === 'name' ? a.name.localeCompare(b.name) : sortBy === 'tier' ? a.tier - b.tier
@@ -397,4 +397,4 @@
   });
   Site.me().then(function (me) { if (me) load(); else showSignIn(); });
 })();
-// Last modified by raymond at 7:22 PM EST December 17th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

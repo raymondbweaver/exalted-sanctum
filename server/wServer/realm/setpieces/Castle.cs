@@ -31,7 +31,7 @@ namespace wServer.realm.setpieces
             new TierLoot(1, ItemType.Potion, 0.5)
             );
 
-        private readonly Random rand = new Random();
+        private Random rand => wServer.logic.Behavior.Random;
 
         public int Size
         {
@@ -179,4 +179,4 @@ namespace wServer.realm.setpieces
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

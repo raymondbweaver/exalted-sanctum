@@ -32,7 +32,7 @@ namespace wServer.realm.worlds
 
         private float oryxX = OryxX, oryxY = OryxY;
         private bool oryxDead, entrySaid;
-        private readonly Random rand = new Random();
+        private Random rand => wServer.logic.Behavior.Random;
 
         public OryxmaniaSanctuary()
         {
@@ -265,4 +265,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

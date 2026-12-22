@@ -144,7 +144,7 @@ namespace ExaltedSanctum.Game
         private void TradeHeader(float left, float width, float rowY, string name, WorldObject who, string info, Color infoColor)
         {
             if (who != null) Portrait(new Rect(left + 4f, rowY, 32f, 32f), who);
-            HudArt.Text(new Rect(left + 40f, rowY, width - 48f, 32f), name ?? "", 16f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain, 11f);
+            HudArt.Text(new Rect(left + 40f, rowY, width - 48f, 32f), name ?? "", 16f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Plain, 11f);
             HudArt.Text(new Rect(left, rowY + 43f - 11f, width, 22f), info, 16f, infoColor, TextAnchor.MiddleCenter, HudArt.Look.Plain, 11f);
         }
 
@@ -162,6 +162,9 @@ namespace ExaltedSanctum.Game
             Color grey = new Color32(0x7B, 0x7C, 0x7D, 255);
 
             Fill(new Rect(0f, TradeMineTop, Width, Height - TradeMineTop), new Color32(0x33, 0x33, 0x33, 255));
+            var decor = new Color(1f, 1f, 1f, 0.5f);
+            ExaltImage(new Rect(19f - 16f, Height - 20f - 16f, 32f, 32f), "gui_deco", decor, false);
+            ExaltImage(new Rect(Width - 19f - 16f, Height - 20f - 16f, 32f, 32f), "gui_deco", decor, true);
             var me = host.Me;
             string myInfo = !iHaveRoom ? "Not enough space for trade!" : t.Accepted ? "Trade accepted!" : "Click items you want to trade";
             TradeHeader(0f, Width, TradeMineTop + 7f, me != null ? me.Name : "", me, myInfo, !iHaveRoom ? BadRed : t.Accepted ? GoodGreen : grey);
@@ -321,7 +324,7 @@ namespace ExaltedSanctum.Game
         private Rect menuBox;
 
         private static readonly Color MenuHeadBack = new Color32(0x1F, 0x1E, 0x21, 255), MenuBack = new Color32(0x29, 0x28, 0x2B, 255),
-            MenuPictureBack = new Color32(0x2B, 0x2A, 0x2D, 255), MenuName = new Color32(0x39, 0xEC, 0x9B, 255), MenuHover = new Color32(0x7B, 0x7B, 0x7B, 255),
+            MenuPictureBack = new Color32(0x2B, 0x2A, 0x2D, 255), MenuHover = new Color32(0x7B, 0x7B, 0x7B, 255),
             MenuTeleport = new Color32(0xE1, 0xFF, 0xFE, 255), MenuGrey = new Color32(0x52, 0x52, 0x52, 255);
 
         private static string MenuIcon(string label)
@@ -356,7 +359,7 @@ namespace ExaltedSanctum.Game
             Fill(new Rect(box.x, box.y, boxW, head), MenuHeadBack);
             Fill(new Rect(box.x + 5f, box.y + 5f, 40f, 40f), MenuPictureBack);
             Portrait(new Rect(box.x + 5f, box.y + 5f, 40f, 40f), menuFor);
-            HudArt.Text(new Rect(box.x + 53f, box.y + 6f, boxW - 57f, 24f), menuFor.Name, 24f, MenuName, TextAnchor.MiddleLeft, HudArt.Look.Plain, 14f);
+            HudArt.Text(new Rect(box.x + 53f, box.y + 6f, boxW - 57f, 24f), menuFor.Name, 24f, PlayerNameColor(host.Me, menuFor, IsLocked(menuFor)), TextAnchor.MiddleLeft, HudArt.Look.Plain, 14f);
             string kind = (menuFor.Info != null ? menuFor.Info.ClassName : "") + " " + Stat(menuFor, StatsType.Level);
             HudArt.Text(new Rect(box.x + 53f, box.y + 24f, boxW - 57f, 20f), kind, 18f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Plain, 12f);
             Fill(new Rect(box.x, box.y + head, boxW, boxH - head), MenuBack);
@@ -395,7 +398,6 @@ namespace ExaltedSanctum.Game
         public enum ListView { Auto, Players, Party }
         public ListView View;
         public bool HasInvites { get { return invites.Exists(i => Time.time <= i.Until) || (partyInfo != null && partyInfo.Invitations.Count > 0) || HasFriendInvites; } }
-        public void ToggleView(ListView v) { View = View == v ? ListView.Auto : v; }
 
         public int AreaMaxPlayers, AreaDifficulty = -1;
 
@@ -444,8 +446,8 @@ namespace ExaltedSanctum.Game
             int inParty = PartyMembers().Count;
             bool hasParty = Stat(me, StatsType.Party) > 0, partyOnly = View == ListView.Party;
             int partyCount = partyInfo != null && partyInfo.Mine != null ? Math.Max(partyInfo.Members.Count, inParty + 1) : inParty + 1;
-            if (partyOnly) HudArt.Text(new Rect(0, y - 4, Width, 22), "Party (" + (hasParty ? partyCount : 0) + ")", 18f, MenuUi.Grey, TextAnchor.MiddleCenter, HudArt.Look.Plain, 12f);
-            else DrawWorldLine(me, y - 4);
+            if (partyOnly) HudArt.Text(new Rect(0, y + 2, Width, 22), "Party (" + (hasParty ? partyCount : 0) + ")", 18f, MenuUi.Grey, TextAnchor.MiddleCenter, HudArt.Look.Plain, 12f);
+            else DrawWorldLine(me, y + 2);
             if (partyOnly && !hasParty) PlainLabel(new Rect(4, y + 24, Width - 8, 40), "You are not in a party.\nClick a player to invite them.", new GUIStyle(text) { fontSize = 12, alignment = TextAnchor.UpperCenter, wordWrap = true }, Grey);
             if (hasParty)
             {
@@ -594,6 +596,15 @@ namespace ExaltedSanctum.Game
             GUI.matrix = m;
         }
 
+        private static void ExaltImage(Rect r, string sprite, Color tint, bool flipX)
+        {
+            var tex = HudArt.Texture(sprite);
+            if (tex == null) return;
+            var old = GUI.color; GUI.color = old * tint;
+            GuiBatch.DrawTextureWithTexCoords(r, tex, flipX ? new Rect(1f, 0f, -1f, 1f) : new Rect(0f, 0f, 1f, 1f));
+            GUI.color = old;
+        }
+
         private static bool ExaltButton(Rect r, string label, string sprite, Vector2 mouse, Event e, string coin = null, float size = 18f)
         {
             bool over = r.Contains(mouse);
@@ -626,7 +637,7 @@ namespace ExaltedSanctum.Game
 
         private void DrawModal(WorldObject me, GUIStyle text, Vector2 mouse, Event e)
         {
-            if (e.type == EventType.Repaint) Fill(new Rect(-3000, 0, 3000 + Width, Height), new Color(0f, 0f, 0f, 0.45f));
+            if (e.type == EventType.Repaint) Fill(new Rect(-3000, 0, 3000 + Width, Height), new Color(0f, 0f, 0f, 0.39f));
             bool onTop = inputDone != null || confirmDo != null || dialogs.Count > 0 || FriendPopupOpen;
             if (membersOpen) DrawMembers(me, text, onTop ? new Vector2(-9999f, -9999f) : mouse, onTop ? IdleEvent : e);
             if (giveOpen) DrawGive(text, onTop ? new Vector2(-9999f, -9999f) : mouse, onTop ? IdleEvent : e);
@@ -638,14 +649,8 @@ namespace ExaltedSanctum.Game
 
         private void DrawInput(GUIStyle text, Vector2 mouse, Event e)
         {
-            var w = Centred(320, 190);
-            ExaltPopup(w, inputTitle, 26f);
-            var field = new Rect(w.x + 30, w.y + 58, w.width - 60, 32);
-            HudArt.Sliced(field, "attributes_stats_list");
-            HudArt.Text(new Rect(field.x + 10, field.y + 2, field.width - 20, field.height - 4), WithCaret(inputText), 18f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Plain);
-            HudArt.Text(new Rect(w.x + 10, w.y + 94, w.width - 20, 22), inputError, 16f, new Color32(0xFC, 0x86, 0x42, 255), TextAnchor.MiddleCenter, HudArt.Look.Plain, 12f);
-            bool cancel = ExaltButton(new Rect(w.x + 30, w.yMax - 52, 120, 34), "Cancel", "button_secondary", mouse, e);
-            bool submit = ExaltButton(new Rect(w.xMax - 150, w.yMax - 52, 120, 34), "OK", "button_primary", mouse, e);
+            bool cancel, submit;
+            InputPopupBox(inputTitle, inputText, inputError, mouse, e, out cancel, out submit);
             if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape) { cancel = true; e.Use(); }
             else if (e.type == EventType.KeyDown && (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter)) { submit = true; e.Use(); }
             else TypeInto(e, ref inputText, inputMax, inputAllow, false);
@@ -655,11 +660,8 @@ namespace ExaltedSanctum.Game
 
         private void DrawConfirm(GUIStyle text, Vector2 mouse, Event e)
         {
-            var w = Centred(340, 190);
-            ExaltPopup(w, confirmTitle ?? "Confirm", 26f);
-            HudArt.Text(new Rect(w.x + 16, w.y + 54, w.width - 32, 72), confirmText, 18f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain, 12f);
-            bool no = ExaltButton(new Rect(w.x + 16, w.yMax - 52, 145, 34), "Cancel", "button_secondary", mouse, e);
-            bool yes = ExaltButton(new Rect(w.xMax - 161, w.yMax - 52, 145, 34), confirmYes, "button_primary", mouse, e);
+            bool no, yes;
+            ConfirmPopupBox(confirmTitle ?? "Confirm", confirmText, confirmYes, mouse, e, out no, out yes);
             if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape) { no = true; e.Use(); }
             if (no) confirmDo = null;
             else if (yes) { var act = confirmDo; confirmDo = null; act(); }
@@ -952,4 +954,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

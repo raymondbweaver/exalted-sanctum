@@ -199,7 +199,7 @@ namespace wServer.realm.entities
             }
         }
 
-        private static readonly Random LevelRoll = new Random();
+        private static Random LevelRoll => wServer.logic.Behavior.Random;
 
         public bool CheckLevelUp()
         {
@@ -290,6 +290,7 @@ namespace wServer.realm.entities
                 fames.Killed(enemy, killer, slotId);
                 FillMeters(enemy, exp);
                 AccountXpKilled(enemy);
+                MissionKilled(enemy);
                 return CheckLevelUp();
             }
             catch (Exception e)
@@ -300,4 +301,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

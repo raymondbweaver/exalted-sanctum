@@ -555,7 +555,7 @@ namespace wServer.logic.behaviors
 
     internal static class ThicketFire
     {
-        private static readonly Random Rng = new Random();
+        private static Random Rng => wServer.logic.Behavior.Random;
 
         internal static void From(Entity host, int id, Position pos, double angleDeg, RealmTime time, int count = 1, double gapDeg = 0)
         {
@@ -888,4 +888,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

@@ -188,13 +188,6 @@ namespace ExaltedSanctum.Game
             return instance != null && instance.StartVoice(name, volume, weapon);
         }
 
-        public static string FileFor(string name)
-        {
-            if (instance == null || string.IsNullOrEmpty(name)) return null;
-            var key = Key(name);
-            return instance.sfxFiles.ContainsKey(key) ? key : null;
-        }
-
         private static string Key(string name)
         {
             var key = name.Trim().ToLowerInvariant();
@@ -241,13 +234,6 @@ namespace ExaltedSanctum.Game
         public static bool PlayMusic(string name, string world = null)
         {
             return instance != null && instance.ChangeMusic(name, world);
-        }
-
-        public static void StopMusic()
-        {
-            if (instance == null || instance.musicKey == "") return;
-            instance.musicKey = ""; instance.musicTrack = ""; instance.musicTicket++;
-            instance.Crossfade(null);
         }
 
         private bool ChangeMusic(string name, string world)
@@ -297,8 +283,6 @@ namespace ExaltedSanctum.Game
             instance.ApplyPitch();
         }
 
-        public static float MusicPitch { get { return instance == null ? 1f : instance.PitchNow(); } }
-
         private float PitchNow() { return Mathf.Lerp(pitchFrom, pitchTo, Mathf.Clamp01(pitchElapsed / pitchSeconds)); }
 
         private void ApplyPitch()
@@ -344,4 +328,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

@@ -294,7 +294,7 @@ namespace wServer.realm.worlds
             }
             if (i == lines.Length && t.OneOf != null && t.OneOf.Length > 0)
             {
-                Say(eye, t.OneOf[new Random().Next(t.OneOf.Length)], false);
+                Say(eye, t.OneOf[wServer.logic.Behavior.Random.Next(t.OneOf.Length)], false);
                 Timers.Add(new WorldTimer(RealmEyeLore.LineSpacingMs, (w, tt) => Leave(t)));
                 return;
             }
@@ -340,4 +340,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

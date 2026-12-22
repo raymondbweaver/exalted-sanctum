@@ -69,11 +69,6 @@ namespace wServer.realm.setpieces
             return ret;
         }
 
-        private static int DistSqr(IntPoint a, IntPoint b)
-        {
-            return (a.X - b.X)*(a.X - b.X) + (a.Y - b.Y)*(a.Y - b.Y);
-        }
-
         public static void ApplySetPieces(World world)
         {
             log.InfoFormat("Applying set pieces to world {0}({1}).", world.Id, world.Name);
@@ -81,7 +76,7 @@ namespace wServer.realm.setpieces
             Wmap map = world.Map;
             int w = map.Width, h = map.Height;
 
-            var rand = new Random();
+            var rand = wServer.logic.Behavior.Random;
             var rects = new HashSet<Rect>();
             foreach (var dat in setPieces)
             {
@@ -128,4 +123,4 @@ namespace wServer.realm.setpieces
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

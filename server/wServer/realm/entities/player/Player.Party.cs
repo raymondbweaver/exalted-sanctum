@@ -146,8 +146,6 @@ namespace wServer.realm.entities
         public int Count { get { return Members.Count + 1; } }
         public bool IsFull { get { return Count >= Size; } }
 
-        public bool IsMember(Player p) { return p != null && (p.AccountId == Leader.AccountId || Members.Any(m => m.AccountId == p.AccountId)); }
-
         public Player FindMember(string name)
         {
             if (string.Equals(Leader.Name, name, StringComparison.OrdinalIgnoreCase)) return Leader;
@@ -441,4 +439,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

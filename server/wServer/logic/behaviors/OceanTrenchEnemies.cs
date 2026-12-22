@@ -303,7 +303,7 @@ namespace wServer.logic.behaviors
         private readonly string kindA, kindB, turret;
         private readonly uint colour;
 
-        private sealed class Home { public int Wait = 2000, FlashWait, Unguarded = -1; public bool Armour; public readonly Random Random = new Random(); }
+        private sealed class Home { public int Wait = 2000, FlashWait, Unguarded = -1; public bool Armour; public Random Random => wServer.logic.Behavior.Random; }
 
         public SlurpHome(string kindA, string kindB, string turret, uint colour)
         {
@@ -317,7 +317,7 @@ namespace wServer.logic.behaviors
         {
             parent.Death += (sender, e) =>
             {
-                var r = new Random();
+                var r = wServer.logic.Behavior.Random;
                 int n = 2 + r.Next(3);
                 for (int i = 0; i < n; i++) Make(e.Host, r);
             };
@@ -429,7 +429,7 @@ namespace wServer.logic.behaviors
 
     internal class InkThrow : Behavior
     {
-        private sealed class Throws { public int Wait = 2000, Left, Gap; public readonly Random Random = new Random(); }
+        private sealed class Throws { public int Wait = 2000, Left, Gap; public Random Random => wServer.logic.Behavior.Random; }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state) { state = new Throws(); }
 
@@ -484,4 +484,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

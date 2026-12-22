@@ -21,7 +21,7 @@ namespace wServer.logic.behaviors
         public int Clock;
         public bool Dead;
         public int Sealed;
-        public readonly Random Random = new Random();
+        public Random Random => wServer.logic.Behavior.Random;
     }
 
     internal enum PillarMode { Fixed, Turning, Strong, Gold, Void }
@@ -208,7 +208,7 @@ namespace wServer.logic.behaviors
             public readonly List<Every> Clocks = new List<Every>();
             public int GapPos, GapStep = 1;
             public readonly List<Entity> Corners = new List<Entity>();
-            public readonly Random Random = new Random();
+            public Random Random => wServer.logic.Behavior.Random;
             public RealmTime Time;
         }
 
@@ -1083,7 +1083,7 @@ namespace wServer.logic.behaviors
         {
             var o = Marble.OrderOf<ColourOrder>(host);
             var room = Marble.RoomOf(host.Owner);
-            var s = new S { Colour = Marble.Colours[(room != null ? room.Random : new Random()).Next(Marble.Colours.Length)] };
+            var s = new S { Colour = Marble.Colours[(room != null ? room.Random : wServer.logic.Behavior.Random).Next(Marble.Colours.Length)] };
             host.SetPresentationStyle(Marble.StyleOf(s.Colour), time);
             state = s;
         }
@@ -1113,7 +1113,7 @@ namespace wServer.logic.behaviors
             if (s.BlockMs >= o.BlockMs)
             {
                 s.BlockMs -= o.BlockMs;
-                s.Colour = Marble.Colours[(room != null ? room.Random : new Random()).Next(Marble.Colours.Length)];
+                s.Colour = Marble.Colours[(room != null ? room.Random : wServer.logic.Behavior.Random).Next(Marble.Colours.Length)];
                 host.SetPresentationStyle(Marble.StyleOf(s.Colour), time);
                 s.N = 0;
             }
@@ -1144,4 +1144,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

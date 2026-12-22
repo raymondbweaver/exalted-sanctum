@@ -102,6 +102,7 @@
         SwitchAbility = 98,
         UpdateAck = 101,
         ShotCount = 102,
+        MissionList = 103,
         EmoteRequest = 108,
         EmoteShow = 109,
         KeyRefineResult = 135,
@@ -112,6 +113,8 @@
         CreepMove = 126,
         VaultContent = 117,
         PotionContent = 160,
+        ClaimMission = 163,
+        ClaimMissionResult = 164,
         MissionProgress = 165,
         ChestContents = 170,
         ChestConfirm = 171,
@@ -158,4 +161,4 @@
 
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

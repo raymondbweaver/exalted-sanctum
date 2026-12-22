@@ -1,5 +1,4 @@
 ﻿using System;
-using log4net;
 using wServer.networking.cliPackets;
 using wServer.realm.entities;
 using wServer.realm;
@@ -8,7 +7,6 @@ namespace wServer.networking.handlers
 {
     internal class TextInputResultPacketHandler : PacketHandlerBase<TextInputResultPacket>
     {
-        private static ILog log = LogManager.GetLogger(typeof(TextInputResultPacketHandler));
 
         public override PacketID ID
         {
@@ -34,4 +32,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

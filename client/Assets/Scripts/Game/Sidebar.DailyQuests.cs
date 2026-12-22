@@ -124,7 +124,7 @@ namespace ExaltedSanctum.Game
         {
             float W = MenuUi.W, H = MenuUi.H;
             int hover = 0;
-            MenuUi.Fill(new Rect(0, 0, W, H), PetPanelBack);
+            FullScreenPanel.Menu(new Rect(0, 0, W, H));
             ForgeSliced(new Rect(24f - 16f, 10f, 32f, H - 20f), "fullscreen_deco");
             ForgeSliced(new Rect(W - 24f - 16f, 10f, 32f, H - 20f), "fullscreen_deco", null, true);
             const string title = "The Tinkerer";
@@ -274,4 +274,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

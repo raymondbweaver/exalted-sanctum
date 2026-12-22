@@ -77,7 +77,7 @@ namespace wServer.realm.entities
                 center.AOE(eff.Range, true, e =>
                 {
                     var plr = e as Player;
-                    if (plr == null || (PvP && (plr.Team == 0 || plr.Team != Team) && plr != this)) return;
+                    if (plr == null) return;
                     plr.ApplyConditionEffect(cond);
                 });
             if (eff.Range >= 1)
@@ -108,4 +108,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

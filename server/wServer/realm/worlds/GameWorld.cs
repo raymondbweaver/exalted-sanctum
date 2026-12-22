@@ -39,10 +39,10 @@ namespace wServer.realm.worlds
             lock (RealmManager.realmNames)
             {
                 if (RealmManager.realmNames.Count == 0)
-                    name = RealmManager.AllRealmNames[new Random().Next(RealmManager.AllRealmNames.Length)] + " II";
+                    name = RealmManager.AllRealmNames[wServer.logic.Behavior.Random.Next(RealmManager.AllRealmNames.Length)] + " II";
                 else
                 {
-                    name = RealmManager.realmNames[new Random().Next(RealmManager.realmNames.Count)];
+                    name = RealmManager.realmNames[wServer.logic.Behavior.Random.Next(RealmManager.realmNames.Count)];
                     RealmManager.realmNames.Remove(name);
                 }
             }
@@ -154,4 +154,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

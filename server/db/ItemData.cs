@@ -157,10 +157,6 @@ namespace db
             return GetJson(jsItems);
         }
 
-        public static JsonItem[] CreateJsonItems(string js)
-        {
-            return JsonConvert.DeserializeObject<JsonItemList>(js).items;
-        }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

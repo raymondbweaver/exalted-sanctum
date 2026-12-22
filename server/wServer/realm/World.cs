@@ -52,7 +52,6 @@ namespace wServer.realm
         internal int ActiveFull, ActiveSlow, ActiveViews;
         public bool RescanOnMapChange = false;
         public bool Petless = false;
-        private RealmTime time;
 
         protected World()
         {
@@ -70,13 +69,11 @@ namespace wServer.realm
             AllowAbilityTeleport = true;
             ShowDisplays = true;
             SetMusic("Menu");
-            PvP = false;
         }
 
         public bool IsLimbo { get; protected set; }
 
         public virtual bool IsPrivate { get { return false; } }
-        public bool PvP { get; protected set; }
 
         [ThreadStatic] internal static Player Opener;
 
@@ -185,14 +182,6 @@ namespace wServer.realm
                 hasObject && (step ? Passability.Occupies(desc.OccupySquare, desc.EnemyOccupySquare, desc.FullOccupy, desc.Class, desc.Enemy && desc.MaxHP > 0, true)
                     : desc.OccupySquare || desc.EnemyOccupySquare || desc.FullOccupy),
                 hasObject && desc.BlockEnemyMovement, enemy);
-        }
-
-        public bool NoTesting(Player player)
-        {
-            if (player.Client.Account.Rank < 7)
-                return false;
-            else
-                return true;
         }
 
         public int GetNextEntityId()
@@ -320,13 +309,6 @@ namespace wServer.realm
                 PlayersVersion++;
                 PlayersCollision.Insert(entity);
                 SpawnEntity(entity);
-                if (entity.Owner.PvP)
-                {
-                    (entity as Player).PvP = true;
-                    (entity as Player).SendHelp("You have entered a PvP world!");
-                }
-                else
-                    (entity as Player).PvP = false;
                 if (entity.Owner.Petless)
                     (entity as Player).Client.SendPacket(new TypedNotificationPacket { Type = NoticeType.Error, Text = "Pets are not allowed in the current map." });
                 log.InfoFormat("Entered: {0} ({1} players here)", (entity as Player).Client.Describe(), Players.Count);
@@ -480,7 +462,7 @@ namespace wServer.realm
         {
             if (!Map.Regions.ContainsKey(region))
                 return new IntPoint(0, 0);
-            var rand = new Random();
+            var rand = wServer.logic.Behavior.Random;
             List<IntPoint> tiles = Map.Regions[region];
             return tiles[rand.Next(0, tiles.Count)];
         }
@@ -842,4 +824,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

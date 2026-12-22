@@ -186,7 +186,7 @@ namespace wServer.realm.worlds
             for (int i = 1; i <= rolls; i++)
             {
                 var taken = new List<Footprint>();
-                var rand = new Random();
+                var rand = wServer.logic.Behavior.Random;
                 var watch = System.Diagnostics.Stopwatch.StartNew();
                 string refused;
                 if (state != null)
@@ -233,4 +233,4 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

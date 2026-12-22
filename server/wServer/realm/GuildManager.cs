@@ -53,17 +53,6 @@ namespace wServer.realm
             }
         }
 
-        public static void RemovePlayerWithId(string accId)
-        {
-            foreach (var i in CurrentManagers.Select(_ => _.Value))
-            {
-                if (i.Contains(accId))
-                    i.Remove(accId);
-                if (i.GuildStructs.ContainsKey(accId))
-                    i.GuildStructs.Remove(accId);
-            }
-        }
-
         private Dictionary<string, Guild> _guildStructs;
         public Dictionary<string, Guild> GuildStructs
         {
@@ -229,4 +218,4 @@ namespace wServer.realm
         public bool IsDefault { get { return Name == ""; } }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

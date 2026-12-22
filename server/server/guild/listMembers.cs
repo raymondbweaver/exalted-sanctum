@@ -17,7 +17,7 @@ namespace server.guild
             Account acc = null;
             using (var db = new Database(Program.Settings.GetValue("conn")))
             {
-                acc = ResolveAccount(db);
+                acc = ResolveAccountRow(db);
                 int num, offset;
                 if (!int.TryParse(NameValueCollection["num"], out num) || num <= 0) num = 50;
                 if (!int.TryParse(NameValueCollection["offset"], out offset) || offset < 0) offset = 0;
@@ -34,4 +34,4 @@ namespace server.guild
         }
     }
 }
-// Last modified by raymond at 9:47 PM EST December 6th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

@@ -392,6 +392,7 @@ public class XmlData : IDisposable
         if (root.Name == "ChestContents") ChestContents = root;
         if (root.Name == "LoginCalendar") loginCalendarXml = root;
         if (root.Name == "AccountLevels") accountLevelsXml = root;
+        if (root.Name == "Missions") Missions = ExaltedSanctum.Protocol.MissionTable.Parse(root);
         if (root.Name == "EnemyExp") enemyExpXml.Add(root);
         if (root.Name == "EnemyRealmScore") enemyRealmScoreXml.Add(root);
         if (root.Name == "EnemyShotStart") enemyShotStartXml.Add(root);
@@ -589,6 +590,7 @@ public class XmlData : IDisposable
     public LoginCalendarList LoginCalendar { get; private set; }
     private XElement loginCalendarXml;
     public AccountLevelList AccountLevels { get; private set; }
+    public ExaltedSanctum.Protocol.MissionTable Missions { get; private set; } = new ExaltedSanctum.Protocol.MissionTable();
     private XElement accountLevelsXml;
 
     public Dictionary<string, List<KeyValuePair<string, double>>> PetEggDrops { get; } =
@@ -785,4 +787,4 @@ public class FameBonusDesc
     public int[] Stats, Thresholds;
 }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

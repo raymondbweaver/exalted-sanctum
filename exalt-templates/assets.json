@@ -5916,6 +5916,12 @@
     "match": "bytes",
     "sha1": "e1fe0a9a4cd4b978036736becccad3035e084893"
    },
+   "client/Assets/StreamingAssets/UI/clock_repeat_icon.png": {
+    "kind": "sprite",
+    "name": "clock_repeat_icon",
+    "match": "bytes",
+    "sha1": "b51f25c09b84c87df21423a0eee6a0456d113b1c"
+   },
    "client/Assets/StreamingAssets/UI/death_deco.png": {
     "kind": "sprite",
     "name": "death_deco",
@@ -6564,6 +6570,24 @@
     "match": "bytes",
     "sha1": "5878a8be3db104a2d377c5eb0301b6c37a1c1ecb"
    },
+   "client/Assets/StreamingAssets/UI/mission_headerBackground.png": {
+    "kind": "sprite",
+    "name": "mission_headerBackground",
+    "match": "bytes",
+    "sha1": "3d440fcf8c4f5b9f654a873bc288bf4998503816"
+   },
+   "client/Assets/StreamingAssets/UI/mission_hud_claim.png": {
+    "kind": "sprite",
+    "name": "mission_hud_claim",
+    "match": "bytes",
+    "sha1": "0968cc82c5299e5058aaf6b9371ba2394936e8db"
+   },
+   "client/Assets/StreamingAssets/UI/mission_hud_open.png": {
+    "kind": "sprite",
+    "name": "mission_hud_open",
+    "match": "bytes",
+    "sha1": "dde9c9d4afc229cadcf85e58792dc3cdcbb4ee1a"
+   },
    "client/Assets/StreamingAssets/UI/mouse_input.png": {
     "kind": "sprite",
     "name": "MouseInput_0",
@@ -7110,6 +7134,12 @@
     "match": "bytes",
     "sha1": "87725dbb6e2d11791b77680c44314de4fb2e4da1"
    },
+   "client/Assets/StreamingAssets/UI/Menus/characters_list_inactive.png": {
+    "kind": "sprite",
+    "name": "characters_list_inactive",
+    "match": "bytes",
+    "sha1": "960b77c37816fd705452533ad7bde5c78ac8d647"
+   },
    "client/Assets/StreamingAssets/UI/Menus/characters_list_invite.png": {
     "kind": "sprite",
     "name": "characters_list_invite",
@@ -7121,6 +7151,12 @@
     "name": "characters_list_invite_active",
     "match": "bytes",
     "sha1": "ad469a43f1706c53a06af097d054c3493ac098ae"
+   },
+   "client/Assets/StreamingAssets/UI/Menus/characters_list_invite_inactive.png": {
+    "kind": "sprite",
+    "name": "characters_list_invite_inactive",
+    "match": "bytes",
+    "sha1": "4079b5ce9cdfdd2e29c232e9c604a32eca997e8f"
    },
    "client/Assets/StreamingAssets/UI/Menus/characters_list_normal.png": {
     "kind": "sprite",
@@ -8058,12 +8094,6 @@
     "match": "geometry",
     "sha1": "ab43bd027b98bda179340ba21848128be8d70fa4"
    },
-   "client/Assets/StreamingAssets/Models/Lab Tank.obj": {
-    "kind": "model",
-    "name": "Lab Tank",
-    "match": "geometry",
-    "sha1": "76265241b996490526d180393ec15c9ef414b2da"
-   },
    "client/Assets/StreamingAssets/Models/Large Monument 1.obj": {
     "kind": "model",
     "name": "Large Monument 1",
@@ -8311,7 +8341,6 @@
    "client/Assets/StreamingAssets/Sheets/textile9x9BigEmbed_.png",
    "client/Assets/StreamingAssets/Sheets/sanctumNexusEmbed_.png",
    "client/Assets/StreamingAssets/Sheets/sanctumWinterEmbed_.png",
-   "client/Assets/StreamingAssets/Models/GiantWall.obj",
    "client/Assets/StreamingAssets/Models/Table Edge.obj"
   ],
   "notes": [
@@ -8322,7 +8351,6 @@
    "client/Assets/StreamingAssets/Sheets/sanctumWinterEmbed_.png: our own recolouring of Exalt pictures (tools/nexuslook/winternexus.py build)",
    "UI pictures that are ours (named so, or no Exalt asset of their name), left alone: Logo.png, Splash.png, TitleBackground.png, TitleForeground.png, TitleMiddleground.png",
    "client/Assets/StreamingAssets/Gui/ExaltGuiAtlas.png: Exalt repacked its GUI Atlas since the export (now 2048x4096, 668 sprites); every sprite the index names is the same, so the page and its index are both made again",
-   "client/Assets/StreamingAssets/Models/GiantWall.obj: the client has no prefab of that name",
    "client/Assets/StreamingAssets/Models/Table Edge.obj: Exalt's mesh differs from the .obj"
   ]
  },
@@ -11945,6 +11973,15 @@
     "from_client": 84,
     "overrides": 0,
     "lines_from_client": 3824,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_missions.xml",
+    "profile": "data/tails",
+    "entries": 0,
+    "from_client": 0,
+    "overrides": 0,
+    "lines_from_client": 0,
     "lines_override": 0
    },
    {

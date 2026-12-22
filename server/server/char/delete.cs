@@ -13,7 +13,7 @@ namespace server.@char
             if (!int.TryParse(NameValueCollection["charId"], out charId) || charId <= 0) { WriteError("Invalid character."); return; }
             using (var db = new Database(Program.Settings.GetValue("conn")))
             {
-                var account = ResolveAccount(db);
+                var account = ResolveAccountRow(db);
                 if (account == null) { WriteError("Please sign in again."); return; }
                 if (!CheckAccount(account, db, false)) return;
                 using (var transaction = db.con.BeginTransaction())
@@ -36,4 +36,4 @@ namespace server.@char
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

@@ -461,7 +461,6 @@ namespace ExaltedSanctum.Game
             return true;
         }
 
-        private static readonly string[] StatNames = { "Att", "Def", "Spd", "Dex", "Vit", "Wis" };
         private static readonly StatsType[] StatTypes = { StatsType.Attack, StatsType.Defense, StatsType.Speed, StatsType.Dexterity, StatsType.Vitality, StatsType.Wisdom };
         private static readonly StatsType[] StatBonuses = { StatsType.AttackBonus, StatsType.DefenseBonus, StatsType.SpeedBonus, StatsType.DexterityBonus, StatsType.VitalityBonus, StatsType.WisdomBonus };
         private static readonly StatsType[] ExaltedStats = { StatsType.ExaltedAttack, StatsType.ExaltedDefense, StatsType.ExaltedSpeed, StatsType.ExaltedDexterity, StatsType.ExaltedVitality, StatsType.ExaltedWisdom };
@@ -527,8 +526,8 @@ namespace ExaltedSanctum.Game
             string guild = o.Guild ?? "";
             const float w = 210f, head = 50f;
             bool more = MoreInfoHeld;
-            float extra = more ? 121f + 38.11f + 38.11f - (4f + 38f) : 0f;
-            float infoH = 6f + (guild.Length > 0 ? 20f + 4f : 0f) + 48f + 4f + 50f + 4f + 38f + extra, foot = 55f;
+            float extra = more ? 121f + 38.11f + 38.11f : 0f;
+            float infoH = 6f + (guild.Length > 0 ? 20f + 4f : 0f) + 48f + 4f + 50f + extra, foot = 55f;
             float h = head + infoH + foot;
             float minX = -(UnityEngine.Screen.width - Width * Scale) / Scale + 8f;
             float x = Mathf.Max(minX, mouse.x - w - 8f), y = Mathf.Clamp(mouse.y - h, 8f, Height - h - 14f);
@@ -540,7 +539,7 @@ namespace ExaltedSanctum.Game
             if (drop != null) { var was = GUI.color; GUI.color = new Color32(0xFF, 0x86, 0x00, 255); GuiBatch.DrawTexture(new Rect(x + 36f, y + 33f, 12f, 12f), drop, ScaleMode.ScaleToFit); GUI.color = was; }
             string kind = (o.Info != null ? o.Info.ClassName : "") + " " + Stat(o, StatsType.Level);
             bool titled = title.Length > 0;
-            HudArt.Text(new Rect(x + 58f, y + (titled ? 3f : 6f), 113f, 24f), o.Name, 22f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Shadows, 14f);
+            HudArt.Text(new Rect(x + 58f, y + (titled ? 3f : 6f), 113f, 24f), o.Name, 22f, PlayerNameColor(host.Me, o, IsLocked(o)), TextAnchor.MiddleLeft, HudArt.Look.Shadows, 14f);
             HudArt.Text(new Rect(x + 58f, y + (titled ? 20f : 28f), 113f, 16f), kind, 16f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Shadows, 12f);
             if (titled) HudArt.Text(new Rect(x + 57.7f, y + 42.2f - 9f, 140f, 18f), title, 16f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Shadows, 11f);
             int stars = Stat(o, StatsType.Stars);
@@ -589,21 +588,17 @@ namespace ExaltedSanctum.Game
                 Fill(new Rect(x, iy, w, 38.11f), block);
                 WideCell(new Rect(x + w / 2f - 91.98f, iy + (38.11f - 28.43f) / 2f, 183.96f, 28.43f), "POWER LEVEL", Stat(o, StatsType.PowerLevel).ToString(), Color.white);
             }
-            else
-            {
-                HudArt.Text(new Rect(x, iy + 2f, w, 16f), "POWER LEVEL", 14f, new Color32(0x99, 0x99, 0x99, 255), TextAnchor.MiddleCenter, HudArt.Look.Plain);
-                HudArt.Text(new Rect(x, iy + 17f, w, 20f), Stat(o, StatsType.PowerLevel).ToString(), 18f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain, 14f);
-            }
 
             var footer = new Rect(x, y + head + infoH, w, foot);
             Fill(footer, new Color32(0x1F, 0x1F, 0x21, 255));
             var greyIcon = new Color32(0x8D, 0x8D, 0x8D, 255);
             HudArt.Draw(new Rect(footer.x + 8f, footer.y + 5f, 20f, 20f), "icon_info", greyIcon);
-            HudArt.Text(new Rect(footer.x + 33f, footer.y + 5f, 168f, 20f), "Hold " + MoreInfoKeyName + " to see more info", 16f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Shadows, 11f);
+            HudArt.Text(new Rect(footer.x + 33f, footer.y, 168.29f, 30f), "Hold " + MoreInfoKeyName + " to see more info", 16f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Shadows, 0f, FontStyle.Normal, true);
             var open = new Rect(footer.x, footer.y + 25f, w, 30f);
             float mw = 22f * 13f / 16f, tw = HudArt.Width("to open menu", 16f), fx = open.x + 8.5f;
             HudArt.Draw(new Rect(fx, open.center.y - 11f, mw, 22f), "mouse_input");
             HudArt.Text(new Rect(fx + mw + 4f, open.y, tw + 4f, open.height), "to open menu", 16f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Shadows);
+            HudArt.Sliced(new Rect(x - 5f, y - 5f, w + 10f, h + 10f), "tooltip_normal");
         }
 
         private const KeyCode MoreInfoKey = KeyCode.LeftControl;
@@ -670,21 +665,12 @@ namespace ExaltedSanctum.Game
             return value + "/" + max + (bonus != 0 ? " (" + (bonus > 0 ? "+" : "") + bonus + ")" : "");
         }
 
-        public static readonly string[] ThemeNames = { "Normal", "Light", "Dark", "Dark Pink", "Darker Pink" };
-        private static readonly string[] ThemeFiles = { null, "GUI.png", "GUI_Dark.png", "GUI_Dark_Pink.png", "GUI_Darker_Pink.png" };
-        private static readonly Texture2D[] themeTextures = new Texture2D[ThemeFiles.Length];
-
         public static int PaintedFrame = -10;
 
         private static void DrawTheme()
         {
-            var panel = new Rect(0, 0, Width, Height);
-            Fill(panel, PanelColor);
+            Fill(new Rect(0, 0, Width, Height), PanelColor);
             if (Event.current.type == EventType.Repaint) PaintedFrame = Time.frameCount;
-            int i = Mathf.Clamp(Options.Int("guiTheme", 0), 0, ThemeFiles.Length - 1);
-            if (i == 0) return;
-            if (themeTextures[i] == null) themeTextures[i] = GameMenu.LoadGui(ThemeFiles[i]);
-            if (themeTextures[i] != null) GuiBatch.DrawTexture(panel, themeTextures[i]);
         }
 
         public float AbilitySwitchTime()
@@ -942,18 +928,19 @@ namespace ExaltedSanctum.Game
             if (forgeOpen) { forgeOpen = false; return true; }
             if (enchantOpen) { enchantOpen = false; return true; }
             if (membersOpen) { membersOpen = boardEditing = false; return true; }
-            bool was = attrWindow || exaltWindow || petOverview; attrWindow = exaltWindow = petOverview = false; return was;
+            bool was = attrWindow || exaltWindow || petOverview || missionsWindow; attrWindow = exaltWindow = petOverview = missionsWindow = false; return was;
         }
 
         private void CloseWindowOnOutsideClick(Vector2 mouse, Event e)
         {
-            bool open = attrWindow || exaltWindow || petOverview;
+            bool open = attrWindow || exaltWindow || petOverview || missionsWindow;
             KeyboardMouseInput.WindowOpen = open;
             if (!open || e.type != EventType.MouseDown || e.button != 0) return;
             if ((attrWindow || exaltWindow) && mouse.x < 0 && mouse.x > AttrWindow.x) return;
             if (petOverview && PetOverviewRect.Contains(mouse)) return;
-            for (int i = 0; i < 3; i++) if (new Rect(NavX[i], NavY, 22f, 22f).Contains(mouse)) return;
-            attrWindow = exaltWindow = petOverview = false;
+            if (missionsWindow && MissionsWindow.Contains(mouse)) return;
+            for (int i = 0; i < 4; i++) if (new Rect(NavX[i], NavY, 22f, 22f).Contains(mouse)) return;
+            attrWindow = exaltWindow = petOverview = missionsWindow = false;
         }
 
         public void ToggleAttributes() { attrWindow = !attrWindow; if (attrWindow) exaltWindow = petOverview = false; }
@@ -979,12 +966,6 @@ namespace ExaltedSanctum.Game
             PlainLabel(new Rect(box.x + 8, box.y, box.width - 8, box.height), label, style, Color.white);
         }
 
-        private void DrawBox(Rect r)
-        {
-            Fill(new Rect(r.x - 1, r.y - 1, r.width + 2, r.height + 2), new Color(0.55f, 0.55f, 0.55f));
-            Fill(r, new Color(0.13f, 0.13f, 0.13f, 0.97f));
-        }
-
         public bool CanInteract { get { return interactive != null && interactive.Info != null; } }
 
         public void Interact()
@@ -1003,8 +984,6 @@ namespace ExaltedSanctum.Game
             else if (o.Info.Class == "InteractiveInfoObject") OpenInfoObjectPopup(o);
             else interactKeyFrame = Time.frameCount;
         }
-
-        public bool AtMarketplace { get { return interactive != null && interactive.Info != null && interactive.Info.Class == "MarketplaceGround"; } }
 
         private bool MeetsRank(WorldObject o) { return IsStaff || Stat(host.Me, StatsType.Stars) >= Stat(o, StatsType.SellableRankRequirement); }
 
@@ -1196,6 +1175,7 @@ namespace ExaltedSanctum.Game
             if (exaltWindow && !VaultOpen) DrawExaltWindow(me, mouse, e, text);
             if (petOverview && !VaultOpen) DrawPetOverview(me, mouse, e);
             if (marketOpen) DrawMarketWindow(me, mouse, e);
+            DrawMissionsWindow(mouse, e);
             HandleDrag(me, myPos, e, mouse);
             if (VaultOpen && VaultWindow.Contains(mouse)) KeyboardMouseInput.Dragging = true;
             if (PotionOpen && PotionWindow.Contains(mouse)) KeyboardMouseInput.Dragging = true;
@@ -1220,6 +1200,7 @@ namespace ExaltedSanctum.Game
                 else if (hoverIcon == "stats" && !attrWindow) DrawAttributesBox(me, text);
                 else if (hoverIcon == "exaltation" && !exaltWindow) DrawExaltBox(me);
                 else if (hoverIcon == "pet" && !petOverview) DrawPetBox(me, text);
+                else if (hoverIcon == "missions" && !missionsWindow) DrawMissionsBox();
                 else if (hoverIcon == "combat") DrawCombatBox(me);
                 else if (hoverIcon == "boost") DrawBoostBox(me, mouse);
                 else if (PetPortraitHovered(mouse)) DrawPetHoverCard(interactive, mouse);
@@ -1277,4 +1258,4 @@ namespace ExaltedSanctum.Game
         public void Reset() { spent.Clear(); server = -1; }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

@@ -103,7 +103,7 @@ namespace ExaltedSanctum.Game
             c.Add(K("Show Social Panel", Act.ShowFriendList));
             c.Add(K("Scroll Chat Up", Act.ScrollChatUp)); c.Add(K("Scroll Chat Down", Act.ScrollChatDown));
             c.Add(K("Emote Wheel", Act.EmoteWheel));
-            c.Add(Lacking(K("Peek Current Missions", Act.PeekMissions)));
+            c.Add(K("Peek Current Missions", Act.PeekMissions));
             c.Add(K("Party Finder Popup", Act.PartyFinder));
             c.Add(K("Begin Party Chat", Act.PartyChat));
             c.Add(Lacking(C("Minimized Chat Height", "chatViewportSize", new[] { "Min", "Default", "Max" }, 1)));
@@ -218,4 +218,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

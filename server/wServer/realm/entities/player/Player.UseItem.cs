@@ -14,8 +14,6 @@ namespace wServer.realm.entities
             this.AOE(range, true, player =>
             {
                 var plr = (player as Player);
-                if (PvP && (plr.Team == 0 || plr.Team != Team) && plr != this)
-                    return;
                 plr.ApplyConditionEffect(NegativeEffs);
             });
         }
@@ -289,8 +287,6 @@ namespace wServer.realm.entities
 
         private static void ActivateHealHp(Player player, Player healer, int amount, List<Packet> pkts)
         {
-            if (healer.PvP && (healer.Team == 0 || player.Team != healer.Team) && player != healer)
-                return;
             if (!player.CanBeHealed)
                 return;
             amount = player.DungeonHeal(amount);
@@ -332,8 +328,6 @@ namespace wServer.realm.entities
 
         private static void ActivateHealMp(Player player, Player healer, int amount, List<Packet> pkts)
         {
-            if (healer.PvP && (healer.Team == 0 || player.Team != healer.Team) && player != healer)
-                return;
             if (!player.CanGainMp)
                 return;
             if (player.ShurikenStopsGenericMana)
@@ -720,8 +714,6 @@ namespace wServer.realm.entities
                             this.AOE(eff.Range, true, player =>
                             {
                                 var plr = (player as Player);
-                                if (PvP && (plr.Team == 0 || plr.Team != Team) && plr != this)
-                                    return;
                                 plr.AddTimedBoost(item.ObjectType, eff.Channel, idx, s, eff.DurationMS);
                             });
                             BroadcastSync(new ShowEffectPacket
@@ -753,9 +745,6 @@ namespace wServer.realm.entities
                         {
                             this.AOE(eff.Range, true, player =>
                             {
-                                var plr = (player as Player);
-                                if (PvP && (plr.Team == 0 || plr.Team != Team) && plr != this)
-                                    return;
                                 player.ApplyConditionEffect(new ConditionEffect
                                 {
                                     Effect = eff.ConditionEffect.Value,
@@ -827,21 +816,20 @@ namespace wServer.realm.entities
                             ServerTeleport(target.X, target.Y);
                             foreach (Player i in Owner.Players.Values)
                                 if (this.Dist(i) < 25)
-                                    if ((PvP && i.Team != 0 && i.Team == Team) || !PvP)
-                                        i.Client.SendPackets(new Packet[]
+                                    i.Client.SendPackets(new Packet[]
+                                    {
+                                    new ShowEffectPacket
+                                    {
+                                        EffectType = EffectType.Teleport,
+                                        TargetId = Id,
+                                        PosA = new Position
                                         {
-                                        new ShowEffectPacket
-                                        {
-                                            EffectType = EffectType.Teleport,
-                                            TargetId = Id,
-                                            PosA = new Position
-                                            {
-                                                X = X,
-                                                Y = Y
-                                            },
-                                            Color = new ARGB(0xFFFFFFFF)
-                                        }
-                                        });
+                                            X = X,
+                                            Y = Y
+                                        },
+                                        Color = new ARGB(0xFFFFFFFF)
+                                    }
+                                    });
                         }
                         break;
                     case ActivateEffects.VampireBlast:
@@ -903,55 +891,6 @@ namespace wServer.realm.entities
                                     Text = "Stasis"
                                 });
                             });
-                            if (PvP)
-                            {
-                                Owner.AOE(target, 3, true, enemy =>
-                                {
-                                    var plr = (enemy as Player);
-                                    if (!plr.PvP || (plr.PvP && plr.Team != 0 && plr.Team == Team) || plr == this)
-                                        return;
-                                    if (enemy.HasConditionEffect(ConditionEffects.StasisImmune))
-                                    {
-                                        pkts.Add(new NotificationPacket
-                                        {
-                                            ObjectId = enemy.Id,
-                                            Color = new ARGB(0xff00ff00),
-                                            Text = "Immune"
-                                        });
-                                    }
-                                    else if (!enemy.HasConditionEffect(ConditionEffects.Stasis))
-                                    {
-                                        if (enemy is Player && Owner.PvP)
-                                        {
-                                            if (enemy.Id == Id)
-                                                return;
-                                            enemy.ApplyConditionEffect(
-                                                new ConditionEffect
-                                                {
-                                                    Effect = ConditionEffectIndex.Stasis,
-                                                    DurationMS = eff.DurationMS
-                                                },
-                                                new ConditionEffect
-                                                {
-                                                    Effect = ConditionEffectIndex.Confused,
-                                                    DurationMS = eff.DurationMS
-                                                }
-                                                );
-                                        }
-                                        Owner.Timers.Add(new WorldTimer(eff.DurationMS, (world, t) => enemy.ApplyConditionEffect(new ConditionEffect
-                                        {
-                                            Effect = ConditionEffectIndex.StasisImmune,
-                                            DurationMS = 3000
-                                        })));
-                                        pkts.Add(new NotificationPacket
-                                        {
-                                            ObjectId = enemy.Id,
-                                            Color = new ARGB(0xffff0000),
-                                            Text = "Stasis"
-                                        });
-                                    }
-                                });
-                            }
                             BroadcastSync(pkts, p => this.Dist(p) < 25);
                         }
                         break;
@@ -962,72 +901,7 @@ namespace wServer.realm.entities
                         break;
                     case ActivateEffects.Lightning:
                         {
-                            if (!PvP)
-                                AbilityLightning(time, eff, target);
-                            if (PvP)
-                            {
-                                Player start = null;
-                                double angle = Math.Atan2(target.Y - Y, target.X - X);
-                                double diff = Math.PI / 3;
-                                Owner.AOE(target, 6, true, enemy =>
-                                {
-                                    var plr = (enemy as Player);
-                                    if (!plr.PvP || (plr.PvP && plr.Team != 0 && plr.Team == Team) || plr == this)
-                                        return;
-                                    double x = Math.Atan2(enemy.Y - Y, enemy.X - X);
-                                    if (Math.Abs(angle - x) < diff)
-                                    {
-                                        start = enemy as Player;
-                                        diff = Math.Abs(angle - x);
-                                    }
-                                });
-                                if (start == null)
-                                    break;
-
-                                Player current = start;
-                                var targets = new Player[Math.Min(15, eff.MaxTargets + eff.MaxTargetsBonus)];
-                                for (int i = 0; i < targets.Length; i++)
-                                {
-                                    targets[i] = current;
-                                    var next = current.GetNearestEntity(8, true,
-                                        enemy =>
-                                            enemy is Player && enemy.Id != Id &&
-                                            Array.IndexOf(targets, enemy) == -1 &&
-                                            (enemy as Player).PvP &&
-                                            ((enemy as Player).Team == 0 || (enemy as Player).Team != Team) &&
-                                            this.Dist(enemy) <= 6) as Player;
-
-                                    if (next == null) break;
-                                    current = next;
-                                }
-
-                                var pkts = new List<Packet>();
-                                for (int i = 0; i < targets.Length; i++)
-                                {
-                                    if (targets[i] == null) break;
-                                    Entity prev = i == 0 ? this : targets[i - 1];
-                                    targets[i].Damage(eff.TotalDamage, targets[i], false, true, 0.20f);
-                                    if (eff.ConditionEffect != null)
-                                        targets[i].ApplyConditionEffect(new ConditionEffect
-                                        {
-                                            Effect = eff.ConditionEffect.Value,
-                                            DurationMS = (int)(eff.EffectDuration * 1000)
-                                        });
-                                    pkts.Add(new ShowEffectPacket
-                                    {
-                                        EffectType = EffectType.Lightning,
-                                        TargetId = prev.Id,
-                                        Color = new ARGB(0xffff0088),
-                                        PosA = new Position
-                                        {
-                                            X = targets[i].X,
-                                            Y = targets[i].Y
-                                        },
-                                        PosB = new Position { X = 350 }
-                                    });
-                                }
-                                BroadcastSync(pkts, p => this.Dist(p) < 25);
-                            }
+                            AbilityLightning(time, eff, target);
                         }
                         break;
                     case ActivateEffects.PoisonGrenade:
@@ -1429,4 +1303,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

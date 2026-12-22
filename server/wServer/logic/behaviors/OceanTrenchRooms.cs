@@ -45,7 +45,7 @@ namespace wServer.logic.behaviors
             public int Ms, ShotWait, RingWait, TurnedAt = -1;
             public float SpotX, SpotY;
             public double ToX = double.NaN, ToY;
-            public readonly Random Random = new Random();
+            public Random Random => wServer.logic.Behavior.Random;
         }
 
         private static readonly ConditionalWeakTable<Entity, Room> rooms = new ConditionalWeakTable<Entity, Room>();
@@ -122,4 +122,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

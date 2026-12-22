@@ -17,13 +17,6 @@ namespace server.@char
     [HttpUrlRequest("/char/list")]
     internal class list : RequestHandler
     {
-        private Lazy<List<ServerItem>> svrList;
-
-        public list()
-        {
-            svrList = new Lazy<List<ServerItem>>(GetServerList, true);
-        }
-
         private List<ClassAvailabilityItem> GetClassAvailability(Account acc, Database db)
         {
             var classes = new string[19]
@@ -125,77 +118,23 @@ namespace server.@char
             return ret;
         }
 
-        public static bool Connected(string host, int port)
-        {
-            return true;
-        }
-
-        public static double CheckUsage(string host, int port)
-        {
-            return 0;
-        }
-
-        private static int WorldPort(int i)
-        {
-            string port;
-            return Program.Settings.TryGetValue("svr" + i + "Port", out port) ? int.Parse(port) : 2050;
-        }
-
-        private List<ServerItem> GetServerList()
-        {
-            var ret = new List<ServerItem>();
-            var num = Program.Settings.GetValue<int>("svrNum");
-            for (int i = 0; i < num; i++)
-            {
-                if (Connected(Program.Settings.GetValue("svr" + i + "Adr"), WorldPort(i)))
-                {
-                    ret.Add(new ServerItem
-                    {
-                        Name = Program.Settings.GetValue("svr" + i + "Name"),
-                        Lat = 52.23,
-                        Long = 4.55,
-                        DNS = Program.Settings.GetValue("svr" + i + "Adr", "127.0.0.1"),
-                        Usage = CheckUsage(Program.Settings.GetValue("svr" + i + "Adr"), WorldPort(i)),
-                        AdminOnly = Program.Settings.GetValue<bool>("svr" + i + "Admin", "false")
-                    });
-                }
-            }
-            return ret;
-        }
-
         private List<ServerItem> GetServerList(bool isAdmin)
         {
             var ret = new List<ServerItem>();
             var num = Program.Settings.GetValue<int>("svrNum");
             for (int i = 0; i < num; i++)
             {
-                if (Connected(Program.Settings.GetValue("svr" + i + "Adr"), WorldPort(i)))
+                string adr = Program.Settings.GetValue("svr" + i + "Adr");
+                if (!isAdmin && Program.Settings.GetValue<bool>("svr" + i + "Admin", "false")) continue;
+                ret.Add(new ServerItem
                 {
-                    if (isAdmin)
-                    {
-                        ret.Add(new ServerItem
-                        {
-                            Name = Program.Settings.GetValue("svr" + i + "Name"),
-                            Lat = 52.23,
-                            Long = 4.55,
-                            DNS = Program.Settings.GetValue("svr" + i + "Adr", "127.0.0.1"),
-                            Usage = CheckUsage(Program.Settings.GetValue("svr" + i + "Adr"), WorldPort(i)),
-                            AdminOnly = Program.Settings.GetValue<bool>("svr" + i + "Admin", "true")
-                        });
-                    }
-                    if (!isAdmin && (Program.Settings.GetValue<bool>("svr" + i + "Admin", "false") == false))
-                    {
-                        ret.Add(new ServerItem
-                        {
-                            Name = Program.Settings.GetValue("svr" + i + "Name"),
-                            Lat = 52.23,
-                            Long = 4.55,
-                            DNS = Program.Settings.GetValue("svr" + i + "Adr", "127.0.0.1"),
-                            Usage = CheckUsage(Program.Settings.GetValue("svr" + i + "Adr"), WorldPort(i)),
-                            AdminOnly = Program.Settings.GetValue<bool>("svr" + i + "Admin", "false")
-                        });
-                    }
-                }
+                    Name = Program.Settings.GetValue("svr" + i + "Name"),
+                    Lat = 52.23,
+                    Long = 4.55,
+                    DNS = adr,
+                    Usage = 0,
+                    AdminOnly = Program.Settings.GetValue<bool>("svr" + i + "Admin", isAdmin ? "true" : "false")
+                });
             }
             return ret;
         }
@@ -249,4 +188,4 @@ namespace server.@char
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

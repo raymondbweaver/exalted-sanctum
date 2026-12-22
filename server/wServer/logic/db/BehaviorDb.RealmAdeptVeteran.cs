@@ -857,7 +857,7 @@ namespace wServer.logic
                     new SpawnOnDeath("Lair of Shaitan Portal", PortalHeavy),
                     new State("Idle", Roam(0.002), new PlayerWithinTransition(10, "Stream")),
                     new State("Stream",
-                        Chase(0.3, 5),
+                        Chase(0.317, 5, wander: 0.002),
                         new Shoot(15, 4, 90, 1, coolDown: 5000),
                         new Shoot(15, 1, coolDown: 1800, coolDownOffset: 1),
                         new Shoot(15, 2, 30, coolDown: 1800, coolDownOffset: 201),
@@ -1050,7 +1050,7 @@ namespace wServer.logic
                     new State("Fight",
                         new HorsemanRide("Gallop", "Trot"),
                         new NoPlayerWithinTransition(24, "Rest"),
-                        HorsemanRides("1", 0.66, "Stand 1"),
+                        HorsemanRides("1", 0.58, "Stand 1"),
                         HorsemanStand("Stand 1", "Ride 2"),
                         HorsemanRides("2", 0.33, "Stand 2"),
                         HorsemanStand("Stand 2", "Ride 3"),
@@ -1144,13 +1144,13 @@ namespace wServer.logic
                 new State(
                     new SpawnOnDeath("High Tech Terror Portal", PortalHero),
                     new State("Active",
-                        new Prioritize(new StayBack(0.4, 7.5), new Orbit(0.25, 7.5, 14), Home(0.2), new Wander(0.2)),
+                        new Prioritize(new StayBack(0.497, 7.5), new Orbit(0.497, 7.5, 14), Home(0.2), new Swirl(0.083, 0.38, targeted: false)),
                         new Shoot(15, 3, 12, 3, coolDown: 1000),
                         new Shoot(15, 3, 10, 2, coolDown: 1000, coolDownOffset: 500),
                         new TimedTransition(6000, "Idle")
                         ),
                     new State("Idle",
-                        new Swirl(0.3, 2, targeted: false),
+                        new Swirl(0.083, 0.38, targeted: false),
                         new Shoot(15, 4, 8, 0, fixedAngle: 45, coolDown: 9999),
                         new Shoot(15, 4, 8, 0, fixedAngle: 135, coolDown: 9999),
                         new Shoot(15, 4, 8, 0, fixedAngle: 225, coolDown: 9999),
@@ -1549,7 +1549,7 @@ namespace wServer.logic
             .Init("Floral Rhino",
                 new State(
                     new SpawnOnDeath("Secluded Thicket Portal", PortalMinion),
-                    new Prioritize(new Charge(0.587, 10, new Cooldown(1800, 800)), new Follow(0.227, 10, 3, skip: 0.1), Home(0.2), new Wander(0.2)),
+                    new Prioritize(new Charge(0.587, 10, new Cooldown(1800, 800)), new Follow(0.227, 10, 3, 1000, 1, skip: 0.1), Home(0.2), new Wander(0.047)),
                     new ShootSpots(9, 0, new[] { new[] { 0.0, 0, 0 }, new[] { 1.0, 1, 0 }, new[] { 1.0, -1, 0 } }, 606)
                     ),
                 VeteranLoot("Pollen Incendiary", "Potion of Life", "Potion of Speed", "Potion of Vitality")
@@ -1595,7 +1595,7 @@ namespace wServer.logic
             .Init("New Great Owl",
                 new State(
                     new State("Talons",
-                        KeepAway(0.407, 4.5),
+                        KeepAway(0.407, 4.5, 0.047),
                         new Shoot(9, 1, projectileIndex: 0, coolDown: 200),
                         new HpLessTransition(0.5, "Cycle")
                         ),
@@ -1612,10 +1612,10 @@ namespace wServer.logic
                             new Shoot(10, 2, 0, 5, coolDownOffset: 600, coolDown: 10000),
                             new Shoot(10, 2, 0, 6, coolDownOffset: 800, coolDown: 10000),
                             new Shoot(10, 2, 0, 7, coolDownOffset: 1000, coolDown: 10000),
-                            new TimedTransition(2820, "Stream")
+                            new TimedTransition(2000, "Stream")
                             ),
                         new State("Stream",
-                            KeepAway(0.407, 4.5),
+                            KeepAway(0.407, 4.5, 0.047),
                             new Shoot(9, 1, projectileIndex: 0, coolDown: 200),
                             new TimedTransition(4000, "Flee")
                             )
@@ -1754,4 +1754,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

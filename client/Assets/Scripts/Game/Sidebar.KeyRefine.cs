@@ -139,8 +139,8 @@ namespace ExaltedSanctum.Game
         }
 
         private static Rect RefineCloseRect(Rect r) { return new Rect(r.xMax - 22f - 13.7f, r.y + 22f - 15f, 27.33f, 30f); }
-        private static Rect RefineUpgradeRect(Rect r) { return new Rect(r.x + 179f - 87f, r.y + 336f, 174f, 33f); }
-        private static Rect RefineRerollRect(Rect r) { return new Rect(r.x + 474f - 81.5f, r.y + 415f, 163f, 29f); }
+        private static Rect RefineUpgradeRect(Rect r) { return new Rect(r.x + 179f - 87.5f, r.y + 352.5f - 17.96f, 175f, 35.92f); }
+        private static Rect RefineRerollRect(Rect r) { return new Rect(r.x + 476f - 82f, r.y + 431.2f - 16f, 164f, 32f); }
         private static Rect RefineConfirmPrice(Rect box) { return new Rect(box.center.x - 76f, box.yMax - 32f - 16f, 152f, 32f); }
         private static Rect RefineConfirmClose(Rect box) { return new Rect(box.xMax - 22f - 13.7f, box.y + 22f - 15f, 27.33f, 30f); }
 
@@ -236,13 +236,13 @@ namespace ExaltedSanctum.Game
 
         private static bool RefineButton(Rect b, string label, int price, bool enabled)
         {
-            bool hit = MenuUi.Button(b, "", "button_buy", 18f, enabled);
+            bool hit = MenuUi.Button(b, "", "button_buy", 22f, enabled);
             var tint = enabled ? Color.white : new Color(1f, 1f, 1f, 0.5f);
-            MenuUi.Text(new Rect(b.x + 10f, b.y - 1f, b.width - 20f, b.height), label, 18f, tint);
+            MenuUi.Text(new Rect(b.x + 6f, b.y, b.width - 12f, b.height), label, 22f, tint);
             string ps = price.ToString();
-            float pw = MenuUi.TextWidth(ps, 18f);
-            MenuUi.Text(new Rect(b.xMax - 34f - pw, b.y - 1f, pw + 2f, b.height), ps, 18f, tint);
-            ForgeImage(new Rect(b.xMax - 30f, b.center.y - 10f, 20f, 20f), "gold_icon", tint);
+            float pw = MenuUi.TextWidth(ps, 22f);
+            MenuUi.Text(new Rect(b.xMax - 26f - pw, b.y, pw + 2f, b.height), ps, 22f, tint);
+            ForgeImage(new Rect(b.xMax - 26f, b.center.y - 12f - 2f, 24f, 24f), "gold_icon", tint);
             return hit;
         }
 
@@ -387,4 +387,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

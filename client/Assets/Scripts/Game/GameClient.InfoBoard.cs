@@ -35,7 +35,7 @@ namespace ExaltedSanctum.Game
         private void DrawInfoBoard()
         {
             float W = MenuUi.W, H = MenuUi.H;
-            MenuUi.Fill(new Rect(0, 0, W, H), new Color32(0x2D, 0x2D, 0x2D, 255));
+            FullScreenPanel.Menu(new Rect(0, 0, W, H));
             MenuUi.Sliced(new Rect(24f - 16f, 10f, 32f, H - 20f), "fullscreen_deco");
             MenuUi.Sliced(new Rect(W - 24f - 16f, 10f, 32f, H - 20f), "fullscreen_deco", null, true);
             MenuUi.Text(new Rect(80f, 41f - 17f, 600f, 34f), "Information Board", 40f, Color.white);
@@ -105,4 +105,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

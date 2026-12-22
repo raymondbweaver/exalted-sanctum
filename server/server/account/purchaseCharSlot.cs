@@ -17,7 +17,7 @@ namespace server.account
             byte[] status = Encoding.UTF8.GetBytes("<Error>Internal Error</Error>");
             using (var db = new Database(Program.Settings.GetValue("conn")))
             {
-                Account acc = ResolveAccount(db);
+                Account acc = ResolveAccountRow(db);
                 if (acc == null)
                 {
                     status = Encoding.UTF8.GetBytes("<Error>Account credentials not valid</Error>");
@@ -64,4 +64,4 @@ namespace server.account
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

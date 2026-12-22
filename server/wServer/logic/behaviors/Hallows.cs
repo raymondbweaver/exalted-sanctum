@@ -13,7 +13,7 @@ namespace wServer.logic.behaviors
         private readonly string gallop, trot;
 
         public HorsemanRide(string gallop, string trot, double centerDistance = 13.4, double turn = 36, double minRadius = 5.4,
-            double maxRadius = 6.4, double minSpeed = 8.1, double maxSpeed = 10.6, double trotFactor = 0.56, int stillMs = 1000)
+            double maxRadius = 6.4, double minSpeed = 6.7, double maxSpeed = 10.6, double trotFactor = 0.56, int stillMs = 1000)
         {
             this.gallop = gallop;
             this.trot = trot;
@@ -124,4 +124,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

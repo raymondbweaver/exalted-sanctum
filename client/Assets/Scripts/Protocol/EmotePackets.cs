@@ -4,7 +4,6 @@ namespace ExaltedSanctum.Protocol
     {
         public const int Presets = 8, Size = 8;
         public const int SayGapMs = 1400;
-        public const int ServerGapMs = 1000;
         public const byte Say = 0, Save = 1, Buy = 2;
         public const string CooldownText = "You cannot do that again for {0} seconds";
     }
@@ -53,4 +52,4 @@ namespace ExaltedSanctum.Protocol
         public override void Read(PacketReader r) { ObjectId = r.ReadInt32(); Type = r.ReadInt32(); }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

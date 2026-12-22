@@ -110,28 +110,6 @@
                 "facing": "right"
         },
         {
-                "name": "lofiInterface",
-                "file": "lofiInterfaceEmbed_.png",
-                "mask": null,
-                "cellW": 8,
-                "cellH": 8,
-                "kind": "static",
-                "sheetW": 0,
-                "sheetH": 0,
-                "facing": "right"
-        },
-        {
-                "name": "redLootBag",
-                "file": "redLootBagEmbed_.png",
-                "mask": null,
-                "cellW": 8,
-                "cellH": 8,
-                "kind": "static",
-                "sheetW": 0,
-                "sheetH": 0,
-                "facing": "right"
-        },
-        {
                 "name": "lofiInterfaceBig",
                 "file": "lofiInterfaceBigEmbed_.png",
                 "mask": null,
@@ -225,17 +203,6 @@
                 "mask": null,
                 "cellW": 16,
                 "cellH": 16,
-                "kind": "static",
-                "sheetW": 0,
-                "sheetH": 0,
-                "facing": "right"
-        },
-        {
-                "name": "lofiObj40x40",
-                "file": "lofiObj40x40Embed_.png",
-                "mask": null,
-                "cellW": 40,
-                "cellH": 40,
                 "kind": "static",
                 "sheetW": 0,
                 "sheetH": 0,
@@ -341,143 +308,11 @@
                 "facing": "right"
         },
         {
-                "name": "inner_mask",
-                "file": "innerMaskEmbed_.png",
-                "mask": null,
-                "cellW": 4,
-                "cellH": 4,
-                "kind": "static",
-                "sheetW": 0,
-                "sheetH": 0,
-                "facing": "right"
-        },
-        {
-                "name": "sides_mask",
-                "file": "sidesMaskEmbed_.png",
-                "mask": null,
-                "cellW": 4,
-                "cellH": 4,
-                "kind": "static",
-                "sheetW": 0,
-                "sheetH": 0,
-                "facing": "right"
-        },
-        {
-                "name": "outer_mask",
-                "file": "outerMaskEmbed_.png",
-                "mask": null,
-                "cellW": 4,
-                "cellH": 4,
-                "kind": "static",
-                "sheetW": 0,
-                "sheetH": 0,
-                "facing": "right"
-        },
-        {
-                "name": "innerP1_mask",
-                "file": "innerP1MaskEmbed_.png",
-                "mask": null,
-                "cellW": 4,
-                "cellH": 4,
-                "kind": "static",
-                "sheetW": 0,
-                "sheetH": 0,
-                "facing": "right"
-        },
-        {
-                "name": "innerP2_mask",
-                "file": "innerP2MaskEmbed_.png",
-                "mask": null,
-                "cellW": 4,
-                "cellH": 4,
-                "kind": "static",
-                "sheetW": 0,
-                "sheetH": 0,
-                "facing": "right"
-        },
-        {
                 "name": "extraEnvironment",
                 "file": "extraEnvironmentEmbed_.png",
                 "mask": null,
                 "cellW": 8,
                 "cellH": 8,
-                "kind": "static",
-                "sheetW": 0,
-                "sheetH": 0,
-                "facing": "right"
-        },
-        {
-                "name": "portals8x8",
-                "file": "portals8x8Embed_.png",
-                "mask": null,
-                "cellW": 8,
-                "cellH": 8,
-                "kind": "static",
-                "sheetW": 0,
-                "sheetH": 0,
-                "facing": "right"
-        },
-        {
-                "name": "essences",
-                "file": "essencesEmbed_.png",
-                "mask": null,
-                "cellW": 8,
-                "cellH": 8,
-                "kind": "static",
-                "sheetW": 0,
-                "sheetH": 0,
-                "facing": "right"
-        },
-        {
-                "name": "HalloweenEffects16x16",
-                "file": "HalloweenEffects16x16Embed_.png",
-                "mask": null,
-                "cellW": 16,
-                "cellH": 16,
-                "kind": "static",
-                "sheetW": 0,
-                "sheetH": 0,
-                "facing": "right"
-        },
-        {
-                "name": "customEffects16x16",
-                "file": "customEffects16x16Embed_.png",
-                "mask": null,
-                "cellW": 16,
-                "cellH": 16,
-                "kind": "static",
-                "sheetW": 0,
-                "sheetH": 0,
-                "facing": "right"
-        },
-        {
-                "name": "customEffects8x8",
-                "file": "customEffects8x8Embed_.png",
-                "mask": null,
-                "cellW": 8,
-                "cellH": 8,
-                "kind": "static",
-                "sheetW": 0,
-                "sheetH": 0,
-                "facing": "right"
-        },
-        {
-                "name": "animatedWeapoTest",
-                "file": "animatedWeapoTestEmbed_.png",
-                "mask": null,
-                "cellW": 8,
-                "cellH": 8,
-                "kind": "static",
-                "sheetW": 0,
-                "sheetH": 0,
-                "facing": "right"
-        },
-        {
-                "name": "cursorsEmbed",
-                "file": "cursorsEmbed_.png",
-                "mask": null,
-                "cellW": 32,
-                "cellH": 32,
                 "kind": "static",
                 "sheetW": 0,
                 "sheetH": 0,
@@ -504,17 +339,6 @@
                 "sheetW": 56,
                 "sheetH": 8,
                 "facing": "down"
-        },
-        {
-                "name": "chars8x8rLow1",
-                "file": "chars8x8rLow1Embed_.png",
-                "mask": null,
-                "cellW": 8,
-                "cellH": 8,
-                "kind": "char",
-                "sheetW": 56,
-                "sheetH": 8,
-                "facing": "right"
         },
         {
                 "name": "chars8x8rLow2",
@@ -691,28 +515,6 @@
                 "sheetW": 112,
                 "sheetH": 16,
                 "facing": "right"
-        },
-        {
-                "name": "chars16x16custom",
-                "file": "chars16x16customEmbed_.png",
-                "mask": null,
-                "cellW": 16,
-                "cellH": 16,
-                "kind": "char",
-                "sheetW": 112,
-                "sheetH": 16,
-                "facing": "down"
-        },
-        {
-                "name": "custom16x16",
-                "file": "custom16x16Embed_.png",
-                "mask": null,
-                "cellW": 16,
-                "cellH": 16,
-                "kind": "char",
-                "sheetW": 112,
-                "sheetH": 16,
-                "facing": "down"
         },
         {
                 "name": "players",

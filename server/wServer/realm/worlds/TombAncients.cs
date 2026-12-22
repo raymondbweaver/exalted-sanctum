@@ -11,7 +11,7 @@ namespace wServer.realm.worlds
 {
     public partial class TombAncients : World
     {
-        public static readonly string[] Maps = { "wServer.realm.worlds.tomb1.jm", "wServer.realm.worlds.tomb2.jm" };
+        public static readonly string[] Maps = { "wServer.realm.worlds.tomb1.jm", "wServer.realm.worlds.tomb2.jm", "wServer.realm.worlds.tomb3.jm" };
         internal const int WakeAt = 3;
         internal static readonly string[] Order = { "Tomb Support", "Tomb Attacker", "Tomb Defender" };
         internal static readonly int[] WakeDelay = { 0, 2000, 4000 };
@@ -217,4 +217,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

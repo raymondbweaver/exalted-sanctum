@@ -171,7 +171,6 @@ namespace wServer.logic.behaviors
 
     internal static class SanctuaryShots
     {
-        [ThreadStatic] private static Random rand;
 
         public static void Fire(Entity host, ProjectileDesc desc, double angle, int count, double gap, RealmTime time)
         {
@@ -181,8 +180,7 @@ namespace wServer.logic.behaviors
         public static void Fire(Entity host, ProjectileDesc desc, Func<Position, double> angleFrom, int count, double gap, RealmTime time,
             double dx = 0, double dy = 0)
         {
-            if (rand == null) rand = new Random();
-            int dmg = Enemy.ScaleShot(host, rand.Next(desc.MinDamage, desc.MaxDamage + 1));
+            int dmg = Enemy.ScaleShot(host, wServer.logic.Behavior.Random.Next(desc.MinDamage, desc.MaxDamage + 1));
             ShotStart.Fire(host, desc, pos =>
             {
                 pos = new Position { X = pos.X + (float)dx, Y = pos.Y + (float)dy };
@@ -1078,4 +1076,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

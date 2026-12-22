@@ -5,6 +5,9 @@ namespace wServer.networking.cliPackets
     {
         public ushort ObjectType { get; set; }
         public ushort SkinType { get; set; }
+        public bool FirstFlag { get; set; }
+        public bool Seasonal { get; set; }
+        public bool Upgrades { get; set; }
 
         public override PacketID ID
         {
@@ -20,13 +23,22 @@ namespace wServer.networking.cliPackets
         {
             ObjectType = rdr.ReadUInt16();
             if (rdr.BaseStream.Length - rdr.BaseStream.Position >= 2) SkinType = rdr.ReadUInt16();
+            if (rdr.BaseStream.Length - rdr.BaseStream.Position >= 3)
+            {
+                FirstFlag = rdr.ReadBoolean();
+                Seasonal = rdr.ReadBoolean();
+                Upgrades = rdr.ReadBoolean();
+            }
         }
 
         protected override void Write(NWriter wtr)
         {
             wtr.Write(ObjectType);
             wtr.Write(SkinType);
+            wtr.Write(FirstFlag);
+            wtr.Write(Seasonal);
+            wtr.Write(Upgrades);
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

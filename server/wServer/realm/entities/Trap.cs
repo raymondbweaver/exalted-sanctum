@@ -55,14 +55,6 @@ namespace wServer.realm.entities
             if (t >= eff.ArmTimeMS)
             {
                 bool monsterNearby = false;
-                if (player.PvP)
-                    this.AOE(trigger, true, enemy =>
-                    {
-                        var plr = (enemy as Player);
-                        if (!plr.PvP || (plr.PvP && plr.Team != 0 && plr.Team == player.Team) || plr == player)
-                            return;
-                        monsterNearby = true;
-                    });
                 this.AOE(trigger, false, enemy => monsterNearby = true);
                 if (monsterNearby && !HasConditionEffect(ConditionEffects.Invincible))
                 {
@@ -94,18 +86,6 @@ namespace wServer.realm.entities
                     new ConditionEffect { Effect = effect.Value, DurationMS = (int)(eff.EffectDuration * 1000) }
                 });
             });
-            if (player.PvP)
-            {
-                this.AOE(radius, true, enemy =>
-                {
-                    var plr = (enemy as Player);
-                    if (!plr.PvP || (plr.PvP && plr.Team != 0 && plr.Team == player.Team) || plr == player)
-                        return;
-                    plr.Damage(eff.TotalDamage, plr, false, true, 0.20f);
-                    if (effect != null)
-                        plr.ApplyConditionEffect(new ConditionEffect { Effect = effect.Value, DurationMS = (int)(eff.EffectDuration * 1000) });
-                });
-            }
             if (eff.BombDamage > 0 && eff.BombCount > 0 && near.Count > 0)
             {
                 var world = Owner;
@@ -155,4 +135,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

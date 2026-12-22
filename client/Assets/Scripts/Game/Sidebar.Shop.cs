@@ -143,7 +143,7 @@ namespace ExaltedSanctum.Game
         private void DrawShopWindow(WorldObject me, Event e)
         {
             float W = MenuUi.W, H = MenuUi.H;
-            MenuUi.Fill(new Rect(0, 0, W, H), new Color32(0x1C, 0x1C, 0x1C, 255));
+            FullScreenPanel.Menu(new Rect(0, 0, W, H));
             ForgeSliced(new Rect(24f - 16f, 10f, 32f, H - 20f), "fullscreen_deco");
             ForgeSliced(new Rect(W - 24f - 16f, 10f, 32f, H - 20f), "fullscreen_deco", null, true);
             MenuUi.Text(new Rect(40f, 41f - 17f, 300f, 34f), ShopRules.Title, 40f, Color.white);
@@ -738,7 +738,6 @@ namespace ExaltedSanctum.Game
         private float ShopOpeningTime { get { return Time.unscaledTime - shopOpeningAt; } }
         private bool ShopOpeningDone { get { return ShopOpeningTime >= ShopFlyEnd; } }
 
-        private static Rect ShopOpeningBuy { get { return new Rect(MenuUi.W / 2f - 30f, 520f - 16f, 100f, 32f); } }
         private static Rect ShopOpeningCounter { get { return new Rect(MenuUi.W / 2f - 120f, 520f - 20f, 180f, 40f); } }
         private static Rect ShopOpeningClose { get { return new Rect(MenuUi.W / 2f + 80f, 520f - 16f, 100f, 32f); } }
 
@@ -747,8 +746,12 @@ namespace ExaltedSanctum.Game
             var o = shopOpening;
             float W = MenuUi.W, t = ShopOpeningTime;
             MenuUi.Fill(new Rect(0f, 0f, W, MenuUi.H), new Color32(0x0C, 0x0C, 0x0E, 255));
-            MenuUi.Text(new Rect(0f, 53f - 18f, W, 36f), o.Name, 32f, Color.white, TextAnchor.MiddleCenter);
-            if (!ShopOpeningDone) MenuUi.Text(new Rect(0f, 75f - 10f, W, 20f), shopOpeningQty + "x", 18f, ShopPityGold, TextAnchor.MiddleCenter);
+            ForgeSliced(new Rect(24f - 16f, 10f, 32f, MenuUi.H - 20f), "fullscreen_deco");
+            ForgeSliced(new Rect(W - 24f - 16f, 10f, 32f, MenuUi.H - 20f), "fullscreen_deco", null, true);
+            float titleSize = 40f;
+            while (titleSize > 18f && MenuUi.TextWidth(o.Name, titleSize) > 640f) titleSize -= 1f;
+            MenuUi.Text(new Rect(0f, 50f, W, 40f), o.Name, titleSize, Color.white, TextAnchor.MiddleCenter);
+            if (!ShopOpeningDone) MenuUi.Text(new Rect(0f, 82f, W, 32f), shopOpeningQty + "x", 32f, new Color32(0xFF, 0xC0, 0x00, 255), TextAnchor.MiddleCenter);
             var won = shopWon.GroupBy(x => x).Select(g => new KeyValuePair<int, int>(g.Key, g.Count())).ToList();
             var centre = new Vector2(W / 2f, 300f);
             if (t < ShopOpenEnd)
@@ -824,4 +827,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

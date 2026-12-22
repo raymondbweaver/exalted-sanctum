@@ -10,7 +10,7 @@ namespace server.friends
         {
             using (var db = new Database(Program.Settings.GetValue("conn")))
             {
-                var acc = ResolveAccount(db);
+                var acc = ResolveAccountRow(db);
                 if (acc == null) { WriteError("Account credentials not valid"); return; }
                 Write(db.HttpFriendList(acc.AccountId));
             }
@@ -24,7 +24,7 @@ namespace server.friends
         {
             using (var db = new Database(Program.Settings.GetValue("conn")))
             {
-                var acc = ResolveAccount(db);
+                var acc = ResolveAccountRow(db);
                 if (acc == null) { WriteError("Account credentials not valid"); return; }
                 Write(db.HttpFriendRequests(acc.AccountId));
             }
@@ -41,7 +41,7 @@ namespace server.friends
             if (target.Length == 0 || target.Length > 20) { WriteError(Database.FriendNotFound); return; }
             using (var db = new Database(Program.Settings.GetValue("conn")))
             {
-                var acc = ResolveAccount(db);
+                var acc = ResolveAccountRow(db);
                 if (acc == null) { WriteError("Account credentials not valid"); return; }
                 string error = Act(db, acc, target);
                 if (error != null) WriteError(error);
@@ -86,4 +86,4 @@ namespace server.friends
         protected override string Act(Database db, Account acc, string targetName) { return db.RemoveFriend(acc, targetName); }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

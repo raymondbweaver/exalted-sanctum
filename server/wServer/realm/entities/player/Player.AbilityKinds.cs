@@ -69,7 +69,7 @@ namespace wServer.realm.entities
                     this.AOE(eff.Range, true, e =>
                     {
                         var plr = e as Player;
-                        if (plr == null || (PvP && (plr.Team == 0 || plr.Team != Team) && plr != this)) return;
+                        if (plr == null) return;
                         plr.ApplyConditionEffect(new ConditionEffect { Effect = eff.Condition.Value, DurationMS = eff.DurationMS });
                     });
                     Blast(Id, eff.Range, eff.Color ?? 0xffffff);
@@ -99,7 +99,7 @@ namespace wServer.realm.entities
                 this.AOE(range, true, e =>
                 {
                     var plr = e as Player;
-                    if (plr != null && !(PvP && (plr.Team == 0 || plr.Team != Team) && plr != this)) targets.Add(plr);
+                    if (plr != null) targets.Add(plr);
                 });
             foreach (var plr in targets)
             {
@@ -225,7 +225,7 @@ namespace wServer.realm.entities
             this.AOE(range, true, e =>
             {
                 var plr = e as Player;
-                if (plr == null || (PvP && (plr.Team == 0 || plr.Team != Team) && plr != this)) return;
+                if (plr == null) return;
                 if (condition != null) plr.ApplyConditionEffect(new ConditionEffect { Effect = condition.Value, DurationMS = 0 });
                 else plr.ApplyConditionEffect(NegativeEffs);
             });
@@ -241,7 +241,7 @@ namespace wServer.realm.entities
                 this.AOE(radius, true, e =>
                 {
                     var plr = e as Player;
-                    if (plr != null && !(PvP && (plr.Team == 0 || plr.Team != Team) && plr != this)) targets.Add(plr);
+                    if (plr != null) targets.Add(plr);
                 });
             foreach (var plr in targets) plr.SetRangeBoost(speed, life, durationMS);
             Blast(Id, Math.Max(1, radius), color ?? DefaultColor);
@@ -285,7 +285,7 @@ namespace wServer.realm.entities
                             return;
                         }
                         var plr = e as Player;
-                        if (plr == null || (PvP && (plr.Team == 0 || plr.Team != Team) && plr != this)) return;
+                        if (plr == null) return;
                         plr.ApplyConditionEffect(cond);
                     });
                 if (range >= 1)
@@ -316,4 +316,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

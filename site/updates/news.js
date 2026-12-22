@@ -6,7 +6,7 @@
 
   function pageFromHash() {
     var m = /page=(\d+)/.exec(location.hash);
-    return m ? Math.max(1, parseInt(m[1], 10)) : 1;
+    return m ? Math.max(1, Number.parseInt(m[1], 10)) : 1;
   }
 
   function safeLink(link) {
@@ -143,4 +143,4 @@
     return load();
   }).catch(function () { return load(); });
 })();
-// Last modified by raymond at 7:05 PM EST December 17th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

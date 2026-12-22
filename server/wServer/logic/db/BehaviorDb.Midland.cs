@@ -310,8 +310,8 @@ namespace wServer.logic
                     new State("circle",
                         new Prioritize(
                             new StayAbove(0.4, 60),
-                            new Follow(4, 11, 3.5, 1000, 5000),
-                            new Orbit(1.9, 3.5, 12),
+                            new Follow(1.488, 11, 3.5, 1000, 5000),
+                            new Orbit(0.948, 3.5, 12),
                             new Wander(0.23)
                             ),
                         new Shoot(4, predictive: 0.1, coolDown: 500),
@@ -320,7 +320,7 @@ namespace wServer.logic
                     new State("dart_away",
                         new Prioritize(
                             new StayAbove(0.4, 60),
-                            new StayBack(2, 5),
+                            new StayBack(1.128, 5),
                             new Wander(0.23)
                             ),
                         new Shoot(8, 5, 72, fixedAngle: 20, coolDown: 100000, coolDownOffset: 800),
@@ -820,4 +820,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

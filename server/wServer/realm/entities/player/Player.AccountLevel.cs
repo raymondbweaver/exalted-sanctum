@@ -18,6 +18,27 @@ namespace wServer.realm.entities
         private void LoadAccountXp(long alxp)
         {
             AccountXp = alxp >= 0 ? alxp : Manager.GameData.AccountLevels.Threshold(AccountLevel);
+            NoteAccountXp();
+        }
+
+        private readonly List<KeyValuePair<DateTime, long>> accountXpSeen = new List<KeyValuePair<DateTime, long>>();
+        private static readonly TimeSpan AccountXpBeforeAge = TimeSpan.FromSeconds(5);
+
+        private void NoteAccountXp()
+        {
+            var now = DateTime.UtcNow;
+            accountXpSeen.Add(new KeyValuePair<DateTime, long>(now, AccountXp));
+            int old = accountXpSeen.FindLastIndex(p => p.Key <= now - AccountXpBeforeAge);
+            if (old > 0) accountXpSeen.RemoveRange(0, old);
+        }
+
+        public long AccountXpBefore()
+        {
+            if (accountXpSeen.Count == 0) return AccountXp;
+            var cut = DateTime.UtcNow - AccountXpBeforeAge;
+            long before = accountXpSeen[0].Value;
+            foreach (var p in accountXpSeen) if (p.Key <= cut) before = p.Value;
+            return before;
         }
 
         public int EarnedAccountLevel { get { return Manager.GameData.AccountLevels.LevelFor(AccountXp); } }
@@ -26,6 +47,7 @@ namespace wServer.realm.entities
         {
             AccountLevel = level;
             AccountXp = Manager.GameData.AccountLevels.Threshold(level);
+            NoteAccountXp();
             UpdateCount++;
             long alxp = AccountXp;
             Client.QueueDatabaseOperation(db => { db.SetAccountLevel(AccountId, level); db.SetAccountXp(AccountId, alxp); });
@@ -35,6 +57,7 @@ namespace wServer.realm.entities
         {
             if (amount <= 0) return;
             AccountXp += amount;
+            NoteAccountXp();
             UpdateCount++;
             long alxp = AccountXp;
             Client.QueueDatabaseOperation(db => db.SetAccountXp(AccountId, alxp));
@@ -105,4 +128,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

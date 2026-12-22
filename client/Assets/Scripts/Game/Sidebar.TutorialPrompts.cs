@@ -95,7 +95,7 @@ namespace ExaltedSanctum.Game
             return true;
         }
 
-        private static void DrawTutorialArrow(Vector2 tail, Vector2 head)
+        internal static void DrawTutorialArrow(Vector2 tail, Vector2 head)
         {
             var d = head - tail;
             float len = d.magnitude;
@@ -113,4 +113,4 @@ namespace ExaltedSanctum.Game
         private static Vector2 OnScreen(Matrix4x4 m, Vector2 v) { return new Vector2(m.m00 * v.x + m.m03, m.m11 * v.y + m.m13); }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

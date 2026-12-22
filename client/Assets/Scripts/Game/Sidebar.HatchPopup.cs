@@ -20,6 +20,7 @@ namespace ExaltedSanctum.Game
             hatchFrozenAt = -1f;
             hatchedNewSkin = !ownedSkins.Contains(p.PetSkin);
             ownedSkins.Add(p.PetSkin);
+            PetTutorialHatched();
             AudioManager.Play("button_click");
         }
 
@@ -140,4 +141,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

@@ -12,7 +12,6 @@ namespace wServer.networking.handlers
 {
     internal class InvSwapPacketHandler : PacketHandlerBase<InvSwapPacket>
     {
-        private static readonly Random invRand = new Random();
 
         public override PacketID ID
         {
@@ -310,4 +309,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:30 PM EST December 21st, 2026

@@ -1,5 +1,6 @@
-param([switch]$Force, [switch]$Full)
+param([switch]$Force, [switch]$Full, [switch]$Test)
 $ErrorActionPreference = 'Stop'
+if ($Test) { $env:EXALTEDSANCTUM_TEST_SERVER = '1' }
 $root = Split-Path $PSScriptRoot
 $env:MSBUILDDISABLENODEREUSE = '1'; $env:UseSharedCompilation = 'false'
 $s    = "$root\server"
@@ -96,4 +97,4 @@ Copy-Item "$root\VERSION" $rel -Force
 [IO.File]::WriteAllText($stampFile, $stamp)
 [IO.File]::WriteAllText($startFile, $buildStart.Ticks.ToString())
 Write-Host ("Built to $rel (servers, platform, site, maps, start.ps1 and stop.ps1) in {0:0} s{1}; {2} warnings, log: {3}" -f $sw.Elapsed.TotalSeconds, $(if ($env:EXALTEDSANCTUM_TEST_SERVER) { ', the TEST build' } else { '' }), $warnings, $log)
-# Last modified by raymond at 2:02 AM EST December 21st, 2026
+# Last modified by raymond at 3:30 PM EST December 21st, 2026
