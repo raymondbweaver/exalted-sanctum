@@ -328,9 +328,11 @@ namespace wServer.logic
                         new Shoot(8, projectileIndex: 0, predictive: 0.25, coolDown: 1000),
                         new Shoot(8, projectileIndex: 1, predictive: 0.25, coolDown: 1000),
                         new Flash(0xff484848, 0.6, 5000),
+                        new Order(15, "Goblin Rogue", "alone"),
+                        new Order(15, "Goblin Warrior", "alone"),
                         new Prioritize(
                             new StayAbove(0.4, 16),
-                            new Follow(0.317, acquireRange: 10.5, range: 4.1)
+                            new StayBack(0.317, 8)
                             )
                         ),
                     new Spawn("Goblin Rogue", 7, 1, refill: 28000),
@@ -509,4 +511,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

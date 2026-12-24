@@ -51,14 +51,6 @@ namespace wServer.logic.behaviors
 
     internal class ChambersHealthScale : Behavior
     {
-        internal const int Free = 8;
-        internal const double Share = 0.33;
-
-        internal static double Factor(int players)
-        {
-            return players <= Free ? 1 : 1 + Share * (players - Free);
-        }
-
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             var enemy = host as Enemy;
@@ -67,11 +59,7 @@ namespace wServer.logic.behaviors
             int players = Math.Max(1, host.Owner.Players.Count);
             if (state != null && (int)state == players) return;
             state = players;
-            int max = (int)Math.Round(enemy.BaseMaxHP * Factor(players));
-            if (max == enemy.MaxHP || enemy.MaxHP <= 0) return;
-            enemy.HP = (int)Math.Max(1, (long)enemy.HP * max / enemy.MaxHP);
-            enemy.MaxHP = max;
-            enemy.UpdateCount++;
+            MinionHealthScale.Scale(enemy, players, true);
         }
     }
 
@@ -352,7 +340,7 @@ namespace wServer.logic.behaviors
             {
                 var players = host.Owner.Players.Values.Where(p => p.Dist(host) < BombReach).ToList();
                 if (players.Count == 0) return;
-                var p0 = players[NestFire.Rand.Next(players.Count)];
+                var p0 = players.OrderBy(p => p.Dist(host)).First();
                 double d = Math.Sqrt((p0.X - host.X) * (p0.X - host.X) + (p0.Y - host.Y) * (p0.Y - host.Y));
                 double a = Math.Atan2(p0.Y - host.Y, p0.X - host.X);
                 foreach (double off in new[] { -36.9, 0, 36.9 })
@@ -430,4 +418,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

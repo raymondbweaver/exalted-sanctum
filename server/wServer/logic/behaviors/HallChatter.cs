@@ -16,7 +16,7 @@ namespace wServer.logic.behaviors
         private readonly float greetRange;
         private readonly int minGapMs;
 
-        private class S
+        private sealed class S
         {
             public int Left, SinceLast;
             public HashSet<int> Near = new HashSet<int>();
@@ -73,4 +73,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

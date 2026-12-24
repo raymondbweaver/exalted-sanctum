@@ -361,11 +361,21 @@ namespace wServer.logic.behaviors
     {
         private const double Reach = 4.5;
         private const int Every = 500, For = 1000;
-        private readonly ConditionEffectIndex effect;
-
-        public MarbleEyeAura(ConditionEffectIndex effect)
+        private static readonly Dictionary<string, ConditionEffectIndex> Hostile = new Dictionary<string, ConditionEffectIndex>
         {
-            this.effect = effect;
+            { "", ConditionEffectIndex.Slowed }, { "SetAlt1", ConditionEffectIndex.Weak }, { "SetAlt2", ConditionEffectIndex.Dazed },
+            { "SetAlt4", ConditionEffectIndex.Curse }, { "SetAlt5", ConditionEffectIndex.Bleeding }
+        };
+        private static readonly Dictionary<string, ConditionEffectIndex> Friendly = new Dictionary<string, ConditionEffectIndex>
+        {
+            { "", ConditionEffectIndex.Speedy }, { "SetAlt1", ConditionEffectIndex.Damaging }, { "SetAlt2", ConditionEffectIndex.Berserk },
+            { "SetAlt3", ConditionEffectIndex.Healing }
+        };
+        private readonly Dictionary<string, ConditionEffectIndex> effects;
+
+        public MarbleEyeAura(bool friendly)
+        {
+            effects = friendly ? Friendly : Hostile;
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -373,11 +383,43 @@ namespace wServer.logic.behaviors
             long next = state == null ? 0 : (long)state;
             if (time.tickTimes < next || host.Owner == null) return;
             state = time.tickTimes + Every;
+            ConditionEffectIndex effect;
+            if (!effects.TryGetValue(host.PresentationStyle ?? "", out effect)) return;
             foreach (var p in host.Owner.Players.Values)
                 if ((p.X - host.X) * (p.X - host.X) + (p.Y - host.Y) * (p.Y - host.Y) <= Reach * Reach)
                     p.ApplyConditionEffect(new ConditionEffect { Effect = effect, DurationMS = For });
         }
     }
+
+    internal class HallsPillar : Behavior
+    {
+        private const double Reach = 7;
+        private const int Every = 400;
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            long next = state == null ? 0 : (long)state;
+            if (time.tickTimes < next || host.Owner == null) return;
+            Entity target = host.GetNearestEntity(Reach, null);
+            if (target == null) return;
+            string style = host.PresentationStyle ?? "";
+            int id = style.StartsWith("SetAlt") ? int.Parse(style.Substring(6)) : 0;
+            LibraryShots.Fire(host, id, host.X, host.Y, Math.Atan2(target.Y - host.Y, target.X - host.X) * 180 / Math.PI, time, 1, 0);
+            state = next > 0 && time.tickTimes - next < Every ? next + Every : time.tickTimes + Every;
+        }
+    }
+
+    internal class ArmoredAtHalf : Behavior
+    {
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            var e = host as Enemy;
+            if (state != null || e == null || e.HP > e.MaxHP / 2) return;
+            state = true;
+            host.ApplyConditionEffect(new ConditionEffect { Effect = ConditionEffectIndex.Armored, DurationMS = -1 });
+        }
+    }
+
     internal class HallsBring : Behavior
     {
         private readonly string[] names;
@@ -459,4 +501,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

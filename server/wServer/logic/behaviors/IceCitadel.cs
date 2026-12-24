@@ -428,36 +428,28 @@ namespace wServer.logic.behaviors
         }
     }
 
-    internal class IcFlames : Behavior
+    internal class IcPillarsFall : Behavior
     {
-        private readonly int firstMs, everyMs;
-
-        public IcFlames(int firstMs, int everyMs)
-        {
-            this.firstMs = firstMs;
-            this.everyMs = everyMs;
-        }
+        internal const int WallsMs = 350, GlowsMs = 570, SecondMs = 7120;
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            state = firstMs;
+            state = 0;
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
-            int cool = (state is int ? (int)state : firstMs) - time.thisTickTimes;
-            ushort glow;
-            if (cool <= 0 && host.Owner != null && host.Manager.GameData.IdToObjectType.TryGetValue("ic boss heat glow", out glow))
+            var citadel = host.Owner as wServer.realm.worlds.IceCitadel;
+            int was = state is int ? (int)state : 0, now = was + time.thisTickTimes;
+            state = now;
+            if (citadel == null) return;
+            if (was < WallsMs && now >= WallsMs) citadel.FellPillars();
+            if (was < GlowsMs && now >= GlowsMs)
             {
-                cool += everyMs;
-                var glows = host.Owner.Enemies.Values.Where(e => e.ObjectType == glow).ToArray();
-                if (glows.Length > 0)
-                {
-                    var g = glows[Random.Next(glows.Length)];
-                    LibraryShots.Spawn(host, "ic Broken Flame", g.X, g.Y);
-                }
+                citadel.EndBlizzard();
+                LibraryShots.Spawn(host, "ic Broken Flame", 84.5f, 12.5f);
             }
-            state = cool;
+            if (was < SecondMs && now >= SecondMs) LibraryShots.Spawn(host, "ic Broken Flame", 98.8f, 25f);
         }
     }
 
@@ -486,4 +478,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

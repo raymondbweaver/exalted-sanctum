@@ -165,31 +165,7 @@
   <!--@exalt Object id="2HuntressST3" type="0x1847" from="equip" sha="24cbaf66" -->
   <!--@exalt Object id="Esben's Wedding Ring Shiny" type="0x1A07" from="equip" sha="cb437547" -->
   <!--@exalt Object id="Magical Lodestone Shiny" type="0x1A08" from="equip" sha="60e10f9c" -->
-  <Object type="0x1A2F" id="Shatters A2000">
-      <DisplayId>Conqueror's Crown</DisplayId>
-      <Class>Equipment</Class>
-      <Item />
-      <PowerLevel>1000</PowerLevel>
-      <Texture>
-        <File>ancientCityObjects8x8</File>
-        <Index>184</Index>
-      </Texture>
-      <SlotType>9</SlotType>
-      <Description>The symbol that claims absolute subservience from its beholder.</Description>
-      <ExtraTooltipData>
-        <EffectInfo description="Item is not available to players." name="Exclusive Item" />
-      </ExtraTooltipData>
-      <ActivateOnEquip amount="25" stat="MAXHP" statRelativeTo="MAXHP">IncrementStatRelative</ActivateOnEquip>
-      <ActivateOnEquip amount="25" stat="ATT" statRelativeTo="ATT">IncrementStatRelative</ActivateOnEquip>
-      <ActivateOnEquip amount="25" stat="DEX" statRelativeTo="DEX">IncrementStatRelative</ActivateOnEquip>
-      <ActivateOnEquip amount="25" stat="VIT" statRelativeTo="VIT">IncrementStatRelative</ActivateOnEquip>
-      <ActivateOnEquip amount="25" stat="WIS" statRelativeTo="WIS">IncrementStatRelative</ActivateOnEquip>
-      <OnPlayerHitActivate cooldown="999999" damageThreshold="2" duration="2" effect="Invulnerable" hpMinThresholdRelative="0.15" proc="1">ConditionEffectSelf</OnPlayerHitActivate>
-      <BagType>6</BagType>
-      <XPBonus>9</XPBonus>
-      <Soulbound />
-      <Labels>EQUIPMENT,RING,UT,TAB_UT,XPBONUS,SUPER,CROWN</Labels>
-    </Object>
+  <!--@exalt Object id="Shatters A2000" type="0x1A2F" from="equip" sha="3f8c13f8" -->
   <!--@exalt Object id="Yokai Amulet" type="0x1C20" from="equip" sha="597f33a7" -->
   <!--@exalt Object id="Fairy Ring Shiny" type="0x1C77" from="equip" sha="dd88856c" -->
   <!--@exalt Object id="Thistleleaf Necklace Shiny" type="0x1C7C" from="equip" sha="244f90fd" -->
@@ -283,39 +259,7 @@
   <!--@exalt Object id="HPriestST3" type="0x39c3" from="equip" sha="34bfb8e2" -->
   <!--@exalt Object id="HHuntressST3" type="0x39c8" from="equip" sha="4b778d5f" -->
   <!--@exalt Object id="KenseiST3" type="0x3a15" from="equip" sha="7ce2d629" -->
-  <Object type="0x3a2f" id="Nightmatter Circlet">
-      <Class>Equipment</Class>
-      <Item />
-      <PowerLevel>62</PowerLevel>
-      <Texture>
-        <File>interregnumObjects8x8</File>
-        <Index>97</Index>
-      </Texture>
-      <SlotType>9</SlotType>
-      <Description>An immaculate Nightmatter Core set in a housing that acts as a conduit granting power to its wearer, the power grows even stronger in the presence of additional nightmatter.</Description>
-      <ExtraTooltipData>
-        <EffectInfo name="" description="This item is always Divine." />
-        <EffectInfo name="Enigmatic Lifeline" description="Restores 300 HP when taking damage when below 50% HP." />
-        <EffectInfo name="Cooldown" description="180 seconds." />
-        <EffectInfo name="Mystic Restoration" description="50% on ability use to gain energized for 10 seconds." />
-        <EffectInfo name="Cooldown" description="20 seconds." />
-        <EffectInfo name="Rapid Decay" description="On ability use poison enemies within 6 tiles, inflicting 1000 damage and causing them to take 5% more damage from you for 5 seconds." />
-        <EffectInfo name="Cooldown" description="15 seconds." />
-      </ExtraTooltipData>
-      <ActivateOnEquip stat="MAXHP" amount="100">IncrementStat</ActivateOnEquip>
-      <ActivateOnEquip stat="MAXMP" amount="100">IncrementStat</ActivateOnEquip>
-      <ActivateOnEquip stat="DEX" amount="4">IncrementStat</ActivateOnEquip>
-      <ActivateOnEquip stat="ATT" amount="4">IncrementStat</ActivateOnEquip>
-      <ActivateOnEquip stat="WIS" amount="4">IncrementStat</ActivateOnEquip>
-      <ActivateOnEquip stat="VIT" amount="4">IncrementStat</ActivateOnEquip>
-      <OnPlayerHitActivate hpMinThresholdRelative="0.5" proc="1" cooldown="280" duration="5" amount="300">Heal</OnPlayerHitActivate>
-      <OnPlayerAbilityActivate proc="0.5" cooldown="20" effect="Energized" duration="10">ConditionEffectSelf</OnPlayerAbilityActivate>
-      <OnPlayerAbilityActivate color="0xff0080" cooldown="15" damageBoost="1.05" duration="5" impactDamage="0" proc="1" radius="6" scalingStat="WIS" statModDamage="0" statModDamageBoost="0.00" statModImpactDamage="0" statModRadius="0" statModScalingMin="50" targetMouse="false" throwTime="0" totalDamage="1000">PoisonGrenade</OnPlayerAbilityActivate>
-      <BagType>6</BagType>
-      <Soulbound />
-      <XPBonus>9</XPBonus>
-      <Labels>EQUIPMENT,RING,ST,TAB_ST,ST_RING,STGEN_2,POWERTIER_A,XPBONUS,AOO,LEGION_ELITE</Labels>
-      </Object>
+  <!--@exalt Object id="Nightmatter Circlet" type="0x3a2f" from="equip" sha="899e548a" -->
   <!--@exalt Object id="Vanguard's Visage Proc (Rehearsal)" type="0x3a32" from="equip" sha="eff68bbf" -->
   <!--@exalt Object id="The Forgotten Crown (Rehearsal)" type="0x3a3e" from="equip" sha="3979385b" -->
   <!--@exalt Object id="The Twilight Gemstone (Rehearsal)" type="0x3a3f" from="equip" sha="66b48c9d" -->
@@ -468,25 +412,41 @@
   <!--@exalt Object id="2HNecroST3" type="0xA541" from="equip" sha="4d4e591a" -->
   <!--@exalt Object id="2HKnightST3" type="0xA54F" from="equip" sha="608f86b8" -->
   <Object type="0xA570" id="Frosted Great Ring">
-      <DisplayId>Elderfrost Heirloom</DisplayId>
+      <DisplayId>Elderfrost Keepsake</DisplayId>
       <Class>Equipment</Class>
       <Item />
+      <Soulbound />
       <PowerLevel>68</PowerLevel>
       <Texture>
         <File>exaltLofiObj3</File>
         <Index>3176</Index>
       </Texture>
+      <Projectile>
+        <ObjectId>Elderfrost Ice</ObjectId>
+        <Speed>0</Speed>
+        <SpeedClamp>100</SpeedClamp>
+        <Acceleration>1000000</Acceleration>
+        <MinDamage>40</MinDamage>
+        <MaxDamage>40</MaxDamage>
+        <ArmorPiercing />
+        <LifetimeMS>400</LifetimeMS>
+        <Size>80</Size>
+        <DamageMultiplier duration="3" mult="1.05" />
+        <MultiHit />
+        <PassesCover />
+      </Projectile>
       <SlotType>9</SlotType>
-      <Description>This ring is not crafted, but a fossilized piece of the great frost mountains the Jotunn call home.</Description>
-      <ActivateOnEquip stat="MAXHP" amount="120">IncrementStat</ActivateOnEquip>
-      <ActivateOnEquip stat="MAXMP" amount="50">IncrementStat</ActivateOnEquip>
-      <ActivateOnEquip stat="DEX" amount="6">IncrementStat</ActivateOnEquip>
-      <ActivateOnEquip stat="WIS" amount="6">IncrementStat</ActivateOnEquip>
-      <ActivateOnEquip stat="DEF" amount="6">IncrementStat</ActivateOnEquip>
-      <BagType>4</BagType>
-      <Soulbound />
+      <Description>The gem atop this ring is actually an unmeltable chunk of ice carved from the mountainous homeland of the Jotunn.</Description>
+      <ExtraTooltipData>
+        <EffectInfo description="Fire 6 ice shards." name="On Enemy Hit" />
+        <EffectInfo description="0.8 seconds." name="Cooldown" />
+      </ExtraTooltipData>
+      <OnEnemyHitActivate ignoreOnTooltip="true" cooldown="0.8" attackType="weapon" arcGap="60" gapTiles="0" gapAngle="0" minDistance="0" maxDistance="9" proc="1" scalingStat="WIS" statModScalingMin="999" statModDamage="0" statModNumShots="0.00001" numShots="6" type="0xA570">BulletCreate</OnEnemyHitActivate>
+      <ActivateOnEquip amount="110" stat="MAXHP">IncrementStat</ActivateOnEquip>
+      <ActivateOnEquip amount="4" stat="DEX">IncrementStat</ActivateOnEquip>
+      <BagType>6</BagType>
       <XPBonus>7</XPBonus>
-      <Labels>EQUIPMENT,RING,UT,TAB_UT,POWERTIER_C,TRADEABLE,REALMWHITE,XPBONUS</Labels>
+      <Labels>JOTUNNDROP,EQUIPMENT,RING,UT,TAB_UT,POWERTIER_A,REALMWHITE,XPBONUS</Labels>
       </Object>
   <!--@exalt Object id="3OArcherST3" type="0xA607" from="equip" sha="72b9abd2" -->
   <!--@exalt Object id="RMysticST3" type="0xA978" from="equip" sha="3e86ca28" -->
@@ -521,67 +481,8 @@
   <!--@exalt Object id="Superior Mask of Cnidaria" type="0xD87E" from="equip" sha="d5d2cbf4" -->
   <!--@exalt Object id="Superior Mask of Mucus" type="0xD87F" from="equip" sha="3251c473" -->
   <!--@exalt Object id="Neo Loaded Core" type="0xdc8d" from="equip" sha="6dd15b8a" -->
-  <Object type="0xdc8e" id="Neo Entropy Reactor">
-      <DisplayId>Neo Entropy Reactor</DisplayId>
-      <Class>Equipment</Class>
-      <Item />
-      <PowerLevel>0</PowerLevel>
-      <Texture>
-        <File>alienInvasionObjects8x8</File>
-        <Index>835</Index>
-      </Texture>
-      <SlotType>9</SlotType>
-      <Description>Once pure neo energy is added in an incomprehensible reaction occurs one that approaches the limit of time and space as we know it. One could power any technology they could think of using this reactor.</Description>
-      <Sound>spell/fire_spray</Sound>
-      <ExtraTooltipData>
-        <EffectInfo name="Neo Alien Catalyst" description="Gain strength based on the amount of Neo Alien Gear you wear." />
-        <EffectInfo name="Effect" description="Restores 175 HP when taking damage when below 300 HP." />
-        <EffectInfo name="Cooldown" description="60 seconds." />
-        <EffectInfo name="" description="" />
-        <EffectInfo name="On Taking Damage" description="5% chance to trigger one of the Neo Alien Cores effects." />
-        <EffectInfo name="Cooldown" description="15 seconds." />
-      </ExtraTooltipData>
-      <OnPlayerHitActivate hpMinThreshold="300" proc="1" cooldown="60" duration="5" amount="175">Heal</OnPlayerHitActivate>
-      <OnPlayerHitActivate proc="0.05" cooldown="15" damageThreshold="0" condEffect="Paralyzed,Curse" condDuration="4" radius="5" color="0xffa500" center="player" wisMin="-1">EffectBlast</OnPlayerHitActivate>
-      <OnPlayerHitActivate proc="0.05" cooldown="15" damageThreshold="0" objectId="Neo Alien Decoy" duration="6" speed="1.10" distance="8" angleOffset="180">Decoy</OnPlayerHitActivate>
-      <OnPlayerHitActivate proc="0.05" cooldown="15" radius="5" impactDamage="1000" totalDamage="2000" duration="4.5" throwTime="0.8">PoisonGrenade</OnPlayerHitActivate>
-      <OnPlayerHitActivate proc="0.05" cooldown="15" damageThreshold="0" condEffect="Armor Broken,Exposed" condDuration="4" radius="5" color="0xffa500" center="player" wisMin="-1">EffectBlast</OnPlayerHitActivate>
-      <BagType>6</BagType>
-      <Soulbound />
-      <XPBonus>8</XPBonus>
-      <Labels>EQUIPMENT,RING,UT,TAB_UT,POWERTIER_S,XPBONUS,NEO_ALIEN</Labels>
-      </Object>
-  <Object type="0xdc8f" id="Neo Reality Reactor">
-      <DisplayId>Neo Reality Reactor</DisplayId>
-      <Class>Equipment</Class>
-      <Item />
-      <PowerLevel>0</PowerLevel>
-      <Texture>
-        <File>alienInvasionObjects8x8</File>
-        <Index>836</Index>
-      </Texture>
-      <SlotType>9</SlotType>
-      <Description>This reactor no longer obeys the rules of the world. It is capable of even restarting the universe itself, creating a new reality in the owners' image. Technology has surpassed the realm of the divine.</Description>
-      <Sound>spell/fire_spray</Sound>
-      <ExtraTooltipData>
-        <EffectInfo name="Neo Alien Catalyst" description="Gain strength based on the amount of Neo Alien Gear you wear." />
-        <EffectInfo name="Effect" description="Restores 200 HP and 100 MP when taking damage when below 300 HP." />
-        <EffectInfo name="Cooldown" description="60 seconds." />
-        <EffectInfo name="" description="" />
-        <EffectInfo name="On Taking Damage" description="10% chance to trigger one of the Neo Alien Cores effects." />
-        <EffectInfo name="Cooldown" description="10 seconds." />
-      </ExtraTooltipData>
-      <OnPlayerHitActivate hpMinThreshold="300" proc="1" cooldown="60" duration="5" amount="100">Magic</OnPlayerHitActivate>
-      <OnPlayerHitActivate hpMinThreshold="300" proc="1" cooldown="60" duration="5" amount="200">Heal</OnPlayerHitActivate>
-      <OnPlayerHitActivate proc="0.1" cooldown="10" damageThreshold="0" condEffect="Paralyzed,Curse" condDuration="4" radius="5" color="0xffa500" center="player" wisMin="-1">EffectBlast</OnPlayerHitActivate>
-      <OnPlayerHitActivate proc="0.1" cooldown="10" damageThreshold="0" objectId="Neo Alien Decoy" duration="6" speed="1.10" distance="8" angleOffset="180">Decoy</OnPlayerHitActivate>
-      <OnPlayerHitActivate proc="0.1" cooldown="10" radius="5" impactDamage="1000" totalDamage="2000" duration="4.5" throwTime="0.8">PoisonGrenade</OnPlayerHitActivate>
-      <OnPlayerHitActivate proc="0.1" cooldown="10" damageThreshold="0" condEffect="Armor Broken,Exposed" condDuration="4" radius="5" color="0xffa500" center="player" wisMin="-1">EffectBlast</OnPlayerHitActivate>
-      <BagType>6</BagType>
-      <Soulbound />
-      <XPBonus>9</XPBonus>
-      <Labels>EQUIPMENT,RING,UT,TAB_UT,POWERTIER_SS,XPBONUS,NEO_ALIEN</Labels>
-      </Object>
+  <!--@exalt Object id="Neo Entropy Reactor" type="0xdc8e" from="equip" sha="ade4fbe8" -->
+  <!--@exalt Object id="Neo Reality Reactor" type="0xdc8f" from="equip" sha="f3f3c294" -->
   <!--@exalt Object id="Neo Alien Core: Power" type="0xdc93" from="equip" sha="8930257a" -->
   <!--@exalt Object id="Neo Alien Core: Warp" type="0xdc94" from="equip" sha="2fabeb57" -->
   <!--@exalt Object id="Neo Alien Core: Corrosion" type="0xdc95" from="equip" sha="c712bf41" -->
@@ -595,4 +496,4 @@
   <!--@exalt Object id="3SorcererST3" type="0xFF0A" from="equip" sha="fd7e3cd5" -->
   <!--@exalt Object id="The Twilight Gemstone Shiny" type="0xffe8" from="equip" sha="cc48c20a" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

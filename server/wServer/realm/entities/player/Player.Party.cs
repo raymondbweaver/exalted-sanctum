@@ -195,7 +195,7 @@ namespace wServer.realm.entities
                 bool same = who.Guild != null && !who.Guild.IsDefault && member.Guild != null && who.Guild.Name == member.Guild.Name && who.Guild.Name == hall;
                 return same ? null : no;
             }
-            if (w.IsPrivate || w.IsLimbo || w is NexusLimbo || w is Market || w is Tutorial) return no;
+            if (w.IsPrivate || w.IsLimbo || w is Market || w is Tutorial) return no;
             int max = WorldLimits.MaxPlayers(w);
             if (max > 0 && w.Players.Count >= max) return no;
             return null;
@@ -207,7 +207,7 @@ namespace wServer.realm.entities
             {
                 Id = ID,
                 Leader = Leader.Name ?? "",
-                LeaderType = (ushort) Leader.ObjectType,
+                LeaderType = Leader.ObjectType,
                 Activity = Activity,
                 Description = Description,
                 Privacy = Privacy,
@@ -253,7 +253,7 @@ namespace wServer.realm.entities
         {
             return new PartyPerson
             {
-                Name = m.Name ?? "", Type = (ushort) m.ObjectType, Leader = leader,
+                Name = m.Name ?? "", Type = m.ObjectType, Leader = leader,
                 World = m.Owner != null ? m.Owner.Name ?? "" : "",
                 CanJoin = m != viewer && JoinRefusal(viewer, m) == null
             };
@@ -282,7 +282,7 @@ namespace wServer.realm.entities
             if (target.Ignored != null && target.Ignored.Contains(from.AccountId)) { from.SendInfo("Sending party invitation to " + target.Name + "."); return true; }
             if (!Invitations.Contains(target.AccountId))
                 Invitations.Add(target.AccountId);
-            InvitedNames[target.AccountId] = new PartyRequest { AccountId = target.AccountId, Name = target.Name ?? "", Type = (ushort) target.ObjectType };
+            InvitedNames[target.AccountId] = new PartyRequest { AccountId = target.AccountId, Name = target.Name ?? "", Type = target.ObjectType };
             Requests.RemoveAll(r => r.AccountId == target.AccountId);
             from.SendInfo("Sending party invitation to " + target.Name + ".");
             target.SendInfo("You have been invited to join a party by " + from.Name + ". Open Party Finder to see your invitations.");
@@ -439,4 +439,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

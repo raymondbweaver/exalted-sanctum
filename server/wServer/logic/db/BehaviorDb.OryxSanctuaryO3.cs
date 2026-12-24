@@ -11,7 +11,7 @@ namespace wServer.logic
         private const string O3 = "Oryx the Mad God 3";
         private const string Portal = "O3 Oryx Portal";
 
-        private const double PreStagger = 0.04, PreLimit = 0.051, PostStagger = 0.04, PostLimit = 0.051;
+        private const double PreStagger = 0.04, PreLimit = 0.051, PostStagger = 0.04, PostLimit = 0.051, ExaltedStagger = 0.044;
 
         private enum Guard { Guard, Stagger }
 
@@ -88,18 +88,18 @@ namespace wServer.logic
                     new RadialShoot(SanctuaryRoom.Oryx, 39, 5, 30, 0, 800, 0, 2600),
                     new RadialShoot(SanctuaryRoom.Oryx, 39, 5, 30, 180, 800, 0, 2600)) },
             new O3Atk { Name = "Crumple", Taunt = "Your armor will crumple beneath me!", Insult = "Foul insects!",
-                Ms = 8000, XMs = 8000, Kind = Guard.Guard, Portals = new[] { "WavyIn16", "Out4" }, Styles = new[] { "SetAlt88", "SetAlt89" },
+                Ms = 8830, XMs = 8830, Kind = Guard.Guard, Portals = new[] { "WavyIn16", "Out4" }, Styles = new[] { "SetAlt88", "SetAlt89" },
                 XStyles = new[] { "SetAlt90", "SetAlt91" },
-                Normal = () => A(
+                Normal = () => A(new During(1600, 0, new Follow(Sp(7.5), 30, 1)),
                     new Shoot(25, 2, 30, projectileIndex: 13, coolDown: 1200, coolDownOffset: 2400),
                     new Shoot(25, 3, 20, projectileIndex: 13, coolDown: 1200, coolDownOffset: 3000),
-                    new CrumpleBlasts(180, 2600, 1400, 6)),
-                Exalted = () => A(
+                    new CrumpleBlasts(180, 1800, 1400, 800, new double[] { 6 })),
+                Exalted = () => A(new During(1600, 0, new Follow(Sp(7.5), 30, 1)),
                     new Shoot(25, 3, 30, projectileIndex: 43, coolDown: 800, coolDownOffset: 2200),
                     new Shoot(25, 5, 20, projectileIndex: 43, coolDown: 800, coolDownOffset: 2600),
-                    new CrumpleBlasts(210, 2600, 1400, 6, 9)) },
+                    new CrumpleBlasts(210, 1800, 1400, 800, new double[] { 6, 9 })) },
             new O3Atk { Name = "Run", Taunt = "There is nowhere to run!", Insult = "Belligerent creatures!",
-                Ms = 8000, XMs = 10500, Kind = Guard.Guard, Portals = new[] { "WavyOut4" }, Styles = new[] { "SetAlt53", "SetAlt54" },
+                Ms = 9900, XMs = 9900, Kind = Guard.Guard, Portals = new[] { "WavyOut4" }, Styles = new[] { "SetAlt53", "SetAlt54" },
                 XStyles = new[] { "SetAlt55", "SetAlt56" },
                 Normal = () => A(new HeldAimVolleys(25, 3600, 1800,
                     new RamShot(12, 10, 36, 0, 1200, 1800), new RamShot(11, 5, 30, 0, 800, 1800), new RamShot(11, 4, 25, 0, 800, 2200))),
@@ -128,7 +128,7 @@ namespace wServer.logic
                     new Shoot(30, 8, 45, projectileIndex: 47, coolDown: 400, coolDownOffset: 1800),
                     new Shoot(30, 8, 45, projectileIndex: 48, coolDown: 400, coolDownOffset: 1800)) },
             new O3Atk { Name = "Shield", Taunt = "My shield is enough to smash you to pieces!", Insult = "Miserable mutts!",
-                Ms = 8200, XMs = 8200, Kind = Guard.Stagger, Portals = new[] { "Spiral4" }, Styles = new[] { "SetAlt24", "SetAlt25" }, XStyles = new[] { "SetAlt26", "SetAlt27" },
+                Ms = 6800, XMs = 5870, Kind = Guard.Stagger, Portals = new[] { "Spiral4" }, Styles = new[] { "SetAlt24", "SetAlt25" }, XStyles = new[] { "SetAlt26", "SetAlt27" },
                 Normal = () => A(new ShieldRam(10, 1800, 1600,
                     new RamShot(2, 1, 0, 0, 200, 1800), new RamShot(3, 2, 180, 0, 200, 1800), new RamShot(7, 5, 20, 0, 1600, 3200))),
                 Exalted = () => A(new ShieldRam(10, 1800, 1600,
@@ -155,17 +155,17 @@ namespace wServer.logic
                 Normal = () => A(new SelfBlast(2, 250, 600, 1800), new SlashLines(4, 5, 6, 1800, true)),
                 Exalted = () => A(new SelfBlast(2, 250, 600, 1800), new SlashLines(34, 35, 36, 1800)) },
             new O3Atk { Name = "Gaze", Taunt = "Gaze at my power, for it shall be your last sight!", Insult = "Rebellious wretches!",
-                Ms = 8600, XMs = 8600, Kind = Guard.Stagger, Portals = new[] { "TripleBoth10", "WavyIn16" }, XStyles = new[] { "SetAlt86", "SetAlt87" },
+                Ms = 8850, XMs = 8850, Kind = Guard.Stagger, Portals = new[] { "TripleBoth10", "WavyIn16" }, XStyles = new[] { "SetAlt86", "SetAlt87" },
                 Normal = () => A(new ShootSequence(14, 1, 0, 0, GazeTurns, 200, 2000), new GazeFans(15, 1800, false)),
                 Exalted = () => A(new ShootSequence(44, 2, 90, 315, GazeTurns, 200, 2000),
                     new GazeFans(45, 1800)) },
             new O3Atk { Name = "Panic", Taunt = "Panic and scream, moments before you are blasted into oblivion!", Insult = "Incompetent fools!",
-                Ms = 5400, XMs = 6600, Kind = Guard.Stagger, Portals = new[] { "Stream10", "Spiral4" }, Styles = new[] { "SetAlt67", "SetAlt68" },
+                Ms = 8800, XMs = 8850, Kind = Guard.Stagger, Portals = new[] { "Stream10", "Spiral4" }, Styles = new[] { "SetAlt67", "SetAlt68" },
                 XStyles = new[] { "SetAlt69", "SetAlt70" },
                 Normal = () => A(new PanicCycle("O3 Bomb Artifact", false, 1800)),
                 Exalted = () => A(new PanicCycle("O3 Bomb Artifact H", true, 1800)) },
             new O3Atk { Name = "Splendor", Taunt = "The ground quakes from my splendor!", Insult = "Deplorable slugs!",
-                Ms = 9500, XMs = 11500, Kind = Guard.Stagger, Portals = new[] { "Sweep16", "TripleBoth10" }, Styles = new[] { "SetAlt30", "SetAlt31" },
+                Ms = 8800, XMs = 7800, Kind = Guard.Stagger, Portals = new[] { "Sweep16", "TripleBoth10" }, Styles = new[] { "SetAlt30", "SetAlt31" },
                 XStyles = new[] { "SetAlt32", "SetAlt71" },
                 Normal = () => A(new SplendorBombs(1810, 1810, 1600, 3, 150, 3000)),
                 Exalted = () => A(new SplendorBombs(1810, 1420, 1200, 3.5, 180, 6000)) },
@@ -207,13 +207,6 @@ namespace wServer.logic
                             new During(5400, 0, new StrikeVolley(8, 400, 0)),
                             new RadialShoot(SanctuaryRoom.Oryx, 9, 5, 30, 0, 800, 0, 2600),
                             new RadialShoot(SanctuaryRoom.Oryx, 9, 5, 30, 180, 800, 0, 2600));
-                        break;
-                    case "Crumple":
-                        m.Ms = 8830;
-                        m.Normal = () => A(new During(1600, 0, new Follow(Sp(7.5), 30, 1)),
-                            new Shoot(25, 2, 30, projectileIndex: 13, coolDown: 1200, coolDownOffset: 2400),
-                            new Shoot(25, 3, 20, projectileIndex: 13, coolDown: 1200, coolDownOffset: 3000),
-                            new CrumpleBlasts(180, 1800, 1400, 800, new double[] { 6 }));
                         break;
                     case "Fate":
                         m.Ms = 9800;
@@ -291,7 +284,7 @@ namespace wServer.logic
         {
             var raise = new List<IStateChildren> { new SetStyle(exalted ? "SetAlt9" : "SetAlt8"),
                 new ConditionalEffect(ConditionEffectIndex.Invulnerable), new Order(40, Portal, "Gone") };
-            if (guarded) raise.Insert(0, new ChainGuarded());
+            raise.Insert(0, guarded ? (IStateChildren)new ChainGuarded() : new ChainStaggered());
             return new State(p + name, new HpDropAtTransition(0.01, 1600, p + "Counter"),
                 Timed(p + name + "1", 600, p + name + "2", raise.ToArray()),
                 Timed(p + name + "2", 1000, p + name + "3", new MessengerWard(wardExalted)),
@@ -429,7 +422,7 @@ namespace wServer.logic
                         Timed("Intro4", 4200, "Intro5",
                             new Taunt(true, "You have trampled my minions for the last time! A personal demonstration of my own might is long overdue!"),
                             new SetStyle("SetAlt72"),
-                            new SanctuaryBlast(SanctuaryBlast.Where.Players, 1, 3, 1, 1000, 999999, maxRange: 16,
+                            new SanctuaryBlast(SanctuaryBlast.Where.Nearest, 1, 3, 1, 1000, 999999, maxRange: 16,
                                 effect: ConditionEffectIndex.Drunk, effectMs: 20000, throwMs: 1000, picture: 0xB485),
                             new O3BluePulse(O3Pulses.Every, 1000),
                             new SanctuaryEvent("CloseGate")),
@@ -458,7 +451,7 @@ namespace wServer.logic
                         Timed("ExaltedBare", 1000, "ExaltedLook", new SetStyle("")),
                         new State("ExaltedLook", new SetStyle("SetAlt1")),
                         new SanctuaryEvent("Exalt")),
-                    O3Stage("Stage4", "X", 0.40, "Kneel", true, true, false, false, null, 0.05, 0.05),
+                    O3Stage("Stage4", "X", 0.40, "Kneel", true, true, false, false, null, ExaltedStagger, PreLimit),
                     Timed("Kneel", 2000, "FirstCelestial", new Taunt(true, "Kneel to your ruler! My strength is without equal!"), new ChainRestart(),
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable), new ReturnToSpawn(false, Sp(10)), new SetStyle("SetAlt73"),
                         new Order(40, Portal, "Gone")),
@@ -529,16 +522,16 @@ namespace wServer.logic
                     new ConditionalEffect(ConditionEffectIndex.Invincible), new FullHp(),
                     new Taunt(0.1, true, down),
                     new TimedTransition(60000, "Back")),
-                new State("Back", new Flash(0xFF0000, 0.4, 3), new FullHp(), new HpDropTransition(0.03, "Down")),
+                new State("Back", new Taunt(0.06, true, wake), new Flash(0xFF0000, 0.4, 3), new FullHp(), new HpDropTransition(0.03, "Down")),
                 new State("Stage2",
-                    new State("Active2", new Flash(0xFF0000, 0.4, 3), new FullHp(), new Shoot(30, 8, 45, projectileIndex: 0, fixedAngle: 0, coolDown: 2000, coolDownOffset: 1200), new HpDropTransition(0.03, "Down2")),
+                    new State("Active2", new Taunt(0.06, true, wake), new Flash(0xFF0000, 0.4, 3), new FullHp(), new ShootTurning(30, 8, 45, projectileIndex: 0, coolDown: 2000, coolDownOffset: 1200, randomEach: true), new HpDropTransition(0.03, "Down2")),
                     new State("Down2", new ConditionalEffect(ConditionEffectIndex.Invincible), new FullHp(), new Taunt(0.1, true, down), new TimedTransition(60000, "Active2"))),
                 new State("Celestial", new ConditionalEffect(ConditionEffectIndex.Invincible), new TimedTransition(43000, "Active3")),
                 new State("Stage3",
-                    new State("Active3", new Flash(0xFF0000, 0.4, 3), new FullHp(), new Shoot(30, 12, 30, projectileIndex: 0, fixedAngle: 0, coolDown: 1600, coolDownOffset: 1200), new HpDropTransition(0.03, "Down3")),
+                    new State("Active3", new Taunt(0.06, true, wake), new Flash(0xFF0000, 0.4, 3), new FullHp(), new ShootTurning(30, 12, 30, projectileIndex: 0, coolDown: 1600, coolDownOffset: 1200, randomEach: true), new HpDropTransition(0.03, "Down3")),
                     new State("Down3", new ConditionalEffect(ConditionEffectIndex.Invincible), new FullHp(), new Taunt(0.1, true, down), new TimedTransition(60000, "Active3"))),
                 new State("Gone", new ConditionalEffect(ConditionEffectIndex.Invincible), new Suicide()));
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

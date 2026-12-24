@@ -6,15 +6,26 @@ namespace wServer.realm.worlds
     {
         private static readonly int[] QuarterX = { 120, 136, 120, 136 }, QuarterY = { 119, 119, 135, 135 };
 
-        private static readonly string[] WaterX =
+        internal const int WyvernSteps = 5;
+
+        private static readonly int[] CrossArm = { 2, 5, 9, 14, 16 }, BandReach = { 0, 3, 9, 14, 17 };
+
+        private static readonly string[][] WaterSteps =
         {
-            "XX...XX",
-            "XXX.XXX",
-            ".XXXXX.",
-            "..XXX..",
-            ".XXXXX.",
-            "XXX.XXX",
-            "XX...XX"
+            new[] { "X" },
+            new[] { "XX.", "XXX", ".XX" },
+            new[] { "XX.XX", "XXXXX", ".XXX.", "XXXXX", "XX.XX" },
+            new string[0],
+            new[] { "XX...XX", "XXX.XXX", ".XXXXX.", "..XXX..", ".XXXXX.", "XXX.XXX", "XX...XX" }
+        };
+
+        private static readonly string[][] LavaSteps =
+        {
+            new[] { "X" },
+            new[] { ".X.", "XXX", ".X." },
+            new[] { "XXX", "XXX", "XXX" },
+            new string[0],
+            new[] { "XXXXX", "XXXXX", "XXXXX", "XXXXX", "XXXXX" }
         };
 
         partial void WyvernRing()
@@ -29,37 +40,61 @@ namespace wServer.realm.worlds
                 }
         }
 
-        partial void WyvernArena()
+        private void WyvernFloor(int step)
         {
+            ushort light = Ground("LOD White Tile"), dark = Ground("LOD White Tile Dark");
+            int arm = CrossArm[step], reach = BandReach[step];
+            for (int x = 112; x <= 144; x++)
+                for (int y = 111; y <= 143; y++)
+                {
+                    int dx = Math.Abs(x - 128), dy = Math.Abs(y - 127);
+                    bool lit = dx <= 2 && dy <= 2 || dx == 0 && dy <= arm || dy == 0 && dx <= arm
+                               || Border(x, y, 0, reach) || reach > 0 && dx >= 14 && dy >= 14;
+                    if (lit && Map[x, y].TileId == dark) SetGround(x, y, light);
+                }
             if (!First.HasValue) return;
             switch (First.Value)
             {
                 case LodDragon.Pyyr:
-                    Pools(Ground("Lava"));
+                    Quarters(LavaSteps, step, Ground("Lava"), dark);
                     break;
                 case LodDragon.Limoz:
-                    RockBorder();
+                    if (step == WyvernSteps - 1) RockBorder();
                     break;
                 case LodDragon.Nikao:
-                {
-                    ushort water = Ground("LOD Water");
-                    for (int q = 0; q < 4; q++)
-                        for (int r = 0; r < 7; r++)
-                            for (int c = 0; c < 7; c++)
-                                if (WaterX[r][c] == 'X') SetGround(QuarterX[q] - 3 + c, QuarterY[q] - 3 + r, water);
+                    Quarters(WaterSteps, step, Ground("LOD Water"), dark);
                     break;
-                }
                 default:
-                    MiasmaBand();
+                    MiasmaBand(reach);
                     break;
             }
         }
 
-        private void Pools(ushort ground)
+        private static bool Border(int x, int y, int depth, int reach)
+        {
+            int fromX = Math.Min(x - 112, 144 - x), fromY = Math.Min(y - 111, 143 - y);
+            return fromX <= depth && fromY < reach || fromY <= depth && fromX < reach;
+        }
+
+        private void Quarters(string[][] steps, int step, ushort ground, ushort dark)
         {
             for (int q = 0; q < 4; q++)
-                for (int dx = -2; dx <= 2; dx++)
-                    for (int dy = -2; dy <= 2; dy++) SetGround(QuarterX[q] + dx, QuarterY[q] + dy, ground);
+            {
+                bool mirror = q == 1 || q == 2;
+                for (int dx = -3; dx <= 3; dx++)
+                    for (int dy = -3; dy <= 3; dy++)
+                    {
+                        int x = QuarterX[q] + dx, y = QuarterY[q] + dy;
+                        if (InShape(steps[step], mirror ? -dx : dx, dy)) SetGround(x, y, ground);
+                        else if (Map[x, y].TileId == ground) SetGround(x, y, dark);
+                    }
+            }
+        }
+
+        private static bool InShape(string[] rows, int dx, int dy)
+        {
+            int half = rows.Length / 2;
+            return rows.Length > 0 && Math.Abs(dx) <= half && Math.Abs(dy) <= half && rows[dy + half][dx + half] == 'X';
         }
 
         private void RockBorder()
@@ -74,13 +109,14 @@ namespace wServer.realm.worlds
                 }
         }
 
-        private void MiasmaBand()
+        private void MiasmaBand(int reach)
         {
             const int left = RingLeft + 1, top = RingTop + 1, right = RingRight - 1, bottom = RingBottom - 1;
             ushort plain = Ground("LOD Miasma Ivory"), dark = Ground("LOD Miasma Ivory Dark");
             for (int x = left; x <= right; x++)
                 for (int y = top; y <= bottom; y++)
                 {
+                    if (!Border(x, y, 2, reach)) continue;
                     bool cross = x == 128 || y == 127;
                     if (x == left || x == right || y == top || y == bottom) SetGround(x, y, plain);
                     else if (x == left + 1 || x == right - 1 || y == top + 1 || y == bottom - 1) SetGround(x, y, cross ? plain : dark);
@@ -99,4 +135,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

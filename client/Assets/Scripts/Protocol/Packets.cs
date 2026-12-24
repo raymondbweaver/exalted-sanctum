@@ -1166,8 +1166,15 @@ namespace ExaltedSanctum.Protocol
     public sealed class QuestObjIdPacket : ServerPacket
     {
         public int ObjectId;
+        public int[] Bars;
         public override PacketId Id { get { return PacketId.QuestObjId; } }
-        public override void Read(PacketReader r) { ObjectId = r.ReadInt32(); }
+        public override void Read(PacketReader r)
+        {
+            ObjectId = r.ReadInt32();
+            if (r.Remaining < 1) return;
+            Bars = new int[r.ReadCount(r.ReadCompressed(), 1)];
+            for (int i = 0; i < Bars.Length; i++) Bars[i] = r.ReadCompressed();
+        }
     }
 
     public sealed class DeathPacket : ServerPacket
@@ -1282,4 +1289,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

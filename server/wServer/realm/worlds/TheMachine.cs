@@ -8,7 +8,7 @@ using wServer.realm.terrain;
 
 namespace wServer.realm.worlds
 {
-    public class TheMachine : World
+    public class TheMachine : DungeonWorld
     {
         public const string MAP = "wServer.realm.worlds.themachine.jm";
 
@@ -49,19 +49,6 @@ namespace wServer.realm.worlds
             Add("Firewall North Spawner", 43.5f, 23.5f);
             Add("Firewall South Spawner", 21.5f, 41.5f);
             foreach (var r in Rifts) Add("Dimensional Rift", r.X, r.Y);
-        }
-
-        public override World GetInstance(Client Client)
-        {
-            return Manager.AddWorld(new TheMachine());
-        }
-
-        internal Entity Add(string name, float x, float y)
-        {
-            Entity e = Entity.Resolve(Manager, name);
-            e.Move(x, y);
-            EnterWorld(e);
-            return e;
         }
 
         internal static readonly Dictionary<string, Position> ServerSpots = new Dictionary<string, Position>
@@ -157,14 +144,6 @@ namespace wServer.realm.worlds
             int i = SurgeLetters.IndexOf(c);
             ushort same;
             return i >= 0 ? surgeBy[i] : sameSurge.TryGetValue(floor[x, y], out same) ? same : floor[x, y];
-        }
-
-        private void SetGround(int x, int y, ushort ground)
-        {
-            if (Map[x, y].TileId == ground) return;
-            var next = Map[x, y].Clone();
-            next.TileId = ground;
-            Map[x, y] = next;
         }
 
         private IEnumerable<IntPoint> Floor(Func<int, int, bool> where)
@@ -267,4 +246,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

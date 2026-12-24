@@ -15,18 +15,25 @@ namespace wServer.realm.entities
         private int titleCheckElapsed;
         private bool titleUnlocking;
 
-        private static Dictionary<string, int> counterIndex;
+        private static List<TitleRule> allTitleRules;
 
         private void LoadTitleStats(PlayerPreload pre)
         {
             if (pre.AccountCounters != null) accountCounters = pre.AccountCounters;
-            if (counterIndex == null)
-                counterIndex = Manager.GameData.PlayerStats.GroupBy(s => s.Id).ToDictionary(g => g.Key, g => g.First().Index);
+            if (allTitleRules == null) allTitleRules = ReadTitleRules(Manager.GameData);
             var owned = pre.WardrobeTabs != null ? pre.WardrobeTabs.Owned : new HashSet<int>();
             titleRules.Clear();
-            foreach (var t in Manager.GameData.Wardrobe.Titles.Values)
+            foreach (var r in allTitleRules)
+                if (!owned.Contains(r.Title.Type)) titleRules.Add(r);
+            titleCheckElapsed = TitleCheckMs - 1000;
+        }
+
+        private static List<TitleRule> ReadTitleRules(XmlData data)
+        {
+            var rules = new List<TitleRule>();
+            var counterIndex = data.PlayerStats.GroupBy(s => s.Id).ToDictionary(g => g.Key, g => g.First().Index);
+            foreach (var t in data.Wardrobe.Titles.Values)
             {
-                if (owned.Contains(t.Type)) continue;
                 var needs = new List<KeyValuePair<int, long>>();
                 foreach (var r in t.Requirements())
                 {
@@ -34,9 +41,9 @@ namespace wServer.realm.entities
                     if (counterIndex.TryGetValue(r.Key, out index)) needs.Add(new KeyValuePair<int, long>(index, r.Value));
                     else { needs = null; break; }
                 }
-                if (needs != null && needs.Count > 0) titleRules.Add(new TitleRule { Title = t, Needs = needs });
+                if (needs != null && needs.Count > 0) rules.Add(new TitleRule { Title = t, Needs = needs });
             }
-            titleCheckElapsed = TitleCheckMs - 1000;
+            return rules;
         }
 
         public long AccountCounter(int index)
@@ -52,9 +59,18 @@ namespace wServer.realm.entities
             titleCheckElapsed += time.thisTickTimes;
             if (titleCheckElapsed < TitleCheckMs) return;
             titleCheckElapsed = 0;
-            var reached = titleRules.Where(r => r.Needs.All(n => AccountCounter(n.Key) >= n.Value)).Select(r => r.Title).ToList();
-            if (reached.Count == 0) return;
+            List<WardrobeTitle> reached = null;
+            foreach (var r in titleRules)
+                if (Reached(r)) (reached ?? (reached = new List<WardrobeTitle>())).Add(r.Title);
+            if (reached == null) return;
             UnlockStatTitles(reached);
+        }
+
+        private bool Reached(TitleRule rule)
+        {
+            foreach (var n in rule.Needs)
+                if (AccountCounter(n.Key) < n.Value) return false;
+            return true;
         }
 
         private void UnlockStatTitles(List<WardrobeTitle> reached)
@@ -76,4 +92,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

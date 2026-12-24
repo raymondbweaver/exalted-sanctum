@@ -18,7 +18,10 @@ namespace wServer.logic.behaviors
                 if (e.Host.CurrentState.Is(parent))
                 {
                     foreach (var i in behaviors)
+                    {
+                        i.OnStateEntry(e.Host, e.Time);
                         i.Tick(e.Host, e.Time);
+                    }
                 }
             };
         }
@@ -28,4 +31,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

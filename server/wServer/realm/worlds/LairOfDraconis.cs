@@ -9,7 +9,7 @@ namespace wServer.realm.worlds
 {
     public enum LodDragon { Pyyr, Nikao, Limoz, Feargus }
 
-    public partial class LairOfDraconis : World
+    public partial class LairOfDraconis : DungeonWorld
     {
         public const string MAP = "wServer.realm.worlds.lairofdraconis.jm";
 
@@ -122,14 +122,6 @@ namespace wServer.realm.worlds
             SetMusic("Draconis");
         }
 
-        internal Entity Add(string name, float x, float y)
-        {
-            Entity e = Entity.Resolve(Manager, name);
-            e.Move(x, y);
-            EnterWorld(e);
-            return e;
-        }
-
         internal void Remove(Entity e)
         {
             if (e != null && e.Owner == this) LeaveWorld(e);
@@ -143,14 +135,6 @@ namespace wServer.realm.worlds
             ObjectDesc desc;
             next.ObjectDesc = type != 0 && Manager.GameData.ObjectDescs.TryGetValue(type, out desc) ? desc : null;
             if (type != 0 && next.ObjId == 0) next.ObjId = GetNextEntityId();
-            Map[x, y] = next;
-        }
-
-        internal void SetGround(int x, int y, ushort ground)
-        {
-            if (Map[x, y].TileId == ground) return;
-            var next = Map[x, y].Clone();
-            next.TileId = ground;
             Map[x, y] = next;
         }
 
@@ -177,4 +161,4 @@ namespace wServer.realm.worlds
         internal static bool InRoom(Entity e, DragonInfo d) { return Inside(e, d.RoomX - 17, d.RoomY - 17, d.RoomX + 17, d.RoomY + 17); }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

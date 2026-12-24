@@ -16,7 +16,7 @@ namespace wServer.logic.behaviors
 
         private readonly ushort tower, corpse;
 
-        private class Heart
+        private sealed class Heart
         {
             public Position[] Spots;
             public Entity[] Towers;
@@ -114,4 +114,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

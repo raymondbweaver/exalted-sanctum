@@ -1,13 +1,10 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
-using wServer.networking;
-using wServer.realm.terrain;
 using wServer.realm.entities;
 
 namespace wServer.realm.worlds
 {
-    public class PuppetTheatre : World
+    public class PuppetTheatre : DungeonWorld
     {
         private readonly int mapSeed;
 
@@ -36,12 +33,7 @@ namespace wServer.realm.worlds
             PuppetTheatreMapGenerator.Summary summary;
             var map = PuppetTheatreMapGenerator.Generate(mapSeed, out summary);
             Layout = summary;
-            FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
-        }
-
-        public override World GetInstance(Client Client)
-        {
-            return Manager.AddWorld(new PuppetTheatre());
+            FromGenerated(map);
         }
 
         private static readonly string[] Helpers = { "Puppet Wizard 2", "Puppet Knight 2", "Puppet Priest", "Puppet Priest 2", "False Puppet Master" };
@@ -67,14 +59,6 @@ namespace wServer.realm.worlds
             foreach (var e in new List<Entity>(Enemies.Values))
                 if (e.ObjectDesc != null && set.Contains(e.ObjectDesc.ObjectId)) LeaveWorld(e);
         }
-
-        internal Entity Add(string name, float x, float y)
-        {
-            Entity e = Entity.Resolve(Manager, name);
-            e.Move(x, y);
-            EnterWorld(e);
-            return e;
-        }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

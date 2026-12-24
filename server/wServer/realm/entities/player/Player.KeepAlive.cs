@@ -28,7 +28,7 @@ namespace wServer.realm.entities
             if (tickSentIds[slot] == tickId) LastRttMs = ms - tickSentMs[slot];
         }
 
-        bool KeepAlive(RealmTime time)
+        bool KeepAlive()
         {
             int now = LogicTicker.ServerMs;
             int last = Volatile.Read(ref lastAnswerMs);
@@ -48,4 +48,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

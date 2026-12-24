@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using wServer.networking;
 using wServer.realm.entities;
 
 namespace wServer.realm.worlds
@@ -59,11 +58,6 @@ namespace wServer.realm.worlds
             vents.Add(vent);
         }
 
-        public override World GetInstance(Client Client)
-        {
-            return Manager.AddWorld(new CnidarianReef());
-        }
-
         public override void SpawnEntity(Entity entity)
         {
             var v = VentSpots[wServer.logic.Behavior.Random.Next(VentSpots.Length)];
@@ -96,4 +90,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

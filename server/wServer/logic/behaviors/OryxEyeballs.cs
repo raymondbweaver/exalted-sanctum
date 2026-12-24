@@ -51,7 +51,7 @@ namespace wServer.logic.behaviors
         private readonly int delayMs;
         private readonly Cooldown coolDown;
 
-        private class SpiralState { public int Cool, Shot; }
+        private sealed class SpiralState { public int Cool, Shot; }
 
         public ArtifactSpiral(string child, Cooldown coolDown, double turnDeg, int delayMs)
         {
@@ -92,7 +92,7 @@ namespace wServer.logic.behaviors
         private readonly int[] at;
         private readonly bool[] diagonal;
 
-        private class PanicState { public int T, DashLeft; public double Dx, Dy; }
+        private sealed class PanicState { public int T, DashLeft; public double Dx, Dy; }
 
         public PanicCycle(string child, bool exalted, int firstMs)
         {
@@ -153,7 +153,7 @@ namespace wServer.logic.behaviors
         private readonly int lifeMs;
         private readonly string openStyle;
 
-        private class WalkState { public double Flown; public int Age; public bool Stopped; public int Linger; }
+        private sealed class WalkState { public double Flown; public int Age; public bool Stopped; public int Linger; }
 
         public EyeWalk(double tilesPerSec, double range, int lifeMs, string openStyle = "SetAlt1")
         {
@@ -194,7 +194,7 @@ namespace wServer.logic.behaviors
         private readonly ushort target;
         private readonly double degPerSec;
 
-        private class CircleState { public double Radius = -1; }
+        private sealed class CircleState { public double Radius = -1; }
 
         public CircleParent(string target, double degPerSec)
         {
@@ -220,4 +220,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -1,9 +1,5 @@
-using System.Collections.Specialized;
-using System.IO;
-using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Web;
 using db;
 using MySqlConnector;
 
@@ -12,6 +8,8 @@ namespace server.account
     [HttpUrlRequest("/account/setName")]
     internal class setName : RequestHandler
     {
+        protected override bool PostOnly => true;
+
         protected override void HandleRequest()
         {
             byte[] status = Encoding.UTF8.GetBytes("<Error>Internal error</Error>");
@@ -32,20 +30,22 @@ namespace server.account
                     cmd.Parameters.AddWithValue("@name", NameValueCollection["name"]);
                     if (acc.NameChosen)
                         status = Encoding.UTF8.GetBytes("<Error>You already have a name: use the Name Changer in game</Error>");
-                    else if (!Regex.IsMatch(name, "^[A-Za-z]{3,10}$") || WordFilter.Offensive(name, Program.GameData.FilterList))
+                    else if (!Regex.IsMatch(name, @"^[A-Za-z]{3,10}\z") || WordFilter.Offensive(name, Program.GameData.FilterList))
                         status = Encoding.UTF8.GetBytes("<Error>Names are 3 to 10 letters</Error>");
                     else if ((int)(long)cmd.ExecuteScalar() > 0)
                         status = Encoding.UTF8.GetBytes("<Error>Duplicate username</Error>");
                     else
                     {
                         cmd = db.CreateQuery();
-                        cmd.CommandText = "UPDATE accounts SET name=@name, namechosen=TRUE WHERE id=@accId;";
+                        cmd.CommandText = "UPDATE accounts SET name=@name, namechosen=TRUE WHERE id=@accId AND namechosen=FALSE;";
                         cmd.Parameters.AddWithValue("@accId", acc.AccountId);
                         cmd.Parameters.AddWithValue("@name", NameValueCollection["name"]);
                         try
                         {
                             if (cmd.ExecuteNonQuery() > 0)
                                 status = Encoding.UTF8.GetBytes("<Success />");
+                            else
+                                status = Encoding.UTF8.GetBytes("<Error>You already have a name: use the Name Changer in game</Error>");
                         }
                         catch (MySqlException e) when (Database.IsDuplicateKey(e))
                         {
@@ -59,4 +59,4 @@ namespace server.account
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

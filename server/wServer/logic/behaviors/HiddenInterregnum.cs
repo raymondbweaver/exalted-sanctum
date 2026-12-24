@@ -248,18 +248,7 @@ namespace wServer.logic.behaviors
         {
             Tuple<State, wServer.logic.loot.Loot> def;
             if (!e.Manager.Behaviors.Definitions.TryGetValue(e.ObjectType, out def)) return null;
-            return Find(def.Item1, name);
-        }
-
-        private static State Find(State s, string name)
-        {
-            if (s.Name == name) return s;
-            foreach (var i in s.States)
-            {
-                var r = Find(i, name);
-                if (r != null) return r;
-            }
-            return null;
+            return def.Item1.Find(name);
         }
 
         public static void SwitchFresh(Entity e, string name)
@@ -309,7 +298,7 @@ namespace wServer.logic.behaviors
         private readonly int loopMs;
         private readonly int[] ids;
 
-        private class S { public int Ms; public int Next; }
+        private sealed class S { public int Ms; public int Next; }
 
         public IntTimeline(int loopMs, int[] ids, params IEnumerable<IntStep>[] parts)
         {
@@ -354,7 +343,7 @@ namespace wServer.logic.behaviors
         private readonly Action<Entity, RealmTime, int> act;
         private readonly int[] ids;
 
-        private class S { public int Ms, Done; }
+        private sealed class S { public int Ms, Done; }
 
         public IntEvery(int firstMs, int periodMs, int[] ids, Action<Entity, RealmTime, int> act)
         {
@@ -486,7 +475,7 @@ namespace wServer.logic.behaviors
         private readonly int dir, delayMs;
         private readonly Position? around;
 
-        private class S { public int Ms; public float Cx, Cy; }
+        private sealed class S { public int Ms; public float Cx, Cy; }
 
         public IntOrbit(double radius, double tilesPerSecond, int dir, int delayMs = 0, Position? around = null)
         {
@@ -517,7 +506,7 @@ namespace wServer.logic.behaviors
     {
         private readonly int id, swordMs, moveMs;
 
-        private class S { public int Ms, Volleys; }
+        private sealed class S { public int Ms, Volleys; }
 
         public IntRotationSpin(int id, int swordMs, int moveMs)
         {
@@ -558,7 +547,7 @@ namespace wServer.logic.behaviors
 
     internal class IzelCircle : Behavior, IShootsProjectiles
     {
-        private class S { public int Ms, Start = -1, Volleys; public double Facing; }
+        private sealed class S { public int Ms, Start = -1, Volleys; public double Facing; }
 
         public IEnumerable<int> ProjectileIds { get { yield return 2; } }
 
@@ -672,7 +661,7 @@ namespace wServer.logic.behaviors
         private static readonly Position[] Inner = { new Position { X = 0, Y = -2 }, new Position { X = -2, Y = 2 }, new Position { X = 2, Y = 2 } };
         private readonly int first, delayMs;
 
-        private class S { public int Slot, Leg, Wait; }
+        private sealed class S { public int Slot, Leg, Wait; }
 
         public IntAnchorWalk(int first, int delayMs)
         {
@@ -711,7 +700,7 @@ namespace wServer.logic.behaviors
 
     internal class WandererCharge : Behavior, IShootsProjectiles
     {
-        private class S { public int Ms; public Player Target; }
+        private sealed class S { public int Ms; public Player Target; }
 
         public IEnumerable<int> ProjectileIds { get { return new[] { 21, 30, 31, 32 }; } }
 
@@ -749,7 +738,7 @@ namespace wServer.logic.behaviors
 
     internal class ShadowDash : Behavior, IShootsProjectiles
     {
-        private class S { public int Ms; public double Angle = double.NaN; }
+        private sealed class S { public int Ms; public double Angle = double.NaN; }
 
         public IEnumerable<int> ProjectileIds { get { yield return 21; } }
 
@@ -845,7 +834,7 @@ namespace wServer.logic.behaviors
         private readonly double start;
         private readonly bool atMiddle;
 
-        private class S { public int Ms, Volleys; }
+        private sealed class S { public int Ms, Volleys; }
 
         public FinaleRingShots(int firstMs, double start, bool atMiddle)
         {
@@ -887,7 +876,7 @@ namespace wServer.logic.behaviors
         };
         private readonly int firstMs, lastMs;
 
-        private class S { public int Ms, Volleys; }
+        private sealed class S { public int Ms, Volleys; }
 
         public PortalArrows(int firstMs, int lastMs)
         {
@@ -917,4 +906,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -102,7 +102,7 @@ namespace wServer.realm
             return false;
         }
 
-        private class WorldTicks
+        private sealed class WorldTicks
         {
             public readonly List<long> Ticks = new List<long>();
             public long Max = -1;
@@ -214,4 +214,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

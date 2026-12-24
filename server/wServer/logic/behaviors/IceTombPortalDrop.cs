@@ -10,7 +10,9 @@ namespace wServer.logic.behaviors
         internal const double Chance = 3.0 / 16;
 
         internal static bool ForceNext;
+#pragma warning disable CS0649
         internal static string WinterSetting;
+#pragma warning restore CS0649
 
         protected internal override void Resolve(State parent)
         {
@@ -40,4 +42,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

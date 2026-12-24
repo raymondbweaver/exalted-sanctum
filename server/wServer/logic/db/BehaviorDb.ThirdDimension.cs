@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 using wServer.logic.behaviors;
 using wServer.logic.loot;
@@ -136,6 +137,33 @@ namespace wServer.logic
                     TdV(0, TdS(2), TdS(1, 2, 45), TdS(0, 2, 90)), TdV(800, TdS(2), TdS(1, 2, 45), TdS(0, 2, 90)), TdV(1600, TdS(2), TdS(1, 2, 45), TdS(0, 2, 90))
                 }, step: -22.5)),
                 TdJelly(), TdRing())
+            .Init("3D Red Cube",
+                new State(TdIdle(2.0), new TdSalvo(9, 800, new[] { TdV(0, TdS(0, 2, 10)) })))
+            .Init("3D Purple Cube",
+                new State(TdIdle(2.0), new TdSalvo(9, 400, new[] { TdV(0, TdS(0)) })))
+            .Init("3D Green Cube",
+                new State(TdIdle(2.0), new TdSalvo(9, 1600, new[] { TdV(0, TdS(0, 5, 72)) })))
+            .Init("3D Octahedron",
+                new State(TdIdle(1.7)),
+                TdJelly(), TdRing())
+            .Init("3D Built Block",
+                new State(TdChase(3.0, 2.5), new TdSalvo(8, 1200, new[]
+                {
+                    TdV(0, TdS(0, f: 0.25, l: 0.5), TdS(0, f: -0.25, l: 0.5), TdS(0, f: 0.25, l: -0.5), TdS(0, f: -0.25, l: -0.5))
+                }), new TdBlockThrows()),
+                TdRing())
+            .Init("3D Block Tower",
+                new State(
+                    new TdSalvo(20, 1, new[]
+                    {
+                        TdV(0, TdS(0)), TdV(200, TdS(0)), TdV(400, TdS(0)), TdV(600, TdS(0)), TdV(800, TdS(0)),
+                        TdV(1000, TdS(0)), TdV(1200, TdS(0)), TdV(1400, TdS(0)), TdV(1600, TdS(0)), TdV(1800, TdS(0), TdS(1, 2, 10)),
+                        TdV(2200, TdS(1, 2, 10)), TdV(2600, TdS(1, 2, 10)), TdV(3000, TdS(1, 2, 10)), TdV(3400, TdS(1, 2, 10)), TdV(3800, TdS(1, 2, 10)),
+                        TdV(4000, TdS(2, 3, 10)), TdV(4600, TdS(2, 3, 10)), TdV(5200, TdS(2, 3, 10)), TdV(5800, TdS(2, 3, 10)), TdV(6400, TdS(2, 3, 10)),
+                        TdV(7000, TdS(2, 3, 10), TdS(3, 4, 10)), TdV(7800, TdS(3, 4, 10)), TdV(8600, TdS(3, 4, 10)), TdV(9400, TdS(3, 4, 10)), TdV(10200, TdS(3, 4, 10))
+                    }, aimEach: true),
+                    new TdStyles(new KeyValuePair<int, string>(2000, "2blocks"), new KeyValuePair<int, string>(4200, "3blocks"), new KeyValuePair<int, string>(7200, "4blocks")),
+                    new TdVanish(10400)))
             .Init("3D Cubic Core", new State(new TdCubicCore()), TdRing())
             .Init("3D Dice",
                 new State(TdIdle(1.7), new Spawn("3D Dice Mini", 3, 1, 4000)),
@@ -144,7 +172,7 @@ namespace wServer.logic
                 new State(TdChase(3.9, 5), new TdSalvo(9, 400, new[] { TdV(0, TdS(0)) })),
                 TdRing())
             .Init("3D Root",
-                new State(new TdSalvo(10, 2400, new[] { TdV(0, TdS(0)) })))
+                new State(new TdRoot()))
             .Init("3D Tree", new State(), TdRing())
 
             .Init("3D Mimic Spawner", new State(new TdMimicSpawner()))
@@ -249,4 +277,4 @@ namespace wServer.logic
             .AddLoot("Towering Perfection", new PortalDrop("The Third Dimension Portal", 1));
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

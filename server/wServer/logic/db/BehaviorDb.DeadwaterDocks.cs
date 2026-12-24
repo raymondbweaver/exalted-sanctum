@@ -349,12 +349,36 @@ namespace wServer.logic
             )
             .Init("Kingdom Stowaway",
                 new State(
-                    new Wander(0.1),
-                    new StayCloseToSpawn(0.2, 2),
-                    new Taunt(new Cooldown(8000, 2000), "The king's old guard...", "...hollowed by sin...", "...took a solemn oath...",
-                        "...to protect their kin.", "At the mage's approach...", "...their patterns combined...", "...make secrets known.",
-                        "The strategist's game...", "...of plotting war...", "...leave only a queen...", "...and nothing more.",
-                        "The kingdom you know...", "...is a grim illusion...", "...royalty's power...")
+                    new State("Mutter",
+                        new Wander(0.1),
+                        new StayCloseToSpawn(0.2, 2),
+                        new Taunt(new Cooldown(8000, 2000), "The king's old guard...", "...hollowed by sin...", "...took a solemn oath...",
+                            "...to protect their kin.", "At the mage's approach...", "...the blank expanse...", "...hides the kingdom's secret...",
+                            "...if you take the chance.", "The royal plan...", "...is long concealed...", "...return from the thrones...",
+                            "...to be revealed.", "The wizened poor...", "...will see no path...", "...yet enlightened few...",
+                            "...may do the math.", "An ancient chant...", "...is a lock of the void...", "...its final barrier...",
+                            "...you must avoid.", "Question the stars...", "...and study the stone...", "...their patterns combined...",
+                            "...make secrets known.", "The strategist's game...", "...of plotting war...", "...leave only a queen...",
+                            "...and nothing more.", "The kingdom you know...", "...is a grim illusion...", "...royalty's power...",
+                            "...will be Oryx's conclusion."),
+                        new HpLessTransition(0.75, "Struck")
+                        ),
+                    new State("Struck",
+                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                        new State("Laugh",
+                            new PlaySound(),
+                            new Taunt("Heh... heh heh... heh hah HAH HAH HAAAAAH...", "Heh heh... heh...", "Now look what you've done, fool...",
+                                "What, aren't you ready?", "It's all your fault... IT'S ALL YOUR FAULT!", "Oh, why fight it...",
+                                "It draws near...", "Curse you...", "Oblivious wretch..."),
+                            new Flash(0x000000, 0.6, 1),
+                            new TimedTransition(600, "Flash2")
+                            ),
+                        new State("Flash2", new Flash(0x1F005B, 0.6, 1), new TimedTransition(600, "Flash3")),
+                        new State("Flash3", new Flash(0x2E0068, 0.6, 1), new TimedTransition(600, "Flash4")),
+                        new State("Flash4", new Flash(0x3D0075, 0.6, 1), new TimedTransition(600, "Flash5")),
+                        new State("Flash5", new Flash(0x4B0082, 0.6, 1), new TimedTransition(600, "Vanished")),
+                        new State("Vanished", new Suicide())
+                        )
                     )
             )
             .Init("DWD Barrel Explosion",
@@ -539,14 +563,14 @@ namespace wServer.logic
                 new State("wake",
                     new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                     new Flash(0xffff0000, 0.333, 6),
-                    new TimedTransition(2000, "spin")
+                    new RandomTransition(2000, "spin", "barrage", "rings")
                     ),
                 new State("staggered",
                     new ConditionalEffect(ConditionEffectIndex.Stunned, ignoreImmunity: true),
                     new ConditionalEffect(ConditionEffectIndex.Confused),
                     new ConditionalEffect(ConditionEffectIndex.ArmorBroken),
                     new Wander(0.2),
-                    new TimedTransition(4000, "spin")
+                    new RandomTransition(4000, "spin", "barrage", "rings")
                     ),
                 new State("fight", (calamity
                     ? new IStateChildren[] { new DeadwaterCrabChase(0.93, 25, 3), new DeadwaterShipRefugeTransition(25, 1000, "idle"), new DeadwaterFirstExposedTransition("staggered") }
@@ -555,7 +579,7 @@ namespace wServer.logic
                     new State("spin",
                         new Shoot(14, 5, 72, 9, coolDown: 400),
                         new Shoot(14, 5, 72, 8, coolDown: 400, coolDownOffset: 200),
-                        new TimedTransition(7000, "barrage")
+                        new RandomTransition(7000, "barrage", "rings")
                         ),
                     new State("barrage",
                         new Shoot(14, 10, 36, 10, coolDown: 400),
@@ -564,12 +588,12 @@ namespace wServer.logic
                         new Shoot(14, 1, projectileIndex: 3, coolDown: 2000, coolDownOffset: 1000),
                         new Shoot(14, 1, projectileIndex: 4, coolDown: 2000, coolDownOffset: 1000),
                         new Shoot(14, 1, projectileIndex: 5, coolDown: 2000, coolDownOffset: 1000),
-                        new TimedTransition(7000, "rings")
+                        new RandomTransition(7000, "spin", "rings")
                         ),
                     new State("rings",
                         new Shoot(14, 4, 90, 11, coolDown: 400),
                         new Shoot(14, 6, 60, 12, coolDown: 500),
-                        new TimedTransition(7000, "spin")
+                        new RandomTransition(7000, "spin", "barrage")
                         )
                     }).ToArray())
                 );
@@ -594,4 +618,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

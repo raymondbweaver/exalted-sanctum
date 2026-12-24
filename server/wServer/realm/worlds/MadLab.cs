@@ -1,14 +1,12 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using wServer.networking;
 using wServer.networking.svrPackets;
 using wServer.realm.entities;
-using wServer.realm.terrain;
 
 namespace wServer.realm.worlds
 {
-    public class MadLab : World
+    public class MadLab : DungeonWorld
     {
         private readonly int mapSeed;
 
@@ -46,26 +44,13 @@ namespace wServer.realm.worlds
             MadLabMapGenerator.Summary summary;
             var map = MadLabMapGenerator.Generate(mapSeed, out summary);
             Layout = summary;
-            FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
+            FromGenerated(map);
             foreach (int[] w in summary.SecretWalls)
                 secretWalls.Add(Add(MadLabMapGenerator.SecretWall, w[0] + 0.5f, w[1] + 0.5f));
             foreach (var e in StaticObjects.Values)
                 if (e.ObjectDesc != null && e.ObjectDesc.ObjectId == MadLabMapGenerator.Coil) coils.Add(e);
             foreach (var e in Enemies.Values)
                 if (e.ObjectDesc != null && e.ObjectDesc.ObjectId == MadLabMapGenerator.Coil) coils.Add(e);
-        }
-
-        private Entity Add(string name, float x, float y)
-        {
-            Entity e = Entity.Resolve(Manager, name);
-            e.Move(x, y);
-            EnterWorld(e);
-            return e;
-        }
-
-        public override World GetInstance(Client Client)
-        {
-            return Manager.AddWorld(new MadLab());
         }
 
         public override void Tick(RealmTime time)
@@ -155,4 +140,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

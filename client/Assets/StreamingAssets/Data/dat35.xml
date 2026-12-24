@@ -67,6 +67,7 @@
     <Enemy />
     <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK</Labels>
     <Class>Character</Class>
+    <DisplayId>Neil</DisplayId>
     <AnimatedTexture>
       <File>chars8x8rHero1</File><Index>0x04</Index>
     </AnimatedTexture>
@@ -299,6 +300,7 @@
     <Labels>ENEMY,MINION,GROTESQUE,HERO,GOD,QUEST,TRACKLOOT,MINION_STRONG</Labels>
     <StasisImmune/>
     <Class>Character</Class>
+    <CustomHitbox scale="2.0"/>
     <AnimatedTexture>
       <File>exaltChars16x16dMountains1</File><Index>11</Index>
     </AnimatedTexture>
@@ -403,6 +405,7 @@
     <Labels>ENEMY,MINION,BEAST,HERO,GOD,QUEST,TRACKLOOT,MINION_MID</Labels>
     <StasisImmune/>
     <Class>Character</Class>
+    <CustomHitbox scale="2.0"/>
     <AnimatedTexture>
       <File>Rookie_16x16</File><Index>25</Index>
     </AnimatedTexture>
@@ -504,6 +507,7 @@
     <Labels>ENEMY,MINION,HUMANOID,HERO,GOD,QUEST,TRACKLOOT,MINION_STRONG</Labels>
     <StasisImmune/>
     <Class>Character</Class>
+    <CustomHitbox scale="2.0"/>
     <AnimatedTexture>
       <File>Rookie_16x16</File><Index>0x6</Index>
     </AnimatedTexture>
@@ -781,6 +785,7 @@
     <Labels>ENEMY,MINION,BEAST,HERO,GOD,QUEST,MINION_MID</Labels>
     <StasisImmune/>
     <Class>Character</Class>
+    <CustomHitbox scale="2.0"/>
     <AnimatedTexture>
       <File>Rookie_16x16</File><Index>3</Index>
     </AnimatedTexture>
@@ -852,6 +857,7 @@
     <Labels>ENEMY,MINION,BEAST,QUEST,TRACKLOOT,MINION_STRONG</Labels>
     <StasisImmune/>
     <Class>Character</Class>
+    <CustomHitbox scale="2.0"/>
     <Texture>
       <File>lofiChar216x16</File><Index>0x2a</Index>
     </Texture>
@@ -943,6 +949,7 @@
     <StasisImmune/>
     <NoMiniMap />
     <Class>Character</Class>
+    <CustomHitbox scale="2.0"/>
     <Group>Heros</Group>
     <Level>18</Level>
 
@@ -1005,4 +1012,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

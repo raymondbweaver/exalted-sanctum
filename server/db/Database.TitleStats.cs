@@ -19,7 +19,7 @@ namespace db
                         string blob = rdr.IsDBNull(0) ? "" : rdr.GetString(0);
                         if (blob.Length == 0) continue;
                         var stats = new FameStats();
-                        try { stats.Read(Zlib.Decompress(Convert.FromBase64String(blob.Replace('-', '+').Replace('_', '/')))); }
+                        try { stats.ReadText(blob); }
                         catch (Exception) { continue; }
                         for (int i = 0; i < MaxCounter; i++)
                         {
@@ -34,4 +34,4 @@ namespace db
         private const int MaxCounter = 200;
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

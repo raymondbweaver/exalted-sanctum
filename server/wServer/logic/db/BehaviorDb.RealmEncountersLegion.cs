@@ -57,7 +57,8 @@ namespace wServer.logic
         private static State LegionGeneralDying()
         {
             return new State("Dying",
-                new Taunt("I have never met such a fearsome band of deviants until today..."),
+                new Taunt("I have never met such a fearsome band of deviants until today...",
+                    "Death on the battlefield is welcome to a soldier..."),
                 new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                 new State("Fading",
                     new Shoot(20, 8, 45, 0, fixedAngle: 0, coolDown: 999999, coolDownOffset: 2000),
@@ -203,6 +204,7 @@ namespace wServer.logic
 
             .Init("Maze Minotaur",
                 new State(
+                    new SpawnOnDeath("Puppet Encore Portal", 1),
                     new State("Alive",
                         OneHp(90000),
                         new State("Waiting",
@@ -292,4 +294,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

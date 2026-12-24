@@ -178,7 +178,7 @@ namespace wServer.realm.worlds
         private void WakeLeucoryx()
         {
             if (leucoryx == null || !Enemies.ContainsKey(leucoryx.Id)) return;
-            var waking = wServer.logic.behaviors.CallOrbs.Find(Manager.Behaviors.Definitions[leucoryx.ObjectType].Item1, "Waking");
+            var waking = Manager.Behaviors.Definitions[leucoryx.ObjectType].Item1.Find("Waking");
             if (waking == null || leucoryx.CurrentState == null || leucoryx.CurrentState.Name != "Asleep") return;
             Timers.Add(new WorldTimer(1100, (w, t) =>
             {
@@ -233,4 +233,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

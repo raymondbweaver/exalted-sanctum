@@ -82,11 +82,18 @@ namespace wServer.realm.worlds
         private static void Heal(World world, List<Platform> platforms)
         {
             if (world.Players == null || world.Enemies == null) return;
+            if (world.PlayerCount > 0) HealPlayers(world, platforms);
+            world.Timers.Add(new WorldTimer(HealMs, (w, t) => Heal(w, platforms)));
+        }
+
+        private static void HealPlayers(World world, List<Platform> platforms)
+        {
+            var players = world.Players.Values;
             foreach (var p in platforms)
             {
                 if (!p.Free) continue;
                 var at = new Position { X = BeaconX(p.Beacon), Y = BeaconY(p.Beacon) };
-                foreach (var player in world.Players.Values)
+                foreach (var player in players)
                 {
                     if (player.Boost == null) continue;
                     int max = player.Stats[0] + player.Boost[0];
@@ -102,7 +109,6 @@ namespace wServer.realm.worlds
                     player.UpdateCount++;
                 }
             }
-            world.Timers.Add(new WorldTimer(HealMs, (w, t) => Heal(w, platforms)));
         }
 
         private static void Check(World world, List<Platform> platforms)
@@ -212,4 +218,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

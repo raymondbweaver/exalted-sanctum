@@ -219,7 +219,7 @@ namespace wServer.logic
                                     new EncoreVolley(1000, 2, 7, 9, 63), new EncoreVolley(1000, 2, 5, 9, 162), new EncoreVolley(1000, 2, 7, 9, 153),
                                     new EncoreVolley(1000, 2, 5, 9, 252), new EncoreVolley(1000, 2, 7, 9, 243)
                                 }, loopMs: 1000),
-                                new TimedTransition(8040, "barrageE"),
+                                new RandomTransition(8040, "barrageE", "counterE"),
                                 new State("rendguard",
                                     new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                                     new ConditionalEffect(ConditionEffectIndex.Armored),
@@ -232,7 +232,11 @@ namespace wServer.logic
                             EncoreBarrageSide("barrageE", 0, "barrageS"),
                             EncoreBarrageSide("barrageS", 90, "barrageW"),
                             EncoreBarrageSide("barrageW", 180, "barrageN"),
-                            EncoreBarrageSide("barrageN", 270, "rend")
+                            EncoreBarrageSide("barrageN", 270, "rend"),
+                            EncoreBarrageSide("counterE", 0, "counterN"),
+                            EncoreBarrageSide("counterN", 270, "counterW"),
+                            EncoreBarrageSide("counterW", 180, "counterS"),
+                            EncoreBarrageSide("counterS", 90, "rend")
                             ),
                         new State("dying",
                             new ConditionalEffect(ConditionEffectIndex.Invulnerable),
@@ -460,4 +464,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

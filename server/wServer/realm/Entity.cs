@@ -15,8 +15,8 @@ namespace wServer.realm
         private const int EFFECT_COUNT = 64;
         private static readonly ILog log = LogManager.GetLogger(typeof (Entity));
 
-        private ObjectDesc desc;
-        private int[] effects;
+        private readonly ObjectDesc desc;
+        private readonly int[] effects;
         private Position[] posHistory;
         private bool hasHistory;
         private Projectile[] projectiles;
@@ -202,6 +202,7 @@ namespace wServer.realm
                 if (requester.oldStats.TryGetValue(this, out old)) requester.FreeRecord(old);
                 var prev = requester.NewRecord();
                 prev.SentUpdate = count;
+                prev.EnsureCapacity(stats.Stats.Length);
                 foreach (var kv in stats.Stats) prev[kv.Key] = kv.Value;
                 requester.oldStats[this] = prev;
             }
@@ -220,17 +221,15 @@ namespace wServer.realm
         public virtual void Tick(RealmTime time)
         {
             if (this is Projectile || Owner == null) return;
-            if (CurrentState != null && Owner != null)
+            if (CurrentState != null && Owner != null
+                && !HasConditionEffect(ConditionEffects.Stasis) && !HasConditionEffect(ConditionEffects.Petrified))
             {
-                if (!HasConditionEffect(ConditionEffects.Stasis) && !HasConditionEffect(ConditionEffects.Petrified))
-                {
-                    long b0 = System.Diagnostics.Stopwatch.GetTimestamp();
-                    var outer = behaviourHost;
-                    behaviourHost = this;
-                    try { TickState(time); }
-                    finally { behaviourHost = outer; }
-                    TickProfile.Behaviours += System.Diagnostics.Stopwatch.GetTimestamp() - b0;
-                }
+                long b0 = System.Diagnostics.Stopwatch.GetTimestamp();
+                var outer = behaviourHost;
+                behaviourHost = this;
+                try { TickState(time); }
+                finally { behaviourHost = outer; }
+                TickProfile.Behaviours += System.Diagnostics.Stopwatch.GetTimestamp() - b0;
             }
             if (hasHistory)
             {
@@ -258,7 +257,7 @@ namespace wServer.realm
             if (enemy != null) enemy.HpAtSwitch = enemy.HP;
 
             CurrentState = state;
-            GoDeeeeeeeep();
+            EnterDeepestState();
 
             State common = State.CommonParent(origState, CurrentState);
             if (stateEntry) common = stateEntryCommonRoot == null ? null : State.CommonParent(stateEntryCommonRoot, CurrentState);
@@ -272,11 +271,11 @@ namespace wServer.realm
             stateEntry = true;
         }
 
-        private void GoDeeeeeeeep()
+        private void EnterDeepestState()
         {
             if (CurrentState == null) return;
             while (CurrentState.States.Count > 0)
-                CurrentState = CurrentState = CurrentState.States[0];
+                CurrentState = CurrentState.States[0];
         }
 
         public void ExitState(RealmTime time)
@@ -479,6 +478,7 @@ namespace wServer.realm
                 case "GameObject":
                     if (node.Element("Crier") != null) return new Crier(manager, id);
                     if (node.Element("Enemy") != null && node.Element("Invincible") != null) return new Enemy(manager, id);
+                    if (node.Element("Enemy") != null && node.Element("TrackLoot") != null) return new Enemy(manager, id);
                     return new StaticObject(manager, id, StaticObject.GetHP(node), true, false, true);
                 case "MoneyChanger":
                 case "NameChanger":
@@ -524,15 +524,15 @@ namespace wServer.realm
         }
 
         internal const int ShotKeepMs = 5000;
-        private struct RetiredShot { public Projectile Shot; public int At; }
+        private struct RetiredShot { public Projectile Shot; public int At; public World World; }
         private static readonly Queue<RetiredShot> retiredShots = new Queue<RetiredShot>();
 
-        internal static void RetireShot(Projectile shot)
+        internal static void RetireShot(Projectile shot, World world)
         {
             int now = Environment.TickCount;
             lock (retiredShots)
             {
-                retiredShots.Enqueue(new RetiredShot { Shot = shot, At = now });
+                retiredShots.Enqueue(new RetiredShot { Shot = shot, At = now, World = world });
                 while (retiredShots.Count > 0 && now - retiredShots.Peek().At >= ShotKeepMs)
                 {
                     var old = retiredShots.Dequeue().Shot;
@@ -540,6 +540,17 @@ namespace wServer.realm
                     if (owner != null) owner.ReleaseShot(old);
                 }
             }
+        }
+
+        internal static void ForgetRetiredShots(World world)
+        {
+            lock (retiredShots)
+                for (int n = retiredShots.Count; n > 0; n--)
+                {
+                    var old = retiredShots.Dequeue();
+                    if (old.World != world) { retiredShots.Enqueue(old); continue; }
+                    old.Shot.ProjectileOwner?.Self?.ReleaseShot(old.Shot);
+                }
         }
 
         protected virtual void ReleaseShot(Projectile shot)
@@ -898,6 +909,26 @@ namespace wServer.realm
             SentUpdate = 0;
         }
 
+        private static readonly Stack<StatRecord> shared = new Stack<StatRecord>();
+        private const int SharedMax = 2048;
+
+        public static StatRecord Rent()
+        {
+            lock (shared)
+                if (shared.Count > 0) return shared.Pop();
+            return new StatRecord();
+        }
+
+        public static void Return(StatRecord rec, bool isReset)
+        {
+            lock (shared)
+            {
+                if (shared.Count >= SharedMax) return;
+                if (!isReset) rec.Reset();
+                shared.Push(rec);
+            }
+        }
+
         public void Forget(StatsType key)
         {
             Remove(key);
@@ -905,4 +936,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -74,7 +74,7 @@ namespace wServer.realm
                 if (pads.Count == 0) { log.Error("The Nexus map has no Realm Portals region: realm portals go on its middle tile"); pads.Add(new Position { X = (float)(nexus.Map.Width / 2), Y = (float)(nexus.Map.Height / 2) }); }
             }
             var free = pads.Where(p => !portals.Values.Any(_ => (int)_.X == (int)p.X && (int)_.Y == (int)p.Y)).ToList();
-            if (free.Count == 0) { log.Warn("Every Realm Portals tile holds a portal (" + pads.Count + " pads, " + portals.Count + " portals): one is shared"); free = pads; }
+            if (free.Count == 0) { log.Info("Every Realm Portals tile holds a portal (" + pads.Count + " pads, " + portals.Count + " portals): one is shared"); free = pads; }
             return free[rand.Next(free.Count)];
         }
 
@@ -141,8 +141,7 @@ namespace wServer.realm
             {
                 manager.AddWorldAsync(realm, built =>
                 {
-                    bool last;
-                    lock (worldLock) last = --loading == 0;
+                    lock (worldLock) loading--;
                     if (built == null) log.Error("The realm " + realm.Name + " could not open");
                 });
             }
@@ -177,24 +176,6 @@ namespace wServer.realm
             }
         }
 
-        public void WorldOpened(World world)
-        {
-            lock (worldLock)
-            {
-                Position pos = GetRandPosition();
-                var portal = new Portal(manager, 0x71c, null)
-                {
-                    Size = 150,
-                    WorldInstance = world,
-                    Name = world.Name
-                };
-                portal.Move(pos.X, pos.Y);
-                nexus.EnterWorld(portal);
-                portals.Add(world, portal);
-                log.InfoFormat("World {0}({1}) opened.", world.Id, world.Name);
-            }
-        }
-
         public World[] OpenRealms()
         {
             lock (worldLock) return portals.Keys.ToArray();
@@ -212,4 +193,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

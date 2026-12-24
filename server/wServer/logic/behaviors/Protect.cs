@@ -22,7 +22,7 @@ namespace wServer.logic.behaviors
             this.reprotectRange = (float) reprotectRange;
         }
 
-        private class Held { public ProtectState S; public long StepAt = -1000000; public float Dx, Dy; public bool Stepping; }
+        private sealed class Held { public ProtectState S; public long StepAt = -1000000; public float Dx, Dy; public bool Stepping; }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
@@ -106,4 +106,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

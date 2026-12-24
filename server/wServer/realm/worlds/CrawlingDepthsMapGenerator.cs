@@ -507,13 +507,6 @@ namespace wServer.realm.worlds
                 }
         }
 
-        private static bool Crowded(List<Thing> things, int x, int y, double apart)
-        {
-            foreach (var t in things)
-                if (Dist(t.X - 0.5, t.Y - 0.5, x, y) < apart) return true;
-            return false;
-        }
-
         private static void Scatter(List<int[]> cave, Random random, double density, Func<int, int, bool> ok, Action<int, int> place)
         {
             int count = (int)Math.Round(cave.Count * density);
@@ -615,4 +608,4 @@ namespace wServer.realm.worlds
         private static double Dist(double x0, double y0, double x1, double y1) { return Math.Sqrt((x0 - x1) * (x0 - x1) + (y0 - y1) * (y0 - y1)); }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

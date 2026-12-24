@@ -52,11 +52,7 @@ namespace wServer.realm.terrain
 
     internal struct TerrainTile : IEquatable<TerrainTile>
     {
-        public string Biome;
-        public byte Elevation;
-        public float Moisture;
         public string Name;
-        public int PolygonId;
         public TileRegion Region;
         public TerrainType Terrain;
         public ushort TileId;
@@ -75,4 +71,4 @@ namespace wServer.realm.terrain
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -54,10 +54,15 @@ namespace wServer.realm.entities
             RunEnchantProcs(time, family, origin, angle, target);
         }
 
+        internal static int ProcKey(Item item, ProcEffect eff)
+        {
+            return item.SharedCooldown > 0 ? 1 << 30 | (item.SharedCooldown & 0x3fffff) << 8 | eff.Index : item.ObjectType << 8 | eff.Index;
+        }
+
         private void TryProc(RealmTime time, Item item, int slot, ProcEffect eff, Position origin, float angle, Entity target)
         {
-            if (!eff.Runs || !ProcAllowed(time, eff)) return;
-            int key = item.ObjectType << 8 | eff.Index;
+            if (!eff.Runs || !ProcAllowed(eff)) return;
+            int key = ProcKey(item, eff);
             long ready;
             if (procReady.TryGetValue(key, out ready) && time.tickTimes < ready) return;
             if (eff.MinimumMeter > 0 && MeterOf(slot) < eff.MinimumMeter) return;
@@ -78,7 +83,7 @@ namespace wServer.realm.entities
             return !eff.MustNotWearAny.Any(worn);
         }
 
-        private bool ProcAllowed(RealmTime time, ProcEffect eff)
+        private bool ProcAllowed(ProcEffect eff)
         {
             if (!WearAllowed(eff)) return false;
             if (eff.RequiredConditions.Any(c => !HasConditionEffect(ConditionEffect.Flag(c)))) return false;
@@ -89,7 +94,7 @@ namespace wServer.realm.entities
             if (eff.HpAbove > 0 && HP < eff.HpAbove * maxHp) return false;
             if (eff.HpAtMost > 0 && HP > eff.HpAtMost * maxHp) return false;
             if (eff.MpBelow > 0 && MP >= eff.MpBelow * maxMp) return false;
-            if (eff.ManaCost > 0 && MP < eff.ManaCost) return false;
+            if (MP < Math.Max(eff.ManaCost, eff.ManaRequired)) return false;
             if ((eff.HpCost > 0 || eff.HpRequired > 0) && HP <= Math.Max(eff.HpCost, eff.HpRequired)) return false;
             if (eff.HpBelowPoints > 0 && HP >= eff.HpBelowPoints) return false;
             if (eff.DamageThreshold > 0 && procDamage < eff.DamageThreshold) return false;
@@ -110,14 +115,14 @@ namespace wServer.realm.entities
                 case "Heal":
                     {
                         var pkts = new List<Packet>();
-                        ActivateHealHp(this, this, eff.Amount, pkts);
+                        ActivateHealHp(this, eff.Amount, pkts);
                         BroadcastSync(pkts, p => this.Dist(p) < 25);
                     }
                     break;
                 case "Magic":
                     {
                         var pkts = new List<Packet>();
-                        ActivateHealMp(this, this, eff.Amount, pkts);
+                        ActivateHealMp(this, eff.Amount, pkts);
                         BroadcastSync(pkts, p => this.Dist(p) < 25);
                     }
                     break;
@@ -138,6 +143,9 @@ namespace wServer.realm.entities
                     ProcPoison(eff, eff.TargetMouseOff ? new Position { X = X, Y = Y }
                         : target != null ? new Position { X = target.X, Y = target.Y }
                         : procAim ?? PointAt(origin, angle, eff.MaxDistance > 0 ? eff.MaxDistance : 4));
+                    break;
+                case "Trap":
+                    ThrowTrap(eff.Activate.ScaledFor(ScalingStatValue(eff.Activate)), new Position { X = X, Y = Y });
                     break;
                 case "GenericActivate":
                 case "Decoy":
@@ -165,7 +173,7 @@ namespace wServer.realm.entities
                 case "BulletNova":
                 case "BoostRange":
                 case "ClearConditionEffectAura":
-                    RunHexBoostProc(time, item, eff, origin, angle, target);
+                    RunHexBoostProc(time, eff, origin, angle, target);
                     break;
                 case "FillMeter":
                     ProcFillMeter(item, eff);
@@ -175,7 +183,7 @@ namespace wServer.realm.entities
                     break;
                 case "Sneak":
                 case "LethalStrike":
-                    RunSneakProc(time, item, eff);
+                    RunSneakProc(eff);
                     break;
             }
         }
@@ -276,4 +284,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

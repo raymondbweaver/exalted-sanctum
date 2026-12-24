@@ -68,6 +68,7 @@ namespace wServer
                 string perfText;
                 Settings.TryGetValue("perfLog", out perfText);
                 PerfLog.Mode = PerfLog.Parse(perfText);
+                PerfLog.Minute = Settings.GetValue<bool>("perfMinute", "false");
                 WorldSlot slot = null;
                 if (slotLetter != null)
                 {
@@ -116,6 +117,7 @@ namespace wServer
                     try { Warmup.Run(); } catch (Exception ex) { log.Error("Warm-up failed", ex); }
                 WorldDrain.ClearStaleRequest();
                 manager.Run();
+                if (PerfLog.Minute) wServer.realm.PerfMinute.Start(manager);
 
                 Port = slot != null ? slot.OwnPort : Settings.GetValue<int>("port", "2050");
                 Database.LockOwner = Environment.MachineName + ":" + Port + ":" + DateTimeOffset.UtcNow.ToUnixTimeSeconds();
@@ -158,19 +160,7 @@ namespace wServer
 
         private static void SaveEveryoneAndExit()
         {
-            var accounts = new System.Collections.Generic.List<Account>();
-            try
-            {
-                foreach (var c in manager.Clients.Values)
-                {
-                    if (c.Account != null) accounts.Add(c.Account);
-                    c.Save(true);
-                }
-                log.InfoFormat("Restarting: saved and released {0} accounts", accounts.Count);
-                db_Flush();
-                using (var conn = new Database(serverDatabaseConnString))
-                    foreach (var acc in accounts) conn.UnlockAccount(acc);
-            }
+            try { log.InfoFormat("Restarting: saved and released {0} accounts", manager.EndAllSessions("server restarting")); }
             catch (Exception ex) { log.Error("Save before restart failed:", ex); }
             Environment.Exit(-1);
         }
@@ -181,4 +171,4 @@ namespace wServer
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

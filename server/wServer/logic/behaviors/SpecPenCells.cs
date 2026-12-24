@@ -14,6 +14,7 @@ namespace wServer.logic.behaviors
         bool Caged(Entity prisoner);
         int OpenCells(Entity cellSwitch);
         void CellsCleared(RealmTime time);
+        void CellsTutorialDone();
     }
 
     internal static class SpecPenCells
@@ -75,7 +76,9 @@ namespace wServer.logic.behaviors
             if (b.Title == null) Show(host.Owner, b, TutorialSteps);
             b.Tutorial++;
             if (b.Max == TutorialSteps) Step(host.Owner, b, b.Tutorial);
-            if (b.Tutorial == TutorialSteps) b.BranchBarTick = After(host, time, BranchBarMs);
+            if (b.Tutorial != TutorialSteps) return;
+            b.BranchBarTick = After(host, time, BranchBarMs);
+            (host.Owner as ISpecPenCells)?.CellsTutorialDone();
         }
 
         internal static void SoulFreed(Entity host, RealmTime time)
@@ -330,4 +333,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

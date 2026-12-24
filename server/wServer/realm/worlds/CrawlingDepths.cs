@@ -1,15 +1,11 @@
 using System;
-using System.Collections.Generic;
-using System.IO;
 using System.Linq;
-using wServer.networking;
 using wServer.realm.entities;
-using wServer.realm.terrain;
 using db;
 
 namespace wServer.realm.worlds
 {
-    public class CrawlingDepths : World
+    public class CrawlingDepths : DungeonWorld
     {
         public const string MAP = "wServer.realm.worlds.crawlingdepths.jm";
         private static readonly log4net.ILog log = log4net.LogManager.GetLogger(typeof(CrawlingDepths));
@@ -88,7 +84,7 @@ namespace wServer.realm.worlds
                 ShiftY = summary.ShiftY;
                 ArriveX = summary.SpawnX + 0.5f;
                 ArriveY = summary.SpawnY + 0.5f;
-                FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
+                FromGenerated(map);
                 foreach (var t in things)
                     if (t.Colour >= 0) AddEgg((float)t.X, (float)t.Y, t.Colour, t.Size);
                     else
@@ -110,19 +106,6 @@ namespace wServer.realm.worlds
             var egg = Add("Crawling Depths Egg Sac", x, y);
             egg.Size = size;
             if (colour > 0) egg.SetPresentationStyle(EggStyles[colour], default(RealmTime));
-        }
-
-        private Entity Add(string name, float x, float y)
-        {
-            var e = Entity.Resolve(Manager, name);
-            e.Move(x, y);
-            EnterWorld(e);
-            return e;
-        }
-
-        public override World GetInstance(Client Client)
-        {
-            return Manager.AddWorld(new CrawlingDepths());
         }
 
         internal void SpawnSpokes()
@@ -150,4 +133,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

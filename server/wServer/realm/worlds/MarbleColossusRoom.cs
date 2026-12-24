@@ -1,15 +1,12 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using ExaltedSanctum.Protocol;
-using wServer.networking;
 using wServer.realm.entities;
-using wServer.realm.terrain;
 
 #if EXALTEDSANCTUM_TEST
 namespace wServer.realm.worlds
 {
-    public class MarbleColossusRoom : World
+    public class MarbleColossusRoom : DungeonWorld
     {
         public const float DefenderX = 175.5f, DefenderY = 167.5f, ColossusX = 200.5f, ColossusY = 167.5f;
         public const float DefenderSpawnX = 162.5f, DefenderSpawnY = 167.5f, ColossusSpawnX = 187.5f, ColossusSpawnY = 167.5f;
@@ -95,7 +92,7 @@ namespace wServer.realm.worlds
                 }
             if (withDefender) map.Region[map.Index((int) DefenderSpawnX, (int) DefenderSpawnY)] = "Spawn";
             else map.Region[map.Index((int) ColossusSpawnX, (int) ColossusSpawnY)] = "Spawn";
-            FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
+            FromGenerated(map);
 
             if (withDefender)
             {
@@ -108,14 +105,6 @@ namespace wServer.realm.worlds
             Colossus = Add("LH Marble Colossus", ColossusX, ColossusY);
         }
 
-        private Entity Add(string name, float x, float y)
-        {
-            Entity e = Entity.Resolve(Manager, name);
-            e.Move(x, y);
-            EnterWorld(e);
-            return e;
-        }
-
         internal void DefenderDied()
         {
             foreach (var e in door) if (e.Owner == this) LeaveWorld(e);
@@ -126,12 +115,7 @@ namespace wServer.realm.worlds
         internal readonly HashSet<Entity> SealWalls = new HashSet<Entity>();
 
         internal override bool SeenPastFloorFill(Entity entity) { return SealWalls.Contains(entity); }
-
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new MarbleColossusRoom());
-        }
     }
 }
 #endif
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

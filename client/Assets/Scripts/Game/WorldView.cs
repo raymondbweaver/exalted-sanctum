@@ -2282,7 +2282,9 @@ namespace ExaltedSanctum.Game
             if (o.Flat || sprite == null)
             {
                 o.Shown = null;
-                if (o.Renderer.sprite != sprite) o.Renderer.sprite = sprite;
+                if (o.Renderer.sprite == sprite) return;
+                o.Renderer.sprite = sprite;
+                o.Renderer.forceRenderingOff = Blank(sprite);
                 return;
             }
             if (sprite == o.Shown && sunkRows == o.ShownSunk) return;
@@ -2580,7 +2582,14 @@ namespace ExaltedSanctum.Game
             if (o.Go == null) return false;
             var at = ToWorld(o.Position);
             var pos = o.IsSelf ? CameraSpot(at) : at;
-            if (o.Flat) { PlaceAt(o, pos); return false; }
+            if (o.Flat)
+            {
+                PlaceAt(o, pos);
+                if (o.Info == null || !o.Info.DrawOnGround) return false;
+                float size = ObjectScale(o);
+                if (size.CompareTo(o.PlacedScale) != 0) { o.Go.transform.localScale = Vector3.one * size; o.PlacedScale = size; }
+                return false;
+            }
             float z = ZOf(o);
             if (z != 0f) pos += new Vector3(0f, 0f, -z);
             float now = Time.time;
@@ -2685,4 +2694,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

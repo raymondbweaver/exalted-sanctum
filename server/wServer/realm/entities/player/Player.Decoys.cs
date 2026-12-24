@@ -1,5 +1,6 @@
 using System;
 using db;
+using Mono.Game;
 using wServer.networking;
 using wServer.networking.svrPackets;
 
@@ -9,7 +10,28 @@ namespace wServer.realm.entities
     {
         private const ushort TricksterDecoy = 0x0715;
 
-        internal void SpawnDecoy(string objectId, int durationMS, float speed, Item nova, int shots)
+        private const float DecoyTilesPerSecond = 5, DecoyTiles = 8;
+
+        private Vector2 decoyWay;
+        private int decoyWayAt = Environment.TickCount - 1000;
+
+        internal Vector2 DecoyWay()
+        {
+            if (unchecked(Environment.TickCount - decoyWayAt) < 50) return decoyWay;
+            Position? history = TryGetHistory(100);
+            var way = history == null ? new Vector2() : new Vector2(X - history.Value.X, Y - history.Value.Y);
+            if (way.LengthSquared() > 0) way.Normalize();
+            else
+            {
+                double angle = logic.Behavior.Random.NextDouble() * 2 * Math.PI;
+                way = new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle));
+            }
+            decoyWay = way;
+            decoyWayAt = Environment.TickCount;
+            return way;
+        }
+
+        internal void SpawnDecoy(string objectId, int durationMS, float speed, Item nova, int shots, float distance = 0, float angleOffset = 0)
         {
             ushort type = TricksterDecoy;
             if (objectId != null && !Manager.GameData.IdToObjectType.TryGetValue(objectId, out type))
@@ -19,9 +41,9 @@ namespace wServer.realm.entities
                         procLog.WarnFormat("Decoy object \"{0}\" is not in the game data; the Trickster's decoy is used", objectId);
                 type = TricksterDecoy;
             }
-            float tps = (speed < 0 ? 1 : speed) * statsMgr.GetSpeed();
+            float tps = (speed < 0 ? 1 : speed) * DecoyTilesPerSecond;
             if (nova == null || nova.Projectiles.Length == 0) shots = 0;
-            var decoy = new Decoy(this, type, durationMS, tps, nova, shots);
+            var decoy = new Decoy(this, type, durationMS, tps, distance > 0 ? distance : DecoyTiles, angleOffset, nova, shots);
             decoy.Move(X, Y);
             Owner.EnterWorld(decoy);
         }
@@ -52,4 +74,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

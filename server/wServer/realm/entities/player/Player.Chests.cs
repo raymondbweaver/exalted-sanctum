@@ -17,6 +17,7 @@ namespace wServer.realm.entities
             public readonly List<int> Weights = new List<int>();
             public bool Complete = true;
             public int MinRarity;
+            public readonly Dictionary<ushort, int> ItemMin = new Dictionary<ushort, int>();
         }
 
         private static Dictionary<string, ChestDef> chestDefs;
@@ -43,6 +44,7 @@ namespace wServer.realm.entities
                                 {
                                     def.Items.Add(Manager.GameData.Items[type]);
                                     def.Weights.Add(Math.Max(1, (int?)e.Attribute("weight") ?? 1));
+                                    if (e.Attribute("minRarity") != null) def.ItemMin[type] = (int)e.Attribute("minRarity");
                                 }
                                 else
                                     def.Complete = false;
@@ -196,8 +198,10 @@ namespace wServer.realm.entities
         private ItemData ChestRarity(Item item, ChestDef def)
         {
             EnchantSlotsDef slots;
-            if (def.MinRarity <= 0 || !Manager.GameData.Enchant.Slots.TryGetValue(item.ObjectType, out slots)) return null;
-            return Enchanted(Manager.GameData, item, null, EnchantRules.RollRarity(slots, 1f, enchantRandom.NextDouble, def.MinRarity));
+            int min;
+            if (!def.ItemMin.TryGetValue(item.ObjectType, out min)) min = def.MinRarity;
+            if (min <= 0 || !Manager.GameData.Enchant.Slots.TryGetValue(item.ObjectType, out slots)) return null;
+            return Enchanted(Manager.GameData, item, null, EnchantRules.RollRarity(slots, 1f, enchantRandom.NextDouble, min));
         }
 
         private void ChestRefused(string why)
@@ -208,4 +212,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

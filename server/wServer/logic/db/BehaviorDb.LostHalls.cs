@@ -19,7 +19,7 @@ namespace wServer.logic
         private _ LostHalls = () => Behav()
             .Init("LH Commander of the Crusade",
                 new State(
-                    new HallsHealthScale(0.25),
+                    new MinionHealthScale(true),
                     new State("phase", Phase("first")),
                     new State("first",
                         new Follow(0.364, 12, 1),
@@ -67,7 +67,8 @@ namespace wServer.logic
             )
             .Init("LH Crusade Soldier",
                 new State(
-                    new HallsHealthScale(0.25),
+                    new MinionHealthScale(true),
+                    new ArmoredAtHalf(),
                     new State("phase", Phase("guard")),
                     new State("guard",
                         new CrusadeFormation(0.641, 3.3),
@@ -82,7 +83,8 @@ namespace wServer.logic
             )
             .Init("LH Crusade Shipwright",
                 new State(
-                    new HallsHealthScale(0.25),
+                    new MinionHealthScale(true),
+                    new ArmoredAtHalf(),
                     new State("phase", Phase("guard")),
                     new State("guard",
                         new CrusadeFormation(0.551, 4.3),
@@ -97,7 +99,8 @@ namespace wServer.logic
             )
             .Init("LH Crusade Explorer",
                 new State(
-                    new HallsHealthScale(0.25),
+                    new MinionHealthScale(true),
+                    new ArmoredAtHalf(),
                     new State("phase", Phase("guard")),
                     new State("guard",
                         new CrusadeFormation(0.227, 4.3),
@@ -112,7 +115,7 @@ namespace wServer.logic
 
             .Init("LH Champion of Oryx",
                 new State(
-                    new HallsHealthScale(0.25),
+                    new MinionHealthScale(true),
                     new State("guarded",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new EntitiesNotExistsTransition(Room, "charge", "LH Oryx Swordsman", "LH Oryx Armorbearer", "LH Oryx Admiral"),
@@ -135,7 +138,7 @@ namespace wServer.logic
             )
             .Init("LH Oryx Swordsman",
                 new State(
-                    new HallsHealthScale(0.25),
+                    new MinionHealthScale(true),
                     new State("phase", Phase("circle")),
                     new State("circle",
                         new Orbit(0.497, 4.1, Room, "LH Champion of Oryx"),
@@ -153,7 +156,7 @@ namespace wServer.logic
             )
             .Init("LH Oryx Armorbearer",
                 new State(
-                    new HallsHealthScale(0.25),
+                    new MinionHealthScale(true),
                     new ConditionalEffect(ConditionEffectIndex.Armored, true),
                     new State("phase", Phase("circle")),
                     new State("circle",
@@ -171,7 +174,7 @@ namespace wServer.logic
             )
             .Init("LH Oryx Admiral",
                 new State(
-                    new HallsHealthScale(0.25),
+                    new MinionHealthScale(true),
                     new State("phase", Phase("dash")),
                     new State("dash",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
@@ -190,7 +193,7 @@ namespace wServer.logic
 
             .Init("LH Grotto Blob",
                 new State(
-                    new HallsHealthScale(0.25),
+                    new MinionHealthScale(true),
                     new State("phase", Phase("first")),
                     new State("first",
                         new ShootTurning(14, 3, 5, 0, startAngle: 0, turn: 5, coolDown: 200),
@@ -223,7 +226,7 @@ namespace wServer.logic
             )
             .Init("LH Grotto Slime",
                 new State(
-                    new HallsHealthScale(0.25),
+                    new MinionHealthScale(true),
                     new Prioritize(
                         new Follow(0.3, 10, 4),
                         new Wander(0.15)
@@ -236,7 +239,7 @@ namespace wServer.logic
             )
             .Init("LH Grotto Bat",
                 new State(
-                    new HallsHealthScale(0.25),
+                    new MinionHealthScale(true),
                     new Prioritize(
                         new Follow(0.84, 12, 1),
                         new Wander(0.5)
@@ -249,7 +252,7 @@ namespace wServer.logic
             )
             .Init("LH Grotto Rat",
                 new State(
-                    new HallsHealthScale(0.25),
+                    new MinionHealthScale(true),
                     new Swirl(0.948, 2.5, 12, true),
                     new State("phase", Phase("go")),
                     new State("go",
@@ -260,7 +263,7 @@ namespace wServer.logic
 
             .Init("LH Tormented Golem",
                 new State(
-                    new HallsHealthScale(0.25),
+                    new MinionHealthScale(true),
                     new SelfArmorBreak(),
                     new State("phase", Phase("chase")),
                     new State("chase",
@@ -297,7 +300,7 @@ namespace wServer.logic
             )
             .Init("LH Golem of Anger",
                 new State(
-                    new HallsHealthScale(0.25),
+                    new MinionHealthScale(true),
                     new State("phase", Phase("calm")),
                     new State("calm",
                         new Shoot(12, 10, 36, 1, fixedAngle: 270, coolDown: 1400),
@@ -314,7 +317,7 @@ namespace wServer.logic
             )
             .Init("LH Golem of Fear",
                 new State(
-                    new HallsHealthScale(0.25),
+                    new MinionHealthScale(true),
                     new State("phase", Phase("circle")),
                     new State("circle",
                         new Swirl(0.75, 2, 12, false),
@@ -331,7 +334,7 @@ namespace wServer.logic
             )
             .Init("LH Golem of Sorrow",
                 new State(
-                    new HallsHealthScale(0.25),
+                    new MinionHealthScale(true),
                     new StayBack(0.137, 4.5),
                     new State("phase", Phase("go")),
                     new State("go",
@@ -341,16 +344,16 @@ namespace wServer.logic
                     )
             )
 
-            .Init("LH Pot 1", new State(new HallsHealthScale(0.25)), PotLoot())
-            .Init("LH Pot 2", new State(new HallsHealthScale(0.25), new SpawnOnDeath("LH Evil Spirit 1", 0.55)), PotLoot())
-            .Init("LH Pot 3", new State(new HallsHealthScale(0.25), new SpawnOnDeath("LH Evil Spirit 2", 1)))
-            .Init("LH Pot 4", new State(new HallsHealthScale(0.25), new SpawnOnDeath("LH Evil Spirit 2", 1)))
-            .Init("LH Pot 5", new State(new HallsHealthScale(0.25), new SpawnOnDeath("LH Evil Spirit 2", 1)))
-            .Init("LH Pot 6", new State(new HallsHealthScale(0.25), new SpawnOnDeath("LH Evil Spirit 2", 1)))
-            .Init("LH Pot 7", new State(new HallsHealthScale(0.25), new SpawnOnDeath("LH Evil Spirit 2", 1)))
+            .Init("LH Pot 1", new State(new MinionHealthScale(true)), PotLoot())
+            .Init("LH Pot 2", new State(new MinionHealthScale(true), new SpawnOnDeath("LH Evil Spirit 1", 0.55)), PotLoot())
+            .Init("LH Pot 3", new State(new MinionHealthScale(true), new SpawnOnDeath("LH Evil Spirit 2", 1)))
+            .Init("LH Pot 4", new State(new MinionHealthScale(true), new SpawnOnDeath("LH Evil Spirit 2", 1)))
+            .Init("LH Pot 5", new State(new MinionHealthScale(true), new SpawnOnDeath("LH Evil Spirit 2", 1)))
+            .Init("LH Pot 6", new State(new MinionHealthScale(true), new SpawnOnDeath("LH Evil Spirit 2", 1)))
+            .Init("LH Pot 7", new State(new MinionHealthScale(true), new SpawnOnDeath("LH Evil Spirit 2", 1)))
             .Init("LH Evil Spirit 1",
                 new State(
-                    new HallsHealthScale(0.25),
+                    new MinionHealthScale(true),
                     new Follow(0.74, 12, 1),
                     new State("phase", Phase("go")),
                     new State("go",
@@ -381,7 +384,7 @@ namespace wServer.logic
 
             .Init("LH Spawn Pillar",
                 new State(
-                    new HallsHealthScale(0.25),
+                    new HallsHealthScale(0.5),
                     new SpawnPillarGuard(),
                     new HallsDeath((halls, host, time) => halls.OpenSpawnSide(halls.PillarSide(host.X, host.Y)))
                     )
@@ -391,7 +394,9 @@ namespace wServer.logic
             .Init("LH Wall Trap W", new State(new State("phase", Phase("go")), new State("go", new Shoot(12, 1, projectileIndex: 0, fixedAngle: 180, coolDown: 1200))))
             .Init("LH Wall Trap N", new State(new State("phase", Phase("go")), new State("go", new Shoot(12, 1, projectileIndex: 0, fixedAngle: 270, coolDown: 1200))))
             .Init("LH Grenade Trap Homing", new State(new State("phase", Phase("go")), new State("go", new Grenade(3, 150, 8, coolDown: 2000))))
-            .Init("LH Marble Colossus Eye", new State(new MarbleEyeAura(ConditionEffectIndex.Curse)));
+            .Init("LH Marble Colossus Eye", new State(new MarbleEyeAura(false)))
+            .Init("LH Halls Eye", new State(new MarbleEyeAura(true)))
+            .Init("LH Halls Colossus Pillar", new State(new HallsPillar()));
 
         private static ILootDef[] LeaderLoot()
         {
@@ -427,4 +432,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

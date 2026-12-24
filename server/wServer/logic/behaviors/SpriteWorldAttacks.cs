@@ -105,7 +105,7 @@ namespace wServer.logic.behaviors
 
         public IEnumerable<int> ProjectileIds { get { yield return projectile; } }
 
-        private class FanState
+        private sealed class FanState
         {
             public int Cool, Volleys;
         }
@@ -214,7 +214,7 @@ namespace wServer.logic.behaviors
         private static readonly string[] Small = { "Native Fire Sprite", "Native Ice Sprite", "Native Magic Sprite", "Native Nature Sprite", "Native Darkness Sprite" };
         private static readonly string[] Greater = { "Native Greater Fire Sprite", "Native Greater Ice Sprite", "Native Greater Magic Sprite", "Native Greater Nature Sprite", "Native Greater Darkness Sprite" };
 
-        private class PortalState
+        private sealed class PortalState
         {
             public string[] Kinds;
             public int Left, Gap, Cool;
@@ -282,7 +282,7 @@ namespace wServer.logic.behaviors
 
         public IEnumerable<int> ProjectileIds { get { yield return projectile; } }
 
-        private class WallState
+        private sealed class WallState
         {
             public int Cool, Again = -1;
             public int[] Pattern;
@@ -338,17 +338,6 @@ namespace wServer.logic.behaviors
             this.coolDown = coolDown.Normalize();
         }
 
-        private static State Find(State state, string name)
-        {
-            if (state.Name == name) return state;
-            foreach (State s in state.States)
-            {
-                State found = Find(s, name);
-                if (found != null) return found;
-            }
-            return null;
-        }
-
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
             state = coolDown.Next(Random);
@@ -366,7 +355,7 @@ namespace wServer.logic.behaviors
                     Entity e = near[Random.Next(near.Count)];
                     State target;
                     if (!targets.TryGetValue(e.ObjectType, out target))
-                        targets[e.ObjectType] = target = Find(host.Manager.Behaviors.Definitions[e.ObjectType].Item1, targetStateName);
+                        targets[e.ObjectType] = target = host.Manager.Behaviors.Definitions[e.ObjectType].Item1.Find(targetStateName);
                     if (target != null)
                     {
                         e.ExitState(time);
@@ -382,17 +371,18 @@ namespace wServer.logic.behaviors
     {
         private readonly double[][] spots;
         private readonly double speed;
-        private readonly bool instant, otherQuarter;
+        private readonly bool instant;
+        private readonly int otherQuarterMs;
 
-        public ArenaSpot(double speed, bool instant, params double[][] spots) : this(speed, instant, false, spots)
+        public ArenaSpot(double speed, bool instant, params double[][] spots) : this(speed, instant, 0, spots)
         {
         }
 
-        public ArenaSpot(double speed, bool instant, bool otherQuarter, params double[][] spots)
+        public ArenaSpot(double speed, bool instant, int otherQuarterMs, params double[][] spots)
         {
             this.speed = speed;
             this.instant = instant;
-            this.otherQuarter = otherQuarter;
+            this.otherQuarterMs = otherQuarterMs;
             this.spots = spots;
         }
 
@@ -401,15 +391,24 @@ namespace wServer.logic.behaviors
             return Math.Abs(dx) >= Math.Abs(dy) ? (dx >= 0 ? 0 : 1) : (dy >= 0 ? 2 : 3);
         }
 
+        private static int QuarterAfter(double dx, double dy, double[] spot, double reach)
+        {
+            double x = spot[0] - dx, y = spot[1] - dy, d = Math.Sqrt(x * x + y * y), part = d > reach ? reach / d : 1;
+            return Quarter(dx + x * part, dy + y * part);
+        }
+
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
             Position c = SpriteArena.Centre(host);
             var choice = spots;
-            if (otherQuarter)
+            if (otherQuarterMs > 0)
             {
                 int now = Quarter(host.X - c.X, host.Y - c.Y);
                 var away = spots.Where(p => Quarter(p[0], p[1]) != now).ToArray();
                 if (away.Length > 0) choice = away;
+                float reach = host.GetSpeed((float) speed) * otherQuarterMs / 1000f * 0.9f;
+                var reached = away.Where(p => QuarterAfter(host.X - c.X, host.Y - c.Y, p, reach) != now).ToArray();
+                if (reached.Length > 0) choice = reached;
             }
             double[] s = choice[Random.Next(choice.Length)];
             var to = new Position { X = c.X + (float) s[0], Y = c.Y + (float) s[1] };
@@ -454,4 +453,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -8,7 +8,7 @@ using wServer.realm.entities;
 
 namespace wServer.realm.worlds
 {
-    public class SantaWorkshop : World
+    public class SantaWorkshop : DungeonWorld
     {
         public const string MAP = "wServer.realm.worlds.santaworkshop.jm";
         internal const string Elf = "SW Elf", Screen = "SW Screen Changer", Craig = "Strange Voice", Boss = "SW Gift Boss",
@@ -72,8 +72,8 @@ namespace wServer.realm.worlds
             }
             if (craig != null)
             {
-                clock1 = Place(ClockOne, craig.X, craig.Y);
-                clock2 = Place(ClockTwo, craig.X, craig.Y);
+                clock1 = Add(ClockOne, craig.X, craig.Y);
+                clock2 = Add(ClockTwo, craig.X, craig.Y);
             }
         }
 
@@ -86,19 +86,6 @@ namespace wServer.realm.worlds
             if (id.Contains(" R2T")) return 2;
             if (id.Contains(" R3T")) return 3;
             return -1;
-        }
-
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new SantaWorkshop());
-        }
-
-        internal Entity Place(string name, double x, double y)
-        {
-            Entity e = Entity.Resolve(Manager, name);
-            e.Move((float)x, (float)y);
-            EnterWorld(e);
-            return e;
         }
 
         public override void Tick(RealmTime time)
@@ -306,18 +293,10 @@ namespace wServer.realm.worlds
                         g.UpdateCount++;
                     }
             Say(craig, "Oh for the love of Oryx, you've ruined everything! Here's a portal for you, could you please just leave?", 3);
-            if (craig != null && craig.Owner == this && portal == null) portal = Place(Exit, craig.X, craig.Y);
+            if (craig != null && craig.Owner == this && portal == null) portal = Add(Exit, craig.X, craig.Y);
         }
 
         internal bool PortalOpen { get { return portal != null && portal.Owner == this; } }
-
-        private bool PlayerNear(Entity host, double reach)
-        {
-            if (host == null || host.Owner != this) return false;
-            foreach (var p in Players.Values)
-                if (Math.Sqrt((p.X - host.X) * (p.X - host.X) + (p.Y - host.Y) * (p.Y - host.Y)) <= reach) return true;
-            return false;
-        }
 
         private void ClearObject(int x, int y)
         {
@@ -371,4 +350,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

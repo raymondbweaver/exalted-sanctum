@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using wServer.logic;
-using wServer.networking;
 using wServer.networking.svrPackets;
 using wServer.realm.entities;
 using db;
@@ -30,12 +29,6 @@ namespace wServer.realm.worlds
         internal LodDragon? Fighting { get; private set; }
 
         internal bool Dead(LodDragon d) { return Killed.Contains(d); }
-
-        internal int PositionOf(LodDragon d)
-        {
-            int i = Killed.IndexOf(d);
-            return i >= 0 ? i + 1 : Killed.Count + 1;
-        }
 
         internal double Clock;
         private readonly List<KeyValuePair<double, Action>> jobs = new List<KeyValuePair<double, Action>>();
@@ -88,7 +81,7 @@ namespace wServer.realm.worlds
         private readonly Entity[] statues = new Entity[4];
         private readonly Entity[] souls = new Entity[4];
         private readonly DamageCounter[] counters = new DamageCounter[4];
-        private readonly List<Entity> cowardice = new List<Entity>();
+        private readonly Entity[] cowardice = new Entity[4];
         private double soulAngle;
         private int flying = -1;
         private float flyX, flyY;
@@ -122,11 +115,6 @@ namespace wServer.realm.worlds
             }
         }
 
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new LairOfDraconis());
-        }
-
         protected override void Init()
         {
             LoadMap(MAP, MapType.Json);
@@ -139,7 +127,7 @@ namespace wServer.realm.worlds
                 souls[i] = Add(d.Soul(1), d.SoulX, d.SoulY);
                 float rx, ry;
                 ReturnTile(d, out rx, out ry);
-                cowardice.Add(Add("Portal of Cowardice", rx, ry));
+                cowardice[i] = Add("Portal of Cowardice", rx, ry);
             }
             Add("LOD Feargus Wind N", 128.5f, 158.5f);
             Add("LOD Feargus Wind E", 144.5f, 174.5f);
@@ -178,7 +166,7 @@ namespace wServer.realm.worlds
                 if (!welcomed && Players.Count > 0)
                 {
                     welcomed = true;
-                    Later(400, () => Say(altar, "Altar of Draconis", Welcome));
+                    Later(400, () => Say(altar, "Altar of Draconis", Welcome, 4));
                     Later(5400, OpenChoice);
                 }
                 MoveSouls(time);
@@ -245,7 +233,7 @@ namespace wServer.realm.worlds
         {
             if (Killed.Count >= 3 || Fighting.HasValue) return;
             stage = "choose";
-            Say(altar, "Altar of Draconis", ChooseLine);
+            Say(altar, "Altar of Draconis", ChooseLine, 4);
             Later(Killed.Count == 0 ? 1400 : 300, () =>
             {
                 choosing = true;
@@ -303,11 +291,12 @@ namespace wServer.realm.worlds
                 flyX = d.StatueX;
                 flyY = d.StatueY;
             });
-            if (Killed.Count == 3)
-            {
-                foreach (var c in cowardice) Remove(c);
-                cowardice.Clear();
-            }
+        }
+
+        private void CowardiceGone(LodDragon kind)
+        {
+            Remove(cowardice[(int)kind]);
+            cowardice[(int)kind] = null;
         }
 
         private Entity dragon;
@@ -457,6 +446,7 @@ namespace wServer.realm.worlds
             if (d == null || Dead(d.Kind)) return;
             counters[(int)d.Kind] = e.DamageCounter;
             Killed.Add(d.Kind);
+            CowardiceGone(d.Kind);
             Fighting = null;
             stage = "dead " + d.Short;
             float x = e.X, y = e.Y;
@@ -499,14 +489,12 @@ namespace wServer.realm.worlds
                 for (int y = HallTop; y <= HallBottom; y++)
                     if (x == HallLeft || x == HallRight || y == HallTop || y == HallBottom) PutObject(x, y, 0);
             WyvernRing();
-            ushort light = Ground("LOD White Tile"), dark = Ground("LOD White Tile Dark");
-            for (int x = 112; x <= 144; x++)
-                for (int y = 111; y <= 143; y++)
-                {
-                    bool band = x == 112 || x == 144 || y == 111 || y == 143 || x == 128 || y == 127
-                                || (x <= 114 || x >= 142) && (y <= 113 || y >= 141);
-                    if (band && Map[x, y].TileId == dark) SetGround(x, y, light);
-                }
+            for (int i = 0; i < WyvernSteps; i++)
+            {
+                int step = i;
+                if (step == 0) WyvernFloor(step);
+                else Later(2000 * step, () => WyvernFloor(step));
+            }
             Later(6000, () =>
             {
                 ushort[] gone = new[] { "LOD Candelabra", "LOD Table UL", "LOD Table UM", "LOD Table UR", "LOD Table ML", "LOD Table MM",
@@ -517,7 +505,6 @@ namespace wServer.realm.worlds
             });
             Later(8210, () =>
             {
-                ArenaForWyvern();
                 wyvern = Add("LOD Ivory Wyvern", AltarX, AltarY);
                 wyvern.ForceConditionEffect(ConditionEffectIndex.Invincible, true);
                 Later(800, () =>
@@ -590,16 +577,21 @@ namespace wServer.realm.worlds
         {
             stage = "wyvern dying";
             RemoveAll(Dragons.Select(d => "LOD " + d.Element + " Dragon Orb").ToArray());
-            Later(1100, () =>
-            {
-                ushort gold = Ground("LOD Gold Tile"), wall = Type("LOD Gold Wall"), white = Type("LOD White Wall");
-                for (int x = RingLeft; x <= RingRight; x++)
-                    for (int y = RingTop; y <= RingBottom; y++)
-                    {
-                        if (Map[x, y].ObjType == white) PutObject(x, y, wall);
-                        else if (x > RingLeft && x < RingRight && y > RingTop && y < RingBottom) SetGround(x, y, gold);
-                    }
-            });
+            Later(1000, () => GoldFrom(15));
+            Later(2000, () => GoldFrom(6));
+            Later(3000, () => GoldFrom(0));
+        }
+
+        private void GoldFrom(int radius)
+        {
+            ushort gold = Ground("LOD Gold Tile"), wall = Type("LOD Gold Wall"), white = Type("LOD White Wall");
+            for (int x = RingLeft; x <= RingRight; x++)
+                for (int y = RingTop; y <= RingBottom; y++)
+                {
+                    if (Map[x, y].ObjType == white) PutObject(x, y, wall);
+                    else if (x > RingLeft && x < RingRight && y > RingTop && y < RingBottom && Map[x, y].TileId != gold
+                             && (x - 128) * (x - 128) + (y - 127) * (y - 127) >= radius * radius) SetGround(x, y, gold);
+                }
         }
 
         private void WyvernGone()
@@ -634,6 +626,7 @@ namespace wServer.realm.worlds
                 if (d == null || Dead(d.Kind)) continue;
                 Killed.Add(d.Kind);
                 returned.Add(d.Kind);
+                CowardiceGone(d.Kind);
                 if (statues[(int)d.Kind] != null) statues[(int)d.Kind].ForceConditionEffect(ConditionEffectIndex.Invincible, true);
                 Remove(souls[(int)d.Kind]);
                 souls[(int)d.Kind] = null;
@@ -675,7 +668,7 @@ namespace wServer.realm.worlds
                    + " choosing=" + choosing + " souls=" + souls + " statues=" + Statues() + " ivory=" + ivoryNow
                    + " teleporter=" + (teleporter != null && teleporter.Owner == this ? IdOf(teleporter).Replace(" ", "_") : "-")
                    + " death=" + (deathStatue != null && deathStatue.Owner == this ? IdOf(deathStatue).Replace(" ", "_") : "-")
-                   + " cowardice=" + cowardice.Count(c => c.Owner == this) + " portal=" + Count("Realm Portal")
+                   + " cowardice=" + cowardice.Count(c => c != null && c.Owner == this) + " portal=" + Count("Realm Portal")
                    + " mirrors=" + Count("LOD Mirror Wyvern") + " " + string.Join(" ", hp);
         }
 
@@ -716,7 +709,6 @@ namespace wServer.realm.worlds
         partial void FeargusBirth();
         partial void FeargusDeathLine();
         partial void FeargusDeath();
-        partial void WyvernArena();
         partial void WyvernRing();
 
         private void ArenaAtBirth(LodDragon kind)
@@ -751,8 +743,6 @@ namespace wServer.realm.worlds
                 default: FeargusDeath(); break;
             }
         }
-
-        private void ArenaForWyvern() { WyvernArena(); }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

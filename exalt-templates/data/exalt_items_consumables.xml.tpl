@@ -316,7 +316,27 @@
   <!--@exalt Object id="Dark Charcoal Clothing Dye" type="0x1097" from="dyes" sha="1f57faa7" -->
   <!--@exalt Object id="The Nest Key" type="0x109c" from="equipKeys" sha="5e2590fe" -->
   <!--@exalt Object id="EH Royal Jelly" type="0x109d" from="equip" sha="57e2289d" -->
-  <!--@exalt Object id="Steel Clothing Dye" type="0x109e" from="dyes" sha="e1d8a0fc" -->
+  <Object type="0x109e" id="Steel Clothing Dye">
+      <Class>Dye</Class>
+      <DisplayId>Steel Dye Clothing Dye</DisplayId>
+      <Item />
+      <Texture>
+        <File>exaltLofiObj3</File>
+        <Index>0x10</Index>
+      </Texture>
+      <Mask>
+        <File>exaltLofiObj3</File>
+        <Index>0x18</Index>
+      </Mask>
+      <Tex1>0x011D2739</Tex1>
+      <SlotType>10</SlotType>
+      <Description>A vial of dye for coloring clothing.</Description>
+      <Activate>Dye</Activate>
+      <Sound>use_potion</Sound>
+      <Consumable />
+      <Soulbound />
+      <BagType>2</BagType>
+    </Object>
   <!--@exalt Object id="Alice Blue Accessory Dye" type="0x1100" from="dyes" sha="318c6504" -->
   <!--@exalt Object id="Antique White Accessory Dye" type="0x1101" from="dyes" sha="9244b2c0" -->
   <!--@exalt Object id="Aqua Accessory Dye" type="0x1102" from="dyes" sha="0c873d07" -->
@@ -459,7 +479,27 @@
   <!--@exalt Object id="Yellow Green Accessory Dye" type="0x118b" from="dyes" sha="4a88723d" -->
   <!--@exalt Object id="St Patrick's Green Accessory Dye" type="0x118c" from="dyes" sha="0c370f1b" -->
   <!--@exalt Object id="Dark Charcoal Accessory Dye" type="0x1197" from="dyes" sha="d2d2261b" -->
-  <!--@exalt Object id="Steel Accessory Dye" type="0x119e" from="dyes" sha="ae4ca0b3" -->
+  <Object type="0x119e" id="Steel Accessory Dye">
+      <Class>Dye</Class>
+      <DisplayId>Steel Dye Accessory Dye</DisplayId>
+      <Item />
+      <Texture>
+        <File>exaltLofiObj3</File>
+        <Index>0x19</Index>
+      </Texture>
+      <Mask>
+        <File>exaltLofiObj3</File>
+        <Index>0x1a</Index>
+      </Mask>
+      <Tex2>0x011D2739</Tex2>
+      <SlotType>10</SlotType>
+      <Description>A vial of dye for coloring accessories.</Description>
+      <Activate>Dye</Activate>
+      <Sound>use_potion</Sound>
+      <Consumable />
+      <Soulbound />
+      <BagType>2</BagType>
+    </Object>
   <!--@exalt Object id="Large Purple Pinstripe Cloth" type="0x1200" from="textiles" sha="2d41cd05" -->
   <!--@exalt Object id="Large Brown Lined Cloth" type="0x1201" from="textiles" sha="5c4f3045" -->
   <!--@exalt Object id="Large Blue Striped Cloth" type="0x1202" from="textiles" sha="8c8ea282" -->
@@ -730,43 +770,6 @@
   <!--@exalt Object id="Stromwell's Rift III Key" type="0x3D9F" from="equipKeys" sha="08023c07" -->
   <!--@exalt Object id="Candy of Ominous Spells" type="0x41ea" from="autumnNexusObjects" sha="5bc35b57" -->
   <!--@exalt Object id="tD Consumable" type="0x4239" from="equip" sha="4106731f" -->
-    <Object id="SulfW Potion 1" type="0x63e7">
-      <DisplayId>Sulfuric Concoction</DisplayId>
-      <Class>Equipment</Class>
-      <Item />
-      <Texture>
-        <File>wetlandsObjects8x8</File>
-        <Index>0xc0</Index>
-      </Texture>
-      <SlotType>10</SlotType>
-      <Description>A vial of purified bog water from the Sulfurous Wetlands. Though safe to drink, erratic magic has befouled this liquid to an unsavable state.</Description>
-      <Sound>use_potion</Sound>
-      <Activate duration="4" effect="Berserk">ConditionEffectSelf</Activate>
-      <Activate duration="3" effect="Sick">ConditionEffectSelf</Activate>
-      <Consumable />
-      <Potion />
-      <BagType>2</BagType>
-      <QuickslotAllowed maxstack="3" />
-    </Object>
-    <Object id="SulfW Potion 2" type="0x6400">
-      <DisplayId>Bloodroot Extract</DisplayId>
-      <Class>Equipment</Class>
-      <Item />
-      <Texture>
-        <File>wetlandsObjects8x8</File>
-        <Index>0xc8</Index>
-      </Texture>
-      <SlotType>10</SlotType>
-      <Description>A bottle containing a mixture of ground Bloodflower petals and cleansed swamp water. Those who drink it feel rather invigorated yet feel chased by an ever-growing, ominous aura.</Description>
-      <Sound>use_potion</Sound>
-      <Activate heal="50" ignoreDef="50" wisPerRad="15" radius="3.0" totalDamage="50" wisDamageBase="15" healRange="2" wisMin="35">VampireBlast</Activate>
-      <Activate amount="20" duration="5" stat="VIT" channel="statConsumables">StatBoostSelf</Activate>
-      <Activate duration="3" effect="Curse">ConditionEffectSelf</Activate>
-      <Consumable />
-      <Potion />
-      <BagType>2</BagType>
-      <QuickslotAllowed maxstack="5" />
-    </Object>
   <!--@exalt Object id="Advanced Nest Key" type="0x44a0" from="equipKeys" sha="3f68c5aa" -->
   <!--@exalt Object id="Advanced Nest Solo Key" type="0x4514" from="equipKeys" sha="2cd2b777" -->
   <!--@exalt Object id="The Tavern Key" type="0x451a" from="equipKeys" sha="8a0fb017" -->
@@ -861,4 +864,4 @@
   <!--@exalt Object id="White Snake Invasion III Key" type="0xEA41" from="equipKeys" sha="7c600052" -->
   <!--@exalt Object id="Solo White Snake Invasion III Key" type="0xFDAB" from="equipKeys" sha="f9a1d154" -->
 </Objects>
-<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

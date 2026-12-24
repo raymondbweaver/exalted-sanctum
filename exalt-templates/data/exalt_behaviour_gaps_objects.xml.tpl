@@ -3,6 +3,7 @@
   <Object type="0x5e46" id="Desire Troll">
     <Group>Candy Boss</Group>
     <Enemy />
+    <BleedMax>1</BleedMax>
     <Labels>ENEMY,NATURE,GOD,QUEST,STASISIMMUNE,TRACKLOOT,BOSSFIGHT,SHORTMINIBOSS</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
@@ -58,6 +59,7 @@
   <Object type="0x5e45" id="Swoll Fairy">
     <Group>Candy Boss</Group>
     <Enemy />
+    <BleedMax>1</BleedMax>
     <Labels>ENEMY,NATURE,GOD,QUEST,STASISIMMUNE,TRACKLOOT</Labels>
     <Class>Character</Class>
     <AnimatedTexture>
@@ -101,6 +103,7 @@
     <HealthBarBoss radius="30" />
   </Object>
   <Object type="0x5e41" id="Cupcake">
+    <BleedMax>1</BleedMax>
     <Labels>ENEMY,BOSS,BOSSFIGHT,CONSTRUCT,GOD,QUEST,STASISIMMUNE,TRACKLOOT,HPSCALEONENTRY,AMULET_ROOKIE</Labels>
     <Group>Candy Boss</Group>
     <Enemy />
@@ -227,4 +230,4 @@
   <!--@exalt Object id="Small Creampuff" type="0x5e34" from="candyLand" sha="2998f848" -->
   <!--@exalt Object id="Cream Ball" type="0x2120" from="projectiles" sha="705e1c7d" -->
 </Objects>
-<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

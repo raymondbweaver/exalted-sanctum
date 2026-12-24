@@ -6,7 +6,7 @@ using wServer.realm.entities;
 
 namespace wServer.realm.worlds
 {
-    public class HauntedCemetery : World
+    public class HauntedCemetery : DungeonWorld
     {
         public const string MAP = "wServer.realm.worlds.hauntedcemetery.jm";
 
@@ -154,11 +154,6 @@ namespace wServer.realm.worlds
             Add("Haunted Cemetery Gates Statue Left", 60.5f, 90.5f);
             Add("Haunted Cemetery Gates Statue Right", 67.5f, 90.5f);
             Add("Portal of Cowardice", 64f, 109f);
-        }
-
-        public override World GetInstance(Client Client)
-        {
-            return Manager.AddWorld(new HauntedCemetery());
         }
 
         internal void Ready(Entity host)
@@ -341,14 +336,6 @@ namespace wServer.realm.worlds
             EnterWorld(e);
             return e;
         }
-
-        internal Entity Add(string name, float x, float y)
-        {
-            Entity e = Entity.Resolve(Manager, name);
-            e.Move(x, y);
-            EnterWorld(e);
-            return e;
-        }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

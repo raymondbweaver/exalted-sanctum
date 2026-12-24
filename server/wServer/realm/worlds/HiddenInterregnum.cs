@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using wServer.networking;
 using wServer.realm.entities;
 
 namespace wServer.realm.worlds
@@ -39,11 +38,6 @@ namespace wServer.realm.worlds
             { "INT B Anchor 2", new Position { X = -2, Y = 2 } }, { "INT C Anchor 2", new Position { X = 2, Y = 2 } }
         };
 
-        public override World GetInstance(Client Client)
-        {
-            return Manager.AddWorld(new HiddenInterregnum());
-        }
-
         internal Entity Add(string name, float dx, float dy)
         {
             Entity e = Entity.Resolve(Manager, name);
@@ -53,4 +47,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

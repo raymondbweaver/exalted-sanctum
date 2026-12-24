@@ -1,6 +1,6 @@
 <Objects>
   <Object type="0x67D3" id="Ally Frostborn Snowflake">
-    <DisplayId>Frostborn Snowflake</DisplayId>
+    <DisplayId>Forstborn Snowflake</DisplayId>
     <Class>Summon</Class>
     <Texture>
       <File>exaltLofiObj5</File>
@@ -44,6 +44,15 @@
       <MaxDamage>250</MaxDamage>
       <ArmorPiercing />
     </Projectile>
+    <Projectile id="1">
+      <ObjectId>Hull of the Tundra Proc Projectile</ObjectId>
+      <Size>100</Size>
+      <Speed>150</Speed>
+      <LifetimeMS>600</LifetimeMS>
+      <MinDamage>500</MinDamage>
+      <MaxDamage>500</MaxDamage>
+      <ArmorPiercing />
+    </Projectile>
   </Object>
   <!--@exalt Object id="Hull of the Tundra Proc Projectile" type="0x67D8" from="projectiles" sha="85b1a5f0" -->
   <Object type="0x50d9" id="MV Fortitude Summon">
@@ -70,7 +79,31 @@
       <TurnRate>45</TurnRate>
       <Size>90</Size>
     </Projectile>
+    <Projectile id="1">
+      <ObjectId>MV Fortitude Projectile</ObjectId>
+      <Size>80</Size>
+      <Speed>6.2832</Speed>
+      <LifetimeMS>10000</LifetimeMS>
+      <MinDamage>400</MinDamage>
+      <MaxDamage>500</MaxDamage>
+      <PassesCover />
+      <MultiHit />
+      <FaceDir />
+      <TurnRate>-45</TurnRate>
+    </Projectile>
+    <Projectile id="2">
+      <ObjectId>MV Fortitude Projectile</ObjectId>
+      <Size>70</Size>
+      <Speed>9.4248</Speed>
+      <LifetimeMS>10000</LifetimeMS>
+      <MinDamage>300</MinDamage>
+      <MaxDamage>400</MaxDamage>
+      <PassesCover />
+      <MultiHit />
+      <FaceDir />
+      <TurnRate>45</TurnRate>
+    </Projectile>
   </Object>
   <!--@exalt Object id="MV Fortitude Projectile" type="0x5142" from="moonlightVillageObjects" sha="dc801644" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

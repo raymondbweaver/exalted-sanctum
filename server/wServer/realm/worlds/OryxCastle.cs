@@ -40,8 +40,6 @@ namespace wServer.realm.worlds
             FloorFillSight = true;
         }
 
-        public bool ChamberOpened { get { return chamberOpened; } }
-
         protected override void Init()
         {
             LoadMap(infested ? InfestedMap : CastleMap, MapType.Json);
@@ -132,8 +130,6 @@ namespace wServer.realm.worlds
             FloorFillSight = true;
         }
 
-        public bool CellarDropped { get { return cellarDropped; } }
-
         protected override void Init()
         {
             var types = Manager.GameData.IdToObjectType;
@@ -181,4 +177,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

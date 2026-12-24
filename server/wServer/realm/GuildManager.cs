@@ -53,12 +53,8 @@ namespace wServer.realm
             }
         }
 
-        private Dictionary<string, Guild> _guildStructs;
-        public Dictionary<string, Guild> GuildStructs
-        {
-            get { return _guildStructs; }
-        }
-        public Guild this[int accountId] { get { return Of(accountId.ToString()); } }
+        private readonly Dictionary<string, Guild> _guildStructs;
+        public new Guild this[int accountId] { get { return Of(accountId.ToString()); } }
 
         public Guild Of(string accountKey)
         {
@@ -78,7 +74,6 @@ namespace wServer.realm
             get { return id; }
         }
 
-        public bool UpgradeInProgress { get; private set; }
         private readonly RealmManager manager;
         private readonly object hallLock = new object();
         private worlds.GuildHall guildHall;
@@ -110,7 +105,7 @@ namespace wServer.realm
 
         public bool Contains(string accountId)
         {
-            return this.Where(_ => _.AccountId.ToString() == accountId).Count() > 0;
+            return this.Any(_ => _.AccountId.ToString() == accountId);
         }
 
         public void Remove(string accountId)
@@ -133,9 +128,8 @@ namespace wServer.realm
         public void UpdateGuildHall()
         {
             WorldTimer ghallTimer = null;
-            UpgradeInProgress = true;
             var old = OpenHall;
-            if (old == null) { UpgradeInProgress = false; return; }
+            if (old == null) return;
             old.Timers.Add(ghallTimer = new WorldTimer(60 * 1000, (w, t) =>
             {
                 if (w.Players.Count > 0)
@@ -151,7 +145,6 @@ namespace wServer.realm
                         manager.RemoveWorld(w);
                         if (guildHall == w) guildHall = null;
                     }
-                    UpgradeInProgress = false;
                 }
             }));
         }
@@ -218,4 +211,4 @@ namespace wServer.realm
         public bool IsDefault { get { return Name == ""; } }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

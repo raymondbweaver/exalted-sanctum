@@ -19,7 +19,7 @@ namespace wServer.logic.behaviors
             this.allRows = allRows;
         }
 
-        private class Clock { public int Left; public int Fired; }
+        private sealed class Clock { public int Left; public int Fired; }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
@@ -132,4 +132,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -1,6 +1,6 @@
 {
  "build": "512c0bba0",
- "made": "2026-12-21",
+ "made": "2026-12-23",
  "pictures": {
   "files": {
    "client/Assets/StreamingAssets/Sheets/RRProjectiles8x8Embed_.png": {
@@ -10628,11 +10628,11 @@
   ]
  },
  "data": {
-  "entries": 47407,
-  "from_client": 46142,
-  "overrides": 1265,
-  "lines_from_client": 687594,
-  "lines_override": 30613,
+  "entries": 47924,
+  "from_client": 46675,
+  "overrides": 1249,
+  "lines_from_client": 692972,
+  "lines_override": 29541,
   "files": [
    {
     "name": "exalt_abyss_ground.xml",
@@ -10713,7 +10713,25 @@
     "from_client": 11,
     "overrides": 6,
     "lines_from_client": 219,
-    "lines_override": 214
+    "lines_override": 217
+   },
+   {
+    "name": "exalt_belladonna_ground.xml",
+    "profile": "data/indent",
+    "entries": 1,
+    "from_client": 1,
+    "overrides": 0,
+    "lines_from_client": 8,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_belladonna_objects.xml",
+    "profile": "data/indent",
+    "entries": 28,
+    "from_client": 28,
+    "overrides": 0,
+    "lines_from_client": 982,
+    "lines_override": 0
    },
    {
     "name": "exalt_boss_gods_shots.xml",
@@ -10755,10 +10773,10 @@
     "name": "exalt_cave_treasures_objects.xml",
     "profile": "data/tails",
     "entries": 19,
-    "from_client": 19,
-    "overrides": 0,
-    "lines_from_client": 757,
-    "lines_override": 0
+    "from_client": 15,
+    "overrides": 4,
+    "lines_from_client": 538,
+    "lines_override": 223
    },
    {
     "name": "exalt_cave_treasures_tiles_ground.xml",
@@ -10830,7 +10848,7 @@
     "from_client": 2,
     "overrides": 2,
     "lines_from_client": 16,
-    "lines_override": 71
+    "lines_override": 104
    },
    {
     "name": "exalt_crystal_cave_ground.xml",
@@ -10893,7 +10911,7 @@
     "from_client": 108,
     "overrides": 1,
     "lines_from_client": 2958,
-    "lines_override": 90
+    "lines_override": 91
    },
    {
     "name": "exalt_daily_quest_items.xml",
@@ -11070,10 +11088,10 @@
     "name": "exalt_enchant_slots.xml",
     "profile": "data/tails",
     "entries": 1890,
-    "from_client": 1888,
-    "overrides": 2,
-    "lines_from_client": 1888,
-    "lines_override": 2
+    "from_client": 1890,
+    "overrides": 0,
+    "lines_from_client": 1890,
+    "lines_override": 0
    },
    {
     "name": "exalt_enchant_tutorial.xml",
@@ -11096,11 +11114,11 @@
    {
     "name": "exalt_enchantments.xml",
     "profile": "data/tails",
-    "entries": 463,
-    "from_client": 438,
-    "overrides": 25,
-    "lines_from_client": 3159,
-    "lines_override": 188
+    "entries": 468,
+    "from_client": 467,
+    "overrides": 1,
+    "lines_from_client": 3503,
+    "lines_override": 31
    },
    {
     "name": "exalt_encounters_b10.xml",
@@ -11145,7 +11163,7 @@
     "from_client": 64,
     "overrides": 29,
     "lines_from_client": 2701,
-    "lines_override": 1784
+    "lines_override": 1785
    },
    {
     "name": "exalt_enemy_exp.xml",
@@ -11187,10 +11205,10 @@
     "name": "exalt_equipment_sets.xml",
     "profile": "data/tails",
     "entries": 130,
-    "from_client": 129,
-    "overrides": 1,
-    "lines_from_client": 2716,
-    "lines_override": 21
+    "from_client": 130,
+    "overrides": 0,
+    "lines_from_client": 2738,
+    "lines_override": 0
    },
    {
     "name": "exalt_exaltation_banners_objects.xml",
@@ -11358,10 +11376,10 @@
     "name": "exalt_haunted_cemetery_objects.xml",
     "profile": "data/tails",
     "entries": 80,
-    "from_client": 74,
-    "overrides": 6,
-    "lines_from_client": 2691,
-    "lines_override": 487
+    "from_client": 80,
+    "overrides": 0,
+    "lines_from_client": 3178,
+    "lines_override": 0
    },
    {
     "name": "exalt_haunted_cemetery_portal_objects.xml",
@@ -11582,29 +11600,29 @@
    {
     "name": "exalt_item_extras.xml",
     "profile": "data/tails",
-    "entries": 5983,
-    "from_client": 5979,
-    "overrides": 4,
-    "lines_from_client": 5979,
-    "lines_override": 4
+    "entries": 6365,
+    "from_client": 6365,
+    "overrides": 0,
+    "lines_from_client": 6365,
+    "lines_override": 0
    },
    {
     "name": "exalt_items_abilities.xml",
     "profile": "items/tails",
     "entries": 1003,
-    "from_client": 991,
-    "overrides": 12,
-    "lines_from_client": 29152,
-    "lines_override": 365
+    "from_client": 999,
+    "overrides": 4,
+    "lines_from_client": 29358,
+    "lines_override": 160
    },
    {
     "name": "exalt_items_armor.xml",
     "profile": "items/tails",
     "entries": 344,
-    "from_client": 341,
-    "overrides": 3,
-    "lines_from_client": 7682,
-    "lines_override": 57
+    "from_client": 343,
+    "overrides": 1,
+    "lines_from_client": 7718,
+    "lines_override": 21
    },
    {
     "name": "exalt_items_blueprints.xml",
@@ -11618,11 +11636,11 @@
    {
     "name": "exalt_items_consumables.xml",
     "profile": "items/tails",
-    "entries": 753,
-    "from_client": 747,
+    "entries": 751,
+    "from_client": 745,
     "overrides": 6,
-    "lines_from_client": 14897,
-    "lines_override": 114
+    "lines_from_client": 14857,
+    "lines_override": 119
    },
    {
     "name": "exalt_items_cosmetics.xml",
@@ -11640,6 +11658,15 @@
     "from_client": 20,
     "overrides": 0,
     "lines_from_client": 400,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_items_fungi.xml",
+    "profile": "items/tails",
+    "entries": 13,
+    "from_client": 13,
+    "overrides": 0,
+    "lines_from_client": 368,
     "lines_override": 0
    },
    {
@@ -11691,19 +11718,19 @@
     "name": "exalt_items_pets.xml",
     "profile": "items/tails",
     "entries": 197,
-    "from_client": 187,
-    "overrides": 10,
-    "lines_from_client": 2962,
-    "lines_override": 192
+    "from_client": 195,
+    "overrides": 2,
+    "lines_from_client": 3115,
+    "lines_override": 47
    },
    {
     "name": "exalt_items_procs.xml",
-    "profile": "data/tails",
-    "entries": 20,
-    "from_client": 17,
-    "overrides": 3,
-    "lines_from_client": 778,
-    "lines_override": 515
+    "profile": "items/tails",
+    "entries": 31,
+    "from_client": 31,
+    "overrides": 0,
+    "lines_from_client": 1551,
+    "lines_override": 0
    },
    {
     "name": "exalt_items_projectiles.xml",
@@ -11718,10 +11745,10 @@
     "name": "exalt_items_rings.xml",
     "profile": "items/tails",
     "entries": 418,
-    "from_client": 411,
-    "overrides": 7,
-    "lines_from_client": 9108,
-    "lines_override": 184
+    "from_client": 415,
+    "overrides": 3,
+    "lines_from_client": 9230,
+    "lines_override": 81
    },
    {
     "name": "exalt_items_shards.xml",
@@ -11754,10 +11781,10 @@
     "name": "exalt_items_tokens.xml",
     "profile": "items/tails",
     "entries": 2217,
-    "from_client": 2212,
-    "overrides": 5,
-    "lines_from_client": 41017,
-    "lines_override": 124
+    "from_client": 2217,
+    "overrides": 0,
+    "lines_from_client": 41141,
+    "lines_override": 0
    },
    {
     "name": "exalt_items_unlockers.xml",
@@ -11772,10 +11799,10 @@
     "name": "exalt_items_usables.xml",
     "profile": "items/tails",
     "entries": 616,
-    "from_client": 611,
-    "overrides": 5,
-    "lines_from_client": 11352,
-    "lines_override": 87
+    "from_client": 612,
+    "overrides": 4,
+    "lines_from_client": 11375,
+    "lines_override": 65
    },
    {
     "name": "exalt_items_wares.xml",
@@ -11790,10 +11817,28 @@
     "name": "exalt_items_weapons.xml",
     "profile": "items/tails",
     "entries": 747,
-    "from_client": 742,
-    "overrides": 5,
-    "lines_from_client": 28771,
-    "lines_override": 231
+    "from_client": 744,
+    "overrides": 3,
+    "lines_from_client": 28888,
+    "lines_override": 195
+   },
+   {
+    "name": "exalt_jack_frost_objects.xml",
+    "profile": "data/tails",
+    "entries": 20,
+    "from_client": 20,
+    "overrides": 0,
+    "lines_from_client": 1233,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_jotunn_gear_objects.xml",
+    "profile": "data/indent",
+    "entries": 8,
+    "from_client": 4,
+    "overrides": 4,
+    "lines_from_client": 31,
+    "lines_override": 90
    },
    {
     "name": "exalt_jotunn_ground.xml",
@@ -11843,10 +11888,10 @@
    {
     "name": "exalt_legacy_heroic_abyss_objects.xml",
     "profile": "data/tails",
-    "entries": 8,
-    "from_client": 8,
+    "entries": 7,
+    "from_client": 7,
     "overrides": 0,
-    "lines_from_client": 276,
+    "lines_from_client": 254,
     "lines_override": 0
    },
    {
@@ -11856,6 +11901,24 @@
     "from_client": 14,
     "overrides": 0,
     "lines_from_client": 468,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_legacytrench_ground.xml",
+    "profile": "data/indent",
+    "entries": 1,
+    "from_client": 1,
+    "overrides": 0,
+    "lines_from_client": 51,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_legacytrench_objects.xml",
+    "profile": "data/indent",
+    "entries": 1,
+    "from_client": 1,
+    "overrides": 0,
+    "lines_from_client": 50,
     "lines_override": 0
    },
    {
@@ -11955,7 +12018,7 @@
     "from_client": 96,
     "overrides": 1,
     "lines_from_client": 2469,
-    "lines_override": 160
+    "lines_override": 161
    },
    {
     "name": "exalt_manor_objects.xml",
@@ -12012,6 +12075,15 @@
     "lines_override": 3159
    },
    {
+    "name": "exalt_nest_colony_objects.xml",
+    "profile": "data/tails",
+    "entries": 1,
+    "from_client": 1,
+    "overrides": 0,
+    "lines_from_client": 85,
+    "lines_override": 0
+   },
+   {
     "name": "exalt_nexus_ground.xml",
     "profile": "data/tails",
     "entries": 35,
@@ -12036,7 +12108,7 @@
     "from_client": 6,
     "overrides": 1,
     "lines_from_client": 60,
-    "lines_override": 10
+    "lines_override": 11
    },
    {
     "name": "exalt_nexus_objects.xml",
@@ -12063,7 +12135,7 @@
     "from_client": 124,
     "overrides": 1,
     "lines_from_client": 3592,
-    "lines_override": 353
+    "lines_override": 354
    },
    {
     "name": "exalt_oryx_infested_objects.xml",
@@ -12248,11 +12320,11 @@
    {
     "name": "exalt_pet_egg_drops.xml",
     "profile": "data/tails",
-    "entries": 240,
+    "entries": 273,
     "from_client": 0,
-    "overrides": 240,
+    "overrides": 273,
     "lines_from_client": 0,
-    "lines_override": 240
+    "lines_override": 273
    },
    {
     "name": "exalt_pet_objects.xml",
@@ -12264,12 +12336,12 @@
     "lines_override": 0
    },
    {
-    "name": "exalt_pet_wiki_rows.xml",
-    "profile": "data/tails",
-    "entries": 0,
-    "from_client": 0,
+    "name": "exalt_pet_projectiles.xml",
+    "profile": "data/indent",
+    "entries": 1,
+    "from_client": 1,
     "overrides": 0,
-    "lines_from_client": 0,
+    "lines_from_client": 8,
     "lines_override": 0
    },
    {
@@ -12351,7 +12423,7 @@
     "from_client": 11,
     "overrides": 1,
     "lines_from_client": 374,
-    "lines_override": 117
+    "lines_override": 118
    },
    {
     "name": "exalt_puppet_encore_ground.xml",
@@ -12716,11 +12788,11 @@
    {
     "name": "exalt_realm_heroes_city_objects.xml",
     "profile": "data/tails",
-    "entries": 20,
+    "entries": 24,
     "from_client": 15,
-    "overrides": 5,
+    "overrides": 9,
     "lines_from_client": 472,
-    "lines_override": 125
+    "lines_override": 185
    },
    {
     "name": "exalt_realm_heroes_hallows_objects.xml",
@@ -12878,11 +12950,11 @@
    {
     "name": "exalt_realm_winter.xml",
     "profile": "data/indent",
-    "entries": 22,
+    "entries": 23,
     "from_client": 18,
-    "overrides": 4,
+    "overrides": 5,
     "lines_from_client": 462,
-    "lines_override": 180
+    "lines_override": 220
    },
    {
     "name": "exalt_retro_forest_objects.xml",
@@ -13094,11 +13166,11 @@
    {
     "name": "exalt_special_spawns.xml",
     "profile": "data/tails",
-    "entries": 374,
+    "entries": 378,
     "from_client": 0,
-    "overrides": 374,
+    "overrides": 378,
     "lines_from_client": 0,
-    "lines_override": 3719
+    "lines_override": 3921
    },
    {
     "name": "exalt_specpen_ground.xml",
@@ -13167,10 +13239,10 @@
     "name": "exalt_textiles_objects.xml",
     "profile": "data/tails/norename",
     "entries": 362,
-    "from_client": 362,
-    "overrides": 0,
-    "lines_from_client": 7376,
-    "lines_override": 0
+    "from_client": 358,
+    "overrides": 4,
+    "lines_from_client": 7292,
+    "lines_override": 88
    },
    {
     "name": "exalt_the_machine_ground.xml",
@@ -13305,7 +13377,7 @@
     "from_client": 74,
     "overrides": 1,
     "lines_from_client": 2015,
-    "lines_override": 76
+    "lines_override": 77
    },
    {
     "name": "exalt_toxic_sewers_shots_objects.xml",
@@ -13314,6 +13386,15 @@
     "from_client": 1,
     "overrides": 0,
     "lines_from_client": 8,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_trap_objects.xml",
+    "profile": "data/tails",
+    "entries": 6,
+    "from_client": 6,
+    "overrides": 0,
+    "lines_from_client": 132,
     "lines_override": 0
    },
    {
@@ -13413,7 +13494,7 @@
     "from_client": 5,
     "overrides": 2,
     "lines_from_client": 69,
-    "lines_override": 140
+    "lines_override": 141
    },
    {
     "name": "exalt_winter_nexus_ground.xml",

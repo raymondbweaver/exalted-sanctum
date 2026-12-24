@@ -193,7 +193,7 @@ namespace wServer.networking.handlers
             return backup;
         }
 
-        private class InventoryBackup
+        private sealed class InventoryBackup
         {
             public Item[] Items;
             public ItemData[] Data;
@@ -204,7 +204,14 @@ namespace wServer.networking.handlers
             player.SaveToCharacter();
             var acc = player.Client.Account;
             var snapshot = player.Client.Character.Snapshot();
-            player.DatabaseStep(db => work(db, acc, snapshot), (ok, e) =>
+            long version = player.Client.NextVersion();
+            player.DatabaseStep(db =>
+            {
+                player.Client.WriteTrades(db);
+                bool written = work(db, acc, snapshot);
+                if (written) player.Client.WroteVersion(version);
+                return written;
+            }, (ok, e) =>
             {
                 if (e != null) MarketCreatePacketHandler.log.Error("Market transaction failed for " + player.Client.Describe(), e);
                 if (ok)
@@ -213,7 +220,7 @@ namespace wServer.networking.handlers
                     done();
                     return;
                 }
-                if (player.Owner == null || player.Client.SavesClosed) { player.SaveAgain(acc, saved); return; }
+                if (player.Owner == null || player.Client.SavesClosed) { MarketCreatePacketHandler.LogTooLate(player); return; }
                 for (int i = 0; i < before.Items.Length; i++) { player.Inventory[i] = before.Items[i]; player.Inventory.Data[i] = before.Data[i]; }
                 player.SaveToCharacter();
                 player.UpdateCount++;
@@ -222,4 +229,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

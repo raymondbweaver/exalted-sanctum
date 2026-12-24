@@ -18,6 +18,7 @@ namespace wServer.logic
             .Init("LH Void Entity W", VoidCopy())
             .Init("LH Void Fragment",
                 new State(
+                    new MinionHealthScale(true),
                     new VoidMinionWalk(3.1),
                     new Shoot(25, 8, 45, projectileIndex: 1, fixedAngle: 67.5, coolDown: 800),
                     new Shoot(10, projectileIndex: 0, coolDown: 1800),
@@ -35,6 +36,7 @@ namespace wServer.logic
             )
             .Init("LH Void Shade",
                 new State(
+                    new MinionHealthScale(true),
                     new VoidMinionWalk(4.0),
                     new Shoot(25, 8, 45, projectileIndex: 1, fixedAngle: 67.5, coolDown: 800),
                     new Shoot(10, 3, 20, projectileIndex: 0, coolDown: 1000),
@@ -52,6 +54,7 @@ namespace wServer.logic
             )
             .Init("LH Greater Void Shade",
                 new State(
+                    new MinionHealthScale(true),
                     new VoidMinionWalk(4.2),
                     new Shoot(25, 8, 45, projectileIndex: 1, fixedAngle: 67.5, coolDown: 800),
                     new Shoot(20, projectileIndex: 0, coolDown: 600)
@@ -91,4 +94,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

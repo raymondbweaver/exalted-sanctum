@@ -78,6 +78,7 @@ namespace wServer.logic.behaviors
                     {
                         b.Done = true;
                         e.HP = e.MaxHP;
+                        e.UpdateCount++;
                         host.SetPresentationStyle("", time);
                     }
                     break;
@@ -391,6 +392,7 @@ namespace wServer.logic.behaviors
                 e.UpdateCount++;
                 host.ForceConditionEffect(ConditionEffectIndex.Invincible, true);
                 host.SetPresentationStyle("SetAlt1", time);
+                LimozFx.Sound(host, 0);
                 for (int i = 0; i < 2; i++)
                     w.Add("LOD Azure Soul Shard", host.X + (float)(Random.NextDouble() - 0.5), host.Y + (float)(Random.NextDouble() - 0.5));
                 return;
@@ -482,4 +484,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -18,7 +18,7 @@ namespace wServer.logic.behaviors
         private readonly Tuple<int, bool> look;
         private readonly bool aimed;
 
-        private class PatternState
+        private sealed class PatternState
         {
             public int Cool;
             public double Angle;
@@ -101,4 +101,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

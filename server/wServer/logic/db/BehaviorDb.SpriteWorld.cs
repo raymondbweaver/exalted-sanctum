@@ -276,7 +276,7 @@ namespace wServer.logic
                             new SetStyle(""),
                             new State("Last move",
                                 new Shoot(20, 1, projectileIndex: 8, coolDown: 10000),
-                                new ArenaSpot(Tps(6), false, true,
+                                new ArenaSpot(Tps(6), false, 1600,
                                     new[] { 0.0, 4.0 }, new[] { 0.0, 8.0 }, new[] { 0.0, -4.0 }, new[] { 0.0, -8.0 },
                                     new[] { 4.0, 0.0 }, new[] { 8.0, 0.0 }, new[] { -4.0, 0.0 }, new[] { -8.0, 0.0 }),
                                 new TimedTransition(1600, "Last fire")
@@ -319,4 +319,4 @@ namespace wServer.logic
             .Init("Limon Element 4", LimonElement(270, 180, 225, 9, new[] { 3, 4, 5 }, 2, false));
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -45,11 +45,10 @@ namespace wServer.logic.behaviors
         private readonly int coolDownOffset;
         private readonly double range;
 
-        private class CannonState
+        private sealed class CannonState
         {
             public double? Angle;
             public int Cool;
-            public int Shots;
         }
 
         public DeadwaterCannon(int coolDown, int coolDownOffset = 0, double range = 35, params int[] projectiles)
@@ -104,14 +103,14 @@ namespace wServer.logic.behaviors
             if (cs.Cool > 0) return;
             if (host.GetNearestEntity(range, null) == null) { cs.Cool = 200; return; }
             Fire(host, projectiles[projectiles.Length == 1 ? 0 : Random.Next(projectiles.Length)], cs.Angle.Value, time);
-            cs.Shots++;
             cs.Cool += coolDown;
             if (cs.Cool < -time.thisTickTimes) cs.Cool = coolDown;
         }
 
-        internal static void Fire(Entity host, int index, double angle, RealmTime time)
+        internal static void Fire(Entity host, int id, double angle, RealmTime time)
         {
-            var desc = host.ObjectDesc.Projectiles[index];
+            var desc = host.ObjectDesc.ProjectileById(id);
+            if (desc == null) return;
             int dmg = Enemy.ScaleShot(host, Random.Next(desc.MinDamage, desc.MaxDamage));
             double a = angle * Math.PI / 180;
             ShotStart.FireOffset(host, desc, 0.5 * Math.Cos(a), 0.5 * Math.Sin(a), pos =>
@@ -140,7 +139,7 @@ namespace wServer.logic.behaviors
         public const int LoadMs = 4040, FirstSpreadMs = 9310, KindMs = 15000;
         private readonly double range;
 
-        private class S
+        private sealed class S
         {
             public int Ms, Cool;
             public double? Angle;
@@ -588,6 +587,7 @@ namespace wServer.logic.behaviors
             float nx, ny;
             if (!Passability.Step((x, y) => host.Validate(x, y) && !OnShip(host.Owner, x, y), host.X, host.Y, tx, ty, out nx, out ny)) return false;
             host.Move(nx, ny);
+            host.UpdateCount++;
             return true;
         }
 
@@ -609,7 +609,7 @@ namespace wServer.logic.behaviors
             this.speed = (float)speed;
         }
 
-        private class PatrolState
+        private sealed class PatrolState
         {
             public int Target = -1, Last = -1, Stuck, Wait;
             public float BestDist = float.MaxValue;
@@ -779,4 +779,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

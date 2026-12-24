@@ -93,7 +93,6 @@ namespace wServer.networking.handlers
                 container.Move(player.X + (float) ((invRand.NextDouble()*2 - 1)*0.5),
                     player.Y + (float) ((invRand.NextDouble()*2 - 1)*0.5));
                 container.Size = BAG_SIZE;
-                slotIn = 0;
                 container.Inventory[0] = item;
                 container.Inventory.Data[0] = data;
                 player.Owner.EnterWorld(container);
@@ -134,4 +133,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

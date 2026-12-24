@@ -29,15 +29,8 @@ namespace wServer.networking.handlers
                         Title = "Testing Text Box 2",
                         Type = "Exit"
                     });
-                else
-                    return;
-            }
-
-            if (packet.Type == "Exit")
-            {
-                return;
             }
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -149,7 +149,7 @@ namespace wServer.logic.behaviors
         private readonly double half, speed;
         private readonly int dwellMs;
 
-        private class S { public int Corner = -1; public int Wait, StepLeft; public double StepAngle; }
+        private sealed class S { public int Corner = -1; public int Wait, StepLeft; public double StepAngle; }
         private const double DwellSpeed = 1.2, DwellReach = 1.5;
 
         public PatrolCorners(string centre, double half, double speed, int dwellMs)
@@ -274,7 +274,7 @@ namespace wServer.logic.behaviors
         private readonly ushort follower;
         private readonly double gap, range;
 
-        private class Trail { public List<float[]> Points = new List<float[]>(); public HashSet<int> File; }
+        private sealed class Trail { public List<float[]> Points = new List<float[]>(); public HashSet<int> File; }
 
         public MarchFile(string follower, double gap, double range = 8)
         {
@@ -341,7 +341,7 @@ namespace wServer.logic.behaviors
         private readonly double speed, radius;
         private readonly int circleMs;
 
-        private class S { public Entity Point; public int Left = -1; }
+        private sealed class S { public Entity Point; public int Left = -1; }
 
         public CirclePoints(string point, double speed, double radius, int circleMs)
         {
@@ -409,4 +409,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

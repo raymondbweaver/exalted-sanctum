@@ -1,15 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.IO;
 using System.Linq;
-using wServer.networking;
 using wServer.realm.entities;
 using wServer.realm.terrain;
 
 namespace wServer.realm.worlds
 {
-    public partial class TombAncients : World
+    public partial class TombAncients : DungeonWorld
     {
         public static readonly string[] Maps = { "wServer.realm.worlds.tomb1.jm", "wServer.realm.worlds.tomb2.jm", "wServer.realm.worlds.tomb3.jm" };
         internal const int WakeAt = 3;
@@ -62,7 +60,7 @@ namespace wServer.realm.worlds
             int seed = Seed ?? Guid.NewGuid().GetHashCode();
             var map = TombAncientsMapGenerator.Generate(seed, out var summary, out var things, Treasure);
             Generated = summary;
-            FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
+            FromGenerated(map);
             foreach (var t in things) Place(t.Name, (float)t.X, (float)t.Y);
             Log("generated " + summary.Line());
         }
@@ -75,11 +73,6 @@ namespace wServer.realm.worlds
             if (name == "Active Sarcophagus") SarcophagiPlaced++;
             else if (name == "Tomb Boss Anchor") Anchor = e;
             else if (name == "Tomb Portal of Cowardice") Cowardice = e;
-        }
-
-        public override World GetInstance(Client Client)
-        {
-            return Manager.AddWorld(new TombAncients());
         }
 
         internal Entity Statue(int i)
@@ -217,4 +210,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

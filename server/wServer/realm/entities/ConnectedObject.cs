@@ -52,7 +52,7 @@ namespace wServer.realm.entities
         }
     }
 
-    public class ConnectionComputer
+    public static class ConnectionComputer
     {
         public static ConnectionInfo Compute(Func<int, int, bool> offset)
         {
@@ -126,4 +126,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

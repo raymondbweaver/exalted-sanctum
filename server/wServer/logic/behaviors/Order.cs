@@ -17,31 +17,19 @@ namespace wServer.logic.behaviors
             targetStateName = targetState;
         }
 
-        private static State FindState(State state, string name)
-        {
-            if (state.Name == name) return state;
-            State ret;
-            foreach (State i in state.States)
-            {
-                if ((ret = FindState(i, name)) != null)
-                    return ret;
-            }
-            return null;
-        }
-
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             if (targetState == null)
-                targetState = FindState(host.Manager.Behaviors.Definitions[children].Item1, targetStateName);
+                targetState = host.Manager.Behaviors.Definitions[children].Item1.Find(targetStateName);
             foreach (Entity i in host.GetNearestEntities(range, children))
-                if (!i.CurrentState.Is(targetState) && Obeys(i, host))
+                if (!i.CurrentState.Is(targetState) && Obeys(i, host, range))
                 {
                     i.ExitState(time);
                     i.SwitchTo(targetState);
                 }
         }
 
-        private bool Obeys(Entity child, Entity host)
+        internal static bool Obeys(Entity child, Entity host, double range)
         {
             double mine = child.DistSqr(host);
             foreach (Entity other in child.GetNearestEntities(range, host.ObjectType))
@@ -51,4 +39,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

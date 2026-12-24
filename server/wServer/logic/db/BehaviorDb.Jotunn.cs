@@ -181,7 +181,31 @@ namespace wServer.logic
                     new ItemLoot("Mystery Stat Pot", 0.67),
                     new ItemLoot("Mystery Cloth (Large)", 0.67),
                     new ItemLoot("Agents of Oryx Shard x1", 0.33),
-                    new ItemLoot("Basic Ore", 0.33))
+                    new ItemLoot("Basic Ore", 0.33),
+                    new ItemLoot("Shard of the Advisor x1", 0.05),
+                    new ItemLoot("Shard of the Mad God x1", 0.05),
+                    new ItemLoot("Shard of the Intern x1", 0.05),
+                    new ItemLoot("Shard of the Doorwarden x1", 0.05),
+                    new ItemLoot("Lucky Clover", 0.05),
+                    new ItemLoot("Loot Drop Potion", 0.05),
+                    new ItemLoot("Loot Tier Potion", 0.05),
+                    new ItemLoot("Rare Mystery Key", 0.05),
+                    new ItemLoot("Basic Sulphur", 0.05),
+                    new ItemLoot("Greater Sulphur", 0.05),
+                    new ItemLoot("Greater Ore", 0.05),
+                    new ItemLoot("Oryxmas Collection Chest", 0.02),
+                    new ItemLoot("Cozy Collection Chest", 0.02),
+                    new ItemLoot("Rare Mystery Skin", 0.02),
+                    new ItemLoot("Golden Lucky Clover", 0.02),
+                    new ItemLoot("Legendary Mystery Key", 0.02),
+                    new ItemLoot("Epic Mystery Key", 0.02),
+                    new ItemLoot("Gingerbread House", 0.02),
+                    new ItemLoot("Shard of the Advisor x3", 0.02),
+                    new ItemLoot("Shard of the Mad God x3", 0.02),
+                    new ItemLoot("Shard of the Intern x3", 0.02),
+                    new ItemLoot("Shard of the Doorwarden x3", 0.02),
+                    new ItemLoot("Santa's Bag", 0.02),
+                    new ItemLoot("Santa Workshop Key", 0.02))
             );
 
         private _ EncounterPortals = () => Behav()
@@ -191,4 +215,4 @@ namespace wServer.logic
             .AddLoot("Big Barnacle", new PortalDrop("Cnidarian Reef Portal", 1));
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

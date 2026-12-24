@@ -11,37 +11,20 @@ namespace wServer.realm
         Inventory Inventory { get; }
     }
 
-    public class InventoryChangedEventArgs : EventArgs
-    {
-        public InventoryChangedEventArgs(int index, Item old, Item @new)
-        {
-            Index = index;
-            OldItem = old;
-            NewItem = @new;
-        }
-
-        public int Index { get; private set; }
-        public Item OldItem { get; private set; }
-        public Item NewItem { get; private set; }
-    }
-
     public class Inventory : IEnumerable<Item>
     {
         private Item[] items;
-        private IContainer parent;
 
-        public Inventory(IContainer parent) : this(parent, new Item[12], new ItemData[12])
+        public Inventory() : this(new Item[12], new ItemData[12])
         {
         }
 
-        public Inventory(IContainer parent, Item[] items, ItemData[] datas)
+        public Inventory(Item[] items, ItemData[] datas)
         {
-            this.parent = parent;
             this.items = items;
             this.Data = datas;
         }
 
-        public IContainer Parent { get; private set; }
         public ItemData[] Data { get; set; }
 
         public int Length
@@ -56,10 +39,9 @@ namespace wServer.realm
             {
                 if (items[index] != value)
                 {
-                    var e = new InventoryChangedEventArgs(index, items[index], value);
                     items[index] = value;
                     if (InventoryChanged != null)
-                        InventoryChanged(this, e);
+                        InventoryChanged(this, EventArgs.Empty);
                 }
             }
         }
@@ -78,10 +60,10 @@ namespace wServer.realm
         {
             this.items = items;
             if (InventoryChanged != null)
-                InventoryChanged(this, new InventoryChangedEventArgs(-1, null, null));
+                InventoryChanged(this, EventArgs.Empty);
         }
 
-        public event EventHandler<InventoryChangedEventArgs> InventoryChanged;
+        public event EventHandler InventoryChanged;
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

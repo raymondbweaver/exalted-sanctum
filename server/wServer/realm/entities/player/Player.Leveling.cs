@@ -130,10 +130,7 @@ namespace wServer.realm.entities
                 Entity newQuest = FindQuest();
                 if (newQuest != null && newQuest != questEntity)
                 {
-                    Owner.Timers.Add(new WorldTimer(100, (w, t) => client.SendPacket(new QuestObjIdPacket
-                    {
-                        ObjectID = newQuest.Id
-                    })));
+                    SendQuestSoon(newQuest.Id);
                     questEntity = newQuest;
                     announcedQuests.Add(newQuest.Id);
                 }
@@ -144,6 +141,16 @@ namespace wServer.realm.entities
                 }
             }
             if (time.tickCount % Manager.Logic.TicksFor(1000) == 0) AnnounceNearbyQuests();
+        }
+
+        private void SendQuestSoon(int questId)
+        {
+            Owner.Timers.Add(new WorldTimer(100, (w, t) => client.SendPacket(new QuestObjIdPacket { ObjectID = questId })));
+        }
+
+        internal void SendBossBars(params int[] ids)
+        {
+            client.SendPacket(new QuestObjIdPacket { ObjectID = questEntity != null && questEntity.Owner != null ? questEntity.Id : -1, Bars = ids });
         }
 
         private readonly HashSet<int> announcedQuests = new HashSet<int>();
@@ -259,7 +266,7 @@ namespace wServer.realm.entities
             long percent = 100 + ((XpBoost ?? 0) > 1 ? (XpBoost.Value - 1) * 100 : 0) + GearXpBonus() + ExaltationXpPercent;
             var fx = DungeonEffects;
             if (fx != null && System.Math.Abs(fx.XpMult - 1) > 1e-9)
-                return (int)(exp * (percent + (fx.XpMult - 1) * 100) / 100 + 1e-6);
+                return (int)(exp * percent / 100.0 * fx.XpMult + 1e-6);
             return (int)(exp * percent / 100);
         }
 
@@ -301,4 +308,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

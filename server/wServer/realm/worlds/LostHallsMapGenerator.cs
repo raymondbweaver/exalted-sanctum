@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using ExaltedSanctum.Protocol;
 
 namespace wServer.realm.worlds
@@ -465,11 +466,21 @@ namespace wServer.realm.worlds
                     s.EnemyCounts[o] = n + 1;
                     if (o.StartsWith("LH Pot ") && o != "LH Pot 1" && o != "LH Pot 2") s.FlamePots.Add(new[] { x, y, int.Parse(o.Substring(7)) });
                 }
+            foreach (Room r in s.Rooms)
+                foreach (var eye in EyeStyles.Where(e => r.Prefab != null && e.Item1 == r.Prefab.Name))
+                    map.ObjectName[map.Index(r.X + eye.Item2, r.Y + eye.Item3)] = "style:" + eye.Item4;
             int spawn = map.Index(s.SpawnX, s.SpawnY);
             map.Object[spawn] = "Portal of Cowardice";
             map.Region[spawn] = "Spawn";
             return map;
         }
+
+        private static readonly Tuple<string, int, int, string>[] EyeStyles =
+        {
+            Tuple.Create("Room14", 9, 13, "SetAlt2"), Tuple.Create("Room17", 3, 15, "SetAlt1"), Tuple.Create("Room17", 15, 3, "SetAlt5"),
+            Tuple.Create("Room23", 9, 13, "SetAlt1"), Tuple.Create("Room38", 15, 9, "SetAlt2"), Tuple.Create("Room40", 16, 16, "SetAlt1"),
+            Tuple.Create("Room42", 3, 9, "SetAlt3"), Tuple.Create("Room42", 15, 9, "SetAlt7")
+        };
 
         public static bool IsEnemy(string o)
         {
@@ -644,4 +655,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

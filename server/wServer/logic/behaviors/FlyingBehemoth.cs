@@ -27,7 +27,7 @@ namespace wServer.logic.behaviors
         private readonly bool bothWays, unseen;
         private readonly Cooldown coolDown;
 
-        private class S { public int Cool; public double Start, Turned; }
+        private sealed class S { public int Cool; public double Start, Turned; }
 
         public BehemothVolley(double radius, int[] ids, int count, double gap, BehemothAim aim, int coolDownMs, string target = null,
             double[] offsets = null, double turn = 0, bool bothWays = false, int coolDownOffset = 0, bool unseen = false, int variance = 0)
@@ -82,7 +82,6 @@ namespace wServer.logic.behaviors
                     break;
                 }
             }
-            bool aimedAt = aim != BehemothAim.Random && aim != BehemothAim.Spin;
             foreach (double off in offsets)
                 foreach (int id in ids)
                 {
@@ -99,7 +98,7 @@ namespace wServer.logic.behaviors
         private readonly int warnId, delayMs, coolDownMs, coolDownOffset;
         private readonly int[] plus, minus;
 
-        private class S { public int Cool, Pending = -1; public double Angle; }
+        private sealed class S { public int Cool, Pending = -1; public double Angle; }
 
         public BehemothThorns(double radius, int warnId, int[] plus, int[] minus, double spread, int delayMs, int coolDownMs, int coolDownOffset = 0)
         {
@@ -178,7 +177,7 @@ namespace wServer.logic.behaviors
         private const int HopMs = 200;
         private const double DriftStart = 2.5;
 
-        private class Walk { public float EX, EY; public double TX, TY, DX, DY; public bool Target; public int Rest, Ms; }
+        private sealed class Walk { public float EX, EY; public double TX, TY, DX, DY; public bool Target; public int Rest, Ms; }
 
         public BehemothWalk(BehemothWalkKind kind, double tilesPerSecond, double radius = 0, string anchor = null, bool clockwise = true,
             bool aroundEntry = false, int restMs = 0, int periodMs = 1200)
@@ -304,7 +303,7 @@ namespace wServer.logic.behaviors
         private readonly ConditionEffectIndex effect;
         private readonly int color;
 
-        private class S { public int Cool; public bool Started; }
+        private sealed class S { public int Cool; public bool Started; }
 
         public EggBombs(double[] distances, double radius, int damage, ConditionEffectIndex effect, int effectMs, int color,
             int minFlightMs, int maxFlightMs, int first, int coolDownMs, int coolDownOffset = 0)
@@ -361,4 +360,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

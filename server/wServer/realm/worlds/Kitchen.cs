@@ -28,11 +28,6 @@ namespace wServer.realm.worlds
             LoadMap("wServer.realm.worlds.kitchen.jm", MapType.Json);
         }
 
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new Kitchen());
-        }
-
         public override int EnterWorld(Entity entity)
         {
             int id = base.EnterWorld(entity);
@@ -61,4 +56,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

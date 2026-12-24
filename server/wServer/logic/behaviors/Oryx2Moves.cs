@@ -41,7 +41,7 @@ namespace wServer.logic.behaviors
     internal class CircleSpot : Behavior
     {
 
-        private class Progress
+        private sealed class Progress
         {
             public long Ms;
             public double CentreX, CentreY, Angle;
@@ -81,4 +81,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

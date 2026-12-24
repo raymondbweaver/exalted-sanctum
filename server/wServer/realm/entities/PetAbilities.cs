@@ -13,16 +13,19 @@ namespace wServer.realm.entities
         private bool luring;
         private int lureMs;
         private Entity savageTarget;
-        private int savageMs;
+        private int savageMs, savageShownMs;
         private int furyChargeMs, furyMaxMs, furyCooldownMs;
         private bool furyCharging;
+        private int furyShownMs;
+        private byte nextShot;
 
-        private const uint AttackColour = 0xffffffff;
-        private const float SavageSpeed = 15f, SavageReach = 0.6f;
+        private const float SavageReach = 0.6f, SavageLeftPerTick = 0.4f;
         private const int SavageMaxMs = 1500;
         private const int FuryMinChargeMs = 250;
-        private const float FuryEdgeShare = 0.5f;
-        private const float MinZapDelay = 0.2f;
+        private const int FuryShowMs = 400;
+        private const uint FuryColour = 0xffe50e0e, DecoyColour = 0xffa200ff;
+        private const float DecoyFlashPeriod = 0.15f;
+        private const int DecoyPauseMs = 400;
 
         private const int CombatHealDelayMs = 2000;
 
@@ -30,7 +33,7 @@ namespace wServer.realm.entities
 
         private static bool IsHeal(PetData.Behavior b) { return b.Base == "PetHeal" || b.Base == "PetMagicHeal"; }
 
-        public void Damage(int dmg, Entity chr, bool noDef, bool toSelf = false, float pvpReduction = 0.20f)
+        public void Damage(int dmg, Entity chr, bool noDef)
         {
         }
 
@@ -87,6 +90,7 @@ namespace wServer.realm.entities
                     RisingFury(b, level, ms, moved, time);
                     continue;
                 }
+                if (b.Base == "PetSavage" && savageTarget != null) continue;
                 int late = IsHeal(b) && p.HasConditionEffect(ConditionEffects.InCombat) ? CombatHealDelayMs : 0;
                 if ((cooldownMs[i] -= ms) > -late) continue;
                 cooldownMs[i] = Math.Max(0, Fire(b, level, time));
@@ -101,46 +105,28 @@ namespace wServer.realm.entities
                 case "PetHeal":
                 case "PetMagicHeal":
                     {
-                        int amount = (int)Math.Round(b.Value("MaxHeal", level, 0));
+                        int amount = PetRules.Amount(b.Value("MaxHeal", level, 0));
                         if (!p.HealFromPet(this, amount, b.Base == "PetMagicHeal")) return 0;
-                        return Ms(b.Value("Cooldown", level, 10));
+                        return PetRules.PeriodMs(b.Value("Cooldown", level, 10));
                     }
                 case "PetShoot":
                     {
                         var target = NearestEnemy(b.Value("ThreatRange", level, 6));
                         if (target == null) return 0;
-                        int dmg = Math.Max(1, (int)Math.Round(b.Value("Damage", level, 1)));
-                        p.BroadcastSync(new ShowEffectPacket
-                        {
-                            EffectType = EffectType.Trail, TargetId = Id, PosA = new Position { X = target.X, Y = target.Y }, Color = new ARGB(AttackColour)
-                        }, q => this.Dist(q) < 25);
-                        target.Damage(p, time, dmg, false, false, null);
-                        LastHit = dmg;
-                        return Ms(b.Value("Delay", level, 5));
+                        Shoot(b, target, Math.Max(1, PetRules.Amount(b.Value("Damage", level, 1))));
+                        return PetRules.PeriodMs(b.Value("Delay", level, 5));
                     }
                 case "PetZap":
                     {
-                        float range = (float)b.Value("ThreatRange", level, 0.35);
-                        var hit = Owner.EnemiesCollision.HitTest(X, Y, range + 1).OfType<Enemy>().Where(e => e.IsValid() && !e.CannotBeHurt && this.Dist(e) <= range).ToList();
-                        if (hit.Count == 0) return 0;
-                        double dmg = b.Value("Damage", level, 5), spread = b.Value("DamageRange", level, 0);
-                        double chance = b.Value("Effect.Probability", level, 0);
-                        int paralyseMs = Ms(b.Value("Effect.Duration", level, 0.4));
-                        uint colour = 0xff000000 | (uint)Utils.FromString(b.Text("Color") ?? "0xffffff");
-                        foreach (var e in hit)
-                        {
-                            int roll = Math.Max(1, (int)Math.Round(dmg + (rand.NextDouble() - 0.5) * spread));
-                            var effs = rand.NextDouble() < chance
-                                ? new[] { new ConditionEffect { Effect = ConditionEffectIndex.Paralyzed, DurationMS = paralyseMs } }
-                                : new ConditionEffect[0];
-                            p.BroadcastSync(new ShowEffectPacket
-                            {
-                                EffectType = EffectType.Lightning, TargetId = Id, PosA = new Position { X = e.X, Y = e.Y }, PosB = new Position { X = 16 }, Color = new ARGB(colour)
-                            }, q => this.Dist(q) < 25);
-                            e.Damage(p, time, roll, false, false, null, effs);
-                            LastHit = roll;
-                        }
-                        return Ms(Math.Max(MinZapDelay, b.Value("Delay", level, 1)));
+                        var target = NearestEnemy(b.Value("ThreatRange", level, 0.35));
+                        if (target == null) return 0;
+                        int dmg = Math.Max(1, PetRules.Amount(b.Value("Damage", level, 5)));
+                        var paralyse = new ConditionEffect { Effect = ConditionEffectIndex.Paralyzed, DurationMS = Ms(b.Value("Effect.Duration", level, 0.4)) };
+                        Show(EffectType.Sparks, Id);
+                        Show(EffectType.HitFlash, target.Id);
+                        target.Damage(p, time, dmg, false, false, null, paralyse);
+                        LastHit = dmg;
+                        return PetRules.PeriodMs(b.Value("Delay", level, 1));
                     }
                 case "PetSavage":
                     {
@@ -148,18 +134,41 @@ namespace wServer.realm.entities
                         if (target == null) return 0;
                         savageTarget = target;
                         savageMs = SavageMaxMs;
-                        return Ms(b.Value("Frequency", level, 8));
+                        savageShownMs = PetRules.ExaltTickMs;
+                        return PetRules.PeriodMs(b.Value("Frequency", level, 8));
                     }
                 case "PetDecoy":
                     {
                         if (luring || p.HasConditionEffect(ConditionEffects.Invisible)) return 0;
                         if (NearestEnemy(b.Value("Radius", level, 3)) == null) return 0;
-                        int duration = Ms(b.Value("Duration", level, 3));
-                        StartLure(duration);
-                        return duration + Ms(b.Value("Cooldown", level, 10));
+                        double seconds = b.Value("Duration", level, 3);
+                        StartLure(Ms(seconds));
+                        Show(EffectType.Flashing, Id, new Position { X = DecoyFlashPeriod, Y = (float)seconds / DecoyFlashPeriod }, DecoyColour);
+                        return PetRules.PeriodMs(seconds) + PetRules.PeriodMs(b.Value("Cooldown", level, 10)) + DecoyPauseMs;
                     }
             }
             return 0;
+        }
+
+        private void Show(EffectType effect, int target, Position at = default(Position), uint colour = 0xffffffff)
+        {
+            Following.BroadcastSync(new ShowEffectPacket { EffectType = effect, TargetId = target, PosA = at, Color = new ARGB(colour) }, q => this.Dist(q) < 25);
+        }
+
+        private void Shoot(PetData.Behavior b, Enemy target, int dmg)
+        {
+            var p = Following;
+            byte id = nextShot++;
+            Following.BroadcastSync(new ShootPacket
+            {
+                BulletId = id, OwnerId = Id, ContainerType = b.ShotType, Position = new Position { X = X, Y = Y },
+                Angle = (float)Math.Atan2(target.Y - Y, target.X - X), Damage = (short)dmg
+            }, q => this.Dist(q) < 25);
+            LastHit = dmg;
+            Owner.Timers.Add(new WorldTimer((int)(this.Dist(target) / Math.Max(0.0001, b.ShotSpeed)), (w, t) =>
+            {
+                if (target.Owner == w && p.Owner == w) target.Damage(p, t, dmg, false, null, null, new ConditionEffect[0], by: this, bulletId: id);
+            }));
         }
 
         public int LastHit { get; private set; }
@@ -169,7 +178,7 @@ namespace wServer.realm.entities
             return this.GetNearestEntity(range, false, e => e is Enemy en && !en.CannotBeHurt) as Enemy;
         }
 
-        private bool Charge(float dt, int ms)
+        private bool Charge(int ms)
         {
             if (savageTarget == null) return false;
             savageMs -= ms;
@@ -184,8 +193,13 @@ namespace wServer.realm.entities
                 savageTarget = null;
                 return false;
             }
-            float step = Math.Min(d - SavageReach * 0.5f, SavageSpeed * dt);
-            MoveTo(X + dx / d * step, Y + dy / d * step);
+            if ((savageShownMs += ms) >= PetRules.ExaltTickMs)
+            {
+                savageShownMs = 0;
+                Show(EffectType.AttackPose, Id);
+            }
+            float share = 1f - (float)Math.Pow(SavageLeftPerTick, ms / (double)PetRules.ExaltTickMs);
+            MoveTo(X + dx * share, Y + dy * share);
             return true;
         }
 
@@ -239,11 +253,13 @@ namespace wServer.realm.entities
                 {
                     furyCharging = true;
                     furyChargeMs = 0;
+                    furyShownMs = FuryShowMs;
                     furyMaxMs = Ms(b.Value("MaxChargeTime", level, 5));
-                    Following.BroadcastSync(new ShowEffectPacket
-                    {
-                        EffectType = EffectType.RisingFury, TargetId = Id, PosA = new Position { X = furyMaxMs / 1000f }
-                    }, q => this.Dist(q) < 25);
+                }
+                if ((furyShownMs += ms) >= FuryShowMs)
+                {
+                    furyShownMs = 0;
+                    Show(EffectType.RisingFury, Id, new Position { X = furyMaxMs / 1000f });
                 }
                 furyChargeMs = Math.Min(furyMaxMs, furyChargeMs + ms);
                 return;
@@ -251,21 +267,18 @@ namespace wServer.realm.entities
             if (!furyCharging) return;
             furyCharging = false;
             if (furyChargeMs < FuryMinChargeMs) return;
-            float share = furyChargeMs / (float)Math.Max(1, furyMaxMs);
-            double full = b.Value("MaxDamage", level, 100) * share;
+            double share = furyChargeMs / (double)Math.Max(1, furyMaxMs);
+            double full = b.Value("MaxDamage", level, 100) * share * share;
             var p = Following;
-            p.BroadcastSync(new ShowEffectPacket
-            {
-                EffectType = EffectType.AreaBlast, TargetId = Id, PosA = new Position { X = radius }, Color = new ARGB(0xffff8000)
-            }, q => this.Dist(q) < 25);
+            Show(EffectType.AreaBlast, Id, new Position { X = radius }, FuryColour);
             foreach (var e in Owner.EnemiesCollision.HitTest(X, Y, radius + 1).OfType<Enemy>().Where(e => e.IsValid() && !e.CannotBeHurt && this.Dist(e) <= radius).ToList())
             {
-                int dmg = Math.Max(1, (int)Math.Round(full * (1 - (1 - FuryEdgeShare) * this.Dist(e) / radius)));
+                int dmg = PetRules.Amount(full * (1 - this.Dist(e) / radius));
+                if (dmg <= 0) continue;
                 e.Damage(p, time, dmg, false, false, null);
-                LastHit = dmg;
             }
-            furyCooldownMs = Ms(b.Value("Cooldown", level, 3.6));
+            furyCooldownMs = PetRules.PeriodMs(b.Value("Cooldown", level, 3.6));
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

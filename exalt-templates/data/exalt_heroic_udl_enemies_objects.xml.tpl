@@ -371,11 +371,11 @@
       <SpecialSpawn category="Wanderer_Boss">Wander Portal Easy</SpecialSpawn>
       <SpecialSpawn category="SkinHunter" perPlayer="true">Possessed Staff Pet Stone</SpecialSpawn>
       <SpecialSpawn category="Key_Fairy" perPlayer="true">Key Fairy Easy</SpecialSpawn>
-      <SpecialSpawn category="Mercenary_B">Mercenary B Dungeon</SpecialSpawn>
       <SpecialSpawn category="Leprechaun_Yellow">Yellow Leprechaun</SpecialSpawn>
       <SpecialSpawn category="Easter_Loot">Loot Bunny</SpecialSpawn>
       <SpecialSpawn category="Alien_Portals">Alien Portal Randomizer</SpecialSpawn>
       <SpecialSpawn category="SHADOW_OF_THE_LEGION">NMR Portal Spawner 2</SpecialSpawn>
+      <SpecialSpawn category="Mercenary_D">Mercenary D Dungeon</SpecialSpawn>
       <Presentation>
         <Style id="SetAlt3">
           <StyleStep altTextureId="3">SetAltTexture</StyleStep>
@@ -730,4 +730,4 @@
   <!--@exalt Object id="HUDL Boss Teleporter" type="0x397c" from="undeadLairObjects" sha="e8b8b13a" -->
   <!--@exalt Object id="Adv Undead Lair Portal" type="0x3962" from="undeadLairObjects" sha="191348b0" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

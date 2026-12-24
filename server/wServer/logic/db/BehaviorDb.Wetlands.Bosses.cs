@@ -74,6 +74,7 @@ namespace wServer.logic
                     new TierLoot(5, ItemType.Ring, 0.05),
                     new ItemLoot("Wine Cellar Incantation", 0.01),
                     new ItemLoot("SulfW Potion 1", 0.3),
+                    new ItemLoot("SulfW Potion 2", 0.3),
                     new OneOfLoot(0.5, WetlandsStatPots),
                     new ItemLoot("Blueprint_235", 0.005),
                     new ItemLoot("Bogwood Crook", 0.005),
@@ -82,4 +83,4 @@ namespace wServer.logic
                     new ItemLoot("Thistleleaf Necklace", 0.005)));
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -1211,6 +1211,8 @@ site/game/
 /server/db/data/exalt_bazaar_ground.xml
 /server/db/data/exalt_bazaar_objects.xml
 /server/db/data/exalt_behaviour_gaps_objects.xml
+/server/db/data/exalt_belladonna_ground.xml
+/server/db/data/exalt_belladonna_objects.xml
 /server/db/data/exalt_boss_gods_shots.xml
 /server/db/data/exalt_boss_marks.xml
 /server/db/data/exalt_candyland_objects.xml
@@ -1314,6 +1316,7 @@ site/game/
 /server/db/data/exalt_items_consumables.xml
 /server/db/data/exalt_items_cosmetics.xml
 /server/db/data/exalt_items_crystals.xml
+/server/db/data/exalt_items_fungi.xml
 /server/db/data/exalt_items_keys.xml
 /server/db/data/exalt_items_marks.xml
 /server/db/data/exalt_items_materials.xml
@@ -1331,6 +1334,8 @@ site/game/
 /server/db/data/exalt_items_usables.xml
 /server/db/data/exalt_items_wares.xml
 /server/db/data/exalt_items_weapons.xml
+/server/db/data/exalt_jack_frost_objects.xml
+/server/db/data/exalt_jotunn_gear_objects.xml
 /server/db/data/exalt_jotunn_ground.xml
 /server/db/data/exalt_key_fairies.xml
 /server/db/data/exalt_kitchen.xml
@@ -1338,6 +1343,8 @@ site/game/
 /server/db/data/exalt_kogbold_objects.xml
 /server/db/data/exalt_legacy_heroic_abyss_objects.xml
 /server/db/data/exalt_legacy_heroic_udl_objects.xml
+/server/db/data/exalt_legacytrench_ground.xml
+/server/db/data/exalt_legacytrench_objects.xml
 /server/db/data/exalt_lod_ground.xml
 /server/db/data/exalt_lod_objects.xml
 /server/db/data/exalt_login_calendar.xml
@@ -1355,6 +1362,7 @@ site/game/
 /server/db/data/exalt_modifier_targets.xml
 /server/db/data/exalt_moonlight_village_ground.xml
 /server/db/data/exalt_moonlight_village_objects.xml
+/server/db/data/exalt_nest_colony_objects.xml
 /server/db/data/exalt_nexus_ground.xml
 /server/db/data/exalt_nexus_info_objects.xml
 /server/db/data/exalt_nexus_npcs_objects.xml
@@ -1383,7 +1391,7 @@ site/game/
 /server/db/data/exalt_parasite_den_objects.xml
 /server/db/data/exalt_pet_egg_drops.xml
 /server/db/data/exalt_pet_objects.xml
-/server/db/data/exalt_pet_wiki_rows.xml
+/server/db/data/exalt_pet_projectiles.xml
 /server/db/data/exalt_pets.xml
 /server/db/data/exalt_petyard_ground.xml
 /server/db/data/exalt_petyard_objects.xml
@@ -1500,6 +1508,7 @@ site/game/
 /server/db/data/exalt_toxic_sewers_ground.xml
 /server/db/data/exalt_toxic_sewers_objects.xml
 /server/db/data/exalt_toxic_sewers_shots_objects.xml
+/server/db/data/exalt_trap_objects.xml
 /server/db/data/exalt_tutorial_world.xml
 /server/db/data/exalt_tutorial_world_ground.xml
 /server/db/data/exalt_undead_lair_enemies_objects.xml
@@ -1527,6 +1536,8 @@ site/game/
 /client/Assets/StreamingAssets/Data/exalt_bazaar_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_bazaar_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_behaviour_gaps_objects.xml
+/client/Assets/StreamingAssets/Data/exalt_belladonna_ground.xml
+/client/Assets/StreamingAssets/Data/exalt_belladonna_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_boss_gods_shots.xml
 /client/Assets/StreamingAssets/Data/exalt_boss_marks.xml
 /client/Assets/StreamingAssets/Data/exalt_candyland_objects.xml
@@ -1630,6 +1641,7 @@ site/game/
 /client/Assets/StreamingAssets/Data/exalt_items_consumables.xml
 /client/Assets/StreamingAssets/Data/exalt_items_cosmetics.xml
 /client/Assets/StreamingAssets/Data/exalt_items_crystals.xml
+/client/Assets/StreamingAssets/Data/exalt_items_fungi.xml
 /client/Assets/StreamingAssets/Data/exalt_items_keys.xml
 /client/Assets/StreamingAssets/Data/exalt_items_marks.xml
 /client/Assets/StreamingAssets/Data/exalt_items_materials.xml
@@ -1647,6 +1659,8 @@ site/game/
 /client/Assets/StreamingAssets/Data/exalt_items_usables.xml
 /client/Assets/StreamingAssets/Data/exalt_items_wares.xml
 /client/Assets/StreamingAssets/Data/exalt_items_weapons.xml
+/client/Assets/StreamingAssets/Data/exalt_jack_frost_objects.xml
+/client/Assets/StreamingAssets/Data/exalt_jotunn_gear_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_jotunn_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_key_fairies.xml
 /client/Assets/StreamingAssets/Data/exalt_kitchen.xml
@@ -1654,6 +1668,8 @@ site/game/
 /client/Assets/StreamingAssets/Data/exalt_kogbold_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_legacy_heroic_abyss_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_legacy_heroic_udl_objects.xml
+/client/Assets/StreamingAssets/Data/exalt_legacytrench_ground.xml
+/client/Assets/StreamingAssets/Data/exalt_legacytrench_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_lod_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_lod_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_login_calendar.xml
@@ -1671,6 +1687,7 @@ site/game/
 /client/Assets/StreamingAssets/Data/exalt_modifier_targets.xml
 /client/Assets/StreamingAssets/Data/exalt_moonlight_village_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_moonlight_village_objects.xml
+/client/Assets/StreamingAssets/Data/exalt_nest_colony_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_nexus_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_nexus_info_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_nexus_npcs_objects.xml
@@ -1699,7 +1716,7 @@ site/game/
 /client/Assets/StreamingAssets/Data/exalt_parasite_den_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_pet_egg_drops.xml
 /client/Assets/StreamingAssets/Data/exalt_pet_objects.xml
-/client/Assets/StreamingAssets/Data/exalt_pet_wiki_rows.xml
+/client/Assets/StreamingAssets/Data/exalt_pet_projectiles.xml
 /client/Assets/StreamingAssets/Data/exalt_pets.xml
 /client/Assets/StreamingAssets/Data/exalt_petyard_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_petyard_objects.xml
@@ -1816,6 +1833,7 @@ site/game/
 /client/Assets/StreamingAssets/Data/exalt_toxic_sewers_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_toxic_sewers_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_toxic_sewers_shots_objects.xml
+/client/Assets/StreamingAssets/Data/exalt_trap_objects.xml
 /client/Assets/StreamingAssets/Data/exalt_tutorial_world.xml
 /client/Assets/StreamingAssets/Data/exalt_tutorial_world_ground.xml
 /client/Assets/StreamingAssets/Data/exalt_undead_lair_enemies_objects.xml

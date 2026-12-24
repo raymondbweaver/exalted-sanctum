@@ -109,18 +109,7 @@ namespace db
 
         public void SavePet(PetRecord p)
         {
-            SavePet(null, p);
-        }
-
-        public void SaveCharacterAndPet(Account acc, Char chr, PetRecord p)
-        {
-            using (var tx = BeginTransaction())
-            {
-                SaveCharacter(tx, acc, chr);
-                SavePet(tx, p);
-                try { tx.Commit(); }
-                catch (Exception e) { throw new UncertainWriteException("the character and pet save's COMMIT failed", e); }
-            }
+            SavePet(together, p);
         }
 
         private void SavePet(MySqlTransaction tx, PetRecord p)
@@ -165,46 +154,24 @@ namespace db
 
         public int GetPetYardType(int accId)
         {
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "SELECT petYardType FROM accounts WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
-                var v = cmd.ExecuteScalar();
-                return v == null || v is DBNull ? 1 : Math.Max(1, Convert.ToInt32(v));
-            }
+            var v = ReadColumn(accId, "petYardType");
+            return v == null || v is DBNull ? 1 : Math.Max(1, Convert.ToInt32(v));
         }
 
         public void SetPetYardType(int accId, int type)
         {
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "UPDATE accounts SET petYardType=@type WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@type", type);
-                cmd.Parameters.AddWithValue("@accId", accId);
-                cmd.ExecuteNonQuery();
-            }
+            WriteColumn(accId, "petYardType", type);
         }
 
         public int GetFavoritePet(int accId)
         {
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "SELECT favoritePet FROM accounts WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
-                var v = cmd.ExecuteScalar();
-                return v == null || v is DBNull ? 0 : Convert.ToInt32(v);
-            }
+            var v = ReadColumn(accId, "favoritePet");
+            return v == null || v is DBNull ? 0 : Convert.ToInt32(v);
         }
 
         public void SetFavoritePet(int accId, int petId)
         {
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "UPDATE accounts SET favoritePet=@pet WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@pet", petId);
-                cmd.Parameters.AddWithValue("@accId", accId);
-                cmd.ExecuteNonQuery();
-            }
+            WriteColumn(accId, "favoritePet", petId);
         }
 
         public int GetActivePet(int accId, int charId)
@@ -233,17 +200,7 @@ namespace db
 
         public bool AddOwnedPetSkin(int accId, int skin)
         {
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "SELECT ownedPetSkins FROM accounts WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
-                var owned = new List<string>(((cmd.ExecuteScalar() as string) ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
-                if (owned.Contains(skin.ToString())) return false;
-                owned.Add(skin.ToString());
-                cmd.CommandText = "UPDATE accounts SET ownedPetSkins=@skins WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@skins", string.Join(",", owned));
-                return cmd.ExecuteNonQuery() > 0;
-            }
+            return AddToList(accId, "ownedPetSkins", skin);
         }
 
         private const string PetsTable =
@@ -257,4 +214,4 @@ namespace db
             "created timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (id), KEY accId (accId)) ENGINE=InnoDB DEFAULT CHARSET=utf8;";
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

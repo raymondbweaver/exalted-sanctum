@@ -60,7 +60,7 @@ namespace wServer.realm.commands
                 player.Owner.EnterWorld(entity);
             }
             if (num > 1)
-                if (!args.ToLower().EndsWith("s"))
+                if (!args.ToLower().EndsWith('s'))
                     player.SendInfo("Sucessfully spawned " + num + " : " + CultureInfo.CurrentCulture.TextInfo.ToTitleCase(args.Substring(index + 1).ToLower() + "s"));
                 else
                     player.SendInfo("Sucessfully spawned " + num + " : " + CultureInfo.CurrentCulture.TextInfo.ToTitleCase(args.Substring(index + 1).ToLower() + "'"));
@@ -257,7 +257,7 @@ namespace wServer.realm.commands
         {
             string item = args;
             string data = "";
-            if (args.IndexOf("{") >= 0 && args.EndsWith("}"))
+            if (args.IndexOf("{") >= 0 && args.EndsWith('}'))
             {
                 item = args.Remove(args.IndexOf("{")).TrimEnd();
                 data = args.Substring(args.IndexOf("{"));
@@ -338,7 +338,6 @@ namespace wServer.realm.commands
             if (FindItem(player, string.Join(" ", words, 0, last), out objType))
             {
                 name = player.Name;
-                itemName = null;
             }
             else
             {
@@ -591,8 +590,13 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            var piece = (ISetPiece) Activator.CreateInstance(Type.GetType(
-                "wServer.realm.setpieces." + args, true, true));
+            var type = typeof(ISetPiece).Assembly.GetType("wServer.realm.setpieces." + args.Trim(), false, true);
+            if (type == null || type.IsAbstract || !typeof(ISetPiece).IsAssignableFrom(type) || type.GetConstructor(Type.EmptyTypes) == null)
+            {
+                player.SendHelp("Usage: /setpiece <the setpiece's class name>");
+                return false;
+            }
+            var piece = (ISetPiece) Activator.CreateInstance(type);
             piece.RenderSetPiece(player.Owner, new IntPoint((int) player.X + 1, (int) player.Y + 1));
             return true;
         }
@@ -651,12 +655,12 @@ namespace wServer.realm.commands
             int count = 0;
             double radius = double.MaxValue;
             int r;
-            if (args != null && args.StartsWith("~") && args.IndexOf(' ') > 1 && int.TryParse(args.Substring(1, args.IndexOf(' ') - 1), out r))
+            if (args != null && args.StartsWith('~') && args.IndexOf(' ') > 1 && int.TryParse(args.Substring(1, args.IndexOf(' ') - 1), out r))
             {
                 radius = r;
                 args = args.Substring(args.IndexOf(' ') + 1);
             }
-            bool exact = args != null && args.StartsWith("=");
+            bool exact = args != null && args.StartsWith('=');
             string name = exact ? args.Substring(1) : args;
             bool all = string.IsNullOrEmpty(name);
             var skipped = new System.Collections.Generic.List<string>();
@@ -690,7 +694,6 @@ namespace wServer.realm.commands
             if (i != null)
             {
                 i.Disconnect("kicked by " + player.Name);
-                i.Save();
                 player.SendInfo("Player disconnected!");
                 return true;
             }
@@ -854,6 +857,8 @@ namespace wServer.realm.commands
                 return true;
             }
             player.isNotVisible = false;
+            player.Owner.PlayersCollision.Insert(player);
+            player.Owner.PlayersVersion++;
 
             player.SendInfo("You're now visible to all players!");
             return true;
@@ -870,7 +875,7 @@ namespace wServer.realm.commands
         {
             foreach (Client i in player.Manager.Clients.Values)
                 if (i?.Player?.Owner != null)
-                i.Save();
+                    i.Save();
 
             player.SendInfo("Saved all clients!");
             return true;
@@ -885,11 +890,14 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
+            args = (args ?? "").Trim();
+            if (args.Length > 0 && System.Threading.Volatile.Read(ref started) == 0) return Countdown(player, args);
             if (System.Threading.Interlocked.Exchange(ref started, 1) == 1)
             {
                 player.SendError("The server is already restarting.");
                 return false;
             }
+            player.Manager.Restart.Drop();
             var timer = new System.Timers.Timer(10000) { AutoReset = false };
             timer.Elapsed += Program.AutoRestartc;
 
@@ -899,11 +907,29 @@ namespace wServer.realm.commands
                 {
                     i.Save();
                     i.Player.SendError("The server restarts in 10 seconds.");
-                    i.QueueDatabaseOperation(db => db.UnlockAccount(i.Account));
                 }
             }
             timer.Start();
             
+            return true;
+        }
+
+        private static bool Countdown(Player player, string args)
+        {
+            var countdown = player.Manager.Restart;
+            if (args.Equals("cancel", StringComparison.OrdinalIgnoreCase))
+            {
+                player.SendInfo(countdown.Cancel(player.Name));
+                return true;
+            }
+            var parts = args.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            int minutes, secondsPerMinute = 60, most = 1;
+            if (parts.Length > most || !int.TryParse(parts[0], out minutes) || minutes < 1 || minutes > RestartCountdown.MaxMinutes)
+            {
+                player.SendHelp("Usage: /restart, /restart [minutes, 1 to " + RestartCountdown.MaxMinutes + "] or /restart cancel");
+                return false;
+            }
+            player.SendInfo(countdown.Start(minutes, secondsPerMinute, player.Name));
             return true;
         }
     }
@@ -971,7 +997,6 @@ namespace wServer.realm.commands
         protected override bool Process(Player player, RealmTime time, string args)
         {
             var uptime = DateTime.Now - Program.StartTime;
-            var minutes = uptime.TotalMinutes;
             player.SendInfo("Server Uptime: " + uptime.ToString());
             return true;
         }
@@ -994,8 +1019,6 @@ namespace wServer.realm.commands
 
     internal class StatCommand : Command
     {
-        public RealmManager Manager { get; private set; }
-
         public StatCommand() : base("stats", 7)
         {
         }
@@ -1501,4 +1524,4 @@ namespace wServer.realm.commands
     }
 #endif
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

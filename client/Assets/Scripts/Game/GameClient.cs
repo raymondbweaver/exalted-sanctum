@@ -1042,7 +1042,7 @@ namespace ExaltedSanctum.Game
                     }
 
                 case QuestObjIdPacket qp:
-                    hud.AddQuest(qp.ObjectId);
+                    if (qp.Bars != null) hud.SetQuest(qp.ObjectId, qp.Bars); else hud.AddQuest(qp.ObjectId);
                     break;
 
                 case DeathPacket d:
@@ -2537,4 +2537,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -22,6 +22,10 @@ var releaseConfig = Path.GetFullPath("../../server/bin/Release/server.cfg", buil
 var serverConfig = Path.GetFullPath(builder.Configuration["Database:ServerConfig"] ?? (deployed ? "../server.cfg" : File.Exists(releaseConfig) ? releaseConfig : "../../server/server/server.cfg"), builder.Environment.ContentRootPath);
 builder.Services.AddSingleton(_ => new PlatformDatabase(serverConfig));
 string? Cfg(string key) => File.Exists(serverConfig) ? PlatformDatabase.ConfigValue(serverConfig, key) : null;
+var rateLimits = new RateLimits(builder.Configuration["RateLimit:TrustedProxy"] ?? Cfg("trustedProxy"));
+var connectionLimits = new ConnectionLimits(int.TryParse(builder.Configuration["RateLimit:ConnectionsPerAddress"] ?? Cfg("httpConnectionsPerAddress"), out var perAddress) && perAddress >= 0
+    ? perAddress : ConnectionLimits.PerAddress, rateLimits);
+builder.WebHost.ConfigureKestrel(options => options.ConfigureEndpointDefaults(connectionLimits.Apply));
 var lanText = Cfg("platformHost");
 IPAddress? lanAddress = null;
 if (!string.IsNullOrEmpty(lanText))
@@ -102,7 +106,6 @@ builder.Services.AddSingleton<IAccountMail>(services =>
 });
 builder.Services.AddSingleton<AccountRecovery>();
 builder.Services.AddSingleton(services => new LauncherInfo(Path.GetDirectoryName(serverConfig)!, siteFolder, publicHost, builder.Configuration, services.GetRequiredService<PlatformDatabase>()));
-var rateLimits = new RateLimits(builder.Configuration["RateLimit:TrustedProxy"] ?? Cfg("trustedProxy"));
 builder.Services.AddSingleton(rateLimits);
 builder.Services.AddSingleton<LoginThrottle>();
 builder.Services.AddRateLimiter(rateLimits.Configure);
@@ -117,6 +120,7 @@ if (string.IsNullOrWhiteSpace(protocol) || !Version.TryParse(minimumLauncher, ou
     throw new InvalidOperationException("Compatibility configuration is invalid.");
 
 var app = builder.Build();
+connectionLimits.Log = app.Logger;
 try { app.Services.GetRequiredService<PlatformDatabase>(); }
 catch (Exception error)
 {
@@ -282,12 +286,13 @@ auth.MapPost("/login", async (LoginRequest request, HttpContext context, Account
         string.IsNullOrEmpty(request.Password) || request.Password.Length > 256)
         return Results.BadRequest(new { code = "invalid_request" });
     var key = AccountSessions.ThrottleKey(request.Username);
-    var wait = throttle.Wait(key);
+    var wait = throttle.Begin(key);
     if (wait > TimeSpan.Zero) return Throttled(context, wait);
-    var tokens = await sessions.Login(request.Username, request.Password);
+    SessionTokens? tokens;
+    try { tokens = await sessions.Login(request.Username, request.Password); }
+    catch { throttle.Cancel(key); throw; }
     if (tokens == null)
     {
-        throttle.Miss(key);
         app.Logger.LogWarning("Login failed (wrong name or password) from {Caller}", rateLimits.Caller(context));
     }
     else throttle.Success(key);
@@ -299,12 +304,13 @@ auth.MapPost("/change-password", async (ChangePasswordRequest request, HttpConte
         string.IsNullOrEmpty(request.CurrentPassword) || request.CurrentPassword.Length > 256 || !PasswordHash.Acceptable(request.NewPassword!))
         return Results.BadRequest(new { code = "invalid_request", message = "New passwords must contain 8 to 128 characters." });
     var key = AccountSessions.ThrottleKey(request.Username);
-    var wait = throttle.Wait(key);
+    var wait = throttle.Begin(key);
     if (wait > TimeSpan.Zero) return Throttled(context, wait);
-    var changed = await sessions.ChangePassword(request.Username, request.CurrentPassword, request.NewPassword!);
+    bool changed;
+    try { changed = await sessions.ChangePassword(request.Username, request.CurrentPassword, request.NewPassword!); }
+    catch { throttle.Cancel(key); throw; }
     if (!changed)
     {
-        throttle.Miss(key);
         app.Logger.LogWarning("Password change failed (wrong current password) from {Caller}", rateLimits.Caller(context));
     }
     else throttle.Success(key);
@@ -404,4 +410,4 @@ partial class Program
 {
     const string ClientUpdateMessage = "This client is out of date. You need to use the launcher to update (exaltedsanctum.com).";
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

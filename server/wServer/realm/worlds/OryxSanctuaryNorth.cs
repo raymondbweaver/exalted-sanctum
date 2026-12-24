@@ -11,7 +11,6 @@ namespace wServer.realm.worlds
     {
         public const string NorthMap = "wServer.realm.worlds.sanctuary_north.jm";
         public const float NorthRoomX = 232.5f, NorthRoomY = 398.5f;
-        public const float DammahX = 232.5f, DammahY = 298.5f;
         private const string DammahName = "Chancellor Dammah";
         public static readonly int[] NorthGateRows = { 142, 185, 228 };
         private static readonly int[][] NorthGates =
@@ -188,7 +187,7 @@ namespace wServer.realm.worlds
         private void Wake(Enemy boss, string from, string to, int delayMs)
         {
             if (boss == null || !Enemies.ContainsKey(boss.Id)) return;
-            var target = wServer.logic.behaviors.CallOrbs.Find(Manager.Behaviors.Definitions[boss.ObjectType].Item1, to);
+            var target = Manager.Behaviors.Definitions[boss.ObjectType].Item1.Find(to);
             if (target == null) return;
             Timers.Add(new WorldTimer(delayMs, (w, t) =>
             {
@@ -204,4 +203,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

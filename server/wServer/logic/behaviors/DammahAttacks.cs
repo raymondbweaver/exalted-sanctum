@@ -17,7 +17,7 @@ namespace wServer.logic.behaviors
         private readonly bool fromStart, wallDeath;
         private static ushort? boss;
 
-        private class S { public double Angle, Radius, Base, Cx, Cy, RoomX, RoomY; public int Ms; public bool Started, Room; }
+        private sealed class S { public double Angle, Radius, Base, Cx, Cy, RoomX, RoomY; public int Ms; public bool Started, Room; }
 
         private const double RoomHalf = 16.5;
 
@@ -92,7 +92,7 @@ namespace wServer.logic.behaviors
         private readonly bool toward, aim, rowsToBoss;
         private readonly Cooldown coolDown;
 
-        private class S { public int Cool; public double Turned; }
+        private sealed class S { public int Cool; public double Turned; }
 
         public DammahShoot(int id, int count, double gap, double rel, Cooldown coolDown, int coolDownOffset = 0, double turn = 0,
             bool toward = true, bool aim = false, double range = 25, int rows = 1, bool rowsToBoss = true)
@@ -182,17 +182,6 @@ namespace wServer.logic.behaviors
             targetStateName = targetState;
         }
 
-        private static State Find(State state, string name)
-        {
-            if (state.Name == name) return state;
-            foreach (State i in state.States)
-            {
-                var found = Find(i, name);
-                if (found != null) return found;
-            }
-            return null;
-        }
-
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
             state = false;
@@ -203,7 +192,7 @@ namespace wServer.logic.behaviors
             if (state is bool && (bool)state) return;
             state = true;
             if (targetState == null)
-                targetState = Find(host.Manager.Behaviors.Definitions[children].Item1, targetStateName);
+                targetState = host.Manager.Behaviors.Definitions[children].Item1.Find(targetStateName);
             foreach (Entity i in host.GetNearestEntities(range, children))
                 if (!i.CurrentState.Is(targetState))
                 {
@@ -220,7 +209,7 @@ namespace wServer.logic.behaviors
         private readonly int id, period, offset;
         private readonly double start, drift, step1, step2, grow;
 
-        private class S { public int Elapsed, Burst = -1, Volley; }
+        private sealed class S { public int Elapsed, Burst = -1, Volley; }
 
         public GiantBursts(int id, int period, int offset, double start, double drift, double step1, double step2, double grow)
         {
@@ -268,12 +257,11 @@ namespace wServer.logic.behaviors
     internal class KnifeRows : Behavior, IShootsProjectiles
     {
         private static readonly int[] Gaps = { 1015, 1015, 1015, 1600 };
-        private const int Holes = 2;
 
         private readonly int id, whiteId, half;
         private readonly double angle;
 
-        private class S { public int Left, Row; public HashSet<int> Open; }
+        private sealed class S { public int Left, Row; public HashSet<int> Open; }
 
         public KnifeRows(int id, int whiteId, double angle, int half = 10)
         {
@@ -412,7 +400,7 @@ namespace wServer.logic.behaviors
         private readonly int periodMs, firstMs;
         private readonly double stepDeg, startDeg;
 
-        private class S { public int Left, N; }
+        private sealed class S { public int Left, N; }
 
         public PortalPairs(string a, string b, int periodMs, int firstMs, double stepDeg, double startDeg)
         {
@@ -502,4 +490,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

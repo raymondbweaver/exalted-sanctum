@@ -16,6 +16,8 @@ namespace wServer.realm.entities
         public const int UP3 = 0x0738;
         public const int UP3C = 250000;
 
+        private readonly int step;
+
         public GuildMerchant(RealmManager manager, ushort objType)
             : base(manager, objType)
         {
@@ -28,9 +30,11 @@ namespace wServer.realm.entities
                     break;
                 case UP2:
                     Price = UP2C;
+                    step = 1;
                     break;
                 case UP3:
                     Price = UP3C;
+                    step = 2;
                     break;
             }
         }
@@ -49,9 +53,10 @@ namespace wServer.realm.entities
                         if (db.GetGuild(db.GetGuildId(member)).GuildFame < price) return -1;
                         using (var cmd = db.CreateQuery())
                         {
-                            cmd.CommandText = "UPDATE guilds SET level=level+1, guildFame=guildFame-@price WHERE name=@guildName";
+                            cmd.CommandText = "UPDATE guilds SET level=level+1, guildFame=guildFame-@price WHERE name=@guildName AND level=@step AND guildFame>=@price";
                             cmd.Parameters.AddWithValue("@guildName", guildName);
                             cmd.Parameters.AddWithValue("@price", price);
+                            cmd.Parameters.AddWithValue("@step", step);
                             return cmd.ExecuteNonQuery();
                         }
                     }, (rows, error) =>
@@ -64,7 +69,9 @@ namespace wServer.realm.entities
                                 Message = "Not enough Fame!",
                                 Result = 9
                             });
-                        else if (rows == 1)
+                        else if (rows == 0)
+                            player.Client.SendPacket(new BuyResultPacket { Message = "The Guild Hall is already upgraded.", Result = 1 });
+                        else
                         {
                             player.Client.SendPacket(new BuyResultPacket
                             {
@@ -88,4 +95,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

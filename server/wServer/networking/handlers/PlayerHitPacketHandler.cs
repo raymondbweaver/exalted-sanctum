@@ -58,7 +58,7 @@ namespace wServer.networking.handlers
                         client.Player.Damage(proj.Damage, proj.ProjectileOwner.Self, proj.Descriptor.ArmorPiercing, proj.Descriptor);
                     }
                     else
-                        Refused(client, packet, "no such shot live");
+                        Refused(client, packet, "no such shot live: " + (Projectile.EndOf(packet.ObjectId, packet.BulletId) ?? "never seen"));
                     if (proj == null && packet.BulletId == 0)
                     {
                         var player = client.Player;
@@ -88,4 +88,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -1,19 +1,18 @@
 using System;
 using System.Collections.Generic;
-using wServer.networking;
 using wServer.realm.entities;
 using db;
 
 namespace wServer.realm.worlds
 {
-    public class TheVoid : World
+    public class TheVoid : DungeonWorld
     {
         public const string MAP = "wServer.realm.worlds.thevoid.jm";
 
         internal const int Mid = 36;
         internal const float MidX = 36.5f, MidY = 36.5f;
         internal const float BossX = 36.5f, BossY = 17.5f;
-        internal const double PlatformReach = 17.5, OrbitReach = 18.5;
+        internal const double OrbitReach = 18.5;
 
         public TheVoid()
         {
@@ -48,19 +47,6 @@ namespace wServer.realm.worlds
                 for (int x = 0; x < Map.Width; x++)
                     disc[x, y] = Map[x, y].TileId == platform;
             Add("LH Void Entity", BossX, BossY);
-        }
-
-        public override World GetInstance(Client Client)
-        {
-            return Manager.AddWorld(new TheVoid());
-        }
-
-        internal Entity Add(string name, float x, float y)
-        {
-            Entity e = Entity.Resolve(Manager, name);
-            e.Move(x, y);
-            EnterWorld(e);
-            return e;
         }
 
         private ushort Ground(string id)
@@ -177,4 +163,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -96,7 +96,7 @@ namespace wServer.logic.behaviors
         internal int CoolDownMs { get { return coolDown.CoolDown; } }
         internal int CoolDownOffset { get { return coolDownOffset; } }
 
-        private class ShootState
+        private sealed class ShootState
         {
             public int Cool;
             public bool Armed;
@@ -104,7 +104,7 @@ namespace wServer.logic.behaviors
 
         private static readonly object ReactionKey = new object();
 
-        private class Reaction
+        private sealed class Reaction
         {
             public bool Engaged;
             public long ReadyTick, LookTick;
@@ -147,7 +147,6 @@ namespace wServer.logic.behaviors
             double newAngle = Math.Atan2(target.Y - host.Y, target.X - host.X);
 
             float bulletSpeed = desc.Speed/100f;
-            double dist = target.Dist(host);
             double angularVelo = (newAngle - originalAngle)/(100/1000f);
             return angularVelo*bulletSpeed;
         }
@@ -362,4 +361,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

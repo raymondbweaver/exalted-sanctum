@@ -1,5 +1,4 @@
 using System;
-using wServer.networking;
 using wServer.realm.entities;
 
 namespace wServer.realm.worlds
@@ -38,11 +37,6 @@ namespace wServer.realm.worlds
             e.Move(x, y);
             EnterWorld(e);
         }
-
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new LegacyHeroicAbyss());
-        }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -75,18 +75,19 @@ namespace ExaltedSanctum.Game
         {
             if (string.IsNullOrEmpty(text)) return;
             bannerText = text; bannerBorn = Time.time; bannerUntil = Time.time + seconds;
+            bannerWidth = 0f;
         }
 
         private static void DrawBanner()
         {
-            if (Time.time > bannerUntil + FadeSeconds) return;
-            float a = Mathf.Clamp01((Time.time - bannerBorn) / SlideSeconds) * (Time.time > bannerUntil ? Mathf.Clamp01(1f - (Time.time - bannerUntil) / FadeSeconds) : 1f);
+            if (Time.time > bannerUntil) return;
+            float a = Mathf.Clamp01((Time.time - bannerBorn) / SlideSeconds);
             float cx = 600f * Screen.width / Screen.height * 0.5f;
             var r = new Rect(cx - 210f, 96f, 420f, 32f);
-            Fill(new Rect(r.x - 1, r.y - 1, r.width + 2, r.height + 2), new Color(0.1f, 0.12f, 0.08f, 0.9f * a));
-            Fill(r, new Color(0.07f, 0.09f, 0.05f, 0.82f * a));
+            Fill(r, new Color(0f, 0f, 0f, 0.47f * a));
             if (bannerStyle == null || bannerStyle.font == null)
-                bannerStyle = new GUIStyle(GUI.skin.label) { font = UiText.GetFont(UiText.ChronoFont), fontSize = 16, alignment = TextAnchor.MiddleCenter, clipping = TextClipping.Clip, padding = new RectOffset(0, 0, 0, 0) };
+                bannerStyle = new GUIStyle(GUI.skin.label) { font = UiText.GetFont(UiText.ChronoFont), fontSize = BannerFont, alignment = TextAnchor.MiddleCenter, clipping = TextClipping.Clip, padding = new RectOffset(0, 0, 0, 0) };
+            if (ScrollBanner(r, a)) return;
             UiText.Flat(r, bannerText, bannerStyle, new Color(1f, 1f, 1f, a));
         }
         private static GUIStyle bannerStyle;
@@ -215,4 +216,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

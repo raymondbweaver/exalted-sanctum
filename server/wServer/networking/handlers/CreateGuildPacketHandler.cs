@@ -28,7 +28,7 @@ namespace wServer.networking.handlers
             string refusal = null;
             if (client.Account.Stats.Fame < 1000)
                 refusal = "Not enough Fame.";
-            else if (!Regex.IsMatch(name, "^[A-Za-z ]{0,20}$") || (name != "" && name.Trim() != name) || WordFilter.Offensive(name, client.Manager.GameData.FilterList))
+            else if (!Regex.IsMatch(name, "^[A-Za-z ]{0,20}$", RegexOptions.None, TimeSpan.FromSeconds(1)) || (name != "" && name.Trim() != name) || WordFilter.Offensive(name, client.Manager.GameData.FilterList))
                 refusal = "Guild names use letters and spaces, 20 at most.";
             else if (name == "")
                 refusal = "Guild name cannot be blank.";
@@ -70,4 +70,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

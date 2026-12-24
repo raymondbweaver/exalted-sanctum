@@ -1024,7 +1024,7 @@
     <Enemy />
     <Labels>ENEMY,MINION,TRACKLOOT,HUMANOID,MINION_STRONG</Labels>
     <Class>Character</Class>
-    <DisplayId>Worshiping Priest</DisplayId>
+    <DisplayId>Worshipping Priest</DisplayId>
 
     <AnimatedTexture>
       <File>chars8x8rEncounters</File><Index>5</Index>
@@ -1063,7 +1063,7 @@
     <Enemy />
     <Labels>ENEMY,MINION,TRACKLOOT,HUMANOID,MINION_STRONG</Labels>
     <Class>Character</Class>
-    <DisplayId>Worshiping Priestess</DisplayId>
+    <DisplayId>Worshipping Priestess</DisplayId>
 
     <AnimatedTexture>
       <File>chars8x8rEncounters</File><Index>6</Index>
@@ -1541,4 +1541,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 9:22 AM EST December 13th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

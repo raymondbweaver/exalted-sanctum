@@ -66,7 +66,7 @@ namespace wServer.logic
                         new State("asking", new TimedTransition(3600, "quiet")),
                         new State("quiet", new SetStyle(""))),
                     new State("heard",
-                        new Taunt("Now that's what I like to hear!"),
+                        new Taunt("Now that's what I like to hear!", "Now that's what I like to hear!", "Marvelous! Let's begin."),
                         new TimedTransition(1800, "vanish")),
                     new State("vanish",
                         new SetStyle("disappear"),
@@ -192,7 +192,7 @@ namespace wServer.logic
 
             .Init("Haunted Cemetery Boss Bride",
                 new State(
-                    new CemeteryHealthScale(7500),
+                    new CemeteryHealthScale(),
                     new CemeteryBossDeath(),
                     new State("rise",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
@@ -259,7 +259,7 @@ namespace wServer.logic
             )
             .Init("Haunted Cemetery Boss Bride Statue Right",
                 new State(
-                    new CemeteryHealthScale(7500),
+                    new CemeteryHealthScale(),
                     new State("wake",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
                         new TimedTransition(1000, "fight")),
@@ -271,7 +271,7 @@ namespace wServer.logic
                         new TimedTransition(7000, "fight"))))
             .Init("Haunted Cemetery Boss Bride Statue Left",
                 new State(
-                    new CemeteryHealthScale(7500),
+                    new CemeteryHealthScale(),
                     new State("wake",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
                         new TimedTransition(200, "fight")),
@@ -283,7 +283,7 @@ namespace wServer.logic
 
             .Init("Haunted Cemetery Boss Troll",
                 new State(
-                    new CemeteryHealthScale(20000),
+                    new CemeteryHealthScale(),
                     new CemeteryBossDeath(),
                     new State("rise",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
@@ -364,7 +364,7 @@ namespace wServer.logic
 
             .Init("Haunted Cemetery Boss Pumpkin",
                 new State(
-                    new CemeteryHealthScale(20000),
+                    new CemeteryHealthScale(),
                     new CemeteryBossDeath(),
                     new State("rise",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
@@ -415,7 +415,7 @@ namespace wServer.logic
 
             .Init("Haunted Cemetery Boss Caretaker",
                 new State(
-                    new CemeteryHealthScale(25000),
+                    new CemeteryHealthScale(),
                     new CemeteryBossDeath(),
                     new State("rise",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
@@ -425,16 +425,18 @@ namespace wServer.logic
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
                         new CaretakerPoints(),
                         new TimedTransition(1600, "cornerNE")),
-                    CaretakerCorner("cornerNE", 72, 57, 2.5, 8, "backNE"),
-                    CaretakerBack("backNE", "cornerNW"),
-                    CaretakerCorner("cornerNW", 56, 57, 3.75, 10, "backNW"),
-                    CaretakerBack("backNW", "cornerSW"),
-                    CaretakerCorner("cornerSW", 56, 73, 3.75, 10, "backSW"),
-                    CaretakerBack("backSW", "cornerSE"),
-                    CaretakerCorner("cornerSE", 72, 73, 3.75, 10, "backSE"),
-                    CaretakerBack("backSE", "cornerNE2"),
-                    CaretakerCorner("cornerNE2", 72, 57, 3.75, 10, "backNE2"),
-                    CaretakerBack("backNE2", "cornerNW")),
+                    CaretakerCorner("cornerNE", 72, 57, 2.5, 8, "cornerNW", "backNE"),
+                    CaretakerCorner("cornerNW", 56, 57, 2.5, 8, "cornerSW", "backNW"),
+                    CaretakerCorner("cornerSW", 56, 73, 2.5, 8, "cornerSE", "backSW"),
+                    CaretakerCorner("cornerSE", 72, 73, 2.5, 8, "cornerNE", "backSE"),
+                    CaretakerBack("backNE", "fastNW"),
+                    CaretakerBack("backNW", "fastSW"),
+                    CaretakerBack("backSW", "fastSE"),
+                    CaretakerBack("backSE", "fastNE"),
+                    CaretakerCorner("fastNE", 72, 57, 3.75, 10, "fastNW"),
+                    CaretakerCorner("fastNW", 56, 57, 3.75, 10, "fastSW"),
+                    CaretakerCorner("fastSW", 56, 73, 3.75, 10, "fastSE"),
+                    CaretakerCorner("fastSE", 72, 73, 3.75, 10, "fastNE")),
                 new ILootDef[]
                 {
                     new ItemLoot("Potion of Speed", 1),
@@ -473,14 +475,16 @@ namespace wServer.logic
 
             .Init("Haunted Cemetery Boss Skuld",
                 new State(
-                    new CemeteryHealthScale(45000),
+                    new CemeteryHealthScale(),
+                    new HpFloor(SkuldCap, "powers"),
                     new CemeteryBossDeath(),
                     new State("rise",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
                         new TimedTransition(1400, "hello")),
                     new State("hello",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
-                        new Taunt("Congratulations on your victory, warrior. For your efforts in the gauntlet, your reward shall be..."),
+                        new PartyTaunt("Congratulations on your victory, warrior. For your efforts in the gauntlet, your reward shall be...",
+                            "Congratulations on your victory, warriors. For your efforts in the gauntlet, your reward shall be..."),
                         new TimedTransition(3600, "swift")),
                     new State("swift",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
@@ -501,12 +505,12 @@ namespace wServer.logic
                         new TossObject("Haunted Cemetery Boss Skuld Large Zombie", 6, 180, coolDown: 100000),
                         new TimedTransition(5050, "blinkN")),
                     new State("hulks",
-                        new HpLessTransition(0.03, "enough"),
                         new EntitiesNotExistsTransition(40, "powers", "Haunted Cemetery Boss Skuld Large Zombie"),
                         SkuldBlinkTo("blinkN", 64, 21, "atN"),
                         SkuldHulkSpot("atN", "blinkE"),
                         SkuldBlinkTo("blinkE", 71, 28, "atE"),
-                        SkuldHulkSpot("atE", "blinkN")),
+                        SkuldHulkSpot("atE", "blinkN"),
+                        new State("capped")),
                     new State("powers",
                         new HpLessTransition(0.03, "enough"),
                         new SkuldZombies(12, 8, 8000),
@@ -614,7 +618,7 @@ namespace wServer.logic
                     new TimedTransition(1000, next));
         }
 
-        private static State CaretakerCorner(string name, float x, float y, double speed, int ring, string next)
+        private static State CaretakerCorner(string name, float x, float y, double speed, int ring, string next, string half = null)
         {
             return new State(name,
                 new MoveTo(x, y, CemeterySpeed(speed), isMapPosition: true),
@@ -634,9 +638,14 @@ namespace wServer.logic
                 new State(name + "flash",
                     new Flash(0xff000000, 1.0, 3),
                     new TimedTransition(200, name + "shut")),
-                new State(name + "shut",
-                    new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                    new TimedTransition(200, next)));
+                half == null
+                    ? new State(name + "shut",
+                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                        new TimedTransition(200, next))
+                    : new State(name + "shut",
+                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                        new CemeteryHurtTransition(200, 0.5, half),
+                        new TimedTransition(200, next)));
         }
 
         private static State CaretakerBack(string name, string next)
@@ -661,12 +670,15 @@ namespace wServer.logic
                 new TimedTransition(1800, next));
         }
 
+        private const double SkuldCap = 0.6;
+
         private static State SkuldHulkSpot(string name, string next)
         {
             return new State(name,
                 new Shoot(15, count: 2, shootAngle: 0, projectileIndex: 4, angleOffset: -30, coolDownOffset: 600, coolDown: 1000),
                 new Shoot(15, count: 2, shootAngle: 0, projectileIndex: 4, angleOffset: -90, coolDownOffset: 600, coolDown: 1000),
                 new Shoot(15, count: 2, shootAngle: 0, projectileIndex: 4, angleOffset: -150, coolDownOffset: 600, coolDown: 1000),
+                new HpLessTransition(SkuldCap + 0.0001, "capped"),
                 new TimedTransition(8200, next));
         }
 
@@ -711,4 +723,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

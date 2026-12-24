@@ -978,6 +978,16 @@
    "layout": "indent",
    "rename": true
   },
+  "exalt_belladonna_ground.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_belladonna_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
   "exalt_boss_gods_shots.xml": {
    "profile": "data",
    "layout": "indent",
@@ -1428,6 +1438,11 @@
    "layout": "indent",
    "rename": true
   },
+  "exalt_items_fungi.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
   "exalt_items_keys.xml": {
    "profile": "items",
    "layout": "tails",
@@ -1459,7 +1474,7 @@
    "rename": true
   },
   "exalt_items_procs.xml": {
-   "profile": "data",
+   "profile": "items",
    "layout": "tails",
    "rename": true
   },
@@ -1513,6 +1528,16 @@
    "layout": "tails",
    "rename": true
   },
+  "exalt_jack_frost_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_jotunn_gear_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
   "exalt_jotunn_ground.xml": {
    "profile": "data",
    "layout": "tails",
@@ -1546,6 +1571,16 @@
   "exalt_legacy_heroic_udl_objects.xml": {
    "profile": "data",
    "layout": "tails",
+   "rename": true
+  },
+  "exalt_legacytrench_ground.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_legacytrench_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
    "rename": true
   },
   "exalt_lod_ground.xml": {
@@ -1604,6 +1639,11 @@
    "rename": true
   },
   "exalt_moonlight_village_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_nest_colony_objects.xml": {
    "profile": "data",
    "layout": "tails",
    "rename": true
@@ -1741,6 +1781,11 @@
   "exalt_pet_objects.xml": {
    "profile": "items",
    "layout": "tails",
+   "rename": true
+  },
+  "exalt_pet_projectiles.xml": {
+   "profile": "data",
+   "layout": "indent",
    "rename": true
   },
   "exalt_pets.xml": {
@@ -2289,6 +2334,11 @@
    "rename": true
   },
   "exalt_toxic_sewers_shots_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_trap_objects.xml": {
    "profile": "data",
    "layout": "tails",
    "rename": true

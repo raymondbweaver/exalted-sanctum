@@ -10,8 +10,8 @@ namespace wServer.logic.behaviors
 {
     public class CopyDamageOnDeath : Behavior
     {
-        private float dist;
-        private string child;
+        private readonly float dist;
+        private readonly string child;
 
         public CopyDamageOnDeath(string child, float dist = 50)
         {
@@ -34,4 +34,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -27,11 +27,6 @@ namespace wServer.realm.worlds
             SetRemovalMS(60 * 1000);
         }
 
-        public override World GetInstance(Client Client)
-        {
-            return Manager.AddWorld(new InnerWorkings());
-        }
-
         protected override void Init()
         {
             LoadMap(MAP, MapType.Json);
@@ -244,4 +239,4 @@ namespace wServer.realm.worlds
         public Rect(float x0, float y0, float x1, float y1) { X0 = x0; Y0 = y0; X1 = x1; Y1 = y1; }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -109,7 +109,7 @@
     <Size>0</Size>
   </Object>
   <Object type="0x727a" id="shtrs MagiGenerators">
-    <DisplayId>Magi Generators</DisplayId>
+    <DisplayId>Twilight Archmage</DisplayId>
     <Class>Character</Class>
     <Enemy/>
     <Invincible />
@@ -214,9 +214,9 @@
     </Projectile>
   </Object>
   <Object type="0x710a" id="shtrs Titanum">
-    <DisplayId>Titanum</DisplayId>
+    <DisplayId>Stone Monolith</DisplayId>
     <Class>Character</Class>
-    <Group>Spawners</Group>
+    <Group>Shatters Stone</Group>
     <Enemy/>
     <Labels>ENEMY,MINION,MINION_STRONG,SHATTERS</Labels>
     <Texture>
@@ -232,7 +232,7 @@
   <Object type="0x715a" id="shtrs Paladin Obelisk">
     <DisplayId>Paladin Obelisk</DisplayId>
     <Class>Character</Class>
-    <Group>Spawners</Group>
+    <Group>Shatters Stone</Group>
     <Enemy/>
     <Labels>ENEMY,MINION,MINION_STRONG,SHATTERS</Labels>
     <Texture>
@@ -248,7 +248,7 @@
   <Object type="0x710d" id="shtrs Ice Mage">
     <DisplayId>Ice Mage</DisplayId>
     <Class>Character</Class>
-    <Group>Ice Mages</Group>
+    <Group>Shatters Ice Mages</Group>
     <Enemy/>
     <Labels>ENEMY,MINION_STRONG,MINION,HUMANOID,SHATTERS</Labels>
     <PetrifyImmune/>
@@ -276,7 +276,7 @@
   <Object type="0x711a" id="shtrs Ice Adept">
     <DisplayId>Ice Adept</DisplayId>
     <Class>Character</Class>
-    <Group>Ice Mages</Group>
+    <Group>Shatters Ice Mages</Group>
     <Enemy/>
     <Labels>ENEMY,MINION_STRONG,MINION,TRACKLOOT,HUMANOID,SHATTERS</Labels>
     <PetrifyImmune/>
@@ -320,9 +320,9 @@
     <DeathSound>monster/mummies_death</DeathSound>
   </Object>
   <Object type="0x711e" id="shtrs Glassier Archmage">
-    <DisplayId>Glassier Archmage</DisplayId>
+    <DisplayId>Glacier Archmage</DisplayId>
     <Class>Character</Class>
-    <Group>Archmages</Group>
+    <Group>Shatters Ice Mages</Group>
     <Enemy/>
     <Labels>ENEMY,MINION_STRONG,MINION,HUMANOID,SHATTERS</Labels>
     <PetrifyImmune/>
@@ -374,7 +374,7 @@
   <Object type="0x710b" id="shtrs Fire Mage">
     <DisplayId>Fire Mage</DisplayId>
     <Class>Character</Class>
-    <Group>Fire Mages</Group>
+    <Group>Shatters Fire Mages</Group>
     <Enemy/>
     <Labels>ENEMY,MINION_STRONG,MINION,HUMANOID,SHATTERS</Labels>
     <PetrifyImmune/>
@@ -410,7 +410,7 @@
   <Object type="0x711b" id="shtrs Fire Adept">
     <DisplayId>Fire Adept</DisplayId>
     <Class>Character</Class>
-    <Group>Fire Mages</Group>
+    <Group>Shatters Fire Mages</Group>
     <Enemy/>
     <Labels>ENEMY,MINION_STRONG,MINION,HUMANOID,SHATTERS</Labels>
     <PetrifyImmune/>
@@ -446,7 +446,7 @@
   <Object type="0x711c" id="shtrs Archmage of Flame">
     <DisplayId>Archmage of Flame</DisplayId>
     <Class>Character</Class>
-    <Group>Archmages</Group>
+    <Group>Shatters Fire Mages</Group>
     <Enemy/>
     <Labels>ENEMY,MINION_STRONG,MINION,HUMANOID,SHATTERS</Labels>
     <PetrifyImmune/>
@@ -487,7 +487,7 @@
   <Object type="0x710e" id="shtrs Stone Mage">
     <DisplayId>Stone Mage</DisplayId>
     <Class>Character</Class>
-    <Group>Stone Monster</Group>
+    <Group>Shatters Stone</Group>
     <Enemy/>
     <Labels>ENEMY,MINION_MID,MINION,STASISIMMUNE,CONSTRUCT,SHATTERS</Labels>
     <ParalyzeImmune/>
@@ -528,7 +528,7 @@
   <Object type="0x713c" id="shtrs Stone Paladin">
     <DisplayId>Stone Paladin</DisplayId>
     <Class>Character</Class>
-    <Group>Stone Paladin</Group>
+    <Group>Shatters Stone</Group>
     <Enemy/>
     <Labels>ENEMY,MINION_STRONG,MINION,STASISIMMUNE,CONSTRUCT,SHATTERS</Labels>
     <ParalyzeImmune/>
@@ -565,6 +565,7 @@
   <Object type="0x727f" id="shtrs Spike">
     <DisplayId>Spike</DisplayId>
     <Class>Character</Class>
+    <Group>Shatters Stone</Group>
     <Enemy/>
     <Invincible />
     <Labels>ENEMY,SHATTERS</Labels>
@@ -585,9 +586,8 @@
     </Projectile>
   </Object>
   <Object type="0x728a" id="shtrs Ice Shield">
-    <DisplayId>Ice Shield</DisplayId>
+    <DisplayId>Ice Sphere</DisplayId>
     <Class>Character</Class>
-    <Group>Ice Mages</Group>
     <Enemy/>
     <Labels>ENEMY,NATURE,SHATTERS</Labels>
     <ParalyzeImmune/>
@@ -621,7 +621,6 @@
   <Object type="0x728b" id="shtrs Ice Portal">
     <DisplayId>Ice Portal</DisplayId>
     <Class>Character</Class>
-    <Group>Ice Mages</Group>
     <Enemy/>
     <Labels>ENEMY,NATURE,SHATTERS</Labels>
     <Texture>
@@ -642,9 +641,8 @@
     <DeathSound>monster/sprite_god_death</DeathSound>
   </Object>
   <Object type="0x728c" id="shtrs Fire Portal">
-    <DisplayId>Fire_Portal}</DisplayId>
+    <DisplayId>Fire Portal</DisplayId>
     <Class>Character</Class>
-    <Group>Ice Mages</Group>
     <Enemy/>
     <Labels>ENEMY,NATURE,SHATTERS</Labels>
     <Texture>
@@ -665,9 +663,9 @@
     <DeathSound>monster/sprite_god_death</DeathSound>
   </Object>
   <Object type="0x729b" id="shtrs S Archmage of Flame">
-    <DisplayId>Archmage of Flame</DisplayId>
+    <DisplayId>Pyro Warlock</DisplayId>
     <Class>Character</Class>
-    <Group>Archmages</Group>
+    <Group>Shatters Fire Mages</Group>
     <Enemy/>
     <Labels>ENEMY,MINION_STRONG,MINION,HUMANOID,SHATTERS</Labels>
     <PetrifyImmune/>
@@ -706,9 +704,9 @@
     <DeathSound>monster/mummies_death</DeathSound>
   </Object>
   <Object type="0x729c" id="shtrs S Glassier Archmage">
-    <DisplayId>Glassier Archmage</DisplayId>
+    <DisplayId>Cryo Warlock</DisplayId>
     <Class>Character</Class>
-    <Group>Archmages</Group>
+    <Group>Shatters Ice Mages</Group>
     <Enemy/>
     <Labels>ENEMY,MINION_STRONG,MINION,HUMANOID,SHATTERS</Labels>
     <PetrifyImmune/>
@@ -759,7 +757,6 @@
   <Object type="0x715d" id="shtrs Twilight Archmage">
     <DisplayId>Twilight Archmage</DisplayId>
     <Class>Character</Class>
-    <Group>Stone Monster</Group>
     <Enemy/>
     <Labels>ENEMY,MINIBOSS,BOSSFIGHT,STASISIMMUNE,TRACKLOOT,HUMANOID,GOD,SHATTERS</Labels>
     <AlwaysPositiveHealth/>
@@ -900,7 +897,6 @@
     <Labels>ENEMY,BOSS,BOSSFIGHT,QUEST,STASISIMMUNE,TRACKLOOT,HUMANOID,GOD,SHATTERS,HPSCALEONENTRY,AMULET_EXPERT</Labels>
     <DisplayId>The Forgotten King</DisplayId>
     <Class>Character</Class>
-    <Group>Stone Monster</Group>
     <Enemy/>
     <AlwaysPositiveHealth/>
     <KeepDamageRecord/>
@@ -974,6 +970,7 @@
   </Object>
   <Object type="0x728d" id="shtrs Firebomb">
     <Class>Character</Class>
+    <DisplayId>Fire Bomb</DisplayId>
     <Enemy/>
     <Invincible />
     <Labels>ENEMY,SHATTERS</Labels>
@@ -1105,6 +1102,7 @@
   </Object>
   <Object type="0x729d" id="shtrs Inferno">
     <Class>Character</Class>
+    <DisplayId>Inferno</DisplayId>
     <Group>Archmage Phoenixes</Group>
     <Enemy/>
     <Labels>ENEMY,STASISIMMUNE,BEAST,SHATTERS</Labels>
@@ -1140,6 +1138,7 @@
   </Object>
   <Object type="0x729e" id="shtrs Blizzard">
     <Class>Character</Class>
+    <DisplayId>Blizzard</DisplayId>
     <Group>Archmage Phoenixes</Group>
     <Enemy/>
     <Labels>ENEMY,STASISIMMUNE,BEAST,SHATTERS</Labels>
@@ -1169,6 +1168,7 @@
   </Object>
   <Object type="0x730d" id="shtrs Ice Shield 2">
     <Class>Character</Class>
+    <DisplayId>Ice Sphere</DisplayId>
     <Group>Ice Mages</Group>
     <Enemy/>
     <Flying/>
@@ -1200,7 +1200,7 @@
   </Object>
   <Object type="0x730e" id="shtrs Ice Portal 2">
     <Class>Character</Class>
-    <Group>Ice Mages</Group>
+    <DisplayId>Ice Portal</DisplayId>
     <Enemy/>
     <Flying/>
     <Invincible />
@@ -1224,7 +1224,7 @@
   </Object>
   <Object type="0x730f" id="shtrs Fire Portal 2">
     <Class>Character</Class>
-    <Group>Ice Mages</Group>
+    <DisplayId>Fire Portal</DisplayId>
     <Enemy/>
     <Flying/>
     <Invincible />
@@ -1248,7 +1248,7 @@
   </Object>
   <Object type="0x731c" id="shtrs The Cursed Crown">
     <Class>Character</Class>
-    <Group>Stone Monster</Group>
+    <DisplayId>The Cursed Crown</DisplayId>
     <Enemy/>
     <AnimatedTexture>
       <File>chars16x16dEncounters2</File>
@@ -1397,6 +1397,7 @@
   </Object>
   <Object type="0x733f" id="shtrs Lava Souls">
     <Class>Character</Class>
+    <DisplayId>Helpless Souls</DisplayId>
     <Enemy/>
     <Labels>ENEMY,HUMANOID,SHATTERS</Labels>
     <AnimatedTexture>
@@ -1809,4 +1810,4 @@
       </Texture>
    </Object>
 </Objects>
-<!-- Last modified by raymond at 9:22 AM EST December 13th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

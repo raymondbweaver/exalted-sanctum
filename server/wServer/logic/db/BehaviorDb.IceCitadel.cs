@@ -61,13 +61,14 @@ namespace wServer.logic
                     new DeadwaterBlast(1.2, 0, 1015, effect: ConditionEffectIndex.Slowed, effectMs: 1000, color: 0xFFFFFF)))
             .Init("Citadel Snom Polly Head",
                 new State(
+                    new MinionHealthScale(),
                     new IcPollyChain("Citadel Snom Polly Body", "Citadel Snom Polly Tail", 4, 0.6),
                     new Prioritize(
                         new Follow(1.11, 8, 0.5),
                         new Follow(0.55, 15, 0.5)),
                     new Shoot(8.4, 2, 25, projectileIndex: 0, coolDown: 200)))
-            .Init("Citadel Snom Polly Body", new State(new IcPollySegment()))
-            .Init("Citadel Snom Polly Tail", new State(new IcPollySegment()))
+            .Init("Citadel Snom Polly Body", new State(new MinionHealthScale(), new IcPollySegment()))
+            .Init("Citadel Snom Polly Tail", new State(new MinionHealthScale(), new IcPollySegment()))
             .Init("Minor Creepy Weird Dark Spirit Mental Manifestation 1", IcMinorSpirit(), IcRoomLoot())
             .Init("Minor Creepy Weird Dark Spirit Mental Manifestation 2", IcMinorSpirit(), IcRoomLoot())
             .Init("Minor Creepy Weird Dark Spirit Mental Manifestation 3", IcMinorSpirit(), IcRoomLoot())
@@ -84,13 +85,13 @@ namespace wServer.logic
                         new PlayerWithinTransition(25, "taunt")),
                     new State("taunt",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new Taunt("GO AWAY! GO AWAY", "Åse is that...is that you"),
+                        new Taunt("GO AWAY! GO AWAY", "Åse is that...is that you") { BubbleTime = 3 },
                         new TimedTransition(2620, "p1")),
                     new State("p1",
                         new IcGuard(2620),
                         new Wander(0.05),
                         new Taunt("The light flickers... oh, it's the same trick every day, isn't it?",
-                            "Quiet, yes… I'll carve out the noise, slice it clean until only silence listens."),
+                            "Quiet, yes… I'll carve out the noise, slice it clean until only silence listens.") { BubbleTime = 3 },
                         new PhaseFloor(0.85),
                         new HpLessTransition(0.85, "p1end"),
                         new State("bat",
@@ -105,7 +106,7 @@ namespace wServer.logic
                     new State("p1end",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new IcShutDoors(),
-                        new Taunt(EsbenLines),
+                        new Taunt(EsbenLines) { BubbleTime = 3 },
                         new Shoot(20, 8, 45, projectileIndex: 1, fixedAngle: 337.5, coolDown: 60000, coolDownOffset: 2200),
                         new TimedTransition(2620, "bear")),
                     new State("bear",
@@ -124,10 +125,10 @@ namespace wServer.logic
                     new State("p2start",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new ReturnToSpawn(true, 1),
-                        new Taunt("They think they're clever, hiding in my head—but I'll dig them out, root and all."),
+                        new Taunt("They think they're clever, hiding in my head—but I'll dig them out, root and all.") { BubbleTime = 3 },
                         new State("form", new TimedTransition(5210, "call")),
                         new State("call",
-                            new Taunt(EsbenLines),
+                            new Taunt(EsbenLines) { BubbleTime = 3 },
                             new Shoot(20, 8, 45, projectileIndex: 1, fixedAngle: 337.5, coolDown: 60000),
                             new TimedTransition(2430, "p2"))),
                     new State("p2",
@@ -141,7 +142,7 @@ namespace wServer.logic
                         new HpLessTransition(0.45, "p2end")),
                     new State("p2end",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new Taunt(EsbenLines),
+                        new Taunt(EsbenLines) { BubbleTime = 3 },
                         new State("exit", new TimedTransition(2410, "out")),
                         new State("out",
                             new IcPlace("ic Esben the Neurotic Munin", 0, 0),
@@ -176,25 +177,25 @@ namespace wServer.logic
                     new State("final",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new ReturnToSpawn(true, 0.75),
-                        new Taunt("The whispers say they're my thoughts, but I've met my thoughts...these aren't them."),
-                        new Taunt("If they're not my blood, then why do I still hear lullabies in the screams?! WHY DO I STILL LOVE THEM?!"),
+                        new Taunt("The whispers say they're my thoughts, but I've met my thoughts...these aren't them.") { BubbleTime = 2 },
+                        new Taunt("If they're not my blood, then why do I still hear lullabies in the screams?! WHY DO I STILL LOVE THEM?!") { BubbleTime = 2 },
                         new ShootTurning(20, 6, 60, projectileIndex: 20, startAngle: 87, turn: 27, coolDown: 800),
                         new IcHordeWaves(),
                         new State("f1", new TimedTransition(6010, "f2")),
                         new State("f2",
-                            new Taunt("I set fire to the shapes that stared too long—they wore my face wrong."),
+                            new Taunt("I set fire to the shapes that stared too long—they wore my face wrong.") { BubbleTime = 2 },
                             new Shoot(30, 12, 30, projectileIndex: 21, fixedAngle: 75, coolDown: 5000),
                             new Shoot(30, 12, 30, projectileIndex: 22, fixedAngle: 75, coolDown: 5000, coolDownOffset: 1000),
                             new Shoot(30, 12, 30, projectileIndex: 21, fixedAngle: 75, coolDown: 5000, coolDownOffset: 2000),
                             new TimedTransition(14620, "f3")),
                         new State("f3",
-                            new Taunt("I don't recognize their voices anymore... but mine's still here, quieter, waiting."),
+                            new Taunt("I don't recognize their voices anymore... but mine's still here, quieter, waiting.") { BubbleTime = 2 },
                             new Shoot(30, 16, 22.5, projectileIndex: 23, fixedAngle: 78.75, coolDown: 60000),
                             new Shoot(30, 12, 30, projectileIndex: 21, fixedAngle: 75, coolDown: 5000, coolDownOffset: 400),
                             new Shoot(30, 12, 30, projectileIndex: 22, fixedAngle: 75, coolDown: 5000, coolDownOffset: 1400),
                             new Shoot(30, 12, 30, projectileIndex: 21, fixedAngle: 75, coolDown: 5000, coolDownOffset: 2400),
                             new ShootTurning(20, 2, 180, projectileIndex: 39, startAngle: 292.8, turn: -22.2, coolDown: 3000, coolDownOffset: 400),
-                            new IcFlames(600, 6610),
+                            new IcPillarsFall(),
                             new TimedTransition(15030, "free"))),
                     new State("free",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
@@ -202,7 +203,7 @@ namespace wServer.logic
                             "Minor Creepy Weird Dark Spirit Mental Manifestation Horde 2", "Minor Creepy Weird Dark Spirit Mental Manifestation Horde 3",
                             "Creepy Weird Dark Spirit Mental Manifestation Horde 2", "Creepy Weird Dark Spirit Mental Manifestation Horde 3",
                             "Creepy Weird Dark Spirit Mental Manifestation Horde 4"),
-                        new Taunt("Freedom...at last."),
+                        new Taunt("Freedom...at last.") { BubbleTime = 2 },
                         new Shoot(30, 12, 30, projectileIndex: 24, coolDown: 60000, coolDownOffset: 3000),
                         new TimedTransition(3210, "gone")),
                     new State("gone", new Suicide())),
@@ -220,6 +221,7 @@ namespace wServer.logic
             .Init("Creepy Weird Dark Spirit Mental Manifestation Horde 4", IcHordeSpirit(0.4))
             .Init("Citadel Iceion",
                 new State(
+                    new MinionHealthScale(),
                     new Prioritize(
                         new Follow(0.38, 10, 3),
                         new Wander(0.2)),
@@ -246,6 +248,7 @@ namespace wServer.logic
                         new Decay(14700))))
             .Init("ic Neurotic CreepyTime",
                 new State(
+                    new HeroicHealthScale(HeroicHealthScale.DungeonBossShare),
                     new ShootTurning(20, 3, 20, projectileIndex: 0, startAngle: 0, turn: 20, coolDown: 400),
                     new ShootTurning(20, 3, 20, projectileIndex: 0, startAngle: 180, turn: 20, coolDown: 400),
                     new SpawnOnDeath("ic Ase's Soul", 1)))
@@ -271,6 +274,7 @@ namespace wServer.logic
         private static State IcCreepyCompass()
         {
             return new State(
+                new HeroicHealthScale(HeroicHealthScale.DungeonBossShare),
                 new Orbit(1, 6, 20, "ic Esben the Neurotic"),
                 new SpawnOnDeath("ic Ase's Soul", 1),
                 new State("hold",
@@ -383,4 +387,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

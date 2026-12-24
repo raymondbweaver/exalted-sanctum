@@ -33,16 +33,41 @@ namespace ExaltedSanctum.Platform
             }
         }
 
-        public void Miss(string username)
+        public TimeSpan Begin(string username)
         {
-            if (streaks.Count >= MaxTracked && !streaks.ContainsKey(username)) MakeRoom();
-            var streak = streaks.GetOrAdd(username, _ => new Streak());
+            var streak = Entry(username);
             lock (streak)
             {
-                if (now() - streak.Last > Forget) streak.Misses = 0;
-                streak.Misses++;
-                streak.Last = now();
+                var left = streak.Last + WaitFor(streak.Misses) - now();
+                if (left > TimeSpan.Zero) return left;
+                Count(streak);
+                return TimeSpan.Zero;
             }
+        }
+
+        public void Cancel(string username)
+        {
+            if (!streaks.TryGetValue(username, out var streak)) return;
+            lock (streak) if (streak.Misses > 0) streak.Misses--;
+        }
+
+        private Streak Entry(string username)
+        {
+            if (streaks.Count >= MaxTracked && !streaks.ContainsKey(username)) MakeRoom();
+            return streaks.GetOrAdd(username, _ => new Streak());
+        }
+
+        private void Count(Streak streak)
+        {
+            if (now() - streak.Last > Forget) streak.Misses = 0;
+            streak.Misses++;
+            streak.Last = now();
+        }
+
+        public void Miss(string username)
+        {
+            var streak = Entry(username);
+            lock (streak) Count(streak);
         }
 
         public void Success(string username) => streaks.TryRemove(username, out _);
@@ -79,4 +104,4 @@ namespace ExaltedSanctum.Platform
         public int Tracked => streaks.Count;
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

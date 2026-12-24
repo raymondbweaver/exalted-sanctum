@@ -10,8 +10,6 @@ namespace wServer.logic
 
     public class State : IStateChildren
     {
-        public static readonly State NullState = new State();
-
         public State(params IStateChildren[] children) : this("", children)
         {
         }
@@ -81,6 +79,17 @@ namespace wServer.logic
                 Parent.OnDeath(e);
         }
 
+        public State Find(string name)
+        {
+            if (Name == name) return this;
+            foreach (State i in States)
+            {
+                State found = i.Find(name);
+                if (found != null) return found;
+            }
+            return null;
+        }
+
         internal void Resolve(Dictionary<string, State> states)
         {
             states[Name] = this;
@@ -116,4 +125,4 @@ namespace wServer.logic
         public RealmTime Time { get; private set; }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -30,11 +30,6 @@ namespace wServer.realm.worlds
             return list;
         }
 
-        internal static int RingSize(int ring)
-        {
-            return rings[ring - 1].Count;
-        }
-
         internal static void Flood(World world, Position centre, int ring)
         {
             Flood(world, centre, ring, 0, 99);
@@ -97,4 +92,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

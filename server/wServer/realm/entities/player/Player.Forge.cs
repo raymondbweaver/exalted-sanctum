@@ -55,7 +55,7 @@ namespace wServer.realm.entities
             if (forge == null) return;
             int accId = AccountId;
             var f = forge.Copy();
-            Client.QueueDatabaseOperation(db => db.SaveForge(accId, f));
+            Client.SaveWith("forge", db => db.SaveForge(accId, f));
         }
 
         private void SendForge()
@@ -222,7 +222,7 @@ namespace wServer.realm.entities
                 SendError("It seems you are at maximum forgefire. You can use this item to recharge it whenever you are missing any.");
                 return false;
             }
-            f.Forgefire = Math.Min(ForgeSettings.ForgefireMax, f.Forgefire + (int)eff.Amount);
+            f.Forgefire = Math.Min(ForgeSettings.ForgefireMax, f.Forgefire + eff.Amount);
             SaveForge();
             SendForge();
             return true;
@@ -300,11 +300,11 @@ namespace wServer.realm.entities
             if (m < 0) { SendError("Unknown material."); return false; }
             var f = ForgeOf();
             if (f == null) { SendError(ForgeUnknown); return false; }
-            f.CapBonus[m] += (int)eff.Amount;
+            f.CapBonus[m] += eff.Amount;
             SaveForge();
             SendForge();
             return true;
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

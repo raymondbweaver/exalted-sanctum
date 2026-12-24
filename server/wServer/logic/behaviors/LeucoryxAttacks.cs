@@ -164,7 +164,7 @@ namespace wServer.logic.behaviors
 
         public IEnumerable<int> ProjectileIds { get { yield return id; } }
 
-        private class S { public int Ms, N, Dir = 1, Rings, Volley; }
+        private sealed class S { public int Ms, N, Dir = 1, Rings, Volley; }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
@@ -288,24 +288,13 @@ namespace wServer.logic.behaviors
             state = 10000 + Random.Next(5000);
             var idle = host.GetNearestEntities(25, orb).OfType<Enemy>().Where(o => o.CurrentState == null || !o.CurrentState.Name.StartsWith(calledState)).ToList();
             int n = Math.Min(idle.Count, 1 + Random.Next(2));
-            var st = Find(host.Manager.Behaviors.Definitions[orb].Item1, calledState);
+            var st = host.Manager.Behaviors.Definitions[orb].Item1.Find(calledState);
             if (st == null) return;
             foreach (var o in idle.OrderBy(_ => Random.Next()).Take(n))
             {
                 o.ExitState(time);
                 o.SwitchTo(st);
             }
-        }
-
-        internal static State Find(State state, string name)
-        {
-            if (state.Name == name) return state;
-            foreach (var c in state.States)
-            {
-                var r = Find(c, name);
-                if (r != null) return r;
-            }
-            return null;
         }
     }
 
@@ -326,7 +315,7 @@ namespace wServer.logic.behaviors
         {
             foreach (var kind in kinds)
             {
-                var target = CallOrbs.Find(host.Manager.Behaviors.Definitions[kind].Item1, stateName);
+                var target = host.Manager.Behaviors.Definitions[kind].Item1.Find(stateName);
                 if (target == null) continue;
                 foreach (var e in host.GetNearestEntities(range, kind))
                     if (e.CurrentState == null || !e.CurrentState.Is(target))
@@ -382,7 +371,7 @@ namespace wServer.logic.behaviors
         private static readonly double[] LightGaps = { 6, 3, 6, 9, 5 }, ChaosGaps = { 6, 3, 0, 3, 6, 9, 5 };
         private readonly bool chaos, centre;
 
-        private class S { public int Ms, Bursts, Spun; public double Spin; }
+        private sealed class S { public int Ms, Bursts, Spun; public double Spin; }
 
         public LeucoryxCounter(bool chaos, bool centre)
         {
@@ -529,4 +518,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

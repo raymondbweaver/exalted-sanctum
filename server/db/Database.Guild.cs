@@ -42,22 +42,7 @@ namespace db
             MySqlCommand cmd = CreateQuery();
             cmd.CommandText = "SELECT * FROM guilds WHERE name=@n";
             cmd.Parameters.AddWithValue("@n", name);
-            GuildStruct guild;
-            using (MySqlDataReader rdr = cmd.ExecuteReader())
-            {
-                if (!rdr.HasRows) return null;
-                rdr.Read();
-                guild = new GuildStruct
-                {
-                    Id = rdr.GetInt32("id"),
-                    Name = rdr.GetString("name"),
-                    Level = rdr.GetInt32("level"),
-                    Members = rdr.GetString("members").Split(','),
-                    GuildFame = rdr.GetInt32("guildFame"),
-                    TotalGuildFame = rdr.GetInt32("totalGuildFame")
-                };
-            }
-            return guild;
+            return ReadGuild(cmd);
         }
 
         public GuildStruct GetGuild(long guildid)
@@ -65,12 +50,15 @@ namespace db
             MySqlCommand cmd = CreateQuery();
             cmd.CommandText = "SELECT * FROM guilds WHERE id=@gid";
             cmd.Parameters.AddWithValue("@gid", guildid);
-            GuildStruct guild;
+            return ReadGuild(cmd);
+        }
+
+        private static GuildStruct ReadGuild(MySqlCommand cmd)
+        {
             using (MySqlDataReader rdr = cmd.ExecuteReader())
             {
-                if (!rdr.HasRows) return null;
-                rdr.Read();
-                guild = new GuildStruct
+                if (!rdr.Read()) return null;
+                return new GuildStruct
                 {
                     Id = rdr.GetInt32("id"),
                     Name = rdr.GetString("name"),
@@ -80,7 +68,6 @@ namespace db
                     TotalGuildFame = rdr.GetInt32("totalGuildFame")
                 };
             }
-            return guild;
         }
 
         public Guild CreateGuild(Account acc, string name)
@@ -347,4 +334,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

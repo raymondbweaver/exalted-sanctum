@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Net;
@@ -7,7 +6,6 @@ using System.Threading;
 using db;
 using log4net;
 using log4net.Config;
-using System.Diagnostics;
 
 namespace server
 {
@@ -68,6 +66,9 @@ namespace server
                 Database.NewAccountFame = int.TryParse((Settings.GetValue<string>("newAccountFame", "0") ?? "").Trim(), out newFame) ? Math.Max(0, newFame) : 0;
                 Database.NewAccountClassesUnlocked = Settings.GetValue<string>("newAccountClasses", "exalt").Trim().Equals("unlocked", StringComparison.OrdinalIgnoreCase);
                 PasswordSignIn = Settings.GetValue<string>("passwordSignIn", "loopback").Trim() != "off";
+                int Limit(string key, int normal) => int.TryParse((Settings.GetValue(key, normal.ToString()) ?? "").Trim(), out var set) && set >= 0 ? set : normal;
+                account.register.Limits = new RegisterLimits(Limit("registerPerAddressHour", RegisterLimits.PerAddressHour),
+                    Limit("registerPerAddressDay", RegisterLimits.PerAddressDay), Limit("registerAllHour", RegisterLimits.AllPerHour));
                 listener.Start();
 
                 listener.BeginGetContext(ListenerCallback, null);
@@ -141,4 +142,4 @@ namespace server
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

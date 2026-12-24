@@ -200,6 +200,7 @@
 
   <Object type="0x6d5" id="Gray Satellite 1">
     <DisplayId>Gray Satellite</DisplayId>
+    <Group>Golem Satellites</Group>
     <Enemy />
     <Labels>ENEMY,MINION,CONSTRUCT,MINION_WEAK</Labels>
     <Class>Character</Class>
@@ -225,6 +226,7 @@
 
   <Object type="0x6d6" id="Gray Satellite 2">
     <DisplayId>Gray Satellite</DisplayId>
+    <Group>Golem Satellites</Group>
     <Enemy />
     <Labels>ENEMY,MINION,CONSTRUCT,MINION_WEAK</Labels>
     <Class>Character</Class>
@@ -250,6 +252,7 @@
 
   <Object type="0x6d7" id="Gray Satellite 3">
     <DisplayId>Gray Satellite</DisplayId>
+    <Group>Golem Satellites</Group>
     <Enemy />
     <Labels>ENEMY,MINION,CONSTRUCT,MINION_WEAK</Labels>
     <Class>Character</Class>
@@ -1210,6 +1213,7 @@
 
   <Object type="0x0202" id="Red Spider">
     <Class>Character</Class>
+    <DisplayId>Big Ladybug</DisplayId>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>63</Index>
     </AnimatedTexture>
@@ -1265,4 +1269,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

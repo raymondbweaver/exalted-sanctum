@@ -1,4 +1,44 @@
 <Objects>
+  <Object type="0x1a00" id="Eternal Frost Present Misc">
+    <DisplayId>Winter 2024 Biome Gift</DisplayId>
+    <Enemy />
+    <Class>Character</Class>
+    <RandomTexture>
+      <Texture>
+        <File>exaltLofiObj4</File>
+        <Index>0x104</Index>
+      </Texture>
+      <Texture>
+        <File>exaltLofiObj4</File>
+        <Index>0x106</Index>
+      </Texture>
+      <Texture>
+        <File>exaltLofiObj4</File>
+        <Index>0x105</Index>
+      </Texture>
+    </RandomTexture>
+    <HitSound>monster/cubes_hit</HitSound>
+    <DeathSound>monster/cubes_death</DeathSound>
+    <Size>90</Size>
+    <ShadowSize>90</ShadowSize>
+    <MaxHitPoints>99999</MaxHitPoints>
+    <Defense>0</Defense>
+    <Exp>200</Exp>
+    <BXP>1000</BXP>
+    <StasisImmune />
+    <Terrain>EternalFrost</Terrain>
+    <SpawnProb>0.08</SpawnProb>
+    <KillStat stat="StructureKills" />
+    <Labels>ENEMY,MINION,STASISIMMUNE,MINION_WEAK,CANDY</Labels>
+    <SpecialSpawn category="Heroic_Orb_Weak">Heroic Orb</SpecialSpawn>
+    <SpecialSpawn category="Defense_Orb">Orb of Defense</SpecialSpawn>
+    <SpecialSpawn category="Frenzy_Orb">Orb of Frenzy</SpecialSpawn>
+    <SpecialSpawn category="Damage_Orb">Orb of Damage</SpecialSpawn>
+    <SpecialSpawn category="Range_Orb">Orb of Range</SpecialSpawn>
+    <SpecialSpawn category="Speed_Orb">Orb of Speed</SpecialSpawn>
+    <SpecialSpawn category="Swarm_Spider_Low_Spawner">Swarm Spider Low Spawner</SpecialSpawn>
+    <SpecialSpawn category="Swarm_Spirit_Snake_Spawner">Swarm Spirit Snake Spawner</SpecialSpawn>
+  </Object>
   <Object type="0x79e9" id="Oryxmas Reindeer">
     <DisplayId>Oryxmas Reindeer</DisplayId>
     <Group>Gods</Group>
@@ -198,4 +238,4 @@
   <!--@exalt Object id="Oryxmas Wizard Enemy Projectile 1" type="0x799e" from="projectiles" sha="358440ed" -->
   <!--@exalt Object id="Oryxmas Susuwatari Boulder" type="0x7997" from="projectiles" sha="0e5a4e3e" -->
 </Objects>
-<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

@@ -536,7 +536,32 @@ namespace wServer.logic
                     new ItemLoot("EH Red Bee Armor", 0.0125)))
             .AddLoot("EH Large Blue Bee",
                 new Threshold(0.0001,
-                    new ItemLoot("EH Blue Bee Armor", 0.0125)));
+                    new ItemLoot("EH Blue Bee Armor", 0.0125)))
+            .AddLoot("GC Crystal",
+                new Threshold(0.0001,
+                    new ItemLoot("2NinjaST2", 0.025),
+                    new ItemLoot("2NinjaST3", 0.025)))
+            .AddLoot("3D Red Cube",
+                new Threshold(0.0001,
+                    new ItemLoot("tD Consumable", 0.125),
+                    new ItemLoot("Blueprint_289", 0.005),
+                    new ItemLoot("Ring of Cubed Wisdom", 0.002)))
+            .AddLoot("3D Purple Cube",
+                new Threshold(0.0001,
+                    new ItemLoot("tD Consumable", 0.125),
+                    new ItemLoot("Blueprint_289", 0.005),
+                    new ItemLoot("Ring of Cubed Wisdom", 0.002)))
+            .AddLoot("3D Green Cube",
+                new Threshold(0.0001,
+                    new ItemLoot("tD Consumable", 0.125),
+                    new ItemLoot("Blueprint_289", 0.005),
+                    new ItemLoot("Ring of Cubed Wisdom", 0.002)))
+            .AddLoot("3D Octahedron",
+                new Threshold(0.0001,
+                    new ItemLoot("Blueprint_289", 0.005)))
+            .AddLoot("3D Built Block",
+                new Threshold(0.0001,
+                    new ItemLoot("Blueprint_289", 0.005)));
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

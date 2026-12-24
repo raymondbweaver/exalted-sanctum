@@ -13,7 +13,7 @@ namespace wServer.logic.behaviors
         private readonly float radius;
         private readonly ConditionEffectIndex effect;
 
-        private class RingState
+        private sealed class RingState
         {
             public int Cool, Next;
         }
@@ -67,4 +67,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

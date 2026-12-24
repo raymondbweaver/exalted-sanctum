@@ -276,6 +276,7 @@ namespace wServer.logic.behaviors
             if (!host.ValidateAndMove(x, y) || (Math.Abs(host.X - x) > 0.01f || Math.Abs(host.Y - y) > 0.01f))
             {
                 p.Stopped = true;
+                host.UpdateCount++;
                 return;
             }
             host.UpdateCount++;
@@ -456,4 +457,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

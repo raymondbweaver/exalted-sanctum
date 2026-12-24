@@ -28,7 +28,7 @@ namespace wServer.logic.behaviors
             this.random = random;
         }
 
-        private class SpinState
+        private sealed class SpinState
         {
             public int Cool, Fired;
         }
@@ -175,4 +175,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

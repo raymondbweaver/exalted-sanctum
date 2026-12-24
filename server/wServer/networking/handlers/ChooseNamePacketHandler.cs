@@ -1,4 +1,5 @@
-﻿using System.Text.RegularExpressions;
+﻿using System;
+using System.Text.RegularExpressions;
 using wServer.networking.cliPackets;
 using wServer.networking.svrPackets;
 using wServer.realm.entities;
@@ -17,7 +18,7 @@ namespace wServer.networking.handlers
 
         protected override void HandlePacket(Client client, ChooseNamePacket packet)
         {
-            if (string.IsNullOrEmpty(packet.Name) || !Regex.IsMatch(packet.Name, "^[A-Za-z]{3,10}$") || packet.Name.NameIsServerEligible() || WordFilter.Offensive(packet.Name, client.Manager.GameData.FilterList))
+            if (string.IsNullOrEmpty(packet.Name) || !Regex.IsMatch(packet.Name, @"^[A-Za-z]{3,10}\z", RegexOptions.None, TimeSpan.FromSeconds(1)) || packet.Name.NameIsServerEligible() || WordFilter.Offensive(packet.Name, client.Manager.GameData.FilterList))
             {
                 Result(client, false, "Invalid name");
                 return;
@@ -83,4 +84,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -99,28 +99,7 @@
   <!--@exalt Object id="Sorcerer Mystery Skin" type="0x1979" from="equip" sha="07c1d674" -->
   <!--@exalt Object id="Ninja Mystery Skin" type="0x197a" from="equip" sha="1b964c05" -->
   <!--@exalt Object id="Samurai Mystery Skin" type="0x197b" from="equip" sha="23712f37" -->
-  <Object type="0x1A2E" id="Night Prince Engraving">
-      <DisplayId>Night Prince Engraving</DisplayId>
-      <Class>Equipment</Class>
-      <Item />
-      <Texture>
-        <File>enchantments8x8</File>
-        <Index>0x1</Index>
-      </Texture>
-      <SlotType>10</SlotType>
-      <Sound>use_potion</Sound>
-      <Description>Can be used as an Artifact in the Enchanter or used directly to generate "Conqueror's Crown".</Description>
-      <ExtraTooltipData>
-        <EffectInfo description="Item is not available to players." name="Exclusive Item" />
-        <EffectInfo description="Cannot roll T1 to T3 enchantments." name="Exclusion" />
-      </ExtraTooltipData>
-      <Artifact list="Night Prince Engraving Pool" consumeProb="0" dustType="purpleDust" dustAmount="0" />
-      <Activate id="Shatters A2000">Create</Activate>
-      <BagType>8</BagType>
-      <InvUse />
-      <Soulbound />
-      <Labels>FORGESTORE</Labels>
-    </Object>
+  <!--@exalt Object id="Night Prince Engraving" type="0x1A2E" from="equip" sha="d7c796df" -->
   <!--@exalt Object id="Potion of Max Level 1" type="0x1a4b" from="equip" sha="91e067a3" -->
   <!--@exalt Object id="Potion of Max Level 2" type="0x1a4c" from="equip" sha="3e1c0f1e" -->
   <!--@exalt Object id="Potion of Max Level 3" type="0x1a4d" from="equip" sha="da1e989d" -->
@@ -698,4 +677,4 @@
   <!--@exalt Object id="City Cat 2" type="0x465f" from="allies" sha="450b29fa" -->
   <!--@exalt Object id="City Cat 1" type="0x465c" from="allies" sha="1807b140" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

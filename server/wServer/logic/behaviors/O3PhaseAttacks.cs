@@ -15,7 +15,7 @@ namespace wServer.logic.behaviors
         private readonly double gap, start;
         private readonly double[] turns;
 
-        private class SeqState { public int Cool; public int Step; public double Angle; }
+        private sealed class SeqState { public int Cool; public int Step; public double Angle; }
 
         public ShootSequence(int id, int count, double gap, double start, double[] turns, int coolDown, int coolDownOffset)
         {
@@ -54,7 +54,7 @@ namespace wServer.logic.behaviors
         private readonly int id, firstMs;
         private readonly bool opposite;
 
-        private class FanState { public int Clock; public int Done; public double Aim; }
+        private sealed class FanState { public int Clock; public int Done; public double Aim; }
 
         public GazeFans(int id, int firstMs, bool opposite = true) { this.id = id; this.firstMs = firstMs; this.opposite = opposite; }
 
@@ -98,7 +98,7 @@ namespace wServer.logic.behaviors
         private readonly int a, b, c, firstMs;
         private readonly bool pairs;
 
-        private class SlashState { public int Cool; public int Volley; }
+        private sealed class SlashState { public int Cool; public int Volley; }
 
         public SlashLines(int a, int b, int c, int firstMs, bool pairs = false)
         {
@@ -160,7 +160,7 @@ namespace wServer.logic.behaviors
         private static readonly double[][] Waves = { new[] { 4.0, 14, 0 }, new[] { 7.0, 17, 22.5 }, new[] { 10.0, 20, 45 }, new[] { 7.0, 14, 67.5 } };
         private readonly string meteor;
 
-        private class RainState { public int Cool; public int Wave; }
+        private sealed class RainState { public int Cool; public int Wave; }
 
         public MeteorPattern(string meteor) { this.meteor = meteor; }
 
@@ -179,7 +179,7 @@ namespace wServer.logic.behaviors
             ushort type;
             if (w == null || !w.Manager.GameData.IdToObjectType.TryGetValue(meteor, out type)) return;
             float cx, cy;
-            OryxSanctuary.RoomCentre(w, out cx, out cy);
+            SanctuaryRooms.Centre(w, SanctuaryRoom.Oryx, out cx, out cy);
             for (int i = 0; i < 2; i++)
                 for (int j = 0; j < 4; j++)
                 {
@@ -211,7 +211,7 @@ namespace wServer.logic.behaviors
         private readonly int startMs, retargetMs;
         private readonly RamShot[] shots;
 
-        private class RamState { public int Start; public int Line; public double Heading; public bool Going; public int[] Cools; }
+        private sealed class RamState { public int Start; public int Line; public double Heading; public bool Going; public int[] Cools; }
 
         public ShieldRam(double speed, int startMs, int retargetMs, params RamShot[] shots)
         {
@@ -273,11 +273,11 @@ namespace wServer.logic.behaviors
         private const int First = 2200, LungeMs = 1000, BlastEvery = 400, PreLungeFrom = 1600, PreLungeMs = 400;
         private const double LungeSpeed = 11;
         private readonly int ringId, rings, smallCount, blastDamage, blastMs;
-        private readonly int lungeAt, lungeFrom, cycle;
+        private readonly int lungeFrom, cycle;
         private readonly bool smallFixed, preLunge;
         private readonly int[] marks;
 
-        private class MeltState { public int Clock; public double Heading; public int Done; }
+        private sealed class MeltState { public int Clock; public double Heading; public int Done; }
 
         public MeltCharge(int ringId, int rings = 2, int smallCount = 0) : this(ringId, rings, 600, smallCount, 150, 3000, false, false) { }
 
@@ -290,7 +290,7 @@ namespace wServer.logic.behaviors
             this.blastMs = blastMs;
             this.smallFixed = smallFixed;
             this.preLunge = preLunge;
-            lungeAt = (rings - 1) * ringGapMs + 600;
+            int lungeAt = (rings - 1) * ringGapMs + 600;
             lungeFrom = lungeAt + 150;
             cycle = lungeAt + 1400;
             marks = new int[rings + 3];
@@ -414,7 +414,7 @@ namespace wServer.logic.behaviors
         private readonly int roundMs, firstMs;
         private readonly RamShot[] shots;
 
-        private class AimState { public int Clock; public int Round = -1; public double Aim; public int[] Cools; }
+        private sealed class AimState { public int Clock; public int Round = -1; public double Aim; public int[] Cools; }
 
         public HeldAimVolleys(double radius, int roundMs, int firstMs, params RamShot[] shots)
         {
@@ -486,7 +486,7 @@ namespace wServer.logic.behaviors
         private readonly int fromMs, toMs;
         private readonly Behavior[] children;
 
-        private class Window { public int Clock; public bool In; }
+        private sealed class Window { public int Clock; public bool In; }
 
         public During(int fromMs, int toMs, params Behavior[] children)
         {
@@ -588,4 +588,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -83,8 +83,6 @@ namespace wServer.realm
 
         public int PartnerAdmits { get { return System.Threading.Volatile.Read(ref partnerAdmits); } }
 
-        public bool HoldsFront { get { return front != null; } }
-
         public void Tick(long tick)
         {
             if (manager == null) return;
@@ -203,4 +201,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

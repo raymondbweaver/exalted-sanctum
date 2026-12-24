@@ -356,7 +356,7 @@ namespace wServer.realm
         {
             Entity entity;
             int ret = 0;
-            var pt = new IntPoint();
+            IntPoint pt;
             if (desc.Spawn != null && !single)
             {
                 var num = (int) GetNormal(rand, desc.Spawn.Mean, desc.Spawn.StdDev);
@@ -380,6 +380,7 @@ namespace wServer.realm
                     (entity as Enemy).Terrain = terrain;
                     world.EnterWorld(entity);
                     placedIds.Add(entity.Id);
+                    born?.Add(entity.Id);
                     if (RealmSetpieces.HeroNoSpawnCount(world) > 0) lateIds.Add(entity.Id);
                     ret++;
                 }
@@ -393,6 +394,7 @@ namespace wServer.realm
                 (entity as Enemy).Terrain = terrain;
                 world.EnterWorld(entity);
                 placedIds.Add(entity.Id);
+                born?.Add(entity.Id);
                     if (RealmSetpieces.HeroNoSpawnCount(world) > 0) lateIds.Add(entity.Id);
                 ret++;
             }
@@ -433,7 +435,9 @@ namespace wServer.realm
                     int want = Math.Min(kv.Value, have + owed);
                     while (have < want)
                     {
-                        int n = Spawn(desc, terrain, world.Map.Width, world.Map.Height, desc.Spawn == null || want - have < desc.Spawn.Max);
+                        ObjectDesc alien = StandIn(terrain);
+                        int n = alien != null ? SpawnStandIns(alien, desc, terrain, want - have)
+                            : Spawn(desc, terrain, world.Map.Width, world.Map.Height, desc.Spawn == null || want - have < desc.Spawn.Max);
                         if (n == 0) { full = true; break; }
                         have += n;
                         kindMade += n;
@@ -455,11 +459,16 @@ namespace wServer.realm
         {
             if (RealmMap.Configured == null || enemy.ObjectDesc == null || enemy.Terrain == WmapTerrain.None) return;
             if (!loadCounts.ContainsKey(Tuple.Create(enemy.Terrain, enemy.ObjectType))) return;
+            Owe(enemy.Terrain, enemy.ObjectType);
+        }
+
+        private void Owe(WmapTerrain terrain, ushort kind)
+        {
             Dictionary<ushort, int> dead;
-            if (!died.TryGetValue(enemy.Terrain, out dead)) died[enemy.Terrain] = dead = new Dictionary<ushort, int>();
+            if (!died.TryGetValue(terrain, out dead)) died[terrain] = dead = new Dictionary<ushort, int>();
             int n;
-            dead.TryGetValue(enemy.ObjectType, out n);
-            dead[enemy.ObjectType] = n + 1;
+            dead.TryGetValue(kind, out n);
+            dead[kind] = n + 1;
         }
 
         public int Owed(WmapTerrain terrain)
@@ -773,7 +782,8 @@ namespace wServer.realm
                     if (attempt < (fixedRealm ? 200000 : 400000)) continue;
                     noGround = string.Format("no ground for {0}{1}{2}", evt.Name, fixedRealm ? " in " + evt.Biome : "",
                         offSpots != null ? " (its spots: " + offSpots + ")" : "");
-                    if (!dry) log.WarnFormat("Oryx found no ground for {0}; it is not spawned: {1}", evt.Name, noGround);
+                    if (!dry && offSpots == "all taken") log.InfoFormat("Oryx found no ground for {0}; it is not spawned: {1}", evt.Name, noGround);
+                    else if (!dry) log.WarnFormat("Oryx found no ground for {0}; it is not spawned: {1}", evt.Name, noGround);
                     return null;
                 }
                 return new IntPoint(x - half, y - half);
@@ -1473,4 +1483,4 @@ namespace wServer.realm
         #endregion
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -120,6 +120,9 @@ namespace wServer.realm.worlds
             return x >= left && x <= right + 1 && y >= top && y <= bottom + 1;
         }
 
+        internal float MiddleX { get { return WorldX(MachineMiddleX, MachineMiddleY); } }
+        internal float MiddleY { get { return WorldY(MachineMiddleX, MachineMiddleY); } }
+
         internal float RoomLeft { get { return Math.Min(WorldX(MachineLeft, MachineTop), WorldX(MachineRight, MachineBottom)); } }
         internal float RoomRight { get { return Math.Max(WorldX(MachineLeft, MachineTop), WorldX(MachineRight, MachineBottom)); } }
         internal float RoomTop { get { return Math.Min(WorldY(MachineLeft, MachineTop), WorldY(MachineRight, MachineBottom)); } }
@@ -152,4 +155,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

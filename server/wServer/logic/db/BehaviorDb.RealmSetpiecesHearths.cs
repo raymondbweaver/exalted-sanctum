@@ -178,7 +178,7 @@ namespace wServer.logic
                     new State("Bound",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
                         new Prioritize(new StayCloseToSpawn(0.12, 3), new Wander(0.12)),
-                        new Taunt(0.05, new Cooldown(10000, 0), "I don't deserve this..."),
+                        new Taunt(0.05, new Cooldown(10000, 0), "I don't deserve this...", "End me...", "It burnss...", "Bleargh..."),
                         new EntityNotExistsTransition("Eternal Tormentor", 25, "Fade")
                         ),
                     new State("Free",
@@ -189,6 +189,9 @@ namespace wServer.logic
                             ),
                         new State("Breaking",
                             new ConditionalEffect(ConditionEffectIndex.Invincible),
+                            new Flash(0xFF0800, 0.2, 20),
+                            new State("Red", new TimedTransition(400, "Redder")),
+                            new State("Redder", new Flash(0xFF0800, 0.2, 3)),
                             new TimedTransition(800, "Burst")
                             ),
                         new State("Burst",
@@ -199,6 +202,8 @@ namespace wServer.logic
                         new State("Spent", new Suicide())
                         ),
                     new State("Fade",
+                        new Flash(0xF28500, 0.75, 1),
+                        new Taunt(0.36, "The nightmare is over.", "Sshh...", "Thank you."),
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
                         new ChangeSize(-8, 60),
                         new TimedTransition(1000, "Faded")
@@ -357,14 +362,14 @@ namespace wServer.logic
                             new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                             new Order(20, "Infernal Ironsmith Anvil", "Cold"),
                             new State("Pick", new RandomTransition(0, "Sword1", "Axe1", "Spear1")),
-                            HearthsForge("Sword1", "Infernal Ironsmith Sword", "Behold! An fine sword to slice through your flesh.", "AfterSword"),
-                            HearthsForge("Axe1", "Infernal Ironsmith Axe", "Behold! An mighty axe to cleave you in half.", "AfterAxe"),
+                            HearthsForge("Sword1", "Infernal Ironsmith Sword", "Behold! A fine sword to slice through your flesh.", "AfterSword"),
+                            HearthsForge("Axe1", "Infernal Ironsmith Axe", "Behold! A mighty axe to cleave you in half.", "AfterAxe"),
                             HearthsForge("Spear1", "Infernal Ironsmith Spear", "Behold! An exquisite spear to impale your guts.", "AfterSpear"),
                             new State("AfterSword", new RandomTransition(0, "Axe2", "Spear2")),
                             new State("AfterAxe", new RandomTransition(0, "Sword2", "Spear2")),
                             new State("AfterSpear", new RandomTransition(0, "Sword2", "Axe2")),
-                            HearthsForge("Sword2", "Infernal Ironsmith Sword", "Behold! An fine sword to slice through your flesh.", "Sullied"),
-                            HearthsForge("Axe2", "Infernal Ironsmith Axe", "Behold! An mighty axe to cleave you in half.", "Sullied"),
+                            HearthsForge("Sword2", "Infernal Ironsmith Sword", "Behold! A fine sword to slice through your flesh.", "Sullied"),
+                            HearthsForge("Axe2", "Infernal Ironsmith Axe", "Behold! A mighty axe to cleave you in half.", "Sullied"),
                             HearthsForge("Spear2", "Infernal Ironsmith Spear", "Behold! An exquisite spear to impale your guts.", "Sullied")
                             )
                         ),
@@ -509,4 +514,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

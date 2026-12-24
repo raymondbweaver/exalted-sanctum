@@ -56,7 +56,9 @@ namespace wServer.logic
                     new ItemLoot("B.O.W.", 0.01),
                     new ItemLoot("Q.U.I.V.E.R.", 0.01),
                     new ItemLoot("S.H.E.A.T.H.", 0.01),
-                    new ItemLoot("E.Y.E.", 0.01)
+                    new ItemLoot("E.Y.E.", 0.01),
+                    new ItemLoot("SummonerST0", 0.01),
+                    new ItemLoot("SummonerST1", 0.01)
                 )
             )
             .Init("HTT Vat Switch NW", new State())
@@ -84,8 +86,8 @@ namespace wServer.logic
             .Init("HTT Tentacle SW Defend", new State())
             .Init("HTT Tentacle S Defend", new State())
             .Init("HTT Tentacle SE Defend", new State())
-            .Init("A.E.G.I.S. 1", HttAegis())
-            .Init("A.E.G.I.S. 2", HttAegis())
+            .Init("A.E.G.I.S. 1", HttAegis(), HttAegisLoot())
+            .Init("A.E.G.I.S. 2", HttAegis(), HttAegisLoot())
             .Init("HTT Turret TL", HttTurret(0, 225))
             .Init("HTT Turret TR", HttTurret(1, 315))
             .Init("HTT Turret BL", HttTurret(2, 135))
@@ -243,6 +245,11 @@ namespace wServer.logic
             );
         }
 
+        private static Threshold HttAegisLoot()
+        {
+            return new Threshold(0.0001, new ItemLoot("SummonerST2", 0.01), new ItemLoot("SummonerST3", 0.01));
+        }
+
         private static State HttAegis()
         {
             return new State(
@@ -267,4 +274,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

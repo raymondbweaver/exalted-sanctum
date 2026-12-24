@@ -115,6 +115,9 @@ namespace ExaltedSanctum.Game
                     return "Sneak: " + a.Text("conditionEffect", "Invisible") + " for " + secs + ". After " + Seconds(a.Number("cancelTime")) + " can be canceled by shooting";
                 case "HealthBlast": return "Heal Blast: " + Number(a.Number("totalDamage")) + " HP to " + Number(a.Number("maxTargets")) + " targets";
                 case "Trap": return "Trap: " + Number(a.Number("totalDamage")) + " HP within " + radius + ", " + a.Text("condEffect", "Slowed") + " for " + Seconds(a.Number("condDuration", 5f));
+                case "DamageMultSelf":
+                    return (a.Number("mult", 1f) < 1f ? "Damage Reduction: " : "Vulnerability: ") + "You receive " + Mathf.RoundToInt(a.Number("mult", 1f) * 100f)
+                        + "% damage for " + secs;
                 case "StasisBlast": return "Stasis on group: " + secs;
                 case "Decoy": return "Decoy: " + secs;
                 case "Lightning":
@@ -902,4 +905,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

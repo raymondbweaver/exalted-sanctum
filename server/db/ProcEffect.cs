@@ -73,6 +73,7 @@ public class ProcEffect
         DamageThreshold = (int)f("damageThreshold", 0);
         ForClass = OurClass(number(s("class")));
         ManaCost = (int)f("manaCost", 0);
+        ManaRequired = (int)f("manaRequired", 0);
         HpCost = (int)f("hpCost", 0);
         HpRequired = (int)f("hpRequired", 0);
 
@@ -95,6 +96,7 @@ public class ProcEffect
         ScalingMin = f("statModScalingMin", 0);
         ScalingDamage = f("statModDamage", 0);
         ScalingShots = f("statModNumShots", 0);
+        ScaleProjs = (s("statModScaleProjs") ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(p => int.Parse(p.Trim(), inv)).ToArray();
         FixedDamage = (int)f("damage", 0);
 
         Amount = (int)f("amount", 0);
@@ -117,12 +119,18 @@ public class ProcEffect
         PosJitter = f("posJitter", 0);
         SummonCost = f("summonCost", 0);
         DecoySpeed = f("speed", -1);
+        AngleOffset = f("angleOffset", 0);
         Creep = s("creep") == "true";
         Distance = f("distance", 0);
         OnDashIndex = (int)f("onDashIndex", 0);
         Skin = number(s("skin"));
 
         TargetMouseRange = f("targetMouseRange", 0);
+        var pos = (s("pos") ?? "").Split(',');
+        float px = 0, py = 0;
+        HasPos = pos.Length == 2 && float.TryParse(pos[0], NumberStyles.Float, inv, out px) && float.TryParse(pos[1], NumberStyles.Float, inv, out py);
+        PosX = px;
+        PosY = py;
         Color = color(s("color"));
         var blast = new List<ConditionEffectIndex>();
         if (Name == "EffectBlast")
@@ -148,7 +156,7 @@ public class ProcEffect
         AoeTimeMS = (int)(f("aoeTime", 0) * 1000);
         UndeadId = s("undeadId");
         NumDead = (int)f("numDead", 1);
-        if (Name == "DamageNova" || Name == "HealNova" || Name == "Lightning" || Name == "PoisonGrenade")
+        if (Name == "DamageNova" || Name == "HealNova" || Name == "Lightning" || Name == "PoisonGrenade" || Name == "Trap")
             Activate = new ActivateEffect(elem);
         Hex = Name == "ApplyCondition" && s("effect") == "Hex";
         MinHex = (int)f("minHex", 0);
@@ -186,7 +194,8 @@ public class ProcEffect
             && (Name != "Decoy" || !Creep || ObjectId != null)
             && (Name != "DamageNova" || Activate.MaxDamage > 0) && (Name != "HealNova" || Activate.Damage > 0)
             && (Name != "ApplyCondition" || Hex || Condition != null) && (Name != "ConditionEffectAura" || (Condition != null && Range > 0))
-            && (Name != "BulletNova" || Type != 0) && (Name != "BoostRange" || DurationMS > 0);
+            && (Name != "BulletNova" || Type != 0) && (Name != "BoostRange" || DurationMS > 0)
+            && (Name != "Trap" || Activate.Radius > 0);
     }
 
     public string Family { get; private set; }
@@ -211,6 +220,7 @@ public class ProcEffect
     public float HpAtMost { get; private set; }
     public float MpBelow { get; private set; }
     public int ManaCost { get; private set; }
+    public int ManaRequired { get; private set; }
     public int HpCost { get; private set; }
     public int HpRequired { get; private set; }
     public int HpBelowPoints { get; private set; }
@@ -244,6 +254,7 @@ public class ProcEffect
     public float ScalingMin { get; private set; }
     public float ScalingDamage { get; private set; }
     public float ScalingShots { get; private set; }
+    public int[] ScaleProjs { get; private set; }
     public int FixedDamage { get; private set; }
 
     public int Amount { get; private set; }
@@ -265,12 +276,16 @@ public class ProcEffect
     public float PosJitter { get; private set; }
     public float SummonCost { get; private set; }
     public float DecoySpeed { get; private set; }
+    public float AngleOffset { get; private set; }
     public bool Creep { get; private set; }
     public float Distance { get; private set; }
     public int OnDashIndex { get; private set; }
     public ushort Skin { get; private set; }
 
     public float TargetMouseRange { get; private set; }
+    public bool HasPos { get; private set; }
+    public float PosX { get; private set; }
+    public float PosY { get; private set; }
     public uint? Color { get; private set; }
     public ConditionEffectIndex[] BlastConditions { get; private set; }
     public bool CollapseEffect { get; private set; }
@@ -291,7 +306,7 @@ public class ProcEffect
         uint v;
         text = (text ?? "").Trim().ToLowerInvariant();
         if (text.StartsWith("0x")) text = text.Substring(2);
-        return text != "" && !text.StartsWith("-") && uint.TryParse(text, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out v) ? v & 0xffffff : (uint?)null;
+        return text != "" && !text.StartsWith('-') && uint.TryParse(text, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out v) ? v & 0xffffff : (uint?)null;
     }
     public bool Hex { get; private set; }
     public int MinHex { get; private set; }
@@ -308,4 +323,4 @@ public class ProcEffect
     public float ScalingPerc { get; private set; }
 }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

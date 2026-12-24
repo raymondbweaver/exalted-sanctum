@@ -7,7 +7,7 @@ namespace wServer.logic
 {
     partial class BehaviorDb
     {
-        private const double CrystalBossShare = 0.5, CrystalShare = 0.1;
+        private const double CrystalBossShare = 0.5;
 
         private static State CrystalBatEnd(params IStateChildren[] last)
         {
@@ -22,7 +22,7 @@ namespace wServer.logic
         {
             return new State(name,
                 new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                new State(name + "Line", new Taunt(line), new TimedTransition(callMs, name + "Call")),
+                new State(name + "Line", new Taunt(line) { BubbleTime = 3 }, new TimedTransition(callMs, name + "Call")),
                 new State(name + "Call", new CrystalCall(guardians), new TimedTransition(1000, name + "Prisms")),
                 new State(name + "Prisms",
                     new Shoot(0, 8, 45, 10, fixedAngle: 180, coolDownOffset: 1, coolDown: 99999),
@@ -52,12 +52,12 @@ namespace wServer.logic
                     new State("Asleep", new ConditionalEffect(ConditionEffectIndex.Invulnerable), new PlayerWithinTransition(12, "Wake")),
                     new State("Wake",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new Taunt("Come seeking treasures like the others? I'm afraid your efforts were in vain."),
+                        new Taunt("Come seeking treasures like the others? I'm afraid your efforts were in vain.") { BubbleTime = 2 },
                         new TimedTransition(4000, "Wake2")
                         ),
                     new State("Wake2",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new Taunt("The perfect beauty of crystal is sought by all, it seems. How dare you consider yourselves more worthy than us?!"),
+                        new Taunt("The perfect beauty of crystal is sought by all, it seems. How dare you consider yourselves more worthy than us?!") { BubbleTime = 3 },
                         new TimedTransition(7200, "Guard1")
                         ),
                     new State("Guard1",
@@ -80,7 +80,7 @@ namespace wServer.logic
                     new State("P2",
                         new State("P2Rise",
                             new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                            new Taunt("You have forced our hand…"),
+                            new Taunt("You have forced our hand…") { BubbleTime = 3 },
                             new TimedTransition(3200, "P2Fight")
                             ),
                         new State("P2Fight",
@@ -96,7 +96,7 @@ namespace wServer.logic
                     new State("P4",
                         new State("P4Rest", new ConditionalEffect(ConditionEffectIndex.Invulnerable), new TimedTransition(3000, "P4Fight")),
                         new State("P4Fight",
-                            new Taunt("We have ascended!"),
+                            new Taunt("We have ascended!") { BubbleTime = 3 },
                             new ChangeSize(10, 110),
                             new TossObject("Pulse Lock P2", 9, coolDown: 500, randomToss: true),
                             new Shoot(20, 3, 25, 3, coolDownOffset: 200, coolDown: 400),
@@ -114,7 +114,7 @@ namespace wServer.logic
                             ),
                         new State("P6Line",
                             new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                            new Taunt("You cannot... shatter... PERFECTION!"),
+                            new Taunt("You cannot... shatter... PERFECTION!") { BubbleTime = 3 },
                             new TimedTransition(5400, "P6Prisms")
                             ),
                         new State("P6Fight",
@@ -151,6 +151,14 @@ namespace wServer.logic
                     new ItemLoot("Star of Enlightenment", 0.01),
                     new ItemLoot("Crystallised Mist", 0.01),
                     new ItemLoot("Crystalline Sigil", 0.01),
+                    new ItemLoot("Refraction Cloak", 0.01),
+                    new ItemLoot("Schematic x1", 0.02),
+                    new ItemLoot("Blueprint_49", 0.005),
+                    new ItemLoot("Blueprint_50", 0.005),
+                    new ItemLoot("Blueprint_103", 0.005),
+                    new ItemLoot("Blueprint_81", 0.005),
+                    new ItemLoot("Blueprint_104", 0.005),
+                    new ItemLoot("Crystalline Sigil Blueprint", 0.005),
                     new TierLoot(11, ItemType.Weapon, 0.1),
                     new TierLoot(12, ItemType.Weapon, 0.08),
                     new TierLoot(13, ItemType.Weapon, 0.03),
@@ -167,7 +175,7 @@ namespace wServer.logic
                     new HeroicHealthScale(CrystalBossShare),
                     new State("Dash",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new Prioritize(new StayCloseToSpawn(NestTps(15), 8), new Wander(NestTps(15))),
+                        new CyclopsDash(),
                         new TimedTransition(2800, "Barrage")
                         ),
                     new State("Barrage", new CyclopsBarrage(), new TimedTransition(4800, "Rest")),
@@ -292,7 +300,7 @@ namespace wServer.logic
             )
             .Init("Real Split Scorpion",
                 new State(
-                    new HeroicHealthScale(CrystalShare),
+                    new MinionHealthScale(),
                     new StayBack(NestTps(3.0), 8),
                     new State("Shield", new ConditionalEffect(ConditionEffectIndex.Invincible), new TimedTransition(2000, "Run")),
                     new State("Run")
@@ -300,7 +308,7 @@ namespace wServer.logic
             )
             .Init("Split Scorpion",
                 new State(
-                    new HeroicHealthScale(CrystalShare),
+                    new MinionHealthScale(),
                     new SpawnOnDeath("Explosion Scorpion", 1),
                     new StayBack(NestTps(3.0), 8),
                     new State("Wait", new ConditionalEffect(ConditionEffectIndex.Invincible), new TimedTransition(2000, "Watch")),
@@ -316,14 +324,17 @@ namespace wServer.logic
                     )
             )
             .Init("Crystal Spike", new State(new CrystalSpikeHit(), new Decay(1200)))
-            .Init("CC Crystal Worm Child", new State(new ChildFight("CC Crystal Worm Child Body", "CC Crystal Worm Child Tail"), new HeroicHealthScale(CrystalShare)))
-            .Init("CC Crystal Worm Child Body", new State(new HeroicHealthScale(CrystalShare)))
-            .Init("CC Crystal Worm Child Tail", new State(new HeroicHealthScale(CrystalShare)))
+            .Init("CC Crystal Worm Child", new State(new ChildFight("CC Crystal Worm Child Body", "CC Crystal Worm Child Tail"), new MinionHealthScale()))
+            .Init("CC Crystal Worm Child Body", new State(new MinionHealthScale()))
+            .Init("CC Crystal Worm Child Tail", new State(new MinionHealthScale()))
             .Init("Explosion Scorpion", new State(new ConditionalEffect(ConditionEffectIndex.Invincible, true), new FungalRing(0, 36, 10, 0), new Decay(200)))
+
+            .Init("CC Crystal", new State(new MinionHealthScale(), new SpawnOnDeath("CC Destroyed Crystal Explo", 1)))
+            .Init("CC Destroyed Crystal Explo", new State(new ConditionalEffect(ConditionEffectIndex.Invincible, true), new FungalRing(1, 36, 10, 0), new Decay(200)))
 
             .Init("Crystal Shrieker",
                 new State(
-                    new HeroicHealthScale(CrystalShare),
+                    new MinionHealthScale(),
                     new Prioritize(new Follow(NestTps(1.5), 14, 6), new Wander(NestTps(1.0))),
                     new ShootTurning(14, 2, 180, 3, turn: 45, coolDown: 1000),
                     new ShootTurning(14, 2, 180, 4, turn: 45, coolDown: 1000),
@@ -332,7 +343,7 @@ namespace wServer.logic
             )
             .Init("Crystal Watcher",
                 new State(
-                    new HeroicHealthScale(CrystalShare),
+                    new MinionHealthScale(),
                     new Prioritize(new Follow(NestTps(4.0), 14, 7), new Wander(NestTps(2.0))),
                     new Shoot(14, 2, 10, 1, coolDown: 1400), new Shoot(14, 2, 10, 2, coolDown: 1400), new Shoot(14, 2, 10, 3, coolDown: 1400),
                     new Shoot(14, 2, 40, 1, coolDownOffset: 800, coolDown: 1400), new Shoot(14, 2, 40, 2, coolDownOffset: 800, coolDown: 1400),
@@ -341,7 +352,7 @@ namespace wServer.logic
             )
             .Init("Crystal Charger",
                 new State(
-                    new HeroicHealthScale(CrystalShare),
+                    new MinionHealthScale(),
                     new State("Charge",
                         new Charge(NestTps(7.5), 12, 0),
                         new ShootTurning(14, 2, 180, 0, startAngle: 86, coolDownOffset: 1, coolDown: 200),
@@ -354,7 +365,7 @@ namespace wServer.logic
             )
             .Init("Crystal Splitter",
                 new State(
-                    new HeroicHealthScale(CrystalShare),
+                    new MinionHealthScale(),
                     new Prioritize(new Follow(NestTps(2.0), 14, 8), new Wander(NestTps(1.0))),
                     new State("Burst",
                         new Shoot(14, 6, 60, 0, coolDownOffset: 1, coolDown: 9999),
@@ -374,7 +385,7 @@ namespace wServer.logic
             )
             .Init("Crystal Boomer",
                 new State(
-                    new HeroicHealthScale(CrystalShare),
+                    new MinionHealthScale(),
                     new Prioritize(new Follow(NestTps(2.0), 14, 10), new Wander(NestTps(1.0))),
                     new ShootTurning(14, 5, 72, 1, startAngle: 216, turn: 36, coolDown: 1800),
                     new ShootTurning(14, 5, 72, 2, startAngle: 216, turn: 36, coolDown: 1800),
@@ -397,7 +408,7 @@ namespace wServer.logic
 
             .Init("Emerald Bat",
                 new State(
-                    new HeroicHealthScale(CrystalShare),
+                    new MinionHealthScale(),
                     new State("Fly",
                         new Prioritize(new Follow(NestTps(5.0), 14, 4), new Wander(NestTps(2.0))),
                         new Shoot(14, 2, 35, 0, coolDown: 400),
@@ -415,7 +426,7 @@ namespace wServer.logic
             )
             .Init("Sapphire Bat",
                 new State(
-                    new HeroicHealthScale(CrystalShare),
+                    new MinionHealthScale(),
                     new State("Fly",
                         new Prioritize(new Follow(NestTps(5.0), 14, 4), new Wander(NestTps(2.0))),
                         new ShootTurning(14, 1, 0, 0, coolDown: 1400, aimed: true, lanes: new[] { -1.0, 0, 1.0 }),
@@ -426,7 +437,7 @@ namespace wServer.logic
             )
             .Init("Topaze Bat",
                 new State(
-                    new HeroicHealthScale(CrystalShare),
+                    new MinionHealthScale(),
                     new State("Fly",
                         new Prioritize(new Follow(NestTps(2.5), 14, 4), new Wander(NestTps(1.0))),
                         new Shoot(14, 10, 36, 0, fixedAngle: 180, coolDown: 1200),
@@ -437,7 +448,7 @@ namespace wServer.logic
             )
             .Init("Ruby Bat",
                 new State(
-                    new HeroicHealthScale(CrystalShare),
+                    new MinionHealthScale(),
                     new State("Fly",
                         new ShootTurning(14, 3, 120, 0, startAngle: 240, coolDown: 600),
                         new HpLessTransition(0.0011, "End")
@@ -447,7 +458,7 @@ namespace wServer.logic
             )
             .Init("Amethyst Bat",
                 new State(
-                    new HeroicHealthScale(CrystalShare),
+                    new MinionHealthScale(),
                     new State("Fly",
                         new Prioritize(new Follow(NestTps(4.0), 14, 4), new Wander(NestTps(2.0))),
                         new Shoot(14, 1, 0, 0, coolDown: 800), new Shoot(14, 1, 0, 1, coolDown: 800),
@@ -456,11 +467,11 @@ namespace wServer.logic
                     CrystalBatEnd(new ShootTurning(0, 8, 45, 0, coolDownOffset: 1, coolDown: 9999, unseen: true))
                     )
             )
-            .Init("Amethyst Slime", new State(new HeroicHealthScale(CrystalShare), new Prioritize(new Follow(NestTps(5.75), 14, 2), new Wander(NestTps(2.0))), new Shoot(14, 1, 0, 0, coolDown: 400)))
-            .Init("Emerald Slime", new State(new HeroicHealthScale(CrystalShare), new Prioritize(new Follow(NestTps(5.75), 14, 2), new Wander(NestTps(2.0))), new Shoot(14, 1, 0, 0, coolDown: 600)))
-            .Init("Saphhire Slime", new State(new HeroicHealthScale(CrystalShare), new Prioritize(new Follow(NestTps(5.75), 14, 2), new Wander(NestTps(2.0))), new Shoot(14, 1, 0, 0, coolDown: 600)))
-            .Init("Ruby Slime", new State(new HeroicHealthScale(CrystalShare), new Prioritize(new Follow(NestTps(5.75), 14, 2), new Wander(NestTps(2.0))), new Shoot(14, 1, 0, 0, coolDown: 600)))
-            .Init("Topaze Slime", new State(new HeroicHealthScale(CrystalShare), new Prioritize(new Follow(NestTps(5.75), 14, 2), new Wander(NestTps(2.0))), new Shoot(14, 1, 0, 0, coolDown: 600)));
+            .Init("Amethyst Slime", new State(new MinionHealthScale(), new Prioritize(new Follow(NestTps(5.75), 14, 2), new Wander(NestTps(2.0))), new Shoot(14, 1, 0, 0, coolDown: 400)))
+            .Init("Emerald Slime", new State(new MinionHealthScale(), new Prioritize(new Follow(NestTps(5.75), 14, 2), new Wander(NestTps(2.0))), new Shoot(14, 1, 0, 0, coolDown: 600)))
+            .Init("Saphhire Slime", new State(new MinionHealthScale(), new Prioritize(new Follow(NestTps(5.75), 14, 2), new Wander(NestTps(2.0))), new Shoot(14, 1, 0, 0, coolDown: 600)))
+            .Init("Ruby Slime", new State(new MinionHealthScale(), new Prioritize(new Follow(NestTps(5.75), 14, 2), new Wander(NestTps(2.0))), new Shoot(14, 1, 0, 0, coolDown: 600)))
+            .Init("Topaze Slime", new State(new MinionHealthScale(), new Prioritize(new Follow(NestTps(5.75), 14, 2), new Wander(NestTps(2.0))), new Shoot(14, 1, 0, 0, coolDown: 600)));
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

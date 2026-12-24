@@ -182,7 +182,7 @@ namespace wServer.logic
                             new BeisaShoot(8, 4, 92.5, BeisaAim.Nearest, 1000, 2810),
                             new BeisaShoot(8, 4, 87.5, BeisaAim.Nearest, 1000, 2810))),
                         BeisaRandom("Dodge", "P4", 0.40, Concat(Troops("FollowKnives", "Edges", "Fight"),
-                            new Taunt(true, "Dodge, parry, come on!"),
+                            new Taunt(true, Enumerable.Repeat("Dodge, parry, come on!", 49).Append("Dodge, parry, get good!").ToArray()),
                             new Follow(Sp(4.5), 30, 5),
                             new BeisaShoot(13, 6, 60, BeisaAim.Turning, 400, 2800, turn: 14),
                             new BeisaShoot(15, 3, 40, BeisaAim.Nearest, 1200, 3000),
@@ -210,7 +210,7 @@ namespace wServer.logic
                     Group("P6Attacks",
                         BeisaRandom("Outside", "P6", 0, Concat(Troops("FollowBleed", "PatrolSilver", "CircleMid"),
                             new Taunt(true, "Control the outside!"),
-                            new RoomPath(SanctuaryRoom.Beisa, 6, 12, 12, 12, -12, -12, -12, -12, 12),
+                            new RoomPath(SanctuaryRoom.Beisa, 6, true, new double[] { 12, 12, 12, -12, -12, -12, -12, 12 }),
                             new BeisaShoot(10, 3, 35, BeisaAim.Nearest, 600, 2600),
                             new BeisaShoot(20, 2, 35, BeisaAim.Nearest, 600, 2600),
                             new BeisaShoot(18, 2, 50, BeisaAim.Centre, 1000, 3000))),
@@ -223,7 +223,7 @@ namespace wServer.logic
                             new BeisaBombs(1810))),
                         BeisaRandom("Contain", "P6", 0, Concat(Troops("PatrolHWall", "FollowBlue", "PatrolV"),
                             new Taunt(true, "Strike through, contain all ends!"),
-                            new RoomPath(SanctuaryRoom.Beisa, 6.8, 0, 0, -12, -12, 0, 0, 12, -12, 0, 0, 12, 12, 0, 0, -12, 12),
+                            new RoomPath(SanctuaryRoom.Beisa, 6.8, true, new double[] { 0, 0, -12, -12, 0, 0, 12, -12, 0, 0, 12, 12, 0, 0, -12, 12 }),
                             new BeisaShoot(16, 2, 180, BeisaAim.Heading, 600, 2000),
                             new BeisaShoot(16, 1, 0, BeisaAim.Heading, 600, 2000, angleOffset: 180),
                             new BeisaShoot(17, 6, 60, BeisaAim.Turning, 800, 2400, turn: 15))),
@@ -312,4 +312,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

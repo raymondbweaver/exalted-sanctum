@@ -107,6 +107,11 @@ namespace wServer.realm.entities
                 SendError("You must move it to your inventory first.");
                 return;
             }
+            if (item.QuickSlotOnly)
+            {
+                SendError("This item can only be used from a quick slot.");
+                return;
+            }
             if (container is worlds.Vault.PotionStorage && this.Dist(container as Entity) > worlds.Vault.VaultStorage.Range) return;
             bool abilitySlot = container == this && slot == 1;
             if (!item.Consumable && item.SlotType != 10 && !(abilitySlot && item.SlotType == SlotTypes[1]))
@@ -140,7 +145,7 @@ namespace wServer.realm.entities
             if (use && packSlots > 0)
                 GrowInventory(BaseSlots + packSlots);
 
-            if ((item.Consumable && (itemData != null ? !itemData.MultiUse : true)) && use)
+            if ((item.Consumable && (itemData == null || !itemData.MultiUse)) && use)
             {
                 if (item.XpBoost != null)
                     XpBoost = item.XpBoost;
@@ -207,6 +212,8 @@ namespace wServer.realm.entities
                 Manager.GameData.Items.TryGetValue(type, out into) ? into : null;
         }
 
+        private const uint MpColour = 0xff6084e0;
+
         public void EntityHealHp(Player player, Entity healer, int amount, List<Packet> pkts)
         {
             if (player == null || healer == null || amount < 0 || pkts == null) return;
@@ -221,7 +228,7 @@ namespace wServer.realm.entities
                 {
                     EffectType = EffectType.Potion,
                     TargetId = player.Id,
-                    Color = new ARGB(0xff000000)
+                    Color = new ARGB(0xffffffff)
                 });
                 if (newHp - player.HP > 0)
                 {
@@ -229,7 +236,7 @@ namespace wServer.realm.entities
                     {
                         Color = new ARGB(0xff00ff00),
                         ObjectId = player.Id,
-                        Text = "+ " + (newHp - player.HP)
+                        Text = "+" + (newHp - player.HP)
                     });
                 }
                 else
@@ -260,15 +267,15 @@ namespace wServer.realm.entities
                 {
                     EffectType = EffectType.Potion,
                     TargetId = player.Id,
-                    Color = new ARGB(0xff000000)
+                    Color = new ARGB(MpColour)
                 });
                 if (newMp - player.MP > 0)
                 {
                     pkts.Add(new NotificationPacket
                     {
-                        Color = new ARGB(0xff64B5F6),
+                        Color = new ARGB(MpColour),
                         ObjectId = player.Id,
-                        Text = "+ " + (newMp - player.MP)
+                        Text = "+" + (newMp - player.MP)
                     });
                 }
                 else
@@ -285,7 +292,7 @@ namespace wServer.realm.entities
             }
         }
 
-        private static void ActivateHealHp(Player player, Player healer, int amount, List<Packet> pkts)
+        private static void ActivateHealHp(Player player, int amount, List<Packet> pkts)
         {
             if (!player.CanBeHealed)
                 return;
@@ -308,7 +315,7 @@ namespace wServer.realm.entities
                     {
                         Color = new ARGB(0xff00ff00),
                         ObjectId = player.Id,
-                        Text = "+ " + (newHp - player.HP)
+                        Text = "+" + (newHp - player.HP)
                     });
                 }
                 else
@@ -326,7 +333,7 @@ namespace wServer.realm.entities
             }
         }
 
-        private static void ActivateHealMp(Player player, Player healer, int amount, List<Packet> pkts)
+        private static void ActivateHealMp(Player player, int amount, List<Packet> pkts)
         {
             if (!player.CanGainMp)
                 return;
@@ -472,22 +479,6 @@ namespace wServer.realm.entities
             return true;
         }
 
-        private static int IncrementStatIndex(StatsType stat)
-        {
-            switch (stat)
-            {
-                case StatsType.MaximumHP: return 0;
-                case StatsType.MaximumMP: return 1;
-                case StatsType.Attack: return 2;
-                case StatsType.Defense: return 3;
-                case StatsType.Speed: return 4;
-                case StatsType.Vitality: return 5;
-                case StatsType.Wisdom: return 6;
-                case StatsType.Dexterity: return 7;
-            }
-            return -1;
-        }
-
         private int ClassStatMax(int idx)
         {
             var el = Manager.GameData.ObjectTypeToElement[ObjectType].Element(StatsManager.StatsIndexToName(idx));
@@ -504,7 +495,7 @@ namespace wServer.realm.entities
             foreach (ActivateEffect eff in item.ActivateEffects)
             {
                 if (eff.Effect != ActivateEffects.IncrementStat || eff.Amount <= 0) continue;
-                int idx = IncrementStatIndex((StatsType)eff.Stats);
+                int idx = BoostIndex(eff.Stats);
                 if (idx < 0) continue;
                 int max = ClassStatMax(idx);
                 if (max < 0 || Stats[idx] < max) return null;
@@ -527,7 +518,7 @@ namespace wServer.realm.entities
             string maxedStat = MaxedIncrementStat(item);
             if (maxedStat != null)
             {
-                SendError(maxedStat + " is already maxed.");
+                SendError((item.DisplayId ?? item.ObjectId) + " not consumed. Already at Max.");
                 return false;
             }
             if (item.Consumable && !CanBeHealed && item.ActivateEffects.Any(a => a.Effect == ActivateEffects.Heal || a.Effect == ActivateEffects.HealNova) &&
@@ -598,9 +589,10 @@ namespace wServer.realm.entities
                             for (int i = 0; i < novaShots; i++)
                             {
                                 projectileId = (byte)(224 + abilityShotCounter++ % 32);
+                                Position from = eff.PosOffset > 0 ? PointAt(target, i * novaStep + Math.PI, eff.PosOffset) : target;
                                 Projectile proj = CreateProjectile(prjDesc, item.ObjectType,
                                     (int)statsMgr.GetAttackDamage(prjDesc.MinDamage, prjDesc.MaxDamage) + eff.DamageBonus,
-                                    time.tickTimes, target, (float)(i * novaStep));
+                                    time.tickTimes, from, (float)(i * novaStep));
                                 Owner.EnterWorld(proj);
                                 fames.Shoot(proj);
                                 batch[i] = new ShootPacket
@@ -608,7 +600,7 @@ namespace wServer.realm.entities
                                     BulletId = proj.ProjectileId,
                                     OwnerId = Id,
                                     ContainerType = item.ObjectType,
-                                    Position = target,
+                                    Position = from,
                                     Angle = proj.Angle,
                                     Damage = (short)proj.Damage
                                 };
@@ -643,34 +635,7 @@ namespace wServer.realm.entities
                         break;
                     case ActivateEffects.StatBoostSelf:
                         {
-                            var idx = -1;
-                            switch ((StatsType)eff.Stats)
-                            {
-                                case StatsType.MaximumHP:
-                                    idx = 0;
-                                    break;
-                                case StatsType.MaximumMP:
-                                    idx = 1;
-                                    break;
-                                case StatsType.Attack:
-                                    idx = 2;
-                                    break;
-                                case StatsType.Defense:
-                                    idx = 3;
-                                    break;
-                                case StatsType.Speed:
-                                    idx = 4;
-                                    break;
-                                case StatsType.Vitality:
-                                    idx = 5;
-                                    break;
-                                case StatsType.Wisdom:
-                                    idx = 6;
-                                    break;
-                                case StatsType.Dexterity:
-                                    idx = 7;
-                                    break;
-                            }
+                            int idx = BoostIndex(eff.Stats);
                             AddTimedBoost(item.ObjectType, eff.Channel, idx, eff.Amount, eff.DurationMS);
                             BroadcastSync(new ShowEffectPacket
                             {
@@ -682,34 +647,7 @@ namespace wServer.realm.entities
                         break;
                     case ActivateEffects.StatBoostAura:
                         {
-                            int idx = -1;
-                            switch ((StatsType)eff.Stats)
-                            {
-                                case StatsType.MaximumHP:
-                                    idx = 0;
-                                    break;
-                                case StatsType.MaximumMP:
-                                    idx = 1;
-                                    break;
-                                case StatsType.Attack:
-                                    idx = 2;
-                                    break;
-                                case StatsType.Defense:
-                                    idx = 3;
-                                    break;
-                                case StatsType.Speed:
-                                    idx = 4;
-                                    break;
-                                case StatsType.Vitality:
-                                    idx = 5;
-                                    break;
-                                case StatsType.Wisdom:
-                                    idx = 6;
-                                    break;
-                                case StatsType.Dexterity:
-                                    idx = 7;
-                                    break;
-                            }
+                            int idx = BoostIndex(eff.Stats);
                             int s = eff.Amount;
                             this.AOE(eff.Range, true, player =>
                             {
@@ -764,7 +702,7 @@ namespace wServer.realm.entities
                     case ActivateEffects.Heal:
                         {
                             var pkts = new List<Packet>();
-                            ActivateHealHp(this, this, eff.Amount, pkts);
+                            ActivateHealHp(this, eff.Amount, pkts);
                             BroadcastSync(pkts, p => this.Dist(p) < 25);
                         }
                         break;
@@ -773,7 +711,7 @@ namespace wServer.realm.entities
                             if (eff.Damage > 0) { HealNovaBurst(time, eff); break; }
                             var pkts = new List<Packet>();
                             this.AOE(eff.Range, true,
-                                player => { ActivateHealHp(player as Player, this, eff.Amount, pkts); });
+                                player => { ActivateHealHp(player as Player, eff.Amount, pkts); });
                             pkts.Add(new ShowEffectPacket
                             {
                                 EffectType = EffectType.AreaBlast,
@@ -787,7 +725,7 @@ namespace wServer.realm.entities
                     case ActivateEffects.Magic:
                         {
                             var pkts = new List<Packet>();
-                            ActivateHealMp(this, this, eff.Amount, pkts);
+                            ActivateHealMp(this, eff.Amount, pkts);
                             BroadcastSync(pkts, p => this.Dist(p) < 25);
                         }
                         break;
@@ -795,7 +733,7 @@ namespace wServer.realm.entities
                         {
                             var pkts = new List<Packet>();
                             this.AOE(eff.Range, true,
-                                player => { ActivateHealMp(player as Player, this, eff.Amount, pkts); });
+                                player => { ActivateHealMp(player as Player, eff.Amount, pkts); });
                             pkts.Add(new ShowEffectPacket
                             {
                                 EffectType = EffectType.AreaBlast,
@@ -896,7 +834,7 @@ namespace wServer.realm.entities
                         break;
                     case ActivateEffects.Decoy:
                         {
-                            SpawnDecoy(eff.ObjectId, eff.DurationMS, eff.DecoySpeed, item, eff.NumShots);
+                            SpawnDecoy(eff.ObjectId, eff.DurationMS, eff.DecoySpeed, item, eff.NumShots, eff.DecoyDistance, eff.AngleOffset);
                         }
                         break;
                     case ActivateEffects.Lightning:
@@ -935,47 +873,11 @@ namespace wServer.realm.entities
                         break;
                     case ActivateEffects.IncrementStat:
                         {
-                            int idx = -1;
-                            string x = "";
-                            switch ((StatsType)eff.Stats)
-                            {
-                                case StatsType.MaximumHP:
-                                    x = "Life";
-                                    idx = 0;
-                                    break;
-                                case StatsType.MaximumMP:
-                                    x = "Mana";
-                                    idx = 1;
-                                    break;
-                                case StatsType.Attack:
-                                    x = "Attack";
-                                    idx = 2;
-                                    break;
-                                case StatsType.Defense:
-                                    x = "Defense";
-                                    idx = 3;
-                                    break;
-                                case StatsType.Speed:
-                                    x = "Speed";
-                                    idx = 4;
-                                    break;
-                                case StatsType.Vitality:
-                                    x = "Vitality";
-                                    idx = 5;
-                                    break;
-                                case StatsType.Wisdom:
-                                    x = "Wisdom";
-                                    idx = 6;
-                                    break;
-                                case StatsType.Dexterity:
-                                    x = "Dexterity";
-                                    idx = 7;
-                                    break;
-                            }
+                            int idx = BoostIndex(eff.Stats);
                             if (idx < 0) break;
                             Stats[idx] += eff.Amount;
 
-                            client.Player.SendInfo("Potion of " + x + "++");
+                            client.Player.SendInfo("Potion of " + PotionStatNames[idx] + "++");
 
                             int limit =
                                 int.Parse(
@@ -990,6 +892,13 @@ namespace wServer.realm.entities
                     case ActivateEffects.Create:
                         {
                             if (!success) break;
+                            if (wServer.logic.behaviors.JackFrost.IsPart(eff.Id))
+                            {
+                                string noSnowman = wServer.logic.behaviors.JackFrost.Use(this, eff.Id);
+                                if (noSnowman != null) SendError(noSnowman);
+                                success = noSnowman == null;
+                                break;
+                            }
                             ushort objType;
                             bool known = Manager.GameData.IdToObjectType.TryGetValue(eff.Id, out objType);
                             if (known && Manager.GameData.Items.ContainsKey(objType))
@@ -1065,28 +974,6 @@ namespace wServer.realm.entities
                             }, null);
 
                         }
-                        break;
-                    case ActivateEffects.UnlockPortal:
-
-                        Portal portal = this.GetNearestEntity(5, Manager.GameData.IdToObjectType[eff.LockedName]) as Portal;
-
-                        if (portal == null)
-                        {
-                            SendInfo($"You must be standing on '{eff.LockedName}' to use '{item.ObjectId}'.");
-                            return true;
-                        }
-
-                        portal.Unlock(eff.DungeonName);
-
-                        BroadcastSync(new ShowEffectPacket
-                        {
-                            EffectType = EffectType.AreaBlast,
-                            Color = new ARGB(0xFFFFFF),
-                            PosA = new Position { X = 5 },
-                            TargetId = Id
-                        });
-                        AnnounceUnlock(Owner, eff.DungeonName);
-
                         break;
                     case ActivateEffects.Dye:
                         if (item.Texture1 != 0)
@@ -1170,6 +1057,7 @@ namespace wServer.realm.entities
                         ShurikenPress(item, itemSlot, block, baseEff, eff);
                         break;
                     case ActivateEffects.DamageMultAura:
+                    case ActivateEffects.DamageMultSelf:
                     case ActivateEffects.DetonateHex:
                     case ActivateEffects.ClearConditionEffectSelf:
                     case ActivateEffects.ClearConditionEffectAura:
@@ -1180,7 +1068,7 @@ namespace wServer.realm.entities
                     case ActivateEffects.RaiseDead:
                     case ActivateEffects.ObjectToss:
                     case ActivateEffects.SpawnCreep:
-                        ActivateSummon(time, eff, target);
+                        ActivateSummon(eff, target);
                         break;
                     case ActivateEffects.Pet:
                         ActivatePet(eff);
@@ -1189,7 +1077,7 @@ namespace wServer.realm.entities
                         ActivateSneak(eff);
                         break;
                     case ActivateEffects.ChannelDash:
-                        ActivateChannelDash(time, item, itemSlot, eff, target);
+                        ActivateChannelDash(item, eff);
                         break;
                     case ActivateEffects.LevelTwenty:
                         UseLevelTwenty();
@@ -1215,86 +1103,6 @@ namespace wServer.realm.entities
                     case ActivateEffects.LethalStrike:
                         UseLethalStrike(eff);
                         break;
-                    case ActivateEffects.SwitchMusic:
-                        {
-                            Client.SendPacket(new SwitchMusicPacket
-                            {
-                                Music = eff.Id
-                            });
-                        }
-                        break;
-                    case ActivateEffects.HealthBlast:
-                        {
-                            Enemy start = null;
-                            double angle = Math.Atan2(target.Y - Y, target.X - X);
-                            double diff = Math.PI / 3;
-                            Owner.AOE(target, 6, false, enemy =>
-                            {
-                                if (!(enemy is Enemy en) || en.Hidden) return;
-                                double x = Math.Atan2(enemy.Y - Y, enemy.X - X);
-                                if (Math.Abs(angle - x) < diff)
-                                {
-                                    start = enemy as Enemy;
-                                    diff = Math.Abs(angle - x);
-                                }
-                            });
-                            if (start == null)
-                                break;
-
-                            int totalDmg = 0;
-
-                            Enemy current = start;
-                            var targets = new Enemy[eff.MaxTargets];
-
-                            for (int i = 0; i < targets.Length; i++)
-                            {
-                                targets[i] = current;
-                                var next = current.GetNearestEntity(8, false,
-                                    enemy =>
-                                        enemy is Enemy &&
-                                        Array.IndexOf(targets, enemy) == -1 &&
-                                        this.Dist(enemy) <= 6) as Enemy;
-
-                                if (next == null) break;
-                                current = next;
-                            }
-
-                            var pkts = new List<Packet>();
-
-                            for (int i = 0; i < targets.Length; i++)
-                            {
-                                if (targets[i] == null) break;
-                                Entity prev = i == 0 ? (Entity)this : targets[i - 1];
-                                totalDmg += targets[i].Damage(this, time, eff.TotalDamage, true, false, null);
-                                if (eff.ConditionEffect != null)
-                                    targets[i].ApplyConditionEffect(new ConditionEffect
-                                    {
-                                        Effect = eff.ConditionEffect.Value,
-                                        DurationMS = (int)(eff.EffectDuration * 1000)
-                                    });
-
-                                pkts.Add(new ShowEffectPacket
-                                {
-                                    EffectType = EffectType.Lightning,
-                                    TargetId = prev.Id,
-                                    Color = new ARGB(0xff000000),
-                                    PosA = new Position
-                                    {
-                                        X = targets[i].X,
-                                        Y = targets[i].Y
-                                    },
-                                    PosB = new Position { X = 350 }
-                                });
-                            }
-
-                            this.AOE(6, true, player =>
-                            {
-                                ActivateHealHp(player as Player, this, totalDmg, pkts);
-                            });
-
-                            BroadcastSync(pkts, p => this.Dist(p) < 25);
-                        }
-                        break;
                 }
             }
             RunDetonations(time);
@@ -1303,4 +1111,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

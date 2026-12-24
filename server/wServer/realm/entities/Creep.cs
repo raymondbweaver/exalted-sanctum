@@ -136,7 +136,7 @@ namespace wServer.realm.entities
             UpdateCount++;
         }
 
-        public bool Still { get; set; }
+        public bool HeldStill { get; set; }
 
         public bool ClientMoved { get { return orbits || FollowsMouse; } }
 
@@ -254,7 +254,7 @@ namespace wServer.realm.entities
             return !dead && Owner != null && (health > 0 || Decoy);
         }
 
-        public void Damage(int dmg, Entity chr, bool noDef, bool toSelf = false, float pvpReduction = 0.20f)
+        public void Damage(int dmg, Entity chr, bool noDef)
         {
             TakeHit(dmg, noDef, chr, 0, null);
         }
@@ -353,7 +353,7 @@ namespace wServer.realm.entities
                 if (steerTo != null && Math.Sqrt(Math.Pow(steerTo.Value.X - master.X, 2) + Math.Pow(steerTo.Value.Y - master.Y, 2)) > SnapDropSteer)
                     steerTo = null;
             }
-            if (Still) { }
+            if (HeldStill) { }
             else if (steerTo != null)
                 SteerTick(time);
             else if (orbits)
@@ -502,4 +502,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

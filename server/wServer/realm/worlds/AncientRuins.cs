@@ -1,13 +1,10 @@
 using System;
-using System.IO;
-using wServer.networking;
 using wServer.realm.entities;
-using wServer.realm.terrain;
 using db;
 
 namespace wServer.realm.worlds
 {
-    public class AncientRuins : World
+    public class AncientRuins : DungeonWorld
     {
         private readonly int mapSeed;
         private readonly bool? treasure;
@@ -34,7 +31,7 @@ namespace wServer.realm.worlds
             AncientRuinsMapGenerator.Summary summary;
             var map = AncientRuinsMapGenerator.Generate(mapSeed, out summary, treasure);
             Layout = summary;
-            FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
+            FromGenerated(map);
             ushort noSink;
             if (!Manager.GameData.IdToTileType.TryGetValue(AncientRuinsMapGenerator.NoSink, out noSink)) return;
             ushort cover = Manager.GameData.IdToObjectType[AncientRuinsMapGenerator.RockCover];
@@ -45,17 +42,13 @@ namespace wServer.realm.worlds
                     if (tile.TileId != noSink || tile.ObjType != 0) continue;
                     var clone = tile.Clone();
                     clone.ObjType = cover;
+                    if (clone.ObjId == 0) clone.ObjId = GetNextEntityId();
                     ObjectDesc od;
                     Manager.GameData.ObjectDescs.TryGetValue(cover, out od);
                     clone.ObjectDesc = od;
                     Map[x, y] = clone;
                 }
         }
-
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new AncientRuins());
-        }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -309,7 +309,13 @@ namespace wServer.logic
                             ),
                         new State("Fighting", new EntityNotExistsTransition(GauntletBoss, 40, "Done"))
                         ),
-                    new State("Done", new Suicide())
+                    new State("Done",
+                        new State("Thanks", new Taunt("Thank you kindly for your protection!"), new TimedTransition(2000, "Reward")),
+                        new State("Reward",
+                            new Taunt("As a reward, I'll lend you my drill. It needs power to function, but there should be plenty of Energy Crystals in the cave."),
+                            new TimedTransition(1000, "Left")),
+                        new State("Left", new Suicide())
+                        )
                     )
             )
             .Init(GauntletDrill,
@@ -764,4 +770,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

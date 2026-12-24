@@ -19,7 +19,7 @@ namespace wServer.logic.transitions
             : base(targetState)
         {
             this.dist = dist;
-            this.words = new Regex(@"\b(" + string.Join("|", Array.ConvertAll(words, Regex.Escape)) + @")\b", RegexOptions.IgnoreCase);
+            this.words = new Regex(@"\b(" + string.Join("|", Array.ConvertAll(words, Regex.Escape)) + @")\b", RegexOptions.IgnoreCase, TimeSpan.FromSeconds(1));
         }
 
         public static void Hear(Player speaker, string text)
@@ -54,4 +54,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -29,6 +29,8 @@ namespace wServer.realm
             { "Spectral Penitentiary", 8000 },
             { "Santa Workshop", 0 },
             { "Sulfurous Wetlands", 6000 },
+            { "Legacy Ocean Trench", 5000 },
+            { "Belladonna's Garden", 5500 },
             { "Forest Maze", 1000 }, { "Sprite World", 2500 }, { "Glowing Portal", 2500 }, { "Cave of A Thousand Treasures", 2500 },
             { "Undead Lair", 3500 }, { "Candyland Hunting Grounds", 3500 }, { "Candyland", 3500 }, { "Manor of the Immortals", 4000 },
             { "Mad Lab", 4000 }, { "Cursed Library", 4000 }, { "Haunted Cemetery", 4500 }, { "Ocean Trench", 5000 }, { "Ice Cave", 5000 },
@@ -51,6 +53,13 @@ namespace wServer.realm
         {
             int d;
             return worldName != null && Difficulties.TryGetValue(worldName, out d) ? d : -1;
+        }
+
+        public static bool DungeonFull(World w)
+        {
+            if (w == null || DifficultyThousandths(w) <= 0) return false;
+            int max = MaxPlayers(w);
+            return max != 1 && w.Players.Count >= max;
         }
 
         public static int MaxPlayers(World w)
@@ -76,4 +85,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

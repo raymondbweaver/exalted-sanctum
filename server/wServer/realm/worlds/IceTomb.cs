@@ -1,11 +1,10 @@
 using System;
 using System.Linq;
-using wServer.networking;
 using wServer.realm.entities;
 
 namespace wServer.realm.worlds
 {
-    public partial class IceTomb : World
+    public partial class IceTomb : DungeonWorld
     {
         public const string MAP = "wServer.realm.worlds.icetomb.jm";
 
@@ -31,25 +30,12 @@ namespace wServer.realm.worlds
             SetRemovalMS(60 * 1000);
         }
 
-        public override World GetInstance(Client Client)
-        {
-            return Manager.AddWorld(new IceTomb());
-        }
-
         protected override void Init()
         {
             LoadMap(MAP, MapType.Json);
             Activator = Add("Activator", ActivatorX, ActivatorY);
             Anchor = Add("Ice Tomb Boss Anchor", AnchorX, AnchorY);
             for (int i = 0; i < 3; i++) Add(Order[i] + " Statue", StatueAt[i, 0], StatueAt[i, 1]);
-        }
-
-        internal Entity Add(string name, float x, float y)
-        {
-            var e = Entity.Resolve(Manager, name);
-            e.Move(x, y);
-            EnterWorld(e);
-            return e;
         }
 
         internal Entity Statue(int i)
@@ -126,4 +112,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

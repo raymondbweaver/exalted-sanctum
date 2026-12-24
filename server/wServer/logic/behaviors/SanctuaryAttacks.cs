@@ -10,7 +10,7 @@ namespace wServer.logic.behaviors
 
     internal class SanctuaryBlast : Behavior
     {
-        public enum Where { Players, Ring, Scatter }
+        public enum Where { Players, Ring, Scatter, Nearest }
 
         private readonly Where where;
         private readonly int count, damage, delayMs, effectMs, coolDownOffset;
@@ -68,6 +68,11 @@ namespace wServer.logic.behaviors
                 case Where.Players:
                     return host.Owner.Players.Values.Where(p => p.Dist(host) <= maxRange && !p.HasConditionEffect(ConditionEffects.Invisible))
                         .Take(count > 0 ? count : int.MaxValue).Select(p => new Position { X = p.X, Y = p.Y }).ToArray();
+                case Where.Nearest:
+                {
+                    var near = host.GetNearestEntity(maxRange, null);
+                    return near == null ? new Position[0] : new[] { new Position { X = near.X, Y = near.Y } };
+                }
                 case Where.Ring:
                 {
                     double start = ringStart ?? Random.NextDouble() * Math.PI * 2;
@@ -270,7 +275,7 @@ namespace wServer.logic.transitions
         private readonly double share;
         private readonly int atMs;
 
-        private class At { public object Start; public int Elapsed; public bool Done; }
+        private sealed class At { public object Start; public int Elapsed; public bool Done; }
 
         public HpDropAtTransition(double share, int atMs, string targetState)
             : base(targetState)
@@ -296,4 +301,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

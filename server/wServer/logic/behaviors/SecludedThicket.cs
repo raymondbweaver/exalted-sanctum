@@ -16,22 +16,11 @@ namespace wServer.logic.behaviors
         {
             Tuple<State, loot.Loot> def;
             if (e == null || e.CurrentState == null || !e.Manager.Behaviors.Definitions.TryGetValue(e.ObjectType, out def)) return false;
-            var target = Find(def.Item1, stateName);
+            var target = def.Item1.Find(stateName);
             if (target == null || e.CurrentState.Is(target)) return false;
             e.ExitState(time);
             e.SwitchTo(target);
             return true;
-        }
-
-        private static State Find(State state, string name)
-        {
-            if (state.Name == name) return state;
-            foreach (State i in state.States)
-            {
-                var found = Find(i, name);
-                if (found != null) return found;
-            }
-            return null;
         }
 
         internal static bool In(Entity e, string stateName)
@@ -888,4 +877,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

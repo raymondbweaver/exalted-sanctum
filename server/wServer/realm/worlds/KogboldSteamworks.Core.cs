@@ -11,7 +11,7 @@ namespace wServer.realm.worlds
     public partial class KogboldSteamworks
     {
         internal const int InnerLeft = 110, InnerTop = 170, InnerRight = 152, InnerBottom = 212;
-        internal const int WakeVulnerableMs = 600, HitToLineMs = 2020, LineToWindupMs = 1210;
+        internal const int WakeVulnerableMs = 600, HitToLineMs = 2020, LineToWindupMs = 1210, PortalMs = 200;
         internal const int DoorX = 153, DoorTop = 189, DoorBottom = 193, DoorMs = 14300;
         internal const int WalkwayLeft = 148, WalkwayRight = 152;
 
@@ -217,6 +217,9 @@ namespace wServer.realm.worlds
         private int nextEvent, lap;
         private double wokeAt = -1;
         private bool presenceSaid, finished;
+        private double idleAt, idleX, idleY;
+        private double portalAt = -1;
+        private float portalX, portalY;
         private double hitAt = -1, lineAt;
         private bool protocolSaid;
         private readonly Dictionary<int, Entity> helpers = new Dictionary<int, Entity>();
@@ -263,11 +266,42 @@ namespace wServer.realm.worlds
             e.ApplyConditionEffect(new ConditionEffect { Effect = effect, DurationMS = on ? -1 : 0 });
         }
 
+        private void IdleCore(double seconds)
+        {
+            if (core.Owner != this) return;
+            double dx = WorldX(CoreX, CoreY) - core.X, dy = WorldY(CoreX, CoreY) - core.Y, d = Math.Sqrt(dx * dx + dy * dy);
+            if (presenceSaid)
+            {
+                double f = d <= 7.5 * seconds ? 1 : 7.5 * seconds / d;
+                core.Move(core.X + (float)(dx * f), core.Y + (float)(dy * f));
+                core.UpdateCount++;
+                return;
+            }
+            if (Clock >= idleAt)
+            {
+                idleAt = Clock + 200;
+                double way = wServer.logic.Behavior.Random.Next(8) * Math.PI / 4;
+                bool back = d > 5;
+                idleX = back ? 4 * dx / d : 2 * Math.Round(Math.Cos(way));
+                idleY = back ? 4 * dy / d : 2 * Math.Round(Math.Sin(way));
+            }
+            core.Move(core.X + (float)(idleX * seconds), core.Y + (float)(idleY * seconds));
+            core.UpdateCount++;
+        }
+
+        private void StepPortal()
+        {
+            if (portalAt < 0 || Clock < portalAt) return;
+            portalAt = -1;
+            Add("Realm Portal", portalX, portalY);
+        }
+
         private void StepCore(RealmTime time)
         {
             if (core == null || finished) return;
             if (stage < 0)
             {
+                IdleCore(time.thisTickTimes / 1000.0);
                 if (wokeAt < 0)
                 {
                     if (Players.Values.Any(p => p.Owner == this && InBoss(p, InnerLeft, InnerTop, InnerRight, InnerBottom))) wokeAt = Clock;
@@ -468,14 +502,15 @@ namespace wServer.realm.worlds
         {
             finished = true;
             ClearHelpers(false);
-            float x = core.X, y = core.Y;
+            portalX = core.X;
+            portalY = core.Y;
+            portalAt = Clock + PortalMs;
             var c = core as Enemy;
             if (c != null && core.Owner == this)
             {
                 c.HpFloor = 0;
                 c.Death(time);
             }
-            Add("Realm Portal", x, y);
         }
 
         private static float F(string s) { return float.Parse(s, CultureInfo.InvariantCulture); }
@@ -614,4 +649,4 @@ namespace wServer.realm.worlds
 
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -12,7 +12,7 @@ namespace wServer.logic.behaviors
         private readonly int lagMs, projectile, count, coolDownMs;
         private readonly double gap;
 
-        private class S
+        private sealed class S
         {
             public Queue<float[]> Trail = new Queue<float[]>();
             public float Cx, Cy;
@@ -65,4 +65,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

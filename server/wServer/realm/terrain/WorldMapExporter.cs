@@ -39,7 +39,6 @@ namespace wServer.realm.terrain
                     }
                     dat[idx] = (byte) (i & 0xff);
                     dat[idx + 1] = (byte) (i >> 8);
-                    dat[idx + 2] = tile.Elevation;
                     idx += 3;
                 }
             return Write(dict, w, h, dat, compress);
@@ -91,4 +90,4 @@ namespace wServer.realm.terrain
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

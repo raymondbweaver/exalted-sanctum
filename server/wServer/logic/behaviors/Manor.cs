@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using wServer.networking.svrPackets;
 using wServer.realm;
 using wServer.realm.entities;
@@ -357,19 +358,18 @@ namespace wServer.logic.behaviors
             public int Crosses;
         }
 
-        private static readonly Dictionary<Entity, Lid> lids = new Dictionary<Entity, Lid>();
+        private static readonly ConditionalWeakTable<Entity, Lid> lids = new ConditionalWeakTable<Entity, Lid>();
 
         internal static void Close(Entity coffin, bool north)
         {
-            lock (lids) lids[coffin] = new Lid { North = north, Set = true };
+            lids.AddOrUpdate(coffin, new Lid { North = north, Set = true });
             LibraryShots.Condition(coffin, ConditionEffectIndex.Invulnerable, true);
         }
 
         internal static void Arm(Entity coffin)
         {
             if (coffin.Owner == null) return;
-            lock (lids)
-                if (lids.TryGetValue(coffin, out var lid)) lid.Open = true;
+            if (lids.TryGetValue(coffin, out var lid)) lid.Open = true;
         }
 
         internal static void Open(Entity coffin)
@@ -381,13 +381,7 @@ namespace wServer.logic.behaviors
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
-            Lid lid;
-            lock (lids)
-                if (!lids.TryGetValue(host, out lid))
-                {
-                    lid = new Lid();
-                    lids[host] = lid;
-                }
+            Lid lid = lids.GetOrCreateValue(host);
             long now = time.tickTimes;
             if (lid.Born == 0) lid.Born = now;
             if (now - lid.Born >= FirstCross && now - lid.LastCross >= CrossMs)
@@ -412,7 +406,7 @@ namespace wServer.logic.behaviors
         {
             parent.Death += (sender, e) =>
             {
-                lock (lids) lids.Remove(e.Host);
+                lids.Remove(e.Host);
             };
         }
     }
@@ -470,4 +464,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

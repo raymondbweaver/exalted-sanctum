@@ -25,7 +25,7 @@ namespace wServer.logic.behaviors
         private readonly double[] lanes;
         private readonly bool aimed;
 
-        private class TurnState
+        private sealed class TurnState
         {
             public int Cool;
             public double Angle;
@@ -137,4 +137,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

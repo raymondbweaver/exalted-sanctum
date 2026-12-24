@@ -390,6 +390,7 @@
       <SpecialSpawn category="Easter_Loot">Loot Bunny</SpecialSpawn>
       <SpecialSpawn category="Alien_Portals">Alien Portal Randomizer</SpecialSpawn>
       <SpecialSpawn category="SHADOW_OF_THE_LEGION">NMR Portal Spawner 1</SpecialSpawn>
+      <SpecialSpawn category="Mercenary_C">Mercenary C Dungeon</SpecialSpawn>
     </Object>
   <!--@exalt Object id="OT Thessal Big Coral Bomb" type="0xbe0a" from="oceanTrenchObjects" sha="bf15e9b0" -->
   <!--@exalt Object id="OT Coral Gift" type="0x435d" from="oceanTrenchObjects" sha="5bb6131d" -->
@@ -477,4 +478,4 @@
   <!--@exalt Object id="OT Fish Wood VMB" type="0xada8" from="oceanTrenchObjects" sha="2dbc78c2" -->
   <!--@exalt Object id="OT Fish Wood VML" type="0xada9" from="oceanTrenchObjects" sha="990d2eaf" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

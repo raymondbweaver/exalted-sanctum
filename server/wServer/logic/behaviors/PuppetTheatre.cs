@@ -119,7 +119,7 @@ namespace wServer.logic.behaviors
         }
     }
 
-    internal class PuppetWall : Behavior
+    internal class PuppetWall : Behavior, IShootsProjectiles
     {
         private readonly double range;
         private readonly int projectileId;
@@ -132,6 +132,8 @@ namespace wServer.logic.behaviors
             this.coolDown = coolDown.Normalize();
         }
 
+        public System.Collections.Generic.IEnumerable<int> ProjectileIds { get { yield return projectileId; } }
+
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
             state = Cooldown.OnEntry(0, time);
@@ -143,9 +145,9 @@ namespace wServer.logic.behaviors
             if (Cooldown.Elapse(ref cool, time))
             {
                 Entity player = host.HasConditionEffect(ConditionEffects.Stunned) ? null : host.GetNearestEntity(range, null);
-                if (player != null)
+                var desc = host.ObjectDesc.ProjectileById(projectileId);
+                if (player != null && desc != null)
                 {
-                    var desc = host.ObjectDesc.Projectiles[projectileId];
                     double a = Random.NextDouble() * 2 * Math.PI;
                     double dx = Math.Cos(a), dy = Math.Sin(a), px = -dy, py = dx;
                     double cx = player.X - 4 * dx, cy = player.Y - 4 * dy;
@@ -297,4 +299,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

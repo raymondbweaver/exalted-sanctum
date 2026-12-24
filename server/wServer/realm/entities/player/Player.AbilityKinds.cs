@@ -30,6 +30,7 @@ namespace wServer.realm.entities
             switch (eff.Effect)
             {
                 case ActivateEffects.DamageMultAura:
+                case ActivateEffects.DamageMultSelf:
                     ApplyDamageMult(eff.Mult, eff.DurationMS, eff.Range, eff.AuraSelf, eff.Color);
                     return;
                 case ActivateEffects.DetonateHex:
@@ -52,7 +53,7 @@ namespace wServer.realm.entities
             }
         }
 
-        private void RunHexBoostProc(RealmTime time, Item item, ProcEffect eff, Position origin, float angle, Entity target)
+        private void RunHexBoostProc(RealmTime time, ProcEffect eff, Position origin, float angle, Entity target)
         {
             switch (eff.Name)
             {
@@ -316,4 +317,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

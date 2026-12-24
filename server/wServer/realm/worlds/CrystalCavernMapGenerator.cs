@@ -23,7 +23,7 @@ namespace wServer.realm.worlds
 
         public sealed class Summary
         {
-            public int Seed, Rooms, Halls, Crystals, Enemies;
+            public int Seed, Rooms, Halls, Crystals, CrystalsAdded, Enemies;
             public int WayRooms;
             public bool CrystalOnWay;
             public float PortalX, PortalY, DwarfX, DwarfY, BossX, BossY;
@@ -107,12 +107,16 @@ namespace wServer.realm.worlds
 
         public static JmMap Generate(int seed, out Summary summary)
         {
+#pragma warning disable S2245
             var first = new Random(seed);
+#pragma warning restore S2245
             bool onWay = first.Next(2) == 0;
             int wayIndex = first.Next(WayRooms);
             for (int attempt = 0; attempt < 2000; attempt++)
             {
+#pragma warning disable S2245
                 var random = new Random(unchecked(seed + attempt * 7919));
+#pragma warning restore S2245
                 Plan plan = Lay(random, onWay, wayIndex);
                 if (plan != null) return Paint(plan, seed, out summary);
             }
@@ -488,7 +492,51 @@ namespace wServer.realm.worlds
                 foreach (var t in r.Copy.Sink) s.Sink.Add(new[] { rx + t[0], ry + t[1] });
             }
             map.Region[map.Index((int)s.PortalX, (int)s.PortalY)] = "Spawn";
+            TopUpCrystals(map, s, seed);
             return map;
+        }
+
+        public const int MinCrystals = 21;
+
+        private static void TopUpCrystals(JmMap map, Summary s, int seed)
+        {
+#pragma warning disable S2245
+            var random = new Random(unchecked(seed * 31 + MinCrystals));
+#pragma warning restore S2245
+            var rooms = new List<List<int[]>>();
+            for (int r = 0; r < s.RoomBoxes.Count; r++)
+            {
+                if (s.RoomPieces[r] == "spawn" || s.RoomPieces[r] == "drill") continue;
+                var open = new List<int[]>();
+                var b = s.RoomBoxes[r];
+                for (int y = b[1] + 1; y < b[3]; y++)
+                    for (int x = b[0] + 1; x < b[2]; x++)
+                        if (OpenAround(map, x, y)) open.Add(new[] { x, y });
+                if (open.Count > 0) rooms.Add(open);
+            }
+            while (s.Crystals < MinCrystals && rooms.Count > 0)
+            {
+                var room = rooms[random.Next(rooms.Count)];
+                int k = random.Next(room.Count);
+                var at = room[k];
+                room.RemoveAt(k);
+                if (room.Count == 0) rooms.Remove(room);
+                if (s.Things.Exists(t => Math.Abs(t.X - at[0] - 0.5) < 3 && Math.Abs(t.Y - at[1] - 0.5) < 3)) continue;
+                Place(s, Crystal, at[0] + 0.5, at[1] + 0.5);
+                s.CrystalsAdded++;
+            }
+        }
+
+        private static bool OpenAround(JmMap map, int x, int y)
+        {
+            for (int dy = -1; dy <= 1; dy++)
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    int i = map.Index(x + dx, y + dy);
+                    string g = map.Ground[i];
+                    if (g == null || g == WallGround || g == Water || map.Object[i] != null) return false;
+                }
+            return true;
         }
 
         private static void Place(Summary s, string name, double x, double y)
@@ -512,4 +560,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -125,7 +125,7 @@ namespace wServer.logic.behaviors
             this.radius = (float) radius;
         }
 
-        private class Circle { public float Cx, Cy; public double Angle; }
+        private sealed class Circle { public float Cx, Cy; public double Angle; }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
@@ -165,4 +165,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

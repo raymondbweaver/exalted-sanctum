@@ -151,8 +151,6 @@ namespace wServer.realm.worlds
             return pet.Record;
         }
 
-        public IEnumerable<Pet> WanderingPets { get { return wandering.Values; } }
-
         public Pet Wandering(int petId)
         {
             Pet pet;
@@ -173,4 +171,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

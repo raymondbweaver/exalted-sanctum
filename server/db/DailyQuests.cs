@@ -114,7 +114,9 @@ namespace db
 
         public List<DailyQuest> Pick(int accId, DateTime day)
         {
+#pragma warning disable S2245
             var rnd = new Random(unchecked(accId * 1000003 + day.Year * 10000 + day.Month * 100 + day.Day));
+#pragma warning restore S2245
             var picked = new List<DailyQuest>();
             foreach (var slot in Day)
             {
@@ -135,4 +137,4 @@ namespace db
         public static int SecondsToReset { get { return (int)Math.Ceiling((Today.AddDays(1) - DateTime.UtcNow).TotalSeconds); } }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

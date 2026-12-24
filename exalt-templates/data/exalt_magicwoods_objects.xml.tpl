@@ -236,6 +236,7 @@
       <SpecialSpawn category="Easter_Loot">Loot Bunny</SpecialSpawn>
       <SpecialSpawn category="Alien_Portals">Alien Portal Randomizer</SpecialSpawn>
       <SpecialSpawn category="SHADOW_OF_THE_LEGION">NMR Portal Spawner 1</SpecialSpawn>
+      <SpecialSpawn category="Mercenary_A">Mercenary A Dungeon</SpecialSpawn>
     </Object>
   <!--@exalt Object id="MW Blessing" type="0x2233" from="magicWoodsObjects" sha="c3a77f3a" -->
   <!--@exalt Object id="Magic Woods Tree" type="0x87e" from="magicWoodsObjects" sha="0f0af939" -->
@@ -256,4 +257,4 @@
   <!--@exalt Object id="MW Fountain Inner Left" type="0x832" from="magicWoodsObjects" sha="d2007141" -->
   <!--@exalt Object id="MW Stone Pillar" type="0x831" from="magicWoodsObjects" sha="d1d6c46e" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

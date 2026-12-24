@@ -37,7 +37,7 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             float rx, ry;
-            OryxSanctuary.RoomCentre(host.Owner, out rx, out ry);
+            SanctuaryRooms.Centre(host.Owner, SanctuaryRoom.Oryx, out rx, out ry);
             double cx = rx, cy = ry, dt = time.thisTickTimes / 1000.0, step = speed * dt;
             double angle = System.Math.Atan2(host.Y - cy, host.X - cx) - step / radius;
             double dx = cx + radius * System.Math.Cos(angle) - host.X, dy = cy + radius * System.Math.Sin(angle) - host.Y;
@@ -83,4 +83,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

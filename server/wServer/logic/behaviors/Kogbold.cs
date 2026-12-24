@@ -436,7 +436,11 @@ namespace wServer.logic.behaviors
         internal const int LineGuardMs = 200, MarkGuardMs = 4000;
         private static readonly double[] HealthMarks = { 0.8, 0.6, 0.4, 0.2 };
         internal const int ArmorMs = 600, FirstMissileMs = 400;
+        private static readonly int[] StartMs = { 1400, 800, 600, 600, 800 };
+        private const double SpotRadius = 10, ChaseRadius = 11;
+        private const int CornerMs = 600;
         internal const int SprayMs = 4400;
+        private static readonly int[][] SprayPairs = { new[] { 180, 270 }, new[] { 90, 270 }, new[] { 0, 180 } };
 
         private sealed class Run
         {
@@ -444,11 +448,13 @@ namespace wServer.logic.behaviors
             public double Entered = -1, GuardUntil = double.MaxValue;
             public int Marks;
             public int Mode;
-            public double Clock, Dx = -1, Dy = 0.35, Orbit = -1e9;
+            public double Clock, Corner, Radius;
             public long Slot = -1;
             public int Volley, Missiles;
-            public double NextMissile;
-            public double SpotX, SpotY, Stood = -1;
+            public double NextMissile, NextRing;
+            public int[] Spots;
+            public int Spot;
+            public double Stood = -1;
         }
 
         private static int Pick(KogboldSteamworks w, int now)
@@ -463,11 +469,14 @@ namespace wServer.logic.behaviors
         {
             r.Mode = mode;
             r.Slot = -1;
-            r.Orbit = -1e9;
             r.Missiles = 0;
-            r.NextMissile = FirstMissileMs;
+            r.NextMissile = r.NextRing = FirstMissileMs;
             r.Stood = -1;
-            r.SpotX = double.NaN;
+            r.Volley = 0;
+            r.Corner = Random.Next(4) == 0 ? 180 : 270;
+            r.Radius = Random.Next(4) == 0 ? 6.8 : 3.6;
+            r.Spots = SprayPairs[Random.Next(SprayPairs.Length)];
+            r.Spot = 0;
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -513,30 +522,33 @@ namespace wServer.logic.behaviors
             KogboldSteamworks.Hold(host, ConditionEffectIndex.Invulnerable, w.Clock < r.GuardUntil);
             KogboldSteamworks.Hold(host, ConditionEffectIndex.Armored, r.Mode == 3 && r.Clock >= ArmorMs);
             int mode = r.Mode;
-            float cx = (w.RoomLeft + w.RoomRight) / 2, cy = (w.RoomTop + w.RoomBottom) / 2;
-            double aim = p != null ? Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI : 0;
+            float cx = w.MiddleX, cy = w.MiddleY;
+            float hx = host.X, hy = host.Y;
+            double aim = p != null ? Math.Atan2(p.Y - hy, p.X - hx) * 180 / Math.PI : 0, inward = Math.Atan2(cy - hy, cx - hx) * 180 / Math.PI;
             long slot = (long)(r.Clock / 200);
             bool beat = slot != r.Slot;
             r.Slot = slot;
-            if (mode == 1 || mode == 2 || mode == 3)
+            if (r.Clock >= StartMs[mode] && (mode == 2 || mode == 3))
             {
-                double radius = mode == 1 ? 5 : mode == 2 ? 9 : 4, turn = (mode == 1 ? 5.6 : mode == 2 ? -6.3 : 5.3) * dt / 1000 / radius;
-                if (r.Orbit < -1e8) r.Orbit = Math.Atan2(host.Y - cy, host.X - cx);
-                r.Orbit += turn;
-                MoveToward(host, cx + radius * Math.Cos(r.Orbit), cy + radius * Math.Sin(r.Orbit), 7.0 * dt / 1000);
+                double radius = mode == 2 ? 9 : r.Radius, speed = mode == 2 ? -6.4 : 5.3;
+                double at = Math.Atan2(host.Y - cy, host.X - cx) + speed * dt / 1000 / radius;
+                MoveToward(host, cx + radius * Math.Cos(at), cy + radius * Math.Sin(at), Math.Abs(speed) * dt / 1000);
             }
             switch (mode)
             {
                 case 0:
                 {
-                    double v = 7.0 * dt / 1000, len = Math.Sqrt(r.Dx * r.Dx + r.Dy * r.Dy);
-                    double nx = host.X + r.Dx / len * v, ny = host.Y + r.Dy / len * v;
-                    if (nx < w.RoomLeft || nx > w.RoomRight || !w.IsPassable((int)nx, (int)host.Y, true, true)) { r.Dx = -r.Dx; nx = host.X; }
-                    if (ny < w.RoomTop || ny > w.RoomBottom || !w.IsPassable((int)host.X, (int)ny, true, true)) { r.Dy = -r.Dy; ny = host.Y; }
-                    host.Move((float)nx, (float)ny);
-                    host.UpdateCount++;
+                    if (r.Clock < StartMs[mode]) break;
+                    if (r.Stood >= 0)
+                    {
+                        if (r.Clock - r.Stood < CornerMs) break;
+                        r.Stood = -1;
+                        r.Corner += 135;
+                    }
+                    double tx = cx + SpotRadius * Math.Cos(r.Corner * Math.PI / 180), ty = cy + SpotRadius * Math.Sin(r.Corner * Math.PI / 180);
+                    double heading = Math.Atan2(ty - hy, tx - hx) * 180 / Math.PI;
+                    if (MoveToward(host, tx, ty, 7.0 * dt / 1000)) r.Stood = r.Clock;
                     if (!beat) break;
-                    double heading = Math.Atan2(r.Dy, r.Dx) * 180 / Math.PI;
                     LibraryShots.Fire(host, 0, host.X, host.Y, heading + 90, time, 2, 180);
                     if (slot % 2 == 0)
                     {
@@ -548,30 +560,38 @@ namespace wServer.logic.behaviors
                 }
                 case 1:
                 {
-                    if (!beat || p == null) break;
-                    if (slot % 2 == 0) LibraryShots.Fire(host, 3, host.X, host.Y, aim, time, 1, 0);
-                    if (slot % 5 == 0)
+                    if (r.Clock < StartMs[mode] || p == null) break;
+                    double px = p.X - cx, py = p.Y - cy, far = Math.Sqrt(px * px + py * py), held = far > ChaseRadius ? ChaseRadius / far : 1;
+                    MoveToward(host, cx + px * held, cy + py * held, 6.0 * dt / 1000);
+                    if (!beat) break;
+                    if (slot % 2 == 0)
                     {
-                        LibraryShots.Fire(host, 4, host.X, host.Y, aim, time, 5, 20);
-                        LibraryShots.Fire(host, 4, host.X, host.Y, aim + 180, time, 5, 20);
+                        double ox = -Math.Sin(aim * Math.PI / 180) / 2, oy = Math.Cos(aim * Math.PI / 180) / 2;
+                        LibraryShots.Fire(host, 3, hx + ox, hy + oy, aim, time, 1, 0);
+                        LibraryShots.Fire(host, 3, hx - ox, hy - oy, aim, time, 1, 0);
+                    }
+                    if (slot >= 6 && slot % 5 == 1)
+                    {
+                        LibraryShots.Fire(host, 4, host.X, host.Y, aim + 90, time, 5, 20);
+                        LibraryShots.Fire(host, 4, host.X, host.Y, aim - 90, time, 5, 20);
                     }
                     break;
                 }
                 case 2:
                 {
-                    if (!beat || slot % 5 != 0 || p == null) break;
+                    if (!beat || slot < 5 || slot % 5 != 0) break;
                     bool odd = r.Volley++ % 2 == 1;
-                    LibraryShots.Fire(host, 1, host.X, host.Y, aim, time, odd ? 6 : 7, 45);
-                    LibraryShots.Fire(host, 7, host.X, host.Y, aim, time, odd ? 5 : 6, 23);
+                    LibraryShots.Fire(host, 1, host.X, host.Y, inward, time, odd ? 6 : 7, 45);
+                    LibraryShots.Fire(host, 7, host.X, host.Y, inward, time, odd ? 5 : 6, 23);
                     break;
                 }
                 case 3:
                 {
-                    long ring = (long)(r.Clock / 910);
-                    if (ring != r.Volley)
+                    if (r.Clock >= r.NextRing)
                     {
-                        r.Volley = (int)ring;
-                        LibraryShots.Fire(host, 8, host.X, host.Y, aim, time, 8, 45);
+                        bool odd = r.Volley++ % 2 == 1;
+                        LibraryShots.Fire(host, 8, host.X, host.Y, (odd ? -30 : -60) + 157.5, time, 8, 45);
+                        r.NextRing += odd ? 610 : 1210;
                     }
                     if (r.Clock >= r.NextMissile)
                     {
@@ -583,30 +603,24 @@ namespace wServer.logic.behaviors
                 }
                 default:
                 {
-                    if (double.IsNaN(r.SpotX))
-                    {
-                        double a = Random.NextDouble() * Math.PI * 2, d = 7 + Random.NextDouble();
-                        r.SpotX = cx + d * Math.Cos(a);
-                        r.SpotY = cy + d * Math.Sin(a);
-                        if (!w.IsPassable((int)r.SpotX, (int)r.SpotY, true, true)) { r.SpotX = cx; r.SpotY = cy; }
-                    }
+                    if (r.Clock < StartMs[mode]) break;
                     if (r.Stood < 0)
                     {
-                        if (MoveToward(host, r.SpotX, r.SpotY, 8.0 * dt / 1000)) { r.Stood = r.Clock; r.Volley = 0; }
+                        double to = r.Spots[r.Spot] * Math.PI / 180;
+                        if (MoveToward(host, cx + SpotRadius * Math.Cos(to), cy + SpotRadius * Math.Sin(to), 8.0 * dt / 1000)) { r.Stood = r.Clock; r.Volley = 0; }
                         break;
                     }
                     double into = r.Clock - r.Stood;
-                    if (into >= SprayMs) { r.Stood = -1; r.SpotX = double.NaN; break; }
+                    if (into >= SprayMs && r.Spot == 0) { r.Stood = -1; r.Spot = 1; break; }
                     if (!beat) break;
-                    double axis = Math.Atan2(cy - host.Y, cx - host.X) * 180 / Math.PI;
                     double d2 = Swing(into, 0, 86, 72), d6 = Swing(into, 8, 94, 86);
-                    if (r.Volley++ % 3 == 0) LibraryShots.Fire(host, 0, host.X, host.Y, axis + 180, time, 5, 36);
-                    LibraryShots.Fire(host, 2, host.X, host.Y, axis + d2, time, 1, 0);
-                    LibraryShots.Fire(host, 2, host.X, host.Y, axis - d2, time, 1, 0);
+                    if (r.Volley++ % 3 == 0) LibraryShots.Fire(host, 0, host.X, host.Y, inward + 180, time, 5, 36);
+                    LibraryShots.Fire(host, 2, host.X, host.Y, inward + d2, time, 1, 0);
+                    LibraryShots.Fire(host, 2, host.X, host.Y, inward - d2, time, 1, 0);
                     if (slot % 2 == 0)
                     {
-                        LibraryShots.Fire(host, 6, host.X, host.Y, axis + d6, time, 1, 0);
-                        LibraryShots.Fire(host, 6, host.X, host.Y, axis - d6, time, 1, 0);
+                        LibraryShots.Fire(host, 6, host.X, host.Y, inward + d6, time, 1, 0);
+                        LibraryShots.Fire(host, 6, host.X, host.Y, inward - d6, time, 1, 0);
                     }
                     break;
                 }
@@ -663,4 +677,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

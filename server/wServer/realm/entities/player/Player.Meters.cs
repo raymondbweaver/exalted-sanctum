@@ -77,7 +77,7 @@ namespace wServer.realm.entities
                 if (!healed.Contains(this)) healed.Add(this);
                 foreach (Player p in healed)
                 {
-                    if (eff.Heal > 0) ActivateHealHp(p, this, eff.Heal, pkts);
+                    if (eff.Heal > 0) ActivateHealHp(p, eff.Heal, pkts);
                     if (eff.HitsForGroupPuri > 0 && hit.Count >= eff.HitsForGroupPuri || p == this && eff.HitsForSelfPuri > 0 && hit.Count >= eff.HitsForSelfPuri)
                         p.ApplyConditionEffect(NegativeEffs);
                 }
@@ -105,4 +105,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

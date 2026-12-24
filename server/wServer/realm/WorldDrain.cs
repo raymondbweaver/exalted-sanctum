@@ -19,6 +19,7 @@ namespace wServer.realm
         private readonly object gate = new object();
         private DateTime started, deadline;
         private bool active, startSaid, halfSaid, lastSaid;
+        private int noticeAt;
         private long nextPoll;
 
         public readonly ManualResetEvent Finished = new ManualResetEvent(false);
@@ -72,6 +73,7 @@ namespace wServer.realm
                 if (!active) { started = now; halfSaid = lastSaid = false; }
                 active = true;
                 deadline = end;
+                noticeAt = seconds / 60;
                 startSaid = false;
             }
             log.InfoFormat("Drain started by {0}: new logins are refused; the server stops in {1} s, or once the last player has left", by, seconds);
@@ -167,6 +169,7 @@ namespace wServer.realm
         {
             string say = null;
             bool cancelTrades = false;
+            int minutes = 0;
             var now = DateTime.UtcNow;
             bool handing = HandoffPort > 0;
             lock (gate)
@@ -192,10 +195,17 @@ namespace wServer.realm
                 else if (!halfSaid && (now - started).TotalSeconds * 2 >= whole)
                 {
                     halfSaid = true;
-                    say = handing ? "You move to the new server in " + left + " seconds." : "The server restarts in " + left + " seconds.";
+                    if (handing) say = "You move to the new server in " + left + " seconds.";
+                    else if (whole < 60) say = "The server restarts in " + left + " seconds.";
+                }
+                if (!handing && noticeAt > 0 && left <= noticeAt * 60)
+                {
+                    minutes = (left + 59) / 60;
+                    noticeAt = minutes - 1;
                 }
             }
             if (say != null) manager.Chat.Announce(say);
+            if (minutes > 0) RestartCountdown.Notice(manager, minutes);
             if (cancelTrades)
                 foreach (var c in manager.Clients.Values)
                     c.Player?.CancelTrade();
@@ -221,6 +231,7 @@ namespace wServer.realm
         {
             int count = 0, port = HandoffPort;
             var handed = new System.Collections.Generic.List<Client>();
+            var told = new System.Collections.Generic.List<Client>();
             var done = new ManualResetEvent(false);
             manager.Logic.AddPromptAction(t =>
             {
@@ -238,18 +249,22 @@ namespace wServer.realm
                         c.LastFailure = "The server is restarting. Please log in again in a minute.";
                         c.SendPacket(new FailurePacket { Message = c.LastFailure });
                         c.Disconnect("server restarting (drain)");
+                        told.Add(c);
                         count++;
                     }
                 }
                 finally { done.Set(); }
             });
             if (!done.WaitOne(10000)) log.Warn("Drain: the logic thread did not release the players within 10 s");
+            if (!Client.WaitForSessions(10000)) log.Warn("Drain: some last saves were not taken within 10 s");
             bool written = DatabaseHandler.WaitForPending(30000);
             var until = DateTime.UtcNow.AddSeconds(5);
             while (DateTime.UtcNow < until && handed.Any(c => c.Stage != ProtocalStage.Disconnected)) Thread.Sleep(50);
+            until = DateTime.UtcNow.AddSeconds(3);
+            while (DateTime.UtcNow < until && told.Any(c => !c.FailureSent)) Thread.Sleep(20);
             log.InfoFormat("Drain: released {0} players{1}; their saves {2}", count, port > 0 ? " to the partner slot (port " + port + ")" : "",
                 written ? "are written" : "were still pending after 30 s");
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

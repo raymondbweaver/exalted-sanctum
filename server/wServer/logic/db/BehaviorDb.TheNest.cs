@@ -164,6 +164,7 @@ namespace wServer.logic
                             new HpLessTransition(0.20, "furious"))),
                     new State("furious",
                         new NestHiveLitter(3, 2, true),
+                        new SoldierBee.CallSoldiers(),
                         new State("swarm2",
                             new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                             new TimedTransition(1500, "spiral")),
@@ -256,4 +257,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

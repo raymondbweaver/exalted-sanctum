@@ -25,6 +25,7 @@ namespace wServer.realm.entities
         public int HP { get; set; }
         public bool Dying { get; private set; }
         public int AltTextureIndex { get; set; }
+        private bool altSent;
 
         public static int? GetHP(XElement elem)
         {
@@ -39,7 +40,7 @@ namespace wServer.realm.entities
         protected override void ExportStats(IDictionary<StatsType, object> stats)
         {
             stats[StatsType.HP] = !Vulnerable ? InvulnerableHp : StatBox.Int(HP);
-            if (AltTextureIndex != 0) stats[StatsType.AltTextureIndex] = StatBox.Int(AltTextureIndex);
+            if (AltTextureIndex != 0 || altSent) { altSent = true; stats[StatsType.AltTextureIndex] = StatBox.Int(AltTextureIndex); }
             base.ExportStats(stats);
         }
 
@@ -51,6 +52,7 @@ namespace wServer.realm.entities
             {
                 var dmg = (int) StatsManager.GetEnemyDamage(this, projectile.Damage, ObjectDesc.Defense);
                 HP -= dmg;
+                UpdateCount++;
                 Owner.BroadcastPacket(new wServer.networking.svrPackets.DamagePacket
                 {
                     TargetId = Id,
@@ -137,4 +139,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

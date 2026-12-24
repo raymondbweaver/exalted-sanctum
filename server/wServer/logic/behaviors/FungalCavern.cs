@@ -462,7 +462,7 @@ namespace wServer.logic.behaviors
         {
             public FungalChain Chain;
             public bool Awake, Alone;
-            public int Ms, AloneMs, HeadCool, PieceCool, Slot, Ring;
+            public int AloneMs, HeadCool, PieceCool, Slot, Ring;
             public double Heading, Orbit = 1;
         }
 
@@ -492,7 +492,6 @@ namespace wServer.logic.behaviors
             var s = state as S;
             if (s == null || host.Owner == null) return;
             int dt = time.thisTickTimes;
-            s.Ms += dt;
             var p = host.GetNearestEntity(20, null);
             if (!s.Awake && p != null && FungalFire.Distance(host, p.X, p.Y) <= WakeRange) s.Awake = true;
             var alive = s.Chain.Alive();
@@ -605,14 +604,14 @@ namespace wServer.logic.behaviors
             w.PlaceFromDwarf("GC Mushroom Circler Leader", 4.0, -4.3);
         }
 
-        internal const int SlammerStep = 3;
+        internal const int SlammerStep = 8;
 
         internal static void Step(FungalCavern w, Entity dwarf, int step)
         {
             if (step == SlammerStep) w.PlaceFromDwarf("GC Mushroom Slammer Leader", 10.8, 3.4);
         }
 
-        internal static void Finished(FungalCavern w, Entity drill) { }
+        internal static void Finished(FungalCavern w, Entity drill) {  }
 
         internal static string PhaseOf(Entity mother)
         {
@@ -1159,4 +1158,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -1,12 +1,9 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
-using wServer.networking;
-using wServer.realm.terrain;
 
 namespace wServer.realm.worlds
 {
-    public class InfernalAbyss : World
+    public class InfernalAbyss : DungeonWorld
     {
         private readonly int mapSeed;
 
@@ -34,12 +31,7 @@ namespace wServer.realm.worlds
             InfernalAbyssMapGenerator.Summary summary;
             var map = InfernalAbyssMapGenerator.Generate(mapSeed, out summary);
             Layout = summary;
-            FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
-        }
-
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new InfernalAbyss());
+            FromGenerated(map);
         }
 
         private static readonly string[] Molten = { "Abyss Lava Clean", "Abyss Lava Path" };
@@ -89,20 +81,6 @@ namespace wServer.realm.worlds
             tile.TileId = Manager.GameData.IdToTileType[ground];
             Map[x, y] = tile;
         }
-
-        internal SortedDictionary<string, int> Alive()
-        {
-            var alive = new SortedDictionary<string, int>();
-            foreach (var e in Enemies.Values)
-            {
-                if (e.ObjectDesc == null || e.ObjectDesc.Class == "Wall") continue;
-                string id = e.ObjectDesc.ObjectId;
-                int n;
-                alive.TryGetValue(id, out n);
-                alive[id] = n + 1;
-            }
-            return alive;
-        }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

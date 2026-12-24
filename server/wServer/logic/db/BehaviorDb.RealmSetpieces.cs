@@ -64,8 +64,39 @@ namespace wServer.logic
                         new Follow(0.56, acquireRange: 9, range: 3),
                         new Wander(0.1)
                         ),
-                    new Shoot(10, coolDown: 2000),
-                    new Shoot(10, 2, 15, coolDown: 9000, coolDownOffset: 1000)
+                    new Taunt(0.5, new Cooldown(10000, 2000),
+                        "I'd throw you in a cannon and blow ye to smitherines, but I got too much debt to own a cannon!",
+                        "My Finely crafted blade is the only thing I've got now! Ye debt collectors won't snatch it from my dead body!",
+                        "I'll cut yer sailling budget till yer nothin' but a penny pinching landlubber!",
+                        "This blade once cut down the finest of sea dogs, y'hear? I was a legend!",
+                        "I'll have ye blown back down the history of miserable landlubbers!",
+                        "My lady couldn't survive the wrath of the seas, and neither will you!") { BubbleTime = 6 },
+                    new State("Hale",
+                        new HpLessTransition(0.5, "Challenged"),
+                        new State("Shots",
+                            new Shoot(10, coolDown: 1000),
+                            new Shoot(10, 2, 15, coolDown: 9000, coolDownOffset: 3500),
+                            new TimedTransition(6900, "Bombs")
+                            ),
+                        new State("Bombs",
+                            new Grenade(2, 12, 10, coolDown: 1000, flightMs: 1600),
+                            new TimedTransition(4900, "Shots")
+                            )
+                        ),
+                    new State("Challenged",
+                        new ConditionalEffect(ConditionEffectIndex.Armored),
+                        new Flash(0xffff0000, 0.5, 4),
+                        new Taunt("Now you've done it! A proper challenge for a pirate like me!") { BubbleTime = 6 },
+                        new State("Volleys",
+                            new Shoot(10, 2, 15, coolDown: 2000),
+                            new Shoot(10, 3, 15, coolDown: 2000, coolDownOffset: 1000),
+                            new TimedTransition(5900, "More bombs")
+                            ),
+                        new State("More bombs",
+                            new Grenade(2, 12, 10, coolDown: 1000, flightMs: 1600),
+                            new TimedTransition(4900, "Volleys")
+                            )
+                        )
                     ),
                 new TierLoot(1, ItemType.Ability, 0.2),
                 new ItemLoot("Health Potion", 0.3),
@@ -74,4 +105,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

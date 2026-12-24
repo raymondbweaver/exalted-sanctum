@@ -1,13 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Collections.Specialized;
-using System.IO;
-using System.Net;
-using System.Net.Sockets;
-using System.Text;
-using System.Web;
-using System.Xml;
-using System.Xml.Serialization;
 using db;
 using Char = db.Char;
 using MySqlConnector;
@@ -42,32 +34,6 @@ namespace server.@char
                 "Druid"
             };
 
-            if (acc == null)
-            {
-                return new List<ClassAvailabilityItem>
-                {
-                    new ClassAvailabilityItem {Class = "Rogue", Restricted = "unrestricted"},
-                    new ClassAvailabilityItem {Class = "Assassin", Restricted = "unrestricted"},
-                    new ClassAvailabilityItem {Class = "Huntress", Restricted = "unrestricted"},
-                    new ClassAvailabilityItem {Class = "Mystic", Restricted = "unrestricted"},
-                    new ClassAvailabilityItem {Class = "Trickster", Restricted = "unrestricted"},
-                    new ClassAvailabilityItem {Class = "Sorcerer", Restricted = "unrestricted"},
-                    new ClassAvailabilityItem {Class = "Ninja", Restricted = "unrestricted"},
-                    new ClassAvailabilityItem {Class = "Archer", Restricted = "unrestricted"},
-                    new ClassAvailabilityItem {Class = "Wizard", Restricted = "unrestricted"},
-                    new ClassAvailabilityItem {Class = "Priest", Restricted = "unrestricted"},
-                    new ClassAvailabilityItem {Class = "Necromancer", Restricted = "unrestricted"},
-                    new ClassAvailabilityItem {Class = "Warrior", Restricted = "unrestricted"},
-                    new ClassAvailabilityItem {Class = "Knight", Restricted = "unrestricted"},
-                    new ClassAvailabilityItem {Class = "Paladin", Restricted = "unrestricted"},
-                    new ClassAvailabilityItem {Class = "Samurai", Restricted = "unrestricted"},
-                    new ClassAvailabilityItem {Class = "Bard", Restricted = "unrestricted"},
-                    new ClassAvailabilityItem {Class = "Summoner", Restricted = "unrestricted"},
-                    new ClassAvailabilityItem {Class = "Kensei", Restricted = "unrestricted"},
-                    new ClassAvailabilityItem {Class = "Druid", Restricted = "unrestricted"},
-                };
-            }
-
             var ret = new List<ClassAvailabilityItem>();
             var unrestricted = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -83,7 +49,7 @@ namespace server.@char
                         ret.Add(new ClassAvailabilityItem { Class = cls, Restricted = available });
                         if (seen.Add(cls) && available == "unrestricted") unrestricted.Add(cls);
                     }
-                if (ret.Count == 0)
+                if (ret.Count == 0 && acc.AccountId > 0)
                 {
                     using (var insert = db.CreateQuery())
                     {
@@ -107,6 +73,7 @@ namespace server.@char
                 }
                 history = acc.Stats?.ClassStates ?? db.ReadClassStates(acc);
             }
+            if (acc.AccountId == 0) unrestricted.Add("Wizard");
             ret.RemoveAll(c => Array.IndexOf(classes, c.Class) < 0);
             foreach (string s in classes)
                 if (!ret.Exists(c => c.Class == s)) ret.Add(new ClassAvailabilityItem { Class = s });
@@ -139,17 +106,11 @@ namespace server.@char
             return ret;
         }
 
-        private List<ServerItem> NoServerList()
-        {
-            return new List<ServerItem>();
-        }
-
         protected override void HandleRequest()
         {
             using (var db = new Database(Program.Settings.GetValue("conn")))
             {
                 Account acc = ResolveAccount(db);
-                bool isGuest = acc == null;
                 if (acc == null && !string.IsNullOrEmpty(ListenerContext.Request.Headers["Authorization"]))
                 {
                     ListenerContext.Response.StatusCode = 401;
@@ -163,23 +124,21 @@ namespace server.@char
                     NextCharId = 2,
                     MaxNumChars = 1,
                     Account = acc,
-                    Servers = isGuest ? NoServerList() : GetServerList(acc.Admin)
+                    Servers = acc == null ? new List<ServerItem>() : GetServerList(acc.Admin)
                 };
 
                 if (chrs.Account != null)
                 {
-                    if (!CheckAccount(acc, db, false)) return;
+                    if (!CheckAccount(acc)) return;
 
                     db.GetCharData(chrs.Account, chrs);
                     db.LoadCharacters(chrs.Account, chrs);
-                    chrs.News = db.GetNews(Program.GameData, chrs.Account);
-
                 }
                 else
                 {
-                    chrs.Account = Database.CreateGuestAccount(GUID);
-                    chrs.News = db.GetNews(Program.GameData, null);
+                    chrs.Account = Database.CreateGuestAccount(GUID ?? "");
                 }
+                chrs.News = db.GetNews();
 
                 chrs.ClassAvailabilityList = GetClassAvailability(chrs.Account, db);
 
@@ -188,4 +147,4 @@ namespace server.@char
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

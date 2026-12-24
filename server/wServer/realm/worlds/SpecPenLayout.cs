@@ -35,7 +35,9 @@ namespace wServer.realm.worlds
 
         internal static SpecPenLayout Roll(int seed, bool? side = null)
         {
+#pragma warning disable S2245
             var r = new Random(seed);
+#pragma warning restore S2245
             var l = new SpecPenLayout { Seed = seed, BossSide = r.Next(2) == 1 };
             if (side.HasValue) l.BossSide = side.Value;
             for (int i = Slots - 1; i > 0; i--)
@@ -291,4 +293,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

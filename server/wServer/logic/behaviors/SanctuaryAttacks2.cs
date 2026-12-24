@@ -19,6 +19,7 @@ namespace wServer.logic.behaviors
         public static void Centre(World w, SanctuaryRoom room, out float x, out float y)
         {
             if (room == SanctuaryRoom.Beisa) { x = OryxSanctuary.ArenaX; y = OryxSanctuary.ArenaY; }
+            else if (w is OryxmaniaSanctuary) { x = OryxmaniaSanctuary.OryxX; y = OryxmaniaSanctuary.OryxY; }
             else OryxSanctuary.RoomCentre(w, out x, out y);
         }
 
@@ -38,7 +39,7 @@ namespace wServer.logic.behaviors
         private readonly double degPerSec, approach;
         private readonly double? radius;
 
-        private class OrbitState { public double Angle, Radius; }
+        private sealed class OrbitState { public double Angle, Radius; }
 
         public RoomOrbit(SanctuaryRoom room, double degPerSec, double? radius = null, double approach = 8)
         {
@@ -81,7 +82,7 @@ namespace wServer.logic.behaviors
         private readonly double gap, rel, turn;
         private readonly Cooldown coolDown;
 
-        private class RadialState { public long Start; public double Turned; public int Slot = -1; }
+        private sealed class RadialState { public long Start; public double Turned; public int Slot = -1; }
 
         public RadialShoot(SanctuaryRoom room, int id, int count, double gap, double rel, Cooldown coolDown, double turn = 0, int coolDownOffset = 0,
             int on = 0, int off = 0)
@@ -194,9 +195,13 @@ namespace wServer.logic.behaviors
         private readonly SanctuaryRoom room;
         private readonly double speed;
         private readonly double[] xy;
+        private readonly bool randomStart;
 
-        public RoomPath(SanctuaryRoom room, double tilesPerSec, params double[] xy)
+        public RoomPath(SanctuaryRoom room, double tilesPerSec, params double[] xy) : this(room, tilesPerSec, false, xy) { }
+
+        public RoomPath(SanctuaryRoom room, double tilesPerSec, bool randomStart, double[] xy)
         {
+            this.randomStart = randomStart;
             this.room = room;
             speed = tilesPerSec;
             this.xy = xy;
@@ -208,6 +213,13 @@ namespace wServer.logic.behaviors
             SanctuaryRooms.Centre(host.Owner, room, out cx, out cy);
             int best = 0;
             double bestD = double.MaxValue;
+            if (randomStart)
+            {
+                var corners = Enumerable.Range(0, xy.Length / 2).Where(i => Math.Abs(xy[2 * i]) + Math.Abs(xy[2 * i + 1]) > 0.1).ToList();
+                int start = corners[Random.Next(corners.Count)], prev = (start + xy.Length / 2 - 1) % (xy.Length / 2);
+                state = corners.Contains(prev) ? start : prev;
+                return;
+            }
             for (int i = 0; i < xy.Length / 2; i++)
             {
                 double d = Math.Pow(cx + xy[2 * i] - host.X, 2) + Math.Pow(cy + xy[2 * i + 1] - host.Y, 2);
@@ -286,7 +298,7 @@ namespace wServer.logic.behaviors
         private readonly Cooldown coolDown;
         private readonly int delayMs;
 
-        private class BurstState { public int Cool; public bool Diagonal; }
+        private sealed class BurstState { public int Cool; public bool Diagonal; }
 
         public ArtifactBurst(string child, Cooldown coolDown, int delayMs = 0)
         {
@@ -322,7 +334,7 @@ namespace wServer.logic.behaviors
         private readonly double speed, range;
         private readonly int lingerMs;
 
-        private class FlyState { public double Flown; public int Linger = -1; }
+        private sealed class FlyState { public double Flown; public int Linger = -1; }
 
         public FlyOut(double tilesPerSec, double range, int lingerMs)
         {
@@ -395,8 +407,8 @@ namespace wServer.logic.behaviors
             .Select(v => float.Parse(v, System.Globalization.CultureInfo.InvariantCulture)).ToArray()).ToArray();
         private static readonly ConditionalWeakTable<Entity, Clock> Clocks = new ConditionalWeakTable<Entity, Clock>();
 
-        private class Clock { public long Next = -1; }
-        private class RainState { public int Layouts = 3; public bool Started, Over; }
+        private sealed class Clock { public long Next = -1; }
+        private sealed class RainState { public int Layouts = 3; public bool Started, Over; }
 
         private readonly int restartMs;
         private readonly bool walls;
@@ -445,7 +457,7 @@ namespace wServer.logic.behaviors
                 if (w != null)
                 {
                     float cx, cy;
-                    OryxSanctuary.RoomCentre(w, out cx, out cy);
+                    SanctuaryRooms.Centre(w, SanctuaryRoom.Oryx, out cx, out cy);
                     int[] layout = Layouts[Random.Next(Layouts.Length)];
                     for (int i = 0; i < layout.Length; i += 2)
                         SanctuaryBeams.Strike(w, (float)Math.Floor(cx) + 0.5f + layout[i], (float)Math.Floor(cy) + 0.5f + layout[i + 1], host);
@@ -484,7 +496,7 @@ namespace wServer.logic.behaviors
         {
             if (w == null || w.Players == null) return;
             float cx, cy;
-            OryxSanctuary.RoomCentre(w, out cx, out cy);
+            SanctuaryRooms.Centre(w, SanctuaryRoom.Oryx, out cx, out cy);
             float x0 = (float)Math.Floor(cx) + 0.5f, y0 = (float)Math.Floor(cy) + 0.5f;
             var marks = Columns[index];
             for (int i = 0; i < marks.Length; i += 2)
@@ -521,61 +533,12 @@ namespace wServer.logic.behaviors
         }
     }
 
-    internal class MeteorRain : Behavior
-    {
-        private readonly string meteor;
-        private readonly int perWave;
-        private readonly Cooldown coolDown;
-
-        public MeteorRain(string meteor, int perWave, Cooldown coolDown)
-        {
-            this.meteor = meteor;
-            this.perWave = perWave;
-            this.coolDown = coolDown.Normalize();
-        }
-
-        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
-        {
-            state = Cooldown.OnEntry(1200, time);
-        }
-
-        protected override void TickCore(Entity host, RealmTime time, ref object state)
-        {
-            int cool = state is int ? (int)state : 0;
-            if (Cooldown.Elapse(ref cool, time))
-            {
-                cool = Cooldown.Rearm(cool, coolDown.Next(Random), time);
-                var w = host.Owner;
-                ushort type;
-                if (w != null && w.Manager.GameData.IdToObjectType.TryGetValue(meteor, out type))
-                {
-                    var spots = SanctuaryRooms.PlayersIn(w, SanctuaryRoom.Oryx).Select(p => new Position { X = p.X, Y = p.Y }).ToList();
-                    float cx, cy;
-                    OryxSanctuary.RoomCentre(w, out cx, out cy);
-                    while (spots.Count < perWave)
-                    {
-                        double a = Random.NextDouble() * Math.PI * 2, r = 16 * Math.Sqrt(Random.NextDouble());
-                        spots.Add(new Position { X = (float)(cx + r * Math.Cos(a)), Y = (float)(cy + r * Math.Sin(a)) });
-                    }
-                    foreach (var at in spots.Take(perWave))
-                    {
-                        var e = new Enemy(w.Manager, type);
-                        e.Move(at.X, at.Y);
-                        w.EnterWorld(e);
-                        BirthEffects.Attach(e, new ShowEffectPacket { EffectType = EffectType.CircleTelegraph, PosA = new Position { X = 1.4f, Y = 0.5f } });
-                    }
-                }
-            }
-            state = cool;
-        }
-    }
-
     internal class FadeTeleport : Behavior
     {
         private readonly int fadeAt;
         private readonly bool toCentre;
 
-        private class FadeState { public int Ms = -1; public float X0, Y0, X1, Y1; }
+        private sealed class FadeState { public int Ms = -1; public float X0, Y0, X1, Y1; }
 
         public FadeTeleport(int fadeAt, bool toCentre = false)
         {
@@ -626,7 +589,7 @@ namespace wServer.logic.behaviors
         {
             var w = host.Owner;
             float cx, cy;
-            OryxSanctuary.RoomCentre(w, out cx, out cy);
+            SanctuaryRooms.Centre(w, SanctuaryRoom.Oryx, out cx, out cy);
             if (toCentre) { s.X1 = cx; s.Y1 = cy; return; }
             var p = SanctuaryRooms.PlayersIn(w, SanctuaryRoom.Oryx).OrderBy(q => q.Dist(host)).FirstOrDefault();
             if (p == null) return;
@@ -747,25 +710,12 @@ namespace wServer.logic.behaviors
             this.down = down;
         }
 
-        private static State Find(State s, string name)
-        {
-            if (s.Name == name) return s;
-            foreach (var c in s.States)
-            {
-                var r = Find(c, name);
-                if (r != null) return r;
-            }
-            return null;
-        }
-
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
             if (host.Owner == null) return;
             foreach (var e in host.Owner.Enemies.Values.Where(e => e.ObjectDesc != null && Messengers.Contains(e.ObjectDesc.ObjectId)).ToList())
             {
-                Tuple<State, Loot> def;
-                if (!host.Manager.Behaviors.Definitions.TryGetValue(e.ObjectType, out def)) continue;
-                var target = Find(def.Item1, e.HasConditionEffect(ConditionEffects.Invincible) ? down : up);
+                var target = FormOrder.StateIn(host.Owner, e.ObjectType, e.HasConditionEffect(ConditionEffects.Invincible) ? down : up);
                 if (target == null || e.CurrentState.Is(target)) continue;
                 e.ExitState(time);
                 e.SwitchTo(target);
@@ -834,6 +784,16 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 
+    internal class ChainStaggered : Behavior
+    {
+        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
+        {
+            transitions.ChainTransition.Staggered(host);
+        }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state) { }
+    }
+
     internal class RoomPlace : Behavior
     {
         private readonly SanctuaryRoom room;
@@ -842,7 +802,6 @@ namespace wServer.logic.behaviors
         private readonly double[] angles;
         private readonly bool replace;
         private readonly int delayMs;
-        private State target;
 
         public RoomPlace(SanctuaryRoom room, string child, double radius, string stateName, bool replace, int delayMs, params double[] angles)
         {
@@ -872,11 +831,7 @@ namespace wServer.logic.behaviors
             if (replace)
                 foreach (var old in w.Enemies.Values.Where(e => e.ObjectType == type).ToList())
                     w.LeaveWorld(old);
-            if (target == null && stateName != null)
-            {
-                Tuple<State, Loot> def;
-                if (w.Manager.Behaviors.Definitions.TryGetValue(type, out def)) target = Find(def.Item1, stateName);
-            }
+            var target = stateName == null ? null : FormOrder.StateIn(w, type, stateName);
             float cx, cy;
             SanctuaryRooms.Centre(host.Owner, room, out cx, out cy);
             foreach (double a in angles)
@@ -892,17 +847,6 @@ namespace wServer.logic.behaviors
                 }
             }
         }
-
-        private static State Find(State s, string name)
-        {
-            if (s.Name == name) return s;
-            foreach (var i in s.States)
-            {
-                var r = Find(i, name);
-                if (r != null) return r;
-            }
-            return null;
-        }
     }
 
     internal class EliteShoot : CycleBehavior, IShootsProjectiles
@@ -912,7 +856,7 @@ namespace wServer.logic.behaviors
         private readonly bool spin;
         private readonly Cooldown coolDown;
 
-        private class EliteState { public int Cool; public double Spun; }
+        private sealed class EliteState { public int Cool; public double Spun; }
 
         public EliteShoot(int id, int boostedId, int count, double gap, Cooldown coolDown, int coolDownOffset = 0, double angleOffset = 0, bool spin = false)
         {
@@ -968,7 +912,9 @@ namespace wServer.logic.transitions
         private System.Collections.Generic.IDictionary<string, State> all;
         private State resetState, celestialState;
 
-        private class ChainCount { public int Done, Length; public string Last; public bool Guarded; }
+        private sealed class ChainCount { public int Done, Length; public string Last; public bool Guarded, Staggered; }
+
+        private const double AgainAfterStagger = 2 / 3.0;
 
         public ChainTransition(string prefix, string reset, int min, int max, string celestial, string[] names,
             System.Collections.Generic.IDictionary<string, string[]> next, System.Collections.Generic.IDictionary<string, string[]> guarded)
@@ -1013,6 +959,8 @@ namespace wServer.logic.transitions
                 }
                 name = names[Random.Next(names.Length)];
             }
+            else if (c.Staggered && Random.NextDouble() < AgainAfterStagger)
+                name = c.Last;
             else if ((c.Guarded && guarded.TryGetValue(c.Last, out followers)) || next.TryGetValue(c.Last, out followers))
                 name = followers[Random.Next(followers.Length)];
             else
@@ -1032,7 +980,7 @@ namespace wServer.logic.transitions
             var c = counts.GetValue(host, h => new ChainCount());
             c.Done = 0;
             c.Length = 0;
-            c.Guarded = false;
+            c.Guarded = c.Staggered = false;
             if (!keepLast) c.Last = null;
         }
 
@@ -1040,7 +988,7 @@ namespace wServer.logic.transitions
         {
             var c = counts.GetValue(host, h => new ChainCount());
             c.Last = attack;
-            c.Guarded = false;
+            c.Guarded = c.Staggered = false;
             if (count) c.Done++;
         }
 
@@ -1049,11 +997,16 @@ namespace wServer.logic.transitions
             counts.GetValue(host, h => new ChainCount()).Guarded = true;
         }
 
+        public static void Staggered(Entity host)
+        {
+            counts.GetValue(host, h => new ChainCount()).Staggered = true;
+        }
+
         public static string Describe(Entity host)
         {
             ChainCount c;
             if (!counts.TryGetValue(host, out c)) return null;
-            return string.Format("chain {0}{1} {2}/{3}", c.Last ?? "(new)", c.Guarded ? " guarded" : "", c.Done, c.Length);
+            return string.Format("chain {0}{1} {2}/{3}", c.Last ?? "(new)", c.Guarded ? " guarded" : c.Staggered ? " staggered" : "", c.Done, c.Length);
         }
     }
 
@@ -1076,4 +1029,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

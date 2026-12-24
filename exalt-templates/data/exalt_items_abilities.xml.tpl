@@ -26,32 +26,7 @@
   <!--@exalt Object id="Onhit Projectiles Long 4" type="0x458" from="equip" sha="0e36065a" -->
   <!--@exalt Object id="Onhit Projectiles Long 5" type="0x459" from="equip" sha="60e5f41e" -->
   <!--@exalt Object id="Scarab Projectiles" type="0x47D" from="equip" sha="e746fdcb" -->
-  <Object type="0x047f" id="Tome of the Mushroom Tribes">
-      <Class>Equipment</Class>
-      <Item />
-      <Texture xOffset="2" yOffset="0">
-        <File>d2LofiObjEmbed</File>
-        <Index>0x141</Index>
-      </Texture>
-      <SlotType>4</SlotType>
-      <Description>A long-lost druid's tome that catalogs medicinal mushrooms. It also has many pocket spaces that contain spore samples, which can be made fully grown through incantations.</Description>
-      <ActivateOnEquip amount="6" stat="DEX">IncrementStat</ActivateOnEquip>
-      <ActivateOnEquip amount="6" stat="SPD">IncrementStat</ActivateOnEquip>
-      <Sound>spell/fire_spray</Sound>
-      <ExtraTooltipData>
-        <EffectInfo name="On Ability use:" description="" />
-        <EffectInfo name="" description="Create a Healing Mushroom that lasts 6 seconds." />
-        <EffectInfo name="While within range" description="Grants 90HP/s Healing effect" />
-        <EffectInfo name="Range" description="6" />
-      </ExtraTooltipData>
-      <Activate objectId="Healing Shroom" throwTime="0" color="0xff1919">ObjectToss</Activate>
-      <MpCost>130</MpCost>
-      <Usable />
-      <BagType>6</BagType>
-      <XPBonus>7</XPBonus>
-      <Soulbound />
-      <Labels>EQUIPMENT,ABILITY,TOME,UT,TAB_UT,POWERTIER_S,XPBONUS,MPCOST,ORG_FUNGAL</Labels>
-      </Object>
+  <!--@exalt Object id="Tome of the Mushroom Tribes" type="0x047f" from="equip" sha="77962841" -->
   <!--@exalt Object id="Crystal Shield" type="0x0499" from="equip" sha="37c3fdd4" -->
   <!--@exalt Object id="PaladinST1" type="0x04a6" from="equip" sha="a06be7de" -->
   <!--@exalt Object id="Crystallised Fang's Venom" type="0x04b0" from="equip" sha="99e67d11" -->
@@ -63,34 +38,7 @@
   <!--@exalt Object id="tD Seal Shiny" type="0x4BE" from="equip" sha="6a3ebc50" -->
   <!--@exalt Object id="HSorcererST1" type="0x4c5" from="equip" sha="9df265bd" -->
   <!--@exalt Object id="Crystal Shield Shiny" type="0x4FD" from="equip" sha="014a71c9" -->
-  <Object type="0x4FE" id="Tome of the Mushroom Tribes Shiny">
-      <DisplayId>Tome of the Mushroom Tribes</DisplayId>
-      <InventoryAnimation />
-      <Item />
-      <Class>Equipment</Class>
-      <Texture xOffset="2" yOffset="0">
-        <File>lofiObjShiny</File>
-        <Index>45</Index>
-      </Texture>
-      <SlotType>4</SlotType>
-      <Description>A long-lost druid's tome that catalogs medicinal mushrooms. It also has many pocket spaces that contain spore samples, which can be made fully grown through incantations.</Description>
-      <ActivateOnEquip amount="6" stat="DEX">IncrementStat</ActivateOnEquip>
-      <ActivateOnEquip amount="6" stat="SPD">IncrementStat</ActivateOnEquip>
-      <Sound>spell/fire_spray</Sound>
-      <ExtraTooltipData>
-        <EffectInfo name="On Ability use:" description="" />
-        <EffectInfo name="" description="Create a Healing Mushroom that lasts 6 seconds." />
-        <EffectInfo name="While within range" description="Grants 90HP/s Healing effect" />
-        <EffectInfo name="Range" description="6" />
-      </ExtraTooltipData>
-      <Activate objectId="Healing Shroom Shiny" throwTime="0" color="0xff1919">ObjectToss</Activate>
-      <MpCost>130</MpCost>
-      <Usable />
-      <BagType>6</BagType>
-      <XPBonus>7</XPBonus>
-      <Soulbound />
-      <Labels>EQUIPMENT,ABILITY,TOME,UT,TAB_UT,POWERTIER_S,XPBONUS,MPCOST,ORG_FUNGAL,SHINY</Labels>
-      </Object>
+  <!--@exalt Object id="Tome of the Mushroom Tribes Shiny" type="0x4FE" from="equip" sha="54e64b82" -->
   <!--@exalt Object id="Midnight Star Shiny" type="0x530" from="equip" sha="b9c52183" -->
   <!--@exalt Object id="Wavecrest Concertina Shiny" type="0x531" from="equip" sha="ca38363c" -->
   <!--@exalt Object id="Cursed Canopic Jar" type="0x564" from="equip" sha="71ce3c58" -->
@@ -132,29 +80,7 @@
   <!--@exalt Object id="Strike Amulet" type="0x9d2" from="equip" sha="d9347db7" -->
   <!--@exalt Object id="NecroST1" type="0x9dd" from="equip" sha="4c349220" -->
   <!--@exalt Object id="Cnidaria Rod" type="0x9fc" from="equip" sha="4f74865d" -->
-  <Object type="0x9fd" id="Bottled Medusozoan">
-      <Class>Equipment</Class>
-      <Item />
-      <SlotType>18</SlotType>
-      <Usable />
-      <Texture>
-        <File>cnidarianReefObjects8x8</File>
-        <Index>0x09</Index>
-      </Texture>
-      <Description>A youthful jellyfish taken from the reefs of the ocean realms, residing within a coralglass jar.</Description>
-      <ExtraTooltipData>
-        <EffectInfo name="Effect" description="Tosses a friendly cnidarian" />
-        <EffectInfo name="Poison" description="2500 damage over 3 seconds within 3.5-4.5 squares" />
-        <EffectInfo name="" description="1.5 seconds to throw" />
-      </ExtraTooltipData>
-      <Activate objectId="CR Friendly Cnidarian" color="0xFFA447">ObjectToss</Activate>
-      <MpCost>100</MpCost>
-      <ActivateOnEquip stat="DEX" amount="4">IncrementStat</ActivateOnEquip>
-      <ActivateOnEquip stat="DEF" amount="2">IncrementStat</ActivateOnEquip>
-      <BagType>6</BagType>
-      <XPBonus>7</XPBonus>
-      <Labels>EQUIPMENT,ABILITY,POISON,UT,TAB_UT,POWERTIER_A,XPBONUS,MPCOST,ORG_REEF</Labels>
-      </Object>
+  <!--@exalt Object id="Bottled Medusozoan" type="0x9fd" from="equip" sha="edfc08d8" -->
   <!--@exalt Object id="Wooden Shield" type="0xa08" from="equip" sha="4acc9c7b" -->
   <!--@exalt Object id="Iron Shield" type="0xa09" from="equip" sha="fde6a242" -->
   <!--@exalt Object id="Steel Shield" type="0xa0a" from="equip" sha="2174e594" -->
@@ -347,32 +273,7 @@
   <!--@exalt Object id="Cracked Crystal Skull Shiny" type="0x14B0" from="equip" sha="0cacc81a" -->
   <!--@exalt Object id="Marble Seal Shiny" type="0x14B1" from="equip" sha="fc0f6713" -->
   <!--@exalt Object id="Marionette Ravager Proc Shiny" type="0x14B9" from="equip" sha="3ff1a7b3" -->
-  <Object type="0x14C0" id="Bottled Medusozoan Shiny">
-      <DisplayId>Bottled Medusozoan</DisplayId>
-      <InventoryAnimation />
-      <Class>Equipment</Class>
-      <Item />
-      <SlotType>18</SlotType>
-      <Usable />
-      <Texture>
-        <File>lofiObjShiny</File>
-        <Index>413</Index>
-      </Texture>
-      <Description>A youthful jellyfish taken from the reefs of the ocean realms, residing within a coralglass jar.</Description>
-      <ExtraTooltipData>
-        <EffectInfo name="Effect" description="Tosses a friendly cnidarian" />
-        <EffectInfo name="Poison" description="2500 damage over 3 seconds within 3.5-4.5 squares" />
-        <EffectInfo name="" description="1.5 seconds to throw" />
-      </ExtraTooltipData>
-      <Activate objectId="CR Friendly Cnidarian Shiny" color="0xFFA447">ObjectToss</Activate>
-      <MpCost>100</MpCost>
-      <ActivateOnEquip stat="DEX" amount="4">IncrementStat</ActivateOnEquip>
-      <ActivateOnEquip stat="DEF" amount="2">IncrementStat</ActivateOnEquip>
-      <BagType>6</BagType>
-      <Soulbound />
-      <XPBonus>7</XPBonus>
-      <Labels>EQUIPMENT,ABILITY,POISON,UT,TAB_UT,POWERTIER_A,XPBONUS,MPCOST,ORG_REEF,SHINY</Labels>
-      </Object>
+  <!--@exalt Object id="Bottled Medusozoan Shiny" type="0x14C0" from="equip" sha="7790aa0e" -->
   <!--@exalt Object id="S.H.E.A.T.H. S.H.I.N.Y." type="0x14C9" from="equip" sha="42808687" -->
   <!--@exalt Object id="pD Tome Shiny" type="0x14CA" from="equip" sha="10958b00" -->
   <!--@exalt Object id="Ase's Echo Shiny" type="0x14CD" from="equip" sha="6f3b5b33" -->
@@ -396,29 +297,7 @@
   <!--@exalt Object id="Overwhelming Axehead Shiny" type="0x1674" from="equip" sha="44098dbb" -->
   <!--@exalt Object id="Draconic Insignia Shiny" type="0x1675" from="equip" sha="2667dc7d" -->
   <!--@exalt Object id="Irradiance Sheath Shiny" type="0x1676" from="equip" sha="4ac9c28f" -->
-  <Object type="0x16A3" id="Sandstone Seal Shiny">
-      <DisplayId>Sandstone Seal</DisplayId>
-      <InventoryAnimation />
-      <Class>Equipment</Class>
-      <Item />
-      <Texture>
-        <File>lofiObjShiny</File>
-        <Index>511</Index>
-      </Texture>
-      <SlotType>12</SlotType>
-      <Description>Created to guide the spirits of the desert, this seal has infused itself with their energy over many years. This spiritual energy affects living creatures in unconventional ways compared to normal practices.</Description>
-      <Sound>spell/light_heal</Sound>
-      <Usable />
-      <Activate amount="15" duration="5" noStack="false" range="5" stat="VIT" channel="diminishingReturns">StatBoostAura</Activate>
-      <Activate effect="Damaging" color="0x90C2E7" duration="5" range="5" scalingStat="WIS" statModScalingMin="50" statModDuration="0.1" statModRadius="0.1">ConditionEffectAura</Activate>
-      <ActivateOnEquip amount="40" stat="MAXHP">IncrementStat</ActivateOnEquip>
-      <ActivateOnEquip amount="3" stat="DEX">IncrementStat</ActivateOnEquip>
-      <MpCost>70</MpCost>
-      <BagType>4</BagType>
-      <XPBonus>5</XPBonus>
-      <Soulbound />
-      <Labels>EQUIPMENT,ABILITY,SEAL,UT,TAB_UT,POWERTIER_D,TRADEABLE,XPBONUS,MPCOST,ORG_RUINS,SHINY,STATMOD</Labels>
-      </Object>
+  <!--@exalt Object id="Sandstone Seal Shiny" type="0x16A3" from="equip" sha="9b86f2fc" -->
   <!--@exalt Object id="Tipsy Topper Shiny" type="0x16A4" from="equip" sha="950298e2" -->
   <!--@exalt Object id="Igneous Starblossom Shiny" type="0x16A6" from="equip" sha="b6ca2276" -->
   <!--@exalt Object id="Tome of Frigid Protection" type="0x16de" from="equip" sha="d1a5936a" -->
@@ -523,26 +402,7 @@
   <!--@exalt Object id="Legacy Seal of the Enchanted Forest" type="0x2366" from="equip" sha="3166dca3" -->
   <!--@exalt Object id="Cocoon Quiver" type="0x2381" from="equip" sha="14699453" -->
   <!--@exalt Object id="Wakizashi of Crossing Fires" type="0x23c0" from="equip" sha="0ab49891" -->
-  <Object type="0x25bc" id="Sandstone Seal">
-      <Class>Equipment</Class>
-      <Item />
-      <Texture>
-        <File>ancientRuinsObjects8x8</File>
-        <Index>0x02</Index>
-      </Texture>
-      <SlotType>12</SlotType>
-      <Description>Created to guide the spirits of the desert, this seal has infused itself with their energy over many years. This spiritual energy affects living creatures in unconventional ways compared to normal practices.</Description>
-      <Sound>spell/light_heal</Sound>
-      <Usable />
-      <Activate amount="15" duration="5" noStack="false" range="5" stat="VIT" channel="diminishingReturns">StatBoostAura</Activate>
-      <Activate effect="Damaging" color="0xff0080" duration="5" range="5" scalingStat="WIS" statModScalingMin="50" statModDuration="0.1" statModRadius="0.1">ConditionEffectAura</Activate>
-      <ActivateOnEquip amount="40" stat="MAXHP">IncrementStat</ActivateOnEquip>
-      <ActivateOnEquip amount="3" stat="DEX">IncrementStat</ActivateOnEquip>
-      <MpCost>70</MpCost>
-      <BagType>4</BagType>
-      <XPBonus>5</XPBonus>
-      <Labels>EQUIPMENT,ABILITY,SEAL,UT,TAB_UT,POWERTIER_D,TRADEABLE,XPBONUS,MPCOST,ORG_RUINS,STATMOD</Labels>
-      </Object>
+  <!--@exalt Object id="Sandstone Seal" type="0x25bc" from="equip" sha="c4d0abfb" -->
   <!--@exalt Object id="Amber Encrusted Helmet" type="0x25bd" from="equip" sha="337915d5" -->
   <!--@exalt Object id="RogueST1" type="0x2751" from="equip" sha="00aa0712" -->
   <!--@exalt Object id="Mace of the Celestial Forest" type="0x2833" from="equip" sha="6c2ad823" -->
@@ -1160,36 +1020,7 @@
   <!--@exalt Object id="3DruidST1" type="0xbebf" from="equip" sha="10f6013f" -->
   <!--@exalt Object id="3DruidST1 Proc 1" type="0xbec3" from="equip" sha="b43088eb" -->
   <!--@exalt Object id="3DruidST1 Proc 2" type="0xbec4" from="equip" sha="a7f53b4c" -->
-  <Object id="Teratoma" type="0xbefa">
-      <Class>Equipment</Class>
-      <Item />
-      <Texture>
-        <File>memoriesObjects8x8</File>
-        <Index>18</Index>
-      </Texture>
-      <SlotType>21</SlotType>
-      <Description>A living mass of teeth and eyes that seeks to prolong its user's suffering.</Description>
-      <ExtraTooltipData>
-        <EffectInfo description="Apply 1 Hex stacking up to 100" name="On enemy hit" />
-        <EffectInfo description="Take 7% less damage for 5 seconds. Take an extra 7% less per 25 stacks." name="Consume Hex on an enemy" />
-        <EffectInfo description="100" name="HP Cost" />
-      </ExtraTooltipData>
-      <Usable />
-      <BagType>8</BagType>
-      <MpCost>0</MpCost>
-      <OnEnemyHitActivate ignoreOnTooltip="true" proc="1" cooldown="0" effect="Hex" duration="3">ApplyCondition</OnEnemyHitActivate>
-      <Activate radius="4.5" baseDamage="500" stackDamage="10" stackMultiplier="0.01" scalingStat="MAXHP" statModScalingMin="700" statModBaseDamage="1" statModStackDamage="0.01" statModRadius="0">DetonateHex</Activate>
-      <Activate ignoreOnTooltip="true" radius="3.5" color="0xa10020" wisMin="50">EffectBlast</Activate>
-      <Activate ignoreOnTooltip="true" radius="2.5" color="0x000000" collapseEffect="true" wisMin="50">EffectBlast</Activate>
-      <OnPlayerAbilityActivate proc="1" color="-1" hpCost="100" hpRequired="1">ObjectToss</OnPlayerAbilityActivate>
-      <OnDetonateHexActivate duration="5" mult="0.93" type="self" ignoreOnTooltip="true" minHex="1" maxHex="24" proc="1" cooldown="0.4">DamageMultAura</OnDetonateHexActivate>
-      <OnDetonateHexActivate duration="5" mult="0.86" type="self" ignoreOnTooltip="true" minHex="25" maxHex="49" proc="1" cooldown="0.4">DamageMultAura</OnDetonateHexActivate>
-      <OnDetonateHexActivate duration="5" mult="0.79" type="self" ignoreOnTooltip="true" minHex="50" maxHex="74" proc="1" cooldown="0.4">DamageMultAura</OnDetonateHexActivate>
-      <OnDetonateHexActivate duration="5" mult="0.72" type="self" ignoreOnTooltip="true" minHex="75" maxHex="99" proc="1" cooldown="0.4">DamageMultAura</OnDetonateHexActivate>
-      <OnDetonateHexActivate duration="5" mult="0.65" type="self" ignoreOnTooltip="true" minHex="100" maxHex="100" proc="1" cooldown="0.4">DamageMultAura</OnDetonateHexActivate>
-      <XPBonus>6</XPBonus>
-      <Labels>EQUIPMENT,ABILITY,ORB,UT,TAB_UT,POWERTIER_A,XPBONUS,COOLDOWN,STATMOD</Labels>
-      </Object>
+  <!--@exalt Object id="Teratoma" type="0xbefa" from="equip_design" sha="a49849ea" -->
   <!--@exalt Object id="Trick Scepter ADMIN" type="0xc184" from="equip" sha="5e1769dd" -->
   <!--@exalt Object id="Kogbold Cower Shield" type="0xc21a" from="equip" sha="e4d4ff4e" -->
   <!--@exalt Object id="Cower Shield Shots" type="0xc21b" from="equip" sha="9e3573dd" -->
@@ -1238,35 +1069,7 @@
   <!--@exalt Object id="Hydroflow Cloak" type="0xD670" from="equip" sha="7b8fd50d" -->
   <!--@exalt Object id="Hydroflow Cloak Proc" type="0xD672" from="equip" sha="faf923c6" -->
   <!--@exalt Object id="Hydroflow Quiver" type="0xD673" from="equip" sha="2d478ceb" -->
-  <Object type="0xD675" id="Hydroflow Spell">
-      <Class>Equipment</Class>
-      <Item />
-      <Texture xOffset="0" yOffset="2">
-        <File>exaltLofiObj6</File>
-        <Index>773</Index>
-      </Texture>
-      <SlotType>11</SlotType>
-      <Description>An unorthodox scroll that calls forth a surge of extreme pressure water slicing clean through foes.</Description>
-      <Sound>spell/magic_nova</Sound>
-      <Projectile>
-        <ObjectId>Hydroflow Spell Bolt</ObjectId>
-        <Speed>160</Speed>
-        <MinDamage>95</MinDamage>
-        <MaxDamage>200</MaxDamage>
-        <LifetimeMS>1000</LifetimeMS>
-      </Projectile>
-      <ActivateOnEquip stat="WIS" amount="6">IncrementStat</ActivateOnEquip>
-      <ActivateOnEquip stat="MAXHP" amount="20">IncrementStat</ActivateOnEquip>
-      <ActivateOnEquip stat="MAXMP" amount="20">IncrementStat</ActivateOnEquip>
-      <Usable />
-      <BagType>4</BagType>
-      <MpCost>80</MpCost>
-      <Activate numShots="16" scalingStat="WIS" statModScalingMin="42" statModDamage="2" statModNumShots="0.0667">BulletNova</Activate>
-      <MaxProjSpawnDist>13</MaxProjSpawnDist>
-      <Soulbound />
-      <XPBonus>6</XPBonus>
-      <Labels>EQUIPMENT,ABILITY,SPELL,UT,RESKIN,T6,T6_ABILITY,MPCOST,XPBONUS,HYDROFLOW</Labels>
-      </Object>
+  <!--@exalt Object id="Hydroflow Spell" type="0xD675" from="equip" sha="6f96f157" -->
   <Object type="0xD677" id="Hydroflow Tome">
       <Class>Equipment</Class>
       <Item />
@@ -1288,7 +1091,7 @@
       <BagType>4</BagType>
       <XPBonus>6</XPBonus>
       <Soulbound />
-      <Labels>EQUIPMENT,ABILITY,TOME,UT,RESKIN,T6,T6_ABILITY,MPCOST,XPBONUS,APPLY_STAT_EFF,HYDROFLOW</Labels>
+      <Labels>EQUIPMENT,ABILITY,TOME,UT,RESKIN,T6,T6_ABILITY,MPCOST,XPBONUS,APPLY_STAT_EFF,HYDROFLOW,STATMOD</Labels>
       </Object>
   <!--@exalt Object id="Hydroflow Helm" type="0xD678" from="equip" sha="1749cd8a" -->
   <!--@exalt Object id="Hydroflow Shield" type="0xD679" from="equip" sha="b7c8ba69" -->
@@ -1356,4 +1159,4 @@
   <!--@exalt Object id="Cloak of the Planewalker Shiny" type="0xffeb" from="equip" sha="5608df0c" -->
   <!--@exalt Object id="Tome of Purification Shiny" type="0xffee" from="equip" sha="72d6450a" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

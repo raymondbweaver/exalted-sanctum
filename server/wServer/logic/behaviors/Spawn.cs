@@ -82,7 +82,7 @@ namespace wServer.logic.behaviors
             }
         }
 
-        private class SpawnState
+        private sealed class SpawnState
         {
             public int CurrentNumber;
             public int RemainingTime;
@@ -90,4 +90,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

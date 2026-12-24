@@ -22,7 +22,7 @@ namespace wServer.networking
         Disconnected
     }
 
-    public sealed class Client : IDisposable
+    public sealed partial class Client : IDisposable
     {
         private static readonly ILog log = LogManager.GetLogger(typeof(Client));
 
@@ -38,7 +38,7 @@ namespace wServer.networking
         internal World EntryWorld()
         {
             var seen = targetInstance as realm.worlds.Nexus;
-            return seen != null && seen.Retired && seen.Manager != null ? seen : Manager.Worlds[targetWorld];
+            return seen != null && seen.Retired && seen.Manager != null ? seen : Manager.GetWorld(targetWorld);
         }
         volatile bool reconnected;
 
@@ -55,8 +55,6 @@ namespace wServer.networking
         internal bool CharacterReserved;
         internal bool AccountUnlockQueued;
         internal System.Net.IPAddress CountedAddress;
-
-        internal bool SavesClosed { get { return disconnecting == 1 || Stage == ProtocalStage.Disconnected || AccountUnlockQueued; } }
 
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<int, int> releasesPending = new System.Collections.Concurrent.ConcurrentDictionary<int, int>();
         internal static bool ReleasePending(int accountId) { int n; return releasesPending.TryGetValue(accountId, out n) && n > 0; }
@@ -123,8 +121,8 @@ namespace wServer.networking
 
         public void SendPacket(Packet pkt, Action callback = null)
         {
-            if (pkt is GotoPacket) GotoSent((GotoPacket)pkt);
-            if (pkt is AOEPacket) Player?.AoeSent((AOEPacket)pkt);
+            if (pkt is GotoPacket go) GotoSent(go);
+            if (pkt is AOEPacket aoe) Player?.AoeSent(aoe);
             handler?.SendPacket(pkt, callback);
         }
 
@@ -134,8 +132,8 @@ namespace wServer.networking
             var list = pkts as ICollection<Packet> ?? new List<Packet>(pkts);
             foreach (var p in list)
             {
-                if (p is GotoPacket) GotoSent((GotoPacket)p);
-                if (p is AOEPacket) Player?.AoeSent((AOEPacket)p);
+                if (p is GotoPacket go) GotoSent(go);
+                if (p is AOEPacket aoe) Player?.AoeSent(aoe);
             }
             handler.SendPackets(list);
         }
@@ -311,10 +309,23 @@ namespace wServer.networking
             loginWaiting = true;
             Manager.Logic.AddPromptAction(t =>
             {
-                World now;
-                if (Manager.Worlds.TryGetValue(target.Id, out now) && now == target) EnterNow(target, true);
-                else target.Timers.Add(new WorldTimer(0, (w, tt) => EnterNow(target, false)));
+                if (target != null && Manager.GetWorld(target.Id) == target) EnterNow(target, true);
+                else if (target is realm.worlds.Nexus && target.Manager != null) target.Timers.Add(new WorldTimer(0, (w, tt) => EnterNow(target, false)));
+                else WorldGone();
             });
+        }
+
+        private bool MakePlayer()
+        {
+            try { Player = new Player(this); return true; }
+            catch (Exception e)
+            {
+                log.Error("The character of " + Describe() + " could not be made", e);
+                LastFailure = "Failed to load character.";
+                SendPacket(new svrPackets.FailurePacket { Message = LastFailure });
+                Disconnect("entering refused: the character could not be made (" + e.GetType().Name + ")");
+                return false;
+            }
         }
 
         private void EnterNow(World target, bool firstUpdate)
@@ -330,9 +341,9 @@ namespace wServer.networking
             {
                 lock (stageLock)
                 {
-                    if (Stage != ProtocalStage.Disconnected)
+                    if (Stage != ProtocalStage.Disconnected && MakePlayer())
                     {
-                        int id = target.EnterWorld(Player = new Player(this));
+                        int id = target.EnterWorld(Player);
                         Entry.Entered();
                         SendPacket(new CreateSuccessPacket { CharacterID = Character.CharacterId, ObjectID = id });
                         SendPacket(new MissionProgressPacket { Text = "pool/#" });
@@ -349,18 +360,6 @@ namespace wServer.networking
                 loginWaiting = false;
                 ReleaseHeldPackets();
             });
-        }
-
-        internal static bool WhileBothOpen(Client a, Client b, Action change)
-        {
-            Client first = a.ConnId < b.ConnId ? a : b, second = first == a ? b : a;
-            lock (first.stageLock)
-                lock (second.stageLock)
-                {
-                    if (a.SavesClosed || b.SavesClosed) return false;
-                    change();
-                    return true;
-                }
         }
 
         private int afterReconnect;
@@ -397,7 +396,11 @@ namespace wServer.networking
                 if (!PacketHandlers.Handlers.TryGetValue(pkt.ID, out handler))
                     RepeatedErrors.Error(log, "unhandled packet " + pkt.ID, "Unhandled packet " + pkt.ID + " from " + Describe(), null);
                 else
-                    handler.Handle(this, (ClientPacket)pkt);
+                {
+                    handling = this;
+                    try { handler.Handle(this, (ClientPacket)pkt); }
+                    finally { handling = null; }
+                }
             }
             catch (Exception e)
             {
@@ -412,17 +415,23 @@ namespace wServer.networking
             TransportLimits.ReleaseAddress(CountedAddress);
             try
             {
+                bool ends;
                 lock (stageLock)
                 {
                     if (Stage == ProtocalStage.Disconnected) return;
                     log.InfoFormat("Disconnect {0} [{1}]: {2}{3}", Describe(), Stage,
                         reason ?? "server closed it at " + System.IO.Path.GetFileName(file) + ":" + line,
                         LastFailure == null ? "" : " (sent failure '" + LastFailure + "')");
-                    Save(true);
+                    ends = Account != null;
+                    if (ends)
+                    {
+                        releaseAtEnd = Player != null || CharacterReserved;
+                        Interlocked.Increment(ref sessionsEnding);
+                        if (releaseAtEnd) CountRelease();
+                    }
                     Stage = ProtocalStage.Disconnected;
                 }
-                if (Account != null)
-                    DisconnectFromRealm();
+                if (ends) QueueEndSession();
 
                 if ((LastFailure != null || redirected) && handler != null)
                     handler.CloseAfterSends(FailureCloseWaitMs);
@@ -439,150 +448,14 @@ namespace wServer.networking
             }
         }
 
-        public void Save(bool releaseAccount = false)
-        {
-            if (!releaseAccount && (Stage == ProtocalStage.Disconnected || disconnecting == 1)) return;
-            if (!releaseAccount && AccountUnlockQueued) return;
-            if (releaseAccount && AccountUnlockQueued) return;
-            try
-            {
-                if (Player != null)
-                    Player.SaveToCharacter();
-                var acc = Account;
-                var snapshot = Character == null ? null : Character.Snapshot();
-                bool save = Player != null && snapshot != null && Player.Owner != null && acc != null;
-                bool unlock = releaseAccount && (Player != null || CharacterReserved) && acc != null;
-                if (unlock) AccountUnlockQueued = true;
-                if (!save && !unlock) return;
-                if (save && log.IsDebugEnabled) log.Debug("Save queued for " + Describe());
-                Action<Exception> done = error =>
-                {
-                    if (error != null) SaveFailed(error, save, unlock);
-                    else if (save) saveFailed = false;
-                };
-                if (save && !unlock)
-                {
-                    DataHandler?.EnqueueFoldable(snapshot, (db, fold) => db.SaveCharacter(acc, (Char)fold.Take()), "Client.cs Save", 0, done);
-                    return;
-                }
-                var queue = DataHandler;
-                if (queue == null) return;
-                if (unlock) releasesPending.AddOrUpdate(acc.AccountId, 1, (k, n) => n + 1);
-                queue.Enqueue(db =>
-                {
-                    if (save) db.SaveCharacter(acc, snapshot);
-                    if (unlock) db.UnlockAccount(acc);
-                }, "Client.cs Save", 0, error =>
-                {
-                    if (unlock) releasesPending.AddOrUpdate(acc.AccountId, 0, (k, n) => n - 1);
-                    done(error);
-                });
-            }
-            catch (Exception e)
-            {
-                log.Error("Save failed for " + Describe(), e);
-            }
-        }
-
-        internal void SaveWithPet(PetRecord pet)
-        {
-            if (SavesClosed) return;
-            if (Player == null || Player.Owner == null || Character == null || Account == null)
-            {
-                QueueDatabaseOperation(db => db.SavePet(pet));
-                return;
-            }
-            Player.SaveToCharacter();
-            var acc = Account;
-            var snapshot = Character.Snapshot();
-            DataHandler?.Enqueue(db => db.SaveCharacterAndPet(acc, snapshot, pet), "Client.cs SaveWithPet", 0,
-                error => { if (error != null) SaveFailed(error, true, false); else saveFailed = false; });
-        }
-
-        private volatile bool saveFailed;
-
-        private void SaveFailed(Exception error, bool save, bool unlock)
-        {
-            saveFailed = true;
-            bool uncertain = error is UncertainWriteException;
-            log.ErrorFormat("Save failed for {0}: {1}{2}{3}", Describe(),
-                !save ? "the account unlock failed" : uncertain ? "it may or may not have been written (the COMMIT failed)" : "nothing was written",
-                unlock ? "; the account stays locked until 300 s after its last heartbeat" : "",
-                " (" + error.GetType().Name + ": " + error.Message + ")");
-            if (!save) return;
-            Manager.Logic.AddPendingAction(t => Player?.SendError(unlock
-                ? "Your character could not be saved. Log in again in a few minutes; your last saved progress is kept."
-                : "Your character could not be saved just now. Keep playing; it is saved again shortly."));
-        }
-
-        private void DisconnectFromRealm()
-        {
-            Manager.Logic.AddPendingAction(t =>
-            {
-                if (reconnected)
-                    return;
-                if (Player != null)
-                {
-                    if (Player.Party != null)
-                    {
-                        Player.Party.Leave(Player);
-                    }
-                    Player.SaveToCharacter();
-                }
-                Manager.Disconnect(this);
-            }, PendingPriority.Destruction);
-        }
-
-        public void Reconnect(ReconnectPacket pkt, [CallerFilePath] string file = "", [CallerMemberName] string member = "")
-        {
-            int handoff = Manager.Drain.HandoffPort;
-            if (handoff > 0 && pkt.GameId < 0) pkt.Port = handoff;
-            bool crossing = pkt.Port > 0 && pkt.Port != Program.Port;
-            log.InfoFormat("Reconnect {0} -> {1}({2}){5}, sent by {3}.{4}", Describe(), pkt.Name, pkt.GameId,
-                System.IO.Path.GetFileNameWithoutExtension(file), member, crossing ? " on the partner slot, port " + pkt.Port : "");
-            Player?.ApplyConditionEffect(new ConditionEffect
-            {
-                DurationMS = -1,
-                Effect = ConditionEffectIndex.Invincible
-            });
-            Manager.Logic.AddPromptAction(t =>
-            {
-                reconnected = true;
-                if (Player != null)
-                {
-                    if (Player.Party != null && Player.Party.Leader != Player)
-                        Player.Party.Members.Remove(Player);
-                    Player.SaveToCharacter();
-                    (Player.Owner as realm.worlds.Vault)?.SaveChangedRows(this);
-                }
-                Save(true);
-                var acc = Account;
-                Manager.Unregister(this);
-                QueueAfterDatabaseWork(() =>
-                {
-                    if (saveFailed)
-                    {
-                        LastFailure = "Your character could not be saved. Log in again in a few minutes.";
-                        SendPacket(new svrPackets.FailurePacket { Message = LastFailure });
-                        Disconnect("world change to " + pkt.Name + " stopped: the character save failed");
-                        return;
-                    }
-                    if (acc != null && !crossing)
-                    {
-                        Manager.TransferTimes[acc.AccountId] = Environment.TickCount;
-                        Manager.Destinations[acc.AccountId] = pkt.GameId;
-                    }
-                    SendPacket(pkt);
-                });
-            });
-        }
-
         public void Redirect(ReconnectPacket pkt, string why)
         {
             redirected = true;
             SendPacket(pkt);
             Disconnect(why);
         }
+
+        internal bool FailureSent { get { var h = handler; return h == null || h.Closed; } }
 
         public void Dispose()
         {
@@ -597,4 +470,4 @@ namespace wServer.networking
 
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

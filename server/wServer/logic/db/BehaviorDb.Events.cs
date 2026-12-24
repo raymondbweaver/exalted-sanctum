@@ -360,7 +360,8 @@ namespace wServer.logic
             .Init("New Lord of the Lost Lands",
                 new State(
                     new SpawnOnDeath("Ice Citadel Portal", 1),
-                    new HpLessTransition(0.15, "IMDONELIKESOOOODONE!"),
+                    new HpLessOnceTransition(0.02, "IMDONELIKESOOOODONE!"),
+                    new HpLessOnceTransition(0.4, "AsIHaveFelt"),
                     new State("timetogeticey",
                         new PlayerWithinTransition(8, "startupandfireup")
                         ),
@@ -377,7 +378,7 @@ namespace wServer.logic
                         ),
                     new State("GatherUp",
                         new SetAltTexture(3),
-                        new Taunt("GATHERING POWER!"),
+                        new Taunt("Gathering power!") { BubbleTime = 4 },
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new Shoot(8.4, count: 6, shootAngle: 60, projectileIndex: 1, coolDown: 4550),
                         new Shoot(8.4, count: 6, shootAngle: 60, predictive: 2, projectileIndex: 1, coolDown: 2700),
@@ -408,12 +409,19 @@ namespace wServer.logic
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new EntityNotExistsTransition("New Protection Crystal", 9999, "startupandfireup")
                         ),
+                    new State("AsIHaveFelt",
+                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                        new Taunt("You will feel as I have felt!") { BubbleTime = 3 },
+                        new Taunt("You will know what it means to be truly lost!") { BubbleTime = 3 },
+                        new ChangeSize(-2, 120),
+                        new TimedTransition(6000, "startupandfireup")
+                        ),
                     new State("IMDONELIKESOOOODONE!",
-                        new Taunt("NOOOOOOOOOOOOOOO!"),
+                        new Taunt("NOOOOO!") { BubbleTime = 4 },
                         new SetAltTexture(3),
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable, true),
                         new Flash(0xFF0000, 0.2, 3),
-                        new TimedTransition(4250, "dead")
+                        new TimedTransition(4000, "dead")
                         ),
                     new State("dead",
                         new Shoot(8.4, count: 6, shootAngle: 60, projectileIndex: 1),
@@ -739,4 +747,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

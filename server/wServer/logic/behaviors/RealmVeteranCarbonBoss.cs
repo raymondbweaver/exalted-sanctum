@@ -14,7 +14,7 @@ namespace wServer.logic.behaviors
         private readonly int count, projectileIndex, coolDownOffset;
         private readonly Cooldown coolDown;
 
-        private class S { public int Cool; public float X, Y; public double Heading; }
+        private sealed class S { public int Cool; public float X, Y; public double Heading; }
 
         public ShootAlongHeading(double radius, int count, double gap, int projectileIndex, double angleOffset, Cooldown coolDown, int coolDownOffset = 0)
         {
@@ -63,7 +63,7 @@ namespace wServer.logic.behaviors
         private readonly double radius;
         private readonly int fast, slow, coolDownMs;
 
-        private class S { public int Cool; public double Angle; }
+        private sealed class S { public int Cool; public double Angle; }
 
         public SoldierBolts(string soldier, double radius, int fast, int slow, int coolDownMs)
         {
@@ -121,4 +121,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

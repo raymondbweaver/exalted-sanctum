@@ -15,6 +15,7 @@ editorMapsFolder:editor
 infestedCastle:true
 keyStars:
 perfLog:false
+perfMinute:false
 warmup:true
 tls:false
 certificate:

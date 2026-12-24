@@ -72,7 +72,7 @@ namespace wServer.realm.entities
             float dt = time.thisTickTimes / 1000f;
             if (Following != null)
             {
-                bool moved = Charge(dt, time.thisTickTimes) || Follow(dt);
+                bool moved = Charge(time.thisTickTimes) || Follow(dt);
                 TickAbilities(time, moved);
             }
             else Wander(dt, time.thisTickTimes);
@@ -132,4 +132,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -7,6 +7,7 @@
   <Object type="0x1fee" id="FR Boss">
       <DisplayId>Permafrost Lord</DisplayId>
       <Enemy />
+      <Encounter terrain="EternalFrost" aliveMax="1" />
       <Class>Character</Class>
       <AnimatedTexture>
         <File>d3Chars16x16rEmbed</File>
@@ -145,4 +146,4 @@
     <Labels>ENEMY,MINION</Labels>
   </Object>
 </Objects>
-<!-- Last modified by raymond at 2:02 AM EST December 21st, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

@@ -594,7 +594,7 @@
     </Projectile>
   </Object>
   <Object type="0x0da4" id="Lair Reaper">
-    <Group>Lair Reapers</Group>
+    <Group>Lair Vampires</Group>
     <Enemy />
     <Labels>ENEMY,MINION,UNDEAD,MINION_WEAK,UDLBASELOW</Labels>
     <Class>Character</Class>
@@ -919,4 +919,4 @@
     </Projectile>
   </Object>
 </Objects>
-<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

@@ -59,7 +59,7 @@ namespace wServer.realm.commands
 
         private static bool Rolls(Player player, string args)
         {
-            int n = 1000, sp = args.LastIndexOf(' ');
+            int n, sp = args.LastIndexOf(' ');
             if (sp > 0 && int.TryParse(args.Substring(sp + 1), out n)) args = args.Substring(0, sp).Trim();
             else n = 1000;
             n = Math.Max(1, Math.Min(n, 5000));
@@ -98,4 +98,4 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

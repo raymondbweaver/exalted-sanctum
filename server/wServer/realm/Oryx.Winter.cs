@@ -25,7 +25,8 @@ namespace wServer.realm
 
         private static IEnumerable<Encounter> WinterEncounters(List<Encounter> all)
         {
-            foreach (string name in new[] { "New Pentaract", "New Hermit God", "New Ghost Ship", "New LOD Rock Dragon Head" })
+            foreach (string name in new[] { "New Pentaract", "New Hermit God", "New Ghost Ship", "New LOD Rock Dragon Head",
+                "New Cube God", "New Skull Shrine", "New Grand Sphinx" })
             {
                 Encounter own = all.Find(e => e.Name == name);
                 if (own == null) continue;
@@ -95,4 +96,4 @@ namespace wServer.realm
         };
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

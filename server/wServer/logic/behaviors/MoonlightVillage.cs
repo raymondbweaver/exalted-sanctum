@@ -17,13 +17,18 @@ namespace wServer.logic.behaviors
             return host.Owner as MoonlightVillage;
         }
 
-        public static void Say(Entity host, string name, string text)
+        public static void Say(Entity host, string name, string text, int bubble = 5)
         {
             if (host == null || host.Owner == null) return;
             host.Owner.BroadcastPacket(new TextPacket
             {
-                Name = "#" + name, ObjectId = host.Id, Stars = -1, BubbleTime = 5, Recipient = "", Text = text, CleanText = ""
+                Name = "#" + name, ObjectId = host.Id, Stars = -1, BubbleTime = (byte)bubble, Recipient = "", Text = text, CleanText = ""
             }, null);
+        }
+
+        public static bool Heard(Entity host)
+        {
+            return host != null && host.StateStorage.Remove(MvHeard.Key);
         }
 
         public static void Volley(Entity host, RealmTime time, int id, int count, double gap, double first, Position? from = null)
@@ -172,6 +177,7 @@ namespace wServer.logic.behaviors
         private sealed class Tut
         {
             public int T, PartT, Part, Phase;
+            public int FollowAt = 8800;
             public bool Started;
             public Entity Umi, Lantern;
             public readonly List<Entity> Helpers = new List<Entity>();
@@ -211,11 +217,17 @@ namespace wServer.logic.behaviors
                     Line(s, 1, 1800, "Uoh!");
                     if (s.T >= 2000 && s.Umi != null && s.Umi.PresentationStyle == "VillagerSleep") s.Umi.SetPresentationStyle("Villager", time);
                     Line(s, 2, 3400, "Uhh, hi! I fell asleep, sorry! You're here for the festival, right?");
-                    Line(s, 3, 8800, "Follow me and I'll show you the way!");
-                    if (s.T >= 9200) { WalkTo(s, UmiX[0], UmiY); s.Phase = 1; }
+                    if (Mv.Heard(s.Umi) && s.Said.Contains(2) && !s.Said.Contains(3) && !s.Said.Contains(4))
+                    {
+                        s.Said.Add(4);
+                        s.FollowAt = s.T + 3000;
+                        Mv.Say(s.Umi, Umi, "I knew it! You don't really look like spirits though...");
+                    }
+                    Line(s, 3, s.FollowAt, "Follow me and I'll show you the way!");
+                    if (s.T >= s.FollowAt + 400) { WalkTo(s, UmiX[0], UmiY); s.Phase = 1; }
                     break;
                 case 1:
-                    if (s.T >= 16500) StartPart(host, w, s, time, 1);
+                    if (s.T >= s.FollowAt + 6300) StartPart(host, w, s, time, 1);
                     break;
                 case 2:
                     RunPart(host, w, s, time, ms);
@@ -224,7 +236,14 @@ namespace wServer.logic.behaviors
                     s.PartT += ms;
                     if (s.Part == 3)
                     {
+                        if (!s.Said.Contains(30)) Mv.Heard(s.Umi);
                         Line(s, 30, s.PartT >= 200 ? 0 : int.MaxValue, "Hey, are you new to the festival?");
+                        if (s.Said.Contains(30) && Mv.Heard(s.Umi))
+                        {
+                            Mv.Say(s.Umi, Umi, "Use this if you'd like a more relaxed festival experience. Good luck!");
+                            s.Phase = 4;
+                            break;
+                        }
                         Line(s, 31, s.PartT >= 5200 ? 0 : int.MaxValue, "If not, it looks like the festival is just about to start. Go on up ahead and have fun!");
                         if (s.PartT >= 5200) s.Phase = 4;
                     }
@@ -284,8 +303,7 @@ namespace wServer.logic.behaviors
             s.PartT += ms;
             int part = s.Part;
             float lx = LanternX[part - 1], ly = LanternY;
-            double secs = s.PartT / 1000.0;
-            if (part == 1) { Line(s, 10, 16700, "Oh! It looks like the spirits are reacting to your energy. If you walk up to the lanterns, I think something good will happen!"); Line(s, 11, 23700, "Try walking next to this lantern!"); }
+            if (part == 1) { LinePart(s, 10, 1600, "Oh! It looks like the spirits are reacting to your energy. If you walk up to the lanterns, I think something good will happen!"); LinePart(s, 11, 8650, "Try walking next to this lantern!"); }
             if (part == 2) { LinePart(s, 20, 1600, "The spirits sure are lively tonight!"); LinePart(s, 21, 6600, "The closer you are in range of the lantern, the faster it lights up."); }
             if (part == 3) { LinePart(s, 22, 1600, "Look even the lantern is up and moving now!"); LinePart(s, 23, 6600, "The lantern's energy will tend to your wounds, don't be shy!"); }
 
@@ -630,7 +648,7 @@ namespace wServer.logic.behaviors
         private const float CX = MoonlightVillage.CentreX, CY = MoonlightVillage.CentreY;
         private Mv.Every streams, walls, stations, pulse, beatsLine, beatsCross, runners;
         private Entity wheel4, wheel2, anchor, pulser;
-        private double anchorDeg, anchorFrom, station0;
+        private double anchorFrom, station0;
         private int anchorDir, sinceWall;
 
         private const int SweepFrom = 1000;
@@ -659,10 +677,10 @@ namespace wServer.logic.behaviors
             wheel4 = Helper("MV Pattern Helper 4", CX, CY);
             wheel2 = null;
             pulser = Helper("MV Pattern Helper D", CX, CY);
-            anchorDeg = anchorFrom = Mv.Random(0, 360);
+            anchorFrom = Mv.Random(0, 360);
             anchorDir = 0;
             sinceWall = 0;
-            var a = Mv.Around(CX, CY, 3, anchorDeg);
+            var a = Mv.Around(CX, CY, 3, anchorFrom);
             anchor = Helper("MV Pattern Helper 1", a.X, a.Y);
             station0 = Mv.Random(0, 360);
             sweepX.Clear(); sweepY.Clear();
@@ -729,7 +747,7 @@ namespace wServer.logic.behaviors
         private void Drift()
         {
             int steps = sinceWall < 1400 ? 0 : Math.Min(8, (sinceWall - 1400) / 200 + 1);
-            anchorDeg = anchorFrom + anchorDir * 23 * steps / 8.0;
+            double anchorDeg = anchorFrom + anchorDir * 23 * steps / 8.0;
             Mv.Place(anchor, Mv.Around(CX, CY, 3, anchorDeg));
         }
 
@@ -902,7 +920,7 @@ namespace wServer.logic.behaviors
             public MvPhase Phase;
             public bool Finale;
             public int StagesSent;
-            public double Progress, Charge, StepSum;
+            public double Charge, StepSum;
             public int LastHP, LastMaxHP, LanternMs, StepTicks, Steps;
             public readonly HashSet<int> Said = new HashSet<int>();
             public Mv.Every Fog, Aura;
@@ -915,6 +933,8 @@ namespace wServer.logic.behaviors
             public readonly List<Wisp> Wisps = new List<Wisp>();
             public readonly Dictionary<Entity, Position> Homes = new Dictionary<Entity, Position>();
             public bool Walking;
+            public readonly HashSet<string> Talked = new HashSet<string>(), Answered = new HashSet<string>();
+            public bool UmiTalked;
             public bool Skip;
         }
 
@@ -1011,7 +1031,7 @@ namespace wServer.logic.behaviors
             d.Stage = 1;
             d.StageT = 0;
             w.Stage = "intro";
-            if (w.StartAt == "end") { Gather(host, w, d, time); Finish(host, w, d, time); }
+            if (w.StartAt == "end" || w.StartAt == "fish") { Gather(host, w, d, time); Finish(host, w, d, time); }
         }
 
         private void Intro(Entity host, MoonlightVillage w, Dance d, RealmTime time)
@@ -1145,7 +1165,7 @@ namespace wServer.logic.behaviors
                 d.Phases.Add(damage[i % damage.Count]);
                 d.Phases.Add(lantern[i % lantern.Count]);
             }
-            if (d.DancerIndex == d.Order.Count - 1) d.Phases.Add(Finale(id, lantern));
+            if (d.DancerIndex == d.Order.Count - 1) d.Phases.Add(Finale(id));
             d.PhaseIndex = 0;
             string line = OpeningLine(d, id);
             if (line != null) Say(d, id, line);
@@ -1163,11 +1183,9 @@ namespace wServer.logic.behaviors
             return planned.Concat(all.Where(p => !planned.Contains(p))).ToList();
         }
 
-        private static MvPhase Finale(string id, List<MvPhase> lantern)
+        private static MvPhase Finale(string id)
         {
-            var last = id == "MV Sage Genji" ? MvDances.TearsInTheRain() : id == "MV Drummer Kaguya" ? MvDances.LightWithinTheStorm()
-                : MvDances.Lantern(id).Select(f => f()).First(p => p.Title == lantern[0].Title);
-            if (id == "MV Dancer Miko") last.Title = "Finale";
+            var last = id == "MV Sage Genji" ? MvDances.TearsInTheRain() : id == "MV Drummer Kaguya" ? MvDances.LightWithinTheStorm() : new MikoPetalsCarriedByTheWind();
             last.AllAuras = true;
             return last;
         }
@@ -1179,10 +1197,12 @@ namespace wServer.logic.behaviors
                 return "Our guests seem weary of the troubles behind them. Perhaps a display of natural elegance shall entertain them?";
             if (id == "MV Sage Genji" && d.DancerIndex == 0)
                 return "What more could we ask from a brave audience willing to perform alongside us? Let us begin!";
+            if (id == "MV Drummer Kaguya" && d.DancerIndex == 0) return "Let me start! I'll show these guests a thundering open act!";
             if (d.DancerIndex == 2)
             {
                 if (id == "MV Drummer Kaguya") return "Watching the others before me has revitalized my soul. I will give it my all for the spirits here tonight!";
                 if (id == "MV Sage Genji") return "The other dancers have paved the way to this final part of the festival. I will give it my all for the spirits here tonight!";
+                if (id == "MV Dancer Miko") return "I am honored to be the final dancer. May my dance please the spirits that have gathered here tonight.";
             }
             if (d.DancerIndex == 1 && before == "MV Dancer Miko")
             {
@@ -1192,6 +1212,12 @@ namespace wServer.logic.behaviors
             }
             if (d.DancerIndex == 1 && before == "MV Sage Genji" && id == "MV Dancer Miko")
                 return "Genji has been honing his dance over time, but so have I!";
+            if (d.DancerIndex == 1 && before == "MV Drummer Kaguya" && id == "MV Dancer Miko")
+                return Interregnum.Rand.Next(2) == 0 ? "Kaguya has been honing her dance over time, but so have I!" : "Were you captivated by Kaguya's drum performance? I hope mine will prove adequate.";
+            if (d.DancerIndex == 1 && before == "MV Drummer Kaguya" && id == "MV Sage Genji")
+                return "Were you captivated by Kaguya's performance? I shall further aim to enhance the festival's atmosphere.";
+            if (d.DancerIndex == 1 && before == "MV Sage Genji" && id == "MV Drummer Kaguya")
+                return Interregnum.Rand.Next(2) == 0 ? "Did you enjoy Genji's performance? I shall get you up and moving with mine!" : "If you were moved by Genji's dance then you will be in awe of mine!";
             return null;
         }
 
@@ -1210,7 +1236,7 @@ namespace wServer.logic.behaviors
             ph.Bind(d.C);
             d.C.PhaseT = 0;
             d.Steps = 0;
-            d.Progress = d.Charge = d.StepSum = 0;
+            d.Charge = d.StepSum = 0;
             d.LanternMs = d.StepTicks = 0;
             d.Skip = false;
             var dancer = d.C.Dancer as Enemy;
@@ -1244,6 +1270,7 @@ namespace wServer.logic.behaviors
             {
                 if (id == "MV Sage Genji") Say(d, id, "Your tenacity is admirable. I will honour you with my own fervour!");
                 if (id == "MV Drummer Kaguya") Say(d, id, "You have done well to reach this point, now show me what you've got!");
+                if (id == "MV Dancer Miko") Say(d, id, "You have my praise for making it this far.");
             }
             if (ph.Lantern && d.DancerIndex == 1 && lanternIndex == 2)
             {
@@ -1480,6 +1507,46 @@ namespace wServer.logic.behaviors
                     kv.Key.SetPresentationStyle("Idle", time);
                     d.Homes.Remove(kv.Key);
                 }
+            Talk(d);
+        }
+
+        private const double TalkRange = 6.4;
+        private const string UmiName = "Village Girl Umi";
+        private static readonly Dictionary<string, string[]> Talks = new Dictionary<string, string[]>
+        {
+            { "MV Dancer Miko", new[] { "Your form and attention to our dance has piqued my interest. It would be a pleasure for us to exchange some words.", null } },
+            { "MV Drummer Kaguya", new[] { "A festival as lively as this really puts me in the mood for talking. Whaddya say?",
+                "That energy... that lust for battle! How do such little people like you hold so much vigor? I look forward to our rematch!" } },
+            { "MV Sage Genji", new[] { "Good evening, young spirits. Would you like to talk?",
+                "I once was a warrior monk, who trained in the northern mountains. I spoke out against evil and immoral acts in the castle up high, only to be silenced by a man I trusted to listen." } }
+        };
+
+        private void Talk(Dance d)
+        {
+            foreach (var kv in d.Cast)
+            {
+                var e = kv.Value;
+                if (e.Owner == null || d.Homes.ContainsKey(e) || d.Answered.Contains(kv.Key)) continue;
+                bool yes = Mv.Heard(e);
+                if (!d.Talked.Contains(kv.Key))
+                {
+                    if (Mv.NearestPlayer(e, TalkRange) == null) continue;
+                    d.Talked.Add(kv.Key);
+                    Mv.Say(e, Name(kv.Key), Talks[kv.Key][0]);
+                }
+                else if (yes && Talks[kv.Key][1] != null)
+                {
+                    d.Answered.Add(kv.Key);
+                    Mv.Say(e, Name(kv.Key), Talks[kv.Key][1], 10);
+                }
+            }
+            var umi = Mv.World(d.C.Host)?.Find("MV Kitsune Umi");
+            if (umi == null || Mv.World(umi).Fishing.Stage != "" || d.UmiTalked || Mv.NearestPlayer(umi, TalkRange) == null) return;
+            d.UmiTalked = true;
+            Mv.Say(umi, UmiName, "I saw how you did out there! Usually people just die and go all grumpy into the spirit realm. But you didn't! Congratulations!");
+            d.C.After(6000, () => Mv.Say(umi, UmiName, "How did you find tonight's performance? It looked extremely fun, I couldn't help cheering you on!"));
+            d.C.After(11000, () => Mv.Say(umi, UmiName, "Did you have a favourite dancer?"));
+            d.C.After(26000, () => Mv.Say(umi, UmiName, "Well, I best not hold you up here. Go on and enjoy tonight's festival!"));
         }
 
         private void EndFog(MoonlightVillage w, Dance d)
@@ -1618,8 +1685,20 @@ namespace wServer.logic.behaviors
                 d.Homes[e] = homes[k];
                 homes.RemoveAt(k);
             }
+            var umi = w.Find("MV Kitsune Umi");
+            if (umi != null && (w.StartAt == "fish" || w.StartAt != "end" && Interregnum.Rand.Next(2) == 0)) MvFishing.Open(w, umi);
+            else if (umi != null) Mv.Place(umi, new Position { X = 195.5f, Y = 113.5f });
             d.C.After(2200, () => { d.Walking = true; foreach (var e in d.Homes.Keys) e.SetPresentationStyle("Walk", d.C.Now); });
         }
+    }
+
+    internal class MvHeard : Behavior
+    {
+        internal static readonly object Key = new object();
+
+        protected override void OnStateEntry(Entity host, RealmTime time, ref object state) { host.StateStorage[Key] = true; }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 
     internal class MvDancerHealth : Behavior
@@ -1647,4 +1726,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

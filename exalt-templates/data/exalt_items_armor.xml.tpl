@@ -7,23 +7,7 @@
   <!--@exalt Object id="Magic Protective Matrix" type="0x0484" from="equip" sha="8dc98c8b" -->
   <!--@exalt Object id="Fitted Protective Matrix" type="0x0485" from="equip" sha="1b393355" -->
   <!--@exalt Object id="PaladinST2" type="0x04a7" from="equip" sha="99b45c0d" -->
-  <Object type="0x04b5" id="Fungal Breastplate">
-      <Class>Equipment</Class>
-      <Item />
-      <PowerLevel>70</PowerLevel>
-      <Texture>
-        <File>d2LofiObjEmbed</File>
-        <Index>0x148</Index>
-      </Texture>
-      <SlotType>7</SlotType>
-      <Description>The fungus covering this armor has eaten away all the metal. While offering little protection, its restorative powers make this armor unique.</Description>
-      <ActivateOnEquip stat="VIT" amount="30">IncrementStat</ActivateOnEquip>
-      <ActivateOnEquip stat="MAXHP" amount="80">IncrementStat</ActivateOnEquip>
-      <BagType>6</BagType>
-      <Soulbound />
-      <XPBonus>6</XPBonus>
-      <Labels>EQUIPMENT,ARMOR,HEAVY,UT,TAB_UT,POWERTIER_S,XPBONUS,ORG_FUNGAL</Labels>
-      </Object>
+  <!--@exalt Object id="Fungal Breastplate" type="0x04b5" from="equip" sha="3b409591" -->
   <!--@exalt Object id="HSorcererST2" type="0x4c6" from="equip" sha="39d6bcbf" -->
   <!--@exalt Object id="Candy-Coated Armor Shiny" type="0x4CB" from="equip" sha="d0ba1e06" -->
   <!--@exalt Object id="Resurrected Warrior's Armor Shiny" type="0x4FB" from="equip" sha="02c5c23e" -->
@@ -306,25 +290,7 @@
   <!--@exalt Object id="Acropolis Armor (SB)" type="0x941A" from="equip" sha="fc56b636" -->
   <!--@exalt Object id="Dominion Armor (SB)" type="0x941B" from="equip" sha="859fe37c" -->
   <!--@exalt Object id="Leaf Dragon Hide Armor Shiny" type="0x9692" from="equip" sha="5ae6ed23" -->
-  <Object type="0x969A" id="Fungal Breastplate Shiny">
-      <DisplayId>Fungal Breastplate</DisplayId>
-      <InventoryAnimation />
-      <Class>Equipment</Class>
-      <Item />
-      <PowerLevel>70</PowerLevel>
-      <Texture>
-        <File>lofiObjShiny</File>
-        <Index>363</Index>
-      </Texture>
-      <SlotType>7</SlotType>
-      <Description>The fungus covering this armor has eaten away all the metal. While offering little protection, its restorative powers make this armor unique.</Description>
-      <ActivateOnEquip stat="VIT" amount="30">IncrementStat</ActivateOnEquip>
-      <ActivateOnEquip stat="MAXHP" amount="80">IncrementStat</ActivateOnEquip>
-      <BagType>6</BagType>
-      <Soulbound />
-      <XPBonus>6</XPBonus>
-      <Labels>EQUIPMENT,ARMOR,HEAVY,UT,TAB_UT,POWERTIER_S,XPBONUS,ORG_FUNGAL,SHINY</Labels>
-      </Object>
+  <!--@exalt Object id="Fungal Breastplate Shiny" type="0x969A" from="equip" sha="1b83bb46" -->
   <!--@exalt Object id="Venerable Resurrected Warrior's Armor" type="0x96bc" from="equip" sha="f7913a7e" -->
   <!--@exalt Object id="Venerable Robe of the Mad Scientist" type="0x96bd" from="equip" sha="253352a5" -->
   <!--@exalt Object id="Venerable Coral Silk Armor" type="0x96be" from="equip" sha="12fff0fc" -->
@@ -398,4 +364,4 @@
   <!--@exalt Object id="3SorcererST2" type="0xFF09" from="equip" sha="d49d03c4" -->
   <!--@exalt Object id="Robe of the Mad Scientist Shiny" type="0xffed" from="equip" sha="8150413c" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

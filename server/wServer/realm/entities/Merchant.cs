@@ -44,7 +44,6 @@ namespace wServer.realm.entities
             if (!ForSale) return;
             if (ObjectType == 0x01ca)
                 BuyWare(player);
-            base.Buy(player);
         }
 
         private void BuyWare(Player player)
@@ -136,4 +135,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

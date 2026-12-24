@@ -5,6 +5,8 @@ namespace server.account
     [HttpUrlRequest("/account/changePassword")]
     internal class changePassword : RequestHandler
     {
+        protected override bool PostOnly => true;
+
         protected override void HandleRequest()
         {
             var next = NameValueCollection["newPassword"];
@@ -24,4 +26,4 @@ namespace server.account
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

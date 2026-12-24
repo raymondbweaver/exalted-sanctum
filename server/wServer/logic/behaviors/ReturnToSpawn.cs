@@ -18,6 +18,11 @@ namespace wServer.logic.behaviors
             this.once = once;
         }
 
+        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
+        {
+            state = null;
+        }
+
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             if (!(state is bool))
@@ -38,11 +43,10 @@ namespace wServer.logic.behaviors
                     host.Move(host.X + vect.X, host.Y + vect.Y);
                     host.UpdateCount++;
                 }
-
-                if (host.X.CompareTo(pos.X) == 0 && host.Y.CompareTo(pos.Y) == 0 && once)
+                else if (once)
                     state = true;
             }
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

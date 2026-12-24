@@ -23,7 +23,7 @@ public sealed partial class PlayServer
 
     public bool Published => File.Exists(Path.Combine(folder, "index.html"));
 
-    [GeneratedRegex(@"^[A-Za-z0-9.\-:\[\]]{1,253}$")]
+    [GeneratedRegex(@"^[A-Za-z0-9.\-:\[\]]{1,253}\z")]
     private static partial Regex HostName();
 
     private string HostFor(HttpContext context) => host ?? context.Request.Host.Host;
@@ -86,4 +86,4 @@ public sealed partial class PlayServer
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

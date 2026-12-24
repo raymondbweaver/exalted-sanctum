@@ -9,7 +9,7 @@ namespace wServer.logic.behaviors
         public const uint Blue = 0x18BFF2;
         public const int Every = 810, CounterEvery = 200;
 
-        private class Clock { public long Next = long.MinValue / 4; }
+        private sealed class Clock { public long Next = long.MinValue / 4; }
         private static readonly ConditionalWeakTable<Entity, Clock> clocks = new ConditionalWeakTable<Entity, Clock>();
 
         public static void Pulse(Entity host, RealmTime time, int every)
@@ -50,4 +50,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

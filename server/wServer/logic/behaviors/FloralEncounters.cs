@@ -17,7 +17,7 @@ namespace wServer.logic.behaviors
         private readonly float radius, bossRange;
         private readonly int stepMs, firstStepMs;
 
-        private class WardState
+        private sealed class WardState
         {
             public int Level, Ms;
             public bool Stepped, Cursed, Broken;
@@ -194,7 +194,7 @@ namespace wServer.logic.behaviors
         private readonly ushort target;
         private readonly double split, nearRate, farRate, acquire;
 
-        private class Ride
+        private sealed class Ride
         {
             public double Radius, Angle, Rate;
         }
@@ -338,7 +338,7 @@ namespace wServer.logic.behaviors
         private readonly ushort target;
         private readonly double tilesPerSec, acquire;
 
-        private class Held
+        private sealed class Held
         {
             public Entity Target;
             public bool Lost;
@@ -382,7 +382,7 @@ namespace wServer.logic.behaviors
         private readonly ushort counter;
         private readonly int baseMs, perCounterMs;
 
-        private class Wait
+        private sealed class Wait
         {
             public int Ms, Next, Counters;
         }
@@ -417,4 +417,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

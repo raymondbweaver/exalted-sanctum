@@ -1,16 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using wServer.networking;
 using wServer.networking.svrPackets;
 using wServer.realm.entities;
-using wServer.realm.terrain;
 using db;
 
 namespace wServer.realm.worlds
 {
-    public class Candyland : World
+    public class Candyland : DungeonWorld
     {
         public const string WorldName = "Candyland Hunting Grounds";
         public const double DefaultBringChance = 11 / 28.0;
@@ -124,7 +122,7 @@ namespace wServer.realm.worlds
             CandylandMapGenerator.Summary summary;
             var map = CandylandMapGenerator.Generate(mapSeed, out summary);
             Layout = summary;
-            FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
+            FromGenerated(map);
             foreach (var r in summary.Rooms)
             {
                 foreach (var b in r.Butterflies) Add("Butterfly", b[0], b[1]);
@@ -136,19 +134,6 @@ namespace wServer.realm.worlds
             ender = Add("Candyland Ender", summary.SpawnX + 0.5f, summary.SpawnY + 0.5f);
             foreach (var st in rooms)
                 for (int i = 0; i < st.Room.Spots.Count; i++) Spawn(st, i, null);
-        }
-
-        private Entity Add(string name, float x, float y)
-        {
-            Entity e = Entity.Resolve(Manager, name);
-            e.Move(x, y);
-            EnterWorld(e);
-            return e;
-        }
-
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new Candyland());
         }
 
         public override void Tick(RealmTime time)
@@ -352,4 +337,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

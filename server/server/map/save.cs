@@ -8,6 +8,7 @@ namespace server.map
     [HttpUrlRequest("/map/save")]
     internal class save : RequestHandler
     {
+        protected override bool PostOnly => true;
         protected override long BodyLimit => MapFolder.MaxUploadBytes;
 
         protected override void HandleRequest()
@@ -36,4 +37,4 @@ namespace server.map
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

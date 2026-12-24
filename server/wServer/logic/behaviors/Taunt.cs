@@ -19,6 +19,8 @@ namespace wServer.logic.behaviors
         private readonly bool checkForStates;
         private Cooldown cooldown = new Cooldown(0, 0);
 
+        public byte BubbleTime { get; set; } = 5;
+
         public Taunt(params string[] text)
         {
             this.text = text;
@@ -116,7 +118,7 @@ namespace wServer.logic.behaviors
                 Name = "#" + (host.ObjectDesc.DisplayId ?? host.ObjectDesc.ObjectId),
                 ObjectId = host.Id,
                 Stars = -1,
-                BubbleTime = 5,
+                BubbleTime = BubbleTime,
                 Recipient = "",
                 Text = taunt,
                 CleanText = ""
@@ -130,4 +132,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

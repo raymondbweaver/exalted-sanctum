@@ -399,6 +399,7 @@ namespace ExaltedSanctum.Game
         public Dictionary<int, ExaltedSanctum.Protocol.ForgeRecipe> Forge { get; } = new Dictionary<int, ExaltedSanctum.Protocol.ForgeRecipe>();
         public ExaltedSanctum.Protocol.ForgeSettings ForgeSettings = new ExaltedSanctum.Protocol.ForgeSettings();
         public readonly ExaltedSanctum.Protocol.EnchantTable Enchant = new ExaltedSanctum.Protocol.EnchantTable();
+        public Dictionary<int, ObjectInfo> PetShots { get; } = new Dictionary<int, ObjectInfo>();
         public Dictionary<int, string> PetAbilities { get; } = new Dictionary<int, string>();
         public List<int> SkinOrder { get; } = new List<int>();
         public List<WardrobeEntry> WardrobeTitles { get; } = new List<WardrobeEntry>();
@@ -603,6 +604,15 @@ namespace ExaltedSanctum.Game
             {
                 int type;
                 if (TryHex((string)a.Attribute("type"), out type)) PetAbilities[type] = (string)a.Attribute("id") ?? "";
+            }
+            foreach (var a in doc.Descendants("PetProjectile"))
+            {
+                int type;
+                if (!TryHex((string)a.Attribute("type"), out type)) continue;
+                var shot = new ObjectInfo { Type = type, Id = (string)a.Attribute("id") ?? "" };
+                foreach (var pe in a.Elements("Projectile")) shot.Projectiles.Add(ReadProjectile(pe, 0));
+                foreach (var p in shot.Projectiles) if (p.DrawSize == NoDrawSize) p.DrawSize = ShooterDrawSize(null);
+                PetShots[type] = shot;
             }
             if (doc.Root != null && doc.Root.Name == "Wardrobe")
             foreach (var w in doc.Root.Elements())
@@ -1332,4 +1342,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

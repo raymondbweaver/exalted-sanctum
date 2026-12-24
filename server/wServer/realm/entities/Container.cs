@@ -11,7 +11,7 @@ namespace wServer.realm.entities
         public Container(RealmManager manager, ushort objType, int? life, bool dying, bool permanent = false)
             : base(manager, objType, life, false, dying, false)
         {
-            Inventory = new Inventory(this);
+            Inventory = new Inventory();
             SlotTypes = new int[12];
             BagOwners = new int[0];
             Permanent = permanent;
@@ -61,7 +61,7 @@ namespace wServer.realm.entities
                 items[i] = Inventory[i];
                 datas[i] = Inventory.Data[i];
             }
-            Inventory = new Inventory(this, items, datas);
+            Inventory = new Inventory(items, datas);
             SlotTypes = new int[n];
         }
 
@@ -102,8 +102,8 @@ namespace wServer.realm.entities
             if (ObjectType == 0x504 || Permanent)
                 return;
             bool hasItem = false;
-            foreach (Item i in Inventory)
-                if (i != null)
+            for (int i = 0; i < Inventory.Length; i++)
+                if (Inventory[i] != null)
                 {
                     hasItem = true;
                     break;
@@ -131,4 +131,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -86,6 +86,14 @@ namespace wServer.logic
             player.FameCounter.Hit(projectile, enemy);
         }
 
+        public void BledBy(Player player, int dmg)
+        {
+            int total;
+            hitters.TryGetValue(player, out total);
+            hitters[player] = total + dmg;
+            LastHitter = player;
+        }
+
         public Tuple<Player, int>[] GetPlayerData()
         {
             if (Parent != null)
@@ -119,6 +127,7 @@ namespace wServer.logic
         {
             var d = enemy.ObjectDesc;
             float exp = d.Exp != null ? d.Exp.Value : (p.Level < 21 ? d.MaxHP / 10f : 40) * (d.ExpMultiplier ?? 1);
+            if (p.Level >= 20 && d.Exp != null) return (int)exp;
             float cap = p.ExperienceGoal * (p.Quest == enemy ? 0.2f : 0.1f);
             return (int)Math.Min(exp, cap);
         }
@@ -173,4 +182,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

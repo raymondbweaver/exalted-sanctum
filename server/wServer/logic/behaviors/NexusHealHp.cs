@@ -73,57 +73,5 @@ namespace wServer.logic.behaviors
             state = cool;
         }
     }
-
-    internal class NexusHealHpAOE : Behavior
-    {
-
-        private readonly int amount;
-        private readonly float radius;
-        private Cooldown coolDown;
-
-        public NexusHealHpAOE(double radius, int amount,
-            Cooldown coolDown = new Cooldown())
-        {
-            this.radius = (float)radius;
-            this.amount = amount;
-            this.coolDown = coolDown.Normalize();
-        }
-        
-
-        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
-        {
-            state = Cooldown.OnEntry(0, time);
-        }
-
-        protected override void TickCore(Entity host, RealmTime time, ref object state)
-        {
-            var cool = (int)state;
-
-            if (Cooldown.Elapse(ref cool, time))
-            {
-                if (host.HasConditionEffect(ConditionEffects.Sick)) return;
-
-                if(host.GetNearestEntity(radius, null) != null)
-                {
-                    var pkts = new List<Packet>();
-                    foreach (var player in host.GetNearestEntities(radius, null).OfType<Player>().Where(player => player.Stats[0] + player.Boost[0] != player.HP))
-                    {
-                        player.EntityHealHp(player, host, amount, pkts);
-                        pkts.Add(new ShowEffectPacket
-                        {
-                            EffectType = EffectType.Trail,
-                            TargetId = host.Id,
-                            PosA = new Position {X = player.X, Y = player.Y},
-                            Color = new ARGB(0xffffffff)
-                        });
-                    }
-                    host.Owner.BroadcastPackets(pkts, null);
-                }
-                cool = Cooldown.Rearm(cool, coolDown.Next(Random), time);
-            }
-
-            state = cool;
-        }
-    }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

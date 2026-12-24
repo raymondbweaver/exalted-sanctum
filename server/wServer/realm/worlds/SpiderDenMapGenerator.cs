@@ -197,7 +197,7 @@ namespace wServer.realm.worlds
 
             for (int i = 1; i < chambers.Count; i++)
             {
-                if (random.NextDouble() >= 0.2) continue;
+                if (random.Next(21) >= 5) continue;
                 Chamber c = chambers[i];
                 int half = (int)c.Radius - 1;
                 for (int tries = 0; tries < 30; tries++)
@@ -205,7 +205,6 @@ namespace wServer.realm.worlds
                     int x = c.X + random.Next(-half, half + 1), y = c.Y + random.Next(-half, half + 1);
                     if (!In(x, y) || !free(x, y)) continue;
                     objects[x, y] = Chest;
-                    names[x, y] = "style:SetAlt" + (1 + random.Next(2));
                     summary.Chests++;
                     break;
                 }
@@ -385,4 +384,4 @@ namespace wServer.realm.worlds
         private static double Dist(double x0, double y0, double x1, double y1) { return Math.Sqrt((x0 - x1) * (x0 - x1) + (y0 - y1) * (y0 - y1)); }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

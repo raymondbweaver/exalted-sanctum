@@ -1,14 +1,13 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
+using System.Linq;
 using wServer.networking;
 using wServer.networking.svrPackets;
 using wServer.realm.entities;
-using wServer.realm.terrain;
 
 namespace wServer.realm.worlds
 {
-    public class TheNest : World
+    public class TheNest : DungeonWorld
     {
         private readonly int mapSeed;
 
@@ -37,12 +36,7 @@ namespace wServer.realm.worlds
             TheNestMapGenerator.Summary summary;
             var map = TheNestMapGenerator.Generate(mapSeed, out summary);
             Layout = summary;
-            FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
-        }
-
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new TheNest());
+            FromGenerated(map);
         }
 
         private int checkMs;
@@ -90,7 +84,9 @@ namespace wServer.realm.worlds
         {
             if (LabOpen || Layout.KeeperX < 0) return;
             LabOpen = true;
-            foreach (int[] m in Layout.LabMouth) RemoveAt(m[0], m[1], TheNestMapGenerator.SealEnd);
+            foreach (int[] m in Layout.LabMouth) TakeOut(m[0], m[1], TheNestMapGenerator.SealEnd);
+            int[] south = Layout.LabMouth.OrderByDescending(m => m[1]).First();
+            SetGround(south[0], south[1], "EH UnderPartialFloor Venom");
             Entity keeper = Entity.Resolve(Manager, TheNestMapGenerator.Keeper);
             keeper.Move(Layout.KeeperX + 0.5f, Layout.KeeperY + 0.5f);
             EnterWorld(keeper);
@@ -137,20 +133,25 @@ namespace wServer.realm.worlds
                     if (SealStands(t)) { any = true; break; }
                 if (any) continue;
                 openedRows.Add(row);
-                foreach (int[] t in Layout.SealEnds[row]) RemoveAt(t[0], t[1], TheNestMapGenerator.SealEnd);
+                foreach (int[] t in Layout.SealEnds[row]) TakeOut(t[0], t[1], TheNestMapGenerator.SealEnd);
             }
         }
 
         internal void BreakSeal(int row)
         {
             if (row >= Layout.SealRows.Count) return;
-            foreach (int[] t in Layout.SealRows[row]) RemoveAt(t[0], t[1], TheNestMapGenerator.Seal);
+            foreach (int[] t in Layout.SealRows[row]) TakeOut(t[0], t[1], TheNestMapGenerator.Seal);
         }
 
-        private bool TileHas(int x, int y, string name)
+        private void TakeOut(int x, int y, string name)
         {
-            ushort type;
-            return Manager.GameData.IdToObjectType.TryGetValue(name, out type) && Map[x, y].ObjType == type;
+            if (TileHas(x, y, name))
+            {
+                RemoveAt(x, y, name);
+                return;
+            }
+            Entity e = ObjectAt(x, y, name);
+            if (e != null) LeaveWorld(e);
         }
 
         internal bool Has(int x, int y, string name)
@@ -165,20 +166,6 @@ namespace wServer.realm.worlds
             foreach (var e in Enemies.Values)
                 if ((int)e.X == x && (int)e.Y == y && e.ObjectDesc != null && e.ObjectDesc.ObjectId == name) return e;
             return null;
-        }
-
-        private void RemoveAt(int x, int y, string name)
-        {
-            if (TileHas(x, y, name))
-            {
-                var open = Map[x, y].Clone();
-                open.ObjType = 0;
-                open.ObjectDesc = null;
-                Map[x, y] = open;
-                return;
-            }
-            Entity e = ObjectAt(x, y, name);
-            if (e != null) LeaveWorld(e);
         }
 
         internal const int HardenStepMs = 200, RingClosesMs = 4600, RingClosedMs = 4400, OpenStepMs = 500, RingOpensMs = 400, RingAppearMs = 3400;
@@ -211,7 +198,7 @@ namespace wServer.realm.worlds
         {
             foreach (int[] c in RingTiles())
             {
-                RemoveAt(c[0], c[1], "EH Fake Partial Floor");
+                TakeOut(c[0], c[1], "EH Fake Partial Floor");
                 closing.Add(Place("EH Closing Fake Partial Floor", c[0], c[1]));
             }
             Timers.Add(new WorldTimer(RingClosedMs, (w, t) =>
@@ -375,20 +362,6 @@ namespace wServer.realm.worlds
                 Name = "#Computer", ObjectId = screen?.Id ?? -1, Stars = -1, BubbleTime = 10, Recipient = "", Text = text, CleanText = ""
             }, null);
         }
-
-        internal SortedDictionary<string, int> Alive()
-        {
-            var alive = new SortedDictionary<string, int>();
-            foreach (var e in Enemies.Values)
-            {
-                if (e.ObjectDesc == null || e.ObjectDesc.Class == "Wall") continue;
-                string id = e.ObjectDesc.ObjectId;
-                int n;
-                alive.TryGetValue(id, out n);
-                alive[id] = n + 1;
-            }
-            return alive;
-        }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

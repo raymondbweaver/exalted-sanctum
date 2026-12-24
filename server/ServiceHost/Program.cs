@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Net;
+using System.Net.Http;
 using System.Runtime.InteropServices;
 using System.ServiceProcess;
 using System.Threading;
+using System.Threading.Tasks;
 
 namespace ExaltedSanctum.Service
 {
@@ -246,16 +248,17 @@ namespace ExaltedSanctum.Service
 
         private void WaitReady()
         {
+            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(2) };
             for (int attempt = 0; attempt < 120 && !stopping.WaitOne(0); attempt++)
             {
                 try
                 {
-                    var request = (HttpWebRequest)WebRequest.Create($"http://127.0.0.1:{platformPort}/health/ready");
-                    request.Timeout = 2000;
-                    using (var reply = (HttpWebResponse)request.GetResponse())
-                        if (reply.StatusCode == HttpStatusCode.OK) { Log("Platform ready on port " + platformPort); return; }
+                    using var request = new HttpRequestMessage(HttpMethod.Get, $"http://127.0.0.1:{platformPort}/health/ready");
+                    using var reply = http.Send(request);
+                    if (reply.StatusCode == HttpStatusCode.OK) { Log("Platform ready on port " + platformPort); return; }
                 }
-                catch (WebException) { }
+                catch (HttpRequestException) { }
+                catch (TaskCanceledException) { }
                 if (stopping.WaitOne(500)) return;
             }
             Log("Platform not ready after 60 s; starting the game servers anyway (see logs\\platform-error.log)");
@@ -553,4 +556,4 @@ namespace ExaltedSanctum.Service
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

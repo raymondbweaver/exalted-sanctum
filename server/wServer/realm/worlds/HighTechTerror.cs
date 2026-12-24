@@ -2,13 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using db;
-using wServer.networking;
 using wServer.realm.entities;
 using wServer.realm.terrain;
 
 namespace wServer.realm.worlds
 {
-    public class HighTechTerror : World
+    public class HighTechTerror : DungeonWorld
     {
         public const string MAP = "wServer.realm.worlds.hightechterror.jm";
 
@@ -63,30 +62,17 @@ namespace wServer.realm.worlds
         protected override void Init()
         {
             LoadMap(MAP, MapType.Json);
-            Boss = Place("F.E.R.A.L.", CentreX, CentreY);
-            Place("HTT Vat Blue Bubbles", CentreX, CentreY);
+            Boss = Add("F.E.R.A.L.", CentreX, CentreY);
+            Add("HTT Vat Blue Bubbles", CentreX, CentreY);
             for (int i = 0; i < 8; i++)
             {
-                Switches[i] = Place("HTT Vat Switch " + Vats[i].Way, Vats[i].X, Vats[i].Y);
-                Tentacles[i] = Place("HTT Tentacle " + Vats[i].Way, Vats[i].X, Vats[i].Y);
-                Place("HTT Vat Blue Bubbles", Vats[i].X, Vats[i].Y);
+                Switches[i] = Add("HTT Vat Switch " + Vats[i].Way, Vats[i].X, Vats[i].Y);
+                Tentacles[i] = Add("HTT Tentacle " + Vats[i].Way, Vats[i].X, Vats[i].Y);
+                Add("HTT Vat Blue Bubbles", Vats[i].X, Vats[i].Y);
             }
-            foreach (var t in Turrets) Place(t.Name, t.X, t.Y);
+            foreach (var t in Turrets) Add(t.Name, t.X, t.Y);
             Shield(Boss, true);
             foreach (var s in Switches) Shield(s, true);
-        }
-
-        private Entity Place(string id, float x, float y)
-        {
-            var e = Entity.Resolve(Manager, id);
-            e.Move(x, y);
-            EnterWorld(e);
-            return e;
-        }
-
-        public override World GetInstance(Client Client)
-        {
-            return Manager.AddWorld(new HighTechTerror());
         }
 
         internal int BlueLeft { get { return VatState.Count(v => v == Vat.Blue); } }
@@ -192,9 +178,9 @@ namespace wServer.realm.worlds
             Paint(i, "HTT Lab Vat Green");
             foreach (var b in Enemies.Values.Cast<Entity>().Concat(StaticObjects.Values).Where(o => o.ObjectDesc?.ObjectId == "HTT Vat Blue Bubbles" && Math.Abs(o.X - Vats[i].X) < 0.1f && Math.Abs(o.Y - Vats[i].Y) < 0.1f).ToList())
                 LeaveWorld(b);
-            Place("HTT Vat Green Bubbles", Vats[i].X, Vats[i].Y);
-            Switches[i] = Place("HTT Vat Switch " + Vats[i].Way, Vats[i].X, Vats[i].Y);
-            if (!Here(Tentacles[i])) Tentacles[i] = Place("HTT Tentacle " + Vats[i].Way, Vats[i].X, Vats[i].Y);
+            Add("HTT Vat Green Bubbles", Vats[i].X, Vats[i].Y);
+            Switches[i] = Add("HTT Vat Switch " + Vats[i].Way, Vats[i].X, Vats[i].Y);
+            if (!Here(Tentacles[i])) Tentacles[i] = Add("HTT Tentacle " + Vats[i].Way, Vats[i].X, Vats[i].Y);
             hideUntil = now + HideMs;
             PetVat = i;
             petUntil = now + PetMs;
@@ -266,7 +252,7 @@ namespace wServer.realm.worlds
             aegisCalled = true;
             for (int k = 0; k < 2; k++)
             {
-                Aegis[k] = Place("A.E.G.I.S. " + (k + 1), CentreX, CentreY);
+                Aegis[k] = Add("A.E.G.I.S. " + (k + 1), CentreX, CentreY);
                 Shield(Aegis[k], true);
             }
             nextAegisSwap = now;
@@ -347,8 +333,8 @@ namespace wServer.realm.worlds
             for (int i = 0; i < 8; i++)
             {
                 if (VatState[i] == Vat.Covered) continue;
-                Switches[i] = Place("HTT Vat Switch " + Vats[i].Way, Vats[i].X, Vats[i].Y);
-                Tentacles[i] = Place("HTT Tentacle " + Vats[i].Way, Vats[i].X, Vats[i].Y);
+                Switches[i] = Add("HTT Vat Switch " + Vats[i].Way, Vats[i].X, Vats[i].Y);
+                Tentacles[i] = Add("HTT Tentacle " + Vats[i].Way, Vats[i].X, Vats[i].Y);
             }
             Phase = Stage.Fight;
             BossMode = "Centre";
@@ -363,14 +349,14 @@ namespace wServer.realm.worlds
             BossMode = "Final";
             MoveBoss(CentreX, CentreY);
             for (int i = 0; i < 8; i++) if (VatState[i] == Vat.Covered) AddDefender(i);
-            MiddleSwitch = Place("HTT Vat Switch M", CentreX, CentreY);
+            MiddleSwitch = Add("HTT Vat Switch M", CentreX, CentreY);
             Log("final: " + defenders.Count + " tentacles guard the middle switch");
         }
 
         private void AddDefender(int i)
         {
             double a = Math.Atan2(Vats[i].Y - CentreY, Vats[i].X - CentreX);
-            var t = Place("HTT Tentacle " + Vats[i].Way + " Defend", CentreX + (float)Math.Cos(a) * 2.5f, CentreY + (float)Math.Sin(a) * 2.5f);
+            var t = Add("HTT Tentacle " + Vats[i].Way + " Defend", CentreX + (float)Math.Cos(a) * 2.5f, CentreY + (float)Math.Sin(a) * 2.5f);
             defenders.Add(t);
         }
 
@@ -411,14 +397,14 @@ namespace wServer.realm.worlds
             TurretsOn = false;
             ActiveTurret = -1;
             MervOff();
-            Place("Realm Portal", x, y);
+            Add("Realm Portal", x, y);
             Log("F.E.R.A.L. is dead");
         }
 
         private void MervOn(long now, bool empowered)
         {
             MervEmpowered = empowered;
-            if (Merv == null) Merv = Place("M.E.R.V.", Lanes[0], 2.5f);
+            if (Merv == null) Merv = Add("M.E.R.V.", Lanes[0], 2.5f);
             mervMoving = false;
             mervNext = now;
             Log("M.E.R.V. on" + (empowered ? ", empowered" : ""));
@@ -527,4 +513,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

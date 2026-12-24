@@ -302,7 +302,7 @@ namespace wServer.logic.behaviors
         {
             var p = LabFight.Nearest(host, Throwable);
             if (p == null) return;
-            double dx = p.X - host.X, dy = p.Y - host.Y, d = Math.Sqrt(dx * dx + dy * dy);
+            double dx, dy, d;
             double a = Random.NextDouble() * Math.PI * 2, off = Random.NextDouble() * 1.2;
             double tx = p.X + Math.Cos(a) * off, ty = p.Y + Math.Sin(a) * off;
             dx = tx - host.X; dy = ty - host.Y; d = Math.Sqrt(dx * dx + dy * dy);
@@ -393,7 +393,7 @@ namespace wServer.logic.behaviors
 
     internal class CreationFight : Behavior
     {
-        private const int WaveId = 1, BlastRingId = 6, SlowId = 3, EnergyId = 4, ShockId = 5, BlastId = 6;
+        private const int WaveId = 1, BlastRingId = 6, EnergyId = 4, ShockId = 5, BlastId = 6;
         private const double Wake = 10, ChargeRange = 9, Step8 = 0.45, LeapSpeed = 15;
         private const int PickMs = 200;
         private static readonly string[] Taunts =
@@ -417,7 +417,6 @@ namespace wServer.logic.behaviors
             public float TX, TY;
             public int RunDir = 1;
             public int PickMs, WX, WY;
-            public bool HalfDone;
         }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
@@ -669,4 +668,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -35,7 +35,7 @@ namespace db
                 Migrate(connStr, Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "migrations"), schemaAhead, build);
                 return true;
             }
-            catch (MigrationException ex) { log.Fatal("The server does not start: " + ex.Message); }
+            catch (MigrationException ex) { log.FatalFormat("The server does not start: {0}", ex.Message); }
             catch (Exception ex) { log.Fatal("The server does not start: the schema version could not be read or applied", ex); }
             return false;
         }
@@ -156,7 +156,7 @@ namespace db
 
         private static string Shorten(string stmt)
         {
-            var one = Regex.Replace(StripComments(stmt), @"\s+", " ").Trim();
+            var one = Regex.Replace(StripComments(stmt), @"\s+", " ", RegexOptions.None, TimeSpan.FromSeconds(1)).Trim();
             return one.Length > 200 ? one.Substring(0, 200) + "..." : one;
         }
 
@@ -267,4 +267,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

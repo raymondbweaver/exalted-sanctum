@@ -20,6 +20,17 @@ namespace wServer.realm.commands
         }
     }
 
+    internal class ManorLidsCommand : Command
+    {
+        public ManorLidsCommand() : base("manorlids", 7) { }
+
+        protected override bool Process(Player player, RealmTime time, string args)
+        {
+            player.SendInfo("MANORLIDS " + wServer.logic.behaviors.CoffinCreature.Held() + " held");
+            return true;
+        }
+    }
+
     internal class ManorInfoCommand : Command
     {
         public ManorInfoCommand() : base("manorinfo", 7) { }
@@ -57,4 +68,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

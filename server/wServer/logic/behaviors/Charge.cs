@@ -32,7 +32,7 @@ namespace wServer.logic.behaviors
                 if (s.Direction == Vector2.Zero)
                 {
                     var player = host.GetNearestEntity(range, null);
-                    if (player != null && player.X.CompareTo(host.X) != 0 && player.Y.CompareTo(host.Y) != 0)
+                    if (player != null && (player.X.CompareTo(host.X) != 0 || player.Y.CompareTo(host.Y) != 0))
                     {
                         s.Direction = new Vector2(player.X - host.X, player.Y - host.Y);
                         float d = s.Direction.Length();
@@ -61,11 +61,11 @@ namespace wServer.logic.behaviors
             state = s;
         }
 
-        private class ChargeState
+        private sealed class ChargeState
         {
             public Vector2 Direction;
             public int RemainingTime;
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

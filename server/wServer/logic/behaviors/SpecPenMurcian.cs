@@ -20,17 +20,6 @@ namespace wServer.logic.behaviors
             var e = host as Enemy;
             return e != null ? e.SpawnPoint : new Position { X = host.X, Y = host.Y };
         }
-
-        public static State FindState(State state, string name)
-        {
-            if (state.Name == name) return state;
-            foreach (State i in state.States)
-            {
-                State ret = FindState(i, name);
-                if (ret != null) return ret;
-            }
-            return null;
-        }
     }
 
     internal class MurcianPlace : Behavior
@@ -106,7 +95,7 @@ namespace wServer.logic.behaviors
             if (en != null) { en.Home = new Position { X = x, Y = y }; en.Maker = host as Enemy; }
             world.EnterWorld(e);
             if (childState == null) return;
-            var st = MurcianRoom.FindState(world.Manager.Behaviors.Definitions[e.ObjectType].Item1, childState);
+            var st = world.Manager.Behaviors.Definitions[e.ObjectType].Item1.Find(childState);
             if (st != null) e.SwitchTo(st);
         }
     }
@@ -234,11 +223,13 @@ namespace wServer.logic.behaviors
     {
         private readonly int atMs;
         private readonly string text;
+        private readonly string party;
 
-        public MurcianSay(int atMs, string text)
+        public MurcianSay(int atMs, string text, string party = null)
         {
             this.atMs = atMs;
             this.text = text;
+            this.party = party;
         }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
@@ -255,11 +246,119 @@ namespace wServer.logic.behaviors
             var packet = new TextPacket
             {
                 Name = "#" + (host.ObjectDesc.DisplayId ?? host.ObjectDesc.ObjectId), ObjectId = host.Id, Stars = -1, BubbleTime = 5,
-                Recipient = "", Text = text, CleanText = ""
+                Recipient = "", Text = party != null && host.Owner.Players.Count > 1 ? party : text, CleanText = ""
             };
             foreach (Player p in host.Owner.PlayersCollision.HitTest(host.X, host.Y, MurcianRoom.Reach).OfType<Player>())
                 if (host.Dist(p) < MurcianRoom.Reach)
                     p.Client.SendPacket(packet);
+        }
+    }
+
+    internal class MurcianChain : Behavior
+    {
+        internal const string Line = "SpecPen Murcian Chain Line";
+        private const double Out = 13;
+        private readonly int firstMs, minMs, maxMs;
+        private readonly string[] states;
+
+        public MurcianChain(int firstMs, int minMs, int maxMs, params string[] states)
+        {
+            this.firstMs = firstMs;
+            this.minMs = minMs;
+            this.maxMs = maxMs;
+            this.states = states;
+        }
+
+        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
+        {
+            state = firstMs;
+        }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            var world = host.Owner;
+            if (world == null || !(state is int)) return;
+            int left = (int)state - time.thisTickTimes;
+            if (left <= 0)
+            {
+                left += minMs + (maxMs > minMs ? Random.Next(maxMs - minMs + 1) : 0);
+                var c = MurcianRoom.Centre(host);
+                double a = Math.Atan2(host.Y - c.Y, host.X - c.X);
+                var e = Entity.Resolve(world.Manager, Line);
+                e.Move(c.X + (float)(Out * Math.Cos(a)), c.Y + (float)(Out * Math.Sin(a)));
+                world.EnterWorld(e);
+                var st = world.Manager.Behaviors.Definitions[e.ObjectType].Item1.Find(states[Random.Next(states.Length)]);
+                if (st != null) e.SwitchTo(st);
+            }
+            state = left;
+        }
+    }
+
+    internal class MurcianChainShots : Behavior
+    {
+        private const int EveryMs = 200;
+        private readonly int cuff, chain, chains, companion;
+        private readonly bool companionWithCuff;
+
+        private sealed class Fired { public int Ms, Volleys; }
+
+        public MurcianChainShots(int cuff, int chain, int chains, int companion, bool companionWithCuff)
+        {
+            this.cuff = cuff;
+            this.chain = chain;
+            this.chains = chains;
+            this.companion = companion;
+            this.companionWithCuff = companionWithCuff;
+        }
+
+        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
+        {
+            state = new Fired();
+        }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            var f = state as Fired;
+            if (f == null || host.Owner == null) return;
+            f.Ms += time.thisTickTimes;
+            if (f.Volleys > chains) { host.Owner.LeaveWorld(host); return; }
+            if (f.Volleys * EveryMs > f.Ms - time.thisTickTimes) return;
+            var c = MurcianRoom.Centre(host);
+            double angle = Math.Atan2(c.Y - host.Y, c.X - host.X) * 180 / Math.PI;
+            if (f.Volleys > 0 || companionWithCuff) TdFire.First(host, time, companion, angle, 1, 0);
+            TdFire.First(host, time, f.Volleys == 0 ? cuff : chain, angle, 1, 0);
+            f.Volleys++;
+        }
+    }
+
+    internal class MurcianDecoys : Behavior
+    {
+        internal const string Line = "You'll suffer the same fate as your pathetic decoys when I get to you!";
+        private const int SayAgainMs = 5000;
+
+        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
+        {
+            state = 0;
+        }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            var w = host.Owner;
+            if (w == null) return;
+            int quiet = state is int ? Math.Max(0, (int)state - time.thisTickTimes) : 0;
+            var decoys = w.StaticObjects.Values.Where(o => (o is Decoy || (o as Creep)?.Decoy == true) && host.Dist(o) < MurcianRoom.Reach).ToList();
+            foreach (var d in decoys)
+            {
+                var creep = d as Creep;
+                if (creep != null) creep.Decoy = false;
+                else w.LeaveWorld(d);
+            }
+            if (decoys.Count > 0 && quiet == 0)
+            {
+                quiet = SayAgainMs;
+                Vault.Say(host, Line);
+            }
+            state = quiet;
         }
     }
 
@@ -554,4 +653,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

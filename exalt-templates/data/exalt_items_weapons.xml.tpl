@@ -210,65 +210,7 @@
   <!--@exalt Object id="Sword of Light Shiny" type="0x14C8" from="equip" sha="d4b51e0f" -->
   <!--@exalt Object id="Deliverance Shiny" type="0x14D6" from="equip" sha="d03436e9" -->
   <!--@exalt Object id="B.O.W. S.H.I.N.Y." type="0x14E7" from="equip" sha="70386d2a" -->
-  <Object id="3RogueST0" type="0x14ED">
-      <DisplayId>Phantom Sickle</DisplayId>
-      <Class>Equipment</Class>
-      <Item />
-      <PowerLevel>134</PowerLevel>
-      <Texture>
-        <File>exaltLofiObj6</File>
-        <Index>422</Index>
-      </Texture>
-      <SlotType>2</SlotType>
-      <Description>A crescent of weightless shadow that glimmers like frost on midnight air, the Phantom Sickle cuts through illusions and unravels the echoes clinging to wandering spirits. Its spectral edge parts unseen veils with each sweep, revealing hidden truths that linger just beyond mortal sight.</Description>
-      <BagType>8</BagType>
-      <Soulbound />
-      <RateOfFire>0.45</RateOfFire>
-      <OldSound>daggerSwing</OldSound>
-      <Projectile id="0">
-        <ObjectId>Colorfull Sickle</ObjectId>
-        <Speed>100</Speed>
-        <MinDamage>265</MinDamage>
-        <MaxDamage>345</MaxDamage>
-        <LifetimeMS>400</LifetimeMS>
-        <Amplitude>-1</Amplitude>
-        <Size>100</Size>
-      </Projectile>
-      <Projectile id="1">
-        <ObjectId>Colorfull Sickle</ObjectId>
-        <Speed>100</Speed>
-        <MinDamage>265</MinDamage>
-        <MaxDamage>345</MaxDamage>
-        <LifetimeMS>400</LifetimeMS>
-        <Amplitude>1</Amplitude>
-        <Size>100</Size>
-      </Projectile>
-      <Projectile id="2">
-        <ObjectId>Colorfull Sickle</ObjectId>
-        <Speed>100</Speed>
-        <MinDamage>265</MinDamage>
-        <MaxDamage>345</MaxDamage>
-        <LifetimeMS>400</LifetimeMS>
-        <Size>100</Size>
-      </Projectile>
-      <Subattack projectileId="0">
-        <RateOfFire>.45</RateOfFire>
-        <ProjectilePattern projectileId="0">
-          <NumProjectiles>1</NumProjectiles>
-          <DefaultAngle>-7</DefaultAngle>
-        </ProjectilePattern>
-        <ProjectilePattern projectileId="1">
-          <NumProjectiles>3</NumProjectiles>
-          <DefaultAngle>7</DefaultAngle>
-        </ProjectilePattern>
-        <ProjectilePattern projectileId="2">
-          <NumProjectiles>5</NumProjectiles>
-          <ArcGap>7</ArcGap>
-        </ProjectilePattern>
-      </Subattack>
-      <XPBonus>5</XPBonus>
-      <Labels>EQUIPMENT,WEAPON,DAGGER,ST,TAB_ST,ST_WEAPON,STGEN_2,POWERTIER_C,XPBONUS</Labels>
-      </Object>
+  <!--@exalt Object id="3RogueST0" type="0x14ED" from="equip" sha="dc1ce976" -->
   <!--@exalt Object id="Conducting Wand Shiny" type="0x15C5" from="equip" sha="5a298528" -->
   <!--@exalt Object id="Dusky Catalyst Shiny" type="0x15CB" from="equip" sha="61bdcfeb" -->
   <!--@exalt Object id="Clover Bow" type="0x164a" from="equip" sha="4b90808c" -->
@@ -688,87 +630,113 @@
   <!--@exalt Object id="Sacramental Crossbow" type="0xA53A" from="equip" sha="eb390bd5" -->
   <!--@exalt Object id="2HNecroST0" type="0xA53E" from="equip" sha="57e13f4f" -->
   <!--@exalt Object id="2HKnightST0" type="0xA54C" from="equip" sha="046de915" -->
-  <Object type="0xA571" id="Frosted Great Katana">
-      <DisplayId>Winter's Dire Kiss</DisplayId>
-      <Class>Equipment</Class>
-      <Item />
-      <Texture>
-        <File>exaltLofiObj3</File>
-        <Index>3172</Index>
-      </Texture>
-      <SlotType>24</SlotType>
-      <Description>A giant's blade, too heavy and crudely shaped for human hands, yet it moves with terrifying speed when wielded by the truly dedicated. Crafted from pure, hyper condensed glacial ice, its swings leave behind a trail of super cooled air.</Description>
-      <ExtraTooltipData>
-        <EffectInfo description="4" name="Burst Count" />
-        <EffectInfo description="1.4 seconds" name="Burst Delay" />
-        <EffectInfo description="0.6 seconds" name="Minimum Burst Delay" />
-      </ExtraTooltipData>
-      <RateOfFire>1</RateOfFire>
-      <Sound>weapon/long_sword</Sound>
-      <Subattack projectileId="0">
-        <NumProjectiles>1</NumProjectiles>
-        <RateOfFire>1.3</RateOfFire>
-        <BurstCount>4</BurstCount>
-        <BurstDelay>1.4</BurstDelay>
-        <BurstMinDelay>0.6</BurstMinDelay>
-      </Subattack>
-      <Projectile id="0">
-        <ObjectId>Frosted Katana Slash</ObjectId>
-        <Speed>120</Speed>
-        <MinDamage>220</MinDamage>
-        <MaxDamage>340</MaxDamage>
-        <LifetimeMS>600</LifetimeMS>
-        <MultiHit />
-        <Size>100</Size>
-        <ArmorPiercing />
-      </Projectile>
-      <BagType>6</BagType>
-      <OldSound>bladeSwing</OldSound>
-      <ActivateOnEquip amount="6" stat="SPD">IncrementStat</ActivateOnEquip>
-      <Soulbound />
-      <XPBonus>6</XPBonus>
-      <Labels>EQUIPMENT,WEAPON,KATANA,UT,TAB_UT,POWERTIER_A,REALMWHITE,XPBONUS</Labels>
-      </Object>
+  <!--@exalt Object id="Frosted Great Katana" type="0xA571" from="equip" sha="143d6d42" -->
   <Object type="0xA572" id="Frosted Great Bow">
       <DisplayId>Frozen Whisper</DisplayId>
       <Class>Equipment</Class>
       <Item />
-      <PowerLevel>147</PowerLevel>
       <Texture>
         <File>exaltLofiObj3</File>
         <Index>3170</Index>
       </Texture>
-      <SharedCooldownChannel id="65514" />
-      <SlotType>3</SlotType>
-      <Description>Forged from the petrified spine of an Ice Troll and strung with the sinew of a frozen behemoth.</Description>
-      <ExtraTooltipData>
-        <EffectInfo description="2" name="Burst Count" />
-        <EffectInfo description="2 seconds" name="Burst Delay" />
-        <EffectInfo description="0.6 seconds" name="Minimum Burst Delay" />
-      </ExtraTooltipData>
-      <Sound>weapon/golden_bow</Sound>
-      <Subattack projectileId="0">
-        <NumProjectiles>1</NumProjectiles>
-        <RateOfFire>1.3</RateOfFire>
-        <BurstCount>2</BurstCount>
-        <BurstDelay>2</BurstDelay>
-        <BurstMinDelay>0.6</BurstMinDelay>
-      </Subattack>
-      <Projectile id="0">
-        <ObjectId>Frosted Bow Arrow</ObjectId>
-        <Speed>150</Speed>
-        <MinDamage>450</MinDamage>
-        <MaxDamage>550</MaxDamage>
-        <LifetimeMS>750</LifetimeMS>
-        <MultiHit />
-        <Size>150</Size>
-      </Projectile>
-      <BagType>6</BagType>
       <OldSound>arrowShoot</OldSound>
-      <ActivateOnEquip amount="6" stat="DEX">IncrementStat</ActivateOnEquip>
+      <SlotType>3</SlotType>
+      <Description>It took only a whisper of Fimbulwinter to induce panic in the Jotunn and his people.</Description>
+      <ExtraTooltipData>
+        <EffectInfo description="Fires a stream of 5 projectiles." name="" />
+        <EffectInfo description="15% to fire a large bolt that deal 300-500 damage." name="On Enemy Hit" />
+      </ExtraTooltipData>
+      <RateOfFire>0.4</RateOfFire>
+      <Projectile id="0">
+        <ObjectId>Whisper Shard</ObjectId>
+        <MinDamage>90</MinDamage>
+        <MaxDamage>120</MaxDamage>
+        <LifetimeMS>500</LifetimeMS>
+        <Speed>150</Speed>
+        <Size>100</Size>
+        <CollisionMult>1.25</CollisionMult>
+        <ProtectFromSink />
+        <Amplitude>0.25</Amplitude>
+        <Frequency>2</Frequency>
+      </Projectile>
+      <Projectile id="1" ignoreOnTooltip="true">
+        <ObjectId>Whisper Shard</ObjectId>
+        <MinDamage>90</MinDamage>
+        <MaxDamage>120</MaxDamage>
+        <LifetimeMS>540</LifetimeMS>
+        <Speed>120</Speed>
+        <SpeedClamp>150</SpeedClamp>
+        <AccelerationDelay>200</AccelerationDelay>
+        <Acceleration>1000000</Acceleration>
+        <Size>100</Size>
+        <CollisionMult>1.25</CollisionMult>
+        <ProtectFromSink />
+        <Amplitude>0.25</Amplitude>
+        <Frequency>2</Frequency>
+      </Projectile>
+      <Projectile id="2" ignoreOnTooltip="true">
+        <ObjectId>Whisper Shard</ObjectId>
+        <MinDamage>90</MinDamage>
+        <MaxDamage>120</MaxDamage>
+        <LifetimeMS>580</LifetimeMS>
+        <Speed>90</Speed>
+        <SpeedClamp>150</SpeedClamp>
+        <AccelerationDelay>200</AccelerationDelay>
+        <Acceleration>1000000</Acceleration>
+        <Size>100</Size>
+        <CollisionMult>1.25</CollisionMult>
+        <ProtectFromSink />
+        <Amplitude>0.25</Amplitude>
+        <Frequency>2</Frequency>
+      </Projectile>
+      <Projectile id="3" ignoreOnTooltip="true">
+        <ObjectId>Whisper Shard</ObjectId>
+        <MinDamage>90</MinDamage>
+        <MaxDamage>120</MaxDamage>
+        <LifetimeMS>620</LifetimeMS>
+        <Speed>60</Speed>
+        <SpeedClamp>150</SpeedClamp>
+        <AccelerationDelay>200</AccelerationDelay>
+        <Acceleration>1000000</Acceleration>
+        <Size>100</Size>
+        <CollisionMult>1.25</CollisionMult>
+        <ProtectFromSink />
+        <Amplitude>0.25</Amplitude>
+        <Frequency>2</Frequency>
+      </Projectile>
+      <Projectile id="4" ignoreOnTooltip="true">
+        <ObjectId>Whisper Shard</ObjectId>
+        <MinDamage>90</MinDamage>
+        <MaxDamage>120</MaxDamage>
+        <LifetimeMS>660</LifetimeMS>
+        <Speed>30</Speed>
+        <SpeedClamp>150</SpeedClamp>
+        <AccelerationDelay>200</AccelerationDelay>
+        <Acceleration>1000000</Acceleration>
+        <Size>100</Size>
+        <CollisionMult>1.25</CollisionMult>
+        <ProtectFromSink />
+        <Amplitude>0.25</Amplitude>
+        <Frequency>2</Frequency>
+      </Projectile>
+      <Subattack projectileId="0">
+        <RateOfFire>0.4</RateOfFire>
+      </Subattack>
+      <Subattack projectileId="1">
+        <RateOfFire>0.4</RateOfFire>
+      </Subattack>
+      <Subattack projectileId="2">
+        <RateOfFire>0.4</RateOfFire>
+      </Subattack>
+      <Subattack projectileId="3">
+        <RateOfFire>0.4</RateOfFire>
+      </Subattack>
+      <OnEnemyHitActivate ignoreOnTooltip="true" offsetAngle="0" cooldown="0.4" attackType="weapon" minDistance="0.01" maxDistance="0.01" proc="0.075" scalingStat="WIS" statModScalingMin="999" statModDamage="0" statModNumShots="0.00001" numShots="1" type="0x9b81">BulletCreate</OnEnemyHitActivate>
+      <OnEnemyHitActivate ignoreOnTooltip="true" offsetAngle="0" cooldown="0.4" attackType="weapon" minDistance="0.01" maxDistance="0.01" proc="0.075" scalingStat="WIS" statModScalingMin="999" statModDamage="0" statModNumShots="0.00001" numShots="1" type="0x9b81">BulletCreate</OnEnemyHitActivate>
+      <BagType>6</BagType>
       <Soulbound />
       <XPBonus>6</XPBonus>
-      <Labels>EQUIPMENT,WEAPON,BOW,UT,TAB_UT,POWERTIER_B,TRADEABLE,REALMWHITE,XPBONUS</Labels>
+      <Labels>JOTUNNDROP,EQUIPMENT,WEAPON,BOW,UT,TAB_UT,POWERTIER_S,XPBONUS,REALMWHITE</Labels>
       </Object>
   <Object type="0xA573" id="Frosted Great Club">
       <DisplayId>Icebreaker Maul</DisplayId>
@@ -779,43 +747,44 @@
         <Index>3167</Index>
       </Texture>
       <SlotType>1</SlotType>
-      <Description>Crude, massive, and overwhelmingly powerful, this great club is the preferred weapon of the true Jotunn enforcers.</Description>
-      <RateOfFire>1</RateOfFire>
+      <Description>A colossal club said to channel the strength of Ymir with every blow. The only hope of survival against such an attack is to not engage at all.</Description>
+      <ExtraTooltipData>
+        <EffectInfo description="12% to place an ice spike trap around the enemy." name="On Enemy Hit" />
+        <EffectInfo description="Deals 200-300 damage in a 2 square radius, scaling with your Attack and Status Effects" name="Ice Spike" />
+        <EffectInfo description="Triggers after 10 seconds or if an enemy gets within 0.75 squares." name="" />
+      </ExtraTooltipData>
+      <RateOfFire>0.65</RateOfFire>
       <OldSound>bladeSwing</OldSound>
       <Subattack projectileId="0">
         <NumProjectiles>1</NumProjectiles>
-        <RateOfFire>0.4</RateOfFire>
-      </Subattack>
-      <Subattack projectileId="1">
-        <NumProjectiles>3</NumProjectiles>
-        <ArcGap>22</ArcGap>
-        <RateOfFire>0.4</RateOfFire>
+        <RateOfFire>0.65</RateOfFire>
+        <PosOffset>-2.25,1</PosOffset>
       </Subattack>
       <Projectile id="0">
         <ObjectId>Frosted Club Ball</ObjectId>
-        <Speed>120</Speed>
-        <MinDamage>250</MinDamage>
-        <MaxDamage>300</MaxDamage>
-        <LifetimeMS>400</LifetimeMS>
+        <Speed>150</Speed>
+        <MinDamage>280</MinDamage>
+        <MaxDamage>350</MaxDamage>
+        <LifetimeMS>300</LifetimeMS>
+        <TurnRate>90</TurnRate>
+        <PassesCover />
         <MultiHit />
-        <Size>130</Size>
-        <ArmorPiercing />
-      </Projectile>
-      <Projectile id="1">
-        <ObjectId>Frosted Club Wave</ObjectId>
-        <Speed>120</Speed>
-        <MinDamage>175</MinDamage>
-        <MaxDamage>215</MaxDamage>
-        <LifetimeMS>175</LifetimeMS>
-        <MultiHit />
-        <Size>120</Size>
-        <ArmorPiercing />
+        <Size>150</Size>
+        <CollisionMult>2.5</CollisionMult>
       </Projectile>
       <BagType>6</BagType>
+      <OnEnemyHitActivate ignoreOnTooltip="true" pos="0,1" objectId="Jotunn Sword Spike" attackType="weapon" color="-1" throwTime="0" cooldown="0.4" proc="0.015">ObjectToss</OnEnemyHitActivate>
+      <OnEnemyHitActivate ignoreOnTooltip="true" pos="0,-1" objectId="Jotunn Sword Spike" attackType="weapon" color="-1" throwTime="0" cooldown="0.4" proc="0.015">ObjectToss</OnEnemyHitActivate>
+      <OnEnemyHitActivate ignoreOnTooltip="true" pos="1,0" objectId="Jotunn Sword Spike" attackType="weapon" color="-1" throwTime="0" cooldown="0.4" proc="0.015">ObjectToss</OnEnemyHitActivate>
+      <OnEnemyHitActivate ignoreOnTooltip="true" pos="-1,0" objectId="Jotunn Sword Spike" attackType="weapon" color="-1" throwTime="0" cooldown="0.4" proc="0.015">ObjectToss</OnEnemyHitActivate>
+      <OnEnemyHitActivate ignoreOnTooltip="true" pos="0.71,0.71" objectId="Jotunn Sword Spike" attackType="weapon" color="-1" throwTime="0" cooldown="0.4" proc="0.015">ObjectToss</OnEnemyHitActivate>
+      <OnEnemyHitActivate ignoreOnTooltip="true" pos="0.71,-0.71" objectId="Jotunn Sword Spike" attackType="weapon" color="-1" throwTime="0" cooldown="0.4" proc="0.015">ObjectToss</OnEnemyHitActivate>
+      <OnEnemyHitActivate ignoreOnTooltip="true" pos="-0.71,0.71" objectId="Jotunn Sword Spike" attackType="weapon" color="-1" throwTime="0" cooldown="0.4" proc="0.015">ObjectToss</OnEnemyHitActivate>
+      <OnEnemyHitActivate ignoreOnTooltip="true" pos="-0.71,-0.71" objectId="Jotunn Sword Spike" attackType="weapon" color="-1" throwTime="0" cooldown="0.4" proc="0.015">ObjectToss</OnEnemyHitActivate>
       <ActivateOnEquip amount="5" stat="ATT">IncrementStat</ActivateOnEquip>
       <Soulbound />
       <XPBonus>6</XPBonus>
-      <Labels>EQUIPMENT,WEAPON,SWORD,UT,TAB_UT,REALMWHITE,XPBONUS</Labels>
+      <Labels>JOTUNNDROP,EQUIPMENT,WEAPON,SWORD,UT,TAB_UT,REALMWHITE,XPBONUS</Labels>
       </Object>
   <Object type="0xA574" id="Frosted Great Staff">
       <DisplayId>Frostfall Rod</DisplayId>
@@ -826,39 +795,36 @@
         <Index>3174</Index>
       </Texture>
       <SlotType>17</SlotType>
-      <Description>Carved from the horn of a fallen Ice Titan and polished by gale-force winds, this staff radiates a palpable, painful cold.</Description>
+      <Description>A bleak weapon embodying the winter before Ragnarok. To use such a weapon is to accept the end. Perhaps its creator saw something of value past that.</Description>
       <ExtraTooltipData>
-        <EffectInfo description="5" name="Burst Count" />
-        <EffectInfo description="1.8 seconds" name="Burst Delay" />
-        <EffectInfo description="1.8 seconds" name="Minimum Burst Delay" />
+        <EffectInfo description="7% to fire 6 swirling shots that deal 45-65 armor-piercing damage." name="On Enemy Hit" />
       </ExtraTooltipData>
       <RateOfFire>1</RateOfFire>
       <Sound>weapon/long_sword</Sound>
       <Subattack projectileId="0">
-        <NumProjectiles>5</NumProjectiles>
-        <RateOfFire>1.1</RateOfFire>
-        <BurstCount>5</BurstCount>
-        <BurstDelay>1.8</BurstDelay>
-        <BurstMinDelay>1.8</BurstMinDelay>
+        <NumProjectiles>2</NumProjectiles>
+        <RateOfFire>2</RateOfFire>
+        <ArcGap>0</ArcGap>
       </Subattack>
       <Projectile id="0">
         <ObjectId>Frosted Staff Shot</ObjectId>
-        <Speed>100</Speed>
-        <MinDamage>200</MinDamage>
-        <MaxDamage>240</MaxDamage>
-        <LifetimeMS>700</LifetimeMS>
-        <CircleTurnAngle>75</CircleTurnAngle>
-        <CircleTurnDelay>400</CircleTurnDelay>
-        <MultiHit />
+        <Speed>200</Speed>
+        <MinDamage>35</MinDamage>
+        <MaxDamage>50</MaxDamage>
+        <LifetimeMS>450</LifetimeMS>
+        <Amplitude>0.5</Amplitude>
+        <Frequency>0.75</Frequency>
+        <CollisionMult>1.25</CollisionMult>
         <Size>100</Size>
-        <ArmorPiercing />
       </Projectile>
       <BagType>6</BagType>
-      <OldSound>bladeSwing</OldSound>
+      <OldSound>magicShoot</OldSound>
       <ActivateOnEquip amount="6" stat="WIS">IncrementStat</ActivateOnEquip>
+      <OnEnemyHitActivate ignoreOnTooltip="true" offsetAngle="0" cooldown="0.4" attackType="weapon" arcGap="60" gapTiles="0" gapAngle="0" minDistance="0" maxDistance="9" proc="0.035" scalingStat="WIS" statModScalingMin="999" statModDamage="0" statModNumShots="0.00001" numShots="6" type="0x9B7e">BulletCreate</OnEnemyHitActivate>
+      <OnEnemyHitActivate ignoreOnTooltip="true" offsetAngle="0" cooldown="0.4" attackType="weapon" arcGap="60" gapTiles="0" gapAngle="0" minDistance="0" maxDistance="9" proc="0.035" scalingStat="WIS" statModScalingMin="999" statModDamage="0" statModNumShots="0.00001" numShots="6" type="0x9B84">BulletCreate</OnEnemyHitActivate>
       <Soulbound />
       <XPBonus>6</XPBonus>
-      <Labels>EQUIPMENT,WEAPON,STAFF,UT,TAB_UT,POWERTIER_A,REALMWHITE,XPBONUS</Labels>
+      <Labels>JOTUNNDROP,EQUIPMENT,WEAPON,STAFF,UT,TAB_UT,POWERTIER_A,REALMWHITE,XPBONUS</Labels>
       </Object>
   <!--@exalt Object id="3OArcherST0" type="0xA604" from="equip" sha="e6e597a4" -->
   <!--@exalt Object id="RMysticST0" type="0xA975" from="equip" sha="621e9131" -->
@@ -973,4 +939,4 @@
   <!--@exalt Object id="Crystal Sword Shiny" type="0xffec" from="equip" sha="3c3c8922" -->
   <!--@exalt Object id="Kendo Stick Shiny" type="0xfffb" from="equip" sha="1b8cabac" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

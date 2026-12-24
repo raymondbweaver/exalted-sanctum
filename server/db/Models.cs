@@ -57,6 +57,7 @@ public class Chars
 [Serializable, XmlRoot]
 public class Account
 {
+    [XmlIgnore] public volatile int LockTake;
     public int Rank;
     [XmlIgnore] public int AccountLevel = 30;
     [XmlIgnore] public long AccountXp = -1;
@@ -387,7 +388,7 @@ public class Char
     [XmlIgnore]
     public ItemData[] EquipData
     {
-        get { return ItemDataList.CreateData(_EquipData); }
+        get { return string.IsNullOrEmpty(_EquipData) ? new ItemData[0] : ItemDataList.CreateData(_EquipData); }
         set { _EquipData = ItemDataList.GetJson(value); }
     }
 
@@ -436,44 +437,6 @@ public class ClassAvailabilityItem
 
     [XmlText]
     public string Restricted { get; set; }
-}
-
-[Serializable, XmlRoot]
-public class Pics
-{
-    private XmlSerializerNamespaces _namespaces;
-
-    public Pics()
-    {
-        _namespaces = new XmlSerializerNamespaces(new[]
-        {
-            new XmlQualifiedName(string.Empty, "rotmg")
-        });
-    }
-
-    [XmlAttribute("offset")]
-    public int Offset { get; set; }
-
-    [XmlElement("Pic")]
-    public List<Pic> Pictures = new List<Pic>();
-
-    [XmlNamespaceDeclarations]
-    public XmlSerializerNamespaces Namespaces
-    {
-        get { return _namespaces; }
-    }
-}
-
-[Serializable, XmlRoot("Pic")]
-public class Pic
-{
-    [XmlAttribute("id")]
-    public int Id { get; set; }
-
-    public string PicName { get; set; }
-    public int DataType { get; set; }
-    public string Tags { get; set; }
-    public string Mine { get; set; }
 }
 
 [Serializable, XmlRoot("Offers")]
@@ -552,4 +515,4 @@ public class Offer
     }
 }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

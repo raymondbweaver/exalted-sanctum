@@ -41,6 +41,7 @@ namespace wServer.logic
                             ),
                         DarkBeat("Beat2", 0.5, "Clot2"),
                         new State("Clot2",
+                            new Taunt("Ba-dum.. Ba-dum.. Ba-dum.."),
                             new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                             new Spawn("Bloodroot Heart White Blood Cell", 2, 1, coolDown: 999999),
                             new TimedTransition(2000, "Beat3")
@@ -49,6 +50,8 @@ namespace wServer.logic
                         new State("Swollen",
                             new MwGrow(200, 2, 200, 250),
                             new State("Swell",
+                                new Taunt("Ba-dum-ba-dum-ba-dum"),
+                                new Flash(0xF28500, 0.75, 100000000),
                                 new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                                 new Spawn("Bloodroot Heart White Blood Cell", 2, 1, coolDown: 999999),
                                 new TimedTransition(3000, "Beat4")
@@ -83,4 +86,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

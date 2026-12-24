@@ -131,7 +131,7 @@ namespace wServer.logic.behaviors
         private readonly string child;
         private readonly int min, max;
 
-        private class KeepState
+        private sealed class KeepState
         {
             public Entity Child;
             public int Left = -1;
@@ -222,7 +222,7 @@ namespace wServer.logic.transitions
         private readonly double chase, aimed, start;
         private readonly int maxTicks;
 
-        private class Pick { public long At = -1000000; public float Vx, Vy; public int Lunging; public bool Cell; public float FromX, FromY; }
+        private sealed class Pick { public long At = -1000000; public float Vx, Vy; public int Lunging; public bool Cell; public float FromX, FromY; }
 
         public CandyWalk(double tilesPerSecond, double chase, double perMinute = 0, double aimed = 0, double lungeSpeed = 7, int maxTicks = 3)
         {
@@ -290,4 +290,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

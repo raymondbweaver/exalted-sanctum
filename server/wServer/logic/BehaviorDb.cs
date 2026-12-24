@@ -73,16 +73,16 @@ namespace wServer.logic
                 entity.SwitchTo(def.Item1);
         }
 
-        private static ctor Behav()
+        private static Ctor Behav()
         {
-            return new ctor();
+            return new Ctor();
         }
 
-        private delegate ctor _();
+        private delegate Ctor _();
 
-        private struct ctor
+        private struct Ctor
         {
-            public ctor Init(string objType, State rootState, params ILootDef[] defs)
+            public Ctor Init(string objType, State rootState, params ILootDef[] defs)
             {
                 var d = new Dictionary<string, State>();
                 rootState.Resolve(d);
@@ -99,19 +99,19 @@ namespace wServer.logic
                 return this;
             }
 
-            public ctor AddLoot(string objType, params ILootDef[] defs)
+            public Ctor AddLoot(string objType, params ILootDef[] defs)
             {
                 InitDb.addedLoot.Add(Tuple.Create(objType, defs));
                 return this;
             }
 
-            public ctor SameLootAs(string objType, string source)
+            public Ctor SameLootAs(string objType, string source)
             {
                 InitDb.sameLoot.Add(Tuple.Create(objType, source));
                 return this;
             }
 
-            public ctor Rework(string objType, State rootState)
+            public Ctor Rework(string objType, State rootState)
             {
                 InitDb.reworks.Add(Tuple.Create(objType, rootState));
                 return this;

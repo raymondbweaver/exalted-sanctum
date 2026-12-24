@@ -19,6 +19,8 @@ namespace wServer.realm.worlds
         internal const int GateX = 166, GateTop = 189, GateBottom = 193, GateOpenMs = 200;
         internal const int ArenaLeft = 108, ArenaTop = 166, ArenaRight = 156, ArenaBottom = 216;
         internal const float MachineLeft = 168.7f, MachineRight = 190.1f, MachineTop = 182.5f, MachineBottom = 201.4f;
+        internal const float MachineMiddleX = 178.5f, MachineMiddleY = 191.5f;
+        internal const float HearRange = 20f;
 
         private static readonly log4net.ILog log = log4net.LogManager.GetLogger(typeof(KogboldSteamworks));
 
@@ -94,11 +96,13 @@ namespace wServer.realm.worlds
         internal void Say(Entity who, string text)
         {
             if (who == null) return;
-            BroadcastPacket(new TextPacket
+            var line = new TextPacket
             {
                 Name = "#" + (who.Name != null && who.Name.Length > 0 ? who.Name : who.ObjectDesc.DisplayId ?? who.ObjectDesc.ObjectId),
                 ObjectId = who.Id, Stars = -1, BubbleTime = 10, Recipient = "", Text = text, CleanText = ""
-            }, null);
+            };
+            foreach (var p in Players.Values)
+                if ((p.X - who.X) * (p.X - who.X) + (p.Y - who.Y) * (p.Y - who.Y) <= HearRange * HearRange) p.Client.SendPacket(line);
         }
 
         internal static bool Inside(Entity e, int left, int top, int right, int bottom)
@@ -122,6 +126,7 @@ namespace wServer.realm.worlds
                 StepVents();
                 StepMachine(time);
                 StepCore(time);
+                StepPortal();
             }
             catch (Exception ex) { log.Error("Kogbold Steamworks tick", ex); }
         }
@@ -462,4 +467,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using wServer.networking.svrPackets;
 using wServer.realm;
@@ -37,14 +38,14 @@ namespace wServer.logic.behaviors
             public int SwirlWait, SwirlCount, BombWait, BombCount, SpiralWait, SpiralVolley, SpiralHalf, WallWait, TridentWait, TridentAngle,
                 FishWait, AuraFishWait, AuraFishLeft, BurstWait, BurstLeft, ShieldFlashWait, BeastWait;
             public double CircleAngle = -1;
-            public bool BeastsGone, ShieldDown, Asked;
+            public bool BeastsGone, ShieldDown;
             public int ShieldOffAt = -1;
             public Entity Fish;
             public float FishX, FishY;
             public readonly List<Entity> Helpers = new List<Entity>();
             public readonly List<Entity> Beasts = new List<Entity>();
             public bool Dying;
-            public string Heard;
+            public bool Heard;
             public Random Random => wServer.logic.Behavior.Random;
         }
 
@@ -137,17 +138,15 @@ namespace wServer.logic.behaviors
                     RunDying(host, f, time, dt);
                     return;
                 case Phase.Asking:
-                    if (f.Heard != null)
+                    if (f.Heard)
                     {
-                        bool truth = Normal(f.Heard) == Answer;
-                        Go(f, truth ? Phase.Truth : Phase.Lies);
+                        Go(f, Phase.Truth);
                         Listen(host, null);
-                        if (truth) Thanks(host, f, time);
-                        else Liar(host, time);
+                        Thanks(host, f, time);
                         return;
                     }
                     if (f.Ms >= 210 && f.Ms - dt < 210) host.SetPresentationStyle("SetWeak", time);
-                    if (f.Ms >= AnswerWaitMs) { Go(f, Phase.Lies); Listen(host, null); Liar(host, time); }
+                    if (f.Ms >= AnswerWaitMs) { Go(f, Phase.Lies); Listen(host, null); Liar(host, f, time); }
                     return;
                 case Phase.Truth:
                     if (f.Ms >= 200 && f.Ms - dt < 200) host.SetPresentationStyle("SetTruth", time);
@@ -157,10 +156,7 @@ namespace wServer.logic.behaviors
                     if (f.Ms >= 4240) Die(host, f, time);
                     return;
                 case Phase.Lies:
-                    if (f.Ms >= 1350 && f.Ms - dt < 1350) host.SetPresentationStyle("SetRage", time);
-                    if (f.Ms >= 2950 && f.Ms - dt < 2950) Say(host, "Unforgivable...", 3);
-                    if (f.Ms >= 2950 + 2850 && f.Ms - dt < 2950 + 2850) Portal(host, f);
-                    if (f.Ms >= 2950 + 3250) Die(host, f, time);
+                    RunLies(host, f, time, dt);
                     return;
             }
         }
@@ -466,6 +462,11 @@ namespace wServer.logic.behaviors
             Swirls(host, f, time, dt);
             Bombs(host, f, time, dt, 3230);
             Always(host, f, time, dt);
+            WallsAndTridents(host, f, time, dt);
+        }
+
+        private static void WallsAndTridents(Entity host, Fight f, RealmTime time, int dt)
+        {
             if ((f.WallWait -= dt) <= 0)
             {
                 Walls(host, time, 210);
@@ -517,7 +518,7 @@ namespace wServer.logic.behaviors
                 host.SetPresentationStyle("", time);
                 Listen(host, (p, text) =>
                 {
-                    if (f.Heard == null && p.Dist(host) <= 20) f.Heard = text;
+                    if (p.Dist(host) <= 20 && Normal(text) == Answer) f.Heard = true;
                 });
             }
         }
@@ -556,9 +557,38 @@ namespace wServer.logic.behaviors
             foreach (var g in GiftSpots(f)) Make(host, "OT Coral Gift", g[0], g[1]);
         }
 
-        private static void Liar(Entity host, RealmTime time)
+        private const int LiarMs = 1350, RageMs = 10000;
+        private const int RagePace = 2;
+        private const double BlastReach = 1;
+
+        private static void Liar(Entity host, Fight f, RealmTime time)
         {
             host.SetPresentationStyle("SetLiar", time);
+            Say(host, "You speak LIES!", 3);
+            On(host, ConditionEffectIndex.Invulnerable, true);
+            f.SwirlWait = 0; f.SwirlCount = 0; f.BombWait = 0; f.BombCount = 0;
+            StartAlways(f, true);
+            f.WallWait = 0; f.BurstLeft = 0;
+        }
+
+        private static void RunLies(Entity host, Fight f, RealmTime time, int dt)
+        {
+            if (f.Ms < LiarMs) return;
+            if (f.Ms - dt < LiarMs) host.SetPresentationStyle("SetRage", time);
+            if (f.Ms < LiarMs + RageMs)
+            {
+                int fast = dt * RagePace;
+                Swirls(host, f, time, fast);
+                Bombs(host, f, time, fast, 3230);
+                Always(host, f, time, fast);
+                WallsAndTridents(host, f, time, fast);
+                return;
+            }
+            foreach (var p in host.Owner.Players.Values.ToArray())
+                if (p.Dist(host) <= BlastReach) p.Damage(50000, host, true);
+            Portal(host, f);
+            ClearHelpers(host, f, true);
+            Die(host, f, time);
         }
 
         private static void Portal(Entity host, Fight f)
@@ -637,4 +667,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

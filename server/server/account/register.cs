@@ -1,11 +1,6 @@
-﻿using System.Collections.Specialized;
-using System.IO;
-using System.Net;
-using System.Text;
+﻿using System.Text;
 using System.Text.RegularExpressions;
-using System.Web;
 using db;
-using MySqlConnector;
 
 namespace server.account
 {
@@ -15,8 +10,7 @@ namespace server.account
         public static bool IsUsername(string username)
         {
             if (string.IsNullOrEmpty(username)) return false;
-            string pattern;
-            pattern = @"^[a-zA-Z][a-zA-Z]{3,20}$";
+            const string pattern = @"^[a-zA-Z][a-zA-Z]{3,20}\z";
 
             var regex = new Regex(pattern);
             return regex.IsMatch(username);
@@ -35,6 +29,10 @@ namespace server.account
             catch (System.FormatException) { return false; }
         }
 
+        internal static RegisterLimits Limits = new RegisterLimits(RegisterLimits.PerAddressHour, RegisterLimits.PerAddressDay, RegisterLimits.AllPerHour);
+
+        protected override bool PostOnly => true;
+
         protected override void HandleRequest()
         {
             using (var db = new Database(Program.Settings.GetValue("conn")))
@@ -49,49 +47,20 @@ namespace server.account
                     status = Encoding.UTF8.GetBytes("<Error>Invalid username</Error>");
                 else
                 {
-                    if (db.HasUuid(GUID) &&
-                        db.Verify(GUID, "") != null)
+                    string name = NameValueCollection["newGUID"], refused = null;
+                    if (db.HasUuid(name))
+                        status = Encoding.UTF8.GetBytes("<Error>Duplicate username</Error>");
+                    else if ((refused = Limits.Take(Caller)) != null)
                     {
-                        if (db.HasUuid(NameValueCollection["newGUID"]))
-                            status = Encoding.UTF8.GetBytes("<Error>Duplicate username</Error>");
-                        else
-                        {
-                            using (var cmd = db.CreateQuery())
-                            {
-                                cmd.CommandText =
-                                "UPDATE accounts SET uuid=@newUuid, password=@password, email=@email, guest=FALSE, verified=FALSE WHERE uuid=@uuid;";
-                                cmd.Parameters.AddWithValue("@uuid", GUID);
-                                cmd.Parameters.AddWithValue("@newUuid", NameValueCollection["newGUID"]);
-                                cmd.Parameters.AddWithValue("@password", ExaltedSanctum.Authentication.PasswordHash.Create(NameValueCollection["newPassword"]));
-                                cmd.Parameters.AddWithValue("@email", email);
-                                try
-                                {
-                                    if (cmd.ExecuteNonQuery() > 0)
-                                        status = Encoding.UTF8.GetBytes("<Success />");
-                                    else
-                                        status = Encoding.UTF8.GetBytes("<Error>Internal Error</Error>");
-                                }
-                                catch (MySqlException e) when (Database.IsDuplicateKey(e))
-                                {
-                                    status = Encoding.UTF8.GetBytes("<Error>Duplicate username</Error>");
-                                }
-                            }
-                        }
+                        log.WarnFormat("Registration refused from {0}: {1}", LogSafe(Caller), refused);
+                        status = Encoding.UTF8.GetBytes("<Error>" + RegisterLimits.Refusal + "</Error>");
                     }
+                    else if (db.Register(name, NameValueCollection["newPassword"], email, false) != null)
+                        status = Encoding.UTF8.GetBytes("<Success />");
                     else
                     {
-                        if (db.HasUuid(NameValueCollection["newGUID"]))
-                        {
-                            status = Encoding.UTF8.GetBytes("<Error>Duplicate username</Error>");
-                        }
-                        else
-                        {
-                            if (db.Register(NameValueCollection["newGUID"], NameValueCollection["newPassword"], email, false) != null)
-                                status = Encoding.UTF8.GetBytes("<Success />");
-                            else
-                                status = Encoding.UTF8.GetBytes(db.HasUuid(NameValueCollection["newGUID"])
-                                    ? "<Error>Duplicate username</Error>" : "<Error>Internal Error</Error>");
-                        }
+                        Limits.GiveBack(Caller);
+                        status = Encoding.UTF8.GetBytes(db.HasUuid(name) ? "<Error>Duplicate username</Error>" : "<Error>Internal Error</Error>");
                     }
                 }
                 Output.Write(status, 0, status.Length);
@@ -99,4 +68,4 @@ namespace server.account
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

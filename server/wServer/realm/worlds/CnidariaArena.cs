@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using wServer.logic.behaviors;
-using wServer.networking;
 using wServer.realm.entities;
 
 namespace wServer.realm.worlds
@@ -71,11 +70,6 @@ namespace wServer.realm.worlds
             AddVent(x, y);
             OryxmaniaRumble.Place(this, "Realm Portal", CentreX, CentreY);
         }
-
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new CnidariaArena(Stage));
-        }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

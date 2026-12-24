@@ -146,7 +146,7 @@ namespace wServer.logic
                 DenSpiderLoot()
             )
             .Init("Spider Webbed Chest",
-                new State(),
+                new State(new WebbedChestLid()),
                 new Threshold(0.01,
                     new TierLoot(4, ItemType.Weapon, 0.6),
                     new TierLoot(5, ItemType.Weapon, 0.3),
@@ -162,4 +162,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

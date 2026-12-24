@@ -33,17 +33,11 @@ namespace wServer.networking.handlers
             var forge = client.Manager.GameData.ForgeSettings;
             client.LoginThen(db =>
             {
-                using (var reserve = db.CreateQuery())
+                if (!db.ReserveCharacter(acc, charId)) throw new AccountHeldException();
+                if (!client.MarkCharacterReserved())
                 {
-                    reserve.CommandText = "UPDATE accounts SET accountInUse=1,activeCharacterId=@charId,lastSeen=UTC_TIMESTAMP() WHERE id=@id";
-                    reserve.Parameters.AddWithValue("@id", acc.AccountId);
-                    reserve.Parameters.AddWithValue("@charId", charId);
-                    reserve.ExecuteNonQuery();
-                    if (!client.MarkCharacterReserved())
-                    {
-                        db.UnlockAccount(acc);
-                        return null;
-                    }
+                    db.UnlockAccount(acc);
+                    return null;
                 }
                 db.CountLoginDay(acc.AccountId, LoginCalendarList.Today);
                 if (db.ClaimHeldChest(acc.AccountId, charId))
@@ -59,7 +53,7 @@ namespace wServer.networking.handlers
             client.Entry.Loaded();
             if (error != null)
             {
-                SendFailure(client, "Failed to load character.");
+                SendFailure(client, error is AccountHeldException ? "Account in use." : "Failed to load character.");
                 client.Disconnect("load failed: " + error.GetType().Name + ": " + error.Message);
                 return;
             }
@@ -91,4 +85,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -1,5 +1,3 @@
-using wServer.networking;
-
 namespace wServer.realm.worlds
 {
     public class LegacyShatters : World
@@ -21,11 +19,6 @@ namespace wServer.realm.worlds
         {
             LoadMap(MAP, MapType.Json);
         }
-
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new LegacyShatters());
-        }
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

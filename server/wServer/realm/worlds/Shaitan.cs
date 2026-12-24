@@ -3,11 +3,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using wServer.logic.behaviors;
-using wServer.networking;
 
 namespace wServer.realm.worlds
 {
-    public class Shaitan : World
+    public class Shaitan : DungeonWorld
     {
         public const string SHAITANMAP = "wServer.realm.worlds.shaitan.jm";
         internal const string FloorResource = "wServer.realm.worlds.shaitan.floor.txt";
@@ -27,11 +26,6 @@ namespace wServer.realm.worlds
             LoadMap(SHAITANMAP, MapType.Json);
             foreach (var e in Enemies.Values)
                 if (e.ObjectDesc != null && e.ObjectDesc.ObjectId == ShaitanFight.Head) e.Size = 0;
-        }
-
-        public override World GetInstance(Client Client)
-        {
-            return Manager.AddWorld(new Shaitan());
         }
 
         private sealed class Change { public int X, Y; public string Ground; }
@@ -133,14 +127,6 @@ namespace wServer.realm.worlds
             });
         }
 
-        internal void SetGround(int x, int y, ushort ground)
-        {
-            if (Map[x, y].TileId == ground) return;
-            var next = Map[x, y].Clone();
-            next.TileId = ground;
-            Map[x, y] = next;
-        }
-
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

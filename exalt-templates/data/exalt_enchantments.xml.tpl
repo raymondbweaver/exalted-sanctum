@@ -270,189 +270,30 @@
   <!--@exalt Enchantment id="ORYXMAS_WEAPON_NICE" type="268" from="enchantments" sha="64994f77" -->
   <!--@exalt Enchantment id="ORYXMAS_ABILITY_WARM_AND_COZY" type="269" from="enchantments" sha="504cc4e8" -->
   <!--@exalt Enchantment id="ORYXMAS_ABILITY_POLAR_EXPLORER" type="270" from="enchantments" sha="e7816835" -->
-  <Enchantment type="271" id="Path of the Magus" exaltId="PATH_OF_THE_MAGUS_STAFF" labels="UNIQUE,MAGUS,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" incompatible="UNIQUE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" items="WEAPON,STAFF,UT,MOTMG2023" itemsNot="ARMOR,ABILITY,RING" weights="1000" iconSheet="enchantments16x16" icons="86">
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="0" subAttackObject="MotMG 2023 Subattack Item">0</SetSubAttack>
-    </Effect>
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="1" subAttackObject="MotMG 2023 Subattack Item">1</SetSubAttack>
-    </Effect>
-    <Description level="1">Fires two staff shots and one meteor. The staff shots deal 20-40 armor piercing damage. The Meteor shot deals 300-400 damage at a 33% fire rate.</Description>
-  </Enchantment>
-  <Enchantment type="272" id="Path of the Sniper" exaltId="PATH_OF_THE_SNIPER_STAFF" labels="UNIQUE,SNIPER,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" incompatible="UNIQUE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" items="WEAPON,STAFF,UT,MOTMG2023" itemsNot="ARMOR,ABILITY,RING" weights="1000" iconSheet="enchantments16x16" icons="86">
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="2" subAttackObject="MotMG 2023 Subattack Item">0</SetSubAttack>
-    </Effect>
-    <Description level="1">Fires two long range accelerating shots that deal 100-165 damage at a 70% rate of fire.</Description>
-  </Enchantment>
-  <Enchantment type="273" id="Path of the Stalwart" exaltId="PATH_OF_THE_STALWART_STAFF" labels="UNIQUE,STALWART,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" incompatible="UNIQUE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" items="WEAPON,STAFF,UT,MOTMG2023" itemsNot="ARMOR,ABILITY,RING" weights="1000" iconSheet="enchantments16x16" icons="86">
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="3" subAttackObject="MotMG 2023 Subattack Item">0</SetSubAttack>
-    </Effect>
-    <Description level="1">Fires one shorter range shot that deals 170-215 damage.</Description>
-  </Enchantment>
-  <Enchantment type="274" id="Path of the Swiftblade" exaltId="PATH_OF_THE_SWIFTBLADE_STAFF" labels="UNIQUE,SWIFTBLADE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" incompatible="UNIQUE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" items="WEAPON,STAFF,UT,MOTMG2023" itemsNot="ARMOR,ABILITY,RING" weights="1000" iconSheet="enchantments16x16" icons="86">
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="4" subAttackObject="MotMG 2023 Subattack Item">0</SetSubAttack>
-    </Effect>
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="5" subAttackObject="MotMG 2023 Subattack Item">1</SetSubAttack>
-    </Effect>
-    <Description level="1">Fires three shots, the outer two deal 50-75 damage. The inner shot deals 70-75 damage.</Description>
-  </Enchantment>
-  <Enchantment type="275" id="Path of the Magus" exaltId="PATH_OF_THE_MAGUS_SWORD" labels="UNIQUE,MAGUS,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" incompatible="UNIQUE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" items="WEAPON,SWORD,UT,MOTMG2023" itemsNot="ARMOR,ABILITY,RING" weights="1000" iconSheet="enchantments16x16" icons="86">
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="6" subAttackObject="MotMG 2023 Subattack Item">0</SetSubAttack>
-    </Effect>
-    <Description level="1">Fires two shots that deal 130-160 damage.</Description>
-  </Enchantment>
-  <Enchantment type="276" id="Path of the Sniper" exaltId="PATH_OF_THE_SNIPER_SWORD" labels="UNIQUE,SNIPER,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" incompatible="UNIQUE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" items="WEAPON,SWORD,UT,MOTMG2023" itemsNot="ARMOR,ABILITY,RING" weights="1000" iconSheet="enchantments16x16" icons="86">
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="7" subAttackObject="MotMG 2023 Subattack Item">0</SetSubAttack>
-    </Effect>
-    <Description level="1">Fires one long range accelerating shot that deals 350-400 damage at a 70% rate of fire.</Description>
-  </Enchantment>
-  <Enchantment type="277" id="Path of the Stalwart" exaltId="PATH_OF_THE_STALWART_SWORD" labels="UNIQUE,STALWART,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" incompatible="UNIQUE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" items="WEAPON,SWORD,UT,MOTMG2023" itemsNot="ARMOR,ABILITY,RING" weights="1000" iconSheet="enchantments16x16" icons="86">
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="8" subAttackObject="MotMG 2023 Subattack Item">0</SetSubAttack>
-    </Effect>
-    <Description level="1">Fires two shots that deal 140-190 damage at a 90% rate of fire. These shots decelerate and linger briefly.</Description>
-  </Enchantment>
-  <Enchantment type="278" id="Path of the Swiftblade" exaltId="PATH_OF_THE_SWIFTBLADE_SWORD" labels="UNIQUE,SWIFTBLADE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" incompatible="UNIQUE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" items="WEAPON,SWORD,UT,MOTMG2023" itemsNot="ARMOR,ABILITY,RING" weights="1000" iconSheet="enchantments16x16" icons="86">
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="9" subAttackObject="MotMG 2023 Subattack Item">0</SetSubAttack>
-    </Effect>
-    <Description level="1">Fires one shot that deals 160-170 damage at a 175% rate of fire.</Description>
-  </Enchantment>
-  <Enchantment type="279" id="Path of the Magus" exaltId="PATH_OF_THE_MAGUS_DAGGER" labels="UNIQUE,MAGUS,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" incompatible="UNIQUE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" items="WEAPON,DAGGER,UT,MOTMG2023" itemsNot="ARMOR,ABILITY,RING" weights="1000" iconSheet="enchantments16x16" icons="86">
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="0" subAttackObject="MotMG 2023 Subattack Item 2">0</SetSubAttack>
-    </Effect>
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="1" subAttackObject="MotMG 2023 Subattack Item 2">1</SetSubAttack>
-    </Effect>
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="2" subAttackObject="MotMG 2023 Subattack Item 2">2</SetSubAttack>
-    </Effect>
-    <Description level="1">Fires two shots the center shot deals 100-135 damage. The outer shot deals 100-175 damage. Both shots have a 75% rate of fire.</Description>
-  </Enchantment>
-  <Enchantment type="280" id="Path of the Sniper" exaltId="PATH_OF_THE_SNIPER_DAGGER" labels="UNIQUE,SNIPER,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" incompatible="UNIQUE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" items="WEAPON,DAGGER,UT,MOTMG2023" itemsNot="ARMOR,ABILITY,RING" weights="1000" iconSheet="enchantments16x16" icons="86">
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="3" subAttackObject="MotMG 2023 Subattack Item 2">0</SetSubAttack>
-    </Effect>
-    <Description level="1">Fires one long range accelerating shot that deals 180-260 damage at an 80% fire rate.</Description>
-  </Enchantment>
-  <Enchantment type="281" id="Path of the Stalwart" exaltId="PATH_OF_THE_STALWART_DAGGER" labels="UNIQUE,STALWART,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" incompatible="UNIQUE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" items="WEAPON,DAGGER,UT,MOTMG2023" itemsNot="ARMOR,ABILITY,RING" weights="1000" iconSheet="enchantments16x16" icons="86">
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="4" subAttackObject="MotMG 2023 Subattack Item 2">0</SetSubAttack>
-    </Effect>
-    <Description level="1">Fires three shots that deal 110-150 damage at a 50% fire rate. These shots decelerate and linger briefly</Description>
-  </Enchantment>
-  <Enchantment type="282" id="Path of the Swiftblade" exaltId="PATH_OF_THE_SWIFTBLADE_DAGGER" labels="UNIQUE,SWIFTBLADE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" incompatible="UNIQUE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" items="WEAPON,DAGGER,UT,MOTMG2023" itemsNot="ARMOR,ABILITY,RING" weights="1000" iconSheet="enchantments16x16" icons="86">
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="5" subAttackObject="MotMG 2023 Subattack Item 2">0</SetSubAttack>
-    </Effect>
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="6" subAttackObject="MotMG 2023 Subattack Item 2">1</SetSubAttack>
-    </Effect>
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="7" subAttackObject="MotMG 2023 Subattack Item 2">2</SetSubAttack>
-    </Effect>
-    <Description level="1">Fires three parallel shots that deal 80-110 damage. The center shot has a fire rate of 120% while the outer shots have a rate of 60%.</Description>
-  </Enchantment>
-  <Enchantment type="283" id="Path of the Magus" exaltId="PATH_OF_THE_MAGUS_WAND" labels="UNIQUE,MAGUS,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" incompatible="UNIQUE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" items="WEAPON,WAND,UT,MOTMG2023" itemsNot="ARMOR,ABILITY,RING" weights="1000" iconSheet="enchantments16x16" icons="86">
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="8" subAttackObject="MotMG 2023 Subattack Item 2">0</SetSubAttack>
-    </Effect>
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="9" subAttackObject="MotMG 2023 Subattack Item 2">1</SetSubAttack>
-    </Effect>
-    <Description level="1">Fires two parallel shots that deal 80-120 damage at an 80% rate of fire.</Description>
-  </Enchantment>
-  <Enchantment type="284" id="Path of the Sniper" exaltId="PATH_OF_THE_SNIPER_WAND" labels="UNIQUE,SNIPER,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" incompatible="UNIQUE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" items="WEAPON,WAND,UT,MOTMG2023" itemsNot="ARMOR,ABILITY,RING" weights="1000" iconSheet="enchantments16x16" icons="86">
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="10" subAttackObject="MotMG 2023 Subattack Item 2">0</SetSubAttack>
-    </Effect>
-    <Description level="1">Fires one long range accelerating shot that deals 175-215 damage at an 80% rate of fire.</Description>
-  </Enchantment>
-  <Enchantment type="285" id="Path of the Stalwart" exaltId="PATH_OF_THE_STALWART_WAND" labels="UNIQUE,STALWART,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" incompatible="UNIQUE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" items="WEAPON,WAND,UT,MOTMG2023" itemsNot="ARMOR,ABILITY,RING" weights="1000" iconSheet="enchantments16x16" icons="86">
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="11" subAttackObject="MotMG 2023 Subattack Item 2">0</SetSubAttack>
-    </Effect>
-    <Description level="1">Fires three shots that deal 60-110 damage at a 70% fire rate. These shots decelerate and linger briefly.</Description>
-  </Enchantment>
-  <Enchantment type="286" id="Path of the Swiftblade" exaltId="PATH_OF_THE_SWIFTBLADE_WAND" labels="UNIQUE,SWIFTBLADE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" incompatible="UNIQUE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" items="WEAPON,WAND,UT,MOTMG2023" itemsNot="ARMOR,ABILITY,RING" weights="1000" iconSheet="enchantments16x16" icons="86">
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="12" subAttackObject="MotMG 2023 Subattack Item 2">0</SetSubAttack>
-    </Effect>
-    <Description level="1">Fires one shot that deals 90-115 damage at 175% rate of fire.</Description>
-  </Enchantment>
-  <Enchantment type="287" id="Path of the Magus" exaltId="PATH_OF_THE_MAGUS_BOW" labels="UNIQUE,MAGUS,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" incompatible="UNIQUE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" items="WEAPON,BOW,UT,MOTMG2023" itemsNot="ARMOR,ABILITY,RING" weights="1000" iconSheet="enchantments16x16" icons="86">
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="0" subAttackObject="MotMG 2023 Subattack Item 3">0</SetSubAttack>
-    </Effect>
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="1" subAttackObject="MotMG 2023 Subattack Item 3">1</SetSubAttack>
-    </Effect>
-    <Description level="1">Fires two outer and one inner shot. The outer shots converge at the middle and end of the weapons range and deal 30-40 armor piercing damage. The inner shot deals 120-150 damage.</Description>
-  </Enchantment>
-  <Enchantment type="288" id="Path of the Sniper" exaltId="PATH_OF_THE_SNIPER_BOW" labels="UNIQUE,SNIPER,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" incompatible="UNIQUE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" items="WEAPON,BOW,UT,MOTMG2023" itemsNot="ARMOR,ABILITY,RING" weights="1000" iconSheet="enchantments16x16" icons="86">
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="2" subAttackObject="MotMG 2023 Subattack Item 3">0</SetSubAttack>
-    </Effect>
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="3" subAttackObject="MotMG 2023 Subattack Item 3">1</SetSubAttack>
-    </Effect>
-    <Description level="1">Fires two outer and one inner shots that accelerate and have a tight spread. The outer shots deal 40-60 damage at an 80% rate of fire. The inner shot does 200-420 damage at a 40% rate of fire.</Description>
-  </Enchantment>
-  <Enchantment type="289" id="Path of the Stalwart" exaltId="PATH_OF_THE_STALWART_BOW" labels="UNIQUE,STALWART,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" incompatible="UNIQUE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" items="WEAPON,BOW,UT,MOTMG2023" itemsNot="ARMOR,ABILITY,RING" weights="1000" iconSheet="enchantments16x16" icons="86">
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="4" subAttackObject="MotMG 2023 Subattack Item 3">0</SetSubAttack>
-    </Effect>
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="5" subAttackObject="MotMG 2023 Subattack Item 3">1</SetSubAttack>
-    </Effect>
-    <Description level="1">Fires four outer and one inner shot. The outer shots do 20-30 armor piercing damage but do not pierce enemies. The inner shot deals 100-190 damage.</Description>
-  </Enchantment>
-  <Enchantment type="290" id="Path of the Swiftblade" exaltId="PATH_OF_THE_SWIFTBLADE_BOW" labels="UNIQUE,SWIFTBLADE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" incompatible="UNIQUE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" items="WEAPON,BOW,UT,MOTMG2023" itemsNot="ARMOR,ABILITY,RING" weights="1000" iconSheet="enchantments16x16" icons="86">
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="6" subAttackObject="MotMG 2023 Subattack Item 3">0</SetSubAttack>
-    </Effect>
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="7" subAttackObject="MotMG 2023 Subattack Item 3">1</SetSubAttack>
-    </Effect>
-    <Description level="1">Fires two outer and one inner shot. The outer shots deal 20-30 armor piercing damage. The inner shot deals 80-110 damage. All shots are fired at a rate of 150%.</Description>
-  </Enchantment>
-  <Enchantment type="291" id="Path of the Magus" exaltId="PATH_OF_THE_MAGUS_KATANA" labels="UNIQUE,MAGUS,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" incompatible="UNIQUE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" items="WEAPON,KATANA,UT,MOTMG2023" itemsNot="ARMOR,ABILITY,RING" weights="1000" iconSheet="enchantments16x16" icons="86">
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="8" subAttackObject="MotMG 2023 Subattack Item 3">0</SetSubAttack>
-    </Effect>
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="9" subAttackObject="MotMG 2023 Subattack Item 3">1</SetSubAttack>
-    </Effect>
-    <Description level="1">Fires three shots, two of which have a wide amplitude and deal 85-135 damage. One shot fires straight and deals 70-110 armor piercing damage at a 50% rate of fire.</Description>
-  </Enchantment>
-  <Enchantment type="292" id="Path of the Sniper" exaltId="PATH_OF_THE_SNIPER_KATANA" labels="UNIQUE,SNIPER,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" incompatible="UNIQUE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" items="WEAPON,KATANA,UT,MOTMG2023" itemsNot="ARMOR,ABILITY,RING" weights="1000" iconSheet="enchantments16x16" icons="86">
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="10" subAttackObject="MotMG 2023 Subattack Item 3">0</SetSubAttack>
-    </Effect>
-    <Description level="1">Fires one long range accelerating shot that deals 235-300 damage at 70% fire rate.</Description>
-  </Enchantment>
-  <Enchantment type="293" id="Path of the Stalwart" exaltId="PATH_OF_THE_STALWART_KATANA" labels="UNIQUE,STALWART,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" incompatible="UNIQUE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" items="WEAPON,KATANA,UT,MOTMG2023" itemsNot="ARMOR,ABILITY,RING" weights="1000" iconSheet="enchantments16x16" icons="86">
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="11" subAttackObject="MotMG 2023 Subattack Item 3">0</SetSubAttack>
-    </Effect>
-    <Description level="1">Fires two shots dealing 130-165 damage at 70% fire rate. These shots decelerate to a stop and linger briefly.</Description>
-  </Enchantment>
-  <Enchantment type="294" id="Path of the Swiftblade" exaltId="PATH_OF_THE_SWIFTBLADE_KATANA" labels="UNIQUE,SWIFTBLADE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" incompatible="UNIQUE,WEAPONDAMAGE,WEAPONFIRERATE,WEAPONRANGE" items="WEAPON,KATANA,UT,MOTMG2023" itemsNot="ARMOR,ABILITY,RING" weights="1000" iconSheet="enchantments16x16" icons="86">
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="12" subAttackObject="MotMG 2023 Subattack Item 3">0</SetSubAttack>
-    </Effect>
-    <Effect kind="SubAttack">
-      <SetSubAttack subAttackIndex="13" subAttackObject="MotMG 2023 Subattack Item 3">1</SetSubAttack>
-    </Effect>
-    <Description level="1">Fires two parallel shots that deal 80-100 damage at 115% fire rate.</Description>
-  </Enchantment>
+  <!--@exalt Enchantment id="PATH_OF_THE_MAGUS_STAFF" type="271" from="enchantments" sha="8665614e" -->
+  <!--@exalt Enchantment id="PATH_OF_THE_SNIPER_STAFF" type="272" from="enchantments" sha="3f7b2efd" -->
+  <!--@exalt Enchantment id="PATH_OF_THE_STALWART_STAFF" type="273" from="enchantments" sha="3d5e00bc" -->
+  <!--@exalt Enchantment id="PATH_OF_THE_SWIFTBLADE_STAFF" type="274" from="enchantments" sha="e00e8d88" -->
+  <!--@exalt Enchantment id="PATH_OF_THE_MAGUS_SWORD" type="275" from="enchantments" sha="665365e4" -->
+  <!--@exalt Enchantment id="PATH_OF_THE_SNIPER_SWORD" type="276" from="enchantments" sha="a00bfc5f" -->
+  <!--@exalt Enchantment id="PATH_OF_THE_STALWART_SWORD" type="277" from="enchantments" sha="d62716f1" -->
+  <!--@exalt Enchantment id="PATH_OF_THE_SWIFTBLADE_SWORD" type="278" from="enchantments" sha="91a92d07" -->
+  <!--@exalt Enchantment id="PATH_OF_THE_MAGUS_DAGGER" type="279" from="enchantments" sha="40ba383f" -->
+  <!--@exalt Enchantment id="PATH_OF_THE_SNIPER_DAGGER" type="280" from="enchantments" sha="905f66d9" -->
+  <!--@exalt Enchantment id="PATH_OF_THE_STALWART_DAGGER" type="281" from="enchantments" sha="14b85f67" -->
+  <!--@exalt Enchantment id="PATH_OF_THE_SWIFTBLADE_DAGGER" type="282" from="enchantments" sha="ba4c7b58" -->
+  <!--@exalt Enchantment id="PATH_OF_THE_MAGUS_WAND" type="283" from="enchantments" sha="9cb12856" -->
+  <!--@exalt Enchantment id="PATH_OF_THE_SNIPER_WAND" type="284" from="enchantments" sha="87018485" -->
+  <!--@exalt Enchantment id="PATH_OF_THE_STALWART_WAND" type="285" from="enchantments" sha="c34e41d8" -->
+  <!--@exalt Enchantment id="PATH_OF_THE_SWIFTBLADE_WAND" type="286" from="enchantments" sha="f54b096d" -->
+  <!--@exalt Enchantment id="PATH_OF_THE_MAGUS_BOW" type="287" from="enchantments" sha="76052579" -->
+  <!--@exalt Enchantment id="PATH_OF_THE_SNIPER_BOW" type="288" from="enchantments" sha="8c8e31e7" -->
+  <!--@exalt Enchantment id="PATH_OF_THE_STALWART_BOW" type="289" from="enchantments" sha="af34b230" -->
+  <!--@exalt Enchantment id="PATH_OF_THE_SWIFTBLADE_BOW" type="290" from="enchantments" sha="5165dca0" -->
+  <!--@exalt Enchantment id="PATH_OF_THE_MAGUS_KATANA" type="291" from="enchantments" sha="a1c12bbe" -->
+  <!--@exalt Enchantment id="PATH_OF_THE_SNIPER_KATANA" type="292" from="enchantments" sha="911dfc47" -->
+  <!--@exalt Enchantment id="PATH_OF_THE_STALWART_KATANA" type="293" from="enchantments" sha="ea03b6f0" -->
+  <!--@exalt Enchantment id="PATH_OF_THE_SWIFTBLADE_KATANA" type="294" from="enchantments" sha="9777ec39" -->
   <!--@exalt Enchantment id="PATH_OF_THE_MAGUS_ARMOR" type="295" from="enchantments" sha="8f01fab9" -->
   <!--@exalt Enchantment id="PATH_OF_THE_SNIPER_ARMOR" type="296" from="enchantments" sha="1d8902f8" -->
   <!--@exalt Enchantment id="PATH_OF_THE_STALWART_ARMOR" type="297" from="enchantments" sha="766b0d8a" -->
@@ -566,6 +407,40 @@
   <!--@exalt Enchantment id="AWAKENED_CORRUPTION_CUTTER" type="405" from="enchantments" sha="cb0b9aaf" -->
   <!--@exalt Enchantment id="RETRO_RETROWINDS_WEAPON" type="406" from="enchantments" sha="83122b44" -->
   <!--@exalt Enchantment id="RETRO_RETROWINDS_ARMOR" type="407" from="enchantments" sha="143b9d56" -->
+  <Enchantment type="408" id="Life Stream" exaltId="LIFE_STREAM" labels="AWAKENED,ROLLABLE,CASTING,AWAKENEDABILITY" incompatible="AWAKENED,STATMODMULT,AWAKENEDABILITY" items="ABILITY,SANDSTONESEAL" itemsNot="RING,ARMOR,WEAPON" weights="3750" iconSheet="enchantments16x16" icons="143">
+    <Effect kind="MpCost" amounts="-70" />
+    <Effect kind="Proc" amounts="8">
+      <OnEnemyHitActivate requiredConditions="Vit Boost" cooldown="0.1" amount="8" proc="1">Heal</OnEnemyHitActivate>
+    </Effect>
+    <Effect kind="Proc" amounts="100">
+      <OnPlayerAbilityActivate cooldown="0.5" arcGap="0" gapAngle="0" maxDistance="2.1" minDistance="2.1" numShots="1" offsetAngle="0" proc="1" scalingStat="VIT" statModDamage="4" statModScalingMin="50" targetMouse="true" type="0x8ed3" damage="30">BulletCreate</OnPlayerAbilityActivate>
+    </Effect>
+    <Effect kind="Proc" amounts="100">
+      <OnPlayerAbilityActivate cooldown="0.5" arcGap="0" gapAngle="0" maxDistance="2.1" minDistance="2.1" numShots="1" offsetAngle="0" proc="1" scalingStat="VIT" statModDamage="4" statModScalingMin="50" targetMouse="true" type="0x8ed4" damage="30">BulletCreate</OnPlayerAbilityActivate>
+    </Effect>
+    <Effect kind="Proc" amounts="100">
+      <OnPlayerAbilityActivate cooldown="0.5" arcGap="0" gapAngle="0" maxDistance="2.1" minDistance="2.1" numShots="1" offsetAngle="0" proc="1" scalingStat="VIT" statModDamage="4" statModScalingMin="50" targetMouse="true" type="0x8ed5" damage="30">BulletCreate</OnPlayerAbilityActivate>
+    </Effect>
+    <Effect kind="Proc" amounts="100">
+      <OnPlayerAbilityActivate cooldown="0.5" arcGap="0" gapAngle="0" maxDistance="2.1" minDistance="2.1" numShots="1" offsetAngle="0" proc="1" scalingStat="VIT" statModDamage="4" statModScalingMin="50" targetMouse="true" type="0x8ed6" damage="30">BulletCreate</OnPlayerAbilityActivate>
+    </Effect>
+    <Effect kind="Proc" amounts="100">
+      <OnPlayerAbilityActivate cooldown="0.5" arcGap="0" gapAngle="0" maxDistance="2.1" minDistance="2.1" numShots="1" offsetAngle="0" proc="1" scalingStat="VIT" statModDamage="4" statModScalingMin="50" targetMouse="true" type="0x8ed7" damage="30">BulletCreate</OnPlayerAbilityActivate>
+    </Effect>
+    <Effect kind="Proc" amounts="100">
+      <OnPlayerAbilityActivate cooldown="0.5" arcGap="0" gapAngle="0" maxDistance="2.1" minDistance="2.1" numShots="1" offsetAngle="0" proc="1" scalingStat="VIT" statModDamage="4" statModScalingMin="50" targetMouse="true" type="0x8ed8" damage="30">BulletCreate</OnPlayerAbilityActivate>
+    </Effect>
+    <Effect kind="Proc" amounts="100">
+      <OnPlayerAbilityActivate cooldown="0.5" arcGap="0" gapAngle="0" maxDistance="2.1" minDistance="2.1" numShots="1" offsetAngle="0" proc="1" scalingStat="VIT" statModDamage="4" statModScalingMin="50" targetMouse="true" type="0x8ed9" damage="30">BulletCreate</OnPlayerAbilityActivate>
+    </Effect>
+    <Effect kind="Proc" amounts="100">
+      <OnPlayerAbilityActivate cooldown="0.5" arcGap="0" gapAngle="0" maxDistance="2.1" minDistance="2.1" numShots="1" offsetAngle="0" proc="1" scalingStat="VIT" statModDamage="4" statModScalingMin="50" targetMouse="true" type="0x8eda" damage="30">BulletCreate</OnPlayerAbilityActivate>
+    </Effect>
+    <Description level="1">Ability costs 70% more MP. On ability use, release a stream of 8 shots dealing 35 armor piercing damage each, increasing by 4 damage per VIT over 50. On enemy hit while you have a VIT boost, heal 8 HP.</Description>
+  </Enchantment>
+  <!--@exalt Enchantment id="ENDEMIC_ADAPTATION" type="409" from="enchantments" sha="7d3a1b06" -->
+  <!--@exalt Enchantment id="LEECH_SPORES" type="410" from="enchantments" sha="0993d539" -->
+  <!--@exalt Enchantment id="PRIMAL_PROPAGATION" type="411" from="enchantments" sha="58a31cf2" -->
   <!--@exalt EnchantmentList id="Default Enchantment Pool" type="" from="enchantmentLists" sha="1234acb3" -->
   <!--@exalt EnchantmentList id="Fool Pool" type="" from="enchantmentLists" sha="235144ee" -->
   <!--@exalt EnchantmentList id="Devil Pool" type="" from="enchantmentLists" sha="b031867b" -->
@@ -586,11 +461,8 @@
   <!--@exalt EnchantmentList id="Lucky Pool" type="" from="enchantmentLists" sha="2a29a914" -->
   <!--@exalt EnchantmentList id="HUDL Pool" type="" from="enchantmentLists" sha="4cfb6abe" -->
   <!--@exalt EnchantmentList id="IAbyss Pool" type="" from="enchantmentLists" sha="edc06871" -->
-  <EnchantmentList id="Fire Coral Branch Pool">
-    <EnchantmentEntryLabel includeLabelsOR="ROLLABLE" />
-    <ModifyEnchantmentWeightLabel includeLabelsOR="WISDOM" mult="7" />
-    <ModifyEnchantmentWeightLabel includeLabelsOR="MANA" mult="7" />
-  </EnchantmentList>
+  <!--@exalt EnchantmentList id="Fire Coral Branch Pool" type="" from="enchantmentLists" sha="fbb0c55f" -->
+  <!--@exalt EnchantmentList id="PrCavern Pool" type="" from="enchantmentLists" sha="ca3e0ed7" -->
   <!--@exalt EnchantmentList id="AI Malogia Pool" type="" from="enchantmentLists" sha="52f0d411" -->
   <!--@exalt EnchantmentList id="AI Untaris Pool" type="" from="enchantmentLists" sha="ac14ce88" -->
   <!--@exalt EnchantmentList id="AI Forax Pool" type="" from="enchantmentLists" sha="9e1c88d9" -->
@@ -627,4 +499,4 @@
   <!--@exalt EnchantmentList id="Test Unique Pool" type="" from="enchantmentLists" sha="9f01defd" -->
   <!--@exalt EnchantmentList id="Night Prince Engraving Pool" type="" from="enchantmentLists" sha="7c0863a1" -->
 </Enchantments>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

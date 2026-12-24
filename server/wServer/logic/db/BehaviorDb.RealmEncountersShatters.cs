@@ -264,19 +264,19 @@ namespace wServer.logic
                 );
         }
 
-        private static State SpectralFly(int n, double speed)
+        private static State SpectralFly(int n, double speed, int circleMs)
         {
             return new State("Fly" + n,
                 new Shoot(12, 3, 15, 0, coolDown: 1800),
-                new Shoot(12, 3, 15, 1, coolDown: 1800, coolDownOffset: 600),
-                new Shoot(12, 3, 15, 2, coolDown: 1800, coolDownOffset: 1200),
+                new Shoot(12, 3, 8, 1, coolDown: 1800, coolDownOffset: 600),
+                new Shoot(12, 3, 25, 2, coolDown: 1800, coolDownOffset: 1200),
                 new State("Circle" + n,
                     new Orbit(speed, 9, 20, "New LH Lost Sentry"),
-                    new TimedTransition(8000, "Dash" + n)
+                    new TimedTransition(circleMs, "Dash" + n)
                     ),
                 new State("Dash" + n,
-                    new Charge(speed * 3, 20, coolDown: 1500),
-                    new TimedTransition(1500, "Circle" + n)
+                    new SpectralDash(speed * 3, "New LH Lost Sentry"),
+                    new TimedTransition((int)(18000 / (5.55 * 3 * speed + 0.74)), "Circle" + n)
                     )
                 );
         }
@@ -561,12 +561,16 @@ namespace wServer.logic
             .Init("LH Spectral Sentry E",
                 new State(
                     new State("Watch",
-                        new EntityNotExistsTransition("New LH Lost Sentry", 40, "Gone"),
-                        SpectralFly(1, 0.4),
-                        SpectralFly(2, 0.5),
-                        SpectralFly(3, 0.6),
-                        SpectralFly(4, 0.7),
-                        SpectralFly(5, 0.8)
+                        new EntityNotExistsTransition("New LH Lost Sentry", 40, "To the portal"),
+                        SpectralFly(1, 0.4, 8000),
+                        SpectralFly(2, 0.5, 6500),
+                        SpectralFly(3, 0.6, 5000),
+                        SpectralFly(4, 0.7, 4000),
+                        SpectralFly(5, 0.8, 3000)
+                        ),
+                    new State("To the portal",
+                        new SpectralDash(0.8, "Lost Halls Portal", across: false),
+                        new TimedTransition(2500, "Gone")
                         ),
                     new State("Gone", new Suicide())
                     )
@@ -574,4 +578,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

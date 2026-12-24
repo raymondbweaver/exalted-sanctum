@@ -27,7 +27,7 @@ namespace wServer.logic.behaviors
 
         public DeitySpinner(bool rage) { this.rage = rage; }
 
-        private class Cross { public int Cool, Done; }
+        private sealed class Cross { public int Cool, Done; }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
@@ -61,7 +61,7 @@ namespace wServer.logic.behaviors
 
         public DeitySpray(bool rage) { this.rage = rage; }
 
-        private class Burst { public int Cool, Done; }
+        private sealed class Burst { public int Cool, Done; }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
@@ -123,7 +123,7 @@ namespace wServer.logic.behaviors
 
         public DeitySquares(int offset) { this.offset = offset; }
 
-        private class Turn { public int Cool; public double Angle = 285; }
+        private sealed class Turn { public int Cool; public double Angle = 285; }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
@@ -146,7 +146,7 @@ namespace wServer.logic.behaviors
 
         public DeityBolts(int offset) { this.offset = offset; }
 
-        private class Volley { public int Cool; public bool Late; }
+        private sealed class Volley { public int Cool; public bool Late; }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
@@ -330,4 +330,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

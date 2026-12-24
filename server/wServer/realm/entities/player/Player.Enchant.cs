@@ -66,7 +66,7 @@ namespace wServer.realm.entities
             if (dust == null) return;
             int accId = AccountId;
             var d = dust.Copy();
-            Client.QueueDatabaseOperation(db => db.SaveDust(accId, d));
+            Client.SaveWith("dust", db => db.SaveDust(accId, d));
         }
 
         private void SendDust()
@@ -338,7 +338,7 @@ namespace wServer.realm.entities
                         var e = d.Effects[i];
                         if (e.Tag == null || e.Tag.Name.LocalName != family) continue;
                         var eff = EnchantTag(data.Enchantments[k], i, e);
-                        if (!eff.Runs || !ProcAllowed(time, eff)) continue;
+                        if (!eff.Runs || !ProcAllowed(eff)) continue;
                         long key = (long)slot << 40 | (long)k << 32 | (uint)(data.Enchantments[k] << 4 | i);
                         long ready;
                         if (enchantProcReady.TryGetValue(key, out ready) && time.tickTimes < ready) continue;
@@ -416,4 +416,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

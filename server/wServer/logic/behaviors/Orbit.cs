@@ -62,11 +62,11 @@ namespace wServer.logic.behaviors
             state = s;
         }
 
-        private class OrbitState
+        private sealed class OrbitState
         {
             public float Radius;
             public float Speed;
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -75,6 +75,9 @@ namespace wServer.logic
             Ally("Mouse Trap Object", () => new State(new AllyLife(12 * Second)));
             Ally("Oryx's Escutcheon Effect 1", () => new State(new AllyPulse(1000, 1200, 2.75f, 400, count: 3, cond: ConditionEffectIndex.Stunned,
                 condMS: 2 * Second, color: 0xfff5c7)));
+            Ally("Jotunn Sword Spike", () => new State(new AllyLife(11 * Second),
+                new State("armed", new AllyNearTransition(0.75f, "burst"), new TimedTransition(10 * Second, "burst")),
+                new State("burst", new AllyPulse(200, 300, 2, 0, count: 1, attackScaled: true, color: 0x9fd8ff))));
             Ally("Painbow Bomb", () => new State(new AllyLife(7200), new AllyPulse(10, 60, 2, 600)));
             Ally("Runic Tundra Spell Object", () => new State(new AllyLife(6 * Second), new AllyPulse(110, 160, 5, 600, color: 0x9fd8ff)));
             foreach (var blast in new[] { "S.H.E.A.T.H. Blast", "Vindication Sheath Blast" })
@@ -269,4 +272,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

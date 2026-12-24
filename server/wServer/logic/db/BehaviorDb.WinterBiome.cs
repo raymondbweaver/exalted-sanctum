@@ -52,7 +52,62 @@ namespace wServer.logic
             };
         }
 
+        private static readonly string[] ChristmasBoosters =
+        {
+            "Mistletoe", "Blue Ice Candy", "Candy Cane", "Fruitcake", "Santa's Sleigh", "Figgy Pudding", "Egg Nog", "Frost Cake"
+        };
+        private static readonly string[] IceWeapons =
+        {
+            "Frost Lich's Finger", "Icicle Launcher", "Frosty's Walking Stick", "Winter's Breath Wand", "Saint Nicolas' Blade", "Yuki",
+            "Frostbite Blades", "Longbow of the Great Glacier", "Snowblind Spellblade", "The North Star", "Lament of the Frozen Prisoner",
+            "Aurora Tachi"
+        };
+        private static readonly string[] ChristmasAbilities =
+        {
+            "Cloak of Winter", "Coalbearing Quiver", "Vigil Spell", "Nativity Tome", "Pathfinder's Helm", "Resounding Shield", "Advent Seal",
+            "Holly Poison", "Skull of Krampus", "Greedsnatcher Trap", "Snowbound Orb", "Ornamental Prism", "Scepter of Sainthood",
+            "Ilex Star", "Peppermint Wakizashi", "Oryxmas Carol", "Mace of the North Pole", "Snowman's Sheath", "Sigil of the Reindeer"
+        };
+        private static readonly string[] FrostArmors = { "Frost Drake Hide Armor", "Frost Elementalist Robe", "Frost Citadel Armor" };
+        private static readonly string[] StatPotions =
+        {
+            "Potion of Attack", "Potion of Defense", "Potion of Speed", "Potion of Dexterity", "Potion of Vitality", "Potion of Wisdom"
+        };
+        private static readonly string[] StatCandies =
+        {
+            "Candy of Extreme Attack", "Candy of Extreme Defense", "Candy of Extreme Speed", "Candy of Extreme Dexterity",
+            "Candy of Extreme Vitality", "Candy of Extreme Wisdom"
+        };
+
+        private static ILootDef[] PresentLoot()
+        {
+            var loot = new System.Collections.Generic.List<ILootDef>
+            {
+                new ItemLoot("Mystery Cloth (Large)", 0.05), new ItemLoot("Mystery Cloth (Small)", 0.05), new ItemLoot("Mystery Stat Pot", 0.05),
+                new ItemLoot("Cozy Collection Chest", Rare), new ItemLoot(WinterWhite, WhiteMinion)
+            };
+            System.Action<string[], double> among = (items, chance) =>
+            {
+                foreach (string item in items) loot.Add(new ItemLoot(item, chance / items.Length));
+            };
+            among(ChristmasBoosters, 0.2);
+            among(IceWeapons, 0.03);
+            among(ChristmasAbilities, 0.03);
+            among(FrostArmors, 0.03);
+            among(StatPotions, 0.05);
+            among(StatCandies, Rare);
+            return new ILootDef[] { new Threshold(0, loot.ToArray()) };
+        }
+
         private _ WinterBiome = () => Behav()
+            .Init("Eternal Frost Present Misc",
+                new State(
+                    new State("Whole", new AnyHitTransition("Hit")),
+                    new State("Hit", new TimedTransition(3000, "Gone")),
+                    new State("Gone", new Suicide())
+                    ),
+                PresentLoot()
+            )
             .Init("Oryxmas Susuwatari",
                 new State(
                     new IceTombPortalDrop(),
@@ -80,7 +135,8 @@ namespace wServer.logic
                     KeepAway(0.533, 7, 0.533),
                     new State("Pick", new RandomTransition(0, "Red", "Green")),
                     ClownSquare("Red", 1, "Green"),
-                    ClownSquare("Green", 0, "Red")
+                    ClownSquare("Green", 0, "Red"),
+                    new SpawnOnDeath("Ice Citadel Portal", PortalMinion)
                     ),
                 AdeptLoot(WinterWhite, "Potion of Defense")
             )
@@ -95,7 +151,8 @@ namespace wServer.logic
                         new TimedTransition(2200, "Stream")
                         ),
                     new State("Stream", new Shoot(12, 6, 9, 0, coolDown: 200), new TimedTransition(1630, "Ring Again")),
-                    GolemRing("Ring Again", "Ring")
+                    GolemRing("Ring Again", "Ring"),
+                    new SpawnOnDeath("High Tech Terror Portal", PortalMinion)
                     ),
                 AdeptLoot(WinterWhite)
             )
@@ -176,4 +233,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

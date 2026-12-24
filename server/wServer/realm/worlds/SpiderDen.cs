@@ -1,11 +1,8 @@
 using System;
-using System.IO;
-using wServer.networking;
-using wServer.realm.terrain;
 
 namespace wServer.realm.worlds
 {
-    public class SpiderDen : World
+    public class SpiderDen : DungeonWorld
     {
         private readonly int mapSeed;
 
@@ -28,13 +25,8 @@ namespace wServer.realm.worlds
         protected override void Init()
         {
             var map = SpiderDenMapGenerator.Generate(mapSeed);
-            FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
-        }
-
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new SpiderDen());
+            FromGenerated(map);
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -1,11 +1,8 @@
 using System;
-using System.IO;
-using wServer.networking;
-using wServer.realm.terrain;
 
 namespace wServer.realm.worlds
 {
-    public class MagicWoods : World
+    public class MagicWoods : DungeonWorld
     {
         private readonly int mapSeed;
 
@@ -26,7 +23,7 @@ namespace wServer.realm.worlds
         protected override void Init()
         {
             var map = MagicWoodsMapGenerator.Generate(mapSeed);
-            FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
+            FromGenerated(map);
             ushort top = Manager.GameData.IdToObjectType["MW Big Fountain Top"];
             foreach (var e in Enemies.Values)
             {
@@ -37,11 +34,6 @@ namespace wServer.realm.worlds
                 Map[(int) e.X, (int) e.Y] = tile;
             }
         }
-
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new MagicWoods());
-        }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

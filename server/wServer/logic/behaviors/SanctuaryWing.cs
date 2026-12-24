@@ -47,7 +47,7 @@ namespace wServer.logic.behaviors
         private readonly double step, range;
         private readonly int maxSteps;
 
-        private class S { public double Dx, Dy, Left; public bool Done; }
+        private sealed class S { public double Dx, Dy, Left; public bool Done; }
 
         internal sealed class End { public long At; }
         internal static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Entity, End> Ends =
@@ -161,7 +161,7 @@ namespace wServer.logic.behaviors
         private readonly double[] centres;
         private readonly double amp, step, start;
 
-        private class S { public int Cool; public double Off, Dir = 1; }
+        private sealed class S { public int Cool; public double Off, Dir = 1; }
 
         public SwingShoot(int id, double[] centres, double amp, double step, double start, int coolDown)
         {
@@ -202,7 +202,7 @@ namespace wServer.logic.behaviors
         private readonly int id, count, volleys;
         private readonly double gap, range;
 
-        private class S { public double Angle; public int Ms, Fired; }
+        private sealed class S { public double Angle; public int Ms, Fired; }
 
         public Lunge(int id, int count, double gap, int volleys = 5, double range = 13)
         {
@@ -252,7 +252,7 @@ namespace wServer.logic.behaviors
         private readonly int id, coolDown;
         private readonly double angle;
 
-        private class S { public int Cool; }
+        private sealed class S { public int Cool; }
 
         public TrailShoot(double radius, int id, double fixedAngle, int coolDown)
         {
@@ -352,7 +352,7 @@ namespace wServer.logic.behaviors
     {
         private readonly double speed;
 
-        private class S { public float X0, Y0, X1, Y1; public int Ms; }
+        private sealed class S { public float X0, Y0, X1, Y1; public int Ms; }
 
         public Slide(double speed)
         {
@@ -397,4 +397,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

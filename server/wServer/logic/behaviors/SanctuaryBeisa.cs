@@ -12,7 +12,7 @@ namespace wServer.logic.behaviors
 
     internal class BeisaTrack : Behavior
     {
-        private class Way { public float X, Y; public double Angle; public bool Set; }
+        private sealed class Way { public float X, Y; public double Angle; public bool Set; }
 
         private static readonly ConditionalWeakTable<Entity, Way> ways = new ConditionalWeakTable<Entity, Way>();
 
@@ -89,7 +89,7 @@ namespace wServer.logic.behaviors
         private readonly Cooldown coolDown;
         private readonly bool once;
 
-        private class ShotState { public int Cool; public double Turned; public double? Base; public bool Done; }
+        private sealed class ShotState { public int Cool; public double Turned; public double? Base; public bool Done; }
 
         public BeisaShoot(int id, int count, double gap, BeisaAim aim, Cooldown coolDown, int coolDownOffset = 0, double angleOffset = 0,
             double turn = 0, int rows = 1, double rowGap = 0.5, bool once = false)
@@ -214,7 +214,7 @@ namespace wServer.logic.behaviors
 
     internal class BeisaBannerFlash : Behavior
     {
-        private class FlashState { public int Next; public bool Berserk; }
+        private sealed class FlashState { public int Next; public bool Berserk; }
 
         private readonly bool bigToo;
 
@@ -436,7 +436,7 @@ namespace wServer.logic.behaviors
         private readonly double[] xy;
         private readonly bool fromFirst;
 
-        private class Chain
+        private sealed class Chain
         {
             public long LastMs = -1, TickMs = -1;
             public readonly List<double[]> Trail = new List<double[]>();
@@ -557,4 +557,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

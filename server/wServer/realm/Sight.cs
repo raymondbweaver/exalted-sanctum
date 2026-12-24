@@ -11,19 +11,7 @@ namespace wServer.realm
 
         public static void FillSightCircle(Player player, int radius, List<IntPoint> into)
         {
-            IntPoint[] offsets;
-            lock (circleOffsets)
-            {
-                if (!circleOffsets.TryGetValue(radius, out offsets))
-                {
-                    var list = new List<IntPoint>();
-                    for (int y = -radius; y <= radius; y++)
-                        for (int x = -radius; x <= radius; x++)
-                            if (x * x + y * y <= radius * radius)
-                                list.Add(new IntPoint(x, y));
-                    circleOffsets[radius] = offsets = list.ToArray();
-                }
-            }
+            IntPoint[] offsets = CircleOffsets(radius);
             into.Clear();
             int px = (int)player.X, py = (int)player.Y;
             for (int i = 0; i < offsets.Length; i++)
@@ -78,18 +66,6 @@ namespace wServer.realm
                 }
             }
             return offsets;
-        }
-
-        public static List<IntPoint> GetSightCircle(Player player, int radius)
-        {
-            List<IntPoint> pts = new List<IntPoint>();
-            for (int y = -radius; y <= radius; y++)
-                for (int x = -radius; x <= radius; x++)
-                {
-                    if (x * x + y * y <= radius * radius)
-                        pts.Add(new IntPoint(x + (int)player.X, y + (int)player.Y));
-                }
-            return pts;
         }
 
         public static void FillFloor(Wmap map, int px, int py, int radius, List<IntPoint> into, HashSet<IntPoint> set,
@@ -344,4 +320,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

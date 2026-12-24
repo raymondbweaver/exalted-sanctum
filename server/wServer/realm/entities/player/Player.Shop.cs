@@ -69,8 +69,7 @@ namespace wServer.realm.entities
             }
             Account acc = Client.Account;
             int accId = AccountId;
-            var random = new Random(unchecked(Environment.TickCount * 31 + accId));
-            DatabaseStep(db => db.BuyShopOffer(acc, offer, quantity, toGift, n => types[n], random.NextDouble), (r, error) =>
+            DatabaseStep(db => db.BuyShopOffer(acc, offer, quantity, toGift, n => types[n], () => logic.Behavior.Random.NextDouble()) , (r, error) =>
             {
                 if (error != null) { if (Owner != null) ShopAnswer(ShopRules.Buy, false, id, ShopRules.Failed, null, null); return; }
                 if (r.Refusal != null) { if (Owner != null) ShopAnswer(ShopRules.Buy, false, id, r.Refusal, null, r.Counts); return; }
@@ -126,4 +125,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -146,13 +146,12 @@ namespace wServer.logic.behaviors
 
     internal sealed class NestRhythm
     {
-        private readonly int start, period;
+        private readonly int period;
         private readonly Action<int> act;
         private int next, count;
 
         public NestRhythm(int start, int period, Action<int> act)
         {
-            this.start = start;
             this.period = period;
             this.act = act;
             next = start;
@@ -242,7 +241,7 @@ namespace wServer.logic.behaviors
         internal enum Phase { Asleep, Waking, One, ToTwo, Two, ToThree, Three, ToFour, Four, ToFive, Five, ToSix, Six, Seven, ToEight, Eight }
 
         internal const double WakeRange = 8;
-        private const int Red = 0, RedBig = 1, YellowSmall = 2, YellowBig = 3, BlueSmall = 4, BlueBig = 5, RedGlaiveBreak = 6, BlueStasis = 7,
+        private const int Red = 0, RedBig = 1, YellowSmall = 2, BlueSmall = 4, BlueBig = 5, RedGlaiveBreak = 6, BlueStasis = 7,
             BlueBall = 8, YellowBall = 9, YellowGlaive = 10, RedGlaive = 11, BlueGlaive = 12, RedBall = 13, HiveSpiral = 14, BeeShot = 23,
             RedBigSlow = 20, YellowSmallSlow = 21, RedBig22 = 22;
 
@@ -802,7 +801,6 @@ namespace wServer.logic.behaviors
             public readonly List<NestRhythm> Rhythms = new List<NestRhythm>();
             public readonly List<Entity> Helpers = new List<Entity>();
             public readonly NestLitter Secret = new NestLitter(12);
-            public bool Raged;
             public NestHealOver Heal;
             public int HealFrom;
         }
@@ -1082,7 +1080,7 @@ namespace wServer.logic.behaviors
         private sealed class Bee
         {
             public Stage Stage = Stage.Idle;
-            public int Ms, StageMs, InvulnerableUntil;
+            public int Ms, StageMs, InvulnerableUntil, BeelineUntil;
             public bool Raged;
             public int RageMs = -1, Healed, LungeAt, LungeUntil;
             public int Phase = NestFire.Rand.Next(0, 3) * LogicTicker.ExaltTickMs;
@@ -1213,6 +1211,7 @@ namespace wServer.logic.behaviors
             }
             if (b.Raged && b.RageMs >= 0 && Rage(host, b, time)) return;
             var player = NestFire.Nearest(host, 12);
+            bool beeline = Beeline(host, b, NestFire.Nearest(host, 20), time);
             switch (b.Stage)
             {
                 case Stage.Idle:
@@ -1223,12 +1222,12 @@ namespace wServer.logic.behaviors
                     }
                     break;
                 case Stage.Opening:
-                    Hunt(host, b, player, time);
+                    if (!beeline) Hunt(host, b, player, time);
                     if (b.StageMs >= 2000) ToStage(host, b, Stage.Spiral, time);
                     break;
                 case Stage.Spiral: if (b.StageMs >= 4000) ToStage(host, b, Stage.Chase, time); break;
                 case Stage.Chase:
-                    Hunt(host, b, player, time);
+                    if (!beeline) Hunt(host, b, player, time);
                     if (b.StageMs >= 6000) ToStage(host, b, player == null ? Stage.Idle : Stage.Opening, time);
                     break;
             }
@@ -1240,6 +1239,37 @@ namespace wServer.logic.behaviors
         private static bool Breeds(Entity host, Bee b)
         {
             return b.Stage != Stage.Idle && NestFire.Nearest(host, BreedReach) != null;
+        }
+
+        internal class CallSoldiers : Behavior
+        {
+            internal const string Called = "NestCalled";
+
+            protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
+            {
+                if (host.Owner == null) return;
+                NestFire.Log("Mini Nest " + host.Id + " calls the Soldier Bees");
+                foreach (var e in host.Owner.Enemies.Values)
+                    if (e.Dist(host) <= RageReach) e.StateStorage[Called] = true;
+            }
+
+            protected override void TickCore(Entity host, RealmTime time, ref object state)
+            {
+            }
+        }
+
+        private static bool Beeline(Entity host, Bee b, Entity player, RealmTime time)
+        {
+            if (host.StateStorage.ContainsKey(CallSoldiers.Called))
+            {
+                host.StateStorage.Remove(CallSoldiers.Called);
+                b.BeelineUntil = b.Ms + 3000;
+                NestFire.Log("Soldier Bee " + host.Id + " called, player " + (player == null ? "none" : player.Dist(host).ToString("0.0")));
+            }
+            if (b.Ms >= b.BeelineUntil) return false;
+            if (player == null || player.Dist(host) <= CloseIn) { b.BeelineUntil = 0; return false; }
+            NestFire.Toward(host, time, player.X, player.Y, LungeSpeed);
+            return true;
         }
 
         private static void Hunt(Entity host, Bee b, Entity player, RealmTime time)
@@ -1548,4 +1578,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

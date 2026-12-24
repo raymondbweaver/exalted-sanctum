@@ -61,17 +61,11 @@ namespace wServer.networking.handlers
                 skin = packet.SkinType;
             }
             int nextCharId = db.GetNextCharID(acc);
-            using (var reserve = db.CreateQuery())
+            if (!db.ReserveCharacter(acc, nextCharId)) return Created.Refused("Account in use.", "create refused: another server holds the account");
+            if (!client.MarkCharacterReserved())
             {
-                reserve.CommandText = "UPDATE accounts SET accountInUse=1,activeCharacterId=@charId,lastSeen=UTC_TIMESTAMP() WHERE id=@id";
-                reserve.Parameters.AddWithValue("@id", acc.AccountId);
-                reserve.Parameters.AddWithValue("@charId", nextCharId);
-                reserve.ExecuteNonQuery();
-                if (!client.MarkCharacterReserved())
-                {
-                    db.UnlockAccount(acc);
-                    return Created.Refused("Failed to create character.", "create stopped: the client closed the connection");
-                }
+                db.UnlockAccount(acc);
+                return Created.Refused("Failed to create character.", "create stopped: the client closed the connection");
             }
             db.CountLoginDay(acc.AccountId, LoginCalendarList.Today);
 
@@ -128,4 +122,4 @@ IFNULL((SELECT p.id FROM pets p JOIN accounts a ON a.favoritePet = p.id WHERE a.
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

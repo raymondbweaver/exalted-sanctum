@@ -48,6 +48,61 @@ namespace wServer.logic.behaviors
         }
     }
 
+    internal class WebbedChestLid : Behavior
+    {
+        private const int EyesMs = 2000, Spiders = 3;
+        private static readonly string[] Kinds = { "Black Den Spider", "Black Spotted Den Spider", "Brown Den Spider", "Red Spotted Den Spider" };
+        private static readonly string[] Eyes = { "SetAlt6", "SetAlt7", "SetAlt8" };
+
+        private sealed class LidState
+        {
+            public bool Rolled;
+            public long EyesAt = -1;
+        }
+
+        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
+        {
+            state = new LidState();
+        }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            var s = (LidState)state;
+            var chest = host as Enemy;
+            World world = host.Owner;
+            if (chest == null || world == null || chest.MaxHP <= 0) return;
+            double share = (double)chest.HP / chest.MaxHP;
+            if (share <= 0.5 && !s.Rolled)
+            {
+                s.Rolled = true;
+                if (Random.Next(2) == 0) s.EyesAt = time.tickTimes;
+            }
+            if (s.EyesAt < 0)
+            {
+                Show(host, share <= 0.5 ? "SetAlt3" : share < 0.6 ? "SetAlt2" : share < 0.85 ? "SetAlt1" : "", time);
+                return;
+            }
+            long shown = time.tickTimes - s.EyesAt;
+            if (shown < EyesMs)
+            {
+                Show(host, Eyes[(int)(shown * Eyes.Length / EyesMs)], time);
+                return;
+            }
+            for (int i = 0; i < Spiders; i++)
+            {
+                Entity spider = Entity.Resolve(host.Manager, Kinds[Random.Next(Kinds.Length)]);
+                spider.Move(host.X, host.Y);
+                world.EnterWorld(spider);
+            }
+            chest.Death(time);
+        }
+
+        private static void Show(Entity host, string style, RealmTime time)
+        {
+            if ((host.PresentationStyle ?? "") != style) host.SetPresentationStyle(style, time);
+        }
+    }
+
     internal class SpinWeb : Behavior
     {
         internal static readonly double[][] Spokes =
@@ -103,7 +158,7 @@ namespace wServer.logic.behaviors
     {
         private static readonly double[][] Layers = { new[] { 13, 5.3 }, new[] { 8, 4.5 }, new[] { 2.5, 3.8 } };
 
-        private class CircleState
+        private sealed class CircleState
         {
             public int Layer, Left;
         }
@@ -147,7 +202,7 @@ namespace wServer.logic.behaviors
 
     internal class RunSpokes : Behavior
     {
-        private class RunState
+        private sealed class RunState
         {
             public Entity Spoke;
             public bool Circling;
@@ -389,4 +444,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

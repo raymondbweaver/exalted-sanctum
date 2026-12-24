@@ -21,7 +21,7 @@ namespace wServer.logic.behaviors
             start = startDegrees;
         }
 
-        private class Angle
+        private sealed class Angle
         {
             public double Value;
         }
@@ -50,7 +50,7 @@ namespace wServer.logic.behaviors
             this.aroundMaster = aroundMaster;
         }
 
-        private class Hop
+        private sealed class Hop
         {
             public int Into;
             public float Done;
@@ -222,7 +222,7 @@ namespace wServer.logic.behaviors
             this.acts = acts;
         }
 
-        private class Pick
+        private sealed class Pick
         {
             public int Index;
             public bool Entered;
@@ -296,4 +296,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

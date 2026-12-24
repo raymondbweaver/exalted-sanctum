@@ -13,7 +13,7 @@ namespace wServer
 
         public int GetHashCode(IntPoint obj)
         {
-            return obj.X*23 << 16 + obj.Y*17;
+            return (obj.X << 16) ^ obj.Y;
         }
     }
 
@@ -76,6 +76,7 @@ namespace wServer
         Earthquake = 14,
         Flashing = 15,
         BeachBall = 16,
+        Sparks = 17,
         HitFlash = 18,
         RisingFury = 19,
         NovaNoAoe = 20,
@@ -85,6 +86,7 @@ namespace wServer
         Meteor = 26,
         Overlay = 33,
         Smoke = 25,
+        AttackPose = 38,
         Summon = 35
     }
 
@@ -280,4 +282,4 @@ namespace wServer
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

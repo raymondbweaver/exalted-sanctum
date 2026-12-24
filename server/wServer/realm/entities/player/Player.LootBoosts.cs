@@ -23,15 +23,14 @@ namespace wServer.realm.entities
             UpdateCount++;
         }
 
-        private bool UseLootBoost(Item item)
+        private void UseLootBoost(Item item)
         {
-            if (item.BoostTimer <= 0) return false;
+            if (item.BoostTimer <= 0) return;
             if (item.LootDropBoosted) LootDropTimer += item.BoostTimer;
             if (item.LootTierBoosted) LootTierTimer += item.BoostTimer;
             UpdateCount++;
-            return true;
         }
 
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

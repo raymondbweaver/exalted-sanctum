@@ -164,7 +164,7 @@ namespace wServer.networking
 
             public void Drop(string why)
             {
-                if (Claim()) { log.Warn("Dropped " + Remote + ": " + why); Close(); }
+                if (Claim()) { log.WarnFormat("Dropped {0}: {1}", Remote, why); Close(); }
             }
 
             public void Close()
@@ -283,4 +283,4 @@ namespace wServer.networking
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -17,7 +17,6 @@
     <Compile Include="..\..\shared\Transport\ServerCertificate.cs" Link="networking\ServerCertificate.cs" />
     <Compile Include="..\..\client\Assets\Scripts\Protocol\PrivateNetwork.cs" Link="networking\PrivateNetwork.cs" />
     <Compile Include="..\..\client\Assets\Scripts\Protocol\WebSocketGameStream.cs" Link="networking\WebSocketGameStream.cs" />
-    <Compile Include="..\terrain\Noise.cs" Link="realm\setpieces\Noise.cs" />
     <Compile Include="..\..\client\Assets\Scripts\Protocol\JmMap.cs" Link="realm\terrain\JmMap.cs" />
     <Compile Include="..\..\client\Assets\Scripts\Protocol\PlayerMove.cs" Link="realm\PlayerMove.cs" />
     <Compile Include="..\..\client\Assets\Scripts\Protocol\MoveCheck.cs" Link="realm\MoveCheck.cs" />
@@ -28,7 +27,6 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="realm\worlds\kitchen.jm" WithCulture="false" />
-    <EmbeddedResource Include="realm\worlds\NexusLimbo.wmap" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\tutorial.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\world1.wmap" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\tomb1.jm" WithCulture="false" />
@@ -100,6 +98,8 @@
     <EmbeddedResource Include="realm\worlds\icecitadel.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\icetomb.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\icetomb.fight.txt" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\legacyoceantrench.jm" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\belladonna.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\santaworkshop.jm" WithCulture="false" />
   </ItemGroup>
   <ItemGroup>

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using MySqlConnector;
 using ExaltedSanctum.Protocol;
 
 namespace db
@@ -79,16 +78,7 @@ namespace db
 
         public HashSet<int> ReadOwnedPetSkins(int accId)
         {
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "SELECT ownedPetSkins FROM accounts WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
-                var owned = new HashSet<int>();
-                int n;
-                foreach (var s in ((cmd.ExecuteScalar() as string) ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
-                    if (int.TryParse(s, out n)) owned.Add(n);
-                return owned;
-            }
+            return IntSet(ReadColumn(accId, "ownedPetSkins") as string ?? "");
         }
 
         public void WriteExaltation(int accId, int classType, int stat, ExaltationProgress p)
@@ -108,4 +98,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

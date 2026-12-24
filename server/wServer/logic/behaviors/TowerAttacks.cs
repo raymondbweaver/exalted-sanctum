@@ -57,7 +57,7 @@ namespace wServer.logic.behaviors
         private readonly float speed, range, leash;
         private readonly int legMs;
 
-        private class Leg { public int Left; public bool AlongX; }
+        private sealed class Leg { public int Left; public bool AlongX; }
 
         public ChargeAxis(double speed, double range, int legMs = 1000, double leash = 11)
         {
@@ -196,7 +196,7 @@ namespace wServer.logic.behaviors
         private readonly bool ring;
         private readonly Cooldown coolDown;
 
-        private class S { public int Cool; public float X, Y; public double Heading; }
+        private sealed class S { public int Cool; public float X, Y; public double Heading; }
 
         public ShootFromSquare(double radius, int count, double gap, int projectileIndex, double angleOffset, Cooldown coolDown, bool ring = false,
             int coolDownOffset = 0)
@@ -253,4 +253,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

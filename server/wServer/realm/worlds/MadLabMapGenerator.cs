@@ -79,134 +79,9 @@ namespace wServer.realm.worlds
             };
         }
 
-        public struct Door
-        {
-            public char Side;
-            public int Lane;
-        }
+        public static List<RoomDungeon.Door> DoorsOf(RoomDungeon.Room r) { return RoomDungeon.DoorsOf(r, MadLabPrefabs.Doors); }
 
-        private static char Opposite(char side)
-        {
-            return side == 'N' ? 'S' : side == 'S' ? 'N' : side == 'W' ? 'E' : 'W';
-        }
-
-        public static List<Door> DoorsOf(RoomDungeon.Room r)
-        {
-            var list = new List<Door>();
-            string[] slots;
-            if (!MadLabPrefabs.Doors.TryGetValue(r.Prefab.Name, out slots)) return list;
-            foreach (string slot in slots)
-            {
-                char side = slot[0];
-                int o = int.Parse(slot.Substring(1));
-                if (side == 'N' || side == 'S')
-                {
-                    if (r.MirrorX) o = r.W - Lane - o;
-                    if (r.MirrorY) side = Opposite(side);
-                    list.Add(new Door { Side = side, Lane = r.X + o });
-                }
-                else
-                {
-                    if (r.MirrorY) o = r.H - Lane - o;
-                    if (r.MirrorX) side = Opposite(side);
-                    list.Add(new Door { Side = side, Lane = r.Y + o });
-                }
-            }
-            return list;
-        }
-
-        private const int Lane = 4;
-
-        private sealed class Placing
-        {
-            public RoomDungeon Layout;
-            public readonly Dictionary<RoomDungeon.Room, List<Door>> Used = new Dictionary<RoomDungeon.Room, List<Door>>();
-            public readonly List<int[]> HallBoxes = new List<int[]>();
-
-            public List<Door> Free(RoomDungeon.Room r)
-            {
-                List<Door> used;
-                Used.TryGetValue(r, out used);
-                return DoorsOf(r).FindAll(d => used == null || !used.Exists(u => u.Side == d.Side && u.Lane == d.Lane));
-            }
-
-            public void Use(RoomDungeon.Room r, Door d)
-            {
-                if (!Used.ContainsKey(r)) Used[r] = new List<Door>();
-                Used[r].Add(d);
-            }
-        }
-
-        private static RoomDungeon.Room Attach(Placing pl, RoomDungeon.Room from, RoomPrefab prefab, RoomDungeon.Kind kind, string sides,
-            bool mirror, int[] lengths, Random random)
-        {
-            var layout = pl.Layout;
-            var doors = pl.Free(from).FindAll(d => sides == null || sides.IndexOf(d.Side) >= 0);
-            for (int tries = 0; tries < 16 && doors.Count > 0; tries++)
-            {
-                Door fd = doors[random.Next(doors.Count)];
-                var room = layout.NewRoom(prefab, kind);
-                room.MirrorX = mirror && random.Next(2) == 0;
-                room.MirrorY = mirror && random.Next(2) == 0;
-                room.X = room.Y = 0;
-                var mine = DoorsOf(room).FindAll(d => d.Side == Opposite(fd.Side));
-                if (mine.Count == 0) continue;
-                Door td = mine[random.Next(mine.Count)];
-                int gap = lengths[random.Next(lengths.Length)] - 2;
-                bool across = fd.Side == 'W' || fd.Side == 'E';
-                if (across) room.Y = fd.Lane - td.Lane;
-                else room.X = fd.Lane - td.Lane;
-                if (fd.Side == 'N') room.Y = from.Y - gap - room.H;
-                else if (fd.Side == 'S') room.Y = from.Y + from.H + gap;
-                else if (fd.Side == 'W') room.X = from.X - gap - room.W;
-                else room.X = from.X + from.W + gap;
-                if (!layout.Inside(room.X, room.Y, room.W, room.H)) continue;
-                bool clash = false;
-                foreach (var other in layout.Rooms)
-                {
-                    if (other == from) continue;
-                    if (other.Overlaps(room.X, room.Y, room.W, room.H, 0)) { clash = true; break; }
-                }
-                if (clash) continue;
-                int hx, hy, hw, hh;
-                if (across)
-                {
-                    hx = fd.Side == 'E' ? from.X + from.W : room.X + room.W;
-                    hw = (fd.Side == 'E' ? room.X : from.X) - hx;
-                    hy = fd.Lane - 1;
-                    hh = Lane + 2;
-                }
-                else
-                {
-                    hy = fd.Side == 'S' ? from.Y + from.H : room.Y + room.H;
-                    hh = (fd.Side == 'S' ? room.Y : from.Y) - hy;
-                    hx = fd.Lane - 1;
-                    hw = Lane + 2;
-                }
-                foreach (var other in layout.Rooms)
-                    if (hw > 0 && hh > 0 && other != from && other.Overlaps(hx, hy, hw, hh, 0)) { clash = true; break; }
-                foreach (var b in pl.HallBoxes)
-                {
-                    if (hw > 0 && hh > 0 && b[0] - 1 < hx + hw && hx < b[0] + b[2] + 1 && b[1] - 1 < hy + hh && hy < b[1] + b[3] + 1) { clash = true; break; }
-                    if (room.Overlaps(b[0], b[1], b[2], b[3], 0)) { clash = true; break; }
-                }
-                if (clash) continue;
-                Door placed = new Door { Side = td.Side, Lane = td.Lane + (across ? room.Y : room.X) };
-                layout.Rooms.Add(room);
-                layout.Hallways.Add(new RoomDungeon.Hallway
-                {
-                    From = from, To = room, Start = fd.Lane,
-                    DX = fd.Side == 'E' ? 1 : fd.Side == 'W' ? -1 : 0, DY = fd.Side == 'S' ? 1 : fd.Side == 'N' ? -1 : 0
-                });
-                if (hw > 0 && hh > 0) pl.HallBoxes.Add(new[] { hx, hy, hw, hh });
-                pl.Use(from, fd);
-                pl.Use(room, placed);
-                return room;
-            }
-            return null;
-        }
-
-        private static RoomDungeon.Room AttachPlain(Placing pl, RoomDungeon.Room from, List<RoomPrefab> unused, bool through, Random random)
+        private static RoomDungeon.Room AttachPlain(RoomDungeon.Doorways pl, RoomDungeon.Room from, List<RoomPrefab> unused, bool through, Random random)
         {
             for (int tries = 0; tries < 12; tries++)
             {
@@ -214,7 +89,7 @@ namespace wServer.realm.worlds
                 var prefab = unused[random.Next(unused.Count)];
                 string[] slots;
                 if (through && (!MadLabPrefabs.Doors.TryGetValue(prefab.Name, out slots) || slots.Length < 2)) continue;
-                var room = Attach(pl, from, prefab, RoomDungeon.Kind.Plain, null, true, LengthsBetween(from.Prefab, prefab), random);
+                var room = pl.Attach(from, prefab, RoomDungeon.Kind.Plain, LengthsBetween(from.Prefab, prefab), random, null, true, true);
                 if (room == null) continue;
                 unused.Remove(prefab);
                 return room;
@@ -239,7 +114,7 @@ namespace wServer.realm.worlds
             closed = new List<RoomDungeon.Room>();
             var style = NewStyle(sides);
             var layout = new RoomDungeon(style);
-            var pl = new Placing { Layout = layout };
+            var pl = new RoomDungeon.Doorways(layout, MadLabPrefabs.Doors) { RoomGap = 0, FromGap = null };
             var spawn = layout.NewRoom(MadLabPrefabs.Spawns[random.Next(MadLabPrefabs.Spawns.Length)], RoomDungeon.Kind.Spawn);
             spawn.X = Width / 2 - spawn.W / 2 + random.Next(-40, 41);
             spawn.Y = Height - 120 + random.Next(-20, 21);
@@ -248,7 +123,7 @@ namespace wServer.realm.worlds
             layout.Rooms.Add(spawn);
 
             RoomPrefab[] spawnVats = Array.FindAll(MadLabPrefabs.Vats, p => p.Width == 10), bossVats = Array.FindAll(MadLabPrefabs.Vats, p => p.Width == 8);
-            RoomDungeon.Room vat = Attach(pl, spawn, spawnVats[random.Next(spawnVats.Length)], RoomDungeon.Kind.Plain, "N", false, Adjacent, random);
+            RoomDungeon.Room vat = pl.Attach(spawn, spawnVats[random.Next(spawnVats.Length)], RoomDungeon.Kind.Plain, Adjacent, random, "N");
             if (vat == null) return null;
 
             var unused = new List<RoomPrefab>(MadLabPrefabs.Rooms);
@@ -267,9 +142,9 @@ namespace wServer.realm.worlds
             for (int tries = 0; tries < 12 && boss == null; tries++)
             {
                 int boxes = pl.HallBoxes.Count;
-                bossVat = Attach(pl, parent, bossVats[random.Next(bossVats.Length)], RoomDungeon.Kind.Plain, "N", false, PlainLengths, random);
+                bossVat = pl.Attach(parent, bossVats[random.Next(bossVats.Length)], RoomDungeon.Kind.Plain, PlainLengths, random, "N");
                 if (bossVat == null) continue;
-                boss = Attach(pl, bossVat, bossPiece, RoomDungeon.Kind.Boss, "N", false, Adjacent, random);
+                boss = pl.Attach(bossVat, bossPiece, RoomDungeon.Kind.Boss, Adjacent, random, "N");
                 if (boss == null)
                 {
                     layout.Rooms.Remove(bossVat);
@@ -380,4 +255,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

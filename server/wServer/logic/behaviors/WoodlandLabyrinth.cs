@@ -26,7 +26,7 @@ namespace wServer.logic.behaviors
 
         private static readonly ConditionalWeakTable<World, List<Tuple<int, int, ushort>>> Laid = new ConditionalWeakTable<World, List<Tuple<int, int, ushort>>>();
 
-        private class PukeState
+        private sealed class PukeState
         {
             public List<int[]> Left;
             public int Cool;
@@ -192,7 +192,7 @@ namespace wServer.logic.behaviors
             return text.Split(' ').Select(t => t.Split(',').Select(int.Parse).ToArray()).ToArray();
         }
 
-        private class StarState
+        private sealed class StarState
         {
             public int Cool = 1000;
             public int[][] Pending;
@@ -238,7 +238,7 @@ namespace wServer.logic.behaviors
         private const int Flight = 600;
         private readonly double range;
 
-        private class BombState
+        private sealed class BombState
         {
             public int Cool;
         }
@@ -299,7 +299,7 @@ namespace wServer.logic.behaviors
 
     internal class MammothFans : Behavior
     {
-        private class FanState
+        private sealed class FanState
         {
             public int Cool, Volley, Elapsed;
         }
@@ -331,7 +331,7 @@ namespace wServer.logic.behaviors
     {
         private readonly float speed, half;
 
-        private class HopState { public int Corner = -1; }
+        private sealed class HopState { public int Corner = -1; }
 
         public SpawnCorners(double tilesPerSecond, double half)
         {
@@ -394,4 +394,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

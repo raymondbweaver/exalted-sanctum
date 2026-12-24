@@ -7,7 +7,7 @@ namespace wServer.logic
 {
     partial class BehaviorDb
     {
-        private const double FungalBossShare = 0.5, FungalShare = 0.1;
+        private const double FungalBossShare = 0.5, FungalCrystalShare = 0.1;
         private const uint FungalOrange = 0xFF7D0C, FungalAmber = 0xFFA60F, FungalGold = 0xFFC518, FungalRed = 0xFF0000;
 
         private static ILootDef[] FungalLeaderLoot()
@@ -24,7 +24,7 @@ namespace wServer.logic
 
         private _ FungalCavern = () => Behav()
             .Init("GC Crystal",
-                new State(new HeroicHealthScale(FungalShare), new SpawnOnDeath("GC Destroyed Crystal Explo", 1)),
+                new State(new HeroicHealthScale(FungalCrystalShare), new SpawnOnDeath("GC Destroyed Crystal Explo", 1)),
                 new Threshold(0.01, new ItemLoot("Ring of Decades", 0.002))
             )
             .Init("GC Destroyed Crystal Explo", new State(new ConditionalEffect(ConditionEffectIndex.Invincible, true), new FungalRing(0, 12, 30, 0), new Decay(200)))
@@ -32,7 +32,7 @@ namespace wServer.logic
 
             .Init("GC Mushroom Slammer Melee",
                 new State(
-                    new HeroicHealthScale(FungalShare),
+                    new MinionHealthScale(),
                     new Prioritize(new Follow(NestTps(4.0), 12, 0.3), new Wander(NestTps(1.0))),
                     new FungalSlam(2.0, 200, FungalOrange, 1600),
                     new FungalSlam(2.5, 160, FungalAmber, 1600, 400),
@@ -41,7 +41,7 @@ namespace wServer.logic
             )
             .Init("GC Mushroom Slammer Mage",
                 new State(
-                    new HeroicHealthScale(FungalShare),
+                    new MinionHealthScale(),
                     new Prioritize(new Follow(NestTps(2.5), 12, 3), new Wander(NestTps(1.0))),
                     new FungalLob(3, 150, FungalGold, -3.0, 1.5, 1800, 0),
                     new FungalLob(3, 100, FungalOrange, 0, 0, 1800, 600),
@@ -50,7 +50,7 @@ namespace wServer.logic
             )
             .Init("GC Mushroom Slammer Leader",
                 new State(
-                    new HeroicHealthScale(FungalShare),
+                    new MinionHealthScale(),
                     new State("Calm",
                         new Prioritize(new StayCloseToSpawn(NestTps(1.25), 1), new Wander(NestTps(1.25))),
                         new ShootTurning(26, 4, 90, 1, startAngle: 7.5, turn: 22.5, coolDown: 600),
@@ -77,7 +77,7 @@ namespace wServer.logic
 
             .Init("GC Mushroom Circler Melee",
                 new State(
-                    new HeroicHealthScale(FungalShare),
+                    new MinionHealthScale(),
                     new Prioritize(new StayBack(NestTps(2.15), 3), new Follow(NestTps(2.15), 13, 6), new Wander(NestTps(2.15))),
                     new Shoot(12.4, 2, 12, 2, coolDown: 2400),
                     new FungalDash(8.25, 3.3, 2400, 0, 12.4),
@@ -86,7 +86,7 @@ namespace wServer.logic
             )
             .Init("GC Mushroom Circler Mage",
                 new State(
-                    new HeroicHealthScale(FungalShare),
+                    new MinionHealthScale(),
                     new State("Ring",
                         new Swirl(NestTps(2.75), 1.1, 23, false),
                         new ShootTurning(23, 5, 72, 0, turn: 76, coolDown: 600),
@@ -101,7 +101,7 @@ namespace wServer.logic
             )
             .Init("GC Mushroom Circler Leader",
                 new State(
-                    new HeroicHealthScale(FungalShare),
+                    new MinionHealthScale(),
                     new HpFloor(0.60, "Shift"),
                     new State("Calm",
                         new Follow(NestTps(0.75), 16, 1),
@@ -127,14 +127,14 @@ namespace wServer.logic
 
             .Init("GC Mushroom Passive Melee",
                 new State(
-                    new HeroicHealthScale(FungalShare),
+                    new MinionHealthScale(),
                     new Prioritize(new Follow(NestTps(4.25), 11.5, 1), new Wander(NestTps(2.0))),
                     new FungalBurst(0, 3, 15, 5, 200, 90, 3200, 0, 9, true)
                     )
             )
             .Init("GC Mushroom Passive Mage",
                 new State(
-                    new HeroicHealthScale(FungalShare),
+                    new MinionHealthScale(),
                     new Prioritize(new StayBack(NestTps(1.5), 6), new Follow(NestTps(1.5), 12, 8), new Wander(NestTps(1.0))),
                     new Shoot(12, 2, 40, 0, coolDown: 1600),
                     new Shoot(12, 2, 40, 1, coolDown: 1600),
@@ -145,7 +145,7 @@ namespace wServer.logic
             )
             .Init("GC Mushroom Passive Leader",
                 new State(
-                    new HeroicHealthScale(FungalShare),
+                    new MinionHealthScale(),
                     new HpFloor(0.40, "Shift"),
                     new Follow(NestTps(0.9), 11, 1),
                     new State("Calm",
@@ -164,7 +164,7 @@ namespace wServer.logic
 
             .Init("GC Mushroom Coward Melee",
                 new State(
-                    new HeroicHealthScale(FungalShare),
+                    new MinionHealthScale(),
                     new State("In", new Follow(NestTps(4.0), 12, 4), new PlayerWithinTransition(7.5, "Burst")),
                     new State("Burst",
                         new Shoot(8, 6, 12, 2, coolDown: 9999),
@@ -178,7 +178,7 @@ namespace wServer.logic
             )
             .Init("GC Mushroom Coward Mage",
                 new State(
-                    new HeroicHealthScale(FungalShare),
+                    new MinionHealthScale(),
                     new Prioritize(new StayBack(NestTps(1.0), 8), new Follow(NestTps(1.0), 14, 8)),
                     new Shoot(13.6, 1, 0, 0, coolDown: 400),
                     new Shoot(13.6, 5, 18, 1, coolDown: 1000)
@@ -186,7 +186,7 @@ namespace wServer.logic
             )
             .Init("GC Mushroom Coward Leader",
                 new State(
-                    new HeroicHealthScale(FungalShare),
+                    new MinionHealthScale(),
                     new Prioritize(new StayBack(NestTps(1.0), 8), new Follow(NestTps(1.0), 14, 8)),
                     new State("Rings",
                         new State("R6", new Shoot(12, 6, 60, 0, coolDown: 800), new TimedTransition(1600, "R9")),
@@ -208,7 +208,7 @@ namespace wServer.logic
 
             .Init("GC Mushroom Charger Melee",
                 new State(
-                    new HeroicHealthScale(FungalShare),
+                    new MinionHealthScale(),
                     new Prioritize(new Follow(NestTps(5.75), 10, 1), new Wander(NestTps(2.0))),
                     new Shoot(8, 1, 0, 0, coolDown: 1000),
                     new Shoot(8, 2, 20, 1, coolDown: 1000),
@@ -217,7 +217,7 @@ namespace wServer.logic
             )
             .Init("GC Mushroom Charger Mage",
                 new State(
-                    new HeroicHealthScale(FungalShare),
+                    new MinionHealthScale(),
                     new Wander(NestTps(1.0)),
                     new FungalFlash(FungalRed, 0.2, 2, 1800),
                     new FungalLine(0, 4, 0.5, 1800, 400, 11.7),
@@ -226,7 +226,7 @@ namespace wServer.logic
             )
             .Init("GC Mushroom Charger Leader",
                 new State(
-                    new HeroicHealthScale(FungalShare),
+                    new MinionHealthScale(),
                     new State("Lunging",
                         new FungalFlash(FungalRed, 0.25, 4, 2400),
                         new FungalDash(6.8, 4, 2400, 1000, 12),
@@ -252,14 +252,14 @@ namespace wServer.logic
 
             .Init("GC Mushroom Spiral Melee",
                 new State(
-                    new HeroicHealthScale(FungalShare),
+                    new MinionHealthScale(),
                     new Prioritize(new Follow(NestTps(3.5), 12, 1), new Wander(NestTps(1.0))),
                     new ShootTurning(10, 1, 0, 0, turn: 30, coolDown: 150)
                     )
             )
             .Init("GC Mushroom Spiral Mage",
                 new State(
-                    new HeroicHealthScale(FungalShare),
+                    new MinionHealthScale(),
                     new Wander(NestTps(1.0)),
                     new ShootTurning(10, 3, 120, 1, turn: 12, coolDown: 300),
                     new ShootTurning(10, 3, 120, 0, turn: -20, coolDown: 900)
@@ -267,7 +267,7 @@ namespace wServer.logic
             )
             .Init("GC Mushroom Spiral Leader",
                 new State(
-                    new HeroicHealthScale(FungalShare),
+                    new MinionHealthScale(),
                     new State("Barrage", new ShootTurning(12, 4, 90, 1, turn: 17, coolDown: 300), new HpLessTransition(0.5, "Shift")),
                     FungalShift(1500, "Swirl"),
                     new State("Swirl",
@@ -281,7 +281,7 @@ namespace wServer.logic
 
             .Init("GC Cavecrawler Bat",
                 new State(
-                    new HeroicHealthScale(FungalShare),
+                    new MinionHealthScale(),
                     new Prioritize(new Follow(NestTps(3.0), 12, 1), new Wander(NestTps(1.5))),
                     new Shoot(12, 3, 12, 0, coolDown: 1000),
                     new Shoot(12, 1, 0, 1, coolDown: 800)
@@ -289,7 +289,7 @@ namespace wServer.logic
             )
             .Init("GC Cavecrawler Webslinger",
                 new State(
-                    new HeroicHealthScale(FungalShare),
+                    new MinionHealthScale(),
                     new State("Threads", new Wander(NestTps(1.0)), new Shoot(12, 3, 60, 0, coolDown: 600), new TimedTransition(6000, "Flash")),
                     new State("Flash", new FungalFlash(FungalRed, 0.2, 1, 9999), new TimedTransition(200, "Lunge")),
                     new State("Lunge",
@@ -299,15 +299,15 @@ namespace wServer.logic
                         )
                     )
             )
-            .Init("GC Red Worm", new State(new HeroicHealthScale(FungalShare), new FungalWorm(FungalWorm.Colour.Red)))
-            .Init("GC Blue Worm", new State(new HeroicHealthScale(FungalShare), new FungalWorm(FungalWorm.Colour.Blue)))
-            .Init("GC Yellow Worm", new State(new HeroicHealthScale(FungalShare), new FungalWorm(FungalWorm.Colour.Yellow)))
-            .Init("GC Red Worm Body", new State(new HeroicHealthScale(FungalShare)))
-            .Init("GC Red Worm Tail", new State(new HeroicHealthScale(FungalShare)))
-            .Init("GC Blue Worm Body", new State(new HeroicHealthScale(FungalShare)))
-            .Init("GC Blue Worm Tail", new State(new HeroicHealthScale(FungalShare)))
-            .Init("GC Yellow Worm Body", new State(new HeroicHealthScale(FungalShare)))
-            .Init("GC Yellow Worm Tail", new State(new HeroicHealthScale(FungalShare)))
+            .Init("GC Red Worm", new State(new MinionHealthScale(), new FungalWorm(FungalWorm.Colour.Red)))
+            .Init("GC Blue Worm", new State(new MinionHealthScale(), new FungalWorm(FungalWorm.Colour.Blue)))
+            .Init("GC Yellow Worm", new State(new MinionHealthScale(), new FungalWorm(FungalWorm.Colour.Yellow)))
+            .Init("GC Red Worm Body", new State(new MinionHealthScale()))
+            .Init("GC Red Worm Tail", new State(new MinionHealthScale()))
+            .Init("GC Blue Worm Body", new State(new MinionHealthScale()))
+            .Init("GC Blue Worm Tail", new State(new MinionHealthScale()))
+            .Init("GC Yellow Worm Body", new State(new MinionHealthScale()))
+            .Init("GC Yellow Worm Tail", new State(new MinionHealthScale()))
 
             .Init("GC Boss",
                 new State(new MotherFight(), new HeroicHealthScale(FungalBossShare)),
@@ -376,4 +376,4 @@ namespace wServer.logic
         private const string FungalCavernDrill = "GC Drill";
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

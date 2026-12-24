@@ -40,6 +40,12 @@ public sealed class LegacyProxy
     {
         var request = context.Request;
         var authorization = request.Headers.Authorization.ToString();
+        if (SiteSession.FromAnotherSite(context))
+        {
+            context.Response.StatusCode = StatusCodes.Status403Forbidden;
+            await context.Response.WriteAsync("<Error>Refused: the request came from another site</Error>", context.RequestAborted);
+            return;
+        }
         long limit = BodyLimit;
         if (request.Path == "/map/save" && authorization.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase) &&
             (await sessions.Authenticate(authorization.Substring(7)))?.Rank == 7)
@@ -51,7 +57,7 @@ public sealed class LegacyProxy
         using var forwarded = new HttpRequestMessage(new HttpMethod(request.Method), request.Path.Value!.TrimStart('/') + request.QueryString.Value);
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(context.RequestAborted);
         deadline.CancelAfter(limit > BodyLimit ? TimeSpan.FromMinutes(10) : TimeSpan.FromSeconds(30));
-        if (limit == BodyLimit && request.ContentLength == null && request.Headers.TransferEncoding.Count > 0)
+        if (limit == BodyLimit && (request.ContentLength > 0 || request.Headers.TransferEncoding.Count > 0))
         {
             using var body = new MemoryStream();
             try { await request.Body.CopyToAsync(body, deadline.Token); }
@@ -74,7 +80,7 @@ public sealed class LegacyProxy
             forwarded.Content = new ByteArrayContent(body.ToArray());
             if (request.ContentType != null) forwarded.Content.Headers.TryAddWithoutValidation("Content-Type", request.ContentType);
         }
-        else if (request.ContentLength > 0 || request.Headers.TransferEncoding.Count > 0)
+        else if (limit > BodyLimit && (request.ContentLength > 0 || request.Headers.TransferEncoding.Count > 0))
         {
             forwarded.Content = new StreamContent(request.Body);
             if (request.ContentLength != null) forwarded.Content.Headers.ContentLength = request.ContentLength;
@@ -144,4 +150,4 @@ public sealed class LegacyProxy
         await context.Response.WriteAsync("<Error>The request is too large</Error>", context.RequestAborted);
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

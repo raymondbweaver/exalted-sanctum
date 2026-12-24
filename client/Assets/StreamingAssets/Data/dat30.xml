@@ -178,6 +178,7 @@
     <Labels>ENEMY,MINION,UNDEAD,HERO,GOD,QUEST,STASISIMMUNE,MINION_STRONG</Labels>
     <StasisImmune/>
     <Class>Character</Class>
+    <CustomHitbox scale="2.0"/>
 
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>11</Index>
@@ -236,6 +237,7 @@
     <Labels>ENEMY,MINION,UNDEAD,HERO,GOD,QUEST,STASISIMMUNE,TRACKLOOT,MINION_STRONG</Labels>
     <StasisImmune/>
     <Class>Character</Class>
+    <CustomHitbox scale="2.0"/>
 
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>11</Index>
@@ -383,6 +385,7 @@
     <Labels>ENEMY,MINION,UNDEAD,HERO,GOD,QUEST,STASISIMMUNE,MINION_MID</Labels>
     <StasisImmune/>
     <Class>Character</Class>
+    <CustomHitbox scale="2.0"/>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>42</Index>
     </AnimatedTexture>
@@ -514,6 +517,7 @@
     <KeepDamageRecord/>
     <StasisImmune/>
     <Class>Character</Class>
+    <CustomHitbox scale="2.0"/>
     <AnimatedTexture>
       <File>Rookie_16x16</File><Index>28</Index>
     </AnimatedTexture>
@@ -712,6 +716,7 @@
     <Labels>ENEMY,MINION,UNDEAD,QUEST,TRACKLOOT,MINION_WEAK</Labels>
     <StasisImmune/>
     <Class>Character</Class>
+    <CustomHitbox scale="2.0"/>
     <AnimatedTexture>
       <File>Rookie_8x8</File><Index>40</Index>
     </AnimatedTexture>
@@ -879,7 +884,6 @@
     <MaxHitPoints>15000</MaxHitPoints>
     <Defense>12</Defense>
 
-    <Level>1</Level>
     <XpMult>0.1</XpMult>
 
     <Projectile id="0">
@@ -906,7 +910,6 @@
     <MaxHitPoints>6000</MaxHitPoints>
     <Defense>11</Defense>
 
-    <Level>1</Level>
     <XpMult>0.25</XpMult>
 
     <Projectile id="0">
@@ -931,4 +934,4 @@
   </Object>
 
 </Objects>
-<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

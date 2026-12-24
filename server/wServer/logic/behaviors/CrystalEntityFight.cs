@@ -24,7 +24,7 @@ namespace wServer.logic.behaviors
 
     internal class CrystalFractal : Behavior
     {
-        private class S { public int T; public double A; public bool Done; }
+        private sealed class S { public int T; public double A; public bool Done; }
 
         private static readonly int[][] Steps = { new[] { 0 }, new[] { 1, 7 }, new[] { 2, 6 }, new[] { 3, 5 }, new[] { 4 } };
 
@@ -66,9 +66,40 @@ namespace wServer.logic.behaviors
         }
     }
 
+    internal class CyclopsDash : Behavior
+    {
+        private static readonly double[][] Points = { new[] { 0.0, -8 }, new[] { 5.7, 5.7 }, new[] { -5.7, 5.7 } };
+        private const double Speed = 15;
+        private const string Turn = "CyclopsDash";
+
+        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
+        {
+            object had;
+            int k = host.StateStorage.TryGetValue(Turn, out had) ? (int)had : 0;
+            host.StateStorage[Turn] = (k + 1) % Points.Length;
+            var boss = host.GetNearestEntity(40, host.Manager.GameData.IdToObjectType["mc"]);
+            double bx = boss != null ? boss.X : host.X, by = boss != null ? boss.Y : host.Y + 8;
+            state = new[] { bx + Points[k][0], by + Points[k][1] };
+        }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            var to = state as double[];
+            if (to == null || host.Owner == null) return;
+            if (FungalFire.Distance(host, to[0], to[1]) > Speed * time.thisTickTimes / 1000.0)
+                FungalFire.Step(host, time, FungalFire.Bearing(host, to[0], to[1]), Speed);
+            else
+            {
+                host.Move((float)to[0], (float)to[1]);
+                host.UpdateCount++;
+                state = null;
+            }
+        }
+    }
+
     internal class CyclopsBarrage : Behavior
     {
-        private class S { public int T; public double Axis; }
+        private sealed class S { public int T; public double Axis; }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
@@ -141,7 +172,7 @@ namespace wServer.logic.behaviors
         private const double Speed = 12;
         private const int Lead = 2400, OpenMs = 5000, MoveAt = 7600, Walls = 11;
 
-        private class S { public double Bx, By; public int Point = -1, T = -Lead, MovingMs; public bool Moving; }
+        private sealed class S { public double Bx, By; public int Point = -1, T = -Lead, MovingMs; public bool Moving; }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
@@ -200,7 +231,7 @@ namespace wServer.logic.behaviors
 
     internal class CrystalWallBurst : Behavior
     {
-        private class S { public int T; public double A; }
+        private sealed class S { public int T; public double A; }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
@@ -268,4 +299,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

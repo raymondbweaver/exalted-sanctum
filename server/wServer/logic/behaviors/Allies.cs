@@ -155,7 +155,7 @@ namespace wServer.logic.behaviors
             this.leave = leave;
         }
 
-        private class Shooting : Timer
+        private sealed class Shooting : Timer
         {
             public int[] Kinds;
             public int Cool, Active = -1;
@@ -496,7 +496,7 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             var creep = host as Creep;
-            if (creep == null || creep.Master.Owner != creep.Owner || creep.Steered || creep.Still) return;
+            if (creep == null || creep.Master.Owner != creep.Owner || creep.Steered || creep.HeldStill) return;
             Entity to = creep.GetNearestEntity(range, false, e => e is Enemy en && !en.CannotBeHurt);
             float stop = stopAt;
             if (to == null)
@@ -524,7 +524,7 @@ namespace wServer.logic.behaviors
             this.speed = speed;
         }
 
-        private class Spot
+        private sealed class Spot
         {
             public float X, Y;
             public double Angle;
@@ -552,7 +552,7 @@ namespace wServer.logic.behaviors
             this.rampMS = rampMS;
         }
 
-        private class Flight
+        private sealed class Flight
         {
             public int Ms = -1;
             public int Ticks;
@@ -765,7 +765,7 @@ namespace wServer.logic.behaviors
 
     internal class AllyCoin : AllyAttack
     {
-        private class Coin : Timer
+        private sealed class Coin : Timer
         {
             public bool Silver;
         }
@@ -851,7 +851,7 @@ namespace wServer.logic.behaviors
             this.coolMS = coolMS;
         }
 
-        private class Orbit : Timer
+        private sealed class Orbit : Timer
         {
             public float X, Y;
             public double Angle;
@@ -883,7 +883,7 @@ namespace wServer.logic.behaviors
             this.coolMS = coolMS;
         }
 
-        private class Still : Timer
+        private sealed class Still : Timer
         {
             public float X, Y;
             public int MS;
@@ -952,7 +952,7 @@ namespace wServer.logic.behaviors
     {
         private const float Near = 6;
 
-        private class Rates : Timer
+        private sealed class Rates : Timer
         {
             public int Nova;
         }
@@ -1008,7 +1008,7 @@ namespace wServer.logic.behaviors
             this.growMS = growMS;
         }
 
-        private class Tree : Timer
+        private sealed class Tree : Timer
         {
             public int Colour, Age;
             public bool Grown;
@@ -1071,4 +1071,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

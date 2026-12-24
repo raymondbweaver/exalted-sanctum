@@ -12,6 +12,7 @@
   <Object type="0x734f" id="shtrs Pillar 1">
     <Enemy/>
     <Class>Character</Class>
+    <DisplayId>Killer Pillar</DisplayId>
     <StasisImmune/>
     <StunImmune/>
     <HitSound>monster/golems_hit</HitSound>
@@ -54,6 +55,7 @@
     <Enemy/>
     <StunImmune/>
     <Class>Character</Class>
+    <DisplayId>Killer Pillar</DisplayId>
     <StasisImmune/>
     <HitSound>monster/golems_hit</HitSound>
     <DeathSound>monster/beholder_death</DeathSound>
@@ -95,6 +97,7 @@
     <Enemy/>
     <StunImmune/>
     <Class>Character</Class>
+    <DisplayId>Killer Pillar</DisplayId>
     <StasisImmune/>
     <HitSound>monster/golems_hit</HitSound>
     <DeathSound>monster/beholder_death</DeathSound>
@@ -136,6 +139,7 @@
     <Enemy/>
     <StunImmune/>
     <Class>Character</Class>
+    <DisplayId>Killer Pillar</DisplayId>
     <StasisImmune/>
     <HitSound>monster/golems_hit</HitSound>
     <DeathSound>monster/beholder_death</DeathSound>
@@ -233,7 +237,7 @@
     </Presentation>
   </Object>
   <Object type="0x735f" id="shtrs eyeswarmer">
-    <DisplayId>Eyeswarmer</DisplayId>
+    <DisplayId>Eye of the Avatar</DisplayId>
     <Enemy/>
     <StunImmune/>
     <ParalyzeImmune/>
@@ -293,7 +297,7 @@
   </Object>
 
   <Object type="0x734e" id="shtrs shadowmans">
-    <DisplayId>Shadowmans</DisplayId>
+    <DisplayId>Shades of the Avatar</DisplayId>
     <Enemy/>
     <Class>Character</Class>
     <StasisImmune/>
@@ -546,7 +550,7 @@
     <Class>Portal</Class>
     <DungeonPortal />
     <IntergamePortal />
-    <DungeonName>Candyland</DungeonName>
+    <DungeonName>Candyland Hunting Grounds</DungeonName>
     <Texture>
       <File>extraEnvironment</File>
       <Index>0x104</Index>
@@ -591,4 +595,4 @@
   
 
 </Objects>
-<!-- Last modified by raymond at 7:59 PM EST December 14th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

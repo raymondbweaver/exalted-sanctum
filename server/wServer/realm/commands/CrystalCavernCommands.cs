@@ -49,8 +49,8 @@ namespace wServer.realm.commands
                 cavern.Broken, cavern.Charge, crystal == null ? "none" : crystal.X.ToString("0.0", c) + "," + crystal.Y.ToString("0.0", c));
             b.AppendFormat(c, " drillwalls={0} wallsleft={1} drill={2} drillx={3:0.00}", cavern.DrillWalls, cavern.WallsLeft,
                 cavern.DrillDone ? "done" : cavern.DrillStarted ? "on" : "off", cavern.DrillX);
-            b.AppendFormat(c, " path={0} closing={1} moved={2} sunk={3}/{4} bossdead={5}", cavern.IslandReachable() ? 1 : 0, cavern.Closing ? 1 : 0,
-                cavern.Moved ? 1 : 0, cavern.Sunk, l.Sink.Count, cavern.BossDead ? 1 : 0);
+            b.AppendFormat(c, " path={0} closing={1} moved={2} sunk={3}/{4} bossdead={5} failed={6}", cavern.IslandReachable() ? 1 : 0, cavern.Closing ? 1 : 0,
+                cavern.Moved ? 1 : 0, cavern.Sunk, l.Sink.Count, cavern.BossDead ? 1 : 0, cavern.Failed ? 1 : 0);
             int[] drillBox = l.RoomBoxes[l.RoomPieces.IndexOf("drill")];
             b.AppendFormat(c, " drillat={0},{1}", drillBox[0], drillBox[1]);
             if (gx >= 0 && gy >= 0 && gx < cavern.Map.Width && gy < cavern.Map.Height) b.AppendFormat(c, " ground={0}", cavern.GroundAt(gx, gy).Replace(' ', '_'));
@@ -62,4 +62,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

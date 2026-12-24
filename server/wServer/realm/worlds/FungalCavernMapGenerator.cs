@@ -13,7 +13,8 @@ namespace wServer.realm.worlds
         private const double SpawnBranchOdds = 2.0 / 6, WayBranchOdds = 8.0 / 9;
         public const string Wall = "GC Wall", WallGround = "Composite", HallFloor = "GC Stone";
         public const string Portal = "Portal of Cowardice", Dwarf = "GC Drill Dwarf", Boss = "GC Boss", Crystal = "GC Crystal";
-        public const string DrillWall = "GC Drill Wall", BossFloor = "Crystal Main Floor Dungeon";
+        public const int PlugColumns = 20;
+        public const string DrillWall = "GC Drill Wall", DrillCharge = "GC Drill Charge", BossFloor = "Crystal Main Floor Dungeon";
 
         public sealed class Thing
         {
@@ -92,10 +93,12 @@ namespace wServer.realm.worlds
         public static JmMap Generate(int seed, out Summary summary)
         {
             var drills = Of(FungalCavernPrefabs.Kind.Drill);
+#pragma warning disable S2245
             var drillPiece = drills[new Random(seed).Next(drills.Length)];
             for (int attempt = 0; attempt < 2000; attempt++)
             {
                 var random = new Random(unchecked(seed + attempt * 7919));
+#pragma warning restore S2245
                 Plan plan = Lay(random, drillPiece);
                 if (plan != null && CrystalsIn(plan) >= MinCrystals) return Paint(plan, out summary);
             }
@@ -331,6 +334,21 @@ namespace wServer.realm.worlds
             return table[FungalCavernPrefabs.Alphabet.IndexOf(c)];
         }
 
+        private static void WholePlug(JmMap map, Summary s)
+        {
+            for (int ahead = 1; ahead <= PlugColumns; ahead++)
+                for (int across = -2; across <= 2; across++)
+                {
+                    if (ahead <= 2 && Math.Abs(across) < 2) continue;
+                    int x = s.DwarfX + s.DrillDX * ahead + Math.Abs(s.DrillDY) * across, y = s.DwarfY + s.DrillDY * ahead + Math.Abs(s.DrillDX) * across;
+                    int i = map.Index(x, y);
+                    if (map.Object[i] == DrillWall) continue;
+                    map.Object[i] = DrillWall;
+                    s.DrillWalls.Add(new[] { x, y });
+                }
+            if (!s.Things.Exists(t => t.Name == DrillCharge)) Place(s, DrillCharge, s.DwarfX + 0.5 + s.DrillDX, s.DwarfY + 0.5 + s.DrillDY);
+        }
+
         private static JmMap Paint(Plan plan, out Summary summary)
         {
             var map = new JmMap(Width, Height);
@@ -366,6 +384,7 @@ namespace wServer.realm.worlds
                                         (int)Math.Ceiling(s.BossMiddleX + 15.5) - 1, (int)Math.Ceiling(s.BossMiddleY + 15.5) - 1 };
                     double ax = s.BossMiddleX - (s.DwarfX + 0.5), ay = s.BossMiddleY - (s.DwarfY + 0.5);
                     if (Math.Abs(ax) >= Math.Abs(ay)) s.DrillDX = Math.Sign(ax); else s.DrillDY = Math.Sign(ay);
+                    WholePlug(map, s);
                 }
             }
             foreach (var h in plan.Halls)
@@ -439,4 +458,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -156,6 +156,7 @@ namespace wServer.logic.behaviors
 
         public sealed class Fight
         {
+            public readonly Entity[] Raised = new Entity[4];
             public double CX, CY;
             public Stage Stage;
             public long At;
@@ -163,7 +164,7 @@ namespace wServer.logic.behaviors
             public double Threshold;
             public readonly Dictionary<string, CultistBoss.Cultist> Bosses = new Dictionary<string, CultistBoss.Cultist>();
             public Entity Demon, Final;
-            public bool Said, Hidden, Shown, Walked, Sacrificed, Removed, Spoke2, Summoned, CirclesShown;
+            public bool Said, Hidden, Shown, Walked, Sacrificed, Removed, Summoned, CirclesShown;
             public long LastDone, FinalAt, NextWave;
             public int Waves;
             public readonly HashSet<string> SaidLines = new HashSet<string>();
@@ -306,17 +307,22 @@ namespace wServer.logic.behaviors
                     {
                         f.NextWave += 20000;
                         f.Waves++;
-                        foreach (var spot in new[] { new[] { -14, 0 }, new[] { 0, -14 }, new[] { 0, 14 }, new[] { 14, 0 } })
+                        for (int k = 0; k < FollowerSpots.Length; k++)
                         {
+                            int[] spot = FollowerSpots[k];
+                            if (f.Raised[k] != null && f.Raised[k].Owner != null) continue;
                             var e = Entity.Resolve(host.Manager, "LH " + Cult.Followers[f.Random.Next(Cult.Followers.Length)] + " Cultist");
                             e.Move((float)(f.CX + spot[0]), (float)(f.CY + spot[1]));
                             Cult.MarkRaised(e);
+                            f.Raised[k] = e;
                             host.Owner.EnterWorld(e);
                         }
                     }
                     break;
             }
         }
+
+        private static readonly int[][] FollowerSpots = { new[] { -14, 0 }, new[] { 0, -14 }, new[] { 0, 14 }, new[] { 14, 0 } };
 
         private static void Go(Fight f, Stage stage, long now)
         {
@@ -383,7 +389,7 @@ namespace wServer.logic.behaviors
             public long At, NextShot;
             public int Shapes, Steps;
             public double Threshold, TX, TY;
-            public bool Done, Vulnerable, Spoke, FirstVolley;
+            public bool Done, Spoke, FirstVolley;
             public int Round;
             public Random Random => wServer.logic.Behavior.Random;
 
@@ -508,6 +514,7 @@ namespace wServer.logic.behaviors
                     if (t >= 3800)
                     {
                         host.Move((float)c.HomeX, (float)c.HomeY);
+                        host.UpdateCount++;
                         Cult.Style(host, Cult.Normal, time);
                         c.Mode = Mode.Home;
                         c.Done = true;
@@ -689,7 +696,6 @@ namespace wServer.logic.behaviors
 
     internal class MalusFinal : Behavior
     {
-        private static readonly string[] Colour = { "red", "purple", "blue", "yellow", "white" };
         private static readonly string[] ColourStyle = { Cult.Normal, Cult.Alt2, Cult.Alt3, Cult.Alt4, Cult.Alt5 };
         private static readonly string[] Between = { "SetAlt7", "SetAlt8", "SetAlt9", "SetAlt10", "SetAlt11" };
         private const int Red = 0, Purple = 1, Blue = 2, Yellow = 3, White = 4;
@@ -1044,6 +1050,43 @@ namespace wServer.logic.behaviors
         }
     }
 
+    internal class CultistHeal : Behavior
+    {
+        private const int Amount = 1500, Every = 10000, Look = 1000;
+        private const double Reach = 8;
+
+        private static readonly HashSet<string> Healed = new HashSet<string>
+        {
+            "LH White Cultist", "LH Red Cultist", "LH Blue Cultist", "LH Yellow Cultist", "LH Purple Cultist", "LH Black Cultist", "LH Green Cultist"
+        };
+
+        protected override void OnStateEntry(Entity host, RealmTime time, ref object state) { state = time.tickTimes + Every; }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            if (!(state is long) || time.tickTimes < (long)state) return;
+            bool healed = false;
+            foreach (Enemy e in host.Owner.EnemiesCollision.HitTest(host.X, host.Y, (float)Reach).OfType<Enemy>().ToList())
+            {
+                if (!e.IsValid() || e.Dist(host) > Reach || e.HP <= 0 || e.HP >= e.MaxHP || e.ObjectDesc == null || !Healed.Contains(e.ObjectDesc.ObjectId)) continue;
+                healed = true;
+                int n = Math.Min(Amount, e.MaxHP - e.HP);
+                e.HP += n;
+                e.UpdateCount++;
+                host.Owner.BroadcastPacket(new ShowEffectPacket
+                {
+                    EffectType = EffectType.Trail, TargetId = e.Id, PosA = new Position { X = host.X, Y = host.Y }, Color = new ARGB(0xffffffff)
+                }, null);
+                host.Owner.BroadcastPacket(new ShowEffectPacket { EffectType = EffectType.Potion, TargetId = e.Id, Color = new ARGB(0xffffffff) }, null);
+                host.Owner.BroadcastPacket(new NotificationPacket
+                {
+                    ObjectId = e.Id, Text = "{\"key\":\"blank\",\"tokens\":{\"data\":\"+" + n + "\"}}", Color = new ARGB(0xff00ff00)
+                }, null);
+            }
+            state = (long)state + (healed ? Every : Look);
+        }
+    }
+
     internal class DemonKeeper : Behavior
     {
         private static readonly string[] Kinds = { "LH Fire Demon", "LH Ice Demon", "LH Lightning Demon" };
@@ -1092,4 +1135,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -7,7 +7,7 @@ using wServer.realm.entities;
 
 namespace wServer.realm.worlds
 {
-    public class TheTavern : World
+    public class TheTavern : DungeonWorld
     {
         public const string MAP = "wServer.realm.worlds.thetavern.jm";
 
@@ -118,11 +118,6 @@ namespace wServer.realm.worlds
                 for (int i = 0; i < b.Idle.Length; i++)
                     Add(b.Idle[i], b.Spots[2 * i], b.Spots[2 * i + 1]);
             foreach (var t in TableTops) Add(t.Item1, t.Item2, t.Item3);
-        }
-
-        public override World GetInstance(Client Client)
-        {
-            return Manager.AddWorld(new TheTavern());
         }
 
         public override void Tick(RealmTime time)
@@ -249,14 +244,6 @@ namespace wServer.realm.worlds
             }));
         }
 
-        internal Entity Add(string name, float x, float y)
-        {
-            Entity e = Entity.Resolve(Manager, name);
-            e.Move(x, y);
-            EnterWorld(e);
-            return e;
-        }
-
         internal static void Say(Entity host, string text)
         {
             if (host == null || host.Owner == null) return;
@@ -268,4 +255,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

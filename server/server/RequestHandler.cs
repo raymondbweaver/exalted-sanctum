@@ -110,7 +110,7 @@ namespace server
                 auth = "password off for this caller";
                 return false;
             }
-            if (throttle.Wait(GUID ?? "") > TimeSpan.Zero)
+            if (throttle.Wait(ThrottleKey) > TimeSpan.Zero)
             {
                 auth = "password, wrong-password streak";
                 return false;
@@ -118,10 +118,19 @@ namespace server
             return true;
         }
 
+        private string ThrottleKey
+        {
+            get
+            {
+                var key = (GUID ?? "").Trim().ToLowerInvariant();
+                return key.Length > 21 ? "" : key;
+            }
+        }
+
         protected void PasswordResult(bool right)
         {
-            if (right) throttle.Success(GUID ?? "");
-            else if (!string.IsNullOrEmpty(PASS)) throttle.Miss(GUID ?? "");
+            if (right) throttle.Success(ThrottleKey);
+            else if (!string.IsNullOrEmpty(PASS)) throttle.Miss(ThrottleKey);
         }
 
         protected bool Forwarded { get; private set; }
@@ -165,8 +174,8 @@ namespace server
         private string Describe()
         {
             var s = ListenerContext.Request.HttpMethod + " " + LogSafe(ListenerContext.Request.Url.LocalPath) + " from " + ListenerContext.Request.RemoteEndPoint;
-            if (Forwarded) s += " for " + forwardedFor + " via " + forwardedProto;
-            if (account != null) s += " acc " + account.AccountId + " '" + account.Name + "'";
+            if (Forwarded) s += " for " + LogSafe(forwardedFor) + " via " + LogSafe(forwardedProto);
+            if (account != null) s += " acc " + account.AccountId + " '" + LogSafe(account.Name) + "'";
             else if (auth != null) s += " (" + auth + " sign-in refused)";
             return s;
         }
@@ -179,15 +188,14 @@ namespace server
             if (body.StartsWith("<Error>"))
             {
                 int end = body.IndexOf("</Error>", StringComparison.Ordinal);
-                result = "error '" + (end > 0 ? body.Substring(7, end - 7) : body.Substring(7)) + "'";
+                result = "error '" + LogSafe(end > 0 ? body.Substring(7, end - 7) : body.Substring(7)) + "'";
             }
             else result = output == null ? "empty" : "ok";
             return status == 200 ? result : status + " " + result;
         }
 
-        protected bool HasCredentials => GUID != null && PASS != null;
-
         protected virtual long BodyLimit => 8192;
+        protected virtual bool PostOnly => false;
         private bool TooLarge;
 
         private static string ReadBody(HttpListenerRequest request, long limit)
@@ -237,7 +245,7 @@ namespace server
             }
         }
 
-        public bool CheckAccount(Account acc, Database db, bool checkAccInUse = true)
+        public bool CheckAccount(Account acc)
         {
             if (acc.isBanned)
             {
@@ -245,22 +253,6 @@ namespace server
                     wtr.WriteLine("<Error>Account under maintenance</Error>");
                 ListenerContext.Response.Close();
                 return false;
-            }
-            if (checkAccInUse)
-            {
-                int? timeout = 0;
-                if (db.CheckAccountInUse(acc, ref timeout))
-                {
-                    if (timeout != null)
-                        using (StreamWriter wtr = new StreamWriter(Output))
-                            wtr.WriteLine("<Error>Account in use. (" + timeout + " seconds until timeout.)</Error>");
-                    else
-                        using (StreamWriter wtr = new StreamWriter(Output))
-                            wtr.WriteLine("<Error>Account in use.</Error>");
-
-                    ListenerContext.Response.Close();
-                    return false;
-                }
             }
             return true;
         }
@@ -282,6 +274,14 @@ namespace server
                 log.WarnFormat("{0} -> 403, a password over plain HTTP with requireHttps on", Describe());
                 ListenerContext.Response.StatusCode = 403;
                 WriteError("HTTPS required");
+                try { ListenerContext.Response.Close(); } catch (Exception) { }
+                return;
+            }
+            if (PostOnly && ListenerContext.Request.HttpMethod != "POST")
+            {
+                log.WarnFormat("{0} -> 405, this route takes POST only", Describe());
+                ListenerContext.Response.StatusCode = 405;
+                WriteError("Use POST");
                 try { ListenerContext.Response.Close(); } catch (Exception) { }
                 return;
             }
@@ -366,13 +366,11 @@ namespace server
     public class HttpUrlRequestAttribute : Attribute
     {
         public string Uri { get; }
-        public bool RequiresAuth { get; }
 
-        public HttpUrlRequestAttribute(string requestUrl, bool requiresAuth = false)
+        public HttpUrlRequestAttribute(string requestUrl)
         {
             Uri = requestUrl;
-            RequiresAuth = requiresAuth;
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

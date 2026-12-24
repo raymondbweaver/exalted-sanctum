@@ -30,31 +30,15 @@ namespace wServer.realm
         {
             public double Min, Max;
             public string Curve, Text;
-            public int[] RowLevels;
-            public double[] RowValues;
 
-            public double At(int level)
-            {
-                if (Curve == null) return Min;
-                if (RowLevels == null) return PetRules.Curve(Curve, Min, Max, level);
-                level = Math.Max(1, Math.Min(100, level));
-                int fromL = 1;
-                double fromV = Min;
-                for (int i = 0; i <= RowLevels.Length; i++)
-                {
-                    int toL = i < RowLevels.Length ? RowLevels[i] : 100;
-                    double toV = i < RowLevels.Length ? RowValues[i] : Max;
-                    if (level <= toL) return toL == fromL ? toV : fromV + (toV - fromV) * (level - fromL) / (toL - fromL);
-                    fromL = toL;
-                    fromV = toV;
-                }
-                return Max;
-            }
+            public double At(int level) { return Curve == null ? Min : PetRules.Curve(Curve, Min, Max, level); }
         }
 
         public class Behavior
         {
             public string Id, Base;
+            public ushort ShotType;
+            public double ShotSpeed;
             public Dictionary<string, Param> Params { get; } = new Dictionary<string, Param>();
 
             public double Value(string name, int level, double fallback)
@@ -141,21 +125,15 @@ namespace wServer.realm
             if (pid != null && data.PetProjectiles.TryGetValue(pid, out proj))
             {
                 var pr = proj.Element("Projectile");
+                b.ShotType = Convert.ToUInt16((string)proj.Attribute("type"), 16);
+                b.ShotSpeed = ((double?)pr?.Element("Speed") ?? 100) / 10000;
                 b.Params["Damage"] = new Param
                 {
                     Min = (double?)pr?.Element("MinDamage") ?? 0, Max = (double?)pr?.Element("MaxDamage") ?? 0, Curve = b.Text("DamageCurve") ?? "linear"
                 };
             }
-            foreach (var row in data.PetWikiRows.Where(r => (string)r.Attribute("behavior") == b.Id))
-            {
-                Param p;
-                if (!b.Params.TryGetValue((string)row.Attribute("param") ?? "", out p) || p.Curve == null) continue;
-                var pairs = ((string)row.Attribute("rows") ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
-                    .Select(s => s.Split(':')).Where(s => s.Length == 2).Select(s => new { L = int.Parse(s[0]), V = Num(s[1]) }).OrderBy(s => s.L).ToList();
-                if (pairs.Count == 0) continue;
-                p.RowLevels = pairs.Select(s => s.L).ToArray();
-                p.RowValues = pairs.Select(s => s.V).ToArray();
-            }
+            Param charge;
+            if (b.Base == "PetRisingFury" && b.Params.TryGetValue("MaxChargeTime", out charge)) charge.Curve = "exp_incr";
             return b;
         }
 
@@ -244,8 +222,8 @@ namespace wServer.realm
 
         public List<string> HatchableFamilies(int rarity)
         {
-            return Forms.Values.Select(f => f.Family).Where(f => f != "" && f != "Restricted").Distinct().OrderBy(f => f)
-                .Where(f => Hatchable(f, rarity).Count > 0).ToList();
+            return Forms.Values.Select(f => f.Family).Where(f => f != "" && f != "Restricted").Distinct()
+                .Where(f => Hatchable(f, rarity).Count > 0).OrderBy(f => f).ToList();
         }
 
         public ushort FamilyFirstAbility(string family)
@@ -264,4 +242,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

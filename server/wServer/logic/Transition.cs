@@ -8,7 +8,7 @@ namespace wServer.logic
     {
         private readonly string targetStateName;
 
-        public Transition(string targetState)
+        protected Transition(string targetState)
         {
             targetStateName = targetState;
         }
@@ -58,4 +58,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

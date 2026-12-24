@@ -9,7 +9,7 @@ namespace wServer.realm.commands
     {
         private static readonly ILog log = LogManager.GetLogger(typeof (Command));
 
-        public Command(string name, int permLevel = 0)
+        protected Command(string name, int permLevel = 0)
         {
             CommandName = name;
             PermissionLevel = permLevel;
@@ -73,11 +73,8 @@ namespace wServer.realm.commands
 
         private readonly Dictionary<string, Command> cmds;
 
-        private RealmManager manager;
-
         public CommandManager(RealmManager manager)
         {
-            this.manager = manager;
             cmds = new Dictionary<string, Command>(StringComparer.InvariantCultureIgnoreCase);
             Type t = typeof (Command);
             foreach (Type i in t.Assembly.GetTypes())
@@ -123,4 +120,4 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

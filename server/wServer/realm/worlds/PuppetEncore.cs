@@ -1,10 +1,9 @@
 using System.Collections.Generic;
-using wServer.networking;
 using wServer.realm.entities;
 
 namespace wServer.realm.worlds
 {
-    public class PuppetEncore : World
+    public class PuppetEncore : DungeonWorld
     {
         public const string MAP = "wServer.realm.worlds.puppetencore.jm";
 
@@ -27,11 +26,6 @@ namespace wServer.realm.worlds
             Add("Puppet Master v2", BossX, BossY);
         }
 
-        public override World GetInstance(Client Client)
-        {
-            return Manager.AddWorld(new PuppetEncore());
-        }
-
         private static readonly HashSet<string> Helpers = new HashSet<string>
         {
             "HomingFire", "Huntress Trap", "Puppet Clone", "Encore Huntress Statue", "Encore Trickster Statue", "Confuse Puppet Statue",
@@ -46,14 +40,6 @@ namespace wServer.realm.worlds
             foreach (var e in new List<Entity>(Enemies.Values))
                 if (e != host && e.ObjectDesc != null && Helpers.Contains(e.ObjectDesc.ObjectId)) LeaveWorld(e);
         }
-
-        internal Entity Add(string name, float x, float y)
-        {
-            Entity e = Entity.Resolve(Manager, name);
-            e.Move(x, y);
-            EnterWorld(e);
-            return e;
-        }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

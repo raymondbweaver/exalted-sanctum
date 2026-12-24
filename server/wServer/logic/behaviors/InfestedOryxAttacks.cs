@@ -52,7 +52,7 @@ namespace wServer.logic.behaviors
             this.windows = windows;
         }
 
-        private class Clock
+        private sealed class Clock
         {
             public long Ms;
             public bool On;
@@ -101,7 +101,7 @@ namespace wServer.logic.behaviors
         private readonly ushort child;
         private readonly Cooldown coolDown;
 
-        private class CrossState
+        private sealed class CrossState
         {
             public int Cool;
             public double Angle;
@@ -199,7 +199,7 @@ namespace wServer.logic.behaviors
         private readonly int count, coolDownOffset, amount;
         private readonly Cooldown coolDown;
 
-        private class StepState
+        private sealed class StepState
         {
             public int Cool, Done;
         }
@@ -259,38 +259,6 @@ namespace wServer.logic.behaviors
         }
     }
 
-    internal class ThrowMark : Behavior
-    {
-        private readonly double range, angle;
-        private readonly int delayMs;
-
-        public ThrowMark(double range, double angle, int delayMs)
-        {
-            this.range = range;
-            this.angle = angle * Math.PI / 180;
-            this.delayMs = delayMs;
-        }
-
-        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
-        {
-            state = delayMs;
-        }
-
-        protected override void TickCore(Entity host, RealmTime time, ref object state)
-        {
-            int left = state is int ? (int) state : -1;
-            if (left < 0) return;
-            left -= time.thisTickTimes;
-            if (left > 0) { state = left; return; }
-            state = -1;
-            host.Owner?.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Throw, Color = new ARGB(0xffffc600), TargetId = host.Id, PosB = new Position { X = host.X, Y = host.Y },
-                PosA = new Position { X = host.X + (float) (range * Math.Cos(angle)), Y = host.Y + (float) (range * Math.Sin(angle)) }
-            }, null);
-        }
-    }
-
     internal class RandomVolleys : Behavior, IShootsProjectiles
     {
         private readonly int projectileIndex, count, coolDownOffset;
@@ -298,7 +266,7 @@ namespace wServer.logic.behaviors
         private readonly bool opposite;
         private readonly Cooldown coolDown;
 
-        private class VolleyState
+        private sealed class VolleyState
         {
             public int Cool, Done;
             public double Last;
@@ -397,4 +365,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

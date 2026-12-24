@@ -1,17 +1,14 @@
 ﻿using System;
-using System.Collections.Specialized;
-using System.IO;
-using System.Net;
 using System.Text;
-using System.Web;
 using db;
-using MySqlConnector;
 
 namespace server.account
 {
     [HttpUrlRequest("/account/purchaseCharSlot")]
     internal class purchaseCharSlot : RequestHandler
     {
+        protected override bool PostOnly => true;
+
         protected override void HandleRequest()
         {
             byte[] status = Encoding.UTF8.GetBytes("<Error>Internal Error</Error>");
@@ -64,4 +61,4 @@ namespace server.account
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

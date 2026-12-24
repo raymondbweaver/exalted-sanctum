@@ -1,12 +1,9 @@
 ﻿using System;
-using System.IO;
-using wServer.networking;
 using wServer.realm.entities;
-using wServer.realm.terrain;
 
 namespace wServer.realm.worlds
 {
-    public class Manor : World
+    public class Manor : DungeonWorld
     {
         private readonly int mapSeed;
 
@@ -32,7 +29,7 @@ namespace wServer.realm.worlds
             ManorMapGenerator.Summary summary;
             var map = ManorMapGenerator.Generate(mapSeed, out summary);
             Layout = summary;
-            FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
+            FromGenerated(map);
         }
 
         internal int EnemiesAlive()
@@ -42,11 +39,6 @@ namespace wServer.realm.worlds
                 if (e.ObjectDesc != null && e.ObjectDesc.ObjectId != ManorMapGenerator.Secret) n++;
             return n;
         }
-
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new Manor());
-        }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

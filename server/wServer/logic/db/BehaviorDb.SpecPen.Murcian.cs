@@ -17,7 +17,7 @@ namespace wServer.logic
         {
             "SpecPen Murcian Helper 1", "SpecPen Murcian Helper 2", "SpecPen Murcian Helper 3", "SpecPen Murcian Helper 4",
             "SpecPen Murcian Clone", "SpecPen Murcian Gavel", "SpecPen M4 Lanes", "SpecPen Murcian Intermission VFX",
-            MurcianWheel.Mark
+            MurcianWheel.Mark, MurcianChain.Line
         };
 
         private static ShootTurning McT(int id, int count, double gap, double angle, int coolDown, double turn = 0, int offset = 0,
@@ -125,6 +125,7 @@ namespace wServer.logic
         private _ SpecPenMurcian = () => Behav()
             .Init("SpecPen Soulwarden Murcian",
                 new State(
+                    new MurcianDecoys(),
                     new State("upper",
                         new HpLessTransition(0.6, "sixty"),
                         new State("intro",
@@ -293,7 +294,8 @@ namespace wServer.logic
                         new MurcianSay(0, "Haaauggh!"),
                         new MurcianSay(2620, "Ha...ha..."),
                         new MurcianSay(7680, "Hahahahaha! Yes, EXCELLENT!"),
-                        new MurcianSay(11720, "I am delighted to admit I have underestimated you, mortal."),
+                        new MurcianSay(11720, "I am delighted to admit I have underestimated you, mortal.",
+                            "I am delighted to admit I have underestimated you mortals."),
                         new MurcianSay(14750, "We'll keep in touch. You're free to go... for now."),
                         new TimedTransition(18400, "gone")),
                     new State("gone",
@@ -326,7 +328,9 @@ namespace wServer.logic
                     new State("idle"),
                     new State("bars w", McT(0, 1, 0, 90, 410, offset: 1400, lanes: McLine(4, 1)), McT(0, 1, 0, 270, 410, offset: 1400, lanes: McLine(4, -1))),
                     new State("bars e", McT(0, 1, 0, 90, 410, offset: 1400, lanes: McLine(4, -1)), McT(0, 1, 0, 270, 410, offset: 1400, lanes: McLine(4, 1))),
-                    new State("clock", new MurcianCircle(-70.3), McT(0, 2, 180, 0, 200, turn: -14, offset: 1500)),
+                    new State("clock", new MurcianCircle(-70.3), McT(0, 2, 180, 0, 200, turn: -14, offset: 1500),
+                        new State("clock wait", new TimedTransition(8500, "clock chains")),
+                        new State("clock chains", new MurcianChain(850, 1700, 4100, "slow", "slow", "slow", "slow", "slow", "fast", "fast"))),
                     new State("winds", McT(1, 4, 90, 45, 200, offset: 3000)),
                     new State("death", McT(0, 4, 90, 0, 410, offset: 1400)),
                     new State("treadmill", McT(0, 1, 0, 180, 400, offset: 1400, lanes: McLine(11, 1).Select(o => o - 5).ToArray())),
@@ -363,13 +367,21 @@ namespace wServer.logic
             .Init("SpecPen Murcian Clone",
                 new State(
                     new State("idle"),
-                    new State("law", McT(0, 6, 60, 0, 200, randomEach: true, offset: 4500),
+                    new State("law", McT(0, 6, 60, 0, 200, randomEach: true, offset: 4500), new MurcianChain(9830, 1630, 1630, "blue"),
                         new State("law wait", new TimedTransition(1250, "law turn")),
                         new State("law turn", new MurcianCircle(120), new TimedTransition(2030, "law out")),
                         new State("law out", new MurcianCircle(59, 11.5, 13))),
                     new State("death", McT(4, 2, 180, 180, 4270, offset: 4100)),
                     new State("slow", McA(1, 1, 0, 1020, 1000), new TimedTransition(4000, "slow burst")),
                     new State("slow burst", new MurcianAoe(2, 100), new Decay(0))
+                )
+            )
+            .Init(MurcianChain.Line,
+                new State(
+                    new State("idle"),
+                    new State("slow", new MurcianChainShots(3, 4, 4, 7, true)),
+                    new State("fast", new MurcianChainShots(5, 6, 4, 7, true)),
+                    new State("blue", new MurcianChainShots(1, 2, 3, 0, false))
                 )
             )
             .Init("SpecPen Murcian Gavel",
@@ -451,4 +463,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

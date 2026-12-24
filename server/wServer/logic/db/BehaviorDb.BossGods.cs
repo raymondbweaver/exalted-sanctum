@@ -79,6 +79,7 @@ namespace wServer.logic
         private static State SpriteSecondForm(string form)
         {
             var fight = new List<IStateChildren>(SpriteFormShots(form));
+            foreach (var s in fight) (s as Shoot)?.JoinGroup();
             fight.Add(new State(form + " 2 guard", new ConditionalEffect(ConditionEffectIndex.Invincible), new TimedTransition(200, form + " 2 armoured")));
             fight.Add(new State(form + " 2 armoured", new ConditionalEffect(ConditionEffectIndex.Armored, true)));
             return new State(form + " 2",
@@ -194,4 +195,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

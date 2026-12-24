@@ -12,7 +12,7 @@ namespace wServer.logic.behaviors
 
         public const int Leash = 10;
         public const float Crowd = 0.3f;
-        private class Step { public long Tick = -1, PickedAt = -1000000; public int Sx, Sy; public float FromX, FromY; }
+        private sealed class Step { public long Tick = -1, PickedAt = -1000000; public int Sx, Sy; public float FromX, FromY; }
         private static readonly object StepKey = new object();
         private readonly float speed;
         private readonly bool stayDry;
@@ -92,4 +92,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

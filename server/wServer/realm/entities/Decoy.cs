@@ -8,59 +8,40 @@ namespace wServer.realm.entities
 {
     internal class Decoy : StaticObject, IPlayer
     {
-        private static Random rand => wServer.logic.Behavior.Random;
-
-        private readonly int duration;
         private readonly Player player;
         private readonly float speed;
         private readonly Item nova;
         private readonly int shots;
         private Vector2 direction;
+        private float left;
 
         private bool exploded;
 
-        public Decoy(Player player, ushort objType, int duration, float tps, Item nova, int shots)
+        public Decoy(Player player, ushort objType, int duration, float tps, float distance, float angleOffset, Item nova, int shots)
             : base(player.Manager, objType, duration, true, true, true)
         {
             this.player = player;
-            this.duration = duration;
             speed = tps;
+            left = distance;
             this.nova = nova;
             this.shots = shots;
 
-            Position? history = player.TryGetHistory(100);
-            if (history == null)
-                direction = GetRandDirection();
-            else
-            {
-                direction = new Vector2(player.X - history.Value.X, player.Y - history.Value.Y);
-                if (direction.LengthSquared() == 0)
-                    direction = GetRandDirection();
-                else
-                    direction.Normalize();
-            }
+            direction = player.DecoyWay();
+            double turn = angleOffset * Math.PI / 180, c = Math.Cos(turn), s = Math.Sin(turn);
+            direction = new Vector2((float)(direction.X * c - direction.Y * s), (float)(direction.X * s + direction.Y * c));
         }
 
         private bool IsDouble { get { return ObjectType == 0x0715; } }
 
         internal Player Summoner { get { return player; } }
 
-        public void Damage(int dmg, Entity chr, bool noDef, bool toSelf = false, float pvpReduction = 0.20f)
+        public void Damage(int dmg, Entity chr, bool noDef)
         {
         }
 
         public bool IsVisibleToEnemy()
         {
             return true;
-        }
-
-        private Vector2 GetRandDirection()
-        {
-            double angle = rand.NextDouble()*2*Math.PI;
-            return new Vector2(
-                (float) Math.Cos(angle),
-                (float) Math.Sin(angle)
-                );
         }
 
         protected override void ExportStats(IDictionary<StatsType, object> stats)
@@ -75,12 +56,11 @@ namespace wServer.realm.entities
 
         public override void Tick(RealmTime time)
         {
-            if (speed > 0 && HP > duration/2)
+            if (speed > 0 && left > 0)
             {
-                this.ValidateAndMove(
-                    X + direction.X*speed*time.thisTickTimes/1000,
-                    Y + direction.Y*speed*time.thisTickTimes/1000
-                    );
+                float step = Math.Min(left, speed*time.thisTickTimes/1000);
+                left -= step;
+                this.ValidateAndMove(X + direction.X*step, Y + direction.Y*step);
             }
             if (IsDouble && HP < 250 && !exploded && shots == 0)
             {
@@ -103,4 +83,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

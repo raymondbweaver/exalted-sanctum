@@ -1044,6 +1044,7 @@
       <HitSound>monster/golems_hit</HitSound>
       <DeathSound>monster/beholder_death</DeathSound>
       <MaxHitPoints>60000</MaxHitPoints>
+      <AlwaysPositiveHealth />
       <Projectile id="0">
         <ObjectId>White Beam</ObjectId>
         <Speed>83</Speed>
@@ -1189,7 +1190,7 @@
       <Quest />
       <KeepDamageRecord />
       <HealthBarBoss />
-      <Encounter terrain="Abandoned" aliveMax="1" />
+      <Encounter terrain="Abandoned,EternalFrost" aliveMax="1" />
       <Color>0x8F04A8</Color>
       <MinimapIcon piece="Boss" />
       <TrackLoot />
@@ -1288,7 +1289,7 @@
       <Quest />
       <HealthBarBoss />
       <God />
-      <Encounter aliveMax="1" terrain="RisenHell" />
+      <Encounter aliveMax="1" terrain="RisenHell,EternalFrost" />
       <Color>0x8F04A8</Color>
       <MinimapIcon piece="Boss" />
       <TrackLoot />
@@ -1849,4 +1850,4 @@
   <!--@exalt Object id="New Jade Statue" type="0x5685" from="encounters" sha="40e04490" -->
   <!--@exalt Object id="New Garnet Statue" type="0x5686" from="encounters" sha="4411a8f6" -->
 </Objects>
-<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

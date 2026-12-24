@@ -8,8 +8,6 @@ namespace wServer.realm.entities
 
         internal const int ExitRefusedMS = 2000;
 
-        public bool ExitAccepted { get { return exitAccepted; } }
-
         internal void AcceptExit()
         {
             if (exitRefusedAt >= 0 && LogicTicker.ServerMs - exitRefusedAt < ExitRefusedMS) return;
@@ -28,4 +26,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

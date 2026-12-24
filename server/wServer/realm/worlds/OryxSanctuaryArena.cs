@@ -132,16 +132,6 @@ namespace wServer.realm.worlds
             }
             Map[x, y] = next;
         }
-
-        private void LightUp()
-        {
-            var steps = new[] { Tuple.Create(200, 8.9f), Tuple.Create(600, 11.4f), Tuple.Create(1000, 13.6f), Tuple.Create(1400, float.MaxValue) };
-            foreach (var s in steps)
-            {
-                float r = s.Item2;
-                Timers.Add(new WorldTimer(s.Item1, (w, t) => { if (w.Players != null) SwapRoom(LightTwin, true, r); }));
-            }
-        }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

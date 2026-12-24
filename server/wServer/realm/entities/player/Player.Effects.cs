@@ -8,7 +8,6 @@ namespace wServer.realm.entities
         private int CanTPCooldownTime;
         private const float HealingPerSecond = 20f, BleedingPerSecond = 20f;
         private float bleeding;
-        private int healCount;
         private float healing;
         private int newbieTime;
 
@@ -41,7 +40,6 @@ namespace wServer.realm.entities
                     HP = Math.Min(Stats[0] + Boost[0], HP + (int) healing);
                     healing -= (int) healing;
                     UpdateCount++;
-                    healCount++;
                 }
                 healing += HealingPerSecond * DungeonRegen(true) * (time.thisTickTimes / 1000f);
             }
@@ -108,7 +106,7 @@ namespace wServer.realm.entities
 
         internal static int EntryGraceMs(World w)
         {
-            if (w is worlds.Nexus || w is worlds.NexusLimbo || w is worlds.Vault || w is worlds.PetYard || w is worlds.GuildHall ||
+            if (w is worlds.Nexus || w is worlds.Vault || w is worlds.PetYard || w is worlds.GuildHall ||
                 w is worlds.DailyQuestRoom || w is worlds.Market)
                 return 0;
             return w is worlds.GameWorld ? 3000 : 2000;
@@ -135,4 +133,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

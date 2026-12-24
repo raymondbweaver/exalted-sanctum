@@ -27,7 +27,7 @@ namespace wServer.realm.worlds
 
         internal static bool TouchesBeacon(int x0, int y0, int x1, int y1)
         {
-            foreach (RealmMap.Beacon b in RealmMap.Beacons.Concat(RealmMap.WinterBeacons))
+            foreach (RealmMap.Beacon b in RealmMap.AllBeacons)
             {
                 int bx0, by0, bx1, by1;
                 BeaconArea(b, out bx0, out by0, out bx1, out by1);
@@ -157,4 +157,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

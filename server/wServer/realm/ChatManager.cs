@@ -14,7 +14,7 @@ namespace wServer.realm
 
         private readonly RealmManager manager;
 
-        private static readonly System.Text.RegularExpressions.Regex SpriteTag = new System.Text.RegularExpressions.Regex(@"<sprite name=([^>]*)>");
+        private static readonly System.Text.RegularExpressions.Regex SpriteTag = new System.Text.RegularExpressions.Regex(@"<sprite name=([^>]*)>", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromSeconds(1));
         public const int MinEmoteIntervalMs = 1000;
         private readonly System.Collections.Generic.Dictionary<int, long> lastEmote = new System.Collections.Generic.Dictionary<int, long>();
 
@@ -140,4 +140,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

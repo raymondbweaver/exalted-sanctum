@@ -12,6 +12,7 @@ namespace wServer.realm
 {
     internal partial class Oryx
     {
+#pragma warning disable CS0649
         private sealed class EventFile
         {
             public Dictionary<string, List<SpotRow>> spots;
@@ -32,6 +33,8 @@ namespace wServer.realm
             public string[] rows;
             public object[][] objects;
         }
+
+#pragma warning restore CS0649
 
         private static readonly object eventGate = new object();
         private static EventFile eventFile;
@@ -275,4 +278,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

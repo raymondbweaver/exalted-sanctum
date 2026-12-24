@@ -25,7 +25,7 @@ namespace wServer.realm.entities
 
         internal bool DashUnhittable { get { return Environment.TickCount - unhittableUntil < 0; } }
 
-        private void ActivateChannelDash(RealmTime time, Item item, int slot, ActivateEffect eff, Position target)
+        private void ActivateChannelDash(Item item, ActivateEffect eff)
         {
             int now = Environment.TickCount;
             dashItem = item;
@@ -161,9 +161,11 @@ namespace wServer.realm.entities
                     RunEndUse(time, Inventory[1], end, dashEndIndex);
                 }
             }
-            if (dashStacks.Count > 0 && dashStacks.RemoveAll(e => now - e >= 0) > 0 && Inventory[1] != null)
+            if (dashStacks.Count > 0 && DropDashStacks(now) > 0 && Inventory[1] != null)
                 ApplyDashStacks(Inventory[1].ObjectType);
         }
+
+        private int DropDashStacks(int now) { return dashStacks.RemoveAll(e => now - e >= 0); }
 
         private void RunEndUse(RealmTime time, Item item, Position end, int index)
         {
@@ -206,4 +208,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -14,7 +14,8 @@ namespace wServer.realm.entities
         {
             int before = Blizzard;
             double warm = citadel.WarmthPerTick(X, Y);
-            if (warm > 0) blizzard = Math.Max(0, blizzard - warm);
+            if (citadel.BlizzardOver) blizzard = 0;
+            else if (warm > 0) blizzard = Math.Max(0, blizzard - warm);
             else if (blizzard < 100) blizzard = Math.Min(100, blizzard + BlizzardRisePerTick);
             else if (!HasConditionEffect(db.ConditionEffects.Invincible))
             {
@@ -38,4 +39,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

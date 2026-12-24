@@ -42,10 +42,8 @@ namespace wServer.logic.behaviors
             public int Ms;
             public double Next = 112000.0 / 120000;
             public int HandsDeadAt = -1;
-            public int CycleMs = -1;
             public int Volley;
             public double Turn;
-            public int Lasers = -1;
             public double LaserAngle;
             public int WaveAt = -1, ArmorAt = -1;
             public int NextHead = -1;
@@ -182,7 +180,6 @@ namespace wServer.logic.behaviors
             f.HandsDeadAt = -1;
             Cond(host, ConditionEffectIndex.Invulnerable, false);
             Go(host, f, Phase.Cycle);
-            f.CycleMs = 0;
             f.Turn = 240;
         }
 
@@ -215,7 +212,6 @@ namespace wServer.logic.behaviors
         private static void Threshold(Entity host, Fight f, double hp, RealmTime time)
         {
             if (hp > f.Next || !Open(host)) return;
-            f.CycleMs = -1;
             host.SetPresentationStyle("", time);
             if (f.Next >= 0.8) { Go(host, f, Phase.P80); Cond(host, ConditionEffectIndex.Invulnerable, true); f.CreepsOn = true; f.Next = 0.7; }
             else if (f.Next >= 0.5) { StartP50(host, f); }
@@ -694,7 +690,7 @@ namespace wServer.logic.behaviors
 
     internal class ShaitanLava : Behavior
     {
-        private sealed class S { public int Ms, Bubble = -1, Wait; public float Tx, Ty; }
+        private sealed class S { public int Bubble = -1, Wait; public float Tx, Ty; }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
@@ -709,7 +705,6 @@ namespace wServer.logic.behaviors
             var s = state as S;
             if (s == null || host.Owner == null) return;
             int dt = time.thisTickTimes;
-            s.Ms += dt;
             if (ShaitanFight.MoveTo(host, s.Tx, s.Ty, 1.75, dt))
             {
                 double a = Random.NextDouble() * Math.PI * 2, r = 1 + Random.NextDouble() * 2;
@@ -731,4 +726,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

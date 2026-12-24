@@ -12,7 +12,7 @@ namespace wServer.logic.behaviors
         private readonly ushort anchor;
         private readonly First first;
 
-        private class HopState { public int Corner = -1; }
+        private sealed class HopState { public int Corner = -1; }
 
         public CornerHop(double speed, double half, string anchor, First first = First.Nearest)
         {
@@ -71,4 +71,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

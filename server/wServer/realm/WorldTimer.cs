@@ -8,13 +8,10 @@ namespace wServer.realm
         private readonly int total;
         private int remain;
 
-        private int t;
-
         public WorldTimer(int tickMs, Action<World, RealmTime> callback)
         {
             remain = total = tickMs;
             cb = callback;
-            t = Environment.TickCount;
         }
 
         internal string What { get { return TickProfile.Describe(cb); } }
@@ -35,4 +32,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

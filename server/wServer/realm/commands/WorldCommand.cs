@@ -279,10 +279,7 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            var sb = new StringBuilder("Players online: ");
-
             var visiblePlayers = new List<string>();
-            var vanishedPlayers = new List<string>();
 
             Player[] copy = player.Owner.Players.Values.ToArray();
             if (copy.Length == 0)
@@ -292,8 +289,6 @@ namespace wServer.realm.commands
                 for (int v = 0; v < copy.Length; v++)
                     if (!copy[v].isNotVisible)
                         visiblePlayers.Add(copy[v].Name);
-                    else
-                        vanishedPlayers.Add(copy[v].Name);
                 if (visiblePlayers.Count > 0)
                     player.SendInfo("Players online: " + string.Join(", ", visiblePlayers.ToArray()));
                 else
@@ -352,7 +347,7 @@ namespace wServer.realm.commands
                 player.SendInfo("You are already at yourself and always will be.");
                 return false;
             }
-            if (player.Owner.AllowTeleport == false)
+            if (!player.Owner.AllowTeleport)
             {
                 player.SendError("You are not allowed to teleport in this area!");
                 return false;
@@ -508,4 +503,4 @@ namespace wServer.realm.commands
         public PartyCommand() : base("party") { }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

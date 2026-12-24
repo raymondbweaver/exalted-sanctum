@@ -14,7 +14,7 @@ namespace wServer.realm.entities
 {
     internal interface IPlayer
     {
-        void Damage(int dmg, Entity chr, bool noDef, bool toSelf = false, float pvpReduction = 0.20f);
+        void Damage(int dmg, Entity chr, bool noDef);
         bool IsVisibleToEnemy();
     }
 
@@ -31,7 +31,6 @@ namespace wServer.realm.entities
         public StatsManager statsMgr;
         private SentTiles tiles;
         public bool usingShuriken = false;
-        public int cheatCount = 0;
         internal int UnknownHits;
         public const int TransferDelayMS = 0;
 
@@ -106,7 +105,7 @@ namespace wServer.realm.entities
             LoadForge(pre);
 
             int slots = BaseSlots + SavedBackpackSlots(client);
-            Inventory = new Inventory(this, SavedInventory(client, slots), SavedData(client, slots));
+            Inventory = new Inventory(SavedInventory(client, slots), SavedData(client, slots));
             for (int i = 0; i < Inventory.Length; i++) if (Inventory[i] == null) Inventory.Data[i] = null;
             Inventory.InventoryChanged += (sender, e) => CalculateBoost();
             LoadQuickSlots(client.Character.QuickSlots);
@@ -188,8 +187,6 @@ namespace wServer.realm.entities
             return null;
         }
 
-        public bool CanNexus { get; set; }
-        public int Floors { get; set; }
         public Party Party { get; set; }
 
         public string Effect { get; set; }
@@ -202,17 +199,12 @@ namespace wServer.realm.entities
         public int[] SlotTypes { get; private set; }
         public Inventory Inventory { get; private set; }
 
-        public void Damage(int dmg, Entity chr, bool noDef, bool toSelf = false, float pvpReduction = 0.20f)
+        public void Damage(int dmg, Entity chr, bool noDef)
         {
-            Damage(dmg, chr, noDef, toSelf, pvpReduction, null);
+            Damage(dmg, chr, noDef, null);
         }
 
         public void Damage(int dmg, Entity chr, bool noDef, ProjectileDesc shot)
-        {
-            Damage(dmg, chr, noDef, false, 0.20f, shot);
-        }
-
-        private void Damage(int dmg, Entity chr, bool noDef, bool toSelf, float pvpReduction, ProjectileDesc shot)
         {
             if (Paused || HasConditionEffect(ConditionEffects.Stasis) || HasConditionEffect(ConditionEffects.Invincible)) return;
             if (exitAccepted) return;
@@ -223,8 +215,6 @@ namespace wServer.realm.entities
             float curShare = (shot != null ? shot.CurrentHealthDamage : 0f) + DungeonCurrentHealthShare(chr), maxShare = shot != null ? shot.MaxHealthDamage : 0f;
             if (dmg > 0 && (curShare > 0 || maxShare > 0))
                 dmg += (int)((ShotRoll.Taken(dmg, HP, Stats[0] + Boost[0], curShare, maxShare, 1f) - dmg) * DamageTakenMult);
-            if (chr is Player && dmg > 0)
-                dmg = Math.Max(1, (int)(dmg * pvpReduction));
             if (!HasConditionEffect(ConditionEffects.Invulnerable))
             {
                 HP -= dmg;
@@ -242,7 +232,6 @@ namespace wServer.realm.entities
                 BulletId = 0,
                 ObjectId = chr != null ? chr.Id : -1
             }, null);
-            SaveToCharacter();
             if (HP > 0 && dmg > 0)
                 RunHitProcs(dmg, chr);
 
@@ -268,7 +257,7 @@ namespace wServer.realm.entities
             amount = DungeonHeal(amount);
             int newHp = Math.Min(Stats[0] + Boost[0], HP + amount);
             if (amount <= 0 || newHp <= HP || HP <= 0 || Owner == null || !CanBeHealed) return;
-            Owner.BroadcastPacket(new NotificationPacket { Color = new ARGB(0xff00ff00), ObjectId = Id, Text = "+ " + (newHp - HP) }, null);
+            Owner.BroadcastPacket(new NotificationPacket { Color = new ARGB(0xff00ff00), ObjectId = Id, Text = "+" + (newHp - HP) }, null);
             Healed(newHp - HP);
             HP = newHp;
             UpdateCount++;
@@ -462,17 +451,8 @@ namespace wServer.realm.entities
 
         private void AddBoost(int stat, int amount)
         {
-            switch ((StatsType)stat)
-            {
-                case StatsType.MaximumHP: Boost[0] += amount; break;
-                case StatsType.MaximumMP: Boost[1] += amount; break;
-                case StatsType.Attack: Boost[2] += amount; break;
-                case StatsType.Defense: Boost[3] += amount; break;
-                case StatsType.Speed: Boost[4] += amount; break;
-                case StatsType.Vitality: Boost[5] += amount; break;
-                case StatsType.Wisdom: Boost[6] += amount; break;
-                case StatsType.Dexterity: Boost[7] += amount; break;
-            }
+            int idx = BoostIndex(stat);
+            if (idx >= 0) Boost[idx] += amount;
         }
 
         private void AddSetBoosts()
@@ -565,41 +545,37 @@ namespace wServer.realm.entities
             SendOwnedEmotes();
             SendAccelerators();
 
-            CanNexus = Owner.AllowNexus;
             UpdateCount++;
             if (Party != null) Party.BroadcastInfo();
         }
 
         private int accountHeartbeat, lockRenew;
+        private const int LockRenewMs = 30000;
         private volatile bool accountLockLost;
         public override void Tick(RealmTime time)
         {
             if (client.Stage == ProtocalStage.Disconnected)
             {
+                if (!client.SessionEnded) return;
                 RemoveActivePet();
                 Owner.LeaveWorld(this);
-
-                if (!client.IsReconnecting && !client.AccountUnlockQueued)
-                {
-                    var unlockAcc = Client.Account;
-                    client.QueueDatabaseOperation(db => db.UnlockAccount(unlockAcc));
-                }
                 return;
             }
 
             if (accountLockLost)
             {
                 accountLockLost = false;
+                Client.LockLost = true;
                 Client.Disconnect("account lock is held by another server");
                 return;
             }
-            if (++lockRenew >= Manager.Logic.TicksFor(30000))
+            if (!Client.SavesClosed && ++lockRenew >= Manager.Logic.TicksFor(LockRenewMs))
             {
                 lockRenew = 0;
                 var lockAcc = Client.Account;
                 Client.QueueDatabaseOperation(db => { if (!db.RenewAccountLock(lockAcc)) accountLockLost = true; });
             }
-            if (++accountHeartbeat >= Manager.Logic.TicksFor(60000))
+            if (!Client.SavesClosed && ++accountHeartbeat >= Manager.Logic.TicksFor(60000))
             {
                 accountHeartbeat = 0;
                 var accountId = Client.Account.AccountId;
@@ -607,28 +583,11 @@ namespace wServer.realm.entities
                 var location = Owner.Name;
                 Client.QueueDatabaseOperation(db => db.UpdateLastSeen(accountId, charId, location));
             }
-            if (!KeepAlive(time)) return;
+            if (!KeepAlive()) return;
             AbilityTick(time);
             MissedHitTick();
             AoeTick();
             LootBoostTick();
-
-            if (cheatCount > 10)
-            {
-                var x = Name;
-                Client.Player.SendError("Error Code 2044! Please contact a staff member!");
-                Client.Save();
-                Client.Player.Owner.Timers.Add(new WorldTimer(1500, (world, RealmTime) =>
-                {
-                    Client.Disconnect("cheat count " + cheatCount + " (error 2044)");
-                }));
-                foreach(Player y in client.Player.Owner.Players.Values)
-                {
-                    if (y != null && y.Owner != null && y.Client.Account.Rank > 5)
-                        y.SendInfo(x + " is using Cheat Engine!");
-                }
-                return;
-            }
 
             if (Boost == null) CalculateBoost();
             ExpireTimedBoosts();
@@ -844,12 +803,25 @@ namespace wServer.realm.entities
             {
                 double items = 0;
                 for (int i = 0; i < 4; i++)
-                    if (Inventory[i] != null)
-                        items += EnchantRules.PowerLevel(Enchanting, Inventory[i].PowerLevel, Inventory.Data[i] == null || Inventory.Data[i].Enchantments == null
-                            ? null : Inventory.Data[i].Enchantments.Take(Math.Min(EnchantRules.MaxSlots, Inventory.Data[i].Rarity)));
+                    if (Inventory[i] != null) items += ItemPower(i);
                 double stats = Stats[2] + Stats[3] + Stats[4] + Stats[5] + Stats[6] + Stats[7] + (Stats[0] + Stats[1]) / 5.0;
                 return (int) (items + Math.Round(stats * 0.16));
             }
+        }
+
+        private sealed class SlotPower { public Item Item; public int[] Codes; public int Rarity, Power; }
+        private readonly SlotPower[] slotPowers = new SlotPower[4];
+        private int ItemPower(int slot)
+        {
+            var item = Inventory[slot];
+            var data = Inventory.Data[slot];
+            var codes = data == null ? null : data.Enchantments;
+            int rarity = codes == null ? 0 : data.Rarity;
+            var was = slotPowers[slot];
+            if (was != null && was.Item == item && was.Codes == codes && was.Rarity == rarity) return was.Power;
+            int power = EnchantRules.PowerLevel(Enchanting, item.PowerLevel, codes == null ? null : codes.Take(Math.Min(EnchantRules.MaxSlots, rarity)));
+            slotPowers[slot] = new SlotPower { Item = item, Codes = codes, Rarity = rarity, Power = power };
+            return power;
         }
 
         private int GenerateGravestone()
@@ -868,7 +840,7 @@ namespace wServer.realm.entities
         public bool CompareName(string name)
         {
             string rn = name.ToLower();
-            if (rn.Split(' ')[0].StartsWith("[") || Name.Split(' ').Length == 1)
+            if (rn.Split(' ')[0].StartsWith('[') || Name.Split(' ').Length == 1)
                 if (Name.ToLower().StartsWith(rn)) return true;
                 else return false;
             if (Name.Split(' ')[1].ToLower().StartsWith(rn)) return true;
@@ -943,7 +915,7 @@ namespace wServer.realm.entities
                 var dead = client.Character.Snapshot();
                 var gameData = client.Manager.GameData;
                 var who = client;
-                Client.QueueDatabaseWrite(db => db.Death(gameData, acc, dead, killer), error =>
+                Client.QueueDatabaseWrite(db => { who.WriteTrades(db); db.Death(gameData, acc, dead, killer); }, error =>
                 {
                     if (error != null)
                         log.ErrorFormat("Death write failed for {0}, killed by {1}: {2}; {3} ({4}: {5})", who.Describe(), killer.Length > 40 ? killer.Substring(0, 40) + "..." : killer,
@@ -972,4 +944,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

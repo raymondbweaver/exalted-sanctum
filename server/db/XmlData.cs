@@ -5,7 +5,6 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Xml.Linq;
-using System.Xml.XPath;
 using log4net;
 
 namespace db
@@ -27,42 +26,27 @@ public class XmlData : IDisposable
     private readonly Dictionary<ushort, SkinDesc> skins;
     private readonly Dictionary<ushort, TileDesc> tiles;
     private readonly XmlStore type2elem_obj = new XmlStore();
-    private readonly XmlStore type2elem_tile = new XmlStore();
     private readonly Dictionary<ushort, string> type2class_obj = new Dictionary<ushort, string>();
     private readonly Dictionary<ushort, string> type2id_obj;
     private readonly Dictionary<ushort, string> type2id_tile;
-    private readonly Dictionary<ushort, Item> skin2item;
-    public IDictionary<ushort, int> ItemPrices;
-    public IDictionary<int, string> ItemShops;
-    public IDictionary<ushort, int> KeyPrices;
-    public List<ushort> Keys;
     private string[] addXml;
 
-    private Dictionary<ushort, int> itemPrices;
-    private Dictionary<int, string> itemShops;
-    private Dictionary<ushort, int> keyPrices;
     private int prevUpdateCount = -1;
     private int updateCount;
 
     public XmlData(string path = "data")
     {
         ObjectTypeToElement = type2elem_obj;
-        ObjectTypeToClass = new ReadOnlyDictionary<ushort, string>(type2class_obj);
 
         ObjectTypeToId = new ReadOnlyDictionary<ushort, string>(
             type2id_obj = new Dictionary<ushort, string>());
         IdToObjectType = new ReadOnlyDictionary<string, ushort>(
             id2type_obj = new Dictionary<string, ushort>(StringComparer.InvariantCultureIgnoreCase));
 
-        TileTypeToElement = type2elem_tile;
-
         TileTypeToId = new ReadOnlyDictionary<ushort, string>(
             type2id_tile = new Dictionary<ushort, string>());
         IdToTileType = new ReadOnlyDictionary<string, ushort>(
             id2type_tile = new Dictionary<string, ushort>(StringComparer.InvariantCultureIgnoreCase));
-
-        SkinToItem = new ReadOnlyDictionary<ushort, Item>(
-            skin2item = new Dictionary<ushort, Item>());
 
         Tiles = new ReadOnlyDictionary<ushort, TileDesc>(
             tiles = new Dictionary<ushort, TileDesc>());
@@ -75,18 +59,9 @@ public class XmlData : IDisposable
         Skins = new ReadOnlyDictionary<ushort, SkinDesc>(
             skins = new Dictionary<ushort, SkinDesc>());
 
-        ItemPrices = new ReadOnlyDictionary<ushort, int>(
-            itemPrices = new Dictionary<ushort, int>());
-        KeyPrices = new ReadOnlyDictionary<ushort, int>(
-            keyPrices = new Dictionary<ushort, int>());
-        ItemShops = new ReadOnlyDictionary<int, string>(
-            itemShops = new Dictionary<int, string>());
-
-        Keys = new List<ushort>();
-
         addition = new XElement("ExtData");
 
-        assign = new AutoAssign(this);
+        assign = new AutoAssign();
 
         string basePath = Path.Combine(AssemblyDirectory, path);
         log.InfoFormat("Loading game data from '{0}'...", basePath);
@@ -116,6 +91,7 @@ public class XmlData : IDisposable
         dailyQuestsXml = loginCalendarXml = accountLevelsXml = null;
         enemyExpXml.Clear(); enemyRealmScoreXml.Clear(); enemyShotStartXml.Clear();
         LoadShop();
+        type2elem_obj.DoneSetting();
         log.Info("Finish loading game data.");
         log.InfoFormat("{0} Items", items.Count);
         int inert = items.Values.Count(i => i.InertEffects.Length > 0);
@@ -146,10 +122,7 @@ public class XmlData : IDisposable
     {
         get
         {
-            string codeBase = Assembly.GetExecutingAssembly().CodeBase;
-            var uri = new UriBuilder(codeBase);
-            string path = Uri.UnescapeDataString(uri.Path);
-            return Path.GetDirectoryName(path);
+            return Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
         }
     }
 
@@ -158,20 +131,14 @@ public class XmlData : IDisposable
     public IDictionary<ushort, string> ObjectTypeToId { get; private set; }
     public IDictionary<string, ushort> IdToObjectType { get; private set; }
 
-    public IDictionary<ushort, string> ObjectTypeToClass { get; private set; }
-
     public IEnumerable<KeyValuePair<ushort, XElement>> ObjectsOfClass(string cls)
     {
         foreach (var kv in type2class_obj)
             if (kv.Value == cls) yield return new KeyValuePair<ushort, XElement>(kv.Key, type2elem_obj[kv.Key]);
     }
 
-    public IDictionary<ushort, XElement> TileTypeToElement { get; private set; }
-
     public IDictionary<ushort, string> TileTypeToId { get; private set; }
     public IDictionary<string, ushort> IdToTileType { get; private set; }
-
-    public IDictionary<ushort, Item> SkinToItem { get; private set; }
 
     public IDictionary<ushort, TileDesc> Tiles { get; private set; }
     public IDictionary<ushort, Item> Items { get; private set; }
@@ -184,7 +151,6 @@ public class XmlData : IDisposable
     public HashSet<string> DungeonBosses { get; } = new HashSet<string>(StringComparer.InvariantCultureIgnoreCase);
     public List<FameBonusDesc> FameBonuses { get; } = new List<FameBonusDesc>();
 
-    public List<EquipmentSetDesc> EquipmentSets { get; } = new List<EquipmentSetDesc>();
     public Dictionary<ushort, List<EquipmentSetDesc>> SetsOfPiece { get; } = new Dictionary<ushort, List<EquipmentSetDesc>>();
 
     public ExaltedSanctum.Protocol.ExaltationTable Exaltations = new ExaltedSanctum.Protocol.ExaltationTable();
@@ -290,15 +256,6 @@ public class XmlData : IDisposable
                 case "Entrance":
                 case "Emote":
                     items[type] = new Item(type, elem);
-                    if (elem.Element("Shop") != null)
-                    {
-                        XElement shop = elem.Element("Shop");
-                        ItemShops[type] = shop.Element("Name").Value;
-                        ItemPrices[type] = Utils.FromString(shop.Element("Price").Value);
-                    }
-                    foreach(var eff in items[type].ActivateEffects)
-                        if (eff.Effect == ActivateEffects.UnlockSkin)
-                            skin2item[(ushort)eff.SkinType] = items[type];
                     break;
                 case "Skin":
                     skins[type] = new SkinDesc(type, elem);
@@ -351,7 +308,6 @@ public class XmlData : IDisposable
             id2type_tile[id] = type;
 
             tiles[type] = new TileDesc(type, elem);
-            type2elem_tile.Set(type, elem);
 
             XAttribute extAttr = elem.Attribute("ext");
             bool ext;
@@ -514,7 +470,7 @@ public class XmlData : IDisposable
         if (list == null) return;
         var words = list.Value.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
             .Select(w => w.Trim()).Where(w => w.Length > 0).Select(System.Text.RegularExpressions.Regex.Escape).ToArray();
-        if (words.Length > 0) FilterList = new System.Text.RegularExpressions.Regex(string.Join("|", words));
+        if (words.Length > 0) FilterList = new System.Text.RegularExpressions.Regex(string.Join("|", words), System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromSeconds(1));
     }
 
     public Dictionary<ushort, ExaltedSanctum.Protocol.ForgeRecipe> Forge { get; } = new Dictionary<ushort, ExaltedSanctum.Protocol.ForgeRecipe>();
@@ -541,7 +497,7 @@ public class XmlData : IDisposable
         var s = root.Element("PotionRackSettings");
         if (s == null) return;
         var sizes = ((string)s.Attribute("sizes") ?? "").Split(',').Select(v => { int n; return int.TryParse(v.Trim(), out n) ? n : 0; }).Where(n => n > 0).ToArray();
-        if (sizes.Length > 0 && sizes.Last() <= 256 && sizes.Zip(sizes.Skip(1), (x, y) => y > x).All(b => b)) PotionRackSizes = sizes;
+        if (sizes.Length > 0 && sizes[sizes.Length - 1] <= 256 && sizes.Zip(sizes.Skip(1), (x, y) => y > x).All(b => b)) PotionRackSizes = sizes;
         int cost;
         if (int.TryParse((string)s.Attribute("upgradeCost"), out cost) && cost >= 0) PotionRackUpgradeCost = cost;
     }
@@ -555,14 +511,13 @@ public class XmlData : IDisposable
     public int PotionRackSizeFor(int slot)
     {
         foreach (int n in PotionRackSizes) if (n > slot) return n;
-        return PotionRackSizes.Last();
+        return PotionRackSizes[PotionRackSizes.Length - 1];
     }
 
     public Dictionary<string, ushort> PetAbilities { get; } = new Dictionary<string, ushort>(StringComparer.InvariantCultureIgnoreCase);
 
     public Dictionary<string, XElement> PetBehaviors { get; } = new Dictionary<string, XElement>(StringComparer.InvariantCultureIgnoreCase);
     public Dictionary<string, XElement> PetProjectiles { get; } = new Dictionary<string, XElement>(StringComparer.InvariantCultureIgnoreCase);
-    public List<XElement> PetWikiRows { get; } = new List<XElement>();
     public Dictionary<ushort, int> FeedPower { get; } = new Dictionary<ushort, int>();
 
     private void AddPetAbilities(XElement root)
@@ -573,7 +528,6 @@ public class XmlData : IDisposable
             PetBehaviors[(string)e.Attribute("id")] = new XElement(e);
         foreach (var e in root.Elements("PetProjectile"))
             PetProjectiles[(string)e.Attribute("id")] = new XElement(e);
-        PetWikiRows.AddRange(root.Elements("PetWikiRow").Select(e => new XElement(e)));
         if (root.Name != "ItemExtras") return;
         foreach (var e in root.Elements("ItemExtra"))
         {
@@ -650,7 +604,6 @@ public class XmlData : IDisposable
         foreach (var e in root.Elements("EquipmentSet"))
         {
             var set = new EquipmentSetDesc(e);
-            EquipmentSets.Add(set);
             foreach (var piece in set.Pieces.Keys)
             {
                 List<EquipmentSetDesc> sets;
@@ -669,16 +622,14 @@ public class XmlData : IDisposable
         }
     }
 
-    private class AutoAssign : SimpleSettings
+    private sealed class AutoAssign : SimpleSettings
     {
-        private XmlData dat;
         private ushort nextFullId;
         private ushort nextSignedId;
 
-        internal AutoAssign(XmlData dat)
+        internal AutoAssign()
             : base("autoId")
         {
-            this.dat = dat;
             nextSignedId = GetValue<ushort>("nextSigned", "24576");
             nextFullId = GetValue<ushort>("nextFull", "32768");
         }
@@ -787,4 +738,4 @@ public class FameBonusDesc
     public int[] Stats, Thresholds;
 }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -53,7 +53,8 @@ namespace wServer.realm
             { "Moonlight Village", None }, { "Oryx Mania Sanctuary", None }, { "Oryx's Castle", None }, { "Oryx's Chamber", None },
             { "Oryx's Sanctuary", None }, { "Pet Yard", None }, { "Puppet Master's Encore", None }, { "Secluded Thicket", None }, { "Spectral Penitentiary", None },
             { "The Crawling Depths", None }, { "The Inner Workings", None }, { "The Machine", None }, { "The Shatters", None },
-            { "The Tavern", None }, { "The Void", None }, { "Tomb of the Ancients", None }, { "Treasure Room", None }, { "Wine Cellar", None }
+            { "Crystal Cavern", None }, { "High Tech Terror", None }, { "Ice Citadel", None }, { "Ice Tomb", None }, { "Santa Workshop", None },
+            { "Tutorial", None }, { "The Tavern", None }, { "The Void", None }, { "Tomb of the Ancients", None }, { "Treasure Room", None }, { "Wine Cellar", None }
         };
 
         private static readonly string[] NexusPortals = { "Vault Portal", "Guild Hall Portal", "Cloth Bazaar Portal", "Pet Yard Portal", "Daily Quest Portal" };
@@ -602,4 +603,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

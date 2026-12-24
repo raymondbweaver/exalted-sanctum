@@ -30,5 +30,6 @@
   <Boss id="LH Malus 2" mark="Mark of Malus" />
   <Boss id="LH Void Entity" mark="Mark of the Void Entity" />
   <Boss id="MOTMG Wanderer Boss Hard" mark="Mark of the Interregnum" />
+  <Boss id="vlntns Botany Bella" mark="Mark of Belladonna" />
 </BossMarks>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

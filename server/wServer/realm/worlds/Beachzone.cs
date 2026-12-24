@@ -1,4 +1,3 @@
-using wServer.networking;
 using wServer.realm.entities;
 
 namespace wServer.realm.worlds
@@ -24,11 +23,6 @@ namespace wServer.realm.worlds
             god.Move(GodX, GodY);
             EnterWorld(god);
         }
-
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new Beachzone());
-        }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

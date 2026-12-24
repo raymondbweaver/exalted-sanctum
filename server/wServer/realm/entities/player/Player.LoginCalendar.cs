@@ -63,7 +63,7 @@ namespace wServer.realm.entities
             if (day < 0 || day > monthDays) { CalendarRefused("That day is not on this month's calendar."); return; }
             string data = new ItemData { Soulbound = true }.GetJson();
             calendarBusy = true;
-            Client.DatabaseThen(db =>
+            DatabaseStep(db =>
             {
                 var row = db.LoadLoginCalendar(acc, today);
                 var claim = new List<LoginReward>();
@@ -115,4 +115,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

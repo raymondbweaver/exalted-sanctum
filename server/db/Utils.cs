@@ -1,9 +1,7 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Security.Cryptography;
 using System.Text;
 
 namespace db
@@ -53,22 +51,6 @@ public static class Utils
         return x.Split(',').Select(_ => (ushort) FromString(_.Trim())).ToArray();
     }
 
-    public static void Shuffle<T>(this IList<T> list)
-    {
-        var provider = new RNGCryptoServiceProvider();
-        int n = list.Count;
-        while (n > 1)
-        {
-            var box = new byte[1];
-            do provider.GetBytes(box); while (!(box[0] < n*(Byte.MaxValue/n)));
-            int k = (box[0]%n);
-            n--;
-            T value = list[k];
-            list[k] = list[n];
-            list[n] = value;
-        }
-    }
-
     public static string ToSafeText(this string str)
     {
         return Encoding.ASCII.GetString(
@@ -82,44 +64,6 @@ public static class Utils
                 Encoding.UTF8.GetBytes(str)
                 )
             );
-    }
-
-    public static Dictionary<TKey, TValue> Clone<TKey, TValue>(this Dictionary<TKey, TValue> source)
-
-    {
-
-        var ret = new Dictionary<TKey, TValue>(source.Count, source.Comparer);
-
-        foreach (var kvp in source)
-
-            ret.Add(kvp.Key, kvp.Value);
-
-        return ret;
-
-    }
-
-    public static Dictionary<TKey, TValue> AddOrUpdate<TKey, TValue>(this Dictionary<TKey, TValue> source,
-
-        Dictionary<TKey, TValue> dict)
-
-    {
-
-        var ret = source.Clone();
-
-        foreach (var kvp in dict)
-
-        {
-
-            if (!ret.ContainsKey(kvp.Key))
-
-                ret.Add(kvp.Key, kvp.Value);
-
-            else ret[kvp.Key] = kvp.Value;
-
-        }
-
-        return ret;
-
     }
 }
 
@@ -153,4 +97,4 @@ public static class WordFilter
     }
 }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

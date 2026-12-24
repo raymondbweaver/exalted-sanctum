@@ -94,6 +94,7 @@
       <SpecialSpawn category="Easter_Loot">Loot Bunny</SpecialSpawn>
       <SpecialSpawn category="Alien_Portals">Alien Portal Randomizer</SpecialSpawn>
       <SpecialSpawn category="SHADOW_OF_THE_LEGION">NMR Portal Spawner 1</SpecialSpawn>
+      <SpecialSpawn category="Mercenary_B">Mercenary B Dungeon</SpecialSpawn>
     </Object>
   <!--@exalt Object id="DS Gulpord M1" type="0x017f" from="toxicSewersObjects" sha="9cf844eb" -->
   <!--@exalt Object id="DS Gulpord M2" type="0xb550" from="toxicSewersObjects" sha="a8e86995" -->
@@ -150,4 +151,4 @@
   <!--@exalt Object id="DS Filter Machine" type="0xb546" from="toxicSewersObjects" sha="6f53df1a" -->
   <!--@exalt Object id="DS Pillar" type="0x010d" from="toxicSewersObjects" sha="fa39e8a2" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

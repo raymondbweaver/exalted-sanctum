@@ -47,7 +47,7 @@ namespace wServer.realm.entities
             }
         }
 
-        private void RunSneakProc(RealmTime time, Item item, ProcEffect eff)
+        private void RunSneakProc(ProcEffect eff)
         {
             if (eff.Name == "Sneak")
             {
@@ -77,4 +77,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

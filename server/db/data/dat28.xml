@@ -10,7 +10,7 @@
     <Encounter />
     <StasisImmune />
     <Level>20</Level>
-    <PerRealmMax>5</PerRealmMax>
+    <PerRealmMax>2</PerRealmMax>
 
     <AnimatedTexture>
       <File>exaltChars16x16dEncounters</File><Index>14</Index>
@@ -177,7 +177,7 @@
     <Encounter />
     <Level>20</Level>
     <XpMult>0.3</XpMult>
-    <PerRealmMax>20</PerRealmMax>
+    <PerRealmMax>2</PerRealmMax>
 
     <Projectile id="0">
       <ObjectId>Fireball</ObjectId>
@@ -618,7 +618,7 @@
     <Encounter />
     <StasisImmune />
     <Level>20</Level>
-    <PerRealmMax>20</PerRealmMax>
+    <PerRealmMax>2</PerRealmMax>
     <KeepDamageRecord />
 
     <AnimatedTexture>
@@ -845,4 +845,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

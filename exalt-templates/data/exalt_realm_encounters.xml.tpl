@@ -416,7 +416,7 @@
     <HealthBarBoss />
     <God />
     <KeepDamageRecord />
-    <Encounter terrain="SpriteForest" aliveMax="1" />
+    <Encounter terrain="SpriteForest,EternalFrost" aliveMax="1" />
     <Color>0x8F04A8</Color>
     <MinimapIcon piece="Boss" />
     <TrackLoot />
@@ -685,4 +685,4 @@
   <!--@exalt Object id="Villager Gold Sword" type="0x81eb" from="theShattersObjects" sha="3ee5d468" -->
   <!--@exalt Object id="steamworks Fire Shield" type="0xc0e2" from="steamworksObjects" sha="e99d72a4" -->
 </Objects>
-<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

@@ -350,6 +350,7 @@ namespace wServer.logic.behaviors
         {
             f.Phase = 3;
             if (enemy.HP < enemy.MaxHP * Phase3) enemy.HP = (int) (enemy.MaxHP * Phase3);
+            enemy.UpdateCount++;
             LibraryShots.Waves(host, WaveId, host.X, host.Y, 1, time, Random);
             LibraryShots.Flash(host, 0.5f, 2.0f, 0xFF0000FF);
             Say(host, "I cast off you mongrels! Do not tamper with my collection!");
@@ -585,4 +586,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -892,7 +892,7 @@ m 145800 3.49 -0.05
 m 146000 2.99 -0.55
 m 146200 3.24 -1.07
 m 146400 3.10 -1.63
-phase 1 70 0 13828
+phase 1 70 0 13828 Our defenses are untouchable! Kneel in respect, as your kind once did
 v 0 0 6 60 f 270.0
 v 0 0 1 0 a 328.8
 v 0 2 9 40 f 290.0
@@ -1760,7 +1760,7 @@ m 41800 -2.40 -6.78
 m 42000 -2.94 -6.39
 m 42200 -3.52 -6.08
 m 42400 -4.08 -5.72
-phase 2 70 0 17428
+phase 2 70 0 17428 Your frozen souls shall decorate our walls!
 v 0 3 5 72 f 306.0
 v 0 6 1 0 a 340.9
 v 0 5 1 0 a 340.9
@@ -3814,4 +3814,4 @@ m 4000 -5.68 -2.98
 a 0 Ice Golem
 a 0 Ice Golem
 a 0 Ice Golem
-# Last modified by raymond at 2:02 AM EST December 21st, 2026
+# Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -83,7 +83,7 @@ public sealed partial class SiteServer
             if (context.Connection.LocalPort != sitePort)
             {
                 var host = publicHost ?? context.Request.Host.Host;
-                var target = "https://" + host + (sitePort == 443 ? "" : ":" + sitePort) + path + context.Request.QueryString.Value;
+                var target = "https://" + host + (sitePort == 443 ? "" : ":" + sitePort) + context.Request.Path.ToUriComponent() + context.Request.QueryString.Value;
                 response.StatusCode = StatusCodes.Status301MovedPermanently;
                 response.Headers.Location = target;
                 return;
@@ -124,7 +124,7 @@ public sealed partial class SiteServer
         site.Run(context => { context.Response.StatusCode = StatusCodes.Status404NotFound; return Task.CompletedTask; });
     }
 
-    [GeneratedRegex("^[A-Za-z0-9_-]{1,256}$")]
+    [GeneratedRegex(@"^[A-Za-z0-9_-]{1,256}\z")]
     private static partial Regex ChallengeToken();
 
     private async Task Challenge(HttpContext context, string token)
@@ -181,4 +181,4 @@ public sealed partial class SiteServer
     private static bool Listening(int port) =>
         System.Net.NetworkInformation.IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners().Any(listener => listener.Port == port);
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

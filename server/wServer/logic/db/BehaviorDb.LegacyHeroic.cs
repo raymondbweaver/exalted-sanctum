@@ -171,8 +171,7 @@ namespace wServer.logic
                         new TimedTransition(1200, "fight")
                         )
                     ),
-                new ItemLoot("Greater Potion of Defense", 0.05),
-                new ItemLoot("Greater Potion of Vitality", 0.05)
+                new ItemLoot("Greater Potion of Attack", 0.05)
             )
 
             .Init("Heroic Septavius the Ghost God",
@@ -282,4 +281,4 @@ namespace wServer.logic
                 new State(new Follow(0.7, 15, 1), new Shoot(5, 1, coolDown: 1000)));
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -2,13 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using wServer.networking;
 using wServer.networking.svrPackets;
 using wServer.realm.entities;
 
 namespace wServer.realm.worlds
 {
-    public partial class IceCitadel : World
+    public partial class IceCitadel : DungeonWorld
     {
         public const string MAP = "wServer.realm.worlds.icecitadel.jm";
 
@@ -22,10 +21,13 @@ namespace wServer.realm.worlds
 
         private readonly List<KeyValuePair<Entity, Entity>> stairs = new List<KeyValuePair<Entity, Entity>>();
         private readonly Dictionary<string, Entity> placed = new Dictionary<string, Entity>();
-        internal const float BrazzerReach = 3f, GlowReach = 2f;
+        internal const float HeatReach = 3f;
         internal const double WarmPerTick = 3.5;
+        private static readonly double[][] Pillars = { new[] { 85.5, 13.5, 8.5 }, new[] { 99.5, 13.5, 8.5 }, new[] { 85.5, 27.5, 8.5 }, new[] { 99.5, 27.5, 5.5 } };
         private readonly List<Entity> brazzers = new List<Entity>(), glows = new List<Entity>();
         private bool doorsShut;
+
+        internal bool BlizzardOver { get; private set; }
 
         public IceCitadel()
         {
@@ -36,11 +38,6 @@ namespace wServer.realm.worlds
             Weather = MapInfoPacket.Weather.Snowy;
             FloorFillSight = true;
             SetRemovalMS(60 * 1000);
-        }
-
-        public override World GetInstance(Client Client)
-        {
-            return Manager.AddWorld(new IceCitadel());
         }
 
         protected override void Init()
@@ -54,14 +51,6 @@ namespace wServer.realm.worlds
                 string to = kv.Key.EndsWith(" F2") ? kv.Key.Substring(0, kv.Key.Length - 3) + " Helper F2" : kv.Key + " Helper";
                 if (placed.TryGetValue(to, out helper)) stairs.Add(new KeyValuePair<Entity, Entity>(kv.Value, helper));
             }
-        }
-
-        internal Entity Add(string name, float x, float y)
-        {
-            Entity e = Entity.Resolve(Manager, name);
-            e.Move(x, y);
-            EnterWorld(e);
-            return e;
         }
 
         private void AddSpawn(string line)
@@ -81,16 +70,38 @@ namespace wServer.realm.worlds
 
         internal double WarmthPerTick(float x, float y)
         {
-            int n = 0;
-            foreach (var b in brazzers) if (Near(b, x, y, BrazzerReach)) n++;
-            foreach (var g in glows) if (Near(g, x, y, GlowReach)) n++;
-            return n * WarmPerTick;
+            double warm = 0;
+            foreach (var b in brazzers) if (Near(b.X, b.Y, x, y)) warm += WarmPerTick;
+            foreach (var p in Pillars) if (Near(p[0], p[1], x, y)) warm += p[2];
+            return warm;
         }
 
-        private static bool Near(Entity e, float x, float y, float r)
+        private static bool Near(double heatX, double heatY, float x, float y)
         {
-            float dx = e.X - x, dy = e.Y - y;
-            return dx * dx + dy * dy < r * r;
+            double dx = heatX - x, dy = heatY - y;
+            return dx * dx + dy * dy < HeatReach * HeatReach;
+        }
+
+        internal void FellPillars()
+        {
+            ushort wall = Manager.GameData.IdToObjectType["Ice Citadel Plain Torch Wall Snow"];
+            foreach (var p in Pillars)
+                for (int dy = -1; dy <= 1; dy++)
+                    for (int dx = -1; dx <= 1; dx++)
+                    {
+                        int x = (int)p[0] + dx, y = (int)p[1] + dy;
+                        if (Map[x, y].ObjType != wall) continue;
+                        var open = Map[x, y].Clone();
+                        open.ObjType = 0;
+                        open.ObjectDesc = null;
+                        Map[x, y] = open;
+                    }
+        }
+
+        internal void EndBlizzard()
+        {
+            BlizzardOver = true;
+            foreach (var g in glows) if (g.Owner == this) LeaveWorld(g);
         }
 
         internal static bool InHall(Entity e)
@@ -114,8 +125,6 @@ namespace wServer.realm.worlds
                     Map[x, y] = next;
                 }
         }
-
-        internal bool DoorsShut { get { return doorsShut; } }
 
         public override void Tick(RealmTime time)
         {
@@ -146,4 +155,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

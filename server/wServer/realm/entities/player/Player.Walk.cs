@@ -25,8 +25,6 @@ namespace wServer.realm.entities
         private int walkRefusals;
         private int walkStoodUntil;
 
-        public int WalkRefusals { get { return walkRefusals; } }
-
         public string WalkSummary
         {
             get
@@ -138,4 +136,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

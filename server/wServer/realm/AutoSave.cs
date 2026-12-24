@@ -9,16 +9,11 @@ namespace wServer.realm
     {
         public RealmManager Manager { get; private set; }
 
-        public static RealmTime CurrentTime;
-        private readonly ConcurrentQueue<Action<RealmTime>>[] pendings;
         private static readonly ILog log = LogManager.GetLogger(typeof(AutoSave));
 
         public AutoSave(RealmManager manager)
         {
             Manager = manager;
-            pendings = new ConcurrentQueue<Action<RealmTime>>[5];
-            for (var i = 0; i < 5; i++)
-                pendings[i] = new ConcurrentQueue<Action<RealmTime>>();
         }
 
         public void TickLoop()
@@ -33,24 +28,31 @@ namespace wServer.realm
                 if (watch.ElapsedMilliseconds < nextSave) continue;
                 nextSave = watch.ElapsedMilliseconds + saveIntervalMS;
 
-                int saved = 0;
-                foreach (var i in Manager.Clients.Values)
-                {
-                    try
-                    {
-                        if (i.Player == null || i.Player.Owner == null) continue;
-                        i.Save();
-                        saved++;
-                    }
-                    catch (Exception ex)
-                    {
-                        log.Error("AutoSave failed for " + i.Describe(), ex);
-                    }
-                }
+                int saved = SaveAll();
                 if (saved > 0) log.InfoFormat("AutoSave queued {0} character saves.", saved);
             }
             log.Info("AutoSave stopped.");
         }
+
+        internal int SaveAll()
+        {
+            int saved = 0;
+            foreach (var i in Manager.Clients.Values)
+            {
+                try
+                {
+                    if (i.Player == null || i.Player.Owner == null) continue;
+                    var client = i;
+                    Manager.Logic.AddPendingAction(t => client.Save());
+                    saved++;
+                }
+                catch (Exception ex)
+                {
+                    log.Error("AutoSave failed for " + i.Describe(), ex);
+                }
+            }
+            return saved;
+        }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -150,9 +150,12 @@ public class ConditionEffect
             DurationMS = (int)(float.Parse(elem.Attribute("duration").Value, System.Globalization.CultureInfo.InvariantCulture) * 1000);
         if (elem.Attribute("range") != null)
             Range = float.Parse(elem.Attribute("range").Value, System.Globalization.CultureInfo.InvariantCulture);
+        var amount = elem.Attribute("amount") ?? elem.Attribute("bleedDamage");
+        if (amount != null) Amount = float.Parse(amount.Value, System.Globalization.CultureInfo.InvariantCulture);
     }
 
     public ConditionEffectIndex Effect { get; set; }
+    public float Amount { get; set; }
     public int DurationMS { get; set; }
     public float Range { get; set; }
     public bool Known { get; private set; } = true;
@@ -438,9 +441,6 @@ public class ProjectileDesc
         MultiHit = elem.Element("MultiHit") != null;
         PassesCover = elem.Element("PassesCover") != null;
         ArmorPiercing = elem.Element("ArmorPiercing") != null;
-        ParticleTrail = elem.Element("ParticleTrail") != null;
-        Wavy = elem.Element("Wavy") != null;
-        Parametric = elem.Element("Parametric") != null;
         Boomerang = elem.Element("Boomerang") != null;
 
         n = elem.Element("Amplitude");
@@ -524,9 +524,6 @@ public class ProjectileDesc
     public bool ProtectFromSink { get; private set; }
     public bool PassesCover { get; private set; }
     public bool ArmorPiercing { get; private set; }
-    public bool ParticleTrail { get; private set; }
-    public bool Wavy { get; private set; }
-    public bool Parametric { get; private set; }
     public bool Boomerang { get; private set; }
 
     public float Amplitude { get; private set; }
@@ -574,22 +571,19 @@ public enum ActivateEffects
     RemoveNegativeConditions,
     RemoveNegativeConditionsSelf,
     IncrementStat,
-    DecrementStat,
     Pet,
     Create,
-    UnlockPortal,
     DazeBlast,
     ClearConditionEffectAura,
     ClearConditionEffectSelf,
     Dye,
     UnlockSkin,
-    SwitchMusic,
     Backpack,
-    HealthBlast,
     DamageNova,
     EffectBlast,
     BulletCreate,
     DamageMultAura,
+    DamageMultSelf,
     DetonateHex,
     BoostRange,
     GenericActivate,
@@ -694,6 +688,8 @@ public class ActivateEffect
 
         if (elem.Attribute("condDuration") != null)
             EffectDuration = float.Parse(elem.Attribute("condDuration").Value);
+        else if (Effect == ActivateEffects.PoisonGrenade && elem.Attribute("effectDuration") != null)
+            EffectDuration = float.Parse(elem.Attribute("effectDuration").Value, System.Globalization.CultureInfo.InvariantCulture);
 
         if (elem.Attribute("maxDistance") != null)
             MaximumDistance = (int)float.Parse(elem.Attribute("maxDistance").Value, System.Globalization.CultureInfo.InvariantCulture);
@@ -719,13 +715,11 @@ public class ActivateEffect
         if (elem.Attribute("dungeonName") != null)
             DungeonName = elem.Attribute("dungeonName").Value;
 
-        if (elem.Attribute("lockedName") != null)
-            LockedName = elem.Attribute("lockedName").Value;
-
         TargetId = (string)elem.Attribute("targetId");
         NewId = (string)elem.Attribute("newId");
         OnlyInArea = (string)elem.Attribute("onlyInArea");
         PredefinedDungeonMods = (string)elem.Attribute("predefinedDungeonMods");
+        InheritDungeonMods = elem.Attribute("inheritDungeonMods")?.Value == "true";
         ReadOnlyMods = (string)elem.Attribute("readonlymods") == "true";
         CustomString = (string)elem.Attribute("customString");
         RetainItem = (string)elem.Attribute("retainItem") == "true";
@@ -781,6 +775,11 @@ public class ActivateEffect
         ScaleProjs = (elem.Attribute("statModScaleProjs")?.Value ?? "").Split(',').Select(p => p.Trim())
             .Where(p => p.Length > 0).Select(p => int.Parse(p, inv)).ToArray();
         DecoySpeed = elem.Attribute("speed") != null ? f("speed") : -1;
+        DecoyDistance = f("distance");
+        PosOffset = f("posOffset");
+        TrapPierces = elem.Attribute("armorPierce")?.Value == "true";
+        string trapObject = Effect == ActivateEffects.Trap ? elem.Attribute("objectType")?.Value : null;
+        if (trapObject != null) TrapObject = (ushort)Utils.FromString(trapObject);
         Scaling = StatScaling.Read(elem);
         TransformSkin = elem.Attribute("skin") != null ? Utils.FromString(elem.Attribute("skin").Value) : -1;
         IgnoreFlat = f("ignoreFlat");
@@ -790,7 +789,7 @@ public class ActivateEffect
             .Select(v => (int)ProcEffect.OurClass(ushort.Parse(v.Trim(), inv))).ToArray();
 
         Mult = elem.Attribute("mult") != null ? f("mult") : 1;
-        AuraSelf = elem.Attribute("type")?.Value == "self";
+        AuraSelf = Name == "DamageMultSelf" || elem.Attribute("type")?.Value == "self";
         BaseDamage = f("baseDamage");
         StackDamage = f("stackDamage");
         StackMultiplier = f("stackMultiplier");
@@ -831,7 +830,7 @@ public class ActivateEffect
         string col = (elem.Attribute("color")?.Value ?? "").Trim().ToLowerInvariant();
         if (col.StartsWith("0x")) col = col.Substring(2);
         uint rgb;
-        if (col != "" && !col.StartsWith("-") && uint.TryParse(col, System.Globalization.NumberStyles.HexNumber, inv, out rgb)) Color = rgb & 0xffffff;
+        if (col != "" && !col.StartsWith('-') && uint.TryParse(col, System.Globalization.NumberStyles.HexNumber, inv, out rgb)) Color = rgb & 0xffffff;
     }
 
     private static readonly HashSet<ActivateEffects> rangeKinds = new HashSet<ActivateEffects>
@@ -924,6 +923,10 @@ public class ActivateEffect
     public int DamageBonus { get; private set; }
     public int NumShots { get; private set; }
     public float DecoySpeed { get; private set; }
+    public float DecoyDistance { get; private set; }
+    public float PosOffset { get; private set; }
+    public bool TrapPierces { get; private set; }
+    public ushort TrapObject { get; private set; }
 
     public int MinDamage { get; private set; }
     public int MaxDamage { get; private set; }
@@ -978,11 +981,11 @@ public class ActivateEffect
     public int MaxTargets { get; private set; }
     public string Id { get; private set; }
     public string DungeonName { get; private set; }
-    public string LockedName { get; private set; }
     public string TargetId { get; private set; }
     public string NewId { get; private set; }
     public string OnlyInArea { get; private set; }
     public string PredefinedDungeonMods { get; private set; }
+    public bool InheritDungeonMods { get; private set; }
     public bool ReadOnlyMods { get; private set; }
     public string CustomString { get; private set; }
     public bool RetainItem { get; private set; }
@@ -1096,10 +1099,10 @@ public class PortalDesc
         XElement n;
         ObjectType = type;
         ObjectId = elem.Attribute("id").Value;
-        if ((n = elem.Element("NexusPortal")) != null)
+        if (elem.Element("NexusPortal") != null)
             NexusPortal = true;
         Party = elem.Element("Party") != null;
-        if ((n = elem.Element("DungeonName")) != null)
+        if (elem.Element("DungeonName") != null)
             DungeonName = elem.Element("DungeonName").Value;
         if (DungeonName != null && Array.IndexOf(KeyNamed, ObjectId) < 0)
             DisplayId = (n = elem.Element("DisplayId")) != null && n.Value.Trim().Length > 0 ? n.Value.Trim() : DungeonName;
@@ -1195,6 +1198,9 @@ public class Item
         Potion = elem.Element("Potion") != null;
         AddsQuickslot = elem.Element("AddsQuickslot") != null;
         var quick = elem.Element("QuickslotAllowed");
+        QuickSlotOnly = elem.Element("OnlyUsableFromQuickslot") != null;
+        n = elem.Element("SharedCooldownChannel");
+        if (n != null) SharedCooldown = Utils.FromString(n.Attribute("id").Value);
         QuickslotMax = quick == null ? 0 : quick.Attribute("maxstack") != null ? Utils.FromString(quick.Attribute("maxstack").Value) : 1;
         ForbidUseOnMaxHP = elem.Element("ForbidUseOnMaxHP") != null;
         ForbidUseOnMaxMP = elem.Element("ForbidUseOnMaxMP") != null;
@@ -1228,17 +1234,6 @@ public class Item
         else
             Cooldown = 0;
         Resurrects = elem.Element("Resurrects") != null;
-        Stackable = elem.Element("Stackable") != null;
-        BypassCool = elem.Element("BypassCool") != null;
-        if ((n = elem.Element("LevelReq")) != null)
-            LevelRequirement = Utils.FromString(n.Value);
-        else
-            LevelRequirement = 0;
-
-        if ((n = elem.Element("MaxStack")) != null)
-            MaxStack = Utils.FromString(n.Value);
-        else
-            MaxStack = 1;
 
         int quantity;
         int x = ObjectId.LastIndexOf(" x", StringComparison.Ordinal);
@@ -1403,24 +1398,21 @@ public class Item
     public bool Soulbound { get; private set; }
     public bool AdminOnly { get; private set; }
     public float Cooldown { get; private set; }
+    public bool QuickSlotOnly { get; private set; }
+    public int SharedCooldown { get; private set; }
     public bool Resurrects { get; private set; }
-    public bool Stackable { get; private set; }
-    public bool BypassCool { get; private set; }
     public int Texture1 { get; private set; }
     public int Texture2 { get; private set; }
     public int? XpBoost { get; private set; }
     public bool LootDropBoosted { get; private set; }
     public bool LootTierBoosted { get; private set; }
     public int BoostTimer { get; private set; }
-    public int LevelRequirement { get; private set; }
     public int Price { get; private set; }
-    public int MaxStack { get; private set; }
     public int Quantity { get; private set; }
     public string StackKind { get; private set; }
     public string StackPrefix { get; private set; }
     public string StackName(int n) { return StackPrefix + n; }
     public int StackLimit { get; private set; }
-    public int[] SlotTypes { get; private set; }
 
     public KeyValuePair<int, int>[] StatsBoost { get; private set; }
     public ActivateEffect[] ActivateEffects { get; private set; }
@@ -1497,12 +1489,11 @@ public class ObjectDesc
         ProtectFromGroundEffects = elem.Element("ProtectFromGroundEffects") != null;
         ProtectFromSink = elem.Element("ProtectFromSink") != null;
         Flying = elem.Element("Flying") != null;
-        ShowName = elem.Element("ShowName") != null;
-        DontFaceAttacks = elem.Element("DontFaceAttacks") != null;
         BlocksSight = elem.Element("BlocksSight") != null;
         NoCover = elem.Element("NoCover") != null;
         BlockProjectiles = elem.Element("BlockProjectiles") != null;
         AlwaysPositiveHealth = elem.Element("AlwaysPositiveHealth") != null;
+        if (elem.Element("BleedMax") != null) BleedMax = float.Parse(elem.Element("BleedMax").Value, System.Globalization.CultureInfo.InvariantCulture);
         LeachHealth = elem.Element("LeachHealth") != null;
         Invincible = elem.Element("Invincible") != null;
         HitboxScale = 1f;
@@ -1544,8 +1535,6 @@ public class ObjectDesc
             Defense = Utils.FromString(n.Value);
         if ((n = elem.Element("Terrain")) != null)
             Terrain = n.Value;
-        if ((n = elem.Element("SpawnProbability")) != null)
-            SpawnProbability = float.Parse(n.Value);
         if ((n = elem.Element("Spawn")) != null)
             Spawn = new SpawnCount(n);
 
@@ -1563,7 +1552,6 @@ public class ObjectDesc
         else
             Level = null;
 
-        KeepDamageRecord = elem.Element("KeepDamageRecord") != null;
         ExaltationBannerStat = -1;
         if (ObjectId != null && (ObjectId.StartsWith("ExaltationBanner") || (ObjectId.StartsWith("Moonlight ") && ObjectId.EndsWith(" Exaltation"))))
             foreach (var tag in BannerTags)
@@ -1648,12 +1636,11 @@ public class ObjectDesc
     public bool ProtectFromGroundEffects { get; private set; }
     public bool ProtectFromSink { get; private set; }
     public bool Flying { get; private set; }
-    public bool ShowName { get; private set; }
-    public bool DontFaceAttacks { get; private set; }
     public bool BlocksSight { get; private set; }
     public bool NoCover { get; private set; }
     public bool BlockProjectiles { get; private set; }
     public bool AlwaysPositiveHealth { get; private set; }
+    public float BleedMax { get; private set; }
     public bool LeachHealth { get; private set; }
     public bool Invincible { get; private set; }
     public bool StopsShots { get { return (OccupySquare && !NoCover) || (BlockProjectiles && Static); } }
@@ -1663,7 +1650,6 @@ public class ObjectDesc
     public int MinSize { get; private set; }
     public int MaxSize { get; private set; }
     public int SizeStep { get; private set; }
-    public bool KeepDamageRecord { get; private set; }
     public int ExaltationBannerStat { get; private set; }
     private static readonly KeyValuePair<string, int>[] BannerTags =
     {
@@ -1684,7 +1670,6 @@ public class ObjectDesc
     public int MaxHP { get; private set; }
     public int Defense { get; private set; }
     public string Terrain { get; private set; }
-    public float SpawnProbability { get; private set; }
     public SpawnCount Spawn { get; private set; }
     public bool Cube { get; private set; }
     public bool God { get; private set; }
@@ -1823,4 +1808,4 @@ public class SkinDesc
     public bool NoSkinSelect { get; private set; }
 }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

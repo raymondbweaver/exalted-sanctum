@@ -173,7 +173,9 @@ namespace wServer.logic.behaviors
             var shared = new Dictionary<string, List<Entity>>();
             foreach (var f in Fires)
             {
+#pragma warning disable S2245
                 var r = new Run { F = f, Rng = new Random(f.Seed) };
+#pragma warning restore S2245
                 if (f.From != ' ' && f.Columns == null)
                 {
                     string key = f.From + ":" + (f.Spots != null ? string.Join(",", f.Spots) : f.Ring + "," + f.R + "," + f.Start + "," + f.Spin + "," + f.Mirror);
@@ -1033,7 +1035,7 @@ namespace wServer.logic.behaviors
     internal sealed class MikoFloralBurst : MvPlan
     {
         private const float CX = MoonlightVillage.CentreX, CY = MoonlightVillage.CentreY;
-        private const int End = 23000;
+        private const int StopAt = 23000;
         private static readonly double[] Across = { 0.22, 0.36, 0.58, 0.81, 1.03, 1.17 };
         private Mv.Every cycle;
 
@@ -1048,14 +1050,14 @@ namespace wServer.logic.behaviors
         public override void Tick(RealmTime time)
         {
             base.Tick(time);
-            for (int n = cycle.Due(Ms); n > 0 && T < End; n--)
+            for (int n = cycle.Due(Ms); n > 0 && T < StopAt; n--)
             {
                 double fan = 30 * Interregnum.Rand.Next(3), wall = 30 * Interregnum.Rand.Next(3);
                 Warn(time, fan);
                 C.After(800, () => Warn(C.Now, fan));
                 C.After(2000, () => Fan(fan));
                 C.After(3600, () => Warn(C.Now, wall));
-                C.After(5200, () => { if (T < End) Wall(wall); });
+                C.After(5200, () => { if (T < StopAt) Wall(wall); });
             }
         }
 
@@ -1487,7 +1489,7 @@ namespace wServer.logic.behaviors
 
     internal sealed class GenjiDownpour : MvPlan
     {
-        private const float CX = MoonlightVillage.CentreX, CY = MoonlightVillage.CentreY;
+        private const float CY = MoonlightVillage.CentreY;
         private const double Out = 2.9, Edge = 9.8995 / 2.47;
 
         private static readonly string[] Holes = { "#######.#.#.#.#.#.#######.", ".######..###...###..######", "#########..###..#########." };
@@ -1619,6 +1621,52 @@ namespace wServer.logic.behaviors
             if (dropper == null || dropper.Owner == null) return;
             var d = Drops[Interregnum.Rand.Next(Drops.Length)];
             for (int i = 0; i + 1 < d.Length; i += 2) Mv.Volley(dropper, C.Now, d[i + 1], 1, 0, 90, new Position { X = CX + d[i], Y = CY - 10 });
+        }
+    }
+
+    internal sealed class MikoPetalsCarriedByTheWind : MvPlan
+    {
+        public const int Moderate = 12700, Intense = 25200, Climax = 37600;
+        private const float CX = MoonlightVillage.CentreX, CY = MoonlightVillage.CentreY;
+        private static readonly float[] Corners = { -8, -10, 8, -10, 8, 10, -8, 10 };
+
+        private readonly Entity[] flowers = new Entity[4];
+        private int next, spreadAt;
+
+        public MikoPetalsCarriedByTheWind() : base("Petals carried by the Wind", true, MvPaths.Still(), MvPaths.Circle(5, 90, 15),
+            MvFire.Of('3', 13, 12, 30, 1600, 800).At(0, 0).Random().Till(Climax),
+            MvFire.Of('3', 13, 12, 30, 1000, Climax).At(0, 0).Random(),
+            MvFire.Of('1', 27, 18, 20, 2000, 1200).At(Corners).Random().Till(Climax),
+            MvFire.Of('1', 27, 18, 20, 1300, Climax).At(Corners).Random(),
+            MvFire.Of('4', 4, 1, 0, 400).At(-8.5f, -11).Ang(90),
+            MvFire.Of('4', 4, 1, 0, 400).At(8.5f, 11).Ang(270),
+            MvFire.Of('4', 4, 1, 0, 400).At(8.5f, -11).Ang(180),
+            MvFire.Of('4', 4, 1, 0, 400).At(-8.5f, 11).Ang(0),
+            MvFire.Of(' ', 30, 3, 15, 1800, Moderate).Aimed().Till(Climax),
+            MvFire.Of(' ', 30, 3, 15, 1200, Climax).Aimed(),
+            MvFire.Of('D', 2, 60, 6, 13700, 200).At(0, 0).Random())
+        {
+            AllAuras = true;
+        }
+
+        public override void Start(RealmTime time)
+        {
+            base.Start(time);
+            for (int i = 0; i < 4; i++) flowers[i] = Helper("MV Pattern Helper 2", CX + Corners[2 * i], CY + Corners[2 * i + 1]);
+            next = Interregnum.Rand.Next(4);
+            spreadAt = Intense;
+        }
+
+        public override void Tick(RealmTime time)
+        {
+            base.Tick(time);
+            for (; T >= spreadAt; spreadAt += T < Climax ? 2400 : 1600)
+            {
+                var f = flowers[next];
+                double inward = Math.Atan2(-Corners[2 * next + 1], -Corners[2 * next]) * 180 / Math.PI;
+                if (f != null && f.Owner != null) Mv.Volley(f, time, 26, 16, 6, inward);
+                next = (next + 1) % 4;
+            }
         }
     }
 
@@ -1794,6 +1842,7 @@ namespace wServer.logic.behaviors
         {
             if (title == "Tears in the Rain") return new[] { 0, 13300, 23000, 35800 };
             if (title == "Light within the Storm") return new[] { 0, 12100, 27300, 39400 };
+            if (title == "Petals carried by the Wind") return new[] { 0, MikoPetalsCarriedByTheWind.Moderate, MikoPetalsCarriedByTheWind.Intense, MikoPetalsCarriedByTheWind.Climax };
             return new int[0];
         }
 
@@ -1948,4 +1997,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

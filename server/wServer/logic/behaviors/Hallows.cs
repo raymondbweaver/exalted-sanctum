@@ -68,7 +68,7 @@ namespace wServer.logic.behaviors
             host.UpdateCount++;
         }
 
-        private class RideState
+        private sealed class RideState
         {
             public bool HasCenter;
             public float CenterX, CenterY, Radius, Speed;
@@ -116,7 +116,7 @@ namespace wServer.logic.behaviors
             s.Cool = Cooldown.Rearm(s.Cool, coolDown.Next(Random), time);
         }
 
-        private class KeptState
+        private sealed class KeptState
         {
             public readonly List<Entity> Children = new List<Entity>();
             public int Made;
@@ -124,4 +124,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

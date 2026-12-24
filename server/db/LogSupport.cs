@@ -13,6 +13,8 @@ namespace db
 
         public static volatile Modes Mode = Modes.Off;
 
+        public static volatile bool Minute;
+
         public static Modes Parse(string text)
         {
             if (string.IsNullOrWhiteSpace(text)) return Modes.Off;
@@ -21,10 +23,15 @@ namespace db
             return text.Equals("true", StringComparison.OrdinalIgnoreCase) ? Modes.On : Modes.Off;
         }
 
-        public static bool IsPerf(LoggingEvent e)
+        public static bool IsPerf(LoggingEvent loggingEvent)
         {
-            var m = e.RenderedMessage;
+            var m = loggingEvent.RenderedMessage;
             return m != null && m.StartsWith("[perf]", StringComparison.Ordinal);
+        }
+
+        public static bool InMainLog(LoggingEvent loggingEvent)
+        {
+            return Mode == Modes.On || (Mode == Modes.Off && Minute && loggingEvent.RenderedMessage.StartsWith("[perf] minute:", StringComparison.Ordinal));
         }
     }
 
@@ -32,11 +39,11 @@ namespace db
     {
         public string Target { get; set; }
 
-        public override FilterDecision Decide(LoggingEvent e)
+        public override FilterDecision Decide(LoggingEvent loggingEvent)
         {
-            if (!PerfLog.IsPerf(e)) return Target == "perf" ? FilterDecision.Deny : FilterDecision.Neutral;
+            if (!PerfLog.IsPerf(loggingEvent)) return Target == "perf" ? FilterDecision.Deny : FilterDecision.Neutral;
             if (Target == "console") return FilterDecision.Deny;
-            var wanted = Target == "perf" ? PerfLog.Mode == PerfLog.Modes.File : PerfLog.Mode == PerfLog.Modes.On;
+            var wanted = Target == "perf" ? PerfLog.Mode == PerfLog.Modes.File : PerfLog.InMainLog(loggingEvent);
             return wanted ? FilterDecision.Neutral : FilterDecision.Deny;
         }
     }
@@ -45,13 +52,13 @@ namespace db
     {
         private static readonly object gate = new object();
 
-        protected override void Append(LoggingEvent e)
+        protected override void Append(LoggingEvent loggingEvent)
         {
-            var text = RenderLoggingEvent(e);
+            var text = RenderLoggingEvent(loggingEvent);
             ConsoleColor? color = null;
-            if (e.Level >= Level.Error) color = ConsoleColor.Red;
-            else if (e.Level >= Level.Warn) color = ConsoleColor.Yellow;
-            else if (PerfLog.IsPerf(e)) color = ConsoleColor.DarkGray;
+            if (loggingEvent.Level >= Level.Error) color = ConsoleColor.Red;
+            else if (loggingEvent.Level >= Level.Warn) color = ConsoleColor.Yellow;
+            else if (PerfLog.IsPerf(loggingEvent)) color = ConsoleColor.DarkGray;
             lock (gate)
             {
                 try
@@ -82,15 +89,15 @@ namespace db
             writer.Start();
         }
 
-        protected override void Append(LoggingEvent e)
+        protected override void Append(LoggingEvent loggingEvent)
         {
             var q = queue;
-            if (q == null || q.IsAddingCompleted) { base.Append(e); return; }
-            e.Fix = FixFlags.Partial;
+            if (q == null || q.IsAddingCompleted) { base.Append(loggingEvent); return; }
+            loggingEvent.Fix = FixFlags.Partial;
             long mine = Interlocked.Increment(ref queued);
-            try { q.Add(e); }
-            catch (InvalidOperationException) { Interlocked.Decrement(ref queued); base.Append(e); return; }
-            if (e.Level >= Level.Error) WaitWritten(mine, 5000);
+            try { q.Add(loggingEvent); }
+            catch (InvalidOperationException) { Interlocked.Decrement(ref queued); base.Append(loggingEvent); return; }
+            if (loggingEvent.Level >= Level.Error) WaitWritten(mine, 5000);
         }
 
         private void WaitWritten(long upTo, int ms)
@@ -128,4 +135,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

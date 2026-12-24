@@ -10,7 +10,7 @@ using wServer.realm.terrain;
 
 namespace wServer.realm.entities
 {
-    public class Enemy : Character
+    public partial class Enemy : Character
     {
         private static readonly ILog log = LogManager.GetLogger(typeof(Enemy));
 
@@ -19,13 +19,12 @@ namespace wServer.realm.entities
         private readonly bool dummy;
         public bool CannotBeHurt => immune || Hidden || HasConditionEffect(ConditionEffects.Invincible);
         private readonly bool immune;
-        public bool Hidden => ObjectDesc.Invincible && Size == 0;
+        public bool Hidden => ObjectDesc.Invincible && Size <= 0;
         private readonly bool dps;
         private const int DummyHP = 1000000, DpsWindowMS = 5000;
         private const float DpsReach = 2f;
         private Player dpsBy;
         private int dpsEnds, dpsTaken;
-        private float bleeding;
         private Position? pos;
 
         public Enemy(RealmManager manager, ushort objType)
@@ -46,8 +45,6 @@ namespace wServer.realm.entities
         public int MaxHP { get; set; }
 
         public int BaseMaxHP { get { return DungeonModifiers.Stat(ObjectDesc.MaxHP, modHp); } }
-
-        public int ModifiedHp(int hp) { return DungeonModifiers.Stat(hp, modHp); }
 
         private float modHp = 1f;
         private double modShot = 1;
@@ -84,7 +81,6 @@ namespace wServer.realm.entities
         public WmapTerrain Terrain { get; set; }
 
         public int AltTextureIndex { get; set; }
-        public string LootState { get; set; }
 
         public Position SpawnPoint
         {
@@ -135,20 +131,6 @@ namespace wServer.realm.entities
                     Effect = ConditionEffectIndex.StasisImmune,
                     DurationMS = -1
                 });
-        }
-
-        protected override void ConditionLanded(ConditionEffectIndex effect)
-        {
-            switch (effect)
-            {
-                case ConditionEffectIndex.Paralyzed: case ConditionEffectIndex.Slowed: case ConditionEffectIndex.Dazed:
-                case ConditionEffectIndex.Weak: case ConditionEffectIndex.Sick: case ConditionEffectIndex.Stunned:
-                case ConditionEffectIndex.Petrified: case ConditionEffectIndex.ArmorBroken: case ConditionEffectIndex.Curse:
-                case ConditionEffectIndex.Bleeding: case ConditionEffectIndex.Blind: case ConditionEffectIndex.Confused:
-                case ConditionEffectIndex.Hexed: case ConditionEffectIndex.Exposed: case ConditionEffectIndex.Silenced:
-                    if (Owner != null) Owner.BroadcastPacket(new ShowEffectPacket { EffectType = EffectType.HitFlash, TargetId = Id }, null);
-                    break;
-            }
         }
 
         public void Death(RealmTime time)
@@ -270,7 +252,7 @@ namespace wServer.realm.entities
                 if (!dummy) HP -= effDmg;
                 if (dpsBy != null && from == dpsBy && Environment.TickCount - dpsEnds < 0) dpsTaken += effDmg;
                 if (shot != null && shot.LeechLife > 0 && from != null) from.Leech(ShotRoll.Leech(effDmg, shot.LeechLife));
-                ApplyConditionEffect(effs);
+                Land(effs, from);
                 Owner.BroadcastPacket(new DamagePacket
                 {
                     TargetId = Id,
@@ -372,25 +354,22 @@ namespace wServer.realm.entities
             if (projectile.ProjectileOwner is Player &&
                 !HasConditionEffect(ConditionEffects.Stasis))
             {
-                int def = ObjectDesc.Defense;
-                if (projectile.Descriptor.ArmorPiercing)
-                    def = 0;
                 var dmg = KeepPositive(projectile.Damage);
                 if (!HasConditionEffect(ConditionEffects.Invulnerable) && !dummy)
                     HP -= dmg;
-                ApplyConditionEffect(projectile.Descriptor.Effects);
+                Land(projectile.Descriptor.Effects, projectile.ProjectileOwner as Player);
                 
                 if (dmg > 0)
-                Owner.BroadcastPacket(new DamagePacket
-                {
-                    TargetId = Id,
-                    Effects = projectile.ConditionEffects,
-                    Damage = (ushort) dmg,
-                    Killed = HP < 0,
-                    ArmorPierce = StatsManager.Pierces(this, projectile.Descriptor.ArmorPiercing),
-                    BulletId = projectile.ProjectileId,
-                    ObjectId = projectile.ProjectileOwner.Self.Id
-                }, projectile.ProjectileOwner as Player);
+                    Owner.BroadcastPacket(new DamagePacket
+                    {
+                        TargetId = Id,
+                        Effects = projectile.ConditionEffects,
+                        Damage = (ushort) dmg,
+                        Killed = HP < 0,
+                        ArmorPierce = StatsManager.Pierces(this, projectile.Descriptor.ArmorPiercing),
+                        BulletId = projectile.ProjectileId,
+                        ObjectId = projectile.ProjectileOwner.Self.Id
+                    }, projectile.ProjectileOwner as Player);
 
                 counter.HitBy(projectile.ProjectileOwner as Player, time, projectile, dmg);
 
@@ -415,16 +394,8 @@ namespace wServer.realm.entities
                 return;
             }
 
-            if (!nonDamage && HasConditionEffect(ConditionEffects.Bleeding))
-            {
-                if (bleeding > 1)
-                {
-                    HP -= (int) bleeding;
-                    bleeding -= (int) bleeding;
-                    UpdateCount++;
-                }
-                bleeding += 20*(time.thisTickTimes/1000f);
-            }
+            Bleed(time);
+            if (isDead) return;
             int hex = Player.HexOn(this);
             if (hex != hexShown) { hexShown = hex; hexSent |= hex > 0; UpdateCount++; }
             base.Tick(time);
@@ -471,4 +442,4 @@ namespace wServer.realm.entities
         private bool hexSent;
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

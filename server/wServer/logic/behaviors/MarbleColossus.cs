@@ -164,7 +164,7 @@ namespace wServer.logic.behaviors
 
     internal sealed class Every
     {
-        public int Next, Period, N, Last = int.MaxValue;
+        public int Next, Period, N, Last;
         public Action<int> Act;
 
         public Every(int firstMs, int periodMs, Action<int> act, int lastMs = int.MaxValue)
@@ -402,7 +402,6 @@ namespace wServer.logic.behaviors
             public readonly List<Entity> Coloured = new List<Entity>();
             public double RageMark = 0.8;
             public int Voided;
-            public RageAttack Attack;
             public int AttackMs;
             public bool Started;
             public RealmTime Time;
@@ -679,7 +678,6 @@ namespace wServer.logic.behaviors
         private void NewAttack(Entity host, Fight f, RageAttack a)
         {
             f.Clocks.RemoveAll(c => c.Period > 0);
-            f.Attack = a;
             f.AttackMs = 0;
             f.Started = true;
             Marble.On(host, ConditionEffectIndex.Armored, a == RageAttack.Streams);
@@ -1077,11 +1075,10 @@ namespace wServer.logic.behaviors
 
     internal class ColouredRock : Behavior
     {
-        private sealed class S { public int Ms, Wait = 200, N, BlockMs, Colour, Burst = -1; }
+        private sealed class S { public int Wait = 200, N, BlockMs, Colour, Burst = -1; }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            var o = Marble.OrderOf<ColourOrder>(host);
             var room = Marble.RoomOf(host.Owner);
             var s = new S { Colour = Marble.Colours[(room != null ? room.Random : wServer.logic.Behavior.Random).Next(Marble.Colours.Length)] };
             host.SetPresentationStyle(Marble.StyleOf(s.Colour), time);
@@ -1095,7 +1092,6 @@ namespace wServer.logic.behaviors
             var room = Marble.RoomOf(host.Owner);
             if (s == null || o == null || host.Owner == null) return;
             int dt = time.thisTickTimes;
-            s.Ms += dt;
             if (room != null && room.Dead) { host.Owner.LeaveWorld(host); return; }
             if (s.Burst >= 0)
             {
@@ -1144,4 +1140,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

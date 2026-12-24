@@ -44,7 +44,6 @@
   <Object type="0x0503" id="Soulbound Loot Bag">
     <Class>Container</Class>
     <Container />
-    <CanPutNormalObjects />
     <CanPutSoulboundObjects />
     <Loot />
     <Texture>
@@ -425,6 +424,7 @@
 
   <Object type="0x071d" id="Portal to Nexus">
     <Class>Portal</Class>
+    <NexusPortal />
     <IntergamePortal />
     <DungeonName>Nexus</DungeonName>
     <Texture>
@@ -433,8 +433,8 @@
   </Object>
 
   <Object type="0x071e" id="Kitchen Portal">
-    <DisplayId>Kitchen</DisplayId>
     <Class>Portal</Class>
+    <Size>120</Size>
     <IntergamePortal />
     <DungeonName>Kitchen</DungeonName>
     <Texture>
@@ -453,7 +453,6 @@
   </Object>
 
   <Object type="0x0721" id="Locked Wine Cellar Portal">
-    <DisplayId>Locked Wine Cellar</DisplayId>
     <Class>Portal</Class>
     <DungeonPortal />
     <LockedPortal />
@@ -464,6 +463,7 @@
 
   <Object type="0x0723" id="Gravestone 1">
     <Class>GameObject</Class>
+    <DisplayId>Level 1 Default Gravestone</DisplayId>
     <ShowName />
     <Texture>
       <File>lofiChar28x8</File><Index>0x6c</Index>
@@ -472,6 +472,7 @@
 
   <Object type="0x0724" id="Gravestone 2">
     <Class>GameObject</Class>
+    <DisplayId>Level 2-19 Default Gravestone</DisplayId>
     <ShowName />
     <Texture>
       <File>lofiChar28x8</File><Index>0x6d</Index>
@@ -480,6 +481,7 @@
 
   <Object type="0x0725" id="Gravestone 3">
     <Class>GameObject</Class>
+    <DisplayId>Level 20 Default Gravestone</DisplayId>
     <ShowName />
     <Texture>
       <File>lofiChar28x8</File><Index>0x6e</Index>
@@ -488,6 +490,7 @@
 
   <Object type="0x0726" id="Gravestone 4">
     <Class>GameObject</Class>
+    <DisplayId>1/8 Default Gravestone</DisplayId>
     <ShowName />
     <Texture>
       <File>lofiChar28x8</File><Index>0x6f</Index>
@@ -496,6 +499,7 @@
 
   <Object type="0x0727" id="Gravestone 5">
     <Class>GameObject</Class>
+    <DisplayId>2/8 Default Gravestone</DisplayId>
     <ShowName />
     <Texture>
       <File>lofiChar216x16</File><Index>0x13</Index>
@@ -504,6 +508,7 @@
 
   <Object type="0x0728" id="Gravestone 6">
     <Class>GameObject</Class>
+    <DisplayId>3/8 Default Gravestone</DisplayId>
     <ShowName />
     <Texture>
       <File>lofiChar216x16</File><Index>0x14</Index>
@@ -512,6 +517,7 @@
 
   <Object type="0x0729" id="Gravestone 7">
     <Class>GameObject</Class>
+    <DisplayId>4/8 Default Gravestone</DisplayId>
     <ShowName />
     <Texture>
       <File>lofiChar216x16</File><Index>0x15</Index>
@@ -520,6 +526,7 @@
 
   <Object type="0x072a" id="Gravestone 8">
     <Class>GameObject</Class>
+    <DisplayId>5/8 Default Gravestone</DisplayId>
     <ShowName />
     <Texture>
       <File>lofiChar216x16</File><Index>0x16</Index>
@@ -528,6 +535,7 @@
 
   <Object type="0x072b" id="Gravestone 9">
     <Class>GameObject</Class>
+    <DisplayId>6/8 Default Gravestone</DisplayId>
     <ShowName />
     <Texture>
       <File>lofiChar216x16</File><Index>0x17</Index>
@@ -536,6 +544,7 @@
 
   <Object type="0x072c" id="Gravestone 10">
     <Class>GameObject</Class>
+    <DisplayId>7/8 Default Gravestone</DisplayId>
     <ShowName />
     <Texture>
       <File>lofiChar216x16</File><Index>0x27</Index>
@@ -544,6 +553,7 @@
 
   <Object type="0x072d" id="Gravestone 11">
     <Class>GameObject</Class>
+    <DisplayId>8/8 Default Gravestone</DisplayId>
     <ShowName />
     <Texture>
       <File>lofiChar216x16</File><Index>0x3d</Index>
@@ -564,6 +574,7 @@
 
   <Object type="0x0735" id="Dreamscape Labyrinth Portal">
     <Class>Portal</Class>
+    <DisplayId>Dreamscape Labyrinth</DisplayId>
     <DungeonPortal />
     <IntergamePortal />
     <DungeonName>Dreamscape Labyrinth</DungeonName>
@@ -925,4 +936,4 @@
   
   
 </Objects>
-<!-- Last modified by raymond at 7:59 PM EST December 14th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

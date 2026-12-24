@@ -70,8 +70,6 @@ namespace wServer.logic.behaviors
         public int FromMs, PeriodMs, ToMs = int.MaxValue, CycleMs;
         public int Count = 1;
         public float[] At;
-        public int LandMs;
-        public Func<LairOfDraconis, bool> If;
     }
 
     internal sealed class LodPhase
@@ -84,7 +82,7 @@ namespace wServer.logic.behaviors
         public int ClearDelayMs;
         public int StartAfterMs = -1;
         public double SetHp = -1;
-        public int InvulnerableMs, InvincibleMs;
+        public int InvulnerableMs;
         public bool Invincible, Invulnerable;
         public string Say;
         public int SayMs;
@@ -282,7 +280,6 @@ namespace wServer.logic.behaviors
             if (phase.Invincible) e.ForceConditionEffect(ConditionEffectIndex.Invincible, true);
             if (phase.Invulnerable) e.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
             Timed(e, ConditionEffectIndex.Invulnerable, phase.InvulnerableMs);
-            Timed(e, ConditionEffectIndex.Invincible, phase.InvincibleMs);
             if (phase.RemoveOnEntry != null)
             {
                 if (phase.RemoveAfterMs <= 0) w.RemoveAll(phase.RemoveOnEntry);
@@ -328,7 +325,6 @@ namespace wServer.logic.behaviors
             }
             foreach (var s in phase.Spawns)
             {
-                if (s.If != null && !s.If(w)) continue;
                 if (!In(s.FromMs, s.ToMs, s.CycleMs, r.Clock, out local)) continue;
                 long slot = s.PeriodMs > 0 ? (long)((local - s.FromMs) / s.PeriodMs) : 0;
                 if (s.CycleMs > 0) slot += (long)(r.Clock / s.CycleMs) * 100000;
@@ -345,9 +341,7 @@ namespace wServer.logic.behaviors
                         x = cx + s.At[2 * i];
                         y = cy + s.At[2 * i + 1];
                     }
-                    string name = s.Name;
-                    if (s.LandMs > 0) w.Later(s.LandMs, () => w.Add(name, x, y));
-                    else w.Add(name, x, y);
+                    w.Add(s.Name, x, y);
                 }
             }
             if (r.Vanished) return;
@@ -517,21 +511,5 @@ namespace wServer.logic.behaviors
             if (e.HP <= 1) w.StatueBroken(e);
         }
     }
-
-    internal class LodOrder : ConditionalBehavior
-    {
-        private readonly Func<LairOfDraconis, bool> test;
-
-        public LodOrder(Func<LairOfDraconis, bool> test)
-        {
-            this.test = test;
-        }
-
-        protected override void TickCore(Entity host, RealmTime time, ref object state)
-        {
-            var w = host.Owner as LairOfDraconis;
-            Result = w != null && test(w);
-        }
-    }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -19,7 +19,7 @@ namespace wServer.logic.behaviors
                 i.OnStateEntry(host, time);
         }
 
-        private class Hold { public int Child = -1; public long At; }
+        private sealed class Hold { public int Child = -1; public long At; }
         private readonly object holdKey = new object();
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -92,4 +92,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

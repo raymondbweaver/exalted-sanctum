@@ -10,8 +10,16 @@ namespace wServer.realm.entities
     {
         private int databaseSteps;
         private Queue<Action> afterDatabase;
+        private List<Action> whenSettled;
+        private int giftsOwed;
 
         internal bool AwaitingDatabase { get { return databaseSteps > 0; } }
+
+        internal void WhenSettled(Action action)
+        {
+            if (whenSettled == null) whenSettled = new List<Action>();
+            whenSettled.Add(action);
+        }
 
         internal void DatabaseStep<T>(Func<Database, T> work, Action<T, Exception> apply)
         {
@@ -55,18 +63,19 @@ namespace wServer.realm.entities
                 try { next(); }
                 catch (Exception e) { log.Error("Request of " + client.Describe() + " that waited for the database failed", e); }
             }
+            while (databaseSteps == 0 && whenSettled != null && whenSettled.Count > 0)
+            {
+                var next = whenSettled[0];
+                whenSettled.RemoveAt(0);
+                try { next(); }
+                catch (Exception e) { log.Error("Ending the session of " + client.Describe() + " failed", e); }
+            }
         }
 
         internal Char SavedNow()
         {
             SaveToCharacter();
             return client.Character.Snapshot();
-        }
-
-        internal void SaveAgain(Account acc, Char before)
-        {
-            log.WarnFormat("{0} left while a change waited for the database and it failed; saving the character as before it", client.Describe());
-            client.QueueDatabaseOperation(db => db.SaveCharacter(acc, before));
         }
 
         internal void GiveOrGift(Item item, ItemData data, int slot = -1, int heldChestOf = 0)
@@ -92,8 +101,10 @@ namespace wServer.realm.entities
             log.WarnFormat("{0}: no room for {1}, sent to the Gift Chest", client.Describe(), item.ObjectId);
             if (heldChestOf > 0)
                 client.QueueDatabaseOperation(db => db.GiftHeldChest(accId, heldChestOf, item.ObjectType, json));
-            else
+            else if (client.SavesClosed)
                 client.QueueDatabaseOperation(db => db.AddGift(accId, item.ObjectType, json));
+            else
+                client.SaveWith("gift " + ++giftsOwed, db => db.AddGift(accId, item.ObjectType, json));
         }
     }
 
@@ -144,4 +155,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

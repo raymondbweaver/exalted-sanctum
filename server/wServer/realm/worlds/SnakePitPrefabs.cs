@@ -3,22 +3,7 @@ namespace wServer.realm.worlds
 {
     public static class SnakePitPrefabs
     {
-        public sealed class Prefab
-        {
-            public string Name;
-            public int CaptureX, CaptureY;
-            public int SpotX, SpotY;
-            public string[] Cells;
-            public string[] Rows;
-
-            public int Width { get { return Rows[0].Length; } }
-            public int Height { get { return Rows.Length; } }
-            public string Cell(int x, int y) { return Cells[Alphabet.IndexOf(Rows[y][x])]; }
-        }
-
-        private const string Alphabet = ".ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-*/=<>()[]{}:;,!?@#$%^&_~";
-
-        public static readonly Prefab Treasure = new Prefab
+        public static readonly RoomPrefab Treasure = new RoomPrefab
         {
             Name = "Treasure",
             CaptureX = 8,
@@ -95,7 +80,7 @@ namespace wServer.realm.worlds
             }
         };
 
-        public static readonly Prefab Room1 = new Prefab
+        public static readonly RoomPrefab Room1 = new RoomPrefab
         {
             Name = "Room1",
             CaptureX = 23,
@@ -141,7 +126,7 @@ namespace wServer.realm.worlds
             }
         };
 
-        public static readonly Prefab Spawn = new Prefab
+        public static readonly RoomPrefab Spawn = new RoomPrefab
         {
             Name = "Spawn",
             CaptureX = 36,
@@ -183,7 +168,7 @@ namespace wServer.realm.worlds
             }
         };
 
-        public static readonly Prefab Room2 = new Prefab
+        public static readonly RoomPrefab Room2 = new RoomPrefab
         {
             Name = "Room2",
             CaptureX = 55,
@@ -223,7 +208,7 @@ namespace wServer.realm.worlds
             }
         };
 
-        public static readonly Prefab Boss = new Prefab
+        public static readonly RoomPrefab Boss = new RoomPrefab
         {
             Name = "Boss",
             CaptureX = 88,
@@ -286,7 +271,7 @@ namespace wServer.realm.worlds
             }
         };
 
-        public static readonly Prefab Room3 = new Prefab
+        public static readonly RoomPrefab Room3 = new RoomPrefab
         {
             Name = "Room3",
             CaptureX = 16,
@@ -332,7 +317,7 @@ namespace wServer.realm.worlds
             }
         };
 
-        public static readonly Prefab Room4 = new Prefab
+        public static readonly RoomPrefab Room4 = new RoomPrefab
         {
             Name = "Room4",
             CaptureX = 66,
@@ -379,7 +364,7 @@ namespace wServer.realm.worlds
             }
         };
 
-        public static readonly Prefab Room5 = new Prefab
+        public static readonly RoomPrefab Room5 = new RoomPrefab
         {
             Name = "Room5",
             CaptureX = 52,
@@ -419,7 +404,7 @@ namespace wServer.realm.worlds
             }
         };
 
-        public static readonly Prefab Room6 = new Prefab
+        public static readonly RoomPrefab Room6 = new RoomPrefab
         {
             Name = "Room6",
             CaptureX = 11,
@@ -462,7 +447,7 @@ namespace wServer.realm.worlds
             }
         };
 
-        public static readonly Prefab Room7 = new Prefab
+        public static readonly RoomPrefab Room7 = new RoomPrefab
         {
             Name = "Room7",
             CaptureX = 29,
@@ -508,7 +493,7 @@ namespace wServer.realm.worlds
             }
         };
 
-        public static readonly Prefab Room8 = new Prefab
+        public static readonly RoomPrefab Room8 = new RoomPrefab
         {
             Name = "Room8",
             CaptureX = 70,
@@ -548,7 +533,7 @@ namespace wServer.realm.worlds
             }
         };
 
-        public static readonly Prefab Room9 = new Prefab
+        public static readonly RoomPrefab Room9 = new RoomPrefab
         {
             Name = "Room9",
             CaptureX = 90,
@@ -592,7 +577,7 @@ namespace wServer.realm.worlds
             }
         };
 
-        public static readonly Prefab[] Rooms = { Room1, Room2, Room3, Room4, Room5, Room6, Room7, Room8, Room9 };
+        public static readonly RoomPrefab[] Rooms = { Room1, Room2, Room3, Room4, Room5, Room6, Room7, Room8, Room9 };
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

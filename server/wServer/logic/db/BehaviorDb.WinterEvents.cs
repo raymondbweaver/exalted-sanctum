@@ -14,6 +14,7 @@ namespace wServer.logic
                 new State(
                     new PermafrostPortal(),
                     new State("Rise",
+                        new Taunt(true, "No! You too will embrace the realm of eternal ice!") { BubbleTime = 3 },
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new TimedTransition(2000, "Rings")
                         ),
@@ -127,4 +128,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

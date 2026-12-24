@@ -82,7 +82,9 @@ namespace wServer.realm.worlds
             if (seed == SulfurousWetlandsPrefabs.CaptureSeed) return Paint(CapturePlan(), out summary);
             for (int attempt = 0; attempt < 2000; attempt++)
             {
+#pragma warning disable S2245
                 Plan plan = Lay(new Random(unchecked(seed + attempt * 7919)));
+#pragma warning restore S2245
                 if (plan != null) return Paint(plan, out summary);
             }
             throw new InvalidOperationException("The Sulfurous Wetlands found no layout for seed " + seed + ".");
@@ -426,4 +428,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

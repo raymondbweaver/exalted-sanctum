@@ -56,12 +56,35 @@ namespace wServer.realm.entities
                 Manager.Logic.AddPendingAction(_ => Destroy(true), PendingPriority.Destruction);
             if (Owner != null)
             {
+                NoteEnd();
                 if (ProjectileOwner is Player)
                     (ProjectileOwner as Player).FameCounter.RemoveProjectile(this);
                 if (ProjectileOwner != null && ProjectileOwner.Self is Enemy) Player.EnemyShotEnded(this);
+                var world = Owner;
                 Owner.LeaveWorld(this);
-                RetireShot(this);
+                RetireShot(this, world);
             }
+        }
+
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<long, string> ends = new System.Collections.Concurrent.ConcurrentDictionary<long, string>();
+        private string endedBy;
+
+        [System.Diagnostics.Conditional("EXALTEDSANCTUM_TEST")]
+        private void NoteStop(string what) { endedBy = what; }
+
+        [System.Diagnostics.Conditional("EXALTEDSANCTUM_TEST")]
+        private void NoteEnd()
+        {
+            var by = ProjectileOwner == null ? null : ProjectileOwner.Self as Enemy;
+            if (by == null) return;
+            if (ends.Count > 5000) ends.Clear();
+            ends[World.ShotKey(by.Id, ProjectileId)] = string.Format("{0} {1} ms into its flight, last at {2:0.0},{3:0.0}", endedBy ?? "ended", FlownMs, X, Y);
+        }
+
+        public static string EndOf(int ownerId, byte bulletId)
+        {
+            string how;
+            return ends.TryGetValue(World.ShotKey(ownerId, bulletId), out how) ? how : null;
         }
 
         public Position GetPosition(long elapsedTicks)
@@ -150,6 +173,7 @@ namespace wServer.realm.entities
                 float px = x0 + dx * i / steps, py = y0 + dy * i / steps;
                 var what = StopperAt(Owner, px, py);
                 if (what == null) continue;
+                NoteStop(what);
                 if (ProjectileOwner is Player && what != "no tile" && what != "the map's edge" && log.IsDebugEnabled) log.DebugFormat("Shot {0} of {1} stopped by {2} at ({3:0.0}, {4:0.0}) on its way from ({5:0.0}, {6:0.0}) to ({7:0.0}, {8:0.0})", ProjectileId, ((Entity)ProjectileOwner).Name, what, px, py, x0, y0, x1, y1);
                 return true;
             }
@@ -241,6 +265,7 @@ namespace wServer.realm.entities
                     AddHit(entity);
                 else
                 {
+                    NoteStop(entity.Name ?? entity.GetType().Name);
                     Destroy(true);
                     return false;
                 }
@@ -254,10 +279,13 @@ namespace wServer.realm.entities
         public const float HitPathSlack = 0.5f;
         private const int HitLagMs = 1500;
 
+        [ThreadStatic] private static List<Position> pathSpots;
         public double PathMiss(Entity target, long nowTicks)
         {
             double half = 0.5 * Descriptor.CollisionMult * (target.ObjectDesc != null ? target.ObjectDesc.HitboxScale : 1f);
-            var spots = new List<Position>(8) { new Position { X = target.X, Y = target.Y } };
+            var spots = pathSpots ?? (pathSpots = new List<Position>(64));
+            spots.Clear();
+            spots.Add(new Position { X = target.X, Y = target.Y });
             int msPT = Math.Max(1, (Manager ?? target.Manager).Logic.MsPT);
             long back = Math.Max(0, nowTicks - BeginTime) + HitLagMs;
             var last = spots[0];
@@ -326,4 +354,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

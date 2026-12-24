@@ -129,7 +129,7 @@ namespace wServer.logic
 
             .Init("LH Red Cultist",
                 new State(
-                    new HeroicHealthScale(MinionShare),
+                    new MinionHealthScale(true),
                     new State("asleep",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new CultistWake("awake")
@@ -147,7 +147,7 @@ namespace wServer.logic
             )
             .Init("LH Blue Cultist",
                 new State(
-                    new HeroicHealthScale(MinionShare),
+                    new MinionHealthScale(true),
                     new State("asleep",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new CultistWake("awake")
@@ -163,7 +163,7 @@ namespace wServer.logic
             )
             .Init("LH Yellow Cultist",
                 new State(
-                    new HeroicHealthScale(MinionShare),
+                    new MinionHealthScale(true),
                     new State("asleep",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new CultistWake("awake")
@@ -176,7 +176,7 @@ namespace wServer.logic
             )
             .Init("LH White Cultist",
                 new State(
-                    new HeroicHealthScale(MinionShare),
+                    new MinionHealthScale(true),
                     new State("asleep",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new CultistWake("awake")
@@ -186,13 +186,14 @@ namespace wServer.logic
                             new Follow(CultSpeed(2.5), 11, 4),
                             new Wander(CultSpeed(2.0))
                             ),
-                        new SwingingCross()
+                        new SwingingCross(),
+                        new CultistHeal()
                         )
                     )
             )
             .Init("LH Purple Cultist",
                 new State(
-                    new HeroicHealthScale(MinionShare),
+                    new MinionHealthScale(true),
                     new State("asleep",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new CultistWake("awake")
@@ -205,7 +206,7 @@ namespace wServer.logic
             )
             .Init("LH Black Cultist",
                 new State(
-                    new HeroicHealthScale(MinionShare),
+                    new MinionHealthScale(true),
                     new Prioritize(
                         new Follow(CultSpeed(3.0), 4, 1),
                         new Wander(CultSpeed(2.25))
@@ -216,7 +217,7 @@ namespace wServer.logic
             )
             .Init("LH Green Cultist",
                 new State(
-                    new HeroicHealthScale(MinionShare),
+                    new MinionHealthScale(true),
                     new State("asleep",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new CultistWake("awake")
@@ -229,7 +230,7 @@ namespace wServer.logic
             )
             .Init("LH Fire Demon",
                 new State(
-                    new HeroicHealthScale(MinionShare),
+                    new MinionHealthScale(true),
                     new Prioritize(
                         new StayBack(CultSpeed(4.0), 6),
                         new Follow(CultSpeed(4.0), 15, 7)
@@ -245,7 +246,7 @@ namespace wServer.logic
             )
             .Init("LH Ice Demon",
                 new State(
-                    new HeroicHealthScale(MinionShare),
+                    new MinionHealthScale(true),
                     new Prioritize(
                         new Orbit(CultSpeed(5.0), 1.5, 2),
                         new Follow(CultSpeed(5.0), 15, 1.5)
@@ -255,7 +256,7 @@ namespace wServer.logic
             )
             .Init("LH Lightning Demon",
                 new State(
-                    new HeroicHealthScale(MinionShare),
+                    new MinionHealthScale(true),
                     new Prioritize(
                         new Charge(CultSpeed(6.5), 15),
                         new Wander(CultSpeed(5.0))
@@ -265,4 +266,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -1,11 +1,8 @@
 using System;
-using System.IO;
-using wServer.networking;
-using wServer.realm.terrain;
 
 namespace wServer.realm.worlds
 {
-    public class ParasiteChambers : World
+    public class ParasiteChambers : DungeonWorld
     {
         private readonly int mapSeed;
         private readonly bool? treasure;
@@ -35,13 +32,8 @@ namespace wServer.realm.worlds
             ParasiteChambersMapGenerator.Summary summary;
             var map = ParasiteChambersMapGenerator.Generate(mapSeed, out summary, treasure);
             Layout = summary;
-            FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
-        }
-
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new ParasiteChambers());
+            FromGenerated(map);
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

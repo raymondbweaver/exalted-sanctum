@@ -120,7 +120,7 @@ namespace wServer.networking.handlers
                         case 0x184a:
                             world = new OryxSanctuary();
                             break;
-                        case 0xfd80:
+                        case 0x0d89:
                             world = new OryxCastle(OryxCastle.InfestedOn);
                             break;
                         case 0x0d7b:
@@ -258,6 +258,12 @@ namespace wServer.networking.handlers
                         case 0xb217:
                             world = new LairOfDraconis();
                             break;
+                        case 0x0730:
+                            world = new LegacyOceanTrench();
+                            break;
+                        case 0x2291:
+                            world = new BelladonnaGarden();
+                            break;
                         case 0x9cfd:
                             world = new IceCitadel();
                             break;
@@ -380,6 +386,13 @@ namespace wServer.networking.handlers
                 return;
             }
 
+            if (folder == null && player.Owner != world && WorldLimits.DungeonFull(world))
+            {
+                player.SendError(world.Name + " is full.");
+                player.CancelTransfer();
+                return;
+            }
+
             string kicked = wServer.realm.commands.BazaarKick.Refusal(world, player);
             if (kicked != null)
             {
@@ -399,4 +412,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

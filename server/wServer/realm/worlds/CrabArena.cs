@@ -1,5 +1,3 @@
-using wServer.networking;
-
 namespace wServer.realm.worlds
 {
     public class CrabArena : OryxmaniaArenaWorld
@@ -22,11 +20,6 @@ namespace wServer.realm.worlds
             PlaceMarkers();
             Boss = OryxmaniaRumble.Place(this, "DWD Rad Raver", BossX, BossY);
         }
-
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new CrabArena(Stage));
-        }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

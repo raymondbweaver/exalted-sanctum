@@ -16,12 +16,13 @@ namespace wServer.networking
         public const int BUFFER_SIZE = 0x10000;
         public const int SEND_BUFFER_SIZE = 0x40000;
         const int RECEIVE_SIZE = 5 + BUFFER_SIZE + 0x4000;
+        const int RECEIVE_START_SIZE = 0x4000;
         const int MAX_SEND_SIZE = 0x1000000;
         private static readonly ILog log = LogManager.GetLogger(typeof(NetworkHandler));
         private readonly Client parent;
         private readonly SendQueue pendingPackets = new SendQueue();
         private readonly object sendLock = new object();
-        private Socket skt;
+        private readonly Socket skt;
         private readonly System.IO.Stream ssl;
 
         private SocketAsyncEventArgs receive;
@@ -29,6 +30,7 @@ namespace wServer.networking
         private int rStart, rEnd;
 
         private SocketAsyncEventArgs send;
+        private SendBufferLease sendLease;
         private byte[] sendBuff;
         private PacketBuffer sendWriter;
         private SendToken nextToken;
@@ -128,12 +130,13 @@ namespace wServer.networking
 
             send = new SocketAsyncEventArgs();
             send.Completed += SendCompleted;
-            send.SetBuffer(sendBuff = new byte[SEND_BUFFER_SIZE], 0, SEND_BUFFER_SIZE);
-            sendWriter = new PacketBuffer(sendBuff);
+            sendLease = new SendBufferLease();
+            sendWriter = sendLease.Buffer;
+            send.SetBuffer(sendBuff = sendWriter.Array, 0, SEND_BUFFER_SIZE);
 
             receive = new SocketAsyncEventArgs();
             receive.Completed += ReceiveCompleted;
-            receiveBuff = new byte[RECEIVE_SIZE];
+            receiveBuff = new byte[RECEIVE_START_SIZE];
 
             helloTimer = new Timer(_ =>
             {
@@ -213,6 +216,7 @@ namespace wServer.networking
                     }
                     rEnd += transferred;
 
+                    int frame = 0;
                     while (rEnd - rStart >= 5)
                     {
                         int len = IPAddress.NetworkToHostOrder(BitConverter.ToInt32(receiveBuff, rStart)) - 5;
@@ -222,7 +226,7 @@ namespace wServer.networking
                             parent.Disconnect("bad packet size " + len);
                             return;
                         }
-                        if (rEnd - rStart - 5 < len) break;
+                        if (rEnd - rStart - 5 < len) { frame = 5 + len; break; }
                         var body = ArrayPool<byte>.Shared.Rent(len);
                         Buffer.BlockCopy(receiveBuff, rStart + 5, body, 0, len);
                         var id = (PacketID) receiveBuff[rStart + 4];
@@ -231,9 +235,11 @@ namespace wServer.networking
                             return;
                     }
                     if (rStart == rEnd) rStart = rEnd = 0;
-                    else if (receiveBuff.Length - rStart < 5 + BUFFER_SIZE)
+                    else if (rStart > 0 || frame > receiveBuff.Length)
                     {
-                        Buffer.BlockCopy(receiveBuff, rStart, receiveBuff, 0, rEnd - rStart);
+                        var to = frame > receiveBuff.Length ? new byte[RECEIVE_SIZE] : receiveBuff;
+                        Buffer.BlockCopy(receiveBuff, rStart, to, 0, rEnd - rStart);
+                        receiveBuff = to;
                         rEnd -= rStart;
                         rStart = 0;
                     }
@@ -243,7 +249,7 @@ namespace wServer.networking
                         error = SocketError.Success;
                         continue;
                     }
-                    e.SetBuffer(rEnd, receiveBuff.Length - rEnd);
+                    e.SetBuffer(receiveBuff, rEnd, receiveBuff.Length - rEnd);
                     if (skt.ReceiveAsync(e))
                         return;
                     error = e.SocketError;
@@ -259,6 +265,13 @@ namespace wServer.networking
 
         private void SendCompleted(object sender, SocketAsyncEventArgs e)
         {
+            bool pending = false;
+            try { pending = SendNext(e); }
+            finally { if (!pending) sendLease.Leave(); }
+        }
+
+        private bool SendNext(SocketAsyncEventArgs e)
+        {
             while (true)
             {
                 if (disposeCalled)
@@ -266,7 +279,7 @@ namespace wServer.networking
 
                 try
                 {
-                    if (!skt.Connected || disposed) return;
+                    if (!skt.Connected || disposed) return false;
 
                     bool again = false;
                     switch (sendState)
@@ -295,14 +308,14 @@ namespace wServer.networking
                     }
 
                     if (!again)
-                        return;
+                        return false;
                     if (IssueSend(e))
-                        return;
+                        return true;
                 }
                 catch (Exception ex)
                 {
                     OnError(ex, "send");
-                    return;
+                    return false;
                 }
             }
         }
@@ -319,7 +332,12 @@ namespace wServer.networking
         {
             if (ar.CompletedSynchronously) return;
             try { ssl.EndWrite(ar); }
-            catch (Exception ex) { OnError(ex, "send"); return; }
+            catch (Exception ex)
+            {
+                try { OnError(ex, "send"); }
+                finally { sendLease.Leave(); }
+                return;
+            }
             SendCompleted(this, (SocketAsyncEventArgs)ar.AsyncState);
         }
 
@@ -334,7 +352,7 @@ namespace wServer.networking
                 parent.Disconnect((ssl is ExaltedSanctum.Protocol.WebSocketGameStream ? "WebSocket" : "TLS stream") + " ended during " + during + ": " + ex.Message);
             else if (se != null)
                 parent.Disconnect("socket error " + se.SocketErrorCode + " during " + during);
-            else if (ex is ObjectDisposedException)
+            else if (ex is ObjectDisposedException || ex is OperationCanceledException)
                 parent.Disconnect("socket already closed during " + during);
             else
             {
@@ -523,6 +541,8 @@ namespace wServer.networking
             if (tls != null) await tls.ShutdownAsync().ConfigureAwait(false);
         }
 
+        internal bool Closed { get { return Volatile.Read(ref closed) == 1; } }
+
         private void CloseNow()
         {
             if (Interlocked.Exchange(ref closed, 1) == 1) return;
@@ -575,6 +595,8 @@ namespace wServer.networking
 
         private void StartSend(SocketAsyncEventArgs send)
         {
+            if (!sendLease.Enter()) return;
+            bool running = true;
             try
             {
                 sendState = SendState.Sending;
@@ -583,12 +605,15 @@ namespace wServer.networking
                     if (closeRequested) ShutdownSend();
                     return;
                 }
-                if (!IssueSend(send))
+                bool pending = IssueSend(send);
+                running = false;
+                if (!pending)
                     SendCompleted(this, send);
             }
             catch (ObjectDisposedException ex) { OnError(ex, "send"); }
             catch (SocketException ex) { OnError(ex, "send"); }
             catch (System.IO.IOException ex) { OnError(ex, "send"); }
+            finally { if (running) sendLease.Leave(); }
         }
 
         private bool PrepareSend(SocketAsyncEventArgs e)
@@ -801,11 +826,11 @@ namespace wServer.networking
         {
             disposeCalled = true;
             helloTimer?.Dispose();
-            ReleaseQueue();
             byte gone;
             live.TryRemove(this, out gone);
 
             if (closeRequested && Volatile.Read(ref closed) == 0) return;
+            ReleaseQueue();
             if (Interlocked.Exchange(ref disposedOnce, 1) == 1) return;
             disposed = true;
             closeTimer?.Dispose();
@@ -813,8 +838,9 @@ namespace wServer.networking
             try { skt?.Close(); } catch (Exception) { }
             send?.Dispose();
             receive?.Dispose();
+            sendLease?.End();
         }
         private int disposedOnce;
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -46,6 +46,20 @@ namespace wServer.realm.worlds
 
         internal static Beacon[] WinterBeacons { get { return winter?.beacons ?? new Beacon[0]; } }
 
+        internal static Beacon[] AllBeacons
+        {
+            get
+            {
+                Beacon[] map = biomes?.beacons, frozen = winter?.beacons;
+                var all = allBeacons;
+                if (all == null || all.Map != map || all.Winter != frozen)
+                    allBeacons = all = new BeaconList { Map = map, Winter = frozen, All = (map ?? new Beacon[0]).Concat(frozen ?? new Beacon[0]).ToArray() };
+                return all.All;
+            }
+        }
+        private sealed class BeaconList { public Beacon[] Map, Winter, All; }
+        private static volatile BeaconList allBeacons;
+
         public static int LayWinter(World world)
         {
             WinterLayer w = winter;
@@ -178,10 +192,10 @@ namespace wServer.realm.worlds
             {
                 string name = (string)e[0];
                 if (manager.GameData.IdToObjectType.ContainsKey(name)) picks.Add(Tuple.Create(name, Convert.ToDouble(e[1])));
-                else log.WarnFormat("Realm roster of {0}: no enemy called {1} in the data", w.biome, name);
+                else log.InfoFormat("Realm roster of {0}: no enemy called {1} in the data", w.biome, name);
             }
             if (picks.Count > 0) table[terrain] = Tuple.Create(Math.Max(1, r.tiles), picks.ToArray());
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

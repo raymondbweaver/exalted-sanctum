@@ -278,6 +278,7 @@ namespace wServer.realm.worlds
             Cut();
             int seed = OrderPick >= 0 ? OrderPick : wServer.logic.Behavior.Random.Next();
             List<Placed> chain = null;
+#pragma warning disable S2245
             turn = OrderPick == -2 ? Turns[0] : PickTurn(new Random(seed));
             if (OrderPick != -2)
                 for (int attempt = 0; attempt < 20 && chain == null; attempt++) chain = Chain(new Random(seed + attempt * 7919), null);
@@ -286,6 +287,7 @@ namespace wServer.realm.worlds
                 if (OrderPick != -2) log.Error("Kogbold Steamworks: no layout for seed " + seed + " (" + turn.Name + "); the party walk's");
                 turn = Turns[0];
                 chain = Chain(new Random(0), Pieces.Where(p => p.Map == 0).ToList());
+#pragma warning restore S2245
             }
             RoomOrder = chain.Select(c => c.Piece.Name).ToArray();
             moves.Clear();
@@ -341,4 +343,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

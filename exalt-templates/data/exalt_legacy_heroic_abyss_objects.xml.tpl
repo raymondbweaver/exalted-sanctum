@@ -6,6 +6,5 @@
   <!--@exalt Object id="Heroic Archdemon Summoner" type="0x20a3" from="abyssOfDemons" sha="ac55ba9b" -->
   <!--@exalt Object id="Heroic White Demon of the Abyss" type="0x20a4" from="abyssOfDemons" sha="4a155276" -->
   <!--@exalt Object id="Legacy Heroic Abyss of Demons Portal" type="0x246c" from="portals" sha="cdd52f29" -->
-  <!--@exalt Object id="Fire Storm" type="0x2154" from="projectiles" sha="0f04bfee" -->
 </Objects>
-<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

@@ -1,13 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
-using wServer.networking;
 using wServer.realm.entities;
-using wServer.realm.terrain;
 
 namespace wServer.realm.worlds
 {
-    public class OceanTrench : World, IUnderwater
+    public class OceanTrench : DungeonWorld, IUnderwater
     {
         private readonly int mapSeed;
 
@@ -40,16 +37,11 @@ namespace wServer.realm.worlds
             OceanTrenchMapGenerator.Summary summary;
             var map = OceanTrenchMapGenerator.Generate(mapSeed, out summary);
             Layout = summary;
-            FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
+            FromGenerated(map);
             foreach (var e in StaticObjects.Values)
                 if (e.ObjectDesc != null && e.ObjectDesc.ObjectId == OceanTrenchMapGenerator.Vent) vents.Add(e);
             foreach (var e in Enemies.Values)
                 if (e.ObjectDesc != null && e.ObjectDesc.ObjectId == OceanTrenchMapGenerator.Vent) vents.Add(e);
-        }
-
-        public override World GetInstance(Client Client)
-        {
-            return Manager.AddWorld(new OceanTrench());
         }
 
         internal bool NearVent(float x, float y)
@@ -98,4 +90,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

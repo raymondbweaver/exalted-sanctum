@@ -132,6 +132,66 @@
       <Color>0xD50065</Color>
       <MinimapIcon piece="UFO" />
     </Object>
+  <Object type="0xb2d1" id="AI Malogia Wormhole Generator">
+    <Class>Character</Class>
+    <Enemy />
+    <Invincible />
+    <AlwaysPositiveHealth />
+    <Texture>
+      <File>alienInvasionObjects16x16</File>
+      <Index>100</Index>
+    </Texture>
+    <Size>-1</Size>
+    <Color>0xD96750</Color>
+    <MinimapIcon piece="UFO" />
+    <KillStat stat="StructureKills" />
+    <Labels>ENEMY</Labels>
+  </Object>
+  <Object type="0xb2d2" id="AI Untaris Wormhole Generator">
+    <Class>Character</Class>
+    <Enemy />
+    <Invincible />
+    <AlwaysPositiveHealth />
+    <Texture>
+      <File>alienInvasionObjects16x16</File>
+      <Index>104</Index>
+    </Texture>
+    <Size>-1</Size>
+    <Color>0x4CA3CF</Color>
+    <MinimapIcon piece="UFO" />
+    <KillStat stat="StructureKills" />
+    <Labels>ENEMY</Labels>
+  </Object>
+  <Object type="0xb2d3" id="AI Forax Wormhole Generator">
+    <Class>Character</Class>
+    <Enemy />
+    <Invincible />
+    <AlwaysPositiveHealth />
+    <Texture>
+      <File>alienInvasionObjects16x16</File>
+      <Index>112</Index>
+    </Texture>
+    <Size>-1</Size>
+    <Color>0x52D820</Color>
+    <MinimapIcon piece="UFO" />
+    <KillStat stat="StructureKills" />
+    <Labels>ENEMY</Labels>
+  </Object>
+  <Object type="0xb2d4" id="AI Katalund Wormhole Generator">
+    <Class>Character</Class>
+    <Enemy />
+    <Invincible />
+    <AlwaysPositiveHealth />
+    <Texture>
+      <File>alienInvasionObjects16x16</File>
+      <Index>108</Index>
+    </Texture>
+    <Size>-1</Size>
+    <Color>0xFFFF7A</Color>
+    <MinimapIcon piece="UFO" />
+    <KillStat stat="StructureKills" />
+    <Labels>ENEMY</Labels>
+  </Object>
   <!--@exalt Object id="AI Alien Destroyed Props Big" type="0xdbef" from="alienInvasionObjects" sha="f6d212a4" -->
   <!--@exalt Object id="AI Alien Ashen Tree Big" type="0xdbf0" from="alienInvasionObjects" sha="6d8ee34b" -->
   <!--@exalt Object id="AI Alien Destroyed Props Small" type="0xdbf1" from="alienInvasionObjects" sha="21170e83" -->
@@ -140,4 +200,4 @@
   <!--@exalt Object id="AI Alien Ashen Stump Small" type="0xdbf4" from="alienInvasionObjects" sha="f6c05bea" -->
   <!--@exalt Object id="New Candy Gnome" type="0x09A6" from="candyLand" sha="799b5596" -->
 </Objects>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

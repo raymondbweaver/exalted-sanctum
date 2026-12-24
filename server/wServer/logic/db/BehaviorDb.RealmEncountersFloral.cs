@@ -347,6 +347,7 @@ namespace wServer.logic
                     new State("Lay",
                         new SpawnAt(FloralNest, 0, 0),
                         new SpawnAt(FloralBomber, 0, 0),
+                        new NestColonies(FloralColony, 7, 8),
                         new TimedTransition(1000, "Watch")
                         ),
                     new State("Watch",
@@ -377,6 +378,7 @@ namespace wServer.logic
                     new State("Two",
                         new HpLessTransition(0.33, "Three"),
                         new Order(5, FloralBomber, "Scatter"),
+                        new Order(20, FloralColony, "Streams"),
                         new Order(20, "EH Ev Fat Bees", "Defend"),
                         new Order(20, "EH Ev Red Fat Bees", "Defend"),
                         new Order(20, "EH Ev Blue Fat Bees", "Defend"),
@@ -522,6 +524,7 @@ namespace wServer.logic
         {
             return new State(name,
                 new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                new Order(20, FloralColony, "Shrink"),
                 new Shoot(20, 24, 15, id, fixedAngle: 0, coolDown: 999999),
                 new TimedTransition(300, "Fall")
                 );
@@ -531,11 +534,13 @@ namespace wServer.logic
         {
             IStateChildren move = beehemoth == null
                 ? (IStateChildren) new Prioritize(new Follow(0.82, 12, 1), new Wander(0.68))
-                : new Prioritize(new Orbit(0.68, 2.5, 15, beehemoth), new Wander(0.68));
+                : new Prioritize(new Orbit(0.68, 2.5, 15, beehemoth), new Orbit(0.68, 2.5, 15, FloralColony), new Wander(0.68));
             return new State(
                 new State("Watched",
                     new EntityNotExistsTransition(FloralSummoner, FloralReach, "Gone"),
-                    new State("Guard", move, new Shoot(10, 1, projectileIndex: 0, coolDown: 1000)),
+                    beehemoth == null
+                        ? new State("Guard", move, new Shoot(10, 1, projectileIndex: 0, coolDown: 1000))
+                        : new State("Guard", move, new Shoot(10, 1, projectileIndex: 0, coolDown: 1000), new HealKind(4, FloralColony, 750, 3000)),
                     new State("Defend",
                         new Prioritize(new Orbit(0.8, 2, 20, FloralNest), new Wander(0.68)),
                         new Shoot(10, 1, projectileIndex: 0, coolDown: 1000)
@@ -546,4 +551,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

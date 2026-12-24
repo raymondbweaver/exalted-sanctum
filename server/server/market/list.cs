@@ -1,12 +1,7 @@
 ﻿using System;
-using System.Collections.Specialized;
-using System.IO;
-using System.Text;
-using System.Web;
+using System.Globalization;
 using db;
-using System.Xml.Serialization;
-using System.Xml;
-using System.Collections.Generic;
+using System.Linq;
 using MySqlConnector;
 
 namespace server.market
@@ -18,6 +13,30 @@ namespace server.market
         const int MaxMine = 500;
         const int ScanPage = 300;
         const int MaxScanned = 3000;
+        const int MaxSearch = 200;
+
+        static bool TryIds(string text, out ushort[] ids)
+        {
+            ids = new ushort[0];
+            if (string.IsNullOrEmpty(text)) return true;
+            var parts = text.Split(',');
+            if (parts.Length > MaxSearch) return false;
+            var read = new ushort[parts.Length];
+            for (int i = 0; i < parts.Length; i++)
+            {
+                var part = parts[i].Trim();
+                bool hex = part.StartsWith("0x", StringComparison.OrdinalIgnoreCase);
+                if (!ushort.TryParse(hex ? part.Substring(2) : part, hex ? NumberStyles.AllowHexSpecifier : NumberStyles.None, CultureInfo.InvariantCulture, out read[i]))
+                    return false;
+            }
+            ids = read;
+            return true;
+        }
+
+        static bool HasAny(string items, ushort[] search)
+        {
+            return search.Length == 0 || Utils.FromCommaSepString16(items).Intersect(search).Any();
+        }
 
         protected override void HandleRequest()
         {
@@ -31,25 +50,12 @@ namespace server.market
                     (mine ? "m.accId=@accId" : "m.status=0") + " AND m.id < @below ORDER BY m.id DESC LIMIT @page";
                 int cap = mine ? MaxMine : MaxOffers;
 
-                    ushort[] offerSearch = new ushort[0];
-                    ItemData[] offerSearchD = new ItemData[0];
-                    if (NameValueCollection["offerItems"] != null && NameValueCollection["offerItems"] != "")
-                    {
-                        offerSearch = Utils.FromCommaSepString16(NameValueCollection["offerItems"]);
-                        offerSearchD = new ItemData[offerSearch.Length];
-                        if (!string.IsNullOrEmpty(NameValueCollection["offerData"]))
-                            offerSearchD = ItemDataList.CreateData(NameValueCollection["offerData"]);
-                    }
-
-                    ushort[] reqSearch = new ushort[0];
-                    ItemData[] reqSearchD = new ItemData[0];
-                    if (NameValueCollection["requestItems"] != null && NameValueCollection["requestItems"] != "")
-                    {
-                        reqSearch = Utils.FromCommaSepString16(NameValueCollection["requestItems"]);
-                        reqSearchD = new ItemData[reqSearch.Length];
-                        if (!string.IsNullOrEmpty(NameValueCollection["requestData"]))
-                            reqSearchD = ItemDataList.CreateData(NameValueCollection["requestData"]);
-                    }
+                ushort[] offerSearch, reqSearch;
+                if (!TryIds(NameValueCollection["offerItems"], out offerSearch) || !TryIds(NameValueCollection["requestItems"], out reqSearch))
+                {
+                    WriteError("Invalid search");
+                    return;
+                }
 
                 bool filtered = offerSearch.Length > 0 || reqSearch.Length > 0;
                 int below = int.MaxValue, scanned = 0;
@@ -69,39 +75,8 @@ namespace server.market
                             read++;
                             below = rdr.GetInt32("id");
                             if (list.Offers.Count >= cap) continue;
-                            if (offerSearch.Length > 0)
-                            {
-                                List<ushort> offerItems = new List<ushort>(Utils.FromCommaSepString16(rdr.GetString("offerItems")));
-                                ItemData[] offerData = ItemDataList.CreateData(rdr.GetString("offerData"));
-                                bool success = false;
-                                for (int i = 0; i < offerSearch.Length; i++)
-                                {
-                                    int res = -1;
-                                    if ((res = offerItems.IndexOf(offerSearch[i])) == -1)
-                                        continue;
-                                    success = true;
-                                    break;
-                                }
-                                if (!success)
-                                    continue;
-                            }
-
-                            if (reqSearch.Length > 0)
-                            {
-                                List<ushort> reqItems = new List<ushort>(Utils.FromCommaSepString16(rdr.GetString("requestItems")));
-                                ItemData[] reqData = ItemDataList.CreateData(rdr.GetString("requestData"));
-                                bool success = false;
-                                for (int i = 0; i < reqSearch.Length; i++)
-                                {
-                                    int res = -1;
-                                    if ((res = reqItems.IndexOf(reqSearch[i])) == -1)
-                                        continue;
-                                    success = true;
-                                    break;
-                                }
-                                if (!success)
-                                    continue;
-                            }
+                            if (!HasAny(rdr.GetString("offerItems"), offerSearch)) continue;
+                            if (!HasAny(rdr.GetString("requestItems"), reqSearch)) continue;
 
                             list.Offers.Add(new Offer
                             {
@@ -130,4 +105,4 @@ namespace server.market
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -204,9 +204,8 @@ namespace wServer.logic.behaviors
     {
         private sealed class Beast
         {
-            public int Ms, ShotWait, RingWait, RingLeft, Corner;
-            public double Angle = double.NaN;
-            public bool Turned, Armour;
+            public int Ms, ShotWait;
+            public bool Turned;
             public int TurnedAt;
         }
 
@@ -484,4 +483,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

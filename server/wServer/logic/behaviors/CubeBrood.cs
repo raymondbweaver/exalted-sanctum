@@ -49,7 +49,7 @@ namespace wServer.logic.behaviors
             return child;
         }
 
-        private class BroodState
+        private sealed class BroodState
         {
             public int Left;
             public List<Entity> Alive;
@@ -80,4 +80,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

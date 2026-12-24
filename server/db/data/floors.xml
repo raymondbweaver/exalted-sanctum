@@ -387,9 +387,6 @@
 	<Ground type="0x64" id="Scorch">
 		<Texture><File>exaltLofiEnvironment</File><Index>0x64</Index></Texture>
 	</Ground>
-	<Ground type="0xfffe" id="Grey Circle Dark">
-		<Texture><File>lofiEnvironment</File><Index>0x65</Index></Texture>
-	</Ground>
 	<Ground type="0x66" id="Checker Board">
 		<Texture><File>exaltLofiEnvironment</File><Index>0x66</Index></Texture>
 	</Ground>
@@ -1006,34 +1003,6 @@
         <NoWalk/>
 	</Ground>
 
-    <Ground type="0xfffd" id="n Shaitan Floor">
-
-        <RandomTexture>
-          <Texture>
-            <File>extraEnvironment</File><Index>0x1f0</Index>
-          </Texture>
-          <Texture>
-            <File>extraEnvironment</File><Index>0x1f1</Index>
-          </Texture>
-          <Texture>
-            <File>extraEnvironment</File><Index>0x1f2</Index>
-          </Texture>
-          <Texture>
-            <File>extraEnvironment</File><Index>0x1f3</Index>
-          </Texture>
-        </RandomTexture>
-      </Ground>
-    <Ground type="0xfffc" id="n Magma Floor6">
-            <Texture>
-               <File>extraEnvironment</File><Index>0x1fd</Index>
-            </Texture>
-            <MinDamage>60</MinDamage>
-                    <MaxDamage>80</MaxDamage>
-                    <Animate dx=".33" dy=".33">Flow</Animate>
-                    <Sink/>
-                    <Speed>.666</Speed>
-          </Ground>
-
   <Ground type="0x97" id="Candy Grass">
     <Texture>
       <File>exaltLofiEnvironment3</File>
@@ -1111,4 +1080,4 @@
   </Ground>
 
 </GroundTypes>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

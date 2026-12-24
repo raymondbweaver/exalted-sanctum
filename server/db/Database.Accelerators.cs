@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using MySqlConnector;
 using ExaltedSanctum.Protocol;
 
 namespace db
@@ -9,16 +8,7 @@ namespace db
     {
         public string ReadAccelerators(int accId)
         {
-            try
-            {
-                using (var cmd = CreateQuery())
-                {
-                    cmd.CommandText = "SELECT accelerators FROM accounts WHERE id=@accId;";
-                    cmd.Parameters.AddWithValue("@accId", accId);
-                    return (cmd.ExecuteScalar() as string) ?? "";
-                }
-            }
-            catch (MySqlException) { return ""; }
+            return ReadTextOrEmpty(accId, "accelerators");
         }
 
         public Tuple<AcceleratorRules.StartResult, List<Accelerator>> StartAccelerator(int accId, Accelerator add, int minutes, bool timeStack, long nowUnix)
@@ -43,4 +33,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

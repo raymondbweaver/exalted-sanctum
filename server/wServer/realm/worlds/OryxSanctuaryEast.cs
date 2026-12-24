@@ -44,12 +44,10 @@ namespace wServer.realm.worlds
         };
 
         private Enemy gemsbok;
-        private bool eastSealed, eastTimed;
+        private bool eastTimed;
         private readonly List<Tuple<int, int, ushort>> eastGate = new List<Tuple<int, int, ushort>>();
 
         private bool East { get { return Wing == "east"; } }
-
-        public bool GemsbokSealed { get { return eastSealed; } }
 
         private void InitEast()
         {
@@ -135,7 +133,6 @@ namespace wServer.realm.worlds
 
         private void SealEast()
         {
-            eastSealed = true;
             var types = Manager.GameData.IdToObjectType;
             for (int y = VaultTop; y <= VaultBottom; y++)
                 for (int x = EastSealX; x <= EastSealRight; x++)
@@ -172,4 +169,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

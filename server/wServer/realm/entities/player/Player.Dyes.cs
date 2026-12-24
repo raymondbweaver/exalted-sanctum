@@ -37,7 +37,7 @@ namespace wServer.realm.entities
             bool fame = buy == DyeRules.PayFame;
             Func<Item, bool> inFame = i => fame || (buy == DyeRules.PayEach
                 && (req.FameSlots & (i == cloth ? DyeRules.FameCloth : DyeRules.FameAccessory)) != 0);
-            Client.DatabaseThen(db =>
+            DatabaseStep(db =>
             {
                 var o = new DyeOutcome { Owned = db.ReadOwnedDyes(AccountId), Presets = db.ReadDyePresets(AccountId) };
                 var missing = new[] { cloth, accessory }.Where(i => i != null && !o.Owned.Contains(i.ObjectType)).ToList();
@@ -187,4 +187,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -131,7 +131,6 @@
     <ShadowSize>0</ShadowSize>
     <God />
     <Quest />
-    <PerRealmMax>1</PerRealmMax>
     <Level>20</Level>
     <XpMult>0.0</XpMult>
     <Size>140</Size>
@@ -663,4 +662,4 @@
     <BlocksSight />
   </Object>
 </Objects>
-<!-- Last modified by raymond at 2:02 AM EST December 21st, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

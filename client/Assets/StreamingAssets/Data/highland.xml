@@ -864,6 +864,7 @@
 
   <Object type="0x0206" id="Dragon Egg">
     <Class>Character</Class>
+    <DisplayId>White Dragon Egg</DisplayId>
     <Texture>
       <File>lofiChar8x8</File>
       <Index>0xe5</Index>
@@ -954,4 +955,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

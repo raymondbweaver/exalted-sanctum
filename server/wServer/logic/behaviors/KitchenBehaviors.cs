@@ -105,7 +105,6 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             World world = host.Owner;
-            XmlData data = host.Manager.GameData;
             if (world == null) return;
             foreach (Player p in world.Players.Values.ToArray())
             {
@@ -125,4 +124,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

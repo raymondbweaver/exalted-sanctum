@@ -78,7 +78,7 @@ internal sealed class WeakKeyComparer<T> : IEqualityComparer<object>
         T second = GetTarget(y, out yIsDead);
 
         if (xIsDead)
-            return yIsDead ? x == y : false;
+            return yIsDead && x == y;
 
         if (yIsDead)
             return false;
@@ -274,7 +274,7 @@ public abstract class BaseDictionary<TKey, TValue> : IDictionary<TKey, TValue>
 
     [DebuggerDisplay("Count = {Count}")]
     [DebuggerTypeProxy(PREFIX + "DictionaryKeyCollectionDebugView`2" + SUFFIX)]
-    private class KeyCollection : Collection<TKey>
+    private sealed class KeyCollection : Collection<TKey>
     {
         public KeyCollection(IDictionary<TKey, TValue> dictionary)
             : base(dictionary)
@@ -294,7 +294,7 @@ public abstract class BaseDictionary<TKey, TValue> : IDictionary<TKey, TValue>
 
     [DebuggerDisplay("Count = {Count}")]
     [DebuggerTypeProxy(PREFIX + "DictionaryValueCollectionDebugView`2" + SUFFIX)]
-    private class ValueCollection : Collection<TValue>
+    private sealed class ValueCollection : Collection<TValue>
     {
         public ValueCollection(IDictionary<TKey, TValue> dictionary)
             : base(dictionary)
@@ -316,16 +316,6 @@ public sealed class WeakDictionary<TKey, TValue> : BaseDictionary<TKey, TValue>
 
     public WeakDictionary()
         : this(0, null)
-    {
-    }
-
-    public WeakDictionary(int capacity)
-        : this(capacity, null)
-    {
-    }
-
-    public WeakDictionary(IEqualityComparer<TKey> comparer)
-        : this(0, comparer)
     {
     }
 
@@ -391,28 +381,6 @@ public sealed class WeakDictionary<TKey, TValue> : BaseDictionary<TKey, TValue>
                 yield return new KeyValuePair<TKey, TValue>(key, value);
         }
     }
-
-    public void RemoveCollectedEntries()
-    {
-        List<object> toRemove = null;
-        foreach (var pair in dictionary)
-        {
-            var weakKey = (WeakReference<TKey>) (pair.Key);
-
-            if (!weakKey.IsAlive)
-            {
-                if (toRemove == null)
-                    toRemove = new List<object>();
-                toRemove.Add(weakKey);
-            }
-        }
-
-        if (toRemove != null)
-        {
-            foreach (object key in toRemove)
-                dictionary.Remove(key);
-        }
-    }
 }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

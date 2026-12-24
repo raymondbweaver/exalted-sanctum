@@ -136,7 +136,7 @@ namespace wServer.logic.behaviors
         private readonly double speed, leash;
         private readonly Func<Entity, int, bool> active;
 
-        private class S { public float Ox, Oy, Tx, Ty; public int Wait, Ms; public bool Walking; }
+        private sealed class S { public float Ox, Oy, Tx, Ty; public int Wait, Ms; public bool Walking; }
 
         public MachineWander(double tilesPerSecond, double leash, Func<Entity, int, bool> active = null)
         {
@@ -183,7 +183,7 @@ namespace wServer.logic.behaviors
 
     internal class MachineJitter : Behavior
     {
-        private class S { public float Ax, Ay; public int Ms; }
+        private sealed class S { public float Ax, Ay; public int Ms; }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
@@ -243,7 +243,7 @@ namespace wServer.logic.behaviors
         private readonly double chaseSpeed, near, chargeSpeed;
         private readonly int chargeRestMs, delayMs;
 
-        private class S { public int Ms, Window, Rest; public bool Charging, Hopping; public float Tx, Ty; public double HopSpeed; }
+        private sealed class S { public int Ms, Window, Rest; public bool Charging, Hopping; public float Tx, Ty; public double HopSpeed; }
 
         public MachineHopper(double chaseSpeed, double near, double chargeSpeed = 0, int chargeRestMs = 0, int delayMs = 200)
         {
@@ -358,7 +358,7 @@ namespace wServer.logic.behaviors
         private readonly double mid, amp, degPerSec, speed;
         private readonly int periodMs, delayMs;
 
-        private class S { public int Ms; public double Angle; public bool Started; }
+        private sealed class S { public int Ms; public double Angle; public bool Started; }
 
         public MachineSpin(double mid, double amp, int periodMs, double degPerSec, double tilesPerSecond, int delayMs)
         {
@@ -392,36 +392,6 @@ namespace wServer.logic.behaviors
         }
     }
 
-    internal class MachineMoveTo : Behavior
-    {
-        private readonly Func<Entity, Position> to;
-        private readonly double speed;
-        private readonly int delayMs;
-
-        public MachineMoveTo(Func<Entity, Position> to, double tilesPerSecond, int delayMs = 0)
-        {
-            this.to = to;
-            speed = tilesPerSecond;
-            this.delayMs = delayMs;
-        }
-
-        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
-        {
-            state = 0;
-        }
-
-        protected override void TickCore(Entity host, RealmTime time, ref object state)
-        {
-            int ms = state is int ? (int)state : 0;
-            if (ms < 0) return;
-            ms += time.thisTickTimes;
-            state = ms;
-            if (ms <= delayMs) return;
-            var p = to(host);
-            if (Interregnum.StepTo(host, time, p.X, p.Y, speed)) state = -1;
-        }
-    }
-
     internal class MachineGoTo : Behavior
     {
         private readonly Func<Entity, int, Position?> to;
@@ -451,7 +421,7 @@ namespace wServer.logic.behaviors
     {
         private static readonly float[] Hops = { 0.2f, 0.6f, 1.0f, 1.4f, 1.8f };
 
-        private class S { public float Tx, Ty, Ox, Oy, Hop; public int Ms, Next; public bool Out; }
+        private sealed class S { public float Tx, Ty, Ox, Oy, Hop; public int Ms, Next; public bool Out; }
 
         private static int Dx(int dir) { return dir < 3 ? -1 : dir < 5 ? 0 : 1; }
         private static int Dy(int dir) { return new[] { -1, 0, 1, -1, 1, -1, 0, 1 }[dir]; }
@@ -508,4 +478,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

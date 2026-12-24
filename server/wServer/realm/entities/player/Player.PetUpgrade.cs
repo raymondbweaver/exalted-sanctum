@@ -159,7 +159,6 @@ namespace wServer.realm.entities
                 UpdateCount++;
                 r.Levels = levels;
                 r.Points = points;
-                int accId = AccountId;
                 Client.SaveWithPet(r);
                 pet.Refresh(r);
                 PetDone(PetRules.Feed, petId, FeedDone, false);
@@ -282,7 +281,6 @@ namespace wServer.realm.entities
             var r = pet.Record;
             if (!Pets.SkinNames.ContainsKey((ushort)skin)) { PetRefused(PetRules.Reskin, petId, "Invalid pet skin."); return; }
             if (r.Skin == skin) { PetRefused(PetRules.Reskin, petId, "Your pet already wears this skin."); return; }
-            int accId = AccountId;
             if (!ownedPetSkins.Contains(skin)) { PetRefused(PetRules.Reskin, petId, "This pet skin is not in your Wardrobe."); return; }
             PetData.Form form;
             Pets.Forms.TryGetValue((ushort)r.Type, out form);
@@ -329,6 +327,10 @@ namespace wServer.realm.entities
             if (mp) EntityHealMp(this, pet, amount, pkts);
             else EntityHealHp(this, pet, amount, pkts);
             if ((mp ? MP : HP) == before) return false;
+            pkts.Insert(0, new ShowEffectPacket
+            {
+                EffectType = EffectType.Trail, TargetId = Id, PosA = new Position { X = pet.X, Y = pet.Y }, Color = new ARGB(0xffffffff)
+            });
             BroadcastSync(pkts, p => this.Dist(p) < 25);
             return true;
         }
@@ -396,4 +398,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

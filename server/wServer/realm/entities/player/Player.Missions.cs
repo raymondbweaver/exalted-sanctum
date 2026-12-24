@@ -152,7 +152,7 @@ namespace wServer.realm.entities
             string data = new ItemData { Soulbound = true }.GetJson();
             var ids = Manager.GameData.IdToObjectType;
             missionClaimBusy = true;
-            Client.DatabaseThen(db =>
+            DatabaseStep(db =>
             {
                 if (!db.ClaimMission(accId, season, id, need, now, openBefore)) return -1;
                 var gifts = new List<int>();
@@ -223,4 +223,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

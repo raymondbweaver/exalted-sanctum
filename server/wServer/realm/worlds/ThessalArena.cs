@@ -1,8 +1,6 @@
-using wServer.networking;
-
 namespace wServer.realm.worlds
 {
-    public class ThessalArena : OryxmaniaArenaWorld, IUnderwater
+    public class ThessalArena : OryxmaniaArenaWorld, IUnderwater, IThessalRoom
     {
         public const string MAP = "wServer.realm.worlds.thessalarena.jm";
         internal const float BossX = 63.3f, BossY = 59.0f;
@@ -23,6 +21,11 @@ namespace wServer.realm.worlds
             return false;
         }
 
+        public float RoomMiddleX { get { return MiddleX; } }
+        public float RoomMiddleY { get { return MiddleY; } }
+        public float[][] Beasts { get { return BeastSpots; } }
+        public void ThessalFell(float x, float y) { }
+
         public ThessalArena() : this(1) { }
 
         public ThessalArena(int stage) : base("Thessal", stage) { }
@@ -39,11 +42,6 @@ namespace wServer.realm.worlds
             foreach (var v in Vents) OryxmaniaRumble.Place(this, "Ocean Vent", v[0], v[1]);
             Boss = OryxmaniaRumble.Place(this, "Thessal the Mermaid Goddess", BossX, BossY);
         }
-
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new ThessalArena(Stage));
-        }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

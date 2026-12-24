@@ -67,120 +67,12 @@ namespace wServer.realm.worlds
             };
         }
 
-        public struct Door
-        {
-            public char Side;
-            public int Lane;
-        }
-
-        private static char Opposite(char side)
-        {
-            return side == 'N' ? 'S' : side == 'S' ? 'N' : side == 'W' ? 'E' : 'W';
-        }
-
-        public static List<Door> DoorsOf(RoomDungeon.Room r)
-        {
-            var list = new List<Door>();
-            string[] slots;
-            if (!OceanTrenchPrefabs.Doors.TryGetValue(r.Prefab.Name, out slots)) return list;
-            foreach (string slot in slots)
-            {
-                char side = slot[0];
-                int o = int.Parse(slot.Substring(1));
-                list.Add(new Door { Side = side, Lane = (side == 'N' || side == 'S' ? r.X : r.Y) + o });
-            }
-            return list;
-        }
+        public static List<RoomDungeon.Door> DoorsOf(RoomDungeon.Room r) { return RoomDungeon.DoorsOf(r, OceanTrenchPrefabs.Doors); }
 
         private sealed class Placing
         {
-            public RoomDungeon Layout;
-            public readonly Dictionary<RoomDungeon.Room, List<Door>> Used = new Dictionary<RoomDungeon.Room, List<Door>>();
-            public readonly List<int[]> HallBoxes = new List<int[]>();
+            public RoomDungeon.Doorways Doors;
             public readonly HashSet<int> Templates = new HashSet<int>();
-
-            public List<Door> Free(RoomDungeon.Room r)
-            {
-                List<Door> used;
-                Used.TryGetValue(r, out used);
-                return DoorsOf(r).FindAll(d => used == null || !used.Exists(u => u.Side == d.Side && Math.Abs(u.Lane - d.Lane) < Lane + 2));
-            }
-
-            public void Use(RoomDungeon.Room r, Door d)
-            {
-                if (!Used.ContainsKey(r)) Used[r] = new List<Door>();
-                Used[r].Add(d);
-            }
-
-            public int Degree(RoomDungeon.Room r)
-            {
-                List<Door> used;
-                return Used.TryGetValue(r, out used) ? used.Count : 0;
-            }
-        }
-
-        private static RoomDungeon.Room Attach(Placing pl, RoomDungeon.Room from, RoomPrefab prefab, RoomDungeon.Kind kind, Random random)
-        {
-            var layout = pl.Layout;
-            var doors = pl.Free(from);
-            for (int tries = 0; tries < 16 && doors.Count > 0; tries++)
-            {
-                Door fd = doors[random.Next(doors.Count)];
-                var room = layout.NewRoom(prefab, kind);
-                room.X = room.Y = 0;
-                var mine = DoorsOf(room).FindAll(d => d.Side == Opposite(fd.Side));
-                if (mine.Count == 0) continue;
-                Door td = mine[random.Next(mine.Count)];
-                int[] lengths = OceanTrenchPrefabs.HallLengths;
-                int gap = lengths[random.Next(lengths.Length)] - 2;
-                bool across = fd.Side == 'W' || fd.Side == 'E';
-                if (across) room.Y = fd.Lane - td.Lane;
-                else room.X = fd.Lane - td.Lane;
-                if (fd.Side == 'N') room.Y = from.Y - gap - room.H;
-                else if (fd.Side == 'S') room.Y = from.Y + from.H + gap;
-                else if (fd.Side == 'W') room.X = from.X - gap - room.W;
-                else room.X = from.X + from.W + gap;
-                if (!layout.Inside(room.X, room.Y, room.W, room.H)) continue;
-                bool clash = false;
-                foreach (var other in layout.Rooms)
-                    if (other != from && other.Overlaps(room.X, room.Y, room.W, room.H, 1)) { clash = true; break; }
-                if (clash || from.Overlaps(room.X, room.Y, room.W, room.H, 0)) continue;
-                int hx, hy, hw, hh;
-                if (across)
-                {
-                    hx = fd.Side == 'E' ? from.X + from.W : room.X + room.W;
-                    hw = (fd.Side == 'E' ? room.X : from.X) - hx;
-                    hy = fd.Lane - 1;
-                    hh = Lane + 2;
-                }
-                else
-                {
-                    hy = fd.Side == 'S' ? from.Y + from.H : room.Y + room.H;
-                    hh = (fd.Side == 'S' ? room.Y : from.Y) - hy;
-                    hx = fd.Lane - 1;
-                    hw = Lane + 2;
-                }
-                foreach (var other in layout.Rooms)
-                    if (hw > 0 && hh > 0 && other != from && other.Overlaps(hx, hy, hw, hh, 0)) { clash = true; break; }
-                foreach (var b in pl.HallBoxes)
-                {
-                    if (hw > 0 && hh > 0 && b[0] - 1 < hx + hw && hx < b[0] + b[2] + 1 && b[1] - 1 < hy + hh && hy < b[1] + b[3] + 1) { clash = true; break; }
-                    if (room.Overlaps(b[0], b[1], b[2], b[3], 0)) { clash = true; break; }
-                }
-                if (clash) continue;
-                Door placed = new Door { Side = td.Side, Lane = td.Lane + (across ? room.Y : room.X) };
-                layout.Rooms.Add(room);
-                layout.Hallways.Add(new RoomDungeon.Hallway
-                {
-                    From = from, To = room, Start = fd.Lane,
-                    DX = fd.Side == 'E' ? 1 : fd.Side == 'W' ? -1 : 0, DY = fd.Side == 'S' ? 1 : fd.Side == 'N' ? -1 : 0
-                });
-                if (hw > 0 && hh > 0) pl.HallBoxes.Add(new[] { hx, hy, hw, hh });
-                pl.Use(from, fd);
-                pl.Use(room, placed);
-                return room;
-            }
-            return null;
         }
 
         private static int TemplateOf(RoomPrefab p)
@@ -191,7 +83,7 @@ namespace wServer.realm.worlds
 
         private static RoomDungeon.Room AttachPlain(Placing pl, RoomDungeon.Room from, bool through, Random random)
         {
-            if (pl.Degree(from) >= 3) return null;
+            if (pl.Doors.Degree(from) >= 3) return null;
             var fresh = Array.FindAll(OceanTrenchPrefabs.Rooms, p => !pl.Templates.Contains(TemplateOf(p)));
             for (int tries = 0; tries < 16; tries++)
             {
@@ -199,7 +91,7 @@ namespace wServer.realm.worlds
                 var prefab = pool[random.Next(pool.Length)];
                 string[] slots;
                 if (through && (!OceanTrenchPrefabs.Doors.TryGetValue(prefab.Name, out slots) || slots.Length < 2)) continue;
-                var room = Attach(pl, from, prefab, RoomDungeon.Kind.Plain, random);
+                var room = pl.Doors.Attach(from, prefab, RoomDungeon.Kind.Plain, OceanTrenchPrefabs.HallLengths, random);
                 if (room == null) continue;
                 pl.Templates.Add(TemplateOf(prefab));
                 return room;
@@ -211,7 +103,7 @@ namespace wServer.realm.worlds
         {
             sideCount = 0;
             var layout = new RoomDungeon(NewStyle());
-            var pl = new Placing { Layout = layout };
+            var pl = new Placing { Doors = new RoomDungeon.Doorways(layout, OceanTrenchPrefabs.Doors) { Apart = Lane + 2, FromGap = 0 } };
             var spawn = layout.NewRoom(OceanTrenchPrefabs.Spawns[random.Next(OceanTrenchPrefabs.Spawns.Length)], RoomDungeon.Kind.Spawn);
             spawn.X = Width / 2 - spawn.W / 2 + random.Next(-50, 51);
             spawn.Y = Height / 2 - spawn.H / 2 + random.Next(-50, 51);
@@ -230,7 +122,7 @@ namespace wServer.realm.worlds
                 parent = next;
             }
             var bossPiece = OceanTrenchPrefabs.Bosses[random.Next(OceanTrenchPrefabs.Bosses.Length)];
-            RoomDungeon.Room boss = Attach(pl, parent, bossPiece, RoomDungeon.Kind.Boss, random);
+            RoomDungeon.Room boss = pl.Doors.Attach(parent, bossPiece, RoomDungeon.Kind.Boss, OceanTrenchPrefabs.HallLengths, random);
             if (boss == null) return null;
             layout.Boss = boss;
 
@@ -371,4 +263,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

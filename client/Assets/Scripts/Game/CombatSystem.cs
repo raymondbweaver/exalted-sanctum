@@ -421,8 +421,11 @@ namespace ExaltedSanctum.Game
         public void OnAbilityShot(ShootPacket p, WorldObject owner, bool mine)
         {
             ObjectInfo item;
-            if (!data.Objects.TryGetValue(p.ContainerType, out item) || item.Projectiles.Count == 0) return;
-            if (!mine && Options.Bool("noAllyShots", false)) return;
+            bool pets = owner != null && owner.Info != null && owner.Info.Class == "Pet";
+            if (!(pets ? data.PetShots : data.Objects).TryGetValue(p.ContainerType, out item) || item.Projectiles.Count == 0) return;
+            int petOf;
+            bool myPets = pets && host.Me != null && owner.Stats.TryGetValue(StatsType.PetOwner, out petOf) && petOf == host.Me.Id;
+            if (!mine && !myPets && Options.Bool("noAllyShots", false)) return;
             var start = new Vector2(p.Position.X, p.Position.Y);
             if (mine && Adopt(p.ContainerType, start, p.Angle, p.BulletId, p.Damage, 0.5f)) return;
             var b = Spawn(p.OwnerId, p.BulletId, KindOf(item, p.Kind) ?? item.Projectiles[0], start, p.Angle, mine: mine, friendly: true);
@@ -430,13 +433,13 @@ namespace ExaltedSanctum.Game
         }
 
         private readonly List<PredictedShot> predicted = new List<PredictedShot>();
-        private readonly List<float> predictedTrails = new List<float>();
+        private readonly List<KeyValuePair<float, Vector2>> predictedTrails = new List<KeyValuePair<float, Vector2>>();
         private const float PredictionWait = 2f;
 
         public void PredictAbility(int itemType, ObjectInfo item, Vector2 at)
         {
             predicted.RemoveAll(s => Time.time - s.At > PredictionWait);
-            predictedTrails.RemoveAll(t => Time.time - t > PredictionWait);
+            predictedTrails.RemoveAll(t => Time.time - t.Key > PredictionWait);
             if (host.Me == null || item.AbilityNames.Length > 0 || item.Projectiles.Count == 0) return;
             foreach (var act in item.Activates)
             {
@@ -449,7 +452,7 @@ namespace ExaltedSanctum.Game
                     for (int i = 0; i < n; i++) Predict(itemType, item.Projectiles[0], at, i * step);
                     var me = host.Me;
                     world.Fx.ShowEffect(new ShowEffectPacket { EffectType = TrailEffect, TargetId = me.Id, PosA = new Position(at.x, at.y), A = 0xFF }, me);
-                    predictedTrails.Add(Time.time);
+                    predictedTrails.Add(new KeyValuePair<float, Vector2>(Time.time, at));
                 }
                 else if (act.Kind == "Shoot") ShootFrom(itemType, item, at);
             }
@@ -507,9 +510,10 @@ namespace ExaltedSanctum.Game
         private bool TrailDrawn(ShowEffectPacket p)
         {
             if (p.EffectType != TrailEffect || host.Me == null || p.TargetId != host.Me.Id) return false;
-            predictedTrails.RemoveAll(t => Time.time - t > PredictionWait);
-            if (predictedTrails.Count == 0) return false;
-            predictedTrails.RemoveAt(0);
+            predictedTrails.RemoveAll(t => Time.time - t.Key > PredictionWait);
+            int i = predictedTrails.FindIndex(t => Vector2.Distance(t.Value, new Vector2(p.PosA.X, p.PosA.Y)) < 0.5f);
+            if (i < 0) return false;
+            predictedTrails.RemoveAt(i);
             return true;
         }
 
@@ -1778,4 +1782,4 @@ namespace ExaltedSanctum.Game
     }
 
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

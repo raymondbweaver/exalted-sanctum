@@ -80,6 +80,7 @@
     <Enemy />
     <Labels>ENEMY,MINION,CRITTER,MINION_WEAK</Labels>
     <Class>Character</Class>
+    <DisplayId>Little Scorpion</DisplayId>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>9</Index>
     </AnimatedTexture>
@@ -109,7 +110,7 @@
     </AnimatedTexture>
     <HitSound>monster/scorpions_hit</HitSound>
     <DeathSound>monster/scorpions_death</DeathSound>
-    <Size>150</Size>
+    <Size>200</Size>
     <MaxHitPoints>100</MaxHitPoints>
     <Defense>0</Defense>
     <Terrain>ShoreSand</Terrain>
@@ -154,6 +155,7 @@
     <Enemy />
     <Labels>ENEMY,MINION,HUMANOID,MINION_WEAK</Labels>
     <Class>Character</Class>
+    <DisplayId>Bandit</DisplayId>
     <AnimatedTexture>
       <File>charsRookie8x8</File><Index>18</Index>
     </AnimatedTexture>
@@ -270,4 +272,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

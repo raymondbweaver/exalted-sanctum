@@ -1,15 +1,13 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using wServer.networking;
 using wServer.networking.svrPackets;
 using wServer.realm.entities;
-using wServer.realm.terrain;
 using db;
 
 namespace wServer.realm.worlds
 {
-    public class DavyJonesLocker : World
+    public class DavyJonesLocker : DungeonWorld
     {
         public const byte KeyFlag = 34;
         public const float PickupRange = 1.0f, OpenRange = 2.5f, LockRange = 5f, DavyRange = 25f;
@@ -80,7 +78,7 @@ namespace wServer.realm.worlds
             DavyJonesMapGenerator.Summary summary;
             var map = DavyJonesMapGenerator.Generate(mapSeed, out summary);
             Layout = summary;
-            FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
+            FromGenerated(map);
             foreach (var o in summary.Objects)
             {
                 var e = Add(o.Name, o.X, o.Y);
@@ -96,19 +94,6 @@ namespace wServer.realm.worlds
                 Doors.Add(d);
                 if (r.HasKey) Keys[r.Key] = Add(DavyJonesMapGenerator.KeyNames[r.Key], r.KeyX, r.KeyY);
             }
-        }
-
-        internal Entity Add(string name, float x, float y)
-        {
-            Entity e = Entity.Resolve(Manager, name);
-            e.Move(x, y);
-            EnterWorld(e);
-            return e;
-        }
-
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new DavyJonesLocker());
         }
 
         public override void Tick(RealmTime time)
@@ -247,4 +232,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

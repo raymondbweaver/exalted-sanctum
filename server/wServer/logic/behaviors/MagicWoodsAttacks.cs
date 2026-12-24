@@ -163,7 +163,7 @@ namespace wServer.logic.behaviors
             IEnumerable<Entity> whom = targets.Length == 0 ? new[] { host } : targets.SelectMany(t => host.GetNearestEntities(range, t));
             foreach (Enemy e in whom.OfType<Enemy>())
             {
-                int max = (int) e.ObjectDesc.MaxHP;
+                int max = e.ObjectDesc.MaxHP;
                 if (e.MaxHP > max) max = e.MaxHP;
                 int n = Math.Min(amount, max - e.HP);
                 if (n <= 0) continue;
@@ -308,4 +308,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

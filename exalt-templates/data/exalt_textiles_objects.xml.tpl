@@ -179,8 +179,50 @@
   <!--@exalt Object id="Small Voodoo Skulls Cloth" type="0x13a3" from="textiles" sha="5e79d2de" -->
   <!--@exalt Object id="Large Falling Voodoo Skulls Cloth" type="0x12a4" from="textiles" sha="f63a4002" -->
   <!--@exalt Object id="Small Falling Voodoo Skulls Cloth" type="0x13a4" from="textiles" sha="44db3f41" -->
-  <!--@exalt Object id="Large Slithering Snakes Cloth" type="0x12a5" from="textiles" sha="66704eed" -->
-  <!--@exalt Object id="Small Slithering Snakes Cloth" type="0x13a5" from="textiles" sha="45ecd262" -->
+  <Object type="0x12a5" id="Large Slithering Snakes Cloth">
+      <Class>Dye</Class>
+      <DisplayId>Large Slithering Snake Cloth</DisplayId>
+      <Item />
+      <Texture>
+        <File>lofiObj3</File>
+        <Index>0x1b</Index>
+      </Texture>
+      <Mask>
+        <File>lofiObj3</File>
+        <Index>0x1c</Index>
+      </Mask>
+      <Tex1>0xa80010b</Tex1>
+      <AnimatedDye type="1" speed="-2" pivotX="0" pivotY="0" />
+      <SlotType>10</SlotType>
+      <Description>A large bolt of cloth.</Description>
+      <Activate>Dye</Activate>
+      <Sound>use_potion</Sound>
+      <Consumable />
+      <Soulbound />
+      <BagType>2</BagType>
+    </Object>
+  <Object type="0x13a5" id="Small Slithering Snakes Cloth">
+      <Class>Dye</Class>
+      <DisplayId>Small Slithering Snake Cloth</DisplayId>
+      <Item />
+      <Texture>
+        <File>lofiObj3</File>
+        <Index>0x1d</Index>
+      </Texture>
+      <Mask>
+        <File>lofiObj3</File>
+        <Index>0x1e</Index>
+      </Mask>
+      <Tex2>0xa80010b</Tex2>
+      <AnimatedDye type="1" speed="-2" pivotX="0" pivotY="0" />
+      <SlotType>10</SlotType>
+      <Description>A small bolt of cloth.</Description>
+      <Activate>Dye</Activate>
+      <Sound>use_potion</Sound>
+      <Consumable />
+      <Soulbound />
+      <BagType>2</BagType>
+    </Object>
   <!--@exalt Object id="Large Blood Cloth" type="0x12a6" from="textiles" sha="7507c96e" -->
   <!--@exalt Object id="Small Blood Cloth" type="0x13a6" from="textiles" sha="2d977b0b" -->
   <!--@exalt Object id="Large Nails Cloth" type="0x12a7" from="textiles" sha="d4d94220" -->
@@ -353,8 +395,50 @@
   <!--@exalt Object id="Small Festive Basket Cloth" type="0x1D14" from="textiles" sha="1161ca28" -->
   <!--@exalt Object id="Large Tidal Flow Cloth" type="0x9D92" from="textiles" sha="afd03255" -->
   <!--@exalt Object id="Small Tidal Flow Cloth" type="0x9D91" from="textiles" sha="06ad06fc" -->
-  <!--@exalt Object id="Large Aqua Surge Cloth" type="0x9D94" from="textiles" sha="509f7518" -->
-  <!--@exalt Object id="Small Aqua Surge Cloth" type="0x9D93" from="textiles" sha="e309e8b0" -->
+  <Object type="0x9D94" id="Large Aqua Surge Cloth">
+      <Class>Dye</Class>
+      <DisplayId>Large Aqua Surge Cloths</DisplayId>
+      <Item />
+      <Texture>
+        <File>lofiObj3</File>
+        <Index>0x1b</Index>
+      </Texture>
+      <Mask>
+        <File>lofiObj3</File>
+        <Index>0x1c</Index>
+      </Mask>
+      <Tex1>0xa800162</Tex1>
+      <AnimatedDye type="3" speed="-5" pivotX="0" pivotY="0" />
+      <SlotType>10</SlotType>
+      <Description>A large bolt of cloth.</Description>
+      <Activate>Dye</Activate>
+      <Sound>use_potion</Sound>
+      <Consumable />
+      <Soulbound />
+      <BagType>2</BagType>
+    </Object>
+  <Object type="0x9D93" id="Small Aqua Surge Cloth">
+      <Class>Dye</Class>
+      <DisplayId>Small Aqua Surge Cloths</DisplayId>
+      <Item />
+      <Texture>
+        <File>lofiObj3</File>
+        <Index>0x1d</Index>
+      </Texture>
+      <Mask>
+        <File>lofiObj3</File>
+        <Index>0x1e</Index>
+      </Mask>
+      <Tex2>0xa800162</Tex2>
+      <AnimatedDye type="3" speed="-5" pivotX="0" pivotY="0" />
+      <SlotType>10</SlotType>
+      <Description>A small bolt of cloth.</Description>
+      <Activate>Dye</Activate>
+      <Sound>use_potion</Sound>
+      <Consumable />
+      <Soulbound />
+      <BagType>2</BagType>
+    </Object>
   <!--@exalt Object id="Large Tornado Cloth" type="0xFE45" from="textiles" sha="02d6b164" -->
   <!--@exalt Object id="Small Tornado Cloth" type="0xFE44" from="textiles" sha="79c163b3" -->
   <!--@exalt Object id="Large Flowing Winds Cloth" type="0xFE47" from="textiles" sha="3987e087" -->
@@ -362,4 +446,4 @@
   <!--@exalt Object id="Large Vortex Cloth" type="0xFE49" from="textiles" sha="c2c9608f" -->
   <!--@exalt Object id="Small Vortex Cloth" type="0xFE48" from="textiles" sha="e93822e7" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

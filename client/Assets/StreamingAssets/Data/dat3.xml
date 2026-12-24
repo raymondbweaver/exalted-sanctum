@@ -251,6 +251,7 @@
     <Invincible />
     <Labels>ENEMY</Labels>
     <Class>Character</Class>
+    <DisplayId>Rock Bomb</DisplayId>
     <Texture>
       <File>exaltLofiObj2</File><Index>0x4d</Index>
     </Texture>
@@ -380,12 +381,11 @@
   </Object>
 
   <Object type="0x172e" id="Mixcoatl Summoner">
-    <Class>Character</Class>
+    <Class>GameObject</Class>
     <Texture>
       <File>invisible</File><Index>0</Index>
     </Texture>
     <NoMiniMap />
-    <MaxHitPoints>10</MaxHitPoints>
     <Size>0</Size>
 
   </Object>
@@ -404,29 +404,26 @@
       <File>invisible</File><Index>0</Index>
     </Texture>
     <NoMiniMap />
-    <MaxHitPoints>10</MaxHitPoints>
     <Size>0</Size>
 
   </Object>
 
   <Object type="0x1731" id="Stheno Summoner">
-    <Class>Character</Class>
+    <Class>GameObject</Class>
     <Texture>
       <File>invisible</File><Index>0</Index>
     </Texture>
     <NoMiniMap />
-    <MaxHitPoints>10</MaxHitPoints>
     <Size>0</Size>
 
   </Object>
 
   <Object type="0x1736" id="Vampire Summoner">
-    <Class>Character</Class>
+    <Class>GameObject</Class>
     <Texture>
       <File>invisible</File><Index>0</Index>
     </Texture>
     <NoMiniMap />
-    <MaxHitPoints>10</MaxHitPoints>
     <Size>0</Size>
 
   </Object>
@@ -478,4 +475,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

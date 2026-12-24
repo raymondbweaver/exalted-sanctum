@@ -21,7 +21,7 @@ namespace wServer.logic.behaviors
         private readonly int firstMs, everyMs, flightMs, damage, effectMs;
         private readonly float radius;
 
-        private class BombState { public int Cool; public int Burst; }
+        private sealed class BombState { public int Cool; public int Burst; }
 
         public SplendorBombs(int firstMs, int everyMs, int flightMs, double radius, int damage, int effectMs)
         {
@@ -65,7 +65,7 @@ namespace wServer.logic.behaviors
             ushort rock;
             w.Manager.GameData.IdToObjectType.TryGetValue(Rocks[burst % 4], out rock);
             float cx, cy;
-            OryxSanctuary.RoomCentre(w, out cx, out cy);
+            SanctuaryRooms.Centre(w, SanctuaryRoom.Oryx, out cx, out cy);
             var from = new Position { X = host.X, Y = host.Y };
             ProjectileDesc desc = host.ObjectDesc.ProjectileById(56);
             if (desc != null) SanctuaryShots.Fire(host, desc, Math.PI / 2, 1, 0, time);
@@ -130,7 +130,7 @@ namespace wServer.logic.behaviors
             ProjectileDesc desc = host.ObjectDesc.ProjectileById(id);
             if (desc == null) return;
             float cx, cy;
-            OryxSanctuary.RoomCentre(host.Owner, out cx, out cy);
+            SanctuaryRooms.Centre(host.Owner, SanctuaryRoom.Oryx, out cx, out cy);
             int dmg = Enemy.ScaleShot(host, Random.Next(desc.MinDamage, desc.MaxDamage + 1));
             ShotStart.Fire(host, desc, o =>
             {
@@ -149,4 +149,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

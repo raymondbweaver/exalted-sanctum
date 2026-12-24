@@ -12,7 +12,7 @@ namespace wServer.logic.behaviors
     {
         private readonly double radius, degPerSec;
 
-        private class S { public float Cx, Cy; public double Angle; }
+        private sealed class S { public float Cx, Cy; public double Angle; }
 
         public TurnCircle(double radius = 0.45, double degPerSec = 160)
         {
@@ -92,4 +92,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

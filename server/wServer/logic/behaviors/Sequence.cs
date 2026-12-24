@@ -18,7 +18,7 @@ namespace wServer.logic.behaviors
                 i.OnStateEntry(host, time);
         }
 
-        private class SequenceState { public int Index, Dwell; public bool Finished; }
+        private sealed class SequenceState { public int Index, Dwell; public bool Finished; }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
@@ -37,4 +37,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

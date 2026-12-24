@@ -115,7 +115,7 @@ namespace wServer.realm.entities
             int acc = AccountId;
             string data = new ItemData { Soulbound = true }.GetJson();
             string refusal = null;
-            Client.DatabaseThen(db =>
+            DatabaseStep(db =>
             {
                 var took = new List<Tuple<int, int, ItemData>>();
                 if (storage.Count > 0)
@@ -221,4 +221,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

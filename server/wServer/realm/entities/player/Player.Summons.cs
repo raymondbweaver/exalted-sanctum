@@ -20,7 +20,7 @@ namespace wServer.realm.entities
 
         private readonly List<Creep> creeps = new List<Creep>();
 
-        private void ActivateSummon(RealmTime time, ActivateEffect eff, Position target)
+        private void ActivateSummon(ActivateEffect eff, Position target)
         {
             ProcEffect tag = eff.Proc;
             if ((eff.Effect == ActivateEffects.RaiseDead ? tag.UndeadId : tag.ObjectId) == null || !WearAllowed(tag)) return;
@@ -150,14 +150,14 @@ namespace wServer.realm.entities
         internal void HealFromSummon(Player master, int amount)
         {
             var pkts = new List<Packet>();
-            ActivateHealHp(this, master, amount, pkts);
+            ActivateHealHp(this, amount, pkts);
             BroadcastSync(pkts, p => this.Dist(p) < 25);
         }
 
         internal void ManaFromSummon(Player master, int amount)
         {
             var pkts = new List<Packet>();
-            ActivateHealMp(this, master, amount, pkts);
+            ActivateHealMp(this, amount, pkts);
             BroadcastSync(pkts, p => this.Dist(p) < 25);
         }
 
@@ -165,8 +165,6 @@ namespace wServer.realm.entities
         {
             return (int)statsMgr.GetAttackDamage(min, max);
         }
-
-        internal float TilesPerSecond { get { return statsMgr.GetSpeed(); } }
 
         internal void SteerCreep(int objectId, Position at)
         {
@@ -198,4 +196,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

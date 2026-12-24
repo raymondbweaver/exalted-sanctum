@@ -79,10 +79,12 @@ namespace wServer.realm.worlds
 
         public static JmMap Generate(int seed, out Summary summary, out List<Thing> things, bool? treasure = null)
         {
+#pragma warning disable S2245
             bool bossFork = new Random(seed).NextDouble() < BossForkChance;
             for (int attempt = 0; attempt < 4000; attempt++)
             {
                 var random = new Random(unchecked(seed + attempt * 7919));
+#pragma warning restore S2245
                 Node boss = Shape(random, treasure, bossFork);
                 Plan plan = Lay(random, boss);
                 if (plan == null) continue;
@@ -149,13 +151,11 @@ namespace wServer.realm.worlds
             }
             var long_ = branches.FindAll(b => b.Count >= 2);
             var mid = long_[random.Next(long_.Count)];
-            mid[random.Next(mid.Count - 1)].Kind = Kind.Sarcophagus;
+            var events = branches.ConvertAll(b => b[b.Count - 1]);
+            events.Add(mid[random.Next(mid.Count - 1)]);
+            events[Ends].Kind = Kind.Sarcophagus;
             bool treasure = forced ?? random.NextDouble() < TreasureChance;
-            if (treasure)
-            {
-                var end = branches[random.Next(Ends)];
-                end[end.Count - 1].Kind = Kind.Treasure;
-            }
+            if (treasure) events[random.Next(events.Count)].Kind = Kind.Treasure;
             return boss;
         }
 
@@ -391,4 +391,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

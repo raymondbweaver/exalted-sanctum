@@ -15,7 +15,8 @@ namespace ExaltedSanctum.Protocol
                 "Pet" } },
             { "OnEnemyHitActivate", new HashSet<string> { "BulletCreate", "Heal", "Magic", "StatBoostSelf", "ConditionEffectSelf", "PoisonGrenade",
                 "ApplyCondition", "FillMeter",
-                "BulletNova", "SpawnCreep" } },
+                "BulletNova", "SpawnCreep",
+                "ObjectToss" } },
             { "OnPlayerHealActivate", new HashSet<string> { "FillMeter" } },
             { "OnConditionEndActivate", new HashSet<string> { "LethalStrike", "StatBoostSelf" } },
             { "OnDetonateHexActivate", new HashSet<string> { "ApplyCondition", "StatBoostSelf", "DamageMultAura", "ConditionEffectAura",
@@ -25,7 +26,7 @@ namespace ExaltedSanctum.Protocol
                 "FillMeter", "Pet" } },
             { "OnPlayerAbilityActivate", new HashSet<string> { "BulletCreate", "Heal", "Magic", "StatBoostSelf", "ConditionEffectSelf", "PoisonGrenade",
                 "GenericActivate", "Decoy", "SpawnCreep", "SelfTransform", "ObjectToss", "EffectBlast", "DamageMultAura", "StatBoostAura", "Lightning",
-                "RaiseDead", "DamageNova", "HealNova", "FillMeter", "Sneak", "VampireBlast", "Pet" } },
+                "RaiseDead", "DamageNova", "HealNova", "FillMeter", "Sneak", "VampireBlast", "Pet", "Trap" } },
             { "OnSwitchAbilityActivate", new HashSet<string> { "BulletCreate", "Heal", "Magic", "StatBoostSelf", "ConditionEffectSelf", "PoisonGrenade",
                 "GenericActivate", "Decoy", "SpawnCreep", "SelfTransform", "ObjectToss", "EffectBlast", "DamageMultAura", "StatBoostAura", "Lightning",
                 "RaiseDead", "BoostRange", "ClearConditionEffectAura", "VampireBlast", "LethalStrike" } },
@@ -128,6 +129,7 @@ namespace ExaltedSanctum.Protocol
                 case "ApplyCondition": return s("effect") == "Hex" || condition("effect");
                 case "ConditionEffectAura": return condition("effect") && f("range", 0) > 0;
                 case "BoostRange": return f("duration", 0) * 1000 >= 1;
+                case "Trap": return f("radius", 0) > 0;
             }
             return true;
         }
@@ -142,4 +144,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

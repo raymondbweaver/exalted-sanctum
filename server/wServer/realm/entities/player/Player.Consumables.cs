@@ -83,9 +83,16 @@ namespace wServer.realm.entities
             return true;
         }
 
+        private const float GroupTransformRadius = 8;
+
         private void UseGroupTransform(ActivateEffect eff)
         {
-            TransformInto(eff.TransformSkin, eff.DurationMS);
+            if (!TransformInto(eff.TransformSkin, eff.DurationMS)) return;
+            this.AOE(GroupTransformRadius, true, e =>
+            {
+                var plr = e as Player;
+                if (plr != null && plr != this) plr.TransformInto(eff.TransformSkin, eff.DurationMS);
+            });
         }
 
         private void UseLethalStrike(ActivateEffect eff)
@@ -117,6 +124,7 @@ namespace wServer.realm.entities
                     Color = new ARGB(0xffff0000),
                     PosA = new Position { X = MarkAuraRadius }
                 }, p => this.Dist(p) < 25);
+                SendInfo("Location has been marked.");
                 MarkAura(until);
                 return true;
             }
@@ -132,18 +140,20 @@ namespace wServer.realm.entities
                 var enemy = e as Enemy;
                 if (enemy != null && !enemy.HasConditionEffect(ConditionEffects.Invincible)) enemy.Damage(this, time, MarkBlastDamage, false, false, null);
             });
-            this.AOE(MarkBlastRadius, true, e =>
-            {
-                var plr = e as Player;
-                if (plr == null) return;
-                plr.ApplyConditionEffect(new ConditionEffect { Effect = ConditionEffectIndex.Armored, DurationMS = MarkArmoredMs });
-            });
+            ArmorAround(Owner, markPos);
             BroadcastSync(new Packet[]
             {
                 new ShowEffectPacket { EffectType = EffectType.Teleport, TargetId = Id, PosA = new Position { X = X, Y = Y }, Color = new ARGB(0xFFFFFFFF) },
                 new ShowEffectPacket { EffectType = EffectType.AreaBlast, TargetId = Id, Color = new ARGB(0xffff0000), PosA = new Position { X = MarkBlastRadius } }
             }, p => this.Dist(p) < 25);
             return true;
+        }
+
+        private static void ArmorAround(World world, Position at)
+        {
+            foreach (var plr in world.Players.Values)
+                if (MathsUtils.DistSqr(plr.X, plr.Y, at.X, at.Y) <= MarkBlastRadius * MarkBlastRadius)
+                    plr.ApplyConditionEffect(new ConditionEffect { Effect = ConditionEffectIndex.Armored, DurationMS = MarkArmoredMs });
         }
 
         private void MarkAura(int until)
@@ -153,7 +163,12 @@ namespace wServer.realm.entities
             Action<World> pulse = null;
             pulse = w =>
             {
-                if (markWorld != world || Owner != world || markUntil != until || Environment.TickCount - until >= 0) return;
+                if (Owner != world) return;
+                if (Environment.TickCount - until >= 0)
+                {
+                    ArmorAround(w, pos);
+                    return;
+                }
                 foreach (var plr in w.Players.Values)
                 {
                     if (MathsUtils.DistSqr(plr.X, plr.Y, pos.X, pos.Y) > MarkAuraRadius * MarkAuraRadius) continue;
@@ -165,4 +180,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

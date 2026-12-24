@@ -1,4 +1,3 @@
-using System;
 using db;
 
 namespace server.friends
@@ -34,6 +33,7 @@ namespace server.friends
     internal abstract class FriendAction : RequestHandler
     {
         protected abstract string Act(Database db, Account acc, string targetName);
+        protected override bool PostOnly => true;
 
         protected override void HandleRequest()
         {
@@ -86,4 +86,4 @@ namespace server.friends
         protected override string Act(Database db, Account acc, string targetName) { return db.RemoveFriend(acc, targetName); }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

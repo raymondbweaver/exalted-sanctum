@@ -697,7 +697,7 @@
   <!--@exalt EnchantmentSlots id="Esben's Wedding Ring Shiny" type="0x1a07" from="equip" sha="33716249" -->
   <!--@exalt EnchantmentSlots id="Magical Lodestone Shiny" type="0x1a08" from="equip" sha="0b90cac4" -->
   <!--@exalt EnchantmentSlots id="Morning Square Shiny" type="0x1a09" from="equip" sha="82eaf7e3" -->
-  <EnchantmentSlots type="0x1a2f" id="Shatters A2000" slotChance="1,1,1,1" forgeSlotMod="0.8" seasonalSlotMod="1.05" dust="purple" dustAmounts="50,65,80,100" list="Default Enchantment Pool" />
+  <!--@exalt EnchantmentSlots id="Shatters A2000" type="0x1a2f" from="equip" sha="cc0f7002" -->
   <!--@exalt EnchantmentSlots id="Steel Wakizashi" type="0x1aab" from="equip" sha="0ba2c327" -->
   <!--@exalt EnchantmentSlots id="Crimson Wakizashi" type="0x1aac" from="equip" sha="2bb26c78" -->
   <!--@exalt EnchantmentSlots id="Enforced Wakizashi" type="0x1aad" from="equip" sha="dcd601df" -->
@@ -1686,7 +1686,7 @@
   <!--@exalt EnchantmentSlots id="Sacramental Crossbow" type="0xa53a" from="equip" sha="31aaa358" -->
   <!--@exalt EnchantmentSlots id="The Hemomancer's Ring" type="0xa53d" from="equip" sha="613a8ba3" -->
   <!--@exalt EnchantmentSlots id="Frosted Great Ring" type="0xa570" from="equip" sha="3b6b5b9d" -->
-  <EnchantmentSlots type="0xa571" id="Frosted Great Katana" slotChance="0.5,0.375,0.25,0.125" forgeSlotMod="0.8" seasonalSlotMod="1.05" dust="green" dustAmounts="50,65,80,100" list="Default Enchantment Pool" />
+  <!--@exalt EnchantmentSlots id="Frosted Great Katana" type="0xa571" from="equip" sha="b35ff3f3" -->
   <!--@exalt EnchantmentSlots id="Frosted Great Bow" type="0xa572" from="equip" sha="219664c4" -->
   <!--@exalt EnchantmentSlots id="Frosted Great Club" type="0xa573" from="equip" sha="ab774aff" -->
   <!--@exalt EnchantmentSlots id="Frosted Great Staff" type="0xa574" from="equip" sha="33fa5752" -->
@@ -1890,4 +1890,4 @@
   <!--@exalt EnchantmentSlots id="Tome of Purification Shiny" type="0xffee" from="equip" sha="f1bac3a8" -->
   <!--@exalt EnchantmentSlots id="Kendo Stick Shiny" type="0xfffb" from="equip" sha="75d4cd03" -->
 </EnchantmentSlotList>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

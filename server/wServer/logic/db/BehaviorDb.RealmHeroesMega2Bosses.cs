@@ -418,6 +418,11 @@ namespace wServer.logic
             return new State(name, parts.ToArray());
         }
 
+        private static ShootTurning CelestialBolts(int id, double branch)
+        {
+            return new ShootTurning(18, 5, 10, id, startAngle: branch, turn: 20, coolDown: 1200);
+        }
+
         private static State HeroesBloom()
         {
             return new State(
@@ -642,7 +647,8 @@ namespace wServer.logic
                         new State("Harvest open")
                         ),
                     new State("Snatch",
-                        new Taunt("I'll snatch that heart right out of your body!", "I'll snatch those intestines right out of your body!"),
+                        new Taunt("I'll snatch that heart right out of your body!", "I'll snatch those intestines right out of your body!",
+                            "I'll snatch that liver right out of your body!"),
                         new Prioritize(new Follow(0.14, 12, 2), new Wander(0.1)),
                         new ShootTurning(9, 6, 60, 9, randomEach: true, coolDown: 400),
                         new HeroesBurst(new[] { 0, 1, 2, 3, 4, 5 }, 1, 0, period: 1200, range: 9, aimed: true),
@@ -875,18 +881,70 @@ namespace wServer.logic
 
             .Init("Hornet's Nest",
                 new State(
-                    new ShootTurning(15, 4, 90, 0, coolDown: 800)
+                    new State("Between",
+                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                        new RandomTransition(800, "Spiral", "Gaps", "Stingers")
+                        ),
+                    new State("Spiral",
+                        new ShootTurning(15, 4, 90, 0, turn: 15, coolDown: 800),
+                        new TimedTransition(6400, "Between")
+                        ),
+                    new State("Gaps",
+                        new ShootTurning(15, 5, 30, 0, startAngle: 0, turn: -12, coolDown: 1200),
+                        new ShootTurning(15, 5, 30, 0, startAngle: 180, turn: -12, coolDown: 1200),
+                        new TimedTransition(6000, "Between")
+                        ),
+                    new State("Stingers",
+                        new ShootTurning(15, 5, 12, 1, startAngle: 90, coolDown: 2400),
+                        new ShootTurning(15, 5, 12, 1, startAngle: -90, coolDown: 2400),
+                        new ShootTurning(15, 5, 12, 1, startAngle: 0, coolDown: 2400, coolDownOffset: 1200),
+                        new ShootTurning(15, 5, 12, 1, startAngle: 180, coolDown: 2400, coolDownOffset: 1200),
+                        new TimedTransition(7200, "Between")
+                        )
                     )
             )
             .Init("Angry Hornet",
                 new State(
-                    new ConditionalEffect(ConditionEffectIndex.Armored),
-                    new Prioritize(new Orbit(0.45, 4, 20, "Hornet's Nest", 0, 0, reverse: true), new Wander(0.2))
+                    new State("Circle",
+                        new ConditionalEffect(ConditionEffectIndex.Armored),
+                        new Prioritize(new Orbit(0.45, 4, 20, "Hornet's Nest", 0, 0, reverse: true), new Wander(0.2)),
+                        new Shoot(7, 1, projectileIndex: 0, coolDown: 1200),
+                        new Shoot(7, 1, projectileIndex: 1, coolDown: 1200),
+                        new Shoot(7, 1, projectileIndex: 2, coolDown: 1200),
+                        new HpLessTransition(0.3, "Roused"),
+                        new EntityNotExistsTransition("Hornet's Nest", 25, "Roused")
+                        ),
+                    new State("Roused",
+                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                        new TimedTransition(1000, "Chase")
+                        ),
+                    new State("Chase",
+                        new Prioritize(new Follow(0.9, 15, 1), new Wander(0.3)),
+                        new Shoot(6, 3, 15, 2, coolDown: 400)
+                        )
                     )
             )
             .Init("Celestial Sprite",
                 new State(
-                    new ConditionalEffect(ConditionEffectIndex.Invulnerable)
+                    new State("Dormant",
+                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                        new AnyHitTransition("Twirls")
+                        ),
+                    new State("Twirls",
+                        new Prioritize(new StayCloseToSpawn(0.4, 10), new Follow(0.2, 15, 2)),
+                        new ShootTurning(18, 5, 72, 0, turn: 24, coolDown: 1200),
+                        new ShootTurning(18, 5, 72, 1, turn: 24, coolDown: 1200),
+                        new ShootTurning(18, 5, 72, 2, turn: 24, coolDown: 1200),
+                        new TimedTransition(6000, "Bolts")
+                        ),
+                    new State("Bolts",
+                        CelestialBolts(3, 0), CelestialBolts(3, 120), CelestialBolts(3, 240),
+                        CelestialBolts(4, 0), CelestialBolts(4, 120), CelestialBolts(4, 240),
+                        new State("Still", new RandomTransition(1500, "Still 2", "Round")),
+                        new State("Round", new Prioritize(new StayCloseToSpawn(0.4, 10), new Orbit(0.4, 5, 15, reverse: true)), new TimedTransition(3000, "Still 2")),
+                        new State("Still 2"),
+                        new TimedTransition(6000, "Twirls")
+                        )
                     )
             )
 
@@ -971,4 +1029,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

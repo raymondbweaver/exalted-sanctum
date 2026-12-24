@@ -26,7 +26,7 @@ namespace wServer.realm.terrain
             Dictionary<ushort, TerrainTile> tileDict = new Dictionary<ushort, TerrainTile>();
             for (int i = 0; i < obj.dict.Length; i++)
             {
-                loc o = obj.dict[i];
+                MapLoc o = obj.dict[i];
                 tileDict[(ushort)i] = new TerrainTile
                 {
                     TileId = o.ground == null ? (ushort)0xff : manager.GameData.IdToTileType[o.ground],
@@ -71,23 +71,23 @@ namespace wServer.realm.terrain
         private struct json_dat
         {
             public byte[] data { get; set; }
-            public loc[] dict { get; set; }
+            public MapLoc[] dict { get; set; }
             public int height { get; set; }
             public int width { get; set; }
         }
 
-        private struct loc
+        private struct MapLoc
         {
             public string ground { get; set; }
-            public obj[] objs { get; set; }
-            public obj[] regions { get; set; }
+            public MapObj[] objs { get; set; }
+            public MapObj[] regions { get; set; }
         }
 
-        private struct obj
+        private struct MapObj
         {
             public string id { get; set; }
             public string name { get; set; }
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -21,6 +21,22 @@ namespace wServer.realm.worlds
 
         private static readonly HashSet<string> winterOnce = new HashSet<string> { "RSM Snowman Body Generator" };
 
+        private static WmapTerrain SpawnerTerrain(ObjectDesc d) { return winterOnce.Contains(d.ObjectId) ? WmapTerrain.RealmEternalFrost : exaltTerrains[d.Terrain]; }
+
+        private sealed class Squares
+        {
+            private const int Bits = 12, Size = 1 << Bits;
+            private readonly List<int[]> blocks = new List<int[]>();
+            public int Count { get; private set; }
+            public void Add(int x, int y)
+            {
+                if ((Count & (Size - 1)) == 0) blocks.Add(new int[Size]);
+                blocks[Count >> Bits][Count & (Size - 1)] = y << 16 | x;
+                Count++;
+            }
+            public IntPoint this[int i] { get { int at = blocks[i >> Bits][i & (Size - 1)]; return new IntPoint(at & 0xffff, at >> 16); } }
+        }
+
         private static void EventSpawners(World world)
         {
             var kinds = new List<ObjectDesc>();
@@ -32,23 +48,22 @@ namespace wServer.realm.worlds
                 else if (winter && d.PerRealmMax != null && d.ObjectId != null && winterOnce.Contains(d.ObjectId))
                     kinds.Add(d);
             if (kinds.Count == 0) return;
-            var ground = new Dictionary<WmapTerrain, List<IntPoint>>();
+            var ground = new Dictionary<WmapTerrain, Squares>();
+            foreach (ObjectDesc d in kinds) ground[SpawnerTerrain(d)] = new Squares();
             for (int y = 0; y < world.Map.Height; y++)
                 for (int x = 0; x < world.Map.Width; x++)
                 {
                     WmapTile tile = world.Map[x, y];
-                    if (tile.Terrain == WmapTerrain.None || tile.ObjType != 0 || !world.IsPassable(x, y) || NoSpawn(world, x, y)) continue;
-                    List<IntPoint> list;
-                    if (!ground.TryGetValue(tile.Terrain, out list)) ground[tile.Terrain] = list = new List<IntPoint>();
-                    list.Add(new IntPoint(x, y));
+                    Squares list;
+                    if (tile.Terrain == WmapTerrain.None || tile.ObjType != 0 || !ground.TryGetValue(tile.Terrain, out list) || !world.IsPassable(x, y) || NoSpawn(world, x, y)) continue;
+                    list.Add(x, y);
                 }
             var rand = wServer.logic.Behavior.Random;
             int placed = 0;
             foreach (ObjectDesc d in kinds)
             {
-                List<IntPoint> list;
-                WmapTerrain terrain = winterOnce.Contains(d.ObjectId) ? WmapTerrain.RealmEternalFrost : exaltTerrains[d.Terrain];
-                if (!ground.TryGetValue(terrain, out list) || list.Count == 0) continue;
+                Squares list;
+                if (!ground.TryGetValue(SpawnerTerrain(d), out list) || list.Count == 0) continue;
                 for (int i = 0; i < d.PerRealmMax.Value; i++)
                 {
                     IntPoint at = list[rand.Next(list.Count)];
@@ -65,4 +80,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

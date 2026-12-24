@@ -5,8 +5,6 @@ namespace wServer.logic
 {
     partial class BehaviorDb
     {
-        private const double PillarShare = 0.21;
-
         private _ MarbleColossus = () => Behav()
             .Init("LH Marble Defender",
                 new State(new MarbleDefenderFight(), new HeroicHealthScale(BossShare), new MarbleDefenderDeath()),
@@ -32,7 +30,7 @@ namespace wServer.logic
                     new ItemLoot("Blueprint_146", 0.005),
                     new ItemLoot("Blueprint_72", 0.005),
                     new ItemLoot("Blueprint_73", 0.005)))
-            .Init("LH Colossus Pillar", new State(new ColossusPillar(), new HeroicHealthScale(PillarShare)))
+            .Init("LH Colossus Pillar", new State(new ColossusPillar(), new MinionHealthScale(true)))
             .Init("LH Colossus Rock 1", new State(new PopRock()))
             .Init("LH Colossus Rock 2", new State(new PopRock()))
             .Init("LH Colossus Rock 3", new State(new PopRock()))
@@ -57,4 +55,4 @@ namespace wServer.logic
             .Init("LH Marble Core 8", new State(new MarbleCore(), new HeroicHealthScale(BossShare)));
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -123,6 +123,7 @@
       <SpecialSpawn category="SkinHunter" perPlayer="true">Cultured Bookwyrm Pet Stone</SpecialSpawn>
       <SpecialSpawn category="SHADOW_OF_THE_LEGION">NMR Portal Spawner 1</SpecialSpawn>
       <SpecialSpawn category="Alien_Portals">Alien Portal Randomizer</SpecialSpawn>
+      <SpecialSpawn category="Mercenary_B">Mercenary B Dungeon</SpecialSpawn>
     </Object>
   <!--@exalt Object id="Library Corruption Phantom" type="0xab94" from="cursedLibraryObjects" sha="b1ff29ff" -->
   <!--@exalt Object id="Library Corruption Phantom Wisp Charger" type="0xab9a" from="cursedLibraryObjects" sha="a5de88fc" -->
@@ -198,4 +199,4 @@
   <!--@exalt Object id="Library Candle Medium" type="0xab7d" from="cursedLibraryObjects" sha="076b6551" -->
   <!--@exalt Object id="Library Candle Big" type="0xab7e" from="cursedLibraryObjects" sha="58a8eba2" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

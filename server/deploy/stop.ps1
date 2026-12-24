@@ -1,6 +1,11 @@
 param([int]$Set = -1, [switch]$All, [int]$Drain = -1, [ValidateSet('', 'a', 'b')][string]$Slot = '')
 $callLine = if ($MyInvocation.Line) { $MyInvocation.Line } else { [Environment]::CommandLine }
 if ($Set -eq 0 -and $callLine -notmatch '(?i)-Set(\s+|\s*:\s*)0(?![\d.])') { throw 'Set 0 is stopped only when "-Set 0" is typed in the call, never from a variable that came out empty or 0. Nothing was stopped.' }
+if ($Set -lt 0 -and -not $All -and -not $Slot) {
+    $dev = $PSScriptRoot -match '\\_local\\set\d+\\?$'
+    if (-not $dev -and $PSScriptRoot -match '^(.+)\\server\\bin\\Release\\?$') { $dev = Test-Path -LiteralPath (Join-Path $Matches[1] '.git') }
+    if ($dev) { throw 'Give the set: -Set n (1 to 99), -Set 0 typed for the user''s play servers, or -All for every pair on this PC. Nothing was stopped.' }
+}
 function Get-SlotSuffix($process) { if ($process.CommandLine -match '--slot\s+([ab])\b') { return '-' + $Matches[1] } else { return '' } }
 function Stop-Draining($worlds) {
     $worlds = @($worlds | Where-Object { $_ })
@@ -90,4 +95,4 @@ if ($left.Count) { throw "Still running: $($left.Name -join ', ')" }
 $platforms = Get-CimInstance Win32_Process -Filter "Name = 'dotnet.exe'" | Where-Object { $_.CommandLine -like '*Platform.Api.dll*' -and (& $ours $_.CommandLine) }
 foreach ($p in $platforms) { Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue }
 Write-Host $(if ($All) { 'Servers stopped (every folder).' } else { "Servers stopped ($PSScriptRoot)." })
-# Last modified by raymond at 9:22 AM EST December 13th, 2026
+# Last modified by raymond at 7:52 PM EST December 23rd, 2026

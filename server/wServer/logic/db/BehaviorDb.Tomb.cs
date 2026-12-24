@@ -1,4 +1,5 @@
-﻿using wServer.logic.behaviors;
+﻿using System.Linq;
+using wServer.logic.behaviors;
 using wServer.logic.loot;
 using wServer.logic.transitions;
 using db;
@@ -140,25 +141,43 @@ namespace wServer.logic
                    )
             .Init("Bloated Mummy",
                 new State(
+                    new TransformOnDeath("Scarab", 3, 4, 1),
                     new State("Normal",
-                    new Prioritize(
-                        new Follow(2, 7, 4)
-                    ),
-                    new Spawn("Scarab", 5, 1, coolDown: 5000),
-                    new Shoot(14, count: 3, shootAngle: 12, projectileIndex: 0, coolDown: 1300),
-                    new PlayerWithinTransition(2, "Explode"),
+                        new Prioritize(
+                            new Follow(2, 7, 4)
+                        ),
                         new State("Small",
+                            new TombGuard(TombVolley.Ring(0, 6, -90, 60, 4000)),
                             new PlayerWithinTransition(8, "Grow")
                         ),
                         new State("Grow",
-                            new ChangeSize(20, 160, 3000)
+                            new ChangeSize(20, 160, 3000),
+                            new State("Woken",
+                                new TombGuard(
+                                    TombVolley.Ring(0, 6, -90, 60, 0), TombVolley.Ring(0, 6, -90, 60, 0, at: 200),
+                                    TombVolley.Aim(11, 0, 1, 0, 0), TombVolley.Aim(11, 0, 1, 0, 1200, at: 200),
+                                    TombVolley.Aim(11, 1, 6, 34, 0), TombVolley.Aim(11, 1, 6, 34, 0, at: 200)),
+                                new TimedTransition(3000, "Second")
+                            ),
+                            new State("Second",
+                                new TombGuard(TombVolley.Ring(0, 6, -90, 60, 0), TombVolley.Aim(11, 0, 1, 0, 1000), TombVolley.Aim(11, 1, 6, 34, 2000)),
+                                new TimedTransition(3000, "Third")
+                            ),
+                            new State("Third",
+                                new TombGuard(TombVolley.Ring(0, 6, -90, 60, 0), TombVolley.Aim(11, 0, 1, 0, 600), TombVolley.Aim(11, 1, 6, 34, 0)),
+                                new TimedTransition(3000, "Grown")
+                            ),
+                            new State("Grown",
+                                new TombGuard(TombVolley.Ring(0, 6, -90, 60, 0), TombVolley.Aim(11, 0, 1, 0, 400), TombVolley.Aim(11, 1, 8, 34, 1200)),
+                                new NoPlayerWithinTransition(12, "Dormant")
+                            )
                         )
                     ),
+                    new State("Dormant",
+                        new PlayerWithinTransition(8, "Explode")
+                    ),
                     new State("Explode",
-                        new Flash(0xFF0000, .1, 10),
-                        new Shoot(14, count: 36, shootAngle: 360 / 36, projectileIndex: 1, coolDown: 4000),
-                        new TransformOnDeath("Scarab", 5, 7, 1),
-                        new Suicide()
+                        new TombMummyBurst()
                     )
                 )
             )
@@ -167,78 +186,76 @@ namespace wServer.logic
                     new Prioritize(
                         new Follow(2, 7, 0, land: true)
                     ),
-                    new Shoot(1.4, count: 1, projectileIndex: 0, coolDown: 300),
-                    new Shoot(1.4, count: 1, projectileIndex: 1, coolDown: 300)
+                    new TombGuard(TombVolley.Ring(1, 6, -90, 60, 4000), TombVolley.Aim(1.4, 0, 2, 9, 1200), TombVolley.Aim(1.4, 1, 1, 0, 1200))
                     )
                     )
             .Init("Canopic Jar 1",
                 new State(
-                        new TransformOnDeath("Scarab", 1, 1, 1)
-                        ),
-                    new ItemLoot("Magic Potion", 0.3),
-                    new ItemLoot("Health Potion", 0.3)
-                )
+                    new TransformOnDeath("Scarab", 1, 1, 0.25)
+                ),
+                JarPotion()
+            )
             .Init("Canopic Jar 2",
                 new State(
-                    new TransformOnDeath("Scarab", 1, 1, 1)
+                    new TransformOnDeath("Scarab", 1, 1, 0.25)
                 ),
-                new ItemLoot("Magic Potion", 0.3),
-                new ItemLoot("Health Potion", 0.3)
+                JarPotion()
             )
             .Init("Canopic Jar 3",
                 new State(
-                    new TransformOnDeath("Scarab", 1, 1, 1)
+                    new TransformOnDeath("Scarab", 1, 1, 0.25)
                 ),
-                new ItemLoot("Magic Potion", 0.3),
-                new ItemLoot("Health Potion", 0.3)
+                JarPotion()
             )
             .Init("Canopic Jar 4",
                 new State(
-                    new TransformOnDeath("Scarab", 1, 1, 1)
+                    new TransformOnDeath("Scarab", 1, 1, 0.25)
                 ),
-                new ItemLoot("Magic Potion", 0.3),
-                new ItemLoot("Health Potion", 0.3)
+                JarPotion()
             )
             .Init("Inactive Sarcophagus",
                 new State(
                     new State("Waiting",
+                        new AnyHitTransition("Insulted")
+                    ),
+                    new State("Insulted",
+                        new TombSay("Treasure Sarcophagus", "Those who damage me may find great treasure, {PLAYER}, but the gods will not forget this insult!", 10),
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new PlayerWithinTransition(10, "Idle")
+                        new TimedTransition(5000, "Hurt")
                     ),
-                    new State("Idle",
-                        new Taunt(0.99, "Those who damage me may find great treasure,{PLAYER}, but the gods will not forget this insult!"),
-                        new HpLessTransition(0.99, "Spawning1")
+                    new State("Hurt",
+                        new HpLessTransition(0.95, "Jar 1")
                     ),
-                    new State("Spawning1",
-                        new TossObject("Canopic Jar 1", 5, angle: 45, coolDown: 5000000),
-                        new TimedTransition(1000, "Spawning2")
+                    new State("Jar 1",
+                        new TossObject("Canopic Jar 1", 7, angle: 0, coolDown: 5000000),
+                        new HpLessTransition(0.875, "Jar 2")
                     ),
-                    new State("Spawning2",
-                        new TossObject("Canopic Jar 2", 5, angle: 90, coolDown: 5000000),
-                        new TimedTransition(1000, "Spawning3")
+                    new State("Jar 2",
+                        new TossObject("Canopic Jar 2", 6.5, angle: 45, coolDown: 5000000),
+                        new HpLessTransition(0.75, "Jar 3")
                     ),
-                    new State("Spawning3",
-                        new TossObject("Canopic Jar 3", 5, angle: 135, coolDown: 5000000),
-                        new TimedTransition(1000, "Spawning4")
+                    new State("Jar 3",
+                        new TossObject("Canopic Jar 3", 6, angle: 90, coolDown: 5000000),
+                        new HpLessTransition(0.625, "Jar 4")
                     ),
-                    new State("Spawning4",
-                        new TossObject("Canopic Jar 4", 5, angle: 180, coolDown: 5000000),
-                        new TimedTransition(1000, "Spawning5")
+                    new State("Jar 4",
+                        new TossObject("Canopic Jar 4", 5.5, angle: 135, coolDown: 5000000),
+                        new HpLessTransition(0.5, "Jar 5")
                     ),
-                    new State("Spawning5",
-                        new TossObject("Canopic Jar 1", 5, angle: 225, coolDown: 5000000),
-                        new TimedTransition(1000, "Spawning6")
+                    new State("Jar 5",
+                        new TossObject("Canopic Jar 1", 5, angle: 180, coolDown: 5000000),
+                        new HpLessTransition(0.375, "Jar 6")
                     ),
-                    new State("Spawning6",
-                        new TossObject("Canopic Jar 2", 5, angle: 270, coolDown: 5000000),
-                        new TimedTransition(1000, "Spawning7")
+                    new State("Jar 6",
+                        new TossObject("Canopic Jar 2", 4.5, angle: 225, coolDown: 5000000),
+                        new HpLessTransition(0.25, "Jar 7")
                     ),
-                    new State("Spawning7",
-                        new TossObject("Canopic Jar 3", 5, angle: 315, coolDown: 5000000),
-                        new TimedTransition(1000, "Spawning8")
+                    new State("Jar 7",
+                        new TossObject("Canopic Jar 3", 4, angle: 270, coolDown: 5000000),
+                        new HpLessTransition(0.125, "Jar 8")
                     ),
-                    new State("Spawning8",
-                        new TossObject("Canopic Jar 4", 5, angle: 360, coolDown: 5000000)
+                    new State("Jar 8",
+                        new TossObject("Canopic Jar 4", 3.5, angle: 315, coolDown: 5000000)
                     )
                     ),
                 new Threshold(0.0001,
@@ -260,32 +277,34 @@ namespace wServer.logic
             )
             .Init("Center Tomb Frost Turret",
                 new State(
-                    new Shoot(7.2, count: 5, shootAngle: 360 / 5, coolDown: 300)
+                    new TombGuard(TombVolley.Burst(10, 200, (k, at) => TombVolley.Aim(7, 0, 4, 80, 4000, at))
+                        .Concat(TombVolley.Burst(10, 200, (k, at) => TombVolley.Aim(7, 0, 1, 0, 4000, at))).ToArray())
                         )
                         )
             .Init("Tomb Frost Turret",
                 new State(
-                    new Shoot(11.2, count: 1, coolDown: 300)
+                    new TombGuard(TombVolley.Burst(10, 200, (k, at) => TombVolley.Aim(7.3, 0, 1, 0, 4000, at)))
                         )
                         )
             .Init("Center Tomb Fire Turret",
                 new State(
-                    new Shoot(6.4, count: 3, shootAngle: 360 / 3, coolDown: 300)
+                    new TombGuard(TombVolley.Ring(0, 3, -10, 10, 400, near: 10.4), TombVolley.Ring(0, 3, 110, 10, 400, near: 10.4),
+                        TombVolley.Ring(0, 3, 230, 10, 400, near: 10.4))
                         )
                         )
             .Init("Tomb Fire Turret",
                 new State(
-                    new Shoot(5, count: 1, coolDown: 300)
+                    new TombGuard(TombVolley.Aim(7.5, 0, 1, 0, 200))
                         )
                         )
             .Init("Center Tomb Thunder Turret",
                 new State(
-                    new Shoot(20, count: 4, shootAngle: 360 / 4, coolDown: 300)
+                    new TombGuard(TombVolley.Burst(3, 800, (k, at) => TombVolley.Aim(12.5, 0, 4, 90, 4000, at)))
                         )
                         )
             .Init("Tomb Thunder Turret",
                 new State(
-                    new Shoot(12, count: 2, shootAngle: 360 / 2, coolDown: 300)
+                    new TombGuard(TombVolley.Burst(12, 200, (k, at) => TombVolley.Ring(0, 2, -180 + 15 * k, 180, 5000, at)))
                         )
                         )
             .Init("Eagle Sentry",
@@ -294,9 +313,12 @@ namespace wServer.logic
                         new Follow(0.8, 10, 1),
                         new Wander(0.7)
                         ),
-                    new Shoot(6.3, count: 1, projectileIndex: 0, coolDown: 960),
-                    new Shoot(6.3, count: 1, projectileIndex: 1, coolDown: 1160),
-                    new Shoot(6.3, count: 1, projectileIndex: 2, coolDown: 1360)
+                    new TombGuard(
+                        new TombPhase(1, TombVolley.Ring(2, 5, -54, 72, 5000), TombVolley.Aim(9, 0, 3, 20, 3000, at: 3000), TombVolley.Aim(9, 2, 2, 1, 1200)),
+                        new TombPhase(0.8, TombVolley.Ring(2, 6, -90, 60, 6000), TombVolley.Aim(9, 0, 3, 20, 3000, at: 3000), TombVolley.Aim(9, 2, 2, 1, 1200)),
+                        new TombPhase(0.55, TombVolley.Ring(2, 5, -54, 72, 5000), TombVolley.Aim(9, 0, 3, 20, 3000, at: 3000), TombVolley.Aim(9, 2, 2, 1, 1200)),
+                        new TombPhase(0.3, TombVolley.Ring(2, 6, -90, 60, 6000), TombVolley.Aim(9, 0, 3, 20, 3000, at: 3000), TombVolley.Aim(9, 2, 2, 1, 1200)),
+                        new TombPhase(0.15, TombVolley.Ring(2, 7, 297, 51, 0), TombVolley.Aim(9, 0, 3, 20, 3000, at: 3000), TombVolley.Aim(9, 2, 2, 1, 1200)))
                         ),
                 new Threshold(0.0001,
                     new ItemLoot("Magic Potion", 0.2),
@@ -309,10 +331,12 @@ namespace wServer.logic
                         new Follow(.8, 14, 8.4),
                         new Wander(0.4)
                     ),
-                    new Shoot(8.4, count: 3, shootAngle: 12, projectileIndex: 0, coolDown: 1000),
-                    new Shoot(8.4, count: 3, shootAngle: 12, projectileIndex: 1, coolDown: 1500),
-                    new Shoot(12, count: 1, projectileIndex: 2, coolDown: 1700),
-                    new Shoot(15, count: 5, fixedAngle: 360 / 5, projectileIndex: 3, coolDown: 2000)
+                    new TombGuard(
+                        new TombPhase(1, TombVolley.Ring(3, 5, -54, 72, 6000), TombVolley.Aim(9.5, 0, 3, 9, 1000)),
+                        new TombPhase(0.8, TombVolley.Ring(3, 5, -54, 72, 6000), TombVolley.Aim(9.5, 0, 3, 9, 1200)),
+                        new TombPhase(0.55, TombVolley.Ring(3, 5, -54, 72, 6000), TombVolley.Aim(9.5, 0, 3, 9, 1200)),
+                        new TombPhase(0.3, TombVolley.Ring(3, 5, -54, 72, 6000), TombVolley.Aim(9.5, 0, 2, 1, 1200)),
+                        new TombPhase(0.15, TombVolley.Ring(3, 6, -90, 60, 6000), TombVolley.Aim(9.5, 0, 3, 9, 1000)))
                         ),
                 new Threshold(0.0001,
                     new ItemLoot("Magic Potion", 0.2),
@@ -325,8 +349,12 @@ namespace wServer.logic
                         new Follow(.8, 14, 10),
                         new Wander(0.4)
                         ),
-                    new Shoot(18, count: 1, projectileIndex: 0, coolDown: 1000),
-                    new Shoot(18, count: 1, projectileIndex: 1, coolDown: 1200)
+                    new TombGuard(
+                        new TombPhase(1, TombVolley.Ring(0, 6, -90, 60, 6000), TombVolley.Aim(12, 0, 1, 0, 1200)),
+                        new TombPhase(0.8, TombVolley.Ring(0, 6, -90, 60, 6000), TombVolley.Aim(12, 0, 1, 0, 1200)),
+                        new TombPhase(0.55, TombVolley.Ring(0, 6, -90, 60, 6000), TombVolley.Aim(12, 0, 1, 0, 1000)),
+                        new TombPhase(0.3, TombVolley.Ring(0, 6, -90, 60, 6000), TombVolley.Aim(12, 1, 1, 0, 1200)),
+                        new TombPhase(0.15, TombVolley.Ring(0, 6, -90, 60, 4000), TombVolley.Aim(12, 1, 1, 0, 1000)))
                         ),
                 new Threshold(0.0001,
                     new ItemLoot("Magic Potion", 0.2),
@@ -379,16 +407,16 @@ namespace wServer.logic
                     )
             .Init("Blue Swarm Masters",
                 new State(
+                    new TombGuard(
+                        new TombPhase(1, TombVolley.Ring(0, 6, -90, 60, 4000), TombVolley.Aim(10, 0, 8, 45, 1400), TombVolley.Aim(10, 1, 1, 0, 1700)),
+                        new TombPhase(0.6, TombVolley.Ring(0, 6, -90, 60, 4000), TombVolley.Aim(10, 0, 8, 45, 1400), TombVolley.Aim(10, 1, 1, 0, 1700)),
+                        new TombPhase(0.15, TombVolley.Ring(0, 6, -90, 60, 4000), TombVolley.Aim(10, 2, 4, 25, 2000), TombVolley.Aim(10, 3, 1, 0, 2100))),
                     new State("Normal",
                         new Prioritize(
                             new Follow(0.3, 5, 3),
                             new Wander(0.3)
                         ),
                         new Spawn("Blue Swarm Minions", 8, 1),
-                        new Shoot(12, count: 1, projectileIndex: 0, coolDown: 1400),
-                        new Shoot(12, count: 1, projectileIndex: 1, coolDown: 1700),
-                        new Shoot(18, count: 1, projectileIndex: 2, coolDown: 2000),
-                        new Shoot(18, count: 1, projectileIndex: 3, coolDown: 2100),
                         new EntityNotExistsTransition("Blue Swarm Minions", 10, "Respawn")
                     ),
                     new State("Respawn",
@@ -408,16 +436,16 @@ namespace wServer.logic
             )
             .Init("Yellow Swarm Masters",
                 new State(
+                    new TombGuard(
+                        new TombPhase(1, TombVolley.Ring(0, 6, -90, 60, 4000), TombVolley.Aim(11, 0, 2, 9, 1200), TombVolley.Aim(11, 1, 1, 0, 600)),
+                        new TombPhase(0.6, TombVolley.Ring(0, 6, -90, 60, 4000), TombVolley.Aim(11, 0, 2, 9, 1200), TombVolley.Aim(11, 1, 1, 0, 600)),
+                        new TombPhase(0.15, TombVolley.Ring(0, 6, -90, 60, 4000), TombVolley.Aim(11, 2, 4, 25, 1200), TombVolley.Aim(11, 3, 1, 0, 600))),
                     new State("Normal",
                     new Prioritize(
                         new Follow(0.3, 5, 3),
                         new Wander(0.3)
                     ),
                     new Spawn("Yellow Swarm Minions", 8, 1),
-                    new Shoot(8, count: 1, projectileIndex: 0, coolDown: 1400),
-                    new Shoot(8, count: 1, projectileIndex: 1, coolDown: 1700),
-                    new Shoot(12, count: 1, projectileIndex: 2, coolDown: 2000),
-                    new Shoot(12, count: 1, projectileIndex: 3, coolDown: 2100),
                     new EntityNotExistsTransition("Yellow Swarm Minions", 10, "Respawn")
                 ),
                 new State("Respawn",
@@ -432,21 +460,21 @@ namespace wServer.logic
                         new Protect(0.6, "Yellow Swarm Masters"),
                         new Wander(0.3)
                     ),
-                    new Shoot(2.5, count: 1, projectileIndex: 0, coolDown: 1400)
+                    new TombGuard(TombVolley.Aim(8.6, 0, 1, 0, 1200))
                 )
             )
             .Init("Red Swarm Masters",
                 new State(
+                    new TombGuard(
+                        new TombPhase(1, TombVolley.Ring(0, 6, -90, 60, 4000), TombVolley.Aim(10, 0, 4, 25, 800), TombVolley.Aim(10, 1, 1, 0, 800)),
+                        new TombPhase(0.6, TombVolley.Ring(0, 6, -90, 60, 4000), TombVolley.Aim(10, 0, 4, 25, 800), TombVolley.Aim(10, 1, 1, 0, 800)),
+                        new TombPhase(0.15, TombVolley.Ring(0, 6, -90, 60, 4000), TombVolley.Aim(10, 2, 4, 25, 800), TombVolley.Aim(10, 3, 1, 0, 800))),
                     new State("Normal",
                     new Prioritize(
                         new Follow(0.3, 5, 3),
                         new Wander(0.3)
                     ),
                     new Spawn("Red Swarm Minions", 8, 1),
-                    new Shoot(10, count: 1, projectileIndex: 0, coolDown: 1400),
-                    new Shoot(14, count: 1, projectileIndex: 1, coolDown: 1700),
-                    new Shoot(10, count: 1, projectileIndex: 2, coolDown: 2000),
-                    new Shoot(14, count: 1, projectileIndex: 3, coolDown: 2100),
                     new EntityNotExistsTransition("Red Swarm Minions", 10, "Respawn")
                 ),
                 new State("Respawn",
@@ -461,11 +489,12 @@ namespace wServer.logic
                         new Protect(0.6, "Red Swarm Masters"),
                         new Wander(0.3)
                     ),
-                    new Shoot(2.4, count: 1, projectileIndex: 0, coolDown: 1400)
+                    new TombGuard(TombVolley.Aim(9, 0, 2, 10, 800))
                 )
             )
             .Init("Jackal Lord",
                 new State(
+                    new TombGuard(TombVolley.Ring(0, 6, -90, 60, 4000), TombVolley.Aim(9, 0, 2, 10, 1000)),
                     new State("Normal",
                     new Prioritize(
                         new Follow(0.7, 7, 1),
@@ -474,7 +503,6 @@ namespace wServer.logic
                     new Spawn("Jackal Assassin", 1, 1),
                     new Spawn("Jackal Veteran", 1, 1),
                     new Spawn("Jackal Warrior", 1, 1),
-                    new Shoot(8, count: 1, coolDown: 1400),
                     new EntityNotExistsTransition("Jackal Assassin", 10, "Respawn Ass"),
                     new EntityNotExistsTransition("Jackal Veteran", 10, "Respawn Vet"),
                     new EntityNotExistsTransition("Jackal Warrior", 10, "Respawn Warr")
@@ -499,7 +527,7 @@ namespace wServer.logic
                         new Follow(0.7, 7, 1),
                         new Wander(0.3)
                     ),
-                    new Shoot(8, count: 1, coolDown: 1400)
+                    new TombGuard(TombVolley.Aim(7.8, 0, 2, 9, 800))
                 )
             )
             .Init("Jackal Veteran",
@@ -508,7 +536,7 @@ namespace wServer.logic
                         new Follow(0.7, 7, 1),
                         new Wander(0.3)
                     ),
-                    new Shoot(6.4, count: 1, coolDown: 1400)
+                    new TombGuard(TombVolley.Aim(6, 0, 1, 0, 1000))
                 )
             )
             .Init("Jackal Warrior",
@@ -517,7 +545,7 @@ namespace wServer.logic
                         new Follow(0.7, 7, 1),
                         new Wander(0.3)
                     ),
-                    new Shoot(4.8, count: 1, coolDown: 1400)
+                    new TombGuard(TombVolley.Aim(8, 0, 2, 5, 1000))
                 )
             )
             .Init("Tomb Support",
@@ -679,6 +707,11 @@ namespace wServer.logic
                 )
             ;
 
+        private static ILootDef JarPotion()
+        {
+            return new OneOfLoot(1, Enumerable.Repeat("Magic Potion", 7).Concat(new[] { "Health Potion" }).ToArray());
+        }
+
         private static State TombPriest(double orbit, bool priestess)
         {
             return new State(
@@ -717,10 +750,10 @@ namespace wServer.logic
                     new TimedTransition(TombPriests.BurstAt, "Burst")
                 ),
                 new State("Burst",
-                    new TombPriestBurst()
+                    new TombPriestBurst(priestess)
                 )
             );
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

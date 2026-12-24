@@ -1,15 +1,13 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using wServer.networking;
 using wServer.networking.svrPackets;
 using wServer.realm.entities;
-using wServer.realm.terrain;
 using db;
 
 namespace wServer.realm.worlds
 {
-    public class CursedLibrary : World
+    public class CursedLibrary : DungeonWorld
     {
         private readonly int mapSeed;
 
@@ -53,7 +51,7 @@ namespace wServer.realm.worlds
             CursedLibraryMapGenerator.Summary summary;
             var map = CursedLibraryMapGenerator.Generate(mapSeed, out summary);
             Layout = summary;
-            FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
+            FromGenerated(map);
 
             foreach (var e in Enemies.Values)
             {
@@ -66,19 +64,6 @@ namespace wServer.realm.worlds
             corruptEye = Add("Library RealmEye Corrupt", summary.EyeX + 0.5f, summary.EyeY + 0.5f);
             foreach (var s in StaticObjects.Values)
                 if ((s as Portal)?.Descriptor.ObjectId == "Portal of Cowardice") cowardice = s;
-        }
-
-        private Entity Add(string name, float x, float y)
-        {
-            Entity e = Entity.Resolve(Manager, name);
-            e.Move(x, y);
-            EnterWorld(e);
-            return e;
-        }
-
-        public override World GetInstance(Client Client)
-        {
-            return Manager.AddWorld(new CursedLibrary());
         }
 
         public override void Tick(RealmTime time)
@@ -225,22 +210,11 @@ namespace wServer.realm.worlds
             tomeMs += time.thisTickTimes;
         }
 
-        internal double TomeDistance
-        {
-            get
-            {
-                if (tome == null || tome.Owner != this || tomeMs < 0) return -1;
-                return Math.Sqrt((tome.X - tomeX) * (tome.X - tomeX) + (tome.Y - tomeY) * (tome.Y - tomeY));
-            }
-        }
-
         private enum Talk { None, Greeting, Listening, Confirming, Telling, Done }
 
         private Talk eyeState = Talk.None;
         private RealmEyeLore.Topic topic;
         private int hintsSaid;
-        internal string LastTopic { get { return topic == null ? null : topic.Name; } }
-
         private void Ask()
         {
             if (eye == null || eye.Owner != this) return;
@@ -340,4 +314,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

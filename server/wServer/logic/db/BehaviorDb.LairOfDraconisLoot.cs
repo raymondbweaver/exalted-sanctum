@@ -66,6 +66,7 @@ namespace wServer.logic
                     new ItemLoot("Blueprint_127", 0.005),
                     new ItemLoot("Midnight Star", 0.005),
                     new ItemLoot("Vision of Draconis", 0.005),
+                    new ItemLoot("Draconic Insignia", 0.005),
                     new ItemLoot("Wine Cellar Incantation", 0.01),
                     new TierLoot(10, ItemType.Weapon, 0.1),
                     new TierLoot(11, ItemType.Weapon, 0.05),
@@ -83,4 +84,4 @@ namespace wServer.logic
         };
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

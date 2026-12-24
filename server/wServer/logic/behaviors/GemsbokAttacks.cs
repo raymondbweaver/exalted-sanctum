@@ -44,7 +44,7 @@ namespace wServer.logic.behaviors
         public static int Kind(Entity e)
         {
             string id = e.ObjectDesc != null ? e.ObjectDesc.ObjectId : "";
-            return id.EndsWith("2") ? 2 : id.EndsWith("3") ? 3 : 1;
+            return id.EndsWith('2') ? 2 : id.EndsWith('3') ? 3 : 1;
         }
 
         public static void Fire(Entity host, RealmTime time, int id, double angleDeg, float x, float y)
@@ -142,18 +142,7 @@ namespace wServer.logic.behaviors
         {
             Tuple<State, wServer.logic.loot.Loot> def;
             if (!e.Manager.Behaviors.Definitions.TryGetValue(e.ObjectType, out def)) return null;
-            return Find(def.Item1, name);
-        }
-
-        private static State Find(State s, string name)
-        {
-            if (s.Name == name) return s;
-            foreach (var i in s.States)
-            {
-                var r = Find(i, name);
-                if (r != null) return r;
-            }
-            return null;
+            return def.Item1.Find(name);
         }
 
         public static void Switch(Entity e, string name, RealmTime time)
@@ -213,7 +202,7 @@ namespace wServer.logic.behaviors
         private readonly double[] centres;
         private readonly bool twoWay;
 
-        private class S { public int Ms; public List<Tuple<int, int, int>> Due = new List<Tuple<int, int, int>>(); public int Next; }
+        private sealed class S { public int Ms; public List<Tuple<int, int, int>> Due = new List<Tuple<int, int, int>>(); public int Next; }
 
         public GemChain(int[] ids, int count, double gap, int firstMs, int stepMs = 200, int periodMs = 0, int rounds = 1,
             bool twoWay = false, double startAngle = double.NaN, double turn = 0, double[] centres = null)
@@ -267,7 +256,7 @@ namespace wServer.logic.behaviors
         private readonly int firstMs, periodMs, count, flightMs;
         private readonly double radius;
 
-        private class S { public int Ms, Done; }
+        private sealed class S { public int Ms, Done; }
 
         public GemToss(string colours, int firstMs, int periodMs, int count, double radius = 3, int flightMs = 1600)
         {
@@ -331,7 +320,7 @@ namespace wServer.logic.behaviors
         private static readonly int[] Flight = { 1200, 1400, 1600, 1800 };
         private readonly int periodMs;
 
-        private class S { public int Ms, Volleys; }
+        private sealed class S { public int Ms, Volleys; }
 
         public GemCross(int periodMs = 2000) { this.periodMs = periodMs; }
 
@@ -423,7 +412,6 @@ namespace wServer.logic.behaviors
                     foreach (var e in near) if (e.Owner == w2) Vault.Switch(e, retire, t);
                 }));
         }
-
     }
 
     internal class ClearDecoys : Behavior
@@ -495,7 +483,7 @@ namespace wServer.logic.behaviors
 
     internal class SendCharges : Behavior
     {
-        private class S { public int Ms, Next, LastThrow = int.MinValue / 2; }
+        private sealed class S { public int Ms, Next, LastThrow = int.MinValue / 2; }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
@@ -562,7 +550,7 @@ namespace wServer.logic.behaviors
         private readonly int gemId, gemMs, gemFirstMs, spikeId, spikeMs, spikeFirstMs;
         private readonly bool spikeBoth, spikeBurst;
 
-        private class S { public double Angle, R; public int Ms, Gem, Spikes; }
+        private sealed class S { public double Angle, R; public int Ms, Gem, Spikes; }
 
         public ArtifactOrbit(double radius, double degPerSec, double approach, int gemId = -1, int gemFirstMs = 200, int gemMs = 200,
             double gemRel = 0, int spikeId = -1, int spikeMs = 0, int spikeFirstMs = 0, bool spikeBoth = false, bool spikeBurst = false)
@@ -637,7 +625,7 @@ namespace wServer.logic.behaviors
     {
         private readonly bool move;
 
-        private class S { public double Angle; public int Shot, Shots; }
+        private sealed class S { public double Angle; public int Shot, Shots; }
 
         public ArtifactCharge(bool move = true) { this.move = move; }
 
@@ -683,7 +671,7 @@ namespace wServer.logic.behaviors
         private static readonly int[] Swaps = { 2400, 3000, 3600, 4200, 4800, 5400, 5800, 6200, 6600, 7000, 7400, 7600, 7800, 8000, 8200 };
         private const int FlashMs = 8240, OpenMs = 8440;
 
-        private class S
+        private sealed class S
         {
             public int Ms = -1, Right, Next;
             public bool Flashed, Opened;
@@ -793,4 +781,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object st) { }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

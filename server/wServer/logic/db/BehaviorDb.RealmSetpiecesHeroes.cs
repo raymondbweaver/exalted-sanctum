@@ -386,7 +386,8 @@ namespace wServer.logic
                             new ShootTurning(14, 2, 9, 0, startAngle: 265.5, turn: 45, coolDown: 2000),
                             new Shoot(10, 3, 40, 1, coolDown: 2800),
                             new Shoot(10, 2, 40, 1, coolDown: 2800, coolDownOffset: 1400),
-                            new HpLessTransition(0.25, "Barrage")
+                            new HpLessTransition(0.25, "Barrage"),
+                            new EntitiesNotExistsTransition(30, "Barrage", "Insurgent Rebel Sniper", "Insurgent Rebel Mechanic", "Insurgent Rebel Brawler")
                             )
                         ),
                     new State("Barrage",
@@ -722,4 +723,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

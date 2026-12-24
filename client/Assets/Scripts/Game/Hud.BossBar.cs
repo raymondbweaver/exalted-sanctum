@@ -69,7 +69,7 @@ namespace ExaltedSanctum.Game
             }
         }
 
-        internal static bool BossShielded(WorldObject boss) { return (Stat(boss, StatsType.Effects) & (FxInvincible | FxInvulnerable)) != 0; }
+        internal static bool BossShielded(WorldObject boss) { return boss.Info != null && boss.Info.Invincible || (Stat(boss, StatsType.Effects) & (FxInvincible | FxInvulnerable)) != 0; }
 
         private void StepBossBar(QuestBar q, int hp, int max)
         {
@@ -205,4 +205,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

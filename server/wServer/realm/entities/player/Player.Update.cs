@@ -16,7 +16,8 @@ namespace wServer.realm.entities
 
         HashSet<Entity> clientEntities = new HashSet<Entity>();
         internal bool HasOnClient(Entity e) { return clientEntities.Contains(e); }
-        HashSet<IntPoint> clientStatic = new HashSet<IntPoint>(new IntPointComparer());
+        struct SentStatic { public int ObjId; public ushort ObjType; public string Name; }
+        readonly Dictionary<IntPoint, SentStatic> clientStatic = new Dictionary<IntPoint, SentStatic>(new IntPointComparer());
         List<IntPoint> SightTiles = new List<IntPoint>();
 
         bool sightIsCircle = true;
@@ -93,6 +94,7 @@ namespace wServer.realm.entities
                 playerDropped = false;
                 foreach (var i in w.Players)
                 {
+                    if (HiddenFrom(i.Value)) continue;
                     if (clientEntities.Add(i.Value))
                         into.Add(i.Value);
                 }
@@ -136,11 +138,13 @@ namespace wServer.realm.entities
             else into.Add(i);
         }
 
+        bool HiddenFrom(Entity e) { var p = e as Player; return p != null && p.isNotVisible && p != this; }
+
         private static int addedAndRemovedSaid;
 
         bool DroppedAtOnce(Entity e)
         {
-            if (e.Owner == null) return true;
+            if (e.Owner == null || HiddenFrom(e)) return true;
             if (e is Player || e == questEntity || Owner.SeenEverywhere.Contains(e)) return false;
             var st = e as StaticObject;
             if (st != null && st.Static) return PastSightCircle((int)e.X, (int)e.Y);
@@ -157,23 +161,18 @@ namespace wServer.realm.entities
             foreach (Entity i in clientEntities)
             {
                 var player = i as Player;
-                if (player != null && (player.isNotVisible && i != this))
+                if (player != null)
                 {
-                    Drop(i.Id);
+                    if (player.Owner == null || player.isNotVisible && player != this) Drop(player.Id);
+                    continue;
                 }
-            }
-            foreach (Entity i in clientEntities)
-            {
-                if (i is Player && i.Owner != null) continue;
-                bool isStatic = i is StaticObject && (i as StaticObject).Static;
+                var st = i as StaticObject;
+                bool isStatic = st != null && st.Static;
                 if (isStatic && i != questEntity && !Owner.SeenEverywhere.Contains(i) && PastSightCircle((int)i.X, (int)i.Y))
                     Drop(i.Id);
                 else if (!isStatic && i != questEntity && LeftSight(i) && !SeesFromAfar(i) && !Owner.SeenEverywhere.Contains(i) && !KeptForShot(i))
                     Drop(i.Id);
                 else if (i.Owner == null)
-                    Drop(i.Id);
-                if (!(i is Player)) continue;
-                if ((i as Player).isNotVisible && i != this)
                     Drop(i.Id);
             }
         }
@@ -189,7 +188,7 @@ namespace wServer.realm.entities
                     continue;
 
                 var tile = Owner.Map[x, y];
-                if (tile.ObjId != 0 && tile.ObjType != 0 && clientStatic.Add(new IntPoint(x, y)))
+                if (tile.ObjId != 0 && tile.ObjType != 0 && clientStatic.TryAdd(i, new SentStatic { ObjId = tile.ObjId, ObjType = tile.ObjType, Name = tile.Name }))
                     ret.Add(tile.ToDef(x, y));
             }
         }
@@ -200,23 +199,25 @@ namespace wServer.realm.entities
             return dx * dx + dy * dy > Radius * Radius;
         }
 
-        void GetRemovedStatics(List<IntPoint> ret)
+        void GetRemovedStatics(List<IntPoint> left, List<int> changed)
         {
-            foreach (var i in clientStatic)
+            removedSquares.Clear();
+            foreach (var kv in clientStatic)
             {
-                var dx = i.X;
-                var dy = i.Y;
+                var i = kv.Key;
+                var was = kv.Value;
                 var tile = Owner.Map[i.X, i.Y];
-                if (tile.ObjType == 0)
-                {
-                    int objId = Owner.Map[i.X, i.Y].ObjId;
-                    if (objId != 0)
-                        ret.Add(i);
-                }
-                else if (!Owner.KeepSentWalls && PastSightCircle(dx, dy) && tile.ObjId != 0)
-                    ret.Add(i);
+                if (!Owner.KeepSentWalls && PastSightCircle(i.X, i.Y)) left.Add(i);
+                else if (tile.ObjType != was.ObjType || tile.ObjId != was.ObjId || tile.Name != was.Name) changed.Add(was.ObjId);
+                else continue;
+                removedSquares.Add(i);
             }
+            leftIds.Clear();
+            foreach (var i in left) leftIds.Add(clientStatic[i].ObjId);
+            foreach (var i in removedSquares) clientStatic.Remove(i);
         }
+        readonly List<IntPoint> removedSquares = new List<IntPoint>();
+        readonly List<int> leftIds = new List<int>(), changedStatics = new List<int>();
 
         int lastScanX = -1, lastScanY = -1, mapScanDelay, lastScanVersion = -1;
         terrain.Wmap scannedMap; int scannedVersion, scannedRadius, scannedX, scannedY; SentTiles scannedTiles;
@@ -350,15 +351,26 @@ namespace wServer.realm.entities
             t1 = System.Diagnostics.Stopwatch.GetTimestamp(); TickProfile.UpdRemoved += t1 - t0; t0 = t1; TickProfile.AllocStage(3);
             var newStatics = newStaticsList;
             newStatics.Clear();
-            if (scanMap) GetNewStatics(SightTiles, newStatics);
             var removeStatics = removeStaticsList;
             removeStatics.Clear();
-            if (scanMap) GetRemovedStatics(removeStatics);
+            changedStatics.Clear();
+            if (scanMap)
+            {
+                GetRemovedStatics(removeStatics, changedStatics);
+                GetNewStatics(SightTiles, newStatics);
+            }
             int removedStatics = removeStatics.Count;
             enteredOnly = false;
 
             t1 = System.Diagnostics.Stopwatch.GetTimestamp(); TickProfile.UpdStatics += t1 - t0; t0 = t1; TickProfile.AllocStage(4);
             long pa0 = TickJitter.Allocated();
+            if (changedStatics.Count > 0)
+                client.SendPacket(new UpdatePacket
+                {
+                    Tiles = new UpdatePacket.TileData[0],
+                    NewObjects = new ObjectDef[0],
+                    RemovedObjectIds = changedStatics.ToArray()
+                });
             if (sendEntities.Count > 0 || list.Count > 0 || dropList.Count > 0 || newStatics.Count > 0 || removedStatics > 0)
             {
                 var objects = new ObjectDef[sendEntities.Count + newStatics.Count];
@@ -368,11 +380,7 @@ namespace wServer.realm.entities
                 var removed = new int[dropList.Count + removedStatics];
                 dropList.CopyTo(removed);
                 for (int r = 0; r < removedStatics; r++)
-                {
-                    var i = removeStatics[r];
-                    removed[dropList.Count + r] = Owner.Map[i.X, i.Y].ObjId;
-                    clientStatic.Remove(i);
-                }
+                    removed[dropList.Count + r] = leftIds[r];
                 client.SendPacket(new UpdatePacket()
                 {
                     Tiles = list.ToArray(),
@@ -398,7 +406,7 @@ namespace wServer.realm.entities
 
         internal StatRecord NewRecord()
         {
-            return freeRecords.Count > 0 ? freeRecords.Pop() : new StatRecord();
+            return freeRecords.Count > 0 ? freeRecords.Pop() : StatRecord.Rent();
         }
 
         void ForgetRecord(Entity e)
@@ -420,6 +428,11 @@ namespace wServer.realm.entities
         {
             clientEntities.Clear();
             clientStatic.Clear();
+            if (LogicTicker.IsLogicThread)
+            {
+                foreach (var rec in oldStats.Values) StatRecord.Return(rec, false);
+                foreach (var rec in freeRecords) StatRecord.Return(rec, true);
+            }
             oldStats.Clear();
             shotKept.Clear();
             freeRecords.Clear();
@@ -517,4 +530,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -6,6 +6,8 @@ namespace server.map
     [HttpUrlRequest("/map/delete")]
     internal class delete : RequestHandler
     {
+        protected override bool PostOnly => true;
+
         protected override void HandleRequest()
         {
             Account acc;
@@ -27,4 +29,4 @@ namespace server.map
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -1,13 +1,10 @@
 using System;
-using System.IO;
 using wServer.logic.behaviors;
-using wServer.networking;
 using wServer.realm.entities;
-using wServer.realm.terrain;
 
 namespace wServer.realm.worlds
 {
-    public class CultistHideout : World
+    public class CultistHideout : DungeonWorld
     {
         private readonly int mapSeed;
 
@@ -40,7 +37,7 @@ namespace wServer.realm.worlds
             CultistHideoutMapGenerator.Summary summary;
             var map = CultistHideoutMapGenerator.Generate(mapSeed, out summary);
             Layout = summary;
-            FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
+            FromGenerated(map);
             foreach (object[] piece in BossRoom)
             {
                 var e = Entity.Resolve(Manager, (string)piece[0]);
@@ -58,11 +55,6 @@ namespace wServer.realm.worlds
                 if (e.ObjectDesc != null && e.ObjectDesc.ObjectId != Cult.Controller && e.ObjectDesc.ObjectId != Cult.Portrait) n++;
             return n;
         }
-
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new CultistHideout());
-        }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

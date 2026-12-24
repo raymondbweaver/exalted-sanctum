@@ -507,21 +507,10 @@ namespace wServer.logic.behaviors
         private static void Near(Entity planet, RealmTime time)
         {
             State root = planet.Manager.Behaviors.Definitions[planet.ObjectType].Item1;
-            State near = Find(root, "Near");
+            State near = root.Find("Near");
             if (near == null || planet.CurrentState == null || planet.CurrentState.Is(near)) return;
             planet.ExitState(time);
             planet.SwitchTo(near);
-        }
-
-        private static State Find(State state, string name)
-        {
-            if (state.Name == name) return state;
-            foreach (State s in state.States)
-            {
-                State found = Find(s, name);
-                if (found != null) return found;
-            }
-            return null;
         }
 
         private static void Bombs(Entity host, Fight f, int dt)
@@ -653,4 +642,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

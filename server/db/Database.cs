@@ -5,7 +5,6 @@ using System.Xml.Linq;
 using log4net;
 using MySqlConnector;
 using System.Data;
-using System.Threading.Tasks;
 
 namespace db
 {
@@ -85,12 +84,14 @@ namespace db
             if (disposed) return;
             disposed = true;
             try { con.Dispose(); }
-            catch (Exception e) { log.Warn("closing a database connection failed: " + e.Message); }
+            catch (Exception e) { log.WarnFormat("closing a database connection failed: {0}", e.Message); }
         }
 
         public MySqlCommand CreateQuery()
         {
-            return con.CreateCommand();
+            var cmd = con.CreateCommand();
+            if (together != null) cmd.Transaction = together;
+            return cmd;
         }
 
         public MySqlTransaction BeginTransaction()
@@ -103,7 +104,7 @@ namespace db
             return (int)(dateTime - new DateTime(1970, 1, 1).ToLocalTime()).TotalSeconds;
         }
 
-        public List<NewsItem> GetNews(XmlData dat, Account acc)
+        public List<NewsItem> GetNews()
         {
             List<NewsItem> ret = new List<NewsItem>();
             var cmd = CreateQuery();
@@ -121,7 +122,7 @@ namespace db
                     });
             }
             ret.Sort((a, b) => -Comparer<int>.Default.Compare(a.Date, b.Date));
-            return ret.Take(20).ToList();
+            return ret;
         }
 
         public static Account CreateGuestAccount(string uuid)
@@ -342,46 +343,12 @@ namespace db
 
         public int UpdateCredit(Account acc, int amount)
         {
-            int ret = 0;
-            if (amount > 0)
-                using (var cmd = CreateQuery())
-                {
-                    cmd.CommandText = "UPDATE stats SET totalCredits = totalCredits + @amount WHERE accId=@accId;";
-                    cmd.Parameters.AddWithValue("@accId", acc.AccountId);
-                    cmd.Parameters.AddWithValue("@amount", amount);
-                    cmd.ExecuteNonQuery();
-                }
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = @"UPDATE stats SET credits = credits + (@amount) WHERE accId=@accId;
-SELECT credits FROM stats WHERE accId=@accId;";
-                cmd.Parameters.AddWithValue("@accId", acc.AccountId);
-                cmd.Parameters.AddWithValue("@amount", amount);
-                ret = (int)cmd.ExecuteScalar();
-            }
-            return ret;
+            return AddToStat(acc, "credits", "totalCredits", amount);
         }
 
         public int UpdateFame(Account acc, int amount)
         {
-            int ret = 0;
-            if (amount > 0)
-                using (var cmd = CreateQuery())
-                {
-                    cmd.CommandText = "UPDATE stats SET totalFame = totalFame + @amount WHERE accId=@accId;";
-                    cmd.Parameters.AddWithValue("@accId", acc.AccountId);
-                    cmd.Parameters.AddWithValue("@amount", amount);
-                    cmd.ExecuteNonQuery();
-                }
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = @"UPDATE stats SET fame = fame + (@amount) WHERE accId=@accId;
-SELECT fame FROM stats WHERE accId=@accId;";
-                cmd.Parameters.AddWithValue("@accId", acc.AccountId);
-                cmd.Parameters.AddWithValue("@amount", amount);
-                ret = (int)cmd.ExecuteScalar();
-            }
-            return ret;
+            return AddToStat(acc, "fame", "totalFame", amount);
         }
 
         public int TrySpend(Account acc, bool fame, int price)
@@ -404,24 +371,7 @@ SELECT fame FROM stats WHERE accId=@accId;";
 
         public int UpdateKeys(Account acc, int amount)
         {
-            int ret = 0;
-            if (amount > 0)
-                using (var cmd = CreateQuery())
-                {
-                    cmd.CommandText = "UPDATE stats SET totalSouls = totalSouls + @amount WHERE accId=@accId;";
-                    cmd.Parameters.AddWithValue("@accId", acc.AccountId);
-                    cmd.Parameters.AddWithValue("@amount", amount);
-                    cmd.ExecuteNonQuery();
-                }
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = @"UPDATE stats SET souls = souls + (@amount) WHERE accId=@accId;
-SELECT souls FROM stats WHERE accId=@accId;";
-                cmd.Parameters.AddWithValue("@accId", acc.AccountId);
-                cmd.Parameters.AddWithValue("@amount", amount);
-                ret = (int)cmd.ExecuteScalar();
-            }
-            return ret;
+            return AddToStat(acc, "souls", "totalSouls", amount);
         }
 
         public int SetRank(string name, int rank)
@@ -437,24 +387,12 @@ SELECT souls FROM stats WHERE accId=@accId;";
 
         public void SetAccountLevel(int accId, int level)
         {
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "UPDATE accounts SET accountLevel = @level WHERE id=@id;";
-                cmd.Parameters.AddWithValue("@id", accId);
-                cmd.Parameters.AddWithValue("@level", level);
-                cmd.ExecuteNonQuery();
-            }
+            WriteColumn(accId, "accountLevel", level);
         }
 
         public void SetAccountXp(int accId, long alxp)
         {
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "UPDATE accounts SET alxp = @alxp WHERE id=@id;";
-                cmd.Parameters.AddWithValue("@id", accId);
-                cmd.Parameters.AddWithValue("@alxp", alxp);
-                cmd.ExecuteNonQuery();
-            }
+            WriteColumn(accId, "alxp", alxp);
         }
 
         public void RaiseTutorialStage(int accId, int stage)
@@ -508,9 +446,8 @@ SELECT souls FROM stats WHERE accId=@accId;";
             }
         }
 
-        public int UpdateTag(Account acc, string tag)
+        public void UpdateTag(Account acc, string tag)
         {
-            int ret = 0;
             if (tag != "")
                 using (var cmd = CreateQuery())
                 {
@@ -519,81 +456,33 @@ SELECT souls FROM stats WHERE accId=@accId;";
                     cmd.Parameters.AddWithValue("@tag", tag);
                     cmd.ExecuteNonQuery();
                 }
-            return ret;
         }
 
         public void ReadOwnedSkins(Account acc)
         {
-            try
-            {
-                using (var cmd = CreateQuery())
-                {
-                    cmd.CommandText = "SELECT ownedSkins FROM accounts WHERE id=@accId;";
-                    cmd.Parameters.AddWithValue("@accId", acc.AccountId);
-                    acc._OwnedSkins = (cmd.ExecuteScalar() as string) ?? "";
-                }
-            }
-            catch (MySqlException) { acc._OwnedSkins = ""; }
+            acc._OwnedSkins = ReadTextOrEmpty(acc.AccountId, "ownedSkins");
         }
 
         public bool AddOwnedSkin(int accId, int skin)
         {
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "SELECT ownedSkins FROM accounts WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
-                var owned = new List<string>(((cmd.ExecuteScalar() as string) ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
-                if (owned.Contains(skin.ToString())) return false;
-                owned.Add(skin.ToString());
-                cmd.CommandText = "UPDATE accounts SET ownedSkins=@skins WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@skins", string.Join(",", owned));
-                return cmd.ExecuteNonQuery() > 0;
-            }
+            return AddToList(accId, "ownedSkins", skin);
         }
 
         public HashSet<int> ReadOwnedEntrances(int accId)
         {
-            try
-            {
-                using (var cmd = CreateQuery())
-                {
-                    cmd.CommandText = "SELECT ownedEntrances FROM accounts WHERE id=@accId;";
-                    cmd.Parameters.AddWithValue("@accId", accId);
-                    return ExaltedSanctum.Protocol.EntranceRules.ParseOwned(cmd.ExecuteScalar() as string);
-                }
-            }
-            catch (MySqlException) { return new HashSet<int>(); }
+            return ExaltedSanctum.Protocol.EntranceRules.ParseOwned(ReadTextOrEmpty(accId, "ownedEntrances"));
         }
 
         public HashSet<int> AddOwnedEntrance(int accId, int type)
         {
             var owned = ReadOwnedEntrances(accId);
-            if (!owned.Add(type)) return owned;
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "UPDATE accounts SET ownedEntrances=@list WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
-                cmd.Parameters.AddWithValue("@list", ExaltedSanctum.Protocol.EntranceRules.JoinOwned(owned));
-                cmd.ExecuteNonQuery();
-            }
+            if (owned.Add(type)) WriteColumn(accId, "ownedEntrances", ExaltedSanctum.Protocol.EntranceRules.JoinOwned(owned));
             return owned;
         }
 
         public HashSet<int> ReadOwnedEmotes(int accId)
         {
-            try
-            {
-                using (var cmd = CreateQuery())
-                {
-                    cmd.CommandText = "SELECT ownedEmotes FROM accounts WHERE id=@accId;";
-                    cmd.Parameters.AddWithValue("@accId", accId);
-                    var owned = new HashSet<int>();
-                    foreach (var part in ((cmd.ExecuteScalar() as string) ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
-                    { int t; if (int.TryParse(part, out t)) owned.Add(t); }
-                    return owned;
-                }
-            }
-            catch (MySqlException) { return new HashSet<int>(); }
+            return IntSet(ReadTextOrEmpty(accId, "ownedEmotes"));
         }
 
         public HashSet<int> AddOwnedEmotes(int accId, IEnumerable<int> types)
@@ -601,40 +490,18 @@ SELECT souls FROM stats WHERE accId=@accId;";
             var owned = ReadOwnedEmotes(accId);
             bool changed = false;
             foreach (int t in types) if (t > 0 && owned.Add(t)) changed = true;
-            if (!changed) return owned;
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "UPDATE accounts SET ownedEmotes=@emotes WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
-                cmd.Parameters.AddWithValue("@emotes", string.Join(",", owned.OrderBy(t => t)));
-                cmd.ExecuteNonQuery();
-            }
+            if (changed) WriteColumn(accId, "ownedEmotes", string.Join(",", owned.OrderBy(t => t)));
             return owned;
         }
 
         public string ReadEmotePresets(int accId)
         {
-            try
-            {
-                using (var cmd = CreateQuery())
-                {
-                    cmd.CommandText = "SELECT emotePresets FROM accounts WHERE id=@accId;";
-                    cmd.Parameters.AddWithValue("@accId", accId);
-                    return (cmd.ExecuteScalar() as string) ?? "";
-                }
-            }
-            catch (MySqlException) { return ""; }
+            return ReadTextOrEmpty(accId, "emotePresets");
         }
 
         public void WriteEmotePresets(int accId, string text)
         {
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "UPDATE accounts SET emotePresets=@presets WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
-                cmd.Parameters.AddWithValue("@presets", text ?? "");
-                cmd.ExecuteNonQuery();
-            }
+            WriteColumn(accId, "emotePresets", text ?? "");
         }
 
         public void SetCharacterEntrance(int accId, int charId, int type)
@@ -658,12 +525,7 @@ SELECT souls FROM stats WHERE accId=@accId;";
 
         public HashSet<int> ReadOwnedDyes(int accId)
         {
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "SELECT ownedDyes FROM accounts WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
-                return ExaltedSanctum.Protocol.DyeRules.ParseOwned(cmd.ExecuteScalar() as string);
-            }
+            return ExaltedSanctum.Protocol.DyeRules.ParseOwned(ReadColumn(accId, "ownedDyes") as string);
         }
 
         public HashSet<int> AddOwnedDyes(int accId, IEnumerable<int> types)
@@ -673,13 +535,8 @@ SELECT souls FROM stats WHERE accId=@accId;";
             bool changed = false;
             foreach (int t in want) if (owned.Add(t)) changed = true;
             if (!changed) return owned;
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "UPDATE accounts SET ownedDyes=@dyes WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
-                cmd.Parameters.AddWithValue("@dyes", string.Join(",", owned.OrderBy(t => t)));
-                if (cmd.ExecuteNonQuery() == 0) throw new InvalidOperationException("accounts.ownedDyes: no row for account " + accId);
-            }
+            if (WriteColumn(accId, "ownedDyes", string.Join(",", owned.OrderBy(t => t))) == 0)
+                throw new InvalidOperationException("accounts.ownedDyes: no row for account " + accId);
             var after = ReadOwnedDyes(accId);
             if (!want.All(after.Contains)) throw new InvalidOperationException("accounts.ownedDyes of account " + accId + " lacks " + string.Join(",", want.Where(t => !after.Contains(t))) + " after the write");
             return after;
@@ -708,36 +565,42 @@ SELECT souls FROM stats WHERE accId=@accId;";
             {
                 using (var cmd = CreateQuery())
                 {
-                    cmd.CommandText = "SELECT ownedPetSkins, ownedEmotes, emotePresets, accelerators, graveTheme, ownedTitles, titleA, titleB, " +
-                        "ownedGraves, favouriteTitles, graveChoice FROM accounts WHERE id=@accId;";
+                    cmd.CommandText = "SELECT ownedPetSkins, ownedEmotes, emotePresets, accelerators, " + WardrobeTabColumns + " FROM accounts WHERE id=@accId;";
                     cmd.Parameters.AddWithValue("@accId", accId);
                     using (var rdr = cmd.ExecuteReader())
                     {
                         if (!rdr.Read()) return null;
                         Func<int, string> text = i => rdr.IsDBNull(i) ? "" : rdr.GetString(i);
-                        var row = new AccountPreloadRow
+                        return new AccountPreloadRow
                         {
                             PetSkins = IntSet(text(0)),
                             Emotes = IntSet(text(1)),
                             EmotePresets = text(2),
                             Accelerators = text(3),
-                            WardrobeTabs = new WardrobeTabsRow
-                            {
-                                Theme = rdr.GetString(4),
-                                Owned = ExaltedSanctum.Protocol.WardrobeTabRules.ParseOwned(rdr.GetString(5)),
-                                TitleA = rdr.GetInt32(6),
-                                TitleB = rdr.GetInt32(7),
-                                Graves = ExaltedSanctum.Protocol.WardrobeTabRules.ParseOwned(rdr.GetString(8)),
-                                Favourites = ExaltedSanctum.Protocol.WardrobeTabRules.ParseOwned(rdr.GetString(9)),
-                            },
+                            WardrobeTabs = WardrobeTabsOf(rdr, 4),
                         };
-                        string choice = rdr.GetString(10);
-                        if (choice.Length > 0) row.WardrobeTabs.Choice = ExaltedSanctum.Protocol.WardrobeTabRules.ParseChoice(choice);
-                        return row;
                     }
                 }
             }
             catch (Exception) { return null; }
+        }
+
+        private const string WardrobeTabColumns = "graveTheme, ownedTitles, titleA, titleB, ownedGraves, favouriteTitles, graveChoice";
+
+        private static WardrobeTabsRow WardrobeTabsOf(MySqlDataReader rdr, int first)
+        {
+            var row = new WardrobeTabsRow
+            {
+                Theme = rdr.GetString(first),
+                Owned = ExaltedSanctum.Protocol.WardrobeTabRules.ParseOwned(rdr.GetString(first + 1)),
+                TitleA = rdr.GetInt32(first + 2),
+                TitleB = rdr.GetInt32(first + 3),
+                Graves = ExaltedSanctum.Protocol.WardrobeTabRules.ParseOwned(rdr.GetString(first + 4)),
+                Favourites = ExaltedSanctum.Protocol.WardrobeTabRules.ParseOwned(rdr.GetString(first + 5)),
+            };
+            string choice = rdr.GetString(first + 6);
+            if (choice.Length > 0) row.Choice = ExaltedSanctum.Protocol.WardrobeTabRules.ParseChoice(choice);
+            return row;
         }
 
         private static HashSet<int> IntSet(string list)
@@ -750,29 +613,18 @@ SELECT souls FROM stats WHERE accId=@accId;";
 
         public WardrobeTabsRow ReadWardrobeTabs(int accId)
         {
-            var row = new WardrobeTabsRow();
             try
             {
                 using (var cmd = CreateQuery())
                 {
-                    cmd.CommandText = "SELECT graveTheme, ownedTitles, titleA, titleB, ownedGraves, favouriteTitles, graveChoice FROM accounts WHERE id=@accId;";
+                    cmd.CommandText = "SELECT " + WardrobeTabColumns + " FROM accounts WHERE id=@accId;";
                     cmd.Parameters.AddWithValue("@accId", accId);
                     using (var rdr = cmd.ExecuteReader())
-                        if (rdr.Read())
-                        {
-                            row.Theme = rdr.GetString(0);
-                            row.Owned = ExaltedSanctum.Protocol.WardrobeTabRules.ParseOwned(rdr.GetString(1));
-                            row.TitleA = rdr.GetInt32(2);
-                            row.TitleB = rdr.GetInt32(3);
-                            row.Graves = ExaltedSanctum.Protocol.WardrobeTabRules.ParseOwned(rdr.GetString(4));
-                            row.Favourites = ExaltedSanctum.Protocol.WardrobeTabRules.ParseOwned(rdr.GetString(5));
-                            string choice = rdr.GetString(6);
-                            if (choice.Length > 0) row.Choice = ExaltedSanctum.Protocol.WardrobeTabRules.ParseChoice(choice);
-                        }
+                        if (rdr.Read()) return WardrobeTabsOf(rdr, 0);
                 }
             }
             catch (MySqlException) { }
-            return row;
+            return new WardrobeTabsRow();
         }
 
         public void SetGraveChoice(int accId, int[] choice)
@@ -811,74 +663,35 @@ SELECT souls FROM stats WHERE accId=@accId;";
             }
             var owned = ReadWardrobeTabs(accId).Owned;
             foreach (int t in types) if (t > 0) owned.Add(t);
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "UPDATE accounts SET ownedTitles=@titles WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
-                cmd.Parameters.AddWithValue("@titles", ExaltedSanctum.Protocol.WardrobeTabRules.Pack(owned));
-                cmd.ExecuteNonQuery();
-            }
+            WriteList(accId, "ownedTitles", owned);
             return accId;
         }
 
         public HashSet<string> ReadUnlockedBeacons(int accId)
         {
-            try
-            {
-                using (var cmd = CreateQuery())
-                {
-                    cmd.CommandText = "SELECT unlockedBeacons FROM accounts WHERE id=@accId;";
-                    cmd.Parameters.AddWithValue("@accId", accId);
-                    var list = cmd.ExecuteScalar() as string ?? "";
-                    return new HashSet<string>(list.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
-                }
-            }
-            catch (MySqlException) { return new HashSet<string>(); }
+            return new HashSet<string>(ReadTextOrEmpty(accId, "unlockedBeacons").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
         }
 
         public HashSet<string> AddUnlockedBeacon(int accId, string beacon)
         {
             var unlocked = ReadUnlockedBeacons(accId);
-            if (!unlocked.Add(beacon)) return unlocked;
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "UPDATE accounts SET unlockedBeacons=@beacons WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
-                cmd.Parameters.AddWithValue("@beacons", string.Join(",", unlocked.OrderBy(b => b, StringComparer.Ordinal)));
-                cmd.ExecuteNonQuery();
-            }
+            if (unlocked.Add(beacon)) WriteColumn(accId, "unlockedBeacons", string.Join(",", unlocked.OrderBy(b => b, StringComparer.Ordinal)));
             return unlocked;
         }
 
         public void ClearUnlockedBeacons(int accId)
         {
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "UPDATE accounts SET unlockedBeacons='' WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
-                cmd.ExecuteNonQuery();
-            }
+            WriteColumn(accId, "unlockedBeacons", "");
         }
 
         public List<ExaltedSanctum.Protocol.DyeRules.Preset> ReadDyePresets(int accId)
         {
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "SELECT dyePresets FROM accounts WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
-                return ExaltedSanctum.Protocol.DyeRules.ParsePresets(cmd.ExecuteScalar() as string);
-            }
+            return ExaltedSanctum.Protocol.DyeRules.ParsePresets(ReadColumn(accId, "dyePresets") as string);
         }
 
         public void WriteDyePresets(int accId, IEnumerable<ExaltedSanctum.Protocol.DyeRules.Preset> presets)
         {
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "UPDATE accounts SET dyePresets=@presets WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
-                cmd.Parameters.AddWithValue("@presets", ExaltedSanctum.Protocol.DyeRules.FormatPresets(presets));
-                cmd.ExecuteNonQuery();
-            }
+            WriteColumn(accId, "dyePresets", ExaltedSanctum.Protocol.DyeRules.FormatPresets(presets));
         }
 
         public void ReadStats(Account acc)
@@ -925,7 +738,6 @@ SELECT souls FROM stats WHERE accId=@accId;";
                     acc.Stats.BestCharFame = acc.Stats.ClassStates.Max(_ => _.BestFame);
                 acc.Vault = ReadVault(acc);
             }
-            return;
         }
 
         private bool HealStats(int accId)
@@ -968,7 +780,8 @@ SELECT souls FROM stats WHERE accId=@accId;";
             var ret = new VaultData { Chests = new List<VaultChest>() };
             using (var cmd = CreateQuery())
             {
-                cmd.CommandText = "SELECT chestId, items, itemDatas FROM vaults WHERE accId=@accId;";
+                cmd.CommandText = "SELECT v.chestId, IFNULL(w.items, v.items) AS items, IFNULL(w.itemDatas, v.itemDatas) AS itemDatas " +
+                    "FROM vaults v LEFT JOIN vaultwrites w ON w.accId=v.accId AND w.chestId=v.chestId WHERE v.accId=@accId ORDER BY v.chestId;";
                 cmd.Parameters.AddWithValue("@accId", acc.AccountId);
                 using (MySqlDataReader rdr = cmd.ExecuteReader())
                 {
@@ -987,16 +800,16 @@ SELECT souls FROM stats WHERE accId=@accId;";
 
         public void SaveChest(Account acc, VaultChest chest)
         {
+            chestsWritten = true;
             using (var cmd = CreateQuery())
             {
-                cmd.CommandText = "UPDATE vaults SET items=@items, itemDatas=@itemDatas WHERE accId=@accId AND chestId=@chestId;";
+                cmd.CommandText = "REPLACE INTO vaultwrites(accId, chestId, items, itemDatas) VALUES(@accId, @chestId, @items, @itemDatas);";
                 cmd.Parameters.AddWithValue("@accId", acc.AccountId);
                 cmd.Parameters.AddWithValue("@chestId", chest.ChestId);
                 cmd.Parameters.AddWithValue("@items", chest._Items);
                 cmd.Parameters.AddWithValue("@itemDatas", chest._Datas);
                 cmd.ExecuteNonQuery();
             }
-            return;
         }
 
         public const int PotionSlots = 256;
@@ -1276,12 +1089,7 @@ SELECT MAX(chestId) FROM vaults WHERE accId = @accId;UPDATE accounts SET vaultCo
 
         public void GetCharData(Account acc, Chars chrs)
         {
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "SELECT GREATEST((SELECT IFNULL(MAX(charId),0) FROM characters WHERE accId=@accId), (SELECT IFNULL(MAX(character_id),0) FROM character_deletions WHERE account_id=@accId), (SELECT IFNULL(MAX(chrId),0) FROM death WHERE accId=@accId)) + 1;";
-                cmd.Parameters.AddWithValue("@accId", acc.AccountId);
-                chrs.NextCharId = (int)(long)cmd.ExecuteScalar();
-            }
+            chrs.NextCharId = GetNextCharID(acc);
 
             using (var cmd = CreateQuery())
             {
@@ -1291,111 +1099,55 @@ SELECT MAX(chestId) FROM vaults WHERE accId = @accId;UPDATE accounts SET vaultCo
                 {
                     if (reader.Read()) { chrs.MaxNumChars = reader.GetInt32(0); chrs.ActiveCharacterId = reader.GetInt32(1); }
                 }
-                cmd.Dispose();
-                return;
             }
         }
 
         public int GetNextCharID(Account acc)
         {
-            var ret = 0;
             using (var cmd = CreateQuery())
             {
                 cmd.CommandText = "SELECT GREATEST((SELECT IFNULL(MAX(charId),0) FROM characters WHERE accId=@accId), (SELECT IFNULL(MAX(character_id),0) FROM character_deletions WHERE account_id=@accId), (SELECT IFNULL(MAX(chrId),0) FROM death WHERE accId=@accId)) + 1;";
                 cmd.Parameters.AddWithValue("@accId", acc.AccountId);
-                ret = (int)(long)cmd.ExecuteScalar();
+                return (int)(long)cmd.ExecuteScalar();
             }
-            return ret;
         }
 
         public bool AddLock(int accId, int lockId)
         {
-            var ret = false;
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "UPDATE accounts SET locked=@newlocked WHERE id=@accId";
-                var x = GetLockeds(accId);
-                x.Add(lockId);
-                cmd.Parameters.AddWithValue("@newlocked", Utils.GetCommaSepString(x.ToArray()));
-                cmd.Parameters.AddWithValue("@accId", accId);
-                if (cmd.ExecuteNonQuery() != 0)
-                    ret = true;
-            }
-            return ret;
+            var ids = GetLockeds(accId);
+            ids.Add(lockId);
+            return WriteColumn(accId, "locked", Utils.GetCommaSepString(ids.ToArray())) != 0;
         }
 
         public bool RemoveLock(int accId, int lockId)
         {
-            var ret = false;
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "UPDATE accounts SET locked=@newlocked WHERE id=@accId";
-                var x = GetLockeds(accId);
-                x.Remove(lockId);
-                cmd.Parameters.AddWithValue("@newlocked", Utils.GetCommaSepString(x.ToArray()));
-                cmd.Parameters.AddWithValue("@accId", accId);
-                if (cmd.ExecuteNonQuery() != 0)
-                    ret = true;
-            }
-            return ret;
+            var ids = GetLockeds(accId);
+            ids.Remove(lockId);
+            return WriteColumn(accId, "locked", Utils.GetCommaSepString(ids.ToArray())) != 0;
         }
 
         public bool AddIgnore(int accId, int ignoreId)
         {
-            var ret = false;
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "UPDATE accounts SET ignored=@newignored WHERE id=@accId";
-                var x = GetIgnoreds(accId);
-                x.Add(ignoreId);
-                cmd.Parameters.AddWithValue("@newignored", Utils.GetCommaSepString(x.ToArray()));
-                cmd.Parameters.AddWithValue("@accId", accId);
-                if (cmd.ExecuteNonQuery() != 0)
-                    ret = true;
-            }
-            return ret;
+            var ids = GetIgnoreds(accId);
+            ids.Add(ignoreId);
+            return WriteColumn(accId, "ignored", Utils.GetCommaSepString(ids.ToArray())) != 0;
         }
 
         public bool RemoveIgnore(int accId, int ignoreId)
         {
-            var ret = false;
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "UPDATE accounts SET ignored=@newignored WHERE id=@accId";
-                var x = GetIgnoreds(accId);
-                x.Remove(ignoreId);
-                cmd.Parameters.AddWithValue("@newignored", Utils.GetCommaSepString(x.ToArray()));
-                cmd.Parameters.AddWithValue("@accId", accId);
-                if (cmd.ExecuteNonQuery() != 0)
-                    ret = true;
-            }
-            return ret;
+            var ids = GetIgnoreds(accId);
+            ids.Remove(ignoreId);
+            return WriteColumn(accId, "ignored", Utils.GetCommaSepString(ids.ToArray())) != 0;
         }
 
         public List<int> GetLockeds(int accId)
         {
-            var ret = new List<int>();
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "SELECT locked FROM accounts WHERE id=@accId";
-                cmd.Parameters.AddWithValue("@accid", accId);
-                var result = cmd.ExecuteScalar().ToString();
-                if (result != null && result != "") ret = result.Split(',').Select(int.Parse).ToList();
-            }
-            return ret;
+            return ReadIdList(accId, "locked");
         }
 
         public List<int> GetIgnoreds(int accId)
         {
-            var ret = new List<int>();
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "SELECT ignored FROM accounts WHERE id=@accId";
-                cmd.Parameters.AddWithValue("@accid", accId);
-                var result = cmd.ExecuteScalar().ToString();
-                if (result != null && result != "") ret = result.Split(',').Select(int.Parse).ToList();
-            }
-            return ret;
+            return ReadIdList(accId, "ignored");
         }
 
         public void EnsureSchema()
@@ -1601,7 +1353,6 @@ SELECT MAX(chestId) FROM vaults WHERE accId = @accId;UPDATE accounts SET vaultCo
                             Killer = reader.GetString("killer"), Tex1 = reader.GetInt32("tex1"), Tex2 = reader.GetInt32("tex2"), Skin = reader.GetInt32("skin"), _Equipment = reader.GetString("items") });
             }
             LoadFollowingPets(acc, chrs);
-            return;
         }
 
         private void LoadFollowingPets(Account acc, Chars chrs)
@@ -1749,9 +1500,7 @@ SELECT MAX(chestId) FROM vaults WHERE accId = @accId;UPDATE accounts SET vaultCo
                         };
                         ret.FameStats = new FameStats();
                         if (!string.IsNullOrEmpty(ret.PCStats))
-                            ret.FameStats.Read(
-                                Zlib.Decompress(
-                                    Convert.FromBase64String(ret.PCStats.Replace('-', '+').Replace('_', '/'))));
+                            ret.FameStats.ReadText(ret.PCStats);
                     }
                 }
             }
@@ -1770,6 +1519,7 @@ SELECT MAX(chestId) FROM vaults WHERE accId = @accId;UPDATE accounts SET vaultCo
 
         private void SaveCharacter(MySqlTransaction tx, Account acc, Char chr)
         {
+            HoldAccount(tx, acc);
             MySqlCommand cmd = CreateQuery();
             cmd.Transaction = tx;
             cmd.CommandText = @"UPDATE characters SET 
@@ -1842,10 +1592,7 @@ WHERE accId=@accId AND charId=@charId;";
                         chr.FameStats.BeatBestLevel = 1;
                 }
             }
-            chr.PCStats =
-                Convert.ToBase64String(Zlib.Compress(chr.FameStats.Write()))
-                    .Replace('+', '-')
-                    .Replace('/', '_');
+            chr.PCStats = chr.FameStats.ToText();
             cmd.Parameters.AddWithValue("@fameStats", chr.PCStats);
             cmd.ExecuteNonQuery();
 
@@ -1883,10 +1630,7 @@ bestFame = GREATEST(bestFame, @bestFame);";
                 chr.FameStats.RealmBestFame = Convert.ToInt32(best.ExecuteScalar());
             }
             int finalFame = chr.FameStats.CalculateTotal(dat, chr, chr.CurrentFame);
-            chr.PCStats =
-                Convert.ToBase64String(Zlib.Compress(chr.FameStats.Write()))
-                    .Replace('+', '-')
-                    .Replace('/', '_');
+            chr.PCStats = chr.FameStats.ToText();
             var cmd = CreateQuery();
             cmd.Transaction = tx;
             cmd.CommandText = @"UPDATE characters SET
@@ -1955,7 +1699,7 @@ ON DUPLICATE KEY UPDATE name=VALUES(name), charType=VALUES(charType), level=VALU
                         Id = rdr.GetInt32("id"),
                         AccId = rdr.GetInt32("accId"),
 
-                        Mine = acc != null ? rdr.GetInt32("accId") == acc.AccountId : false,
+                        Mine = acc != null && rdr.GetInt32("accId") == acc.AccountId,
                         Status = rdr.GetInt32("status"),
 
                         _OfferItems = rdr.GetString("offerItems"),
@@ -1970,6 +1714,7 @@ ON DUPLICATE KEY UPDATE name=VALUES(name), charType=VALUES(charType), level=VALU
 
         private void SaveItems(MySqlTransaction tx, Account acc, Char chr)
         {
+            HoldAccount(tx, acc);
             using (var cmd = CreateQuery())
             {
                 cmd.Transaction = tx;
@@ -2133,30 +1878,37 @@ VALUES(@accId, 0, @offerItems, @offerData, @requestItems, @requestData);";
             if (acc == null) return false;
             string owner = LockOwner ?? "unknown";
             MySqlCommand cmd = CreateQuery();
-            cmd.CommandText = "UPDATE accounts SET accountInUse=1, lockOwner=@owner, lockHeartbeat=NOW() WHERE id=@accId AND " +
+            cmd.CommandText = "UPDATE accounts SET lockTakes=lockTakes+IF(@take<>0 OR (accountInUse=1 AND lockOwner=@owner),0,1), " +
+                "accountInUse=1, lockOwner=@owner, lockHeartbeat=NOW() WHERE id=@accId AND (@take=0 OR lockTakes=@take) AND " +
                 "(accountInUse=0 OR lockOwner=@owner OR lockHeartbeat IS NULL OR lockHeartbeat < NOW() - INTERVAL @timeout SECOND);";
             cmd.Parameters.AddWithValue("@owner", owner);
+            cmd.Parameters.AddWithValue("@take", acc.LockTake);
             cmd.Parameters.AddWithValue("@accId", acc.AccountId);
             cmd.Parameters.AddWithValue("@timeout", LockTimeoutSeconds);
-            if (cmd.ExecuteNonQuery() > 0) return true;
+            cmd.ExecuteNonQuery();
             return HoldsLock(acc);
         }
 
         bool HoldsLock(Account acc)
         {
             MySqlCommand cmd = CreateQuery();
-            cmd.CommandText = "SELECT 1 FROM accounts WHERE id=@accId AND accountInUse=1 AND lockOwner=@owner;";
+            cmd.CommandText = "SELECT lockTakes FROM accounts WHERE id=@accId AND accountInUse=1 AND lockOwner=@owner AND (@take=0 OR lockTakes=@take);";
             cmd.Parameters.AddWithValue("@accId", acc.AccountId);
             cmd.Parameters.AddWithValue("@owner", LockOwner ?? "unknown");
-            return cmd.ExecuteScalar() != null;
+            cmd.Parameters.AddWithValue("@take", acc.LockTake);
+            object take = cmd.ExecuteScalar();
+            if (take == null) return false;
+            acc.LockTake = Convert.ToInt32(take);
+            return true;
         }
 
         public bool RenewAccountLock(Account acc)
         {
             if (acc == null) return false;
             MySqlCommand cmd = CreateQuery();
-            cmd.CommandText = "UPDATE accounts SET lockHeartbeat=NOW() WHERE id=@accId AND accountInUse=1 AND lockOwner=@owner;";
+            cmd.CommandText = "UPDATE accounts SET lockHeartbeat=NOW() WHERE id=@accId AND accountInUse=1 AND lockOwner=@owner AND (@take=0 OR lockTakes=@take);";
             cmd.Parameters.AddWithValue("@accId", acc.AccountId);
+            cmd.Parameters.AddWithValue("@take", acc.LockTake);
             cmd.Parameters.AddWithValue("@owner", LockOwner ?? "unknown");
             if (cmd.ExecuteNonQuery() > 0 || HoldsLock(acc)) return true;
             return LockAccount(acc);
@@ -2167,8 +1919,9 @@ VALUES(@accId, 0, @offerItems, @offerData, @requestItems, @requestData);";
             if (acc == null) return;
             MySqlCommand cmd = CreateQuery();
             cmd.CommandText = "UPDATE accounts SET accountInUse=0, activeCharacterId=NULL, lockOwner=NULL, lockHeartbeat=NULL WHERE id=@accId" +
-                (LockOwner == null ? ";" : " AND (lockOwner IS NULL OR lockOwner=@owner);");
+                (LockOwner == null ? ";" : " AND (lockOwner IS NULL OR lockOwner=@owner) AND (@take=0 OR lockTakes=@take);");
             cmd.Parameters.AddWithValue("@accId", acc.AccountId);
+            cmd.Parameters.AddWithValue("@take", acc.LockTake);
             if (LockOwner != null) cmd.Parameters.AddWithValue("@owner", LockOwner);
             cmd.ExecuteScalar();
         }
@@ -2179,4 +1932,4 @@ VALUES(@accId, 0, @offerItems, @offerData, @requestItems, @requestData);";
         public UncertainWriteException(string message, Exception inner) : base(message, inner) { }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

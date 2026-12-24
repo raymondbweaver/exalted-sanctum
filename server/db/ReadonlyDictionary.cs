@@ -8,11 +8,6 @@ public class ReadOnlyDictionary<TKey, TValue> : IDictionary<TKey, TValue>
 {
     private readonly IDictionary<TKey, TValue> _dictionary;
 
-    public ReadOnlyDictionary()
-    {
-        _dictionary = new Dictionary<TKey, TValue>();
-    }
-
     public ReadOnlyDictionary(IDictionary<TKey, TValue> dictionary)
     {
         _dictionary = dictionary;
@@ -126,4 +121,4 @@ public class ReadOnlyDictionary<TKey, TValue> : IDictionary<TKey, TValue>
     }
 }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

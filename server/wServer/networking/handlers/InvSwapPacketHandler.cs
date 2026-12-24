@@ -90,24 +90,20 @@ namespace wServer.networking.handlers
                 bool Savespots = en1.Owner.Id == World.MARKET_ID;
                 bool Savespots2 = en2.Owner.Id == World.MARKET_ID;
 
-                if (item1 != null)
-                    if (item1.AdminOnly)
-                        if (!client.Account.Admin)
-                            return;
-                if (item2 != null)
-                    if (item2.AdminOnly)
-                        if (!client.Account.Admin)
-                            return;
+                if (item1 != null && item1.AdminOnly && !client.Account.Admin)
+                    return;
+                if (item2 != null && item2.AdminOnly && !client.Account.Admin)
+                    return;
 
                 if (en1.Dist(en2) > 1)
                 {
-                    if (en1 is Player)
-                        (en1 as Player).Client.SendPacket(new InvResultPacket
+                    if (en1 is Player far1)
+                        far1.Client.SendPacket(new InvResultPacket
                         {
                             Result = -1
                         });
-                    else if (en2 is Player)
-                        (en2 as Player).Client.SendPacket(new InvResultPacket
+                    else if (en2 is Player far2)
+                        far2.Client.SendPacket(new InvResultPacket
                         {
                             Result = -1
                         });
@@ -130,7 +126,7 @@ namespace wServer.networking.handlers
                     en1.UpdateCount++;
                     en2.UpdateCount++;
                     foreach (var en in new[] { en1, en2 }.Distinct())
-                        if (en is Player) (en as Player).Client.SendPacket(new InvResultPacket { Result = 0 });
+                        if (en is Player merged) merged.Client.SendPacket(new InvResultPacket { Result = 0 });
                     return;
                 }
 
@@ -150,24 +146,19 @@ namespace wServer.networking.handlers
                 en1.UpdateCount++;
                 en2.UpdateCount++;
 
-                if (en1 is Player)
+                if (en1 is Player swapped1)
                 {
                     if (Savespots)
-                        (en1 as Player).Client.Save();
-                    (en1 as Player).CalculateBoost();
-                    (en1 as Player).Client.SendPacket(new InvResultPacket { Result = 0 });
+                        swapped1.Client.Save();
+                    swapped1.CalculateBoost();
+                    swapped1.Client.SendPacket(new InvResultPacket { Result = 0 });
                 }
-                if (en2 is Player)
+                if (en2 is Player swapped2)
                 {
                     if (Savespots2)
-                        (en2 as Player).Client.Save();
-                    (en2 as Player).CalculateBoost();
-                    (en2 as Player).Client.SendPacket(new InvResultPacket { Result = 0 });
-                }
-
-                if (!(en2 is Player))
-                {
-                    var con = en2 as Container;
+                        swapped2.Client.Save();
+                    swapped2.CalculateBoost();
+                    swapped2.Client.SendPacket(new InvResultPacket { Result = 0 });
                 }
             }); });
         }
@@ -205,13 +196,10 @@ namespace wServer.networking.handlers
             int slot = packet.Obj1.SlotId, to = packet.Obj2.SlotId;
             Item item = chest?.Inventory[slot];
             string error = null;
-            bool ok = false;
             if (en2 is Vault.GiftStorage) error = Vault.GiftStorage.NoStoring;
             else if (en2 != player) error = "Gifts can only be taken into your inventory.";
-            else if (player.Dist(chest) > Vault.VaultStorage.Range || item == null || item.ObjectType != (ushort)packet.Obj1.ObjectType ||
-                     player.Inventory[to] != null || !player.AuditItem(item, to))
-                ok = false;
-            else
+            else if (player.Dist(chest) <= Vault.VaultStorage.Range && item != null && item.ObjectType == (ushort)packet.Obj1.ObjectType &&
+                     player.Inventory[to] == null && player.AuditItem(item, to))
             {
                 int id = chest.GiftId(slot), accId = client.Account.AccountId;
                 ItemData data = chest.Inventory.Data[slot];
@@ -309,4 +297,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

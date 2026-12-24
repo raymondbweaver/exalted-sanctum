@@ -79,13 +79,14 @@ namespace wServer.networking.handlers
 
             player.SaveToCharacter();
             var snapshot = player.Client.Character.Snapshot();
+            long version = player.Client.NextVersion();
             player.UpdateCount++;
-            player.DatabaseStep(db => { db.CreateOffer(acc, snapshot, offer); return true; }, (saved, e) =>
+            player.DatabaseStep(db => { player.Client.WriteTrades(db); db.CreateOffer(acc, snapshot, offer); player.Client.WroteVersion(version); return true; }, (saved, e) =>
             {
                 if (e != null)
                 {
                     log.Error("Market listing failed for " + player.Client.Describe(), e);
-                    if (player.Owner == null || player.Client.SavesClosed) { player.SaveAgain(acc, before); return; }
+                    if (player.Owner == null || player.Client.SavesClosed) { LogTooLate(player); return; }
                     for (int n = 0; n < slots.Length; n++)
                     {
                         if (player.Inventory[slots[n]] == null)
@@ -104,6 +105,11 @@ namespace wServer.networking.handlers
             });
         }
 
+        internal static void LogTooLate(Player player)
+        {
+            log.ErrorFormat("{0}: a failed market step was answered after the last save; its items are not given back", player.Client.Describe());
+        }
+
         private static void Listed(Player player)
         {
             player.Client.SendPacket(new MarketTradeResultPacket
@@ -114,4 +120,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

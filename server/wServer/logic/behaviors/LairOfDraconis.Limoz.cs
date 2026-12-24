@@ -30,6 +30,11 @@ namespace wServer.logic.behaviors
             }, null);
         }
 
+        internal static void Sound(Entity host, int id)
+        {
+            host.Owner?.BroadcastPacket(new PlaySoundPacket { OwnerId = host.Id, SoundId = (byte) id }, null);
+        }
+
         internal static void ThrowShot(Entity dragon, LairOfDraconis w, float fromX, float fromY, float spread)
         {
             var p = dragon.GetNearestEntity(LodFight.RoomReach, null) as Player;
@@ -244,6 +249,7 @@ namespace wServer.logic.behaviors
             s.E.ForceConditionEffect(ConditionEffectIndex.Invincible, true);
             s.E.HP = s.E.MaxHP;
             s.E.UpdateCount++;
+            w.Later(ms - 200, () => LimozFx.Sound(s.E, 1));
             w.Later(ms, () =>
             {
                 if (s.E.Owner != w) return;
@@ -309,6 +315,7 @@ namespace wServer.logic.behaviors
             s.Retired = true;
             s.E.ForceConditionEffect(ConditionEffectIndex.Invulnerable, false);
             s.E.ForceConditionEffect(ConditionEffectIndex.Invincible, true);
+            LimozFx.Sound(s.E, 1);
             LibraryShots.Fire(s.E, 1, s.E.X, s.E.Y, 0, time, 6, 60);
             w.Add(LimozFx.Shard, s.E.X, s.E.Y);
             var gone = s.E;
@@ -326,6 +333,7 @@ namespace wServer.logic.behaviors
                 pick.E.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
                 pick.E.HP = pick.E.MaxHP;
                 pick.E.UpdateCount++;
+                LimozFx.Sound(pick.E, 0);
                 return;
             }
             LimozFx.ThrowShot(e, w, pick.E.X, pick.E.Y, 1);
@@ -511,7 +519,7 @@ namespace wServer.logic.behaviors
 
     internal class LimozShieldShot : Behavior
     {
-        private sealed class Clock { public double Ms; }
+        private sealed class Clock { public double Ms; public bool Heard; }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
@@ -524,6 +532,11 @@ namespace wServer.logic.behaviors
                 LibraryShots.Flash(host, 0.2f, 5, 0x00FF00FF);
             }
             c.Ms += time.thisTickTimes;
+            if (c.Ms >= 800 && !c.Heard)
+            {
+                c.Heard = true;
+                LimozFx.Sound(host, 1);
+            }
             if (c.Ms < 1000)
             {
                 var p = LimozFx.Nearest(host);
@@ -594,4 +607,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

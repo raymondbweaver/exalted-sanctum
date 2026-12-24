@@ -47,13 +47,7 @@ namespace db
 
         private void WriteList(int accId, string column, IEnumerable<int> types)
         {
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "UPDATE accounts SET " + column + "=@list WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
-                cmd.Parameters.AddWithValue("@list", WardrobeTabRules.Pack(types));
-                cmd.ExecuteNonQuery();
-            }
+            WriteColumn(accId, column, WardrobeTabRules.Pack(types));
         }
 
         public int MigrateGraveSet(IEnumerable<int> stones)
@@ -82,4 +76,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

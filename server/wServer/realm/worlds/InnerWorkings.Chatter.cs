@@ -69,15 +69,6 @@ namespace wServer.realm.worlds
 
         private static float F(string s) { return float.Parse(s, CultureInfo.InvariantCulture); }
 
-        internal static int ChatterCount(string stage, char kind)
-        {
-            List<ChatterEv> evs;
-            if (!ChatterScript().TryGetValue(stage, out evs)) return 0;
-            int n = 0;
-            foreach (var e in evs) if (e.Kind == kind) n++;
-            return n;
-        }
-
         private readonly Dictionary<string, Entity> chatterParts = new Dictionary<string, Entity>();
         private readonly Dictionary<string, int> chatterPartName = new Dictionary<string, int>();
         private readonly HashSet<string> sceneryGone = new HashSet<string>(), sceneryMoved = new HashSet<string>();
@@ -254,4 +245,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

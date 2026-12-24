@@ -184,11 +184,6 @@ namespace wServer.realm
 
             public uint Seed { get; private set; }
 
-            public static uint NextUInt()
-            {
-                return (uint)Math.Round(wServer.logic.Behavior.Random.NextDouble() * (uint.MaxValue - 1) + 1);
-            }
-
             private uint Reseed()
             {
                 var a = 16807 * (Seed & 65535);
@@ -200,27 +195,6 @@ namespace wServer.realm
                 return Seed = a;
             }
 
-            public static uint ReseedStatic(uint Seed)
-            {
-                var a = 16807 * (Seed & 65535);
-                var b = 16807 * (Seed >> 16);
-                a = a + ((b & 32767) << 16);
-                a = a + (b >> 15);
-                if (a > 2147483647)
-                    a = a - 2147483647;
-                return a;
-            }
-
-            public float NextSingle()
-            {
-                return Reseed() / 2147483647f;
-            }
-
-            public static float NextSingleStatic()
-            {
-                return ReseedStatic(NextUInt()) / 2147483647f;
-            }
-
             public uint NextUInt2(uint min, uint max)
             {
                 if (min == max) return min;
@@ -230,4 +204,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

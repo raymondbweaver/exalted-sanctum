@@ -9,7 +9,12 @@ namespace wServer.realm.entities
     internal class Trap : StaticObject
     {
         private const int DefaultLifeMS = 10000;
-        private const int Pulse = 500;
+        private const int Pulse = 1000;
+
+        private const ushort LotusTrap = 0x1848, ConsecratedTrap = 0x0f0c;
+        private const ushort BlacklightSnare = 0x5211;
+        private const ushort LightningRod = 0x445a;
+        private const ushort MimicryDecoy = 0x4b35;
 
         private readonly ActivateEffect eff;
         private readonly ConditionEffectIndex? effect;
@@ -18,18 +23,26 @@ namespace wServer.realm.entities
         private readonly float trigger;
         private readonly int lifeMS;
 
+        private Decoy decoy;
+        private int stood;
         private int pulses;
         private int t;
 
         public Trap(Player player, ActivateEffect eff)
-            : base(player.Manager, 0x0711, (eff.DurationMS > 0 ? eff.DurationMS : DefaultLifeMS) + 2000, true, true, false)
+            : base(player.Manager, LookOf(player, eff), (eff.DurationMS > 0 ? eff.DurationMS : DefaultLifeMS) + 2000, true, true, false)
         {
             this.player = player;
             this.eff = eff;
             radius = eff.Radius;
             trigger = eff.Sensitivity > 0 ? eff.Radius * eff.Sensitivity : eff.Radius / 2;
             lifeMS = eff.DurationMS > 0 ? eff.DurationMS : DefaultLifeMS;
-            effect = eff.TrapCondNone ? (ConditionEffectIndex?)null : eff.ConditionEffect ?? ConditionEffectIndex.Slowed;
+            effect = eff.TrapCondNone || eff.EffectDuration <= 0 ? (ConditionEffectIndex?)null : eff.ConditionEffect ?? ConditionEffectIndex.Slowed;
+        }
+
+        private static ushort LookOf(Player player, ActivateEffect eff)
+        {
+            return eff.TrapObject != 0 && eff.TrapObject != MimicryDecoy && player.Manager.GameData.ObjectDescs.ContainsKey(eff.TrapObject)
+                ? eff.TrapObject : (ushort)0x0711;
         }
 
         public override void Tick(RealmTime time)
@@ -45,6 +58,7 @@ namespace wServer.realm.entities
                 }, null);
                 pulses++;
             }
+            Stand(time);
             t += time.thisTickTimes;
             if (t >= lifeMS)
             {
@@ -66,8 +80,49 @@ namespace wServer.realm.entities
             base.Tick(time);
         }
 
+        private void Stand(RealmTime time)
+        {
+            switch (eff.TrapObject)
+            {
+                case LotusTrap:
+                case ConsecratedTrap:
+                    if (t < stood * 500) return;
+                    stood++;
+                    this.AOE(4, true, p =>
+                    {
+                        p.ApplyConditionEffect(new ConditionEffect { Effect = ConditionEffectIndex.Healing, DurationMS = 1000 },
+                            new ConditionEffect { Effect = ConditionEffectIndex.Berserk, DurationMS = 1000 });
+                    });
+                    break;
+                case BlacklightSnare:
+                    Zap(time, 400, 6, 225, true, null);
+                    break;
+                case LightningRod:
+                    Zap(time, 200, radius, 250, false, new ConditionEffect { Effect = ConditionEffectIndex.Slowed, DurationMS = 2000 });
+                    break;
+                case MimicryDecoy:
+                    if (decoy != null) return;
+                    decoy = new Decoy(player, MimicryDecoy, lifeMS, 0, 0, 0, null, 0);
+                    decoy.Move(X, Y);
+                    Owner.EnterWorld(decoy);
+                    break;
+            }
+        }
+
+        private void Zap(RealmTime time, int everyMS, float range, int damage, bool pierces, ConditionEffect cond)
+        {
+            var effs = cond == null ? new ConditionEffect[0] : new[] { cond };
+            for (; t >= stood * everyMS; stood++)
+            {
+                var near = new List<Enemy>();
+                this.AOE(range, false, e => { if (e is Enemy hit) near.Add(hit); });
+                foreach (var enemy in near) enemy.Damage(player, time, damage, pierces, false, null, effs);
+            }
+        }
+
         private void Explode(RealmTime time)
         {
+            if (decoy != null && decoy.Owner != null) decoy.Owner.LeaveWorld(decoy);
             Owner.BroadcastPacket(new ShowEffectPacket
             {
                 EffectType = EffectType.AreaBlast,
@@ -81,7 +136,7 @@ namespace wServer.realm.entities
                 var e = enemy as Enemy;
                 if (e == null) return;
                 near.Add(e);
-                e.Damage(player, time, eff.TotalDamage, false, false, null, effect == null ? new ConditionEffect[0] : new[]
+                e.Damage(player, time, eff.TotalDamage, eff.TrapPierces, false, null, effect == null ? new ConditionEffect[0] : new[]
                 {
                     new ConditionEffect { Effect = effect.Value, DurationMS = (int)(eff.EffectDuration * 1000) }
                 });
@@ -135,4 +190,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

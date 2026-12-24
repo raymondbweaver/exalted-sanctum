@@ -1,14 +1,12 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using wServer.networking;
 using wServer.networking.svrPackets;
 using wServer.realm.entities;
-using wServer.realm.terrain;
 
 namespace wServer.realm.worlds
 {
-    public class FungalCavern : World
+    public class FungalCavern : DrillCavern
     {
         private readonly int mapSeed;
 
@@ -34,23 +32,20 @@ namespace wServer.realm.worlds
             FungalCavernMapGenerator.Summary summary;
             var map = FungalCavernMapGenerator.Generate(mapSeed, out summary);
             Layout = summary;
-            FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
+            FromGenerated(map);
             foreach (var t in summary.Things)
             {
-                Entity e = Place(t.Name, t.X, t.Y);
+                Entity e = Add(t.Name, t.X, t.Y);
                 if (t.Name == FungalCavernMapGenerator.Dwarf) dwarf = e;
+                if (t.Name == FungalCavernMapGenerator.DrillCharge) charge = e;
                 if (t.Name == FungalCavernMapGenerator.Crystal) crystals.Add(e);
             }
             columns = Columns(summary.DrillWalls, summary.DrillDX, summary.DrillDY);
         }
 
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new FungalCavern());
-        }
-
         internal const int CrystalsNeeded = 20;
-        internal static readonly string[] ChargeLines =
+        protected override string[] Lines { get { return ChargeLines; } }
+        private static readonly string[] ChargeLines =
         {
             "Adventurers, my drill has run out of power! Collect crystals to power it back on.",
             "My drill has been charged at 25%! That's a good start!",
@@ -58,23 +53,10 @@ namespace wServer.realm.worlds
             "My drill has been charged at 75%! I can hear some mushrooms behind that wall, we'll have to be careful.",
             "My drill has been charged at 100%! Come back here and I will start it up!"
         };
-        internal const int GreetingMs = 4260;
+        internal const int GreetingMs = 10000;
 
-        private readonly List<Entity> crystals = new List<Entity>();
-        private Entity dwarf, drill;
-        private int spoken = -1, checkMs, greetMs = -1;
-
-        internal int Broken
-        {
-            get
-            {
-                int n = 0;
-                foreach (var c in crystals) if (c.Owner != this) n++;
-                return n + extraBroken;
-            }
-        }
-
-        private int extraBroken;
+        private Entity drill, charge;
+        private int checkMs, openMs;
 
         internal int Charge { get { return Math.Min(100, Broken * 100 / CrystalsNeeded); } }
 
@@ -97,21 +79,14 @@ namespace wServer.realm.worlds
         internal Entity PlaceFromDwarf(string name, double ahead, double right)
         {
             int dx = Layout.DrillDX, dy = Layout.DrillDY;
-            return Place(name, dwarf.X + dx * ahead - dy * right, dwarf.Y + dy * ahead + dx * right);
-        }
-
-        public override int EnterWorld(Entity entity)
-        {
-            int id = base.EnterWorld(entity);
-            if (entity is Player && greetMs < 0 && spoken < 0) greetMs = GreetingMs;
-            return id;
+            return Add(name, dwarf.X + dx * ahead - dy * right, dwarf.Y + dy * ahead + dx * right);
         }
 
         public override void Tick(RealmTime time)
         {
             base.Tick(time);
             if (Layout == null) return;
-            if (greetMs > 0 && (greetMs -= time.thisTickTimes) <= 0) Speak(0);
+            if (openMs < GreetingMs && (openMs += time.thisTickTimes) >= GreetingMs) Speak(0);
             if (chargedMs >= 0) chargedMs += time.thisTickTimes;
             if (drillMs >= 0) Drill(time.thisTickTimes);
             checkMs -= time.thisTickTimes;
@@ -124,31 +99,12 @@ namespace wServer.realm.worlds
             WatchMother();
         }
 
-        internal void AddCharge(int crystalsBroken)
-        {
-            extraBroken += crystalsBroken;
-            if (spoken < 0) Speak(0);
-        }
-
-        private void Speak(int line)
-        {
-            if (line <= spoken) return;
-            spoken = line;
-            if (dwarf == null || dwarf.Owner != this) return;
-            BroadcastPacket(new TextPacket
-            {
-                Name = "#" + (dwarf.ObjectDesc.DisplayId ?? dwarf.ObjectDesc.ObjectId),
-                ObjectId = dwarf.Id, Stars = -1, BubbleTime = 5, Recipient = "", Text = ChargeLines[line], CleanText = ""
-            }, null);
-        }
-
-        internal const double StartReach = 16.0, DrillStartX = 5.63, DrillSpeed = 0.5, DrillEndInto = 0.5;
-        internal const int StartAfterMs = 11000, FirstStepMs = 600, StepMs = 2000, StandMs = 400;
+        internal const double StartReach = 16.0, DrillStartX = 1.0, DrillEndX = 20.17, DrillSpeed = 0.5;
+        internal const int StartAfterMs = 1600, StepMs = 2000;
         internal const string DrillObject = "GC Drill";
 
         private sealed class Column
         {
-            public int At;
             public readonly List<int[]> Walls = new List<int[]>();
             public int Top = int.MaxValue, Bottom = int.MinValue;
         }
@@ -157,44 +113,50 @@ namespace wServer.realm.worlds
         private int drillMs = -1, chargedMs = -1, steps;
         private double drillStart, drillEnd;
 
-        internal bool DrillMoving { get { return drillMs >= StandMs && !DrillDone; } }
+        internal bool DrillMoving { get { return DrillStarted && !DrillDone; } }
 
         internal void StartDrill()
         {
             if (DrillStarted || dwarf == null || columns.Count == 0) return;
             drillMs = 0;
             drillStart = Along(dwarf.X, dwarf.Y) + DrillStartX;
-            drillEnd = (Layout.DrillDX + Layout.DrillDY) * (columns[columns.Count - 1].At + DrillEndInto);
+            drillEnd = Along(dwarf.X, dwarf.Y) + DrillEndX;
+            if (charge != null && charge.Owner == this) LeaveWorld(charge);
             drill = PlaceFromDwarf(DrillObject, DrillStartX, 0);
             wServer.logic.behaviors.FungalDrill.Started(this, drill, dwarf);
+            Drill(0);
         }
 
         private void Drill(int ms)
         {
             drillMs += ms;
-            double a = Math.Min(drillEnd, drillStart + DrillSpeed * Math.Max(0, drillMs - StandMs) / 1000.0);
+            double a = Math.Min(drillEnd, drillStart + DrillSpeed * drillMs / 1000.0);
             if (drill != null && drill.Owner == this && Math.Abs(DrillX - a) > 0.0001)
             {
                 if (Layout.DrillDX != 0) drill.Move((float)(a * Layout.DrillDX), drill.Y); else drill.Move(drill.X, (float)(a * Layout.DrillDY));
                 drill.UpdateCount++;
             }
-            while (steps < columns.Count && drillMs >= StandMs + FirstStepMs + steps * StepMs)
+            while (steps < columns.Count - 1 && drillMs >= steps * StepMs)
             {
-                var edge = columns[steps];
-                foreach (var w in edge.Walls) if (Across(w) == edge.Top || Across(w) == edge.Bottom) RemoveAt(w[0], w[1], FungalCavernMapGenerator.DrillWall);
-                if (steps + 1 < columns.Count)
-                {
-                    var middle = columns[steps + 1];
-                    foreach (var w in middle.Walls) if (Across(w) != middle.Top && Across(w) != middle.Bottom) RemoveAt(w[0], w[1], FungalCavernMapGenerator.DrillWall);
-                }
+                if (steps == 0) TakeColumn(0, true);
+                TakeColumn(steps + 1, true);
+                TakeColumn(steps + 2, false);
                 wServer.logic.behaviors.FungalDrill.Step(this, dwarf, steps);
                 steps++;
             }
-            if (a >= drillEnd && steps >= columns.Count && !DrillDone)
+            if (a >= drillEnd && steps >= columns.Count - 1 && !DrillDone)
             {
                 DrillDone = true;
                 wServer.logic.behaviors.FungalDrill.Finished(this, drill);
             }
+        }
+
+        private void TakeColumn(int index, bool edges)
+        {
+            if (index >= columns.Count) return;
+            var c = columns[index];
+            foreach (var w in c.Walls)
+                if ((Across(w) == c.Top || Across(w) == c.Bottom) == edges) RemoveAt(w[0], w[1], FungalCavernMapGenerator.DrillWall);
         }
 
         private static List<Column> Columns(List<int[]> walls, int dx, int dy)
@@ -204,7 +166,7 @@ namespace wServer.realm.worlds
             {
                 int at = dx != 0 ? w[0] : w[1], across = dx != 0 ? w[1] : w[0];
                 Column c;
-                if (!byAt.TryGetValue((dx + dy) * at, out c)) byAt[(dx + dy) * at] = c = new Column { At = at };
+                if (!byAt.TryGetValue((dx + dy) * at, out c)) byAt[(dx + dy) * at] = c = new Column();
                 c.Walls.Add(w);
                 c.Top = Math.Min(c.Top, across);
                 c.Bottom = Math.Max(c.Bottom, across);
@@ -229,6 +191,7 @@ namespace wServer.realm.worlds
                 var t = Map[x, y].Clone();
                 t.TileId = Manager.GameData.IdToTileType[FungalCavernMapGenerator.WallGround];
                 t.ObjType = wall;
+                if (t.ObjId == 0) t.ObjId = GetNextEntityId();
                 t.ObjectDesc = Manager.GameData.ObjectDescs[wall];
                 Map[x, y] = t;
             }
@@ -274,16 +237,8 @@ namespace wServer.realm.worlds
             }
             if (mother.Owner == this || CavernPortal) return;
             CavernPortal = true;
-            Place("Realm Portal", BossCentreX, BossCentreY);
-            Place("Crystal Cave Portal", BossCentreX, BossCentreY - CavernPortalNorth);
-        }
-
-        internal bool PlayerNear(Entity host, double reach)
-        {
-            if (host == null || host.Owner != this) return false;
-            foreach (var p in Players.Values)
-                if (Math.Sqrt(Math.Pow(p.X - host.X, 2) + Math.Pow(p.Y - host.Y, 2)) <= reach) return true;
-            return false;
+            Add("Realm Portal", BossCentreX, BossCentreY);
+            Add("Crystal Cave Portal", BossCentreX, BossCentreY - CavernPortalNorth);
         }
 
         internal bool InBossRoom(Entity p)
@@ -291,43 +246,6 @@ namespace wServer.realm.worlds
             var box = Layout?.BossBox;
             return box != null && p.X >= box[0] && p.X < box[2] + 1 && p.Y >= box[1] && p.Y < box[3] + 1;
         }
-
-        private bool TileHas(int x, int y, string name)
-        {
-            ushort type;
-            return Manager.GameData.IdToObjectType.TryGetValue(name, out type) && Map[x, y].ObjType == type;
-        }
-
-        private void RemoveAt(int x, int y, string name)
-        {
-            if (!TileHas(x, y, name)) return;
-            var open = Map[x, y].Clone();
-            open.ObjType = 0;
-            open.ObjectDesc = null;
-            Map[x, y] = open;
-        }
-
-        internal Entity Place(string name, double x, double y)
-        {
-            Entity e = Entity.Resolve(Manager, name);
-            e.Move((float)x, (float)y);
-            EnterWorld(e);
-            return e;
-        }
-
-        internal SortedDictionary<string, int> Alive()
-        {
-            var alive = new SortedDictionary<string, int>();
-            foreach (var e in Enemies.Values)
-            {
-                if (e.ObjectDesc == null || e.ObjectDesc.Class == "Wall") continue;
-                string id = e.ObjectDesc.ObjectId;
-                int n;
-                alive.TryGetValue(id, out n);
-                alive[id] = n + 1;
-            }
-            return alive;
-        }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

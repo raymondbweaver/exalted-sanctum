@@ -1,14 +1,11 @@
 using db;
 using System;
 using System.Collections.Generic;
-using System.IO;
-using wServer.networking;
 using wServer.realm.entities;
-using wServer.realm.terrain;
 
 namespace wServer.realm.worlds
 {
-    public class HeroicUndeadLair : World
+    public class HeroicUndeadLair : DungeonWorld
     {
         private readonly int mapSeed;
 
@@ -34,12 +31,7 @@ namespace wServer.realm.worlds
             HeroicUndeadLairMapGenerator.Summary summary;
             var map = HeroicUndeadLairMapGenerator.Generate(mapSeed, out summary);
             Layout = summary;
-            FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
-        }
-
-        public override World GetInstance(Client Client)
-        {
-            return Manager.AddWorld(new HeroicUndeadLair());
+            FromGenerated(map);
         }
 
         private static readonly Dictionary<string, double> Damage = new Dictionary<string, double>
@@ -123,7 +115,7 @@ namespace wServer.realm.worlds
             {
                 if (t[0] - Layout.BossX != column) continue;
                 openGround[Key(t[0], t[1])] = Map[t[0], t[1]].TileId;
-                SetGround(t[0], t[1], t[1] - Layout.BossY == 13 ? "HUDL Nowalk T" : "SpecPen Black NoWalk");
+                LayGround(t[0], t[1], t[1] - Layout.BossY == 13 ? "HUDL Nowalk T" : "SpecPen Black NoWalk");
             }
         }
 
@@ -141,18 +133,18 @@ namespace wServer.realm.worlds
             {
                 ushort was;
                 if (t[0] - Layout.BossX == column && openGround.TryGetValue(Key(t[0], t[1]), out was))
-                    SetGround(t[0], t[1], was);
+                    LayGround(t[0], t[1], was);
             }
         }
 
         private static long Key(int x, int y) { return ((long)x << 32) | (uint)y; }
 
-        private void SetGround(int x, int y, string ground)
+        private void LayGround(int x, int y, string ground)
         {
-            SetGround(x, y, Manager.GameData.IdToTileType[ground]);
+            LayGround(x, y, Manager.GameData.IdToTileType[ground]);
         }
 
-        private void SetGround(int x, int y, ushort type)
+        private void LayGround(int x, int y, ushort type)
         {
             var tile = Map[x, y].Clone();
             tile.TileId = type;
@@ -160,4 +152,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

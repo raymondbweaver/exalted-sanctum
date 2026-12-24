@@ -27,7 +27,8 @@ namespace wServer.realm.entities
             switch (eff.Name)
             {
                 case "ObjectToss":
-                    Toss(eff, origin, angle, false);
+                    if (eff.HasPos && target != null) Toss(eff, origin, angle, false, new Position { X = target.X + eff.PosX, Y = target.Y + eff.PosY });
+                    else Toss(eff, origin, angle, false);
                     break;
                 case "EffectBlast":
                     ProcEffectBlast(eff);
@@ -75,7 +76,7 @@ namespace wServer.realm.entities
             return limit > 0 && dist > limit ? PointAt(origin, angle, limit) : procAim.Value;
         }
 
-        private void Toss(ProcEffect eff, Position origin, float angle, bool ability)
+        private void Toss(ProcEffect eff, Position origin, float angle, bool ability, Position? at = null)
         {
             ushort type;
             if (!Manager.GameData.IdToObjectType.TryGetValue(eff.ObjectId, out type))
@@ -83,7 +84,7 @@ namespace wServer.realm.entities
                 Missing("ObjectToss object", eff.ObjectId);
                 return;
             }
-            Position spot = TossSpot(eff, origin, angle, ability);
+            Position spot = at ?? TossSpot(eff, origin, angle, ability);
             bool atFeet = spot.X.CompareTo(origin.X) == 0 && spot.Y.CompareTo(origin.Y) == 0;
             if (eff.CenterObject && !atFeet) spot = new Position { X = (float)Math.Floor(spot.X) + 0.5f, Y = (float)Math.Floor(spot.Y) + 0.5f };
             if (spot.X < 0 || spot.Y < 0 || spot.X >= Owner.Map.Width || spot.Y >= Owner.Map.Height) spot = new Position { X = X, Y = Y };
@@ -176,4 +177,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

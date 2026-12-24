@@ -30,7 +30,7 @@ namespace wServer.logic.behaviors
             this.lateBlast = lateBlast;
         }
 
-        private class Roll
+        private sealed class Roll
         {
             public float SpawnX, SpawnY, Dx, Dy, Rolled;
             public bool Rolling, Flashed, Stopped;
@@ -160,7 +160,7 @@ namespace wServer.logic.behaviors
             this.shut = shut;
         }
 
-        private class Clock
+        private sealed class Clock
         {
             public long Ms;
             public bool On;
@@ -206,7 +206,7 @@ namespace wServer.logic.behaviors
     {
         private readonly float speed, acquireRange, radius, farSpeed, farRange;
 
-        private class Chase
+        private sealed class Chase
         {
             public int Target = -1, Side = 1;
         }
@@ -276,7 +276,7 @@ namespace wServer.logic.behaviors
     {
         private readonly float speed, radius;
 
-        private class Loop
+        private sealed class Loop
         {
             public float X, Y;
             public double Angle;
@@ -380,4 +380,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

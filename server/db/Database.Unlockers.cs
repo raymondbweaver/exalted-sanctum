@@ -10,13 +10,7 @@ namespace db
             var owned = ReadWardrobeTabs(accId).Owned;
             var added = types.Where(t => t > 0 && owned.Add(t)).ToList();
             if (added.Count == 0) return added;
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "UPDATE accounts SET ownedTitles=@titles WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
-                cmd.Parameters.AddWithValue("@titles", ExaltedSanctum.Protocol.WardrobeTabRules.Pack(owned));
-                cmd.ExecuteNonQuery();
-            }
+            WriteList(accId, "ownedTitles", owned);
             return added;
         }
 
@@ -36,27 +30,16 @@ namespace db
 
         public HashSet<int> ReadOwnedPetStyles(int accId)
         {
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "SELECT ownedPetStyles FROM accounts WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
-                return ExaltedSanctum.Protocol.WardrobeTabRules.ParseOwned(cmd.ExecuteScalar() as string);
-            }
+            return ExaltedSanctum.Protocol.WardrobeTabRules.ParseOwned(ReadColumn(accId, "ownedPetStyles") as string);
         }
 
         public bool UnlockPetStyle(int accId, int type)
         {
             var owned = ReadOwnedPetStyles(accId);
             if (!owned.Add(type)) return false;
-            using (var cmd = CreateQuery())
-            {
-                cmd.CommandText = "UPDATE accounts SET ownedPetStyles=@list WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
-                cmd.Parameters.AddWithValue("@list", ExaltedSanctum.Protocol.WardrobeTabRules.Pack(owned));
-                cmd.ExecuteNonQuery();
-            }
+            WriteList(accId, "ownedPetStyles", owned);
             return true;
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

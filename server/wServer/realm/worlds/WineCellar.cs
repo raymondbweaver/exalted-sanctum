@@ -46,10 +46,6 @@ namespace wServer.realm.worlds
             SetRemovalMS(2 * 60 * 1000);
         }
 
-        public bool MonumentsUp { get { return monumentsUp; } }
-
-        public bool SanctuaryOpen { get { return sanctuaryOpen; } }
-
         public void HoldRune(Entity monument, ushort unlit, Item rune, Player user)
         {
             heldRunes.Add(new HeldRune { Monument = monument, Unlit = unlit, Rune = rune, AccountId = user.AccountId, LitMs = nowMs });
@@ -89,11 +85,6 @@ namespace wServer.realm.worlds
             if (infested) { centreX = 101.5f; centreY = 64.5f; }
             if (infested && oryx != null) oryx.Move(102.5f, 64.5f);
             log.InfoFormat("Wine Cellar {0}: Oryx 2 {1} at {2},{3}", Id, oryx == null ? "missing" : oryx.Id.ToString(), centreX, centreY);
-        }
-
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new WineCellar(infested));
         }
 
         public override void Tick(RealmTime time)
@@ -200,4 +191,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

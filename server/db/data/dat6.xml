@@ -197,161 +197,6 @@
 
   </Object>
 
-  <Object type="0x0e16" id="LavaBomb">
-    <Class>Character</Class>
-
-    <RemoteTexture>
-      <Instance>testing</Instance><Id>4798003</Id><Right />
-    </RemoteTexture>
-
-    <Animation prob="1" period="0">
-      <Frame time="0.2">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4798003</Id><Right />
-        </RemoteTexture>
-      </Frame>
-
-      <Frame time="0.2">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4805001</Id><Right />
-        </RemoteTexture>
-      </Frame>
-      <Frame time="0.2">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4798004</Id><Right />
-        </RemoteTexture>
-      </Frame>
-      <Frame time="0.2">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4806001</Id><Right />
-        </RemoteTexture>
-      </Frame>
-      <Frame time="0.2">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4807001</Id><Right />
-        </RemoteTexture>
-      </Frame>
-
-      <Frame time="0.1">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4808001</Id><Right />
-        </RemoteTexture>
-      </Frame>
-      <Frame time="0.1">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4762010</Id><Right />
-        </RemoteTexture>
-      </Frame>
-      <Frame time="0.1">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4808001</Id><Right />
-        </RemoteTexture>
-      </Frame>
-      <Frame time="0.1">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4762010</Id><Right />
-        </RemoteTexture>
-      </Frame>
-      <Frame time="0.1">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4808001</Id><Right />
-        </RemoteTexture>
-      </Frame>
-      <Frame time="0.1">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4762010</Id><Right />
-        </RemoteTexture>
-      </Frame>
-      <Frame time="0.1">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4808001</Id><Right />
-        </RemoteTexture>
-      </Frame>
-      <Frame time="0.1">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4762010</Id><Right />
-        </RemoteTexture>
-      </Frame>
-      <Frame time="0.1">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4808001</Id><Right />
-        </RemoteTexture>
-      </Frame>
-      <Frame time="0.1">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4762010</Id><Right />
-        </RemoteTexture>
-      </Frame>
-      <Frame time="0.1">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4808001</Id><Right />
-        </RemoteTexture>
-      </Frame>
-      <Frame time="0.1">
-        <RemoteTexture>
-          <Instance>testing</Instance><Id>4762010</Id><Right />
-        </RemoteTexture>
-      </Frame>
-
-      <Frame time="2">
-        <Texture>
-          <File>invisible</File><Index>0</Index>
-        </Texture>
-      </Frame>
-    </Animation>
-
-    <Projectile id="0">
-      <ObjectId>LavaBombBlast</ObjectId>
-      <Speed>55</Speed>
-      <Damage>160</Damage>
-      <Size>200</Size>
-      <LifetimeMS>1200</LifetimeMS>
-      <MultiHit />
-    </Projectile>
-
-    <MaxHitPoints>10</MaxHitPoints>
-    <XpMult>0.3</XpMult>
-    <Size>100</Size>
-
-  </Object>
-
-  <Object type="0x0e15" id="TemporaryLavaLonger">
-    <Class>Character</Class>
-
-    <Texture>
-      <File>invisible</File><Index>0</Index>
-    </Texture>
-
-    <MaxHitPoints>10</MaxHitPoints>
-    <XpMult>0.3</XpMult>
-    <Size>0</Size>
-
-  </Object>
-
-  <Object type="0x0e09" id="Guild Pet">
-    <Group>Sheep</Group>
-    <Class>Character</Class>
-    <AnimatedTexture>
-      <File>chars8x8rBeach</File><Index>0</Index>
-    </AnimatedTexture>
-    <Size>100</Size>
-    <XpMult>0.0</XpMult>
-
-  </Object>
-
-  <Object type="0x0e0a" id="TemporaryLava">
-    <Class>Character</Class>
-
-    <Texture>
-      <File>invisible</File><Index>0</Index>
-    </Texture>
-
-    <MaxHitPoints>10</MaxHitPoints>
-    <XpMult>0.3</XpMult>
-    <Size>0</Size>
-
-  </Object>
-
   <Object type="0x0e0b" id="Sparkle">
     <Class>GameObject</Class>
 
@@ -475,7 +320,6 @@
 
     <MaxHitPoints>500</MaxHitPoints>
     <Defense>50</Defense>
-    <XpMult>1</XpMult>
     <Size>100</Size>
     <ShadowSize>30</ShadowSize>
 
@@ -492,4 +336,4 @@
   </Object>
 
 </Objects>
-<!-- Last modified by raymond at 9:22 AM EST December 13th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

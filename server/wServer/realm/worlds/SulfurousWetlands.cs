@@ -1,15 +1,13 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using db;
 using wServer.networking;
 using wServer.networking.svrPackets;
 using wServer.realm.entities;
-using wServer.realm.terrain;
 
 namespace wServer.realm.worlds
 {
-    public class SulfurousWetlands : World
+    public class SulfurousWetlands : DungeonWorld
     {
         private readonly int mapSeed;
 
@@ -35,20 +33,15 @@ namespace wServer.realm.worlds
             SulfurousWetlandsMapGenerator.Summary summary;
             var map = SulfurousWetlandsMapGenerator.Generate(mapSeed, out summary);
             Layout = summary;
-            FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
+            FromGenerated(map);
             foreach (var t in summary.Things)
             {
-                Entity e = Place(t.Name, t.X, t.Y);
+                Entity e = Add(t.Name, t.X, t.Y);
                 if (t.Name == SulfurousWetlandsMapGenerator.Boss) boss = e;
                 if (t.Name == SulfurousWetlandsMapGenerator.TreasureBoss) ent = e;
                 if (t.Name == SulfurousWetlandsMapGenerator.GoldFruit) fruit = e;
             }
             ent?.ForceConditionEffect(ConditionEffectIndex.Invincible, true);
-        }
-
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new SulfurousWetlands());
         }
 
         internal const double BossPortalNorth = 5, EntPortalNorth = 3;
@@ -75,7 +68,7 @@ namespace wServer.realm.worlds
             if (Layout == null) return;
             if (pointerMs > 0 && (pointerMs -= time.thisTickTimes) <= 0 && !FruitDead && fruit != null)
             {
-                pointer = Place("SulfW GoldFruit Pointer", fruit.X, fruit.Y);
+                pointer = Add("SulfW GoldFruit Pointer", fruit.X, fruit.Y);
                 SeenEverywhere.Add(pointer);
             }
             if (wakeMs > 0 && (wakeMs -= time.thisTickTimes) <= 0) Wake();
@@ -85,21 +78,21 @@ namespace wServer.realm.worlds
             if (!BossDead && boss != null && boss.Owner != this)
             {
                 BossDead = true;
-                Place("Realm Portal", boss.X, boss.Y - BossPortalNorth);
+                Add("Realm Portal", boss.X, boss.Y - BossPortalNorth);
                 Portals++;
                 pointerMs = PointerAfterMs;
             }
             if (!FruitDead && fruit != null && fruit.Owner != this)
             {
                 FruitDead = true;
-                DeadFruit = Place("SulfWGoldFruitDead", fruit.X, fruit.Y);
+                DeadFruit = Add("SulfWGoldFruitDead", fruit.X, fruit.Y);
                 if (PointerUp) LeaveWorld(pointer);
                 wakeMs = WakeAfterMs;
             }
             if (!EntDead && ent != null && ent.Owner != this)
             {
                 EntDead = true;
-                Place("Realm Portal", ent.X, ent.Y - EntPortalNorth);
+                Add("Realm Portal", ent.X, ent.Y - EntPortalNorth);
                 Portals++;
             }
         }
@@ -133,15 +126,7 @@ namespace wServer.realm.worlds
             return null;
         }
 
-        internal Entity Place(string name, double x, double y)
-        {
-            Entity e = Entity.Resolve(Manager, name);
-            e.Move((float)x, (float)y);
-            EnterWorld(e);
-            return e;
-        }
-
-        internal SortedDictionary<string, int> Alive()
+        internal new SortedDictionary<string, int> Alive()
         {
             var alive = new SortedDictionary<string, int>();
             foreach (var e in Enemies.Values)
@@ -156,4 +141,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

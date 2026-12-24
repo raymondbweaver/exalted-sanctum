@@ -746,8 +746,16 @@ namespace wServer.logic.behaviors
             }
         }
 
+        private const int FlameLastMs = 20000;
+
         private static void Flame(Entity host, Fight f, int dt)
         {
+            var e = host as Enemy;
+            if (e != null && e.HP > 1 && VoidShots.Cross(f.Ms, dt, FlameLastMs))
+            {
+                e.HP = 1;
+                e.UpdateCount++;
+            }
             if (VoidShots.Near(host, f.FlameX, f.FlameY, 0.05))
             {
                 double a = f.R.NextDouble() * 2 * Math.PI, r = f.R.NextDouble();
@@ -891,4 +899,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

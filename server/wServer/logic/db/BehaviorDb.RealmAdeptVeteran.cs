@@ -667,7 +667,7 @@ namespace wServer.logic
                         ),
                     new State("BreakCrystal",
                         new Taunt(true, "This is your reward! Imagine what evil even Oryx needs to keep locked up!",
-                            "Yes, yes! I'm free! Absorb my energy to achieve ascension!"),
+                            "Yes, yes! I'm free! Absorb my energy to achieve ascension!", "Free at last!"),
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new Shoot(10, 16, 22.5, 0, fixedAngle: 168.75, coolDown: 100000),
                         new Spawn("New Crystal Prisoner", 1, 1, 100000),
@@ -1380,6 +1380,9 @@ namespace wServer.logic
             )
             .Init("New Scout Colony",
                 new State(
+                    new Grenade(2, 150, 10, coolDown: 2000),
+                    new Spawn("pD Blob Scout", 4, 0.5, refill: 8000),
+                    new Spawn("pD Blob Guardian", 2, 0.5, refill: 12000),
                     new SpawnOnDeath("Parasite Chambers Portal", 1.0)
                     )
             )
@@ -1754,4 +1757,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

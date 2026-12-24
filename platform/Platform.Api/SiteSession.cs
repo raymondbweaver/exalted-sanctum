@@ -17,9 +17,21 @@ public static class SiteSession
         if (!context.Request.Headers.ContainsKey(RequestHeader)) return false;
         var origin = context.Request.Headers.Origin.ToString();
         if (origin.Length == 0) return true;
+        return OwnOrigin(context, origin);
+    }
+
+    private static bool OwnOrigin(HttpContext context, string origin)
+    {
         return Uri.TryCreate(origin, UriKind.Absolute, out var from)
             && string.Equals(from.Scheme, context.Request.Scheme, StringComparison.OrdinalIgnoreCase)
             && string.Equals(from.Authority, context.Request.Host.Value, StringComparison.OrdinalIgnoreCase);
+    }
+
+    public static bool FromAnotherSite(HttpContext context)
+    {
+        var origin = context.Request.Headers.Origin.ToString();
+        return origin.Length > 0 && !(Uri.TryCreate(origin, UriKind.Absolute, out var from)
+            && string.Equals(from.Authority, context.Request.Host.Value, StringComparison.OrdinalIgnoreCase));
     }
 
     private static CookieOptions Options(HttpContext context, string path, DateTimeOffset? expires, bool httpOnly = true) => new()
@@ -60,16 +72,17 @@ public static class SiteSession
                 string.IsNullOrEmpty(request.Password) || request.Password.Length > 256)
                 return Results.BadRequest(new { code = "invalid_request" });
             var key = AccountSessions.ThrottleKey(request.Username);
-            var wait = throttle.Wait(key);
+            var wait = throttle.Begin(key);
             if (wait > TimeSpan.Zero)
             {
                 context.Response.Headers.RetryAfter = ((int)Math.Ceiling(wait.TotalSeconds)).ToString();
                 return Results.Json(new { code = "too_many_attempts" }, statusCode: 429);
             }
-            var tokens = await sessions.Login(request.Username, request.Password);
+            SessionTokens? tokens;
+            try { tokens = await sessions.Login(request.Username, request.Password); }
+            catch { throttle.Cancel(key); throw; }
             if (tokens == null)
             {
-                throttle.Miss(key);
                 app.Logger.LogWarning("Site login failed (wrong name or password) from {Caller}", rateLimits.Caller(context));
                 return Results.Json(new { code = "invalid_credentials" }, statusCode: 401);
             }
@@ -109,4 +122,4 @@ public static class SiteSession
             .RequireRateLimiting("tickets");
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

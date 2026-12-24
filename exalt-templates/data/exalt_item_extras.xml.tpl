@@ -851,6 +851,8 @@
   <!--@exalt ItemExtra id="Sunshine Shiv" type="0x0ced" from="forgeProperties" sha="05d1bdfd" -->
   <!--@exalt ItemExtra id="Arbiter's Wrath" type="0x0cee" from="forgeProperties" sha="d5001f84" -->
   <!--@exalt ItemExtra id="Battle Nexus Key" type="0x0cef" from="equipKeys" sha="c3192c97" -->
+  <!--@exalt ItemExtra id="Santa Skin" type="0x0cf0" from="equipSkins" sha="0ac95be9" -->
+  <!--@exalt ItemExtra id="Little Helper Skin" type="0x0cf1" from="equipSkins" sha="d9c376c6" -->
   <!--@exalt ItemExtra id="Iceman Skin" type="0x0cf8" from="equipSkins" sha="d5f3fed4" -->
   <!--@exalt ItemExtra id="Crashy" type="0x0cfa" from="equip" sha="3bfa2f19" -->
   <!--@exalt ItemExtra id="Marid Pet Stone" type="0x0cfb" from="pets" sha="841a29db" -->
@@ -1072,6 +1074,7 @@
   <!--@exalt ItemExtra id="Collector's Monocle Shiny" type="0x141c" from="forgeProperties" sha="23a8bc14" -->
   <!--@exalt ItemExtra id="Chancellor's Cranium Shiny" type="0x1421" from="forgeProperties" sha="d5ba5318" -->
   <!--@exalt ItemExtra id="Esben's Shattered Heart" type="0x142c" from="forgeProperties" sha="81b6f36f" -->
+  <!--@exalt ItemExtra id="Despair Cat Emote" type="0x1432" from="emotes" sha="96f93aa1" -->
   <!--@exalt ItemExtra id="Maw of Malignance" type="0x1440" from="forgeProperties" sha="ed851a19" -->
   <!--@exalt ItemExtra id="Maw of Malignance Blueprint" type="0x1442" from="forgeProperties" sha="9ecd06b6" -->
   <!--@exalt ItemExtra id="Bubblegum Bucket" type="0x1443" from="forgeProperties" sha="626990ef" -->
@@ -1276,6 +1279,7 @@
   <!--@exalt ItemExtra id="Ice Crown" type="0x16dc" from="forgeProperties" sha="6187081c" -->
   <!--@exalt ItemExtra id="Frost Citadel Armor" type="0x16dd" from="forgeProperties" sha="89f01e51" -->
   <!--@exalt ItemExtra id="Tome of Frigid Protection" type="0x16de" from="forgeProperties" sha="80c5eae9" -->
+  <!--@exalt ItemExtra id="Chinese Dress Trickster Skin" type="0x16eb" from="equipSkins" sha="e259eb1e" -->
   <!--@exalt ItemExtra id="Penguin Knight Skin" type="0x16ec" from="equipSkins" sha="d5adc182" -->
   <!--@exalt ItemExtra id="Frimar Knight Skin" type="0x16ed" from="equipSkins" sha="a1fbd2d9" -->
   <!--@exalt ItemExtra id="Frozen King Skin" type="0x16ef" from="equipSkins" sha="709fe3fc" -->
@@ -1286,6 +1290,11 @@
   <!--@exalt ItemExtra id="Valentine Heart Generator" type="0x16f4" from="permapets" sha="4e48ea2f" -->
   <!--@exalt ItemExtra id="Verdant Larva Pet Stone" type="0x16fc" from="pets" sha="13e3d4bc" -->
   <!--@exalt ItemExtra id="Ladybug Pet Stone" type="0x16ff" from="pets" sha="24ca0bf1" -->
+  <!--@exalt ItemExtra id="Juliet Trickster Skin" type="0x178b" from="equipSkins" sha="f74c2cd4" -->
+  <!--@exalt ItemExtra id="Heartseeker Huntress Skin" type="0x178c" from="equipSkins" sha="78b4a1f3" -->
+  <!--@exalt ItemExtra id="Romeo Assassin Skin" type="0x178d" from="equipSkins" sha="9176f845" -->
+  <!--@exalt ItemExtra id="Mardi Gras Sorcerer Skin" type="0x178e" from="equipSkins" sha="fe1ffe8a" -->
+  <!--@exalt ItemExtra id="Carnivalmancer Skin" type="0x178f" from="equipSkins" sha="bf134bba" -->
   <!--@exalt ItemExtra id="Helm of the Jack-o'-naut" type="0x1794" from="forgeProperties" sha="4e010409" -->
   <!--@exalt ItemExtra id="Ducky Knight Skin" type="0x179e" from="equipSkins" sha="cd3fc786" -->
   <!--@exalt ItemExtra id="Gardener Ninja Skin" type="0x179f" from="equipSkins" sha="76866dc2" -->
@@ -1405,7 +1414,7 @@
   <!--@exalt ItemExtra id="Magical Lodestone Shiny" type="0x1a08" from="forgeProperties" sha="39d4ad50" -->
   <!--@exalt ItemExtra id="Morning Square Shiny" type="0x1a09" from="forgeProperties" sha="bdf6b4ce" -->
   <!--@exalt ItemExtra id="The Triangle Shiny" type="0x1a0c" from="forgeProperties" sha="dd6efbaa" -->
-  <ItemExtra type="0x1a2f" id="Shatters A2000" feedPower="1500" />
+  <!--@exalt ItemExtra id="Shatters A2000" type="0x1a2f" from="equip" sha="231ad064" -->
   <!--@exalt ItemExtra id="Mini Medusa Pet Stone" type="0x1a32" from="pets" sha="a158a84a" -->
   <!--@exalt ItemExtra id="Mini Djinn Pet Stone" type="0x1a35" from="pets" sha="f0d20422" -->
   <!--@exalt ItemExtra id="Mini Ghost God Pet Stone" type="0x1a38" from="pets" sha="a80f69c6" -->
@@ -1680,9 +1689,14 @@
   <!--@exalt ItemExtra id="Potion of Health2" type="0x225e" from="equip" sha="91140d6b" -->
   <!--@exalt ItemExtra id="Jade Storm Blueprint" type="0x2260" from="forgeProperties" sha="e9c38108" -->
   <!--@exalt ItemExtra id="Scarlett Skin" type="0x226c" from="equipSkins" sha="25cdc7e7" -->
+  <!--@exalt ItemExtra id="Slime Archer Skin" type="0x226e" from="equipSkins" sha="a47af58d" -->
   <!--@exalt ItemExtra id="Brigand Skin" type="0x226f" from="equipSkins" sha="7d354219" -->
   <!--@exalt ItemExtra id="Gentleman Skin" type="0x227a" from="equipSkins" sha="b5ea8c99" -->
   <!--@exalt ItemExtra id="Agent Skin" type="0x227b" from="equipSkins" sha="121325bc" -->
+  <!--@exalt ItemExtra id="Slime Knight Skin" type="0x227c" from="equipSkins" sha="f91ec722" -->
+  <!--@exalt ItemExtra id="Slime Priest Skin" type="0x227d" from="equipSkins" sha="9b4c04a0" -->
+  <!--@exalt ItemExtra id="Bashing Bride Skin" type="0x227e" from="equipSkins" sha="20c4fad4" -->
+  <!--@exalt ItemExtra id="Eligible Bachelor Skin" type="0x227f" from="equipSkins" sha="4fd71b85" -->
   <!--@exalt ItemExtra id="Corsair Ring" type="0x2289" from="forgeProperties" sha="b55e7c2f" -->
   <!--@exalt ItemExtra id="Diamond Bladed Katana" type="0x228a" from="equip" sha="5faf8660" -->
   <!--@exalt ItemExtra id="Staff of Adoration" type="0x228b" from="equip" sha="752a0376" -->
@@ -1691,9 +1705,11 @@
   <!--@exalt ItemExtra id="Vinesword" type="0x228e" from="equip" sha="7985e6a4" -->
   <!--@exalt ItemExtra id="Cupid's Bow" type="0x228f" from="equip" sha="189e4c6f" -->
   <!--@exalt ItemExtra id="Bella's Key" type="0x2290" from="equipKeys" sha="93b4d650" -->
+  <!--@exalt ItemExtra id="Slime Wizard Skin" type="0x2292" from="equipSkins" sha="77f9f734" -->
   <!--@exalt ItemExtra id="Deadly Vixen Skin" type="0x2293" from="equipSkins" sha="c085272c" -->
   <!--@exalt ItemExtra id="Shaitan's Key" type="0x2294" from="equipKeys" sha="d8105e03" -->
   <!--@exalt ItemExtra id="Wand of Egg-cellence" type="0x2296" from="forgeProperties" sha="3a6ca3b5" -->
+  <!--@exalt ItemExtra id="Stanley the Spring Bunny Skin" type="0x2298" from="equipSkins" sha="84934aa4" -->
   <!--@exalt ItemExtra id="Staff of the Rising Sun" type="0x2299" from="equip" sha="662817ed" -->
   <!--@exalt ItemExtra id="Nun Skin" type="0x229a" from="equipSkins" sha="c6a2a0b5" -->
   <!--@exalt ItemExtra id="Witch Doctor Skin" type="0x229b" from="equipSkins" sha="b4f9d72e" -->
@@ -1738,6 +1754,15 @@
   <!--@exalt ItemExtra id="The World Tarot Card" type="0x233f" from="equip" sha="73643755" -->
   <!--@exalt ItemExtra id="The Chariot Tarot Card" type="0x2340" from="equip" sha="d51c6601" -->
   <!--@exalt ItemExtra id="The Moon Tarot Card" type="0x2341" from="equip" sha="a48bc9cc" -->
+  <!--@exalt ItemExtra id="Slime Sorcerer Skin" type="0x2349" from="equipSkins" sha="2b481178" -->
+  <!--@exalt ItemExtra id="Slime Trickster Skin" type="0x234a" from="equipSkins" sha="43557ad0" -->
+  <!--@exalt ItemExtra id="Slime Mystic Skin" type="0x234b" from="equipSkins" sha="6e54bb73" -->
+  <!--@exalt ItemExtra id="Slime Huntress Skin" type="0x234c" from="equipSkins" sha="0b00dbd6" -->
+  <!--@exalt ItemExtra id="Slime Necromancer Skin" type="0x234d" from="equipSkins" sha="fe2145ef" -->
+  <!--@exalt ItemExtra id="Slime Assassin Skin" type="0x234e" from="equipSkins" sha="36c487dd" -->
+  <!--@exalt ItemExtra id="Slime Paladin Skin" type="0x234f" from="equipSkins" sha="7fe52c58" -->
+  <!--@exalt ItemExtra id="Slime Rogue Skin" type="0x2350" from="equipSkins" sha="26531544" -->
+  <!--@exalt ItemExtra id="Slime Warrior Skin" type="0x2351" from="equipSkins" sha="80dcf3ad" -->
   <!--@exalt ItemExtra id="Theatre Key" type="0x2352" from="equipKeys" sha="2598d589" -->
   <!--@exalt ItemExtra id="PriestST2" type="0x235c" from="forgeProperties" sha="6c70f5bd" -->
   <!--@exalt ItemExtra id="PriestST3" type="0x235d" from="forgeProperties" sha="4a6874f4" -->
@@ -1759,6 +1784,9 @@
   <!--@exalt ItemExtra id="Greater Potion of Dexterity" type="0x236d" from="equip" sha="fbb7fc3d" -->
   <!--@exalt ItemExtra id="Greater Potion of Life" type="0x236e" from="equip" sha="1477994d" -->
   <!--@exalt ItemExtra id="Greater Potion of Mana" type="0x236f" from="equip" sha="dc7878d7" -->
+  <!--@exalt ItemExtra id="Ghost Huntress Skin" type="0x2372" from="equipSkins" sha="cc1f16e1" -->
+  <!--@exalt ItemExtra id="Skeleton Warrior Skin" type="0x2373" from="equipSkins" sha="dd627b17" -->
+  <!--@exalt ItemExtra id="Infected Assassin Skin" type="0x2374" from="equipSkins" sha="445c6de9" -->
   <!--@exalt ItemExtra id="Candy Corn" type="0x2375" from="equip" sha="1f83c90c" -->
   <!--@exalt ItemExtra id="Present Dispensing Wand" type="0x237c" from="equip" sha="4c520519" -->
   <!--@exalt ItemExtra id="An Icicle" type="0x237d" from="equip" sha="633bd521" -->
@@ -1956,6 +1984,7 @@
   <!--@exalt ItemExtra id="Slurp Knight Skin" type="0x2588" from="equipSkins" sha="894ba736" -->
   <!--@exalt ItemExtra id="Bow of Eternal Frost" type="0x258a" from="equip" sha="be4a92f0" -->
   <!--@exalt ItemExtra id="Frostbite" type="0x258c" from="equip" sha="9486d783" -->
+  <!--@exalt ItemExtra id="Slime Ninja Skin" type="0x258f" from="equipSkins" sha="455a87cb" -->
   <!--@exalt ItemExtra id="Ancient Ruins Key" type="0x25ba" from="equipKeys" sha="b7d4674a" -->
   <!--@exalt ItemExtra id="Arcane Rapier" type="0x25bb" from="forgeProperties" sha="cb37937c" -->
   <!--@exalt ItemExtra id="Sandstone Seal" type="0x25bc" from="forgeProperties" sha="aab921fe" -->
@@ -2112,6 +2141,7 @@
   <!--@exalt ItemExtra id="Beefcake Rogue Skin" type="0x2abb" from="equipSkins" sha="3cea9425" -->
   <!--@exalt ItemExtra id="Wind Flower Ninja Skin" type="0x2adf" from="equipSkins" sha="103a862d" -->
   <!--@exalt ItemExtra id="Leprechaun Mystic Skin" type="0x2ae0" from="equipSkins" sha="6fec4ef1" -->
+  <!--@exalt ItemExtra id="Miss Shamrock Wizard Skin" type="0x2ae1" from="equipSkins" sha="9d9405e3" -->
   <!--@exalt ItemExtra id="Sheep Warrior Skin" type="0x2ae2" from="equipSkins" sha="5d6b3ca4" -->
   <!--@exalt ItemExtra id="Sheep Rogue Skin" type="0x2ae3" from="equipSkins" sha="994c5391" -->
   <!--@exalt ItemExtra id="Sheep Wizard Skin" type="0x2ae4" from="equipSkins" sha="20a6ed83" -->
@@ -2562,6 +2592,10 @@
   <!--@exalt ItemExtra id="Ancient Cozy Root" type="0x3af0" from="equip" sha="b33547d6" -->
   <!--@exalt ItemExtra id="Grove Energy Drink" type="0x3af1" from="equip" sha="f00d29f0" -->
   <!--@exalt ItemExtra id="Mossy Potato" type="0x3af2" from="equip" sha="872fb935" -->
+  <!--@exalt ItemExtra id="Goofy Phoenix Emote" type="0x3af3" from="emotes" sha="a6f82381" -->
+  <!--@exalt ItemExtra id="Exploding Head Phoenix Emote" type="0x3af4" from="emotes" sha="84a3f7a2" -->
+  <!--@exalt ItemExtra id="Exploding Head Leprechaun Emote" type="0x3af5" from="emotes" sha="46248ef1" -->
+  <!--@exalt ItemExtra id="Iced Out Leprechaun Emote" type="0x3af6" from="emotes" sha="162513bd" -->
   <!--@exalt ItemExtra id="Good Mask Spirit Pet Stone" type="0x3d61" from="pets" sha="661ad36b" -->
   <!--@exalt ItemExtra id="Evil Mask Spirit Pet Stone" type="0x3d64" from="pets" sha="591ad1e3" -->
   <!--@exalt ItemExtra id="Greaterhosen" type="0x3d65" from="forgeProperties" sha="e1aaa580" -->
@@ -2752,6 +2786,8 @@
   <!--@exalt ItemExtra id="Nun Skin (SB)" type="0x4ab8" from="equipSkins" sha="965d442e" -->
   <!--@exalt ItemExtra id="Witch Skin (SB)" type="0x4ab9" from="equipSkins" sha="ed67d554" -->
   <!--@exalt ItemExtra id="Artemis Skin (SB)" type="0x4aba" from="equipSkins" sha="8e49d245" -->
+  <!--@exalt ItemExtra id="Bashing Bride Skin (SB)" type="0x4abb" from="equipSkins" sha="e1fd3daa" -->
+  <!--@exalt ItemExtra id="Eligible Bachelor Skin (SB)" type="0x4abc" from="equipSkins" sha="df0012f3" -->
   <!--@exalt ItemExtra id="Dark Elf Huntress Skin (SB)" type="0x4abd" from="equipSkins" sha="6bc7952b" -->
   <!--@exalt ItemExtra id="Drow Trickster Skin (SB)" type="0x4abe" from="equipSkins" sha="0413ba7c" -->
   <!--@exalt ItemExtra id="Ascended Sorcerer Skin (SB)" type="0x4abf" from="equipSkins" sha="c4f50fe2" -->
@@ -2768,6 +2804,7 @@
   <!--@exalt ItemExtra id="Mystic Emeritus Skin" type="0x4ad8" from="equipSkins" sha="6738618c" -->
   <!--@exalt ItemExtra id="Silver Ninja Skin" type="0x4ad9" from="equipSkins" sha="ce43cc4e" -->
   <!--@exalt ItemExtra id="Woodland Huntress Skin" type="0x4ada" from="equipSkins" sha="9ace2783" -->
+  <!--@exalt ItemExtra id="Bunny Trickster Skin" type="0x4adb" from="equipSkins" sha="309fc307" -->
   <!--@exalt ItemExtra id="Shrine Priestess Skin" type="0x4adc" from="equipSkins" sha="3aacb3fc" -->
   <!--@exalt ItemExtra id="Red Outlaw Skin" type="0x4add" from="equipSkins" sha="db614ff2" -->
   <!--@exalt ItemExtra id="Shadow Mage Skin" type="0x4ade" from="equipSkins" sha="234c0d8d" -->
@@ -3014,6 +3051,7 @@
   <!--@exalt ItemExtra id="MV Combined Book 5" type="0x5132" from="equip" sha="8520833b" -->
   <!--@exalt ItemExtra id="Kagenohikari" type="0x513b" from="forgeProperties" sha="93631b69" -->
   <!--@exalt ItemExtra id="Concentrated Soul Fire" type="0x513c" from="forgeProperties" sha="575f56bb" -->
+  <!--@exalt ItemExtra id="Ecstatic Fish Emote" type="0x5149" from="emotes" sha="467a6b9d" -->
   <!--@exalt ItemExtra id="MV Expert Fishing Rod" type="0x514a" from="equip" sha="3110e558" -->
   <!--@exalt ItemExtra id="MV Combined Book 2" type="0x514e" from="equip" sha="677826fa" -->
   <!--@exalt ItemExtra id="MV Combined Book 3" type="0x514f" from="equip" sha="51573918" -->
@@ -3448,6 +3486,7 @@
   <!--@exalt ItemExtra id="ExaltationBanner LIFE Vault Item" type="0x6988" from="equip" sha="5ee53c1f" -->
   <!--@exalt ItemExtra id="ExaltationBanner MANA Vault Item" type="0x6989" from="equip" sha="822033f5" -->
   <!--@exalt ItemExtra id="Ring of Skeletal Specters" type="0x6beb" from="forgeProperties" sha="d1e4f48b" -->
+  <!--@exalt ItemExtra id="Stanley the Spring Bunny Skin (SB)" type="0x6cca" from="equipSkins" sha="5272ea9d" -->
   <!--@exalt ItemExtra id="Wandering Souls Spell" type="0x6e51" from="forgeProperties" sha="d5dd71fa" -->
   <!--@exalt ItemExtra id="Water Balloon" type="0x6f1d" from="equip" sha="254bee44" -->
   <!--@exalt ItemExtra id="Beach Shovel" type="0x6f2a" from="equip" sha="5ded9810" -->
@@ -3579,9 +3618,18 @@
   <!--@exalt ItemExtra id="Wanderer Samurai Skin" type="0x7463" from="equipSkins" sha="c0292e4e" -->
   <!--@exalt ItemExtra id="Puppet Master's Encore Key" type="0x746c" from="equipKeys" sha="2f247b53" -->
   <!--@exalt ItemExtra id="Huntsman Skin" type="0x747b" from="equipSkins" sha="5ae62f32" -->
+  <!--@exalt ItemExtra id="Demon Spawn Skin" type="0x747c" from="equipSkins" sha="f337d503" -->
   <!--@exalt ItemExtra id="Hunchback Skin" type="0x747d" from="equipSkins" sha="1016760d" -->
+  <!--@exalt ItemExtra id="Vampiress Skin" type="0x747e" from="equipSkins" sha="1e829b83" -->
+  <!--@exalt ItemExtra id="Frankenstein's Monster Knight Skin" type="0x747f" from="equipSkins" sha="058890a8" -->
+  <!--@exalt ItemExtra id="Jack the Ripper Skin" type="0x7480" from="equipSkins" sha="a350edb5" -->
+  <!--@exalt ItemExtra id="Death Skin" type="0x7481" from="equipSkins" sha="db01828b" -->
   <!--@exalt ItemExtra id="Tiny Avatar Skin" type="0x7482" from="equipSkins" sha="96d932e7" -->
+  <!--@exalt ItemExtra id="Zombie Nurse Skin" type="0x7483" from="equipSkins" sha="710eeaf1" -->
   <!--@exalt ItemExtra id="Ascended Sorcerer Skin" type="0x7484" from="equipSkins" sha="1ba5c402" -->
+  <!--@exalt ItemExtra id="Mischievous Imp Skin" type="0x7485" from="equipSkins" sha="b5600d07" -->
+  <!--@exalt ItemExtra id="Vampire Hunter Skin" type="0x7486" from="equipSkins" sha="5463fa75" -->
+  <!--@exalt ItemExtra id="Poltergeist Skin" type="0x7487" from="equipSkins" sha="6eaa36ea" -->
   <!--@exalt ItemExtra id="Dark Elf Huntress Skin" type="0x7488" from="equipSkins" sha="4f45f566" -->
   <!--@exalt ItemExtra id="Ice Citadel Key" type="0x748c" from="equipKeys" sha="82bda433" -->
   <!--@exalt ItemExtra id="Storm Archer Skin" type="0x749d" from="equipSkins" sha="0b46196f" -->
@@ -4149,6 +4197,8 @@
   <!--@exalt ItemExtra id="Wizard Supreme Skin" type="0x7f95" from="equipSkins" sha="77cda5a1" -->
   <!--@exalt ItemExtra id="Christmas Tree Pet Stone" type="0x7f9a" from="pets" sha="6aa7627d" -->
   <!--@exalt ItemExtra id="Red Nose Pet Stone" type="0x7f9b" from="pets" sha="ca08a642" -->
+  <!--@exalt ItemExtra id="Rudolph the Berzerk Skin" type="0x7fa0" from="equipSkins" sha="140e81b4" -->
+  <!--@exalt ItemExtra id="Miss Santa Skin" type="0x7fa1" from="equipSkins" sha="620c5ef4" -->
   <!--@exalt ItemExtra id="Snow Queen Skin" type="0x7fa2" from="equipSkins" sha="0f85e35f" -->
   <!--@exalt ItemExtra id="Ice Tomb Key" type="0x7fb7" from="equipKeys" sha="24076a9a" -->
   <!--@exalt ItemExtra id="WarriorST2" type="0x7fb9" from="forgeProperties" sha="1c4110e6" -->
@@ -4254,6 +4304,10 @@
   <!--@exalt ItemExtra id="Solar Energy Drink" type="0x89aa" from="equip" sha="67ca24ce" -->
   <!--@exalt ItemExtra id="Herbal Tincture" type="0x89b5" from="equip" sha="c74df6e2" -->
   <!--@exalt ItemExtra id="Short Test Sword" type="0x8d8f" from="equip_lo" sha="95e5cf1a" -->
+  <!--@exalt ItemExtra id="Warding Fungi" type="0x8eea" from="equip" sha="ba4f685d" -->
+  <!--@exalt ItemExtra id="Frenzy Shroom" type="0x8eeb" from="equip" sha="3a2102ec" -->
+  <!--@exalt ItemExtra id="Sporous Toadstool" type="0x8eee" from="equip" sha="f2e1cba6" -->
+  <!--@exalt ItemExtra id="Grove Keeper Druid Skin" type="0x8ef3" from="equipSkins" sha="e4b790dc" -->
   <!--@exalt ItemExtra id="InterregnumLore_1" type="0x924f" from="equip" sha="81570203" -->
   <!--@exalt ItemExtra id="InterregnumLore_2" type="0x9250" from="equip" sha="d4129371" -->
   <!--@exalt ItemExtra id="InterregnumLore_3" type="0x9251" from="equip" sha="83df90ec" -->
@@ -4537,11 +4591,19 @@
   <!--@exalt ItemExtra id="Basket Bunny Summoner Skin" type="0x9d7f" from="equipSkins" sha="60a4b1f6" -->
   <!--@exalt ItemExtra id="Ember Golem Samurai Skin" type="0x9d81" from="equipSkins" sha="11d4a35f" -->
   <!--@exalt ItemExtra id="Spitting Octopus Summoner Skin" type="0x9d83" from="equipSkins" sha="66611920" -->
+  <!--@exalt ItemExtra id="Gangster Hermit Emote" type="0x9d84" from="emotes" sha="bda7fc66" -->
+  <!--@exalt ItemExtra id="Derpy Narwhal Emote" type="0x9d85" from="emotes" sha="fc5e5a0a" -->
+  <!--@exalt ItemExtra id="Happy Walrus Emote" type="0x9d86" from="emotes" sha="b6afbcac" -->
+  <!--@exalt ItemExtra id="Bossed Up Sea Dragon Emote" type="0x9d87" from="emotes" sha="2bf848d8" -->
+  <!--@exalt ItemExtra id="Flexing Corsair Crab Emote" type="0x9d88" from="emotes" sha="fb8a5b1f" -->
+  <!--@exalt ItemExtra id="Grumpy Thessal Emote" type="0x9d89" from="emotes" sha="3a04d20f" -->
   <!--@exalt ItemExtra id="Hydro Djinn Pet Stone" type="0x9d8c" from="pets" sha="344ce7db" -->
   <!--@exalt ItemExtra id="Sea Maid Druid Skin" type="0x9d8e" from="equipSkins" sha="6b3e05d2" -->
   <!--@exalt ItemExtra id="Snappy Crab Summoner Skin" type="0x9d90" from="equipSkins" sha="3231b113" -->
   <!--@exalt ItemExtra id="Nightmatter Twisted Druid Skin" type="0x9d96" from="equipSkins" sha="8de01703" -->
   <!--@exalt ItemExtra id="Nightmatter Reborn Necromancer Skin" type="0x9d98" from="equipSkins" sha="f030c731" -->
+  <!--@exalt ItemExtra id="Bingus Glare Emote" type="0x9d99" from="emotes" sha="3dd41a4a" -->
+  <!--@exalt ItemExtra id="Bingus Stare Emote" type="0x9d9a" from="emotes" sha="694d972e" -->
   <!--@exalt ItemExtra id="Scruffy Rat Ninja Skin" type="0x9d9c" from="equipSkins" sha="72bfeb56" -->
   <!--@exalt ItemExtra id="Cure Mouse Priest Skin" type="0x9d9f" from="equipSkins" sha="0aea05e3" -->
   <!--@exalt ItemExtra id="Alien Slug Sorcerer Skin" type="0x9db2" from="equipSkins" sha="255ca084" -->
@@ -4642,6 +4704,9 @@
   <!--@exalt ItemExtra id="Lovely Heart Summoner Skin" type="0x9f4c" from="equipSkins" sha="53715bb7" -->
   <!--@exalt ItemExtra id="Lilac Pocket Pixie Pet Stone" type="0x9f4f" from="pets" sha="d6828f97" -->
   <!--@exalt ItemExtra id="Bluebell Pocket Pixie Pet Stone" type="0x9f52" from="pets" sha="256bc2c3" -->
+  <!--@exalt ItemExtra id="Flower Giving Craig Emote" type="0x9fa2" from="emotes" sha="2a1acf80" -->
+  <!--@exalt ItemExtra id="Dashing Oryx Emote" type="0x9fa3" from="emotes" sha="57d15e16" -->
+  <!--@exalt ItemExtra id="Sigma Wolf Swagger Emote" type="0x9fa4" from="emotes" sha="e2caaac7" -->
   <!--@exalt ItemExtra id="Sigil of the Horse (SB)" type="0x9fc9" from="forgeProperties" sha="2a0904d2" -->
   <!--@exalt ItemExtra id="Sigil of the Boar (SB)" type="0x9fca" from="forgeProperties" sha="4845a954" -->
   <!--@exalt ItemExtra id="Sigil of the Wolf (SB)" type="0x9fcb" from="forgeProperties" sha="96ddd510" -->
@@ -4658,16 +4723,43 @@
   <!--@exalt ItemExtra id="Verdant Druid Skin" type="0x9ff6" from="equipSkins" sha="a790c2c9" -->
   <!--@exalt ItemExtra id="Mini Mechanical Raptor Druid Skin" type="0x9ff8" from="equipSkins" sha="1d06b122" -->
   <!--@exalt ItemExtra id="Zodiac Horse Pet Stone" type="0x9ffb" from="pets" sha="67413974" -->
+  <!--@exalt ItemExtra id="Happy Zodiac Foal Emote" type="0x9ffe" from="emotes" sha="2ef5b8cf" -->
+  <!--@exalt ItemExtra id="Fired Up Zodiac Horse Emote" type="0x9fff" from="emotes" sha="9ec58d51" -->
+  <!--@exalt ItemExtra id="Staring Zodiac Horse Emote" type="0xa000" from="emotes" sha="401c3b81" -->
   <!--@exalt ItemExtra id="Chilly Parka Necromancer Skin" type="0xa00c" from="equipSkins" sha="63a018f6" -->
   <!--@exalt ItemExtra id="Ice Crown Hermit Crab Pet Stone" type="0xa00e" from="pets" sha="615b6302" -->
+  <!--@exalt ItemExtra id="Bug-Eyed Giant Emote" type="0xa011" from="emotes" sha="d3e62c15" -->
+  <!--@exalt ItemExtra id="Hungry Giant Emote" type="0xa012" from="emotes" sha="376e03b0" -->
+  <!--@exalt ItemExtra id="Strong Jaw Giant Emote" type="0xa013" from="emotes" sha="52986f1e" -->
+  <!--@exalt ItemExtra id="Tired Giant Emote" type="0xa014" from="emotes" sha="28accabd" -->
+  <!--@exalt ItemExtra id="Consuming Giant Emote" type="0xa015" from="emotes" sha="f186a79e" -->
+  <!--@exalt ItemExtra id="Bowing Viking Emote" type="0xa016" from="emotes" sha="a3501384" -->
+  <!--@exalt ItemExtra id="Determined Viking Emote" type="0xa017" from="emotes" sha="874ea40a" -->
+  <!--@exalt ItemExtra id="Angry Frost Viking Emote" type="0xa018" from="emotes" sha="10aaf21a" -->
   <!--@exalt ItemExtra id="Jingle Bell Goat Pet Stone" type="0xa021" from="pets" sha="44e5bede" -->
   <!--@exalt ItemExtra id="Crystal Snow Deer Pet Stone" type="0xa024" from="pets" sha="027009e1" -->
   <!--@exalt ItemExtra id="Red Nisse Pet Stone" type="0xa027" from="pets" sha="e30acbdb" -->
   <!--@exalt ItemExtra id="Green Nisse Pet Stone" type="0xa02a" from="pets" sha="f107c78e" -->
   <!--@exalt ItemExtra id="Blue Nisse Pet Stone" type="0xa02d" from="pets" sha="1b6e4921" -->
+  <!--@exalt ItemExtra id="Confused Craig Emote" type="0xa039" from="emotes" sha="49c8c82b" -->
+  <!--@exalt ItemExtra id="Esben Eye Twitch Emote" type="0xa03a" from="emotes" sha="86a26291" -->
+  <!--@exalt ItemExtra id="Mocking Munin Emote" type="0xa03b" from="emotes" sha="3ffd4735" -->
+  <!--@exalt ItemExtra id="Confused Glacierpede Emote" type="0xa03c" from="emotes" sha="a0907235" -->
+  <!--@exalt ItemExtra id="Annoyed Bear Form Emote" type="0xa03d" from="emotes" sha="f38e3d67" -->
+  <!--@exalt ItemExtra id="Snuggled Bird Form Emote" type="0xa03e" from="emotes" sha="40addf08" -->
+  <!--@exalt ItemExtra id="Yeti Friends Emote" type="0xa03f" from="emotes" sha="456c56c7" -->
+  <!--@exalt ItemExtra id="Cheery Lizicle Emote" type="0xa040" from="emotes" sha="d37abbb7" -->
   <!--@exalt ItemExtra id="Blackbird Executioner Kensei Skin" type="0xa051" from="equipSkins" sha="db4c8126" -->
   <!--@exalt ItemExtra id="Jizo Statue Bard Skin" type="0xa053" from="equipSkins" sha="f0f9a0d7" -->
   <!--@exalt ItemExtra id="Spider Rider Mystic Skin" type="0xa055" from="equipSkins" sha="0a6ae9d8" -->
+  <!--@exalt ItemExtra id="Grinning Head of Security Emote" type="0xa058" from="emotes" sha="a48fe7ff" -->
+  <!--@exalt ItemExtra id="Shackled Soul Emote" type="0xa059" from="emotes" sha="3293493f" -->
+  <!--@exalt ItemExtra id="Jolly Dean Emote" type="0xa05a" from="emotes" sha="4fdb1a45" -->
+  <!--@exalt ItemExtra id="Sleeping Officer Emote" type="0xa05b" from="emotes" sha="c680727b" -->
+  <!--@exalt ItemExtra id="Judgmental Foul Flower Emote" type="0xa05c" from="emotes" sha="63aa39d7" -->
+  <!--@exalt ItemExtra id="The Shriek Wailer Emote" type="0xa05d" from="emotes" sha="54e56900" -->
+  <!--@exalt ItemExtra id="Unfazed Lobotomik Emote" type="0xa05e" from="emotes" sha="8abbab9a" -->
+  <!--@exalt ItemExtra id="Staring Overseer Oculon Emote" type="0xa05f" from="emotes" sha="02a2c4f1" -->
   <!--@exalt ItemExtra id="Blood Entity Pet Stone" type="0xa060" from="pets" sha="89141c0a" -->
   <!--@exalt ItemExtra id="Blood Rendering Priest Skin" type="0xa06a" from="equipSkins" sha="38a31db4" -->
   <!--@exalt ItemExtra id="Veggie Burger" type="0xa087" from="equip" sha="a1cdd15c" -->
@@ -4678,16 +4770,40 @@
   <!--@exalt ItemExtra id="Bagel Sandwich" type="0xa08c" from="equip" sha="827dabbc" -->
   <!--@exalt ItemExtra id="Dumplings" type="0xa08d" from="equip" sha="66e55449" -->
   <!--@exalt ItemExtra id="Rice Bowl" type="0xa08e" from="equip" sha="763e7890" -->
+  <!--@exalt ItemExtra id="Beach Bum Shades Emote" type="0xa095" from="emotes" sha="55b46372" -->
+  <!--@exalt ItemExtra id="Vacation Oryx Emote" type="0xa096" from="emotes" sha="0dfa9ca6" -->
+  <!--@exalt ItemExtra id="Melting Snowman Emote" type="0xa097" from="emotes" sha="da844d03" -->
+  <!--@exalt ItemExtra id="Craig Floaty Emote" type="0xa098" from="emotes" sha="8dcc75dd" -->
+  <!--@exalt ItemExtra id="Cooked Crab Emote" type="0xa099" from="emotes" sha="9cda635b" -->
+  <!--@exalt ItemExtra id="Sweating Octopus Emote" type="0xa09a" from="emotes" sha="75d5979a" -->
+  <!--@exalt ItemExtra id="Hot Headed Fire Sprite Emote" type="0xa09b" from="emotes" sha="e7311831" -->
   <!--@exalt ItemExtra id="Void Spider Pet Stone" type="0xa0b5" from="pets" sha="d49d66ec" -->
   <!--@exalt ItemExtra id="Mail Carrier Wizard Skin" type="0xa0bb" from="equipSkins" sha="47ee0c1e" -->
   <!--@exalt ItemExtra id="Mail Delivery Pet Stone" type="0xa0be" from="pets" sha="00b6c9dc" -->
   <!--@exalt ItemExtra id="Spring Bell Assassin Skin" type="0xa0c1" from="equipSkins" sha="2b05f10f" -->
+  <!--@exalt ItemExtra id="Joyous MegaMoth Emote" type="0xa0cd" from="emotes" sha="dc99495f" -->
+  <!--@exalt ItemExtra id="Mellow Forest Fairy Emote" type="0xa0ce" from="emotes" sha="d9c51f93" -->
+  <!--@exalt ItemExtra id="Overgrown Oryx Emote" type="0xa0cf" from="emotes" sha="6994e6b5" -->
+  <!--@exalt ItemExtra id="Blushing Ancient Ent Emote" type="0xa0d0" from="emotes" sha="591a201c" -->
+  <!--@exalt ItemExtra id="Unfazed Beach Bum Emote" type="0xa0d1" from="emotes" sha="cb3b7e09" -->
+  <!--@exalt ItemExtra id="Blooming Craig Emote" type="0xa0d2" from="emotes" sha="682b61c8" -->
+  <!--@exalt ItemExtra id="Smug Fountain Spirit Emote" type="0xa0d3" from="emotes" sha="3d2ce674" -->
   <!--@exalt ItemExtra id="Enchanted Easter Basket Pet Stone" type="0xa0d4" from="pets" sha="fbf2e54e" -->
   <!--@exalt ItemExtra id="Penguin Bunny Pet Stone" type="0xa0d7" from="pets" sha="c7135916" -->
   <!--@exalt ItemExtra id="Easter Egg Kensei Skin" type="0xa0df" from="equipSkins" sha="10d99eb3" -->
   <!--@exalt ItemExtra id="Spring Bunny Pet Stone" type="0xa0e1" from="pets" sha="91246fc4" -->
   <!--@exalt ItemExtra id="Easter Basket Pet Stone" type="0xa0e4" from="pets" sha="9704579e" -->
   <!--@exalt ItemExtra id="Easter Carrot Samurai Skin" type="0xa0e7" from="equipSkins" sha="f5038bfb" -->
+  <!--@exalt ItemExtra id="Camouflage Bunny Emote" type="0xa0e9" from="emotes" sha="9c68e76b" -->
+  <!--@exalt ItemExtra id="Melting Choco Biff Emote" type="0xa0ea" from="emotes" sha="4235b37e" -->
+  <!--@exalt ItemExtra id="Cute Biff Emote" type="0xa0f0" from="emotes" sha="06555889" -->
+  <!--@exalt ItemExtra id="Magician Bunny Emote" type="0xa0f1" from="emotes" sha="22e9a95b" -->
+  <!--@exalt ItemExtra id="Evil Bunny Emote" type="0xa0f2" from="emotes" sha="cb095614" -->
+  <!--@exalt ItemExtra id="Cute Bunny Emote" type="0xa0f3" from="emotes" sha="d113bf02" -->
+  <!--@exalt ItemExtra id="Stoic Bunny Emote" type="0xa0f4" from="emotes" sha="f5bc8b20" -->
+  <!--@exalt ItemExtra id="Furious Bunny Emote" type="0xa0f5" from="emotes" sha="237ff3cf" -->
+  <!--@exalt ItemExtra id="St Patrick Oryx Emote" type="0xa110" from="emotes" sha="e03fa48d" -->
+  <!--@exalt ItemExtra id="Cheers Emote" type="0xa111" from="emotes" sha="99496ad1" -->
   <!--@exalt ItemExtra id="Architect Kensei Skin" type="0xa113" from="equipSkins" sha="d8d776eb" -->
   <!--@exalt ItemExtra id="Butterfly Nun Priest Skin" type="0xa115" from="equipSkins" sha="25aaa6b8" -->
   <!--@exalt ItemExtra id="Forklift Driver Archer Skin" type="0xa117" from="equipSkins" sha="ef0c4951" -->
@@ -4703,6 +4819,11 @@
   <!--@exalt ItemExtra id="Group of Rats Pet Stone" type="0xa132" from="pets" sha="66fb39ff" -->
   <!--@exalt ItemExtra id="Executioner Rogue Skin" type="0xa136" from="equipSkins" sha="022ea138" -->
   <!--@exalt ItemExtra id="Pied Piper Bard Skin" type="0xa138" from="equipSkins" sha="685058f9" -->
+  <!--@exalt ItemExtra id="Oryx Evil Laugh Emote" type="0xa139" from="emotes" sha="c01af438" -->
+  <!--@exalt ItemExtra id="Happy Daichi Emote" type="0xa13e" from="emotes" sha="de896d94" -->
+  <!--@exalt ItemExtra id="Crying Umi Emote" type="0xa13f" from="emotes" sha="232bea5f" -->
+  <!--@exalt ItemExtra id="Locked in Blacksmith Emote" type="0xa140" from="emotes" sha="d8364598" -->
+  <!--@exalt ItemExtra id="Sweating Skuld Emote" type="0xa141" from="emotes" sha="aca376f4" -->
   <!--@exalt ItemExtra id="Gold Primal Snake Pet Stone" type="0xa146" from="pets" sha="f97f1ade" -->
   <!--@exalt ItemExtra id="Silver Primal Snake Pet Stone" type="0xa149" from="pets" sha="ab2a3ed7" -->
   <!--@exalt ItemExtra id="Pink Serpent Pet Stone" type="0xa14c" from="pets" sha="bdffae1c" -->
@@ -4720,6 +4841,12 @@
   <!--@exalt ItemExtra id="Iron Masked Ninja Skin" type="0xa16b" from="equipSkins" sha="03897478" -->
   <!--@exalt ItemExtra id="Fabulous Unicorn Pet Stone" type="0xa16f" from="pets" sha="6481de2c" -->
   <!--@exalt ItemExtra id="Karate Master Warrior Skin" type="0xa170" from="equipSkins" sha="dd7bc01b" -->
+  <!--@exalt ItemExtra id="Oryxmas Muscle Emote" type="0xa177" from="emotes" sha="80e2afb9" -->
+  <!--@exalt ItemExtra id="Appetizer Belly Laugh Emote" type="0xa178" from="emotes" sha="ecea1db6" -->
+  <!--@exalt ItemExtra id="Murderous Oryx Emote" type="0xa179" from="emotes" sha="c59f72be" -->
+  <!--@exalt ItemExtra id="Dizzy Yeti Emote" type="0xa17a" from="emotes" sha="9a438528" -->
+  <!--@exalt ItemExtra id="Blushing Craig Emote" type="0xa17b" from="emotes" sha="095d3fd1" -->
+  <!--@exalt ItemExtra id="Protesting Rudolf Emote" type="0xa17c" from="emotes" sha="4c72b5aa" -->
   <!--@exalt ItemExtra id="Chibi Ghost of Oryxmas Pet Stone" type="0xa17f" from="pets" sha="4a440ad2" -->
   <!--@exalt ItemExtra id="Yule Cnidarian Pet Stone" type="0xa185" from="pets" sha="b934666e" -->
   <!--@exalt ItemExtra id="Ice Sculpture Penguin Pet Stone" type="0xa188" from="pets" sha="b1ef280f" -->
@@ -4731,6 +4858,13 @@
   <!--@exalt ItemExtra id="Snowball Rolling Knight Companion Pet Stone" type="0xa197" from="pets" sha="20aaa234" -->
   <!--@exalt ItemExtra id="Ice Cube Frozen Crown Companion Pet Stone" type="0xa19a" from="pets" sha="d0ce5687" -->
   <!--@exalt ItemExtra id="Ice Cube Knight Skin" type="0xa19b" from="equipSkins" sha="5817749c" -->
+  <!--@exalt ItemExtra id="Thumbs-Up Exalted Wizard Emote" type="0xa1a5" from="emotes" sha="1ff947b0" -->
+  <!--@exalt ItemExtra id="Jolly Frimar Emote" type="0xa1a6" from="emotes" sha="9a969a7e" -->
+  <!--@exalt ItemExtra id="Brain Freeze Forgotten King Emote" type="0xa1a7" from="emotes" sha="11a23018" -->
+  <!--@exalt ItemExtra id="Acidus Emote" type="0xa1b0" from="emotes" sha="6b8ca8dc" -->
+  <!--@exalt ItemExtra id="Golden Sphinx Emote" type="0xa1b1" from="emotes" sha="274ae9c7" -->
+  <!--@exalt ItemExtra id="Tarul Emote" type="0xa1b2" from="emotes" sha="5daf4e22" -->
+  <!--@exalt ItemExtra id="Suesogian Emote" type="0xa1b3" from="emotes" sha="2a9e7c32" -->
   <!--@exalt ItemExtra id="Iron Teeny Archer Skin" type="0xa1b4" from="equipSkins" sha="740e22bc" -->
   <!--@exalt ItemExtra id="Phorglock Wizard Skin" type="0xa1b6" from="equipSkins" sha="087a7748" -->
   <!--@exalt ItemExtra id="Bubbly Summoner Skin" type="0xa1b8" from="equipSkins" sha="14342f6b" -->
@@ -4755,12 +4889,20 @@
   <!--@exalt ItemExtra id="Sushi Samurai Skin" type="0xa219" from="equipSkins" sha="d1f6c19d" -->
   <!--@exalt ItemExtra id="Strawberry Summoner Skin" type="0xa21b" from="equipSkins" sha="c76e4a3e" -->
   <!--@exalt ItemExtra id="Digital Dinosaur Pet Stone" type="0xa21e" from="pets" sha="6005f154" -->
+  <!--@exalt ItemExtra id="Chibi Null Emote" type="0xa21f" from="emotes" sha="fc10610a" -->
+  <!--@exalt ItemExtra id="Angry Chibi Null Emote" type="0xa220" from="emotes" sha="8e139181" -->
+  <!--@exalt ItemExtra id="Oops Emote" type="0xa221" from="emotes" sha="1aa546c2" -->
+  <!--@exalt ItemExtra id="Animated Oops Emote" type="0xa222" from="emotes" sha="7853d51e" -->
   <!--@exalt ItemExtra id="Mini Painted Egg Archer Skin" type="0xa27f" from="equipSkins" sha="fcf24eb8" -->
   <!--@exalt ItemExtra id="E2ArcherST0" type="0xa280" from="forgeProperties" sha="d6ff2f6c" -->
   <!--@exalt ItemExtra id="E2ArcherST1" type="0xa281" from="forgeProperties" sha="809c434d" -->
   <!--@exalt ItemExtra id="E2ArcherST2" type="0xa282" from="forgeProperties" sha="6ef9100f" -->
   <!--@exalt ItemExtra id="E2ArcherST3" type="0xa283" from="forgeProperties" sha="de1df5c9" -->
+  <!--@exalt ItemExtra id="Daeva Oryx Emote" type="0xa288" from="emotes" sha="f09fa5ca" -->
+  <!--@exalt ItemExtra id="Voided Oryx Emote" type="0xa289" from="emotes" sha="0251ee4a" -->
+  <!--@exalt ItemExtra id="Duality Emote" type="0xa28a" from="emotes" sha="0336ded2" -->
   <!--@exalt ItemExtra id="Voided Angel Pet Stone" type="0xa28d" from="pets" sha="6700bb52" -->
+  <!--@exalt ItemExtra id="Starry-eyed Craig Emote" type="0xa2a5" from="emotes" sha="4f3045b0" -->
   <!--@exalt ItemExtra id="Stellar Wizard Skin" type="0xa2a7" from="equipSkins" sha="d30751a1" -->
   <!--@exalt ItemExtra id="Stellar Knight Skin" type="0xa2a9" from="equipSkins" sha="795b933f" -->
   <!--@exalt ItemExtra id="Stellar Rogue Skin" type="0xa2ab" from="equipSkins" sha="0be73f48" -->
@@ -4768,6 +4910,7 @@
   <!--@exalt ItemExtra id="Frost Storm Bow" type="0xa2b4" from="forgeProperties" sha="08a6b198" -->
   <!--@exalt ItemExtra id="Snow Branch" type="0xa2b6" from="forgeProperties" sha="104d7879" -->
   <!--@exalt ItemExtra id="Snowflake Blade" type="0xa2b8" from="forgeProperties" sha="8dcc3872" -->
+  <!--@exalt ItemExtra id="Snowball Fight Emote" type="0xa2bd" from="emotes" sha="daf759ae" -->
   <!--@exalt ItemExtra id="Snow Cone" type="0xa2be" from="equip" sha="1c467264" -->
   <!--@exalt ItemExtra id="Mini Fresh Carrot Paladin Skin" type="0xa2c2" from="equipSkins" sha="81e50df8" -->
   <!--@exalt ItemExtra id="E2PaladinST0" type="0xa2c3" from="forgeProperties" sha="b6cbea09" -->
@@ -4824,6 +4967,12 @@
   <!--@exalt ItemExtra id="Legion Elite Orb" type="0xa377" from="equip" sha="2294cd9b" -->
   <!--@exalt ItemExtra id="Legion Elite Prism" type="0xa378" from="equip" sha="81abc786" -->
   <!--@exalt ItemExtra id="Legion Elite Mace" type="0xa379" from="equip" sha="266fced8" -->
+  <!--@exalt ItemExtra id="Puffed Up Bunny Emote" type="0xa416" from="emotes" sha="e245ea7c" -->
+  <!--@exalt ItemExtra id="Bunny Butt Emote" type="0xa417" from="emotes" sha="647aa708" -->
+  <!--@exalt ItemExtra id="Bunny Knife Emote" type="0xa418" from="emotes" sha="07c08344" -->
+  <!--@exalt ItemExtra id="Bunny Hat Craig Emote" type="0xa419" from="emotes" sha="840dec71" -->
+  <!--@exalt ItemExtra id="Crying Bunny Emote" type="0xa41a" from="emotes" sha="8e2cb86e" -->
+  <!--@exalt ItemExtra id="Surprised Bunny Emote" type="0xa41b" from="emotes" sha="6f0e2626" -->
   <!--@exalt ItemExtra id="3SummonerST0" type="0xa41d" from="forgeProperties" sha="290b0732" -->
   <!--@exalt ItemExtra id="3SummonerST1" type="0xa41e" from="forgeProperties" sha="a485586d" -->
   <!--@exalt ItemExtra id="3SummonerST2" type="0xa41f" from="forgeProperties" sha="311f354b" -->
@@ -4855,6 +5004,27 @@
   <!--@exalt ItemExtra id="Metal Tray" type="0xa473" from="equip" sha="1cf4a87d" -->
   <!--@exalt ItemExtra id="Dynamite" type="0xa475" from="equip" sha="6af40292" -->
   <!--@exalt ItemExtra id="Glowing Torch" type="0xa477" from="equip" sha="cb02d269" -->
+  <!--@exalt ItemExtra id="Death Morel Emote" type="0xa4a0" from="emotes" sha="8981d804" -->
+  <!--@exalt ItemExtra id="Cheery Dwarf Miner Emote" type="0xa4a1" from="emotes" sha="43071dfa" -->
+  <!--@exalt ItemExtra id="Pickaxe Emote" type="0xa4a2" from="emotes" sha="11b59f8b" -->
+  <!--@exalt ItemExtra id="Mushroom Keeper Emote" type="0xa4a3" from="emotes" sha="41c752d6" -->
+  <!--@exalt ItemExtra id="Upset Keyper Emote" type="0xa4a4" from="emotes" sha="3c9de01e" -->
+  <!--@exalt ItemExtra id="Daring Discoverer Emote" type="0xa4a5" from="emotes" sha="2dfcea23" -->
+  <!--@exalt ItemExtra id="Surprised Masked Warrior Emote" type="0xa4a6" from="emotes" sha="827441e3" -->
+  <!--@exalt ItemExtra id="Boastful Mixcoatl Emote" type="0xa4a7" from="emotes" sha="1d72ea3b" -->
+  <!--@exalt ItemExtra id="Unfazed Graveyard Guardian Emote" type="0xa4b4" from="emotes" sha="6f37e748" -->
+  <!--@exalt ItemExtra id="Fired Up Hell Guardian Emote" type="0xa4b5" from="emotes" sha="815a9110" -->
+  <!--@exalt ItemExtra id="Stoic Colonel Emote" type="0xa4b6" from="emotes" sha="b5844639" -->
+  <!--@exalt ItemExtra id="Big Crown Commissioner Emote" type="0xa4b7" from="emotes" sha="3e72623f" -->
+  <!--@exalt ItemExtra id="Upset Missionary Emote" type="0xa4b8" from="emotes" sha="3c8a1f2f" -->
+  <!--@exalt ItemExtra id="Smirking Principal Emote" type="0xa4b9" from="emotes" sha="196fb778" -->
+  <!--@exalt ItemExtra id="Smug Nure-onna Emote" type="0xa4ce" from="emotes" sha="97ff0d58" -->
+  <!--@exalt ItemExtra id="Confused Donotsura Emote" type="0xa4cf" from="emotes" sha="3e47f417" -->
+  <!--@exalt ItemExtra id="Chochinobake Emote" type="0xa4d0" from="emotes" sha="b3bbbcc2" -->
+  <!--@exalt ItemExtra id="Roaring Byakko Emote" type="0xa4d1" from="emotes" sha="00922107" -->
+  <!--@exalt ItemExtra id="Frozen Esben Emote" type="0xa4dd" from="emotes" sha="8eaa6b4d" -->
+  <!--@exalt ItemExtra id="Composed Polaris Emote" type="0xa4de" from="emotes" sha="59e80796" -->
+  <!--@exalt ItemExtra id="Resting Winter Fox Emote" type="0xa4df" from="emotes" sha="04a1c732" -->
   <!--@exalt ItemExtra id="The Crimson Blade" type="0xa526" from="forgeProperties" sha="dcb2d09b" -->
   <!--@exalt ItemExtra id="Blood Coated Dirk" type="0xa528" from="forgeProperties" sha="a270f001" -->
   <!--@exalt ItemExtra id="Ceremonial Wand" type="0xa52a" from="forgeProperties" sha="19fdf53e" -->
@@ -4886,7 +5056,7 @@
   <!--@exalt ItemExtra id="Frost Rider Necromancer Skin" type="0xa56a" from="equipSkins" sha="58b0f069" -->
   <!--@exalt ItemExtra id="Snow Critter Archer Skin" type="0xa56c" from="equipSkins" sha="c5aa622e" -->
   <!--@exalt ItemExtra id="Ice Bulwark Knight Skin" type="0xa56e" from="equipSkins" sha="ca55e359" -->
-  <ItemExtra type="0xa570" id="Frosted Great Ring" feedPower="500" dismantleRare="40" dismantleLegendary="15" />
+  <!--@exalt ItemExtra id="Frosted Great Ring" type="0xa570" from="forgeProperties" sha="e667c238" -->
   <!--@exalt ItemExtra id="Frosted Great Katana" type="0xa571" from="forgeProperties" sha="eb452ba6" -->
   <!--@exalt ItemExtra id="Frosted Great Bow" type="0xa572" from="forgeProperties" sha="84f87e77" -->
   <!--@exalt ItemExtra id="Frosted Great Club" type="0xa573" from="forgeProperties" sha="362495b4" -->
@@ -5111,7 +5281,7 @@
   <!--@exalt ItemExtra id="Babel Blocks" type="0xbb83" from="forgeProperties" sha="97a0fb3c" -->
   <!--@exalt ItemExtra id="General's Arsenal" type="0xbbd1" from="forgeProperties" sha="c0608849" -->
   <!--@exalt ItemExtra id="3D Jelly" type="0xbbdf" from="equip" sha="cd68956c" -->
-  <ItemExtra type="0xbbf8" id="Stoneborn Husk" feedPower="900" dismantleRare="40" dismantleLegendary="15" />
+  <!--@exalt ItemExtra id="Stoneborn Husk" type="0xbbf8" from="equip_design" sha="cba840d5" -->
   <!--@exalt ItemExtra id="Kaiju Skull" type="0xbc01" from="forgeProperties" sha="d9d07287" -->
   <!--@exalt ItemExtra id="Wrathful Conduit" type="0xbc0b" from="forgeProperties" sha="dcc9ee86" -->
   <!--@exalt ItemExtra id="Big Berdtha" type="0xbc0c" from="forgeProperties" sha="eaa36d43" -->
@@ -5137,9 +5307,19 @@
   <!--@exalt ItemExtra id="Mini Extradimensional Druid Skin" type="0xbed4" from="equipSkins" sha="a71b4299" -->
   <!--@exalt ItemExtra id="Assimilation" type="0xbed5" from="memoriesObjects" sha="34834ec1" -->
   <!--@exalt ItemExtra id="Stoneborn Key" type="0xbee3" from="equipKeys" sha="46697b7f" -->
-  <ItemExtra type="0xbefa" id="Teratoma" feedPower="800" dismantleRare="40" dismantleLegendary="15" />
+  <!--@exalt ItemExtra id="Teratoma" type="0xbefa" from="equip_design" sha="4c7b2a33" -->
   <!--@exalt ItemExtra id="Infected Key" type="0xbefd" from="equipKeys" sha="8c3e94a3" -->
   <!--@exalt ItemExtra id="2AssassinST0" type="0xc008" from="forgeProperties" sha="d561522a" -->
+  <!--@exalt ItemExtra id="White Bag Emote" type="0xc0a5" from="emotes" sha="e7859011" -->
+  <!--@exalt ItemExtra id="Good Luck Emote" type="0xc0a6" from="emotes" sha="df6e7b22" -->
+  <!--@exalt ItemExtra id="OK Emote" type="0xc0a7" from="emotes" sha="6d1c7370" -->
+  <!--@exalt ItemExtra id="Question Mark Emote" type="0xc0a8" from="emotes" sha="2c84e38f" -->
+  <!--@exalt ItemExtra id="Exclamation Mark Emote" type="0xc0a9" from="emotes" sha="c4fcfc86" -->
+  <!--@exalt ItemExtra id="Nexus Emote" type="0xc0aa" from="emotes" sha="7f2b94ba" -->
+  <!--@exalt ItemExtra id="Clock Emote" type="0xc0ab" from="emotes" sha="43ef6f50" -->
+  <!--@exalt ItemExtra id="Warning Emote" type="0xc0ac" from="emotes" sha="1a2b1db5" -->
+  <!--@exalt ItemExtra id="Eye Emote" type="0xc0ad" from="emotes" sha="3a274b0c" -->
+  <!--@exalt ItemExtra id="Blood Emote" type="0xc0f1" from="emotes" sha="ea5c2e48" -->
   <!--@exalt ItemExtra id="Blueprint_240" type="0xc135" from="forgeProperties" sha="2703da4d" -->
   <!--@exalt ItemExtra id="Blueprint_241" type="0xc136" from="forgeProperties" sha="ef1c2e1e" -->
   <!--@exalt ItemExtra id="Blueprint_242" type="0xc137" from="forgeProperties" sha="09ae3f1b" -->
@@ -5171,11 +5351,61 @@
   <!--@exalt ItemExtra id="Blueprint_262" type="0xc1d9" from="forgeProperties" sha="6afbfa84" -->
   <!--@exalt ItemExtra id="Blueprint_263" type="0xc1da" from="forgeProperties" sha="28859fbd" -->
   <!--@exalt ItemExtra id="Pirate's Artillery" type="0xc1e8" from="forgeProperties" sha="4551784f" -->
+  <!--@exalt ItemExtra id="Rock Emote" type="0xc200" from="emotes" sha="7bf47a58" -->
+  <!--@exalt ItemExtra id="Paper Emote" type="0xc201" from="emotes" sha="0fe7dfe8" -->
+  <!--@exalt ItemExtra id="Scissors Emote" type="0xc202" from="emotes" sha="bb776d05" -->
+  <!--@exalt ItemExtra id="Crazy Chicken Emote" type="0xc203" from="emotes" sha="8cb49a46" -->
+  <!--@exalt ItemExtra id="Attack Emote" type="0xc204" from="emotes" sha="ff3b1e6e" -->
+  <!--@exalt ItemExtra id="Kisses Emote" type="0xc205" from="emotes" sha="df10b0f2" -->
+  <!--@exalt ItemExtra id="Heart Eyes Emote" type="0xc206" from="emotes" sha="73e6b7b1" -->
+  <!--@exalt ItemExtra id="Heart With Arrow Emote" type="0xc207" from="emotes" sha="67a9490c" -->
+  <!--@exalt ItemExtra id="Heart Gift Emote" type="0xc208" from="emotes" sha="ccf2d4ce" -->
+  <!--@exalt ItemExtra id="Bouquet Emote" type="0xc209" from="emotes" sha="ff453acc" -->
+  <!--@exalt ItemExtra id="F Emote" type="0xc20a" from="emotes" sha="36f28d10" -->
+  <!--@exalt ItemExtra id="Bronze Trophy Emote" type="0xc20b" from="emotes" sha="325df2e2" -->
+  <!--@exalt ItemExtra id="Silver Trophy Emote" type="0xc20c" from="emotes" sha="139b35ed" -->
+  <!--@exalt ItemExtra id="Gold Trophy Emote" type="0xc20d" from="emotes" sha="8ac62356" -->
+  <!--@exalt ItemExtra id="Clown Emote" type="0xc20e" from="emotes" sha="827e8bbc" -->
+  <!--@exalt ItemExtra id="Playful Emote" type="0xc20f" from="emotes" sha="2b5e4bb1" -->
+  <!--@exalt ItemExtra id="Sweating Emote" type="0xc210" from="emotes" sha="0cbaf335" -->
+  <!--@exalt ItemExtra id="Goofy Emote" type="0xc211" from="emotes" sha="f6c6b32d" -->
+  <!--@exalt ItemExtra id="Chocolate Bunny Emote" type="0xc212" from="emotes" sha="445da96e" -->
+  <!--@exalt ItemExtra id="Nerd Chocolate Bunny Emote" type="0xc213" from="emotes" sha="237bdf85" -->
+  <!--@exalt ItemExtra id="Basket Egg Emote" type="0xc214" from="emotes" sha="5d66eccf" -->
+  <!--@exalt ItemExtra id="Rainbow Egg Emote" type="0xc215" from="emotes" sha="5b88cdd2" -->
+  <!--@exalt ItemExtra id="Broken Egg Emote" type="0xc216" from="emotes" sha="4cc3ccac" -->
+  <!--@exalt ItemExtra id="Frozen Emote" type="0xc217" from="emotes" sha="30e8fb73" -->
+  <!--@exalt ItemExtra id="Dodge Emote" type="0xc218" from="emotes" sha="16f0bc5e" -->
+  <!--@exalt ItemExtra id="Portal Emote" type="0xc219" from="emotes" sha="55058a0f" -->
   <!--@exalt ItemExtra id="Kogbold Cower Shield" type="0xc21a" from="forgeProperties" sha="b56baa50" -->
   <!--@exalt ItemExtra id="Scepter of Rust" type="0xc21d" from="forgeProperties" sha="387e3a2e" -->
   <!--@exalt ItemExtra id="Brain Cube" type="0xc21e" from="forgeProperties" sha="24b6a142" -->
   <!--@exalt ItemExtra id="Chain Dagger" type="0xc21f" from="forgeProperties" sha="563754a0" -->
   <!--@exalt ItemExtra id="Laser Pointer" type="0xc220" from="forgeProperties" sha="91d0013d" -->
+  <!--@exalt ItemExtra id="Mixture Emote" type="0xc251" from="emotes" sha="e482f54c" -->
+  <!--@exalt ItemExtra id="Surprise Emote" type="0xc252" from="emotes" sha="0ba64973" -->
+  <!--@exalt ItemExtra id="Palm Tree Emote" type="0xc253" from="emotes" sha="8a53e03d" -->
+  <!--@exalt ItemExtra id="Coconut Cocktail Emote" type="0xc254" from="emotes" sha="ec401078" -->
+  <!--@exalt ItemExtra id="Watermelon Emote" type="0xc255" from="emotes" sha="b6c03740" -->
+  <!--@exalt ItemExtra id="Beach Bucket Emote" type="0xc256" from="emotes" sha="a7e1063c" -->
+  <!--@exalt ItemExtra id="Beach Shovel Emote" type="0xc257" from="emotes" sha="1641e73d" -->
+  <!--@exalt ItemExtra id="Water Pistol Emote" type="0xc258" from="emotes" sha="33b66c82" -->
+  <!--@exalt ItemExtra id="Sundae Emote" type="0xc259" from="emotes" sha="ba3cfd21" -->
+  <!--@exalt ItemExtra id="Ice Cream Cone Emote" type="0xc25a" from="emotes" sha="7643da3c" -->
+  <!--@exalt ItemExtra id="Beach Ball Emote" type="0xc25c" from="emotes" sha="87e86c5e" -->
+  <!--@exalt ItemExtra id="Summer Sun Emote" type="0xc25d" from="emotes" sha="851f0dd3" -->
+  <!--@exalt ItemExtra id="Large Palm Tree Emote" type="0xc25e" from="emotes" sha="4170b85a" -->
+  <!--@exalt ItemExtra id="Large Watermelon Emote" type="0xc25f" from="emotes" sha="74e2f8df" -->
+  <!--@exalt ItemExtra id="Large Summer Cocktail Emote" type="0xc260" from="emotes" sha="f6af40a2" -->
+  <!--@exalt ItemExtra id="Large Beach Bucket Emote" type="0xc261" from="emotes" sha="0f473d6e" -->
+  <!--@exalt ItemExtra id="Water Gun Emote" type="0xc264" from="emotes" sha="76cfe883" -->
+  <!--@exalt ItemExtra id="Summer Cocktail Emote" type="0xc265" from="emotes" sha="e1fda06e" -->
+  <!--@exalt ItemExtra id="Large Beach Ball Emote" type="0xc266" from="emotes" sha="8472acfe" -->
+  <!--@exalt ItemExtra id="Large Ice Cream Cone Emote" type="0xc269" from="emotes" sha="2e5013f1" -->
+  <!--@exalt ItemExtra id="Hero's Bronze Trophy Emote" type="0xc26a" from="emotes" sha="b84a9bd2" -->
+  <!--@exalt ItemExtra id="Hero's Silver Trophy Emote" type="0xc26b" from="emotes" sha="624ab9b6" -->
+  <!--@exalt ItemExtra id="Hero's Gold Trophy Emote" type="0xc26c" from="emotes" sha="d9708cef" -->
+  <!--@exalt ItemExtra id="Surprised Cat Emote" type="0xc26d" from="emotes" sha="275e55f6" -->
   <!--@exalt ItemExtra id="Festival Enjoyer Bard Skin" type="0xc291" from="equipSkins" sha="dd2d0cef" -->
   <!--@exalt ItemExtra id="Festival Enjoyer Kensei Skin" type="0xc293" from="equipSkins" sha="b75b5632" -->
   <!--@exalt ItemExtra id="Rosy Gravestone Unlocker 1" type="0xc29a" from="equipGravestones" sha="bc1c8d39" -->
@@ -5223,6 +5453,17 @@
   <!--@exalt ItemExtra id="Common Nilshard x2" type="0xc4ee" from="token" sha="93b9d402" -->
   <!--@exalt ItemExtra id="Common Nilshard x3" type="0xc4ef" from="forgeProperties" sha="feb5b6b8" -->
   <!--@exalt ItemExtra id="TM Activate Bit Invert" type="0xc4fe" from="innerWorkingsObjects" sha="8ab6d84c" -->
+  <!--@exalt ItemExtra id="Oryx Emote" type="0xc5f7" from="emotes" sha="f4daa6d7" -->
+  <!--@exalt ItemExtra id="Run Emote" type="0xc5f8" from="emotes" sha="0e44bc65" -->
+  <!--@exalt ItemExtra id="Damage Emote" type="0xc5f9" from="emotes" sha="8fee124c" -->
+  <!--@exalt ItemExtra id="Weapon Emote" type="0xc5fa" from="emotes" sha="1b417b8b" -->
+  <!--@exalt ItemExtra id="Gladiator Oryx Emote" type="0xc5fb" from="emotes" sha="f52d1a6f" -->
+  <!--@exalt ItemExtra id="Fire Sword Emote" type="0xc5fc" from="emotes" sha="2e26a5b9" -->
+  <!--@exalt ItemExtra id="Mad Demon Emote" type="0xc5fd" from="emotes" sha="6d1582a3" -->
+  <!--@exalt ItemExtra id="Trade Emote" type="0xc600" from="emotes" sha="71fe5efd" -->
+  <!--@exalt ItemExtra id="Eyes Emote" type="0xc601" from="emotes" sha="0db00ff1" -->
+  <!--@exalt ItemExtra id="Dove Emote" type="0xc608" from="emotes" sha="ab14f889" -->
+  <!--@exalt ItemExtra id="Raven Emote" type="0xc609" from="emotes" sha="1b8488b5" -->
   <!--@exalt ItemExtra id="Zodiac Bunny Pet Stone" type="0xc60c" from="pets" sha="07a946ba" -->
   <!--@exalt ItemExtra id="Model K999 Pet Stone" type="0xc60f" from="pets" sha="567f4af4" -->
   <!--@exalt ItemExtra id="Gentle Unicorn Pet Stone" type="0xc612" from="pets" sha="e4a87834" -->
@@ -5268,12 +5509,18 @@
   <!--@exalt ItemExtra id="Deer Huntress Skin" type="0xc6cf" from="equipSkins" sha="b806b737" -->
   <!--@exalt ItemExtra id="Vampire Necromancer Skin" type="0xc6d5" from="equipSkins" sha="10a7a72d" -->
   <!--@exalt ItemExtra id="Mummy Kensei Skin" type="0xc6d7" from="equipSkins" sha="83a9eafe" -->
+  <!--@exalt ItemExtra id="Bigfoot Footprint Emote" type="0xc724" from="emotes" sha="0d6951d6" -->
+  <!--@exalt ItemExtra id="Turkey Emote" type="0xc725" from="emotes" sha="52443199" -->
+  <!--@exalt ItemExtra id="Cooked Turkey Emote" type="0xc726" from="emotes" sha="47975b91" -->
+  <!--@exalt ItemExtra id="Little Chicken Emote" type="0xc727" from="emotes" sha="9b8f8d19" -->
+  <!--@exalt ItemExtra id="Jack O Lantern Emote" type="0xc728" from="emotes" sha="d1df460c" -->
   <!--@exalt ItemExtra id="Dryad Summoner Skin" type="0xc729" from="equipSkins" sha="cafc88f9" -->
   <!--@exalt ItemExtra id="Siren Sorcerer Skin" type="0xc72b" from="equipSkins" sha="0330632f" -->
   <!--@exalt ItemExtra id="Cyclop Citizen Kensei Skin" type="0xc72d" from="equipSkins" sha="3cfdda15" -->
   <!--@exalt ItemExtra id="Minotaur Citizen Mystic Skin" type="0xc72f" from="equipSkins" sha="f0742d3c" -->
   <!--@exalt ItemExtra id="Mini Minotaur Knight Skin" type="0xc735" from="equipSkins" sha="a2d391a4" -->
   <!--@exalt ItemExtra id="Mini Shaman Sorcerer Skin" type="0xc736" from="equipSkins" sha="cfce511c" -->
+  <!--@exalt ItemExtra id="Sick Emote" type="0xc737" from="emotes" sha="1895f748" -->
   <!--@exalt ItemExtra id="Santa's Assistant Knight Skin" type="0xc73a" from="equipSkins" sha="80ee2260" -->
   <!--@exalt ItemExtra id="Frost Mage Mystic Skin" type="0xc73c" from="equipSkins" sha="f23c67bd" -->
   <!--@exalt ItemExtra id="Winter Elven Archer Skin" type="0xc73e" from="equipSkins" sha="e7dbfb57" -->
@@ -5282,9 +5529,22 @@
   <!--@exalt ItemExtra id="Frog Spawner" type="0xc76d" from="equip" sha="97cef2b4" -->
   <!--@exalt ItemExtra id="Squid Spawner" type="0xc789" from="equip" sha="761fae35" -->
   <!--@exalt ItemExtra id="Crab Spawner" type="0xc7a9" from="equip" sha="d79daf48" -->
+  <!--@exalt ItemExtra id="Snowman Emote" type="0xc81c" from="emotes" sha="4d693a44" -->
+  <!--@exalt ItemExtra id="Gingerbread Man Emote" type="0xc81d" from="emotes" sha="04b72539" -->
+  <!--@exalt ItemExtra id="Candy Cane Emote" type="0xc81e" from="emotes" sha="a9fbfcbf" -->
+  <!--@exalt ItemExtra id="Snow Crystals Emote" type="0xc81f" from="emotes" sha="ff3bb009" -->
+  <!--@exalt ItemExtra id="Frozen God Emote" type="0xc820" from="emotes" sha="bad1d406" -->
+  <!--@exalt ItemExtra id="Christmas Tree Emote" type="0xc821" from="emotes" sha="6f7d09c7" -->
+  <!--@exalt ItemExtra id="Oryxmas Present Emote" type="0xc822" from="emotes" sha="a315c388" -->
+  <!--@exalt ItemExtra id="Snow Globe Emote" type="0xc823" from="emotes" sha="0c96f9c8" -->
   <!--@exalt ItemExtra id="Astro Scout Trickster Skin" type="0xc824" from="equipSkins" sha="3f8ba20d" -->
   <!--@exalt ItemExtra id="Nebula Nomad Wizard Skin" type="0xc826" from="equipSkins" sha="f1ab46b3" -->
   <!--@exalt ItemExtra id="Orbital Observer Priest Skin" type="0xc828" from="equipSkins" sha="531851cb" -->
+  <!--@exalt ItemExtra id="Happy Dragon Emote" type="0xc82a" from="emotes" sha="b0bf0b35" -->
+  <!--@exalt ItemExtra id="Shocked Dragon Emote" type="0xc82b" from="emotes" sha="131752d9" -->
+  <!--@exalt ItemExtra id="Sleepy Dragon Emote" type="0xc82c" from="emotes" sha="d2fa99e6" -->
+  <!--@exalt ItemExtra id="Joyful Dragon Emote" type="0xc82d" from="emotes" sha="698a084a" -->
+  <!--@exalt ItemExtra id="Unamused Dragon Emote" type="0xc82e" from="emotes" sha="b7e0dd07" -->
   <!--@exalt ItemExtra id="Prancing Jester Bard Skin" type="0xc830" from="equipSkins" sha="f6044fb3" -->
   <!--@exalt ItemExtra id="Tiny Squire Knight Skin" type="0xc832" from="equipSkins" sha="2d05729f" -->
   <!--@exalt ItemExtra id="Medieval Princess Summoner Skin" type="0xc83d" from="equipSkins" sha="f19b6322" -->
@@ -5297,10 +5557,26 @@
   <!--@exalt ItemExtra id="Biff's Best Friend Pet Stone" type="0xc864" from="pets" sha="31e1eed0" -->
   <!--@exalt ItemExtra id="Carrot Rabbit Mystic Skin" type="0xc869" from="equipSkins" sha="40e50bf5" -->
   <!--@exalt ItemExtra id="Rabbit Hood Archer Skin" type="0xc86b" from="equipSkins" sha="32b4f95b" -->
+  <!--@exalt ItemExtra id="Choco Bunny Emote" type="0xc883" from="emotes" sha="c164d85a" -->
+  <!--@exalt ItemExtra id="Melting Chocolate Bunny Emote" type="0xc884" from="emotes" sha="219aed05" -->
+  <!--@exalt ItemExtra id="Carrot Emote" type="0xc885" from="emotes" sha="810921c6" -->
+  <!--@exalt ItemExtra id="Staring Biff Emote" type="0xc886" from="emotes" sha="b8159e8f" -->
+  <!--@exalt ItemExtra id="Sulking Biff Emote" type="0xc887" from="emotes" sha="38b3f2bc" -->
+  <!--@exalt ItemExtra id="Bitter Biff Emote" type="0xc888" from="emotes" sha="691655d3" -->
+  <!--@exalt ItemExtra id="Happy Biff Emote" type="0xc889" from="emotes" sha="d1fc1093" -->
   <!--@exalt ItemExtra id="Cracked Egg Pet Stone" type="0xc88c" from="pets" sha="3aac9734" -->
   <!--@exalt ItemExtra id="Choco Bunny Assassin Skin" type="0xc88d" from="equipSkins" sha="14031fc1" -->
   <!--@exalt ItemExtra id="Star Bunny Summoner Skin" type="0xc88f" from="equipSkins" sha="b8c49af2" -->
+  <!--@exalt ItemExtra id="Jackal Lord Emote" type="0xc8a1" from="emotes" sha="4e888346" -->
+  <!--@exalt ItemExtra id="Bes Emote" type="0xc8a2" from="emotes" sha="7a28e698" -->
+  <!--@exalt ItemExtra id="Nut Emote" type="0xc8a3" from="emotes" sha="ae710698" -->
+  <!--@exalt ItemExtra id="Geb Emote" type="0xc8a4" from="emotes" sha="17c5eeac" -->
+  <!--@exalt ItemExtra id="Celebrate Emote" type="0xc8a5" from="emotes" sha="4e22c50b" -->
+  <!--@exalt ItemExtra id="Pepper Emote" type="0xc8a6" from="emotes" sha="fbf3c1ff" -->
+  <!--@exalt ItemExtra id="Salty Emote" type="0xc8a7" from="emotes" sha="4042abec" -->
+  <!--@exalt ItemExtra id="Spicy Emote" type="0xc8a8" from="emotes" sha="24f9be77" -->
   <!--@exalt ItemExtra id="Serpent Necromancer Skin" type="0xc8aa" from="equipSkins" sha="230fe55f" -->
+  <!--@exalt ItemExtra id="Sand Tornado Emote" type="0xc8e1" from="emotes" sha="1cef1bf4" -->
   <!--@exalt ItemExtra id="Nile Crocodile Pet Stone" type="0xc8e4" from="pets" sha="11cd5f63" -->
   <!--@exalt ItemExtra id="Chibi Penguin Mummy Pet Stone" type="0xc8e7" from="pets" sha="f66c7625" -->
   <!--@exalt ItemExtra id="Sphinx Guardian Pet Stone" type="0xc8ea" from="pets" sha="48ba5864" -->
@@ -5317,8 +5593,13 @@
   <!--@exalt ItemExtra id="Mushroom Buddy Pet Stone" type="0xc96e" from="pets" sha="ba9bdb40" -->
   <!--@exalt ItemExtra id="Abyssal Guardian Knight Skin" type="0xc970" from="equipSkins" sha="bb66b002" -->
   <!--@exalt ItemExtra id="Seabed Enchanter Mystic Skin" type="0xc972" from="equipSkins" sha="9b651e9c" -->
+  <!--@exalt ItemExtra id="Surprised Thessal Emote" type="0xc989" from="emotes" sha="4a7ae02b" -->
+  <!--@exalt ItemExtra id="Grumpy Fish Emote" type="0xc98a" from="emotes" sha="073fb0bd" -->
+  <!--@exalt ItemExtra id="Sly Squid Emote" type="0xc98b" from="emotes" sha="937811d3" -->
+  <!--@exalt ItemExtra id="Adorable Slurp Emote" type="0xc98c" from="emotes" sha="0e10b805" -->
   <!--@exalt ItemExtra id="Glass of Cold Water" type="0xc98f" from="equip" sha="c754750b" -->
   <!--@exalt ItemExtra id="Drop Boost Accelerator" type="0xc993" from="equip" sha="91705a33" -->
+  <!--@exalt ItemExtra id="Beachzone Emote" type="0xc9b6" from="emotes" sha="df481278" -->
   <!--@exalt ItemExtra id="Grilled Honey Comb x1" type="0xc9b8" from="token" sha="3d17e052" -->
   <!--@exalt ItemExtra id="Grilled Honey Comb x2" type="0xc9b9" from="token" sha="87e48a64" -->
   <!--@exalt ItemExtra id="Grilled Honey Comb x3" type="0xc9ba" from="token" sha="01796ca8" -->
@@ -5339,6 +5620,7 @@
   <!--@exalt ItemExtra id="Warmonger Shiny" type="0xc9de" from="forgeProperties" sha="61b38897" -->
   <!--@exalt ItemExtra id="Quiver of the Shadows Shiny" type="0xc9df" from="forgeProperties" sha="256321ac" -->
   <!--@exalt ItemExtra id="Amber Encrusted Helmet Shiny" type="0xc9e0" from="forgeProperties" sha="5d084389" -->
+  <!--@exalt ItemExtra id="Void Vortex Emote" type="0xc9e5" from="emotes" sha="7c8309d5" -->
   <!--@exalt ItemExtra id="Vamp Steak Flambe' x1" type="0xc9e7" from="token" sha="997468d0" -->
   <!--@exalt ItemExtra id="Vamp Steak Flambe' x2" type="0xc9e8" from="token" sha="d59832cc" -->
   <!--@exalt ItemExtra id="Vamp Steak Flambe' x3" type="0xc9e9" from="token" sha="64c72cad" -->
@@ -5360,6 +5642,7 @@
   <!--@exalt ItemExtra id="Steamed Zombie Steak x4" type="0xc9fc" from="token" sha="d924bb35" -->
   <!--@exalt ItemExtra id="Steamed Zombie Steak x5" type="0xc9fd" from="token" sha="0364606a" -->
   <!--@exalt ItemExtra id="The Appetizer's Spicy Superburger" type="0xc9fe" from="equip" sha="e9666b6b" -->
+  <!--@exalt ItemExtra id="Dark Whisper Emote" type="0xca05" from="emotes" sha="f59a962a" -->
   <!--@exalt ItemExtra id="the Void Star Pet Stone" type="0xca09" from="pets" sha="0ebf8499" -->
   <!--@exalt ItemExtra id="Deep Sea Diver Skin" type="0xca0b" from="equipSkins" sha="de4dd518" -->
   <!--@exalt ItemExtra id="Sun-Kissed Ronin Skin" type="0xca0d" from="equipSkins" sha="c0a5146f" -->
@@ -5371,6 +5654,14 @@
   <!--@exalt ItemExtra id="Imperial Enchanter Wizard Skin" type="0xca53" from="equipSkins" sha="d3a2c63e" -->
   <!--@exalt ItemExtra id="Legionnaire Kensei Skin" type="0xca55" from="equipSkins" sha="b31337a3" -->
   <!--@exalt ItemExtra id="Imperial Eagle Pet Stone" type="0xca59" from="pets" sha="52a66852" -->
+  <!--@exalt ItemExtra id="Staring Wanderer Emote" type="0xca5a" from="emotes" sha="3d5f702f" -->
+  <!--@exalt ItemExtra id="Angry Wanderer Emote" type="0xca5b" from="emotes" sha="96d0b100" -->
+  <!--@exalt ItemExtra id="Anxious Wanderer Emote" type="0xca5c" from="emotes" sha="bb249acf" -->
+  <!--@exalt ItemExtra id="Surprised Wanderer Emote" type="0xca5d" from="emotes" sha="37a1978f" -->
+  <!--@exalt ItemExtra id="Murderous Ramm Emote" type="0xca5e" from="emotes" sha="ae81cb9d" -->
+  <!--@exalt ItemExtra id="Evil Ozuchi Emote" type="0xca5f" from="emotes" sha="4b2201ba" -->
+  <!--@exalt ItemExtra id="Murderous Izel Emote" type="0xca60" from="emotes" sha="9c321f66" -->
+  <!--@exalt ItemExtra id="Staring Nefret Emote" type="0xca61" from="emotes" sha="10e16dc1" -->
   <!--@exalt ItemExtra id="Wanderer's Portal Pet Stone" type="0xca68" from="pets" sha="57226811" -->
   <!--@exalt ItemExtra id="Shady Slurp Pet Stone" type="0xca6b" from="pets" sha="afc73cb6" -->
   <!--@exalt ItemExtra id="Wandering Slurp Pet Stone" type="0xca6e" from="pets" sha="fc543132" -->
@@ -5397,6 +5688,14 @@
   <!--@exalt ItemExtra id="Insight Trickster Skin" type="0xcaa0" from="equipSkins" sha="46776cc2" -->
   <!--@exalt ItemExtra id="Insight Wizard Skin" type="0xcaa2" from="equipSkins" sha="f6241754" -->
   <!--@exalt ItemExtra id="Cursed Dirk Pet Stone" type="0xcaaa" from="pets" sha="47d00e1e" -->
+  <!--@exalt ItemExtra id="Crystal Hatchling Emote" type="0xcab7" from="emotes" sha="2b7ad4a6" -->
+  <!--@exalt ItemExtra id="Heartbeat of the Wetlands Emote" type="0xcab8" from="emotes" sha="d12f1d08" -->
+  <!--@exalt ItemExtra id="Avalon the Scribe Emote" type="0xcab9" from="emotes" sha="0ec4a612" -->
+  <!--@exalt ItemExtra id="Marble Minion Emote" type="0xcaba" from="emotes" sha="0f8f3c7b" -->
+  <!--@exalt ItemExtra id="Young Deity Geb Emote" type="0xcabb" from="emotes" sha="cc63fd9c" -->
+  <!--@exalt ItemExtra id="Dark Arts Student Ruthven Emote" type="0xcabc" from="emotes" sha="669de4c8" -->
+  <!--@exalt ItemExtra id="Factory Control Prototype Emote" type="0xcabd" from="emotes" sha="3ded274d" -->
+  <!--@exalt ItemExtra id="The Begotten King Emote" type="0xcabe" from="emotes" sha="66b5501f" -->
   <!--@exalt ItemExtra id="Magical Book Pet Stone" type="0xcac1" from="pets" sha="d4a201b8" -->
   <!--@exalt ItemExtra id="Enchanted Inkwell Pet Stone" type="0xcac4" from="pets" sha="4843c8e6" -->
   <!--@exalt ItemExtra id="Friendly Pencil Pet Stone" type="0xcac7" from="pets" sha="5f12bb75" -->
@@ -5404,12 +5703,25 @@
   <!--@exalt ItemExtra id="Royal Scout Rogue Skin" type="0xcad9" from="equipSkins" sha="4c9fabbe" -->
   <!--@exalt ItemExtra id="Imperial Decoy Trickster Skin" type="0xcadb" from="equipSkins" sha="4b9ddb8e" -->
   <!--@exalt ItemExtra id="Swashbuckler Knight Skin" type="0xcadc" from="equipSkins" sha="eac9fad4" -->
+  <!--@exalt ItemExtra id="Compass Emote" type="0xcade" from="emotes" sha="fddf8159" -->
+  <!--@exalt ItemExtra id="Treasure Chest Emote" type="0xcadf" from="emotes" sha="a42d7d98" -->
+  <!--@exalt ItemExtra id="Excited Jon Emote" type="0xcae0" from="emotes" sha="affc81bb" -->
+  <!--@exalt ItemExtra id="Anxious Jon Emote" type="0xcae1" from="emotes" sha="57e61073" -->
+  <!--@exalt ItemExtra id="Wary Jon Emote" type="0xcae2" from="emotes" sha="9d5803f7" -->
+  <!--@exalt ItemExtra id="Happy Jon Emote" type="0xcae3" from="emotes" sha="5c414838" -->
+  <!--@exalt ItemExtra id="Suspicious Jon Emote" type="0xcae4" from="emotes" sha="d498edcb" -->
+  <!--@exalt ItemExtra id="Death Flag Jon Emote" type="0xcae5" from="emotes" sha="d3125dc5" -->
   <!--@exalt ItemExtra id="Ghostly Archer Skin" type="0xcaef" from="equipSkins" sha="e30ea829" -->
   <!--@exalt ItemExtra id="Pumpkin Head Warrior Skin" type="0xcaf1" from="equipSkins" sha="03bbf6da" -->
   <!--@exalt ItemExtra id="Wicked Witch Bard Skin" type="0xcaf3" from="equipSkins" sha="73f4bdb1" -->
   <!--@exalt ItemExtra id="Cursed Huntress Skin" type="0xcaf5" from="equipSkins" sha="7fc8beb8" -->
   <!--@exalt ItemExtra id="Vampire Bat Pet Stone" type="0xcaf8" from="pets" sha="3213914c" -->
   <!--@exalt ItemExtra id="Haunted Cat Pet Stone" type="0xcafb" from="pets" sha="aba7ec08" -->
+  <!--@exalt ItemExtra id="Totalia Sigh Emote" type="0xcaff" from="emotes" sha="ab2cf6f6" -->
+  <!--@exalt ItemExtra id="Totalia HaHa Emote" type="0xcb00" from="emotes" sha="4caca96f" -->
+  <!--@exalt ItemExtra id="Totalia Yikes Emote" type="0xcb01" from="emotes" sha="15ebb67d" -->
+  <!--@exalt ItemExtra id="Totalia Flair Emote" type="0xcb02" from="emotes" sha="d6e44202" -->
+  <!--@exalt ItemExtra id="Lit O Lantern Emote" type="0xcb03" from="emotes" sha="0552c1ff" -->
   <!--@exalt ItemExtra id="Chibi Pilgrim Pet Stone" type="0xcb0a" from="pets" sha="53fdac31" -->
   <!--@exalt ItemExtra id="Cauldron Spirit Pet Stone" type="0xcb0d" from="pets" sha="48a9d1d9" -->
   <!--@exalt ItemExtra id="Archmage Craig Pet Stone" type="0xcb10" from="pets" sha="3699e5a3" -->
@@ -5435,18 +5747,34 @@
   <!--@exalt ItemExtra id="Fire Blade Shiny" type="0xcb66" from="forgeProperties" sha="bada4946" -->
   <!--@exalt ItemExtra id="Knockout King Action Figure Pet Stone" type="0xcb81" from="pets" sha="cddbcdbe" -->
   <!--@exalt ItemExtra id="Stone Judoka Action Figure Pet Stone" type="0xcbf4" from="pets" sha="6c3a724f" -->
+  <!--@exalt ItemExtra id="Victorious Deep Sea Diva Emote" type="0xcbf5" from="emotes" sha="60667e84" -->
+  <!--@exalt ItemExtra id="Chibi Deep Sea Diva K.O Emote" type="0xcbf6" from="emotes" sha="232c5f3e" -->
+  <!--@exalt ItemExtra id="Bring It On Stone Judoka Emote" type="0xcbf7" from="emotes" sha="df0bb6b6" -->
+  <!--@exalt ItemExtra id="Joker Card Emote" type="0xcbfe" from="emotes" sha="f5051b5d" -->
+  <!--@exalt ItemExtra id="Sad Clown Emote" type="0xcbff" from="emotes" sha="446b2374" -->
+  <!--@exalt ItemExtra id="Clapping Jolly Chimp Emote" type="0xcc00" from="emotes" sha="3c2274bf" -->
+  <!--@exalt ItemExtra id="Jester Card Emote" type="0xcc01" from="emotes" sha="a270a53f" -->
   <!--@exalt ItemExtra id="Throwing Knives" type="0xcc1d" from="equip" sha="22590348" -->
   <!--@exalt ItemExtra id="Acrobat's Edge" type="0xcc1e" from="equip" sha="ff2d65c9" -->
   <!--@exalt ItemExtra id="Lion Tamer" type="0xcc1f" from="equip" sha="73b4ed1c" -->
   <!--@exalt ItemExtra id="Dreamcaster" type="0xcc20" from="equip" sha="550cfdcb" -->
   <!--@exalt ItemExtra id="Ringmaster's Bow" type="0xcc21" from="equip" sha="98499896" -->
   <!--@exalt ItemExtra id="Carnival's Conjurer" type="0xcc22" from="equip" sha="6c9bc33f" -->
+  <!--@exalt ItemExtra id="Oryx Card Emote" type="0xcc2d" from="emotes" sha="0a19fd85" -->
+  <!--@exalt ItemExtra id="Crystal Prisoner Card Emote" type="0xcc2e" from="emotes" sha="af20afdf" -->
   <!--@exalt ItemExtra id="Jolly Chimp Pet Stone" type="0xcc31" from="pets" sha="597923f7" -->
   <!--@exalt ItemExtra id="Jester Rogue Skin" type="0xcc34" from="equipSkins" sha="109ca6ea" -->
   <!--@exalt ItemExtra id="Clown Wizard Skin" type="0xcc36" from="equipSkins" sha="b5dabb57" -->
   <!--@exalt ItemExtra id="Mime Assassin Skin" type="0xcc38" from="equipSkins" sha="935b08de" -->
   <!--@exalt ItemExtra id="Strongman Knight Skin" type="0xcc3a" from="equipSkins" sha="1a992bfc" -->
   <!--@exalt ItemExtra id="Illusionist Trickster Skin" type="0xcc3c" from="equipSkins" sha="60bf4776" -->
+  <!--@exalt ItemExtra id="Forgotten King Card Emote" type="0xcc3d" from="emotes" sha="b79190f6" -->
+  <!--@exalt ItemExtra id="Belladonna Flower Emote" type="0xcc72" from="emotes" sha="a5a4969d" -->
+  <!--@exalt ItemExtra id="Chibi Gardener Emote" type="0xcc73" from="emotes" sha="31b39a17" -->
+  <!--@exalt ItemExtra id="Chibi Demon Mistress Emote" type="0xcc74" from="emotes" sha="0420a896" -->
+  <!--@exalt ItemExtra id="Chibi Stheno the Snake Queen Emote" type="0xcc75" from="emotes" sha="b647f6f4" -->
+  <!--@exalt ItemExtra id="Chibi Septavius the Ghost God Emote" type="0xcc76" from="emotes" sha="577e6a58" -->
+  <!--@exalt ItemExtra id="Chibi Maiden of the Sea Emote" type="0xcc77" from="emotes" sha="413b52d2" -->
   <!--@exalt ItemExtra id="Snowy Elf Druid Skin" type="0xccff" from="equipSkins" sha="57003720" -->
   <!--@exalt ItemExtra id="Sliding Penguin Druid Skin" type="0xcd01" from="equipSkins" sha="8f039104" -->
   <!--@exalt ItemExtra id="Evolutionary Records - Mantis Shiny" type="0xcd0f" from="equipSkins" sha="040433bc" -->
@@ -5884,14 +6212,62 @@
   <!--@exalt ItemExtra id="HDruidST3" type="0xf98f" from="forgeProperties" sha="7e688f9d" -->
   <!--@exalt ItemExtra id="Sweettreats Sword" type="0xf99c" from="forgeProperties" sha="afb58602" -->
   <!--@exalt ItemExtra id="Sweettreats Dagger" type="0xf99e" from="forgeProperties" sha="c7c424a5" -->
+  <!--@exalt ItemExtra id="Frost Vial Assassin Skin" type="0xfd8c" from="equipSkins" sha="aff873a4" -->
+  <!--@exalt ItemExtra id="Winter Bell Necromancer Skin" type="0xfd8e" from="equipSkins" sha="db0ec794" -->
+  <!--@exalt ItemExtra id="Comfy Beach Snake Emote" type="0xfda5" from="emotes" sha="cc1e239e" -->
+  <!--@exalt ItemExtra id="Freaky Stheno Emote" type="0xfda6" from="emotes" sha="d4179292" -->
+  <!--@exalt ItemExtra id="Confused White Snake Emote" type="0xfda7" from="emotes" sha="d30fc7a4" -->
+  <!--@exalt ItemExtra id="Drooling White Snake Emote" type="0xfda8" from="emotes" sha="26421420" -->
+  <!--@exalt ItemExtra id="Thinking White Snake Emote" type="0xfda9" from="emotes" sha="3ac8cf2e" -->
+  <!--@exalt ItemExtra id="Bonked White Snake Emote" type="0xfdaa" from="emotes" sha="5ece1ee5" -->
   <!--@exalt ItemExtra id="Solo White Snake Invasion III Key" type="0xfdab" from="equipKeys" sha="f1a666f6" -->
+  <!--@exalt ItemExtra id="Sad Ghost Bride Emote" type="0xfdbd" from="emotes" sha="63432758" -->
+  <!--@exalt ItemExtra id="Flame Skull Emote" type="0xfdbe" from="emotes" sha="ef9ea3ba" -->
+  <!--@exalt ItemExtra id="Drooling Horseman Emote" type="0xfdbf" from="emotes" sha="f51291c6" -->
+  <!--@exalt ItemExtra id="Judgmental Beholder Emote" type="0xfdc0" from="emotes" sha="f752faaf" -->
+  <!--@exalt ItemExtra id="Cheeky Possessed Pumpkin Emote" type="0xfdc1" from="emotes" sha="f8e1d8a7" -->
+  <!--@exalt ItemExtra id="Handsome Ruthven Emote" type="0xfdc2" from="emotes" sha="37ce1ae8" -->
+  <!--@exalt ItemExtra id="Dancing Cubes Emote" type="0xfe0d" from="emotes" sha="9713ba46" -->
+  <!--@exalt ItemExtra id="Load of Barnacles Emote" type="0xfe0e" from="emotes" sha="ecbaa806" -->
+  <!--@exalt ItemExtra id="Goofy Slop Emote" type="0xfe0f" from="emotes" sha="69079785" -->
+  <!--@exalt ItemExtra id="Stygian Hand Mirror Emote" type="0xfe10" from="emotes" sha="3cf25f8a" -->
+  <!--@exalt ItemExtra id="Puzzled Deity Emote" type="0xfe11" from="emotes" sha="c5372a06" -->
+  <!--@exalt ItemExtra id="Very Cold Soul Emote" type="0xfe12" from="emotes" sha="3b1568f7" -->
   <!--@exalt ItemExtra id="Mini Timekeeper Mystic Skin" type="0xfe18" from="equipSkins" sha="440fd3a6" -->
   <!--@exalt ItemExtra id="RWMysticST0" type="0xfe20" from="forgeProperties" sha="c13444a3" -->
   <!--@exalt ItemExtra id="RWMysticST1" type="0xfe21" from="forgeProperties" sha="9a0495f5" -->
   <!--@exalt ItemExtra id="RWMysticST2" type="0xfe22" from="forgeProperties" sha="9b71e9f9" -->
   <!--@exalt ItemExtra id="RWMysticST3" type="0xfe23" from="forgeProperties" sha="e810aace" -->
+  <!--@exalt ItemExtra id="Disturbed Ivory Wyvern Emote" type="0xfe7e" from="emotes" sha="8bd24909" -->
+  <!--@exalt ItemExtra id="Combative Shaitan Emote" type="0xfe7f" from="emotes" sha="1f2c8d2f" -->
+  <!--@exalt ItemExtra id="Confused Arachna Emote" type="0xfe80" from="emotes" sha="480d2915" -->
+  <!--@exalt ItemExtra id="Forgotten King Crystals Emote" type="0xfe81" from="emotes" sha="7d5cc342" -->
+  <!--@exalt ItemExtra id="Round Archdemon Malphas Emote" type="0xfe82" from="emotes" sha="631af3f5" -->
+  <!--@exalt ItemExtra id="Happy Leviathan Emote" type="0xfe83" from="emotes" sha="9828cafd" -->
+  <!--@exalt ItemExtra id="Hands Up Roonogian Emote" type="0xfe8a" from="emotes" sha="cc9ab134" -->
+  <!--@exalt ItemExtra id="Step Up Larveye Emote" type="0xfe8b" from="emotes" sha="daada71f" -->
+  <!--@exalt ItemExtra id="Teary Eyed Waste Emote" type="0xfe8c" from="emotes" sha="14de6ff3" -->
+  <!--@exalt ItemExtra id="Pog Acidus Emote" type="0xfe8d" from="emotes" sha="e3ee325b" -->
+  <!--@exalt ItemExtra id="Sleep Pile Platinum Stinger Emote" type="0xfe8e" from="emotes" sha="e0cb7e4e" -->
+  <!--@exalt ItemExtra id="Thick Blorgorm Emote" type="0xfe8f" from="emotes" sha="1d83e334" -->
+  <!--@exalt ItemExtra id="Shake It Blorgorm Emote" type="0xfe90" from="emotes" sha="84a15ed4" -->
+  <!--@exalt ItemExtra id="67 Baby Emote" type="0xfe91" from="emotes" sha="b19374f6" -->
+  <!--@exalt ItemExtra id="Larry the Cat Emote" type="0xfe92" from="emotes" sha="3b706575" -->
+  <!--@exalt ItemExtra id="Blorgorm Emote" type="0xfe97" from="emotes" sha="d69d3a6a" -->
+  <!--@exalt ItemExtra id="Heartbat Emote" type="0xfe98" from="emotes" sha="afd306ee" -->
+  <!--@exalt ItemExtra id="Clax Emote" type="0xfe99" from="emotes" sha="0b4978c0" -->
+  <!--@exalt ItemExtra id="Syogian Emote" type="0xfe9a" from="emotes" sha="3945ef04" -->
+  <!--@exalt ItemExtra id="Alien Cat Emote" type="0xfe9b" from="emotes" sha="692bf340" -->
+  <!--@exalt ItemExtra id="Copper Sentreenel Emote" type="0xfe9c" from="emotes" sha="2beb39a3" -->
+  <!--@exalt ItemExtra id="Stromwell Losing it Emote" type="0xfea1" from="emotes" sha="711fa93b" -->
+  <!--@exalt ItemExtra id="Cheesy Mouse Emote" type="0xfea2" from="emotes" sha="bb3103f5" -->
+  <!--@exalt ItemExtra id="Dangerous Mouse Emote" type="0xfea3" from="emotes" sha="1cbe9d40" -->
+  <!--@exalt ItemExtra id="Chunky Mouse Emote" type="0xfea4" from="emotes" sha="1b93ee48" -->
+  <!--@exalt ItemExtra id="Shocked Mouse Emote" type="0xfea5" from="emotes" sha="98b5a89e" -->
+  <!--@exalt ItemExtra id="Nerdy Mouse Emote" type="0xfea6" from="emotes" sha="f9329860" -->
   <!--@exalt ItemExtra id="Nightmatter Katana Pet Stone" type="0xfeab" from="pets" sha="d4c490ac" -->
   <!--@exalt ItemExtra id="Nightmatter Sword Pet Stone" type="0xfeae" from="pets" sha="7ac0761a" -->
+  <!--@exalt ItemExtra id="Bunshaker Emote" type="0xfeaf" from="emotes" sha="241bfe81" -->
   <!--@exalt ItemExtra id="Backpack Extender" type="0xff00" from="equip" sha="9d22f8bf" -->
   <!--@exalt ItemExtra id="3KnightST0" type="0xff02" from="forgeProperties" sha="eacfe56c" -->
   <!--@exalt ItemExtra id="3KnightST1" type="0xff03" from="forgeProperties" sha="69ef70b5" -->
@@ -5964,6 +6340,12 @@
   <!--@exalt ItemExtra id="Adventurous Craig Pet Stone" type="0xffaf" from="pets" sha="e1bd0d23" -->
   <!--@exalt ItemExtra id="Cave Exploring Archer Skin" type="0xffb1" from="equipSkins" sha="729d6545" -->
   <!--@exalt ItemExtra id="Crystal Sword Kensei Skin" type="0xffb3" from="equipSkins" sha="347c6863" -->
+  <!--@exalt ItemExtra id="Adventurous Craig Emote" type="0xffb4" from="emotes" sha="62ce67c8" -->
+  <!--@exalt ItemExtra id="Adventurous Craig Angry Emote" type="0xffb5" from="emotes" sha="05388fba" -->
+  <!--@exalt ItemExtra id="Adventurous Craig Smitten Emote" type="0xffb6" from="emotes" sha="44a3cb17" -->
+  <!--@exalt ItemExtra id="Adventurous Craig Riches Emote" type="0xffb7" from="emotes" sha="b7a43b50" -->
+  <!--@exalt ItemExtra id="Shady Craig Emote" type="0xffb8" from="emotes" sha="b943910c" -->
+  <!--@exalt ItemExtra id="Vagrant Thumbs Up Emote" type="0xffb9" from="emotes" sha="86e52f7c" -->
   <!--@exalt ItemExtra id="Crystallized Knight Skin" type="0xffbb" from="equipSkins" sha="53182fe3" -->
   <!--@exalt ItemExtra id="Crystallized Penguin Pet Stone" type="0xffcc" from="pets" sha="e3817593" -->
   <!--@exalt ItemExtra id="Divinity Shiny" type="0xffe0" from="forgeProperties" sha="86e441d5" -->
@@ -5983,4 +6365,4 @@
   <!--@exalt ItemExtra id="Tome of Purification Shiny" type="0xffee" from="forgeProperties" sha="969c3dce" -->
   <!--@exalt ItemExtra id="Kendo Stick Shiny" type="0xfffb" from="equip" sha="5d6660b1" -->
 </ItemExtras>
-<!-- Last modified by raymond at 7:11 PM EST December 10th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

@@ -2,28 +2,18 @@
 
 namespace wServer.logic.transitions
 {
-    internal class NoPlayerWithinTransition : Transition
+    internal class NoPlayerWithinTransition : PlayerWithinTransition
     {
 
-        private readonly double dist;
-        private readonly bool inGrace;
-
         public NoPlayerWithinTransition(double dist, string targetState, bool inGrace = false)
-            : base(targetState)
+            : base(dist, targetState, inGrace)
         {
-            this.dist = dist;
-            this.inGrace = inGrace;
         }
 
         protected override bool TickCore(Entity host, RealmTime time, ref object state)
         {
-            if (!inGrace) return host.GetNearestEntity(dist, null) == null;
-            if (!host.IsValid()) return true;
-            foreach (var p in host.Owner.PlayersCollision.HitTest(host.X, host.Y, dist))
-                if (p.IsValid() && p is realm.entities.Player && !((realm.entities.Player) p).Paused &&
-                    (p.X - host.X) * (p.X - host.X) + (p.Y - host.Y) * (p.Y - host.Y) < dist * dist) return false;
-            return true;
+            return !base.TickCore(host, time, ref state);
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -1,6 +1,4 @@
-﻿using wServer.networking;
-
-namespace wServer.realm.worlds
+﻿namespace wServer.realm.worlds
 {
     public class Market : World
     {
@@ -21,11 +19,6 @@ namespace wServer.realm.worlds
         {
             LoadMap(MARKETMAP, MapType.Json);
         }
-
-        public override World GetInstance(Client Client)
-        {
-            return Manager.AddWorld(new Market());
-        }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

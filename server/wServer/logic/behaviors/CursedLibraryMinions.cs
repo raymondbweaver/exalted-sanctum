@@ -13,7 +13,7 @@ namespace wServer.logic.behaviors
         private readonly int dashMs, restMs;
         private readonly bool toSpot;
 
-        private class S
+        private sealed class S
         {
             public double Angle, Dist;
             public int Left, Rest;
@@ -69,7 +69,7 @@ namespace wServer.logic.behaviors
         private readonly double radius;
         private readonly double[] offsets;
 
-        private class S
+        private sealed class S
         {
             public int Cool, Fired;
         }
@@ -186,4 +186,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

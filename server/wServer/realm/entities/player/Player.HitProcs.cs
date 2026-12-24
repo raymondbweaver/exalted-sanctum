@@ -40,11 +40,11 @@ namespace wServer.realm.entities
                     ProcGeneric(eff, attacker);
                     break;
                 case "Decoy":
-                    if (eff.Creep) SpawnCreep(eff, false, ProcSummonBonus(eff));
-                    else SpawnDecoy(eff.ObjectId, eff.DurationMS, eff.DecoySpeed, null, 0);
+                    if (eff.Creep) SpawnCreep(eff, false, ProcSummonBonus(eff), eff.ScaleProjs);
+                    else SpawnDecoy(eff.ObjectId, eff.DurationMS, eff.DecoySpeed, null, 0, eff.Distance, eff.AngleOffset);
                     break;
                 case "SpawnCreep":
-                    SpawnCreep(eff, false, ProcSummonBonus(eff));
+                    SpawnCreep(eff, false, ProcSummonBonus(eff), eff.ScaleProjs);
                     break;
                 case "SelfTransform":
                     ProcTransform(eff);
@@ -108,4 +108,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

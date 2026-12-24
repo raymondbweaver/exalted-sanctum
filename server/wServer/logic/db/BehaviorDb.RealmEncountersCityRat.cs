@@ -326,7 +326,6 @@ namespace wServer.logic
                                 var t = s.Target != null && s.Target.Owner == host.Owner ? s.Target : null;
                                 s.Lx = t != null ? t.X : host.X;
                                 s.Ly = t != null ? t.Y : host.Y;
-                                host.Owner.BroadcastPacket(new ShowEffectPacket { EffectType = EffectType.HitFlash, TargetId = host.Id }, null);
                             }
                             if (Due(s, 1800, ref k))
                             {
@@ -743,4 +742,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

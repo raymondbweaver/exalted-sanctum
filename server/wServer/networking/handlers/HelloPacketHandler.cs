@@ -113,13 +113,12 @@ namespace wServer.networking.handlers
                 client.Disconnect("Hello rejected: " + Who(acc) + ", server full (" + client.Manager.Clients.Count + " clients)");
                 return;
             }
-            if (acc.Name.Length > 10 || acc.Name.Length < 1 || acc.Name == null || acc.Name.Any(char.IsWhiteSpace) || !Regex.IsMatch(acc.Name, @"^[a-zA-Z]+$"))
-                if (acc.Rank < 6)
-                {
-                    SendFailure(client, "Invalid account name.");
-                    client.Disconnect("Hello rejected: " + Who(acc) + ", name not allowed");
-                    return;
-                }
+            if (acc.Rank < 6 && (acc.Name.Length > 10 || acc.Name.Length < 1 || acc.Name == null || acc.Name.Any(char.IsWhiteSpace) || !Regex.IsMatch(acc.Name, @"^[a-zA-Z]+$", RegexOptions.None, TimeSpan.FromSeconds(1))))
+            {
+                SendFailure(client, "Invalid account name.");
+                client.Disconnect("Hello rejected: " + Who(acc) + ", name not allowed");
+                return;
+            }
             if (acc.Rank > 7)
             {
                 SendFailure(client, "Invalid account.");
@@ -142,8 +141,9 @@ namespace wServer.networking.handlers
             client.LoginThen(db =>
             {
                 int? timeout = null;
-                return db.CheckAccountInUse(acc, ref timeout) ? timeout ?? -1 : (int?)null;
-            }, (inUse, error) =>
+                int? held = db.CheckAccountInUse(acc, ref timeout) ? timeout ?? -1 : (int?)null;
+                return Tuple.Create(held, held == null ? db.GetAccount(acc.AccountId) : null);
+            }, (read, error) =>
             {
                 if (error != null)
                 {
@@ -151,6 +151,7 @@ namespace wServer.networking.handlers
                     client.Disconnect("Hello failed: " + Who(acc) + ", the account lock could not be read (" + error.Message + ")");
                     return;
                 }
+                int? inUse = read.Item1;
                 if (inUse != null && tries < ReleaseWaitTries && (tries == 0 || Client.ReleasePending(acc.AccountId)))
                 {
                     client.LoginAgainAfter(ReleaseWaitMs, () => CheckInUse(client, packet, acc, tries + 1));
@@ -170,7 +171,7 @@ namespace wServer.networking.handlers
                     client.Disconnect("Hello rejected: " + Who(acc) + " in use or locked (timeout " + (timeout?.ToString() ?? "none") + ")");
                     return;
                 }
-                NotInUse(client, packet, acc);
+                NotInUse(client, packet, read.Item2 ?? acc);
             });
         }
 
@@ -338,4 +339,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

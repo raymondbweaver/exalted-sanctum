@@ -18,7 +18,7 @@ namespace wServer.logic.behaviors
         private readonly int coolDownOffset;
         private readonly Cooldown coolDown;
 
-        private class SwingState
+        private sealed class SwingState
         {
             public int Cool, Volleys;
             public bool Locked;
@@ -82,4 +82,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

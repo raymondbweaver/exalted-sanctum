@@ -157,7 +157,7 @@ namespace wServer.logic.behaviors
             Resting
         }
 
-        private class FollowState
+        private sealed class FollowState
         {
             public int RemainingTime;
             public F State;
@@ -169,4 +169,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

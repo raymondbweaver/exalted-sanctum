@@ -29,7 +29,7 @@ namespace wServer.logic.behaviors
             {
                 Vector2 vect;
                 vect = new Vector2(map.Width/2 - host.X, map.Height/2 - host.Y);
-                vect.Normalize();
+                if (vect.LengthSquared() > 0) vect.Normalize();
                 float dist = host.GetSpeed(speed)*(time.thisTickTimes/1000f);
                 host.ValidateAndMove(host.X + vect.X*dist, host.Y + vect.Y*dist);
                 host.UpdateCount++;
@@ -41,4 +41,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

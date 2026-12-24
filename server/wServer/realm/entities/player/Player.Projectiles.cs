@@ -10,7 +10,7 @@ namespace wServer.realm.entities
             long time, Position position, float angle, int roll, ItemData data, int slotId = -1)
         {
             projectileId = id;
-            return CreateProjectile(desc, (ushort)objType,
+            return CreateProjectile(desc, objType,
                 statsMgr.GetShotDamage(roll),
                 time, position, angle, slotId);
         }
@@ -77,4 +77,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

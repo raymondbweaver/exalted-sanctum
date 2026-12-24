@@ -7,11 +7,6 @@ namespace terrain
 {
     internal class WorldMapExporter
     {
-        public static void Export(TerrainTile[,] tiles, string path)
-        {
-            File.WriteAllBytes(path, Export(tiles));
-        }
-
         public static byte[] Export(TerrainTile[,] tiles)
         {
             var dict = new List<TerrainTile>();
@@ -60,4 +55,4 @@ namespace terrain
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -84,6 +84,16 @@ public class FameStats
         return true;
     }
 
+    public string ToText()
+    {
+        return Convert.ToBase64String(Zlib.Compress(Write())).Replace('+', '-').Replace('/', '_');
+    }
+
+    public void ReadText(string text)
+    {
+        Read(Zlib.Decompress(Convert.FromBase64String(text.Replace('-', '+').Replace('_', '/'))));
+    }
+
     public void Read(byte[] bytes)
     {
         var stream = new MemoryStream(bytes);
@@ -416,4 +426,4 @@ public class FameStats
     }
 }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -1,10 +1,4 @@
-﻿using System.Xml;
-using Newtonsoft.Json;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Newtonsoft.Json;
 
 namespace db
 {
@@ -27,10 +21,6 @@ namespace db
         public int[] Enchantments = null;
 
         public string DungeonMods = null;
-
-        #region Stats
-
-        #endregion
 
         #region Weapons
         public int FameBonus = 0;
@@ -159,4 +149,4 @@ namespace db
 
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

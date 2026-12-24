@@ -93,10 +93,14 @@ namespace wServer.realm.terrain
             }
         }
 
+        private static readonly KeyValuePair<StatsType, object>[] NoStats = new KeyValuePair<StatsType, object>[0];
+
         public ObjectDef ToDef(int x, int y)
         {
-            var stats = new List<KeyValuePair<StatsType, object>>();
+            List<KeyValuePair<StatsType, object>> stats = null;
             if (!string.IsNullOrEmpty(Name))
+            {
+                stats = new List<KeyValuePair<StatsType, object>>();
                 foreach (string item in Name.Split(';'))
                 {
                     string[] kv = item.Split(':');
@@ -133,6 +137,7 @@ namespace wServer.realm.terrain
                             break;
                     }
                 }
+            }
             return new ObjectDef
             {
                 ObjectType = ObjType,
@@ -144,7 +149,7 @@ namespace wServer.realm.terrain
                         X = x + 0.5f,
                         Y = y + 0.5f
                     },
-                    Stats = stats.ToArray()
+                    Stats = stats == null ? NoStats : stats.ToArray()
                 }
             };
         }
@@ -199,6 +204,8 @@ namespace wServer.realm.terrain
                 int i = Index(x, y);
                 ushort was = tiles[i].TileId;
                 if (was != value.TileId) Changed(x, y, was);
+                byte count = tiles[i].UpdateCount;
+                if (was != value.TileId || value.UpdateCount != count) value.UpdateCount = WmapTile.NextCount(count);
                 tiles[i] = value;
                 Version++;
                 regionStamp[(y >> RegionShift) * regionsWide + (x >> RegionShift)] = Version;
@@ -433,4 +440,4 @@ namespace wServer.realm.terrain
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

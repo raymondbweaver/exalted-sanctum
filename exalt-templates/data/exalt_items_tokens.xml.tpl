@@ -400,130 +400,11 @@
   <!--@exalt Object id="City Rat Coin x13" type="0x4670" from="token" sha="1b09a727" -->
   <!--@exalt Object id="City Rat Coin x14" type="0x4671" from="token" sha="8bb31b8c" -->
   <!--@exalt Object id="City Rat Coin x15" type="0x4672" from="token" sha="0a624220" -->
-  <Object id="Pocket Rat x1" type="0x4684">
-      <DisplayId>Pocket Rat</DisplayId>
-      <Item />
-      <InvUse />
-      <Class>Equipment</Class>
-      <AnimatedTexture>
-        <File>UGCSetPieceChars8x8</File>
-        <Index>10</Index>
-      </AnimatedTexture>
-      <SlotType>10</SlotType>
-      <Description>An adorable rodent hiding in your pockets.</Description>
-      <Quantity>1</Quantity>
-      <ExtraTooltipData>
-        <EffectInfo description="Pocket rat, orbits the caster." name="Summons" />
-        <EffectInfo description="Shoots a projectile dealing 30 damage, inflicting bleeding for 1 second." name="" />
-        <EffectInfo description="45 seconds" name="Lifetime" />
-        <EffectInfo description="5" name="Stack limit" />
-      </ExtraTooltipData>
-      <BagType>7</BagType>
-      <Consumable />
-      <Treasure />
-      <Activate maxSpawnDistance="0" objectId="Summon Pocket Rat" summonCost="0.0" lifeTime="0.0">SpawnCreep</Activate>
-      <Labels>EQUIPMENT,CONSUMABLE,UT,TAB_UT,TRADEABLE</Labels>
-    </Object>
-  <Object id="Pocket Rat x2" type="0x4685">
-      <DisplayId>Pocket Rat</DisplayId>
-      <Item />
-      <InvUse />
-      <Class>Equipment</Class>
-      <AnimatedTexture>
-        <File>UGCSetPieceChars8x8</File>
-        <Index>10</Index>
-      </AnimatedTexture>
-      <SlotType>10</SlotType>
-      <Description>An adorable rodent hiding in your pockets.</Description>
-      <Quantity>2</Quantity>
-      <ExtraTooltipData>
-        <EffectInfo description="Pocket rat, orbits the caster." name="Summons" />
-        <EffectInfo description="Shoots a projectile dealing 30 damage, inflicting bleeding for 1 second." name="" />
-        <EffectInfo description="45 seconds" name="Lifetime" />
-        <EffectInfo description="5" name="Stack limit" />
-      </ExtraTooltipData>
-      <BagType>7</BagType>
-      <Consumable />
-      <Treasure />
-      <Activate maxSpawnDistance="0" objectId="Summon Pocket Rat" summonCost="0.0" lifeTime="0.0">SpawnCreep</Activate>
-      <SuccessorId>Pocket Rat x1</SuccessorId>
-      <Labels>EQUIPMENT,CONSUMABLE,UT,TAB_UT,TRADEABLE</Labels>
-    </Object>
-  <Object id="Pocket Rat x3" type="0x4686">
-      <DisplayId>Pocket Rat</DisplayId>
-      <Item />
-      <InvUse />
-      <Class>Equipment</Class>
-      <AnimatedTexture>
-        <File>UGCSetPieceChars8x8</File>
-        <Index>10</Index>
-      </AnimatedTexture>
-      <SlotType>10</SlotType>
-      <Description>An adorable rodent hiding in your pockets.</Description>
-      <Quantity>3</Quantity>
-      <ExtraTooltipData>
-        <EffectInfo description="Pocket rat, orbits the caster." name="Summons" />
-        <EffectInfo description="Shoots a projectile dealing 30 damage, inflicting bleeding for 1 second." name="" />
-        <EffectInfo description="45 seconds" name="Lifetime" />
-        <EffectInfo description="5" name="Stack limit" />
-      </ExtraTooltipData>
-      <BagType>7</BagType>
-      <Consumable />
-      <Treasure />
-      <Activate maxSpawnDistance="0" objectId="Summon Pocket Rat" summonCost="0.0" lifeTime="0.0">SpawnCreep</Activate>
-      <SuccessorId>Pocket Rat x2</SuccessorId>
-      <Labels>EQUIPMENT,CONSUMABLE,UT,TAB_UT,TRADEABLE</Labels>
-    </Object>
-  <Object id="Pocket Rat x4" type="0x4687">
-      <DisplayId>Pocket Rat</DisplayId>
-      <Item />
-      <InvUse />
-      <Class>Equipment</Class>
-      <AnimatedTexture>
-        <File>UGCSetPieceChars8x8</File>
-        <Index>10</Index>
-      </AnimatedTexture>
-      <SlotType>10</SlotType>
-      <Description>An adorable rodent hiding in your pockets.</Description>
-      <Quantity>4</Quantity>
-      <ExtraTooltipData>
-        <EffectInfo description="Pocket rat, orbits the caster." name="Summons" />
-        <EffectInfo description="Shoots a projectile dealing 30 damage, inflicting bleeding for 1 second." name="" />
-        <EffectInfo description="45 seconds" name="Lifetime" />
-        <EffectInfo description="5" name="Stack limit" />
-      </ExtraTooltipData>
-      <BagType>7</BagType>
-      <Consumable />
-      <Treasure />
-      <Activate maxSpawnDistance="0" objectId="Summon Pocket Rat" summonCost="0.0" lifeTime="0.0">SpawnCreep</Activate>
-      <SuccessorId>Pocket Rat x3</SuccessorId>
-      <Labels>EQUIPMENT,CONSUMABLE,UT,TAB_UT,TRADEABLE</Labels>
-    </Object>
-  <Object id="Pocket Rat x5" type="0x4688">
-      <DisplayId>Pocket Rat</DisplayId>
-      <Item />
-      <InvUse />
-      <Class>Equipment</Class>
-      <AnimatedTexture>
-        <File>UGCSetPieceChars8x8</File>
-        <Index>10</Index>
-      </AnimatedTexture>
-      <SlotType>10</SlotType>
-      <Description>An adorable rodent hiding in your pockets.</Description>
-      <Quantity>5</Quantity>
-      <ExtraTooltipData>
-        <EffectInfo description="Pocket rat, orbits the caster." name="Summons" />
-        <EffectInfo description="Shoots a projectile dealing 30 damage, inflicting bleeding for 1 second." name="" />
-        <EffectInfo description="45 seconds" name="Lifetime" />
-        <EffectInfo description="5" name="Stack limit" />
-      </ExtraTooltipData>
-      <BagType>7</BagType>
-      <Consumable />
-      <Treasure />
-      <Activate maxSpawnDistance="0" objectId="Summon Pocket Rat" summonCost="0.0" lifeTime="0.0">SpawnCreep</Activate>
-      <SuccessorId>Pocket Rat x4</SuccessorId>
-      <Labels>EQUIPMENT,CONSUMABLE,UT,TAB_UT,TRADEABLE</Labels>
-    </Object>
+  <!--@exalt Object id="Pocket Rat x1" type="0x4684" from="token" sha="b0ae6e42" -->
+  <!--@exalt Object id="Pocket Rat x2" type="0x4685" from="token" sha="d0589910" -->
+  <!--@exalt Object id="Pocket Rat x3" type="0x4686" from="token" sha="c68a94b7" -->
+  <!--@exalt Object id="Pocket Rat x4" type="0x4687" from="token" sha="d4fb8149" -->
+  <!--@exalt Object id="Pocket Rat x5" type="0x4688" from="token" sha="5145d8ce" -->
   <!--@exalt Object id="Chest Coupon x 1" type="0x4854" from="token" sha="9175b3ee" -->
   <!--@exalt Object id="Chest Coupon x 2" type="0x4855" from="token" sha="10454fc6" -->
   <!--@exalt Object id="Chest Coupon x 3" type="0x4856" from="token" sha="fc2a844e" -->
@@ -2336,4 +2217,4 @@
   <!--@exalt Object id="Hydroflow Ability Token x20" type="0xfeca" from="token" sha="3063b489" -->
   <!--@exalt Object id="Summon Pocket Rat" type="0x4683" from="allies" sha="72dfbf52" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

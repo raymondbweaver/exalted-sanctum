@@ -1,15 +1,13 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using db;
 using wServer.networking;
 using wServer.networking.svrPackets;
 using wServer.realm.entities;
-using wServer.realm.terrain;
 
 namespace wServer.realm.worlds
 {
-    public class CrystalCavern : World
+    public class CrystalCavern : DrillCavern
     {
         internal const string Boss = "mc", Dwarf = "CC Drill Dwarf", Crystal = "CC Crystal", DrillWall = "CC Drill Wall",
             DrillObject = "CC Drill", Water = "Crystal Cave Deep Water", Portal = "Portal of Cowardice";
@@ -30,18 +28,17 @@ namespace wServer.realm.worlds
             SetRemovalMS(60 * 1000);
         }
 
-        private readonly List<Entity> crystals = new List<Entity>();
-        private Entity dwarf, drill, boss;
+        private Entity drill, boss;
 
         protected override void Init()
         {
             CrystalCavernMapGenerator.Summary summary;
             var map = CrystalCavernMapGenerator.Generate(Seed, out summary);
             Layout = summary;
-            FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
+            FromGenerated(map);
             foreach (var t in summary.Things)
             {
-                Entity e = Place(t.Name, t.X, t.Y);
+                Entity e = Add(t.Name, t.X, t.Y);
                 if (t.Name == Dwarf) dwarf = e;
                 else if (t.Name == Boss) boss = e;
                 else if (t.Name == Crystal) crystals.Add(e);
@@ -49,13 +46,9 @@ namespace wServer.realm.worlds
             columns = Columns();
         }
 
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new CrystalCavern());
-        }
-
         internal int CrystalsNeeded { get { return Math.Min(20, crystals.Count); } }
-        internal static readonly string[] ChargeLines =
+        protected override string[] Lines { get { return ChargeLines; } }
+        private static readonly string[] ChargeLines =
         {
             "Ho! I didn't expect to see any new faces down here! I don't suppose you have any more crystals on hand?",
             "My drill has been charged at 25%! It's something, aye?",
@@ -63,35 +56,18 @@ namespace wServer.realm.worlds
             "My drill has been charged at 75%! You know, you could have thrown a rope down or something.",
             "My drill has been charged at 100%! Time to give that crystal a piece of my mind!"
         };
-        internal const int GreetingMs = 2210;
+        internal const int GreetingMs = 10000;
 
-        private int spoken = -1, checkMs, greetMs = -1, extraBroken;
-
-        internal int Broken
-        {
-            get
-            {
-                int n = 0;
-                foreach (var c in crystals) if (c.Owner != this) n++;
-                return n + extraBroken;
-            }
-        }
+        private int checkMs, openMs;
 
         internal int Charge { get { return CrystalsNeeded == 0 ? 100 : Math.Min(100, Broken * 100 / CrystalsNeeded); } }
-
-        public override int EnterWorld(Entity entity)
-        {
-            int id = base.EnterWorld(entity);
-            if (entity is Player && greetMs < 0 && spoken < 0) greetMs = GreetingMs;
-            return id;
-        }
 
         public override void Tick(RealmTime time)
         {
             base.Tick(time);
             if (columns == null) return;
             int ms = time.thisTickTimes;
-            if (greetMs > 0 && (greetMs -= ms) <= 0) Speak(0);
+            if (openMs < GreetingMs && (openMs += ms) >= GreetingMs) Speak(0);
             if (drillMs >= 0) Drill(ms);
             if (closingMs >= 0) Close(ms);
             checkMs -= ms;
@@ -104,26 +80,8 @@ namespace wServer.realm.worlds
             WatchBoss();
         }
 
-        internal void AddCharge(int crystalsBroken)
-        {
-            extraBroken += crystalsBroken;
-            if (spoken < 0) Speak(0);
-        }
-
-        private void Speak(int line)
-        {
-            if (line <= spoken) return;
-            spoken = line;
-            if (dwarf == null || dwarf.Owner != this) return;
-            BroadcastPacket(new TextPacket
-            {
-                Name = "#" + (dwarf.ObjectDesc.DisplayId ?? dwarf.ObjectDesc.ObjectId),
-                ObjectId = dwarf.Id, Stars = -1, BubbleTime = 5, Recipient = "", Text = ChargeLines[line], CleanText = ""
-            }, null);
-        }
-
-        internal const double StartReach = 8.0, DrillStartX = 7.0, DrillEndX = 14.15, DrillSpeed = 0.5;
-        internal const int FirstStepMs = 2210, StepMs = 2000;
+        internal const double StartReach = 8.0, DrillStartX = 1.0, DrillEndX = 14.15, DrillSpeed = 0.5, DrillDrift = 0.0227;
+        internal const int FirstStepMs = 14050, StepMs = 2000;
 
         private List<List<int[]>> columns;
         private int drillMs = -1, steps;
@@ -138,7 +96,7 @@ namespace wServer.realm.worlds
         {
             if (DrillStarted || dwarf == null) return;
             drillMs = 0;
-            drill = Place(DrillObject, dwarf.X - DrillStartX, dwarf.Y);
+            drill = Add(DrillObject, dwarf.X - DrillStartX, dwarf.Y);
         }
 
         private void Drill(int ms)
@@ -147,7 +105,7 @@ namespace wServer.realm.worlds
             double x = Math.Max(dwarf.X - DrillEndX, dwarf.X - DrillStartX - DrillSpeed * drillMs / 1000.0);
             if (drill != null && drill.Owner == this && Math.Abs(drill.X - x) > 0.0001)
             {
-                drill.Move((float)x, drill.Y);
+                drill.Move((float)x, (float)(dwarf.Y + DrillDrift * (dwarf.X - DrillStartX - x)));
                 drill.UpdateCount++;
             }
             while (steps < columns.Count && drillMs >= FirstStepMs + steps * StepMs)
@@ -183,6 +141,7 @@ namespace wServer.realm.worlds
         private int closingMs = -1, sunk;
         internal bool Closing { get { return closingMs >= 0; } }
         internal bool Moved { get; private set; }
+        internal bool Failed { get; private set; }
         internal int Sunk { get { return sunk; } }
 
         internal void StartClosing()
@@ -195,8 +154,16 @@ namespace wServer.realm.worlds
             closingMs += ms;
             if (Moved || closingMs < MoveMs) return;
             Moved = true;
-            foreach (var p in new List<Player>(Players.Values))
-                if (Math.Sqrt(Math.Pow(p.X - Layout.BossX, 2) + Math.Pow(p.Y - Layout.BossY, 2)) <= MoveReach)
+            var room = BossRoom();
+            var players = new List<Player>(Players.Values);
+            Func<Player, int> tile = p => (int)p.X + (int)p.Y * Map.Width;
+            var bridge = new HashSet<int>();
+            foreach (var s in Layout.Sink) bridge.Add(s[0] + s[1] * Map.Width);
+            var sinking = players.FindAll(p => bridge.Contains(tile(p)));
+            Failed = !players.Exists(p => room.Contains(tile(p)));
+            foreach (var p in players)
+                if (!Failed && !sinking.Contains(p) &&
+                    Math.Sqrt(Math.Pow(p.X - Layout.BossX, 2) + Math.Pow(p.Y - Layout.BossY, 2)) <= MoveReach)
                     p.ServerTeleport(Layout.BossX, (float)(Layout.BossY + MoveBelow));
             ushort water = Manager.GameData.IdToTileType[Water];
             foreach (var s in Layout.Sink)
@@ -206,6 +173,27 @@ namespace wServer.realm.worlds
                 Map[s[0], s[1]] = t;
                 sunk++;
             }
+            foreach (var p in sinking) p.Client.Disconnect("on the Crystal Cavern's bridge as it sank");
+        }
+
+        private HashSet<int> BossRoom()
+        {
+            var seen = new HashSet<int>();
+            foreach (var s in Layout.Sink) seen.Add(s[0] + s[1] * Map.Width);
+            var room = new HashSet<int>();
+            var open = new Queue<int>();
+            open.Enqueue((int)Layout.BossX + (int)(Layout.BossY + MoveBelow) * Map.Width);
+            while (open.Count > 0)
+            {
+                int i = open.Dequeue(), x = i % Map.Width, y = i / Map.Width;
+                if (!seen.Add(i) || x < 1 || y < 1 || x >= Map.Width - 1 || y >= Map.Height - 1 || !MoveMap.Walkable(x, y)) continue;
+                room.Add(i);
+                open.Enqueue(i + 1);
+                open.Enqueue(i - 1);
+                open.Enqueue(i + Map.Width);
+                open.Enqueue(i - Map.Width);
+            }
+            return room;
         }
 
         internal bool BossDead { get; private set; }
@@ -214,38 +202,7 @@ namespace wServer.realm.worlds
         {
             if (BossDead || boss == null || boss.Owner == this) return;
             BossDead = true;
-            Place("Realm Portal", Layout.BossX, Layout.BossY);
-        }
-
-        internal bool PlayerNear(Entity host, double reach)
-        {
-            if (host == null || host.Owner != this) return false;
-            foreach (var p in Players.Values)
-                if (Math.Sqrt(Math.Pow(p.X - host.X, 2) + Math.Pow(p.Y - host.Y, 2)) <= reach) return true;
-            return false;
-        }
-
-        private bool TileHas(int x, int y, string name)
-        {
-            ushort type;
-            return Manager.GameData.IdToObjectType.TryGetValue(name, out type) && Map[x, y].ObjType == type;
-        }
-
-        private void RemoveAt(int x, int y, string name)
-        {
-            if (!TileHas(x, y, name)) return;
-            var open = Map[x, y].Clone();
-            open.ObjType = 0;
-            open.ObjectDesc = null;
-            Map[x, y] = open;
-        }
-
-        internal Entity Place(string name, double x, double y)
-        {
-            Entity e = Entity.Resolve(Manager, name);
-            e.Move((float)x, (float)y);
-            EnterWorld(e);
-            return e;
+            Add("Realm Portal", Layout.BossX, Layout.BossY);
         }
 
         internal Entity FirstCrystal()
@@ -284,20 +241,6 @@ namespace wServer.realm.worlds
             TileDesc d;
             return Manager.GameData.Tiles.TryGetValue(id, out d) ? d.ObjectId : "none";
         }
-
-        internal SortedDictionary<string, int> Alive()
-        {
-            var alive = new SortedDictionary<string, int>();
-            foreach (var e in Enemies.Values)
-            {
-                if (e.ObjectDesc == null || e.ObjectDesc.Class == "Wall") continue;
-                string id = e.ObjectDesc.ObjectId;
-                int n;
-                alive.TryGetValue(id, out n);
-                alive[id] = n + 1;
-            }
-            return alive;
-        }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

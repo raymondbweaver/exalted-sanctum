@@ -107,6 +107,7 @@
       <SpecialSpawn category="Easter_Loot">Loot Bunny</SpecialSpawn>
       <SpecialSpawn category="Alien_Portals">Alien Portal Randomizer</SpecialSpawn>
       <SpecialSpawn category="SHADOW_OF_THE_LEGION">NMR Portal Spawner 1</SpecialSpawn>
+      <SpecialSpawn category="Mercenary_C">Mercenary C Dungeon</SpecialSpawn>
       <Presentation>
         <Style id="SetAlt2">
           <StyleStep altTextureId="2">SetAltTexture</StyleStep>
@@ -128,4 +129,4 @@
   <!--@exalt Object id="Bleed Puppet Statue" type="0x74a6" from="puppetMasterEncore" sha="c9343dc8" -->
   <!--@exalt Object id="Bleed Puppet" type="0x7489" from="puppetMasterEncore" sha="059b8ec1" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

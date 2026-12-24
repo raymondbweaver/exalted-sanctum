@@ -10,12 +10,6 @@ namespace wServer.realm.entities
         public SellableObject(RealmManager manager, ushort objType)
             : base(manager, objType, null, true, false, false)
         {
-            if (objType == 0x0736)
-            {
-                Currency = CurrencyType.GuildFame;
-                Price = 10000;
-                RankReq = 0;
-            }
         }
 
         public int Price { get; set; }
@@ -36,15 +30,7 @@ namespace wServer.realm.entities
 
         public virtual void Buy(Player player)
         {
-            if (ObjectType == 0x0736)
-            {
-                player.Client.SendPacket(new BuyResultPacket
-                {
-                    Result = 9,
-                    Message = "Not enough guild fame"
-                });
-            }
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

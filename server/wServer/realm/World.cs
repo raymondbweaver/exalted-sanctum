@@ -20,7 +20,6 @@ namespace wServer.realm
         public const int TUT_ID = -1;
         public const int NEXUS_ID = -2;
         public const int RAND_REALM = -3;
-        public const int NEXUS_LIMBO = -4;
         public const int VAULT_ID = -5;
         public const int TEST_ID = -6;
         public const int GUILD_ID = -7;
@@ -29,7 +28,6 @@ namespace wServer.realm
         public const int ABYSS = -11;
         public const int MARKET_ID = -12;
         public const int CLAND_ID = -19;
-        public const int HIVE_ID = -27;
         public const int SHAITAN_ID = -32;
         public const int SHATTERS_ID = -33;
         public const int PET_YARD_ID = -36;
@@ -213,7 +211,6 @@ namespace wServer.realm
         public void SetRemovalMS(int ms)
         {
             RemovalMS = ms;
-            return;
         }
 
         public void SetMusic(params string[] music)
@@ -441,6 +438,7 @@ namespace wServer.realm
             Quests.Clear();
             Pets.Clear();
             Projectiles.Clear();
+            Entity.ForgetRetiredShots(this);
             StaticObjects.Clear();
             PlayerSideStatics.Clear();
             Blockers.Clear();
@@ -488,16 +486,6 @@ namespace wServer.realm
             return null;
         }
 
-        public Player GetUniqueNamedPlayerRough(string name)
-        {
-            foreach (var i in Players)
-            {
-                if (i.Value.CompareName(name))
-                    return i.Value;
-            }
-            return null;
-        }
-
         public void BroadcastPacket(Packet pkt, Player exclude)
         {
             var volley = pkt as MultiShootPacket;
@@ -526,7 +514,6 @@ namespace wServer.realm
                 case TUT_ID:
                 case NEXUS_ID:
                 case RAND_REALM:
-                case NEXUS_LIMBO:
                 case VAULT_ID:
                 case PET_YARD_ID:
                 case DAILY_QUEST_ID:
@@ -540,7 +527,6 @@ namespace wServer.realm
                     disposable = true;
                     break;
             }
-            return;
         }
 
         public static long TickedEntities;
@@ -589,9 +575,12 @@ namespace wServer.realm
                 timer != null && TickProfile.Ms(lastTopTimerTicks) >= 1 ? string.Format("; slowest timer {0} {1:F2} ms", timer.What, TickProfile.Ms(lastTopTimerTicks)) : "");
         }
 
+        partial void CheckStaticIds(RealmTime time);
+
         public virtual void Tick(RealmTime time)
         {
             if (IsLimbo || Quarantined) return;
+            CheckStaticIds(time);
             long tTimers = System.Diagnostics.Stopwatch.GetTimestamp();
             lastTimers = lastPlayers = lastEnemies = lastProjectiles = lastTopTicks = lastTopTimerTicks = 0;
             lastTicked = lastProjectileCount = 0;
@@ -652,14 +641,14 @@ namespace wServer.realm
                 lastTimers = t0 - tTimers;
                 viewReach.Clear();
                 if (PlayerCount > 0)
-                foreach (var i in Players)
-                {
-                    long p0 = System.Diagnostics.Stopwatch.GetTimestamp();
-                    TickEntity(i.Value, time);
-                    NoteTop(i.Value, System.Diagnostics.Stopwatch.GetTimestamp() - p0);
-                    if (ActivateToView && i.Value.ViewRadius > SightRadius + 2 && i.Value.Owner == this)
-                        viewReach.Add(new CollisionMap<Entity>.ViewReach { X = i.Value.X, Y = i.Value.Y, R = i.Value.ViewRadius });
-                }
+                    foreach (var i in Players)
+                    {
+                        long p0 = System.Diagnostics.Stopwatch.GetTimestamp();
+                        TickEntity(i.Value, time);
+                        NoteTop(i.Value, System.Diagnostics.Stopwatch.GetTimestamp() - p0);
+                        if (ActivateToView && i.Value.ViewRadius > SightRadius + 2 && i.Value.Owner == this)
+                            viewReach.Add(new CollisionMap<Entity>.ViewReach { X = i.Value.X, Y = i.Value.Y, R = i.Value.ViewRadius });
+                    }
                 foreach (var i in Pets)
                     if (i.Value is Pet) TickEntity(i.Value, time);
                 long t1 = System.Diagnostics.Stopwatch.GetTimestamp();
@@ -744,27 +733,27 @@ namespace wServer.realm
             {
                 long s0 = System.Diagnostics.Stopwatch.GetTimestamp();
                 if (PlayerCount > 0)
-                foreach (var i in Players)
-                {
-                    try { i.Value.Flush(); }
-                    catch (Exception e)
+                    foreach (var i in Players)
                     {
-                        RepeatedErrors.Error(log, "tick flush " + Name + "(" + Id + ")|" + e.GetType().Name + "|" + e.Message,
-                            "Sending the tick's broadcasts failed in " + Name + "(" + Id + ")", e);
+                        try { i.Value.Flush(); }
+                        catch (Exception e)
+                        {
+                            RepeatedErrors.Error(log, "tick flush " + Name + "(" + Id + ")|" + e.GetType().Name + "|" + e.Message,
+                                "Sending the tick's broadcasts failed in " + Name + "(" + Id + ")", e);
+                        }
                     }
-                }
                 bool parallel = ParallelNewTick.Use(this);
                 if (PlayerCount > 0)
-                foreach (var i in Players)
-                {
-                    i.Value.DeferNewTick = parallel;
-                    try { i.Value.SendTickEnd(); }
-                    catch (Exception e)
+                    foreach (var i in Players)
                     {
-                        RepeatedErrors.Error(log, "tick end " + Name + "(" + Id + ")|" + e.GetType().Name + "|" + e.Message,
-                            "Sending the tick failed in " + Name + "(" + Id + ")", e);
+                        i.Value.DeferNewTick = parallel;
+                        try { i.Value.SendTickEnd(); }
+                        catch (Exception e)
+                        {
+                            RepeatedErrors.Error(log, "tick end " + Name + "(" + Id + ")|" + e.GetType().Name + "|" + e.Message,
+                                "Sending the tick failed in " + Name + "(" + Id + ")", e);
+                        }
                     }
-                }
                 if (parallel) ParallelNewTick.Run(this);
                 networking.NetworkHandler.WorldTickSent();
                 long sd = System.Diagnostics.Stopwatch.GetTimestamp() - s0;
@@ -824,4 +813,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

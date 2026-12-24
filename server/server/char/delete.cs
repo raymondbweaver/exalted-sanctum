@@ -1,5 +1,4 @@
 ﻿using db;
-using MySqlConnector;
 
 namespace server.@char
 {
@@ -15,7 +14,7 @@ namespace server.@char
             {
                 var account = ResolveAccountRow(db);
                 if (account == null) { WriteError("Please sign in again."); return; }
-                if (!CheckAccount(account, db, false)) return;
+                if (!CheckAccount(account)) return;
                 using (var transaction = db.con.BeginTransaction())
                 using (var command = db.CreateQuery())
                 {
@@ -36,4 +35,4 @@ namespace server.@char
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

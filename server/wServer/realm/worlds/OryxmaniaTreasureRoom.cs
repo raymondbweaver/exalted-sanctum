@@ -1,5 +1,3 @@
-using wServer.networking;
-
 namespace wServer.realm.worlds
 {
     public class OryxmaniaTreasureRoom : World
@@ -26,11 +24,6 @@ namespace wServer.realm.worlds
             OryxmaniaRumble.Place(this, Stage == 2 ? "Oryxmania Treasure Chest 2" : "Oryxmania Treasure Chest", ChestX, ChestY);
             OryxmaniaRumble.Place(this, "Realm Portal", PortalX, PortalY);
         }
-
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new OryxmaniaTreasureRoom(Stage));
-        }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

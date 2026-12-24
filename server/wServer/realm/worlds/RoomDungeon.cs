@@ -24,7 +24,29 @@ namespace wServer.realm.worlds
             public bool FlatMouths;
             public Action<string[,], string[,], int, int, bool> PaintLane;
             public Action<string[,], string[,], int, int, bool> PaintSide;
+            public Func<string, bool> IsWall = o => o.EndsWith(" Wall");
+            public Func<string, bool, bool, string> Mirrored = MadLabSided;
+            public Func<Random, int> GapOnce;
+            public int Slide = 6;
+            public int Spacing = 0;
             public double StarChance;
+        }
+
+        private static string MadLabSided(string cell, bool mirrorX, bool mirrorY)
+        {
+            if (!mirrorX && !mirrorY) return cell;
+            int bar = cell.IndexOf('|');
+            if (bar < 0 || string.CompareOrdinal(cell, bar + 1, "MadLab ", 0, 7) != 0) return cell;
+            string o = cell.Substring(bar + 1);
+            if (!o.StartsWith("MadLab Warning ") && !o.StartsWith("MadLab Cables ")) return cell;
+            int sp = o.LastIndexOf(' ');
+            var dir = o.Substring(sp + 1).ToCharArray();
+            for (int i = 0; i < dir.Length; i++)
+            {
+                if (mirrorX && dir[i] == 'L') dir[i] = 'R'; else if (mirrorX && dir[i] == 'R') dir[i] = 'L';
+                else if (mirrorY && dir[i] == 'U') dir[i] = 'D'; else if (mirrorY && dir[i] == 'D') dir[i] = 'U';
+            }
+            return cell.Substring(0, bar + 1) + o.Substring(0, sp + 1) + new string(dir);
         }
 
         public sealed class Room
@@ -43,30 +65,13 @@ namespace wServer.realm.worlds
                 if (x < 0 || y < 0 || x >= W || y >= H) return "|";
                 if (MirrorX) x = W - 1 - x;
                 if (MirrorY) y = H - 1 - y;
-                return MirrorSided(Prefab.Cell(x, y), MirrorX, MirrorY);
-            }
-
-            private static string MirrorSided(string cell, bool mirrorX, bool mirrorY)
-            {
-                if (!mirrorX && !mirrorY) return cell;
-                int bar = cell.IndexOf('|');
-                if (bar < 0 || string.CompareOrdinal(cell, bar + 1, "MadLab ", 0, 7) != 0) return cell;
-                string o = cell.Substring(bar + 1);
-                if (!o.StartsWith("MadLab Warning ") && !o.StartsWith("MadLab Cables ")) return cell;
-                int sp = o.LastIndexOf(' ');
-                var dir = o.Substring(sp + 1).ToCharArray();
-                for (int i = 0; i < dir.Length; i++)
-                {
-                    if (mirrorX && dir[i] == 'L') dir[i] = 'R'; else if (mirrorX && dir[i] == 'R') dir[i] = 'L';
-                    else if (mirrorY && dir[i] == 'U') dir[i] = 'D'; else if (mirrorY && dir[i] == 'D') dir[i] = 'U';
-                }
-                return cell.Substring(0, bar + 1) + o.Substring(0, sp + 1) + new string(dir);
+                return Style.Mirrored(Prefab.Cell(x, y), MirrorX, MirrorY);
             }
 
             public bool Floor(int mx, int my)
             {
                 string[] c = Cell(mx, my).Split('|');
-                return c[0].Length > 0 && Style.FloorGround(c[0]) && !c[1].EndsWith(" Wall");
+                return c[0].Length > 0 && Style.FloorGround(c[0]) && !Style.IsWall(c[1]);
             }
 
             public int SpotX { get { return X + (MirrorX ? W - 1 - Prefab.SpotX : Prefab.SpotX); } }
@@ -169,9 +174,10 @@ namespace wServer.realm.worlds
             var room = new Room { Prefab = prefab, Kind = kind, MirrorX = mirrorX, MirrorY = mirrorY, Style = S };
             bool across = dx != 0;
             int step = dx + dy;
+            int once = S.GapOnce != null ? S.GapOnce(random) : 0;
             for (int tries = 0; tries < 16; tries++)
             {
-                int gap = Gap(random, door < 0);
+                int gap = S.GapOnce != null ? once : Gap(random, door < 0);
                 if (dx > 0) room.X = from.X + from.W + gap;
                 else if (dx < 0) room.X = from.X - gap - room.W;
                 if (dy > 0) room.Y = from.Y + from.H + gap;
@@ -187,14 +193,14 @@ namespace wServer.realm.worlds
                 }
                 else
                 {
-                    if (across) room.Y = from.Y + from.H / 2 - room.H / 2 + random.Next(-6, 7);
-                    else room.X = from.X + from.W / 2 - room.W / 2 + random.Next(-6, 7);
+                    if (across) room.Y = from.Y + from.H / 2 - room.H / 2 + random.Next(-S.Slide, S.Slide + 1);
+                    else room.X = from.X + from.W / 2 - room.W / 2 + random.Next(-S.Slide, S.Slide + 1);
                     lane = -1;
                 }
                 if (!Inside(room.X, room.Y, room.W, room.H)) continue;
                 bool clash = false;
                 foreach (Room other in Rooms)
-                    if (other == from && gap < 0 ? OverlapsPastWall(from, room, dx, dy) : other.Overlaps(room.X, room.Y, room.W, room.H, 0)) { clash = true; break; }
+                    if (other == from && gap < 0 ? OverlapsPastWall(from, room, dx, dy) : other.Overlaps(room.X, room.Y, room.W, room.H, S.Spacing)) { clash = true; break; }
                 if (clash) continue;
                 var good = new List<int>();
                 int lo = across ? Math.Max(from.Y, room.Y) : Math.Max(from.X, room.X);
@@ -215,13 +221,13 @@ namespace wServer.realm.worlds
                 int hx, hy, hw, hh;
                 HallBox(hall, out hx, out hy, out hw, out hh);
                 foreach (Room other in Rooms)
-                    if (other != from && other.Overlaps(hx, hy, hw, hh, 0)) { clash = true; break; }
+                    if (other != from && other.Overlaps(hx, hy, hw, hh, S.Spacing)) { clash = true; break; }
                 foreach (Hallway h in Hallways)
                 {
                     int ox, oy, ow, oh;
                     HallBox(h, out ox, out oy, out ow, out oh);
                     if (ox - 1 < hx + hw && hx < ox + ow + 1 && oy - 1 < hy + hh && hy < oy + oh + 1) { clash = true; break; }
-                    if (room.Overlaps(ox, oy, ow, oh, 0)) { clash = true; break; }
+                    if (room.Overlaps(ox, oy, ow, oh, S.Spacing)) { clash = true; break; }
                 }
                 if (clash) continue;
                 Rooms.Add(room);
@@ -355,6 +361,138 @@ namespace wServer.realm.worlds
             }
             return best;
         }
+
+        public struct Door
+        {
+            public char Side;
+            public int Lane;
+        }
+
+        public static char Opposite(char side)
+        {
+            return side == 'N' ? 'S' : side == 'S' ? 'N' : side == 'W' ? 'E' : 'W';
+        }
+
+        public static List<Door> DoorsOf(Room r, Dictionary<string, string[]> slots)
+        {
+            var list = new List<Door>();
+            string[] mine;
+            if (!slots.TryGetValue(r.Prefab.Name, out mine)) return list;
+            int lane = r.Style.Lane;
+            foreach (string slot in mine)
+            {
+                char side = slot[0];
+                int o = int.Parse(slot.Substring(1));
+                if (side == 'N' || side == 'S')
+                {
+                    if (r.MirrorX) o = r.W - lane - o;
+                    if (r.MirrorY) side = Opposite(side);
+                    list.Add(new Door { Side = side, Lane = r.X + o });
+                }
+                else
+                {
+                    if (r.MirrorY) o = r.H - lane - o;
+                    if (r.MirrorX) side = Opposite(side);
+                    list.Add(new Door { Side = side, Lane = r.Y + o });
+                }
+            }
+            return list;
+        }
+
+        public sealed class Doorways
+        {
+            public readonly RoomDungeon Layout;
+            private readonly Dictionary<string, string[]> slots;
+            public int Apart = 1;
+            public int RoomGap = 1;
+            public int? FromGap = 1;
+            public int RingRows = 2;
+            public Dictionary<Room, List<Door>> Used { get; } = new Dictionary<Room, List<Door>>();
+            public List<int[]> HallBoxes { get; } = new List<int[]>();
+
+            public Doorways(RoomDungeon layout, Dictionary<string, string[]> slots)
+            {
+                Layout = layout;
+                this.slots = slots;
+            }
+
+            private List<Door> Free(Room r)
+            {
+                List<Door> used;
+                Used.TryGetValue(r, out used);
+                return DoorsOf(r, slots).FindAll(d => used == null || !used.Exists(u => u.Side == d.Side && Math.Abs(u.Lane - d.Lane) < Apart));
+            }
+
+            private void Use(Room r, Door d)
+            {
+                if (!Used.ContainsKey(r)) Used[r] = new List<Door>();
+                Used[r].Add(d);
+            }
+
+            public int Degree(Room r)
+            {
+                List<Door> used;
+                return Used.TryGetValue(r, out used) ? used.Count : 0;
+            }
+
+            public Room Attach(Room from, RoomPrefab prefab, Kind kind, int[] lengths, Random random, string sides = null, bool mirrorX = false, bool mirrorY = false)
+            {
+                int lane = Layout.S.Lane;
+                var doors = Free(from).FindAll(d => sides == null || sides.IndexOf(d.Side) >= 0);
+                for (int tries = 0; tries < 16 && doors.Count > 0; tries++)
+                {
+                    Door fd = doors[random.Next(doors.Count)];
+                    var room = Layout.NewRoom(prefab, kind);
+                    room.MirrorX = mirrorX && random.Next(2) == 0;
+                    room.MirrorY = mirrorY && random.Next(2) == 0;
+                    room.X = room.Y = 0;
+                    var mine = DoorsOf(room, slots).FindAll(d => d.Side == Opposite(fd.Side));
+                    if (mine.Count == 0) continue;
+                    Door td = mine[random.Next(mine.Count)];
+                    int gap = lengths[random.Next(lengths.Length)] - RingRows;
+                    bool across = fd.Side == 'W' || fd.Side == 'E';
+                    if (across) room.Y = fd.Lane - td.Lane;
+                    else room.X = fd.Lane - td.Lane;
+                    if (fd.Side == 'N') room.Y = from.Y - gap - room.H;
+                    else if (fd.Side == 'S') room.Y = from.Y + from.H + gap;
+                    else if (fd.Side == 'W') room.X = from.X - gap - room.W;
+                    else room.X = from.X + from.W + gap;
+                    if (!Layout.Inside(room.X, room.Y, room.W, room.H)) continue;
+                    if (Layout.Rooms.Exists(o => (o != from || FromGap.HasValue) && o.Overlaps(room.X, room.Y, room.W, room.H, o == from ? FromGap.Value : RoomGap)))
+                        continue;
+                    int hx, hy, hw, hh;
+                    if (across)
+                    {
+                        hx = fd.Side == 'E' ? from.X + from.W : room.X + room.W;
+                        hw = (fd.Side == 'E' ? room.X : from.X) - hx;
+                        hy = fd.Lane - 1;
+                        hh = lane + 2;
+                    }
+                    else
+                    {
+                        hy = fd.Side == 'S' ? from.Y + from.H : room.Y + room.H;
+                        hh = (fd.Side == 'S' ? room.Y : from.Y) - hy;
+                        hx = fd.Lane - 1;
+                        hw = lane + 2;
+                    }
+                    bool between = hw > 0 && hh > 0;
+                    if (between && Layout.Rooms.Exists(o => o != from && o.Overlaps(hx, hy, hw, hh, 0))) continue;
+                    if (HallBoxes.Exists(b => room.Overlaps(b[0], b[1], b[2], b[3], 0) ||
+                        between && b[0] - 1 < hx + hw && hx < b[0] + b[2] + 1 && b[1] - 1 < hy + hh && hy < b[1] + b[3] + 1)) continue;
+                    Layout.Rooms.Add(room);
+                    Layout.Hallways.Add(new Hallway
+                    {
+                        From = from, To = room, Start = fd.Lane,
+                        DX = fd.Side == 'E' ? 1 : fd.Side == 'W' ? -1 : 0, DY = fd.Side == 'S' ? 1 : fd.Side == 'N' ? -1 : 0
+                    });
+                    if (between) HallBoxes.Add(new[] { hx, hy, hw, hh });
+                    Use(from, fd);
+                    Use(room, new Door { Side = td.Side, Lane = td.Lane + (across ? room.Y : room.X) });
+                    return room;
+                }
+                return null;
+            }
+        }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -13,7 +13,7 @@ namespace wServer.networking
     {
         private static readonly ILog log = LogManager.GetLogger(typeof(DatabaseHandler));
 
-        private class Item
+        private sealed class Item
         {
             public Action<Database> Db;
             public Action Plain;
@@ -261,4 +261,4 @@ namespace wServer.networking
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

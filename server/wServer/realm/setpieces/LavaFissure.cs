@@ -41,7 +41,6 @@ namespace wServer.realm.setpieces
             for (int x = 0; x < Size; x++)
             {
                 double t = (double) x/Size*Math.PI;
-                double x_ = t/Math.Sqrt(2) - Math.Sin(t)/(SCALE*Math.Sqrt(2));
                 double y1 = t/Math.Sqrt(2) - 2*Math.Sin(t)/(SCALE*Math.Sqrt(2));
                 double y2 = t/Math.Sqrt(2) + Math.Sin(t)/(SCALE*Math.Sqrt(2));
                 y1 /= Math.PI/Math.Sqrt(2);
@@ -98,4 +97,4 @@ namespace wServer.realm.setpieces
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

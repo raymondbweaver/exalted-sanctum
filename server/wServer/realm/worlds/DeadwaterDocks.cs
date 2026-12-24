@@ -1,12 +1,10 @@
 using System;
-using System.IO;
-using wServer.networking;
 using wServer.realm.entities;
 using wServer.realm.terrain;
 
 namespace wServer.realm.worlds
 {
-    public class DeadwaterDocks : World
+    public class DeadwaterDocks : DungeonWorld
     {
         private readonly int mapSeed;
 
@@ -40,7 +38,7 @@ namespace wServer.realm.worlds
             DeadwaterDocksMapGenerator.Summary summary;
             var map = DeadwaterDocksMapGenerator.Generate(mapSeed, out summary);
             Layout = summary;
-            FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
+            FromGenerated(map);
             bool rave = Modifiers.Has("CRABRAVE") || Modifiers.Has("CRABRAVE_1");
             for (int i = 0; i < (rave ? CrabRaveCrabs : 1); i++)
             {
@@ -65,11 +63,6 @@ namespace wServer.realm.worlds
             blast.Move(x, y);
             EnterWorld(blast);
         }
-
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new DeadwaterDocks());
-        }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

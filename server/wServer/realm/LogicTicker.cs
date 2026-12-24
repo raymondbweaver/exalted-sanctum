@@ -21,8 +21,10 @@ namespace wServer.realm
             public long N;
             public int M;
             public long At;
-            public Pending(Action<RealmTime> callback) { Callback = callback; Work = null; A = B = null; N = 0; M = 0; At = Stopwatch.GetTimestamp(); }
-            public Pending(LogicWork work, object a, object b, long n, int m) { Callback = null; Work = work; A = a; B = b; N = n; M = m; At = Stopwatch.GetTimestamp(); }
+            public networking.Client From;
+            public long Seq;
+            public Pending(Action<RealmTime> callback) { Callback = callback; Work = null; A = B = null; N = 0; M = 0; At = Stopwatch.GetTimestamp(); From = networking.Client.Handling; Seq = From != null ? From.WorkQueued() : 0; }
+            public Pending(LogicWork work, object a, object b, long n, int m) { Callback = null; Work = work; A = a; B = b; N = n; M = m; At = Stopwatch.GetTimestamp(); From = networking.Client.Handling; Seq = From != null ? From.WorkQueued() : 0; }
             public Delegate Run { get { return (Delegate)Work ?? Callback; } }
         }
 
@@ -138,6 +140,8 @@ namespace wServer.realm
             Pending item;
             while (queue.TryDequeue(out item))
             {
+                if (item.From != null && item.From.RanEarly(item.Seq)) continue;
+                if (item.From != null && item.From.SavesClosed) { item.From.WorkDone(); continue; }
                 long h0 = Stopwatch.GetTimestamp();
                 int waited = (int)Math.Min(int.MaxValue, (h0 - item.At) * 1000 / Stopwatch.Frequency);
                 if (waited > networking.TransportLimits.LogicOldestMax) networking.TransportLimits.LogicOldestMax = waited;
@@ -152,6 +156,7 @@ namespace wServer.realm
                 {
                     RepeatedErrors.Error(log, what + "|" + ex.GetType().Name + "|" + ex.Message + "|" + ex.TargetSite, char.ToUpper(what[0]) + what.Substring(1) + " failed", ex);
                 }
+                item.From?.WorkDone();
                 if (Stopwatch.GetTimestamp() > until && !queue.IsEmpty)
                 {
                     networking.TransportLimits.LogicDrainsCut++;
@@ -159,6 +164,32 @@ namespace wServer.realm
                 }
             }
             return false;
+        }
+
+        internal void RunQueuedOf(networking.Client client)
+        {
+            RunQueuedOf(client, arrivals, "arrival action");
+            foreach (var i in pendings) RunQueuedOf(client, i, "pending action");
+        }
+
+        private void RunQueuedOf(networking.Client client, ConcurrentQueue<Pending> queue, string what)
+        {
+            foreach (var item in queue)
+            {
+                if (item.From != client || !client.RunsEarly(item.Seq)) continue;
+                long h0 = Stopwatch.GetTimestamp();
+                try
+                {
+                    if (item.Work != null) item.Work(globalTime, item.A, item.B, item.N, item.M);
+                    else item.Callback(globalTime);
+                    TickProfile.Handled(item.Run, Stopwatch.GetTimestamp() - h0);
+                }
+                catch (Exception ex)
+                {
+                    RepeatedErrors.Error(log, what + "|" + ex.GetType().Name + "|" + ex.Message + "|" + ex.TargetSite, char.ToUpper(what[0]) + what.Substring(1) + " failed", ex);
+                }
+                client.WorkDone();
+            }
         }
 
         private static Thread logicThread;
@@ -217,6 +248,7 @@ namespace wServer.realm
                 long until = DrainUntil();
                 foreach (var i in pendings)
                     if (Drain(i, until, "pending action", false)) break;
+                Manager.Restart.Tick();
                 Manager.Drain.Tick(count);
                 WorldSlot.Current?.Tick(count);
                 TickProfile.PreTick += Stopwatch.GetTimestamp() - preTick;
@@ -417,4 +449,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

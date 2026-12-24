@@ -15,13 +15,15 @@ namespace wServer.realm.worlds
         public const int Gap1 = 3, Gap2 = 2;
         public const int PortalBack1 = 3, PortalBack2 = 2;
         public const int Way = 4;
-        public const int MinBlue = 9, MaxBlue = 14, MinRed = 8, MaxRed = 10;
-        public const int BlueDepth = 4, RedDepth = 2;
+        public const int MinBlue = 10, MaxBlue = 14, MinRed = 8, MaxRed = 13;
+        public const int BlueDepth = 4, RedDepth = 3;
+        public const int MinEnds = 2, MaxEnds = 4;
         public const string Wall = "3D Invisible Wall", Void = "3D Void";
         public const string HallGround = "3D Hall", HallL = "3D Hall L", HallR = "3D Hall R", HallT = "3D Hall T", HallB = "3D Hall B";
         public const string HallAlt = "3D Hall Alt";
         public const string TreasureMark = "3D Mimic Spawner";
         public const int MaxTreasures = 2;
+        public static readonly string[] SingleMarks = { "3D Green Cube", "3D Built Block" };
 
         public sealed class Placed
         {
@@ -41,6 +43,8 @@ namespace wServer.realm.worlds
             public List<Placed> Objects { get; } = new List<Placed>();
             public List<int[]> RoomSpots { get; } = new List<int[]>();
             public List<string> RoomNames { get; } = new List<string>();
+            public List<int> RoomHalls { get; } = new List<int>();
+            public List<int> RoomDepths { get; } = new List<int>();
             public List<string> WayBlue { get; } = new List<string>();
             public List<string> WayRed { get; } = new List<string>();
             public Dictionary<string, int> EnemyCounts { get; } = new Dictionary<string, int>();
@@ -178,19 +182,28 @@ namespace wServer.realm.worlds
             return free;
         }
 
-        private static List<ThirdDimensionPrefabs.Prefab> Pool(Layout layout, bool red, bool treasure = false)
+        private static List<ThirdDimensionPrefabs.Prefab> Pool(Layout layout, bool red, params ThirdDimensionPrefabs.Role[] roles)
         {
+            var had = layout.Rooms.FindAll(r => r.Red == red);
+            bool full = had.FindAll(r => IsTreasure(r.Prefab)).Count >= MaxTreasures;
             var pool = new List<ThirdDimensionPrefabs.Prefab>();
-            bool more = treasure && layout.Rooms.FindAll(r => r.Red == red && IsTreasure(r.Prefab)).Count < MaxTreasures;
             foreach (var p in ThirdDimensionPrefabs.Rooms)
-                if (p.Red == red && (IsTreasure(p) ? more : !layout.UsedCopies.Contains(p))) pool.Add(p);
+            {
+                if (p.Red != red || Array.IndexOf(roles, p.Role) < 0 || layout.UsedCopies.Contains(p) || full && IsTreasure(p)) continue;
+                if (Array.Exists(SingleMarks, m => Has(p, m) && had.Exists(r => Has(r.Prefab, m)))) continue;
+                pool.Add(p);
+            }
             return pool;
+        }
+
+        public static bool Has(ThirdDimensionPrefabs.Prefab p, string name)
+        {
+            return Array.Exists(p.Roster, e => e.StartsWith(name + ",", StringComparison.Ordinal));
         }
 
         public static bool IsTreasure(ThirdDimensionPrefabs.Prefab p)
         {
-            foreach (string e in p.Roster) if (e.StartsWith(TreasureMark + ",", StringComparison.Ordinal)) return true;
-            return false;
+            return Has(p, TreasureMark);
         }
 
         private static void Shuffle<T>(List<T> list, Random random)
@@ -250,7 +263,7 @@ namespace wServer.realm.worlds
             layout.Taken.Add(Box(cronus));
             int mouth1 = a1.X + DoorOffset(a1p, 'S');
 
-            var approachCandidates = Pool(layout, false).FindAll(p => HasDoor(p, 'N') && DoorCount(p) >= 2);
+            var approachCandidates = Pool(layout, false, ThirdDimensionPrefabs.Role.Mid).FindAll(p => HasDoor(p, 'N') && DoorCount(p) >= 2);
             Shuffle(approachCandidates, random);
             Room approach = null;
             foreach (var p in approachCandidates)
@@ -277,14 +290,11 @@ namespace wServer.realm.worlds
             Room at = approach;
             for (int i = 1; i < Way; i++)
             {
-                Func<ThirdDimensionPrefabs.Prefab, char, bool> ok = null;
-                if (i == Way - 1) ok = (p, side) => HasDoor(p, 'E') && DoorCount(p) >= 2;
-                at = Grow(layout, at, Pool(layout, false), random, ok);
+                at = Grow(layout, at, Pool(layout, false, WayRole(Way - i)), random, (p, side) => DoorCount(p) >= 2);
                 if (at == null) return null;
                 blueWay.Add(at);
             }
-            var sp = ThirdDimensionPrefabs.Spawns[random.Next(ThirdDimensionPrefabs.Spawns.Length)];
-            Room spawn = Grow(layout, at, new List<ThirdDimensionPrefabs.Prefab> { sp }, random);
+            Room spawn = Grow(layout, at, new List<ThirdDimensionPrefabs.Prefab>(ThirdDimensionPrefabs.Spawns), random);
             if (spawn == null) return null;
             layout.Spawn = spawn;
             blueWay.Add(spawn);
@@ -295,14 +305,14 @@ namespace wServer.realm.worlds
             at = cronus;
             for (int i = 1; i < Way; i++)
             {
-                at = Grow(layout, at, Pool(layout, true), random, (p, side) => DoorCount(p) >= 2);
+                at = Grow(layout, at, Pool(layout, true, WayRole(i)), random, (p, side) => DoorCount(p) >= 2);
                 if (at == null) return null;
                 redWay.Add(at);
             }
             var a2p = ThirdDimensionPrefabs.Arenas2[random.Next(ThirdDimensionPrefabs.Arenas2.Length)];
             int a2Door = DoorOffset(a2p, 'S');
             Room approach2 = null, a2 = null;
-            var pool2 = Pool(layout, true).FindAll(p => HasDoor(p, 'N') && DoorCount(p) >= 2);
+            var pool2 = Pool(layout, true, ThirdDimensionPrefabs.Role.Mid).FindAll(p => HasDoor(p, 'N') && DoorCount(p) >= 2);
             Shuffle(pool2, random);
             foreach (var p in pool2)
             {
@@ -342,9 +352,7 @@ namespace wServer.realm.worlds
             foreach (Room r in layout.WayBlue) r.Depth = 0;
             foreach (Room r in layout.WayRed) r.Depth = 0;
 
-            if (!Branch(layout, false, MinBlue + random.Next(MaxBlue - MinBlue + 1), BlueDepth, random)) return null;
-            if (!Branch(layout, true, MinRed + random.Next(MaxRed - MinRed + 1), RedDepth, random)) return null;
-            return layout;
+            return Branches(layout, false, random) && Branches(layout, true, random) ? layout : null;
         }
 
         private static void Undo(Layout layout, Room from, Room r, string key)
@@ -363,18 +371,51 @@ namespace wServer.realm.worlds
             throw new InvalidOperationException(p.Name + " has no " + side + " door");
         }
 
-        private static bool Branch(Layout layout, bool red, int total, int maxDepth, Random random)
+        public static ThirdDimensionPrefabs.Role WayRole(int n)
         {
-            Func<int> count = () => layout.Rooms.FindAll(r => r.Red == red && r.Prefab.Kind == ThirdDimensionPrefabs.Kind.Room).Count;
-            for (int tries = 0; count() < total && tries < 200; tries++)
+            return n == 1 ? ThirdDimensionPrefabs.Role.Small : n == 3 ? ThirdDimensionPrefabs.Role.Big : ThirdDimensionPrefabs.Role.Mid;
+        }
+
+        private static bool Branches(Layout layout, bool red, Random random)
+        {
+            int draw = random.Next(11), ends = draw == 0 ? MinEnds : draw == 1 ? MaxEnds : 3;
+            for (int i = 0; i < ends; i++)
             {
-                var hosts = layout.Rooms.FindAll(r => r.Red == red && r.Prefab.Kind == ThirdDimensionPrefabs.Kind.Room && r.Depth < maxDepth
-                    && r != layout.Approach1 && r != layout.Approach2 && !IsTreasure(r.Prefab) && FreeDoors(r).Count > 0);
-                if (hosts.Count == 0) return count() >= (red ? MinRed : MinBlue);
-                Room host = hosts[random.Next(hosts.Count)];
-                Grow(layout, host, Pool(layout, red, true), random);
+                bool placed = false;
+                for (int tries = 0; tries < 12 && !placed; tries++)
+                {
+                    var hosts = layout.Rooms.FindAll(r => r.Red == red && r.Prefab.Kind == ThirdDimensionPrefabs.Kind.Room
+                        && (r.Depth == 0 || r.Prefab.Role == ThirdDimensionPrefabs.Role.Branch) && FreeDoors(r).Count > 0);
+                    if (hosts.Count == 0) return false;
+                    Room host = hosts[random.Next(hosts.Count)];
+                    int d = random.Next(red ? 30 : 32), depth = d < 18 ? 2 : d < 30 ? 3 : 4;
+                    placed = depth > host.Depth && Chain(layout, host, depth, random);
+                }
+                if (!placed) return false;
             }
-            return count() >= (red ? MinRed : MinBlue);
+            int rooms = layout.Rooms.FindAll(r => r.Red == red && r.Prefab.Kind == ThirdDimensionPrefabs.Kind.Room).Count;
+            return rooms >= (red ? MinRed : MinBlue) && rooms <= (red ? MaxRed : MaxBlue);
+        }
+
+        private static bool Chain(Layout layout, Room host, int depth, Random random)
+        {
+            bool end = host.Depth + 1 == depth;
+            var candidates = end ? Pool(layout, host.Red, ThirdDimensionPrefabs.Role.Leaf)
+                : Pool(layout, host.Red, ThirdDimensionPrefabs.Role.Small, ThirdDimensionPrefabs.Role.Branch).FindAll(p => DoorCount(p) >= 2);
+            Shuffle(candidates, random);
+            var doors = FreeDoors(host);
+            Shuffle(doors, random);
+            int placed = 0;
+            foreach (var d in doors)
+                foreach (var p in candidates)
+                {
+                    Room r = Attach(layout, host, d.Key, d.Value, p, random);
+                    if (r == null) continue;
+                    if (end || Chain(layout, r, depth, random)) return true;
+                    Undo(layout, host, r, d.Key + d.Value.ToString(CultureInfo.InvariantCulture));
+                    if (++placed >= 4) return false;
+                }
+            return false;
         }
 
         private static JmMap Paint(Layout layout, out Summary summary)
@@ -415,6 +456,8 @@ namespace wServer.realm.worlds
                 }
                 summary.RoomSpots.Add(new[] { room.X + room.W / 2, room.Y + room.H / 2 });
                 summary.RoomNames.Add(room.Prefab.Name);
+                summary.RoomHalls.Add(room.Used.Count);
+                summary.RoomDepths.Add(room.Depth);
             }
             foreach (HallRun h in layout.Halls) PaintHall(ground, objects, h);
             summary.Mouth1X = layout.Arena1.X + DoorOffset(layout.Arena1.Prefab, 'S');
@@ -489,4 +532,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

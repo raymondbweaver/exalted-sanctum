@@ -29,4 +29,8 @@ mailFromName:Exalted Sanctum
 smtpCertificateSha256:
 newAccountFame:0
 newAccountClasses:exalt
+registerPerAddressHour:5
+registerPerAddressDay:10
+registerAllHour:100
+httpConnectionsPerAddress:100
 schemaAhead:false

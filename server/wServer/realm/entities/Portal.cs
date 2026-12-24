@@ -127,17 +127,6 @@ namespace wServer.realm.entities
             copy.openedAt = openedAt;
             return copy;
         }
-
-        public Portal Unlock(string dungeonName)
-        {
-            PortalDesc desc = Manager.GameData.Portals[0x0700];
-            var portal = new Portal(Manager, desc.ObjectType, desc.TimeoutTime * 1000);
-            portal.Move(X, Y);
-            portal.Usable = true;
-            Owner.EnterWorld(portal);
-            Owner.LeaveWorld(this);
-            return portal;
-        }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

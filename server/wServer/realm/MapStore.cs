@@ -13,7 +13,7 @@ namespace wServer.realm
     public static class MapStore
     {
         private static readonly ILog log = LogManager.GetLogger(typeof(MapStore));
-        internal static readonly Regex ValidName =new Regex(@"^[A-Za-z0-9_-]{1,40}\z");
+        internal static readonly Regex ValidName =new Regex(@"^[A-Za-z0-9_-]{1,40}\z", RegexOptions.None, TimeSpan.FromSeconds(1));
         private static JmCatalog catalog;
 
         public static string Folder
@@ -107,4 +107,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

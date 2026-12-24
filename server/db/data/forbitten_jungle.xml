@@ -77,6 +77,7 @@
 
   <Object type="0x0dc2" id="Great Coil Snake">
     <Class>Character</Class>
+    <CustomHitbox scale="2.0"/>
     <Enemy />
     <Labels>ENEMY,MINION,CRITTER,QUEST,MINION_WEAK</Labels>
     <StasisImmune/>
@@ -281,7 +282,7 @@
   </Object>
 
   <Object type="0x0dc7" id="Jungle Summoner">
-    <Class>Character</Class>
+    <Class>GameObject</Class>
 
     <Texture>
       <File>invisible</File><Index>0</Index>
@@ -289,7 +290,6 @@
 
     <Size>0</Size>
     <ShadowSize>0</ShadowSize>
-    <MaxHitPoints>10</MaxHitPoints>
     <Defense>0</Defense>
     <XpMult>0</XpMult>
     <NoMiniMap />
@@ -799,4 +799,4 @@
     <DeathSound>monster/trees_death</DeathSound>
   </Object>
 </Objects>
-<!-- Last modified by raymond at 5:17 PM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

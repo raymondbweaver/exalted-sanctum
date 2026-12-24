@@ -20,6 +20,7 @@ public static class NewsAdmin
         if (link.Length > 256) return "The link can have at most 256 characters.";
         if (link.Length > 0 && !(Uri.TryCreate(link, UriKind.Absolute, out var uri) && (uri.Scheme == "https" || uri.Scheme == "http")))
             return "The link must be empty or a web address (https://...).";
+        if (e.Date is { Year: < 2000 or > 2100 }) return "The date must be between 2000 and 2100.";
         return null;
     }
 
@@ -54,7 +55,7 @@ public static class NewsAdmin
         return null;
     }
 
-    public static bool ImageName(string name) => System.Text.RegularExpressions.Regex.IsMatch(name, @"^[0-9]{1,9}-[0-9a-f]{16}\.(png|jpg)$");
+    public static bool ImageName(string name) => System.Text.RegularExpressions.Regex.IsMatch(name, @"^[0-9]{1,9}-[0-9a-f]{16}\.(png|jpg)\z");
 
     private static string ImagesFolder(string siteFolder) => Path.Combine(siteFolder, "news", "images");
 
@@ -239,4 +240,4 @@ public static class NewsSchema
         finally { Lock.Release(); }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

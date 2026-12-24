@@ -1,12 +1,9 @@
 using System;
-using System.IO;
 using System.Linq;
-using wServer.networking;
-using wServer.realm.terrain;
 
 namespace wServer.realm.worlds
 {
-    public class CaveTreasures : World
+    public class CaveTreasures : DungeonWorld
     {
         private const int BoulderMs = 2000;
         private const float BoulderNear = 25;
@@ -37,7 +34,7 @@ namespace wServer.realm.worlds
             CaveTreasuresMapGenerator.Summary summary;
             var map = CaveTreasuresMapGenerator.Generate(mapSeed, out summary);
             Layout = summary;
-            FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
+            FromGenerated(map);
         }
 
         public override void Tick(RealmTime time)
@@ -57,11 +54,6 @@ namespace wServer.realm.worlds
             EnterWorld(boulder);
             BouldersRolled++;
         }
-
-        public override World GetInstance(Client client)
-        {
-            return Manager.AddWorld(new CaveTreasures());
-        }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

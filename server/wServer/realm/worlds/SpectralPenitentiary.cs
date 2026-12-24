@@ -403,6 +403,14 @@ namespace wServer.realm.worlds
             }, null);
         }
 
+        void ISpecPenCells.CellsTutorialDone()
+        {
+            Timers.Add(new WorldTimer(200, (w, t) =>
+            {
+                if (!bossDead) Voice("#Griefkeeper Zole", "Pick cells that aren't already taken you imbeciles!");
+            }));
+        }
+
         void ISpecPenGarden.GardenTutorialDone(RealmTime time)
         {
             if (current == null || current.Branch != Branch.South || bossDead) return;
@@ -585,4 +593,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

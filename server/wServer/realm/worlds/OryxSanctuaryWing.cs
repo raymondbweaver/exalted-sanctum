@@ -39,14 +39,14 @@ namespace wServer.realm.worlds
 
         private static readonly string[] RoomLines =
         {
-            "Your kind perceives power in yourself for getting through the cannon fodder Oryx calls his castle minions.",
+            "Your kind perceives power in yourselves for getting through the cannon fodder Oryx calls his castle minions.",
             "My subordinates are trained better than that. They know what it means to learn and improve, exalting themselves.",
             "Grumbling in my domain does not suit me. Come forward, face your challenge head on!"
         };
 
         private readonly List<int>[] roomEnemies = { new List<int>(), new List<int>(), new List<int>() };
         private readonly bool[] roomCleared = new bool[3];
-        private bool entrySaid, beisaSealed;
+        private bool entrySaid;
 
         public int RoomLeft(int room) { return roomEnemies[room - 1].Count(id => Enemies.ContainsKey(id)); }
         public bool RoomOpen(int room) { return roomCleared[room - 1]; }
@@ -116,7 +116,6 @@ namespace wServer.realm.worlds
 
         private void SealBeisa()
         {
-            beisaSealed = true;
             var types = Manager.GameData.IdToObjectType;
             for (int y = GateTop; y <= GateBottom; y++)
                 for (int x = BeisaSealLeft; x <= BeisaSealX; x++)
@@ -130,8 +129,6 @@ namespace wServer.realm.worlds
             var t = Map[x, y];
             return t.TileId != 0xff && (t.ObjType == 0 || Manager.GameData.ObjectDescs.TryGetValue(t.ObjType, out desc) && !desc.OccupySquare && !desc.FullOccupy);
         }
-
-        public bool BeisaSealed { get { return beisaSealed; } }
 
         private void OpenRoomGate(int gx)
         {
@@ -169,4 +166,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

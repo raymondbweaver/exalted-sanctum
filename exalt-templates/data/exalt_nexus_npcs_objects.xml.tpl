@@ -6,6 +6,7 @@
   <!--@exalt Object id="Nexus Enchanter" type="0xbf05" from="objects" sha="df562958" -->
   <!--@exalt Object id="Nexus Caretaker" type="0xbf06" from="objects" sha="0f7769d2" -->
   <Object id="Nexus Tiramisu" type="0x9bce">
+      <Block />
       <DisplayId>Hostess Tiramisu</DisplayId>
       <Class>Character</Class>
       <AnimatedTexture>
@@ -16,4 +17,4 @@
       <Size>100</Size>
     </Object>
 </Objects>
-<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

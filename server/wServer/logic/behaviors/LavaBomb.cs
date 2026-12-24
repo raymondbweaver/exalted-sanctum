@@ -30,7 +30,7 @@ namespace wServer.logic.behaviors
         private readonly int coolDownOffset;
         private readonly bool round;
 
-        private class BombState
+        private sealed class BombState
         {
             public int Cool, Next;
         }
@@ -92,7 +92,7 @@ namespace wServer.logic.behaviors
             if (all) list.Clear();
         }
 
-        private class Patch
+        private sealed class Patch
         {
             private readonly World world;
             private readonly List<IntPoint>[] tiles = new List<IntPoint>[Rings.Length];
@@ -194,4 +194,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

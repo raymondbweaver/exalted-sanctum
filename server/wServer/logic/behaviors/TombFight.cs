@@ -107,7 +107,7 @@ namespace wServer.logic.behaviors
         private static (string odds, string text) Odds(IEnumerable<string> words)
         {
             string t = string.Join(" ", words);
-            if (!t.StartsWith("@")) return ("", t);
+            if (!t.StartsWith('@')) return ("", t);
             int sp = t.IndexOf(' ');
             return sp < 0 ? (t, "") : (t.Substring(0, sp), t.Substring(sp + 1));
         }
@@ -141,7 +141,9 @@ namespace wServer.logic.behaviors
             public Dictionary<string, int> Picks;
         }
 
+#pragma warning disable CS0649
         internal static int ForcedLines;
+#pragma warning restore CS0649
 
         private static readonly ConditionalWeakTable<World, Dictionary<string, int>> picks = new ConditionalWeakTable<World, Dictionary<string, int>>();
 
@@ -416,10 +418,17 @@ namespace wServer.logic.behaviors
 
     internal class TombPriestBurst : Behavior
     {
+        private const double LineChance = 2 / 6.0;
+        private readonly bool priestess;
+
+        public TombPriestBurst(bool priestess) { this.priestess = priestess; }
+
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             var me = host as Enemy;
             if (me == null || host.Owner == null) return;
+            if (priestess && (TombFight.ForcedLines == 1 || (TombFight.ForcedLines == 0 && Random.NextDouble() < LineChance)))
+                NestFire.Say(host, TombPriests.PriestessName, "The power... it's too much!", 10);
             TdFire.First(host, time, 0, 0, 12, 30);
             me.Death(time);
         }
@@ -465,5 +474,124 @@ namespace wServer.logic.behaviors
             TdFire.First(host, time, 0, RingFirst[i], Rings[i], RingGap[i]);
         }
     }
+    internal sealed class TombVolley
+    {
+        public readonly bool Aimed;
+        public readonly int Id, Count, Every, At;
+        public readonly double First, Gap, Range;
+
+        private TombVolley(bool aimed, double range, int id, int count, double first, double gap, int every, int at)
+        {
+            Aimed = aimed; Range = range; Id = id; Count = count; First = first; Gap = gap; Every = every; At = at;
+        }
+
+        internal static TombVolley Ring(int id, int count, double first, double gap, int every, int at = 0, double near = 0)
+        {
+            return new TombVolley(false, near, id, count, first, gap, every, at);
+        }
+
+        internal static TombVolley Aim(double range, int id, int count, double gap, int every, int at = 0)
+        {
+            return new TombVolley(true, range, id, count, 0, gap, every, at);
+        }
+
+        internal static TombVolley[] Burst(int n, int apart, Func<int, int, TombVolley> volley)
+        {
+            return Enumerable.Range(0, n).Select(k => volley(k, k * apart)).ToArray();
+        }
+    }
+
+    internal sealed class TombPhase
+    {
+        public readonly double Under;
+        public readonly TombVolley[] Volleys;
+
+        public TombPhase(double under, params TombVolley[] volleys) { Under = under; Volleys = volleys; }
+    }
+
+    internal class TombGuard : Behavior, IShootsProjectiles
+    {
+        private readonly TombPhase[] phases;
+
+        private sealed class Clock
+        {
+            public int Phase = -1;
+            public int[] Wait;
+        }
+
+        public TombGuard(params TombPhase[] phases) { this.phases = phases; }
+
+        public TombGuard(params TombVolley[] volleys) : this(new TombPhase(1, volleys)) { }
+
+        public IEnumerable<int> ProjectileIds { get { return phases.SelectMany(p => p.Volleys).Select(v => v.Id).Distinct(); } }
+
+        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
+        {
+            state = new Clock();
+        }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            var s = state as Clock;
+            if (s == null || host.Owner == null) return;
+            double share = NestFire.Share(host);
+            int phase = Math.Max(0, s.Phase);
+            while (phase + 1 < phases.Length && share < phases[phase + 1].Under) phase++;
+            var volleys = phases[phase].Volleys;
+            bool entered = phase != s.Phase;
+            if (entered)
+            {
+                s.Phase = phase;
+                s.Wait = volleys.Select(v => v.At).ToArray();
+            }
+            for (int i = 0; i < volleys.Length; i++)
+            {
+                if (s.Wait[i] == int.MaxValue) continue;
+                if (!entered) s.Wait[i] -= time.thisTickTimes;
+                if (s.Wait[i] > 0) continue;
+                if (host.HasConditionEffect(ConditionEffects.Stunned)) { s.Wait[i] = 0; continue; }
+                Fire(host, time, volleys[i]);
+                s.Wait[i] = volleys[i].Every > 0 ? volleys[i].Every + Math.Max(s.Wait[i], -time.thisTickTimes) : int.MaxValue;
+            }
+        }
+
+        private static void Fire(Entity host, RealmTime time, TombVolley v)
+        {
+            var player = v.Range > 0 ? host.GetNearestEntity(v.Range, null) : null;
+            if (v.Range > 0 && player == null) return;
+            if (v.Aimed) TdFire.At(host, time, v.Id, Math.Atan2(player.Y - host.Y, player.X - host.X) * 180 / Math.PI, v.Count, v.Gap);
+            else TdFire.First(host, time, v.Id, v.First, v.Count, v.Gap);
+        }
+    }
+
+    internal class TombMummyBurst : Behavior, IShootsProjectiles
+    {
+        public IEnumerable<int> ProjectileIds { get { yield return 0; } }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            var me = host as Enemy;
+            if (me == null || host.Owner == null) return;
+            double aim = TdFire.Aim(host, 15);
+            TdFire.First(host, time, 0, double.IsNaN(aim) ? 0 : aim - 180, 12, 30);
+            me.Death(time);
+        }
+    }
+
+    internal class TombSay : Behavior
+    {
+        private readonly string name, line;
+        private readonly int bubble;
+
+        public TombSay(string name, string line, int bubble) { this.name = name; this.line = line; this.bubble = bubble; }
+
+        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
+        {
+            var player = host.GetNearestEntity(20, null);
+            NestFire.Say(host, name, line.Replace("{PLAYER}", player == null ? "" : player.Name), bubble);
+        }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state) { }
+    }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

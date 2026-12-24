@@ -67,7 +67,7 @@ namespace wServer.logic.behaviors
         private readonly int damage, flightMs, pairGapMs, colour, thrown;
         private readonly Cooldown coolDown;
 
-        private class S { public int Cool; public int Pair = -1; }
+        private sealed class S { public int Cool; public int Pair = -1; }
 
         public ThrowBomb(double range, double radius, int damage, int flightMs, int thrown, int colour, Cooldown coolDown,
             double pairChance = 0, int pairGapMs = 800)
@@ -155,4 +155,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

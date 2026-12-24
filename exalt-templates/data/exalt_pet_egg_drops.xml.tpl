@@ -189,6 +189,39 @@
   <Enemy id="Xolotl the Lightning God" rarities="Common,Uncommon" />
   <Enemy id="pD Boss" rarities="Common,Uncommon" />
   <Enemy id="pD Infested Chest" rarities="Common,Uncommon" />
+  <Enemy id="Heroic Archdemon Malphas" rarities="Common,Uncommon" />
+  <Enemy id="Heroic Septavius the Ghost God" rarities="Common,Uncommon" />
+  <Enemy id="LOD Feargus Soul 1" rarities="Common,Uncommon" />
+  <Enemy id="LOD Feargus Soul 2" rarities="Common,Uncommon" />
+  <Enemy id="LOD Feargus Soul 3" rarities="Common,Uncommon" />
+  <Enemy id="LOD Feargus Soul 4" rarities="Common,Uncommon" />
+  <Enemy id="LOD Ivory Wyvern" rarities="Common,Uncommon" />
+  <Enemy id="LOD Limoz Soul 1" rarities="Common,Uncommon" />
+  <Enemy id="LOD Limoz Soul 2" rarities="Common,Uncommon" />
+  <Enemy id="LOD Limoz Soul 3" rarities="Common,Uncommon" />
+  <Enemy id="LOD Limoz Soul 4" rarities="Common,Uncommon" />
+  <Enemy id="LOD Nikao Soul 1" rarities="Common,Uncommon" />
+  <Enemy id="LOD Nikao Soul 2" rarities="Common,Uncommon" />
+  <Enemy id="LOD Nikao Soul 3" rarities="Common,Uncommon" />
+  <Enemy id="LOD Nikao Soul 4" rarities="Common,Uncommon" />
+  <Enemy id="LOD Pyyr Soul 1" rarities="Common,Uncommon" />
+  <Enemy id="LOD Pyyr Soul 2" rarities="Common,Uncommon" />
+  <Enemy id="LOD Pyyr Soul 3" rarities="Common,Uncommon" />
+  <Enemy id="LOD Pyyr Soul 4" rarities="Common,Uncommon" />
+  <Enemy id="Oryxmas Archer Enemy" rarities="Common,Uncommon" />
+  <Enemy id="Oryxmas Clown" rarities="Common,Uncommon" />
+  <Enemy id="Oryxmas Knight Enemy" rarities="Common,Uncommon" />
+  <Enemy id="Oryxmas Presents Golem" rarities="Common,Uncommon" />
+  <Enemy id="Oryxmas Reindeer" rarities="Common,Uncommon" />
+  <Enemy id="Oryxmas Susuwatari" rarities="Common,Uncommon" />
+  <Enemy id="Oryxmas Wizard Enemy" rarities="Common,Uncommon" />
+  <Enemy id="RSM Chill Snowman God" rarities="Common,Uncommon" />
+  <Enemy id="RSM Cold Snowman God" rarities="Common,Uncommon" />
+  <Enemy id="RSM Cool Snowman God" rarities="Common,Uncommon" />
+  <Enemy id="RSM Frost Snowman God" rarities="Common,Uncommon" />
+  <Enemy id="RSM Icy Snowman God" rarities="Common,Uncommon" />
+  <Enemy id="SulfW Boss" rarities="Common,Uncommon" />
+  <Enemy id="SulfW Warped Ent" rarities="Common,Uncommon" />
   <Enemy id="Infernal Archdemon Malphas" rarities="Common,Uncommon" />
   <Enemy id="New Garnet Statue" rarities="Common,Uncommon,Rare,Legendary" />
   <Enemy id="New Jade Statue" rarities="Common,Uncommon,Rare,Legendary" />
@@ -246,4 +279,4 @@
   <Enemy id="Dr Terrible" rarities="Common,Uncommon" />
   <Enemy id="Horrific Creation" rarities="Common,Uncommon" />
 </PetEggDrops>
-<!-- Last modified by raymond at 11:23 AM EST December 11th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

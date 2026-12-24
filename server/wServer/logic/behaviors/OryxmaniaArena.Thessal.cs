@@ -65,7 +65,11 @@ namespace wServer.logic.behaviors
             parent.Death += (sender, e) =>
             {
                 var h = e.Host;
-                if (h.Owner != null) Make(h, "Realm Portal", h.X + 0.31f, h.Y + 0.97f);
+                if (h.Owner == null) return;
+                var room = h.Owner as IThessalRoom;
+                if (room == null) { Make(h, "Realm Portal", h.X, h.Y); return; }
+                Make(h, "Realm Portal", room.RoomMiddleX, room.RoomMiddleY);
+                room.ThessalFell(h.X, h.Y);
             };
         }
 
@@ -276,7 +280,8 @@ namespace wServer.logic.behaviors
             if (f.Step == Step.Walls && f.ToMiddle && f.StepMs < 2400)
             {
                 if (f.StepMs < 200) return;
-                float mx = f.SpotX + (ThessalArena.MiddleX - ThessalArena.BossX), my = f.SpotY + (ThessalArena.MiddleY - ThessalArena.BossY);
+                var room = host.Owner as IThessalRoom;
+                float mx = room != null ? room.RoomMiddleX : f.SpotX, my = room != null ? room.RoomMiddleY : f.SpotY;
                 double dx = mx - host.X, dy = my - host.Y, d = Math.Sqrt(dx * dx + dy * dy), step = 10.0 * dt / 1000;
                 if (d < 0.01) return;
                 if (d <= step) host.ValidateAndMove(mx, my);
@@ -310,14 +315,16 @@ namespace wServer.logic.behaviors
 
         private static void KeepBeasts(Entity host, Fight f, int dt)
         {
+            var room = host.Owner as IThessalRoom;
+            if (room == null) return;
             for (int i = 0; i < f.Beasts.Length; i++)
             {
                 var b = f.Beasts[i];
                 if (b != null && b.Owner == host.Owner) continue;
                 if (b != null) { f.Beasts[i] = null; f.BeastWait[i] = RespawnMs; }
                 if (f.BeastsPlaced && (f.BeastWait[i] -= dt) > 0) continue;
-                float[] s = ThessalArena.BeastSpots[i];
-                var made = Make(host, Beast, f.SpotX + (s[0] - ThessalArena.BossX), f.SpotY + (s[1] - ThessalArena.BossY));
+                float[] s = room.Beasts[i];
+                var made = Make(host, Beast, s[0], s[1]);
                 if (made == null) continue;
                 owners.Add(made, host);
                 f.Beasts[i] = made;
@@ -411,4 +418,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

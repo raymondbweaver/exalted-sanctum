@@ -58,7 +58,14 @@ public sealed class RateLimits
     private string CallerKey(HttpContext context)
     {
         var caller = Caller(context);
-        if (caller == null) return "unknown";
+        return caller == null ? "unknown" : KeyOf(caller);
+    }
+
+    public bool IsTrustedProxy(IPAddress address) => trustedProxies.Contains(Normal(address));
+
+    public static string KeyOf(IPAddress caller)
+    {
+        caller = Normal(caller);
         if (caller.AddressFamily != System.Net.Sockets.AddressFamily.InterNetworkV6) return caller.ToString();
         var bytes = caller.GetAddressBytes();
         Array.Clear(bytes, 8, 8);
@@ -94,4 +101,4 @@ public sealed class RateLimits
         await next();
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

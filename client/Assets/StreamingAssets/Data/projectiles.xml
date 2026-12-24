@@ -1567,6 +1567,7 @@
 
   <Object type="0x00ee" id="Beach Ball Bullet">
     <Class>Projectile</Class>
+    <Size>80</Size>
     <Texture>
       <File>lofiObj3</File><Index>0x19b</Index>
     </Texture>
@@ -1721,4 +1722,4 @@
     <Rotation>185</Rotation>
   </Object>
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

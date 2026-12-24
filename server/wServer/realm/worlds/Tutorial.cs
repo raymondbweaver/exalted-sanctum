@@ -4,7 +4,7 @@ using wServer.realm.entities;
 
 namespace wServer.realm.worlds
 {
-    public class Tutorial : World
+    public class Tutorial : DungeonWorld
     {
         public override bool TakesModifiers { get { return false; } }
 
@@ -104,14 +104,6 @@ namespace wServer.realm.worlds
                 }
         }
 
-        private Entity Add(string name, float x, float y)
-        {
-            Entity e = Entity.Resolve(Manager, name);
-            e.Move(x, y);
-            EnterWorld(e);
-            return e;
-        }
-
         internal static bool Required
         {
             get
@@ -129,4 +121,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -122,23 +122,41 @@ namespace ExaltedSanctum.Protocol
 
         public static int HatchedFirstLevel(int rarity) { return rarity <= Common ? 1 : MaxLevels[Math.Min(Divine, rarity) - 1]; }
 
-        private static readonly int[] curveLevels = { 1, 30, 50, 70, 90, 100 };
-        private static readonly double[] expIncr = { 0, 0.05, 0.1625, 0.375, 0.7375, 1 };
-        private static readonly double[] dimReturns = { 0, 0.68667, 0.81556, 0.89333, 0.95333, 1 };
-        private static readonly double[] expDecr = { 0, 0.625, 0.83333, 0.91667, 0.95833, 1 };
+        private static readonly double[] expIncr =
+        {
+            0.0041, 0.0041, 0.0041, 0.0041, 0.0041, 0.0041, 0.0041, 0.0048, 0.0056, 0.0066,
+            0.0076, 0.0088, 0.0101, 0.0115, 0.0132, 0.015, 0.0169, 0.0189, 0.0211, 0.0233,
+            0.0258, 0.0284, 0.0311, 0.0339, 0.0369, 0.0401, 0.0433, 0.0468, 0.0504, 0.0542,
+            0.058, 0.0621, 0.0664, 0.0709, 0.0756, 0.0804, 0.0853, 0.0905, 0.0958, 0.1014,
+            0.1072, 0.1132, 0.1194, 0.1258, 0.1324, 0.1392, 0.1462, 0.1536, 0.1611, 0.1688,
+            0.1768, 0.1852, 0.1936, 0.2024, 0.2114, 0.2208, 0.2302, 0.2402, 0.2502, 0.2608,
+            0.2715, 0.2825, 0.2938, 0.3055, 0.3176, 0.3298, 0.3425, 0.3556, 0.3688, 0.3826,
+            0.3966, 0.411, 0.4258, 0.441, 0.4566, 0.4726, 0.489, 0.5059, 0.5231, 0.5408,
+            0.5588, 0.5774, 0.5964, 0.616, 0.636, 0.6564, 0.6774, 0.6988, 0.7208, 0.7434,
+            0.7664, 0.79, 0.8142, 0.8389, 0.8642, 0.8902, 0.9167, 0.9438, 0.9716, 1
+        };
+
+        private const double DimShift = 1.12;
 
         public static double CurveShare(string curve, int level)
         {
             level = Math.Max(1, Math.Min(100, level));
-            double[] f = curve == "exp_incr" ? expIncr : curve == "dim_returns" ? dimReturns : curve == "exp_decr" ? expDecr : null;
-            if (f == null) return (level - 1) / 99.0;
-            for (int i = 1; i < curveLevels.Length; i++)
-                if (level <= curveLevels[i])
-                {
-                    double t = (level - curveLevels[i - 1]) / (double)(curveLevels[i] - curveLevels[i - 1]);
-                    return f[i - 1] + (f[i] - f[i - 1]) * t;
-                }
-            return 1;
+            switch (curve)
+            {
+                case "exp_incr": return expIncr[level - 1];
+                case "dim_returns": return Math.Log((level + DimShift) / (1 + DimShift)) / Math.Log((100 + DimShift) / (1 + DimShift));
+                case "exp_decr": return Math.Log(level) / Math.Log(100);
+                default: return (level - 1) / 99.0;
+            }
+        }
+
+        public static int Amount(double value) { return (int)Math.Floor(value + 1e-6); }
+
+        public const int ExaltTickMs = 200;
+
+        public static int PeriodMs(double seconds)
+        {
+            return ExaltTickMs * Math.Max(1, (int)Math.Ceiling(seconds * 1000 / ExaltTickMs - 1e-6));
         }
 
         public static double Curve(string curve, double min, double max, int level)
@@ -147,4 +165,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

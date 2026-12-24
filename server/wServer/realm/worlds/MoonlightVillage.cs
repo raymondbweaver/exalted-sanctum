@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using wServer.logic.behaviors;
 using wServer.networking;
 using wServer.networking.svrPackets;
 using wServer.realm.entities;
@@ -36,7 +37,11 @@ namespace wServer.realm.worlds
             Spot("MV Toro Large", 135.5f, 97.5f), Spot("MV Toro Large", 98.5f, 105.5f), Spot("MV Toro Medium", 104.5f, 105.5f),
             Spot("MV Toro Small", 139.5f, 105.5f), Spot("MV Toro Medium", 98.5f, 120.5f), Spot("MV Toro Small", 104.5f, 120.5f),
             Spot("MV Toro Medium", 139.5f, 121.5f), Spot("MV Toro Large", 108.5f, 128.5f), Spot("MV Toro Small", 135.5f, 128.5f),
-            Spot("MV Toro Medium", 114.5f, 132.5f), Spot("MV Toro Large", 130.5f, 132.5f)
+            Spot("MV Toro Medium", 114.5f, 132.5f), Spot("MV Toro Large", 130.5f, 132.5f),
+            Spot("MV Toro Large", 114.5f, 86.5f), Spot("MV Toro Small", 130.5f, 86.5f), Spot("MV Toro Large", 145.5f, 105.5f),
+            Spot("MV Toro Medium", 145.5f, 121.5f), Spot("MV Toro Medium", 181.5f, 107.5f), Spot("MV Toro Medium", 181.5f, 118.5f),
+            Spot("MV Toro Medium", 214.5f, 112.5f), Spot("MV Toro Medium", 214.5f, 120.5f), Spot("MV Toro Small", 114.5f, 138.5f),
+            Spot("MV Toro Large", 130.5f, 138.5f), Spot("MV Wood Toro", 64.5f, 140.5f), Spot("MV Toro Medium", 75.5f, 155.5f)
         };
 
         private static KeyValuePair<string, Position> Spot(string id, float x, float y)
@@ -81,6 +86,7 @@ namespace wServer.realm.worlds
         internal readonly Queue<string> ForceHelperSets = new Queue<string>();
         internal int SupportKind;
         internal string LootOpened = "";
+        internal readonly MvFishingGame Fishing = new MvFishingGame();
 
         internal string BarTitle;
         internal int BarMax, BarValue;
@@ -140,6 +146,7 @@ namespace wServer.realm.worlds
             Add("MV Kitsune Umi", 40.5f, 92.5f);
             Add("MV Tutorial System", 45.5f, 113.5f);
             Add("MV Main Control System", CentreX, CentreY);
+            Add("MV Fishing Minigame", MvFishingGame.PondX, MvFishingGame.PondY);
             if (StartAt != "")
             {
                 TutorialDone = true;
@@ -271,4 +278,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

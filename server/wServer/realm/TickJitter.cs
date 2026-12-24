@@ -17,7 +17,7 @@ namespace wServer.realm
         private static readonly int[] lates = new int[8192];
         private static int lateCount, lateOver;
         private static long lateMax;
-        public static int FellBehind, fellBehindWindow;
+        private static int fellBehindWindow;
 
         public static void TickStarted(long lateUs)
         {
@@ -27,7 +27,7 @@ namespace wServer.realm
             if (lateUs > lateMax) lateMax = lateUs;
         }
 
-        public static void Behind() { FellBehind++; fellBehindWindow++; }
+        public static void Behind() { fellBehindWindow++; }
 
         private static readonly Func<long> threadAllocated = FindThreadAllocated();
         private static Func<long> FindThreadAllocated()
@@ -55,6 +55,11 @@ namespace wServer.realm
         private static readonly int[] pauses = new int[3];
         private static readonly long[] pauseUsSum = new long[3], pauseUsMax = new long[3];
         private static int stalls; private static long stallUsMax;
+        private static long gcStopUsMax;
+        internal static double TakeLongestStop()
+        {
+            lock (gate) { long us = gcStopUsMax; gcStopUsMax = 0; return us / 1000.0; }
+        }
         private static int memLoadMax;
         private const int HighMemoryLoad = 90;
         private static DateTime lastMemoryWarn = DateTime.MinValue;
@@ -62,7 +67,7 @@ namespace wServer.realm
         private struct MemoryStatus { public uint Length, MemoryLoad; public ulong TotalPhys, AvailPhys, TotalPageFile, AvailPageFile, TotalVirtual, AvailVirtual, AvailExtendedVirtual; }
         [System.Runtime.InteropServices.DllImport("kernel32.dll")]
         private static extern bool GlobalMemoryStatusEx(ref MemoryStatus status);
-        private static int MemoryLoad()
+        internal static int MemoryLoad()
         {
             try { var s = new MemoryStatus { Length = 64 }; return GlobalMemoryStatusEx(ref s) ? (int)s.MemoryLoad : -1; }
             catch (Exception) { return -1; }
@@ -155,6 +160,7 @@ namespace wServer.realm
                         pauses[gen]++;
                         pauseUsSum[gen] += stopUs;
                         if (stopUs > pauseUsMax[gen]) pauseUsMax[gen] = stopUs;
+                        if (stopUs > gcStopUsMax) gcStopUsMax = stopUs;
                         if (stopUs >= LongStopMs * 1000 && longCount < longUs.Length)
                         {
                             longGen[longCount] = gen == 2 && n2 == InducedGen2 ? 3 : gen; longUs[longCount] = stopUs; longBefore[longCount] = heapBefore; longAfter[longCount] = heap;
@@ -244,4 +250,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -413,6 +413,7 @@ namespace wServer.logic
         private _ RealmEncountersVeteran = () => Behav()
             .Init("Daughter of Limon",
                 new State(
+                    new SpawnOnDeath("Puppet Encore Portal", 1),
                     new State("Alive",
                         OneHp(80000),
                         new InvisiToss(VeteranLimonCtrl, 0, 0, coolDown: 999999),
@@ -632,4 +633,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

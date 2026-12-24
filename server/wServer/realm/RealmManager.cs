@@ -44,7 +44,6 @@ namespace wServer.realm
 
     public class RealmManager
     {
-        public const int MAX_CLIENT = 100;
         public const int MAX_INREALM = 85;
         public static int MaxInRealm = MAX_INREALM;
         public const string RealmFull = "Realm is full";
@@ -82,11 +81,14 @@ namespace wServer.realm
             MaxClient = maxClient;
             TPS = tps;
             Drain = new WorldDrain(this);
+            Restart = new RestartCountdown(this);
         }
 
         public void SetWorldIdBase(int start) { nextWorldId = start; }
 
         public WorldDrain Drain { get; private set; }
+
+        public RestartCountdown Restart { get; private set; }
 
         public int MaxClient { get; internal set; }
         public int TPS { get; private set; }
@@ -102,9 +104,6 @@ namespace wServer.realm
         public ChatManager Chat { get; private set; }
         public CommandManager Commands { get; private set; }
         public bool Terminating { get; private set; }
-
-        public int TimeOut = 60;
-        public int conTimes = 1;
 
         public ConcurrentDictionary<int, int> TransferTimes { get; } = new ConcurrentDictionary<int, int>();
 
@@ -124,14 +123,9 @@ namespace wServer.realm
             return false;
         }
 
-        public void Disconnect(Client psr)
-        {
-            psr?.Save();
-            Unregister(psr);
-        }
-
         public void Unregister(Client psr)
         {
+            if (psr?.Account == null) return;
             ((System.Collections.Generic.ICollection<System.Collections.Generic.KeyValuePair<int, Client>>)Clients)
                 .Remove(new System.Collections.Generic.KeyValuePair<int, Client>(psr.Account.AccountId, psr));
         }
@@ -210,7 +204,7 @@ namespace wServer.realm
         }
 
         private readonly object handOver = new object();
-        private List<Action<RealmTime>> beforeLogic = new List<Action<RealmTime>>();
+        private readonly List<Action<RealmTime>> beforeLogic = new List<Action<RealmTime>>();
 
         private void OnLogicThread(Action<RealmTime> work)
         {
@@ -313,7 +307,6 @@ namespace wServer.realm
             Monitor = new RealmPortalMonitor(this);
 
             AddWorld(World.TUT_ID, new Tutorial(true));
-            AddWorld(World.NEXUS_LIMBO, new NexusLimbo());
             AddWorld(World.VAULT_ID, new Vault(true));
             AddWorld(World.PET_YARD_ID, new PetYard(true));
             AddWorld(World.DAILY_QUEST_ID, new DailyQuestRoom(true));
@@ -366,28 +359,38 @@ namespace wServer.realm
             log.Info("Realm Manager started.");
         }
 
+        public int EndAllSessions(string reason)
+        {
+            var open = Clients.Values.ToArray();
+            var accounts = open.Select(c => c.Account).Where(a => a != null).ToArray();
+            foreach (var c in open) c.Disconnect(reason);
+            if (!Client.WaitForSessions(10000))
+            {
+                log.WarnFormat("{0} sessions' last saves were not taken within 10 s; taking them now", Client.SessionsEnding);
+                foreach (var c in open) c.EndSessionNow();
+            }
+            if (!DatabaseHandler.WaitForPending(15000)) log.Warn("Some saves were still pending after 15 s");
+            try
+            {
+                using (var db = new Database(Program.Settings.GetValue("conn")))
+                    foreach (var a in accounts) db.UnlockAccount(a);
+            }
+            catch (Exception e) { log.Error("Freeing the accounts failed; they are free 300 s after their last heartbeat", e); }
+            return open.Length;
+        }
+
         public void Stop()
         {
             log.Info("Stopping Realm Manager...");
 
+            EndAllSessions("server stopping");
             Terminating = true;
-            List<Client> saveAccountUnlock = new List<Client>();
-            foreach (Client c in Clients.Values)
-            {
-                saveAccountUnlock.Add(c);
-                c.Disconnect("server stopping");
-            }
-            using (var db = new Database(Program.Settings.GetValue("conn")))
-                foreach (Client c in saveAccountUnlock)
-                    db.UnlockAccount(c.Account);
-
+            foreach (var thread in new[] { logic, save, network })
+                if (!thread.Join(10000)) log.WarnFormat("The {0} thread did not stop within 10 s", thread.Name);
             GameData.Dispose();
-            logic.Join();
-            save.Join();
-            network.Join();
 
             log.Info("Realm Manager stopped.");
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

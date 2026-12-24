@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+using System.Xml;
 using System.Xml.Linq;
 
 namespace db
@@ -21,9 +22,26 @@ public class XmlStore : IDictionary<ushort, XElement>
 
     internal void Set(ushort type, XElement elem)
     {
-        text[type] = Encoding.UTF8.GetBytes(elem.ToString(SaveOptions.DisableFormatting));
+        text[type] = Encoding.UTF8.GetBytes(Text(elem));
         cache[type & 0xff] = null;
     }
+
+    private StringBuilder written;
+    private XmlWriter writer;
+    private string Text(XElement elem)
+    {
+        if (writer == null)
+        {
+            written = new StringBuilder(4096);
+            writer = XmlWriter.Create(written, new XmlWriterSettings { OmitXmlDeclaration = true, ConformanceLevel = ConformanceLevel.Fragment });
+        }
+        written.Clear();
+        elem.WriteTo(writer);
+        writer.Flush();
+        return written.ToString();
+    }
+
+    internal void DoneSetting() { writer = null; written = null; }
 
     private static XElement Parse(byte[] bytes)
     {
@@ -104,4 +122,4 @@ public class XmlStore : IDictionary<ushort, XElement>
     public void Clear() { throw new NotSupportedException(); }
 }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

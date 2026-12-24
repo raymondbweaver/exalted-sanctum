@@ -211,7 +211,11 @@ namespace wServer.realm.entities
 
         private void CheckTradeTimeout(RealmTime time)
         {
-            if (potentialTrader.Count == 0) return;
+            if (potentialTrader.Count > 0) TradeTimeouts(time);
+        }
+
+        private void TradeTimeouts(RealmTime time)
+        {
             List<Tuple<Player, int>> newState =
                 potentialTrader.Select(i => new Tuple<Player, int>(i.Key, i.Value - time.thisTickTimes)).ToList();
 
@@ -314,7 +318,8 @@ namespace wServer.realm.entities
                 return;
             }
 
-            bool done = networking.Client.WhileBothOpen(client, other.client, () =>
+            bool done = !client.Leaving && !other.client.Leaving;
+            if (done)
             {
                 var myItems = new List<Item>();
                 var myDatas = new List<ItemData>();
@@ -325,11 +330,10 @@ namespace wServer.realm.entities
                 PutTraded(yourItems, yourDatas);
                 other.PutTraded(myItems, myDatas);
 
-                client.Save();
-                other.client.Save();
-            });
+                networking.Client.SaveTogether(client, other.client);
+            }
             EndTrade(done ? "Trade successful!" : "Other player left the trade.");
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -1,12 +1,11 @@
 ﻿<Objects>
   <Object type="0x0975" id="Mad Scientist Summoner">
-    <Class>Character</Class>
+    <Class>GameObject</Class>
     <Texture>
       <File>invisible</File><Index>0</Index>
     </Texture>
     <NoMiniMap />
     <Size>0</Size>
-    <StasisImmune />
   </Object>
 
   <Object type="0x0976" id="Dr Terrible">
@@ -73,8 +72,6 @@
       </Texture>
     </AltTexture>
 
-    <StasisImmune />
-
     <Presentation>
       <Style id="SetAlt1">
         <StyleStep altTextureId="1">SetAltTexture</StyleStep>
@@ -105,7 +102,6 @@
       <File>exaltLofiObjBig</File><Index>0x3e</Index>
     </Texture>
     <NoMiniMap />
-    <OccupySquare />
     <MaxHitPoints>100</MaxHitPoints>
     <Size>100</Size>
 
@@ -130,7 +126,6 @@
       <File>exaltLofiObjBig</File><Index>0x3e</Index>
     </Texture>
     <NoMiniMap />
-    <OccupySquare />
     <MaxHitPoints>100</MaxHitPoints>
     <Size>100</Size>
 
@@ -155,7 +150,6 @@
       <File>exaltLofiObjBig</File><Index>0x3e</Index>
     </Texture>
     <NoMiniMap />
-    <OccupySquare />
     <MaxHitPoints>100</MaxHitPoints>
     <Size>100</Size>
 
@@ -180,7 +174,6 @@
       <File>exaltLofiObjBig</File><Index>0x3e</Index>
     </Texture>
     <NoMiniMap />
-    <OccupySquare />
     <MaxHitPoints>100</MaxHitPoints>
     <Size>100</Size>
 
@@ -586,14 +579,12 @@
   </Object>
 
   <Object type="0x1e19" id="Horrific Creation Summoner">
-    <Class>Character</Class>
+    <Class>GameObject</Class>
     <Texture>
       <File>invisible</File><Index>0</Index>
     </Texture>
     <NoMiniMap />
-    <MaxHitPoints>10</MaxHitPoints>
     <Size>0</Size>
-    <StasisImmune />
 
   </Object>
 
@@ -750,7 +741,7 @@
     <God/>
     <Quest/>
     <Class>Character</Class>
-    <Group>Mad Lab</Group>
+    <Group>P.E.T.S.</Group>
     <AnimatedTexture>
       <File>highTechTerrorChars16x16</File>
       <Index>1</Index>
@@ -1907,4 +1898,4 @@
   </Object>
 
 </Objects>
-<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->
+<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->

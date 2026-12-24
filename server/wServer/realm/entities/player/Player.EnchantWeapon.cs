@@ -17,10 +17,23 @@ namespace wServer.realm.entities
 
         private static readonly ConcurrentDictionary<string, EnchantedWeapon> enchantedWeapons = new ConcurrentDictionary<string, EnchantedWeapon>();
 
+        private Item askedWeapon;
+        private int[] askedCodes;
+        private int askedRarity;
+        private EnchantedWeapon askedAnswer;
+
         private EnchantedWeapon EnchantedOf(Item weapon)
         {
             var data = Inventory.Data[0];
             if (weapon == null || data == null || data.Enchantments == null || data.Rarity <= 0) return null;
+            if (askedWeapon == weapon && askedCodes == data.Enchantments && askedRarity == data.Rarity) return askedAnswer;
+            var answer = MakeEnchanted(weapon, data);
+            askedWeapon = weapon; askedCodes = data.Enchantments; askedRarity = data.Rarity; askedAnswer = answer;
+            return answer;
+        }
+
+        private EnchantedWeapon MakeEnchanted(Item weapon, db.ItemData data)
+        {
             var mods = EnchantWeapon.Mods(Enchanting, data.Rarity, data.Enchantments);
             if (!EnchantWeapon.Changes(mods)) return null;
             var gd = Manager.GameData;
@@ -43,6 +56,7 @@ namespace wServer.realm.entities
                     ushort t;
                     if (gd.IdToObjectType.TryGetValue(o.Key, out t)) made.Containers.Add(new KeyValuePair<ushort, int>(t, o.Value));
                 }
+                made.Containers = made.Containers.OrderByDescending(c => c.Value).ToList();
                 return made;
             });
         }
@@ -59,9 +73,9 @@ namespace wServer.realm.entities
             allyKind = kind;
             var e = EnchantedOf(weapon);
             if (e == null) return;
-            foreach (var c in e.Containers.OrderByDescending(c => c.Value))
+            foreach (var c in e.Containers)
                 if (kind >= c.Value) { container = c.Key; allyKind = (byte)(kind - c.Value); return; }
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

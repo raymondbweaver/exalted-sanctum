@@ -26,7 +26,7 @@ namespace wServer.realm.entities
         {
             var title = Manager.GameData.Wardrobe.Title(type);
             if (title != null) return title.Name;
-            var quoted = Regex.Match(item.Description ?? "", "title '([^']+)'");
+            var quoted = Regex.Match(item.Description ?? "", "title '([^']+)'", RegexOptions.None, System.TimeSpan.FromSeconds(1));
             return quoted.Success ? quoted.Groups[1].Value : item.DisplayId ?? item.ObjectId;
         }
 
@@ -98,4 +98,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

@@ -15,9 +15,9 @@ namespace wServer.realm.commands
         {
             string at = (args ?? "").Trim();
             if (!at.Contains(";")) at = at.ToLowerInvariant();
-            if (!at.Contains(";") && at != "" && at != "dance" && at != "miko" && at != "kaguya" && at != "genji" && at != "end")
+            if (!at.Contains(";") && at != "" && at != "dance" && at != "miko" && at != "kaguya" && at != "genji" && at != "end" && at != "fish")
             {
-                player.SendError("Usage: /moonlight [dance|miko|kaguya|genji|end|order;phase,phase...]");
+                player.SendError("Usage: /moonlight [dance|miko|kaguya|genji|end|fish|order;phase,phase...]");
                 return false;
             }
             CastleCommand.Go(player, player.Manager.AddWorld(new MoonlightVillage(at)));
@@ -71,6 +71,12 @@ namespace wServer.realm.commands
             if (w.HelperSet != "") b.AppendFormat(" kset={0}", w.HelperSet);
             if (w.SupportKind > 0) b.AppendFormat(" support=p{0}", w.SupportKind);
             if (w.LootOpened != "") b.AppendFormat(" loot={0}", w.LootOpened.Replace(' ', '_'));
+            if (w.Fishing.Stage != "")
+            {
+                var f = w.Fishing;
+                b.AppendFormat(" fishing={0}:{1} score={2}/{3} ripples={4} catches={5} splashes={6} misses={7} cleared={8} dry={9} help={10} grade={11}",
+                    f.Stage, f.T, f.Score, f.Spawner == null ? 0 : f.Spawner.MaxHP, f.Ripples.Count, f.Catches, f.Splashes, f.Misses, f.Cleared, f.Skipped, f.Helping ? 1 : 0, f.Grade);
+            }
             if (w.PhasesDone.Count > 0) b.AppendFormat(" done={0}", string.Join(",", w.PhasesDone).Replace(' ', '_'));
             player.SendInfo(b.ToString());
             return true;
@@ -79,4 +85,4 @@ namespace wServer.realm.commands
 
 }
 #endif
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

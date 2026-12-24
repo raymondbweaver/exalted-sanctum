@@ -232,7 +232,7 @@ namespace wServer.logic
                     new HpLessTransition(.1, "Death"),
                     new State("Idle",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new EntityNotExistsTransition2("shtrs Glassier Archmage", "shtrs Archmage of Flame", 15, "Wake")
+                        new EntitiesNotExistsTransition(15, "Wake", "shtrs Glassier Archmage", "shtrs Archmage of Flame")
                     ),
                     new State("Wake",
                         new State("Comment1",
@@ -1631,4 +1631,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

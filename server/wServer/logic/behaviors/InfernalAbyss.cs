@@ -23,7 +23,9 @@ namespace wServer.logic.behaviors
             public Phase Phase = Phase.Asleep;
             public int Ms, PhaseMs, InvulnerableUntil;
             public char Variant;
+#pragma warning disable CS0649
             public char Forced;
+#pragma warning restore CS0649
             public double HomeX, HomeY;
             public readonly List<NestRhythm> Rhythms = new List<NestRhythm>();
             public double SpotX, SpotY;
@@ -377,4 +379,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026

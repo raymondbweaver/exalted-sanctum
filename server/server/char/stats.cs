@@ -1,6 +1,5 @@
 ﻿using System.Linq;
 using db;
-using MySqlConnector;
 
 namespace server.@char
 {
@@ -53,4 +52,4 @@ namespace server.@char
         static string Esc(string s) { return System.Security.SecurityElement.Escape(s); }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:52 PM EST December 23rd, 2026
