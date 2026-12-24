@@ -7,11 +7,18 @@ namespace db
 {
     public partial class Database
     {
+        private static string Name(string column)
+        {
+            if (string.IsNullOrEmpty(column) || !column.All(c => (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_'))
+                throw new ArgumentException("Not a column name: " + column);
+            return column;
+        }
+
         private object ReadColumn(int accId, string column)
         {
             using (var cmd = CreateQuery())
             {
-                cmd.CommandText = "SELECT " + column + " FROM accounts WHERE id=@accId;";
+                cmd.CommandText = "SELECT " + Name(column) + " FROM accounts WHERE id=@accId;";
                 cmd.Parameters.AddWithValue("@accId", accId);
                 return cmd.ExecuteScalar();
             }
@@ -27,7 +34,7 @@ namespace db
         {
             using (var cmd = CreateQuery())
             {
-                cmd.CommandText = "UPDATE accounts SET " + column + "=@value WHERE id=@accId;";
+                cmd.CommandText = "UPDATE accounts SET " + Name(column) + "=@value WHERE id=@accId;";
                 cmd.Parameters.AddWithValue("@accId", accId);
                 cmd.Parameters.AddWithValue("@value", value);
                 return cmd.ExecuteNonQuery();
@@ -50,6 +57,7 @@ namespace db
 
         private int AddToStat(Account acc, string column, string totalColumn, int amount)
         {
+            column = Name(column); totalColumn = Name(totalColumn);
             if (amount > 0)
                 using (var cmd = CreateQuery())
                 {
@@ -69,4 +77,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 8:18 PM EST December 23rd, 2026

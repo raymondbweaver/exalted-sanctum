@@ -101,7 +101,7 @@ namespace wServer.logic.behaviors
                 m.Wait = m.Awake ? 0 : 2030;
                 m.Step = 0;
             }
-            if (!m.Awake)
+            if (p == null)
             {
                 Roam(host, m, dt, host.X, host.Y, 0.5, 2, 1.2, 1.8);
                 if ((m.Wait -= dt) > 0) return;
@@ -252,4 +252,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 8:18 PM EST December 23rd, 2026
