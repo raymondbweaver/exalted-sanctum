@@ -55,7 +55,8 @@ public static class NewsAdmin
         return null;
     }
 
-    public static bool ImageName(string name) => System.Text.RegularExpressions.Regex.IsMatch(name, @"^[0-9]{1,9}-[0-9a-f]{16}\.(png|jpg)\z");
+    public static bool ImageName(string name) => System.Text.RegularExpressions.Regex.IsMatch(name, @"^[0-9]{1,9}-[0-9a-f]{16}\.(png|jpg)\z",
+        System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromSeconds(1));
 
     private static string ImagesFolder(string siteFolder) => Path.Combine(siteFolder, "news", "images");
 
@@ -240,4 +241,4 @@ public static class NewsSchema
         finally { Lock.Release(); }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 1:47 PM EST December 25th, 2026

@@ -558,9 +558,9 @@ namespace wServer.logic.behaviors
         private static void Fire(Entity host, RealmTime time, TombVolley v)
         {
             var player = v.Range > 0 ? host.GetNearestEntity(v.Range, null) : null;
-            if (player == null && (v.Range > 0 || v.Aimed)) return;
-            if (v.Aimed) TdFire.At(host, time, v.Id, Math.Atan2(player.Y - host.Y, player.X - host.X) * 180 / Math.PI, v.Count, v.Gap);
-            else TdFire.First(host, time, v.Id, v.First, v.Count, v.Gap);
+            if (v.Range > 0 && player == null) return;
+            if (!v.Aimed) { TdFire.First(host, time, v.Id, v.First, v.Count, v.Gap); return; }
+            if (player != null) TdFire.At(host, time, v.Id, Math.Atan2(player.Y - host.Y, player.X - host.X) * 180 / Math.PI, v.Count, v.Gap);
         }
     }
 
@@ -594,4 +594,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 8:18 PM EST December 23rd, 2026
+// Last modified by raymond at 1:47 PM EST December 25th, 2026

@@ -30,7 +30,7 @@ namespace server.account
                     cmd.Parameters.AddWithValue("@name", NameValueCollection["name"]);
                     if (acc.NameChosen)
                         status = Encoding.UTF8.GetBytes("<Error>You already have a name: use the Name Changer in game</Error>");
-                    else if (!Regex.IsMatch(name, @"^[A-Za-z]{3,10}\z") || WordFilter.Offensive(name, Program.GameData.FilterList))
+                    else if (!Regex.IsMatch(name, @"^[A-Za-z]{3,10}\z", RegexOptions.None, System.TimeSpan.FromSeconds(1)) || WordFilter.Offensive(name, Program.GameData.FilterList))
                         status = Encoding.UTF8.GetBytes("<Error>Names are 3 to 10 letters</Error>");
                     else if ((int)(long)cmd.ExecuteScalar() > 0)
                         status = Encoding.UTF8.GetBytes("<Error>Duplicate username</Error>");
@@ -59,4 +59,4 @@ namespace server.account
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 1:47 PM EST December 25th, 2026
