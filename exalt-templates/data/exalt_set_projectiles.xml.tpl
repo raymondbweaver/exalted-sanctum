@@ -86,5 +86,6 @@
   <!--@exalt Object id="RW Mystic Weapon Proj Large" type="0xFE1E" from="projectiles" sha="235ede9a" -->
   <!--@exalt Object id="Storm Shaman Bolt Yellow" type="0xFF0E" from="projectiles" sha="ae54cc01" -->
   <!--@exalt Object id="Flail Anvil Fire" type="0xFF12" from="projectiles" sha="beb50963" -->
+  <!--@exalt Object id="Frozen Golem Staff Projectile Big" type="0xF9B0" from="projectiles" sha="65bcd42f" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:45 AM EST December 27th, 2026 -->

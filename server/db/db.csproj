@@ -31,6 +31,7 @@
     <Compile Include="..\..\client\Assets\Scripts\Protocol\EnchantWeapon.cs" Link="EnchantWeapon.cs" />
     <Compile Include="..\..\client\Assets\Scripts\Protocol\AcceleratorRules.cs" Link="AcceleratorRules.cs" />
     <Compile Include="..\..\client\Assets\Scripts\Protocol\ShopCatalogue.cs" Link="ShopCatalogue.cs" />
+    <Compile Include="..\..\client\Assets\Scripts\Protocol\DiscoveryIcons.cs" Link="DiscoveryIcons.cs" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="data\Shtrs mobs.xml" CopyToOutputDirectory="PreserveNewest" />

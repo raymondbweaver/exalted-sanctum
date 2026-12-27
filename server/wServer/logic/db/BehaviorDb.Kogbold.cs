@@ -89,8 +89,8 @@ namespace wServer.logic
         }
 
         private _ Kogbold = () => Behav()
-            .AddLoot("Aerial Warship", new PortalDrop("Kogbold Steamworks Portal", 1))
-            .AddLoot("New Train Encounter", new PortalDrop("Kogbold Steamworks Portal", 1))
+            .AddLoot("Aerial Warship", new PortalDrop("Kogbold Steamworks Portal", 1, "Advanced Kogbold Steamworks Portal"))
+            .AddLoot("New Train Encounter", new PortalDrop("Kogbold Steamworks Portal", 1, "Advanced Kogbold Steamworks Portal"))
             .Init("KSW Automatic Steam Turret", new State(new KswTurret(8000, 3000, true)))
             .Init("KSW Automatic Steam Turret Offset", new State(new KswTurret(8000, 3000, true)))
             .Init("KSW Automatic Fire Turret", new State(new KswTurret(4000, 1000)))
@@ -147,4 +147,4 @@ namespace wServer.logic
             .Init("KSW Shield Generator", new State(new HeroicHealthScale(HeroicHealthScale.DungeonBossShare)));
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

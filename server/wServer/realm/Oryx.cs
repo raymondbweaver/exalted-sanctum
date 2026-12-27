@@ -58,7 +58,7 @@ namespace wServer.realm
             new Encounter { Name = "New Skull Shrine", SetPiece = new CapturedGroundSetPiece("New Skull Shrine", new[] { "New Skull Shrine" }, 0f), Biome = WmapTerrain.RealmRisenHell },
             new Encounter { Name = "New Ghost Ship", SetPiece = WithGround("Ghost Ship", "New Ghost Ship", "New Ghost Ship Anchor"), Biome = WmapTerrain.RealmShipwreckCove, MaxPerRealm = 1 },
             new Encounter { Name = "New Grand Sphinx", SetPiece = new CapturedSetPiece("Grand Sphinx", "New Grand Sphinx"), Biome = WmapTerrain.RealmAbandonedCity, MaxPerRealm = 2 },
-            new Encounter { Name = "New Lord of the Lost Lands", SetPiece = new ElderLostLands(), Biome = WmapTerrain.RealmRunicTundra, MaxPerRealm = 2 },
+            new Encounter { Name = "New Lord of the Lost Lands", SetPiece = new ElderLostLands(), Biome = WmapTerrain.RealmRunicTundra },
         };
 
         private Random rand => wServer.logic.Behavior.Random;
@@ -622,6 +622,8 @@ namespace wServer.realm
             }
             if (!ClosingStarted && Score >= ScoreGoal) Close(CloseCountdownMs);
             InvasionTick();
+            PermafrostTick(time);
+            InterregnumTick(time);
             WinterTick(time);
         }
 
@@ -760,6 +762,8 @@ namespace wServer.realm
             bool fixedRealm = RealmMap.Configured != null;
             IntPoint? jotunnSpot = fixedRealm ? JotunnSpot(evt) : null;
             if (jotunnSpot != null) { lastOnSpot = true; offSpots = null; noGround = null; return jotunnSpot; }
+            IntPoint? lordSpot = fixedRealm ? WinterSpot(evt, taken) : null;
+            if (lordSpot != null) { lastOnSpot = true; offSpots = null; noGround = null; return lordSpot; }
             int near = 0, spots = fixedRealm ? SpotsOf(evt.Biome).Count : 0;
             IntPoint? fixedSpot = fixedRealm ? FixedSpot(evt, rnd, taken, dry, out near) : null;
             lastOnSpot = fixedSpot != null;
@@ -767,8 +771,6 @@ namespace wServer.realm
                 string.Format("{0} taken, {1} with a player within 16 tiles", spots - near, near);
             noGround = null;
             if (fixedSpot != null) return fixedSpot;
-            IntPoint? winterSpot = fixedRealm ? WinterSpot(evt, taken) : null;
-            if (winterSpot != null) return winterSpot;
             int size = evt.SetPiece.Size, half = (size - 1) / 2;
             for (int attempt = 0; ; attempt++)
             {
@@ -1483,4 +1485,4 @@ namespace wServer.realm
         #endregion
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

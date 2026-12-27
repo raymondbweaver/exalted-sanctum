@@ -95,7 +95,7 @@ namespace wServer.logic
                     ),
                 new State("Bolts",
                     new SetStyle("Attack4"),
-                    new MonolithShots(bolts.ToArray(), 1610, 15, aim: MonolithShots.Aim.Player, offsetMs: 810, volleys: 9),
+                    new MonolithShots(bolts.ToArray(), 1610, 75, 60, MonolithShots.Aim.Player, offsetMs: 810, volleys: 9, agoMs: 800),
                     new TimedTransition(15110, "After Bolts")
                     )
             };
@@ -302,11 +302,13 @@ namespace wServer.logic
                         {
                             new ShootVolleys(15, new[] { V(0, 3, 12), V(1, 3, 12), V(2, 3, 12) }, 1200),
                             new Shoot(10, 4, 90, 5, coolDown: 1800, coolDownOffset: 600),
+                            new DamageTakenTransition(0.15, "Rest", "Rest", "Shell"),
                             new RandomTransition(17300, "Rest", "Rest", "Shell")
                         })),
                         new State("Bloom",
                             new ShootTurning(15, 12, 30, 4, turn: 15, coolDown: 1500),
                             new Shoot(20, 3, 25, 6, coolDown: 2000, coolDownOffset: 500),
+                            new DamageTakenTransition(0.15, "Rest", "Rest", "Shell"),
                             new RandomTransition(12400, "Rest", "Rest", "Shell")
                             ),
                         new State("Rest",
@@ -317,7 +319,12 @@ namespace wServer.logic
                             new ConditionalEffect(ConditionEffectIndex.Armored),
                             new State("Surge",
                                 new ShootTurning(16, 6, 60, 3, turn: 30, coolDown: 2000),
+                                new DamageTakenTransition(0.15, "Shell cut"),
                                 new TimedTransition(15000, "Shell shut")
+                                ),
+                            new State("Shell cut",
+                                new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                                new TimedTransition(3000, "Shell rest")
                                 ),
                             new State("Shell shut",
                                 new ConditionalEffect(ConditionEffectIndex.Invulnerable),
@@ -365,4 +372,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

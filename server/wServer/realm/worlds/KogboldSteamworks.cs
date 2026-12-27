@@ -28,9 +28,11 @@ namespace wServer.realm.worlds
 
         internal double LungeChance = logic.behaviors.KswStemwalkerLunge.Chance;
 
-        public KogboldSteamworks()
+        public KogboldSteamworks() : this("Kogbold Steamworks") { }
+
+        protected KogboldSteamworks(string name)
         {
-            Name = "Kogbold Steamworks";
+            Name = name;
             SetMusic("Steamworks");
             Background = 0;
             AllowTeleport = false;
@@ -144,6 +146,8 @@ namespace wServer.realm.worlds
                 return base.ActiveReach;
             }
         }
+
+        internal bool Maintenance { get { return Modifiers.Has("STEAMWORKS_MAINTENANCE"); } }
 
         internal double Clock;
 
@@ -467,4 +471,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

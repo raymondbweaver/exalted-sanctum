@@ -10,7 +10,7 @@ namespace wServer.logic
         {
             Ally("Unholy Spirits Object", () => new State(new AllyLife(5 * Second), new FollowerHover(0.2f),
                 new FollowerStrike(150, 6.25f, Second, Second, 0xdb001a)));
-            Ally("LivingHive Bee", () => new State(new AllyLife(6 * Second), new AllyFollow(8)));
+            Ally("LivingHive Bee", () => new State(new AllyLife(10 * Second), new AllyFollow(8)));
             Ally("Drake Keeper Summon", () => new State(new AllyLife(DrakeLifeMS), new AllyFollow(8),
                 new FollowerOneOf(new[] { "SetAlt1", "SetAlt2", "SetAlt3", "SetAlt4", "SetAlt5", "SetAlt6" },
                     Drake(null), Drake(ConditionEffectIndex.Paralyzed), Drake(ConditionEffectIndex.Stasis), Drake(ConditionEffectIndex.Slowed),
@@ -107,4 +107,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

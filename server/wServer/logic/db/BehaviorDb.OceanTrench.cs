@@ -246,9 +246,9 @@ namespace wServer.logic
 
         private static void BigAxe(Entity h, RealmTime t)
         {
-            var p = h.GetNearestEntity(31, null);
-            if (p == null) return;
-            LibraryShots.Fire(h, 0, h.X, h.Y, Math.Atan2(h.Y - p.Y, h.X - p.X) * 180 / Math.PI, t);
+            var vent = (h.Owner as realm.worlds.OceanTrench)?.NearestVent(h.X, h.Y);
+            if (vent == null || h.GetNearestEntity(31, null) == null) return;
+            LibraryShots.Fire(h, 0, h.X, h.Y, Math.Atan2(vent.Y - h.Y, vent.X - h.X) * 180 / Math.PI, t);
         }
 
         private static void AxeRing(Entity h, RealmTime t)
@@ -318,4 +318,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -32,7 +32,7 @@ namespace wServer.realm.entities
         {
             dps = ObjectDesc.Class == "InteractiveInfoObject";
             immune = ObjectDesc.Invincible && Array.IndexOf(ObjectDesc.Labels, "ENEMY") >= 0;
-            hpScaleOnEntry = Array.IndexOf(ObjectDesc.Labels, "HPSCALEONENTRY") >= 0;
+            partyRule = logic.behaviors.PartyHealth.RuleOf(ObjectDesc);
             dummy = ObjectDesc.Invincible && !immune;
             nonDamage = ObjectDesc.MaxHP == 0 && !ObjectDesc.Invincible;
             MaxHP = ObjectDesc.MaxHP > 0 ? ObjectDesc.MaxHP : ObjectDesc.Invincible ? BehaviorMath.InvincibleMaxHp(dps, DummyHP) : 0;
@@ -136,6 +136,7 @@ namespace wServer.realm.entities
         public void Death(RealmTime time)
         {
             if (isDead || Owner == null) return;
+            FireBeforeLeaving();
             isDead = true;
             var world = Owner;
             try
@@ -166,6 +167,7 @@ namespace wServer.realm.entities
                 foreach (var p in present)
                 {
                     if (near.Contains(p)) continue;
+                    p.EarnKillAccountXp(this);
                     int exp = counter.SoleShare(p);
                     if (exp <= 0) continue;
                     p.Experience += p.BoostedXp(exp);
@@ -399,20 +401,19 @@ namespace wServer.realm.entities
             int hex = Player.HexOn(this);
             if (hex != hexShown) { hexShown = hex; hexSent |= hex > 0; UpdateCount++; }
             base.Tick(time);
-            if (hpScaleOnEntry) ScaleForPlayers();
+            if (partyRule != logic.behaviors.PartyHealth.Rule.None) logic.behaviors.PartyHealth.Tick(this, partyRule, time, ref partyLook);
             if (afterMove != null && afterMove.Count > 0) FireAfterMove();
         }
 
-        private readonly bool hpScaleOnEntry;
-        private int scaledFor;
+        private readonly logic.behaviors.PartyHealth.Rule partyRule;
+        private int partyLook;
 
-        private void ScaleForPlayers()
+        internal void ScaleTo(int max)
         {
-            if (Owner == null || Owner is realm.worlds.Nexus || Owner is realm.worlds.GameWorld || StateStorage.ContainsKey(logic.behaviors.HeroicHealthScale.Key)) return;
-            int players = Math.Max(1, Owner.Players.Count);
-            if (players == scaledFor) return;
-            scaledFor = players;
-            logic.behaviors.HeroicHealthScale.Scale(this, logic.behaviors.HeroicHealthScale.DungeonBossShare, players);
+            if (max == MaxHP || MaxHP <= 0) return;
+            HP = (int)Math.Max(1, (long)HP * max / MaxHP);
+            MaxHP = max;
+            UpdateCount++;
         }
 
         private List<Action> afterMove;
@@ -437,9 +438,14 @@ namespace wServer.realm.entities
             if (afterMove == null) afterMove = now;
         }
 
+        internal void FireBeforeLeaving()
+        {
+            if (afterMove != null && afterMove.Count > 0 && Owner != null && !isDead) FireAfterMove();
+        }
+
         private int hexShown;
         internal Player.HexStacks Hex;
         private bool hexSent;
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

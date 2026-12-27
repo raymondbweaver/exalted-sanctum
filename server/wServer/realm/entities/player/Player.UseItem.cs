@@ -562,7 +562,10 @@ namespace wServer.realm.entities
                 (block != null ? block.ActivateEffects : item.ActivateEffects).Any(a => a.Name == "ChannelDash"))
                 return false;
             if (item.Consumable && HasConditionEffect(ConditionEffects.Drought))
+            {
+                SendNotice(NoticeType.System, "Consumables cannot be used while inflicted with Drought.");
                 return false;
+            }
             if (MP < mpCost)
                 return false;
             if (!CanTeleportTo(item, target))
@@ -1111,4 +1114,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -9,6 +9,7 @@ namespace ExaltedSanctum.Protocol
         public string Offer = "";
         public int Quantity = 1;
         public bool ToGiftChest = true;
+        public string Recipient = "";
         public override PacketId Id { get { return PacketId.ShopRequest; } }
         public override void Write(PacketWriter w)
         {
@@ -16,6 +17,7 @@ namespace ExaltedSanctum.Protocol
             w.WriteUTF(Offer ?? "");
             w.Write((byte)Quantity);
             w.Write(ToGiftChest);
+            w.WriteUTF(Recipient ?? "");
         }
     }
 
@@ -49,4 +51,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

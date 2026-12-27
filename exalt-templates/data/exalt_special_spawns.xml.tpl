@@ -3066,36 +3066,6 @@
     <SpecialSpawn category="Range_Orb">Orb of Range</SpecialSpawn>
     <SpecialSpawn category="Speed_Orb">Orb of Speed</SpecialSpawn>
   </Enemy>
-  <Enemy id="shtrs Twilight Archmage">
-    <SpecialSpawn category="ShattersEncore">The Shatters</SpecialSpawn>
-  </Enemy>
-  <Enemy id="shtrs The Forgotten King">
-    <SpecialSpawn category="Bis">The Shatters</SpecialSpawn>
-    <SpecialSpawn category="Chef">Double Cheeseburger Deluxe</SpecialSpawn>
-    <SpecialSpawn category="PetCollector">Rare Automaton Egg</SpecialSpawn>
-    <SpecialSpawn category="Generous">Royal Quest Chest Item</SpecialSpawn>
-    <SpecialSpawn category="NobleBoss">Court of Oryx Portal</SpecialSpawn>
-    <SpecialSpawn category="Dimitus">Dimitus</SpecialSpawn>
-    <SpecialSpawn category="Prismimic">Prismimic Summoner</SpecialSpawn>
-    <SpecialSpawn category="MysteryStatPotion">Mystery Stat Pot</SpecialSpawn>
-    <SpecialSpawn category="Colorful">Mystery Dye (Clothing)</SpecialSpawn>
-    <SpecialSpawn category="ExaltedBanner">ExaltationBanner_ATT_LIFE_MANA</SpecialSpawn>
-    <SpecialSpawn category="AgentOfOryx_Weapon">Agents of Oryx Shard x1</SpecialSpawn>
-    <SpecialSpawn category="AgentOfOryx_Ability">Agents of Oryx Shard x1</SpecialSpawn>
-    <SpecialSpawn category="AgentOfOryx_Armor">Agents of Oryx Shard x1</SpecialSpawn>
-    <SpecialSpawn category="AgentOfOryx_Ring">Agents of Oryx Shard x1</SpecialSpawn>
-    <SpecialSpawn category="Souvenir_HIG">The Forgotten Crown</SpecialSpawn>
-    <SpecialSpawn category="Wanderer_Boss">Wander Portal Hard</SpecialSpawn>
-    <SpecialSpawn category="SkinHunter" perPlayer="true">Royal Void Cat Pet Stone</SpecialSpawn>
-    <SpecialSpawn category="Key_Fairy" perPlayer="true">Key Fairy Hard</SpecialSpawn>
-    <SpecialSpawn category="Easter_Loot">Loot Bunny</SpecialSpawn>
-    <SpecialSpawn category="Alien_Portals">Neo Alien Portal Randomizer</SpecialSpawn>
-    <SpecialSpawn category="Oryxmania">The Shatters Arena Portal</SpecialSpawn>
-    <SpecialSpawn category="Mercenary_D">Mercenary D Dungeon</SpecialSpawn>
-    <SpecialSpawn category="Wanderer_or_D">Wanderer or Merc D Spawner</SpecialSpawn>
-    <SpecialSpawn category="ShattersEncore">The Shatters</SpecialSpawn>
-    <SpecialSpawn category="SHADOW_OF_THE_LEGION">NMR Portal Spawner 3</SpecialSpawn>
-  </Enemy>
   <Enemy id="Red Swarm Minions">
     <SpecialSpawn category="Heroic_Orb_Weak">Heroic Orb</SpecialSpawn>
     <SpecialSpawn category="Defense_Orb">Orb of Defense</SpecialSpawn>
@@ -3922,4 +3892,4 @@
     <SpecialSpawn category="Swarm_Spirit_Snake_Spawner">Swarm Spirit Snake Spawner</SpecialSpawn>
   </Enemy>
 </SpecialSpawns>
-<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->
+<!-- Last modified by raymond at 7:45 AM EST December 27th, 2026 -->

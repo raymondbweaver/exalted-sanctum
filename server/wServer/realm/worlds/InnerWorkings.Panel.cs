@@ -63,7 +63,7 @@ namespace wServer.realm.worlds
         internal static readonly float[][] BlockerSpots = Enumerable.Range(0, 5).Select(i => new[] { 57.5f + 6 * i, 71.5f })
             .Concat(Enumerable.Range(0, 5).Select(i => new[] { 95.5f + 6 * i, 71.5f }))
             .Concat(new[] { new[] { 53.5f, 72.5f }, new[] { 91.5f, 72.5f }, new[] { 86.5f, 72.5f } }).ToArray();
-        internal readonly Entity[] Blockers = new Entity[13];
+        internal new readonly Entity[] Blockers = new Entity[13];
         internal readonly bool[] Locked = new bool[13];
 
         private Entity negA, negB, chooser, startSignal;
@@ -212,4 +212,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

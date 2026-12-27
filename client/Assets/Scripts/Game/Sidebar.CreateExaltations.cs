@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.Linq;
+using ExaltedSanctum.Protocol;
 using UnityEngine;
 
 namespace ExaltedSanctum.Game
@@ -17,6 +20,21 @@ namespace ExaltedSanctum.Game
             MenuUi.Text(new Rect(r.x + 16f, r.y, w - 32f, headH), head, 16f, Color.white);
             MenuUi.Text(new Rect(r.x + 16f, r.y + headH + 8f, w - 32f, bodyH - 16f), body, 14f, MenuUi.Grey, TextAnchor.UpperLeft, true);
         }
+
+        internal void MenuExaltTip(ObjectInfo cls, Dictionary<int, int[]> all, int[] levels, int[] done, int armor, int weapon, int milestone, int stat, Vector2 at)
+        {
+            var old = GUI.matrix;
+            GUI.matrix = Matrix4x4.Scale(new Vector3(MenuUi.K, MenuUi.K, 1f));
+            if (milestone >= 0)
+            {
+                var n = new ExaltNow { Levels = levels, Sum = levels.Sum(), All = Exaltation.AllStats(levels), Armor = armor, Weapon = weapon };
+                NameExaltGroups(n, cls);
+                exaltClassLevels = all;
+                DrawExaltMilestoneTip(n, milestone, at);
+            }
+            else DrawExaltTooltip(stat, levels[stat], done[stat], at);
+            GUI.matrix = old;
+        }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

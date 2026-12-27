@@ -58,15 +58,20 @@ namespace ExaltedSanctum.Game
             n.Sum = n.Levels.Sum(); n.All = Exaltation.AllStats(n.Levels);
             n.State = Stat(me, (StatsType)Exaltation.ProficiencyStat);
             n.Armor = Exaltation.ArmorLevel(n.State); n.Weapon = Exaltation.WeaponLevel(n.State);
-            int[] slots = me.Info != null ? me.Info.SlotTypes : new int[0];
+            NameExaltGroups(n, me.Info);
+            return n;
+        }
+
+        private static void NameExaltGroups(ExaltNow n, ObjectInfo cls)
+        {
+            int[] slots = cls != null ? cls.SlotTypes : new int[0];
             int armor = slots.Length > 2 ? slots[2] : 0, weapon = slots.Length > 0 ? slots[0] : 0;
-            n.Class = me.Info != null ? me.Info.Id : "Class";
-            n.ClassType = me.Info != null ? me.Info.Type : 0; n.ArmorSlot = armor; n.WeaponSlot = weapon;
+            n.Class = cls != null ? cls.Id : "Class";
+            n.ClassType = cls != null ? cls.Type : 0; n.ArmorSlot = armor; n.WeaponSlot = weapon;
             n.ArmorGroup = Exaltation.ArmorGroup(armor);
             n.ArmorClasses = armor == 14 ? "Robe-armored" : Exaltation.ArmorName(armor);
             n.WeaponGroup = Exaltation.WeaponGroup(weapon);
             n.WeaponClasses = weapon == 17 ? "Stave" : Exaltation.WeaponName(weapon);
-            return n;
         }
 
         private float ExaltFade(int row)
@@ -132,7 +137,7 @@ namespace ExaltedSanctum.Game
                 ExaltCover(r, fade);
                 if (fade >= 1f && r.Contains(mouse)) hover = stat;
             }
-            if (hover >= 0) DrawExaltTooltip(me, hover, levels[hover], mouse);
+            if (hover >= 0) DrawExaltTooltip(hover, levels[hover], Stat(me, (StatsType)(Exaltation.ProgressStat0 + hover)), mouse);
             if (hover < 0 && milestone >= 0) DrawExaltMilestoneTip(now, milestone, mouse);
             else if (hover < 0 && rewardHover) DrawExaltRewardTip(me, mouse, text);
         }
@@ -212,7 +217,7 @@ namespace ExaltedSanctum.Game
             var now = ExaltNumbers(me);
             var r = new Rect(AttrBox.xMax - 230f, AttrBox.y, 230f, 158f);
             Fill(new Rect(r.x, r.y, r.width, 30f), new Color32(0x1F, 0x1F, 0x21, 255));
-            HudArt.Text(new Rect(r.x + 16f, r.y - 2f, r.width - 32f, 30f), "Attributes", 21f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Plain);
+            HudArt.Text(new Rect(r.x + 16f, r.y + 2f, r.width - 32f, 30f), "Attributes", 21f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Plain);
             Fill(new Rect(r.x, r.y + 30f, r.width, r.height - 30f), new Color32(0x2D, 0x2D, 0x2D, 255));
             HudArt.Text(new Rect(r.x + 16f, r.y + 30f, r.width - 32f, 28f), "Click to get an Overview!", 16f, new Color32(0x5D, 0x5D, 0x5D, 255), TextAnchor.MiddleLeft, HudArt.Look.Plain);
             DrawExaltTotal(me, new Rect(r.x + 16f, r.y + 60f, r.width - 32f, 14f), r.x + 16f, r.y + 75f, 38f, 2f);
@@ -410,12 +415,11 @@ namespace ExaltedSanctum.Game
             }
         }
 
-        private void DrawExaltTooltip(WorldObject me, int stat, int level, Vector2 mouse)
+        private void DrawExaltTooltip(int stat, int level, int done, Vector2 mouse)
         {
             var table = data.Exaltations;
             var s = table.Stats[stat];
             if (s == null) return;
-            int done = Stat(me, (StatsType)(Exaltation.ProgressStat0 + stat));
             bool maxed = level >= table.MaxLevel;
             string where = string.Join(" or ", s.Dungeons.Where(d => d.Requires.Length == 0).Select(d => "<color=#ffffff>\"" + d.Name + "\"</color>").Distinct().ToArray());
             string info = maxed ? "You completed all challenges and have <color=#0095ff>Exalted " + s.Name + "</color>!"
@@ -444,4 +448,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

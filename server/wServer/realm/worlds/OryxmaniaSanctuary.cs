@@ -40,7 +40,6 @@ namespace wServer.realm.worlds
             roomY = OryxY;
             Background = 0;
             AllowTeleport = false;
-            SetMusic("Apostasy");
             RescanOnMapChange = true;
             SetRemovalMS(60 * 1000);
         }
@@ -120,4 +119,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -12,7 +12,7 @@ namespace wServer.realm.commands
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            var w = new KogboldSteamworks();
+            var w = System.Array.IndexOf((args ?? "").Split(' '), "advanced") >= 0 ? new AdvancedKogboldSteamworks() : new KogboldSteamworks();
             CastleCommand.Go(player, player.Manager.AddWorld(w));
             return true;
         }
@@ -48,4 +48,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

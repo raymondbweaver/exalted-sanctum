@@ -147,7 +147,7 @@ namespace wServer.logic
 
         private static CityDragonFlight CityFlight(bool roaming = false)
         {
-            return new CityDragonFlight(9, roaming ? 9 : 12.5, CitySegments, 2400, 75, 14, 20, new[] { CityBody, CityBodyEye },
+            return new CityDragonFlight(9, roaming ? 9 : 12.5, CitySegments, 3000, 20, new[] { CityBody, CityBodyEye },
                 new RamShot(0, 5, 10, 0, 400, 0));
         }
 
@@ -268,23 +268,26 @@ namespace wServer.logic
 
         private class CityDragonFlight : Behavior, IShootsProjectiles
         {
-            private readonly double slow, fast, turn;
+            private readonly double slow, fast;
             private readonly int max, lineMs;
-            private readonly float leash, acquire;
+            private readonly float acquire;
             private readonly ushort[] segments;
             private readonly RamShot[] shots;
 
-            private class FlightState { public double Heading, Turn; public int Line; public int[] Cools; }
+            private class FlightState { public double Heading; public int Marker, Sense, Line; public int[] Cools; }
 
-            public CityDragonFlight(double slow, double fast, int max, int lineMs, double turnDeg, double leash, double acquire,
+            private static readonly double[][] Markers =
+            {
+                new[] { 0, 0, 7.6 }, new[] { 7, -7, 5.4 }, new[] { -7, 7, 2.5 }, new[] { 7, 7, 2.75 }, new[] { -7, -7, 2.1 }
+            };
+
+            public CityDragonFlight(double slow, double fast, int max, int lineMs, double acquire,
                 string[] segments, params RamShot[] shots)
             {
                 this.slow = slow;
                 this.fast = fast;
                 this.max = max;
                 this.lineMs = lineMs;
-                turn = turnDeg * Math.PI / 180;
-                this.leash = (float) leash;
                 this.acquire = (float) acquire;
                 this.segments = new ushort[segments.Length];
                 for (int i = 0; i < segments.Length; i++)
@@ -308,15 +311,16 @@ namespace wServer.logic
                 if (s == null || enemy == null || host.Owner == null) return;
                 Entity target = host.GetNearestEntity(acquire, null);
                 Position home = enemy.SpawnPoint;
-                float hx = home.X - host.X, hy = home.Y - host.Y;
                 if (s.Line <= 0)
                 {
-                    if (hx * hx + hy * hy > leash * leash) s.Heading = Math.Atan2(hy, hx);
-                    else if (target != null) s.Heading = Math.Atan2(target.Y - host.Y, target.X - host.X);
-                    else s.Heading = Random.NextDouble() * 2 * Math.PI;
-                    s.Turn = Random.Next(2) == 0 ? turn : -turn;
-                    s.Line = lineMs;
+                    s.Marker = Random.Next(Markers.Length);
+                    s.Sense = Random.Next(2) == 0 ? 1 : -1;
+                    s.Line += lineMs;
                 }
+                double[] marker = Markers[s.Marker];
+                double ox = host.X - home.X - marker[0], oy = host.Y - home.Y - marker[1];
+                double off = Math.Sqrt(ox * ox + oy * oy) - marker[2];
+                s.Heading = Math.Atan2(oy, ox) + s.Sense * (Math.PI / 2 + Math.PI / 2 * Math.Max(-1, Math.Min(1, off / 4)));
                 bool stunned = host.HasConditionEffect(ConditionEffects.Stunned) || host.HasConditionEffect(ConditionEffects.Paralyzed);
                 if (!stunned)
                 {
@@ -324,11 +328,10 @@ namespace wServer.logic
                     foreach (ushort kind in segments) left += host.CountEntity(30, kind);
                     double tps = left == 0 && slow.CompareTo(fast) == 0 ? slow : slow + (fast - slow) * Math.Max(0, max - left) / max;
                     float dist = (float) (tps * time.thisTickTimes / 1000.0);
-                    float ox = host.X, oy = host.Y;
+                    float fromX = host.X, fromY = host.Y;
                     host.ValidateAndMove(host.X + (float) (Math.Cos(s.Heading) * dist), host.Y + (float) (Math.Sin(s.Heading) * dist));
                     host.UpdateCount++;
-                    if (Math.Abs(host.X - ox) + Math.Abs(host.Y - oy) < dist * 0.2) s.Line = 0;
-                    s.Heading += s.Turn * time.thisTickTimes / 1000.0;
+                    if (Math.Abs(host.X - fromX) + Math.Abs(host.Y - fromY) < dist * 0.2) s.Sense = -s.Sense;
                 }
                 for (int i = 0; i < shots.Length; i++)
                 {
@@ -512,4 +515,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

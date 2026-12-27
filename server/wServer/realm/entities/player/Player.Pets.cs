@@ -93,7 +93,8 @@ namespace wServer.realm.entities
                 ushort skinType;
                 Manager.GameData.IdToObjectType.TryGetValue(petSkin, out skinType);
                 if (skinType == 0) { SendError("This egg cannot hatch here yet."); return false; }
-                return UnlockPetSkin(egg, slot, skinType);
+                if (!(Owner is PetYard)) { SendError("You have to be in the pet yard to use this item"); return false; }
+                return AddPetSkin(egg, slot, skinType);
             }
             PetData.Form named = null;
             if (petId != null)
@@ -123,13 +124,21 @@ namespace wServer.realm.entities
                 AccountId = accId, Type = form.Type, Skin = form.DefaultSkin, Rarity = rarity, MaxLevel = PetData.MaxLevels[rarity],
                 Name = Pets.SkinNames.ContainsKey(form.DefaultSkin) ? Pets.SkinNames[form.DefaultSkin] : form.Id
             };
-            var others = Pets.AbilityNames.Keys.Where(a => a != first).OrderBy(a => petRand.Next()).ToList();
             record.Abilities[0] = first;
-            record.Abilities[1] = others[0];
-            record.Abilities[2] = others[1];
+            for (int i = 1; i < 3; i++)
+            {
+                bool attack = record.Abilities.Take(i).Any(a => Pets.IsAttack((ushort)a));
+                var open = Pets.AbilityNames.Keys.Where(a => !record.Abilities.Take(i).Contains(a) && !(attack && Pets.IsAttack(a))).ToList();
+                record.Abilities[i] = open[petRand.Next(open.Count)];
+            }
             for (int i = 0; i < 3; i++) record.Levels[i] = 1;
             record.Levels[0] = PetRules.HatchedFirstLevel(rarity);
             record.Points[0] = PetRules.PointsAt(record.Levels[0]);
+            if (PetRules.HatchedSecondLevels(rarity) > 0)
+            {
+                record.Levels[1] = petRand.Next(PetRules.HatchedSecondLevels(rarity));
+                record.Points[1] = PetRules.PointsAt(record.Levels[1]);
+            }
             DatabaseStep(db =>
             {
                 if (db.CountPets(accId) >= PetRules.MaxPets) return false;
@@ -155,6 +164,16 @@ namespace wServer.realm.entities
         private const string SkinAdded = "New Pet Skin successfully added to the Pet Wardrobe. You can access it from the Pet Yard and change the appearance of your Pet.";
 
         private bool UnlockPetSkin(Item stone, int slot, int skin)
+        {
+            if (!(Owner is worlds.Vault))
+            {
+                SendNotice(NoticeType.System, "Customization items can only be used from the Vault!");
+                return false;
+            }
+            return AddPetSkin(stone, slot, skin);
+        }
+
+        private bool AddPetSkin(Item stone, int slot, int skin)
         {
             if (!Pets.SkinNames.ContainsKey((ushort)skin)) { SendError("Invalid pet skin."); return false; }
             int accId = AccountId;
@@ -182,4 +201,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

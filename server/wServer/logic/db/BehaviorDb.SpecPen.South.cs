@@ -1,5 +1,6 @@
 using System;
 using wServer.logic.behaviors;
+using wServer.logic.transitions;
 using db;
 
 namespace wServer.logic
@@ -119,9 +120,13 @@ namespace wServer.logic
             )
             .Init("SpecPen Blighted Bark",
                 new State(
-                    new Follow(EncoreSpeed(3.0), GardenSight, 7),
-                    new BlightedRootLines(GardenSight, 3000),
-                    GardenEvery(17670, BarkRound())
+                    new State("awake",
+                        new Follow(EncoreSpeed(3.0), GardenSight, 7),
+                        new BlightedRootLines(GardenSight, 3000),
+                        GardenEvery(12850, BarkRound()),
+                        new DoorSwitchNear(GardenSight, "shoved")
+                        ),
+                    CourtShoved("awake")
                     )
             )
             .Init("SpecPen Blighted Roots", new State(new SouthHazard(1000, 1600, 0.8f, 100, ConditionEffectIndex.Slowed, 1600)))
@@ -157,9 +162,6 @@ namespace wServer.logic
                 double a = 90 + 18 * i;
                 steps.Add(At(1010 + 810 * i, r => r.FireAt(0, a, 10, 36)));
             }
-            steps.Add(At(12850, r => { r.Flash(1.0f, 1, CourtRed); r.Condition(ConditionEffectIndex.Armored, 1000); }));
-            steps.Add(At(13860, r => r.FireAt(0, 90, 10, 36)));
-            steps.Add(At(14020, r => r.Condition(ConditionEffectIndex.Invincible, 2030)));
             return steps.ToArray();
         }
 
@@ -180,4 +182,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -135,6 +135,7 @@ namespace ExaltedSanctum.Game
                 MenuUi.Text(new Rect(info.xMax + 8f, info.y - 4f, 420f, 40f), "Bring quest items to the Tinkerer to receive special potions and chests. Marks dropped from Dungeon bosses are especially valuable to him.", 14f, MenuUi.Light, TextAnchor.UpperLeft, true);
             if (MenuUi.Button(new Rect(W - 130f - 50f, 41f - 17f, 100f, 34f), "Close", "button_red")) { questsOpen = false; return 0; }
 
+            DrawAlResources(me, W - 224.9f - 10f, 28f + 12f, 26f);
             var content = PetContent();
             var timer = new Rect(content.x, content.y, 300f, 38f);
             ForgeSliced(timer, "options_volume_slider", QuestBox);
@@ -170,6 +171,7 @@ namespace ExaltedSanctum.Game
                 if (MenuUi.Clicked(r) && questPicked != q.Id) { questPicked = q.Id; questChoice = 0; }
                 CutRowEnd(cut, e);
             }
+            ForgeImage(new Rect(view.x + 3f, view.yMax - 16f, view.width - 13f, 16f), "scrollView_gradient_bottom");
             if (shown.Count == 0)
                 MenuUi.Text(rows, questEvents ? "No events right now" : quests.Length == 0 ? "Asking the Tinkerer..." : "No quests today", 18f, MenuUi.Grey, TextAnchor.MiddleCenter, true);
             if (most > 0f) questScroll = DrawPetScrollbar("dailyquests.questScroll.211", new Rect(view.xMax - 5f - 16f + 5f, view.y + 24f, 6f, view.height - 48f), questScroll, most, rows.height);
@@ -186,10 +188,10 @@ namespace ExaltedSanctum.Game
             }
             MenuUi.Text(new Rect(sec.x + 16f, sec.y + 18f, sec.width - 32f, 42f), quest.Name, FitSize(quest.Name, 42f, sec.width - 32f), QuestGold, TextAnchor.MiddleCenter);
             float dy = sec.y + 65f;
-            ForgeImage(new Rect(sec.x + 20f, dy - 4.3f, sec.width / 2f - 36f, 8.67f), "line");
+            ForgeImage(new Rect(sec.x + 16f, dy - 4.3f, sec.width / 2f - 36f, 8.67f), "line");
             ForgeImage(new Rect(sec.center.x + 20f, dy - 4.3f, sec.width / 2f - 36f, 8.67f), "line");
             ForgeImage(new Rect(sec.center.x - 15.3f, dy - 4.3f, 30.67f, 8.67f), "line_detail");
-            MenuUi.Text(new Rect(sec.x + 16f, sec.y + 75f, sec.width - 32f, 48f), quest.Description, 20f, MenuUi.Grey, TextAnchor.UpperCenter, true);
+            MenuUi.Text(new Rect(sec.x + 16f, sec.y + 75f, sec.width - 32f, 48f), quest.Description, 24f, MenuUi.Grey, TextAnchor.MiddleCenter, true);
 
             var needs = new Rect(sec.center.x - 131f, sec.y + 180f - 67.5f, 262f, 135f);
             var carried = QuestSlots(me, quest);
@@ -265,13 +267,15 @@ namespace ExaltedSanctum.Game
         private int DrawRedeemPopup()
         {
             var r = new Rect(MenuUi.W / 2f - 200f, MenuUi.H / 2f - 140f, 400f, 280f);
-            var body = MenuUi.Popup(r, "Quest Complete!");
-            int hover = QuestSlotFlow(new Rect(r.x + 20f, body.y + 8f, r.width - 40f, 117f), redeemedRewards, true, true) ?? 0;
-            MenuUi.Text(new Rect(r.x + 20f, body.y + 130f, r.width - 40f, 45f), "Rewards are sent to the Gift Chest!", 18f, QuestPopupText, TextAnchor.MiddleCenter, true);
+            MenuUi.Popup(r, "Quest Complete!");
+            var box = new Rect(r.x + 20f, r.y + 43f + 72f - 58.62f, r.width - 40f, 117.24f);
+            ForgeSliced(box, "options_volume_slider", new Color32(0x1A, 0x1A, 0x1C, 255));
+            int hover = QuestSlotFlow(box, redeemedRewards, true, true) ?? 0;
+            MenuUi.Text(new Rect(r.x + 20f, r.y + 43f + 154f - 22.5f, r.width - 40f, 45f), "Rewards are sent to the Gift Chest!", 18f, QuestPopupText, TextAnchor.MiddleCenter, true);
             if (MenuUi.Button(new Rect(r.center.x - 90f, r.yMax - 35f - 16f, 180f, 32f), "OK")) questRedeemed = false;
             return hover;
         }
 
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

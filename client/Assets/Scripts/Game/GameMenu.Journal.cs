@@ -55,7 +55,6 @@ namespace ExaltedSanctum.Game
         }
 
         public void OpenJournal() { mode = Mode.Journal; listening = false; }
-        internal bool JournalOpen { get { return mode == Mode.Journal; } }
         internal int JournalPageIndex { get { return journalPage; } set { journalPage = Mathf.Clamp(value, 0, Mathf.Max(0, JournalPages.Count - 1)); } }
 
         internal static Rect JournalContent(float W) { return new Rect(80f, 70f, W - 160f, 450f); }
@@ -157,4 +156,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

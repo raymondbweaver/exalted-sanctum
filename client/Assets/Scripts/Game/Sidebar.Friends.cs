@@ -40,7 +40,7 @@ namespace ExaltedSanctum.Game
             partyOpen = false;
             socialTab = 0;
             friendsPollAt = 0f;
-            discoverSorted = false; discoverPage = 0; discoverScroll = 0f; guildAsked = false; guildScroll = 0f;
+            discoverSorted = false; discoverPage = 0; discoverScroll = 0f; guildAsked = false; guildScroll = 0f; pickIconOpen = false;
         }
 
         private static Rect SocialRect { get { return new Rect(-(UnityEngine.Screen.width - PixelWidth) / Scale + 4f, SocialTop, SocialW, Height - SocialTop - SocialBottom); } }
@@ -120,7 +120,7 @@ namespace ExaltedSanctum.Game
             if (!socialOpen) return;
             socialMe = me != null ? me.Name ?? "" : "";
             var p = SocialRect;
-            bool over = p.Contains(mouse);
+            bool over = p.Contains(mouse) || pickIconOpen && socialTab == 0 && PickIconRect.Contains(mouse);
             if (over) KeyboardMouseInput.Dragging = true;
             string tip = null;
             FriendInfo tipFriend = null;
@@ -141,8 +141,10 @@ namespace ExaltedSanctum.Game
             if (socialTab == 0) DrawPlayingNowTab(me, p, mouse, e, ref tip, ref card);
             else if (socialTab == 2) DrawGuildTab(me, p, mouse, e, ref tip, ref tipFriend);
             else DrawFriendsTab(p, mouse, e, ref tip, ref tipFriend);
+            if (pickIconOpen && socialTab == 0) DrawPickIcon(mouse, e, ref tip);
 
             if (tipFriend != null) DrawFriendTooltip(tipFriend, mouse);
+            else if (tip != null && socialTab == 0) DrawVaultTip(tip, mouse, 220f);
             else if (tip != null) DrawTip(tip, mouse, text);
             else if (card != null && menuFor == null) DrawPlayerTooltip(card, mouse, text);
             if (e.type == EventType.MouseDown && !over && mouse.x < 0f && !ModalOpen && menuFor == null && !menuBox.Contains(mouse))
@@ -524,4 +526,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

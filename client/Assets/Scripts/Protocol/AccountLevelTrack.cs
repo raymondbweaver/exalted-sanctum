@@ -11,6 +11,7 @@ namespace ExaltedSanctum.Protocol
             public int Level;
             public long Alxp;
             public string[] Rewards = new string[0];
+            public bool Choose;
             public string Name = "", Desc = "";
         }
 
@@ -22,7 +23,7 @@ namespace ExaltedSanctum.Protocol
             if (string.IsNullOrEmpty(xml)) return track;
             foreach (var e in XDocument.Parse(xml).Root.Elements("Level"))
             {
-                var t = new Tier { Level = (int)e.Attribute("n"), Alxp = (long)e.Attribute("alxp"), Name = (string)e.Attribute("name") ?? "", Desc = (string)e.Attribute("desc") ?? "" };
+                var t = new Tier { Level = (int)e.Attribute("n"), Alxp = (long)e.Attribute("alxp"), Name = (string)e.Attribute("name") ?? "", Desc = (string)e.Attribute("desc") ?? "", Choose = (string)e.Attribute("choose") == "1" };
                 var text = (string)e.Attribute("rewards");
                 if (!string.IsNullOrEmpty(text))
                 {
@@ -70,7 +71,7 @@ namespace ExaltedSanctum.Protocol
         public static string RewardName(string reward)
         {
             if (string.IsNullOrEmpty(reward)) return "";
-            if (reward.StartsWith("item:")) return reward.Substring(5);
+            if (reward.StartsWith("item:")) return ItemName(reward);
             if (reward.StartsWith("fame:")) return reward.Substring(5) + " Fame";
             if (reward.StartsWith("char_start_with:"))
             {
@@ -84,7 +85,26 @@ namespace ExaltedSanctum.Protocol
             return reward;
         }
 
+        public static string Indexes(Tier tier, int chosen)
+        {
+            int n = tier == null ? 0 : tier.Rewards.Length;
+            var places = new string[Math.Max(1, n)];
+            for (int i = 0; i < places.Length; i++) places[i] = tier != null && tier.Choose ? (i == chosen ? "1" : "") : (i + 1).ToString();
+            return string.Join(",", places);
+        }
+
+        public static string ShortAlxp(long v)
+        {
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            return v >= 1000000 ? (v / 1000000.0).ToString("0.00", inv) + "M" : v.ToString(inv);
+        }
+
         public static bool IsItem(string reward) { return reward != null && reward.StartsWith("item:"); }
+        public static string ItemName(string reward)
+        {
+            int end = reward.IndexOf(':', 5);
+            return end < 0 ? reward.Substring(5) : reward.Substring(5, end - 5);
+        }
         public static bool IsFame(string reward) { return reward != null && reward.StartsWith("fame:"); }
 
         private static string SlotName(string slot)
@@ -93,4 +113,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

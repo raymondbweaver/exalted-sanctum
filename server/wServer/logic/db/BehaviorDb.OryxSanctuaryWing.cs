@@ -11,7 +11,7 @@ namespace wServer.logic
         private static State Wakes(params IStateChildren[] fight)
         {
             return new State(
-                new HeroicHealthScale(MinionShare),
+                new MinionHealthScale(),
                 new State("Idle", new PlayerWithinTransition(13, "Fight")),
                 new State("Fight", fight));
         }
@@ -187,4 +187,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

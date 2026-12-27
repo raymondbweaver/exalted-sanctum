@@ -59,7 +59,7 @@ public sealed class ModEffectTotals
     private readonly List<ModSpawn> spawns = new List<ModSpawn>();
     public IReadOnlyList<ModSpawn> Spawns { get { return spawns; } }
     private static readonly HashSet<string> BuiltSpawns = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        { "ExaltedBanner", "Key_Fairy", "Bis", "ShattersEncore" };
+        { "ExaltedBanner", "Key_Fairy", "Bis", "ShattersEncore", "NobleBoss", "Damage_Orb", "Defense_Orb", "Frenzy_Orb" };
     private static readonly HashSet<string> ItemSpawns = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         { "Chef", "Colorful", "Generous", "PetCollector", "MysteryStatPotion", "SkinHunter", "Souvenir_LOW", "Souvenir_MID", "Souvenir_HIG" };
     public IReadOnlyList<string> Unapplied { get { return unapplied; } }
@@ -206,4 +206,4 @@ public sealed class ModEffectTotals
     private static string F(double d) { return d.ToString("0.####", CultureInfo.InvariantCulture); }
 }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

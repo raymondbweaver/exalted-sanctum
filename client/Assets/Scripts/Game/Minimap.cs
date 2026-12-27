@@ -295,6 +295,7 @@ namespace ExaltedSanctum.Game
                 if (pressed)
                 {
                     if (TeleportTo != null) TeleportTo(hoverBeacon);
+                    Hud.JourneyDone(Hud.Journey.UseBeacon);
                     TeleportUsed();
                     beaconOpen = false; hoverBeacon = null;
                     e.Use();
@@ -442,4 +443,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

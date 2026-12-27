@@ -733,6 +733,7 @@ namespace ExaltedSanctum.Game
                     switchUntil = -1f;
                     mapName = m.Name; Debug.Log("MapInfo name: \"" + mapName + "\"");
                     KeepRealmSheets();
+                    data.SetWinter(m.Winter);
                     if (Hud.IsRealm(mapName)) DecodeRealmAhead();
                     LoadTimes.Mark("MapInfo " + m.Name);
                     MapEditorWorld(m.Name);
@@ -1042,7 +1043,7 @@ namespace ExaltedSanctum.Game
                     }
 
                 case QuestObjIdPacket qp:
-                    if (qp.Bars != null) hud.SetQuest(qp.ObjectId, qp.Bars); else hud.AddQuest(qp.ObjectId);
+                    hud.SetQuest(qp.ObjectId, qp.Bars);
                     break;
 
                 case DeathPacket d:
@@ -2049,8 +2050,6 @@ namespace ExaltedSanctum.Game
             GUI.matrix = matrix; GUI.color = old;
         }
 
-        private static readonly Dictionary<int, Texture2D> radialTextures = new Dictionary<int, Texture2D>();
-
         private static Texture2D darknessTexture;
 
         private static Texture2D DarknessTexture()
@@ -2069,34 +2068,6 @@ namespace ExaltedSanctum.Game
                 }
             darknessTexture.SetPixels32(px); darknessTexture.Apply(false, true);
             return darknessTexture;
-        }
-
-        private static Texture2D lowHpTexture;
-
-        private static Texture2D LowHpTexture()
-        {
-            if (lowHpTexture != null) return lowHpTexture;
-            const int n = 128;
-            const float edge = 0.451f * (1f - 0.35f);
-            lowHpTexture = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
-            var px = new Color32[n * n];
-            for (int y = 0; y < n; y++)
-                for (int x = 0; x < n; x++)
-                {
-                    float dx = (x + 0.5f) / n * 2f - 1f, dy = (y + 0.5f) / n * 2f - 1f, r = Mathf.Sqrt(dx * dx + dy * dy);
-                    px[y * n + x] = new Color32(255, 0, 0, (byte)Mathf.RoundToInt(r <= 1f ? edge * r * 255f : 0f));
-                }
-            lowHpTexture.SetPixels32(px); lowHpTexture.Apply(false, true);
-            return lowHpTexture;
-        }
-
-        private float lowHpSince = -1f;
-
-        public static float LowHpPulse(float t)
-        {
-            t = Mathf.Repeat(t, 2f);
-            float k = t < 1f ? t : 2f - t;
-            return 0.25f + 0.75f * k * k * (3f - 2f * k);
         }
 
         private void DrawScreenEffects()
@@ -2122,15 +2093,7 @@ namespace ExaltedSanctum.Game
             {
                 GUI.color = new Color(0f, 0f, 0f, 0.85f); GuiBatch.DrawTexture(area, Texture2D.whiteTexture);
             }
-            int hp = Stat(StatsType.HP), maxHp = Stat(StatsType.MaximumHP);
-            if (maxHp > 0 && hp > 0 && hp <= maxHp * 0.2f)
-            {
-                if (lowHpSince < 0f) lowHpSince = Time.time;
-                float k = Sidebar.Scale, canvasW = UnityEngine.Screen.width / k;
-                GUI.color = new Color(1f, 1f, 1f, LowHpPulse(Time.time - lowHpSince));
-                GuiBatch.DrawTexture(new Rect(-150f * k, -200f * k, (0.812125f * canvasW + 300f) * k, 1000f * k), LowHpTexture());
-            }
-            else lowHpSince = -1f;
+            DrawScreenOverlays();
             GUI.color = old;
         }
 
@@ -2169,6 +2132,12 @@ namespace ExaltedSanctum.Game
                     GUI.color = old;
                 }
             }
+            FrameLog.Begin(FrameLog.GuiOverlays); combat.DrawOverlays(cam); FrameLog.End(FrameLog.GuiOverlays);
+            FrameLog.Site("combat:overlays");
+
+            DrawScreenEffects();
+            FrameLog.Site("gui:screenfx");
+
             FrameLog.Begin(FrameLog.GuiHud);
             var oldMatrix = GUI.matrix;
             float k = Sidebar.Scale;
@@ -2192,18 +2161,12 @@ namespace ExaltedSanctum.Game
             FrameLog.Site("hud:bossbars");
             DrawPerfReadout();
             FrameLog.Site("hud:stats");
-            hud.DrawQuestMarker(cam, questObj);
+            hud.DrawQuestMarker(cam, questObj, me);
             FrameLog.Site("hud:quest");
             hud.DrawStrangerArrows(cam, world.Players, me);
             hud.DrawPartyArrows(cam, sidebar.PartyMembers());
             FrameLog.Site("hud:party");
             FrameLog.End(FrameLog.GuiHud);
-
-            FrameLog.Begin(FrameLog.GuiOverlays); combat.DrawOverlays(cam); FrameLog.End(FrameLog.GuiOverlays);
-            FrameLog.Site("combat:overlays");
-
-            DrawScreenEffects();
-            FrameLog.Site("gui:screenfx");
 
             FrameLog.Begin(FrameLog.GuiChat);
             if (Options.Bool("showChat", true)) DrawChat();
@@ -2537,4 +2500,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

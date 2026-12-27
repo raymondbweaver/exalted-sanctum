@@ -370,9 +370,11 @@ namespace wServer.logic.behaviors
     {
         private readonly float speed, radius;
         private readonly int sign;
+        private readonly bool flies;
 
-        public CircleSpawn(double tilesPerSecond, double radius, bool clockwise)
+        public CircleSpawn(double tilesPerSecond, double radius, bool clockwise, bool flies = false)
         {
+            this.flies = flies;
             speed = (float) tilesPerSecond;
             this.radius = (float) radius;
             sign = clockwise ? 1 : -1;
@@ -387,11 +389,12 @@ namespace wServer.logic.behaviors
             double a = Math.Atan2(host.Y - e.SpawnPoint.Y, host.X - e.SpawnPoint.X) + sign * step / radius;
             float tx = e.SpawnPoint.X + (float) (radius * Math.Cos(a)), ty = e.SpawnPoint.Y + (float) (radius * Math.Sin(a));
             float dx = tx - host.X, dy = ty - host.Y, dist = (float) Math.Sqrt(dx * dx + dy * dy);
-            if (dist <= step) host.ValidateAndMove(tx, ty);
-            else host.ValidateAndMove(host.X + dx / dist * step, host.Y + dy / dist * step);
+            float nx = dist <= step ? tx : host.X + dx / dist * step, ny = dist <= step ? ty : host.Y + dy / dist * step;
+            if (!flies) host.ValidateAndMove(nx, ny);
+            else if (nx >= 0 && ny >= 0 && nx < host.Owner.Map.Width && ny < host.Owner.Map.Height) host.Move(nx, ny);
             host.UpdateCount++;
             Status = CycleStatus.InProgress;
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

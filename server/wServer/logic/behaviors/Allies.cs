@@ -337,6 +337,11 @@ namespace wServer.logic.behaviors
         {
             var t = state as Timer;
             if (t == null) state = t = new Timer { Next = delayMS };
+            if (count > 0 && t.Done >= count)
+            {
+                if (!creep.Kept) creep.Owner.LeaveWorld(creep);
+                return;
+            }
             t.Next -= time.thisTickTimes;
             if (t.Next > 0) return;
             if (trigger > 0 && creep.GetNearestEntity(trigger, false, Hittable) == null) return;
@@ -361,7 +366,7 @@ namespace wServer.logic.behaviors
                 Condition(e, cond, condMS);
             }
             creep.Owner.BroadcastNear(pkts, creep.X, creep.Y);
-            if (count > 0 && t.Done >= count) creep.Owner.LeaveWorld(creep);
+            if (count > 0 && t.Done >= count && !creep.Kept) creep.Owner.LeaveWorld(creep);
         }
     }
 
@@ -1071,4 +1076,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

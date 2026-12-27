@@ -6,12 +6,12 @@ namespace ExaltedSanctum.Protocol
     public sealed class KeyRefinePacket : ClientPacket
     {
         public int ObjectId, SlotId, ItemType;
-        public byte Unknown, Action;
+        public short Action;
         public List<byte> Locked = new List<byte>();
         public override PacketId Id { get { return PacketId.KeyRefine; } }
         public override void Write(PacketWriter w)
         {
-            w.Write(ObjectId); w.Write(SlotId); w.Write(ItemType); w.Write(Unknown); w.Write(Action);
+            w.Write(ObjectId); w.Write(SlotId); w.Write(ItemType); w.Write(Action);
             w.Write((byte)Locked.Count);
             foreach (var l in Locked) w.Write(l);
         }
@@ -36,4 +36,4 @@ namespace ExaltedSanctum.Protocol
         public override void Read(PacketReader r) { Text = r.ReadUTF(); }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

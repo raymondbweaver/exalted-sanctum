@@ -24,6 +24,7 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             var w = host.Owner as KogboldSteamworks;
+            if (w != null && w.Maintenance) return;
             var aim = w != null ? w.AimOf(host) : null;
             if (aim == null) return;
             double t = w.Clock - aim.Phase;
@@ -49,6 +50,7 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             var w = host.Owner as KogboldSteamworks;
+            if (w != null && w.Maintenance) return;
             var aim = w != null ? w.AimOf(host) : null;
             if (aim == null) return;
             long slot = (long)Math.Floor((w.Clock - aim.Phase) / PeriodMs);
@@ -303,18 +305,15 @@ namespace wServer.logic.behaviors
 
     internal class KswRoomHealth : Behavior
     {
-        internal const double Share = 0.33;
-        internal const int FromPlayers = 8;
-
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             var enemy = host as Enemy;
             if (enemy == null || host.Owner == null) return;
             host.StateStorage[HeroicHealthScale.Key] = true;
-            int players = Math.Max(1, host.Owner.Players.Count);
+            int players = PartyHealth.PlayersIn(host.Owner);
             if (state != null && (int)state == players) return;
             state = players;
-            HeroicHealthScale.Scale(enemy, Share, Math.Max(1, players - (FromPlayers - 1)));
+            MinionHealthScale.Scale(enemy, players, true);
         }
     }
 
@@ -677,4 +676,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

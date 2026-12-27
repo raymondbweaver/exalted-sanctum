@@ -17,7 +17,7 @@ namespace wServer.logic
                 new GuaranteedLoot(3, 0.1, 0,
                         new ItemLoot("Potion of Life", 1)
                     ),
-                    new Threshold(0.1,
+                    new Threshold(0.01,
                         new TierLoot(10, ItemType.Weapon, 0.06),
                         new TierLoot(11, ItemType.Weapon, 0.06),
                         new TierLoot(12, ItemType.Weapon, 0.06),
@@ -556,7 +556,7 @@ namespace wServer.logic
                 new GuaranteedLoot(3, 0.1, 0,
                         new ItemLoot("Potion of Life", 1)
                     ),
-                    new Threshold(0.1,
+                    new Threshold(0.01,
                         new TierLoot(10, ItemType.Weapon, 0.06),
                         new TierLoot(11, ItemType.Weapon, 0.06),
                         new TierLoot(12, ItemType.Weapon, 0.06),
@@ -756,4 +756,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

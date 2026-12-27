@@ -26,7 +26,6 @@ namespace wServer.realm.worlds
         public LegacyOceanTrench()
         {
             Name = "Legacy Ocean Trench";
-            SetMusic("Ocean Trench");
             Background = 0;
             AllowTeleport = true;
             FloorFillSight = true;
@@ -85,4 +84,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

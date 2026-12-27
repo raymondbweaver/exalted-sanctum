@@ -129,7 +129,8 @@ namespace wServer.realm.worlds
 
         private void Drill(int ms)
         {
-            drillMs += ms;
+            if (DrillDone) return;
+            drillMs = DrillClock(drill, drillMs, ms);
             double a = Math.Min(drillEnd, drillStart + DrillSpeed * drillMs / 1000.0);
             if (drill != null && drill.Owner == this && Math.Abs(DrillX - a) > 0.0001)
             {
@@ -248,4 +249,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

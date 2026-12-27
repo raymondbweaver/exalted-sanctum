@@ -170,6 +170,7 @@ client/Assets/StreamingAssets/Sheets/cursedLibraryCharsAvalon16x16Embed_.png
 client/Assets/StreamingAssets/Sheets/cursedLibraryObjects16x16Embed_.png
 client/Assets/StreamingAssets/Sheets/cursedLibraryObjects8x8Embed_.png
 client/Assets/StreamingAssets/Sheets/d1chars16x16rEmbed_.png
+client/Assets/StreamingAssets/Sheets/d1lofiObjBigEmbed_.png
 client/Assets/StreamingAssets/Sheets/d2LofiObjBigEmbedEmbed_.png
 client/Assets/StreamingAssets/Sheets/d2LofiObjEmbedBig16Embed_.png
 client/Assets/StreamingAssets/Sheets/d2LofiObjEmbedEmbed_.png
@@ -272,6 +273,7 @@ client/Assets/StreamingAssets/Sheets/hauntedHallowsChars8x8Embed_.png
 client/Assets/StreamingAssets/Sheets/hauntedHallowsObjects16x16Embed_.png
 client/Assets/StreamingAssets/Sheets/hauntedHallowsObjects32x32Embed_.png
 client/Assets/StreamingAssets/Sheets/hauntedHallowsObjects8x8Embed_.png
+client/Assets/StreamingAssets/Sheets/heroicOrbs16x16Embed_.png
 client/Assets/StreamingAssets/Sheets/highTechTerrorChars16x16Embed_.png
 client/Assets/StreamingAssets/Sheets/highTechTerrorChars8x8Embed_.png
 client/Assets/StreamingAssets/Sheets/highTechTerrorObjects16x16Embed_.png
@@ -322,6 +324,7 @@ client/Assets/StreamingAssets/Sheets/magicWoodsChars16x16Embed_.png
 client/Assets/StreamingAssets/Sheets/magicWoodsChars8x8Embed_.png
 client/Assets/StreamingAssets/Sheets/magicWoodsObjects16x16Embed_.png
 client/Assets/StreamingAssets/Sheets/magicWoodsObjects8x8Embed_.png
+client/Assets/StreamingAssets/Sheets/memoriesChars8x8Embed_.png
 client/Assets/StreamingAssets/Sheets/memoriesObjects8x8Embed_.png
 client/Assets/StreamingAssets/Sheets/moonlightVillageChars16x16Embed_.png
 client/Assets/StreamingAssets/Sheets/moonlightVillageChars32x32Embed_.png
@@ -719,6 +722,7 @@ client/Assets/StreamingAssets/UI/arrow_tell.png
 client/Assets/StreamingAssets/UI/attributes_stats_list.png
 client/Assets/StreamingAssets/UI/attributes_stats_list_dynamic.png
 client/Assets/StreamingAssets/UI/button_add_icon.png
+client/Assets/StreamingAssets/UI/button_arrow_on.png
 client/Assets/StreamingAssets/UI/button_buy.png
 client/Assets/StreamingAssets/UI/button_hover.png
 client/Assets/StreamingAssets/UI/button_primary.png
@@ -727,6 +731,7 @@ client/Assets/StreamingAssets/UI/button_refresh_icon.png
 client/Assets/StreamingAssets/UI/button_secondary.png
 client/Assets/StreamingAssets/UI/button_zoomIn.png
 client/Assets/StreamingAssets/UI/button_zoomOut.png
+client/Assets/StreamingAssets/UI/character_characterBack.png
 client/Assets/StreamingAssets/UI/character_classRank_star.png
 client/Assets/StreamingAssets/UI/circle.png
 client/Assets/StreamingAssets/UI/claim_gradient.png
@@ -749,6 +754,7 @@ client/Assets/StreamingAssets/UI/gui_container.png
 client/Assets/StreamingAssets/UI/gui_container_bottom.png
 client/Assets/StreamingAssets/UI/gui_container_equipment.png
 client/Assets/StreamingAssets/UI/gui_deco.png
+client/Assets/StreamingAssets/UI/gui_deco_custom.png
 client/Assets/StreamingAssets/UI/gui_equipment.png
 client/Assets/StreamingAssets/UI/gui_equipment_mask.png
 client/Assets/StreamingAssets/UI/gui_inventory.png
@@ -838,12 +844,14 @@ client/Assets/StreamingAssets/UI/material_legendary.png
 client/Assets/StreamingAssets/UI/material_mythical.png
 client/Assets/StreamingAssets/UI/material_rare.png
 client/Assets/StreamingAssets/UI/miniMapTile.png
+client/Assets/StreamingAssets/UI/miniMapTile_Gifts.png
 client/Assets/StreamingAssets/UI/miniMapTile_Player.png
 client/Assets/StreamingAssets/UI/miniMapTile_Portal.png
 client/Assets/StreamingAssets/UI/mission_headerBackground.png
 client/Assets/StreamingAssets/UI/mission_hud_claim.png
 client/Assets/StreamingAssets/UI/mission_hud_open.png
 client/Assets/StreamingAssets/UI/mouse_input.png
+client/Assets/StreamingAssets/UI/options_bindBar.png
 client/Assets/StreamingAssets/UI/options_field_02.png
 client/Assets/StreamingAssets/UI/options_field_02_center.png
 client/Assets/StreamingAssets/UI/options_field_02_left.png
@@ -1182,6 +1190,7 @@ server/db/data/exalt_cave_treasures_tiles_objects.xml
 server/db/data/exalt_chest_contents.xml
 server/db/data/exalt_cnidarian_reef_ground.xml
 server/db/data/exalt_cnidarian_reef_objects.xml
+server/db/data/exalt_court_of_oryx_objects.xml
 server/db/data/exalt_crawling_depths_ground.xml
 server/db/data/exalt_crawling_depths_objects.xml
 server/db/data/exalt_creeps.xml
@@ -1200,6 +1209,7 @@ server/db/data/exalt_deadwater_docks_ground.xml
 server/db/data/exalt_deadwater_docks_objects.xml
 server/db/data/exalt_deadwater_ground.xml
 server/db/data/exalt_deadwater_objects.xml
+server/db/data/exalt_dec17_objects.xml
 server/db/data/exalt_decoys.xml
 server/db/data/exalt_dungeon_credits.xml
 server/db/data/exalt_dungeon_mod_effects.xml
@@ -1212,6 +1222,7 @@ server/db/data/exalt_dust_items.xml
 server/db/data/exalt_emote_prices.xml
 server/db/data/exalt_emotes.xml
 server/db/data/exalt_enchant_slots.xml
+server/db/data/exalt_enchant_summons.xml
 server/db/data/exalt_enchant_tutorial.xml
 server/db/data/exalt_enchanter_objects.xml
 server/db/data/exalt_enchantments.xml
@@ -1249,6 +1260,7 @@ server/db/data/exalt_haunted_cemetery_shots_objects.xml
 server/db/data/exalt_helper_dialogs.xml
 server/db/data/exalt_hero_helper_objects.xml
 server/db/data/exalt_heroes_extra_objects.xml
+server/db/data/exalt_heroic_orbs.xml
 server/db/data/exalt_heroic_udl_enemies_objects.xml
 server/db/data/exalt_heroic_udl_ground.xml
 server/db/data/exalt_heroic_udl_objects.xml
@@ -1268,9 +1280,11 @@ server/db/data/exalt_infernal_abyss_ground.xml
 server/db/data/exalt_infernal_abyss_objects.xml
 server/db/data/exalt_inner_workings_ground.xml
 server/db/data/exalt_inner_workings_objects.xml
+server/db/data/exalt_interregnum_realm.xml
 server/db/data/exalt_item_extras.xml
 server/db/data/exalt_items_abilities.xml
 server/db/data/exalt_items_armor.xml
+server/db/data/exalt_items_b57.xml
 server/db/data/exalt_items_blueprints.xml
 server/db/data/exalt_items_consumables.xml
 server/db/data/exalt_items_cosmetics.xml
@@ -1294,6 +1308,7 @@ server/db/data/exalt_items_usables.xml
 server/db/data/exalt_items_wares.xml
 server/db/data/exalt_items_weapons.xml
 server/db/data/exalt_jack_frost_objects.xml
+server/db/data/exalt_janus_objects.xml
 server/db/data/exalt_jotunn_gear_objects.xml
 server/db/data/exalt_jotunn_ground.xml
 server/db/data/exalt_key_fairies.xml
@@ -1311,6 +1326,7 @@ server/db/data/exalt_loot_bag_boost.xml
 server/db/data/exalt_lost_halls_ground.xml
 server/db/data/exalt_lost_halls_keys_objects.xml
 server/db/data/exalt_lost_halls_objects.xml
+server/db/data/exalt_lost_lands_objects.xml
 server/db/data/exalt_mad_lab_objects.xml
 server/db/data/exalt_magicwoods_fountain_objects.xml
 server/db/data/exalt_magicwoods_ground.xml
@@ -1429,6 +1445,8 @@ server/db/data/exalt_secluded_thicket_objects.xml
 server/db/data/exalt_set_projectiles.xml
 server/db/data/exalt_shaitan_ground.xml
 server/db/data/exalt_shaitan_objects.xml
+server/db/data/exalt_shatters_bosses_objects.xml
+server/db/data/exalt_shatters_king_objects.xml
 server/db/data/exalt_shatters_rework_bridge_objects.xml
 server/db/data/exalt_shatters_rework_bullets_objects.xml
 server/db/data/exalt_shatters_rework_ground.xml
@@ -1479,6 +1497,7 @@ server/db/data/exalt_wardrobe.xml
 server/db/data/exalt_wetlands_ground.xml
 server/db/data/exalt_wetlands_objects.xml
 server/db/data/exalt_winter_events_objects.xml
+server/db/data/exalt_winter_looks.xml
 server/db/data/exalt_winter_nexus_ground.xml
 server/db/data/exalt_winter_nexus_objects.xml
 server/db/data/exalt_winter_realm_ground.xml
@@ -1507,6 +1526,7 @@ client/Assets/StreamingAssets/Data/exalt_cave_treasures_tiles_objects.xml
 client/Assets/StreamingAssets/Data/exalt_chest_contents.xml
 client/Assets/StreamingAssets/Data/exalt_cnidarian_reef_ground.xml
 client/Assets/StreamingAssets/Data/exalt_cnidarian_reef_objects.xml
+client/Assets/StreamingAssets/Data/exalt_court_of_oryx_objects.xml
 client/Assets/StreamingAssets/Data/exalt_crawling_depths_ground.xml
 client/Assets/StreamingAssets/Data/exalt_crawling_depths_objects.xml
 client/Assets/StreamingAssets/Data/exalt_creeps.xml
@@ -1525,6 +1545,7 @@ client/Assets/StreamingAssets/Data/exalt_deadwater_docks_ground.xml
 client/Assets/StreamingAssets/Data/exalt_deadwater_docks_objects.xml
 client/Assets/StreamingAssets/Data/exalt_deadwater_ground.xml
 client/Assets/StreamingAssets/Data/exalt_deadwater_objects.xml
+client/Assets/StreamingAssets/Data/exalt_dec17_objects.xml
 client/Assets/StreamingAssets/Data/exalt_decoys.xml
 client/Assets/StreamingAssets/Data/exalt_dungeon_credits.xml
 client/Assets/StreamingAssets/Data/exalt_dungeon_mod_effects.xml
@@ -1537,6 +1558,7 @@ client/Assets/StreamingAssets/Data/exalt_dust_items.xml
 client/Assets/StreamingAssets/Data/exalt_emote_prices.xml
 client/Assets/StreamingAssets/Data/exalt_emotes.xml
 client/Assets/StreamingAssets/Data/exalt_enchant_slots.xml
+client/Assets/StreamingAssets/Data/exalt_enchant_summons.xml
 client/Assets/StreamingAssets/Data/exalt_enchant_tutorial.xml
 client/Assets/StreamingAssets/Data/exalt_enchanter_objects.xml
 client/Assets/StreamingAssets/Data/exalt_enchantments.xml
@@ -1574,6 +1596,7 @@ client/Assets/StreamingAssets/Data/exalt_haunted_cemetery_shots_objects.xml
 client/Assets/StreamingAssets/Data/exalt_helper_dialogs.xml
 client/Assets/StreamingAssets/Data/exalt_hero_helper_objects.xml
 client/Assets/StreamingAssets/Data/exalt_heroes_extra_objects.xml
+client/Assets/StreamingAssets/Data/exalt_heroic_orbs.xml
 client/Assets/StreamingAssets/Data/exalt_heroic_udl_enemies_objects.xml
 client/Assets/StreamingAssets/Data/exalt_heroic_udl_ground.xml
 client/Assets/StreamingAssets/Data/exalt_heroic_udl_objects.xml
@@ -1593,9 +1616,11 @@ client/Assets/StreamingAssets/Data/exalt_infernal_abyss_ground.xml
 client/Assets/StreamingAssets/Data/exalt_infernal_abyss_objects.xml
 client/Assets/StreamingAssets/Data/exalt_inner_workings_ground.xml
 client/Assets/StreamingAssets/Data/exalt_inner_workings_objects.xml
+client/Assets/StreamingAssets/Data/exalt_interregnum_realm.xml
 client/Assets/StreamingAssets/Data/exalt_item_extras.xml
 client/Assets/StreamingAssets/Data/exalt_items_abilities.xml
 client/Assets/StreamingAssets/Data/exalt_items_armor.xml
+client/Assets/StreamingAssets/Data/exalt_items_b57.xml
 client/Assets/StreamingAssets/Data/exalt_items_blueprints.xml
 client/Assets/StreamingAssets/Data/exalt_items_consumables.xml
 client/Assets/StreamingAssets/Data/exalt_items_cosmetics.xml
@@ -1619,6 +1644,7 @@ client/Assets/StreamingAssets/Data/exalt_items_usables.xml
 client/Assets/StreamingAssets/Data/exalt_items_wares.xml
 client/Assets/StreamingAssets/Data/exalt_items_weapons.xml
 client/Assets/StreamingAssets/Data/exalt_jack_frost_objects.xml
+client/Assets/StreamingAssets/Data/exalt_janus_objects.xml
 client/Assets/StreamingAssets/Data/exalt_jotunn_gear_objects.xml
 client/Assets/StreamingAssets/Data/exalt_jotunn_ground.xml
 client/Assets/StreamingAssets/Data/exalt_key_fairies.xml
@@ -1636,6 +1662,7 @@ client/Assets/StreamingAssets/Data/exalt_loot_bag_boost.xml
 client/Assets/StreamingAssets/Data/exalt_lost_halls_ground.xml
 client/Assets/StreamingAssets/Data/exalt_lost_halls_keys_objects.xml
 client/Assets/StreamingAssets/Data/exalt_lost_halls_objects.xml
+client/Assets/StreamingAssets/Data/exalt_lost_lands_objects.xml
 client/Assets/StreamingAssets/Data/exalt_mad_lab_objects.xml
 client/Assets/StreamingAssets/Data/exalt_magicwoods_fountain_objects.xml
 client/Assets/StreamingAssets/Data/exalt_magicwoods_ground.xml
@@ -1754,6 +1781,8 @@ client/Assets/StreamingAssets/Data/exalt_secluded_thicket_objects.xml
 client/Assets/StreamingAssets/Data/exalt_set_projectiles.xml
 client/Assets/StreamingAssets/Data/exalt_shaitan_ground.xml
 client/Assets/StreamingAssets/Data/exalt_shaitan_objects.xml
+client/Assets/StreamingAssets/Data/exalt_shatters_bosses_objects.xml
+client/Assets/StreamingAssets/Data/exalt_shatters_king_objects.xml
 client/Assets/StreamingAssets/Data/exalt_shatters_rework_bridge_objects.xml
 client/Assets/StreamingAssets/Data/exalt_shatters_rework_bullets_objects.xml
 client/Assets/StreamingAssets/Data/exalt_shatters_rework_ground.xml
@@ -1804,6 +1833,7 @@ client/Assets/StreamingAssets/Data/exalt_wardrobe.xml
 client/Assets/StreamingAssets/Data/exalt_wetlands_ground.xml
 client/Assets/StreamingAssets/Data/exalt_wetlands_objects.xml
 client/Assets/StreamingAssets/Data/exalt_winter_events_objects.xml
+client/Assets/StreamingAssets/Data/exalt_winter_looks.xml
 client/Assets/StreamingAssets/Data/exalt_winter_nexus_ground.xml
 client/Assets/StreamingAssets/Data/exalt_winter_nexus_objects.xml
 client/Assets/StreamingAssets/Data/exalt_winter_realm_ground.xml

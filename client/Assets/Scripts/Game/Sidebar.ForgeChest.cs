@@ -59,24 +59,9 @@ namespace ExaltedSanctum.Game
         private void DrawForgeUpgradePopup(Vector2 mouse, Event e)
         {
             var p = UpgradePopup;
-            HudArt.Sliced(new Rect(p.x + 2f, p.y + 2f, p.width - 4f, 42f), "popup_back_top");
-            HudArt.Sliced(new Rect(p.x, p.y + 43f, p.width, p.height - 43f), "popup_back_bottom");
-            HudArt.Text(new Rect(p.x, p.y + 8f, p.width, 32f), "Upgrade Storage", 32f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain, 20f);
-            HudArt.Text(new Rect(p.x + 20f, p.y + 100f, p.width - 40f, 40f), "Upgrade your Material Storage to store more items", 18f, new Color32(0xCC, 0xCC, 0xCC, 255), TextAnchor.MiddleCenter, HudArt.Look.Plain, 12f);
-            var row = new Rect(p.x + 20f, p.y + p.height / 2f + 9.2f - 16f + 40f, p.width - 40f, 32f);
-            HudArt.Sliced(row, "attributes_stats_list");
             int now = forgeChestItems.Length, after = Mathf.Min(data.ForgeSettings.ChestSlotsMax, now + data.ForgeSettings.ChestUpgradeSlots);
-            HudArt.Text(new Rect(row.center.x - 12f - 90f, row.y + 3f, 90f, 25f), now.ToString(), 24f, new Color32(0xB4, 0xB4, 0xB4, 255), TextAnchor.MiddleRight, HudArt.Look.Plain);
-            HudArt.Text(new Rect(row.center.x - 6f, row.y + 13f, 12f, 6f), ">", 16f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
-            HudArt.Text(new Rect(row.center.x + 12f, row.y + 3f, 90f, 25f), after.ToString(), 20f, new Color32(0x80, 0xFF, 0x00, 255), TextAnchor.MiddleLeft, HudArt.Look.Plain);
-
-            var buy = new Rect(p.center.x - 60f, p.yMax - 35f - 16f, 120f, 32f);
-            HudArt.Sliced(buy, "button_buy", buy.Contains(mouse) ? new Color(0.85f, 0.85f, 0.85f) : Color.white);
-            HudArt.Text(new Rect(buy.x - 10f, buy.y, buy.width, buy.height), forgeChestCost.ToString(), 18f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
-            HudArt.Draw(new Rect(buy.center.x + 14f, buy.y + 4f, 24f, 24f), "gold_icon");
-            var close = new Rect(p.xMax - 22f - 14f, p.y + 22f - 15f, 27.33f, 30f);
-            HudArt.Sliced(close, "button_red");
-            HudArt.Text(close, "X", 18f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
+            Rect buy, close;
+            DrawAddStorage(p, "Upgrade Storage", "Upgrade your Material Storage to store more items", now, after, forgeChestCost, false, mouse, out buy, out close);
 
             if (e.type != EventType.MouseDown || e.button != 0 || !p.Contains(mouse)) return;
             if (buy.Contains(mouse)) { host.Send(new BuyPacket { ObjectId = forgeChestId }); forgeUpgradeOpen = false; AudioManager.Play("button_click"); }
@@ -228,4 +213,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -18,7 +18,7 @@ namespace wServer.realm.commands
             var words = (args ?? "").Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             int seed;
             if (words.Length > 0 && int.TryParse(words[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out seed)) pen.LayoutSeed = seed;
-            if (words.Length > 1) pen.LayoutSide = words[1] == "side" ? true : words[1] == "top" ? (bool?)false : null;
+            if (words.Length > 1) pen.LayoutSlot = SpecPenLayout.SlotNamed(words[1]);
             var world = player.Manager.AddWorld(pen);
             player.SendInfo("SPECPENLAYOUT " + pen.Layout);
             CastleCommand.Go(player, world);
@@ -42,6 +42,9 @@ namespace wServer.realm.commands
             var sw = pen.Enemies.Values.Where(pen.IsDoorSwitch)
                 .OrderBy(e => (e.X - player.X) * (e.X - player.X) + (e.Y - player.Y) * (e.Y - player.Y)).FirstOrDefault();
             if (arg == "hurt" && sw != null) sw.HP = 1;
+            if (arg == "hard") pen.SetHard();
+            int limit;
+            if (arg.StartsWith("limit ", StringComparison.Ordinal) && int.TryParse(arg.Substring(6), NumberStyles.Integer, CultureInfo.InvariantCulture, out limit)) pen.ShortLimit = limit;
             if (arg == "killboss") pen.KillBoss();
             var cell = pen.Enemies.Values.Where(e => e.ObjectDesc?.ObjectId == logic.behaviors.SpecPenCells.SwitchId)
                 .OrderBy(e => (e.X - player.X) * (e.X - player.X) + (e.Y - player.Y) * (e.Y - player.Y)).FirstOrDefault();
@@ -56,6 +59,7 @@ namespace wServer.realm.commands
             if (arg == "dig")
                 foreach (var g in pen.Enemies.Values.Where(e => e.ObjectDesc != null && logic.behaviors.SpecPenGraves.IsGrave(e.ObjectDesc.ObjectId, false)).ToList())
                     g.Death(time);
+            if (arg == "tutorial") pen.PylonAccepted(true);
             if (arg == "pylons")
             {
                 for (int i = logic.behaviors.SpecPenTorture.Points(pen); i < logic.behaviors.SpecPenTorture.Required; i++)
@@ -65,13 +69,13 @@ namespace wServer.realm.commands
             }
             var c = CultureInfo.InvariantCulture;
             var b = new StringBuilder("SPECPEN");
-            b.AppendFormat(c, " layout={0}", pen.Layout == null ? "none" : (pen.Layout.BossSide ? "side:" : "top:") + string.Join("", pen.Layout.Inner));
+            b.AppendFormat(c, " layout={0}", pen.Layout == null ? "none" : pen.Layout.BossName + ":" + string.Join("", pen.Layout.Inner));
             if (arg.StartsWith("layouts ", StringComparison.Ordinal) && pen.CapturedEast != null) b.Append(Layouts(pen, int.Parse(arg.Substring(8).Trim(), c)));
             if (arg.StartsWith("render ", StringComparison.Ordinal) && pen.CapturedEast != null)
             {
                 var w = arg.Substring(7).Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
                 var l = w[0] == "first" ? SpecPenLayout.FirstRun() : SpecPenLayout.Draw(int.Parse(w[0], c), pen.CapturedEast, SpectralPenitentiary.Branches[1].Spots, player.Manager.GameData,
-                    w.Length > 1 ? w[1] == "side" : (bool?)null);
+                    w.Length > 1 ? SpecPenLayout.SlotNamed(w[1]) : null);
                 log4net.LogManager.GetLogger(typeof(SpecPenInfoCommand)).Info("SPECPEN RENDER " + l + "\n" + l.Render(pen.CapturedEast, player.Manager.GameData));
                 b.Append(" rendered=" + l.ToString().Replace(' ', '/'));
             }
@@ -81,6 +85,11 @@ namespace wServer.realm.commands
                 pen.Boss == null ? "none" : pen.Boss.Owner == pen ? pen.Boss.X.ToString("0.0", c) + "," + pen.Boss.Y.ToString("0.0", c) : "dead",
                 pen.OfficeOpen ? 1 : 0);
             b.AppendFormat(c, " npcstate={0} welcome={1}", pen.NpcNow, pen.InWelcome ? 1 : 0);
+            b.AppendFormat(c, " hard={0} scolded={1} limitleft={2} hardbranches={3} bossmax={4}", pen.Hard ? 1 : 0, pen.Scolded ? 1 : 0, pen.LimitLeft,
+                pen.HardBranches, pen.Boss is Enemy && pen.Boss.Owner == pen ? ((Enemy)pen.Boss).MaxHP : 0);
+            b.AppendFormat(c, " limits={0},{1},{2},{3} hardhp={4}", SpectralPenitentiary.LimitMs(SpectralPenitentiary.Branch.West, 1),
+                SpectralPenitentiary.LimitMs(SpectralPenitentiary.Branch.East, 1), SpectralPenitentiary.LimitMs(SpectralPenitentiary.Branch.South, 1),
+                SpectralPenitentiary.LimitMs(SpectralPenitentiary.Branch.East, 23), logic.behaviors.SpecPenHealth.HardHp(150000, 24));
             b.AppendFormat(c, " hpscale={0},{1}", logic.behaviors.SpecPenHealth.MinionHp(10000, 24), logic.BehaviorMath.ScaledMaxHp(10000, 0.5, 23));
             b.AppendFormat(c, " npclook={0} tplook={1} fill={2}", pen.NpcLook, pen.TpLook, pen.FloorFillSight ? 1 : 0);
             b.AppendFormat(c, " points={0} bar={1}/{2}", logic.behaviors.SpecPenTorture.Points(pen), logic.behaviors.SpecPenTortureBar.MaxOf(pen),
@@ -117,7 +126,8 @@ namespace wServer.realm.commands
         {
             var dat = pen.Manager.GameData;
             var spots = SpectralPenitentiary.Branches[1].Spots;
-            int walk = 0, arrival = 0, arena = 0, side = 0, perm = 0;
+            int walk = 0, arrival = 0, arena = 0, perm = 0;
+            var slots = new int[SpecPenLayout.BossSlots.Length];
             string fail = "-";
             for (int seed = 1; seed <= n; seed++)
             {
@@ -126,14 +136,14 @@ namespace wServer.realm.commands
                 if (why == null) walk++; else if (fail == "-") fail = seed + ":" + why.Replace(' ', '_');
                 var g = l.Apply(pen.CapturedEast, dat);
                 if (SpecPenLayout.ArrivalKept(pen.CapturedEast, g)) arrival++;
-                if (SpecPenLayout.Arenas(g, dat) == 1) arena++;
-                if (l.BossSide) side++;
+                if (l.OneArena(g, dat)) arena++;
+                slots[l.BossSlot]++;
                 if (l.Allowed) perm++;
             }
             Func<SpecPenLayout, int> ok = l => l.Allowed && l.Check(pen.CapturedEast, spots, dat) == null &&
-                SpecPenLayout.Arenas(l.Apply(pen.CapturedEast, dat), dat) == 1 ? 1 : 0;
-            return string.Format(CultureInfo.InvariantCulture, " layouts={0} walkable={1} arrival={2} arena={3} allowed={4} side={5} first={6} second={7} fail={8}",
-                n, walk, arrival, arena, perm, side, ok(SpecPenLayout.FirstRun()), ok(SpecPenLayout.SecondRun()), fail);
+                l.OneArena(l.Apply(pen.CapturedEast, dat), dat) ? 1 : 0;
+            return string.Format(CultureInfo.InvariantCulture, " layouts={0} walkable={1} arrival={2} arena={3} allowed={4} slots={5} first={6} second={7} fail={8}",
+                n, walk, arrival, arena, perm, string.Join(",", slots), ok(SpecPenLayout.FirstRun()), ok(SpecPenLayout.SecondRun()), fail);
         }
 
         private static string Where(World w, string name)
@@ -141,6 +151,22 @@ namespace wServer.realm.commands
             var e = w.StaticObjects.Values.Cast<Entity>().Concat(w.Enemies.Values)
                 .FirstOrDefault(i => i.ObjectDesc != null && i.ObjectDesc.ObjectId == name);
             return e == null ? "none" : e.X.ToString("0.0", CultureInfo.InvariantCulture) + "," + e.Y.ToString("0.0", CultureInfo.InvariantCulture);
+        }
+    }
+
+    internal class SpecPenHardCommand : Command
+    {
+        public SpecPenHardCommand() : base("specpenhard", 7) { }
+
+        protected override bool Process(Player player, RealmTime time, string args)
+        {
+            var boss = player.Owner?.Enemies.Values.Where(e => e.ObjectDesc != null && (e.ObjectDesc.ObjectId == "SpecPen Overseer Oculon" ||
+                    e.ObjectDesc.ObjectId == SpectralPenitentiary.Murcian || SpectralPenitentiary.Branches.Any(b => b.Boss == e.ObjectDesc.ObjectId)))
+                .OrderBy(e => (e.X - player.X) * (e.X - player.X) + (e.Y - player.Y) * (e.Y - player.Y)).FirstOrDefault();
+            if (boss == null) { player.SendError("specpenhard: no overseer or Murcian here"); return false; }
+            logic.behaviors.SpecPenHard.Mark(boss);
+            player.SendInfo("specpenhard: " + boss.ObjectDesc.ObjectId);
+            return true;
         }
     }
 
@@ -182,4 +208,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

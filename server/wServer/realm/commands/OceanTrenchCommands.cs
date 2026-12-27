@@ -33,9 +33,9 @@ namespace wServer.realm.commands
             }
             var s = trench.Layout;
             var b = new StringBuilder("TRENCH");
-            b.AppendFormat(" rooms={0} hallways={1} route={2} side={3} spawn={4},{5} boss={6},{7} vents={8} barriers={9} enemies={10} ending={11}",
+            b.AppendFormat(" rooms={0} hallways={1} route={2} side={3} spawn={4},{5} boss={6},{7} vents={8} barriers={9} enemies={10} ending={11} dying={12}",
                 s.Rooms, s.Hallways, s.RouteRooms, s.SideRooms, s.SpawnX, s.SpawnY, s.BossX, s.BossY, trench.Vents, s.Barriers, s.Enemies,
-                trench.Ending);
+                trench.Ending, OceanTrench.AlexandersLegacy(trench).ToString(System.Globalization.CultureInfo.InvariantCulture));
             var vent = trench.NearestVent(s.SpawnX + 0.5f, s.SpawnY + 0.5f);
             b.AppendFormat(" dry={0},{1} vent={2},{3}", s.DryX, s.DryY, vent == null ? -1 : (int) vent.X, vent == null ? -1 : (int) vent.Y);
             b.Append(" pieces=" + string.Join(";", s.Pieces));
@@ -105,4 +105,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

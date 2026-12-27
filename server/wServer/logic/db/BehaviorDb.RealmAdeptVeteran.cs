@@ -1040,8 +1040,7 @@ namespace wServer.logic
                     new SpawnOnDeath("Haunted Cemetery Portal", PortalHero),
                     new State("Idle",
                         new Prioritize(new StayCloseToSpawn(0.2, 2), new Wander(0.317)),
-                        new PlayerWithinTransition(5, "Fight"),
-                        new HpLessTransition(1, "Fight")
+                        new PlayerWithinTransition(5, "Fight")
                         ),
                     new State("Rest",
                         new Prioritize(new StayCloseToSpawn(0, 1), new Wander(0)),
@@ -1255,9 +1254,7 @@ namespace wServer.logic
                     new Shoot(17, 5, 72, 0, fixedAngle: -8, coolDown: 800),
                     new Shoot(17, 5, 72, 0, fixedAngle: 0, coolDown: 800),
                     new Shoot(17, 5, 72, 0, fixedAngle: 8, coolDown: 800),
-                    new Shoot(6.5, 5, 12, 1, coolDown: 3420),
-                    new Shoot(6.5, 5, 12, 1, angleOffset: 120, coolDown: 3420),
-                    new Shoot(6.5, 5, 12, 1, angleOffset: -120, coolDown: 3420)
+                    new ShootVolleys(6.5, new[] { V(1, 5, 12), V(1, 5, 12, 120), V(1, 5, 12, -120) }, 3420, beat: true)
                     ),
                 VeteranLoot("Evolutionary Records", "Potion of Dexterity", "Potion of Mana")
             )
@@ -1419,9 +1416,9 @@ namespace wServer.logic
                         new TimedTransition(1300, "Fans")
                         ),
                     new State("Fans",
-                        new Shoot(11, 5, 9, 2, coolDownOffset: 1120, coolDown: 99999),
-                        new Shoot(11, 5, 9, 2, coolDownOffset: 2130, coolDown: 99999),
-                        new Shoot(11, 5, 9, 2, coolDownOffset: 3140, coolDown: 99999),
+                        new ShootVolleys(11, new[] { V(2, 5, 9) }, 99999, 1120, CaptureAim.LeadMs),
+                        new ShootVolleys(11, new[] { V(2, 5, 9) }, 99999, 2130, CaptureAim.LeadMs),
+                        new ShootVolleys(11, new[] { V(2, 5, 9) }, 99999, 3140, CaptureAim.LeadMs),
                         new TimedTransition(4350, "Spin")
                         )
                     ),
@@ -1631,7 +1628,7 @@ namespace wServer.logic
                     new SpawnOnDeath("Ice Citadel Portal", PortalHero),
                     KeepAway(0.137, 6, 0.137),
                     new ShootTurning(50, 9, 40, 0, randomEach: true, coolDown: 1400),
-                    new ThrowBomb(6, 4.5, 230, 1400, 0x768, 0xFF0000, 2000)
+                    new ThrowBomb(6, 4.5, 230, 1400, 0x768, 0xFF0000, 2000, keepBeat: true)
                     ),
                 VeteranLoot("Runes of Knowledge", "Potion of Defense", "Potion of Mana")
             )
@@ -1757,4 +1754,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

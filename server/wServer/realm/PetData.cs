@@ -220,6 +220,12 @@ namespace wServer.realm
             return shape == "Rare" && basic.Count > 0 ? basic : forms;
         }
 
+        public bool IsAttack(ushort ability)
+        {
+            Behavior b;
+            return Behaviors.TryGetValue(ability, out b) && b.Base == "PetShoot";
+        }
+
         public List<string> HatchableFamilies(int rarity)
         {
             return Forms.Values.Select(f => f.Family).Where(f => f != "" && f != "Restricted").Distinct()
@@ -242,4 +248,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

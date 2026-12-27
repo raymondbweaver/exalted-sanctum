@@ -23,20 +23,13 @@ namespace ExaltedSanctum.Game
         private sealed partial class QuestBar { public int Id; public float LastInRange = float.NegativeInfinity; public string Text; public int TextHp, TextMax; }
         private readonly List<QuestBar> questBars = new List<QuestBar>();
 
-        public void AddQuest(int id)
+        public void SetQuest(int id, params int[] bars)
         {
             QuestObjectId = id;
-            if (id <= 0) { questBars.Clear(); return; }
-            foreach (var q in questBars) if (q.Id == id) return;
-            if (questBars.Count >= MaxQuest) questBars.RemoveAt(0);
-            questBars.Add(new QuestBar { Id = id });
-        }
-        public void SetQuest(int id, int[] bars)
-        {
-            QuestObjectId = id;
-            questBars.RemoveAll(q => Array.IndexOf(bars, q.Id) < 0);
+            var old = questBars.ToArray();
+            questBars.Clear();
             foreach (int b in bars)
-                if (questBars.Count < MaxQuest && b > 0 && !questBars.Exists(q => q.Id == b)) questBars.Add(new QuestBar { Id = b });
+                if (questBars.Count < MaxQuest && b > 0 && !questBars.Exists(q => q.Id == b)) questBars.Add(Array.Find(old, q => q.Id == b) ?? new QuestBar { Id = b });
         }
         public void ClearQuests() { QuestObjectId = -1; questBars.Clear(); }
         public bool IsQuest(int id) { if (id <= 0) return false; if (id == QuestObjectId) return true; foreach (var q in questBars) if (q.Id == id) return true; return false; }
@@ -156,7 +149,7 @@ namespace ExaltedSanctum.Game
             float y = 64f;
             bool castle = CastleState(mapName, realm);
             if (Event.current.type == EventType.Repaint) CastleLineShown = "";
-            bool journey = HasJourney(me, levelNow), lines = (realm || castle) && !logClosed;
+            bool journey = HasJourney(me, mapName, levelNow), lines = (realm || castle) && !logClosed;
             if (lines && castle)
             {
                 y = DrawCastleLines(y);
@@ -263,24 +256,30 @@ namespace ExaltedSanctum.Game
 
         private static readonly Color32 QuestMarkerRed = new Color32(0xDB, 0x27, 0x00, 161);
 
-        public void DrawQuestMarker(Camera cam, WorldObject quest)
+        internal static Vector2 QuestTip(Vector2 dir, float viewW, float viewH)
         {
-            if (quest == null || cam == null) return;
+            return new Vector2(viewW / 2f, viewH / 2f) + dir * Mathf.Min(260f, Mathf.Min(viewW, viewH) / 2f);
+        }
+
+        internal static Vector2 QuestIconCentre(Vector2 tip, Vector2 dir)
+        {
+            return tip - dir * (20f + 18f / Mathf.Max(Mathf.Abs(dir.x), Mathf.Abs(dir.y)));
+        }
+
+        public void DrawQuestMarker(Camera cam, WorldObject quest, WorldObject me)
+        {
+            if (quest == null || cam == null || me == null) return;
             float k = Sidebar.Scale;
             float gameW = UnityEngine.Screen.width - Sidebar.PixelWidth, H = UnityEngine.Screen.height;
             var sp = DrunkBlur.Project(cam, WorldView.ToWorld(quest.Position) + WorldView.Up * (WorldView.SpriteHeight(quest) * 0.5f));
-            var target = new Vector2(sp.x, H - sp.y);
-            var centre = new Vector2(gameW / 2f, H / 2f);
-            float margin = 34f * k, half = 18f * k;
-            var pos = target;
-            bool outside = pos.x < margin || pos.x > gameW - margin || pos.y < margin + 40f * k || pos.y > H - margin;
-            if (!outside) return;
-            pos.x = Mathf.Clamp(pos.x, margin, gameW - margin);
-            pos.y = Mathf.Clamp(pos.y, margin + 40f * k, H - margin);
-            if (pos.x < 262f * k + half && pos.y < 100f * k + half)
-            {
-                if (100f * k + half - pos.y < 262f * k + half - pos.x) pos.y = 100f * k + half; else pos.x = 262f * k + half;
-            }
+            if (sp.x >= 0f && sp.x <= gameW && sp.y >= 0f && sp.y <= H) return;
+            Vector2 from = DrunkBlur.Project(cam, WorldView.ToWorld(me.Position)), to = DrunkBlur.Project(cam, WorldView.ToWorld(quest.Position));
+            var dir = new Vector2(to.x - from.x, from.y - to.y);
+            if (dir.sqrMagnitude < 1f) return;
+            dir.Normalize();
+            float half = 18f * k;
+            var end = QuestTip(dir, gameW / k, H / k);
+            var pos = QuestIconCentre(end, dir) * k;
             var box = new Rect(pos.x - half, pos.y - half, half * 2f, half * 2f);
             AtlasSlicedScaled(new Rect(box.x - k, box.y - k, box.width + 2f * k, box.height + 2f * k), "quests_border", QuestMarkerRed, k);
             if (Options.Bool("questPortraits", true))
@@ -290,8 +289,7 @@ namespace ExaltedSanctum.Game
                 GUI.color = oldPortrait;
             }
 
-            var dir = (target - centre); if (dir.sqrMagnitude < 1f) dir = Vector2.up * -1f; dir.Normalize();
-            var tip = pos + dir * (half + 1f * k + 4f * k + 7.5f * k);
+            var tip = (end - dir * 7.5f) * k;
             var oldColor = GUI.color; GUI.color = new Color(QuestMarkerRed.r / 255f, QuestMarkerRed.g / 255f, QuestMarkerRed.b / 255f, 0.77f);
             GuiBatch.DrawTextureRotated(new Rect(tip.x - 11f * k, tip.y - 7.5f * k, 22f * k, 15f * k), Triangle(), Mathf.Atan2(dir.x, -dir.y) * Mathf.Rad2Deg, tip);
             GUI.color = oldColor;
@@ -354,4 +352,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

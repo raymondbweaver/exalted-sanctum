@@ -31,6 +31,8 @@ namespace ExaltedSanctum.Game
             new Step { Part = 2, Key = "Kitchen_Journal", Text = "These features |and many more are explained|in the Journal.", Radius = 4f, First = Target.Journal, Second = Target.JournalClick },
         };
 
+        public const float MaxRadius = 4f;
+
         public const float HeadIn = 0.2f, TailFrom = 0.2f, TailIn = 0.7f, HighlightAt = 0.7f, PlayEnd = 3.5f;
         public const float SecondAfter = 1.0f;
 
@@ -53,7 +55,7 @@ namespace ExaltedSanctum.Game
                 var names = Steps[i].Objects;
                 if (names == null) continue;
                 foreach (var n in names)
-                    if (n.EndsWith(" ") ? id.StartsWith(n, System.StringComparison.Ordinal) : id == n) return i;
+                    if (n[n.Length - 1] == ' ' ? id.StartsWith(n, System.StringComparison.Ordinal) : id == n) return i;
             }
             return -1;
         }
@@ -66,6 +68,7 @@ namespace ExaltedSanctum.Game
         public void Inside(int step) { if (step >= 0 && Steps[step].Part > DoneStage) insideNow[step] = true; }
 
         public int DoneStage;
+        public bool AllDone { get { return DoneStage >= 2; } }
 
         public void EndFrame(float now)
         {
@@ -106,4 +109,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

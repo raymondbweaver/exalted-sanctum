@@ -30,6 +30,8 @@ namespace wServer.realm
             { "Santa Workshop", 0 },
             { "Sulfurous Wetlands", 6000 },
             { "Legacy Ocean Trench", 5000 },
+            { "Advanced Kogbold Steamworks", 9000 },
+            { "Court of Oryx", 3500 },
             { "Belladonna's Garden", 5500 },
             { "Forest Maze", 1000 }, { "Sprite World", 2500 }, { "Glowing Portal", 2500 }, { "Cave of A Thousand Treasures", 2500 },
             { "Undead Lair", 3500 }, { "Candyland Hunting Grounds", 3500 }, { "Candyland", 3500 }, { "Manor of the Immortals", 4000 },
@@ -85,4 +87,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

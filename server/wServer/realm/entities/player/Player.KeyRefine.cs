@@ -38,7 +38,7 @@ namespace wServer.realm.entities
             var item = Inventory[slot];
             var rolls = Manager.GameData.ModRolls;
             string dungeon = KeyDungeon(item);
-            if (dungeon == null || !rolls.CanRefine(dungeon)) { KeyRefused(objectId, slot, itemType, "This key cannot be refined."); return; }
+            if (dungeon == null || !rolls.CanRefine(dungeon)) { KeyRefused(objectId, slot, itemType, "This key is not available for refining"); return; }
 
             string grade;
             List<string> ids;
@@ -98,4 +98,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

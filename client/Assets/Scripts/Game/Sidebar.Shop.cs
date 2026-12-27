@@ -45,20 +45,20 @@ namespace ExaltedSanctum.Game
         public Action OpenGold;
 
         internal bool ShopOpen { get { return shopOpen; } }
-        internal bool ShopTyping { get { return shopOpen; } }
+        internal bool ShopTyping { get { return shopOpen || ShopGiftWaiting; } }
 
         public void OpenShop(string tab = "Deals")
         {
             shopOpen = true;
             shopTab = tab;
             shopScroll = 0f;
-            shopDetails = shopConfirm = shopOpening = null;
+            shopDetails = shopConfirm = shopOpening = shopGift = null;
             shopDoneTitle = null;
             shopSending = shopOrderOpen = false;
             host.Send(new ShopRequestPacket { Kind = ShopRules.Open });
         }
 
-        private void CloseShop() { shopOpen = false; shopDetails = shopConfirm = shopOpening = null; shopDoneTitle = null; shopSending = false; }
+        private void CloseShop() { shopOpen = false; shopDetails = shopConfirm = shopOpening = shopGift = null; shopDoneTitle = null; shopSending = false; }
 
         public void OnShopResult(ShopResultPacket p)
         {
@@ -71,6 +71,7 @@ namespace ExaltedSanctum.Game
                 if (!p.Success) AudioManager.Play("error");
                 return;
             }
+            if (p.Kind == ShopRules.Gift || p.Kind == ShopRules.Received) { OnShopGift(p); return; }
             if (p.Kind != ShopRules.Buy) return;
             var offer = data.Shop.Find(p.Offer);
             bool waited = shopSending;
@@ -93,6 +94,18 @@ namespace ExaltedSanctum.Game
 
         public void DrawShop(WorldObject me)
         {
+            if (me != null && ShopGiftWaiting)
+            {
+                var over = Event.current;
+                if (over.type == EventType.Repaint && shopOpen) DrawShopWindows(me);
+                DrawShopReceived(me);
+                return;
+            }
+            DrawShopWindows(me);
+        }
+
+        private void DrawShopWindows(WorldObject me)
+        {
             if (!shopOpen) return;
             if (me == null) { CloseShop(); return; }
             var e = Event.current;
@@ -104,6 +117,7 @@ namespace ExaltedSanctum.Game
                 if (shopOpening != null) shopOpening = null;
                 else if (shopDoneTitle != null) shopDoneTitle = null;
                 else if (shopConfirm != null) { if (!shopSending) shopConfirm = null; }
+                else if (shopGift != null) { if (!shopSending) shopGift = null; }
                 else if (shopDetails != null) shopDetails = null;
                 else if (shopOrderOpen) shopOrderOpen = false;
                 else CloseShop();
@@ -111,7 +125,7 @@ namespace ExaltedSanctum.Game
                 GUI.matrix = saved;
                 return;
             }
-            bool popup = shopOpening != null || shopDoneTitle != null || shopConfirm != null || shopDetails != null;
+            bool popup = shopOpening != null || shopDoneTitle != null || shopConfirm != null || shopGift != null || shopDetails != null;
             EventType held = EventType.Ignore;
             if (popup && (e.isMouse || e.type == EventType.ScrollWheel)) { held = e.type; e.type = EventType.Ignore; }
             shopHover = null;
@@ -129,6 +143,7 @@ namespace ExaltedSanctum.Game
                     if (under != EventType.Ignore) e.type = under;
                 }
                 if (shopConfirm != null) DrawShopConfirm(me, e);
+                if (shopGift != null) DrawShopGift(me, e);
                 if (shopDoneTitle != null) DrawShopDone();
                 if (!popup && e.type == EventType.Repaint)
                 {
@@ -525,6 +540,7 @@ namespace ExaltedSanctum.Game
             var price = new Rect(r.center.x - 45f, r.yMax - 6f - 22f, 90f, 22f);
             if (owned) MenuUi.Text(price, "Owned", 14f, MenuUi.Grey, TextAnchor.MiddleCenter);
             else if (ShopPriceButton(price, o.Gold, o.Fame, true, shopAway)) ShopAsk(o, 1);
+            ShopGiftButton(o, r);
         }
 
         private void ShopSkinPicture(WorldObject me, int skin, Rect r)
@@ -827,4 +843,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

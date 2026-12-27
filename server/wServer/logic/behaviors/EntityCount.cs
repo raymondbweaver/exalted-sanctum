@@ -3,45 +3,50 @@ using System.Linq;
 
 namespace wServer.logic.behaviors
 {
-    internal class EntityCountLessThan : ConditionalBehavior
+    internal abstract class EntityCount : ConditionalBehavior
     {
 
         private readonly ushort target;
-        private readonly int amount;
         private readonly double dist;
+        protected readonly int Amount;
 
-        public EntityCountLessThan(string target, double dist, int amount)
+        protected EntityCount(string target, double dist, int amount)
         {
             this.target = BehaviorDb.InitGameData.IdToObjectType[target];
             this.dist = dist;
-            this.amount = amount;
+            Amount = amount;
         }
 
-        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        protected int Near(Entity host)
         {
-            Result = host.GetNearestEntities(dist, target).Count() < amount;
+            return host.GetNearestEntities(dist, target).Count();
         }
     }
 
-    internal class EntityCountGreaterThan : ConditionalBehavior
+    internal class EntityCountLessThan : EntityCount
     {
-
-        private readonly ushort target;
-        private readonly int amount;
-        private readonly double dist;
-
-        public EntityCountGreaterThan(string target, double dist, int amount)
+        public EntityCountLessThan(string target, double dist, int amount)
+            : base(target, dist, amount)
         {
-            this.target = BehaviorDb.InitGameData.IdToObjectType[target];
-            this.dist = dist;
-            this.amount = amount;
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
-            Result = host.GetNearestEntities(dist, target).Count() > amount;
+            Result = Near(host) < Amount;
+        }
+    }
+
+    internal class EntityCountGreaterThan : EntityCount
+    {
+        public EntityCountGreaterThan(string target, double dist, int amount)
+            : base(target, dist, amount)
+        {
         }
 
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            Result = Near(host) > Amount;
+        }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

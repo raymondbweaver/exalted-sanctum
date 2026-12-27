@@ -23,6 +23,9 @@
   <Boss id="Tomb Attacker" mark="Mark of Geb" />
   <Boss id="Oryx the Mad God 1" mark="Mark of Oryx" />
   <Boss id="Infested Oryx the Mad God 1" mark="Mark of Oryx" />
+  <Boss id="md Janus the Doorwarden" mark="Mark of Janus" />
+  <Boss id="Infested md Janus the Doorwarden" mark="Mark of Janus" />
+  <Boss id="shtrs The Forgotten King" mark="Mark of the Forgotten King" />
   <Boss id="shtrs Loot Balloon King" mark="Mark of the Forgotten King" />
   <Boss id="LH Marble Colossus" mark="Mark of the Marble Colossus" />
   <Boss id="Oryx the Mad God 3" mark="Mark of the Exalted God" />
@@ -32,4 +35,4 @@
   <Boss id="MOTMG Wanderer Boss Hard" mark="Mark of the Interregnum" />
   <Boss id="vlntns Botany Bella" mark="Mark of Belladonna" />
 </BossMarks>
-<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->
+<!-- Last modified by raymond at 7:45 AM EST December 27th, 2026 -->

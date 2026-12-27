@@ -87,6 +87,11 @@ namespace wServer.realm.worlds
         internal Entity Place(string name, float x, float y)
         {
             ushort type;
+            if (!Modifiers.Has("SQUARED") && name.EndsWith(" 2", StringComparison.Ordinal))
+            {
+                string plain = name.Substring(0, name.Length - 2);
+                if (plain == "3D Trickster" || Array.IndexOf(logic.BehaviorDb.ThirdDimensionPlain, plain) >= 0) name = plain;
+            }
             if (!Manager.GameData.IdToObjectType.TryGetValue(name, out type)) return null;
             Entity e = Entity.Resolve(Manager, type);
             if (name.StartsWith("3D Portal", StringComparison.Ordinal)) e.Name = TeleporterName;
@@ -335,4 +340,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

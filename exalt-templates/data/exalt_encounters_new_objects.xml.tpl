@@ -997,7 +997,6 @@
     </Object>
   <Object type="0x55ec" id="New Lord of the Lost Lands">
       <DisplayId>Lord of the Lost Lands</DisplayId>
-      <Group>New Knights of the Lost Lands</Group>
       <Level>20</Level>
       <Enemy />
       <Class>Character</Class>
@@ -1007,168 +1006,353 @@
       <HealthBarBoss />
       <God />
       <KeepDamageRecord />
-      <Encounter terrain="RunicTundra" aliveMax="1" />
+      <Encounter aliveMax="1" terrain="RunicTundra" />
       <Color>0x8F04A8</Color>
       <MinimapIcon piece="Boss" />
+      <ParalyzeImmune />
       <StasisImmune />
+      <StunImmune />
+      <SlowImmune />
+      <DazedImmune />
+      <PetrifyImmune />
       <TrackLoot />
-      <PerRealmMax>2</PerRealmMax>
       <AnimatedTexture>
         <File>sorcEncountersChars16x16</File>
         <Index>67</Index>
       </AnimatedTexture>
       <AltTexture id="1">
-        <AnimatedTexture>
-          <File>exaltChars16x16dEncounters</File>
-          <Index>15</Index>
-        </AnimatedTexture>
+        <Texture>
+          <File>sorcEncountersObjects16x16</File>
+          <Index>446</Index>
+        </Texture>
       </AltTexture>
-      <AltTexture id="2">
-        <AnimatedTexture>
-          <File>exaltChars16x16dEncounters</File>
-          <Index>16</Index>
-        </AnimatedTexture>
-      </AltTexture>
-      <AltTexture id="3">
-        <AnimatedTexture>
-          <File>exaltChars16x16dEncounters</File>
-          <Index>17</Index>
-        </AnimatedTexture>
-      </AltTexture>
-      <AltTexture id="4">
-        <AnimatedTexture>
-          <File>exaltChars16x16dEncounters</File>
-          <Index>18</Index>
-        </AnimatedTexture>
-      </AltTexture>
+      <Animation id="Swirl" period="0" prob="1">
+        <Frame time="0.1">
+          <Texture>
+            <File>sorcEncountersObjects16x16</File>
+            <Index>443</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.1">
+          <Texture>
+            <File>sorcEncountersObjects16x16</File>
+            <Index>444</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.1">
+          <Texture>
+            <File>sorcEncountersObjects16x16</File>
+            <Index>445</Index>
+          </Texture>
+        </Frame>
+      </Animation>
+      <Animation id="Protection" period="0" prob="1">
+        <Frame time="0.15">
+          <Texture>
+            <File>sorcEncountersObjects32x32</File>
+            <Index>74</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.15">
+          <Texture>
+            <File>sorcEncountersObjects32x32</File>
+            <Index>75</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.15">
+          <Texture>
+            <File>sorcEncountersObjects32x32</File>
+            <Index>76</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.15">
+          <Texture>
+            <File>sorcEncountersObjects32x32</File>
+            <Index>77</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.15">
+          <Texture>
+            <File>sorcEncountersObjects32x32</File>
+            <Index>78</Index>
+          </Texture>
+        </Frame>
+        <Frame time="0.15">
+          <Texture>
+            <File>sorcEncountersObjects32x32</File>
+            <Index>79</Index>
+          </Texture>
+        </Frame>
+      </Animation>
       <HitSound>monster/golems_hit</HitSound>
       <DeathSound>monster/beholder_death</DeathSound>
-      <MaxHitPoints>60000</MaxHitPoints>
+      <MaxHitPoints>100000</MaxHitPoints>
       <AlwaysPositiveHealth />
-      <Projectile id="0">
-        <ObjectId>White Beam</ObjectId>
-        <Speed>83</Speed>
-        <Damage>95</Damage>
-        <Size>80</Size>
-        <LifetimeMS>2000</LifetimeMS>
-      </Projectile>
       <Projectile id="1">
-        <ObjectId>Vortex</ObjectId>
-        <Speed>35</Speed>
+        <ObjectId>LotL Vortex</ObjectId>
+        <Speed>50</Speed>
         <Damage>250</Damage>
         <Size>300</Size>
+        <CollisionMult>2.0</CollisionMult>
+        <LifetimeMS>4000</LifetimeMS>
+        <TurnRate>360</TurnRate>
+        <TurnAcceleration>-0.3</TurnAcceleration>
+        <TurnClamp>180</TurnClamp>
+        <MultiHit />
+        <PassesCover />
+        <ConditionEffect duration="5">Bleeding</ConditionEffect>
+      </Projectile>
+      <Projectile id="2">
+        <ObjectId>LotL Vortex</ObjectId>
+        <Speed>50</Speed>
+        <Damage>250</Damage>
+        <Size>300</Size>
+        <CollisionMult>2.0</CollisionMult>
+        <LifetimeMS>4000</LifetimeMS>
+        <TurnRate>-360</TurnRate>
+        <TurnAcceleration>0.3</TurnAcceleration>
+        <TurnClamp>-180</TurnClamp>
+        <MultiHit />
+        <PassesCover />
+        <ConditionEffect duration="5">Bleeding</ConditionEffect>
+      </Projectile>
+      <Projectile id="3">
+        <ObjectId>LotL Ice Shard</ObjectId>
+        <Speed>30</Speed>
+        <Damage>90</Damage>
+        <Size>120</Size>
+        <LifetimeMS>2000</LifetimeMS>
+        <TurnRate>67.5</TurnRate>
+        <MultiHit />
+        <PassesCover />
+      </Projectile>
+      <Projectile id="4">
+        <ObjectId>LotL Ice Shard</ObjectId>
+        <Speed>60</Speed>
+        <Damage>90</Damage>
+        <Size>120</Size>
+        <LifetimeMS>2000</LifetimeMS>
+        <TurnRate>67.5</TurnRate>
+        <MultiHit />
+        <PassesCover />
+      </Projectile>
+      <Projectile id="5">
+        <ObjectId>LotL Ice Shard</ObjectId>
+        <Speed>90</Speed>
+        <Damage>90</Damage>
+        <Size>120</Size>
+        <LifetimeMS>2000</LifetimeMS>
+        <TurnRate>67.5</TurnRate>
+        <MultiHit />
+        <PassesCover />
+      </Projectile>
+      <Projectile id="6">
+        <ObjectId>LotL Ice Shard</ObjectId>
+        <Speed>30</Speed>
+        <Damage>90</Damage>
+        <Size>120</Size>
+        <LifetimeMS>2000</LifetimeMS>
+        <TurnRate>-67.5</TurnRate>
+        <MultiHit />
+        <PassesCover />
+      </Projectile>
+      <Projectile id="7">
+        <ObjectId>LotL Ice Shard</ObjectId>
+        <Speed>60</Speed>
+        <Damage>90</Damage>
+        <Size>120</Size>
+        <LifetimeMS>2000</LifetimeMS>
+        <TurnRate>-67.5</TurnRate>
+        <MultiHit />
+        <PassesCover />
+      </Projectile>
+      <Projectile id="8">
+        <ObjectId>LotL Ice Shard</ObjectId>
+        <Speed>90</Speed>
+        <Damage>90</Damage>
+        <Size>120</Size>
+        <LifetimeMS>2000</LifetimeMS>
+        <TurnRate>-67.5</TurnRate>
+        <MultiHit />
+        <PassesCover />
+      </Projectile>
+      <Projectile id="9">
+        <ObjectId>LotL Energy Swirl</ObjectId>
+        <Speed>50</Speed>
+        <Damage>80</Damage>
+        <Size>120</Size>
+        <LifetimeMS>3000</LifetimeMS>
+        <TurnRate>180</TurnRate>
+        <MultiHit />
+        <PassesCover />
+        <TurnAcceleration>-0.2</TurnAcceleration>
+      </Projectile>
+      <Projectile id="10">
+        <ObjectId>LotL Energy Swirl</ObjectId>
+        <Speed>50</Speed>
+        <Damage>80</Damage>
+        <Size>120</Size>
+        <LifetimeMS>3000</LifetimeMS>
+        <TurnRate>-180</TurnRate>
+        <MultiHit />
+        <PassesCover />
+        <TurnAcceleration>0.2</TurnAcceleration>
+      </Projectile>
+      <Projectile id="11">
+        <ObjectId>LotL Explosion</ObjectId>
+        <Speed>60</Speed>
+        <Damage>90</Damage>
+        <ArmorPiercing />
+        <Size>150</Size>
+        <CollisionMult>1.2</CollisionMult>
+        <LifetimeMS>3000</LifetimeMS>
+        <MultiHit />
+        <PassesCover />
+      </Projectile>
+      <Projectile id="12">
+        <ObjectId>LotL Explosion</ObjectId>
+        <Speed>30</Speed>
+        <SpeedClamp>150</SpeedClamp>
+        <AccelerationDelay>500</AccelerationDelay>
+        <Acceleration>100</Acceleration>
+        <Damage>90</Damage>
+        <ArmorPiercing />
+        <Size>150</Size>
+        <CollisionMult>1.2</CollisionMult>
+        <LifetimeMS>3000</LifetimeMS>
+        <MultiHit />
+        <PassesCover />
+      </Projectile>
+      <Projectile id="13">
+        <ObjectId>LotL Flat Earth Ice Wall</ObjectId>
+        <Speed>100</Speed>
+        <SpeedClamp>20</SpeedClamp>
+        <Acceleration>-100</Acceleration>
+        <Damage>120</Damage>
+        <Size>125</Size>
+        <CollisionMult>0.75</CollisionMult>
         <LifetimeMS>5000</LifetimeMS>
         <MultiHit />
         <PassesCover />
-        <Amplitude>0.1</Amplitude>
-        <Frequency>50</Frequency>
-        <ConditionEffect duration="5">Bleeding</ConditionEffect>
+        <ProtectFromSink />
       </Projectile>
-      <CustomHitbox x="0" y="0" scale="2.0" />
-      <Size>140</Size>
+      <Projectile id="14">
+        <ObjectId>LotL Energy Blast</ObjectId>
+        <Speed>100</Speed>
+        <Damage>110</Damage>
+        <Size>150</Size>
+        <CollisionMult>1.5</CollisionMult>
+        <LifetimeMS>1500</LifetimeMS>
+        <MultiHit />
+        <PassesCover />
+      </Projectile>
+      <Projectile id="15">
+        <ObjectId>LotL Rage Blast</ObjectId>
+        <Speed>20</Speed>
+        <SpeedClamp>100</SpeedClamp>
+        <AccelerationDelay>1000</AccelerationDelay>
+        <Acceleration>100</Acceleration>
+        <Damage>130</Damage>
+        <Size>120</Size>
+        <LifetimeMS>3000</LifetimeMS>
+        <MultiHit />
+        <PassesCover />
+      </Projectile>
+      <Projectile id="16">
+        <ObjectId>LotL Ice Shard</ObjectId>
+        <Speed>100</Speed>
+        <Damage>50</Damage>
+        <CurrentHealthDamage>0.02</CurrentHealthDamage>
+        <Size>120</Size>
+        <LifetimeMS>1500</LifetimeMS>
+        <TurnRate>30</TurnRate>
+        <MultiHit />
+        <PassesCover />
+      </Projectile>
+      <Projectile id="17">
+        <ObjectId>LotL Ice Shard</ObjectId>
+        <Speed>0</Speed>
+        <SpeedClamp>100</SpeedClamp>
+        <Acceleration>1000000</Acceleration>
+        <AccelerationDelay>100</AccelerationDelay>
+        <Damage>50</Damage>
+        <CurrentHealthDamage>0.02</CurrentHealthDamage>
+        <Size>120</Size>
+        <LifetimeMS>1500</LifetimeMS>
+        <TurnRate>30</TurnRate>
+        <TurnRateDelay>100</TurnRateDelay>
+        <MultiHit />
+        <PassesCover />
+      </Projectile>
+      <Projectile id="18">
+        <ObjectId>LotL Ice Shard</ObjectId>
+        <Speed>100</Speed>
+        <Damage>50</Damage>
+        <CurrentHealthDamage>0.02</CurrentHealthDamage>
+        <Size>120</Size>
+        <LifetimeMS>1500</LifetimeMS>
+        <TurnRate>-30</TurnRate>
+        <MultiHit />
+        <PassesCover />
+      </Projectile>
+      <Projectile id="19">
+        <ObjectId>LotL Ice Shard</ObjectId>
+        <Speed>0</Speed>
+        <SpeedClamp>100</SpeedClamp>
+        <Acceleration>1000000</Acceleration>
+        <AccelerationDelay>100</AccelerationDelay>
+        <Damage>50</Damage>
+        <CurrentHealthDamage>0.02</CurrentHealthDamage>
+        <Size>120</Size>
+        <LifetimeMS>1500</LifetimeMS>
+        <TurnRate>-30</TurnRate>
+        <TurnRateDelay>100</TurnRateDelay>
+        <MultiHit />
+        <PassesCover />
+      </Projectile>
+      <Projectile id="20">
+        <ObjectId>SulfW Telegraph Arrow</ObjectId>
+        <Speed>100</Speed>
+        <Damage>0</Damage>
+        <Size>200</Size>
+        <LifetimeMS>1500</LifetimeMS>
+        <MultiHit />
+        <PassesCover />
+      </Projectile>
+      <Projectile id="21">
+        <ObjectId>LotL Ice Blast</ObjectId>
+        <Speed>60</Speed>
+        <Damage>125</Damage>
+        <Size>150</Size>
+        <CollisionMult>1.2</CollisionMult>
+        <LifetimeMS>2500</LifetimeMS>
+        <MultiHit />
+        <PassesCover />
+        <ConditionEffect duration="0.8">Slowed</ConditionEffect>
+      </Projectile>
+      <CustomHitbox scale="2.0" x="0" y="0" />
+      <Size>120</Size>
       <Defense>30</Defense>
       <Exp>35000</Exp>
       <BXP>175000</BXP>
+      <Block absolutelyNoPlayerWithin="10.5" />
       <SoulboundDust threshold="0.002" prob="1" dustMin="3" dustMax="7" seasonalBonus="0.15">purpleDust</SoulboundDust>
       <KillStat stat="HumanoidKills" />
       <KillStat stat="EncounterKills" />
       <KillStat stat="GodKills" />
       <DamageBasedXP />
-      <Labels>ENCOUNTER,Lord of the Lost Lands,VETERAN_ENCOUNTER</Labels>
+      <Labels>ENCOUNTER,VETERAN_ENCOUNTER</Labels>
       <Presentation>
-        <Style id="SetAlt3">
-          <StyleStep altTextureId="3">SetAltTexture</StyleStep>
-        </Style>
-        <Style id="SetAlt1">
+        <Style id="Death">
           <StyleStep altTextureId="1">SetAltTexture</StyleStep>
         </Style>
-        <Style id="SetAlt2">
-          <StyleStep altTextureId="2">SetAltTexture</StyleStep>
+        <Style id="Swirl">
+          <StyleStep id="Swirl">SetAnimation</StyleStep>
+        </Style>
+        <Style id="Protection">
+          <StyleStep id="Protection">SetAnimation</StyleStep>
         </Style>
       </Presentation>
-    </Object>
-  <Object type="0x55ed" id="New Protection Crystal">
-      <DisplayId>Protection Crystal</DisplayId>
-      <Group>New Knights of the Lost Lands</Group>
-      <Enemy />
-      <Class>Character</Class>
-      <StasisImmune />
-      <AnimatedTexture>
-        <File>exaltChars8x8dEncounters</File>
-        <Index>13</Index>
-      </AnimatedTexture>
-      <HitSound>monster/dragons_hit</HitSound>
-      <DeathSound>monster/flying_brain_death</DeathSound>
-      <MaxHitPoints>5000</MaxHitPoints>
-      <Projectile id="0">
-        <ObjectId>Ice Burst</ObjectId>
-        <Speed>60</Speed>
-        <Damage>75</Damage>
-        <Size>80</Size>
-        <LifetimeMS>1200</LifetimeMS>
-      </Projectile>
-      <Size>120</Size>
-      <Defense>15</Defense>
-      <Exp>0</Exp>
-      <KillStat stat="StructureKills" />
-    </Object>
-  <Object type="0x55ee" id="New Knight of the Lost Lands">
-      <DisplayId>Knight of the Lost Lands</DisplayId>
-      <Group>New Knights of the Lost Lands</Group>
-      <Enemy />
-      <Class>Character</Class>
-      <AnimatedTexture>
-        <File>exaltChars8x8rEncounters</File>
-        <Index>10</Index>
-      </AnimatedTexture>
-      <HitSound>monster/skeletons_hit</HitSound>
-      <DeathSound>monster/dwarves_death</DeathSound>
-      <MaxHitPoints>2500</MaxHitPoints>
-      <Projectile id="0">
-        <ObjectId>Pink Blast</ObjectId>
-        <Speed>75</Speed>
-        <Damage>50</Damage>
-        <Size>80</Size>
-        <LifetimeMS>1500</LifetimeMS>
-      </Projectile>
-      <Size>100</Size>
-      <Defense>0</Defense>
-      <Exp>19</Exp>
-      <BXP>90</BXP>
-      <KillStat stat="HumanoidKills" />
-    </Object>
-  <Object type="0x55ef" id="New Guardian of the Lost Lands">
-      <DisplayId>Guardian of the Lost Lands</DisplayId>
-      <Group>New Knights of the Lost Lands</Group>
-      <Enemy />
-      <Class>Character</Class>
-      <AnimatedTexture>
-        <File>exaltChars16x16dEncounters</File>
-        <Index>19</Index>
-      </AnimatedTexture>
-      <HitSound>monster/dwarves_hit</HitSound>
-      <DeathSound>monster/flying_brain_death</DeathSound>
-      <MaxHitPoints>8000</MaxHitPoints>
-      <Projectile id="0">
-        <ObjectId>Blue Blast</ObjectId>
-        <Speed>60</Speed>
-        <Damage>60</Damage>
-        <Size>100</Size>
-        <LifetimeMS>1800</LifetimeMS>
-      </Projectile>
-      <Projectile id="1">
-        <ObjectId>Ice Triangle</ObjectId>
-        <Speed>60</Speed>
-        <Damage>50</Damage>
-        <Size>100</Size>
-        <LifetimeMS>2000</LifetimeMS>
-        <ConditionEffect duration="3">Slowed</ConditionEffect>
-      </Projectile>
-      <Size>100</Size>
-      <Defense>10</Defense>
-      <Exp>39</Exp>
-      <BXP>185</BXP>
-      <KillStat stat="HumanoidKills" />
     </Object>
   <Object type="0x55f0" id="New Grand Sphinx">
       <Enemy />
@@ -1850,4 +2034,4 @@
   <!--@exalt Object id="New Jade Statue" type="0x5685" from="encounters" sha="40e04490" -->
   <!--@exalt Object id="New Garnet Statue" type="0x5686" from="encounters" sha="4411a8f6" -->
 </Objects>
-<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->
+<!-- Last modified by raymond at 7:45 AM EST December 27th, 2026 -->

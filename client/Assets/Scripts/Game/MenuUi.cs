@@ -19,8 +19,6 @@ namespace ExaltedSanctum.Game
         public static readonly Color Light = new Color32(0xB4, 0xB4, 0xB4, 255);
         public static readonly Color FameOrange = new Color32(0xFB, 0x84, 0x26, 255);
         public static readonly Color QuestOrange = new Color32(0xD2, 0x65, 0x2D, 255);
-        public static readonly Color GoalOrange = new Color32(0xFC, 0x86, 0x42, 255);
-        public static readonly Color UnlockGreen = new Color32(0x3C, 0xD4, 0x3C, 255);
 
         private sealed class Piece { public Texture2D Tex; public Vector4 Border; public float Ppu = 100f; public string Png; }
         private const int AtlasSide = 256;
@@ -260,4 +258,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 6:56 AM EST December 7th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

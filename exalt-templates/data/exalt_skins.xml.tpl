@@ -1473,5 +1473,8 @@
   <!--@exalt Object id="Last Breath Thessal" type="0x9E71" from="skins" sha="3c202bd7" -->
   <!--@exalt Object id="Frost Vial Assassin" type="0xFD8B" from="skins" sha="989e42bd" -->
   <!--@exalt Object id="Winter Bell Necromancer" type="0xFD8D" from="skins" sha="dac763b2" -->
+  <!--@exalt Object id="Desert Wind Druid" type="0xFD5F" from="skins" sha="e6dd4c77" -->
+  <!--@exalt Object id="Mini Frozen Golem Wizard" type="0x9E73" from="skins" sha="c5d2e0e7" -->
+  <!--@exalt Object id="Frozen Golem Wizard Set Skin" type="0xF9B7" from="skins" sha="b3406060" -->
 </Objects>
-<!-- Last modified by raymond at 9:22 AM EST December 13th, 2026 -->
+<!-- Last modified by raymond at 7:45 AM EST December 27th, 2026 -->

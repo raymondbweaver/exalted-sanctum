@@ -14,7 +14,6 @@ namespace wServer.realm.worlds
         {
             this.mapSeed = mapSeed;
             Name = "Forbidden Jungle";
-            SetMusic("Quil_Willows");
             Background = 0;
             AllowTeleport = true;
             SetRemovalMS(60 * 1000);
@@ -31,4 +30,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

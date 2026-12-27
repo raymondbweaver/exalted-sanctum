@@ -83,7 +83,7 @@ namespace wServer.logic
                 new GuaranteedLoot(3, 0.1, 0,
                     new ItemLoot("Potion of Life", 1)
                 ),
-                new Threshold(0.1,
+                new Threshold(0.01,
                     new ItemLoot("Mystery Stat Pot", 0.1),
                     new ItemLoot("Arctic Bow", 0.01),
                     new ItemLoot("Freezing Quiver", 0.01),
@@ -136,4 +136,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

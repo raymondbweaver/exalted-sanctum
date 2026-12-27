@@ -52,7 +52,7 @@ namespace wServer.logic
                     new ItemLoot("Tome of Holy Furor", 0.005)
                     ))
             .AddLoot("Henchman of Oryx",
-                new Threshold(0.1,
+                new Threshold(0.01,
                     new TierLoot(6, ItemType.Weapon, 0.05),
                     new TierLoot(4, ItemType.Armor, 0.05),
                     new TierLoot(5, ItemType.Armor, 0.05),
@@ -62,10 +62,10 @@ namespace wServer.logic
                     new TierLoot(3, ItemType.Ring, 0.02),
                     new TierLoot(3, ItemType.Potion, 0.05)
                     ))
-            .AddLoot("Monstrosity of Oryx", new Threshold(0.1, new TierLoot(3, ItemType.Potion, 0.05)))
-            .AddLoot("Vintner of Oryx", new Threshold(0.1, new TierLoot(3, ItemType.Potion, 0.05)))
-            .AddLoot("Aberrant of Oryx", new Threshold(0.1, new TierLoot(3, ItemType.Potion, 0.05)))
-            .AddLoot("Abomination of Oryx", new Threshold(0.1, new TierLoot(3, ItemType.Potion, 0.05)))
+            .AddLoot("Monstrosity of Oryx", new Threshold(0.01, new TierLoot(3, ItemType.Potion, 0.05)))
+            .AddLoot("Vintner of Oryx", new Threshold(0.01, new TierLoot(3, ItemType.Potion, 0.05)))
+            .AddLoot("Aberrant of Oryx", new Threshold(0.01, new TierLoot(3, ItemType.Potion, 0.05)))
+            .AddLoot("Abomination of Oryx", new Threshold(0.01, new TierLoot(3, ItemType.Potion, 0.05)))
 
             .AddLoot("DWD Admiral", DeadwaterEliteRows())
             .AddLoot("DWD Captain", DeadwaterEliteRows())
@@ -111,7 +111,7 @@ namespace wServer.logic
             .AddLoot("HUDL Living Armor", LairGodLoot())
             .AddLoot("HUDL Living Armor", new ItemLoot("Potion of Wisdom", 0.05))
             .AddLoot("UDL Living Skeleton",
-                new Threshold(0.1,
+                new Threshold(0.01,
                     new TierLoot(6, ItemType.Weapon, 0.05),
                     new TierLoot(5, ItemType.Armor, 0.05),
                     new TierLoot(7, ItemType.Weapon, 0.02),
@@ -146,7 +146,7 @@ namespace wServer.logic
         {
             return new ILootDef[]
             {
-                new Threshold(0.1,
+                new Threshold(0.01,
                     new TierLoot(8, ItemType.Weapon, 0.05),
                     new TierLoot(8, ItemType.Armor, 0.05),
                     new TierLoot(3, ItemType.Ability, 0.03)
@@ -167,4 +167,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -220,3 +220,9 @@ mission_headerBackground	100	0 0 0 0
 mission_hud_open	160	7 7 7 7
 mission_hud_claim	160	6 6 6 6
 clock_repeat_icon	100	0 0 0 0
+button_arrow_on	150	0 0 0 0
+options_bindBar	150	2 11 2 11
+gui_deco_custom	150	0 0 0 0
+miniMapTile_Gifts	8	0 0 0 0
+character_characterBack	150	50 50 50 50
+discovery_icons	100	0 0 0 0

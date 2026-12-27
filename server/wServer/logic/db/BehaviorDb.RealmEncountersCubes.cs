@@ -32,24 +32,18 @@ namespace wServer.logic
                     new Shoot(20, 9, 10, 0, coolDown: 750),
                     new Shoot(20, 4, 10, 1, coolDown: 1500),
                     new State("Whole",
-                        new HpLessTransition(0.70, "Flinch")
-                        ),
-                    new State("Flinch",
-                        new Flash(0x0000FF, 1.0, 2),
-                        new TimedTransition(200, "Shield")
+                        new HpLessTransition(0.666, "Shield")
                         ),
                     new State("Shield",
+                        new Flash(0x0000FF, 1.0, 2),
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new TimedTransition(2000, "Cracked")
                         ),
                     new State("Cracked",
-                        new HpLessTransition(0.38, "Flinch2")
-                        ),
-                    new State("Flinch2",
-                        new Flash(0xFF0000, 1.0, 2),
-                        new TimedTransition(200, "Shield2")
+                        new HpLessTransition(0.333, "Shield2")
                         ),
                     new State("Shield2",
+                        new Flash(0xFF0000, 1.0, 2),
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new TimedTransition(2000, "Last")
                         ),
@@ -228,4 +222,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

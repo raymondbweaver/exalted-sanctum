@@ -66,7 +66,6 @@ namespace wServer.logic.behaviors
     {
         public char From = ' ';
         public float[] Spots;
-        public bool Cycle;
         public int Ring;
         public double R, Start, Spin;
         public bool Mirror;
@@ -74,7 +73,6 @@ namespace wServer.logic.behaviors
         public float Y0, Y1;
         public double Speed;
         public int Spawn;
-        public float[] Origin;
         public int Id, Shots = 1;
         public double Gap;
         public int First, Until = int.MaxValue, On, Repeat;
@@ -105,7 +103,6 @@ namespace wServer.logic.behaviors
         }
 
         public MvFire At(params float[] spots) { Spots = spots; return this; }
-        public MvFire Cyc(params float[] spots) { Spots = spots; Cycle = true; return this; }
         public MvFire Round(int n, double r, double start, double spin, bool mirror = false) { Ring = n; R = r; Start = start; Spin = spin; Mirror = mirror; return this; }
         public MvFire Cols(double speed, int spawn, float y0, float y1, params float[] xs) { Speed = speed; Spawn = spawn; Y0 = y0; Y1 = y1; Columns = xs; return this; }
         public MvFire Ang(double a, params double[] turns) { Angle = a; Turns = turns.Length > 0 ? turns : null; return this; }
@@ -125,7 +122,6 @@ namespace wServer.logic.behaviors
         public MvFire WallOf(double spacing, int rows = 1, int hole = 0) { Wall = spacing; WallRows = rows; WallHole = hole; return this; }
         public MvFire Gate(double degrees) { GateDeg = degrees; return this; }
         public MvFire Scatter(double lo, double hi, double lateral) { ScatterLo = lo; ScatterHi = hi; ScatterLat = lateral; return this; }
-        public MvFire FromSpot(float x, float y) { Origin = new[] { x, y }; return this; }
         public MvFire Jump(int step, int seed) { JumpStep = step; Seed = seed; return this; }
         public MvFire Block(params float[] offsets) { Blocks = offsets; return this; }
         public MvFire Pinwheel(double r, bool back = false) { PinR = r; PinBack = back; return this; }
@@ -279,14 +275,12 @@ namespace wServer.logic.behaviors
             }
             List<Entity> from;
             if (f.From == ' ') from = new List<Entity> { C.Dancer };
-            else if (f.Cycle) from = r.E.Count == 0 ? new List<Entity>() : new List<Entity> { r.E[r.Count % r.E.Count] };
             else if (f.PickOne) from = r.E.Count == 0 ? new List<Entity>() : new List<Entity> { r.E[Interregnum.Rand.Next(r.E.Count)] };
             else from = r.E.ToList();
             double turned = r.Turned;
             foreach (var e in from)
             {
                 if (e == null || e.Owner == null) continue;
-                Position? at = f.Origin == null ? (Position?)null : new Position { X = CX + f.Origin[0], Y = CY + f.Origin[1] };
                 for (int b = 0; b < f.Burst; b++)
                 {
                     var shooter = e;
@@ -302,13 +296,13 @@ namespace wServer.logic.behaviors
                         if (f.GateDeg > 0 && !Mv.PlayerWithin(C.W, shooter.X, shooter.Y, a, f.GateDeg)) return;
                         if (f.PinR > 0) Pinwheel(shooter, C.Now, f.Id, f.PinR, f.PinBack, a);
                         else if (f.ScatterHi > 0) Scatter(shooter, f, a);
-                        else if (f.Wall > 0) WallOf(shooter, f, a, at);
+                        else if (f.Wall > 0) WallOf(shooter, f, a);
                         else
                             for (int arc = 0; arc < f.ArcCount; arc++)
                             {
                                 double aa = a + 360.0 * arc / f.ArcCount;
-                                Mv.Volley(shooter, C.Now, f.Id, f.Shots, f.Gap, aa, at);
-                                if (f.Twins != null) foreach (var o in f.Twins) Mv.Volley(shooter, C.Now, f.Id, f.Shots, f.Gap, aa + o, at);
+                                Mv.Volley(shooter, C.Now, f.Id, f.Shots, f.Gap, aa);
+                                if (f.Twins != null) foreach (var o in f.Twins) Mv.Volley(shooter, C.Now, f.Id, f.Shots, f.Gap, aa + o);
                             }
                     };
                     if (b == 0) fire();
@@ -319,10 +313,10 @@ namespace wServer.logic.behaviors
             r.Count++;
         }
 
-        private void WallOf(Entity e, MvFire f, double degrees, Position? origin)
+        private void WallOf(Entity e, MvFire f, double degrees)
         {
             double a = degrees * Math.PI / 180, ux = -Math.Sin(a), uy = Math.Cos(a), dx = Math.Cos(a), dy = Math.Sin(a);
-            float ex = origin?.X ?? e.X, ey = origin?.Y ?? e.Y;
+            float ex = e.X, ey = e.Y;
             double along = (CX - ex) * ux + (CY - ey) * uy;
             int hole = f.WallHole > 0 && f.WallHole < f.Shots ? Interregnum.Rand.Next(f.Shots - f.WallHole + 1) : -1;
             for (int row = 0; row < f.WallRows; row++)
@@ -1997,4 +1991,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

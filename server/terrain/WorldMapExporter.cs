@@ -27,7 +27,6 @@ namespace terrain
                     }
                     dat[idx] = (byte) (i & 0xff);
                     dat[idx + 1] = (byte) (i >> 8);
-                    dat[idx + 2] = (byte) (tile.Elevation*255);
                     idx += 3;
                 }
 
@@ -55,4 +54,4 @@ namespace terrain
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

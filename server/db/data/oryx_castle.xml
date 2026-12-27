@@ -23,20 +23,21 @@
   </Object>
 
   <Object type="0x0d71" id="Suit of Armor">
-    <Class>GameObject</Class>
+    <Class>Character</Class>
     <Texture>
-      <File>lofiChar216x16</File><Index>0x07</Index>
+      <File>d3LofiObjEmbed16</File><Index>0x18</Index>
     </Texture>
+    <ShadowSize>80</ShadowSize>
+    <ShadowColor>0xa0cde9</ShadowColor>
     <HitSound>monster/stone_walls_hit</HitSound>
     <DeathSound>monster/stone_walls_death</DeathSound>
     <MaxHitPoints>4000</MaxHitPoints>
     <Exp>200</Exp>
     <Size>80</Size>
     <StasisImmune />
-    <Static />
+    <TrackLoot />
     <Enemy />
     <Labels>ENEMY,MINION,STASISIMMUNE,TRACKLOOT,MINION_STRONG</Labels>
-    <XpMult>0.0</XpMult>
   </Object>
 
   <Object type="0x0d72" id="Suit of Armor Sm">
@@ -853,4 +854,4 @@
 
   </Object>
 </Objects>
-<!-- Last modified by raymond at 7:59 PM EST December 14th, 2026 -->
+<!-- Last modified by raymond at 7:45 AM EST December 27th, 2026 -->

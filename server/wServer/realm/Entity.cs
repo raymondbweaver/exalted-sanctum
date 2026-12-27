@@ -687,6 +687,8 @@ namespace wServer.realm
 
         protected virtual void ConditionLanded(ConditionEffectIndex effect) { }
 
+        internal virtual int StasisMsLeft { get { return effects == null ? 0 : Math.Max(0, effects[(int)ConditionEffectIndex.Stasis]); } }
+
         protected void HoldConditionEffect(ConditionEffectIndex effect, bool on)
         {
             if (effects == null) return;
@@ -936,4 +938,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

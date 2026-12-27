@@ -51,12 +51,12 @@ namespace wServer.logic.loot
             }
         }
 
-        public static void Fill(Container container, IList<Item> items, float slotMod = 1f)
+        public static void Fill(Container container, IList<Item> items, float slotMod = 1f, int minRarity = 0)
         {
             for (int j = 0; j < items.Count && j < container.Inventory.Length; j++)
             {
                 container.Inventory[j] = items[j];
-                container.Inventory.Data[j] = Player.RollDrop(container.Manager.GameData, items[j], slotMod);
+                container.Inventory.Data[j] = Player.RollDrop(container.Manager.GameData, items[j], slotMod, minRarity);
             }
         }
 
@@ -79,6 +79,7 @@ namespace wServer.logic.loot
                     i.Populate(enemy.Manager, enemy, dat, rand, consideration);
                 }
 
+                if (enemy.Owner != null) enemy.Owner.ChangeLoot(consideration);
                 IList<Item> playerLoot = loots[dat.Item1];
                 foreach (LootDef i in consideration)
                 {
@@ -140,7 +141,7 @@ namespace wServer.logic.loot
         {
             int bagType = LootBagPolicy.Choose(new[] { item.BagType }, item.Soulbound);
             var container = new Container(world.Manager, LootBagPolicy.ObjectFor(bagType, owner.LootBoostRuns), LootBagPolicy.LifetimeMs(bagType), true);
-            Fill(container, new[] { item }, owner.SlotAccelerator);
+            Fill(container, new[] { item }, owner.SlotAccelerator, world.Advanced ? 1 : 0);
             container.BagOwners = new[] { owner.AccountId };
             container.Move(x, y);
             container.Size = 80;
@@ -151,7 +152,7 @@ namespace wServer.logic.loot
         {
             ushort bag = LootBagPolicy.ObjectFor(bagType, boost);
             var container = new Container(enemy.Manager, bag, LootBagPolicy.LifetimeMs(bagType), true);
-            Fill(container, items, slotMod);
+            Fill(container, items, slotMod, enemy.Owner != null && enemy.Owner.Advanced ? 1 : 0);
             container.BagOwners = owners;
             container.Move(
                 enemy.X + (float) ((rand.NextDouble()*2 - 1)*0.5),
@@ -161,4 +162,4 @@ namespace wServer.logic.loot
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

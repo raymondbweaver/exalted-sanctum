@@ -13,11 +13,12 @@ namespace wServer.networking.handlers
         {
             client.Manager.Logic.AddPendingAction(t =>
             {
+                byte action = packet.Action > 0 && packet.Action <= byte.MaxValue ? (byte) packet.Action : (byte) 0;
                 var player = client.Player;
                 if (player == null || player.Owner == null) return;
-                player.WhenIdle(() => { if (player.Owner != null) player.RefineKey(packet.ObjectId, packet.SlotId, packet.ItemType, packet.Action, packet.Locked); });
+                player.WhenIdle(() => { if (player.Owner != null) player.RefineKey(packet.ObjectId, packet.SlotId, packet.ItemType, action, packet.Locked); });
             });
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

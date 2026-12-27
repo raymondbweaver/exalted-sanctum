@@ -916,6 +916,9 @@
   <!--@exalt Enemy id="Infested Oryx Guardian Sword" type="" from="oryxCastle" sha="fc64f3d7" -->
   <!--@exalt Enemy id="Infested Oryx Stone Guardian Left" type="" from="oryxCastle" sha="bb341af9" -->
   <!--@exalt Enemy id="Infested Oryx Stone Guardian Right" type="" from="oryxCastle" sha="90a24571" -->
+  <!--@exalt Enemy id="Infested md DarkKey" type="" from="miniDungeonHub" sha="07360c19" -->
+  <!--@exalt Enemy id="Infested md Janus the Doorwarden" type="" from="miniDungeonHub" sha="db84c12b" -->
+  <!--@exalt Enemy id="Infested md LightKey" type="" from="miniDungeonHub" sha="c4622ca9" -->
   <!--@exalt Enemy id="Infested Oryx the Mad God 1" type="" from="oryxChamber" sha="1b31bc36" -->
   <!--@exalt Enemy id="Infested Oryx the Mad God 2" type="" from="oryxWineCellar" sha="52d49b5f" -->
   <!--@exalt Enemy id="Infested Outer Guardian Element" type="" from="oryxChamber" sha="be044d11" -->
@@ -1397,6 +1400,9 @@
   <!--@exalt Enemy id="Oryx Sergeant" type="" from="oryxSanctuaryObjects" sha="11d7cda0" -->
   <!--@exalt Enemy id="Oryx Stone Guardian Left" type="" from="oryxCastle" sha="30328827" -->
   <!--@exalt Enemy id="Oryx Stone Guardian Right" type="" from="oryxCastle" sha="7edeceba" -->
+  <!--@exalt Enemy id="md DarkKey" type="" from="miniDungeonHub" sha="000fc231" -->
+  <!--@exalt Enemy id="md Janus the Doorwarden" type="" from="miniDungeonHub" sha="fae01633" -->
+  <!--@exalt Enemy id="md LightKey" type="" from="miniDungeonHub" sha="1ad0da61" -->
   <!--@exalt Enemy id="Oryx Suit of Armor" type="" from="oryxCastle" sha="cf148388" -->
   <!--@exalt Enemy id="Oryx the Mad God 1" type="" from="oryxChamber" sha="fb10974a" -->
   <!--@exalt Enemy id="Oryx the Mad God 2" type="" from="oryxWineCellar" sha="84b5f109" -->
@@ -2626,4 +2632,4 @@
   <FameBonus id="PrimordialCavernConqueror" group="Dungeon Bonuses" category="Primordial Cavern" name="Primordial Cavern Conqueror" absolute="1600" desc="Complete Primordial Cavern 40 times" conditions="PrimordialCavernsCompleted>=40" />
   <FameBonus id="PrimordialCavernMaster" group="Dungeon Bonuses" category="Primordial Cavern" name="Primordial Cavern Master {0}" absolute="4000" repeat="20" desc="Complete Primordial Cavern 100 times" conditions="PrimordialCavernsCompleted>=100" />
 </PlayerStats>
-<!-- Last modified by raymond at 2:02 AM EST December 21st, 2026 -->
+<!-- Last modified by raymond at 7:45 AM EST December 27th, 2026 -->

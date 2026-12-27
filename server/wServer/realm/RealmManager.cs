@@ -301,6 +301,7 @@ namespace wServer.realm
             log.Info("Initializing Realm Manager...");
 
             GameData = new XmlData();
+            ObjectDesc.WinterNow = () => Season.WinterActive;
             Behaviors = new BehaviorDb(this);
 
             AddWorld(World.NEXUS_ID, Worlds[0] = new Nexus());
@@ -393,4 +394,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

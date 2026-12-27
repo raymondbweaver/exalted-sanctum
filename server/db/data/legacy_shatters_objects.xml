@@ -923,5 +923,355 @@
     <XpMult>0.0</XpMult>
     <StasisImmune/>
   </Object>
+  <Object type="0xf5a9" id="shtrs Legacy Twilight Archmage">
+    <DisplayId>Twilight Archmage</DisplayId>
+    <Class>Character</Class>
+    <Enemy/>
+    <Labels>ENEMY,MINIBOSS,BOSSFIGHT,STASISIMMUNE,TRACKLOOT,HUMANOID,GOD,SHATTERS</Labels>
+    <AlwaysPositiveHealth/>
+    <KeepDamageRecord/>
+    <DazedImmune/>
+    <PetrifyImmune/>
+    <AnimatedTexture>
+      <File>theShattersChars16x16</File><Index>1</Index>
+    </AnimatedTexture>
+    <Size>150</Size>
+    <MaxHitPoints>300000</MaxHitPoints>
+    <Defense>45</Defense>
+    <XpMult>1.25</XpMult>
+    <ShadowSize>40</ShadowSize>
+    <StasisImmune/>
+    <StunImmune/>
+    <ParalyzeImmune/>
+    <HitSound>monster/lizard_god_hit</HitSound>
+    <DeathSound>monster/lizard_god_death</DeathSound>
+    <AltTexture id="1">
+      <AnimatedTexture>
+        <File>chars16x16rEncounters</File>
+        <Index>110</Index>
+      </AnimatedTexture>
+    </AltTexture>
+    <AltTexture id="2">
+      <AnimatedTexture>
+        <File>chars16x16rEncounters</File>
+        <Index>111</Index>
+      </AnimatedTexture>
+    </AltTexture>
+    <Projectile id="0">
+      <ObjectId>Large Blue Shuriken</ObjectId>
+      <Damage>100</Damage>
+      <Speed>120</Speed>
+      <LifetimeMS>1000</LifetimeMS>
+      <ConditionEffect duration="2">Dazed</ConditionEffect>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Directed Explosion</ObjectId>
+      <Damage>75</Damage>
+      <Speed>25</Speed>
+      <LifetimeMS>2000</LifetimeMS>
+    </Projectile>
+    <Projectile id="2">
+      <ObjectId>Archmage Shield</ObjectId>
+      <Damage>120</Damage>
+      <Speed>35</Speed>
+      <LifetimeMS>6000</LifetimeMS>
+      <Size>150</Size>
+      <ConditionEffect duration="3.5">Quiet</ConditionEffect>
+      <ArmorPiercing/>
+    </Projectile>
+    <Projectile id="3">
+      <ObjectId>Armor Pierce Bullet</ObjectId>
+      <Damage>100</Damage>
+      <Speed>35</Speed>
+      <LifetimeMS>6000</LifetimeMS>
+      <Size>150</Size>
+      <ArmorPiercing/>
+    </Projectile>
+    <Projectile id="4">
+      <ObjectId>Paralyze Bullet</ObjectId>
+      <Damage>50</Damage>
+      <Speed>35</Speed>
+      <LifetimeMS>6000</LifetimeMS>
+      <Size>150</Size>
+      <ConditionEffect duration="1.5">Paralyzed</ConditionEffect>
+    </Projectile>
+    <Projectile id="5">
+      <ObjectId>Confuse Shuriken</ObjectId>
+      <Damage>50</Damage>
+      <Speed>35</Speed>
+      <LifetimeMS>6000</LifetimeMS>
+      <ConditionEffect duration="1.5">Confused</ConditionEffect>
+      <Size>150</Size>
+    </Projectile>
+    <Projectile id="6">
+      <ObjectId>Ball Of Hurt</ObjectId>
+      <Damage>350</Damage>
+      <Size>200</Size>
+      <Speed>35</Speed>
+      <LifetimeMS>6000</LifetimeMS>
+    </Projectile>
+    <CustomHitbox scale="2.0"/>
+    <HealthBarBoss radius="25" />
+  </Object>
+  <Object type="0xf5aa" id="shtrs Legacy MagiGenerators">
+    <DisplayId>Twilight Archmage</DisplayId>
+    <Class>Character</Class>
+    <Enemy/>
+    <Invincible />
+    <Labels>ENEMY,SHATTERS</Labels>
+    <Texture>
+      <File>exaltLofiObj3</File><Index>798</Index>
+    </Texture>
+    <Size>150</Size>
+    <MaxHitPoints>9000</MaxHitPoints>
+    <Defense>0</Defense>
+    <XpMult>0.2</XpMult>
+    <Projectile id="0">
+      <ObjectId>Archmage Shield</ObjectId>
+      <Speed>25</Speed>
+      <Damage>0</Damage>
+      <LifetimeMS>600</LifetimeMS>
+      <ConditionEffect duration="3">Slowed</ConditionEffect>
+      <ConditionEffect duration="3">Sick</ConditionEffect>
+      <ConditionEffect duration="3">Dazed</ConditionEffect>
+      <ConditionEffect duration="3">Quiet</ConditionEffect>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Ball Of Hurt</ObjectId>
+      <Damage>250</Damage>
+      <Speed>35</Speed>
+      <Size>200</Size>
+      <LifetimeMS>5000</LifetimeMS>
+      <ConditionEffect duration="3">Quiet</ConditionEffect>
+      <ConditionEffect duration="3">Sick</ConditionEffect>
+      <ConditionEffect duration="3">Dazed</ConditionEffect>
+    </Projectile>
+  </Object>
+  <Object type="0xf5ab" id="shtrs Legacy Inferno">
+    <Class>Character</Class>
+    <DisplayId>Inferno</DisplayId>
+    <Group>Archmage Phoenixes</Group>
+    <Enemy/>
+    <Labels>ENEMY,STASISIMMUNE,BEAST,SHATTERS</Labels>
+    <PetrifyImmune/>
+    <Flying/>
+    <AnimatedTexture>
+      <File>theShattersChars16x16</File><Index>16</Index>
+    </AnimatedTexture>
+    <Size>125</Size>
+    <MaxHitPoints>21500</MaxHitPoints>
+    <ParalyzeImmune/>
+    <StasisImmune/>
+    <Defense>30</Defense>
+    <XpMult>1.25</XpMult>
+    <Projectile id="0">
+      <ObjectId>Fire Bullet</ObjectId>
+      <Speed>40</Speed>
+      <MinDamage>100</MinDamage>
+      <MaxDamage>130</MaxDamage>
+      <LifetimeMS>6000</LifetimeMS>
+      <ConditionEffect duration="3">Dazed</ConditionEffect>
+      <ConditionEffect duration="3">Quiet</ConditionEffect>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Directed Explosion</ObjectId>
+      <Damage>75</Damage>
+      <Speed>50</Speed>
+      <LifetimeMS>900</LifetimeMS>
+    </Projectile>
+    <CustomHitbox scale="2.0"/>
+    <HitSound>monster/medusa_hit</HitSound>
+    <DeathSound>monster/medusa_death</DeathSound>
+  </Object>
+  <Object type="0xf5ac" id="shtrs Legacy Blizzard">
+    <Class>Character</Class>
+    <DisplayId>Blizzard</DisplayId>
+    <Group>Archmage Phoenixes</Group>
+    <Enemy/>
+    <Labels>ENEMY,STASISIMMUNE,BEAST,SHATTERS</Labels>
+    <PetrifyImmune/>
+    <StasisImmune/>
+    <Flying/>
+    <AnimatedTexture>
+      <File>theShattersChars16x16</File><Index>17</Index>
+    </AnimatedTexture>
+    <Size>125</Size>
+    <MaxHitPoints>21500</MaxHitPoints>
+    <StunImmune/>
+    <ParalyzeImmune/>
+    <Defense>30</Defense>
+    <XpMult>1.25</XpMult>
+    <Projectile id="0">
+      <ObjectId>Ice Bullet</ObjectId>
+      <Speed>45</Speed>
+      <Damage>150</Damage>
+      <LifetimeMS>4445</LifetimeMS>
+      <ConditionEffect duration="3">Slowed</ConditionEffect>
+      <ConditionEffect duration="3">Sick</ConditionEffect>
+    </Projectile>
+    <CustomHitbox scale="2.0"/>
+    <HitSound>monster/medusa_hit</HitSound>
+    <DeathSound>monster/medusa_death</DeathSound>
+  </Object>
+  <Object type="0xf5ad" id="shtrs Legacy Ice Shield 2">
+    <Class>Character</Class>
+    <DisplayId>Ice Sphere</DisplayId>
+    <Group>Ice Mages</Group>
+    <Enemy/>
+    <Flying/>
+    <Invincible />
+    <Labels>ENEMY,SHATTERS</Labels>
+    <Size>150</Size>
+    <Texture>
+      <File>theShattersObjects8x8</File>
+      <Index>48</Index>
+    </Texture>
+    <MaxHitPoints>14000</MaxHitPoints>
+    <Defense>0</Defense>
+    <XpMult>0.0</XpMult>
+    <Projectile id="0">
+      <ObjectId>Ice Bullet</ObjectId>
+      <Speed>25</Speed>
+      <MinDamage>75</MinDamage>
+      <MaxDamage>150</MaxDamage>
+      <LifetimeMS>3200</LifetimeMS>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>White Bullet</ObjectId>
+      <Damage>300</Damage>
+      <Speed>30</Speed>
+      <LifetimeMS>6000</LifetimeMS>
+      <Size>75</Size>
+      <MultiHit/>
+    </Projectile>
+  </Object>
+  <Object type="0xf5ae" id="shtrs Legacy The Forgotten King">
+    <Labels>ENEMY,BOSS,BOSSFIGHT,QUEST,STASISIMMUNE,TRACKLOOT,HUMANOID,GOD,SHATTERS,HPSCALEONENTRY,AMULET_EXPERT</Labels>
+    <DisplayId>The Forgotten King</DisplayId>
+    <Class>Character</Class>
+    <Enemy/>
+    <AlwaysPositiveHealth/>
+    <KeepDamageRecord/>
+    <SlowImmune/>
+    <PetrifyImmune/>
+    <Flying/>
+    <Quest/>
+    <AnimatedTexture>
+      <File>theShattersChars32x32</File>
+      <Index>11</Index>
+    </AnimatedTexture>
+    <Size>150</Size>
+    <MaxHitPoints>500000</MaxHitPoints>
+    <Defense>50</Defense>
+    <XpMult>1.25</XpMult>
+    <AltTexture id="1">
+      <AnimatedTexture>
+        <File>chars16x16dEncounters2</File>
+        <Index>81</Index>
+      </AnimatedTexture>
+    </AltTexture>
+    <StasisImmune/>
+    <StunImmune/>
+    <ParalyzeImmune/>
+    <DazedImmune/>
+    <Projectile id="0">
+      <ObjectId>White Bullet</ObjectId>
+      <Speed>30</Speed>
+      <Damage>200</Damage>
+      <LifetimeMS>6000</LifetimeMS>
+    </Projectile>
+    <Projectile id="1">
+      <ObjectId>Armor Pierce Bullet</ObjectId>
+      <Speed>30</Speed>
+      <ArmorPiercing/>
+      <MinDamage>163</MinDamage>
+      <MaxDamage>213</MaxDamage>
+      <LifetimeMS>6000</LifetimeMS>
+    </Projectile>
+    <Projectile id="2">
+      <ObjectId>Fire Bullet</ObjectId>
+      <Damage>120</Damage>
+      <Speed>35</Speed>
+      <LifetimeMS>5000</LifetimeMS>
+      <ConditionEffect duration="2">Dazed</ConditionEffect>
+      <ConditionEffect duration="2">Quiet</ConditionEffect>
+      <Amplitude>1.5</Amplitude>
+      <Frequency>3</Frequency>
+    </Projectile>
+    <Projectile id="3">
+      <ObjectId>Ice Bullet</ObjectId>
+      <Speed>25</Speed>
+      <Damage>120</Damage>
+      <LifetimeMS>7000</LifetimeMS>
+      <ConditionEffect duration="3">Slowed</ConditionEffect>
+      <Amplitude>1.5</Amplitude>
+      <Frequency>3</Frequency>
+    </Projectile>
+    <Projectile id="4">
+         <ObjectId>Fire Bullet</ObjectId>
+         <Speed>30</Speed>
+         <ArmorPiercing/>
+         <MinDamage>163</MinDamage>
+         <MaxDamage>213</MaxDamage>
+         <LifetimeMS>6000</LifetimeMS>
+      </Projectile>
+    <CustomHitbox scale="2.0"/>
+    <HealthBarBoss radius="25" xOffset="1" yOffset="7" />
+    <HitSound>monster/archdemon_hit</HitSound>
+    <DeathSound>monster/archdemon_death</DeathSound>
+  </Object>
+  <Object type="0xf5af" id="shtrs Legacy The Cursed Crown">
+    <Class>Character</Class>
+    <DisplayId>The Cursed Crown</DisplayId>
+    <Enemy/>
+    <AnimatedTexture>
+      <File>chars16x16dEncounters2</File>
+      <Index>82</Index>
+    </AnimatedTexture>
+    <Size>100</Size>
+    <MaxHitPoints>25000</MaxHitPoints>
+    <Defense>45</Defense>
+    <XpMult>0.0</XpMult>
+    <AltTexture id="1">
+      <AnimatedTexture>
+        <File>chars16x16dEncounters2</File>
+        <Index>83</Index>
+      </AnimatedTexture>
+    </AltTexture>
+    <AltTexture id="2">
+      <AnimatedTexture>
+        <File>chars16x16dEncounters2</File>
+        <Index>84</Index>
+      </AnimatedTexture>
+      <Effect particle="SwirlingMist" cooldown="0.5">XMLEffect</Effect>
+    </AltTexture>
+    <AltTexture id="3">
+      <AnimatedTexture>
+        <File>chars16x16dEncounters2</File>
+        <Index>85</Index>
+      </AnimatedTexture>
+      <Effect particle="SwirlingMist" cooldown="0.5">XMLEffect</Effect>
+    </AltTexture>
+    <AltTexture id="4">
+      <AnimatedTexture>
+        <File>chars16x16dEncounters2</File>
+        <Index>86</Index>
+      </AnimatedTexture>
+      <Effect particle="SwirlingMist" cooldown="0.5">XMLEffect</Effect>
+    </AltTexture>
+    <AltTexture id="5">
+      <AnimatedTexture>
+        <File>chars16x16dEncounters2</File>
+        <Index>87</Index>
+      </AnimatedTexture>
+      <Effect particle="SwirlingMist" cooldown="0.5">XMLEffect</Effect>
+    </AltTexture>
+    <AltTexture id="6">
+      <AnimatedTexture>
+        <File>chars16x16dEncounters2</File>
+        <Index>81</Index>
+      </AnimatedTexture>
+    </AltTexture>
+  </Object>
 </Objects>
-<!-- Last modified by raymond at 1:04 AM EST December 12th, 2026 -->
+<!-- Last modified by raymond at 7:45 AM EST December 27th, 2026 -->

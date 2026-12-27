@@ -61,14 +61,14 @@ namespace wServer.realm.worlds
             return Generate(seed, out summary);
         }
 
-        public static JmMap Generate(int seed, out Summary summary)
+        public static JmMap Generate(int seed, out Summary summary, double moreSentries = 0)
         {
             for (int attempt = 0; attempt < 2000; attempt++)
             {
                 var random = new Random(unchecked(seed + attempt * 7919));
                 Summary plan = Layout(random);
                 if (plan == null) continue;
-                Sentries(plan, new Random(unchecked(seed * 31 + 2007)));
+                Sentries(plan, new Random(unchecked(seed * 31 + 2007)), moreSentries);
                 return Paint(plan, random, out summary);
             }
             throw new InvalidOperationException("The Lost Halls found no layout for seed " + seed + ".");
@@ -204,14 +204,14 @@ namespace wServer.realm.worlds
 
         public const double SentryChance = 0.03;
 
-        private static void Sentries(Summary s, Random random)
+        private static void Sentries(Summary s, Random random, double more)
         {
             var dist = FromSpawn(s);
             foreach (Room r in s.Rooms)
             {
                 int d;
                 if (r.Group == null || !dist.TryGetValue(r, out d) || d <= 2) continue;
-                if (random.NextDouble() < SentryChance) r.Group = "Sentry";
+                if (random.NextDouble() < SentryChance + more) r.Group = "Sentry";
             }
         }
 
@@ -655,4 +655,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

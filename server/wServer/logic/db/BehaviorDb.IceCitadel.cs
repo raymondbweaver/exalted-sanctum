@@ -88,7 +88,7 @@ namespace wServer.logic
                         new Taunt("GO AWAY! GO AWAY", "Åse is that...is that you") { BubbleTime = 3 },
                         new TimedTransition(2620, "p1")),
                     new State("p1",
-                        new IcGuard(2620),
+                        new InvulnerableFor(2620),
                         new Wander(0.05),
                         new Taunt("The light flickers... oh, it's the same trick every day, isn't it?",
                             "Quiet, yes… I'll carve out the noise, slice it clean until only silence listens.") { BubbleTime = 3 },
@@ -110,7 +110,7 @@ namespace wServer.logic
                         new Shoot(20, 8, 45, projectileIndex: 1, fixedAngle: 337.5, coolDown: 60000, coolDownOffset: 2200),
                         new TimedTransition(2620, "bear")),
                     new State("bear",
-                        new IcGuard(2000),
+                        new InvulnerableFor(2000),
                         new PhaseFloor(0.65),
                         new HpLessTransition(0.65, "p2start"),
                         new Shoot(20, 5, 72, projectileIndex: 0, coolDown: 600),
@@ -387,4 +387,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -24,9 +24,11 @@ namespace wServer.logic.behaviors
         private readonly double? fixedAngle;
         private readonly ushort? toward;
         private readonly double range;
+        private readonly int leadMs;
 
-        public PatternShoot(int periodMs, PatternShot[][] volleys, int[] offsets, int firstMs = 0, double? fixedAngle = null, string toward = null, double range = 25)
+        public PatternShoot(int periodMs, PatternShot[][] volleys, int[] offsets, int firstMs = 0, double? fixedAngle = null, string toward = null, int leadMs = 0, double range = 25)
         {
+            this.leadMs = leadMs;
             this.periodMs = periodMs;
             this.volleys = volleys;
             this.offsets = offsets;
@@ -64,7 +66,7 @@ namespace wServer.logic.behaviors
             {
                 Entity t = toward != null ? host.GetNearestEntity(range, toward.Value) : host.GetNearestEntity(range, null);
                 if (t == null) return;
-                a = Math.Atan2(t.Y - host.Y, t.X - host.X);
+                a = CaptureAim.Ahead(new Position { X = host.X, Y = host.Y }, t, leadMs);
             }
             foreach (var s in shots) LeucoryxShots.FireOffset(host, time, s.Id, a + s.Angle * Math.PI / 180,
                 s.Fwd * Math.Cos(a) - s.Side * Math.Sin(a), s.Fwd * Math.Sin(a) + s.Side * Math.Cos(a));
@@ -518,4 +520,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

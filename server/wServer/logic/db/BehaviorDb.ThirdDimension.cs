@@ -45,6 +45,12 @@ namespace wServer.logic
             return new ItemLoot("Ring of Cubed Wisdom", 0.002);
         }
 
+        internal static readonly string[] ThirdDimensionPlain =
+        {
+            "3D Archer", "3D Artificial", "3D Blaster", "3D Cube God", "3D Cube Sprite", "3D Decoy", "3D Defender", "3D Matriarch", "3D Overseer",
+            "3D Paladin", "3D Rogue", "3D Sprite"
+        };
+
         private _ ThirdDimension = () => Behav()
 
             .Init("3D Blaster 2",
@@ -71,6 +77,10 @@ namespace wServer.logic
                 new State(TdChase(3.5, 3.5), new TdSalvo(9, 400, new[] { TdV(0, TdS(0)) }),
                     new Spawn("3D Decoy 2", 2, 0, 3000)),
                 TdJelly(), new ItemLoot("Small Cronus Square Cloth", 0.02), new ItemLoot("Large Cronus Square Cloth", 0.01))
+            .Init("3D Trickster",
+                new State(TdChase(3.5, 3.5), new TdSalvo(9, 400, new[] { TdV(0, TdS(0)) }),
+                    new Spawn("3D Decoy", 2, 0, 3000)))
+            .SameLootAs("3D Trickster", "3D Trickster 2")
             .Init("3D Decoy 2",
                 new State(new Wander(TdTps(4)), new TdSalvo(9, 800, new[] { TdV(0, TdS(0)) }), new TdVanish(3000)))
             .Init("3D Square",
@@ -277,4 +287,4 @@ namespace wServer.logic
             .AddLoot("Towering Perfection", new PortalDrop("The Third Dimension Portal", 1));
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -29,14 +29,14 @@ namespace wServer.logic
                     new ItemLoot("Hanagasaku", 0.005)
                 )
             )
-            .Init("Bella Seed", new State(new HeroicHealthScale(MinionShare)))
-            .Init("vlntns Bella Bud 1", new State(new HeroicHealthScale(MinionShare)))
-            .Init("vlntns Bella Bud 2", new State(new HeroicHealthScale(MinionShare)))
-            .Init("vlntns Bella Bud 3", new State(new HeroicHealthScale(MinionShare)))
-            .Init("vlntns Bella Bud 4", new State(new HeroicHealthScale(MinionShare)))
-            .Init("vlntns Red", new State(new BellaFlower(), new HeroicHealthScale(MinionShare)))
-            .Init("vlntns White", new State(new BellaFlower(), new HeroicHealthScale(MinionShare)))
-            .Init("vlntns Yellow", new State(new BellaFlower(), new HeroicHealthScale(MinionShare)));
+            .Init("Bella Seed", new State(new MinionHealthScale()))
+            .Init("vlntns Bella Bud 1", new State(new MinionHealthScale()))
+            .Init("vlntns Bella Bud 2", new State(new MinionHealthScale()))
+            .Init("vlntns Bella Bud 3", new State(new MinionHealthScale()))
+            .Init("vlntns Bella Bud 4", new State(new MinionHealthScale()))
+            .Init("vlntns Red", new State(new BellaFlower(), new MinionHealthScale()))
+            .Init("vlntns White", new State(new BellaFlower(), new MinionHealthScale()))
+            .Init("vlntns Yellow", new State(new BellaFlower(), new MinionHealthScale()));
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ExaltedSanctum.Protocol;
 
 namespace wServer.realm.entities
 {
@@ -8,8 +9,7 @@ namespace wServer.realm.entities
 
         internal void SetDiscoverable(bool visible, short icon)
         {
-            int value = 1;
-            if (icon > 1 && Manager.GameData.Items.ContainsKey((ushort) icon)) value = icon;
+            int value = DiscoveryIcons.Picture(icon) ? icon : DiscoveryIcons.None;
             int now = visible ? value : 0;
             if (now == Discoverable) return;
             Discoverable = now;
@@ -22,4 +22,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

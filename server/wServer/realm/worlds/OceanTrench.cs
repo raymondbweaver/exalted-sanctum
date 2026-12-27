@@ -86,8 +86,16 @@ namespace wServer.realm.worlds
         {
             if (Ending == "dying") return true;
             if (Ending == "normal") return false;
-            return random.NextDouble() < DyingChance;
+            return random.NextDouble() < AlexandersLegacy(this);
+        }
+
+        internal static double AlexandersLegacy(World world)
+        {
+            var mods = world == null ? null : world.Modifiers;
+            if (mods == null) return DyingChance;
+            return mods.Has("ALEXANDERSLEGACY") ? 1 : mods.Has("ALEXANDERSLEGACY_3") ? 0.75 : mods.Has("ALEXANDERSLEGACY_2") ? 0.5
+                : mods.Has("ALEXANDERSLEGACY_1") ? 0.25 : DyingChance;
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

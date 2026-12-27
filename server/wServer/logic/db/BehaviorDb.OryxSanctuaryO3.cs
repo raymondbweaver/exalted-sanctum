@@ -514,7 +514,7 @@ namespace wServer.logic
         private static State O3Messenger(string wake, string down)
         {
             return new State(
-                new HeroicHealthScale(MinionShare),
+                new MinionHealthScale(),
                 new State("Idle", new ConditionalEffect(ConditionEffectIndex.Invincible)),
                 new State("Speak", new ConditionalEffect(ConditionEffectIndex.Invincible), new Taunt(true, wake)),
                 new State("Active", new FullHp(), new HpDropTransition(0.03, "Down")),
@@ -534,4 +534,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

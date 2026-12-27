@@ -322,7 +322,8 @@ namespace wServer.networking.handlers
                 ExtraXML = world.ExtraXML,
                 MaxPlayers = WorldLimits.MaxPlayers(world),
                 KeyStars = wServer.realm.KeyStars.Configured,
-                DungeonMods = world.Modifiers.Text
+                DungeonMods = world.Modifiers.Text,
+                Winter = wServer.realm.Season.WinterActive
             });
             client.AdvanceStage(ProtocalStage.Handshaked);
             client.Entry.MapInfoSent();
@@ -339,4 +340,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

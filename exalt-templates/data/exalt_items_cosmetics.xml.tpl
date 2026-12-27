@@ -5193,5 +5193,7 @@
   <!--@exalt Object id="Grandmaster Title Unlocker" type="0xFFBF" from="equipTitles" sha="38722514" -->
   <!--@exalt Object id="Mining Title Unlocker" type="0xFFC1" from="equipTitles" sha="bb4f2b51" -->
   <!--@exalt Object id="Eggcellency Title Unlocker" type="0xFFFD" from="equipTitles" sha="e3716ebf" -->
+  <!--@exalt Object id="Mini Frozen Golem Wizard Skin" type="0x9E74" from="equipSkins" sha="af32fd60" -->
+  <!--@exalt Object id="Desert Wind Druid Skin" type="0xFD60" from="equipSkins" sha="1e968700" -->
 </Objects>
-<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->
+<!-- Last modified by raymond at 7:45 AM EST December 27th, 2026 -->

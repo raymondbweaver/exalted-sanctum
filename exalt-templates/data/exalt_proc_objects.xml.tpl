@@ -496,5 +496,9 @@
   <!--@exalt Object id="Wand Cuboid Shot" type="0xbb86" from="projectiles" sha="73261c15" -->
   <!--@exalt Object id="Winged Greater Daeva Wrath" type="0x42ed" from="projectiles" sha="45726c99" -->
   <!--@exalt Object id="Winged Lesser Daeva Wrath" type="0x42eb" from="projectiles" sha="9029a88b" -->
+  <!--@exalt Object id="Frozen Golem Frost Summon" type="0xF9B3" from="allies" sha="facec1a4" -->
+  <!--@exalt Object id="Frozen Golem Shard Summon" type="0xF9B6" from="allies" sha="6d144dd3" -->
+  <!--@exalt Object id="Frozen Golem Frost Projectile" type="0xF9B2" from="projectiles" sha="756eed81" -->
+  <!--@exalt Object id="Frozen Golem Shard Projectile" type="0xF9B1" from="projectiles" sha="14d9bbba" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:45 AM EST December 27th, 2026 -->

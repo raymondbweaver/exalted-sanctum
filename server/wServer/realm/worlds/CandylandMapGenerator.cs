@@ -55,7 +55,6 @@ namespace wServer.realm.worlds
             public CandylandPrefabs.Prefab P;
             public int Turn;
             public bool Mirror;
-            public int W, H;
 
             public void Map(int x, int y, out int ox, out int oy)
             {
@@ -370,4 +369,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

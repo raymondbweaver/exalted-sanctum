@@ -68,9 +68,7 @@ namespace wServer.realm.entities
 
             if (t >= eff.ArmTimeMS)
             {
-                bool monsterNearby = false;
-                this.AOE(trigger, false, enemy => monsterNearby = true);
-                if (monsterNearby && !HasConditionEffect(ConditionEffects.Invincible))
+                if (EnemyNear() && !HasConditionEffect(ConditionEffects.Invincible))
                 {
                     Explode(time);
                     return;
@@ -78,6 +76,13 @@ namespace wServer.realm.entities
             }
 
             base.Tick(time);
+        }
+
+        private bool EnemyNear()
+        {
+            bool near = false;
+            this.AOE(trigger, false, enemy => near = true);
+            return near;
         }
 
         private void Stand(RealmTime time)
@@ -190,4 +195,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -9,6 +9,7 @@ namespace wServer.logic.behaviors
     internal static class SpecPenHealth
     {
         private const string Key = "SpecPenHealth";
+        private const int HardFrom = 100000;
         private const int MinionPerMille = 165, MinionFrom = 8, CheckMs = 1000;
         private enum Rule { None, Boss, Minion }
 
@@ -32,6 +33,14 @@ namespace wServer.logic.behaviors
                 if (e.ObjectDesc == null || e.BaseMaxHP <= 0) continue;
                 object had;
                 int done = e.StateStorage.TryGetValue(Key, out had) ? (int)had : 0;
+                if (SpecPenHard.Is(e))
+                {
+                    if (done == players + HardFrom) continue;
+                    e.StateStorage[Key] = players + HardFrom;
+                    e.StateStorage[HeroicHealthScale.Key] = true;
+                    Set(e, HardHp(e.BaseMaxHP, players));
+                    continue;
+                }
                 if (done == players || done < 0) continue;
                 var rule = RuleOf(e.ObjectDesc);
                 if (rule == Rule.None || (done == 0 && Array.IndexOf(Caged, e.ObjectDesc.ObjectId) >= 0 && SpecPenCells.Shut(e)))
@@ -48,6 +57,11 @@ namespace wServer.logic.behaviors
         internal static int MinionHp(int baseHp, int players)
         {
             return (int)((long)baseHp * (1000 + MinionPerMille * Math.Max(0, players - MinionFrom)) / 1000);
+        }
+
+        internal static int HardHp(int baseHp, int players)
+        {
+            return BehaviorMath.ScaledMaxHp((int)Math.Round(baseHp * SpecPenHard.HpTimes), HeroicHealthScale.DungeonBossShare, players);
         }
 
         private static void Set(Enemy e, int max)
@@ -75,4 +89,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

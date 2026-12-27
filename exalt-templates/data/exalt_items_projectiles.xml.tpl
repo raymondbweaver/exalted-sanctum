@@ -1121,5 +1121,8 @@
   <!--@exalt Object id="tD Serpent Head Main Shiny" type="0x1CE6" from="equip" sha="ce0814e9" -->
   <!--@exalt Object id="tD Serpent Tail" type="0x5285" from="thirdDimensionObjects" sha="637638fd" -->
   <!--@exalt Object id="tD Serpent Tail Shiny" type="0x1CE9" from="equip" sha="cee65ad4" -->
+  <!--@exalt Object id="Cutlass Bolt Gold" type="0x4D2F" from="equip" sha="85d950da" -->
+  <!--@exalt Object id="Frozen Golem Spell Projectile" type="0xF9AF" from="projectiles" sha="7f488d88" -->
+  <!--@exalt Object id="Frozen Golem Staff Projectile" type="0xF9AE" from="projectiles" sha="aca9d151" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:45 AM EST December 27th, 2026 -->

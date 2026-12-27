@@ -1,6 +1,5 @@
 ﻿using System.Linq;
 using wServer.realm;
-using wServer.realm.entities;
 
 namespace wServer.logic.behaviors
 {
@@ -36,7 +35,7 @@ namespace wServer.logic.behaviors
                 entity.Move(
                     host.X + (float) (Random.NextDouble()*0.5),
                     host.Y + (float) (Random.NextDouble()*0.5));
-                (entity as Enemy).Terrain = (host as Enemy).Terrain;
+                Spawn.Adopt(host, entity);
                 host.Owner.EnterWorld(entity);
             }
         }
@@ -50,7 +49,7 @@ namespace wServer.logic.behaviors
                 Entity entity = Entity.Resolve(host.Manager, children[Random.Next(children.Length)]);
 
                 entity.Move(host.X, host.Y);
-                (entity as Enemy).Terrain = (host as Enemy).Terrain;
+                Spawn.Adopt(host, entity);
                 host.Owner.EnterWorld(entity);
                 spawn.RemainingTime = Cooldown.Rearm(spawn.RemainingTime, coolDown.Next(Random), time);
                 spawn.CurrentNumber++;
@@ -64,4 +63,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

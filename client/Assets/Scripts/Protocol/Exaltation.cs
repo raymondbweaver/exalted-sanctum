@@ -98,10 +98,12 @@ namespace ExaltedSanctum.Protocol
             switch (slotType) { case 17: return "Staves"; case 2: return "Daggers"; default: return WeaponName(slotType); }
         }
 
+        private static readonly int[] NextOrder = { 2, 3, 7, 4, 5, 6, 0, 1 };
+
         public static int NextStat(int[] levels, int[] completions, ExaltationTable table)
         {
             int best = -1, left = int.MaxValue;
-            foreach (int stat in PanelOrder)
+            foreach (int stat in NextOrder)
             {
                 int level = levels != null && stat < levels.Length ? levels[stat] : 0;
                 if (level >= table.MaxLevel) continue;
@@ -226,4 +228,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

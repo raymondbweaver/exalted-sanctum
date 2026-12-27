@@ -20,11 +20,6 @@ namespace wServer.logic.behaviors
             DazedVolley.Send(host, desc, dmg, time, pos, angleDeg * Math.PI / 180, gapDeg * Math.PI / 180, count);
         }
 
-        public static double AngleTo(Entity host, Entity e)
-        {
-            return Math.Atan2(e.Y - host.Y, e.X - host.X) * 180 / Math.PI;
-        }
-
         public static bool PillarUp(Entity host, ushort kind, double range)
         {
             foreach (Entity e in host.GetNearestEntities(range, kind))
@@ -49,15 +44,16 @@ namespace wServer.logic.behaviors
         public enum Aim { Fixed, Random, Player }
 
         private readonly MonolithSpot[] spots;
-        private readonly int periodMs, offsetMs, volleys;
+        private readonly int periodMs, offsetMs, volleys, agoMs;
         private readonly double startDeg, stepDeg, range;
         private readonly Aim aim;
 
         private sealed class S { public int Wait, Done; public double Base; }
 
         public MonolithShots(MonolithSpot[] spots, int periodMs, double startDeg = 0, double stepDeg = 0, Aim aim = Aim.Fixed,
-            int offsetMs = 0, int volleys = 0, double range = 30)
+            int offsetMs = 0, int volleys = 0, double range = 30, int agoMs = 0)
         {
+            this.agoMs = agoMs;
             this.spots = spots;
             this.periodMs = periodMs;
             this.offsetMs = offsetMs;
@@ -85,7 +81,7 @@ namespace wServer.logic.behaviors
             if (s.Wait <= 0) s.Wait = periodMs;
             Entity player = host.GetNearestEntity(range, null);
             if (player == null) return;
-            double bas = aim == Aim.Player ? MonolithFire.AngleTo(host, player) + startDeg : s.Base + stepDeg * s.Done;
+            double bas = (aim == Aim.Player ? CaptureAim.Behind(host, player, agoMs) * 180 / Math.PI + startDeg : s.Base) + stepDeg * s.Done;
             s.Done++;
             foreach (MonolithSpot sp in spots)
             {
@@ -228,7 +224,7 @@ namespace wServer.logic.behaviors
                     if (player != null)
                     {
                         int n = s.Step % 2 == 0 ? 1 : 2;
-                        s.Base = MonolithFire.AngleTo(host, player) - (n == 2 ? 20 : 0);
+                        s.Base = CaptureAim.Behind(host, player, 1200) * 180 / Math.PI - (n == 2 ? 20 : 0);
                         Fire(host, time, 8, s.Base, n);
                         s.Lead = 600;
                     }
@@ -408,4 +404,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

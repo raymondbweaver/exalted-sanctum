@@ -352,8 +352,8 @@ namespace wServer.logic
                         new Wander(0.23),
                         new TimedTransition(1200, "dash")
                         ),
-                    new Shoot(10, 1, projectileIndex: 0, coolDown: 600),
-                    new Shoot(10, 10, 36, 1, coolDownOffset: 1800, coolDown: 9000)
+                    new Shoot(8, 1, projectileIndex: 0, coolDown: 600),
+                    new Shoot(8, 10, 36, 1, coolDownOffset: 1800, coolDown: 2400)
                     ),
                 new ItemLoot("Potion of Wisdom", 0.05)
             )
@@ -469,4 +469,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

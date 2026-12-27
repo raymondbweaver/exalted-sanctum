@@ -22,7 +22,7 @@ namespace terrain
             var tileDict = new Dictionary<short, TerrainTile>();
             for (int i = 0; i < obj.dict.Length; i++)
             {
-                loc o = obj.dict[i];
+                Loc o = obj.dict[i];
                 tileDict[(short) i] = new TerrainTile
                 {
                     TileId = o.ground == null ? (ushort) 0xff : data.IdToTileType[o.ground],
@@ -46,26 +46,28 @@ namespace terrain
             return WorldMapExporter.Export(tiles);
         }
 
+#pragma warning disable CS0649
         private struct json_dat
         {
             public byte[] data;
-            public loc[] dict;
+            public Loc[] dict;
             public int height;
             public int width;
         }
 
-        private struct loc
+        private struct Loc
         {
             public string ground;
-            public obj[] objs;
-            public obj[] regions;
+            public Obj[] objs;
+            public Obj[] regions;
         }
 
-        private struct obj
+        private struct Obj
         {
             public string id;
             public string name;
         }
+#pragma warning restore CS0649
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

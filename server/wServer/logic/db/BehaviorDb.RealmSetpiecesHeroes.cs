@@ -548,6 +548,7 @@ namespace wServer.logic
                             new State("Open")
                             ),
                         new State("Bite",
+                            new ShotSide(afterMove: false),
                             new ShootTurning(10, 4, 8, 0, startAngle: 71, turn: 30, coolDown: 1000),
                             new ShootTurning(10, 4, 8, 0, startAngle: 161, turn: 30, coolDown: 1000),
                             new ShootTurning(10, 4, 8, 0, startAngle: 251, turn: 30, coolDown: 1000),
@@ -581,9 +582,18 @@ namespace wServer.logic
                         new ConditionalEffect(ConditionEffectIndex.Invincible)
                         ),
                     new State("Hunt",
-                        new Prioritize(new Follow(0.41, 5, 1), new Orbit(0.41, 8, 15, "Alpha Werewolf", radiusVariance: 0.5, reverse: true), new Wander(0.3)),
                         new ShootTurning(20, 4, 90, 0, randomEach: true, coolDown: 1400),
-                        new TimedEffect(ConditionEffectIndex.Invincible, 800)
+                        new TimedEffect(ConditionEffectIndex.Invincible, 800),
+                        new State("Round", new RandomTransition(0, "Circle", "Chase", "Stand")),
+                        new State("Circle",
+                            new Prioritize(new Orbit(0.41, 8, 15, "Alpha Werewolf", radiusVariance: 0.5, reverse: true), new Wander(0.3)),
+                            new RandomTransition(8300, "Circle", "Chase", "Stand")
+                            ),
+                        new State("Chase",
+                            new Prioritize(new Follow(0.41, 9.5, 1), new Wander(0.41)),
+                            new RandomTransition(8300, "Circle", "Chase", "Stand")
+                            ),
+                        new State("Stand", new RandomTransition(8300, "Circle", "Chase", "Stand"))
                         )
                     )
             )
@@ -723,4 +733,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

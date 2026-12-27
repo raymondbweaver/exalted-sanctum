@@ -479,7 +479,6 @@ namespace ExaltedSanctum.Game
             }
         }
 
-        private static Texture2D starTexture;
         private static readonly Color[] StarTiers =
         {
             new Color32(138, 152, 222, 255), new Color32(49, 77, 219, 255), new Color32(193, 39, 45, 255),
@@ -494,31 +493,6 @@ namespace ExaltedSanctum.Game
             return StarColor(stars, classCount);
         }
         internal static Color StarColor(int stars, int classes) { return StarTiers[StarRank.Tier(stars, classes)]; }
-
-        internal static Texture2D StarTexture()
-        {
-            if (starTexture != null) return starTexture;
-            const int n = 32;
-            starTexture = new Texture2D(n, n, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
-            var poly = new Vector2[10];
-            for (int i = 0; i < 10; i++)
-            {
-                float a = Mathf.PI / 2f + i * Mathf.PI / 5f, r = (i % 2 == 0 ? 0.46f : 0.19f) * n;
-                poly[i] = new Vector2(n / 2f + Mathf.Cos(a) * r, n / 2f + 1f + Mathf.Sin(a) * r);
-            }
-            for (int y = 0; y < n; y++)
-                for (int x = 0; x < n; x++)
-                {
-                    var p = new Vector2(x + 0.5f, y + 0.5f);
-                    bool inside = false;
-                    for (int i = 0, j = 9; i < 10; j = i++)
-                        if ((poly[i].y > p.y) != (poly[j].y > p.y) && p.x < (poly[j].x - poly[i].x) * (p.y - poly[i].y) / (poly[j].y - poly[i].y) + poly[i].x) inside = !inside;
-                    starTexture.SetPixel(x, y, inside ? Color.white : new Color(1, 1, 1, 0));
-                }
-            starTexture.Apply();
-            GuiAtlas.Allow(starTexture);
-            return starTexture;
-        }
 
         private void DrawPlayerTooltip(WorldObject o, Vector2 mouse, GUIStyle text)
         {
@@ -670,6 +644,9 @@ namespace ExaltedSanctum.Game
         private static void DrawTheme()
         {
             Fill(new Rect(0, 0, Width, Height), PanelColor);
+            var decor = new Color(1f, 1f, 1f, 0.5f);
+            ExaltImage(new Rect(19f - 16f, Height - 20f - 16f, 32f, 32f), "gui_deco", decor, false);
+            ExaltImage(new Rect(Width - 19f - 16f, Height - 20f - 16f, 32f, 32f), "gui_deco", decor, true);
             if (Event.current.type == EventType.Repaint) PaintedFrame = Time.frameCount;
         }
 
@@ -952,7 +929,7 @@ namespace ExaltedSanctum.Game
         private CharStatsInfo attrStats;
         private float attrFetchedAt = -100f, attrScroll;
         private bool attrFetching;
-        private static readonly Rect AttrBox = new Rect(-222f, 212f, 210f, 188f);
+        private static readonly Rect AttrBox = new Rect(-222f, 212f, 210f, 180f);
         private static readonly Rect AttrWindow = new Rect(-244f, 2f, 240f, 596f);
 
         private void DrawTip(string label, Vector2 mouse, GUIStyle text)
@@ -1258,4 +1235,4 @@ namespace ExaltedSanctum.Game
         public void Reset() { spent.Clear(); server = -1; }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

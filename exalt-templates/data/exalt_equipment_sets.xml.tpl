@@ -129,5 +129,6 @@
   <!--@exalt EquipmentSet id="Heirlooms" type="0xe089" from="equipmentsets" sha="097c1833" -->
   <!--@exalt EquipmentSet id="Sweettreats Set" type="0xF92F" from="equipmentsets" sha="542a1845" -->
   <!--@exalt EquipmentSet id="Skeletosaur Druid Set" type="0xF990" from="equipmentsets" sha="75035816" -->
+  <!--@exalt EquipmentSet id="Frozen Golem Wizard Set" type="0xF9A3" from="equipmentsets" sha="81cc724e" -->
 </EquipmentSets>
-<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->
+<!-- Last modified by raymond at 7:45 AM EST December 27th, 2026 -->

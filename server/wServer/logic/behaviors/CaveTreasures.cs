@@ -617,12 +617,13 @@ namespace wServer.logic.behaviors
 
     internal class PortalDrop : ILootDef
     {
-        private readonly string portal;
+        private readonly string portal, beside;
         private readonly double probability;
         [ThreadStatic] private static Enemy lastRolled;
 
-        public PortalDrop(string portal, double probability)
+        public PortalDrop(string portal, double probability, string beside = null)
         {
+            this.beside = beside;
             this.portal = portal;
             this.probability = probability;
         }
@@ -633,13 +634,19 @@ namespace wServer.logic.behaviors
             lastRolled = enemy;
             double p = probability;
             if (rand.NextDouble() >= p) return;
-            var entity = Entity.Resolve(manager, portal);
+            Drop(enemy, manager, portal, beside == null ? 0 : -1);
+            if (beside != null) Drop(enemy, manager, beside, 1);
+        }
+
+        private static void Drop(Enemy enemy, RealmManager manager, string id, float dx)
+        {
+            var entity = Entity.Resolve(manager, id);
             if (entity == null) return;
-            entity.Move(enemy.X, enemy.Y);
+            entity.Move(enemy.X + dx, enemy.Y);
             var door = entity as Portal;
             if (door != null && door.Descriptor.DungeonName != null) SpawnOnDeath.OpenDropped(door);
             enemy.Owner.EnterWorld(entity);
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

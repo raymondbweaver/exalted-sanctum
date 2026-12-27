@@ -319,8 +319,9 @@ namespace wServer.logic.behaviors
                     }
                     if ((f.FishWait -= dt) <= 0)
                     {
-                        var p = host.GetNearestEntity(ShotRange, null);
-                        float fx = f.Fish == null ? f.SpotX : (p != null ? (host.X + p.X) / 2 : host.X), fy = f.Fish == null ? f.SpotY : (p != null ? (host.Y + p.Y) / 2 : host.Y);
+                        double back = f.CircleAngle - 1.6 * 2 / 4;
+                        bool later = f.Fish != null && f.CircleAngle >= 0;
+                        float fx = later ? f.SpotX - 0.5f + (float) (4 * Math.Cos(back)) : f.SpotX, fy = later ? f.SpotY + (float) (4 * Math.Sin(back)) : f.SpotY;
                         f.Fish = Make(host, "OT Thessal Fish Target", fx, fy);
                         f.Helpers.Add(f.Fish);
                         f.FishWait += 11120;
@@ -667,4 +668,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -19,7 +19,8 @@ namespace wServer.realm.worlds
             { "RunicTundra", WmapTerrain.RealmRunicTundra }, { "DeepSea", WmapTerrain.RealmDeepSeaAbyss }, { "FloralEscape", WmapTerrain.RealmFloralEscape },
         };
 
-        private static readonly HashSet<string> winterOnce = new HashSet<string> { "RSM Snowman Body Generator" };
+        private static readonly HashSet<string> winterOnce = new HashSet<string> { "RSM Snowman Body Generator",
+            "Permafrost Lord Oryxmas Spawner 30RS", "Permafrost Lord Oryxmas Spawner 60RS" };
 
         private static WmapTerrain SpawnerTerrain(ObjectDesc d) { return winterOnce.Contains(d.ObjectId) ? WmapTerrain.RealmEternalFrost : exaltTerrains[d.Terrain]; }
 
@@ -35,6 +36,22 @@ namespace wServer.realm.worlds
                 Count++;
             }
             public IntPoint this[int i] { get { int at = blocks[i >> Bits][i & (Size - 1)]; return new IntPoint(at & 0xffff, at >> 16); } }
+        }
+
+        private static bool LordFits(World world, ObjectDesc d, IntPoint at)
+        {
+            return !d.ObjectId.StartsWith("Permafrost Lord ", StringComparison.Ordinal) || Fits(world, Footprints(world), at.X - 2, at.Y - 2, at.X + 2, at.Y + 2);
+        }
+
+        private static bool CrossFits(World world, ObjectDesc d, IntPoint at)
+        {
+            if (!d.ObjectId.StartsWith("Interregnum Spawner ", StringComparison.Ordinal)) return true;
+            foreach (IntPoint p in Oryx.InterregnumCross)
+            {
+                int x = at.X + p.X, y = at.Y + p.Y;
+                if (x < 0 || y < 0 || x >= world.Map.Width || y >= world.Map.Height || world.Map[x, y].ObjType != 0 || !world.IsPassable(x, y)) return false;
+            }
+            return true;
         }
 
         private static void EventSpawners(World world)
@@ -67,7 +84,7 @@ namespace wServer.realm.worlds
                 for (int i = 0; i < d.PerRealmMax.Value; i++)
                 {
                     IntPoint at = list[rand.Next(list.Count)];
-                    for (int k = 0; k < 100 && InBeaconArea(at.X, at.Y); k++) at = list[rand.Next(list.Count)];
+                    for (int k = 0; k < 100 && (InBeaconArea(at.X, at.Y) || !LordFits(world, d, at) || !CrossFits(world, d, at)); k++) at = list[rand.Next(list.Count)];
                     Entity entity = Entity.Resolve(world.Manager, d.ObjectType);
                     entity.Move(at.X + 0.5f, at.Y + 0.5f);
                     var enemy = entity as Enemy;
@@ -80,4 +97,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

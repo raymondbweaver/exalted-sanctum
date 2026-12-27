@@ -14,15 +14,15 @@ namespace wServer.realm.entities
         private int lureMs;
         private Entity savageTarget;
         private int savageMs, savageShownMs;
-        private int furyChargeMs, furyMaxMs, furyCooldownMs;
-        private bool furyCharging;
+        private int furyCooldownMs, furyStillMs;
+        private bool furyReady;
         private int furyShownMs;
         private byte nextShot;
 
         private const float SavageReach = 0.6f, SavageLeftPerTick = 0.4f;
         private const int SavageMaxMs = 1500;
-        private const int FuryMinChargeMs = 250;
         private const int FuryShowMs = 400;
+        private const int FuryChargeFromMs = 800;
         private const uint FuryColour = 0xffe50e0e, DecoyColour = 0xffa200ff;
         private const float DecoyFlashPeriod = 0.15f;
         private const int DecoyPauseMs = 400;
@@ -140,7 +140,6 @@ namespace wServer.realm.entities
                 case "PetDecoy":
                     {
                         if (luring || p.HasConditionEffect(ConditionEffects.Invisible)) return 0;
-                        if (NearestEnemy(b.Value("Radius", level, 3)) == null) return 0;
                         double seconds = b.Value("Duration", level, 3);
                         StartLure(Ms(seconds));
                         Show(EffectType.Flashing, Id, new Position { X = DecoyFlashPeriod, Y = (float)seconds / DecoyFlashPeriod }, DecoyColour);
@@ -240,35 +239,23 @@ namespace wServer.realm.entities
 
         private void RisingFury(PetData.Behavior b, int level, int ms, bool moved, RealmTime time)
         {
-            if (furyCooldownMs > 0)
+            if (furyCooldownMs > 0 && (furyCooldownMs -= ms) > 0) return;
+            int stillMs = furyStillMs;
+            furyStillMs = moved ? 0 : furyStillMs + ms;
+            furyShownMs += ms;
+            if (!furyReady || stillMs < PetRules.ExaltTickMs && furyShownMs >= FuryShowMs)
             {
-                furyCooldownMs -= ms;
+                furyReady = true;
+                furyShownMs = 0;
+                Show(EffectType.RisingFury, Id, new Position { X = (float)b.Value("MaxChargeTime", level, 5) });
                 return;
             }
+            if (!moved || furyShownMs < FuryChargeFromMs) return;
+
+            furyReady = false;
             float radius = (float)b.Value("Radius", level, 3);
-            if (!moved)
-            {
-                if (!furyCharging && NearestEnemy(radius * 2) == null) return;
-                if (!furyCharging)
-                {
-                    furyCharging = true;
-                    furyChargeMs = 0;
-                    furyShownMs = FuryShowMs;
-                    furyMaxMs = Ms(b.Value("MaxChargeTime", level, 5));
-                }
-                if ((furyShownMs += ms) >= FuryShowMs)
-                {
-                    furyShownMs = 0;
-                    Show(EffectType.RisingFury, Id, new Position { X = furyMaxMs / 1000f });
-                }
-                furyChargeMs = Math.Min(furyMaxMs, furyChargeMs + ms);
-                return;
-            }
-            if (!furyCharging) return;
-            furyCharging = false;
-            if (furyChargeMs < FuryMinChargeMs) return;
-            double share = furyChargeMs / (double)Math.Max(1, furyMaxMs);
-            double full = b.Value("MaxDamage", level, 100) * share * share;
+            double share = Math.Min(1, (furyShownMs - FuryChargeFromMs) / (b.Value("MaxChargeTime", level, 5) * 1000));
+            double full = b.Value("MaxDamage", level, 100) * share;
             var p = Following;
             Show(EffectType.AreaBlast, Id, new Position { X = radius }, FuryColour);
             foreach (var e in Owner.EnemiesCollision.HitTest(X, Y, radius + 1).OfType<Enemy>().Where(e => e.IsValid() && !e.CannotBeHurt && this.Dist(e) <= radius).ToList())
@@ -279,6 +266,8 @@ namespace wServer.realm.entities
             }
             furyCooldownMs = PetRules.PeriodMs(b.Value("Cooldown", level, 3.6));
         }
+
+        internal override int StasisMsLeft { get { return stasisMs; } }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

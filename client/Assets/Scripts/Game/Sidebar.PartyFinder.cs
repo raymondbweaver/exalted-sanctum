@@ -145,7 +145,7 @@ namespace ExaltedSanctum.Game
             var ts = new GUIStyle(text) { fontSize = 19 };
             if (TmpGui.CalcSize(ts, title).x > textW) ts.fontSize = 14;
             PlainLabel(new Rect(r.x + 7f, r.y + 13f - 9f, textW, 18f), title, ts, Color.white);
-            string details = "Min. " + p.MaxedStats + "/8 required. Min. " + p.PowerLevel + " power level. " + PfServer;
+            string details = "Min. " + p.MaxedStats + "/8 required. Min. " + p.PowerLevel + " power level.";
             var ds = new GUIStyle(text) { fontSize = 15 };
             if (TmpGui.CalcSize(ds, details).x > textW) ds.fontSize = 13;
             PlainLabel(new Rect(r.x + 7f, r.y + 29f - 8f, textW, 16f), details, ds, PfDetailGrey);
@@ -582,4 +582,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

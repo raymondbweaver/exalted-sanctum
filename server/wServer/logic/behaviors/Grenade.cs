@@ -20,15 +20,17 @@ namespace wServer.logic.behaviors
         private readonly ConditionEffectIndex effect;
         private readonly int effectMs, coolDownOffset;
         private readonly bool? armorPiercing;
+        private readonly double evenShiftX;
         private readonly ushort? thrown;
 
         public Grenade(double radius, int damage, double range = 5,
             double? fixedAngle = null, Cooldown coolDown = new Cooldown(), int flightMs = 1500, int count = 1, double spread = 0,
             ConditionEffectIndex effect = ConditionEffectIndex.Dead, int effectMs = 0, int coolDownOffset = 0, bool? armorPiercing = null,
-            string thrown = null)
+            string thrown = null, double evenShiftX = 0)
         {
             if (thrown != null) this.thrown = BehaviorDb.InitGameData.IdToObjectType[thrown];
             this.armorPiercing = armorPiercing;
+            this.evenShiftX = evenShiftX;
             this.flightMs = flightMs;
             this.count = Math.Max(1, count);
             this.spread = spread;
@@ -62,7 +64,7 @@ namespace wServer.logic.behaviors
                     if (fixedAngle != null)
                         target = new Position
                         {
-                            X = host.X + (float)(range * Math.Cos(fixedAngle.Value)),
+                            X = host.X + (float)(range * Math.Cos(fixedAngle.Value) + (evenShiftX != 0 && Random.Next(2) == 0 ? evenShiftX : 0)),
                             Y = host.Y + (float)(range * Math.Sin(fixedAngle.Value)),
                         };
                     else
@@ -132,4 +134,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

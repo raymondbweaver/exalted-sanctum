@@ -43,7 +43,7 @@ namespace wServer.logic.behaviors
             }
         }
 
-        private static void Adopt(Entity host, Entity entity)
+        internal static void Adopt(Entity host, Entity entity)
         {
             var maker = host as Enemy;
             var child = entity as Enemy;
@@ -90,4 +90,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

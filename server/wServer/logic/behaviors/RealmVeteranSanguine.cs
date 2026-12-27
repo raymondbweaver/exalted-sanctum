@@ -199,12 +199,12 @@ namespace wServer.logic.behaviors
                 Entity player = host.GetNearestEntity(radius, null);
                 if (player == null || host.HasConditionEffect(ConditionEffects.Stunned)) { state = 200; return; }
                 double half = (minSpread + Random.NextDouble() * (maxSpread - minSpread)) / 2 * Math.PI / 180;
-                ShootVolleys.Fire(host, time, p => Math.Atan2(player.Y - p.Y, player.X - p.X) - half, projectile, 1, 0);
-                ShootVolleys.Fire(host, time, p => Math.Atan2(player.Y - p.Y, player.X - p.X) + half, projectile, 1, 0);
+                ShootVolleys.Fire(host, time, p => CaptureAim.Ahead(p, player, CaptureAim.LeadMs) - half, projectile, 1, 0);
+                ShootVolleys.Fire(host, time, p => CaptureAim.Ahead(p, player, CaptureAim.LeadMs) + half, projectile, 1, 0);
                 cool = Cooldown.Rearm(cool, coolDown.Next(Random), time);
             }
             state = cool;
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

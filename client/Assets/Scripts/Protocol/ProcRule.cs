@@ -12,9 +12,10 @@ namespace ExaltedSanctum.Protocol
             { "OnPlayerShootActivate", new HashSet<string> { "BulletCreate", "Heal", "Magic", "StatBoostSelf", "ConditionEffectSelf", "PoisonGrenade",
                 "ObjectToss", "FillMeter", "LethalStrike",
                 "Lightning", "DamageMultAura", "SpawnCreep",
+                "GenericActivate",
                 "Pet" } },
             { "OnEnemyHitActivate", new HashSet<string> { "BulletCreate", "Heal", "Magic", "StatBoostSelf", "ConditionEffectSelf", "PoisonGrenade",
-                "ApplyCondition", "FillMeter",
+                "ApplyCondition", "FillMeter", "GenericActivate",
                 "BulletNova", "SpawnCreep",
                 "ObjectToss" } },
             { "OnPlayerHealActivate", new HashSet<string> { "FillMeter" } },
@@ -95,7 +96,7 @@ namespace ExaltedSanctum.Protocol
             if ((s("requiredConditions") ?? "").Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)
                 .Any(c => !IsCondition(c) && !StatState(c, out stat, out boost))) return false;
             bool meter = has("idMeter") || has("meterCost") || has("minimumMeter");
-            if (meter && family != "OnSwitchAbilityActivate" && family != "OnPlayerAbilityActivate" && family != "OnPlayerShootActivate"
+            if (meter && family != "OnSwitchAbilityActivate" && family != "OnPlayerAbilityActivate" && family != "OnPlayerShootActivate" && family != "OnPlayerHitActivate"
                 && name != "FillMeter" && name != "VampireBlast") return false;
             if (family == "OnConditionEndActivate" && !condition("requiredCondition")) return false;
             switch (name)
@@ -104,8 +105,8 @@ namespace ExaltedSanctum.Protocol
                 case "VampireBlast": return has("totalDamage") && TotalDamage(s("totalDamage")) > 0 && f("radius", 0) > 0;
                 case "Sneak": return f("duration", 0) * 1000 >= 1 && (FirstCondition(s("effect")) || FirstCondition(s("condEffect")) || condition("conditionEffect"));
                 case "LethalStrike": return f("duration", 0) * 1000 >= 1;
-                case "ConditionEffectSelf":
-                case "GenericActivate": return condition("effect");
+                case "ConditionEffectSelf": return condition("effect");
+                case "GenericActivate": return condition("effect") || (!has("effect") && f("hpCost", 0) != 0);
                 case "StatBoostSelf": return IsStat(s("stat"));
                 case "BulletCreate": return number("type") || (!has("type") && ownProjectile);
                 case "BulletNova": return number("type");
@@ -144,4 +145,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

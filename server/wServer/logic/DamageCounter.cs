@@ -147,6 +147,7 @@ namespace wServer.logic
             if (eligiblePlayers.Count != 0)
             {
                 var near = NearEnemy(enemy);
+                foreach (var p in near) p.EarnKillAccountXp(enemy);
                 int lvUps = 0;
                 foreach (var p in eligiblePlayers.Select(i => i.Item1))
                 {
@@ -182,4 +183,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

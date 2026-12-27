@@ -360,71 +360,78 @@ namespace wServer.logic
             .Init("New Lord of the Lost Lands",
                 new State(
                     new SpawnOnDeath("Ice Citadel Portal", 1),
-                    new HpLessOnceTransition(0.02, "IMDONELIKESOOOODONE!"),
-                    new HpLessOnceTransition(0.4, "AsIHaveFelt"),
-                    new State("timetogeticey",
-                        new PlayerWithinTransition(8, "startupandfireup")
+                    new State("Fight",
+                        new HpLessTransition(0.0001, "NOOOOO"),
+                        new State("Whole",
+                            new HpLessTransition(0.4, "AsIHaveFelt"),
+                            new State("Asleep",
+                                new PlayerWithinTransition(10.5, "Circles")
+                                ),
+                            new State("Circles",
+                                new ChangeSize(5, 200, 200),
+                                new LostLandsCircles("LotL Circle", 9, 200),
+                                new TimedTransition(8500, "Vortexes")
+                                ),
+                            new State("Vortexes",
+                                new SetStyle("Swirl"),
+                                new ChangeSize(-6, 120, 200),
+                                new ShootTurning(30, 4, 90, 1, 45, unseen: true, coolDown: 1600),
+                                new ShootTurning(30, 4, 90, 2, 45, unseen: true, coolDownOffset: 800, coolDown: 1600),
+                                new TimedTransition(2800, "Protection")
+                                ),
+                            new State("Protection",
+                                new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                                new SetStyle(""),
+                                new LostLandsCrystals("Newer Protection Crystal", 8, 5, 1800),
+                                new ShootTurning(30, 4, 90, 9, 35, -10, unseen: true, coolDownOffset: 3800, coolDown: 800),
+                                new ShootTurning(30, 4, 90, 10, 55, 10, unseen: true, coolDownOffset: 4200, coolDown: 800),
+                                new State("Gather", new TimedTransition(1800, "Shine")),
+                                new State("Shine", new Flash(0xFF0000, 0.4, 5), new TimedTransition(2200, "Shield")),
+                                new State("Shield", new SetStyle("Protection")),
+                                new LostLandsBroken("GatheringPower")
+                                ),
+                            new State("GatheringPower",
+                                new SetStyle(""),
+                                new Taunt("Gathering power!") { BubbleTime = 4 },
+                                new ConditionalEffect(ConditionEffectIndex.Armored),
+                                new ChangeSize(5, 200, 200),
+                                new LostLandsCircles("LotL Circle", 9, 200),
+                                new TimedTransition(8500, "Vortexes")
+                                )
+                            ),
+                        new State("AsIHaveFelt",
+                            new SetStyle(""),
+                            new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                            new Taunt("You will feel as I have felt!") { BubbleTime = 3 },
+                            new Taunt("You will know what it means to be truly lost!") { BubbleTime = 3 },
+                            new Flash(0xFF0000, 1, 6),
+                            new ChangeSize(-51, 120, 200),
+                            new TimedTransition(6000, "Rush")
+                            ),
+                        new State("Rush",
+                            new SetStyle(""),
+                            new LostLandsRush(7.5, 12),
+                            new ShootTurning(30, 3, 45, 15, unseen: true, randomEach: true, coolDown: 200),
+                            new TimedTransition(2200, "Stand")
+                            ),
+                        new State("Stand",
+                            new SetStyle("Swirl"),
+                            new Flash(0xFF0000, 0.2, 4),
+                            new ShootTurning(30, 4, 90, 1, 45, unseen: true, coolDownOffset: 600, coolDown: 800),
+                            new ShootTurning(30, 4, 90, 2, 45, unseen: true, coolDownOffset: 1000, coolDown: 800),
+                            new TimedTransition(1900, "Rush")
+                            )
                         ),
-                    new State("startupandfireup",
-                        new SetAltTexture(0),
-                        new Wander(0.3),
-                        new Shoot(10, count: 7, shootAngle: 7, coolDownOffset: 1100, angleOffset: 270, coolDown: 2250),
-                        new Shoot(10, count: 7, shootAngle: 7, coolDownOffset: 1100, angleOffset: 90, coolDown: 2250),
-
-                        new Shoot(10, count: 7, shootAngle: 7, coolDown: 2250),
-                        new Shoot(10, count: 7, shootAngle: 7, angleOffset: 180, coolDown: 2250),
-
-                        new TimedTransition(8500, "GatherUp")
-                        ),
-                    new State("GatherUp",
-                        new SetAltTexture(3),
-                        new Taunt("Gathering power!") { BubbleTime = 4 },
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new Shoot(8.4, count: 6, shootAngle: 60, projectileIndex: 1, coolDown: 4550),
-                        new Shoot(8.4, count: 6, shootAngle: 60, predictive: 2, projectileIndex: 1, coolDown: 2700),
-                        new TimedTransition(5750, "protect")
-                        ),
-                    new State("protect",
-                        new TossObject("New Guardian of the Lost Lands", 5, 0, coolDown: 9999999, randomToss: false),
-                        new TossObject("New Guardian of the Lost Lands", 5, 90, coolDown: 9999999, randomToss: false),
-                        new TossObject("New Guardian of the Lost Lands", 5, 180, coolDown: 9999999, randomToss: false),
-                        new TossObject("New Guardian of the Lost Lands", 5, 270, coolDown: 9999999, randomToss: false),
-                        new TimedTransition(1000, "crystals")
-                        ),
-                    new State("crystals",
-                        new SetAltTexture(1),
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new TossObject("New Protection Crystal", 4, 0, coolDown: 9999999, randomToss: false),
-                        new TossObject("New Protection Crystal", 4, 45, coolDown: 9999999, randomToss: false),
-                        new TossObject("New Protection Crystal", 4, 90, coolDown: 9999999, randomToss: false),
-                        new TossObject("New Protection Crystal", 4, 135, coolDown: 9999999, randomToss: false),
-                        new TossObject("New Protection Crystal", 4, 180, coolDown: 9999999, randomToss: false),
-                        new TossObject("New Protection Crystal", 4, 225, coolDown: 9999999, randomToss: false),
-                        new TossObject("New Protection Crystal", 4, 270, coolDown: 9999999, randomToss: false),
-                        new TossObject("New Protection Crystal", 4, 315, coolDown: 9999999, randomToss: false),
-                        new TimedTransition(2100, "checkforcrystals")
-                        ),
-                    new State("checkforcrystals",
-                        new SetAltTexture(1),
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new EntityNotExistsTransition("New Protection Crystal", 9999, "startupandfireup")
-                        ),
-                    new State("AsIHaveFelt",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new Taunt("You will feel as I have felt!") { BubbleTime = 3 },
-                        new Taunt("You will know what it means to be truly lost!") { BubbleTime = 3 },
-                        new ChangeSize(-2, 120),
-                        new TimedTransition(6000, "startupandfireup")
-                        ),
-                    new State("IMDONELIKESOOOODONE!",
+                    new State("NOOOOO",
+                        new SetStyle("Death"),
                         new Taunt("NOOOOO!") { BubbleTime = 4 },
-                        new SetAltTexture(3),
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable, true),
-                        new Flash(0xFF0000, 0.2, 3),
+                        new Flash(0xFF0000, 0.2, 20),
+                        new ChangeSize(10, 200, 200),
                         new TimedTransition(4000, "dead")
                         ),
                     new State("dead",
-                        new Shoot(8.4, count: 6, shootAngle: 60, projectileIndex: 1),
+                        new ShootTurning(30, 8, 45, 1, 22.5, unseen: true, coolDown: 9999),
                         new Suicide()
                         )
                     ),
@@ -439,63 +446,31 @@ namespace wServer.logic
                     new TierLoot(5, ItemType.Ring, 0.05)
                 )
             )
-            .Init("New Protection Crystal",
+            .Init("LotL Circle",
                 new State(
-                    new State("PROTECT!",
-                        new Orbit(0.3, 3, 20, "New Lord of the Lost Lands"),
-                        new Shoot(8.4, count: 3, projectileIndex: 0, shootAngle: 10, coolDown: 100),
-                        new EntityNotExistsTransition("New Lord of the Lost Lands", 500, "Go away")
+                    new Flash(0xFF0000, 0.4, 4),
+                    new LostLandsCircle("New Lord of the Lost Lands")
+                    )
+                )
+            .Init("Newer Protection Crystal",
+                new State(
+                    new Orbit(0.4115, 5, 20, "New Lord of the Lost Lands", 0, 0, true),
+                    new State("Forming",
+                        new Flash(0xFF0000, 0.4, 5),
+                        new ConditionalEffect(ConditionEffectIndex.Invincible),
+                        new TimedTransition(2000, "Firing")
                         ),
-                        new State("Go away",
-                            new TimedTransition(5000, "I AM OUT")
+                    new State("Firing",
+                        new LostLandsOutward("New Lord of the Lost Lands", 0, 200, 0),
+                        new LostLandsLastHp("Broken")
                         ),
-                        new State("I AM OUT",
-                              new Suicide()
+                    new State("Broken",
+                        new Flash(0x172736, 1, 1),
+                        new ConditionalEffect(ConditionEffectIndex.Invincible),
+                        new ChangeSize(-20, 80, 200)
                         )
                     )
-                 )
-            .Init("New Guardian of the Lost Lands",
-                new State(
-                    new State("Tough",
-                        new Follow(0.35, 8, 1),
-                        new Spawn("New Knight of the Lost Lands", initialSpawn: 1, maxChildren: 1),
-                        new Shoot(8.4, count: 6, shootAngle: 60, projectileIndex: 1, coolDown: 2000),
-                        new Shoot(8.4, count: 6, projectileIndex: 0, coolDown: 1300),
-                        new HpLessTransition(0.35, "Scrub")
-                        ),
-                    new State("Scrub",
-                        new StayBack(0.75, 5),
-                        new Shoot(8.4, count: 6, shootAngle: 60, projectileIndex: 1, coolDown: 2000),
-                        new Shoot(8.4, count: 5, projectileIndex: 0, coolDown: 1300),
-                        new EntityNotExistsTransition("New Lord of the Lost Lands", 500, "Go away")
-                        ),
-                        new State("Go away",
-                            new TimedTransition(5000, "I AM OUT")
-                        ),
-                        new State("I AM OUT",
-                              new Suicide()
-                        )
-                    ),
-                new ItemLoot("Health Potion", 0.07),
-                new ItemLoot("Magic Potion", 0.07)
-            )
-            .Init("New Knight of the Lost Lands",
-                new State(
-                    new State("Fighting",
-                        new Follow(0.4, 8, 1),
-                        new Shoot(8.4, count: 1, projectileIndex: 0, coolDown: 900),
-                        new EntityNotExistsTransition("New Lord of the Lost Lands", 500, "Go away")
-                        ),
-                        new State("Go away",
-                            new TimedTransition(5000, "I AM OUT")
-                        ),
-                        new State("I AM OUT",
-                              new Suicide()
-                        )
-                    ),
-                new ItemLoot("Health Potion", 0.04),
-                new ItemLoot("Magic Potion", 0.04)
-            )
+                )
 
         #endregion
 
@@ -747,4 +722,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

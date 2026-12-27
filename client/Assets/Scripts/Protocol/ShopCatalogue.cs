@@ -11,7 +11,8 @@ namespace ExaltedSanctum.Protocol
         public static readonly string[] Tabs = { "Deals", "Skins", "Food", "Pets", "Equipment", "Utility", "Forge", "Keys", "Vouchers" };
         public const string Search = "Search";
 
-        public const byte Open = 0, Buy = 1, Voucher = 2;
+        public const byte Open = 0, Buy = 1, Voucher = 2, Gift = 3;
+        public const byte Received = 4;
         public const string Title = "Shop";
         public const string ConfirmTitle = "Confirm Purchase";
         public const string ConfirmText = "Are you sure that you want to buy this item?";
@@ -21,6 +22,17 @@ namespace ExaltedSanctum.Protocol
         public const string SentToInventory = "Your items have been added to your inventory.";
         public const string SkinBought = "Skin Purchased";
         public const string SkinBoughtText = "{0} has been added to your Wardrobe!";
+        public const string GiftText = "Are you sure that you want to buy this item as a gift? Enter the recipient's name below.";
+        public const string GiftName = "Account name", GiftRepeat = "Repeat", GiftNoMatch = "doesn't\nmatch";
+        public const string SkinGiftedText = "{0} has been sent as a gift!";
+        public const string GiftError = "Gift Error";
+        public const string GiftNoPlayer = "Player not found.";
+        public const string GiftReceivedTitle = "You Got a Gift!";
+        public const string GiftReceivedText = "You received <color=#FFB900>{0}</color> from {1}!\nYou can find it in your Wardrobe";
+        public const int GiftNameMin = 3;
+
+        public static bool GiftNameOk(string name, string repeat) { return name != null && name.Length >= GiftNameMin && name == repeat; }
+
         public const string NoGold = "Not enough Gold for purchase.";
         public const string NoFame = "Not enough Fame for purchase.";
         public const string InventoryFull = "You cannot purchase when your inventory is full";
@@ -212,4 +224,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

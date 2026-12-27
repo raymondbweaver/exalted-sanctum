@@ -45,7 +45,7 @@ namespace wServer.logic
                         new TimedTransition(200, "telegraph")
                         ),
                     new State("telegraph",
-                        new TavernInvulnerable(4200),
+                        new InvulnerableFor(4200),
                         new TavernCrossThrow(8, 0xffffc600, 1.6f, true),
                         new TavernSpawn("Tavern Snake Orbiter", 1600, 0, 8, 0, 0, 8, -8, 0, 0, -8),
                         new TimedTransition(2400, "fight")
@@ -85,7 +85,7 @@ namespace wServer.logic
                         new TavernAtTransition(0, 0, "fight")
                         ),
                     new State("fight",
-                        new TavernInvulnerable(4000),
+                        new InvulnerableFor(4000),
                         new TavernChase(5, 2),
                         new TavernVolleys(new[] { TV(0, 0, 1, 0, TavernAim.Player), TV(0, 1, 1, 0, TavernAim.Player), TV(0, 2, 1, 0, TavernAim.Player) },
                             firstMs: 800, loopMs: 600),
@@ -111,7 +111,7 @@ namespace wServer.logic
                         new TavernAtTransition(0, 0, "fight")
                         ),
                     new State("fight",
-                        new TavernInvulnerable(4000),
+                        new InvulnerableFor(4000),
                         new TavernVolleys(new[] { TV(0, 0, 10, 36, TavernAim.Fixed, 10, 10, 15) }, firstMs: 1000, loopMs: 400),
                         new TavernVolleys(new[]
                         {
@@ -133,7 +133,7 @@ namespace wServer.logic
                         new TavernAtTransition(0, 0, "fight")
                         ),
                     new State("fight",
-                        new TavernInvulnerable(4000),
+                        new InvulnerableFor(4000),
                         new TavernSpawn("Tavern Pirate Cook", 0, 0, -0.4, -0.2, 0.1, -0.1),
                         new TavernSpawn("Tavern Pirate Sharpshooter", 0, 0, 0, 0, 0.05, -0.05),
                         new TavernVolleys(new[]
@@ -169,7 +169,7 @@ namespace wServer.logic
                         new TimedTransition(3000, "orbit")
                         ),
                     new State("orbit",
-                        new TavernInvulnerable(4000),
+                        new InvulnerableFor(4000),
                         new ConditionalEffect(ConditionEffectIndex.Armored),
                         new TavernCircle(3, 6, false, 6),
                         new TavernVolleys(new[] { TV(0, 0, 4, 60, TavernAim.Polar, -90) }, firstMs: 800, loopMs: 600),
@@ -193,7 +193,7 @@ namespace wServer.logic
                         new TimedTransition(3200, "orbit")
                         ),
                     new State("orbit",
-                        new TavernInvulnerable(4000),
+                        new InvulnerableFor(4000),
                         new TavernCircle(9.5, 6, true, 3),
                         new TavernVolleys(new[] { TV(0, 0, 6, 45, TavernAim.Centre), TV(800, 0, 5, 45, TavernAim.Centre) }, firstMs: 800, loopMs: 800),
                         new TavernPartnerGoneTransition("Tavern Demon Brawler Brute", "grief")
@@ -206,7 +206,7 @@ namespace wServer.logic
                         new TavernVolleys(new[] { TV(0, 1, 6, 72, TavernAim.Fixed, 252, 18) }, firstMs: 1200, loopMs: 400),
                         new TavernVolleys(new[] { TV(0, 0, 6, 60, TavernAim.Player) }, firstMs: 1600, loopMs: 800),
                         new State("lunge",
-                            new TavernInvulnerable(1000),
+                            new InvulnerableFor(1000),
                             new TavernInward(4, 4),
                             new TimedTransition(1000, "follow")
                             ),
@@ -228,7 +228,7 @@ namespace wServer.logic
                         new TavernAtTransition(0, 0, "fight")
                         ),
                     new State("fight",
-                        new TavernInvulnerable(4000),
+                        new InvulnerableFor(4000),
                         new TavernSpawn("Tavern Lightning Spike", 0, 0, 0, 0),
                         new TavernChase(5, 2),
                         new TavernVolleys(new[] { TV(0, 1, 3, 15, TavernAim.Player) }, firstMs: 1000, loopMs: 600),
@@ -251,7 +251,7 @@ namespace wServer.logic
                     new TavernDieAtOne(),
                     new TavernBossDeath(),
                     new State("land",
-                        new TavernInvulnerable(6000),
+                        new InvulnerableFor(6000),
                         new TimedTransition(3000, "welcome")
                         ),
                     new State("welcome",
@@ -272,7 +272,7 @@ namespace wServer.logic
                         ),
                     new State("selection",
                         new TavernSay(TavernP2),
-                        new TavernInvulnerable(5000),
+                        new InvulnerableFor(5000),
                         new TavernVolleys(new[]
                         {
                             TV(0, 1, 4, 90, TavernAim.Fixed, 315, 45), TV(400, 1, 8, 45, TavernAim.Fixed, 292.5, 22.5),
@@ -285,7 +285,7 @@ namespace wServer.logic
                         ),
                     new State("topshelf",
                         new TavernSay(TavernP3),
-                        new TavernInvulnerable(5000),
+                        new InvulnerableFor(5000),
                         new TavernThrowPicture(0x4526, 1.4f),
                         new TavernSpawn("Tavern Beer Barrel C", 1400, 0, 0, 0),
                         new TavernVolleys(new[] { TV(0, 4, 2, 30, TavernAim.Player), TV(400, 5, 4, 25, TavernAim.Player) }, firstMs: 2800, loopMs: 400),
@@ -326,4 +326,4 @@ namespace wServer.logic
             .Init("Tavern Beer Barrel C", new State(new ConditionalEffect(ConditionEffectIndex.Invincible), new TavernBarrel(2000, 4200)));
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -416,13 +416,29 @@ namespace wServer.logic
                 new ChargeAxis(1.13, 15, 1000, 11),
                 new EntityExistsTransition("Tower Obstacle Large", 1.5, "Tower Fall Large"),
                 new EntityExistsTransition("Tower Obstacle Small", 1, "Tower Fall Small"),
-                new State("Tower Wait", new PlayerWithinTransition(10, "Tower Choose")),
+                new State("Tower Again", new TimedTransition(0, "Tower Choose")),
+                new State("Tower First wait", new TimedTransition(5000 - TowerFirstCharge.TotalMs - 400, "Tower Choose")),
                 new State("Tower Choose",
                     new HpLessTransition(0.5, "Tower Rage"),
                     new TimedTransition(0, "Tower Calm")
                     ),
                 Mega2BTowerAttacks(false),
                 Mega2BTowerAttacks(true)
+                );
+        }
+
+        private static State Mega2BTowerAsleep()
+        {
+            return new State("Tower Asleep",
+                new SetStyle("Tower"),
+                new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                new State("Tower Beat",
+                    new PlayerOnBeatTransition(5000, 70, "Tower First charge")
+                    ),
+                new State("Tower First charge",
+                    new TowerFirstCharge(),
+                    new TimedTransition(TowerFirstCharge.TotalMs, "Tower First wait")
+                    )
                 );
         }
 
@@ -918,7 +934,11 @@ namespace wServer.logic
                     new State("Asleep",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
                         new Mega2BSpawnAround("Possessed Small Pumpkin", 6, 2.6, 5.4),
-                        new PlayerWithinTransition(5, "Alive")
+                        new PlayerWithinTransition(7, "Waking")
+                        ),
+                    new State("Waking",
+                        new ConditionalEffect(ConditionEffectIndex.Invincible),
+                        new TimedTransition(2000, "Alive")
                         ),
                     new State("Alive", ChurchJoin(
                         OneHp(65000),
@@ -986,8 +1006,9 @@ namespace wServer.logic
                         new SpawnAt("Tower Obstacle Small", -5, -5),
                         new SpawnAt("Tower Obstacle Small", 5, 3),
                         new SpawnAt("Tower Obstacle Small", 9, -4),
-                        new TimedTransition(0, "Tower Whole")
+                        new TimedTransition(0, "Tower Asleep")
                         ),
+                    Mega2BTowerAsleep(),
                     Mega2BTowerWhole(),
                     Mega2BTowerToppled(),
                     Mega2BTowerRegroup()
@@ -1095,7 +1116,7 @@ namespace wServer.logic
                                 new TimedTransition(2800, "Plague last throw")
                                 ),
                             new State("Plague last attack",
-                                new ShootTurning(20, 5, 72, 2, startAngle: 277, turn: 9, coolDown: 200),
+                                new ShootTurning(20, 5, 72, 2, startAngle: 277, turn: 9, coolDown: 200, jitter: 3),
                                 new ShootTurning(20, 5, 72, 2, randomEach: true, coolDown: 400, coolDownOffset: 200),
                                 new State("Plague last throw",
                                     new ConditionalEffect(ConditionEffectIndex.Invulnerable),
@@ -1218,4 +1239,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

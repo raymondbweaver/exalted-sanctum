@@ -7,7 +7,7 @@ namespace wServer.logic
 {
     partial class BehaviorDb
     {
-        private const double BossShare = 0.5, MinionShare = 0.25;
+        private const double BossShare = 0.5;
 
         private static State OryxChoose(string sfx)
         {
@@ -1022,4 +1022,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

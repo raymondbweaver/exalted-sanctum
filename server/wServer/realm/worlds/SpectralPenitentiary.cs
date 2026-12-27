@@ -10,7 +10,7 @@ using wServer.realm.terrain;
 
 namespace wServer.realm.worlds
 {
-    public class SpectralPenitentiary : World, ISpecPenCells, ISpecPenGarden
+    public partial class SpectralPenitentiary : World, ISpecPenCells, ISpecPenGarden
     {
         public const string MAP = "wServer.realm.worlds.spectralpenitentiary.jm";
 
@@ -124,7 +124,7 @@ namespace wServer.realm.worlds
 
         private BranchInfo[] branches = Branches;
         internal int? LayoutSeed { get; set; }
-        internal bool? LayoutSide { get; set; }
+        internal int? LayoutSlot { get; set; }
         internal SpecPenLayout Layout { get; private set; }
         internal SpecPenLayout.Grid CapturedEast { get; private set; }
 
@@ -138,7 +138,7 @@ namespace wServer.realm.worlds
                 return;
             }
             CapturedEast = SpecPenLayout.Grid.Of(Map);
-            Layout = SpecPenLayout.Draw(LayoutSeed ?? logic.Behavior.Random.Next(), CapturedEast, east.Spots, dat, LayoutSide);
+            Layout = SpecPenLayout.Draw(LayoutSeed ?? logic.Behavior.Random.Next(), CapturedEast, east.Spots, dat, LayoutSlot);
             var g = Layout.Apply(CapturedEast, dat);
             for (int y = SpecPenLayout.Y0; y < SpecPenLayout.Y1; y++)
                 for (int x = SpecPenLayout.X0; x < SpecPenLayout.X1; x++)
@@ -218,6 +218,7 @@ namespace wServer.realm.worlds
             npcState = b.Branch == Branch.West ? "west branch" : b.Branch == Branch.East ? "east branch" : "south branch";
             boss = null;
             bossDead = false;
+            HardModeReset();
             branchTp = Teleporter(b.Tp, b.TpX, b.TpY, now);
             LaughAndVanish(now);
             dots.Clear();
@@ -238,6 +239,7 @@ namespace wServer.realm.worlds
             if (ageMs < WelcomeEndMs) ageMs += time.thisTickTimes;
             base.Tick(time);
             SpecPenHealth.Tick(this, time);
+            HardModeTick(time);
             if (npcState != null)
             {
                 if (npc != null && npc.Owner == this) ThicketStates.Force(npc, npcState, time);
@@ -264,6 +266,7 @@ namespace wServer.realm.worlds
         private void PlaceBoss()
         {
             boss = Place(current.Boss, current.BossX, current.BossY);
+            if (hard) SpecPenHard.Mark(boss);
             if (current.Branch == Branch.South) boss.SetPresentationStyle("Invisible", now);
             if (current.Branch == Branch.West)
                 for (int i = 0; i < Stands.Length; i++) Place("SpecPen Lobotomik Potion Stand " + (i + 1), Stands[i][0], Stands[i][1]);
@@ -286,6 +289,7 @@ namespace wServer.realm.worlds
         private void BossDied()
         {
             bossDead = true;
+            if (hard) hardBranches++;
             foreach (var d in dots.ToList()) Remove(d);
             dots.Clear();
             if (branchTp != null && branchTp.Owner == this) LeaveWorld(branchTp);
@@ -375,6 +379,7 @@ namespace wServer.realm.worlds
         void ISpecPenCells.CellsCleared(RealmTime time)
         {
             if (current == null || current.Branch != Branch.East || bossDead) return;
+            ObjectiveDone();
             if (boss == null) PlaceBoss();
             ZoleFight.Wake(boss);
             zoleAwake = true;
@@ -385,9 +390,10 @@ namespace wServer.realm.worlds
         internal void PylonAccepted(bool tutorial)
         {
             if (current == null || current.Branch != Branch.West || bossDead) return;
-            if (tutorial) { Lobotomik("Hey, hands off the machinery!"); return; }
+            if (tutorial) { Lobotomik("Hey, hands off the machinery!"); LimitStarts(); return; }
             if (tortureDone || SpecPenTorture.Points(this) < SpecPenTorture.Required) return;
             tortureDone = true;
+            ObjectiveDone();
             Lobotomik("HEY HEY HEY! Those took a lot of work to put up!");
             if (boss == null) PlaceBoss();
         }
@@ -407,7 +413,9 @@ namespace wServer.realm.worlds
         {
             Timers.Add(new WorldTimer(200, (w, t) =>
             {
-                if (!bossDead) Voice("#Griefkeeper Zole", "Pick cells that aren't already taken you imbeciles!");
+                if (current == null || current.Branch != Branch.East || bossDead) return;
+                Voice("#Griefkeeper Zole", "Pick cells that aren't already taken you imbeciles!");
+                LimitStarts();
             }));
         }
 
@@ -415,12 +423,14 @@ namespace wServer.realm.worlds
         {
             if (current == null || current.Branch != Branch.South || bossDead) return;
             Voice("#Groundskeeper Gretch", "Patience, souls! Make your way forward into the garden, your new graves await...");
+            LimitStarts();
         }
 
         void ISpecPenGarden.GardenCleared(RealmTime time)
         {
             if (current == null || current.Branch != Branch.South || bossDead || gardenDone) return;
             gardenDone = true;
+            ObjectiveDone();
             if (boss == null) PlaceBoss();
             Timers.Add(new WorldTimer(GretchLineMs, (w, t) =>
                 Voice("#Groundskeeper Gretch", "Calm yourselves, new souls! Come hither, and I will make sure your restlessness is properly handled...")));
@@ -471,7 +481,11 @@ namespace wServer.realm.worlds
             if (id == OfficeTp)
             {
                 x = OfficeX; y = OfficeY;
-                if (murcian == null) murcian = Place(Murcian, OfficeX, OfficeY);
+                if (murcian == null)
+                {
+                    murcian = Place(Murcian, OfficeX, OfficeY);
+                    if (hardBranches >= BranchesNeeded) SpecPenHard.Mark(murcian);
+                }
                 return true;
             }
             return false;
@@ -593,4 +607,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

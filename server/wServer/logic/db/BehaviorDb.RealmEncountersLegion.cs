@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using wServer.realm;
 using wServer.logic.behaviors;
 using wServer.logic.transitions;
 using db;
@@ -72,12 +75,55 @@ namespace wServer.logic
         {
             return new State("Dying",
                 new ConditionalEffect(ConditionEffectIndex.Invincible),
-                new State("Fading",
-                    new Shoot(20, 16, 22.5, 0, fixedAngle: 0, coolDown: 999999, coolDownOffset: 400),
-                    new TimedTransition(800, "Dead")
+                new State("Fading", new TimedTransition(1000, "Last ring")),
+                new State("Last ring",
+                    new Shoot(20, 9, 40, 0, fixedAngle: 0, coolDown: 999999),
+                    new TimedTransition(100, "Dead")
                     ),
                 new State("Dead", new Suicide())
                 );
+        }
+
+        private static IStateChildren[] MinotaurRage(params IStateChildren[] more)
+        {
+            return CityAll(new IStateChildren[]
+            {
+                new SetAltTexture(1),
+                new ConditionalEffect(ConditionEffectIndex.Confused),
+                new ConditionalEffect(ConditionEffectIndex.Damaging),
+                new Flash(0xFF0800, 1, 7),
+                new Prioritize(new Follow(0.46, 16, 4.5), new Wander(0.46)),
+                new ShootTurning(20, 4, 90, 2, startAngle: 104, turn: 17, coolDown: 400),
+                new ShootVolleys(16, new[] { V(3, 2, 40), V(4, 2, 40), V(5, 2, 40) }, 600),
+                new ShootVolleys(16, new[] { V(8, 3, 19, 90), V(8, 3, 19, -90) }, 1600, 400),
+                new ShootVolleys(16, new[] { V(8, 2, 19, 90), V(8, 2, 19, -90) }, 1600, 1200),
+                new ShootTurning(20, 4, 90, 6, randomEach: true, coolDownOffset: 600, coolDown: 600)
+            }, more);
+        }
+
+        private class MinotaurRamSides : Behavior, IShootsProjectiles
+        {
+            private sealed class S { public int Cool; public float X, Y; public double Heading = double.NaN; }
+
+            public IEnumerable<int> ProjectileIds { get { yield return 1; } }
+
+            protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
+            {
+                state = new S { Cool = Cooldown.OnEntry(200, time), X = host.X, Y = host.Y };
+            }
+
+            protected override void TickCore(Entity host, RealmTime time, ref object state)
+            {
+                var s = state as S;
+                if (s == null || host.Owner == null) return;
+                float dx = host.X - s.X, dy = host.Y - s.Y;
+                if (dx * dx + dy * dy > 1e-4f) s.Heading = Math.Atan2(dy, dx);
+                s.X = host.X;
+                s.Y = host.Y;
+                if (!Cooldown.Elapse(ref s.Cool, time)) return;
+                s.Cool = Cooldown.Rearm(s.Cool, 200, time);
+                if (!double.IsNaN(s.Heading)) ShootVolleys.Fire(host, time, p => s.Heading + Math.PI / 2, 1, 2, 180);
+            }
         }
 
         private static State MinotaurFans(string name, double angle, string next)
@@ -216,16 +262,12 @@ namespace wServer.logic
                             new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                             new ConditionalEffect(ConditionEffectIndex.Armored),
                             new Spawn("Maze Minotaur Anchor", 1, 1, coolDown: 999999),
-                            new TimedTransition(2000, "Phase 1")
+                            new RandomTransition(2000, "Stand", "Circle")
                             ),
-                        new State("Phase 1",
+                        new State("Pattern",
                             new SetAltTexture(0),
-                            new TimedTransition(13000, "Pause"),
+                            new TimedTransition(13100, "Pause"),
                             new HpLessTransition(0.192, "Rage start"),
-                            new State("Pick",
-                                new ConditionalEffect(ConditionEffectIndex.Armored),
-                                new RandomTransition(0, "Stand", "Circle")
-                                ),
                             new State("Stand",
                                 new ConditionalEffect(ConditionEffectIndex.Armored),
                                 new ShootVolleys(14, new[] { V(3, 2, 40), V(4, 2, 40), V(5, 2, 40) }, 1500),
@@ -235,12 +277,19 @@ namespace wServer.logic
                                 ),
                             new State("Circle",
                                 new State("Circle orbit", MinotaurCircle(new TimedTransition(5800, "Circle run"))),
-                                new State("Circle run",
+                                new State("Circle runs",
                                     new SetAltTexture(1),
                                     new ConditionalEffect(ConditionEffectIndex.Speedy),
-                                    new Charge(1.0, 20, coolDown: 2400),
-                                    new Shoot(20, 12, 30, 0, coolDown: 1200, coolDownOffset: 600),
-                                    new TimedTransition(2400, "Circle again")
+                                    new State("Circle run",
+                                        new Charge(2.03, 20, coolDown: 1200),
+                                        new Shoot(20, 12, 30, 0, coolDown: 999999, coolDownOffset: 700),
+                                        new TimedTransition(1200, "Circle run 2")
+                                        ),
+                                    new State("Circle run 2",
+                                        new Charge(2.03, 20, coolDown: 1200),
+                                        new Shoot(20, 12, 30, 0, coolDown: 999999, coolDownOffset: 800),
+                                        new TimedTransition(1200, "Circle again")
+                                        )
                                     ),
                                 new State("Circle again", MinotaurCircle(new SetAltTexture(0)))
                                 )
@@ -248,44 +297,46 @@ namespace wServer.logic
                         new State("Pause",
                             new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                             new ConditionalEffect(ConditionEffectIndex.Armored),
-                            new TimedTransition(2000, "Check")
+                            new RandomTransition(2000, "Stand", "Circle", "Ram")
                             ),
-                        new State("Check",
-                            new HpLessTransition(0.5, "Phase 2"),
-                            new TimedTransition(0, "Phase 1")
-                            ),
-                        new State("Phase 2",
+                        new State("Ram",
                             new SetAltTexture(1),
                             new ConditionalEffect(ConditionEffectIndex.Speedy),
-                            new Charge(1.0, 20, coolDown: 1500),
-                            new Shoot(20, 2, 180, 8, angleOffset: 90, coolDown: 200),
-                            new Shoot(20, 12, 30, 0, coolDown: 2400, coolDownOffset: 1200),
-                            new HpLessTransition(0.192, "Rage start")
-                            ),
-                        new State("Rage start",
-                            new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                            new ConditionalEffect(ConditionEffectIndex.Confused),
-                            new ConditionalEffect(ConditionEffectIndex.Damaging),
-                            new TimedTransition(5000, "Rage")
-                            ),
-                        new State("Rage",
-                            new SetAltTexture(1),
-                            new ConditionalEffect(ConditionEffectIndex.Speedy),
-                            new ConditionalEffect(ConditionEffectIndex.Confused),
-                            new ConditionalEffect(ConditionEffectIndex.Damaging),
-                            new State("Rush",
-                                new Prioritize(new StayCloseToSpawn(0.8, 9, true), new Wander(0.8)),
-                                new ShootVolleys(14, new[] { V(3, 2, 30), V(4, 2, 30), V(5, 2, 30) }, 600),
-                                new ShootVolleys(10, new[] { V(1, 2, 12, 90), V(1, 2, 12, -90) }, 800, 400),
-                                new Shoot(16, 10, 36, 6, coolDown: 2000, coolDownOffset: 200),
-                                new Shoot(16, 10, 36, 2, angleOffset: 18, coolDown: 2000, coolDownOffset: 1200),
-                                new TimedTransition(4000, "Stars")
+                            new ConditionalEffect(ConditionEffectIndex.Armored),
+                            new Prioritize(new Follow(1.13, 18, 0.5), new Wander(0.8)),
+                            new MinotaurRamSides(),
+                            new Shoot(20, 5, 72, 0, coolDown: 600, coolDownOffset: 400),
+                            new State("Ram shield",
+                                new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                                new TimedTransition(2000, "Ramming")
                                 ),
-                            new State("Stars",
-                                new Shoot(20, 12, 30, 0, coolDown: 999999, coolDownOffset: 200),
-                                new TimedTransition(1000, "Rush")
+                            new State("Ramming",
+                                new ConditionalEffect(ConditionEffectIndex.Invincible),
+                                new TimedTransition(13100, "Pause")
                                 )
-                            )
+                            ),
+                        new State("Rage start", MinotaurRage(
+                            new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                            new TimedTransition(5000, "Rage run"))
+                            ),
+                        new State("Rage run",
+                            new ConditionalEffect(ConditionEffectIndex.Speedy),
+                            new ConditionalEffect(ConditionEffectIndex.Confused),
+                            new ConditionalEffect(ConditionEffectIndex.Damaging),
+                            new Charge(2.03, 20, coolDown: 1000),
+                            new Shoot(20, 12, 30, 0, coolDown: 999999, coolDownOffset: 700),
+                            new Shoot(20, 12, 30, 0, coolDown: 999999, coolDownOffset: 900),
+                            new TimedTransition(1000, "Rage stun")
+                            ),
+                        new State("Rage stun",
+                            new Flash(0x949494, 1, 3),
+                            new ConditionalEffect(ConditionEffectIndex.Confused),
+                            new ConditionalEffect(ConditionEffectIndex.Damaging),
+                            new ConditionalEffect(ConditionEffectIndex.Stunned, ignoreImmunity: true),
+                            new ConditionalEffect(ConditionEffectIndex.ArmorBroken),
+                            new TimedTransition(1000, "Rage")
+                            ),
+                        new State("Rage", MinotaurRage())
                         ),
                     LegionMinotaurDying()
                     )
@@ -294,4 +345,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

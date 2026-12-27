@@ -2332,11 +2332,6 @@ namespace wServer.logic.behaviors
                     break;
             }
         }
-
-        internal static void ClearMade(Entity host, object state)
-        {
-            if (state is S s) TdFire.Clear(s.Made);
-        }
     }
 
     internal class TdChaser : Behavior
@@ -2434,4 +2429,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

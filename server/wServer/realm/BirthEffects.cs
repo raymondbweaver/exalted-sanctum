@@ -35,6 +35,8 @@ namespace wServer.realm
         {
             foreach (var e in sent)
             {
+                if (e.StasisMsLeft > 0)
+                    to.Client.SendPacket(new ShowEffectPacket { EffectType = EffectType.StasisPulse, TargetId = e.Id, PosA = new Position { X = e.StasisMsLeft / 1000f }, Color = new ARGB(0xff00ffff) });
                 Pending p;
                 if (!pending.TryGetValue(e, out p)) continue;
                 if (unchecked(Environment.TickCount - p.Born) > FreshMs) { pending.Remove(e); continue; }
@@ -48,4 +50,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

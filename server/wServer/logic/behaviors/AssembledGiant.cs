@@ -132,20 +132,5 @@ namespace wServer.logic.behaviors
             return host.GetNearestEntities(dist, arm).Count() >= 2 && host.GetNearestEntity(dist, head) != null;
         }
     }
-
-    internal class HealFull : Behavior
-    {
-        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
-        {
-            var e = host as Enemy;
-            if (e == null || e.HP >= e.MaxHP) return;
-            e.HP = e.MaxHP;
-            e.UpdateCount++;
-        }
-
-        protected override void TickCore(Entity host, RealmTime time, ref object state)
-        {
-        }
-    }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using wServer.networking.svrPackets;
 
@@ -9,7 +10,16 @@ namespace wServer.realm.worlds
         protected Entity dwarf;
         private int spoken = -1, extraBroken;
 
+        internal const double DrillReach = 16.0;
+
+        protected int DrillClock(Entity drill, int drillMs, int ms)
+        {
+            return drill == null || drill.Owner != this || PlayerNear(drill, DrillReach) ? drillMs + ms : Math.Max(0, drillMs - ms);
+        }
+
         protected abstract string[] Lines { get; }
+
+        private bool PoweredUp { get { return Modifiers.Has("POWEREDUP"); } }
 
         internal int Broken
         {
@@ -17,7 +27,7 @@ namespace wServer.realm.worlds
             {
                 int n = 0;
                 foreach (var c in crystals) if (c.Owner != this) n++;
-                return n + extraBroken;
+                return n + extraBroken + (PoweredUp ? 20 : 0);
             }
         }
 
@@ -29,6 +39,11 @@ namespace wServer.realm.worlds
 
         protected void Speak(int line)
         {
+            if (PoweredUp)
+            {
+                if (line != 0) return;
+                line = Lines.Length - 1;
+            }
             if (line <= spoken) return;
             spoken = line;
             if (dwarf == null || dwarf.Owner != this) return;
@@ -40,4 +55,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -596,6 +596,7 @@ namespace ExaltedSanctum.Game
         {
             if (target == null) return;
             bool player = target.Info != null && target.Info.IsPlayer;
+            if (killed && !player) Hud.JourneyEnemyDied();
             if (Options.Bool(player ? NoPlayerHitParticlesOption : NoEnemyParticlesOption, false)) return;
             var pix = ColoursOf(target);
             float size = WorldView.SizePercent(target);
@@ -1782,4 +1783,4 @@ namespace ExaltedSanctum.Game
     }
 
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -25,11 +25,11 @@ namespace ExaltedSanctum.Game
         {
             var r = new Rect(AttrBox.x, AttrBox.y, AttrBox.width, AttrBox.height + 2f * 38.11f);
             Fill(new Rect(r.x, r.y, r.width, 30f), new Color32(0x1F, 0x1F, 0x21, 255));
-            HudArt.Text(new Rect(r.x + 16f, r.y - 2f, r.width - 32f, 30f), "Attributes", 21f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Plain);
+            HudArt.Text(new Rect(r.x + 16f, r.y + 2f, r.width - 32f, 30f), "Attributes", 21f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Plain);
             Fill(new Rect(r.x, r.y + 30f, r.width, r.height - 30f), new Color32(0x2D, 0x2D, 0x2D, 255));
             HudArt.Text(new Rect(r.x + 16f, r.y + 36f, r.width - 32f, 18f), "Click to get an Overview!", 16f, new Color32(0x5D, 0x5D, 0x5D, 255), TextAnchor.UpperLeft, HudArt.Look.Plain);
             for (int i = 0; i < ExaltStats.Length; i++)
-                StatCell(new Rect(r.x + 12.5f + (i % 2) * 95f, r.y + 59f + 8f + (i / 2) * 40f, 90f, 30f), ExaltStats[i], me);
+                StatCell(new Rect(r.x + 12.5f + (i % 2) * 95f, r.y + 62.5f + (i / 2) * 40f, 90f, 30f), ExaltStats[i], me);
             int summon = Stat(me, StatsType.SummonPower);
             WideCell(new Rect(r.center.x - 91.98f, r.y + AttrBox.height + 17.52f - 14.215f, 183.96f, 28.43f), "SUMMON POWER", summon.ToString(), summon >= 9 ? CharacterStatColors.Gold : Color.white);
             WideCell(new Rect(r.center.x - 91.98f, r.y + AttrBox.height + 38.11f + 17.52f - 14.215f, 183.96f, 28.43f), "POWER LEVEL", Stat(me, StatsType.PowerLevel).ToString(), Color.white);
@@ -270,9 +270,10 @@ namespace ExaltedSanctum.Game
                     HudArt.Text(new Rect(row.x, row.y, row.width - 8f, row.height), d.Value.ToString(), 18f, none ? AttrZero : AttrGreen, TextAnchor.MiddleRight, HudArt.Look.Plain);
                 });
             }
-            HudArt.Text(new Rect(w.x + 16f, w.yMax - 30f, 150f, 24f), "Fame on Death", 20f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Plain);
-            HudArt.Text(new Rect(w.xMax - 150f, w.yMax - 30f, 116f, 24f), (s.FameOnDeath > 0 ? s.FameOnDeath : Stat(me, StatsType.Fame)).ToString(), 20f, FameFill, TextAnchor.MiddleRight, HudArt.Look.Plain);
-            HudArt.Draw(new Rect(w.xMax - 32f, w.yMax - 30f, 24f, 24f), "fame_icon");
+            Fill(new Rect(w.x, w.yMax - 32f, w.width, 32f), new Color32(0x57, 0x57, 0x57, 255));
+            HudArt.Text(new Rect(w.x + 16f, w.yMax - 30f, 150f, 24f), "Fame on Death", 18f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Plain);
+            HudArt.Text(new Rect(w.xMax - 150f, w.yMax - 30f, 116f, 24f), (s.FameOnDeath > 0 ? s.FameOnDeath : Stat(me, StatsType.Fame)).ToString(), 22f, FameFill, TextAnchor.MiddleRight, HudArt.Look.Plain);
+            HudArt.Draw(new Rect(w.xMax - 34f, w.yMax - 30f, 24f, 24f), "fame_icon");
             if (tipRow != null) DrawAttrTip(tipRow, tipAt, mouse);
         }
 
@@ -303,4 +304,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

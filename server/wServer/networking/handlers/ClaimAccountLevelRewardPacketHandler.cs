@@ -15,9 +15,9 @@ namespace wServer.networking.handlers
             {
                 var player = client.Player;
                 if (player == null || player.Owner == null) return;
-                player.ClaimAccountLevel(packet.Level);
+                player.ClaimAccountLevel(packet.Level, packet.Indexes);
             });
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

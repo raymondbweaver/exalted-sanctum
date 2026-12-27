@@ -34,7 +34,7 @@ namespace wServer.logic
                 new ItemLoot("Health Potion", 0.15),
                 new ItemLoot("Magic Potion", 0.1),
                 new ItemLoot("Pirate Rum", 0.15),
-                new Threshold(0.1,
+                new Threshold(0.01,
                     new TierLoot(9, ItemType.Weapon, 0.03),
                     new TierLoot(9, ItemType.Armor, 0.03),
                     new TierLoot(4, ItemType.Ability, 0.02),
@@ -50,7 +50,7 @@ namespace wServer.logic
                 new ItemLoot("Health Potion", 0.15),
                 new ItemLoot("Magic Potion", 0.15),
                 new ItemLoot("Pirate Rum", 0.2),
-                new Threshold(0.1,
+                new Threshold(0.01,
                     new TierLoot(9, ItemType.Weapon, 0.05),
                     new TierLoot(9, ItemType.Armor, 0.05),
                     new TierLoot(4, ItemType.Ability, 0.03),
@@ -63,7 +63,7 @@ namespace wServer.logic
         private _ DeadwaterDocks = () => Behav()
             .Init(Jon,
                 new State(
-                    new DeadwaterHealthScale(0.5),
+                    new HeroicHealthScale(HeroicHealthScale.DungeonBossShare),
                     new State("waiting",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new PlayerWithinTransition(12, "greet")
@@ -618,4 +618,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

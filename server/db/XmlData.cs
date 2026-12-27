@@ -85,6 +85,8 @@ public class XmlData : IDisposable
         LoginCalendar = LoginCalendarList.Parse(loginCalendarXml, IdToObjectType);
         AccountLevels = AccountLevelList.Parse(accountLevelsXml, IdToObjectType);
         ApplyEnemyExp();
+        foreach (var w in winterNames)
+            if (objDescs.ContainsKey(w.Key)) objDescs[w.Key].WinterName = w.Value;
         ApplyEnemyRealmScore();
         ApplyEnemyShotStart();
         ApplySpecialSpawns();
@@ -330,6 +332,7 @@ public class XmlData : IDisposable
         AddForge(root);
         AddPotionRack(root);
         AddPetAbilities(root);
+        AddWinterNames(root);
         AddPetEggDrops(root);
         AddBossMarks(root);
         AddDungeonModifiers(root);
@@ -519,6 +522,15 @@ public class XmlData : IDisposable
     public Dictionary<string, XElement> PetBehaviors { get; } = new Dictionary<string, XElement>(StringComparer.InvariantCultureIgnoreCase);
     public Dictionary<string, XElement> PetProjectiles { get; } = new Dictionary<string, XElement>(StringComparer.InvariantCultureIgnoreCase);
     public Dictionary<ushort, int> FeedPower { get; } = new Dictionary<ushort, int>();
+
+    private readonly Dictionary<ushort, string> winterNames = new Dictionary<ushort, string>();
+
+    private void AddWinterNames(XElement root)
+    {
+        if (root.Name != "WinterLooks") return;
+        foreach (var e in root.Elements("WinterLook"))
+            if (e.Element("DisplayId") != null) winterNames[(ushort)Utils.FromString((string)e.Attribute("type"))] = e.Element("DisplayId").Value;
+    }
 
     private void AddPetAbilities(XElement root)
     {
@@ -738,4 +750,4 @@ public class FameBonusDesc
     public int[] Stats, Thresholds;
 }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

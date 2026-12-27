@@ -322,6 +322,7 @@ namespace wServer.realm.entities
             stats[StatsType.NameChosen] = StatBox.Int(NameChosen ? 1 : 0);
             stats[StatsType.BloodRitual] = StatBox.Int(BloodRitualLevel);
             stats[StatsType.AccountLevel] = StatBox.Int(AccountLevel);
+            stats[StatsType.AccountLevelEarned] = StatBox.Int(EarnedAccountLevel);
             stats[StatsType.AccountXp] = StatBox.Int((int)Math.Min(AccountXp, int.MaxValue));
             ExportExaltationStats(stats);
             ExportTitleStats(stats);
@@ -910,12 +911,14 @@ namespace wServer.realm.entities
                 log.InfoFormat("Character died: {0} level {1} fame {2}, killed by {3}", client.Describe(), Level, Fame, killer);
                 client.Character.Dead = true;
                 heldChest = null;
+                long alxpBefore = AccountXpBefore();
+                var buried = EarnDeathAccountXp();
                 SaveToCharacter();
                 var acc = client.Account;
                 var dead = client.Character.Snapshot();
                 var gameData = client.Manager.GameData;
                 var who = client;
-                Client.QueueDatabaseWrite(db => { who.WriteTrades(db); db.Death(gameData, acc, dead, killer); }, error =>
+                Client.QueueDatabaseWrite(db => { who.WriteTrades(db); db.Death(gameData, acc, dead, killer); buried(); }, error =>
                 {
                     if (error != null)
                         log.ErrorFormat("Death write failed for {0}, killed by {1}: {2}; {3} ({4}: {5})", who.Describe(), killer.Length > 40 ? killer.Substring(0, 40) + "..." : killer,
@@ -927,7 +930,7 @@ namespace wServer.realm.entities
                     AccountId = AccountId,
                     CharId = dead.CharacterId,
                     Killer = killer,
-                    AlxpBefore = AccountXpBefore(),
+                    AlxpBefore = alxpBefore,
                     AlxpAfter = AccountXp
                 };
                 Client.QueueAfterDatabaseWork(() =>
@@ -944,4 +947,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

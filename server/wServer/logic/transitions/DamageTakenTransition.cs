@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using wServer.realm;
 using wServer.realm.entities;
 
@@ -7,12 +9,23 @@ namespace wServer.logic.transitions
     {
 
         private readonly double share;
+        private readonly string[] names;
+        private State[] targets;
 
-        public DamageTakenTransition(double share, string targetState)
-            : base(targetState)
+        public DamageTakenTransition(double share, params string[] targetStates)
+            : base(targetStates[0])
         {
             this.share = share;
+            names = targetStates;
         }
+
+        internal override void Resolve(IDictionary<string, State> states)
+        {
+            base.Resolve(states);
+            targets = names.Select(n => states[n]).ToArray();
+        }
+
+        protected override State Next() { return targets.Length == 1 ? targets[0] : targets[Random.Next(targets.Length)]; }
 
         private sealed class Seen
         {
@@ -40,4 +53,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

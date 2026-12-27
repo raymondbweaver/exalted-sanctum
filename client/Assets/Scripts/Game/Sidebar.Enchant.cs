@@ -529,7 +529,7 @@ namespace ExaltedSanctum.Game
             MenuUi.Text(r, title, size, Color.white);
             if (amount == "") return;
             float right = r.xMax;
-            if (dust >= 0) { ForgeImage(new Rect(right - 20f, r.center.y - 10f, 20f, 20f), DustSprites[dust]); right -= 28f; }
+            if (dust >= 0) { ForgeImage(new Rect(right - 16f, r.center.y - 8f, 16f, 16f), DustSprites[dust]); right -= 24f; }
             MenuUi.Text(new Rect(right - 200f, r.y, 200f, r.height), amount, size, Color.white, TextAnchor.MiddleRight);
         }
 
@@ -703,4 +703,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -100,6 +100,7 @@
     <EmbeddedResource Include="realm\worlds\icetomb.fight.txt" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\legacyoceantrench.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\belladonna.jm" WithCulture="false" />
+    <EmbeddedResource Include="realm\worlds\courtoforyx.jm" WithCulture="false" />
     <EmbeddedResource Include="realm\worlds\santaworkshop.jm" WithCulture="false" />
   </ItemGroup>
   <ItemGroup>

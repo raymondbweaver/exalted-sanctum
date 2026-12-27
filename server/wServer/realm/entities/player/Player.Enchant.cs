@@ -243,11 +243,11 @@ namespace wServer.realm.entities
             return d;
         }
 
-        public static ItemData RollDrop(XmlData data, Item item, float slotMod = 1f)
+        public static ItemData RollDrop(XmlData data, Item item, float slotMod = 1f, int min = 0)
         {
             EnchantSlotsDef slots;
             if (item == null || !data.Enchant.Slots.TryGetValue(item.ObjectType, out slots)) return null;
-            int rarity = EnchantRules.RollRarity(slots, slotMod, enchantRandom.NextDouble);
+            int rarity = EnchantRules.RollRarity(slots, slotMod, enchantRandom.NextDouble, min);
             return rarity > 0 ? Enchanted(data, item, null, rarity) : null;
         }
 
@@ -400,6 +400,7 @@ namespace wServer.realm.entities
             if (enemy.ObjectDesc == null || !Enchanting.BossDust.TryGetValue(enemy.ObjectDesc.ObjectId, out kinds)) return;
             foreach (var s in kinds)
             {
+                if (!s.ForLevel(WorldLimits.DifficultyThousandths(enemy.Owner ?? Owner))) continue;
                 if (s.Threshold > 0 && damage < s.Threshold * enemy.MaxHP) continue;
                 if (s.Prob < 1 && enchantRandom.NextDouble() >= s.Prob) continue;
                 int amount = enchantRandom.Next(s.Min, Math.Max(s.Min, s.Max) + 1);
@@ -416,4 +417,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

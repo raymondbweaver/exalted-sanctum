@@ -33,7 +33,7 @@ namespace wServer.logic
             {
                 new ItemLoot("Health Potion", 0.1),
                 new ItemLoot("Magic Potion", 0.1),
-                new Threshold(0.1,
+                new Threshold(0.01,
                     new TierLoot(7, ItemType.Weapon, 0.02),
                     new TierLoot(7, ItemType.Armor, 0.02),
                     new TierLoot(3, ItemType.Ability, 0.02),
@@ -261,7 +261,7 @@ namespace wServer.logic
                     ),
                 new ItemLoot("Health Potion", 0.1),
                 new ItemLoot("Magic Potion", 0.1),
-                new Threshold(0.1,
+                new Threshold(0.01,
                     new TierLoot(7, ItemType.Weapon, 0.05),
                     new TierLoot(7, ItemType.Armor, 0.05),
                     new TierLoot(3, ItemType.Ability, 0.05),
@@ -388,4 +388,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

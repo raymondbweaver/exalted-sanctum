@@ -29,6 +29,8 @@ namespace wServer.realm.commands
             if (!Program.Settings.TryGetValue("winter", out cfg) || string.IsNullOrWhiteSpace(cfg)) cfg = "auto";
             player.SendInfo("Season: winter " + (Season.WinterActive ? "on" : "off") + " (winter:" + cfg.Trim() + "); winter Nexus " +
                 (Nexus.WinterLive ? "on" : "off"));
+            var data = player.Manager.GameData;
+            player.SendInfo("Season looks: the New Grand Sphinx is called " + data.ObjectDescs[data.IdToObjectType["New Grand Sphinx"]].DisplayId);
             var realm = player.Owner as GameWorld;
             if (realm == null) return true;
             int snow, own, decor;
@@ -69,4 +71,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

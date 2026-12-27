@@ -108,7 +108,7 @@ namespace wServer.logic
 
         private static ILootDef GreaterSpriteLoot(params ILootDef[] tiered)
         {
-            return new Threshold(0.05, tiered.Concat(new ILootDef[] { new ItemLoot("Sprite Wand", 0.01) }).ToArray());
+            return new Threshold(0.01, tiered.Concat(new ILootDef[] { new ItemLoot("Sprite Wand", 0.01) }).ToArray());
         }
 
         private _ SpriteWorld = () => Behav()
@@ -319,4 +319,4 @@ namespace wServer.logic
             .Init("Limon Element 4", LimonElement(270, 180, 225, 9, new[] { 3, 4, 5 }, 2, false));
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

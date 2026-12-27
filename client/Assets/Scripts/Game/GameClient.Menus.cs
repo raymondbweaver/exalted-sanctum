@@ -177,6 +177,7 @@ namespace ExaltedSanctum.Game
         {
             if (creating) { DrawCreateCharacter(); if (deleteCharacter == null) { GUI.enabled = true; DrawStatusPopup(); } return; }
             float W = MenuUi.W, H = MenuUi.H;
+            if (menu.Open) { menu.Draw(); return; }
             DrawLandingBackground();
             bool popup = deleteCharacter != null || newsOpen || selectedNews != null || graveyardCharacter != null || (!busy && !string.IsNullOrEmpty(status));
             GUI.enabled = !busy && !popup;
@@ -189,7 +190,9 @@ namespace ExaltedSanctum.Game
                 newName = MenuUi.Field(new Rect(20f, 136f, 180f, 36f), newName, "choose name", "newname", false, 10);
                 if (MenuUi.Button(new Rect(20f, 177f, 180f, 32f), "Set name", "button_primary", 18f, newName.Length > 0)) { statusTitle = "choose name"; ChooseName(); }
             }
-            if (MenuUi.Button(new Rect(W - 200f, H - 20f - 32f - 37f, 180f, 32f), "Legends", "button_secondary")) OpenLegends();
+            MenuUi.Text(new Rect(5f, 5f, 300f, 16f), "v" + Application.version, 18f, Color.white, TextAnchor.UpperLeft);
+            if (MenuUi.Button(new Rect(W - 200f, H - 20f - 32f - 37f, 180f, 32f), "Options", "button_secondary")) menu.OpenOptions();
+            if (MenuUi.Button(new Rect(W - 200f, H - 20f - 32f - 74f, 180f, 32f), "Legends", "button_secondary")) OpenLegends();
 #if UNITY_WEBGL && !UNITY_EDITOR
             if (MenuUi.Button(new Rect(W - 200f, H - 20f - 32f, 180f, 32f), "Logout", "button_secondary")) Logout();
 #else
@@ -433,7 +436,7 @@ namespace ExaltedSanctum.Game
             DrawClassList(new Rect(content.x, content.yMax - 80f, cw, 80f), classes);
 
             GUI.enabled = true;
-            if (!popup) DrawUpgradesTip(); else upgradesTipAt = null;
+            if (!popup) { DrawUpgradesTip(); DrawCreateExaltTip(sel); } else { upgradesTipAt = null; createExaltTip = -1; }
             if (hoverClass >= 0 && hoverClass < classes.Count && !popup) DrawClassTooltip(classes[hoverClass], mouse);
             if (createHoverItem > 0)
             {
@@ -534,20 +537,13 @@ namespace ExaltedSanctum.Game
             return !string.IsNullOrEmpty(skin.DisplayId) && !skin.DisplayId.StartsWith("{") ? skin.DisplayId : skin.Id;
         }
 
-        private void DrawClassQuests(Rect r, ObjectInfo sel)
+        private static void DrawQuestGoals(float x, float cy, float[] widths, float starSize, int fame)
         {
-            MenuUi.Sliced(r, "options_volume_slider", new Color32(0x2F, 0x2F, 0x2F, 255));
-            MenuUi.Sliced(new Rect(r.x, r.y, r.width, 24f), "background_element_top", new Color32(0x3B, 0x3B, 0x3B, 255));
-            MenuUi.Text(new Rect(r.x + 8f, r.y + 4f, r.width - 16f, 16f), "Class Quests", 18f, Color.white);
-            int fame = BestFame(sel);
-            float[] flex = { 1f, 1.2f, 1.4f, 1.8f, 2f };
-            float inner = r.width - 16f - 16f - 4 * 2f, total = 0f; foreach (var f in flex) total += f;
-            float x = r.x + 8f + 8f, cy = r.y + 24f + 8f + 19f;
             for (int i = 0; i < 5; i++)
             {
-                float w = inner * flex[i] / total;
+                float w = widths[i];
                 int prev = i > 0 ? FameGoals[i - 1] : 0;
-                var star = new Rect(x + w / 2f - 7f, cy - 12f - 7f, 14f, 14f);
+                var star = new Rect(x + w / 2f - starSize / 2f, cy - 12f - starSize / 2f, starSize, starSize);
                 MenuUi.Image(star, fame >= FameGoals[i] ? "character_classQuest_starOn" : "character_classQuest_starOff", null, true);
                 MenuUi.Text(new Rect(x, cy + 2f - 7f, w, 14f), FameGoals[i].ToString(), FameGoals[i] >= 10000 ? 15f : 18f, MenuUi.QuestOrange, TextAnchor.MiddleCenter);
                 var bar = new Rect(x, cy + 14f - 3.5f, w, 7f);
@@ -556,6 +552,18 @@ namespace ExaltedSanctum.Game
                 if (p > 0f) MenuUi.Sliced(new Rect(bar.x, bar.y, bar.width * p, bar.height), "character_classQuest_progress_bar");
                 x += w + 2f;
             }
+        }
+
+        private void DrawClassQuests(Rect r, ObjectInfo sel)
+        {
+            MenuUi.Sliced(r, "options_volume_slider", new Color32(0x2F, 0x2F, 0x2F, 255));
+            MenuUi.Sliced(new Rect(r.x, r.y, r.width, 24f), "background_element_top", new Color32(0x3B, 0x3B, 0x3B, 255));
+            MenuUi.Text(new Rect(r.x + 8f, r.y + 4f, r.width - 16f, 16f), "Class Quests", 18f, Color.white);
+            int fame = BestFame(sel);
+            float[] flex = { 1f, 1.2f, 1.4f, 1.8f, 2f };
+            float inner = r.width - 16f - 16f - 4 * 2f, total = 0f; foreach (var f in flex) total += f;
+            var widths = new float[5]; for (int i = 0; i < 5; i++) widths[i] = inner * flex[i] / total;
+            DrawQuestGoals(r.x + 8f + 8f, r.y + 24f + 8f + 19f, widths, 14f, fame);
             MenuUi.Text(new Rect(r.x, r.y + 65f + 18f, r.width, 18f), "Highest Alive Fame Achieved", 18f, MenuUi.Grey, TextAnchor.MiddleCenter);
             float tw = MenuUi.TextWidth(fame.ToString(), 24f);
             var value = new Rect(r.center.x - 12f - tw / 2f, r.y + 65f + 34f, tw, 20f);
@@ -613,6 +621,8 @@ namespace ExaltedSanctum.Game
             GUI.EndGroup();
         }
 
+        private static readonly float[] TooltipGoals = { 20f, 30f, 40f, 50f, 60f };
+
         private void DrawClassTooltip(ObjectInfo cls, Vector2 at)
         {
             float w = 240f, iw = 214f;
@@ -626,8 +636,8 @@ namespace ExaltedSanctum.Game
             float needH = need.Length > 0 ? MenuUi.TextHeight(need, 15f, iw) + 5f : 0f;
             float descH = MenuUi.TextHeight(cls.Description ?? "", 15f, iw);
             float questH = MenuUi.TextHeight(quest, 15f, iw);
-            float unlockH = unlocks.Count > 0 ? 8f + 18f + 4f + MenuUi.TextHeight(unlockText, 15f, iw) : 0f;
-            float h = 50f + 8f + descH + 5f + 50f + 5f + needH + 2f + 5f + 18f + 5f + questH + 5f + 22f + 5f + 40f + unlockH + 8f;
+            float unlockH = unlocks.Count > 0 ? 15f + 14.5f + 14.63f + 6f + 6f + MenuUi.TextHeight(unlockText, 15f, iw) : 0f;
+            float h = 50f + 8f + descH + 5f + 50f + 5f + needH + 13f + 18f + 5f + questH + 5f + 60f + 5f + 40f + unlockH + 8f;
             var r = new Rect(at.x + 6f, at.y - h - 6f, w, h);
             if (r.xMax > MenuUi.W - 4f) r.x = at.x - w - 6f;
             if (r.y < 4f) r.y = 4f;
@@ -658,14 +668,13 @@ namespace ExaltedSanctum.Game
             y += 50f + 5f;
             if (need.Length > 0) { MenuUi.Text(new Rect(x, y, iw, needH - 5f), need, 15f, new Color32(0xFF, 0x40, 0x40, 255), TextAnchor.UpperLeft, true); y += needH; }
             MenuUi.Fill(new Rect(x, y, 215f, 2f), new Color32(0x1F, 0x1F, 0x1F, 255));
-            y += 7f;
+            y += 2f + 5f + 1f + 5f;
             MenuUi.Text(new Rect(x, y, iw, 18f), "Class Quests", 18f, Color.white);
             y += 23f;
             MenuUi.Text(new Rect(x, y, iw, questH), quest, 15f, new Color32(0xFF, 0x8F, 0x00, 255), TextAnchor.UpperLeft, true);
             y += questH + 5f;
-            int stars = StarsFor(fame);
-            for (int s = 0; s < 5; s++) MenuUi.Image(new Rect(x + s * 24f, y, 18f, 18f), s < stars ? "character_classQuest_starOn" : "character_classQuest_starOff", null, true);
-            y += 27f;
+            DrawQuestGoals(x + 3f, y + 30f, TooltipGoals, 11.2f, fame);
+            y += 60f + 5f;
             MenuUi.Text(new Rect(x, y, 125f, 18f), "Best Level", 16f, Color.white);
             MenuUi.Text(new Rect(x + iw - 65f, y, 65f, 18f), BestLevel(cls).ToString(), 16f, Color.white, TextAnchor.MiddleRight);
             MenuUi.Text(new Rect(x, y + 20f, 125f, 18f), "Best Alive Fame", 16f, Color.white);
@@ -675,10 +684,10 @@ namespace ExaltedSanctum.Game
             y += 40f;
             if (unlocks.Count > 0)
             {
-                MenuUi.Fill(new Rect(x, y + 3f, 215f, 2f), new Color32(0x1F, 0x1F, 0x1F, 255));
-                y += 8f;
-                MenuUi.Text(new Rect(x, y, iw, 18f), "Class Unlocks", 18f, Color.white);
-                y += 22f;
+                MenuUi.Fill(new Rect(x, y + 15f, 215f, 2f), new Color32(0x1F, 0x1F, 0x1F, 255));
+                y += 15f + 14.5f;
+                MenuUi.Text(new Rect(x, y, iw, 14.63f), "Class Unlocks", 18f, Color.white);
+                y += 14.63f + 6f;
                 MenuUi.Text(new Rect(x, y, iw, MenuUi.TextHeight(unlockText, 15f, iw)), unlockText, 15f, new Color32(0x80, 0xFF, 0x00, 255), TextAnchor.UpperLeft, true);
             }
             MenuUi.Sliced(new Rect(r.x - 5f, r.y - 5f, w + 10f, h + 10f), "tooltip_normal");
@@ -686,4 +695,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -72,23 +72,6 @@ namespace wServer.logic
                     ),
                 ShattersMinionLoot(false, "2PaladinST2", "Royal Guard's Cuirass")
             )
-        .Init("shtrs Lava Souls",
-                new State(
-                    new State("active",
-                        new Follow(.7, range: 0),
-                        new PlayerWithinTransition(2, "blink")
-                    ),
-                    new State("blink",
-                        new Flash(0xfFF0000, flashRepeats: 10000, flashPeriod: 0.1),
-                        new TimedTransition(2000, "explode")
-                    ),
-                    new State("explode",
-                        new Flash(0xfFF0000, flashRepeats: 5, flashPeriod: 0.1),
-                        new Shoot(5, 9),
-                        new Suicide()
-                    )
-                )
-            )
             .Init("shtrs Glassier Archmage",
             new State(
                     new StayBack(0.5, 5),
@@ -132,21 +115,6 @@ namespace wServer.logic
                 ShattersMinionLoot(true, "WizardST1", "WizardST3", "Mantle of the Monarchy"))
         #endregion restofmobs
         #region generators
-            .Init("shtrs MagiGenerators",
-            new State(
-                new State("Main",
-                    new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                    new Shoot(15, 10, coolDown: 1000),
-                    new Shoot(15, 1, projectileIndex: 1, coolDown: 2500),
-                    new EntitiesNotExistsTransition(30, "Hide", "Shtrs Twilight Archmage", "shtrs Inferno", "shtrs Blizzard")
-                ),
-                new State("Hide",
-                    new ConditionalEffect(ConditionEffectIndex.Invulnerable)
-                    ),
-                new State("Despawn",
-                    new Decay()
-                    )
-                  ))
         #endregion generators
         #region portals
             .Init("shtrs Ice Portal",
@@ -206,291 +174,15 @@ namespace wServer.logic
                     )
                 )
             )
-            .Init("shtrs Ice Shield 2",
-            new State(
-                new HpLessTransition(0.3, "Death"),
-                new State(
-                    new Orbit(0.5, 5, 1, "shtrs Twilight Archmage"),
-                    new Charge(0.1, 6, coolDown: 10000),
-                new Shoot(13, 10, 8, projectileIndex: 0, coolDown: 1000, fixedAngle: 1)
-                ),
-            new State("Death",
-                new ConditionalEffect(ConditionEffectIndex.Invincible),
-                new Shoot(13, 45, projectileIndex: 1, coolDown: 10000),
-                new Timed(1000, new Suicide())
-                )
-                )
-            )
         #endregion portals
         #region 1stboss
         #endregion 1stboss
         #region blobomb
         #endregion blobomb
         #region 2ndboss
-            .Init("shtrs Twilight Archmage",
-                new State(
-                    new HpLessTransition(.1, "Death"),
-                    new State("Idle",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new EntitiesNotExistsTransition(15, "Wake", "shtrs Glassier Archmage", "shtrs Archmage of Flame")
-                    ),
-                    new State("Wake",
-                        new State("Comment1",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                            new SetAltTexture(1),
-                            new Taunt("Ha...ha........hahahahahaha! You will make a fine sacrifice!"),
-                            new TimedTransition(3000, "Comment2")
-                        ),
-                        new SetAltTexture(1),
-                        new State("Comment2",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                            new Taunt("You will find that it was...unwise...to wake me."),
-                            new TimedTransition(1000, "Comment3")
-                        ),
-                        new State("Comment3",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                            new SetAltTexture(1),
-                            new Taunt("Let us see what can conjure up!"),
-                            new TimedTransition(1000, "Comment4")
-                        ),
-                        new State("Comment4",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                            new SetAltTexture(1),
-                            new Taunt("I will freeze the life from you!"),
-                            new TimedTransition(1000, "Shoot")
-                        )
-                    ),
-                    new State("TossShit",
-                        new TossObject("shtrs Ice Portal", 10, coolDown: 25000, randomToss: false),
-                        new TossObject("shtrs FireBomb", 15, coolDown: 25000, randomToss: true),
-                        new TossObject("shtrs FireBomb", 15, coolDown: 25000, randomToss: true),
-                        new TossObject("shtrs FireBomb", 7, coolDown: 25000, randomToss: true),
-                        new TossObject("shtrs FireBomb", 1, coolDown: 25000, randomToss: true),
-                        new TossObject("shtrs FireBomb", 4, coolDown: 25000, randomToss: true),
-                        new TossObject("shtrs FireBomb", 8, coolDown: 25000, randomToss: true),
-                        new TossObject("shtrs FireBomb", 9, coolDown: 25000, randomToss: true),
-                        new TossObject("shtrs FireBomb", 5, coolDown: 25000, randomToss: true),
-                        new TossObject("shtrs FireBomb", 7, coolDown: 25000, randomToss: true),
-                        new TossObject("shtrs FireBomb", 11, coolDown: 25000, randomToss: true),
-                        new TossObject("shtrs FireBomb", 13, coolDown: 25000, randomToss: true),
-                        new TossObject("shtrs FireBomb", 12, coolDown: 25000, randomToss: true),
-                        new TossObject("shtrs FireBomb", 10, coolDown: 25000, randomToss: true),
-                        new Spawn("shtrs Ice Shield 2", maxChildren: 1, initialSpawn: 1, coolDown: 25000),
-                        new TimedTransition(1, "Shoot")
-                        ),
-                  new State("Shoot",
-                    new Shoot(15, 5, 5, projectileIndex: 1, coolDown: 800),
-                    new Shoot(15, 5, 5, projectileIndex: 1, coolDown: 800, coolDownOffset: 200),
-                    new Shoot(15, 5, 5, projectileIndex: 1, coolDown: 800, coolDownOffset: 400),
-                    new Shoot(15, 5, 5, projectileIndex: 1, coolDown: 800, coolDownOffset: 600),
-                    new Shoot(15, 5, 5, projectileIndex: 1, coolDown: 800, coolDownOffset: 800),
-                    new TimedTransition(800, "Shoot"),
-                    new HpLessTransition(0.50, "Pre Birds")
-                        ),
-                    new State("Pre Birds",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new Taunt("You leave me no choice...Inferno! Blizzard!"),
-                        new TimedTransition(2000, "Birds")
-                        ),
-                    new State("Birds",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new Spawn("shtrs Inferno", maxChildren: 1, initialSpawn: 1, coolDown: 1000000000),
-                        new Spawn("shtrs Blizzard", maxChildren: 1, initialSpawn: 1, coolDown: 1000000000),
-                        new EntitiesNotExistsTransition(500, "PreNewShit2", "shtrs Inferno", "shtrs Blizzard")
-                        ),
-                    new State("PreNewShit2",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new TimedTransition(3000, "NewShit2")
-                        ),
-                    new State("NewShit2",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new MoveTo(0, -6, 1),
-                        new TimedTransition(3000, "Active2")
-                        ),
-                    new State("Active2",
-                        new Taunt("THE POWER...IT CONSUMES ME!"),
-                        new Shoot(15, 20, projectileIndex: 2, coolDown: 100000000, coolDownOffset: 100),
-                        new Shoot(15, 20, projectileIndex: 3, coolDown: 100000000, coolDownOffset: 200),
-                        new Shoot(15, 20, projectileIndex: 4, coolDown: 100000000, coolDownOffset: 300),
-                        new Shoot(15, 20, projectileIndex: 2, coolDown: 100000000, coolDownOffset: 400),
-                        new Shoot(15, 20, projectileIndex: 5, coolDown: 100000000, coolDownOffset: 500),
-                        new Shoot(15, 20, projectileIndex: 6, coolDown: 100000000, coolDownOffset: 600),
-                        new TimedTransition(2000, "NewShit3")
-                        ),
-                    new State("NewShit3",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new MoveTo(4, 0, 1),
-                        new TimedTransition(3000, "Active3")
-                        ),
-                    new State("Active3",
-                        new Taunt("THE POWER...IT CONSUMES ME!"),
-                        new Shoot(15, 20, projectileIndex: 2, coolDown: 100000000, coolDownOffset: 100),
-                        new Shoot(15, 20, projectileIndex: 3, coolDown: 100000000, coolDownOffset: 200),
-                        new Shoot(15, 20, projectileIndex: 4, coolDown: 100000000, coolDownOffset: 300),
-                        new Shoot(15, 20, projectileIndex: 2, coolDown: 100000000, coolDownOffset: 400),
-                        new Shoot(15, 20, projectileIndex: 5, coolDown: 100000000, coolDownOffset: 500),
-                        new Shoot(15, 20, projectileIndex: 6, coolDown: 100000000, coolDownOffset: 600),
-                        new TimedTransition(2000, "NewShit4")
-                        ),
-                    new State("NewShit4",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new MoveTo(0, 13, 1),
-                        new TimedTransition(3000, "Active4")
-                            ),
-                    new State("Active4",
-                        new Taunt("THE POWER...IT CONSUMES ME!"),
-                        new Shoot(15, 20, projectileIndex: 2, coolDown: 100000000, coolDownOffset: 100),
-                        new Shoot(15, 20, projectileIndex: 3, coolDown: 100000000, coolDownOffset: 200),
-                        new Shoot(15, 20, projectileIndex: 4, coolDown: 100000000, coolDownOffset: 300),
-                        new Shoot(15, 20, projectileIndex: 2, coolDown: 100000000, coolDownOffset: 400),
-                        new Shoot(15, 20, projectileIndex: 5, coolDown: 100000000, coolDownOffset: 500),
-                        new Shoot(15, 20, projectileIndex: 6, coolDown: 100000000, coolDownOffset: 600),
-                        new TimedTransition(2000, "NewShit5")
-                        ),
-                    new State("NewShit5",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new MoveTo(-4, 0, 1),
-                        new TimedTransition(3000, "Active5")
-                            ),
-                    new State("Active5",
-                        new Taunt("THE POWER...IT CONSUMES ME!"),
-                        new Shoot(15, 20, projectileIndex: 2, coolDown: 100000000, coolDownOffset: 100),
-                        new Shoot(15, 20, projectileIndex: 3, coolDown: 100000000, coolDownOffset: 200),
-                        new Shoot(15, 20, projectileIndex: 4, coolDown: 100000000, coolDownOffset: 300),
-                        new Shoot(15, 20, projectileIndex: 2, coolDown: 100000000, coolDownOffset: 400),
-                        new Shoot(15, 20, projectileIndex: 5, coolDown: 100000000, coolDownOffset: 500),
-                        new Shoot(15, 20, projectileIndex: 6, coolDown: 100000000, coolDownOffset: 600),
-                        new TimedTransition(2000, "NewShit6")
-                        ),
-                    new State("NewShit6",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new MoveTo(-4, 0, 1),
-                        new TimedTransition(3000, "Active6")
-                            ),
-                    new State("Active6",
-                        new Taunt("THE POWER...IT CONSUMES ME!"),
-                        new Shoot(15, 20, projectileIndex: 2, coolDown: 100000000, coolDownOffset: 100),
-                        new Shoot(15, 20, projectileIndex: 3, coolDown: 100000000, coolDownOffset: 200),
-                        new Shoot(15, 20, projectileIndex: 4, coolDown: 100000000, coolDownOffset: 300),
-                        new Shoot(15, 20, projectileIndex: 2, coolDown: 100000000, coolDownOffset: 400),
-                        new Shoot(15, 20, projectileIndex: 5, coolDown: 100000000, coolDownOffset: 500),
-                        new Shoot(15, 20, projectileIndex: 6, coolDown: 100000000, coolDownOffset: 600),
-                        new TimedTransition(2000, "NewShit7")
-                        ),
-                    new State("NewShit7",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new MoveTo(0, -13, 1),
-                        new TimedTransition(3000, "Active7")
-                            ),
-                    new State("Active7",
-                        new Taunt("THE POWER...IT CONSUMES ME!"),
-                        new Shoot(15, 20, projectileIndex: 2, coolDown: 100000000, coolDownOffset: 100),
-                        new Shoot(15, 20, projectileIndex: 3, coolDown: 100000000, coolDownOffset: 200),
-                        new Shoot(15, 20, projectileIndex: 4, coolDown: 100000000, coolDownOffset: 300),
-                        new Shoot(15, 20, projectileIndex: 2, coolDown: 100000000, coolDownOffset: 400),
-                        new Shoot(15, 20, projectileIndex: 5, coolDown: 100000000, coolDownOffset: 500),
-                        new Shoot(15, 20, projectileIndex: 6, coolDown: 100000000, coolDownOffset: 600)
-                        ),
-                        new State("Death",
-                            new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                            new Taunt("IM..POSSI...BLE!"),
-                            new CopyDamageOnDeath("shtrs Loot Balloon Mage"),
-                            new Order(1, "shtrs Chest Spawner 2", "Open"),
-                            new TimedTransition(2000, "Suicide")
-                            ),
-                        new State("Suicide",
-                            new Shoot(35, projectileIndex: 0, count: 30),
-                            new Suicide()
-                    )
-                )
-            )
         #endregion 2ndboss
         #region birds
-            .Init("shtrs Inferno",
-                new State(
-                    new Orbit(0.5, 4, 15, "shtrs Blizzard"),
-                            new Shoot(0, projectileIndex: 0, count: 6, shootAngle: 60, fixedAngle: 15, coolDown: 4333),
-                            new Shoot(0, projectileIndex: 0, count: 6, shootAngle: 60, fixedAngle: 30, coolDown: 3500),
-                            new Shoot(0, projectileIndex: 0, count: 6, shootAngle: 60, fixedAngle: 60, coolDown: 7250),
-                            new Shoot(0, projectileIndex: 0, count: 6, shootAngle: 60, fixedAngle: 90, coolDown: 10000)
-                )
-            )
 
-            .Init("shtrs Blizzard",
-                new State(
-                    new State("Follow",
-                    new Follow(0.3, range: 1, coolDown: 1000),
-                            new Shoot(0, projectileIndex: 0, count: 4, shootAngle: 90, fixedAngle: 45, coolDown: 25),
-                            new TimedTransition(7000, "Spin")
-                    ),
-                    new State("Spin",
-                        new State("Quadforce1",
-                            new Shoot(0, projectileIndex: 0, count: 6, shootAngle: 60, fixedAngle: 0, coolDown: 300),
-                            new TimedTransition(10, "Quadforce2")
-                        ),
-                        new State("Quadforce2",
-                            new Shoot(0, projectileIndex: 0, count: 6, shootAngle: 60, fixedAngle: 15, coolDown: 300),
-                            new TimedTransition(10, "Quadforce3")
-                        ),
-                        new State("Quadforce3",
-                            new Shoot(0, projectileIndex: 0, count: 6, shootAngle: 60, fixedAngle: 30, coolDown: 300),
-                            new TimedTransition(10, "Quadforce4")
-                        ),
-                        new State("Quadforce4",
-                            new Shoot(0, projectileIndex: 0, count: 6, shootAngle: 60, fixedAngle: 45, coolDown: 300),
-                            new TimedTransition(10, "Quadforce5")
-                        ),
-                        new State("Quadforce5",
-                            new Shoot(0, projectileIndex: 0, count: 6, shootAngle: 60, fixedAngle: 60, coolDown: 300),
-                            new TimedTransition(10, "Quadforce6")
-                        ),
-                        new State("Quadforce6",
-                            new Shoot(0, projectileIndex: 0, count: 6, shootAngle: 60, fixedAngle: 75, coolDown: 300),
-                            new TimedTransition(10, "Quadforce7")
-                        ),
-                        new State("Quadforce7",
-                            new Shoot(0, projectileIndex: 0, count: 6, shootAngle: 60, fixedAngle: 90, coolDown: 300),
-                            new TimedTransition(10, "Quadforce8")
-                        ),
-                        new State("Quadforce8",
-                            new Shoot(0, projectileIndex: 0, count: 6, shootAngle: 60, fixedAngle: 105, coolDown: 300),
-                            new TimedTransition(10, "Quadforce9")
-                        ),
-                        new State("Quadforce9",
-                            new Shoot(0, projectileIndex: 0, count: 6, shootAngle: 60, fixedAngle: 120, coolDown: 300),
-                            new TimedTransition(10, "Quadforce10")
-                        ),
-                        new State("Quadforce10",
-                            new Shoot(0, projectileIndex: 0, count: 6, shootAngle: 60, fixedAngle: 135, coolDown: 300),
-                            new TimedTransition(10, "Quadforce11")
-                        ),
-                        new State("Quadforce11",
-                            new Shoot(0, projectileIndex: 0, count: 6, shootAngle: 60, fixedAngle: 150, coolDown: 300),
-                            new TimedTransition(10, "Quadforce12")
-                        ),
-                        new State("Quadforce12",
-                            new Shoot(0, projectileIndex: 0, count: 6, shootAngle: 60, fixedAngle: 165, coolDown: 300),
-                            new TimedTransition(10, "Quadforce13")
-                        ),
-                        new State("Quadforce13",
-                            new Shoot(0, projectileIndex: 0, count: 6, shootAngle: 60, fixedAngle: 180, coolDown: 300),
-                            new TimedTransition(10, "Quadforce14")
-                        ),
-                        new State("Quadforce14",
-                            new Shoot(0, projectileIndex: 0, count: 6, shootAngle: 60, fixedAngle: 195, coolDown: 300),
-                            new TimedTransition(10, "Quadforce15")
-                        ),
-                        new State("Quadforce15",
-                            new Shoot(0, projectileIndex: 0, count: 6, shootAngle: 60, fixedAngle: 210, coolDown: 300),
-                            new TimedTransition(10, "Quadforce16")
-                        ),
-                        new State("Quadforce16",
-                            new Shoot(0, projectileIndex: 0, count: 6, shootAngle: 60, fixedAngle: 225, coolDown: 300),
-                            new TimedTransition(10, "Follow")
-
-                            ))
-                )
-            )
         #endregion birds
         #region 1stbosschest
             .Init("shtrs Loot Balloon Bridge",
@@ -501,33 +193,7 @@ namespace wServer.logic
                     ),
                     new State("Bridge")
                 ),
-                new GuaranteedLoot(5, 0.1, 0,
-                    new ItemLoot("Greater Potion of Attack", 1),
-                    new ItemLoot("Greater Potion of Defense", 1)
-                    ),
-                new Threshold(0.1,
-                    new TierLoot(11, ItemType.Weapon, 1),
-                    new TierLoot(12, ItemType.Weapon, 1),
-                    new TierLoot(6, ItemType.Ability, 1),
-                    new TierLoot(12, ItemType.Armor, 1),
-                    new TierLoot(6, ItemType.Ring, 1),
-                    new ItemLoot("Schematic x1", 0.02),
-                    new ItemLoot("Sword Rune", 0.05),
-                    new ItemLoot("Large Sentinel Cloth", 0.02),
-                    new ItemLoot("Small Sentinel Cloth", 0.02),
-                    new ItemLoot("Blueprint_153", 0.02),
-                    new ItemLoot("Blueprint_148", 0.02),
-                    new ItemLoot("Blueprint_155", 0.02),
-                    new ItemLoot("Blueprint_158", 0.02),
-                    new ItemLoot("Blueprint_79", 0.02),
-                    new ItemLoot("Sentinel Watchdog Pet Stone", 0.002)
-                    ),
-                new Threshold(0.32,
-                    new ItemLoot("Bracer of the Guardian", 0.3),
-                    new ItemLoot("Valor", 0.3),
-                    new ItemLoot("Vanguard's Visage", 0.3),
-                    new ItemLoot("Sentinel's Sidearm", 0.3)
-                    )
+                SentinelLoot()
             )
         #endregion 1stbosschest
         #region 2ndbosschest
@@ -539,34 +205,7 @@ namespace wServer.logic
                     ),
                     new State("Mage")
                 ),
-                new GuaranteedLoot(5, 0.1, 0,
-                    new ItemLoot("Greater Potion of Mana", 1),
-                    new ItemLoot("Greater Potion of Wisdom", 1)
-                    ),
-                new Threshold(0.1,
-                    new TierLoot(12, ItemType.Weapon, 1),
-                    new TierLoot(6, ItemType.Ability, 1),
-                    new TierLoot(6, ItemType.Ring, 1),
-                    new TierLoot(13, ItemType.Weapon, 1),
-                    new TierLoot(13, ItemType.Armor, 1),
-                    new TierLoot(14, ItemType.Armor, 0.25),
-                    new ItemLoot("Schematic x1", 0.02),
-                    new ItemLoot("Sword Rune", 0.05),
-                    new ItemLoot("Large Twilight Cloth", 0.02),
-                    new ItemLoot("Small Twilight Cloth", 0.02),
-                    new ItemLoot("Blueprint_152", 0.02),
-                    new ItemLoot("Blueprint_149", 0.02),
-                    new ItemLoot("Blueprint_154", 0.02),
-                    new ItemLoot("Blueprint_156", 0.02),
-                    new ItemLoot("Blueprint_85", 0.02),
-                    new ItemLoot("Shadow Stormbird Pet Stone", 0.002)
-                    ),
-                new Threshold(0.32,
-                    new ItemLoot("The Twilight Gemstone", 0.30),
-                    new ItemLoot("Dusky Catalyst", 0.3),
-                    new ItemLoot("Primal Arcana", 0.3),
-                    new ItemLoot("Polarity Poison", 0.3)
-                    )
+                ArchmageLoot()
             )
         #endregion 2ndbosschest
         #region BridgeStatues
@@ -990,7 +629,7 @@ namespace wServer.logic
             new State(
                 new State("Idle",
                     new ConditionalEffect(ConditionEffectIndex.Invincible, true),
-                    new EntityNotExistsTransition("shtrs Twilight Archmage", 500, "Open")
+                    new EntitiesNotExistsTransition(500, "Open", "shtrs Twilight Archmage", "shtrs Legacy Twilight Archmage")
                     ),
                 new State("Open",
                     new ChangeGroundOnDeath(new[] { "shtrs Pure Evil" }, new[] { "shtrs Shattered Floor" },
@@ -1014,428 +653,10 @@ namespace wServer.logic
             )
         #endregion WOODENGATESSWITCHESBRIDGES
         #region 3rdboss
-            .Init("shtrs The Forgotten King",
-                new State(
-                    new HpLessTransition(0.1, "Death"),
-                    new State("Idle",
-                        new ConditionalEffect(ConditionEffectIndex.Invincible),
-                        new ConditionalEffect(ConditionEffectIndex.Invisible),
-                        new ConditionalEffect(ConditionEffectIndex.Stasis),
-                        new TimedTransition(2000, "1st")
-                    ),
-                    new State("1st",
-                        new ConditionalEffect(ConditionEffectIndex.Invincible),
-                        new ConditionalEffect(ConditionEffectIndex.Invisible),
-                        new ConditionalEffect(ConditionEffectIndex.Stasis),
-                        new Spawn("shtrs Green Crystal", 1, 1),
-                        new Spawn("shtrs Yellow Crystal", 1, 1),
-                        new Spawn("shtrs Red Crystal", 1, 1),
-                        new Spawn("shtrs Blue Crystal", 1, 1),
-                        new EntityNotExistsTransition("shtrs Green Crystal", 50, "yellow")
-                        ),
-                    new State("yellow",
-                        new ConditionalEffect(ConditionEffectIndex.Invincible),
-                        new ConditionalEffect(ConditionEffectIndex.Invisible),
-                        new ConditionalEffect(ConditionEffectIndex.Stasis),
-                        new EntityNotExistsTransition("shtrs Yellow Crystal", 50, "blue")
-                        ),
-                    new State("blue",
-                        new ConditionalEffect(ConditionEffectIndex.Invincible),
-                        new ConditionalEffect(ConditionEffectIndex.Invisible),
-                        new ConditionalEffect(ConditionEffectIndex.Stasis),
-                        new EntityNotExistsTransition("shtrs Blue Crystal", 50, "red")
-                        ),
-                    new State("red",
-                        new ConditionalEffect(ConditionEffectIndex.Invincible),
-                        new ConditionalEffect(ConditionEffectIndex.Invisible),
-                        new ConditionalEffect(ConditionEffectIndex.Stasis),
-                        new EntityNotExistsTransition("shtrs Red Crystal", 50, "Swirl1")
-                            ),
-                        new State("Swirl1",
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 85, coolDown: 100),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 95, coolDown: 100),
-                            new TimedTransition(50, "Swirl2")
-                            ),
-                        new State("Swirl2",
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 75, coolDown: 100),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 70, coolDown: 100),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 105, coolDown: 100),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 110, coolDown: 100),
-                            new TimedTransition(50, "Swirl3")
-                            ),
-                        new State("Swirl3",
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 60, coolDown: 100),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 55, coolDown: 100),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 120, coolDown: 100),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 125, coolDown: 100),
-                            new TimedTransition(50, "Swirl4")
-                            ),
-                        new State("Swirl4",
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 45, coolDown: 100),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 40, coolDown: 100),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 135, coolDown: 100),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 140, coolDown: 100),
-                            new TimedTransition(50, "Swirl5")
-                            ),
-                        new State("Swirl5",
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 30, coolDown: 100),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 25, coolDown: 100),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 150, coolDown: 100),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 155, coolDown: 100),
-                            new TimedTransition(50, "Swirl6")
-                            ),
-                        new State("Swirl6",
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 20, coolDown: 100),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 15, coolDown: 100),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 165, coolDown: 100),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 170, coolDown: 100),
-                            new TimedTransition(50, "Swirl7")
-                            ),
-                        new State("Swirl7",
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 5, coolDown: 100),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 0, coolDown: 100),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 180, coolDown: 100),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 175, coolDown: 100),
-                            new TimedTransition(50, "Swirl8")
-                            ),
-                        new State("Swirl8",
-                            new TimedTransition(50, "Swirl9")
-                            ),
-                        new State("Swirl9",
-                            new TimedTransition(50, "middle")
-                            ),
-                        new State("middle",
-                        new ConditionalEffect(ConditionEffectIndex.Invincible),
-                        new ConditionalEffect(ConditionEffectIndex.Invisible),
-                        new ConditionalEffect(ConditionEffectIndex.Stasis),
-                            new MoveTo(0, 8, 0.5),
-                            new TimedTransition(3000, "J Guardians")
-                            ),
-                        new State("J Guardians",
-                            new ConditionalEffect(ConditionEffectIndex.Invincible),
-                            new ConditionalEffect(ConditionEffectIndex.Invisible),
-                            new ConditionalEffect(ConditionEffectIndex.Stasis),
-                            new Spawn("shtrs Royal Guardian J", 10),
-                            new TimedTransition(50, "waiting")
-                            ),
-                        new State("waiting",
-                            new ConditionalEffect(ConditionEffectIndex.Invincible),
-                            new ConditionalEffect(ConditionEffectIndex.Invisible),
-                            new ConditionalEffect(ConditionEffectIndex.Stasis),
-                            new EntityNotExistsTransition("shtrs Royal Guardian J", 10, "littlerage")
-                            ),
-                        new State("littlerage",
-                            new ChangeSize(100, 330),
-                            new Shoot(10, 1, projectileIndex: 2, coolDown: 10),
-                            new Shoot(10, 1, projectileIndex: 3, coolDown: 10),
-                            new TimedTransition(100, "Shoot1")
-                            ),
-                        new State("Shoot1",
-                            new Shoot(10, 1, projectileIndex: 2, coolDown: 10),
-                            new Shoot(10, 1, projectileIndex: 3, coolDown: 10),
-                            new TimedTransition(100, "Shoot2")
-                            ),
-                        new State("Shoot2",
-                            new Shoot(10, 1, projectileIndex: 2, coolDown: 10),
-                            new Shoot(10, 1, projectileIndex: 3, coolDown: 10),
-                            new TimedTransition(100, "Shoot3")
-                            ),
-                        new State("Shoot3",
-                            new Shoot(10, 1, projectileIndex: 2, coolDown: 10),
-                            new Shoot(10, 1, projectileIndex: 3, coolDown: 10),
-                            new TimedTransition(100, "Shoot4")
-                            ),
-                        new State("Shoot4",
-                            new Shoot(10, 1, projectileIndex: 2, coolDown: 10),
-                            new Shoot(10, 1, projectileIndex: 3, coolDown: 10),
-                            new TimedTransition(100, "Raged1")
-                            ),
-                        new State("Raged1",
-                            new Taunt("TENTACLES OF WRATH"),
-                            new ConditionalEffect(ConditionEffectIndex.Invincible),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 3, coolDown: 10800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 4, coolDown: 10800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 6, coolDown: 10800, coolDownOffset: 200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 7, coolDown: 10800, coolDownOffset: 200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 9, coolDown: 10800, coolDownOffset: 400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 10, coolDown: 10800, coolDownOffset: 400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 12, coolDown: 10800, coolDownOffset: 600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 13, coolDown: 10800, coolDownOffset: 600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 15, coolDown: 10800, coolDownOffset: 800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 16, coolDown: 10800, coolDownOffset: 800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 18, coolDown: 10800, coolDownOffset: 1000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 19, coolDown: 10800, coolDownOffset: 1000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 21, coolDown: 10800, coolDownOffset: 1200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 22, coolDown: 10800, coolDownOffset: 1200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 24, coolDown: 10800, coolDownOffset: 1400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 25, coolDown: 10800, coolDownOffset: 1400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 27, coolDown: 10800, coolDownOffset: 1600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 28, coolDown: 10800, coolDownOffset: 1600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 30, coolDown: 10800, coolDownOffset: 1800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 31, coolDown: 10800, coolDownOffset: 1800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 33, coolDown: 10800, coolDownOffset: 2000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 34, coolDown: 10800, coolDownOffset: 2000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 36, coolDown: 10800, coolDownOffset: 2200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 37, coolDown: 10800, coolDownOffset: 2200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 39, coolDown: 10800, coolDownOffset: 2400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 40, coolDown: 10800, coolDownOffset: 2400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 42, coolDown: 10800, coolDownOffset: 2600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 43, coolDown: 10800, coolDownOffset: 2600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 45, coolDown: 10800, coolDownOffset: 2800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 46, coolDown: 10800, coolDownOffset: 2800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 48, coolDown: 10800, coolDownOffset: 3000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 49, coolDown: 10800, coolDownOffset: 3000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 51, coolDown: 10800, coolDownOffset: 3200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 52, coolDown: 10800, coolDownOffset: 3200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 54, coolDown: 10800, coolDownOffset: 3400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 55, coolDown: 10800, coolDownOffset: 3400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 57, coolDown: 10800, coolDownOffset: 3600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 58, coolDown: 10800, coolDownOffset: 3600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 60, coolDown: 10800, coolDownOffset: 3800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 61, coolDown: 10800, coolDownOffset: 3800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 63, coolDown: 10800, coolDownOffset: 4000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 64, coolDown: 10800, coolDownOffset: 4000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 66, coolDown: 10800, coolDownOffset: 4200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 67, coolDown: 10800, coolDownOffset: 4200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 69, coolDown: 10800, coolDownOffset: 4400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 70, coolDown: 10800, coolDownOffset: 4400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 72, coolDown: 10800, coolDownOffset: 4600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 73, coolDown: 10800, coolDownOffset: 4600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 75, coolDown: 10800, coolDownOffset: 4800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 76, coolDown: 10800, coolDownOffset: 4800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 78, coolDown: 10800, coolDownOffset: 5000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 79, coolDown: 10800, coolDownOffset: 5000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 81, coolDown: 10800, coolDownOffset: 5200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 82, coolDown: 10800, coolDownOffset: 5200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 84, coolDown: 10800, coolDownOffset: 5400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 85, coolDown: 10800, coolDownOffset: 5400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 87, coolDown: 10800, coolDownOffset: 5600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 88, coolDown: 10800, coolDownOffset: 5600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 90, coolDown: 10800, coolDownOffset: 5800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 91, coolDown: 10800, coolDownOffset: 5800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 93, coolDown: 10800, coolDownOffset: 6000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 94, coolDown: 10800, coolDownOffset: 6000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 96, coolDown: 10800, coolDownOffset: 6200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 97, coolDown: 10800, coolDownOffset: 6200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 99, coolDown: 10800, coolDownOffset: 6400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 100, coolDown: 10800, coolDownOffset: 6400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 102, coolDown: 10800, coolDownOffset: 6600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 103, coolDown: 10800, coolDownOffset: 6600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 105, coolDown: 10800, coolDownOffset: 6800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 106, coolDown: 10800, coolDownOffset: 6800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 108, coolDown: 10800, coolDownOffset: 7000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 109, coolDown: 10800, coolDownOffset: 7000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 111, coolDown: 10800, coolDownOffset: 7200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 112, coolDown: 10800, coolDownOffset: 7200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 114, coolDown: 10800, coolDownOffset: 7400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 115, coolDown: 10800, coolDownOffset: 7400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 117, coolDown: 10800, coolDownOffset: 7600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 118, coolDown: 10800, coolDownOffset: 7600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 120, coolDown: 10800, coolDownOffset: 7800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 121, coolDown: 10800, coolDownOffset: 7800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 123, coolDown: 10800, coolDownOffset: 8000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 124, coolDown: 10800, coolDownOffset: 8000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 126, coolDown: 10800, coolDownOffset: 8200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 127, coolDown: 10800, coolDownOffset: 8200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 129, coolDown: 10800, coolDownOffset: 8400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 130, coolDown: 10800, coolDownOffset: 8400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 132, coolDown: 10800, coolDownOffset: 8600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 133, coolDown: 10800, coolDownOffset: 8600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 135, coolDown: 10800, coolDownOffset: 8800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 136, coolDown: 10800, coolDownOffset: 8800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 138, coolDown: 10800, coolDownOffset: 9000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 139, coolDown: 10800, coolDownOffset: 9000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 141, coolDown: 10800, coolDownOffset: 9200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 142, coolDown: 10800, coolDownOffset: 9200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 144, coolDown: 10800, coolDownOffset: 9400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 145, coolDown: 10800, coolDownOffset: 9400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 147, coolDown: 10800, coolDownOffset: 9600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 148, coolDown: 10800, coolDownOffset: 9600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 150, coolDown: 10800, coolDownOffset: 9800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 151, coolDown: 10800, coolDownOffset: 9800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 153, coolDown: 10800, coolDownOffset: 10000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 154, coolDown: 10800, coolDownOffset: 10000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 156, coolDown: 10800, coolDownOffset: 10200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 157, coolDown: 10800, coolDownOffset: 10200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 159, coolDown: 10800, coolDownOffset: 10400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 160, coolDown: 10800, coolDownOffset: 10400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 162, coolDown: 10800, coolDownOffset: 10600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 163, coolDown: 10800, coolDownOffset: 10600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 165, coolDown: 10800, coolDownOffset: 10800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 166, coolDown: 10800, coolDownOffset: 10800),
-                            new HpLessTransition(0.5, "MoveTo"),
-                            new TimedTransition(10800, "Pause")
-                            ),
-                        new State("Pause",
-                            new TimedTransition(2000, "littlerage")
-                            ),
-                        new State("MoveTo",
-                            new ConditionalEffect(ConditionEffectIndex.Invincible),
-                            new MoveTo(0, -8, 0.5),
-                            new TimedTransition(1800, "God")
-                            ),
-                        new State("God",
-                            new Taunt("YOU TEST THE PATIENCE OF A GOD"),
-                            new ConditionalEffect(ConditionEffectIndex.Invincible),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 85, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 95, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 75, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 70, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 105, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 110, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 60, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 55, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 120, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 125, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 45, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 40, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 135, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 140, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 30, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 25, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 150, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 155, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 20, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 15, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 165, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 170, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 5, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 0, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 180, coolDown: 500),
-                            new Shoot(15, 1, projectileIndex: 1, fixedAngle: 175, coolDown: 500),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 3, coolDown: 10800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 4, coolDown: 10800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 6, coolDown: 10800, coolDownOffset: 200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 7, coolDown: 10800, coolDownOffset: 200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 9, coolDown: 10800, coolDownOffset: 400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 10, coolDown: 10800, coolDownOffset: 400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 12, coolDown: 10800, coolDownOffset: 600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 13, coolDown: 10800, coolDownOffset: 600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 15, coolDown: 10800, coolDownOffset: 800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 16, coolDown: 10800, coolDownOffset: 800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 18, coolDown: 10800, coolDownOffset: 1000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 19, coolDown: 10800, coolDownOffset: 1000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 21, coolDown: 10800, coolDownOffset: 1200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 22, coolDown: 10800, coolDownOffset: 1200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 24, coolDown: 10800, coolDownOffset: 1400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 25, coolDown: 10800, coolDownOffset: 1400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 27, coolDown: 10800, coolDownOffset: 1600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 28, coolDown: 10800, coolDownOffset: 1600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 30, coolDown: 10800, coolDownOffset: 1800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 31, coolDown: 10800, coolDownOffset: 1800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 33, coolDown: 10800, coolDownOffset: 2000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 34, coolDown: 10800, coolDownOffset: 2000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 36, coolDown: 10800, coolDownOffset: 2200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 37, coolDown: 10800, coolDownOffset: 2200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 39, coolDown: 10800, coolDownOffset: 2400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 40, coolDown: 10800, coolDownOffset: 2400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 42, coolDown: 10800, coolDownOffset: 2600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 43, coolDown: 10800, coolDownOffset: 2600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 45, coolDown: 10800, coolDownOffset: 2800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 46, coolDown: 10800, coolDownOffset: 2800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 48, coolDown: 10800, coolDownOffset: 3000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 49, coolDown: 10800, coolDownOffset: 3000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 51, coolDown: 10800, coolDownOffset: 3200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 52, coolDown: 10800, coolDownOffset: 3200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 54, coolDown: 10800, coolDownOffset: 3400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 55, coolDown: 10800, coolDownOffset: 3400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 57, coolDown: 10800, coolDownOffset: 3600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 58, coolDown: 10800, coolDownOffset: 3600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 60, coolDown: 10800, coolDownOffset: 3800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 61, coolDown: 10800, coolDownOffset: 3800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 63, coolDown: 10800, coolDownOffset: 4000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 64, coolDown: 10800, coolDownOffset: 4000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 66, coolDown: 10800, coolDownOffset: 4200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 67, coolDown: 10800, coolDownOffset: 4200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 69, coolDown: 10800, coolDownOffset: 4400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 70, coolDown: 10800, coolDownOffset: 4400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 72, coolDown: 10800, coolDownOffset: 4600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 73, coolDown: 10800, coolDownOffset: 4600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 75, coolDown: 10800, coolDownOffset: 4800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 76, coolDown: 10800, coolDownOffset: 4800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 78, coolDown: 10800, coolDownOffset: 5000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 79, coolDown: 10800, coolDownOffset: 5000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 81, coolDown: 10800, coolDownOffset: 5200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 82, coolDown: 10800, coolDownOffset: 5200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 84, coolDown: 10800, coolDownOffset: 5400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 85, coolDown: 10800, coolDownOffset: 5400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 87, coolDown: 10800, coolDownOffset: 5600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 88, coolDown: 10800, coolDownOffset: 5600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 90, coolDown: 10800, coolDownOffset: 5800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 91, coolDown: 10800, coolDownOffset: 5800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 93, coolDown: 10800, coolDownOffset: 6000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 94, coolDown: 10800, coolDownOffset: 6000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 96, coolDown: 10800, coolDownOffset: 6200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 97, coolDown: 10800, coolDownOffset: 6200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 99, coolDown: 10800, coolDownOffset: 6400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 100, coolDown: 10800, coolDownOffset: 6400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 102, coolDown: 10800, coolDownOffset: 6600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 103, coolDown: 10800, coolDownOffset: 6600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 105, coolDown: 10800, coolDownOffset: 6800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 106, coolDown: 10800, coolDownOffset: 6800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 108, coolDown: 10800, coolDownOffset: 7000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 109, coolDown: 10800, coolDownOffset: 7000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 111, coolDown: 10800, coolDownOffset: 7200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 112, coolDown: 10800, coolDownOffset: 7200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 114, coolDown: 10800, coolDownOffset: 7400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 115, coolDown: 10800, coolDownOffset: 7400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 117, coolDown: 10800, coolDownOffset: 7600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 118, coolDown: 10800, coolDownOffset: 7600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 120, coolDown: 10800, coolDownOffset: 7800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 121, coolDown: 10800, coolDownOffset: 7800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 123, coolDown: 10800, coolDownOffset: 8000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 124, coolDown: 10800, coolDownOffset: 8000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 126, coolDown: 10800, coolDownOffset: 8200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 127, coolDown: 10800, coolDownOffset: 8200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 129, coolDown: 10800, coolDownOffset: 8400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 130, coolDown: 10800, coolDownOffset: 8400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 132, coolDown: 10800, coolDownOffset: 8600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 133, coolDown: 10800, coolDownOffset: 8600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 135, coolDown: 10800, coolDownOffset: 8800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 136, coolDown: 10800, coolDownOffset: 8800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 138, coolDown: 10800, coolDownOffset: 9000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 139, coolDown: 10800, coolDownOffset: 9000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 141, coolDown: 10800, coolDownOffset: 9200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 142, coolDown: 10800, coolDownOffset: 9200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 144, coolDown: 10800, coolDownOffset: 9400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 145, coolDown: 10800, coolDownOffset: 9400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 147, coolDown: 10800, coolDownOffset: 9600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 148, coolDown: 10800, coolDownOffset: 9600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 150, coolDown: 10800, coolDownOffset: 9800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 151, coolDown: 10800, coolDownOffset: 9800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 153, coolDown: 10800, coolDownOffset: 10000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 154, coolDown: 10800, coolDownOffset: 10000),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 156, coolDown: 10800, coolDownOffset: 10200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 157, coolDown: 10800, coolDownOffset: 10200),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 159, coolDown: 10800, coolDownOffset: 10400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 160, coolDown: 10800, coolDownOffset: 10400),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 162, coolDown: 10800, coolDownOffset: 10600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 163, coolDown: 10800, coolDownOffset: 10600),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 165, coolDown: 10800, coolDownOffset: 10800),
-                            new Shoot(50, projectileIndex: 4, count: 6, shootAngle: 60, fixedAngle: 166, coolDown: 10800, coolDownOffset: 10800),
-                            new TimedTransition(10800, "Hahaha")
-                            ),
-                        new State("Hahaha",
-                            new Taunt("Ha....Haaaa...haaaa"),
-                            new TimedTransition(5000, "God")
-                            ),
-                        new State("Death",
-                            new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                            new CopyDamageOnDeath("shtrs Loot Balloon King"),
-                            new Order(1, "shtrs Chest Spawner 3", "Open"),
-                            new Taunt("Impossible..........IMPOSSIBLE!"),
-                            new TimedTransition(2000, "Suicide")
-                            ),
-                        new State("Suicide",
-                            new Shoot(35, projectileIndex: 0, count: 30),
-                            new Suicide()
-                    )
-                )
-            )
             .Init("shtrs Royal Guardian J",
                 new State(
                     new State("shoot",
-                        new Orbit(0.5, 3.5, 5, "shtrs The Forgotten King"),
+                        new Orbit(0.5, 3.5, 5, "shtrs Legacy The Forgotten King"),
                         new Shoot(15, 8, projectileIndex: 0)
                         )
                     )
@@ -1463,7 +684,7 @@ namespace wServer.logic
                 new State(
                     new State("orbit",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
-                        new Orbit(1.0, 2, 5, "shtrs The Forgotten King"),
+                        new Orbit(1.0, 2, 5, "shtrs Legacy The Forgotten King"),
                         new TimedTransition(8000, "dafuq")
                         ),
                     new State("dafuq",
@@ -1476,7 +697,7 @@ namespace wServer.logic
                 new State(
                     new State("orbit",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
-                        new Orbit(1.0, 2, 5, "shtrs The Forgotten King"),
+                        new Orbit(1.0, 2, 5, "shtrs Legacy The Forgotten King"),
                         new TimedTransition(8000, "shoot")
                         ),
                     new State("shoot",
@@ -1489,7 +710,7 @@ namespace wServer.logic
                 new State(
                     new State("orbit",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
-                        new Orbit(1.0, 2, 5, "shtrs The Forgotten King"),
+                        new Orbit(1.0, 2, 5, "shtrs Legacy The Forgotten King"),
                         new TimedTransition(8000, "dafuq")
                         ),
                     new State("dafuq",
@@ -1506,7 +727,7 @@ namespace wServer.logic
                 new State(
                     new State("orbit",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
-                        new Orbit(1.0, 2, 5, "shtrs The Forgotten King"),
+                        new Orbit(1.0, 2, 5, "shtrs Legacy The Forgotten King"),
                         new TimedTransition(8000, "dafuq")
                         ),
                     new State("dafuq",
@@ -1519,23 +740,6 @@ namespace wServer.logic
                         )
                     )
             )
-        .Init("shtrs The Cursed Crown",
-            new State(
-                new State("Idle",
-                    new ConditionalEffect(ConditionEffectIndex.Invincible, true),
-                    new EntityNotExistsTransition("shtrs Royal Guardian L", 100, "Open")
-                    ),
-                new State("Open",
-                    new ConditionalEffect(ConditionEffectIndex.Invincible, true),
-                    new MoveTo(0, -15, 0.5),
-                    new TimedTransition(3000, "WADAFAK")
-                    ),
-                new State("WADAFAK",
-                    new TransformOnDeath("shtrs The Forgotten King"),
-                    new Suicide()
-                    )
-                )
-            )
         #endregion 3rdboss
         #region 3rdbosschest
             .Init("shtrs Loot Balloon King",
@@ -1546,34 +750,7 @@ namespace wServer.logic
                     ),
                     new State("Crown")
                 ),
-                new MostDamagers(1,
-                    new ItemLoot("Greater Potion of Life", 1)
-                    ),
-                new GuaranteedLoot(1, 0.1, 0.2, new OneTierLoot(6, ItemType.Ability)),
-                new GuaranteedLoot(1, 0.1, 0.25, new OneTierLoot(14, ItemType.Weapon)),
-                new GuaranteedLoot(1, 0.1, 0.25, new OneTierLoot(14, ItemType.Armor)),
-                new GuaranteedLoot(1, 0.1, 0.2, new OneTierLoot(7, ItemType.Ring)),
-                new Threshold(0.1,
-                    new ItemLoot("Greater Potion of Vitality", 1),
-                    new ItemLoot("Greater Potion of Life", 0.25),
-                    new ItemLoot("Greater Potion of Vitality", 0.25),
-                    new ItemLoot("Ancient Schematic x1", 0.02),
-                    new ItemLoot("Sword Rune", 0.05),
-                    new ItemLoot("Large Crown Cloth", 0.02),
-                    new ItemLoot("Small Crown Cloth", 0.02),
-                    new ItemLoot("Blueprint_151", 0.02),
-                    new ItemLoot("Blueprint_150", 0.02),
-                    new ItemLoot("Blueprint_157", 0.02),
-                    new ItemLoot("Blueprint_159", 0.02),
-                    new ItemLoot("Blueprint_99", 0.02),
-                    new ItemLoot("Royal Void Cat Pet Stone", 0.002)
-                    ),
-                new Threshold(0.32,
-                    new ItemLoot("The Forgotten Crown", 0.3),
-                    new ItemLoot("Warmonger", 0.3),
-                    new ItemLoot("Peacekeeper", 0.3),
-                    new ItemLoot("Noble Mandolin", 0.3)
-                    )
+                KingLoot()
             )
         #endregion 3rdbosschest
         #region NotInUse
@@ -1595,7 +772,7 @@ namespace wServer.logic
             new State(
                 new State("Idle",
                     new ConditionalEffect(ConditionEffectIndex.Invincible, true),
-                    new EntityNotExistsTransition("shtrs Twilight Archmage", 500, "Open")
+                    new EntitiesNotExistsTransition(500, "Open", "shtrs Twilight Archmage", "shtrs Legacy Twilight Archmage")
                     ),
                 new State("Open",
                     new TransformOnDeath("shtrs Loot Balloon Mage"),
@@ -1607,7 +784,7 @@ namespace wServer.logic
             new State(
                 new State("Idle",
                     new ConditionalEffect(ConditionEffectIndex.Invincible, true),
-                    new EntitiesNotExistsTransition(30, "Open", "shtrs The Cursed Crown", "shtrs The Forgotten King")
+                    new EntitiesNotExistsTransition(30, "Open", "shtrs Legacy The Cursed Crown", "shtrs Legacy The Forgotten King")
                     ),
                 new State("Open",
                     new TransformOnDeath("shtrs Loot Balloon King"),
@@ -1618,6 +795,110 @@ namespace wServer.logic
         #endregion MISC
             ;
 
+        private static ILootDef[] KingLoot()
+        {
+            return new ILootDef[]
+            {
+                new MostDamagers(1,
+                    new ItemLoot("Greater Potion of Life", 1)
+                    ),
+                new GuaranteedLoot(1, 0.1, 0.2, new OneTierLoot(6, ItemType.Ability)),
+                new GuaranteedLoot(1, 0.1, 0.25, new OneTierLoot(14, ItemType.Weapon)),
+                new GuaranteedLoot(1, 0.1, 0.25, new OneTierLoot(14, ItemType.Armor)),
+                new GuaranteedLoot(1, 0.1, 0.2, new OneTierLoot(7, ItemType.Ring)),
+                new Threshold(0.01,
+                    new ItemLoot("Greater Potion of Vitality", 1),
+                    new ItemLoot("Greater Potion of Life", 0.25),
+                    new ItemLoot("Greater Potion of Vitality", 0.25),
+                    new ItemLoot("Ancient Schematic x1", 0.02),
+                    new ItemLoot("Sword Rune", 0.05),
+                    new ItemLoot("Large Crown Cloth", 0.02),
+                    new ItemLoot("Small Crown Cloth", 0.02),
+                    new ItemLoot("Blueprint_151", 0.02),
+                    new ItemLoot("Blueprint_150", 0.02),
+                    new ItemLoot("Blueprint_157", 0.02),
+                    new ItemLoot("Blueprint_159", 0.02),
+                    new ItemLoot("Blueprint_99", 0.02),
+                    new ItemLoot("Royal Void Cat Pet Stone", 0.002)
+                    ),
+                new Threshold(0.01,
+                    new ItemLoot("The Forgotten Crown", 0.3),
+                    new ItemLoot("Warmonger", 0.3),
+                    new ItemLoot("Peacekeeper", 0.3),
+                    new ItemLoot("Noble Mandolin", 0.3)
+                    )
+            };
+        }
+
+        private static ILootDef[] ArchmageLoot()
+        {
+            return new ILootDef[]
+            {
+                new GuaranteedLoot(5, 0.1, 0,
+                    new ItemLoot("Greater Potion of Mana", 1),
+                    new ItemLoot("Greater Potion of Wisdom", 1)
+                    ),
+                new Threshold(0.01,
+                    new TierLoot(12, ItemType.Weapon, 1),
+                    new TierLoot(6, ItemType.Ability, 1),
+                    new TierLoot(6, ItemType.Ring, 1),
+                    new TierLoot(13, ItemType.Weapon, 1),
+                    new TierLoot(13, ItemType.Armor, 1),
+                    new TierLoot(14, ItemType.Armor, 0.25),
+                    new ItemLoot("Schematic x1", 0.02),
+                    new ItemLoot("Sword Rune", 0.05),
+                    new ItemLoot("Large Twilight Cloth", 0.02),
+                    new ItemLoot("Small Twilight Cloth", 0.02),
+                    new ItemLoot("Blueprint_152", 0.02),
+                    new ItemLoot("Blueprint_149", 0.02),
+                    new ItemLoot("Blueprint_154", 0.02),
+                    new ItemLoot("Blueprint_156", 0.02),
+                    new ItemLoot("Blueprint_85", 0.02),
+                    new ItemLoot("Shadow Stormbird Pet Stone", 0.002)
+                    ),
+                new Threshold(0.01,
+                    new ItemLoot("The Twilight Gemstone", 0.30),
+                    new ItemLoot("Dusky Catalyst", 0.3),
+                    new ItemLoot("Primal Arcana", 0.3),
+                    new ItemLoot("Polarity Poison", 0.3)
+                    )
+            };
+        }
+
+        private static ILootDef[] SentinelLoot()
+        {
+            return new ILootDef[]
+            {
+                new GuaranteedLoot(5, 0.1, 0,
+                    new ItemLoot("Greater Potion of Attack", 1),
+                    new ItemLoot("Greater Potion of Defense", 1)
+                    ),
+                new Threshold(0.01,
+                    new TierLoot(11, ItemType.Weapon, 1),
+                    new TierLoot(12, ItemType.Weapon, 1),
+                    new TierLoot(6, ItemType.Ability, 1),
+                    new TierLoot(12, ItemType.Armor, 1),
+                    new TierLoot(6, ItemType.Ring, 1),
+                    new ItemLoot("Schematic x1", 0.02),
+                    new ItemLoot("Sword Rune", 0.05),
+                    new ItemLoot("Large Sentinel Cloth", 0.02),
+                    new ItemLoot("Small Sentinel Cloth", 0.02),
+                    new ItemLoot("Blueprint_153", 0.02),
+                    new ItemLoot("Blueprint_148", 0.02),
+                    new ItemLoot("Blueprint_155", 0.02),
+                    new ItemLoot("Blueprint_158", 0.02),
+                    new ItemLoot("Blueprint_79", 0.02),
+                    new ItemLoot("Sentinel Watchdog Pet Stone", 0.002)
+                    ),
+                new Threshold(0.01,
+                    new ItemLoot("Bracer of the Guardian", 0.3),
+                    new ItemLoot("Valor", 0.3),
+                    new ItemLoot("Vanguard's Visage", 0.3),
+                    new ItemLoot("Sentinel's Sidearm", 0.3)
+                    )
+            };
+        }
+
         private static ILootDef[] ShattersMinionLoot(bool mage, params string[] rare)
         {
             var first = mage
@@ -1627,8 +908,8 @@ namespace wServer.logic
             first.CopyTo(loot, 0);
             for (var i = 0; i < rare.Length; i++)
                 loot[first.Length + i] = new ItemLoot(rare[i], 0.005);
-            return new ILootDef[] { new Threshold(0.1, loot) };
+            return new ILootDef[] { new Threshold(0.01, loot) };
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

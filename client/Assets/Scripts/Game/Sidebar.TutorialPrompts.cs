@@ -16,9 +16,9 @@ namespace ExaltedSanctum.Game
             var p = tutorialPrompts;
             if (Event.current.type != EventType.Repaint) return;
             p.BeginFrame();
-            foreach (var o in world.Objects)
+            if (!p.AllDone) foreach (var o in world.Objects)
             {
-                if (o == me || o.Info == null) continue;
+                if (o == me || o.Info == null || (o.Position - myPos).sqrMagnitude > TutorialPrompts.MaxRadius * TutorialPrompts.MaxRadius) continue;
                 int step = o.Info.Class == "Sign" ? TutorialPrompts.StepOfSign(o.Name) : TutorialPrompts.StepOfObject(o.Info.Id);
                 if (step >= 0 && Vector2.Distance(o.Position, myPos) <= TutorialPrompts.Steps[step].Radius) p.Inside(step);
             }
@@ -113,4 +113,4 @@ namespace ExaltedSanctum.Game
         private static Vector2 OnScreen(Matrix4x4 m, Vector2 v) { return new Vector2(m.m00 * v.x + m.m03, m.m11 * v.y + m.m13); }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

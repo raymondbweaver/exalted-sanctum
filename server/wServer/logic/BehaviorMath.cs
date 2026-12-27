@@ -10,6 +10,14 @@ namespace wServer.logic
             return (int)Math.Floor(baseHp * (1 + share * (Math.Max(1, players) - 1)) + 0.5);
         }
 
+        public static int EncounterMaxHp(int baseHp, int steps, bool helper)
+        {
+            steps = Math.Max(0, steps);
+            int first = Math.Min(steps, 11);
+            long halves = 330L * first + 250L * (steps - first);
+            return (int)((long)baseHp * (2000 + (helper ? halves : 2 * halves)) / 2000);
+        }
+
         public static int InvincibleMaxHp(bool dpsDummy, int dummyHp)
         {
             return dpsDummy ? dummyHp : 100;
@@ -160,4 +168,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

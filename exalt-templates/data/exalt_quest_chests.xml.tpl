@@ -28,22 +28,35 @@
     <OneOf bag="White" chance="0.03">Wand of the Bulwark|Snake Charmer Pungi|Snake Skin Armor|Snake Eye Ring|Staff of Extreme Prejudice|Cloak of the Planewalker|Mace of the Celestial Forest|Arcane Rapier|Spirit Staff|Enchantment Orb|Shield of Flowing Clarity|Woodland Robe|Fairy Ring|Candy-Coated Armor|Doom Bow|Sword of Light|Wandering Souls Spell|Ring of Skeletal Specters|Marionette Ravager|Prism of Dancing Swords|Harlequin Armor|Void Blade|Murky Toxin|Ronin's Wakizashi|Wand of Hidden Knowledge|Corruption Cutter|Tome of Forbidden Knowledge|Scholar's Seal|Conducting Wand|Scepter of Fulmination|Robe of the Mad Scientist|Experimental Ring|Demon Blade|Volcanic Sheath|Berserker's Breastplate|Kyuuketsuki Hitogoroshi|Bone Dagger|St. Abraham's Wand|Tome of Purification|Chasuble of Holy Light|Ring of Divine Faith|Soul's Guidance|Plague Poison|Resurrected Warrior's Armor</OneOf>
   </Chest>
   <Chest id="Mighty Quest Chest">
-    <OneOf bag="Purple" chance="0.5">Fire Water|Cream Spirit|Chardonnay|Melon Liqueur|Cabernet|Vintage Port|Sauvignon Blanc|Muscat|Rice Wine|Shiraz|Ghost Pirate Rum|Coral Juice|tD Consumable|Draconis Potion|Wooden Box|Large Red Dragon Scale Cloth|Small Red Dragon Scale Cloth|Large Blue Dragon Scale Cloth|Small Blue Dragon Scale Cloth|Large Green Dragon Scale Cloth|Small Green Dragon Scale Cloth|Large Midnight Dragon Scale Cloth|Small Midnight Dragon Scale Cloth|Large Ivory Dragon Scale Cloth|Small Ivory Dragon Scale Cloth|Large Cronus Square Cloth|Small Cronus Square Cloth|Large Pink Cube Cloth|Small Pink Cube Cloth|Large Hollow Square Cloth|Small Hollow Square Cloth|Large Flame Cloth|Small Flame Cloth|Large Heavy Chainmail Cloth|Small Heavy Chainmail Cloth|SulfW Potion 2|Oryx Stout|Realm-wheat Hefeweizen|LOD Draconis Potion|Transformation Potion|Mad God Ale|Healing Ichor|Speed Sprout</OneOf>
-    <Tier bag="Cyan" kind="Ability" tier="5" chance="0.15" />
-    <Tier bag="Cyan" kind="Ability" tier="6" chance="0.15" />
-    <Tier bag="Cyan" kind="Armor" tier="11" chance="0.15" />
-    <Tier bag="Cyan" kind="Armor" tier="12" chance="0.15" />
-    <Tier bag="Cyan" kind="Ring" tier="5" chance="0.15" />
-    <Tier bag="Cyan" kind="Ring" tier="6" chance="0.15" />
-    <Tier bag="Cyan" kind="Weapon" tier="11" chance="0.15" />
-    <Tier bag="Cyan" kind="Weapon" tier="12" chance="0.15" />
-    <OneOf bag="Cyan" chance="0.3">Wine Cellar Incantation|Shield Rune</OneOf>
-    <Item bag="Blue" id="Potion of Life" chance="1" />
-    <Item bag="Blue" id="Potion of Mana" chance="1" />
-    <OneOf bag="Blue" chance="0.5">Potion of Attack|Potion of Defense|Potion of Speed|Potion of Dexterity|Potion of Vitality|Potion of Wisdom|Greater Potion of Life|Greater Potion of Mana|Greater Potion of Attack|Greater Potion of Defense|Greater Potion of Speed|Greater Potion of Dexterity|Greater Potion of Vitality|Greater Potion of Wisdom</OneOf>
+    <Item bag="Purple" id="SulfW Potion 2" chance="0.26" />
+    <Item bag="Purple" id="Ghost Pirate Rum" chance="0.19" />
+    <Item bag="Purple" id="Coral Juice" chance="0.19" />
+    <Item bag="Purple" id="Oryx Stout" chance="0.15" />
+    <Item bag="Purple" id="Healing Ichor" chance="0.15" />
+    <Item bag="Purple" id="Realm-wheat Hefeweizen" chance="0.11" />
+    <Item bag="Purple" id="Wooden Box" chance="0.11" />
+    <Item bag="Purple" id="tD Consumable" chance="0.07" />
+    <Item bag="Purple" id="SulfW Potion 1" chance="0.07" />
+    <Item bag="Purple" id="Mad God Ale" chance="0.07" />
+    <Item bag="Purple" id="Transformation Potion" chance="0.07" />
+    <Item bag="Purple" id="LOD Draconis Potion" chance="0.04" />
+    <OneOf bag="Purple" chance="0.15">Fire Water|Cream Spirit|Chardonnay|Melon Liqueur|Cabernet|Vintage Port|Sauvignon Blanc|Muscat|Rice Wine|Shiraz|Draconis Potion|Large Red Dragon Scale Cloth|Small Red Dragon Scale Cloth|Large Blue Dragon Scale Cloth|Small Blue Dragon Scale Cloth|Large Green Dragon Scale Cloth|Small Green Dragon Scale Cloth|Large Midnight Dragon Scale Cloth|Small Midnight Dragon Scale Cloth|Large Ivory Dragon Scale Cloth|Small Ivory Dragon Scale Cloth|Large Cronus Square Cloth|Small Cronus Square Cloth|Large Pink Cube Cloth|Small Pink Cube Cloth|Large Hollow Square Cloth|Small Hollow Square Cloth|Large Flame Cloth|Small Flame Cloth|Large Heavy Chainmail Cloth|Small Heavy Chainmail Cloth|Speed Sprout</OneOf>
+    <Tier bag="Cyan" kind="Ability" tier="5" chance="0.52" />
+    <Tier bag="Cyan" kind="Ability" tier="6" chance="0.22" />
+    <Tier bag="Cyan" kind="Armor" tier="11" chance="0.37" />
+    <Tier bag="Cyan" kind="Armor" tier="12" chance="0.19" />
+    <Tier bag="Cyan" kind="Ring" tier="5" chance="0.41" />
+    <Tier bag="Cyan" kind="Ring" tier="6" chance="0.07" />
+    <Tier bag="Cyan" kind="Weapon" tier="11" chance="0.48" />
+    <Tier bag="Cyan" kind="Weapon" tier="12" chance="0.19" />
+    <OneOf bag="Cyan" chance="0.03">Wine Cellar Incantation|Shield Rune</OneOf>
+    <OneOf bag="Blue" chance="1">Potion of Life|Potion of Mana</OneOf>
+    <OneOf bag="Blue" chance="0.22">Potion of Life|Potion of Mana</OneOf>
+    <OneOf bag="Blue" chance="0.56">Greater Potion of Defense|Greater Potion of Speed|Greater Potion of Dexterity|Greater Potion of Vitality|Greater Potion of Wisdom</OneOf>
+    <OneOf bag="Blue" chance="0.03">Greater Potion of Life|Greater Potion of Mana</OneOf>
     <OneOf bag="Golden" chance="0.05">Bes' Artifact Pet Stone|Nut's Artifact Pet Stone|Geb's Artifact Pet Stone|Mini Geb Skin|Mini Nut Archer Skin|Jaco Pet Stone|Good Mask Spirit Pet Stone|Evil Mask Spirit Pet Stone|Jellyhead Trickster Skin|Woodland Huntress Skin|Swamped Panda Pet Stone|Possessed Lantern Pet Stone|Epic Mystery Key</OneOf>
-    <OneOf bag="Orange" chance="0.1">SorcererST0|SorcererST2|AssassinST0|AssassinST1|AssassinST2|AssassinST3|SamuraiST0|SamuraiST1|SamuraiST2|SamuraiST3|PriestST0|PriestST1|PriestST2|PriestST3|WarriorST0|WarriorST1|WarriorST2|WarriorST3|ArcherST1|ArcherST3|NinjaST0|NinjaST1|NinjaST2|NinjaST3|KnightST0|KnightST1|KnightST2|KnightST3|2WarriorST0|2WarriorST1|2WarriorST2|2WarriorST3|2HuntressST0|2HuntressST2|2HuntressST3|2PriestST0|2PriestST1|2PriestST2|2PriestST3|2MysticST0|2SorcererST0|2SorcererST1|2WizardST0|2WizardST1|2WizardST2|2WizardST3|SummonerST0|SummonerST1|SummonerST2|2NecroST0|2NecroST1|2NecroST2|2NecroST3|2PaladinST2|2PaladinST3|2TricksterST2|2TricksterST3|2SummonerST0|2SummonerST1|2SummonerST2|2BardST0|2BardST1|2BardST2|2BardST3|KenseiST0|KenseiST1|KenseiST2|KenseiST3|2KenseiST0|2KenseiST1|2KenseiST2</OneOf>
-    <OneOf bag="White" chance="0.03">pD Spell|pD Scepter|pD Tome|Maw of Malignance|Coral Bow|Coral Venom Trap|Coral Silk Armor|Coral Ring|Ring of the Sphinx|Ring of the Nile|Ring of the Pyramid|Tome of Holy Protection|Pharaoh's Requiem|Orb of Aether|Wand of the Fallen|Spirit Dagger|Ghostly Prism|Spectral Cloth Armor|Captain's Ring|Celestial Blade|Fire Dragon Battle Armor|Water Dragon Silk Robe|Leaf Dragon Hide Armor|Midnight Star|Vision of Draconis|Doku No Ken|Mace of the Depths|Spider Silk Bow|Pirate King's Cutlass|Wavecrest Concertina|Leaf Bow|Elder Staff|Wakizashi of Eastern Winds|Ancient Stone Sword|Spiteful Scutum|Skull of Endless Torment|Wakizashi of Crossing Fires|Thousand Shot|Prism of Dire Instability|Cnidaria Rod|Bottled Medusozoan|Tezcacoatl's Tail|Sealed Crystal Skull|Penetrating Blast Spell|Tlatoani's Shroud|S.T.A.F.F.|B.O.W.|Q.U.I.V.E.R.|S.H.E.A.T.H.|E.Y.E.|Crystal Mace|Cloak of the Mad God|Tome of Holy Furor|tD Cloak|tD Seal|tD Waki|The Right Hook|Tipsy Topper|Double Vision Darts|Cask Corslet|Brewer's Bangle|Bogwood Crook|Brambletooth Tachi|Sulfuric Stone|Warped Mantle|Thistleleaf Necklace</OneOf>
+    <OneOf bag="Orange" chance="0.19">SorcererST0|SorcererST2|AssassinST0|AssassinST1|AssassinST2|AssassinST3|SamuraiST0|SamuraiST1|SamuraiST2|SamuraiST3|PriestST0|PriestST1|PriestST2|PriestST3|WarriorST0|WarriorST1|WarriorST2|WarriorST3|ArcherST1|ArcherST3|NinjaST0|NinjaST1|NinjaST2|NinjaST3|KnightST0|KnightST1|KnightST2|KnightST3|2WarriorST0|2WarriorST1|2WarriorST2|2WarriorST3|2HuntressST0|2HuntressST2|2HuntressST3|2PriestST0|2PriestST1|2PriestST2|2PriestST3|2MysticST0|2SorcererST0|2SorcererST1|2WizardST0|2WizardST1|2WizardST2|2WizardST3|SummonerST0|SummonerST1|SummonerST2|2NecroST0|2NecroST1|2NecroST2|2NecroST3|2PaladinST2|2PaladinST3|2TricksterST2|2TricksterST3|2SummonerST0|2SummonerST1|2SummonerST2|2BardST0|2BardST1|2BardST2|2BardST3|KenseiST0|KenseiST1|KenseiST2|KenseiST3|2KenseiST0|2KenseiST1|2KenseiST2</OneOf>
+    <OneOf bag="White" chance="0.07">pD Spell|pD Scepter|pD Tome|Maw of Malignance|Coral Bow|Coral Venom Trap|Coral Silk Armor|Coral Ring|Ring of the Sphinx|Ring of the Nile|Ring of the Pyramid|Tome of Holy Protection|Pharaoh's Requiem|Orb of Aether|Wand of the Fallen|Spirit Dagger|Ghostly Prism|Spectral Cloth Armor|Captain's Ring|Celestial Blade|Fire Dragon Battle Armor|Water Dragon Silk Robe|Leaf Dragon Hide Armor|Midnight Star|Vision of Draconis|Doku No Ken|Mace of the Depths|Spider Silk Bow|Pirate King's Cutlass|Wavecrest Concertina|Leaf Bow|Elder Staff|Wakizashi of Eastern Winds|Ancient Stone Sword|Spiteful Scutum|Skull of Endless Torment|Wakizashi of Crossing Fires|Thousand Shot|Prism of Dire Instability|Cnidaria Rod|Bottled Medusozoan|Tezcacoatl's Tail|Sealed Crystal Skull|Penetrating Blast Spell|Tlatoani's Shroud|S.T.A.F.F.|B.O.W.|Q.U.I.V.E.R.|S.H.E.A.T.H.|E.Y.E.|Crystal Mace|Cloak of the Mad God|Tome of Holy Furor|tD Cloak|tD Seal|tD Waki|The Right Hook|Tipsy Topper|Double Vision Darts|Cask Corslet|Brewer's Bangle|Bogwood Crook|Brambletooth Tachi|Sulfuric Stone|Warped Mantle|Thistleleaf Necklace</OneOf>
   </Chest>
   <Chest id="Honeyed Epic Quest Chest">
     <Item bag="Purple" id="EH Royal Jelly" chance="1" />
@@ -175,4 +188,4 @@
     <OneOf bag="White" chance="0.03">Staff of Esben|Skullish Remains of Esben|Esben's Vows|Ase's Echo|Esben's Shattered Heart|Esben's Shaman Attire|Esben's Wedding Ring</OneOf>
   </Chest>
 </QuestChests>
-<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->
+<!-- Last modified by raymond at 7:45 AM EST December 27th, 2026 -->

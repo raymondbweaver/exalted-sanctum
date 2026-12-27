@@ -32,9 +32,12 @@ namespace wServer.realm.entities
             }
         }
 
+        private const float AdvancedHeal = 0.5f;
+
         internal int DungeonHeal(int amount, bool fromPet = false)
         {
             var fx = DungeonEffects;
+            if (Owner != null && Owner.Advanced) amount = ModEffectTotals.Times(amount, AdvancedHeal);
             return fx == null ? amount : ModEffectTotals.Times(amount, fromPet ? fx.PetHealMult : fx.HealMult);
         }
 
@@ -47,7 +50,8 @@ namespace wServer.realm.entities
         private float DungeonRegen(bool hp)
         {
             var fx = DungeonEffects;
-            return fx == null ? 1f : (float)(hp ? fx.HealMult : fx.ManaMult);
+            float own = hp && Owner != null && Owner.Advanced ? AdvancedHeal : 1f;
+            return fx == null ? own : own * (float)(hp ? fx.HealMult : fx.ManaMult);
         }
 
         private float DungeonCurrentHealthShare(Entity chr)
@@ -58,4 +62,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

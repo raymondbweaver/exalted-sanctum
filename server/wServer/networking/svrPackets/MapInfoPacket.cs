@@ -19,6 +19,7 @@ namespace wServer.networking.svrPackets
         public int MaxPlayers { get; set; }
         public int KeyStars { get; set; }
         public string DungeonMods { get; set; }
+        public bool Winter { get; set; }
 
         public override PacketID ID
         {
@@ -54,6 +55,7 @@ namespace wServer.networking.svrPackets
             MaxPlayers = rdr.ReadInt32();
             KeyStars = rdr.ReadInt32();
             DungeonMods = rdr.ReadUTF();
+            Winter = rdr.ReadBoolean();
         }
 
         protected override void Write(NWriter wtr)
@@ -80,6 +82,7 @@ namespace wServer.networking.svrPackets
             wtr.Write(MaxPlayers);
             wtr.Write(KeyStars);
             wtr.WriteUTF(DungeonMods ?? "");
+            wtr.Write(Winter);
         }
         public enum Weather : byte
         {
@@ -88,4 +91,4 @@ namespace wServer.networking.svrPackets
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

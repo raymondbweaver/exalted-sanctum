@@ -194,6 +194,8 @@ namespace wServer.logic.behaviors
             Marble.Flash(host, 3, 1, 0xFFFFFF);
             var old = f.Guards.Select(g => g.E).Concat(f.Others).ToList();
             f.Guards.Clear(); f.Others.Clear(); f.Charges.Clear(); f.Counters.Clear();
+            Marble.On(host, ConditionEffectIndex.SlowedImmune, true);
+            Add(f, -600, 0, n => Marble.On(host, ConditionEffectIndex.SlowedImmune, false));
             Add(f, -2800, 0, n => Marble.On(host, ConditionEffectIndex.Invulnerable, true));
             Add(f, -2000, 0, n => { foreach (var o in old) Leave(o); });
             var spots = Spots(s);
@@ -440,8 +442,35 @@ namespace wServer.logic.behaviors
             }, f.Ms + 10 * ExaltTick);
             int at = f.Ms;
             Add(f, at, 810, n => HalfShots(f, helper, sign, 1), at + 2 * 810);
-            Add(f, at + 3 * 810, ExaltTick, n => HalfShots(f, helper, sign, 2), at + 3 * 810 + 3000 - 1);
-            Add(f, at + 3 * 810 + 3000, 0, n => f.Striking = false);
+            Add(f, at + 2100, ExaltTick, n => HalfShots(f, helper, sign, 2), at + StrikeMs + ExaltTick - 1);
+            var marks = MarkHalf(f, helper, sign);
+            Add(f, at + StrikeMs, 0, n =>
+            {
+                f.Striking = false;
+                foreach (var m in marks) { f.Others.Remove(m); Leave(m); }
+            });
+        }
+
+        private const int StrikeMs = 5120;
+
+        private static List<Entity> MarkHalf(Fight f, Entity helper, int sign)
+        {
+            var marks = new List<Entity>();
+            var w = helper.Owner;
+            for (int k = 1; k <= 12; k++)
+                for (int row = -12; row <= 12; row++)
+                {
+                    int x = (int) Math.Floor(f.Cx + sign * k), y = (int) Math.Floor(f.Cy + row);
+                    if (x < 0 || y < 0 || x >= w.Map.Width || y >= w.Map.Height) continue;
+                    var tile = w.Map[x, y];
+                    TileDesc ground;
+                    ObjectDesc on;
+                    if (tile.TileId == 0xff || !w.Manager.GameData.Tiles.TryGetValue(tile.TileId, out ground) || ground.NoWalk) continue;
+                    if (w.Manager.GameData.ObjectDescs.TryGetValue(tile.ObjType, out on) && on.FullOccupy) continue;
+                    marks.Add(Marble.Spawn(helper, "SpecPen Tile Overlay Indicator", x + 0.5, y + 0.5));
+                }
+            f.Others.AddRange(marks);
+            return marks;
         }
 
         private static void HalfShots(Fight f, Entity helper, int sign, int id)
@@ -476,7 +505,10 @@ namespace wServer.logic.behaviors
 
         private static void Anger(Entity host, Fight f)
         {
-            Add(f, Vulnerable, 0, n => { f.Feet = Feet.Follow; f.Speed = 2.6; });
+            Add(f, 2000, 0, n => { f.Feet = Feet.Follow; f.Speed = AngerWalk; });
+            AngerRun(f, 2000, 3);
+            AngerRun(f, 4200, 4);
+            AngerRun(f, 6690, 3);
             Add(f, Live, 2030, n =>
             {
                 RingShots(f, new[] { 3 }, 180);
@@ -492,7 +524,20 @@ namespace wServer.logic.behaviors
                     Add(f, f.Ms + (k - 1) * ExaltTick, 0, m => Marble.Aimed(host, f.Time, 3, count, 30));
                 }
             });
-            Add(f, 7300, 10400, n => AimAndStorm(host, f));
+            Add(f, 7300, 10400, n =>
+            {
+                f.Speed = 4.0;
+                Add(f, f.Ms + 2000, 0, k => f.Speed = AngerWalk);
+                AimAndStorm(host, f);
+            });
+        }
+
+        private const double AngerWalk = 2.5;
+
+        private static void AngerRun(Fight f, int at, int ticks)
+        {
+            Add(f, at, 10400, n => f.Speed = 7.6);
+            Add(f, at + ticks * ExaltTick, 10400, n => f.Speed = AngerWalk);
         }
 
         private static void RingShots(Fight f, int[] ids, double turn)
@@ -692,4 +737,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

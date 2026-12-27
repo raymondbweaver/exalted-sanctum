@@ -212,7 +212,7 @@ namespace wServer.logic
                     ),
                 new State("SwordHome",
                     new Shoot(99, 8, 45, projectileIndex: 0, fixedAngle: 157.5, coolDown: 999999),
-                    new Grenade(4, 50, 10, fixedAngle: 270, coolDown: 999999, flightMs: 1600, thrown: "Ancient Stone Sword"),
+                    new Grenade(4, 50, 10, fixedAngle: 270, coolDown: 999999, flightMs: 1600, thrown: "Ancient Stone Sword", evenShiftX: -0.5),
                     new TimedTransition(200, "SwordGone")
                     ),
                 new State("SwordGone",
@@ -253,4 +253,4 @@ namespace wServer.logic
             .Init("Infested Oryx Guardian Sword", IgSword());
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

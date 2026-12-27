@@ -49,7 +49,7 @@ namespace wServer.realm.entities
                     ProcLightning(time, eff, angle);
                     break;
                 case "RaiseDead":
-                    RaiseDead(eff, procAim != null ? AimTile(procAim.Value) : new Position { X = X, Y = Y }, 0, null);
+                    RaiseDead(eff, procAim != null ? AimTile(procAim.Value) : new Position { X = X, Y = Y }, ProcSummonBonus(eff), eff.ScaleProjs);
                     break;
             }
         }
@@ -177,4 +177,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

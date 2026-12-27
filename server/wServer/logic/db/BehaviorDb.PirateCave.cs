@@ -139,7 +139,7 @@ namespace wServer.logic
 				new TierLoot(0, ItemType.Armor, 0.2),
 				new TierLoot(1, ItemType.Armor, 0.2),
 				new TierLoot(1, ItemType.Ring, 0.1),
-				new Threshold(0.5,
+				new Threshold(0.01,
 					new ItemLoot("Pirate Rum", 0.02)
                     )
             )
@@ -157,7 +157,7 @@ namespace wServer.logic
                 new TierLoot(0, ItemType.Armor, 0.2),
                 new TierLoot(1, ItemType.Armor, 0.2),
                 new TierLoot(1, ItemType.Ring, 0.1),
-                new Threshold(0.5,
+                new Threshold(0.01,
                     new ItemLoot("Pirate Rum", 0.02)
                     )
             )
@@ -182,7 +182,7 @@ namespace wServer.logic
                 new TierLoot(0, ItemType.Armor, 0.2),
                 new TierLoot(1, ItemType.Armor, 0.2),
                 new TierLoot(1, ItemType.Ring, 0.1),
-                new Threshold(0.5,
+                new Threshold(0.01,
                     new ItemLoot("Pirate Rum", 0.02)
                     )
             )
@@ -208,7 +208,7 @@ namespace wServer.logic
                 new TierLoot(0, ItemType.Armor, 0.2),
                 new TierLoot(1, ItemType.Armor, 0.2),
                 new TierLoot(1, ItemType.Ring, 0.1),
-                new Threshold(0.5,
+                new Threshold(0.01,
                     new ItemLoot("Pirate Rum", 0.02)
                     )
             )
@@ -295,4 +295,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

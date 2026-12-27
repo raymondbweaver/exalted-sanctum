@@ -132,8 +132,10 @@
         RealmScore = 200,
         RealmScoreGoal = 201,
         RealmHeroes = 202,
-        AccountXp = 203,
+
         Blizzard = 150,
+        AccountLevelEarned = 152,
+        AccountXp = 153,
         HexStacks = 159,
         SetProjectile = 205,
         BaseSkin = 206,
@@ -176,4 +178,4 @@
         Backpack15 = 146
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

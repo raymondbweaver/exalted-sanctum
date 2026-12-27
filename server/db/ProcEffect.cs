@@ -186,7 +186,7 @@ public class ProcEffect
             && (Name != "LethalStrike" || DurationMS > 0)
             && (Name != "ConditionEffectSelf" || Condition != null) && (Name != "StatBoostSelf" || Stat >= 0)
             && (Name != "BulletCreate" || Type != 0)
-            && (Name != "GenericActivate" || Condition != null) && (Name != "SpawnCreep" || ObjectId != null) && (Name != "Pet" || ObjectId != null)
+            && (Name != "GenericActivate" || Condition != null || HpCost != 0) && (Name != "SpawnCreep" || ObjectId != null) && (Name != "Pet" || ObjectId != null)
             && (Name != "SelfTransform" || Skin != 0)
             && (Name != "ObjectToss" || ObjectId != null) && (Name != "EffectBlast" || (BlastConditions.Length > 0 && Radius > 0))
             && (Name != "DamageMultAura" || (Mult > 0 && DurationMS > 0)) && (Name != "StatBoostAura" || (Stat >= 0 && Range > 0))
@@ -323,4 +323,4 @@ public class ProcEffect
     public float ScalingPerc { get; private set; }
 }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

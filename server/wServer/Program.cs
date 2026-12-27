@@ -83,7 +83,7 @@ namespace wServer
                 if (Settings.TryGetValue("tps", out oldTps))
                     log.WarnFormat("wServer.cfg: 'tps:{0}' is no longer read; the tick is tickMs ({1} ms)", oldTps, 1000 / serverTPS);
                 serverMaxClients = Settings.GetValue<int>("maxClient", "100");
-                wServer.realm.worlds.OryxCastle.InfestedOn = Settings.GetValue<bool>("infestedCastle", "true");
+                wServer.realm.worlds.OryxCastle.InfestedSetting = Settings.GetValue<string>("infestedCastle", "true");
                 wServer.realm.ParallelNewTick.On = Settings.GetValue<bool>("parallelNewTick", "true");
                 wServer.realm.World.ActivateToView = Settings.GetValue<bool>("activationToView", "true");
                 wServer.realm.LogicTicker.FineWait = Settings.GetValue<bool>("fineTickWait", "true");
@@ -171,4 +171,4 @@ namespace wServer
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

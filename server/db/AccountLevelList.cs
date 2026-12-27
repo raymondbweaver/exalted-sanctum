@@ -10,13 +10,29 @@ namespace db
         public int Level;
         public long Alxp;
         public string[] Rewards = new string[0];
-        public string RewardText { get { return string.Join(",", Rewards); } }
+        public bool Choose;
+        public int Rarity;
+
+        public string[] Chosen(string indexes)
+        {
+            if (!Choose) return Rewards;
+            var places = (indexes ?? "").Split(',');
+            int at = -1;
+            for (int i = 0; i < places.Length; i++)
+            {
+                if (places[i].Trim().Length == 0) continue;
+                if (at >= 0) return null;
+                at = i;
+            }
+            return at >= 0 && at < Rewards.Length ? new[] { Rewards[at] } : null;
+        }
     }
 
     public class AccountLevelList
     {
         private static readonly ILog log = LogManager.GetLogger(typeof(AccountLevelList));
         private readonly List<AccountLevelTier> tiers = new List<AccountLevelTier>();
+        private int[] boostExp = new int[1], boostLoot = new int[1];
 
         public static AccountLevelList Parse(XElement root, IDictionary<string, ushort> ids)
         {
@@ -27,12 +43,16 @@ namespace db
                 var tier = new AccountLevelTier { Level = (int)e.Attribute("n"), Alxp = (long)e.Attribute("alxp") };
                 var text = (string)e.Attribute("rewards");
                 if (!string.IsNullOrEmpty(text)) tier.Rewards = text.Split(',').Select(r => r.Trim()).ToArray();
+                tier.Choose = (string)e.Attribute("choose") == "1";
+                tier.Rarity = (int?)e.Attribute("rarity") ?? 0;
                 foreach (var r in tier.Rewards)
                     if (r.StartsWith("item:") && !ids.ContainsKey(r.Substring(5)))
                         log.WarnFormat("Account level {0} names {1}, which the data lacks", tier.Level, r.Substring(5));
                 list.tiers.Add(tier);
             }
             list.tiers.Sort((a, b) => a.Level.CompareTo(b.Level));
+            list.boostExp = list.Sums("boost_exp:");
+            list.boostLoot = list.Sums("boost_loot:");
             return list;
         }
 
@@ -67,20 +87,28 @@ namespace db
             return slots;
         }
 
-        public int BoostExp(int claimed)
+        private int[] Sums(string kind)
         {
-            int sum = 0;
-            foreach (var t in tiers)
+            var sums = new int[MaxLevel + 1];
+            for (int level = 1; level <= MaxLevel; level++)
             {
-                if (t.Level > claimed) break;
+                sums[level] = sums[level - 1];
+                var t = Get(level);
+                if (t == null) continue;
                 foreach (var r in t.Rewards)
                 {
                     int n;
-                    if (r.StartsWith("boost_exp:") && int.TryParse(r.Substring(10), out n)) sum += n;
+                    if (r.StartsWith(kind) && int.TryParse(r.Substring(kind.Length), out n)) sums[level] += n;
                 }
             }
-            return sum;
+            return sums;
         }
+
+        private static int At(int[] sums, int claimed) { return sums[System.Math.Max(0, System.Math.Min(claimed, sums.Length - 1))]; }
+
+        public int BoostExp(int claimed) { return At(boostExp, claimed); }
+
+        public int BoostLoot(int claimed) { return At(boostLoot, claimed); }
 
         public int LevelFor(long alxp)
         {
@@ -92,4 +120,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

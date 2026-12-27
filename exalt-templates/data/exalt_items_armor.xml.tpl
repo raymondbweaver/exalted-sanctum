@@ -363,5 +363,6 @@
   <!--@exalt Object id="3KnightST2" type="0xFF04" from="equip" sha="dd588308" -->
   <!--@exalt Object id="3SorcererST2" type="0xFF09" from="equip" sha="d49d03c4" -->
   <!--@exalt Object id="Robe of the Mad Scientist Shiny" type="0xffed" from="equip" sha="8150413c" -->
+  <!--@exalt Object id="WWizardST2" type="0xF9AA" from="equip_lo" sha="451281a1" -->
 </Objects>
-<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->
+<!-- Last modified by raymond at 7:45 AM EST December 27th, 2026 -->

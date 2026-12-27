@@ -61,6 +61,7 @@ namespace wServer.realm.entities
 
         private void ProcGeneric(ProcEffect eff, Entity attacker)
         {
+            if (eff.Condition == null) return;
             var cond = new ConditionEffect { Effect = eff.Condition.Value, DurationMS = eff.DurationMS };
             Entity center = this;
             if (eff.Center == "enemy")
@@ -108,4 +109,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

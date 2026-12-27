@@ -17,7 +17,7 @@ namespace wServer.logic
                     new Shoot(32, projectileIndex: 0, coolDown: 2000),
                     new DeadwaterBlast(3, 200, 3000, range: 11, flightMs: 1000, color: 0xffffffff)
                     ),
-                new Threshold(0.1,
+                new Threshold(0.01,
                     new ItemLoot("2KnightST2", 0.005),
                     new ItemLoot("2KnightST3", 0.005)
                     )
@@ -34,4 +34,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

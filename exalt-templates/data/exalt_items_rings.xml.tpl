@@ -495,5 +495,6 @@
   <!--@exalt Object id="3KnightST3" type="0xFF05" from="equip" sha="923b3cdf" -->
   <!--@exalt Object id="3SorcererST3" type="0xFF0A" from="equip" sha="fd7e3cd5" -->
   <!--@exalt Object id="The Twilight Gemstone Shiny" type="0xffe8" from="equip" sha="cc48c20a" -->
+  <!--@exalt Object id="WWizardST3" type="0xF9AB" from="equip_lo" sha="783082f7" -->
 </Objects>
-<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->
+<!-- Last modified by raymond at 7:45 AM EST December 27th, 2026 -->

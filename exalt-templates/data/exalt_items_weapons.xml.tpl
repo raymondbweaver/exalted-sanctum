@@ -938,5 +938,8 @@
   <!--@exalt Object id="Doom Bow Shiny" type="0xffea" from="equip" sha="068973f4" -->
   <!--@exalt Object id="Crystal Sword Shiny" type="0xffec" from="equip" sha="3c3c8922" -->
   <!--@exalt Object id="Kendo Stick Shiny" type="0xfffb" from="equip" sha="1b8cabac" -->
+  <!--@exalt Object id="Pirate King's Cutlass Not Gold" type="0x4D2C" from="equip" sha="ca957eed" -->
+  <!--@exalt Object id="Pirate King's Cutlass Gold" type="0x4D30" from="equip" sha="f996a83e" -->
+  <!--@exalt Object id="WWizardST0" type="0xF9A7" from="equip_lo" sha="200dc56e" -->
 </Objects>
-<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->
+<!-- Last modified by raymond at 7:45 AM EST December 27th, 2026 -->

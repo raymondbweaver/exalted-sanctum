@@ -227,25 +227,6 @@ namespace wServer.logic
             }
         }
 
-        private class CityRatMammothHp : Behavior
-        {
-            protected override void TickCore(Entity host, RealmTime time, ref object state)
-            {
-                var e = host as Enemy;
-                if (e == null || host.Owner == null) return;
-                int left = state == null ? 0 : (int)state;
-                left -= time.thisTickTimes;
-                if (left > 0) { state = left; return; }
-                state = 3000;
-                int n = host.Owner.Players.Values.Count(p => p.Dist(host) <= 50);
-                int max = (int)(e.ObjectDesc.MaxHP * (1 + 0.1 * Math.Max(0, n - 1)));
-                if (max == e.MaxHP || e.MaxHP <= 0) return;
-                e.HP = (int)Math.Max(1, (long)e.HP * max / e.MaxHP);
-                e.MaxHP = max;
-                e.UpdateCount++;
-            }
-        }
-
         private class CityRatGiant : Behavior, IShootsProjectiles
         {
             private static readonly int[] Ids = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
@@ -665,7 +646,6 @@ namespace wServer.logic
 
             .Init("Mammoth City Rat",
                 new State(
-                    new CityRatMammothHp(),
                     new State("Arriving",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
                         new State("Arriving wait", new SetStyle("Spawn"), new TimedTransition(35300, "Arriving grow")),
@@ -742,4 +722,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

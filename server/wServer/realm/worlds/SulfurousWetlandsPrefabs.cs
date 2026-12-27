@@ -82,6 +82,11 @@ namespace wServer.realm.worlds
                     new Thing { Name = "SulfW Fly", X = 36.9, Y = 14.3 },
                     new Thing { Name = "SulfW Overlay Anchor", X = 21.5, Y = 13.5 },
                     new Thing { Name = "SulfW Warped Ent", X = 21.5, Y = 22.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 0.5, Y = 38.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 3.5, Y = 28.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 12.5, Y = 41.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 35.5, Y = 39.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 36.5, Y = 34.5 },
                 },
                 Rows = new string[]
                 {
@@ -151,6 +156,9 @@ namespace wServer.realm.worlds
                     new Thing { Name = "SulfW Spitter", X = 27.5, Y = 16.5 },
                     new Thing { Name = "SulfW Spitter", X = 31.5, Y = 17.5 },
                     new Thing { Name = "SulfWFruit", X = 22.5, Y = 12.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 17.5, Y = 2.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 18.5, Y = 33.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 19.5, Y = 33.5 },
                 },
                 Rows = new string[]
                 {
@@ -301,6 +309,9 @@ namespace wServer.realm.worlds
                     new Thing { Name = "SulfW Rose Green", X = 18.5, Y = 12.5 },
                     new Thing { Name = "SulfW Sludge", X = 18.5, Y = 8.5 },
                     new Thing { Name = "SulfW Thornbush", X = 22.5, Y = 6.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 8.5, Y = 9.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 22.5, Y = 23.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 27.5, Y = 3.5 },
                 },
                 Rows = new string[]
                 {
@@ -416,6 +427,8 @@ namespace wServer.realm.worlds
                     new Thing { Name = "SulfW Spitter", X = 17.5, Y = 23.5 },
                     new Thing { Name = "SulfW Thornbush", X = 14.5, Y = 25.5 },
                     new Thing { Name = "SulfWGreenFruit", X = 10.5, Y = 21.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 7.5, Y = 32.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 16.5, Y = 5.5 },
                 },
                 Rows = new string[]
                 {
@@ -490,6 +503,7 @@ namespace wServer.realm.worlds
                     new Thing { Name = "SulfW Stalker", X = 27.5, Y = 36.5 },
                     new Thing { Name = "SulfW Thorned Drake", X = 9.9, Y = 28.91 },
                     new Thing { Name = "SulfWGreenFruit", X = 11.5, Y = 16.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 25.5, Y = 5.5 },
                 },
                 Rows = new string[]
                 {
@@ -567,6 +581,13 @@ namespace wServer.realm.worlds
                     new Thing { Name = "SulfWFruit", X = 30.5, Y = 22.5 },
                     new Thing { Name = "SulfWFruit", X = 43.5, Y = 20.5 },
                     new Thing { Name = "SulfWOrangeFruit", X = 41.5, Y = 13.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 8.5, Y = 7.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 10.5, Y = 35.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 19.5, Y = 11.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 24.5, Y = 34.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 25.5, Y = 34.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 37.5, Y = 36.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 44.5, Y = 33.5 },
                 },
                 Rows = new string[]
                 {
@@ -642,6 +663,8 @@ namespace wServer.realm.worlds
                     new Thing { Name = "SulfW Rose Red", X = 21.5, Y = 15.5 },
                     new Thing { Name = "SulfW Sludge", X = 23.5, Y = 32.5 },
                     new Thing { Name = "SulfW Thorned Drake", X = 21.94, Y = 10.7 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 8.5, Y = 7.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 34.5, Y = 37.5 },
                 },
                 Rows = new string[]
                 {
@@ -710,6 +733,8 @@ namespace wServer.realm.worlds
                 Things = new Thing[]
                 {
                     new Thing { Name = "SulfwGoldFruit", X = 21.5, Y = 24.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 18.5, Y = 4.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 20.5, Y = 37.5 },
                 },
                 Rows = new string[]
                 {
@@ -784,6 +809,7 @@ namespace wServer.realm.worlds
                     new Thing { Name = "SulfW Rose Blue", X = 26.5, Y = 23.5 },
                     new Thing { Name = "SulfW Rose Red", X = 17.5, Y = 26.5 },
                     new Thing { Name = "SulfW Rose Red", X = 30.5, Y = 13.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 10.5, Y = 20.5 },
                 },
                 Rows = new string[]
                 {
@@ -849,6 +875,7 @@ namespace wServer.realm.worlds
                     new Thing { Name = "SulfW Rose Red", X = 17.5, Y = 24.5 },
                     new Thing { Name = "SulfW Spitter", X = 20.5, Y = 20.5 },
                     new Thing { Name = "SulfW Spitter", X = 24.5, Y = 15.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 12.5, Y = 16.5 },
                 },
                 Rows = new string[]
                 {
@@ -907,6 +934,8 @@ namespace wServer.realm.worlds
                     new Thing { Name = "SulfW Spitter", X = 10.5, Y = 10.5 },
                     new Thing { Name = "SulfW Spitter", X = 11.5, Y = 25.5 },
                     new Thing { Name = "SulfW Stalker", X = 13.5, Y = 12.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 27.5, Y = 9.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 27.5, Y = 22.5 },
                 },
                 Rows = new string[]
                 {
@@ -968,6 +997,7 @@ namespace wServer.realm.worlds
                     new Thing { Name = "SulfW Spitter", X = 31.5, Y = 18.5 },
                     new Thing { Name = "SulfW Spitter", X = 38.5, Y = 35.5 },
                     new Thing { Name = "SulfWOrangeFruit", X = 26.5, Y = 21.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 30.5, Y = 9.5 },
                 },
                 Rows = new string[]
                 {
@@ -1071,6 +1101,9 @@ namespace wServer.realm.worlds
                     new Thing { Name = "SulfW Fly", X = 36.33, Y = 28.4 },
                     new Thing { Name = "SulfW Fly", X = 38.29, Y = 32.93 },
                     new Thing { Name = "SulfW Fly", X = 38.83, Y = 31.65 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 25.5, Y = 51.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 30.5, Y = 52.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 37.5, Y = 58.5 },
                 },
                 Rows = new string[]
                 {
@@ -1162,6 +1195,8 @@ namespace wServer.realm.worlds
                     new Thing { Name = "SulfW Spitter", X = 10.5, Y = 35.5 },
                     new Thing { Name = "SulfW Spitter", X = 13.5, Y = 33.5 },
                     new Thing { Name = "SulfW Thornbush", X = 15.5, Y = 19.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 12.5, Y = 42.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 23.5, Y = 39.5 },
                 },
                 Rows = new string[]
                 {
@@ -1238,6 +1273,7 @@ namespace wServer.realm.worlds
                     new Thing { Name = "SulfW Rose Red", X = 20.5, Y = 31.5 },
                     new Thing { Name = "SulfW Rose Red", X = 26.5, Y = 23.5 },
                     new Thing { Name = "SulfWOrangeFruit", X = 31.5, Y = 23.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 30.5, Y = 10.5 },
                 },
                 Rows = new string[]
                 {
@@ -1314,6 +1350,10 @@ namespace wServer.realm.worlds
                     new Thing { Name = "SulfW Spitter", X = 60.5, Y = 22.5 },
                     new Thing { Name = "SulfW Thorned Drake", X = 31.5, Y = 14.5 },
                     new Thing { Name = "SulfWFruit", X = 32.5, Y = 10.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 24.5, Y = 37.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 32.5, Y = 7.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 61.5, Y = 25.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 61.5, Y = 38.5 },
                 },
                 Rows = new string[]
                 {
@@ -1395,6 +1435,8 @@ namespace wServer.realm.worlds
                     new Thing { Name = "SulfW Rose Red", X = 9.5, Y = 27.5 },
                     new Thing { Name = "SulfW Spitter", X = 17.5, Y = 27.5 },
                     new Thing { Name = "SulfWFruit", X = 13.5, Y = 38.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 33.5, Y = 11.5 },
+                    new Thing { Name = "Swamp Bubble Decoration", X = 39.5, Y = 19.5 },
                 },
                 Rows = new string[]
                 {
@@ -1481,4 +1523,4 @@ namespace wServer.realm.worlds
         };
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

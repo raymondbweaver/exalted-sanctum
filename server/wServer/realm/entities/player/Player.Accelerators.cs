@@ -27,6 +27,7 @@ namespace wServer.realm.entities
         {
             if (item == null) return 1f;
             float m = accelerators.Count == 0 ? 1f : AcceleratorRules.LootMult(accelerators, item.Labels, AcceleratorRules.Now());
+            m += Manager.GameData.AccountLevels.BoostLoot(AccountLevel) / 100f;
             return LootDropTimer > 0 ? m + (LootDropRate - 1f) : m;
         }
 
@@ -89,4 +90,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

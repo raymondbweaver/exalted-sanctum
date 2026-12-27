@@ -250,9 +250,10 @@ namespace ExaltedSanctum.Game
             var grad = DeathUi.Tex("pause_gradient");
             if (grad != null)
             {
+                float gradH = Mathf.Min(148.5f, (cw - 380.75f) * grad.height / grad.width);
                 var oldColor = GUI.color; GUI.color = Color.black;
-                GuiBatch.DrawTexture(new Rect(90.75f, ch - 148.5f, cw - 380.75f, 148.5f), grad, ScaleMode.StretchToFill);
-                GuiBatch.DrawTextureWithTexCoords(new Rect(90.75f, 0, cw - 380.75f, 148.5f), grad, new Rect(0, 1, 1, -1));
+                GuiBatch.DrawTexture(new Rect(90.75f, ch - gradH, cw - 380.75f, gradH), grad, ScaleMode.StretchToFill);
+                GuiBatch.DrawTextureWithTexCoords(new Rect(90.75f, 0, cw - 380.75f, gradH), grad, new Rect(0, 1, 1, -1));
                 GUI.color = oldColor;
             }
             DeathUi.Sliced(new Rect(8f, 6f - 31.33f, cw - 216f, 31.33f), "fullscreen_deco_rotate", Color.white);
@@ -276,52 +277,60 @@ namespace ExaltedSanctum.Game
                 else if (quit) Application.Quit();
 #endif
             }
+            var journalDeco = PauseButtonRect(1, cw);
+            DeathUi.Draw(new Rect(journalDeco.x + 14.25f - 8.625f, journalDeco.center.y - 0.86f - 8.625f, 17.25f, 17.25f), "gui_deco_custom", Color.white);
+            DeathUi.Draw(new Rect(journalDeco.xMax - 13.36f - 8.625f, journalDeco.center.y - 2.56f - 8.625f, 17.25f, 17.25f), "gui_deco_custom", Color.white);
             if (DeathUi.Button(PauseContinueRect(cw), "Continue", "button_primary", mouse)) Close();
             DrawJournalClick(cw);
 
-            DeathUi.Label(new Rect(148f, ch - 48.8f - 12f, cw - 296f, 24f), "v " + Application.version, 24, Color.white);
+            DeathUi.Label(new Rect(48f, ch - 48.8f - 12f, cw - 296f, 24f), "v " + Application.version, 24, Color.white);
             GUI.matrix = oldMatrix;
 
             if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape) { Close(); e.Use(); }
         }
 
-        private const float PanelW = 1600f, PanelH = 1000f;
-        private const float ViewX = 133f, ViewY = 170f, ViewW = 1334f, ViewH = 750f;
-        private const float RowH = 66f, RowPitch = 70f, LabelX = 17f, LabelW = 725f, ControlX = 749f, ControlW = 541f;
+        private const float PanelH = 1000f, ViewX = 133f, ViewY = 170f, ViewH = 750f;
+        private const float RowH = 66f, RowPitch = 70f, LabelX = 17f;
+        private static float PanelW = 1600f, ViewW = 1334f, RowW = 1273f, LabelW = 725f, ControlX = 749f, ControlW = 541f;
+        private static void FitPanel(float aspect)
+        {
+            PanelW = PanelH * aspect; ViewW = PanelW - 266f; RowW = ViewW - 61f;
+            LabelW = RowW * 0.57f; ControlX = LabelX + LabelW + 7f; ControlW = LabelX + RowW - ControlX;
+        }
         private static readonly Color32 PanelGrey = new Color32(0x23, 0x23, 0x23, 255), CellGrey = new Color32(0x35, 0x35, 0x35, 255), ControlGrey = new Color32(0x55, 0x55, 0x55, 255);
+
+        private static void PanelButton(Rect r, string label, Vector2 mouse)
+        {
+            var m = GUI.matrix; GUI.matrix = Matrix4x4.identity;
+            var u = new Rect(r.x * 0.6f, r.y * 0.6f, r.width * 0.6f, r.height * 0.6f);
+            MenuUi.Sliced(u, "button_red");
+            if (r.Contains(mouse)) MenuUi.Sliced(u, "button_hover");
+            MenuUi.Text(u, label, 18f, Color.white, TextAnchor.MiddleCenter);
+            GUI.matrix = m;
+        }
 
         private void DrawOptions(Event e, float W, float H)
         {
             float s = H / PanelH;
-            float ox = (W - PanelW * s) / 2f;
+            FitPanel(W / H);
             FullScreenPanel.Background(new Rect(0, 0, W, H));
             var oldMatrix = GUI.matrix;
-            GUI.matrix = Matrix4x4.TRS(new Vector3(ox, 0f, 0f), Quaternion.identity, new Vector3(s, s, 1f));
-            var mouse = new Vector2((Input.mousePosition.x - ox) / s, (H - Input.mousePosition.y) / s);
-
-            var frame = new Color32(0x3E, 0x3E, 0x3E, 255);
-            Fill(new Rect(15, 40, 2, PanelH - 80), frame); Fill(new Rect(PanelW - 17, 40, 2, PanelH - 80), frame);
-            foreach (var cx in new[] { 15f, PanelW - 15f })
-                foreach (var cy in new[] { 22f, PanelH - 22f })
-                {
-                    float dx = cx < 100f ? 1f : -1f, dy = cy < 100f ? 1f : -1f;
-                    Fill(new Rect(Mathf.Min(cx, cx + dx * 40f), cy, 40, 3), frame);
-                    Fill(new Rect(cx, Mathf.Min(cy, cy + dy * 18f), 3, 18), frame);
-                }
+            MenuUi.Sliced(new Rect(24f - 16f, 10f, 32f, MenuUi.H - 20f), "fullscreen_deco");
+            MenuUi.Sliced(new Rect(MenuUi.W - 24f - 16f, 10f, 32f, MenuUi.H - 20f), "fullscreen_deco", null, true);
+            GUI.matrix = Matrix4x4.Scale(new Vector3(s, s, 1f));
+            var mouse = new Vector2(Input.mousePosition.x / s, (H - Input.mousePosition.y) / s);
 
             Plain(new Rect(131, 33, 330, 70), "Options", Chrono(40, TextAnchor.MiddleLeft), Color.white);
-            var reset = new Rect(360, 48, 260, 34);
-            Plain(reset, "reset to defaults", Chrono(18, TextAnchor.MiddleLeft), reset.Contains(mouse) ? new Color(1f, 1f, 0.7f) : Color.white);
+            var reset = new Rect((80f + MenuUi.TextWidth("Options", 40f) + 8f) / 0.6f, 24f / 0.6f, 160f / 0.6f, 34f / 0.6f);
+            PanelButton(reset, "reset to defaults", mouse);
             if (e.type == EventType.MouseDown && e.button == 0 && reset.Contains(mouse)) { ResetTab(); listening = false; e.Use(); AudioManager.Click(); }
-            var close = new Rect(1300, 42, 167, 48);
-            Fill(new Rect(close.x, close.y + 5, close.width, close.height), new Color32(0x8E, 0x10, 0x2C, 255));
-            Fill(close, close.Contains(mouse) ? new Color32(0xF0, 0x2A, 0x58, 255) : new Color32(0xD0, 0x1A, 0x44, 255));
-            Plain(close, "Close", Chrono(18, TextAnchor.MiddleCenter), Color.white);
+            var close = new Rect(PanelW - 180f / 0.6f, 24f / 0.6f, 100f / 0.6f, 34f / 0.6f);
+            PanelButton(close, "Close", mouse);
             if (e.type == EventType.MouseDown && e.button == 0 && close.Contains(mouse)) { Close(); e.Use(); AudioManager.Click(); }
 
             for (int i = 0; i < tabs.Length; i++)
             {
-                var r = new Rect(ViewX + i * 335.3f, 118, 330, 52);
+                var r = new Rect(ViewX + i * (ViewW + 5.3f) / tabs.Length, 118, (ViewW + 5.3f) / tabs.Length - 5.3f, 52);
                 bool on = i == tab;
                 Fill(r, on ? new Color32(0x5C, 0x5C, 0x5C, 255) : new Color32(0x2A, 0x2A, 0x2A, 255));
                 if (on) Fill(new Rect(r.x, r.y, r.width, 4), new Color32(0x86, 0x86, 0x86, 255));
@@ -352,8 +361,8 @@ namespace ExaltedSanctum.Game
             }
             GUI.EndGroup();
 
-            var up = new Rect(1432, 182, 26, 26); var down = new Rect(1432, 882, 26, 26);
-            var track = new Rect(1432, 212, 26, 666);
+            var up = new Rect(ViewX + ViewW - 35f, 182, 26, 26); var down = new Rect(up.x, 882, 26, 26);
+            var track = new Rect(up.x, 212, 26, 666);
             Fill(track, new Color32(0x2D, 0x2D, 0x2D, 255));
             Arrow(up, true, mouse); Arrow(down, false, mouse);
             if (e.type == EventType.MouseDown && e.button == 0 && openRow == null)
@@ -395,7 +404,14 @@ namespace ExaltedSanctum.Game
                 if (openRow != null && e.type == EventType.MouseDown) { openRow = null; e.Use(); }
                 else if (openRow != null && e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape) { openRow = null; e.Use(); }
             }
-            if (listening) Plain(new Rect(ViewX, 930, ViewW, 30), "Press a key or mouse button for \"" + Label(listenAct) + "\"  (Escape cancels)", Chrono(18, TextAnchor.MiddleCenter), new Color32(0xFC, 0xDF, 0x00, 255));
+            if (listening)
+            {
+                Fill(new Rect(0, 0, PanelW, PanelH), new Color(0f, 0f, 0f, 0.63f));
+                float barTop = PanelH / 2f - 55f / 0.6f;
+                DeathUi.Draw(new Rect(0, barTop, PanelW, 110f / 0.6f), "options_bindBar", Color.white);
+                Plain(new Rect(0, PanelH / 2f - 50f, PanelW, 34f / 0.6f), Label(listenAct), Chrono(40, TextAnchor.MiddleCenter), Color.white);
+                Plain(new Rect(0, PanelH / 2f, PanelW, 34f / 0.6f), "Press any key now", Chrono(30, TextAnchor.MiddleCenter), new Color32(0x7B, 0x7C, 0x7D, 255));
+            }
             else if (tab == 0) Plain(new Rect(ViewX, 930, ViewW, 30), "Click a key to change it, right-click to clear it", Chrono(18, TextAnchor.MiddleCenter), new Color(0.6f, 0.6f, 0.6f));
 
             if (listening)
@@ -463,7 +479,7 @@ namespace ExaltedSanctum.Game
             }
             if (r.Kind == RowKind.Cursors)
             {
-                Fill(new Rect(LabelX, rect.y, 1270, 92), CellGrey);
+                Fill(new Rect(LabelX, rect.y, RowW - 3f, 92), CellGrey);
                 int selected = Options.Int("cursor", 0);
                 for (int i = 0; i < cursorTextures.Length; i++)
                 {
@@ -506,12 +522,12 @@ namespace ExaltedSanctum.Game
                     bool stored = Options.Bool(r.Name, r.Def > 0.5f);
                     bool on = stored != r.Invert;
                     Fill(control, ControlGrey);
-                    var track = new Rect(control.x + 176, control.y + 9, 188, 48);
+                    var track = new Rect(control.center.x - 94.5f, control.y + 9, 188, 48);
                     Fill(track, new Color32(0x2B, 0x2B, 0x2B, 255));
                     var half = new Rect(on ? track.x + 92 : track.x + 2, track.y + 2, 94, track.height - 4);
                     Fill(new Rect(half.x - 2, half.y - 2, half.width + 4, half.height + 4), on ? new Color32(0x8A, 0xCB, 0x3C, 255) : new Color32(0xE0, 0x50, 0x6A, 255));
                     Fill(half, on ? new Color32(0x5F, 0xA8, 0x24, 255) : new Color32(0xC0, 0x1E, 0x3A, 255));
-                    Plain(half, on ? "ON" : "OFF", Chrono(24, TextAnchor.MiddleCenter), Color.white);
+                    Plain(half, on ? "ON" : "OFF", Chrono(24, TextAnchor.MiddleCenter), on ? Color.white : (Color)new Color32(0x52, 0x15, 0x15, 255));
                     if (click) { Options.SetBool(r.Name, !stored); Apply(r.Name); e.Use(); }
                     break;
                 }
@@ -519,12 +535,12 @@ namespace ExaltedSanctum.Game
                 {
                     float v = Options.Float(r.Name, r.Def);
                     string shown = r.Step < 1f ? v.ToString("0.0") : Mathf.RoundToInt(v).ToString();
-                    var bar = new Rect(control.x + 15, control.y + 17, 435, 32);
+                    var bar = new Rect(control.x + 15, control.y + 17, control.width - 106f, 32);
                     Fill(bar, new Color32(0x2E, 0x2E, 0x2E, 255));
                     float t = Mathf.InverseLerp(r.Min, r.Max, v);
                     if (r.Green) Fill(new Rect(bar.x, bar.y, bar.width * t, bar.height), new Color32(0x5F, 0xA8, 0x24, 255));
                     Fill(new Rect(bar.x + (bar.width - 36) * t, control.y + 15, 36, 36), Color.white);
-                    Plain(new Rect(control.x + 462, control.y, 78, RowH), shown + r.Suffix, Chrono(24, TextAnchor.MiddleLeft), Color.white);
+                    Plain(new Rect(control.xMax - 79f, control.y, 78, RowH), shown + r.Suffix, Chrono(24, TextAnchor.MiddleLeft), Color.white);
                     var grab = new Rect(bar.x - 18, control.y, bar.width + 36, RowH);
                     if (inView && e.type == EventType.MouseDown && e.button == 0 && grab.Contains(mouse)) { dragSlider = r.Name; }
                     if (dragSlider == r.Name && (e.type == EventType.MouseDown || e.type == EventType.MouseDrag))
@@ -540,7 +556,7 @@ namespace ExaltedSanctum.Game
                     int i = r.IndexOf(Options.Int(r.Name, (int)r.Def));
                     Fill(control, ControlGrey);
                     Fill(new Rect(control.x, control.yMax - 3, control.width, 3), new Color32(0x44, 0x44, 0x44, 255));
-                    Plain(new Rect(control.x + 24, control.y, 440, RowH), r.Choices[i], Chrono(24, TextAnchor.MiddleLeft), Color.white);
+                    Plain(new Rect(control.x + 24, control.y, control.width - 101f, RowH), r.Choices[i], Chrono(24, TextAnchor.MiddleLeft), Color.white);
                     for (int k = 0; k < 10; k++) Fill(new Rect(control.x + control.width - 48 + k, control.y + 26 + k, 24 - 2 * k, 2), Color.white);
                     if (click && e.button == 0) { openRow = r; openRect = new Rect(viewOrigin.x + control.x, viewOrigin.y + control.y, control.width, RowH); e.Use(); }
                     break;
@@ -552,4 +568,4 @@ namespace ExaltedSanctum.Game
         private static void Apply(string name) { OptionRows.Apply(name); }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -28,9 +28,13 @@ namespace wServer.logic.behaviors
         private readonly Volley[] volleys;
         private readonly int coolDownOffset;
         private readonly Cooldown coolDown;
+        private readonly int leadMs;
+        private readonly bool beat;
 
-        public ShootVolleys(double radius, Volley[] volleys, Cooldown coolDown, int coolDownOffset = 0)
+        public ShootVolleys(double radius, Volley[] volleys, Cooldown coolDown, int coolDownOffset = 0, int leadMs = 0, bool beat = false)
         {
+            this.leadMs = leadMs;
+            this.beat = beat;
             this.radius = radius;
             this.volleys = volleys;
             this.coolDown = coolDown.Normalize();
@@ -41,7 +45,7 @@ namespace wServer.logic.behaviors
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            state = Cooldown.OnEntry(coolDownOffset, time);
+            state = Cooldown.OnEntry(beat ? Random.Next(coolDown.Next(Random)) : coolDownOffset, time);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -55,13 +59,13 @@ namespace wServer.logic.behaviors
             Entity player = host.GetNearestEntity(radius, null);
             if (host.HasConditionEffect(ConditionEffects.Stunned) || player == null)
             {
-                state = 0;
+                state = beat ? cool + coolDown.Next(Random) : 0;
                 return;
             }
             foreach (Volley v in volleys)
             {
                 double offset = v.AngleOffset*Math.PI/180;
-                Fire(host, time, p => Math.Atan2(player.Y - p.Y, player.X - p.X) + offset, v.Projectile, v.Count, v.Gap);
+                Fire(host, time, p => CaptureAim.Ahead(p, player, leadMs) + offset, v.Projectile, v.Count, v.Gap);
             }
             state = cool + coolDown.Next(Random);
         }
@@ -112,4 +116,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

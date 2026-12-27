@@ -58,7 +58,7 @@ namespace wServer.logic
                         new HpLessTransition(0.5, "Phase2"),
                         new State("Slashes1",
                             new Flash(0xFFFFFF, 0.6, 1),
-                            new PatternShoot(1010, new[] { JailerV }, new[] { 0 }, firstMs: 600, range: 15),
+                            new PatternShoot(1010, new[] { JailerV }, new[] { 0 }, firstMs: 600, range: 15, leadMs: CaptureAim.LeadMs),
                             new TimedTransition(7030, "Arrows"),
                             new State("Shield1",
                                 new ConditionalEffect(ConditionEffectIndex.Invulnerable),
@@ -73,7 +73,7 @@ namespace wServer.logic
                             ),
                         new State("Slashes",
                             new Flash(0xFFFFFF, 0.6, 1),
-                            new PatternShoot(1010, new[] { JailerV }, new[] { 0 }, firstMs: 600, range: 15),
+                            new PatternShoot(1010, new[] { JailerV }, new[] { 0 }, firstMs: 600, range: 15, leadMs: CaptureAim.LeadMs),
                             new TimedTransition(7030, "Arrows")
                             )
                         ),
@@ -118,4 +118,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

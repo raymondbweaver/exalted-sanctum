@@ -44,6 +44,8 @@ namespace wServer.logic
                 ((_) field.GetValue(this))();
                 field.SetValue(this, null);
             }
+            foreach (string id in ThirdDimensionPlain)
+                Definitions[InitDb.Manager.GameData.IdToObjectType[id]] = Definitions[InitDb.Manager.GameData.IdToObjectType[id + " 2"]];
             ApplyReworks();
             ApplyAddedLoot();
             ApplyPetEggDrops();
@@ -266,4 +268,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

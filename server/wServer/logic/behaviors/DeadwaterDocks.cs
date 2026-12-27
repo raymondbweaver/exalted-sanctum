@@ -11,33 +11,6 @@ using db;
 
 namespace wServer.logic.behaviors
 {
-    internal class DeadwaterHealthScale : Behavior
-    {
-        private readonly double share;
-
-        public DeadwaterHealthScale(double sharePerPlayer)
-        {
-            share = sharePerPlayer;
-        }
-
-        protected override void TickCore(Entity host, RealmTime time, ref object state)
-        {
-            var enemy = host as Enemy;
-            if (enemy == null || host.Owner == null) return;
-            int players = Math.Max(1, host.Owner.Players.Count);
-            int counted = state == null ? 1 : (int)state;
-            if (players > counted)
-            {
-                int add = (int)(enemy.BaseMaxHP * share) * (players - counted);
-                enemy.MaxHP += add;
-                enemy.HP += add;
-                host.UpdateCount++;
-                counted = players;
-            }
-            state = counted;
-        }
-    }
-
     internal class DeadwaterCannon : Behavior
     {
         private readonly int[] projectiles;
@@ -779,4 +752,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

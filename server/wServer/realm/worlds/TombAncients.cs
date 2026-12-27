@@ -16,8 +16,10 @@ namespace wServer.realm.worlds
         private static readonly log4net.ILog log = log4net.LogManager.GetLogger(typeof(TombAncients));
 
         internal int Layout = -1;
+#pragma warning disable CS0649
         internal int? Seed;
         internal bool? Treasure;
+#pragma warning restore CS0649
         internal TombAncientsMapGenerator.Summary Generated { get; private set; }
         internal int SarcophagiDead { get; private set; }
         internal int SarcophagiPlaced { get; private set; }
@@ -36,7 +38,6 @@ namespace wServer.realm.worlds
         public TombAncients()
         {
             Name = "Tomb of the Ancients";
-            SetMusic("Mirage");
             Background = 0;
             AllowTeleport = true;
             FloorFillSight = true;
@@ -210,4 +211,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -82,7 +82,11 @@ namespace wServer.logic
                     ),
                     new State("Laying",
                         new Spawn("shtrs Blobomb", 7, 1 / 7.0, coolDown: 200),
-                        new TimedTransition(1400, "Done")
+                        new TimedTransition(1400, "Resting")
+                    ),
+                    new State("Resting",
+                        new EntityNotExistsTransition("shtrs Bridge Sentinel", 60, "Done"),
+                        new TimedTransition(15000, "Laying")
                     ),
                     new State("Done",
                         new Suicide()
@@ -94,84 +98,58 @@ namespace wServer.logic
             .Init("shtrs Bridge Obelisk C", Obelisk())
             .Init("shtrs Bridge Obelisk D", Obelisk())
             .Init("shtrs Bridge Sentinel",
-                new State(
-                    new ShattersSentinelDown(),
-                    new CopyDamageOnDeath("shtrs Loot Balloon Bridge"),
-                    new State("Idle",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new ShattersAllPlayersNear(50, "Wake")
-                    ),
-                    new State("Wake",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new TimedTransition(800, "Greet")
-                    ),
-                    new State("Greet",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new Taunt(true, "Who goes there...? Turn back at once."),
-                        new TimedTransition(2000, "Greet2")
-                    ),
-                    new State("Greet2",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new Taunt(true, "Beyond this bridge is nothing but shadows. Abandon your arms and leave this place, for you will not find what you seek."),
-                        new TimedTransition(6900, "Bursts")
-                    ),
-                    new State("Bursts",
-                        new TimedTransition(19800, "Obelisks"),
-                        new Shoot(0, 24, 15, projectileIndex: 9, fixedAngle: 270, coolDown: 2700),
-                        new ShootTurning(0, 18, null, projectileIndex: 10, scatter: true, coolDown: 2700, coolDownOffset: 200),
-                        new ShootTurning(0, 8, 45, projectileIndex: 11, turn: 22.5, coolDown: 2700, coolDownOffset: 1350),
-                        new State("Shielded",
-                            new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                            new Order(30, "shtrs Bridge Obelisk A", "Summon"),
-                            new Order(30, "shtrs Bridge Obelisk B", "Summon"),
-                            new Order(30, "shtrs Bridge Obelisk C", "Summon"),
-                            new Order(30, "shtrs Bridge Obelisk D", "Summon"),
-                            new TimedTransition(300, "Shielded2")
-                        ),
-                        new State("Shielded2",
-                            new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                            new TimedTransition(2200, "Rest")
-                        ),
-                        new State("Volley",
-                            new Order(30, "shtrs Bridge Obelisk A", "Summon"),
-                            new Order(30, "shtrs Bridge Obelisk B", "Summon"),
-                            new Order(30, "shtrs Bridge Obelisk C", "Summon"),
-                            new Order(30, "shtrs Bridge Obelisk D", "Summon"),
-                            new TimedTransition(300, "Rest")
-                        ),
-                        new State("Rest",
-                            new TimedTransition(2400, "Volley")
-                        )
-                    ),
-                    new State("Obelisks",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new Taunt(true, "You have already seen what came of this place... Is this the fate you seek?"),
-                        new ShattersObelisksSpent(30, "Bursts"),
-                        new State("Opening",
-                            new Order(30, "shtrs Bridge Obelisk A", "Open"),
-                            new Order(30, "shtrs Bridge Obelisk B", "Open"),
-                            new Order(30, "shtrs Bridge Obelisk C", "Open"),
-                            new Order(30, "shtrs Bridge Obelisk D", "Open"),
-                            new TimedTransition(300, "Watching")
-                        ),
-                        new State("Watching")
-                    ),
-                    new State("Anchor",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new MoveTo(255.5f, 285.5f, 1.67, once: true, isMapPosition: true),
-                        new Spawn("Shatters Sentinel Claymore Summoner", 4, 1, coolDown: 1500),
-                        new TimedTransition(4400, "Bursts"),
-                        new State("Shutting",
-                            new Order(30, "shtrs Bridge Obelisk A", "Shut"),
-                            new Order(30, "shtrs Bridge Obelisk B", "Shut"),
-                            new Order(30, "shtrs Bridge Obelisk C", "Shut"),
-                            new Order(30, "shtrs Bridge Obelisk D", "Shut"),
-                            new TimedTransition(300, "Anchored")
-                        ),
-                        new State("Anchored")
-                    )
-                )
-            );
+                new State(new ShattersSentinelFight()),
+                SentinelLoot()
+            )
+            .Init("shtrs Twilight Archmage",
+                new State(new ShattersArchmageFight()),
+                ArchmageLoot()
+            )
+            .Init("shtrs Inferno", new State())
+            .Init("shtrs Blizzard", new State())
+            .Init("shtrs Fire Portal 2", new State())
+            .Init("shtrs Ice Portal 2", new State())
+            .Init("shtrs Ice Shield 2", new State())
+            .Init("Shatters Generator TL", new State())
+            .Init("Shatters Generator TR", new State())
+            .Init("Shatters Generator BL", new State())
+            .Init("Shatters Generator BR", new State())
+            .Init("shtrs The Forgotten King",
+                new State(new ShattersKingFight()),
+                KingLoot()
+            )
+            .Init("shtrs The Cursed Crown", new State())
+            .Init("Shatters The Forgotten King Clone 1", new State())
+            .Init("Shatters The Forgotten King Clone 2", new State())
+            .Init("Shatters The Forgotten King Clone 3", new State())
+            .Init("Shatters The Forgotten King Clone 4", new State())
+            .Init("Shatters Shade Avatar", new State())
+            .Init("Shatters King Fragment", new State())
+            .Init("Shatters King Tendril", new State())
+            .Init("Shatters King DM Tendril N", new State())
+            .Init("Shatters King DM Tendril E", new State())
+            .Init("Shatters King DM Tendril S", new State())
+            .Init("Shatters King DM Tendril W", new State())
+            .Init("Shatters Guitar Hero Zones", new State())
+            .Init("Shatters King Bullet Split", new State())
+            .Init("Shatters King Bullet Split Alt", new State())
+            .Init("shtrs Lava Souls", new State())
+            .Init("Shatters Green Crystal", new State())
+            .Init("Shatters Green Crystal 3", new State())
+            .Init("Shatters Yellow Crystal", new State())
+            .Init("Shatters Yellow Crystal 2", new State())
+            .Init("Shatters Red Crystal", new State())
+            .Init("Shatters Red Crystal 3", new State())
+            .Init("Shatters Blue Crystal", new State())
+            .Init("Shatters Blue Crystal 2", new State())
+            .Init("Shatters Blue Crystal 3", new State())
+            .Init("Shatters Alt Crystal Tentacle 1", new State())
+            .Init("Shatters Alt Crystal Maze 1", new State())
+            .Init("Shatters Alt Crystal Roulette 1", new State())
+            .Init("Shatters Alt Crystal Roulette 2", new State())
+            .Init("Shatters Alt Crystal Roulette 3", new State())
+            .Init("Shatters Alt Crystal Minefield 1", new State())
+            .Init("Shatters Alt Crystal Minefield 2", new State());
 
         private static State Villager(double speed, params IStateChildren[] shots)
         {
@@ -200,12 +178,6 @@ namespace wServer.logic
                     new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                     new HpLessTransition(0.05, "Spent")
                 ),
-                new State("Summon",
-                    new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                    new HpLessTransition(0.05, "Spent"),
-                    new Spawn("Shatters Obelisk Claymore Summoner", 1, 1, coolDown: 100000),
-                    new TimedTransition(500, "Shut")
-                ),
                 new State("Open",
                     new State("Checking",
                         new HpLessTransition(0.05, "Spent"),
@@ -217,7 +189,6 @@ namespace wServer.logic
                 ),
                 new State("Down",
                     new ConditionalEffect(ConditionEffectIndex.Invincible, true),
-                    new Order(30, "shtrs Bridge Sentinel", "Anchor"),
                     new Spawn("Shatters Obelisk Blobomb Maker", 1, 1, coolDown: 100000),
                     new TimedTransition(200, "Spent")
                 ),
@@ -227,4 +198,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -124,54 +124,11 @@ namespace wServer.realm.entities
 
         private void HandleQuest(RealmTime time)
         {
-            if (time.tickCount % Manager.Logic.TicksFor(5000) == 0 ||
- questEntity == null || questEntity.Owner == null)
-            {
-                Entity newQuest = FindQuest();
-                if (newQuest != null && newQuest != questEntity)
-                {
-                    SendQuestSoon(newQuest.Id);
-                    questEntity = newQuest;
-                    announcedQuests.Add(newQuest.Id);
-                }
-                else if (newQuest == null && questEntity != null)
-                {
-                    questEntity = null;
-                    client.SendPacket(new QuestObjIdPacket { ObjectID = -1 });
-                }
-            }
-            if (time.tickCount % Manager.Logic.TicksFor(1000) == 0) AnnounceNearbyQuests();
-        }
-
-        private void SendQuestSoon(int questId)
-        {
-            Owner.Timers.Add(new WorldTimer(100, (w, t) => client.SendPacket(new QuestObjIdPacket { ObjectID = questId })));
-        }
-
-        internal void SendBossBars(params int[] ids)
-        {
-            client.SendPacket(new QuestObjIdPacket { ObjectID = questEntity != null && questEntity.Owner != null ? questEntity.Id : -1, Bars = ids });
-        }
-
-        private readonly HashSet<int> announcedQuests = new HashSet<int>();
-        private void AnnounceNearbyQuests()
-        {
-            announcedQuests.RemoveWhere(id => !Owner.Quests.ContainsKey(id));
-            var quest = questEntity as Enemy;
-            bool offeredOnly = quest != null && quest.Owner != null && QuestOffered(quest);
-            bool sent = false;
-            foreach (var kv in Owner.Quests)
-            {
-                Enemy i = kv.Value;
-                if (announcedQuests.Count >= 5) break;
-                if (i.ObjectDesc == null || !i.ObjectDesc.Quest || announcedQuests.Contains(i.Id)) continue;
-                if (MathsUtils.DistSqr(i.X, i.Y, X, Y) > 30 * 30) continue;
-                if (offeredOnly && !QuestOffered(i)) continue;
-                announcedQuests.Add(i.Id);
-                client.SendPacket(new QuestObjIdPacket { ObjectID = i.Id });
-                sent = true;
-            }
-            if (sent && questEntity != null && questEntity.Owner != null) client.SendPacket(new QuestObjIdPacket { ObjectID = questEntity.Id });
+            bool look = time.tickCount % Manager.Logic.TicksFor(5000) == 0;
+            if (!look && toldBars != null && questEntity != null && questEntity.Owner != null) return;
+            Entity was = questEntity;
+            questEntity = FindQuest();
+            if (look || toldBars == null || questEntity != was) TellQuest();
         }
 
         private void CalculateFame()
@@ -245,7 +202,7 @@ namespace wServer.realm.entities
                     UpdateCount++;
                 }
 
-                questEntity = null;
+                if (questEntity != null && Owner != null && FindQuest() != questEntity) questEntity = null;
                 if (Level == 5 || Level == 20) client.Save();
                 return true;
             }
@@ -263,8 +220,16 @@ namespace wServer.realm.entities
 
         public int BoostedXp(int exp)
         {
+            int xp = XpBeforeAccountBoost(exp);
+            int boost = Manager.GameData.AccountLevels.BoostExp(AccountLevel);
+            return boost == 0 ? xp : (int)((xp * (100L + boost) + 50) / 100);
+        }
+
+        private int XpBeforeAccountBoost(int exp)
+        {
             long percent = 100 + ((XpBoost ?? 0) > 1 ? (XpBoost.Value - 1) * 100 : 0) + GearXpBonus() + ExaltationXpPercent;
             var fx = DungeonEffects;
+            if (Owner != null && Owner.Advanced) exp = (int)(exp * 1.9 + 1e-6);
             if (fx != null && System.Math.Abs(fx.XpMult - 1) > 1e-9)
                 return (int)(exp * percent / 100.0 * fx.XpMult + 1e-6);
             return (int)(exp * percent / 100);
@@ -308,4 +273,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

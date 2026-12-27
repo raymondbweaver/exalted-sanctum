@@ -25,7 +25,7 @@ namespace wServer.logic
             return new ILootDef[]
             {
                 new ItemLoot("Snake Oil", 0.2),
-                new Threshold(0.1,
+                new Threshold(0.01,
                     new TierLoot(2, ItemType.Ring, 0.2),
                     new TierLoot(3, ItemType.Ring, 0.1)
                     )
@@ -343,4 +343,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

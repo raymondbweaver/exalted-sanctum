@@ -95,7 +95,7 @@ namespace ExaltedSanctum.Game
             {
                 MenuUi.Sliced(orderBox, "options_field_02", new Color32(0x66, 0x66, 0x66, 255));
                 MenuUi.Sliced(new Rect(orderBox.x + 2f, orderBox.y + 2f, orderBox.width - 4f, orderBox.height - 4f), "options_field_02");
-                MenuUi.Text(new Rect(orderBox.x, orderBox.y, orderBox.width - 12f, orderBox.height), order == 0 && !orderOpen ? "Order" : OrderNames[order], 16f, Color.white, TextAnchor.MiddleCenter);
+                MenuUi.Text(new Rect(orderBox.x + 7f, orderBox.y + 2.5f, orderBox.width - 19.9f, orderBox.height - 5f), order == 0 && !orderOpen ? "Order" : OrderNames[order], 16f, Color.white, TextAnchor.MiddleCenter);
                 MenuUi.Image(new Rect(orderBox.xMax - 7.9f - 1.85f, orderBox.center.y - 3.23f, 3.7f, 6.46f), "options_arrow", null, false, false, -90f);
                 if (InGame)
                 {
@@ -251,7 +251,7 @@ namespace ExaltedSanctum.Game
         {
             MenuUi.Sliced(r, "characters_list_normal");
             MenuUi.Image(new Rect(r.x + 21f - 12.7f, r.center.y - 12.7f, 25.45f, 25.45f), "characters_newSlot_icon");
-            MenuUi.Text(new Rect(r.x + 54f, r.y, 130f, r.height), "Buy Character Slot", 18f, MenuUi.Grey);
+            MenuUi.Text(new Rect(r.x + 54f, r.y + 2f, 130f, 44f), "Buy Character Slot", 18f, MenuUi.Grey);
             var buy = new Rect(r.center.x + 90f - 35f, r.center.y - 16f, 70f, 32f);
             var buyAbs = new Rect(abs.x + buy.x - r.x, abs.y + buy.y - r.y, buy.width, buy.height);
             MenuUi.Sliced(buy, "button_buy");
@@ -270,7 +270,7 @@ namespace ExaltedSanctum.Game
             MenuUi.Sliced(r, "characters_list_normal", hot ? new Color(1.15f, 1.15f, 1.15f) : Color.white);
             var crest = MenuUi.Px(new Rect(r.x + 4f, r.center.y - 19f, 34f, 38f));
             DrawGraveCrest(crest);
-            MenuUi.Text(new Rect(r.x + 54f, r.y + 7f, 170f, 34f), "Your " + (info != null ? info.ClassName : "character") + " died at " + (c.Level > 0 ? "level " + c.Level : "an unknown level"), 18f, Color.white, TextAnchor.MiddleLeft, true);
+            MenuUi.Text(new Rect(r.x + 54f, r.y + 7f, 144f, 34f), "Your " + (info != null ? info.ClassName : "character") + " died at " + (c.Level > 0 ? "level " + c.Level : "an unknown level"), 18f, Color.white, TextAnchor.MiddleLeft, true);
             MenuUi.Text(new Rect(r.x + 54f, r.yMax - 20f, 202f, 14f), "You earned " + c.DeathFame + " glorious Fame", 14f, MenuUi.FameOrange);
             MenuUi.Text(new Rect(r.xMax - 4f - 60f, r.center.y + 6.4f - 17f, 60f, 34f), Ago(c.DeathTime), 18f, MenuUi.Light, TextAnchor.MiddleRight);
             if (hot && e.type == EventType.MouseDown && e.button == 0) { e.Use(); AudioManager.Click(); if (ViewDeath != null) ViewDeath(c); }
@@ -386,4 +386,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -23,9 +23,9 @@ namespace wServer.realm.worlds
 
         private readonly List<CrusherBeat> crusherBeats = new List<CrusherBeat>();
 
-        private static ShowEffectPacket Warning(float seconds)
+        private static ShowEffectPacket Warning(float seconds, float size = 1.0f)
         {
-            return new ShowEffectPacket { EffectType = EffectType.CircleTelegraph, PosA = new Position { X = seconds, Y = 1.0f } };
+            return new ShowEffectPacket { EffectType = EffectType.CircleTelegraph, PosA = new Position { X = seconds, Y = size } };
         }
 
         private static void RebuildCrushers(Segment seg)
@@ -74,6 +74,8 @@ namespace wServer.realm.worlds
             }
             else if (ev.F[1] == "-" && ev.F[4].Trim() == RepeatingCrusher)
                 BirthEffects.Attach(e, Warning(RepeatingFirstWarn));
+            else if (ev.F[4].Trim() == "KSW Boss Laser Indicator")
+                BirthEffects.Attach(e, Warning(1.2f, 0.6f));
         }
 
         private void CrusherStyled(Entity e, string style)
@@ -102,4 +104,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

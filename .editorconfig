@@ -97,3 +97,12 @@ dotnet_diagnostic.S9426.severity = error
 # #2515: a world's own rule is a virtual its class overrides, not `this is X` in World (S3060, a blocker on SonarCloud)
 [server/wServer/realm/{World*.cs,worlds/*.cs}]
 dotnet_diagnostic.S3060.severity = error
+
+# #2733: a layout or a decor roll must come back the same from its seed (#2713), so these files make their own Random and every one takes a
+# seed; everywhere else a new Random stays a warning (Behavior.Random). PerfBossCommand is test-build code with a fixed seed.
+[server/wServer/realm/{worlds/*MapGenerator.cs,worlds/Candyland.cs,worlds/RealmMap.Decor.cs,worlds/RealmSetpieces.Prefabs.cs,commands/PerfBossCommand.cs}]
+dotnet_diagnostic.S2245.severity = none
+
+# #2733: an account-server request is a class named as its path (RequestHandler finds /char/list as char.list), so the names stay lower case
+[server/server/**.cs]
+dotnet_diagnostic.CS8981.severity = none

@@ -15,10 +15,10 @@ namespace wServer.realm.worlds
         private const double Rocks = 112 / 3144.0, Remnants = 32 / 3144.0, Foliage = 27 / 3144.0, Webs = 42 / 3144.0, Blood = 6 / 3144.0;
         private const double Eggs = 84 / 3144.0, FreeSpiders = 34 / 3144.0, WebShare = 446 / 3144.0;
 
-        private static readonly double[] SpawnRadii = { 5, 6.5 };
-        private static readonly double[] MiddleRadii = { 8, 7.5, 6.5, 6.5, 6.5, 7.5, 6.5, 5, 7, 6 };
-        private static readonly double[] LastRadii = { 8, 8.5 };
-        private const double SeventhRadius = 9;
+        private static readonly double[] SpawnRadii = { 5, 6.5, 6.5 };
+        private static readonly double[] MiddleRadii = { 8, 7.5, 6.5, 6.5, 6.5, 7.5, 6.5, 5, 7, 6, 6, 6.5, 9.5, 6.5, 9 };
+        private static readonly double[] SeventhRadii = { 9, 9, 8 };
+        private static readonly double[] LastRadii = { 8, 8.5, 8 };
         private const double NeckHalf = 2.75;
         private const double Rock = 4.5;
 
@@ -45,27 +45,38 @@ namespace wServer.realm.worlds
 
         public static JmMap Generate(int seed, out Summary summary)
         {
+            double[] radii = Radii(new Random(seed));
             for (int attempt = 0; attempt < 400; attempt++)
             {
                 var random = new Random(unchecked(seed + attempt * 7919));
-                JmMap map = TryBuild(random, out summary);
+                JmMap map = TryBuild(random, radii, out summary);
                 if (map != null) return map;
             }
             throw new InvalidOperationException("The Spider Den found no layout for seed " + seed + ".");
         }
 
-        private static JmMap TryBuild(Random random, out Summary summary)
+        private static double[] Radii(Random random)
+        {
+            var radii = new double[Chambers];
+            radii[0] = SpawnRadii[random.Next(SpawnRadii.Length)];
+            for (int i = 1; i < Chambers - 2; i++) radii[i] = MiddleRadii[random.Next(MiddleRadii.Length)];
+            radii[Chambers - 2] = SeventhRadii[random.Next(SeventhRadii.Length)];
+            radii[Chambers - 1] = LastRadii[random.Next(LastRadii.Length)];
+            return radii;
+        }
+
+        private static JmMap TryBuild(Random random, double[] radii, out Summary summary)
         {
             summary = null;
             int r = SpiderDenPrefabs.Radius;
             int bx = random.Next(r + 2, Width - r - 2), by = random.Next(r + 2, Height - r - 2);
-            double a = random.NextDouble() * Math.PI * 2, d = 73 + random.NextDouble() * 6;
+            double a = random.NextDouble() * Math.PI * 2, d = 72 + random.NextDouble() * 7;
             int sx = (int)Math.Round(bx + Math.Cos(a) * d), sy = (int)Math.Round(by + Math.Sin(a) * d);
             if (sx < 10 || sy < 10 || sx >= Width - 10 || sy >= Height - 10) return null;
 
             List<Chamber> chambers = null;
             for (int tries = 0; chambers == null && tries < 3000; tries++)
-                chambers = Chain(random, sx, sy, bx, by);
+                chambers = Chain(random, radii, sx, sy, bx, by);
             if (chambers == null) return null;
 
             var floor = new bool[Width, Height];
@@ -225,19 +236,19 @@ namespace wServer.realm.worlds
             map.Region[s] = "Spawn";
         }
 
-        private static List<Chamber> Chain(Random random, int sx, int sy, int bx, int by)
+        private static List<Chamber> Chain(Random random, double[] radii, int sx, int sy, int bx, int by)
         {
-            var chambers = new List<Chamber> { new Chamber { X = sx, Y = sy, Radius = SpawnRadii[random.Next(SpawnRadii.Length)] } };
+            var chambers = new List<Chamber> { new Chamber { X = sx, Y = sy, Radius = radii[0] } };
             int axis = random.Next(4);
             double heading = 0;
             for (int i = 1; i < Chambers; i++)
             {
                 Chamber prev = chambers[i - 1];
                 Chamber c;
+                double radius = radii[i];
                 if (i < Chambers - 1)
                 {
-                    double radius = i == Chambers - 2 ? SeventhRadius : MiddleRadii[random.Next(MiddleRadii.Length)];
-                    if (i > 1 && random.Next(2) == 0) axis = (axis + (random.Next(2) == 0 ? 1 : 3)) % 4;
+                    if (i > 1 && random.Next(18) < 7) axis = (axis + (random.Next(2) == 0 ? 1 : 3)) % 4;
                     heading = axis * Math.PI / 2 + (random.NextDouble() - 0.5) * 2 * (25 * Math.PI / 180);
                     double step = prev.Radius + radius + 1 + random.NextDouble() * 3;
                     c = new Chamber
@@ -250,7 +261,6 @@ namespace wServer.realm.worlds
                 }
                 else
                 {
-                    double radius = LastRadii[random.Next(LastRadii.Length)];
                     double r1 = 19 + radius + 2 + random.NextDouble() * 2, r2 = prev.Radius + radius + 1 + random.NextDouble() * 3;
                     double dx = prev.X - bx, dy = prev.Y - by, d = Math.Sqrt(dx * dx + dy * dy);
                     if (d > r1 + r2 || d < Math.Abs(r1 - r2)) return null;
@@ -384,4 +394,4 @@ namespace wServer.realm.worlds
         private static double Dist(double x0, double y0, double x1, double y1) { return Math.Sqrt((x0 - x1) * (x0 - x1) + (y0 - y1) * (y0 - y1)); }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

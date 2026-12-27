@@ -43,7 +43,7 @@ namespace wServer.logic.behaviors
         }
     }
 
-    internal class InvulnerableWindows : Behavior
+    internal class InvulnerableWindows : InvulnerableClock
     {
         private readonly int[] windows;
 
@@ -52,45 +52,11 @@ namespace wServer.logic.behaviors
             this.windows = windows;
         }
 
-        private sealed class Clock
-        {
-            public long Ms;
-            public bool On;
-        }
-
-        private bool ShutAt(long ms)
+        protected override bool ShutAt(long ms)
         {
             for (int i = 0; i + 1 < windows.Length; i += 2)
                 if (ms >= windows[i] && ms < windows[i + 1]) return false;
             return true;
-        }
-
-        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
-        {
-            var c = new Clock { On = ShutAt(0) };
-            state = c;
-            Set(host, c.On);
-        }
-
-        protected override void TickCore(Entity host, RealmTime time, ref object state)
-        {
-            var c = state as Clock;
-            if (c == null) return;
-            c.Ms += time.thisTickTimes;
-            bool on = ShutAt(c.Ms);
-            if (on == c.On) return;
-            c.On = on;
-            Set(host, on);
-        }
-
-        protected override void OnStateExit(Entity host, RealmTime time, ref object state)
-        {
-            Set(host, false);
-        }
-
-        private static void Set(Entity host, bool on)
-        {
-            host.ApplyConditionEffect(new ConditionEffect { Effect = ConditionEffectIndex.Invulnerable, DurationMS = on ? -1 : 0 });
         }
     }
 
@@ -331,21 +297,16 @@ namespace wServer.logic.behaviors
 
 namespace wServer.logic.transitions
 {
-    internal class HpLessOpenTransition : Transition
+    internal class HpLessOpenTransition : HpLessTransition
     {
-        private readonly double threshold;
-
         public HpLessOpenTransition(double threshold, string targetState)
-            : base(targetState)
+            : base(threshold, targetState)
         {
-            this.threshold = threshold;
         }
 
         protected override bool TickCore(Entity host, RealmTime time, ref object state)
         {
-            var enemy = host as Enemy;
-            return enemy != null && enemy.MaxHP > 0 && (double) enemy.HP / enemy.MaxHP < threshold
-                && !enemy.HasConditionEffect(ConditionEffects.Invulnerable);
+            return base.TickCore(host, time, ref state) && !host.HasConditionEffect(ConditionEffects.Invulnerable);
         }
     }
 
@@ -365,4 +326,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

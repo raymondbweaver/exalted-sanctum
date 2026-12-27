@@ -15,7 +15,7 @@ namespace ExaltedSanctum.Game
         private float alScroll, alScrollTo;
         private int alClaimTo;
         private int alAwaiting;
-        private readonly Queue<int> alClaimedPopups = new Queue<int>();
+        private readonly Queue<KeyValuePair<int, string>> alClaimedPopups = new Queue<KeyValuePair<int, string>>();
         private bool alSkipPopups;
 
         private static AccountLevelTrack alTrack;
@@ -49,20 +49,27 @@ namespace ExaltedSanctum.Game
             if (p.Level == alAwaiting) alAwaiting = 0;
             if (!p.Success) { alClaimTo = 0; AudioManager.Play("error"); return; }
             AudioManager.Play("button_click");
-            if (!alSkipPopups) alClaimedPopups.Enqueue(p.Level);
+            if (!alSkipPopups) alClaimedPopups.Enqueue(new KeyValuePair<int, string>(p.Level, p.Rewards ?? ""));
             if (alClaimTo > p.Level) SendAccountClaim(p.Level + 1);
             else alClaimTo = 0;
         }
 
         private void SendAccountClaim(int level)
         {
+            var tier = AccountTrack.Get(level);
+            if (tier != null && tier.Choose) { alChoosing = level; alChosen = 0; alChoiceScroll = 0f; return; }
+            SendAccountClaim(level, 0);
+        }
+
+        private void SendAccountClaim(int level, int chosen)
+        {
             alAwaiting = level;
-            host.Send(new ClaimAccountLevelRewardPacket { Indexes = "1", Level = level });
+            host.Send(new ClaimAccountLevelRewardPacket { Indexes = AccountLevelTrack.Indexes(AccountTrack.Get(level), chosen), Level = level });
         }
 
         private void ClaimAccountUpTo(int level)
         {
-            if (alAwaiting > 0) return;
+            if (alAwaiting > 0 || alChoosing > 0) return;
             int next = AccountLevelOf(host.Me) + 1;
             if (level < next) return;
             alClaimTo = level; alSkipPopups = false; alClaimedPopups.Clear();
@@ -77,11 +84,16 @@ namespace ExaltedSanctum.Game
             KeyboardMouseInput.Dragging = true;
             var saved = GUI.matrix;
             GUI.matrix = Matrix4x4.identity;
-            if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape && alClaimedPopups.Count == 0) { accountLevelsOpen = false; e.Use(); }
+            if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape && alClaimedPopups.Count == 0)
+            {
+                if (alChoosing > 0) StopAccountChoice(); else accountLevelsOpen = false;
+                e.Use();
+            }
             else
             {
                 int hover = DrawAccountLevelScreen(me, e);
                 if (alClaimedPopups.Count > 0) DrawAccountClaimedPopup(e);
+                else if (alChoosing > 0) { hover = DrawAccountChoicePopup(e); if (hover > 0 && e.type == EventType.Repaint) DrawScreenItemTooltip(hover); }
                 else if (hover > 0 && e.type == EventType.Repaint) DrawScreenItemTooltip(hover);
             }
             if ((e.type == EventType.MouseDown || e.type == EventType.ScrollWheel) && accountLevelsOpen) e.Use();
@@ -105,7 +117,7 @@ namespace ExaltedSanctum.Game
             var track = AccountTrack;
             long alxp = AccountXpOf(me);
             int claimed = AccountLevelOf(me), earned = track.LevelFor(alxp);
-            bool popup = alClaimedPopups.Count > 0;
+            bool popup = alClaimedPopups.Count > 0 || alChoosing > 0;
             int hover = 0;
             FullScreenPanel.Menu(new Rect(0, 0, W, H));
             ForgeSliced(new Rect(24f - 16f, 10f, 32f, H - 20f), "fullscreen_deco");
@@ -144,10 +156,11 @@ namespace ExaltedSanctum.Game
                 if (got > 0) hover = got;
                 if (ready && alAwaiting == 0 && !popup && mouseIn && AlClicked(new Rect(card.x + 8.45f, card.yMax - 16.9f - 13f, card.width - 16.9f, 26f), mouse, e))
                     ClaimAccountUpTo(level);
-                var mark = new Rect(x + AlPitch / 2f - 15f, trackY - 15f, 30f, 30f);
+                float big = level % 10 == 0 ? 19f : 15f;
+                var mark = new Rect(x + AlPitch / 2f - big, trackY - big, big * 2f, big * 2f);
                 AlImage(mark, level <= earned ? "campaign_tierIcon" : "campaign_tierIcon_locked");
                 AlText(mark, level.ToString(), 14f, Color.white, TextAnchor.MiddleCenter);
-                AlText(new Rect(x, trackY + 13f, AlPitch, 14f), tier.Alxp.ToString(System.Globalization.CultureInfo.InvariantCulture) + " ALXP", 10f, Color.white, TextAnchor.MiddleCenter);
+                AlText(new Rect(x, trackY + 13f, AlPitch, 14f), AccountLevelTrack.ShortAlxp(tier.Alxp) + " ALXP", 10f, Color.white, TextAnchor.MiddleCenter);
             }
             if (clip) GUI.EndClip();
 
@@ -163,15 +176,15 @@ namespace ExaltedSanctum.Game
             return hover;
         }
 
-        private static void DrawAlResources(WorldObject me, float right, float cy)
+        private static void DrawAlResources(WorldObject me, float right, float cy, float size = 24f)
         {
             string gold = UiNumbers.Of(Stat(me, StatsType.Credits)), fame = UiNumbers.Of(Stat(me, StatsType.CurrentFame));
-            float gw = MenuUi.TextWidth(gold, 24f), fw = MenuUi.TextWidth(fame, 24f);
+            float gw = MenuUi.TextWidth(gold, size), fw = MenuUi.TextWidth(fame, size);
             ForgeImage(new Rect(right - 22f, cy - 11f, 22f, 22f), "gold_icon");
-            MenuUi.Text(new Rect(right - 24f - gw, cy - 12f, gw + 2f, 24f), gold, 24f, Color.white);
+            MenuUi.Text(new Rect(right - 24f - gw, cy - 12f, gw + 2f, 24f), gold, size, Color.white);
             float fr = right - 24f - gw - 16f;
             ForgeImage(new Rect(fr - 22f, cy - 11f, 22f, 22f), "fame_icon");
-            MenuUi.Text(new Rect(fr - 24f - fw, cy - 12f, fw + 2f, 24f), fame, 24f, Color.white);
+            MenuUi.Text(new Rect(fr - 24f - fw, cy - 12f, fw + 2f, 24f), fame, size, Color.white);
         }
 
         private static float AlFillX(AccountLevelTrack track, long alxp)
@@ -188,16 +201,37 @@ namespace ExaltedSanctum.Game
         private int DrawAlCard(Rect card, AccountLevelTrack.Tier tier, bool done, bool ready, bool next, long alxp, Vector2 mouse, bool mouseIn, WorldObject me)
         {
             int hover = 0;
+            if (tier.Level % 10 == 0) DrawAlTenth(card, done);
             AlFill(card, ready ? AlCardReady : AlCardEdge);
             AlFill(new Rect(card.x + 2f, card.y + 2f, card.width - 4f, card.height - 4f), done ? AlCardDone : AlCard);
             bool two = MenuUi.TextWidth(tier.Name, 12f) > card.width - 8f;
             AlText(new Rect(card.x + 4f, card.y + 4f, card.width - 8f, two ? 30f : 20f), tier.Name, 12f, Color.white, TextAnchor.MiddleCenter, true);
-            int n = tier.Rewards.Length;
+            float top = card.y + (two ? 55f : 46f);
+            if (tier.Choose)
+            {
+                AlText(new Rect(card.x + 4f, card.y + (two ? 32f : 22f), card.width - 8f, 15f), "one of below:", 11f, Color.white, TextAnchor.MiddleCenter);
+                top += 14f;
+            }
+            int unlock = AlUnlockPicture(tier.Level);
+            ObjectInfo opens;
+            var open = new Rect(card.center.x - 18f, top - 18f, 36f, 36f);
+            if (tier.Level == AccountLevels.Enchanter)
+            {
+                var blue = sheets.Get("enchantments16x16", 29);
+                if (blue != null) GuiBatch.DrawTexture(MenuUi.Px(open), blue.texture, ScaleMode.ScaleToFit);
+                top += 46f;
+            }
+            else if (unlock > 0 && data.Objects.TryGetValue(unlock, out opens))
+            {
+                AlPicture(open, opens);
+                top += 46f;
+            }
+            int n = Mathf.Min(tier.Rewards.Length, 8);
             for (int i = 0; i < n; i++)
             {
-                int row = i / 2, inRow = Mathf.Min(2, n - row * 2);
+                int row = i / 2, inRow = tier.Choose ? 2 : Mathf.Min(2, n - row * 2);
                 float cx = card.center.x + (inRow == 1 ? 0f : (i % 2 == 0 ? -25f : 25f));
-                var slot = new Rect(cx - 22f, card.y + (two ? 55f : 46f) + row * 46f - 22f, 44f, 44f);
+                var slot = new Rect(cx - 22f, top + row * 46f - 22f, 44f, 44f);
                 int item = DrawAlReward(slot, tier.Rewards[i], me);
                 if (item > 0 && mouseIn && slot.Contains(mouse)) hover = item;
             }
@@ -224,10 +258,18 @@ namespace ExaltedSanctum.Game
             if (AccountLevelTrack.IsItem(reward))
             {
                 ObjectInfo info;
-                if (!data.ObjectsById.TryGetValue(reward.Substring(5), out info)) return 0;
-                AlPicture(new Rect(slot.x + 4f, slot.y + 4f, 36f, 36f), info);
-                AlText(new Rect(slot.x, slot.yMax - 15f, slot.width - 3f, 14f), "x1", 11f, Color.white, TextAnchor.MiddleRight);
+                if (!data.ObjectsById.TryGetValue(AccountLevelTrack.ItemName(reward), out info)) return 0;
+                float inset = slot.width / 11f;
+                AlPicture(new Rect(slot.x + inset, slot.y + inset, slot.width - inset * 2f, slot.height - inset * 2f), info);
+                AlText(new Rect(slot.x, slot.yMax - 15f, slot.width, 14f), "x1", 11f, Color.white, TextAnchor.MiddleCenter);
                 return info.Type;
+            }
+            if (reward.StartsWith("boost_exp:") || reward.StartsWith("boost_loot:"))
+            {
+                bool xp = reward.StartsWith("boost_exp:");
+                AlText(new Rect(slot.x - 4f, slot.y + 6f, slot.width + 8f, 24f), xp ? "XP" : "DLB", 22f, new Color32(0x8D, 0xF0, 0x20, 255), TextAnchor.MiddleCenter);
+                AlText(new Rect(slot.x, slot.yMax - 16f, slot.width, 14f), reward.Substring(reward.IndexOf(':') + 1) + "%", 11f, Color.white, TextAnchor.MiddleCenter);
+                return 0;
             }
             if (AccountLevelTrack.IsFame(reward))
             {
@@ -265,19 +307,18 @@ namespace ExaltedSanctum.Game
         private void DrawAccountClaimedPopup(Event e)
         {
             float W = MenuUi.W, H = MenuUi.H;
-            int level = alClaimedPopups.Peek();
+            int level = alClaimedPopups.Peek().Key;
+            string gave = alClaimedPopups.Peek().Value;
             var tier = AccountTrack.Get(level);
             MenuUi.Fill(new Rect(0, 0, W, H), new Color(0f, 0f, 0f, 0.5f));
             var r = new Rect(W / 2f - 250f, H / 2f - 140f, 500f, 280f);
             MenuUi.Popup(r, "Account Level rewards claimed");
             string line = tier != null ? tier.Desc : "";
-            MenuUi.Text(new Rect(r.x + 20f, r.y + 48f, 460f, 80f), line, 18f, Color.white, TextAnchor.MiddleCenter, true);
-            if (tier != null)
-            {
-                int n = tier.Rewards.Length;
-                for (int i = 0; i < n; i++)
-                    DrawAlReward(new Rect(r.center.x - (n * 50f - 6f) / 2f + i * 50f, r.y + 140f, 44f, 44f), tier.Rewards[i], host.Me);
-            }
+            MenuUi.Text(new Rect(r.x + 20f, r.y + 142f, 460f, 80f), line, 18f, Color.white, TextAnchor.MiddleCenter, true);
+            var rewards = gave.Length == 0 ? new string[0] : gave.Split(',');
+            float side = Mathf.Min(68f, 440f / Mathf.Max(1, rewards.Length) - 6f);
+            for (int i = 0; i < rewards.Length; i++)
+                DrawAlReward(new Rect(r.center.x - (rewards.Length * (side + 6f) - 6f) / 2f + i * (side + 6f), r.y + 86f - side / 2f, side, side), rewards[i], host.Me);
             var ok = new Rect(r.center.x - 60f, r.yMax - 35f - 16f, 120f, 32f);
             if (alClaimedPopups.Count > 1)
             {
@@ -298,6 +339,7 @@ namespace ExaltedSanctum.Game
         private void AlPicture(Rect r, ObjectInfo info)
         {
             var sp = sheets.Picture(info);
+            if (StyledItemPicture(MenuUi.Px(r), info, sp)) return;
             if (sp != null) GuiBatch.DrawTexture(MenuUi.Px(r), sp.texture, ScaleMode.ScaleToFit);
         }
 
@@ -317,4 +359,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

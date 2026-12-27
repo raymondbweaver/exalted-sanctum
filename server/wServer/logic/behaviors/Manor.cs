@@ -11,7 +11,7 @@ namespace wServer.logic.behaviors
 
     internal class RuthvenFight : Behavior
     {
-        private const double Wake = 9.5, CoffinOut = 8.5, Corner = 6, FlySpeed = 10, CircleRadius = 4.5, CircleSpeed = 2.4;
+        private const double Wake = 9.5, CoffinOut = 8.5, Corner = 6, FlySpeed = 10, CircleRadius = 5, CircleSpeed = 3;
         private const int ThrowAt = 3000, ThrowMs = 1600, RingAt = 4000, VolleyMs = 1600, FirstVolley = 3000, Volleys = 7, RingAfter = 400;
         private const int SmokeAt = 2000, NormalAt = 2200, OpenAt = 3200, TauntToOpen = 3200, LandToTaunt = 1000, DeathMs = 2000;
         private const int Dagger = 0, CoffinType = 0x1722;
@@ -28,7 +28,6 @@ namespace wServer.logic.behaviors
             public bool Flying, Armed;
             public bool Thrown, CoffinsOut, Landed, Normal, Open, Taunted, OpenedCoffins, Styled;
             public float TX, TY;
-            public double CircleAngle;
             public readonly List<Entity> Coffins = new List<Entity>();
         }
 
@@ -147,7 +146,6 @@ namespace wServer.logic.behaviors
                         f.Phase = Phase.Circling;
                         f.PhaseTime = now;
                         f.Open = false;
-                        f.CircleAngle = Math.Atan2(host.Y - f.CY, host.X - f.CX);
                         LabFight.Say(host, "Blasphemous vagrants! The next coffin shall be yours!");
                         LabFight.Effect(host, EffectType.Flashing, 1.0f, 3, 0xFFFFFFFF);
                         f.LastVolley = now - VolleyMs + FirstVolley;
@@ -307,10 +305,10 @@ namespace wServer.logic.behaviors
 
         private static void Circle(Entity host, Fight f, RealmTime time)
         {
-            f.CircleAngle += CircleSpeed / CircleRadius * time.thisTickTimes / 1000.0;
-            float x = f.CX + (float) (Math.Cos(f.CircleAngle) * CircleRadius), y = f.CY + (float) (Math.Sin(f.CircleAngle) * CircleRadius);
+            double angle = Math.Atan2(host.Y - f.CY, host.X - f.CX) + CircleSpeed / CircleRadius * time.thisTickTimes / 1000.0;
+            float x = f.CX + (float) (Math.Cos(angle) * CircleRadius), y = f.CY + (float) (Math.Sin(angle) * CircleRadius);
             double dx = x - host.X, dy = y - host.Y, d = Math.Sqrt(dx * dx + dy * dy);
-            double step = Math.Max(CircleSpeed, FlySpeed / 2) * time.thisTickTimes / 1000.0;
+            double step = CircleSpeed * time.thisTickTimes / 1000.0;
             if (step >= d) host.Move(x, y);
             else host.Move((float) (host.X + dx / d * step), (float) (host.Y + dy / d * step));
             host.UpdateCount++;
@@ -463,5 +461,24 @@ namespace wServer.logic.behaviors
             host.Owner.EnterWorld(e);
         }
     }
+
+    internal class RuthvenBatLeash : CycleBehavior
+    {
+        private const double Far = 2, Near = 0.7, Speed = 11;
+
+        protected override void OnStateEntry(Entity host, RealmTime time, ref object state) { state = false; }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            bool chasing = state is bool && (bool) state;
+            Status = CycleStatus.NotStarted;
+            var lord = host.GetNearestEntity(40, host.Manager.GameData.IdToObjectType["Lord Ruthven"]) as Enemy;
+            double d = lord == null || lord.HP <= 0 ? 0 : host.Dist(lord);
+            state = chasing = d >= Far || chasing && d > Near;
+            if (!chasing) return;
+            Trench.Step(host, lord.X, lord.Y, Speed, time.thisTickTimes);
+            Status = CycleStatus.InProgress;
+        }
+    }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

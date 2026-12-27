@@ -10935,5 +10935,40 @@
         "sheetW":  0,
         "sheetH":  0,
         "facing":  "right"
+    },
+    {
+        "name":  "heroicOrbs16x16",
+        "file":  "heroicOrbs16x16Embed_.png",
+        "mask":  null,
+        "cellW":  16,
+        "cellH":  16,
+        "kind":  "static",
+        "sheetW":  0,
+        "sheetH":  0,
+        "facing":  "right"
+    },
+    {
+        "name":  "d1lofiObjBig",
+        "file":  "d1lofiObjBigEmbed_.png",
+        "mask":  null,
+        "cellW":  16,
+        "cellH":  16,
+        "kind":  "static",
+        "sheetW":  0,
+        "sheetH":  0,
+        "facing":  "right"
+    },
+    {
+        "name":  "memoriesChars8x8",
+        "file":  "memoriesChars8x8Embed_.png",
+        "mask":  null,
+        "cellW":  8,
+        "cellH":  8,
+        "kind":  "char",
+        "sheetW":  56,
+        "sheetH":  24,
+        "facing":  "right",
+        "walkFrames":  3,
+        "standSteps":  [5,6]
     }
 ]

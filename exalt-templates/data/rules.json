@@ -1028,6 +1028,11 @@
    "layout": "tails",
    "rename": true
   },
+  "exalt_court_of_oryx_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
   "exalt_crawling_depths_ground.xml": {
    "profile": "data",
    "layout": "tails",
@@ -1113,6 +1118,11 @@
    "layout": "tails",
    "rename": true
   },
+  "exalt_dec17_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
   "exalt_decoys.xml": {
    "profile": "items",
    "layout": "indent",
@@ -1139,6 +1149,11 @@
    "rename": true
   },
   "exalt_enchant_slots.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_enchant_summons.xml": {
    "profile": "data",
    "layout": "tails",
    "rename": true
@@ -1308,6 +1323,11 @@
    "layout": "tails",
    "rename": true
   },
+  "exalt_heroic_orbs.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
   "exalt_heroic_udl_enemies_objects.xml": {
    "profile": "data",
    "layout": "tails",
@@ -1403,6 +1423,11 @@
    "layout": "indent",
    "rename": true
   },
+  "exalt_interregnum_realm.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
   "exalt_item_extras.xml": {
    "profile": "data",
    "layout": "tails",
@@ -1414,6 +1439,11 @@
    "rename": true
   },
   "exalt_items_armor.xml": {
+   "profile": "items",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_items_b57.xml": {
    "profile": "items",
    "layout": "tails",
    "rename": true
@@ -1533,6 +1563,11 @@
    "layout": "tails",
    "rename": true
   },
+  "exalt_janus_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
   "exalt_jotunn_gear_objects.xml": {
    "profile": "data",
    "layout": "indent",
@@ -1607,6 +1642,11 @@
    "profile": "data",
    "layout": "tails",
    "rename": false
+  },
+  "exalt_lost_lands_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
   },
   "exalt_mad_lab_objects.xml": {
    "profile": "data",
@@ -2166,6 +2206,16 @@
   "exalt_shaitan_objects.xml": {
    "profile": "data",
    "layout": "indent",
+   "rename": true
+  },
+  "exalt_shatters_bosses_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": false
+  },
+  "exalt_shatters_king_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
    "rename": true
   },
   "exalt_shatters_rework_bridge_objects.xml": {

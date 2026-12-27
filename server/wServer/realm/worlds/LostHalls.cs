@@ -56,10 +56,15 @@ namespace wServer.realm.worlds
         protected override void Init()
         {
             LostHallsMapGenerator.Summary summary;
-            var map = LostHallsMapGenerator.Generate(mapSeed, out summary);
+            var map = LostHallsMapGenerator.Generate(mapSeed, out summary, HauntedSentries());
             Layout = summary;
             FromWorldMap(new MemoryStream(Json2Wmap.Convert(Manager, map.ToJson())));
             PlaceBossFights(this);
+        }
+
+        private double HauntedSentries()
+        {
+            return Modifiers.Has("HAUNTEDHALLS") ? 0.15 : Modifiers.Has("HAUNTEDHALLS_2") ? 0.10 : Modifiers.Has("HAUNTEDHALLS_1") ? 0.05 : 0;
         }
 
         private static void DefaultBossFights(LostHalls world)
@@ -254,4 +259,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

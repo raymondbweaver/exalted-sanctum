@@ -931,6 +931,8 @@ namespace wServer.logic.behaviors
             public readonly List<Entity> Fogs = new List<Entity>();
             public readonly List<Flame> Flames = new List<Flame>();
             public readonly List<Wisp> Wisps = new List<Wisp>();
+            public readonly List<Entity> Fireflies = new List<Entity>();
+            public int FireflyMs;
             public readonly Dictionary<Entity, Position> Homes = new Dictionary<Entity, Position>();
             public bool Walking;
             public readonly HashSet<string> Talked = new HashSet<string>(), Answered = new HashSet<string>();
@@ -1500,6 +1502,10 @@ namespace wServer.logic.behaviors
         private void EndTick(Dance d, RealmTime time, int ms)
         {
             foreach (var wi in d.Wisps) Mv.Orbit(wi.E, wi.Cx, wi.Cy, 3.65, 2.23, ms, wi.Dir);
+            d.FireflyMs += ms;
+            for (; d.FireflyMs >= 200; d.FireflyMs -= 200)
+                foreach (var e in d.Fireflies)
+                    Mv.Place(e, new Position { X = e.X + 0.45f * Interregnum.Rand.Next(-1, 2), Y = e.Y + 0.45f * Interregnum.Rand.Next(-1, 2) });
             if (!d.Walking) return;
             foreach (var kv in d.Homes.ToList())
                 if (Mv.Walk(kv.Key, kv.Value.X, kv.Value.Y, 3.5, ms))
@@ -1654,6 +1660,15 @@ namespace wServer.logic.behaviors
                 d.Wisps.Add(wi);
             }
             d.Flames.Clear();
+            w.Add("MV Festival Yagura", 55.5f, 113.5f);
+            foreach (float x in new[] { 53.5f, 57.5f })
+                foreach (float y in new[] { 111.5f, 115.5f })
+                    w.Add("MV Festival Lanterns", x, y);
+            for (int i = 0; i < MoonlightVillage.Fireflies.Length; i += 2)
+            {
+                var fly = w.Add("MV Firefly", MoonlightVillage.Fireflies[i], MoonlightVillage.Fireflies[i + 1]);
+                if (fly != null) d.Fireflies.Add(fly);
+            }
             int tier = w.Spirits >= 78 ? 4 : w.Spirits >= 58 ? 3 : w.Spirits >= 40 ? 2 : w.Spirits >= 2 ? 1 : 3;
             w.LootTier = tier;
             string loot = "MV Regular Loot " + tier;
@@ -1668,6 +1683,13 @@ namespace wServer.logic.behaviors
                 {
                     var banner = Entity.Resolve(host.Manager, exalt) as Enemy;
                     if (banner != null) foreach (var p in hitters) p.ExaltationKill(banner);
+                }
+                var done = w.Add("MV Dungeon Complete", MoonlightVillage.CentreX, MoonlightVillage.CentreY) as Enemy;
+                if (done != null)
+                {
+                    ModSpawnOnDeath.Death(done, chest.DamageCounter.GetPlayerData(), exalt == null ? null
+                        : exalt == "Moonlight Life Exaltation" ? "ExaltationBanner_LIFE" : exalt == "Moonlight Mana Exaltation" ? "ExaltationBanner_MANA" : "ExaltationBanner_ATT");
+                    Mv.Remove(done);
                 }
                 chest.Death(time);
             }
@@ -1726,4 +1748,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

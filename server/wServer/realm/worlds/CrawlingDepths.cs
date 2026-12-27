@@ -16,8 +16,10 @@ namespace wServer.realm.worlds
 
         internal static readonly string[] Sacs = CrawlingDepthsMapGenerator.Sacs;
 
+#pragma warning disable CS0649
         internal bool Walk;
         internal int? Seed, Treasures;
+#pragma warning restore CS0649
         internal CrawlingDepthsMapGenerator.Summary Generated { get; private set; }
 
         internal int ShiftX { get; private set; }
@@ -133,4 +135,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

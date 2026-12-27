@@ -55,13 +55,13 @@ namespace ExaltedSanctum.Protocol
 
         public static int PointsAt(int level)
         {
-            if (level <= 1) return 0;
+            level = Math.Max(0, level);
             return (int)Math.Ceiling(250.0 * (Math.Pow(1.08, level - 1) - 1) - 1e-6);
         }
 
         public static int LevelFor(int points, int cap)
         {
-            int level = 1;
+            int level = points < 0 ? 0 : 1;
             while (level < cap && points >= PointsAt(level + 1)) level++;
             return level;
         }
@@ -122,6 +122,8 @@ namespace ExaltedSanctum.Protocol
 
         public static int HatchedFirstLevel(int rarity) { return rarity <= Common ? 1 : MaxLevels[Math.Min(Divine, rarity) - 1]; }
 
+        public static int HatchedSecondLevels(int rarity) { return rarity <= Common ? 0 : HatchedFirstLevel(rarity) / 2; }
+
         private static readonly double[] expIncr =
         {
             0.0041, 0.0041, 0.0041, 0.0041, 0.0041, 0.0041, 0.0041, 0.0048, 0.0056, 0.0066,
@@ -165,4 +167,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

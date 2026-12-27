@@ -56,6 +56,16 @@ namespace ExaltedSanctum.Game
         }
 
         private Vector2? upgradesTipAt;
+        private int createExaltTip = -1;
+        private Vector2 createExaltTipAt;
+
+        private void DrawCreateExaltTip(ObjectInfo sel)
+        {
+            int tip = createExaltTip;
+            createExaltTip = -1;
+            if (tip < 0 || sel == null) return;
+            sidebar.MenuExaltTip(sel, createExaltLevels, CreateLevels(sel), CreateCompletions(sel), CreateGroupLevel(sel, 2), CreateGroupLevel(sel, 0), tip < 4 ? tip : -1, tip - 4, createExaltTipAt);
+        }
 
         private void DrawUpgradesTip()
         {
@@ -72,10 +82,11 @@ namespace ExaltedSanctum.Game
             int[] levels = CreateLevels(sel), done = CreateCompletions(sel);
             int stat = Exaltation.NextStat(levels, done, table);
             var s = stat >= 0 ? table.Stats[stat] : null;
+            if (stat < 0) return "You completed all challenges and have <color=#0095ff>Exalted " + sel.Id + "</color>!";
             if (s == null || s.Dungeons.Count == 0) return "";
             int left = System.Math.Max(1, table.Needed(levels[stat] + 1) - done[stat]);
             return "<color=#0095FF>Next Exaltation:</color>\n" + string.Format("Complete <color=#ffffff>{0}</color> more {1} to permanently increase <color=#ffbf00>{2} by {3}</color>",
-                left, s.Dungeons[0].Name, ExaltShort[stat], s.Bonus);
+                left, s.Dungeons[0].Name, s.Id, s.Bonus);
         }
 
         private void DrawCreateExaltations(Rect r, ObjectInfo sel)
@@ -110,6 +121,7 @@ namespace ExaltedSanctum.Game
                 MenuUi.Fill(new Rect(m.x + 6f, m.y + 6f, 32f, 32f), new Color32(0x18, 0x18, 0x18, 255));
                 var fill = Event.current.type == EventType.Repaint ? sidebar.ExaltRingFill(frame, progress[i]) : null;
                 if (fill != null) { var old = GUI.color; GUI.color = ExaltBlue; GuiBatch.DrawTexture(MenuUi.Px(m), fill); GUI.color = old; }
+                if (GUI.enabled && MenuUi.Over(m)) { createExaltTip = i; createExaltTipAt = MenuUi.Mouse; }
                 MenuUi.Text(new Rect(m.x, m.center.y - 2f - 7f, m.width, 14f), bonus[i], 14f, Color.white, TextAnchor.MiddleCenter);
                 MenuUi.Text(new Rect(m.x, m.center.y + 8f - 7f, m.width, 14f), kind[i], 12f, new Color32(0xFF, 0xBF, 0x00, 255), TextAnchor.MiddleCenter);
             }
@@ -120,10 +132,11 @@ namespace ExaltedSanctum.Game
                 int stat = Exaltation.PanelOrder[i];
                 var cell = new Rect(gx + (i % 2) * 115f, gy + (i / 2) * 38f, 110f, 30f);
                 MenuUi.Sliced(cell, "tooltip_character_statFrame");
+                if (GUI.enabled && MenuUi.Over(cell)) { createExaltTip = 4 + stat; createExaltTipAt = MenuUi.Mouse; }
                 MenuUi.Text(new Rect(cell.x, cell.center.y - 12f - 7f, cell.width, 14f), ExaltShort[stat], 14f, new Color32(0x99, 0x99, 0x99, 255), TextAnchor.MiddleCenter);
                 MenuUi.Text(new Rect(cell.x, cell.center.y + 3.5f - 11.5f, cell.width, 23f), levels[stat] + "/" + data.Exaltations.MaxLevel, 18f, Color.white, TextAnchor.MiddleCenter);
             }
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

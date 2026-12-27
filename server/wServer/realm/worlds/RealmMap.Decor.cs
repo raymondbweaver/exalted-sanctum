@@ -12,6 +12,7 @@ namespace wServer.realm.worlds
 {
     internal static partial class RealmMap
     {
+#pragma warning disable CS0649
         private sealed class Decor
         {
             public string[] walks;
@@ -25,6 +26,7 @@ namespace wServer.realm.worlds
             public int tiles;
             public Dictionary<string, double> per_tile;
         }
+#pragma warning restore CS0649
 
         private struct Pick
         {
@@ -182,4 +184,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

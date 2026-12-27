@@ -287,6 +287,9 @@ namespace wServer.logic
                         new EntityNotExistsTransition("Goblin Mage", 15, "alone")
                         ),
                     new Shoot(3),
+                    new State("charge",
+                        new Follow(0.587, acquireRange: 10, range: 0.5)
+                        ),
                     new State("alone",
                         new Follow(0.407, acquireRange: 10, range: 3)
                         )
@@ -307,6 +310,9 @@ namespace wServer.logic
                         new EntityNotExistsTransition("Goblin Mage", 15, "alone")
                         ),
                     new Shoot(3),
+                    new State("charge",
+                        new Follow(0.587, acquireRange: 10, range: 0.5)
+                        ),
                     new State("alone",
                         new Follow(0.407, acquireRange: 10, range: 3)
                         )
@@ -328,12 +334,8 @@ namespace wServer.logic
                         new Shoot(8, projectileIndex: 0, predictive: 0.25, coolDown: 1000),
                         new Shoot(8, projectileIndex: 1, predictive: 0.25, coolDown: 1000),
                         new Flash(0xff484848, 0.6, 5000),
-                        new Order(15, "Goblin Rogue", "alone"),
-                        new Order(15, "Goblin Warrior", "alone"),
-                        new Prioritize(
-                            new StayAbove(0.4, 16),
-                            new StayBack(0.317, 8)
-                            )
+                        new Order(15, "Goblin Rogue", "charge"),
+                        new Order(15, "Goblin Warrior", "charge")
                         ),
                     new Spawn("Goblin Rogue", 7, 1, refill: 28000),
                     new Spawn("Goblin Warrior", 7, 1)
@@ -511,4 +513,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -37,9 +37,7 @@ namespace wServer.logic.behaviors
         public Enemy Spawner;
         public Entity Loot;
         public readonly List<Ripple> Ripples = new List<Ripple>();
-        private readonly HashSet<int> told = new HashSet<int>();
         private double nextBirth = BirthFrom;
-        private long lastLook = -1;
 
         public int Score { get { return Spawner == null ? 0 : Spawner.HP; } }
         public double Share { get { return Spawner == null || Spawner.MaxHP <= 0 ? 0 : (double)Spawner.HP / Spawner.MaxHP; } }
@@ -101,19 +99,6 @@ namespace wServer.logic.behaviors
                 }
             foreach (var r in Ripples) if (r.Age >= GoneAt[r.Kind]) Mv.Remove(r.E);
             Ripples.RemoveAll(r => r.Age >= GoneAt[r.Kind]);
-        }
-
-        public void ShowBar(MoonlightVillage w, RealmTime time)
-        {
-            long look = time.tickCount / w.Manager.Logic.TicksFor(5000);
-            if (look == lastLook) return;
-            lastLook = look;
-            bool up = Spawner != null && Spawner.Owner != null;
-            foreach (var p in w.Players.Values)
-            {
-                if (up && told.Add(p.Id)) p.SendBossBars(Spawner.Id);
-                else if (!up && told.Remove(p.Id)) p.SendBossBars();
-            }
         }
 
         public void End(MoonlightVillage w)
@@ -183,7 +168,6 @@ namespace wServer.logic.behaviors
             bool ready = host.StateStorage.Remove(MvHeardReady.Key);
             if (w == null || w.Fishing.Stage == "") return;
             var g = w.Fishing;
-            g.ShowBar(w, time);
             if (g.Stage == "done") return;
             var s = state as State;
             if (s == null) state = s = new State();
@@ -379,4 +363,4 @@ namespace wServer.logic.behaviors
         public MvFishingLoot() : base(DungeonBossShare) { }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

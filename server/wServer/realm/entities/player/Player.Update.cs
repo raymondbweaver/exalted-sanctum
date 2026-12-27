@@ -102,7 +102,7 @@ namespace wServer.realm.entities
             foreach (Entity i in Owner.PlayersCollision.HitTest(X, Y, Radius))
             {
                 TickProfile.EntitiesVisited++;
-                if (!World.OnPlayerSide(i)) continue;
+                if (!World.OnPlayerSide(i) && !(i is Pet && SightContains((int)i.X, (int)i.Y))) continue;
                 Bring(i, into);
             }
             foreach (Entity i in Owner.EnemiesCollision.HitTest(X, Y, Radius))
@@ -221,7 +221,9 @@ namespace wServer.realm.entities
 
         int lastScanX = -1, lastScanY = -1, mapScanDelay, lastScanVersion = -1;
         terrain.Wmap scannedMap; int scannedVersion, scannedRadius, scannedX, scannedY; SentTiles scannedTiles;
+#pragma warning disable CS0414
         bool enteredOnly;
+#pragma warning restore CS0414
         readonly HashSet<Entity> updateSent = new HashSet<Entity>();
         readonly List<UpdatePacket.TileData> scanTiles = new List<UpdatePacket.TileData>();
         Predicate<Entity> droppedMatch;
@@ -530,4 +532,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

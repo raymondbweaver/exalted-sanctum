@@ -149,29 +149,15 @@ namespace wServer.logic.behaviors
             }));
         }
     }
-    internal class InvulnerableSpells : Behavior
+    internal abstract class InvulnerableClock : Behavior
     {
-        private readonly int first, open, shut;
-
-        public InvulnerableSpells(int first, int open = int.MaxValue, int shut = 0)
-        {
-            this.first = first;
-            this.open = open;
-            this.shut = shut;
-        }
-
         private sealed class Clock
         {
             public long Ms;
             public bool On;
         }
 
-        private bool ShutAt(long ms)
-        {
-            if (ms < first) return true;
-            if (shut <= 0) return false;
-            return (ms - first) % ((long) open + shut) >= open;
-        }
+        protected abstract bool ShutAt(long ms);
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
@@ -199,6 +185,25 @@ namespace wServer.logic.behaviors
         private static void Set(Entity host, bool on)
         {
             host.ApplyConditionEffect(new ConditionEffect { Effect = ConditionEffectIndex.Invulnerable, DurationMS = on ? -1 : 0 });
+        }
+    }
+
+    internal class InvulnerableSpells : InvulnerableClock
+    {
+        private readonly int first, open, shut;
+
+        public InvulnerableSpells(int first, int open = int.MaxValue, int shut = 0)
+        {
+            this.first = first;
+            this.open = open;
+            this.shut = shut;
+        }
+
+        protected override bool ShutAt(long ms)
+        {
+            if (ms < first) return true;
+            if (shut <= 0) return false;
+            return (ms - first) % ((long) open + shut) >= open;
         }
     }
 
@@ -380,4 +385,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

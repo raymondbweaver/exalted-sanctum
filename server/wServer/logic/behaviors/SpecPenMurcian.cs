@@ -223,13 +223,14 @@ namespace wServer.logic.behaviors
     {
         private readonly int atMs;
         private readonly string text;
-        private readonly string party;
+        private readonly string party, hard;
 
-        public MurcianSay(int atMs, string text, string party = null)
+        public MurcianSay(int atMs, string text, string party = null, string hard = null)
         {
             this.atMs = atMs;
             this.text = text;
             this.party = party;
+            this.hard = hard;
         }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
@@ -243,10 +244,11 @@ namespace wServer.logic.behaviors
             int left = (int)state - time.thisTickTimes;
             if (left > 0) { state = left; return; }
             state = null;
+            string line = hard != null && SpecPenHard.Is(host) ? hard : party != null && host.Owner.Players.Count > 1 ? party : text;
             var packet = new TextPacket
             {
                 Name = "#" + (host.ObjectDesc.DisplayId ?? host.ObjectDesc.ObjectId), ObjectId = host.Id, Stars = -1, BubbleTime = 5,
-                Recipient = "", Text = party != null && host.Owner.Players.Count > 1 ? party : text, CleanText = ""
+                Recipient = "", Text = line, CleanText = ""
             };
             foreach (Player p in host.Owner.PlayersCollision.HitTest(host.X, host.Y, MurcianRoom.Reach).OfType<Player>())
                 if (host.Dist(p) < MurcianRoom.Reach)
@@ -551,6 +553,70 @@ namespace wServer.logic.behaviors
         }
     }
 
+    internal class MurcianMarks : Behavior
+    {
+        private readonly int atMs, forMs;
+        private readonly Func<double, double, bool> where;
+        private readonly bool column;
+
+        private sealed class Shown { public int Clock; public bool Done; public readonly List<Entity> Marks = new List<Entity>(); }
+
+        public MurcianMarks(int atMs, int forMs, Func<double, double, bool> where)
+        {
+            this.atMs = atMs;
+            this.forMs = forMs;
+            this.where = where;
+        }
+
+        public MurcianMarks()
+        {
+            forMs = int.MaxValue;
+            where = (x, y) => Math.Abs(x) < 0.5 && Math.Abs(y) < 8.5;
+            column = true;
+        }
+
+        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
+        {
+            state = new Shown();
+        }
+
+        protected override void OnStateExit(Entity host, RealmTime time, ref object state)
+        {
+            var s = state as Shown;
+            if (s != null) Clear(s);
+        }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            var s = state as Shown;
+            if (s == null || host.Owner == null) return;
+            s.Clock += time.thisTickTimes;
+            if (!s.Done && s.Clock >= atMs)
+            {
+                s.Done = true;
+                var w = host.Owner;
+                var c = MurcianRoom.Centre(host);
+                foreach (var tile in MurcianFloorTiles.Of(w, c))
+                {
+                    float x = tile.Item1 + 0.5f, y = tile.Item2 + 0.5f;
+                    if (!where(x - (column ? host.X : c.X), y - (column ? host.Y : c.Y))) continue;
+                    var m = Entity.Resolve(w.Manager, MurcianWheel.Mark);
+                    m.Move(x, y);
+                    w.EnterWorld(m);
+                    s.Marks.Add(m);
+                }
+            }
+            else if (s.Marks.Count > 0 && s.Clock - atMs >= forMs) Clear(s);
+        }
+
+        private static void Clear(Shown s)
+        {
+            foreach (var m in s.Marks)
+                if (m.Owner != null) m.Owner.LeaveWorld(m);
+            s.Marks.Clear();
+        }
+    }
+
     internal class MurcianWheel : Behavior
     {
         public const string Mark = "SpecPen Tile Overlay Indicator";
@@ -559,7 +625,7 @@ namespace wServer.logic.behaviors
         private readonly int projectile, count, firstMs;
         private readonly double gap;
 
-        private sealed class Turn
+        internal sealed class Turn
         {
             public int Clock, Index, Next, Safe;
             public readonly List<Entity> Marks = new List<Entity>();
@@ -633,7 +699,7 @@ namespace wServer.logic.behaviors
                     DazedVolley.Send(host, desc, dmg, time, new Position { X = host.X, Y = host.Y }, s * Math.PI / 3, gap * Math.PI / 180, count);
         }
 
-        private static void Show(Entity host, Turn t, Func<int, bool> red, bool centre)
+        internal static void Show(Entity host, Turn t, Func<int, bool> red, bool centre)
         {
             var w = host.Owner;
             if (w == null) return;
@@ -653,4 +719,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

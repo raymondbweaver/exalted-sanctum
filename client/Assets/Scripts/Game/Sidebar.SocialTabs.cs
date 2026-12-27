@@ -16,6 +16,8 @@ namespace ExaltedSanctum.Game
         private static readonly Color ToggleOff = new Color32(0x52, 0x15, 0x15, 255);
         private static readonly StatsType[] MaxedTypes = { StatsType.MaximumHP, StatsType.MaximumMP, StatsType.Attack, StatsType.Defense, StatsType.Speed, StatsType.Dexterity, StatsType.Vitality, StatsType.Wisdom };
 
+        private const int SummonPowerMax = 9;
+
         private int discoverSent = -1;
         private int discoverPage;
         private float discoverScroll;
@@ -29,16 +31,18 @@ namespace ExaltedSanctum.Game
 
         private void SyncDiscoverable()
         {
-            int now = Options.Bool(DiscoverableOption, true) ? 1 : 0;
-            if (now == discoverSent) return;
+            int now = Options.Bool(DiscoverableOption, true) ? 1 : 0, icon = PickedIcon;
+            if (now == discoverSent && icon == discoverIconSent) return;
             discoverSent = now;
-            host.Send(new DiscoverablePacket { Visible = now == 1, Icon = 1 });
+            discoverIconSent = icon;
+            host.Send(new DiscoverablePacket { Visible = now == 1, Icon = (short) icon });
         }
 
         internal static int MaxedCount(WorldObject o)
         {
             int n = 0;
             foreach (var s in MaxedTypes) if (CharacterStatColors.Maxed(o, s)) n++;
+            if (Stat(o, StatsType.SummonPower) >= SummonPowerMax) n++;
             return n;
         }
 
@@ -101,7 +105,7 @@ namespace ExaltedSanctum.Game
                 visible = !visible;
             }
 
-            if (me != null) DrawDiscoverRow(new Rect(p.x + 12f, p.y + 113f, SocialW - 24f, DiscoverRowH), me, true, mouse, e, ref hoverPlayer);
+            if (me != null) DrawDiscoverRow(new Rect(p.x + 12f, p.y + 113f, SocialW - 24f, DiscoverRowH), me, true, mouse, e, ref tip, ref hoverPlayer);
 
             BuildDiscovered(me);
             int count = discovered.Count + (visible ? 1 : 0);
@@ -135,7 +139,7 @@ namespace ExaltedSanctum.Game
                 y += DiscoverRowH + DiscoverGap;
                 var o = discovered[first + i];
                 if (row.y < view.y || row.yMax > view.yMax) continue;
-                DrawDiscoverRow(row, o, false, mouse, e, ref hoverPlayer);
+                DrawDiscoverRow(row, o, false, mouse, e, ref tip, ref hoverPlayer);
             }
             if (repaint) ExaltUi.Draw(new Rect(view.x, view.yMax - 16f, view.width, 16f), "Menus/scrollView_gradient_bottom", Color.white);
 
@@ -161,7 +165,7 @@ namespace ExaltedSanctum.Game
             return false;
         }
 
-        private void DrawDiscoverRow(Rect row, WorldObject o, bool own, Vector2 mouse, Event e, ref WorldObject hoverPlayer)
+        private void DrawDiscoverRow(Rect row, WorldObject o, bool own, Vector2 mouse, Event e, ref string tip, ref WorldObject hoverPlayer)
         {
             bool over = row.Contains(mouse);
             if (e.type == EventType.Repaint)
@@ -174,11 +178,43 @@ namespace ExaltedSanctum.Game
                 AtlasSprite(new Rect(row.x + 160f - 13f, row.center.y - 13f, 26f, 26f), "classIcon_" + o.Info.Type, DiscoverClass);
             HudArt.Text(new Rect(row.xMax - 53f - 32f, row.y + 18.8f - 10f, 32f, 20f), MaxedCount(o) + "/8", 16f, Color.white, TextAnchor.MiddleRight, HudArt.Look.Plain, 11f);
             if (e.type == EventType.Repaint) HudArt.Draw(new Rect(row.xMax - 32f - 18f, row.y + 9f, 18f, 16f), "character_classRank_star", StarColor(Stat(o, StatsType.Stars), data));
-            int icon = Stat(o, StatsType.Discoverable);
-            if (!own && icon > 1 && e.type == EventType.Repaint) PfPicture(new Rect(row.xMax - 15f - 10f, row.center.y - 10f, 20f, 20f), icon);
+            var pick = new Rect(row.xMax - 30f, row.y, 30f, row.height);
+            var picture = new Rect(row.xMax - 15f - 10f, row.center.y - 10f, 20f, 20f);
+            int icon = own ? PickedIcon : Stat(o, StatsType.Discoverable);
+            if (own && e.type == EventType.Repaint) HudArt.Sliced(pick, "options_field_02_right", pick.Contains(mouse) ? Color.white : new Color(0.9f, 0.9f, 0.9f));
+            DrawDiscoveryIcon(picture, icon, e);
+            if (own && pick.Contains(mouse) && e.type == EventType.MouseDown && e.button == 0) { pickIconOpen = !pickIconOpen; AudioManager.Click(); e.Use(); }
+            if (DiscoveryIcons.Picture(icon) && picture.Contains(mouse)) { tip = DiscoveryIcons.Text(icon); return; }
             if (!over || own) return;
             hoverPlayer = o;
             if (e.type == EventType.MouseDown && e.button == 1) { OpenPlayerMenu(o); e.Use(); }
+        }
+
+        private bool GuildRowButtons(Rect row, WorldObject me, string who, int rank, bool self, bool online, Vector2 mouse, Event e, ref string tip)
+        {
+            int myRank = Stat(me, StatsType.GuildRank), up = NextRank(rank), down = PreviousRank(rank);
+            bool promote = !self && MayChangeRank(myRank, rank, up), demote = !self && MayChangeRank(myRank, rank, down);
+            bool whisper = !self && online;
+            bool party = !self && online && (Stat(me, StatsType.Party) <= 0 || Stat(me, StatsType.PartyLeader) != 0);
+            bool remove = self || myRank >= 20, mayRemove = self || rank < myRank;
+            int count = (promote ? 1 : 0) + (demote ? 1 : 0) + (whisper ? 1 : 0) + (party ? 1 : 0) + (remove ? 1 : 0), at = 0;
+            if (count == 0) return false;
+            bool on = new Rect(SlotButton(row, 0, count).x, SlotButton(row, 0, count).y, count * 22f, 22f).Contains(mouse);
+            if (promote && GuildButton(SlotButton(row, at++, count), "icon_arrow", false, mouse, e, "Promote", ref tip))
+                Confirm("Are you sure you want to promote " + who + " to " + RankName(up) + " ?", "Promote", () => host.Send(new ChangeGuildRankPacket { Name = who, GuildRank = up }));
+            if (demote && GuildButton(SlotButton(row, at++, count), "icon_arrow", true, mouse, e, "Demote", ref tip))
+                Confirm("Are you sure you want to demote " + who + " to " + RankName(down) + " ?", "Demote", () => host.Send(new ChangeGuildRankPacket { Name = who, GuildRank = down }));
+            if (whisper && GuildButton(SlotButton(row, at++, count), "icon_whisper", false, mouse, e, "Whisper", ref tip) && PrefillChat != null) PrefillChat("/tell " + who + " ");
+            if (party && GuildButton(SlotButton(row, at++, count), "icon_heart", false, mouse, e, "Invite player to your party", ref tip)) host.Send(new PartyInvitePacket { Name = who });
+            if (!remove) return on;
+            var old = GUI.color;
+            if (!mayRemove) GUI.color = old * new Color(1f, 1f, 1f, 0.4f);
+            bool click = GuildButton(SlotButton(row, at, count), "icon_remove", false, mouse, e, self ? "Leave Guild" : "Remove Member", ref tip);
+            GUI.color = old;
+            if (!click || !mayRemove) return on;
+            if (self) Confirm("Are you sure you want to quit:\n" + me.Guild, "Leave", () => host.Send(new GuildRemovePacket { Name = who }), "Leave Guild");
+            else Confirm("Are you sure you want to remove " + who + " from the guild?", "Remove", () => host.Send(new GuildRemovePacket { Name = who }), "Remove " + who);
+            return on;
         }
 
         private void DrawGuildTab(WorldObject me, Rect p, Vector2 mouse, Event e, ref string tip, ref FriendInfo tipFriend)
@@ -246,10 +282,7 @@ namespace ExaltedSanctum.Game
                 HudArt.Draw(rank, "icon_guild_" + (m.Rank >= 40 ? 40 : m.Rank >= 30 ? 30 : m.Rank >= 20 ? 20 : m.Rank >= 10 ? 10 : 0));
                 Color nameColor = !online ? FriendOffline : FriendInMyParty(m.Name) != null ? FriendInParty : FriendOnline;
                 HudArt.Text(new Rect(row.x + 67f, row.y + 1f, row.width - 72f, rowH - 2f), m.Name, 18f, nameColor, TextAnchor.MiddleLeft, HudArt.Look.Plain, 12f);
-                bool whisper = online && !self;
-                if (whisper && GuildButton(SlotButton(row, 0, 1), "icon_whisper", false, mouse, e, "Whisper", ref tip) && PrefillChat != null)
-                    PrefillChat("/tell " + m.Name + " ");
-                bool onButton = whisper && SlotButton(row, 0, 1).Contains(mouse);
+                bool onButton = GuildRowButtons(row, me, m.Name, m.Rank, self, online, mouse, e, ref tip);
                 if (rank.Contains(mouse)) tip = RankName(m.Rank);
                 else if (over && !onButton) tipFriend = new FriendInfo { Name = m.Name, Online = online, LastLogin = m.LastLogin };
             }
@@ -258,4 +291,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

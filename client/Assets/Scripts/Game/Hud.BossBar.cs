@@ -55,7 +55,7 @@ namespace ExaltedSanctum.Game
             {
                 var q = questBars[i];
                 var boss = find(q.Id);
-                if (boss == null || boss.Info == null) { questBars.RemoveAt(i--); continue; }
+                if (boss == null || boss.Info == null) { q.Shown = false; q.LastInRange = float.NegativeInfinity; continue; }
                 bool inRange = BossBarShows(boss, me);
                 if (inRange) q.LastInRange = Time.time;
                 if (!BarVisible(inRange, q.LastInRange, Time.time) || Stat(boss, StatsType.MaximumHP) <= 0)
@@ -106,7 +106,7 @@ namespace ExaltedSanctum.Game
             AtlasFilled(area, "gui_bar_masked", f, BossFill(f, shielded));
             FrameLog.Site("bossbar:fill");
             if (q.Text == null || q.TextHp != shownHp || q.TextMax != max) { q.TextHp = shownHp; q.TextMax = max; q.Text = UiNumbers.Of(shownHp) + "/" + UiNumbers.Of(max); }
-            HudArt.Text(new Rect(bar.x + 2f, bar.center.y - 10f - 1f, bar.width - 4f, 20f), q.Text, 18f, BossNumbers, TextAnchor.MiddleCenter, HudArt.Look.Numbers, 12f);
+            HudArt.Text(new Rect(bar.x + 2f, bar.center.y - 10f + 1f, bar.width - 4f, 20f), q.Text, 18f, BossNumbers, TextAnchor.MiddleCenter, HudArt.Look.Numbers, 12f);
             FrameLog.Site("bossbar:hp");
             var c = new Vector2(bar.xMax + 11.6f + boss.Info.BossX, bar.center.y - boss.Info.BossY);
             AtlasIconTinted(new Rect(c.x - 24f, c.y - 0.7f - 23.7f, 48f, 47.4f), "gui_bar_portrait", state);
@@ -205,4 +205,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

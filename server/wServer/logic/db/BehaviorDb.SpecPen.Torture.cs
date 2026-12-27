@@ -23,17 +23,25 @@ namespace wServer.logic
                 new State("fight", fight));
         }
 
+        private static State SpTortureShoved(double wake, IStateChildren movement, params IStateChildren[] attacks)
+        {
+            var more = new IStateChildren[attacks.Length + 1];
+            attacks.CopyTo(more, 0);
+            more[attacks.Length] = new DoorSwitchNear(wake, "shoved");
+            return new State(SpTorture(wake, movement, more).States.Concat(new[] { CourtShoved("fight") }).ToArray<IStateChildren>());
+        }
+
         private _ SpecPenTortureBranch = () =>
         {
             var b = Behav()
-                .Init("SpecPen Detest Subject", SpTorture(10, new Prioritize(new Follow(EncoreSpeed(3.5), 10, 1), new Wander(EncoreSpeed(1))),
+                .Init("SpecPen Detest Subject", SpTortureShoved(10, new Prioritize(new Follow(EncoreSpeed(3.5), 10, 1), new Wander(EncoreSpeed(1))),
                     new Shoot(10, 1, projectileIndex: 0, coolDown: 800),
                     new Shoot(10, 1, projectileIndex: 1, coolDown: 200)))
                 .Init("SpecPen Putrid Goop", new State(new SpawnOnDeath("SpecPen Putrid Goop Death Effect", 1),
-                    SpTorture(10, new Wander(EncoreSpeed(0.4)),
+                    SpTortureShoved(10, new Wander(EncoreSpeed(0.4)),
                         new Shoot(10, 1, projectileIndex: 0, coolDown: 400))))
                 .Init("SpecPen Putrid Goop Death Effect", new State(new SpecPenBurstOnce(0, 5, 72), new Decay(1600)))
-                .Init("SpecPen Decrepit Alchemist", SpTorture(10, new Prioritize(new Follow(EncoreSpeed(1.0), 10, 6), new Wander(EncoreSpeed(0.5))),
+                .Init("SpecPen Decrepit Alchemist", SpTortureShoved(10, new Prioritize(new Follow(EncoreSpeed(1.0), 10, 6), new Wander(EncoreSpeed(0.5))),
                     new Shoot(10, 2, 0, projectileIndex: 0, coolDown: 1200)))
                 .Init("SpecPen Noxious Walker", SpTorture(7, new Wander(EncoreSpeed(0.7)), new SpecPenNoxiousWalker()))
                 .Init("SpecPen Doomed Consumer", SpTorture(7, new Prioritize(new Follow(EncoreSpeed(2.0), 10, 3), new Wander(EncoreSpeed(0.5))),
@@ -657,4 +665,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

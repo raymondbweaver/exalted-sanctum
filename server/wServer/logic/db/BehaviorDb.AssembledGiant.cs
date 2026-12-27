@@ -125,7 +125,7 @@ namespace wServer.logic
             .Init("Assembled Giant Head",
                 GiantRoot(GiantPartWaking(),
                     new State("Fight",
-                        new HealFull(),
+                        new FullHp(),
                         new Orbit(0.23, 2, 12, "Assembled Giant Body", radiusVariance: 0.5),
                         new GiantCross(15),
                         new HpLessTransition(0.0002, "Dying")
@@ -135,7 +135,7 @@ namespace wServer.logic
             .Init("Assembled Giant Arm",
                 GiantRoot(GiantPartWaking(),
                     new State("Fight",
-                        new HealFull(),
+                        new FullHp(),
                         new HpLessTransition(0.0002, "Dying"),
                         new State("Pick", new RandomTransition(200, "Throw", "Balls", "Rocks")),
                         new State("Throw",
@@ -158,4 +158,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

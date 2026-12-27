@@ -22,7 +22,9 @@ namespace wServer.realm.worlds
         internal readonly Queue<string> ForcedGroups = new Queue<string>();
 
         internal string Quarter = "";
+#pragma warning disable CS0649
         internal string ForcedQuarter;
+#pragma warning restore CS0649
 
         private ushort[,] floor;
         private ushort exposed, space, surgeServer;
@@ -246,4 +248,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

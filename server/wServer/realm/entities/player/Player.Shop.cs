@@ -16,6 +16,7 @@ namespace wServer.realm.entities
             {
                 case ShopRules.Open: SendShopState(); break;
                 case ShopRules.Buy: ShopBuy(p.Offer, p.Quantity, p.ToGiftChest); break;
+                case ShopRules.Gift: ShopGiftSkin(p.Offer, p.Recipient); break;
                 case ShopRules.Voucher: ShopAnswer(ShopRules.Voucher, false, p.Offer, ShopRules.NoVoucher, null, null); break;
                 default: ShopAnswer(p.Kind, false, "", ShopRules.WrongFormat, null, null); break;
             }
@@ -125,4 +126,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

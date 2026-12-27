@@ -103,6 +103,39 @@ namespace wServer.logic.behaviors
         }
     }
 
+    internal class TowerFirstCharge : Behavior
+    {
+
+        public const int OutMs = 1630, BackMs = 1200, TotalMs = OutMs + BackMs;
+        private const double OutTps = 7, BackTps = 5;
+
+        private sealed class Progress { public int Ms; public bool West; }
+
+        protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
+        {
+            state = new Progress { West = Random.Next(7) >= 5 };
+        }
+
+        protected override void TickCore(Entity host, RealmTime time, ref object state)
+        {
+            var p = state as Progress;
+            if (p == null || p.Ms >= TotalMs) return;
+            int from = p.Ms, to = Math.Min(TotalMs, p.Ms + time.thisTickTimes);
+            p.Ms = to;
+            if (host.HasConditionEffect(ConditionEffects.Paralyzed)) return;
+            double d = (At(to) - At(from));
+            if (p.West) host.ValidateAndMove(host.X - (float) d, host.Y);
+            else host.ValidateAndMove(host.X, host.Y - (float) d);
+            host.UpdateCount++;
+            AxisHeading.Set(host, (p.West ? Math.PI : -Math.PI / 2) + (d < 0 ? Math.PI : 0));
+        }
+
+        private static double At(int ms)
+        {
+            return ms <= OutMs ? OutTps * ms / 1000 : OutTps * OutMs / 1000 - BackTps * (ms - OutMs) / 1000;
+        }
+    }
+
     internal class TossAlongHeading : Behavior
     {
 
@@ -253,4 +286,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -102,6 +102,7 @@ namespace ExaltedSanctum.Game
         }
 
         private const float TradeMineTop = 95.46f, TradeTheirsX = -204f, TradeTheirsTop = 50.3f, TradeTheirsBottom = TradeTheirsTop + Height - 114.79f;
+        private static readonly Color TradeSlotNumber = new Color32(0x17, 0x17, 0x17, 255);
         private static readonly string[] TradeTabIcons = { "icon_inventory", "icon_backpack", "icon_extra_backpack" };
 
         private int TradeGrid(float left, float top, TradeItem[] items, bool[] offers, bool clickable, Vector2 mouse, Event e)
@@ -110,7 +111,6 @@ namespace ExaltedSanctum.Game
             for (int box = 0; box < 3; box++)
             {
                 int first = 4 + box * 8;
-                if (box > 0 && items.Length <= first) break;
                 var r = new Rect(left, top + 132f - 50f + box * 125f, 192f, 100f);
                 var tab = new Rect(r.x, r.y - 20f, 192f, 20f);
                 HudArt.Sliced(tab, "gui_inventory_tabOn");
@@ -119,11 +119,13 @@ namespace ExaltedSanctum.Game
                 for (int k = 0; k < 8; k++)
                 {
                     int i = first + k;
+                    if (box > 0 && i >= items.Length) break;
                     var slot = new Rect(r.x + 3f + (k % 4) * 46f, r.y + 5f + (k / 4) * 46f, 44f, 44f);
                     string corner = k == 0 ? "_tl" : k == 3 ? "_tr" : k == 4 ? "_bl" : k == 7 ? "_br" : "";
                     HudArt.Draw(slot, "gui_inventory" + corner);
+                    bool empty = i >= items.Length || items[i].Item <= 0 || items[i].Item == 0xffff;
+                    if (empty) HudArt.Text(new Rect(slot.center.x - 16f + 1f, slot.center.y - 20f + 3f, 32f, 40f), (i - 3).ToString(), 34f, TradeSlotNumber, TextAnchor.MiddleCenter, HudArt.Look.Plain);
                     if (i >= items.Length) continue;
-                    bool empty = items[i].Item <= 0 || items[i].Item == 0xffff;
                     if (offers[i]) HudArt.Draw(slot, "gui_inventory_selected" + corner);
                     if (!empty) Icon(slot, items[i].Item, ItemDataInfo.Parse(items[i].Data));
                     if (!empty && !items[i].Tradeable) Fill(slot, new Color(0f, 0f, 0f, 0.6f));
@@ -871,7 +873,12 @@ namespace ExaltedSanctum.Game
                     HudArt.Text(new Rect(fameRight - 150f, row.y, 150f, rowH - 2f), m.Fame.ToString(), 18f, FameFill, TextAnchor.MiddleRight, HudArt.Look.Plain);
                     var guildIcon = sheets.Get("exaltLofiObj3", 0xE2);
                     if (guildIcon != null) GuiBatch.DrawTexture(new Rect(fameRight + 8f, row.y + 14f, 16f, 16f), guildIcon.texture, ScaleMode.ScaleToFit);
-                    if (self) continue;
+                    if (self)
+                    {
+                        if (GuildButton(new Rect(row.xMax - 96.8f + 49.86f, row.center.y - 11f, 22f, 22f), "icon_remove", false, mouse, e, "Leave Guild", ref tip))
+                            Confirm("Are you sure you want to quit:\n" + me.Guild, "Leave", () => host.Send(new GuildRemovePacket { Name = me.Name }), "Leave Guild");
+                        continue;
+                    }
                     int up = NextRank(m.Rank), down = PreviousRank(m.Rank);
                     string who = m.Name;
                     float bx = row.xMax - 96.8f, by = row.center.y - 11f;
@@ -954,4 +961,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

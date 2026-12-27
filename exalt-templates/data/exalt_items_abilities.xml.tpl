@@ -1158,5 +1158,6 @@
   <!--@exalt Object id="Star of Enlightenment Shiny" type="0xffe9" from="equip" sha="dadb88b3" -->
   <!--@exalt Object id="Cloak of the Planewalker Shiny" type="0xffeb" from="equip" sha="5608df0c" -->
   <!--@exalt Object id="Tome of Purification Shiny" type="0xffee" from="equip" sha="72d6450a" -->
+  <!--@exalt Object id="WWizardST1" type="0xF9A8" from="equip_lo" sha="13fe3d95" -->
 </Objects>
-<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->
+<!-- Last modified by raymond at 7:45 AM EST December 27th, 2026 -->

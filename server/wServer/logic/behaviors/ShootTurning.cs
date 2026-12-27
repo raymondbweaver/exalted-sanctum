@@ -23,6 +23,7 @@ namespace wServer.logic.behaviors
         private readonly int abreast;
         private readonly bool randomEach;
         private readonly double[] lanes;
+        private readonly double jitter;
         private readonly bool aimed;
 
         private sealed class TurnState
@@ -33,8 +34,9 @@ namespace wServer.logic.behaviors
 
         public ShootTurning(double radius, int count = 1, double? shootAngle = null, int projectileIndex = 0, double startAngle = 0,
             double turn = 0, bool scatter = false, int coolDownOffset = 0, Cooldown coolDown = new Cooldown(), bool unseen = false,
-            double aimCone = 0, int abreast = 1, bool randomEach = false, double[] lanes = null, bool aimed = false)
+            double aimCone = 0, int abreast = 1, bool randomEach = false, double[] lanes = null, bool aimed = false, double jitter = 0)
         {
+            this.jitter = jitter * Math.PI / 180;
             this.lanes = lanes;
             this.aimed = aimed;
             this.randomEach = randomEach;
@@ -77,7 +79,7 @@ namespace wServer.logic.behaviors
             if (desc == null) return;
             int dmg = Enemy.ScaleShot(host, Random.Next(desc.MinDamage, desc.MaxDamage));
             if (randomEach) ts.Angle = Random.NextDouble() * 2 * Math.PI;
-            double turnAngle = ts.Angle;
+            double turnAngle = ts.Angle + (jitter > 0 ? (Random.NextDouble() * 2 - 1) * jitter : 0);
             Entity target = aimCone > 0 || aimed ? host.GetNearestEntity(radius, null) : null;
             ShotStart.Fire(host, desc, count, shootAngle, pos => Emit(host, time, desc, dmg, pos, turnAngle, target));
             if (!scatter) ts.Angle += turn;
@@ -137,4 +139,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

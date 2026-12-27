@@ -195,6 +195,7 @@ namespace ExaltedSanctum.Game
         private void OpenForge()
         {
             host.Send(new ForgeRequestPacket { Mode = ForgeRequestPacket.Open });
+            Hud.JourneyDone(Hud.Journey.OpenForge);
             forgeOpen = true;
             forgePicked.Clear();
             forgeMessage = "";
@@ -494,7 +495,7 @@ namespace ExaltedSanctum.Game
                 var r = new Rect(x + 3.8f + (n % 2) * 31.2f, all.yMax + 2f + (n / 2) * 21.4f, 27f, 19.6f);
                 n++;
                 ForgeFilterBack(r, forgeClass == type);
-                ForgeImage(new Rect(r.center.x - 8f, r.center.y - 8f, 16f, 16f), "classIcon_" + ForgeClassIcons[i], null, true);
+                ForgeImage(new Rect(r.center.x - 10f, r.center.y - 10f, 20f, 20f), "classIcon_" + ForgeClassIcons[i], null, true);
                 if (r.Contains(mouse)) forgeTip = string.IsNullOrEmpty(c.DisplayId) ? c.Id : c.DisplayId;
                 if (ForgeTakesInput && MenuUi.Clicked(r)) { forgeClass = forgeClass == type ? -1 : type; forgeScroll = 0f; }
             }
@@ -571,11 +572,11 @@ namespace ExaltedSanctum.Game
             var list = ForgeList(me);
             var vp = new Rect(view.x, view.y + 61.64f, view.width - 10f, view.height - 61.64f);
             var bar = new Rect(view.xMax - 5f - 16f, view.y + 81.38f, 16f, view.height - 105.38f);
-            float rx = vp.x + 6f, rw = bar.x - 6f - rx;
+            float rx = vp.x + 8f, rw = vp.width - 28f;
             bool shown = recipe != null && list.Contains(recipe);
             var outcome = shown ? CraftOutcome(recipe) : null;
             float detailsH = shown ? ForgeDetailsHeight(recipe, outcome, rw + 9.46f) : 0f;
-            float total = 4f + list.Count * (ForgeRowH + ForgeRowGap) + (shown ? detailsH - (ForgeRowH - ForgeDetailsTop) : 0f);
+            float total = 16f - ForgeRowGap + list.Count * (ForgeRowH + ForgeRowGap) + (shown ? detailsH - (ForgeRowH - ForgeDetailsTop) : 0f);
             if (ForgeTakesInput && e.type == EventType.ScrollWheel && vp.Contains(mouse)) { forgeScroll += e.delta.y * 20f; e.Use(); }
             forgeScroll = ForgeScrollbar(bar, forgeScroll, total, vp.height, 1, mouse, e);
             if (list.Count == 0)
@@ -584,7 +585,7 @@ namespace ExaltedSanctum.Game
                 MenuUi.Text(new Rect(vp.x + 10f, vp.y + 10f, vp.width - 30f, 40f), none, 16f, MenuUi.Grey, TextAnchor.MiddleCenter, true);
             }
             BeginViewport(vp);
-            float y = vp.y + 4f - forgeScroll;
+            float y = vp.y + 8f - forgeScroll;
             foreach (var r in list)
             {
                 bool sel = r == recipe;
@@ -913,6 +914,7 @@ namespace ExaltedSanctum.Game
             }
             GUI.EndClip();
             var arrow = new Rect(divider.xMax - 14.56f - 14.56f, divider.center.y - 14.56f, 29.11f, 29.11f);
+            if (lines.Any(l => l.Divider) && divider.yMin >= vp.y && divider.yMax <= vp.yMax) ForgeTurned(arrow, forgeInventoryShut ? 90f : 180f, () => ForgeImage(arrow, "icon_arrow"));
             if (!any)
             {
                 var none = new Rect(view.x + 10f, view.center.y - 18f, view.width - 40f, 36f);
@@ -981,15 +983,15 @@ namespace ExaltedSanctum.Game
             if (ok && proceed.Contains(mouse)) ForgeSliced(proceed, "button_hover");
             float tw = MenuUi.TextWidth("Dismantle", 18f), tcx = proceed.center.x - 16f;
             MenuUi.Text(new Rect(tcx - tw / 2f, proceed.y - 2f, tw + 2f, proceed.height), "Dismantle", 18f, Color.white);
-            ForgeImage(new Rect(tcx - tw / 2f - 10f - 7f, proceed.center.y - 1f - 7f, 14f, 14f), "symbols_0");
+            ForgeImage(new Rect(tcx - tw / 2f - 10f - 7f, proceed.center.y - 1f - 7f, 14f, 14f), "DangerSmall");
             string c = dismantle.Forgefire.ToString();
             float cw = MenuUi.TextWidth(c, 18f), ccx = proceed.xMax - 50f;
             MenuUi.Text(new Rect(ccx - cw / 2f, proceed.y - 2f, cw + 1f, proceed.height), c, 18f, Color.white);
             ForgeImage(new Rect(ccx + cw / 2f - 8f, proceed.center.y - 16f, 32f, 32f), "fireforge-points");
             if (ok && ForgeTakesInput && MenuUi.Clicked(proceed)) { AudioManager.Click(); AskForge(false); }
             if (forgeRecipe < 0 && forgeOffered.Any(f => f != null && f.Gives.Sum() == 0 && f.DismantleForgefire == 0))
-                MenuUi.Text(new Rect(info.center.x - 267f, info.yMax + 2f, 534f, 20f), "Some selected items will be ignored", 16f, Color.white, TextAnchor.MiddleCenter);
+                MenuUi.Text(new Rect(info.center.x - 267f, info.yMax - 17f, 534f, 20f), "Some selected items will be ignored", 16f, Color.white, TextAnchor.MiddleCenter);
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

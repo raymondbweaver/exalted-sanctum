@@ -42,6 +42,17 @@ namespace wServer.logic
             return new MurcianPlace("SpecPen Murcian " + child, state, spots, atMs);
         }
 
+        private static MurcianPlace McDeathEdges(int atMs)
+        {
+            return McPut("Helper 2", "death", atMs, 0, 12, 12, 0, -12, 0, 0, -12);
+        }
+
+        private static MurcianPlace McDeathClones(int atMs)
+        {
+            return McPut("Clone", "death", atMs, -11, 0, -11, 2, -11, 4, -11, 6, -11, 7.5f, -9, 9.5f, -11, -2, -11, -4, 11, 1, 11, 3, 11, 5,
+                10.5f, 7, 9.5f, 8.5f, 7.5f, 10.5f, 11, -1, 11, -3, 11, -5, 7.5f, -11, 9.5f, -9, 11, -7, -9, -10, -11, -8, -11, -6);
+        }
+
         private static State McPick(string name, params string[] pool)
         {
             return new State(name,
@@ -72,7 +83,7 @@ namespace wServer.logic
             return new State(name, kids.ToArray());
         }
 
-        private static State[] McDash(string name, int shotgun)
+        private static State[] McDash(string name, int shotgun, int rings = 2)
         {
             return new[]
             {
@@ -85,10 +96,14 @@ namespace wServer.logic
                     new Flash(0xFF0000, 0.2, 4),
                     new Follow(0.6, 20, 0),
                     new MurcianHop(820, 1430),
+                    new HardTimedTransition(2030, name + " hard ring"),
                     new TimedTransition(2030, name + " ring")),
                 new State(name + " ring",
                     McT(14, 20, 18, 0, 200, randomEach: true, offset: 200),
-                    new TimedTransition(620, name + " broken")),
+                    new TimedTransition(200 * rings + 200, name + " broken")),
+                new State(name + " hard ring",
+                    McT(14, 20, 18, 0, 200, randomEach: true, offset: 200),
+                    new TimedTransition(800, name + " broken")),
                 new State(name + " broken",
                     new ConditionalEffect(ConditionEffectIndex.ArmorBroken),
                     new TimedTransition(2440, name + " chase"))
@@ -100,6 +115,7 @@ namespace wServer.logic
             var parent = new List<IStateChildren>
             {
                 new MurcianSay(tauntAt, "You need to spend some time behind bars!"),
+                new MurcianMarks(tauntAt + 100, 900, (x, y) => System.Math.Abs(y) > 8.5 || System.Math.Abs(x) > 10.5),
                 McPut("Helper 1", "bars n", tauntAt, 0, -9), McPut("Helper 1", "bars s", tauntAt, 0, 9),
                 McPut("Helper 2", "bars w", tauntAt, -11, 0), McPut("Helper 2", "bars e", tauntAt, 11, 0),
                 McPut("Helper 3", "bars", tauntAt + 1000, six ? new float[] { -10, 8, -6, 8, -2, 8, 2, 8, 6, 8, 10, 8 } : new float[] { -10, 8, -6, 8, -2, 8, 2, 8, 6, 8 }),
@@ -127,6 +143,7 @@ namespace wServer.logic
                 new State(
                     new MurcianDecoys(),
                     new State("upper",
+                        new HardHpLessTransition(0.6, "hard sixty"),
                         new HpLessTransition(0.6, "sixty"),
                         new State("intro",
                             new MurcianPlace("SpecPen Murcian Anchor", null, null),
@@ -200,9 +217,7 @@ namespace wServer.logic
                             new MurcianSay(2440, "Look sharp! Your death is approaching!"),
                             new MurcianSay(4080, "I am the Judge, Jury, and the Executioner!"),
                             new MurcianPlace("SpecPen Murcian Intermission VFX", null, new float[] { 0, 0.1f }, 4490, 200, 3),
-                            McPut("Helper 2", "death", 4690, 0, 12, 12, 0, -12, 0, 0, -12),
-                            McPut("Clone", "death", 4690, -11, 0, -11, 2, -11, 4, -11, 6, -11, 7.5f, -9, 9.5f, -11, -2, -11, -4, 11, 1, 11, 3, 11, 5,
-                                10.5f, 7, 9.5f, 8.5f, 7.5f, 10.5f, 11, -1, 11, -3, 11, -5, 7.5f, -11, 9.5f, -9, 11, -7, -9, -10, -11, -8, -11, -6),
+                            McDeathEdges(4690), McDeathClones(4690),
                             new State("sixty 0", new ConditionalEffect(ConditionEffectIndex.Invincible), new TimedTransition(200, "sixty 1")),
                             new State("sixty 1", new ConditionalEffect(ConditionEffectIndex.Invincible),
                                 new ConditionalEffect(ConditionEffectIndex.Invulnerable),
@@ -219,6 +234,34 @@ namespace wServer.logic
                             new State("death", McDash("death", 5))
                         )
                     ),
+                    new State("hard mid",
+                        new State("hard sixty",
+                            new MurcianClear(McHelpers),
+                            new ChangeSize(-20, 120, 100),
+                            new MurcianSay(2440, "Yes, YES! You are brimming with power..."),
+                            new MurcianSay(4080, "...and that power shall be MINE!"),
+                            new MurcianPlace("SpecPen Murcian Intermission VFX", null, new float[] { 0, 0.1f }, 4490, 200, 3),
+                            new State("hard sixty 0", new ConditionalEffect(ConditionEffectIndex.Invincible), new TimedTransition(200, "hard sixty 1")),
+                            new State("hard sixty 1", new ConditionalEffect(ConditionEffectIndex.Invincible),
+                                new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                                new TimedTransition(2440, "hard sixty 2")),
+                            new State("hard sixty 2", new ConditionalEffect(ConditionEffectIndex.Invincible),
+                                new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                                new SetHpShare(0.7),
+                                new TimedTransition(1850, "hard sixty 3")),
+                            new State("hard sixty 3", new ConditionalEffect(ConditionEffectIndex.Invincible),
+                                new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                                McT(16, 30, 12, 110, 600000),
+                                new TimedTransition(2840, "hard death"))),
+                        new State("hard death",
+                            new HpLessTransition(0.6, "hard fifty"),
+                            new MurcianSay(0, "Look sharp! Your death is approaching!"),
+                            new MurcianSay(1640, "I am the Judge, Jury, and the Executioner!"),
+                            McDeathEdges(2250), McDeathClones(2250),
+                            new State("hard death 0", new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                                new TimedTransition(4300, "hard death chase")),
+                            new State("hard death 1", McDash("hard death", 5)))
+                    ),
                     new State("lower",
                         new HpLessTransition(0.1, "dark"),
                         new State("fifty",
@@ -229,10 +272,20 @@ namespace wServer.logic
                             new State("fifty 0", new ConditionalEffect(ConditionEffectIndex.Invincible), new TimedTransition(2640, "fifty 1")),
                             new State("fifty 1", new ConditionalEffect(ConditionEffectIndex.Invincible), new SetHpShare(0.5),
                                 new ReturnToSpawn(speed: 0.6), new TimedTransition(3410, "lower pick"))),
+                        new State("hard fifty",
+                            new MurcianClear(McHelpers),
+                            new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                            new SetHpShare(0.5),
+                            new MurcianSay(2430, "Ahaha! It appears that this might not be your first time here."),
+                            new MurcianSay(5490, "Very well. It seems that a more ADEQUATE punishment is required."),
+                            new State("hard fifty 0", new ConditionalEffect(ConditionEffectIndex.Invincible), new TimedTransition(2640, "hard fifty 1")),
+                            new State("hard fifty 1", new ConditionalEffect(ConditionEffectIndex.Invincible),
+                                new ReturnToSpawn(speed: 0.6), new TimedTransition(3410, "lower pick"))),
                         McPick(McLowerPick, McLower),
                         McPhase("slow", "lower pick", 3450, new IStateChildren[]
                         {
-                            new MurcianSay(3450, "Your performance so far has been acceptable. Thus, your reward shall be..."),
+                            new MurcianSay(3450, "Your performance so far has been acceptable. Thus, your reward shall be...",
+                                hard: "Your performance so far has been adequate at best. For that, your punishment shall be..."),
                             new MurcianSay(5520, "A SLOW DEATH!"),
                             McPut("Helper 1", "slow", 5520, 0, 0),
                             McPut("Helper 3", "slow", 5520, 0, 0),
@@ -242,6 +295,7 @@ namespace wServer.logic
                         {
                             new MurcianSay(3450, "Run, as fast as you can!"),
                             new MurcianConveyor(McConveyor, 3450 + 1590, 5),
+                            new MurcianMarks(3450, 1600, (x, y) => System.Math.Abs(y) > 5.5 || System.Math.Abs(x) > 11.5),
                             McPut("Helper 4", "treadmill", 3450, 12, 0),
                             McPut("Helper 2", "treadmill", 3450, -12, 0),
                             McPut("Helper 1", "treadmill n", 4450, 0, -6),
@@ -283,9 +337,10 @@ namespace wServer.logic
                     ),
                     new State("final",
                         new HpLessTransition(0.01, "defeat"),
-                        new MurcianSay(5860, "Enough dread, it's time for you to be DEAD! HAHAHAHAHA!"),
+                        new MurcianSay(5860, "Enough dread, it's time for you to be DEAD! HAHAHAHAHA!",
+                            hard: "As the light fades from your eyes, remember that I'll be the one who claims your soul when you die!"),
                         new State("final 0", new ConditionalEffect(ConditionEffectIndex.Invincible), new TimedTransition(10710, "final chase")),
-                        new State("final a", McDash("final", 7))
+                        new State("final a", McDash("final", 7, 3))
                     ),
                     new State("defeat",
                         new ConditionalEffect(ConditionEffectIndex.Invincible),
@@ -295,8 +350,10 @@ namespace wServer.logic
                         new MurcianSay(2620, "Ha...ha..."),
                         new MurcianSay(7680, "Hahahahaha! Yes, EXCELLENT!"),
                         new MurcianSay(11720, "I am delighted to admit I have underestimated you, mortal.",
-                            "I am delighted to admit I have underestimated you mortals."),
-                        new MurcianSay(14750, "We'll keep in touch. You're free to go... for now."),
+                            "I am delighted to admit I have underestimated you mortals.",
+                            "Congratulations mortals, you have clearly demonstrated your capability to be a part of something greater."),
+                        new MurcianSay(14750, "We'll keep in touch. You're free to go... for now.",
+                            hard: "Unfortunately I'm not ready yet, but when I am I will await you in my office."),
                         new TimedTransition(18400, "gone")),
                     new State("gone",
                         new MurcianClear("SpecPen Murcian Anchor"),
@@ -393,8 +450,10 @@ namespace wServer.logic
             .Init("SpecPen M4 Lanes",
                 new State(
                     new State("idle"),
-                    new State("lane", McT(1, 2, 180, 180, 600000), new TimedTransition(1000, "lane fire")),
-                    new State("lane fire", McT(0, 2, 180, 180, 200), new TimedTransition(1000, "lane end")),
+                    new State("lane",
+                        new MurcianMarks(),
+                        new State("lane arrow", McT(1, 2, 180, 180, 600000), new TimedTransition(1000, "lane fire")),
+                        new State("lane fire", McT(0, 2, 180, 180, 200), new TimedTransition(1000, "lane end"))),
                     new State("lane end", new Decay(0))
                 )
             )
@@ -457,10 +516,10 @@ namespace wServer.logic
                     new ConditionalEffect(ConditionEffectIndex.Armored), new Flash(0xFF0000, 0.2, 4), new Follow(0.6, 20, 0),
                     new MurcianHop(820, 1430), new TimedTransition(2020, name + " 4")),
                 new State(name + " 4", new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                    McT(15, 20, 18, 0, 200, randomEach: true), new TimedTransition(810, name + " 5")),
+                    McT(15, 20, 18, 0, 200, randomEach: true, offset: 200), new TimedTransition(800, name + " 5")),
                 new State(name + " 5", new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                     new ConditionalEffect(ConditionEffectIndex.ArmorBroken), new TimedTransition(3600, next + " 0")));
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -31,7 +31,7 @@ namespace ExaltedSanctum.Game
             if (alxpSeen.Count == 0 || alxpSeen[alxpSeen.Count - 1].Value != xp)
             {
                 alxpSeen.Add(new KeyValuePair<float, long>(Time.time, xp));
-                if (alxpSeen.Count > 32) alxpSeen.RemoveAt(0);
+                while (alxpSeen.Count > 2 && alxpSeen[1].Key <= Time.time - 5f) alxpSeen.RemoveAt(0);
             }
             for (int level = alxpEarnedSeen + 1; level <= earned; level++) Notices.Add("Reached Account Level " + level, Notices.Kind.LevelUp);
             alxpEarnedSeen = earned;
@@ -74,4 +74,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -139,10 +139,39 @@ namespace wServer.realm.worlds
             return id;
         }
 
+        private static readonly (string Id, float X, float Y)[] Shrine =
+        {
+            ("MV Candles", 192.5f, 99.5f),
+            ("MV Candles", 196.5f, 107.5f),
+            ("MV Candles", 197.5f, 118.5f),
+            ("MV Candles", 198.5f, 118.5f),
+            ("MV Candles", 200.5f, 127.5f),
+            ("MV Incense", 197.5f, 107.5f),
+            ("MV Incense", 196.5f, 118.5f),
+            ("MV Temple Books", 191.5f, 99.5f),
+            ("MV Temple Books", 191.5f, 124.5f),
+            ("MV Cups", 205.5f, 111.5f),
+            ("MV Kettle", 204.5f, 111.5f),
+            ("MV Cauldron Hover", 206.5f, 106.5f)
+        };
+
+        internal static readonly float[] Fireflies =
+        {
+            50.7f, 144.2f, 56.1f, 142.8f, 56.1f, 143.9f, 58.1f, 143.6f, 59.3f, 143.5f, 66.2f, 146.7f, 67.3f, 156.8f, 67.7f, 141.6f, 68.4f,
+            141.1f, 72.4f, 145.2f, 73.0f, 140.5f, 77.5f, 155.7f, 97.7f, 170.2f, 97.9f, 168.3f, 98.4f, 168.5f, 98.7f, 161.0f, 100.6f, 185.5f,
+            100.8f, 177.7f, 100.9f, 173.3f, 105.6f, 164.1f, 106.5f, 165.2f, 108.2f, 180.1f, 108.9f, 161.9f, 110.7f, 174.4f, 112.0f, 187.7f,
+            112.8f, 63.2f, 113.3f, 59.3f, 115.4f, 175.5f, 115.7f, 160.5f, 116.1f, 175.4f, 116.2f, 184.4f, 118.2f, 62.9f, 118.6f, 186.9f,
+            119.3f, 180.5f, 120.1f, 166.8f, 120.5f, 60.2f, 120.9f, 62.8f, 123.4f, 185.7f, 124.3f, 183.2f, 124.3f, 184.2f, 126.3f, 182.6f,
+            126.7f, 163.8f, 128.2f, 166.5f, 128.2f, 186.8f, 128.3f, 183.8f, 130.2f, 61.5f, 132.7f, 170.0f, 134.1f, 181.6f, 135.5f, 162.1f,
+            137.1f, 152.9f, 137.3f, 174.5f, 139.4f, 161.4f, 141.3f, 181.3f, 142.4f, 180.3f, 142.9f, 154.8f, 143.4f, 164.2f, 145.1f, 188.4f,
+            146.3f, 175.4f, 148.5f, 180.4f, 148.7f, 169.0f, 149.0f, 163.7f, 149.7f, 168.9f, 151.1f, 160.6f, 152.1f, 162.7f
+        };
+
         protected override void Init()
         {
             LoadMap(MAP, MapType.Json);
             foreach (var l in Lanterns) Add(l.Key, l.Value.X, l.Value.Y);
+            foreach (var p in Shrine) Add(p.Id, p.X, p.Y);
             Add("MV Kitsune Umi", 40.5f, 92.5f);
             Add("MV Tutorial System", 45.5f, 113.5f);
             Add("MV Main Control System", CentreX, CentreY);
@@ -278,4 +307,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -151,17 +151,21 @@ namespace wServer.logic.behaviors
 
     internal class FishTargetHunt : Behavior
     {
-        protected override void OnStateEntry(Entity host, RealmTime time, ref object state) { state = 0; }
+        private sealed class Hunt { public int Ms; public Entity Prey; }
+
+        protected override void OnStateEntry(Entity host, RealmTime time, ref object state) { state = new Hunt(); }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
-            int was = (int) state, ms = was + time.thisTickTimes;
-            state = ms;
+            var hunt = (Hunt) state;
+            int was = hunt.Ms, ms = was + time.thisTickTimes;
+            hunt.Ms = ms;
             if (was == 0) Trench.HelperHp(host);
+            if (hunt.Prey == null || hunt.Prey.Owner != host.Owner) hunt.Prey = host.GetNearestEntity(30, null);
             if (ms >= 200 && was < 200) host.SetPresentationStyle("SetSearch", time);
             if (ms >= 200 && ms < 5250)
             {
-                var p = host.GetNearestEntity(30, null);
+                var p = hunt.Prey;
                 if (p != null) Trench.Step(host, p.X, p.Y, 5.0, time.thisTickTimes);
             }
             if (ms >= 5260 && was < 5260) host.SetPresentationStyle("SetFound", time);
@@ -483,4 +487,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

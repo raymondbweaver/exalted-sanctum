@@ -5,13 +5,14 @@ using wServer.realm.entities;
 
 namespace wServer.realm.worlds
 {
-    public class OryxCastle : World
+    public partial class OryxCastle : World
     {
         public const string CastleMap = "wServer.realm.worlds.OryxCastle.jm";
         public const string InfestedMap = "wServer.realm.worlds.castle_infested.jm";
         public const string GuardianLeft = "Oryx Stone Guardian Left", GuardianRight = "Oryx Stone Guardian Right";
 
-        public static bool InfestedOn = true;
+        public static string InfestedSetting = "true";
+        public static bool InfestedOn => Season.InfestedAt(System.DateTime.UtcNow, InfestedSetting);
 
         public const float ColonyReach = 4.5f;
         public static readonly string[] Colonies = { "Infested pD Blob Colony", "Infested pD Pterasite Colony", "Infested pD Swarm Colony" };
@@ -48,6 +49,7 @@ namespace wServer.realm.worlds
             leftType = types[pre + GuardianLeft];
             rightType = types[pre + GuardianRight];
             taskMasterType = types["Oryx Guardian TaskMaster"];
+            suitType = types[pre + "Suit of Armor"];
             if (!infested) return;
             colonyWallType = types["Infested pD Blockade"];
             var colonyTypes = new HashSet<ushort>(Colonies.Select(n => types[n]));
@@ -77,6 +79,12 @@ namespace wServer.realm.worlds
                 foreach (var e in Enemies.Values.Where(e => e.ObjectType == pterasiteType && Math.Sqrt((e.X - spot.X) * (e.X - spot.X) + (e.Y - spot.Y) * (e.Y - spot.Y)) <= PterasiteReach).ToList())
                     LeaveWorld(e);
             }
+            TickGuardians();
+            TickJanus();
+        }
+
+        private void TickGuardians()
+        {
             if (chamberOpened) return;
             bool any = Enemies.Values.Any(e => e.ObjectType == leftType || e.ObjectType == rightType);
             if (any) { guardiansSeen = true; return; }
@@ -177,4 +185,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

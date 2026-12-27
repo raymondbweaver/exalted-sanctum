@@ -13,6 +13,9 @@ namespace wServer.logic
         private _ Allies = () =>
         {
             Ally("Esben Undead", () => new State(new AllyChase(6, 8, 2), new AllyShoot(600, 3, 18)));
+            Ally("Healing Mushroom Extra Proc", () => new State(new AllyLife(6 * Second), new AllySpores()));
+            Ally("Primal Propagation Proc", () => new State(new AllyLife(AllyPropagation.LifeMS), new AllyPropagation()));
+            Ally("Mimic Crystal Clone", () => new State(new AllyLife(10 * Second), new AllyShoot(200)));
             foreach (var undead in InitDb.Manager.GameData.ObjectsOfClass("Undead"))
                 Ally((string)undead.Value.Attribute("id"), () => new State(new AllyChase(6, 8, 2), new AllyShoot(800)));
 
@@ -138,7 +141,8 @@ namespace wServer.logic
                 "Summon Panther", "Summon Polar Bear", "Summon Raccoon", "Summon Rat", "Summon Squirrel", "Summon T8", "Summon Wolf",
                 "Summon Fiery Dragon", "Summon Steed", "Summon Minotaur", "Summon Rabbit", "Recursion Mace LargeSummon" })
                 Ally(pet, () => new State(new AllyWander(5, 8, 2), new AllyShoot(Second)));
-            foreach (var bird in new[] { "HWizSTCreepSTSkull", "HWizSTCreepSTStaff", "WizSTCreepSTFire", "WizSTCreepSTIce" })
+            foreach (var bird in new[] { "HWizSTCreepSTSkull", "HWizSTCreepSTStaff", "WizSTCreepSTFire", "WizSTCreepSTIce",
+                "Frozen Golem Shard Summon", "Frozen Golem Frost Summon" })
                 Ally(bird, () => new State(new AllyLife(4800), new AllyWander(5, 8, 2), new AllyShoot(Second)));
             Ally("Summon Royal Knight", () => new State(new AllyWander(5, 8, 2), new AllyShoot(Second, kinds: new[] { 0, 1, 2 })));
             Ally("Summon Royal Knight (Rehearsal)", () => new State(new AllyWander(5, 8, 2), new AllyShoot(Second, kinds: new[] { 0, 1, 2 })));
@@ -226,6 +230,8 @@ namespace wServer.logic
                 Ally(leech + " Damage AOE", () => new State(new AllyDrain(50, 6, 500), new AllyBurst(150, 4, 300, 300, 4)));
                 Ally(leech + " Damage AOE and Zap", () => new State(new AllyDrain(50, 6, 500, healZap: 3), new AllyBurst(150, 4, 300, 300, 4)));
             }
+            Ally("Friendly Ice Sculpture", () => new State(new AllyLife(20200), new AllySculpture(1600)));
+            Ally("Friendly Ice Sculpture 2", () => new State(new AllyLife(20200), new AllySculpture(1200)));
             Ally("Invisileech", () => new State(new AllyDetonate("Leech")));
 
             Ally("Sigil Head", () => new State(new AllyLife(9 * Second), new AllyPulse(100, 100, 1.5f, 500, color: 0xe8e0c8)));
@@ -272,4 +278,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

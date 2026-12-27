@@ -1,4 +1,16 @@
 <Objects>
+  <Object type="0x43f9" id="Treasure Revealer">
+      <Class>Character</Class>
+      <Enemy />
+      <Texture>
+        <File>lostHallsObjects8x8</File>
+        <Index>0x1d</Index>
+      </Texture>
+      <Size>-1</Size>
+      <Color>0xfcba03</Color>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Invincible />
+    </Object>
   <!--@exalt Object id="Puppet Theatre Boss Spawn" type="0x7443" from="puppetMaster" sha="4cbd21bf" -->
   <!--@exalt Object id="The Puppet Master" type="0x7433" from="puppetMaster" sha="cfc6b638" -->
   <!--@exalt Object id="Puppet Wizard 2" type="0x743e" from="puppetMaster" sha="a82b9ca9" -->
@@ -36,4 +48,4 @@
   <!--@exalt Object id="Puppet Treasure Chest" type="0x7447" from="puppetMaster" sha="cfb1e586" -->
   <!--@exalt Object id="Puppet Portal Dropper" type="0x804d" from="puppetMaster" sha="0b769542" -->
 </Objects>
-<!-- Last modified by raymond at 12:52 AM EST December 6th, 2026 -->
+<!-- Last modified by raymond at 7:45 AM EST December 27th, 2026 -->

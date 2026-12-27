@@ -286,8 +286,8 @@ namespace wServer.logic
                     new TierLoot(6, ItemType.Ability, 0.05),
                     new TierLoot(6, ItemType.Ring, 0.03),
                     new ItemLoot("Helmet Rune", 0.002),
-                    new ItemLoot("Potion of Mana", 1),
-                    new ItemLoot("Potion of Speed", 1),
+                    new SpecPenPotion("Potion of Mana", 1),
+                    new SpecPenPotion("Potion of Speed", 1),
                     new ItemLoot("3AssassinSTShard x15", 0.1),
                     new ItemLoot("Tools of the Tarnished Blueprint", 0.005),
                     new ItemLoot("Wretched Rags Blueprint", 0.005),
@@ -304,8 +304,8 @@ namespace wServer.logic
                     new TierLoot(6, ItemType.Ability, 0.05),
                     new TierLoot(6, ItemType.Ring, 0.03),
                     new ItemLoot("Helmet Rune", 0.002),
-                    new ItemLoot("Potion of Mana", 1),
-                    new ItemLoot("Potion of Attack", 1),
+                    new SpecPenPotion("Potion of Mana", 1),
+                    new SpecPenPotion("Potion of Attack", 1),
                     new ItemLoot("3PriestSTShard x15", 0.1),
                     new ItemLoot("Overwhelming Axehead Blueprint", 0.005),
                     new ItemLoot("Motivational Megaphone Blueprint", 0.005),
@@ -322,8 +322,8 @@ namespace wServer.logic
                     new TierLoot(6, ItemType.Ability, 0.05),
                     new TierLoot(6, ItemType.Ring, 0.03),
                     new ItemLoot("Helmet Rune", 0.002),
-                    new ItemLoot("Potion of Mana", 1),
-                    new ItemLoot("Potion of Vitality", 1),
+                    new SpecPenPotion("Potion of Mana", 1),
+                    new SpecPenPotion("Potion of Vitality", 1),
                     new ItemLoot("3PriestSTShard x15", 0.1),
                     new ItemLoot("Sinister Syringes Blueprint", 0.005),
                     new ItemLoot("Cackling Straitjacket Blueprint", 0.005),
@@ -340,8 +340,8 @@ namespace wServer.logic
                     new TierLoot(6, ItemType.Ability, 0.05),
                     new TierLoot(6, ItemType.Ring, 0.03),
                     new ItemLoot("Helmet Rune", 0.002),
-                    new ItemLoot("Potion of Mana", 1),
-                    new ItemLoot("Potion of Wisdom", 1),
+                    new SpecPenPotion("Potion of Mana", 1),
+                    new SpecPenPotion("Potion of Wisdom", 1),
                     new ItemLoot("3AssassinSTShard x15", 0.1),
                     new ItemLoot("Command Cornea Blueprint", 0.005),
                     new ItemLoot("Ocular Entrapment Blueprint", 0.005),
@@ -392,4 +392,4 @@ namespace wServer.logic
                     new ItemLoot("SpecPen Prison Ration", 0.12)));
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -527,6 +527,7 @@ namespace ExaltedSanctum.Game
         private void AddDocument(XDocument doc)
         {
             ArcaneStyles.Add(doc.Root);
+            AddWinterLooks(doc.Root);
             foreach (var g in doc.Descendants("Ground"))
             {
                 int type;
@@ -1342,4 +1343,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

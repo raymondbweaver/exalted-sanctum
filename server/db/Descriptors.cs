@@ -1541,6 +1541,7 @@ public class ObjectDesc
         God = elem.Element("God") != null;
         Cube = elem.Element("Cube") != null;
         Quest = elem.Element("Quest") != null;
+        HealthBarBoss = elem.Element("HealthBarBoss") != null;
         Labels = (n = elem.Element("Labels")) != null ? n.Value.Split(',').Select(l => l.Trim()).ToArray() : new string[0];
         foreach (var s in elem.Elements("SpecialSpawn"))
         {
@@ -1621,7 +1622,10 @@ public class ObjectDesc
     public int MaxMpRegen { get; private set; }
     public ushort ObjectType { get; private set; }
     public string ObjectId { get; private set; }
-    public string DisplayId { get; private set; }
+    public string DisplayId { get { return WinterName != null && WinterNow() ? WinterName : displayId; } private set { displayId = value; } }
+    private string displayId;
+    public string WinterName { get; internal set; }
+    public static Func<bool> WinterNow { get; set; } = () => false;
     public string Group { get; private set; }
     public string Class { get; private set; }
     public bool Player { get; private set; }
@@ -1674,6 +1678,7 @@ public class ObjectDesc
     public bool Cube { get; private set; }
     public bool God { get; private set; }
     public bool Quest { get; private set; }
+    public bool HealthBarBoss { get; private set; }
     public string[] Labels { get; private set; }
     public Dictionary<string, string> SpecialSpawns { get; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
     public bool HasLabel(string label) { return label != null && Array.IndexOf(Labels, label) >= 0; }
@@ -1808,4 +1813,4 @@ public class SkinDesc
     public bool NoSkinSelect { get; private set; }
 }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

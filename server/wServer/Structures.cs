@@ -86,6 +86,7 @@ namespace wServer
         Meteor = 26,
         Overlay = 33,
         Smoke = 25,
+        StasisPulse = 31,
         AttackPose = 38,
         Summon = 35
     }
@@ -282,4 +283,4 @@ namespace wServer
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

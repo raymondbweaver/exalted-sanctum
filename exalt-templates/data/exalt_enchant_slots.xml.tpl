@@ -901,6 +901,7 @@
   <!--@exalt EnchantmentSlots id="Mace of the Celestial Forest" type="0x2833" from="equip" sha="48902bc4" -->
   <!--@exalt EnchantmentSlots id="Hivemind Mace" type="0x283f" from="equip" sha="cd147e32" -->
   <!--@exalt EnchantmentSlots id="Incubation Mace" type="0x2840" from="equip" sha="edeba473" -->
+  <!--@exalt EnchantmentSlots id="Titan's Heart Shiny" type="0x2b20" from="equip" sha="7ddbe4cf" -->
   <!--@exalt EnchantmentSlots id="Nail Gun Bow" type="0x2f23" from="equip" sha="b2ac4889" -->
   <!--@exalt EnchantmentSlots id="Spatula Dagger" type="0x2f24" from="equip" sha="297d88af" -->
   <!--@exalt EnchantmentSlots id="Screwdriver Staff" type="0x2f25" from="equip" sha="36f419b0" -->
@@ -1147,6 +1148,9 @@
   <!--@exalt EnchantmentSlots id="2SorcererST2" type="0x4ba2" from="equip" sha="e8ae2a51" -->
   <!--@exalt EnchantmentSlots id="2SorcererST1" type="0x4ba3" from="equip" sha="7228a9f4" -->
   <!--@exalt EnchantmentSlots id="2SorcererST0" type="0x4ba6" from="equip" sha="986f2ea7" -->
+  <!--@exalt EnchantmentSlots id="Damnation Gold" type="0x4d26" from="equip" sha="65316abc" -->
+  <!--@exalt EnchantmentSlots id="Ritual Robe Gold" type="0x4d27" from="equip" sha="948dbacf" -->
+  <!--@exalt EnchantmentSlots id="Pirate King's Cutlass Not Gold" type="0x4d2c" from="equip" sha="1296dd09" -->
   <!--@exalt EnchantmentSlots id="2WizardST0" type="0x4f4e" from="equip" sha="a30e26e5" -->
   <!--@exalt EnchantmentSlots id="2WizardST1" type="0x4f4f" from="equip" sha="71e78522" -->
   <!--@exalt EnchantmentSlots id="2WizardST2" type="0x4f50" from="equip" sha="d7d87daa" -->
@@ -1421,6 +1425,9 @@
   <!--@exalt EnchantmentSlots id="Sweetener Ring" type="0x8622" from="equip" sha="e71cd4ae" -->
   <!--@exalt EnchantmentSlots id="Sweetcut Wakizashi" type="0x8623" from="equip" sha="ca5a383d" -->
   <!--@exalt EnchantmentSlots id="Heavy Cream Armor" type="0x8624" from="equip" sha="589d791b" -->
+  <!--@exalt EnchantmentSlots id="Wormface" type="0x8eec" from="equip" sha="218f94de" -->
+  <!--@exalt EnchantmentSlots id="Wormtooth Saw" type="0x8eed" from="equip" sha="77fe2674" -->
+  <!--@exalt EnchantmentSlots id="Mimic Crystal" type="0x8f10" from="equip_design" sha="da75ba0c" -->
   <!--@exalt EnchantmentSlots id="Wanderer's Cape" type="0x925a" from="equip" sha="b81633e0" -->
   <!--@exalt EnchantmentSlots id="Cuirass of the Black Blade" type="0x925b" from="equip" sha="100128b5" -->
   <!--@exalt EnchantmentSlots id="Pirate Queen's Brigandine" type="0x925c" from="equip" sha="5af69f71" -->
@@ -1606,6 +1613,8 @@
   <!--@exalt EnchantmentSlots id="Venerable Ring of the Nile" type="0x96c0" from="equip" sha="6d0ea876" -->
   <!--@exalt EnchantmentSlots id="Venerable Ring of the Pyramid" type="0x96c1" from="equip" sha="9e167642" -->
   <!--@exalt EnchantmentSlots id="Decades Chronicle" type="0x96c2" from="equip" sha="fb48bde2" -->
+  <!--@exalt EnchantmentSlots id="Jotunn Wand" type="0x9b78" from="equip" sha="4cc48957" -->
+  <!--@exalt EnchantmentSlots id="Jotunn Dagger" type="0x9b82" from="equip" sha="1c52e412" -->
   <!--@exalt EnchantmentSlots id="Sigil of the Horse (SB)" type="0x9fc9" from="equip" sha="d0cdc227" -->
   <!--@exalt EnchantmentSlots id="Sigil of the Boar (SB)" type="0x9fca" from="equip" sha="16ae0a79" -->
   <!--@exalt EnchantmentSlots id="Sigil of the Wolf (SB)" type="0x9fcb" from="equip" sha="12eaee3e" -->
@@ -1890,4 +1899,4 @@
   <!--@exalt EnchantmentSlots id="Tome of Purification Shiny" type="0xffee" from="equip" sha="f1bac3a8" -->
   <!--@exalt EnchantmentSlots id="Kendo Stick Shiny" type="0xfffb" from="equip" sha="75d4cd03" -->
 </EnchantmentSlotList>
-<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->
+<!-- Last modified by raymond at 7:45 AM EST December 27th, 2026 -->

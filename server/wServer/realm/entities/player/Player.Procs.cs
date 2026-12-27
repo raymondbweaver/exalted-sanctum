@@ -72,6 +72,7 @@ namespace wServer.realm.entities
             if (eff.MeterCost > 0) SpendMeter(slot, eff.MeterCost);
             if (eff.ManaCost > 0) { MP -= eff.ManaCost; UpdateCount++; }
             if (eff.HpCost > 0) { HP -= eff.HpCost; UpdateCount++; }
+            else if (eff.HpCost < 0) { HP = Math.Max(HP, Math.Min(HP - eff.HpCost, Stats[0] + Boost[0])); UpdateCount++; }
             RunProc(time, item, eff, origin, angle, target);
         }
 
@@ -284,4 +285,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

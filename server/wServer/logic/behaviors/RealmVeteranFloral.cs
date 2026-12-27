@@ -66,11 +66,12 @@ namespace wServer.logic.behaviors
         private readonly float radius;
         private readonly int damage, flightMs, pairGapMs, colour, thrown;
         private readonly Cooldown coolDown;
+        private readonly bool keepBeat;
 
-        private sealed class S { public int Cool; public int Pair = -1; }
+        private sealed class S { public int Cool; public int Pair = -1; public bool Beating; }
 
         public ThrowBomb(double range, double radius, int damage, int flightMs, int thrown, int colour, Cooldown coolDown,
-            double pairChance = 0, int pairGapMs = 800)
+            double pairChance = 0, int pairGapMs = 800, bool keepBeat = false)
         {
             this.range = range;
             this.radius = (float)radius;
@@ -81,6 +82,7 @@ namespace wServer.logic.behaviors
             this.coolDown = coolDown.Normalize();
             this.pairChance = pairChance;
             this.pairGapMs = pairGapMs;
+            this.keepBeat = keepBeat;
         }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
@@ -98,7 +100,12 @@ namespace wServer.logic.behaviors
                 if (s.Pair <= 0) { Throw(host); s.Pair = -1; }
             }
             if (!Cooldown.Elapse(ref s.Cool, time)) return;
-            if (host.HasConditionEffect(ConditionEffects.Stunned) || !Throw(host)) { s.Cool = 200; return; }
+            if (host.HasConditionEffect(ConditionEffects.Stunned) || !Throw(host))
+            {
+                s.Cool = keepBeat && s.Beating ? Cooldown.Rearm(s.Cool, coolDown.Next(Random), time) : 200;
+                return;
+            }
+            s.Beating = true;
             if (pairChance > 0 && Random.NextDouble() < pairChance) s.Pair = pairGapMs;
             s.Cool = Cooldown.Rearm(s.Cool, coolDown.Next(Random), time);
         }
@@ -155,4 +162,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

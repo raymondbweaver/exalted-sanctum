@@ -7,7 +7,6 @@ namespace wServer.realm.worlds
         public LegacyShatters()
         {
             Name = "Legacy Shatters";
-            SetMusic("Shatters");
             Background = 0;
             AllowTeleport = true;
             SetRemovalMS(20 * 1000);
@@ -21,4 +20,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

@@ -439,8 +439,20 @@
     <Description level="1">Ability costs 70% more MP. On ability use, release a stream of 8 shots dealing 35 armor piercing damage each, increasing by 4 damage per VIT over 50. On enemy hit while you have a VIT boost, heal 8 HP.</Description>
   </Enchantment>
   <!--@exalt Enchantment id="ENDEMIC_ADAPTATION" type="409" from="enchantments" sha="7d3a1b06" -->
-  <!--@exalt Enchantment id="LEECH_SPORES" type="410" from="enchantments" sha="0993d539" -->
-  <!--@exalt Enchantment id="PRIMAL_PROPAGATION" type="411" from="enchantments" sha="58a31cf2" -->
+  <Enchantment type="410" id="Leech Spores" exaltId="LEECH_SPORES" labels="AWAKENED,ROLLABLE,CASTING,STAT,AWAKENEDABILITY" incompatible="AWAKENED,STATMODMULT,AWAKENEDABILITY" items="ABILITY,TOMEOFTHEMUSHROOMTRIBES" itemsNot="RING,ARMOR,WEAPON" weights="3750" iconSheet="enchantments16x16" icons="143">
+    <Effect kind="MpCost" amounts="-20" />
+    <Effect kind="Proc" amounts="100">
+      <OnPlayerAbilityActivate cooldown="0.5" numDead="1" undeadId="Healing Mushroom Extra Proc" scalingStat="VIT" statModScalingMin="40" statModScaleProjs="0,1,2,3,4,5" statModDamage="1" proc="1" targetMouse="true">RaiseDead</OnPlayerAbilityActivate>
+    </Effect>
+    <Description level="1">Ability costs 20% more MP. Your Healing Mushrooms now heal 50 HP/sec but in exchange they rapidly emit spores dealing 15 armor piercing damage with 15% life steal, increasing by 1 damage per VIT above 40.</Description>
+  </Enchantment>
+  <Enchantment type="411" id="Primal Propagation" exaltId="PRIMAL_PROPAGATION" labels="AWAKENED,ROLLABLE,CASTING,AWAKENEDABILITY" incompatible="AWAKENED,STATMODMULT,AWAKENEDABILITY" items="ABILITY,BOTTLEDMEDUSOZOAN" itemsNot="RING,ARMOR,WEAPON" weights="3750" iconSheet="enchantments16x16" icons="143">
+    <Effect kind="MpCost" amounts="-30" />
+    <Effect kind="Proc" amounts="100">
+      <OnPlayerAbilityActivate cooldown="0.5" numDead="1" undeadId="Primal Propagation Proc" scalingStat="VIT" statModScalingMin="40" statModScaleProjs="0,1,2,3,4" statModDamage="5" proc="1" targetMouse="true">RaiseDead</OnPlayerAbilityActivate>
+    </Effect>
+    <Description level="1">Ability costs 30% more MP. Cnidarian have additional 25 damage bursts that grow in strength; each burst increases by 5 damage/VIT above 40. Step on fully grown cnidarian to pop into 12 x 250 damage bullets, granting 50 heal and 50 HP/s Healing (2 seconds).</Description>
+  </Enchantment>
   <!--@exalt EnchantmentList id="Default Enchantment Pool" type="" from="enchantmentLists" sha="1234acb3" -->
   <!--@exalt EnchantmentList id="Fool Pool" type="" from="enchantmentLists" sha="235144ee" -->
   <!--@exalt EnchantmentList id="Devil Pool" type="" from="enchantmentLists" sha="b031867b" -->
@@ -499,4 +511,4 @@
   <!--@exalt EnchantmentList id="Test Unique Pool" type="" from="enchantmentLists" sha="9f01defd" -->
   <!--@exalt EnchantmentList id="Night Prince Engraving Pool" type="" from="enchantmentLists" sha="7c0863a1" -->
 </Enchantments>
-<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->
+<!-- Last modified by raymond at 7:45 AM EST December 27th, 2026 -->

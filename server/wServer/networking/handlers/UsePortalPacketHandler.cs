@@ -241,6 +241,7 @@ namespace wServer.networking.handlers
                             world = new MoonlightVillage();
                             break;
                         case 0xc268:
+                        case 0xcad2:
                             world = new HiddenInterregnum();
                             break;
                         case 0xabd2:
@@ -255,11 +256,17 @@ namespace wServer.networking.handlers
                         case 0xc119:
                             world = new KogboldSteamworks();
                             break;
+                        case 0x7096:
+                            world = new AdvancedKogboldSteamworks();
+                            break;
                         case 0xb217:
                             world = new LairOfDraconis();
                             break;
                         case 0x0730:
                             world = new LegacyOceanTrench();
+                            break;
+                        case 0x2001:
+                            world = new CourtOfOryx();
                             break;
                         case 0x2291:
                             world = new BelladonnaGarden();
@@ -412,4 +419,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

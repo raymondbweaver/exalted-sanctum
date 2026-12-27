@@ -16,14 +16,6 @@ namespace wServer.logic
             return new Prioritize(new Follow(0.77, 12, keep), new Wander(0.3));
         }
 
-        private static IStateChildren[] UfoBombs(params IStateChildren[] more)
-        {
-            var o = new System.Collections.Generic.List<IStateChildren>(more);
-            for (int i = 0; i < 8; i++)
-                o.Add(new InvisiToss("AI Alien UFO Bomb", 6, i * 135 % 360, coolDown: 16000, coolDownOffset: i * 2000));
-            return o.ToArray();
-        }
-
         private _ RealmAlienInvasion = () => Behav()
             .Init("AI Alien Mini Satellite",
                 new State(
@@ -93,9 +85,8 @@ namespace wServer.logic
 
             .Init("AI Alien UFO",
                 new State(
-                    new Prioritize(new StayCloseToSpawn(0.25, 8), new Wander(0.15)),
                     new State("Lasers",
-                        new HpLessTransition(0.66, "Shield 2"),
+                        new HpLessTransition(0.666, "Round"),
                         new ShootTurning(14, 10, 36, 0, turn: 12, coolDown: 2400),
                         new Shoot(12, 5, 12, 1, coolDown: 1600, coolDownOffset: 800),
                         new State("Arrive",
@@ -109,52 +100,57 @@ namespace wServer.logic
                                 new TimedTransition(3000, "Open")
                                 ),
                             new State("Open",
-                                new TimedTransition(27500, "Fast")
+                                new PlayerWithinTransition(50, "Fast")
                                 )
                             ),
                         new State("Fast",
-                            new InvisiToss("AI Alien UFO Laser Spawner", 0, 0, coolDown: 600),
-                            new TimedTransition(10000, "Slow again")
-                            ),
-                        new State("Slow again",
-                            new InvisiToss("AI Alien UFO Laser Spawner", 0, 0, coolDown: 5100),
-                            new TimedTransition(30500, "Fast")
+                            new InvisiToss("AI Alien UFO Laser Spawner", 0, 0, coolDown: 600)
                             )
                         ),
-                    new State("Shield 2",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new TimedTransition(3000, "Bombs")
-                        ),
-                    new State("Bombs",
-                        UfoBombs(
-                            new HpLessTransition(0.33, "Shield 3"),
+                    new State("Round",
+                        new OrderOnce(20, "AI Alien UFO Laser Spawner", "Gone"),
+                        new HpLessTransition(0.333, "Stand"),
+                        new CircleSpawn(7, 8, clockwise: false, flies: true),
+                        new InvisiToss("AI Alien UFO Bomb", 0, 0, coolDown: 2000, coolDownOffset: 1000),
+                        new State("Shield 2",
+                            new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                            new TimedTransition(3000, "Bombs")
+                            ),
+                        new State("Bombs",
                             new ShootTurning(14, 10, 36, 0, turn: 12, coolDown: 2400),
                             new Shoot(12, 5, 12, 1, coolDown: 1600, coolDownOffset: 800),
-                            new Shoot(15, 1, 0, 10, coolDown: 3000, coolDownOffset: 1500))
+                            new Shoot(15, 1, 0, 10, coolDown: 3000, coolDownOffset: 1500)
+                            )
                         ),
-                    new State("Shield 3",
-                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        new TimedTransition(3000, "Cross")
-                        ),
-                    new State("Cross",
-                        new ShootTurning(14, 10, 36, 0, turn: 12, coolDown: 2400),
-                        new Shoot(12, 5, 12, 1, coolDown: 1600, coolDownOffset: 800),
-                        new Shoot(15, 1, 0, 10, coolDown: 3000, coolDownOffset: 1500),
-                        new InvisiToss("AI Alien UFO Bomb", 7, 0, coolDown: 6000),
-                        new InvisiToss("AI Alien UFO Bomb", 7, 90, coolDown: 6000),
-                        new InvisiToss("AI Alien UFO Bomb", 7, 180, coolDown: 6000),
-                        new InvisiToss("AI Alien UFO Bomb", 7, 270, coolDown: 6000),
-                        new InvisiToss("AI Alien UFO Bomb", 7, 45, coolDown: 6000, coolDownOffset: 3000),
-                        new InvisiToss("AI Alien UFO Bomb", 7, 135, coolDown: 6000, coolDownOffset: 3000),
-                        new InvisiToss("AI Alien UFO Bomb", 7, 225, coolDown: 6000, coolDownOffset: 3000),
-                        new InvisiToss("AI Alien UFO Bomb", 7, 315, coolDown: 6000, coolDownOffset: 3000)
+                    new State("Stand",
+                        new CircleSpot(0.65, 2 / 0.65 * 180 / System.Math.PI),
+                        new UfoBombCross("AI Alien UFO Bomb", 0.65, 7, 2000, 3000),
+                        new State("Shield 3",
+                            new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                            new TimedTransition(3000, "Cross")
+                            ),
+                        new State("Cross",
+                            new ShootTurning(14, 10, 36, 0, turn: 12, coolDown: 2400),
+                            new Shoot(12, 5, 12, 1, coolDown: 1600, coolDownOffset: 800),
+                            new Shoot(15, 1, 0, 10, coolDown: 3000, coolDownOffset: 1500)
+                            )
                         )
                     )
             )
             .Init("AI Alien UFO Laser Spawner",
                 new State(
-                    new AimedLaser(20, 0, 1, 1000),
-                    new State("Beam", new TimedTransition(2400, "Gone")),
+                    new State("Look",
+                        new PlayerWithinTransition(21, "Beam"),
+                        new TimedTransition(400, "Unseen")
+                        ),
+                    new State("Unseen",
+                        new PlayerWithinTransition(50, "Gone"),
+                        new TimedTransition(4700, "Gone")
+                        ),
+                    new State("Beam",
+                        new AimedLaser(20, 0, 1, 1000),
+                        new TimedTransition(2400, "Gone")
+                        ),
                     new State("Gone", new Suicide())
                     )
             )
@@ -255,4 +251,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

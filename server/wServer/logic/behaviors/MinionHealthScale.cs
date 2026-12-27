@@ -10,7 +10,7 @@ namespace wServer.logic.behaviors
 
         private readonly bool stepPast30;
 
-        public MinionHealthScale(bool stepPast30 = false)
+        public MinionHealthScale(bool stepPast30 = true)
         {
             this.stepPast30 = stepPast30;
         }
@@ -35,11 +35,11 @@ namespace wServer.logic.behaviors
             var enemy = host as Enemy;
             if (enemy == null || host.Owner == null) return;
             host.StateStorage[HeroicHealthScale.Key] = true;
-            int players = Math.Max(1, host.Owner.Players.Count);
+            int players = PartyHealth.PlayersIn(host.Owner);
             if (state is int last && last == players) return;
             state = players;
             Scale(enemy, players, stepPast30);
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

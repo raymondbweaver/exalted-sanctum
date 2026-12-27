@@ -73,10 +73,6 @@ namespace ExaltedSanctum.Game
             ForgeSliced(new Rect(W - 24f - 16f, 10f, 32f, H - 20f), "fullscreen_deco", null, true);
             const string title = "Login Calendar";
             MenuUi.Text(new Rect(80f, 41f - 17f, 500f, 34f), title, 40f, Color.white);
-            var info = new Rect(80f + MenuUi.TextWidth(title, 40f) + 22.8f - 15f, 41f - 3.3f - 15f, 30f, 30f);
-            ForgeImage(info, "icon_info");
-            if (MenuUi.Over(info))
-                MenuUi.Text(new Rect(info.xMax + 8f, info.y - 4f, 420f, 40f), "Visit the Login Seer each day to claim your daily rewards. The more you return, the more you earn.", 14f, MenuUi.Light, TextAnchor.UpperLeft, true);
             if (MenuUi.Button(new Rect(W - 130f - 50f, 41f - 17f, 100f, 34f), "Close", "button_red")) { calendarOpen = false; return 0; }
 
             var box = CalendarContent();
@@ -113,7 +109,7 @@ namespace ExaltedSanctum.Game
                 {
                     Icon(MenuUi.Px(new Rect(r.center.x - 24f, r.center.y - 24f, 48f, 48f)), item);
                     if (calendar.Quantities[i] > 1)
-                        MenuUi.Text(new Rect(r.center.x + 24f - 10f - 20f, r.center.y + 24f - 8f - 10f, 40f, 20f), "x" + calendar.Quantities[i], 20f, Color.white, TextAnchor.MiddleCenter);
+                        MenuUi.Text(new Rect(r.center.x + 30.8f - 60f, r.center.y + 24f - 8f - 10f, 60f, 20f), "x" + calendar.Quantities[i], 20f, Color.white, TextAnchor.MiddleRight);
                     if (MenuUi.Over(r)) hover = item;
                 }
                 if (claimed) ForgeImage(new Rect(r.xMax - 10f - 8f, r.y + 10f - 8f, 16f, 16f), "calendar_check");
@@ -134,7 +130,7 @@ namespace ExaltedSanctum.Game
                 host.Send(new LoginCalendarRequestPacket { Action = LoginCalendarRequestPacket.ClaimAll });
             int left = calendar.SecondsLeft - (int)(Time.unscaledTime - calendarAt);
             if (left < 3 * 86400)
-                MenuUi.Text(new Rect(box.xMax - 763.49f, box.yMax + 40f, 640f, 34f), "Calendar will soon end, remember to claim before it ends.", 20f, CalendarEndRed);
+                MenuUi.Text(new Rect(box.xMax - 763.49f, box.yMax + 40f, 640f, 34f), "Calendar will soon end, remember to claim before it ends.", 20f, CalendarEndRed, TextAnchor.MiddleRight);
             return hover;
         }
 
@@ -163,4 +159,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

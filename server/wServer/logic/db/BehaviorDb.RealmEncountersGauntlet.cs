@@ -738,9 +738,13 @@ namespace wServer.logic
                 new State(
                     new State("Alive",
                         new Prioritize(new StayCloseToSpawn(0.23, 4), new Wander(0.23)),
-                        new Shoot(5, 8, 45, 0, coolDown: 4000),
-                        new Shoot(5, 8, 45, 0, coolDown: 4000, coolDownOffset: 400),
-                        new EntityNotExistsTransition("New Hermit God", 40, "Burst")
+                        new EntityNotExistsTransition("New Hermit God", 40, "Burst"),
+                        new State("Watching", new PlayerWithinTransition(3, "Pair")),
+                        new State("Pair",
+                            new Shoot(5, 8, 45, 0, coolDown: 999999),
+                            new Shoot(5, 8, 45, 0, coolDown: 999999, coolDownOffset: 400),
+                            new TimedTransition(4000, "Watching")
+                            )
                         ),
                     new State("Burst", new Shoot(10, 10, 36, 1, fixedAngle: 0, coolDown: 9999), new TimedTransition(200, "Dead")),
                     new State("Dead", new Suicide())
@@ -770,4 +774,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

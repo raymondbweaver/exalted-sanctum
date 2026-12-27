@@ -47,15 +47,18 @@ namespace wServer.logic
             )
             .Init("Vampire Bat Swarmer Boss",
                 new State(
-                    new Orbit(1.67, 1, 20, "Lord Ruthven"),
+                    new Prioritize(
+                        new RuthvenBatLeash(),
+                        new Wander(0.23)
+                        ),
                     new Shoot(3, fixedAngle: 0, coolDown: 200),
-                    new Decay(2200)
+                    new Decay(2040)
                     )
             )
             .Init("Vampire Bat Swarmer Ruthven",
                 new State(
                     new Prioritize(
-                        new StayCloseToSpawn(0.948, 2),
+                        new RuthvenBatLeash(),
                         new Wander(0.948)
                         ),
                     new Shoot(3, fixedAngle: 0, coolDown: 200)
@@ -233,9 +236,9 @@ namespace wServer.logic
             {
                 new ItemLoot("Health Potion", 0.15),
                 new ItemLoot("Magic Potion", 0.15),
-                new Threshold(0.1, rows.ToArray())
+                new Threshold(0.01, rows.ToArray())
             };
         }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

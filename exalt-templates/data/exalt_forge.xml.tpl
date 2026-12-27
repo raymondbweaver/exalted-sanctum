@@ -200,6 +200,7 @@
   <!--@exalt Recipe id="Skull of Corrupted Souls" type="0x0250" from="forgeProperties" sha="4b7442ef" -->
   <!--@exalt Recipe id="Skull of Corrupted Souls Shiny" type="0x04bb" from="forgeProperties" sha="b882b1a0" -->
   <!--@exalt Recipe id="Ritual Robe" type="0x0252" from="forgeProperties" sha="bdb46bf4" -->
+  <!--@exalt Recipe id="Ritual Robe Gold" type="0x4d27" from="forgeProperties" sha="4f44257b" -->
   <!--@exalt Recipe id="Ritual Robe Shiny" type="0x07f8" from="forgeProperties" sha="7087bab3" -->
   <!--@exalt Recipe id="Bloodshed Ring" type="0x0253" from="forgeProperties" sha="04be3cfe" -->
   <!--@exalt Recipe id="Tome of the Mushroom Tribes" type="0x047f" from="forgeProperties" sha="31ca56b9" -->
@@ -301,6 +302,7 @@
   <!--@exalt Recipe id="Makakoyumi" type="0x517a" from="forgeProperties" sha="6aebaccf" -->
   <!--@exalt Recipe id="Shiny Makakoyumi" type="0x9291" from="forgeProperties" sha="c639b91f" -->
   <!--@exalt Recipe id="Tezutsu Hanabi" type="0x4ff2" from="forgeProperties" sha="62cbb9b8" -->
+  <!--@exalt Recipe id="Tezutsu Hanabi Shiny" type="0x2b28" from="forgeProperties" sha="53cd17e6" -->
   <!--@exalt Recipe id="Token of Happiness" type="0x511c" from="forgeProperties" sha="3aad29e0" -->
   <!--@exalt Recipe id="Token of Warmth" type="0x511d" from="forgeProperties" sha="c69797db" -->
   <!--@exalt Recipe id="Jailer's Scythe" type="0x5cf2" from="forgeProperties" sha="a4c0d1b2" -->
@@ -320,6 +322,7 @@
   <!--@exalt Recipe id="Ocular Entrapment" type="0x5bd8" from="forgeProperties" sha="821e65c4" -->
   <!--@exalt Recipe id="Ocular Entrapment Shiny" type="0x0f95" from="forgeProperties" sha="2b803223" -->
   <!--@exalt Recipe id="Damnation" type="0x5cb4" from="forgeProperties" sha="d111c848" -->
+  <!--@exalt Recipe id="Damnation Gold" type="0x4d26" from="forgeProperties" sha="e8fa529f" -->
   <!--@exalt Recipe id="Damnation Shiny" type="0x1c90" from="forgeProperties" sha="c13656c5" -->
   <!--@exalt Recipe id="Deliverance" type="0x5c4b" from="forgeProperties" sha="dd4f63fa" -->
   <!--@exalt Recipe id="Pandemic Poison" type="0x5c47" from="forgeProperties" sha="72e68a6f" -->
@@ -506,6 +509,7 @@
   <!--@exalt Recipe id="tD Seal" type="0x4b68" from="forgeProperties" sha="9a557769" -->
   <!--@exalt Recipe id="tD Seal Shiny" type="0x04be" from="forgeProperties" sha="a7da9a34" -->
   <!--@exalt Recipe id="tD Cloak" type="0x4b6b" from="forgeProperties" sha="c700457a" -->
+  <!--@exalt Recipe id="tD Cloak Gold" type="0x4d2d" from="forgeProperties" sha="4f6d1f7b" -->
   <!--@exalt Recipe id="tD Cloak Shiny" type="0x15cc" from="forgeProperties" sha="792ad8c4" -->
   <!--@exalt Recipe id="Ring of Cubed Wisdom" type="0xaf1f" from="forgeProperties" sha="f0765d8f" -->
   <!--@exalt Recipe id="Ring of Cubed Wisdom Shiny" type="0x1d2e" from="forgeProperties" sha="ef50a2f7" -->
@@ -784,7 +788,9 @@
   <!--@exalt Recipe id="Ghostly Prism" type="0x0c2a" from="forgeProperties" sha="174f2523" -->
   <!--@exalt Recipe id="Ghostly Prism Shiny" type="0xa20d" from="forgeProperties" sha="1cb00fb5" -->
   <!--@exalt Recipe id="Big Berdtha" type="0xbc0c" from="forgeProperties" sha="3b2e51eb" -->
+  <!--@exalt Recipe id="Big Berdtha Shiny" type="0x2b21" from="forgeProperties" sha="042f87ed" -->
   <!--@exalt Recipe id="Pirate King's Cutlass" type="0x0cdb" from="forgeProperties" sha="aac8cc51" -->
+  <!--@exalt Recipe id="Pirate King's Cutlass Not Gold" type="0x4d2c" from="forgeProperties" sha="ae94cfe7" -->
   <!--@exalt Recipe id="Pirate King's Cutlass Shiny" type="0x07ea" from="forgeProperties" sha="19a034fc" -->
   <!--@exalt Recipe id="Resurrected Warrior's Armor" type="0x0c6e" from="forgeProperties" sha="800e57b3" -->
   <!--@exalt Recipe id="Resurrected Warrior's Armor Shiny" type="0x04fb" from="forgeProperties" sha="03d7250c" -->
@@ -1048,18 +1054,22 @@
   <!--@exalt Recipe id="3DruidST2" type="0xbec0" from="forgeProperties" sha="c0e49f87" -->
   <!--@exalt Recipe id="3DruidST3" type="0xbec1" from="forgeProperties" sha="aed9a570" -->
   <!--@exalt Recipe id="Titan's Heart" type="0xe07f" from="forgeProperties" sha="727f2a9c" -->
+  <!--@exalt Recipe id="Titan's Heart Shiny" type="0x2b20" from="forgeProperties" sha="de6fb3d5" -->
   <!--@exalt Recipe id="Kaiju Skull" type="0xbc01" from="forgeProperties" sha="30820ed7" -->
   <!--@exalt Recipe id="Barnacle Shell" type="0xbc0f" from="forgeProperties" sha="28002bed" -->
   <!--@exalt Recipe id="Rift Rippers" type="0xbb69" from="forgeProperties" sha="526e9532" -->
   <!--@exalt Recipe id="Rectangular Prism" type="0xbb4b" from="forgeProperties" sha="e070af2c" -->
+  <!--@exalt Recipe id="Rectangular Prism Shiny" type="0x2b35" from="forgeProperties" sha="5e4a26c2" -->
   <!--@exalt Recipe id="Babel Blocks" type="0xbb83" from="forgeProperties" sha="8864372d" -->
   <!--@exalt Recipe id="Obsidian Lyre" type="0xbb7e" from="forgeProperties" sha="1eef6f32" -->
+  <!--@exalt Recipe id="Obsidian Lyre Shiny" type="0x2b24" from="forgeProperties" sha="1e19f1b9" -->
   <!--@exalt Recipe id="Skeletal Sigilpede" type="0xbc10" from="forgeProperties" sha="e3c03c54" -->
   <!--@exalt Recipe id="Scary Stories" type="0xbc0e" from="forgeProperties" sha="3aa1b412" -->
   <!--@exalt Recipe id="Wrathful Conduit" type="0xbc0b" from="forgeProperties" sha="abfccc24" -->
   <!--@exalt Recipe id="Ravenous Wand" type="0xbb23" from="forgeProperties" sha="119fd63b" -->
   <!--@exalt Recipe id="General's Arsenal" type="0xbbd1" from="forgeProperties" sha="9c1c7622" -->
   <!--@exalt Recipe id="Cold Front" type="0xbb53" from="forgeProperties" sha="911357e3" -->
+  <!--@exalt Recipe id="Cold Front Shiny" type="0x2b26" from="forgeProperties" sha="5e1170f3" -->
   <!--@exalt Recipe id="Shifting Shroud" type="0xbb7f" from="forgeProperties" sha="10642c3d" -->
   <!--@exalt Recipe id="Shifting Shroud Shiny" type="0x1a01" from="forgeProperties" sha="b8608928" -->
   <!--@exalt Recipe id="Sandstone Seal" type="0x25bc" from="forgeProperties" sha="50591166" -->
@@ -2134,5 +2144,8 @@
   <!--@exalt Recipe id="Sweettreats Wand" type="0xf91e" from="forgeProperties" sha="4aa36803" -->
   <!--@exalt Recipe id="Sweettreats Katana" type="0xf91f" from="forgeProperties" sha="3abc10cd" -->
   <!--@exalt Recipe id="Sweettreats Ring" type="0xf92e" from="forgeProperties" sha="2ec34e5c" -->
+  <!--@exalt Recipe id="Wormface" type="0x8eec" from="forgeProperties" sha="7a6e7354" -->
+  <!--@exalt Recipe id="Wormtooth Saw" type="0x8eed" from="forgeProperties" sha="781a4143" -->
+  <!--@exalt Recipe id="Mimic Crystal" type="0x8f10" from="forgeProperties" sha="8a9d5210" -->
 </Forge>
-<!-- Last modified by raymond at 3:31 PM EST December 19th, 2026 -->
+<!-- Last modified by raymond at 7:45 AM EST December 27th, 2026 -->

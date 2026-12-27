@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using db;
+using ExaltedSanctum.Protocol;
 using wServer.realm.worlds;
 
 namespace wServer.realm.entities
@@ -9,7 +10,8 @@ namespace wServer.realm.entities
     {
         private static Random rand => wServer.logic.Behavior.Random;
 
-        private const float Trail = 0.8f, MaxSpeed = 15f, MinSpeed = 2f, CatchUp = 5f, JumpDistance = 15f;
+        private const float SetOff = 2.5f, Rest = 0.8f, SharePerTick = 0.481f, RunDistance = 16.5f, FarJump = 35f;
+        private const int LostNearMs = 2000, LostFarMs = 4600;
         private const float WanderSpeed = 1.5f, WanderRange = 3f;
 
         public PetRecord Record { get; private set; }
@@ -17,6 +19,8 @@ namespace wServer.realm.entities
 
         private float homeX, homeY, goalX, goalY;
         private int restMs;
+        private bool running;
+        private int lostMs;
 
         public Pet(RealmManager manager, PetRecord record, Player following)
             : base(manager, (ushort)record.Type)
@@ -84,15 +88,20 @@ namespace wServer.realm.entities
             var p = Following;
             if (p.Owner != Owner) return false;
             float dx = p.X - X, dy = p.Y - Y, d = (float)Math.Sqrt(dx * dx + dy * dy);
-            if (d > JumpDistance)
+            if (d > RunDistance)
             {
+                running = false;
+                if (lostMs <= 0) lostMs = d > FarJump ? LostFarMs : LostNearMs;
+                if ((lostMs -= (int)Math.Round(dt * 1000)) > 0) return false;
+                lostMs = 0;
                 MoveTo(p.X, p.Y);
                 return true;
             }
-            if (d <= Trail) return false;
-            float speed = Math.Max(MinSpeed, Math.Min(MaxSpeed, d * CatchUp));
-            float step = Math.Min(d - Trail, speed * dt);
-            MoveTo(X + dx / d * step, Y + dy / d * step);
+            lostMs = 0;
+            running = d >= (running ? Rest : SetOff);
+            if (!running) return false;
+            float share = 1f - (float)Math.Pow(1f - SharePerTick, dt * 1000 / PetRules.ExaltTickMs);
+            MoveTo(X + dx * share, Y + dy * share);
             return true;
         }
 
@@ -132,4 +141,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

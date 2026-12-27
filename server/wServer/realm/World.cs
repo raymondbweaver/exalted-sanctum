@@ -57,6 +57,7 @@ namespace wServer.realm
             Players = new ConcurrentDictionary<int, Player>();
             Enemies = new ConcurrentDictionary<int, Enemy>();
             Quests = new ConcurrentDictionary<int, Enemy>();
+            BarBosses = new ConcurrentDictionary<int, Enemy>();
             Pets = new ConcurrentDictionary<int, Entity>();
             Projectiles = new ConcurrentDictionary<long, Projectile>();
             StaticObjects = new ConcurrentDictionary<int, StaticObject>();
@@ -66,7 +67,7 @@ namespace wServer.realm
             AllowNexus = true;
             AllowAbilityTeleport = true;
             ShowDisplays = true;
-            SetMusic("Menu");
+            SetMusic("Overworld");
         }
 
         public bool IsLimbo { get; protected set; }
@@ -76,6 +77,10 @@ namespace wServer.realm
         [ThreadStatic] internal static Player Opener;
 
         public virtual bool TakesModifiers { get { return !IsPrivate && !IsLimbo; } }
+
+        internal virtual bool Advanced { get { return false; } }
+
+        internal virtual void ChangeLoot(System.Collections.Generic.IList<wServer.logic.loot.LootDef> rows) { }
 
         protected virtual bool TakesPromotedMap { get { return true; } }
 
@@ -151,6 +156,8 @@ namespace wServer.realm
 
         public Wmap Map { get; private set; }
         public ConcurrentDictionary<int, Enemy> Quests { get; private set; }
+
+        public ConcurrentDictionary<int, Enemy> BarBosses { get; private set; }
 
         public bool disposable { get; private set; }
         public int RemovalMS { get; private set; }
@@ -293,6 +300,24 @@ namespace wServer.realm
         private readonly List<Entity> seenEverywhere = new List<Entity>();
         public List<Entity> SeenEverywhere { get { return seenEverywhere; } }
 
+        private const float FarThinkReach = 80;
+        private static readonly HashSet<string> farThinkerIds = new HashSet<string>
+        {
+            "Towering Perfection", "Tower Top", "Tower Bottom", "Tower Red Cube", "Tower Yellow Cube", "Tower Green Cube", "Tower Blue Cube", "Tower Pattern",
+            "AI Alien UFO", "AI Alien UFO Laser Spawner", "AI Alien UFO Bomb"
+        };
+        private readonly ConcurrentDictionary<int, Entity> farThinkers = new ConcurrentDictionary<int, Entity>();
+
+        private bool PlayerWithinFarReach(Entity e)
+        {
+            foreach (var p in Players)
+            {
+                float dx = p.Value.X - e.X, dy = p.Value.Y - e.Y;
+                if (dx * dx + dy * dy < FarThinkReach * FarThinkReach) return true;
+            }
+            return false;
+        }
+
         internal virtual bool SeenPastFloorFill(Entity entity) { return false; }
 
         public virtual int EnterWorld(Entity entity)
@@ -324,8 +349,11 @@ namespace wServer.realm
                 if (Enemies.TryAdd(entity.Id, entity as Enemy) && Oryx.IsHeroOfOryx(entity.ObjectDesc)) Interlocked.Increment(ref heroesOfOryx);
                 EnemiesCollision.Insert(entity);
                 BlockSight(entity, 1);
+                if (farThinkerIds.Contains(entity.ObjectDesc.ObjectId)) farThinkers.TryAdd(entity.Id, entity);
                 if (entity.ObjectDesc.Quest)
                     Quests.TryAdd(entity.Id, entity as Enemy);
+                if (entity.ObjectDesc.HealthBarBoss)
+                    BarBosses.TryAdd(entity.Id, entity as Enemy);
                 if (seenEverywhereIds.Contains(entity.ObjectDesc.ObjectId)) seenEverywhere.Add(entity);
                 else if (entity.ObjectDesc.Encounter && EventBossesOnMinimap)
                 {
@@ -356,6 +384,7 @@ namespace wServer.realm
                 else
                     EnemiesCollision.Insert(entity);
             }
+            RevealTreasure(entity);
             return entity.Id;
         }
 
@@ -370,7 +399,11 @@ namespace wServer.realm
         public virtual void LeaveWorld(Entity entity)
         {
             if (entity == null) return;
+            (entity as Enemy)?.FireBeforeLeaving();
             seenEverywhere.Remove(entity);
+            Entity farGone;
+            if (entity is Enemy) farThinkers.TryRemove(entity.Id, out farGone);
+            HideTreasure(entity);
 
             if (entity is Player)
             {
@@ -400,6 +433,8 @@ namespace wServer.realm
                 EnemiesCollision.Remove(entity);
                 if (entity.ObjectDesc.Quest)
                     Quests.TryRemove(entity.Id, out dummy);
+                if (entity.ObjectDesc.HealthBarBoss)
+                    BarBosses.TryRemove(entity.Id, out dummy);
             }
             else if (entity is Projectile)
             {
@@ -436,6 +471,7 @@ namespace wServer.realm
             Enemies.Clear();
             heroesOfOryx = 0;
             Quests.Clear();
+            BarBosses.Clear();
             Pets.Clear();
             Projectiles.Clear();
             Entity.ForgetRetiredShots(this);
@@ -650,7 +686,7 @@ namespace wServer.realm
                             viewReach.Add(new CollisionMap<Entity>.ViewReach { X = i.Value.X, Y = i.Value.Y, R = i.Value.ViewRadius });
                     }
                 foreach (var i in Pets)
-                    if (i.Value is Pet) TickEntity(i.Value, time);
+                    if (i.Value is Pet && !Unborn(i.Value)) TickEntity(i.Value, time);
                 long t1 = System.Diagnostics.Stopwatch.GetTimestamp();
                 PerfPlayersMs += (t1 - t0);
                 lastPlayers = t1 - t0;
@@ -692,6 +728,15 @@ namespace wServer.realm
                         long qd = System.Diagnostics.Stopwatch.GetTimestamp() - q1;
                         PerfByType(e, qd);
                         NoteTop(e, qd);
+                        lastTicked++;
+                        TickedEntities++;
+                    }
+                    foreach (var i in farThinkers)
+                    {
+                        var e = i.Value;
+                        if (((e.Id + time.tickCount) & 1) != 0 || e.Owner != this || Unborn(e)) continue;
+                        if (activeInner.Contains(e) || activeOuter.Contains(e) || !PlayerWithinFarReach(e)) continue;
+                        TickEntity(e, slow);
                         lastTicked++;
                         TickedEntities++;
                     }
@@ -813,4 +858,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

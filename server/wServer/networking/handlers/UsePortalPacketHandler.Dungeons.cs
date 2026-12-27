@@ -49,13 +49,16 @@ namespace wServer.networking.handlers
             0x4fdf,
             0x65de, 0x6610, 0x660f, 0x65db, 0x52a, 0x52c, 0x52b, 0x529, 0xcb87, 0xcb88, 0x771, 0x2fb, 0x40e,
             0xc268,
+            0xcad2,
             0xabd2,
             0x4550,
             0xc500,
             0xc119,
+            0x7096,
             0xb217,
             0x074b,
             0x0730,
+            0x2001,
             0x2291,
             0x9cfd,
             0x7fb8,
@@ -77,7 +80,9 @@ namespace wServer.networking.handlers
         };
 
         internal static readonly HashSet<ushort> WinterOnly = new HashSet<ushort> { 0x3cce };
+#pragma warning disable CS0649
         internal static string WinterSetting;
+#pragma warning restore CS0649
 
         internal static string SeasonRefusal(ushort portal, wServer.realm.RealmManager manager)
         {
@@ -92,4 +97,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

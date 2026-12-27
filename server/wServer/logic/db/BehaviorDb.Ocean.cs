@@ -67,7 +67,7 @@ namespace wServer.logic
         .Init("Deep Sea Beast",
                 new State(
                     new ArenaDeepSeaBeast(),
-                    new HeroicHealthScale(MinionShare),
+                    new MinionHealthScale(),
                     new Prioritize(new StayCloseToSpawn(TrenchTps(3.25), 6), new Follow(TrenchTps(3.25), 8, 1)),
                     new Shoot(5, 1, projectileIndex: 0, coolDown: 800),
                     new Shoot(5, 1, projectileIndex: 1, coolDown: 800),
@@ -131,7 +131,7 @@ namespace wServer.logic
             {
                 new ItemLoot("Health Potion", 0.15),
                 new ItemLoot("Magic Potion", 0.15),
-                new Threshold(0.1,
+                new Threshold(0.01,
                     new TierLoot(9, ItemType.Weapon, 0.05),
                     new TierLoot(9, ItemType.Armor, 0.05),
                     new TierLoot(4, ItemType.Ability, 0.03),
@@ -146,4 +146,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

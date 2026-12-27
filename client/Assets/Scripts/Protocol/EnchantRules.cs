@@ -98,6 +98,12 @@ namespace ExaltedSanctum.Protocol
         public string Id = "";
         public int Dust, Min, Max;
         public float Threshold, Prob = 1f, SeasonalBonus;
+        public float MinLevel, MaxLevel;
+
+        public bool ForLevel(int thousandths)
+        {
+            return (MinLevel <= 0 || thousandths >= (int)Math.Round(MinLevel * 1000)) && (MaxLevel <= 0 || thousandths <= (int)Math.Round(MaxLevel * 1000));
+        }
     }
 
     public sealed class EnchantArtifactDef
@@ -278,7 +284,9 @@ namespace ExaltedSanctum.Protocol
                         Max = EnchantRules.Int((string)e.Attribute("dustMax"), 0),
                         Threshold = EnchantRules.Float((string)e.Attribute("threshold"), 0f),
                         Prob = EnchantRules.Float((string)e.Attribute("prob"), 1f),
-                        SeasonalBonus = EnchantRules.Float((string)e.Attribute("seasonalBonus"), 0f)
+                        SeasonalBonus = EnchantRules.Float((string)e.Attribute("seasonalBonus"), 0f),
+                        MinLevel = EnchantRules.Float((string)e.Attribute("minLevel"), 0f),
+                        MaxLevel = EnchantRules.Float((string)e.Attribute("maxLevel"), 0f)
                     };
                     if (s.Id.Length == 0) continue;
                     List<SoulboundDustDef> kinds;
@@ -491,7 +499,7 @@ namespace ExaltedSanctum.Protocol
             if (e.Tag == null) return null;
             var t = new XElement(e.Tag);
             foreach (var a in t.Attributes())
-                if (a.Value.Contains(","))
+                if (a.Name.LocalName != "statModScaleProjs" && a.Value.Contains(","))
                 {
                     var w = Words(a.Value);
                     a.Value = w.Length == 0 ? "" : w[Math.Max(0, Math.Min(w.Length - 1, level - 1))];
@@ -653,4 +661,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

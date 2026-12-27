@@ -96,7 +96,9 @@ namespace wServer.logic
                     new ItemLoot("Frosted Great Staff", 0.0005),
                     new ItemLoot("Frosted Great Bow", 0.0005),
                     new ItemLoot("Frosted Great Club", 0.0005),
-                    new ItemLoot("Frosted Great Katana", 0.0005))
+                    new ItemLoot("Frosted Great Katana", 0.0005),
+                    new ItemLoot("Jotunn Wand", 0.0005),
+                    new ItemLoot("Jotunn Dagger", 0.0005))
             )
             .Init("New Frosted Howler",
                 new State(
@@ -215,4 +217,4 @@ namespace wServer.logic
             .AddLoot("Big Barnacle", new PortalDrop("Cnidarian Reef Portal", 1));
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

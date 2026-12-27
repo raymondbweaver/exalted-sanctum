@@ -110,7 +110,7 @@ namespace wServer.logic.behaviors
             var enemy = host as Enemy;
             if (enemy == null || host.Owner == null) return;
             host.StateStorage[Key] = true;
-            int players = Math.Max(1, host.Owner.Players.Count);
+            int players = PartyHealth.PlayersIn(host.Owner);
             if (state != null && (int)state == players) return;
             state = players;
             Scale(enemy, share, players);
@@ -175,4 +175,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

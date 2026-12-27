@@ -149,6 +149,7 @@ namespace wServer.realm.entities
                 int n;
                 double extra = table.ExtraChance(stat, boss.ObjectDesc.ObjectId);
                 int count = extra > 0 && exaltRandom.NextDouble() < extra ? 2 : 1;
+                if (Owner != null && Owner.Advanced) count = exaltRandom.NextDouble() < 0.66 ? 3 : 2;
                 exaltations.Bosses[stat].TryGetValue(boss.ObjectDesc.ObjectId, out n);
                 exaltations.Bosses[stat][boss.ObjectDesc.ObjectId] = n + count;
                 exaltations.Completions[stat] += count;
@@ -238,4 +239,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

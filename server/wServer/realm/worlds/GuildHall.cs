@@ -25,7 +25,6 @@ namespace wServer.realm.worlds
             Name = GuildLevel == 1 ? "Guild Hall" : "Guild Hall " + GuildLevel;
             Background = 0;
             Difficulty = 0;
-            SetMusic("Guild Hall");
             AllowTeleport = true;
             SetRemovalMS(60 * 1000);
             SightRadius = ExtendedSightRadius;
@@ -37,4 +36,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

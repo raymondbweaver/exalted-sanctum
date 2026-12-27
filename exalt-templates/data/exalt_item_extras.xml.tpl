@@ -2184,6 +2184,12 @@
   <!--@exalt ItemExtra id="Mechanical Raptor ST Shard  x13" type="0x2b0e" from="token" sha="cf2df447" -->
   <!--@exalt ItemExtra id="Mechanical Raptor ST Shard  x14" type="0x2b0f" from="token" sha="11f57a31" -->
   <!--@exalt ItemExtra id="Mechanical Raptor ST Shard  x15" type="0x2b10" from="token" sha="312ef1b5" -->
+  <!--@exalt ItemExtra id="Titan's Heart Shiny" type="0x2b20" from="forgeProperties" sha="46993ccc" -->
+  <!--@exalt ItemExtra id="Big Berdtha Shiny" type="0x2b21" from="forgeProperties" sha="d5a5bf65" -->
+  <!--@exalt ItemExtra id="Obsidian Lyre Shiny" type="0x2b24" from="forgeProperties" sha="13e5da90" -->
+  <!--@exalt ItemExtra id="Cold Front Shiny" type="0x2b26" from="forgeProperties" sha="d8673c85" -->
+  <!--@exalt ItemExtra id="Tezutsu Hanabi Shiny" type="0x2b28" from="forgeProperties" sha="b2998aa4" -->
+  <!--@exalt ItemExtra id="Rectangular Prism Shiny" type="0x2b35" from="forgeProperties" sha="5a7c1267" -->
   <!--@exalt ItemExtra id="Crystal of Fortune x1" type="0x2f04" from="token" sha="9c0befaf" -->
   <!--@exalt ItemExtra id="Crystal of Fortune x2" type="0x2f05" from="token" sha="a8e0cb2f" -->
   <!--@exalt ItemExtra id="Crystal of Fortune x3" type="0x2f06" from="token" sha="1f543ea0" -->
@@ -2988,6 +2994,11 @@
   <!--@exalt ItemExtra id="Walking Grave Pet Stone" type="0x4cc6" from="pets" sha="2b934798" -->
   <!--@exalt ItemExtra id="Gladiator Skin" type="0x4cc8" from="equipSkins" sha="23b58705" -->
   <!--@exalt ItemExtra id="Haunted Robe Skin" type="0x4cca" from="equipSkins" sha="4c4a609a" -->
+  <!--@exalt ItemExtra id="Damnation Gold" type="0x4d26" from="forgeProperties" sha="51bfb0d1" -->
+  <!--@exalt ItemExtra id="Ritual Robe Gold" type="0x4d27" from="forgeProperties" sha="e8487172" -->
+  <!--@exalt ItemExtra id="Pirate King's Cutlass Not Gold" type="0x4d2c" from="forgeProperties" sha="a05c878c" -->
+  <!--@exalt ItemExtra id="tD Cloak Gold" type="0x4d2d" from="forgeProperties" sha="ccbc9d35" -->
+  <!--@exalt ItemExtra id="Pirate King's Cutlass Gold" type="0x4d30" from="forgeProperties" sha="4c9e3c33" -->
   <!--@exalt ItemExtra id="Wavecrest Concertina" type="0x4dec" from="forgeProperties" sha="dd15e6af" -->
   <!--@exalt ItemExtra id="Snake Charmer Pungi" type="0x4dee" from="forgeProperties" sha="2e505470" -->
   <!--@exalt ItemExtra id="Pharaoh's Requiem" type="0x4def" from="forgeProperties" sha="b2620277" -->
@@ -4306,8 +4317,11 @@
   <!--@exalt ItemExtra id="Short Test Sword" type="0x8d8f" from="equip_lo" sha="95e5cf1a" -->
   <!--@exalt ItemExtra id="Warding Fungi" type="0x8eea" from="equip" sha="ba4f685d" -->
   <!--@exalt ItemExtra id="Frenzy Shroom" type="0x8eeb" from="equip" sha="3a2102ec" -->
+  <!--@exalt ItemExtra id="Wormface" type="0x8eec" from="forgeProperties" sha="594a5d51" -->
+  <!--@exalt ItemExtra id="Wormtooth Saw" type="0x8eed" from="forgeProperties" sha="6c9c1204" -->
   <!--@exalt ItemExtra id="Sporous Toadstool" type="0x8eee" from="equip" sha="f2e1cba6" -->
   <!--@exalt ItemExtra id="Grove Keeper Druid Skin" type="0x8ef3" from="equipSkins" sha="e4b790dc" -->
+  <!--@exalt ItemExtra id="Mimic Crystal" type="0x8f10" from="equip_design" sha="206ece77" -->
   <!--@exalt ItemExtra id="InterregnumLore_1" type="0x924f" from="equip" sha="81570203" -->
   <!--@exalt ItemExtra id="InterregnumLore_2" type="0x9250" from="equip" sha="d4129371" -->
   <!--@exalt ItemExtra id="InterregnumLore_3" type="0x9251" from="equip" sha="83df90ec" -->
@@ -4587,6 +4601,10 @@
   <!--@exalt ItemExtra id="Decades Chronicle" type="0x96c2" from="forgeProperties" sha="e3520c39" -->
   <!--@exalt ItemExtra id="Ferryman's Scythe" type="0x981f" from="equip" sha="8e16d9ab" -->
   <!--@exalt ItemExtra id="Ferryman's Scythe 2" type="0x9820" from="equip" sha="91cdb0c6" -->
+  <!--@exalt ItemExtra id="Jotunn Wand" type="0x9b78" from="equip" sha="c9aa60a0" -->
+  <!--@exalt ItemExtra id="Jotunn Dagger" type="0x9b82" from="equip" sha="3aa10c83" -->
+  <!--@exalt ItemExtra id="Ice Sculptor's Chisel" type="0x9b93" from="equip" sha="e3dcc736" -->
+  <!--@exalt ItemExtra id="Ice Sculptor's Pick" type="0x9ba7" from="equip" sha="7bd40131" -->
   <!--@exalt ItemExtra id="Carotene Knight Skin" type="0x9d7d" from="equipSkins" sha="54477e83" -->
   <!--@exalt ItemExtra id="Basket Bunny Summoner Skin" type="0x9d7f" from="equipSkins" sha="60a4b1f6" -->
   <!--@exalt ItemExtra id="Ember Golem Samurai Skin" type="0x9d81" from="equipSkins" sha="11d4a35f" -->
@@ -4701,6 +4719,7 @@
   <!--@exalt ItemExtra id="Ocean Trench Gravestone Unlocker 10" type="0x9e64" from="equipGravestones" sha="3153faf8" -->
   <!--@exalt ItemExtra id="Ocean Trench Gravestone Unlocker 11" type="0x9e65" from="equipGravestones" sha="fc9e0787" -->
   <!--@exalt ItemExtra id="Last Breath Thessal Skin" type="0x9e72" from="equipSkins" sha="737a8a7a" -->
+  <!--@exalt ItemExtra id="Mini Frozen Golem Wizard Skin" type="0x9e74" from="equipSkins" sha="d522f07c" -->
   <!--@exalt ItemExtra id="Lovely Heart Summoner Skin" type="0x9f4c" from="equipSkins" sha="53715bb7" -->
   <!--@exalt ItemExtra id="Lilac Pocket Pixie Pet Stone" type="0x9f4f" from="pets" sha="d6828f97" -->
   <!--@exalt ItemExtra id="Bluebell Pocket Pixie Pet Stone" type="0x9f52" from="pets" sha="256bc2c3" -->
@@ -6212,6 +6231,11 @@
   <!--@exalt ItemExtra id="HDruidST3" type="0xf98f" from="forgeProperties" sha="7e688f9d" -->
   <!--@exalt ItemExtra id="Sweettreats Sword" type="0xf99c" from="forgeProperties" sha="afb58602" -->
   <!--@exalt ItemExtra id="Sweettreats Dagger" type="0xf99e" from="forgeProperties" sha="c7c424a5" -->
+  <!--@exalt ItemExtra id="WWizardST0" type="0xf9a7" from="forgeProperties" sha="21050526" -->
+  <!--@exalt ItemExtra id="WWizardST1" type="0xf9a8" from="forgeProperties" sha="38e9920a" -->
+  <!--@exalt ItemExtra id="WWizardST2" type="0xf9aa" from="forgeProperties" sha="40cae765" -->
+  <!--@exalt ItemExtra id="WWizardST3" type="0xf9ab" from="forgeProperties" sha="e6b25cfc" -->
+  <!--@exalt ItemExtra id="Desert Wind Druid Skin" type="0xfd60" from="equipSkins" sha="858b919f" -->
   <!--@exalt ItemExtra id="Frost Vial Assassin Skin" type="0xfd8c" from="equipSkins" sha="aff873a4" -->
   <!--@exalt ItemExtra id="Winter Bell Necromancer Skin" type="0xfd8e" from="equipSkins" sha="db0ec794" -->
   <!--@exalt ItemExtra id="Comfy Beach Snake Emote" type="0xfda5" from="emotes" sha="cc1e239e" -->
@@ -6365,4 +6389,4 @@
   <!--@exalt ItemExtra id="Tome of Purification Shiny" type="0xffee" from="forgeProperties" sha="969c3dce" -->
   <!--@exalt ItemExtra id="Kendo Stick Shiny" type="0xfffb" from="equip" sha="5d6660b1" -->
 </ItemExtras>
-<!-- Last modified by raymond at 7:52 PM EST December 23rd, 2026 -->
+<!-- Last modified by raymond at 7:45 AM EST December 27th, 2026 -->

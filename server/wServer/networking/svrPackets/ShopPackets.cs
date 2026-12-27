@@ -9,6 +9,7 @@ namespace wServer.networking.cliPackets
         public string Offer { get; set; }
         public int Quantity { get; set; }
         public bool ToGiftChest { get; set; }
+        public string Recipient { get; set; }
 
         public override PacketID ID
         {
@@ -26,6 +27,7 @@ namespace wServer.networking.cliPackets
             Offer = rdr.ReadUTF();
             Quantity = rdr.ReadByte();
             ToGiftChest = rdr.ReadBoolean();
+            Recipient = rdr.ReadUTF();
         }
 
         protected override void Write(NWriter wtr)
@@ -34,6 +36,7 @@ namespace wServer.networking.cliPackets
             wtr.WriteUTF(Offer ?? "");
             wtr.Write((byte)Quantity);
             wtr.Write(ToGiftChest);
+            wtr.WriteUTF(Recipient ?? "");
         }
     }
 }
@@ -121,4 +124,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

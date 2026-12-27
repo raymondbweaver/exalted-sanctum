@@ -542,7 +542,11 @@ namespace wServer.logic
                     new SpawnOnDeath("Lost Halls Portal", 1),
                     new State("Arrive",
                         new SpawnAt("LH Spectral Sentry E", 9, 0),
-                        new TimedTransition(200, "Asleep")
+                        new TimedTransition(5250, "Opening shield")
+                        ),
+                    new State("Opening shield",
+                        new ConditionalEffect(ConditionEffectIndex.Invulnerable),
+                        new TimedTransition(5000, "Asleep")
                         ),
                     new State("Asleep",
                         new PlayerWithinTransition(12, "Band1")
@@ -578,4 +582,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

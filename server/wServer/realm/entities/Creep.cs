@@ -93,6 +93,7 @@ namespace wServer.realm.entities
         public ProjectileDesc Shot { get { return shot; } }
         public float Cost { get; set; }
         public bool LifeGiven { get; set; }
+        public bool Kept { get; set; }
         public bool HasOwnAttack { get; set; }
         internal readonly long BornTick;
         public int MaxHealth { get; private set; }
@@ -502,4 +503,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026

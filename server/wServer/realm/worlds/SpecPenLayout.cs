@@ -12,12 +12,13 @@ namespace wServer.realm.worlds
         internal static readonly int[] InnerX = { 374, 412 }, InnerY = { 196, 234, 272 };
         internal const int InnerSize = 33, Slots = 6;
         internal const int X0 = 340, Y0 = 155, X1 = 485, Y1 = 341;
-        private const int TopX0 = 371, TopX1 = 410, TopY0 = 158, TopY1 = 195, TopShift = 38;
-        internal static readonly int[] TopArena = { 416, 164, 440, 188 }, SideArena = { 452, 200, 476, 224 };
+        private const int TopX0 = 371, TopY0 = 158, TopY1 = 195, Pitch = 38;
+        internal static readonly string[] BossSlots = { "top390", "top428", "side212", "side250", "side288" };
+        internal const int RunOneSlot = 1, RunTwoSlot = 2, FirstSide = 2;
         internal const float ArriveX = 357.5f, ArriveY = 250.5f;
 
         public int Seed;
-        public bool BossSide;
+        public int BossSlot = RunOneSlot;
         public int[] Inner = Enumerable.Range(0, Slots).ToArray();
         public int Tries = 1;
 
@@ -25,7 +26,7 @@ namespace wServer.realm.worlds
 
         internal static SpecPenLayout SecondRun()
         {
-            var l = new SpecPenLayout { BossSide = true };
+            var l = new SpecPenLayout { BossSlot = RunTwoSlot };
             l.Inner[2] = 4;
             l.Inner[3] = 0;
             var rest = new Queue<int>(new[] { 1, 2, 3, 5 });
@@ -33,13 +34,13 @@ namespace wServer.realm.worlds
             return l;
         }
 
-        internal static SpecPenLayout Roll(int seed, bool? side = null)
+        internal static SpecPenLayout Roll(int seed, int? slot = null)
         {
 #pragma warning disable S2245
             var r = new Random(seed);
 #pragma warning restore S2245
-            var l = new SpecPenLayout { Seed = seed, BossSide = r.Next(2) == 1 };
-            if (side.HasValue) l.BossSide = side.Value;
+            var l = new SpecPenLayout { Seed = seed, BossSlot = r.Next(BossSlots.Length) };
+            if (slot.HasValue) l.BossSlot = slot.Value;
             for (int i = Slots - 1; i > 0; i--)
             {
                 int j = r.Next(i + 1);
@@ -48,15 +49,27 @@ namespace wServer.realm.worlds
             return l;
         }
 
-        internal bool Allowed => Inner != null && Inner.Length == Slots && Inner.OrderBy(i => i).SequenceEqual(Enumerable.Range(0, Slots));
+        internal bool Allowed => BossSlot >= 0 && BossSlot < BossSlots.Length && Inner != null && Inner.Length == Slots &&
+            Inner.OrderBy(i => i).SequenceEqual(Enumerable.Range(0, Slots));
 
-        public override string ToString() => "seed=" + Seed + " boss=" + (BossSide ? "side" : "top") + " rooms=" + string.Join(",", Inner) + " tries=" + Tries;
+        internal string BossName => BossSlots[BossSlot];
 
-        internal float BossX => BossSide ? 464.5f : 428.5f;
-        internal float BossY => BossSide ? 212.5f : 176.5f;
-        internal float ReturnX => BossSide ? 464.0f : 428.0f;
-        internal float DoorX => BossSide ? 443.5f : 428.5f;
-        internal float DoorY => BossSide ? 212.5f : 197.5f;
+        internal static int? SlotNamed(string name)
+        {
+            int i = name == "top" ? RunOneSlot : name == "side" ? RunTwoSlot : Array.IndexOf(BossSlots, name);
+            return i < 0 ? (int?)null : i;
+        }
+
+        public override string ToString() => "seed=" + Seed + " boss=" + BossName + " rooms=" + string.Join(",", Inner) + " tries=" + Tries;
+
+        private bool OnSide => BossSlot >= FirstSide;
+        private int ShiftX => OnSide ? 0 : (BossSlot - RunOneSlot) * Pitch;
+        private int ShiftY => OnSide ? (BossSlot - RunTwoSlot) * Pitch : 0;
+        internal float BossX => (OnSide ? 464.5f : 428.5f) + ShiftX;
+        internal float BossY => (OnSide ? 212.5f : 176.5f) + ShiftY;
+        internal float ReturnX => (OnSide ? 464.0f : 428.0f) + ShiftX;
+        internal float DoorX => (OnSide ? 443.5f : 428.5f) + ShiftX;
+        internal float DoorY => (OnSide ? 212.5f : 197.5f) + ShiftY;
 
         private static int SlotOf(float x, float y)
         {
@@ -70,9 +83,11 @@ namespace wServer.realm.worlds
 
         private static bool In(float x, float y, int x0, int y0, int x1, int y1) => x >= x0 && x < x1 && y >= y0 && y < y1;
 
-        private static bool InSide(float x, float y) =>
-            In(x, y, SpectralPenitentiaryRooms.SideX, SpectralPenitentiaryRooms.SideY,
-               SpectralPenitentiaryRooms.SideX + SpectralPenitentiaryRooms.SideW, SpectralPenitentiaryRooms.SideY + SpectralPenitentiaryRooms.SideH);
+        private bool InSide(float x, float y) =>
+            In(x, y, SpectralPenitentiaryRooms.SideX, SpectralPenitentiaryRooms.SideY + ShiftY,
+               SpectralPenitentiaryRooms.SideX + SpectralPenitentiaryRooms.SideW, SpectralPenitentiaryRooms.SideY + ShiftY + SpectralPenitentiaryRooms.SideH);
+
+        private static bool InTop(float x, float y, int slot) => In(x, y, TopX0 + slot * Pitch, TopY0, TopX0 + (slot + 1) * Pitch, TopY1);
 
         internal IEnumerable<KeyValuePair<float, float>> Places(string name, float x, float y)
         {
@@ -84,10 +99,14 @@ namespace wServer.realm.worlds
                 yield return new KeyValuePair<float, float>(x + InnerX[t % 2] - InnerX[s % 2], y + InnerY[t / 2] - InnerY[s / 2]);
                 yield break;
             }
-            if (BossSide && InSide(x, y)) yield break;
-            if (BossSide && In(x, y, TopX0 + TopShift, TopY0, TopX1 + TopShift, TopY1)) yield break;
+            if (BossSlot == 0 && (InTop(x, y, 0) || InTop(x, y, 1)))
+            {
+                yield return new KeyValuePair<float, float>(x + (InTop(x, y, 0) ? Pitch : -Pitch), y);
+                yield break;
+            }
+            if (OnSide && (InSide(x, y) || InTop(x, y, 1))) yield break;
             yield return new KeyValuePair<float, float>(x, y);
-            if (BossSide && In(x, y, TopX0, TopY0, TopX1, TopY1)) yield return new KeyValuePair<float, float>(x + TopShift, y);
+            if (OnSide && InTop(x, y, 0)) yield return new KeyValuePair<float, float>(x + Pitch, y);
         }
 
         internal SpectralPenitentiary.Spot[] Spots(SpectralPenitentiary.Spot[] captured)
@@ -95,7 +114,7 @@ namespace wServer.realm.worlds
             var list = new List<SpectralPenitentiary.Spot>();
             foreach (var s in captured)
                 foreach (var p in Places(s.Name, s.X, s.Y)) list.Add(new SpectralPenitentiary.Spot(s.Name, p.Key, p.Value));
-            if (BossSide) list.Add(new SpectralPenitentiary.Spot("SpecPen Hard Minimap Dot", 462.5f, 212.5f));
+            if (OnSide) list.Add(new SpectralPenitentiary.Spot("SpecPen Hard Minimap Dot", 462.5f, 212.5f + ShiftY));
             return list.ToArray();
         }
 
@@ -132,9 +151,14 @@ namespace wServer.realm.worlds
                     for (int dx = 0; dx < InnerSize; dx++)
                         g[InnerX[t % 2] + dx, InnerY[t / 2] + dy] = captured[InnerX[s % 2] + dx, InnerY[s / 2] + dy];
             }
-            if (!BossSide) return g;
+            if (BossSlot == RunOneSlot) return g;
             for (int y = TopY0; y < TopY1; y++)
-                for (int x = TopX0; x < TopX1; x++) g[x + TopShift, y] = captured[x, y];
+                for (int x = TopX0; x < TopX0 + Pitch; x++)
+                {
+                    g[x + Pitch, y] = captured[x, y];
+                    if (!OnSide) g[x, y] = captured[x + Pitch, y];
+                }
+            if (!OnSide) return g;
             var rows = SpectralPenitentiaryRooms.SideRows;
             for (int dy = 0; dy < SpectralPenitentiaryRooms.SideH; dy++)
                 for (int dx = 0; dx < SpectralPenitentiaryRooms.SideW; dx++)
@@ -151,7 +175,7 @@ namespace wServer.realm.worlds
                         t.ObjType = dat.IdToObjectType[SpectralPenitentiaryRooms.SideObjects[SpectralPenitentiaryRooms.Keys.IndexOf(ok)]];
                         t.ObjectDesc = dat.ObjectDescs[t.ObjType];
                     }
-                    g[SpectralPenitentiaryRooms.SideX + dx, SpectralPenitentiaryRooms.SideY + dy] = t;
+                    g[SpectralPenitentiaryRooms.SideX + dx, SpectralPenitentiaryRooms.SideY + ShiftY + dy] = t;
                 }
             return g;
         }
@@ -225,11 +249,11 @@ namespace wServer.realm.worlds
             return null;
         }
 
-        internal static SpecPenLayout Draw(int seed, Grid captured, SpectralPenitentiary.Spot[] spots, XmlData dat, bool? side = null)
+        internal static SpecPenLayout Draw(int seed, Grid captured, SpectralPenitentiary.Spot[] spots, XmlData dat, int? slot = null)
         {
             for (int i = 0; i < 20; i++)
             {
-                var l = Roll(seed + i * 7919, side);
+                var l = Roll(seed + i * 7919, slot);
                 l.Seed = seed;
                 l.Tries = i + 1;
                 if (l.Check(captured, spots, dat) == null) return l;
@@ -240,22 +264,23 @@ namespace wServer.realm.worlds
             return first;
         }
 
-        internal static int Arenas(Grid g, XmlData dat)
+        internal bool OneArena(Grid g, XmlData dat)
         {
-            int n = 0;
-            foreach (var a in new[] { TopArena, SideArena })
+            for (int slot = 0; slot < BossSlots.Length; slot++)
             {
-                bool open = Walkable(g, dat, (a[0] + a[2]) / 2, (a[1] + a[3]) / 2);
-                for (int y = a[1]; y <= a[3] && open; y++)
-                    for (int x = a[0]; x <= a[2] && open; x++)
+                bool side = slot >= FirstSide;
+                int x0 = side ? 452 : 416 + (slot - RunOneSlot) * Pitch, y0 = side ? 200 + (slot - RunTwoSlot) * Pitch : 164;
+                bool open = Walkable(g, dat, x0 + 12, y0 + 12);
+                for (int y = y0; y < y0 + 25 && open; y++)
+                    for (int x = x0; x < x0 + 25 && open; x++)
                     {
                         ObjectDesc od;
                         var t = g[x, y];
                         if (t.ObjType != 0 && dat.ObjectDescs.TryGetValue(t.ObjType, out od) && od != null && Blocks(od)) open = false;
                     }
-                if (open) n++;
+                if (open != (slot == BossSlot)) return false;
             }
-            return n;
+            return true;
         }
 
         internal static bool ArrivalKept(Grid captured, Grid g)
@@ -293,4 +318,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 7:45 AM EST December 27th, 2026
