@@ -81,6 +81,7 @@ namespace wServer.realm.entities
         public void EarnKillAccountXp(Enemy enemy)
         {
             if (Owner is Tutorial || Owner is Kitchen) return;
+            EarnKillBxp(enemy);
             var fx = DungeonEffects;
             GainAccountXp(AccountXpRules.ForKill(enemy.ObjectDesc.Exp, fx == null ? 1.0 : fx.XpMult));
         }
@@ -146,7 +147,7 @@ namespace wServer.realm.entities
                 int fame = -1;
                 try
                 {
-                    foreach (var i in items) gifts.Add(db.AddGift(accId, i.Item1, i.Item2));
+                    foreach (var i in items) gifts.Add(db.AddGift(acc.Storage, i.Item1, i.Item2));
                     foreach (var r in rewards)
                     {
                         int amount;
@@ -181,4 +182,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

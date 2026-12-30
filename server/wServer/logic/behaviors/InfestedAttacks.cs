@@ -51,7 +51,7 @@ namespace wServer.logic.behaviors
             if (flashMs >= 0 && !r.Flashed && r.Ms >= flashMs)
             {
                 r.Flashed = true;
-                NestFire.Flash(host, 0x00ff00, 0.2, 1);
+                Fx.Flash(host, 0.2, 1, 0xff00ff00);
             }
             if (r.Stopped) { Explode(host, r, time); return; }
             if (!r.Rolling)
@@ -143,9 +143,7 @@ namespace wServer.logic.behaviors
             world.Timers.Add(new WorldTimer(RespawnMs, (w, t) =>
             {
                 if (w == null || w.Players == null || w.Enemies == null) return;
-                var again = Entity.Resolve(w.Manager, type);
-                again.Move(sx, sy);
-                w.EnterWorld(again);
+                Bring.In(w, type, sx, sy);
             }));
         }
     }
@@ -266,9 +264,7 @@ namespace wServer.logic.behaviors
             if (world == null) return;
             var at = new Position { X = host.X, Y = host.Y };
             SanctuaryBlast.Burst(world, at, radius, damage, ConditionEffectIndex.Nothing, 0, host);
-            var mark = Entity.Resolve(world.Manager, leave);
-            mark.Move(at.X, at.Y);
-            world.EnterWorld(mark);
+            var mark = Bring.In(world, leave, at.X, at.Y);
             world.Timers.Add(new WorldTimer(leaveMs, (w, t) => { if (mark.Owner != null) w.LeaveWorld(mark); }));
         }
 
@@ -341,9 +337,7 @@ namespace wServer.logic.behaviors
             {
                 if (host.GetNearestEntity(range, null) != null && !host.HasConditionEffect(ConditionEffects.Stunned))
                 {
-                    var entity = Entity.Resolve(host.Manager, child);
-                    entity.Move(host.X, host.Y);
-                    host.Owner.EnterWorld(entity);
+                    Bring.By(host, child, host.X, host.Y);
                 }
                 cool += coolDown.Next(Random);
             }
@@ -385,4 +379,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

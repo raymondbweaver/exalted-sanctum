@@ -28,7 +28,7 @@ namespace wServer.realm.worlds
         internal const string TortureTp = "SpecPen Torture TP", CellTp = "SpecPen Cell TP", GardenTp = "SpecPen Garden TP",
             ReturnTp = "SpecPen Return TP", OfficeTp = "SpecPen Warden Office TP", DoorSwitch = "SpecPen Door Switch";
         internal const float CourtX = 257.5f, CourtY = 286.5f, OfficeX = 257.5f, OfficeY = 207.5f, OfficeTpX = 257.5f, OfficeTpY = 289.5f;
-        internal const string Murcian = "SpecPen Soulwarden Murcian", MurcianAnchor = "SpecPen Murcian Anchor";
+        internal const string Murcian = "SpecPen Soulwarden Murcian";
 
         internal class BranchInfo
         {
@@ -607,4 +607,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

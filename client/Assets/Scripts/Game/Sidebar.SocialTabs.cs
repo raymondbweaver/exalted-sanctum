@@ -10,8 +10,6 @@ namespace ExaltedSanctum.Game
         public const string DiscoverableOption = "discoverable";
         private const int DiscoverPerPage = 40;
         private const float DiscoverRowH = 40f, DiscoverGap = 5f;
-        private static readonly Color DiscoverGold = new Color32(0xFF, 0xB7, 0x41, 255);
-        private static readonly Color DiscoverTitle = new Color32(0xEF, 0xA2, 0x4A, 255);
         private static readonly Color DiscoverClass = new Color32(0xB2, 0xB2, 0xB2, 255);
         private static readonly Color ToggleOff = new Color32(0x52, 0x15, 0x15, 255);
         private static readonly StatsType[] MaxedTypes = { StatsType.MaximumHP, StatsType.MaximumMP, StatsType.Attack, StatsType.Defense, StatsType.Speed, StatsType.Dexterity, StatsType.Vitality, StatsType.Wisdom };
@@ -97,7 +95,7 @@ namespace ExaltedSanctum.Game
             HudArt.Text(new Rect(toggle.x - 66f, status.y, 60f, 20f), "Visible:", 12f, Color.white, TextAnchor.MiddleRight, HudArt.Look.Plain, 9f);
             if (repaint) AtlasSprite(toggle, visible ? "options_on" : "options_off", Color.white);
             HudArt.Text(new Rect(visible ? toggle.center.x : toggle.x, toggle.y, toggle.width / 2f, toggle.height), visible ? "ON" : "OFF", 16f, visible ? Color.white : ToggleOff, TextAnchor.MiddleCenter, HudArt.Look.Plain, 11f);
-            if (e.type == EventType.MouseDown && e.button == 0 && toggle.Contains(mouse))
+            if (Clicked(toggle, mouse, e))
             {
                 Options.SetBool(DiscoverableOption, !visible);
                 AudioManager.Click(); e.Use();
@@ -291,4 +289,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

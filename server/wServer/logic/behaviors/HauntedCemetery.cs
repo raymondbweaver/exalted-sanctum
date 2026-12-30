@@ -232,15 +232,8 @@ namespace wServer.logic.behaviors
             if (cemetery == null) return;
             ushort type = host.Manager.GameData.IdToObjectType[child];
             if (onlyIfNone && cemetery.Enemies.Values.Concat<Entity>(cemetery.StaticObjects.Values).Any(e => e.ObjectType == type)) return;
-            cemetery.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.BeachBall,
-                Color = new ARGB(type),
-                TargetId = host.Id,
-                PosA = new Position { X = toX, Y = toY },
-                PosB = fromHost ? new Position { X = host.X, Y = host.Y } : new Position { X = fromX, Y = fromY },
-                Duration = flightMs / 1000f
-            }, null);
+            Fx.ThrowObject(cemetery, host, Fx.Spot(toX, toY), flightMs / 1000f, type,
+                fromHost ? (Position?)null : Fx.Spot(fromX, fromY));
             cemetery.Timers.Add(new WorldTimer(flightMs, (w, t) =>
             {
                 var c = w as HauntedCemetery;
@@ -302,4 +295,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

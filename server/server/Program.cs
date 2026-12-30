@@ -51,7 +51,8 @@ namespace server
                     Environment.Exit(1);
                 }
                 if (Array.IndexOf(args, "--migrate") >= 0) return;
-                GameData = new XmlData();
+                GameData = new XmlData("data", PluginSet.ReadAtStart(Settings.GetValue("conn")));
+                GameData.Plugins.Client.Publish(PluginPublish.DefaultFolder);
                 var port = Settings.GetValue<int>("port", "8080");
 
                 RequestHandler.LoadHandlers();
@@ -142,4 +143,4 @@ namespace server
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

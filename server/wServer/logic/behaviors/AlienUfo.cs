@@ -31,8 +31,7 @@ namespace wServer.logic.behaviors
         {
             var p = state as Progress;
             if (p == null) return;
-            p.Left -= time.thisTickTimes;
-            if (p.Left > 0) return;
+            if (!Cooldown.Elapse(ref p.Left, time)) return;
             p.Left += periodMs;
             double turn = Random.Next(2) * Math.PI / 4;
             for (int i = 0; i < 4; i++)
@@ -47,4 +46,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

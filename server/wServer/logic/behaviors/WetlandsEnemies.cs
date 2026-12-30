@@ -55,8 +55,7 @@ namespace wServer.logic.behaviors
             var c = state as WetCtx;
             if (c == null) { state = new WetCtx { Wait = StartWait }; return; }
             if (host.Owner == null || (once && c.K > 0)) return;
-            c.Wait -= time.thisTickTimes;
-            if (c.Wait > 0) return;
+            if (!Cooldown.Elapse(ref c.Wait, time)) return;
             if (!once)
             {
                 c.Target = host.GetNearestEntity(sight, null);
@@ -64,7 +63,7 @@ namespace wServer.logic.behaviors
             }
             for (int guard = 0; c.Wait <= 0 && guard < steps.Length; guard++)
             {
-                if (c.Target != null) c.Aim = Math.Atan2(c.Target.Y - host.Y, c.Target.X - host.X) * 180 / Math.PI;
+                if (c.Target != null) c.Aim = Shots.Angle(host, c.Target);
                 steps[c.Step].Do(host, time, c);
                 if (host.Owner == null) return;
                 if (++c.Step == steps.Length) { c.Step = 0; c.K++; if (once) return; }
@@ -119,34 +118,11 @@ namespace wServer.logic.behaviors
 
     internal static class WetFire
     {
-        internal static void Shot(Entity host, int id, double angle, RealmTime time, int count = 1, double gap = 0)
-        {
-            LibraryShots.Fire(host, id, host.X, host.Y, angle, time, count, gap);
-        }
-
-        internal static void FromFirst(Entity host, int id, double first, RealmTime time, int count, double gap)
-        {
-            LibraryShots.Fire(host, id, host.X, host.Y, first + gap * (count - 1) / 2, time, count, gap);
-        }
-
-        internal static void At(Entity host, int id, double x, double y, double angle, RealmTime time)
-        {
-            LibraryShots.Fire(host, id, x, y, angle, time);
-        }
-
         internal static void Later(Entity host, int ms, Action<Entity, RealmTime> act)
         {
             World w = host.Owner;
             if (w == null) return;
             w.Timers.Add(new WorldTimer(ms, (world, t) => { if (host.Owner == world) act(host, t); }));
-        }
-
-        internal static void Flash(Entity host, uint color, float period, int cycles)
-        {
-            host.Owner?.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Flashing, TargetId = host.Id, Color = new ARGB(0xff000000 | color), PosA = new Position { X = period, Y = cycles }
-            }, null);
         }
 
         internal static void Aoe(Entity host, double x, double y, float radius, int damage, uint color, ConditionEffectIndex effect = ConditionEffectIndex.Nothing,
@@ -155,48 +131,20 @@ namespace wServer.logic.behaviors
             World w = host.Owner;
             if (w == null) return;
             var at = new Position { X = (float)x, Y = (float)y };
-            w.BroadcastPacket(new AOEPacket
-            {
-                Position = at, Radius = radius, Damage = (ushort)damage, Effects = effectMs > 0 ? effect : ConditionEffectIndex.Nothing,
-                EffectDuration = effectMs / 1000f, OriginType = host.ObjectType, Color = (int)(color & 0xFFFFFF), ArmorPierce = pierce
-            }, null);
-            w.FoesAOE(at, radius, p =>
-            {
-                if (damage > 0) p.Damage(damage, host as Character, pierce);
-                if (effectMs > 0) (p as Entity)?.ApplyConditionEffect(new ConditionEffect { Effect = effect, DurationMS = effectMs });
-            });
+            Fx.Blast(w, at, radius, damage, host, host.ObjectType, effectMs > 0 ? effect : ConditionEffectIndex.Nothing, effectMs, (int) (color & 0xFFFFFF), pierce, damage > 0);
         }
 
         internal static void Throw(Entity host, double x, double y, float radius, int damage, uint color, int flightMs,
             ConditionEffectIndex effect = ConditionEffectIndex.Nothing, int effectMs = 0, bool pierce = false)
         {
             if (host.Owner == null) return;
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Throw, Color = new ARGB(0xff000000 | color), TargetId = host.Id,
-                PosA = new Position { X = (float)x, Y = (float)y }, PosB = new Position { X = host.X, Y = host.Y }, Duration = flightMs / 1000f
-            }, null);
+            Fx.Throw(host, Fx.Spot(x, y), flightMs / 1000f, 0xff000000 | color);
             Later(host, flightMs, (h, t) => Aoe(h, x, y, radius, damage, color, effect, effectMs, pierce));
         }
 
         internal static void Toss(Entity host, ushort kind, double x, double y, int flightMs)
         {
-            host.Owner?.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.BeachBall, Color = new ARGB(kind), TargetId = host.Id,
-                PosA = new Position { X = (float)x, Y = (float)y }, PosB = new Position { X = host.X, Y = host.Y }, Duration = flightMs / 1000f
-            }, null);
-        }
-
-        internal static Entity Place(Entity host, string kind, double x, double y)
-        {
-            World w = host.Owner;
-            ushort type;
-            if (w == null || !w.Manager.GameData.IdToObjectType.TryGetValue(kind, out type)) return null;
-            Entity e = Entity.Resolve(w.Manager, type);
-            e.Move((float)x, (float)y);
-            w.EnterWorld(e);
-            return e;
+            Fx.ThrowObject(host, Fx.Spot(x, y), flightMs / 1000f, kind);
         }
 
         internal static void Grow(Entity host, int by)
@@ -225,12 +173,6 @@ namespace wServer.logic.behaviors
         {
             return b == null ? double.MaxValue : Math.Sqrt((a.X - b.X) * (a.X - b.X) + (a.Y - b.Y) * (a.Y - b.Y));
         }
-
-        internal static void Aimed(Entity host, int id, double sight, RealmTime time, double offset = 0, int count = 1, double gap = 0)
-        {
-            Entity p = host.GetNearestEntity(sight, null);
-            if (p != null) Shot(host, id, Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI + offset, time, count, gap);
-        }
     }
 
     internal static class WetFoes
@@ -243,7 +185,7 @@ namespace wServer.logic.behaviors
             {
                 double a = i * 72 * Math.PI / 180, x = host.X + 5 * Math.Cos(a), y = host.Y + 5 * Math.Sin(a);
                 WetFire.Toss(host, kind, x, y, 1000);
-                WetFire.Later(host, 1000, (h, t) => WetFire.Place(h, "SulfW Sludget", x, y));
+                WetFire.Later(host, 1000, (h, t) => Bring.By(h, "SulfW Sludget", x, y));
             }
         }
 
@@ -251,11 +193,11 @@ namespace wServer.logic.behaviors
         {
             if (WetFire.Dist(host, c.Target) > 5.5 || (c.Mode >= 0 && c.K - c.Mode < 4)) return false;
             c.Mode = c.K;
-            WetFire.Flash(host, 0xFF0000, 0.4f, 3);
+            Fx.Flash(host, 0.4f, 3, 0xffFF0000);
             for (int i = 0; i < 4; i++)
             {
                 int id = i;
-                WetFire.Later(host, 400 + 200 * i, (h, t) => WetFire.Aimed(h, id, 12, t));
+                WetFire.Later(host, 400 + 200 * i, (h, t) => Shots.Aimed(h, t, id, range: 12));
             }
             c.Wait += 1000;
             return true;
@@ -267,7 +209,7 @@ namespace wServer.logic.behaviors
             for (int i = 0; i < 8; i++)
             {
                 double a = i * 45, r = a * Math.PI / 180;
-                WetFire.At(host, id, host.X + 0.3 * Math.Cos(r), host.Y + 0.3 * Math.Sin(r), a, time);
+                Shots.At(host, time, id, host.X + 0.3 * Math.Cos(r), host.Y + 0.3 * Math.Sin(r), a);
             }
             host.SetPresentationStyle("SetAlt1", time);
             WetFire.Later(host, 200, (h, t) => h.SetPresentationStyle("SetAlt2", t));
@@ -277,7 +219,7 @@ namespace wServer.logic.behaviors
 
         internal static void JawsBite(Entity host)
         {
-            WetFire.Flash(host, 0xFF0000, 0.2f, 5);
+            Fx.Flash(host, 0.2f, 5, 0xffFF0000);
             WetFire.Later(host, 600, (h, t) => h.SetPresentationStyle("SetAlt1", t));
             WetFire.Later(host, 800, (h, t) =>
             {
@@ -294,7 +236,7 @@ namespace wServer.logic.behaviors
             double p = (aim + 90) * Math.PI / 180;
             int[] ids = { 8, 8, 9 };
             for (int i = 0; i < 3; i++)
-                WetFire.At(host, ids[i], host.X + (i - 1) * Math.Cos(p), host.Y + (i - 1) * Math.Sin(p), aim, time);
+                Shots.At(host, time, ids[i], host.X + (i - 1) * Math.Cos(p), host.Y + (i - 1) * Math.Sin(p), aim);
         }
 
         internal static void DrakeSpecial(Entity host, WetCtx c)
@@ -305,12 +247,12 @@ namespace wServer.logic.behaviors
                     WetFire.Later(host, 200 * i, (h, t) =>
                     {
                         for (int n = 1 + WetScript.Dice.Next(3); n > 0; n--)
-                            WetFire.Aimed(h, 3 + WetScript.Dice.Next(2), 15, t, WetScript.Dice.NextDouble() * 40 - 20);
+                            Shots.Aimed(h, t, 3 + WetScript.Dice.Next(2), range: 15, offset: WetScript.Dice.NextDouble() * 40 - 20);
                     });
             else
                 for (int g = 0; g < 3; g++)
                     for (int v = 0; v < 3; v++)
-                        WetFire.Later(host, 1200 * g + 200 * v, (h, t) => WetFire.Aimed(h, 2, 15, t, 0, 2, 180));
+                        WetFire.Later(host, 1200 * g + 200 * v, (h, t) => Shots.Aimed(h, t, 2, 2, 180, 15));
         }
 
         internal static void GuardianVolley(Entity host, int set)
@@ -320,7 +262,7 @@ namespace wServer.logic.behaviors
                 double a = (set * 60 + i * 120) * Math.PI / 180;
                 WetFire.Throw(host, host.X + 5 * Math.Cos(a), host.Y + 5 * Math.Sin(a), 3f, 130, 0xE20000, 1600);
             }
-            WetFire.Later(host, 200, (h, t) => WetFire.FromFirst(h, 0, set * 60 + 60, t, 3, 120));
+            WetFire.Later(host, 200, (h, t) => Shots.First(h, t, 0, set * 60 + 60, 3, 120));
         }
 
         internal static void FruitBurst(Entity host, string helper, ConditionEffectIndex boon, uint boonColor)
@@ -328,8 +270,8 @@ namespace wServer.logic.behaviors
             WetFire.Shield(host, ConditionEffectIndex.Invincible, true);
             WetFire.Aoe(host, host.X, host.Y, 4.5f, 0, 0xE50404, ConditionEffectIndex.Curse, 4000);
             WetFire.Aoe(host, host.X, host.Y, 4.5f, 0, boonColor, boon, 8000);
-            WetFire.Place(host, helper, host.X, host.Y);
+            Bring.By(host, helper, host.X, host.Y);
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

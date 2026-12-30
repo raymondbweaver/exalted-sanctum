@@ -49,7 +49,7 @@ namespace wServer.realm.commands
             b.AppendFormat(c, " crystals={0} broken={1} charge={2} drillwalls={3} wallsleft={4} plug={5}", s.Crystals, cavern.Broken, cavern.Charge,
                 s.DrillWalls.Count, cavern.WallsLeft, s.DrillWalls.Count == 0 ? "none" :
                 s.DrillWalls.Min(w => w[0]) + "," + s.DrillWalls.Max(w => w[0]) + "," + (s.DrillWalls.Min(w => w[1]) + s.DrillWalls.Max(w => w[1])) / 2);
-            b.AppendFormat(c, " drill={0} drillx={1:0.00}", cavern.DrillDone ? "done" : cavern.DrillStarted ? "on" : "off", cavern.DrillX);
+            b.AppendFormat(c, " drill={0} drillx={1:0.00} ambush={2}", cavern.DrillDone ? "done" : cavern.DrillStarted ? "on" : "off", cavern.DrillX, cavern.AmbushGroups);
             b.AppendFormat(c, " drilldir={0},{1} drillpiece={2} deadends={3}", s.DrillDX, s.DrillDY, s.DrillPiece, s.DeadEnds);
             var crystal = cavern.FirstCrystal();
             b.AppendFormat(c, " crystal={0} centre={1:0.0},{2:0.0} sealx={3} sealed={4} goop={5} cavernportal={6}", crystal == null ? "none" : (int)crystal.X + "," + (int)crystal.Y,
@@ -71,4 +71,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

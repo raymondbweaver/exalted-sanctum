@@ -166,13 +166,11 @@ namespace wServer.logic.behaviors
             {
                 var enemy = e.Host as Enemy;
                 if (enemy == null || enemy.Owner == null) return;
-                Entity made = Entity.Resolve(enemy.Manager, child);
-                made.Move(enemy.SpawnPoint.X, enemy.SpawnPoint.Y);
-                enemy.Owner.EnterWorld(made);
+                Bring.By(enemy, child, enemy.SpawnPoint.X, enemy.SpawnPoint.Y);
             };
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

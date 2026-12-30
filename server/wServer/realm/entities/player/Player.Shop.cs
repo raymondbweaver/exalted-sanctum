@@ -76,7 +76,7 @@ namespace wServer.realm.entities
                 if (r.Refusal != null) { if (Owner != null) ShopAnswer(ShopRules.Buy, false, id, r.Refusal, null, r.Counts); return; }
                 if (Owner == null)
                 {
-                    if (!toGift) foreach (var t in r.Items) { ushort type = t; Client.QueueDatabaseOperation(d => d.AddGift(accId, type, null)); }
+                    if (!toGift) foreach (var t in r.Items) { ushort type = t; Client.QueueDatabaseOperation(d => d.AddGift(acc.Storage, type, null)); }
                     return;
                 }
                 if (offer.Fame > 0) CurrentFame = acc.Stats.Fame = r.Left;
@@ -126,4 +126,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

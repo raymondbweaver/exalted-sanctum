@@ -46,8 +46,7 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             var st = state as ModeState ?? (ModeState)(state = new ModeState());
-            st.Cool -= time.thisTickTimes;
-            if (st.Cool > 0) return;
+            if (!Cooldown.Elapse(ref st.Cool, time)) return;
             Entity player = host.GetNearestEntity(radius, null);
             if (host.HasConditionEffect(ConditionEffects.Stunned) || player == null)
             {
@@ -67,4 +66,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

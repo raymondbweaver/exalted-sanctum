@@ -83,7 +83,8 @@ namespace db
                 }
                 if (toGift)
                 {
-                    cmd.CommandText = "INSERT INTO gifts(accId, itemType, itemData) VALUES(@accId, @type, '{}');";
+                    cmd.CommandText = "INSERT INTO gifts(accId, season, itemType, itemData) VALUES(@accId, @season, @type, '{}');";
+                    cmd.Parameters.AddWithValue("@season", acc.CharacterSeason);
                     var type = cmd.Parameters.AddWithValue("@type", 0);
                     foreach (var t in result.Items) { type.Value = (int)t; cmd.ExecuteNonQuery(); }
                 }
@@ -95,10 +96,10 @@ namespace db
                 result.Left = Convert.ToInt32(cmd.ExecuteScalar());
                 tx.Commit();
             }
-            if (toGift) foreach (var t in result.Items) GiftAdded?.Invoke(acc.AccountId);
+            if (toGift) foreach (var t in result.Items) GiftAdded?.Invoke(acc.Storage);
             result.Counts = ReadShopCounts(acc.AccountId);
             return result;
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

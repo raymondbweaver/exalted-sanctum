@@ -9,7 +9,7 @@ using log4net;
 
 namespace db
 {
-public class XmlData : IDisposable
+public partial class XmlData : IDisposable
 {
     private static readonly ILog log = LogManager.GetLogger(typeof (XmlData));
     private readonly XElement addition;
@@ -34,7 +34,7 @@ public class XmlData : IDisposable
     private int prevUpdateCount = -1;
     private int updateCount;
 
-    public XmlData(string path = "data")
+    public XmlData(string path = "data", PluginSet plugins = null)
     {
         ObjectTypeToElement = type2elem_obj;
 
@@ -81,10 +81,12 @@ public class XmlData : IDisposable
             parsed[i] = null;
         }
         log.InfoFormat("{0} data files parsed in {1} ms, applied in {2} ms", xmls.Length, parseMs, watch.ElapsedMilliseconds - parseMs);
+        if (plugins != null) AddPlugins(plugins);
         DailyQuests = DailyQuestList.Parse(dailyQuestsXml, IdToObjectType);
         LoginCalendar = LoginCalendarList.Parse(loginCalendarXml, IdToObjectType);
         AccountLevels = AccountLevelList.Parse(accountLevelsXml, IdToObjectType);
         ApplyEnemyExp();
+        ApplyEnemyBxp();
         foreach (var w in winterNames)
             if (objDescs.ContainsKey(w.Key)) objDescs[w.Key].WinterName = w.Value;
         ApplyEnemyRealmScore();
@@ -124,7 +126,8 @@ public class XmlData : IDisposable
     {
         get
         {
-            return Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+            string at = Assembly.GetExecutingAssembly().Location;
+            return at.Length == 0 ? AppContext.BaseDirectory : Path.GetDirectoryName(at);
         }
     }
 
@@ -352,7 +355,9 @@ public class XmlData : IDisposable
         if (root.Name == "LoginCalendar") loginCalendarXml = root;
         if (root.Name == "AccountLevels") accountLevelsXml = root;
         if (root.Name == "Missions") Missions = ExaltedSanctum.Protocol.MissionTable.Parse(root);
+        if (root.Name == "Seasons") Seasons = ExaltedSanctum.Protocol.SeasonTable.Parse(root);
         if (root.Name == "EnemyExp") enemyExpXml.Add(root);
+        if (root.Name == "EnemyBxp") enemyBxpXml.Add(root);
         if (root.Name == "EnemyRealmScore") enemyRealmScoreXml.Add(root);
         if (root.Name == "EnemyShotStart") enemyShotStartXml.Add(root);
         if (root.Name == "SpecialSpawns") specialSpawnsXml.Add(root);
@@ -436,6 +441,27 @@ public class XmlData : IDisposable
         if (set > 0) log.InfoFormat("{0} enemies take Exalt's Exp from exalt_enemy_exp.xml", set);
     }
 
+    private readonly List<XElement> enemyBxpXml = new List<XElement>();
+
+    private void ApplyEnemyBxp()
+    {
+        int set = 0;
+        foreach (var e in enemyBxpXml.SelectMany(r => r.Elements("Enemy")))
+        {
+            ushort type;
+            ObjectDesc desc;
+            if (!id2type_obj.TryGetValue((string)e.Attribute("id"), out type) || !objDescs.TryGetValue(type, out desc))
+            {
+                log.WarnFormat("exalt_enemy_bxp.xml: no enemy '{0}'", (string)e.Attribute("id"));
+                continue;
+            }
+            if (desc.Bxp != null) continue;
+            desc.Bxp = float.Parse((string)e.Attribute("bxp"), System.Globalization.CultureInfo.InvariantCulture);
+            set++;
+        }
+        if (set > 0) log.InfoFormat("{0} enemies take Exalt's BXP from exalt_enemy_bxp.xml", set);
+    }
+
     private readonly List<XElement> enemyRealmScoreXml = new List<XElement>();
 
     private void ApplyEnemyRealmScore()
@@ -489,6 +515,12 @@ public class XmlData : IDisposable
             var r = ExaltedSanctum.Protocol.ForgeRecipe.Parse(a => (string)e.Attribute(a));
             if (r.Type >= 0 && r.Type <= ushort.MaxValue) Forge[(ushort)r.Type] = r;
         }
+    }
+
+    private Dictionary<ushort, ushort> seasonEndSwaps;
+    public IReadOnlyDictionary<ushort, ushort> SeasonEndSwaps
+    {
+        get { return seasonEndSwaps ?? (seasonEndSwaps = items.Values.Where(i => i.SeasonEndSwap >= 0).ToDictionary(i => i.ObjectType, i => (ushort)i.SeasonEndSwap)); }
     }
 
     public int[] PotionRackSizes = { 16, 64, 128, 192, 256 };
@@ -556,6 +588,7 @@ public class XmlData : IDisposable
     public LoginCalendarList LoginCalendar { get; private set; }
     private XElement loginCalendarXml;
     public AccountLevelList AccountLevels { get; private set; }
+    public ExaltedSanctum.Protocol.SeasonTable Seasons { get; private set; } = new ExaltedSanctum.Protocol.SeasonTable();
     public ExaltedSanctum.Protocol.MissionTable Missions { get; private set; } = new ExaltedSanctum.Protocol.MissionTable();
     private XElement accountLevelsXml;
 
@@ -750,4 +783,4 @@ public class FameBonusDesc
     public int[] Stats, Thresholds;
 }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

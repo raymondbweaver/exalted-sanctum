@@ -71,6 +71,10 @@ namespace wServer.realm
         public static void FillFloor(Wmap map, int px, int py, int radius, List<IntPoint> into, HashSet<IntPoint> set,
             HashSet<IntPoint> floor, Queue<IntPoint> queue, IDictionary<int, int> blockers = null)
         {
+            int side = 2 * radius + 1;
+            if (fillMarks == null || fillMarks.Length < side * side) fillMarks = new byte[side * side];
+            else Array.Clear(fillMarks, 0, side * side);
+            var marks = fillMarks;
             into.Clear();
             set.Clear();
             floor.Clear();
@@ -81,6 +85,7 @@ namespace wServer.realm
             {
                 floor.Add(start);
                 queue.Enqueue(start);
+                marks[radius * side + radius] = InFloor;
             }
             while (queue.Count > 0)
             {
@@ -90,8 +95,10 @@ namespace wServer.realm
                     int x = q.X + (i == 0 ? 1 : i == 1 ? -1 : 0), y = q.Y + (i == 2 ? 1 : i == 3 ? -1 : 0);
                     int dx = x - px, dy = y - py;
                     if (dx * dx + dy * dy > r2 || x < 0 || y < 0 || x >= map.Width || y >= map.Height) continue;
+                    int m = (dy + radius) * side + dx + radius;
+                    if (marks[m] != 0 || !Open(map[x, y]) || blockers != null && blockers.ContainsKey(x << 16 | y)) continue;
+                    marks[m] = InFloor;
                     var n = new IntPoint(x, y);
-                    if (floor.Contains(n) || !Open(map[x, y]) || blockers != null && blockers.ContainsKey(x << 16 | y)) continue;
                     floor.Add(n);
                     queue.Enqueue(n);
                 }
@@ -101,10 +108,16 @@ namespace wServer.realm
                     for (int x = q.X - 1; x <= q.X + 1; x++)
                     {
                         if (x < 0 || y < 0 || x >= map.Width || y >= map.Height || (x - px) * (x - px) + (y - py) * (y - py) > r2) continue;
+                        int m = (y - py + radius) * side + x - px + radius;
+                        if ((marks[m] & InSet) != 0) continue;
+                        marks[m] |= InSet;
                         var n = new IntPoint(x, y);
                         if (set.Add(n)) into.Add(n);
                     }
         }
+
+        [ThreadStatic] private static byte[] fillMarks;
+        private const byte InFloor = 1, InSet = 2;
 
         private static readonly Dictionary<int, IntPoint[][]> lineOffsets = new Dictionary<int, IntPoint[][]>();
 
@@ -320,4 +333,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

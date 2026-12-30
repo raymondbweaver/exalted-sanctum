@@ -266,12 +266,7 @@ namespace wServer.logic.behaviors
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
-            int cool = (int) state - time.thisTickTimes;
-            if (cool > 0)
-            {
-                state = cool;
-                return;
-            }
+            if (Cooldown.Waiting(ref state, time, out int cool)) return;
             Entity mark = marker == null ? null : host.GetNearestEntity(markerRange, marker);
             if (host.HasConditionEffect(ConditionEffects.Stunned) || host.GetNearestEntity(radius, null) == null || marker != null && mark == null)
             {
@@ -325,9 +320,7 @@ namespace wServer.logic.behaviors
                 if (x < 0 || y < 0 || x >= world.Map.Width || y >= world.Map.Height) continue;
                 var terrain = world.Map[x, y].Terrain;
                 if (terrain == WmapTerrain.None || terrain == WmapTerrain.RealmBeach || !world.IsPassable(x, y)) continue;
-                Entity wisp = Entity.Resolve(host.Manager, child);
-                wisp.Move(x + 0.5f, y + 0.5f);
-                world.EnterWorld(wisp);
+                Bring.In(world, child, x + 0.5f, y + 0.5f);
                 made++;
             }
         }
@@ -417,4 +410,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

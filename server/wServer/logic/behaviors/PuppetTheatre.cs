@@ -48,14 +48,7 @@ namespace wServer.logic.behaviors
                 {
                     var target = new Position { X = player.X, Y = player.Y };
                     var world = host.Owner;
-                    world.BroadcastPacket(new ShowEffectPacket
-                    {
-                        EffectType = EffectType.Throw,
-                        Color = new ARGB(color),
-                        TargetId = host.Id, PosB = new Position { X = host.X, Y = host.Y },
-                        PosA = target,
-                        Duration = flightMs / 1000f
-                    }, null);
+                    Fx.Throw(world, host, target, flightMs / 1000f, color);
                     ushort origin = host.ObjectType;
                     world.Timers.Add(new WorldTimer(flightMs, (w, t) =>
                     {
@@ -110,8 +103,7 @@ namespace wServer.logic.behaviors
                 if (host.GetNearestEntity(8, null) != null)
                 {
                     var at = new Position { X = host.X, Y = host.Y };
-                    host.Owner.BroadcastPacket(new AOEPacket { Position = at, Radius = radius, Damage = (ushort)damage, OriginType = host.ObjectType }, null);
-                    host.Owner.FoesAOE(at, radius, p => p.Damage(damage, null, false));
+                    Fx.Blast(host.Owner, at, radius, damage, null, host.ObjectType);
                 }
                 cool = coolDown.Next(Random);
             }
@@ -209,9 +201,7 @@ namespace wServer.logic.behaviors
             if (!Cooldown.Elapse(ref made.Cool, time)) return;
             made.Cool = coolDown.Next(Random);
             if (made.Alive.Count >= maxAlive || host.GetNearestEntity(15, null) == null) return;
-            var child = Entity.Resolve(host.Manager, kinds[Random.Next(kinds.Length)]);
-            child.Move(host.X, host.Y);
-            host.Owner.EnterWorld(child);
+            var child = Bring.By(host, kinds[Random.Next(kinds.Length)], host.X, host.Y);
             made.Alive.Add(child);
         }
     }
@@ -299,4 +289,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

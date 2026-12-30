@@ -18,9 +18,7 @@ namespace wServer.logic.behaviors
             {
                 var host = e.Host as Enemy;
                 if (host == null || host.Owner == null) return;
-                Entity entity = Entity.Resolve(host.Manager, name);
-                entity.Move(host.SpawnPoint.X, host.SpawnPoint.Y);
-                host.Owner.EnterWorld(entity);
+                Bring.By(host, name, host.SpawnPoint.X, host.SpawnPoint.Y);
             };
         }
 
@@ -59,4 +57,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

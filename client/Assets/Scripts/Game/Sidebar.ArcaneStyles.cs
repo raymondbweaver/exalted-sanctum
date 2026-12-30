@@ -192,6 +192,11 @@ namespace ExaltedSanctum.Game
 
         private static void StyleTooltip(string name, int price, bool fame = false)
         {
+            PriceTooltip(name, price, fame);
+        }
+
+        private static void PriceTooltip(string name, int price, bool fame)
+        {
             const float pad = 15.6f, band = 30.6f, size = 17f;
             float w = MenuUi.TextWidth(name, size) + 2f * pad, h = price > 0 ? 2f * band : band;
             var m = MenuUi.Mouse;
@@ -265,4 +270,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

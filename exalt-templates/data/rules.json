@@ -1683,6 +1683,26 @@
    "layout": "tails",
    "rename": true
   },
+  "exalt_mountaintemple_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_mountaintemple_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_mountaintemple_shared_ground.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
+  "exalt_mountaintemple_shared_objects.xml": {
+   "profile": "data",
+   "layout": "tails",
+   "rename": true
+  },
   "exalt_nest_colony_objects.xml": {
    "profile": "data",
    "layout": "tails",
@@ -2179,6 +2199,11 @@
    "rename": true
   },
   "exalt_santa_workshop_objects.xml": {
+   "profile": "data",
+   "layout": "indent",
+   "rename": true
+  },
+  "exalt_seasonal_items.xml": {
    "profile": "data",
    "layout": "indent",
    "rename": true

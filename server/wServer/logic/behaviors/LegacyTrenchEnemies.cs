@@ -76,7 +76,7 @@ namespace wServer.logic.behaviors
             m.Wait = Math.Max(m.Wait + 600, 0);
             if (Stunned(host)) return;
             int k = Random.Next(4);
-            Trench.Aimed(host, time, 0, k == 0 ? 1 : k == 3 ? 3 : 2, k == 1 ? 5 : 10, 10);
+            Shots.Aimed(host, time, 0, k == 0 ? 1 : k == 3 ? 3 : 2, k == 1 ? 5 : 10, 10);
         }
     }
 
@@ -90,7 +90,7 @@ namespace wServer.logic.behaviors
             if (host.HasConditionEffect(ConditionEffects.Paralyzed))
             {
                 if (!m.Flag) { m.Flag = true; m.WalkWait = 400; }
-                else if (m.WalkWait > 0 && (m.WalkWait -= dt) <= 0 && !Stunned(host)) Trench.Aimed(host, time, 1, 1, 0, Wake);
+                else if (m.WalkWait > 0 && (m.WalkWait -= dt) <= 0 && !Stunned(host)) Shots.Aimed(host, time, 1, range: Wake);
                 return;
             }
             m.Flag = false;
@@ -106,7 +106,7 @@ namespace wServer.logic.behaviors
                 Roam(host, m, dt, host.X, host.Y, 0.5, 2, 1.2, 1.8);
                 if ((m.Wait -= dt) > 0) return;
                 m.Wait += 2030;
-                if (!Stunned(host)) Trench.Fan(host, time, 1, -120, 3, 120);
+                if (!Stunned(host)) Shots.First(host, time, 1, -120, 3, 120);
                 return;
             }
             m.Wait += dt;
@@ -114,7 +114,7 @@ namespace wServer.logic.behaviors
             else Roam(host, m, dt, host.X, host.Y, 0.5, 2, 1.2, 1.8);
             while (m.Step < 3 && m.Wait >= DartMs + 400 * m.Step)
             {
-                if (!Stunned(host)) Trench.Fan(host, time, 1, -120 + 60 * m.Step, 3, 120);
+                if (!Stunned(host)) Shots.First(host, time, 1, -120 + 60 * m.Step, 3, 120);
                 m.Step++;
             }
             if (m.Wait >= Round) { m.Wait -= Round; m.Step = 0; }
@@ -142,7 +142,7 @@ namespace wServer.logic.behaviors
                 Trench.Step(host, p.X, p.Y, 6.2, dt, 1);
                 if (m.Wait < (m.Step + 1) * LogicTicker.ExaltTickMs) return;
                 m.Step = m.Wait / LogicTicker.ExaltTickMs;
-                if (!Stunned(host)) LibraryShots.Fire(host, 0, host.X, host.Y, 0, time);
+                if (!Stunned(host)) Shots.Fan(host, time, 0, 0);
                 return;
             }
             Trench.Step(host, p.X, p.Y, 5, dt, 2);
@@ -150,7 +150,7 @@ namespace wServer.logic.behaviors
             if (!m.Flag) { m.Flag = true; m.Step = 0; }
             while (m.Step < Fans * Rounds && spread >= m.Step / Fans * FanRound + m.Step % Fans * LogicTicker.ExaltTickMs)
             {
-                if (!Stunned(host)) Trench.Aimed(host, time, 1, 4, 9, 10);
+                if (!Stunned(host)) Shots.Aimed(host, time, 1, 4, 9, 10);
                 m.Step++;
             }
             if (spread >= Rounds * FanRound) { m.Wait = 0; m.Step = 0; m.Flag = false; }
@@ -175,7 +175,7 @@ namespace wServer.logic.behaviors
             if ((m.Wait -= dt) > 0) return;
             if (host.GetNearestEntity(8, null) == null) { m.Wait = 0; return; }
             m.Wait = Gaps[Random.Next(Gaps.Length)];
-            if (!Stunned(host)) Trench.Aimed(host, time, 0, 1, 0, 8);
+            if (!Stunned(host)) Shots.Aimed(host, time, 0, range: 8);
         }
     }
 
@@ -189,7 +189,7 @@ namespace wServer.logic.behaviors
             m.Wait = m.Step == 0 ? 400 : 7600;
             foreach (var e in host.Owner.EnemiesCollision.HitTest(host.X, host.Y, 6))
                 if (e.ObjectDesc != null && e.ObjectDesc.ObjectId == "Grey Sea Slurp" && !Stunned(e))
-                    Trench.Fan(e, time, 1, m.Step == 0 ? -180 : -150, 6, 60);
+                    Shots.First(e, time, 1, m.Step == 0 ? -180 : -150, 6, 60);
             m.Step = 1 - m.Step;
         }
     }
@@ -220,19 +220,19 @@ namespace wServer.logic.behaviors
             {
                 if (!mute)
                 {
-                    if (step == 0) LibraryShots.Fire(host, 2, host.X, host.Y, 0, time, 6, 60);
-                    else Trench.Aimed(host, time, 0, 3, 8, 12);
+                    if (step == 0) Shots.Fan(host, time, 2, 0, 6, 60);
+                    else Shots.Aimed(host, time, 0, 3, 8, 12);
                 }
                 return step == 2 ? 1000 : 400;
             }
             if (mute) return step == 0 ? 1000 : 800;
-            if (step == 0) { Trench.Aimed(host, time, 1, 1, 0, 12); return 1000; }
+            if (step == 0) { Shots.Aimed(host, time, 1, range: 12); return 1000; }
             var p = host.GetNearestEntity(12, null);
             if (p != null)
             {
                 double a = Trench.AimAt(host, p, 0);
-                LibraryShots.Fire(host, 0, host.X, host.Y, a - 4, time, 3, 8);
-                LibraryShots.Fire(host, 0, host.X, host.Y, a + 4, time, 3, 8);
+                Shots.Fan(host, time, 0, a - 4, 3, 8);
+                Shots.Fan(host, time, 0, a + 4, 3, 8);
             }
             return 800;
         }
@@ -242,14 +242,14 @@ namespace wServer.logic.behaviors
             bool mute = Stunned(host);
             if (!m.Flag)
             {
-                if (!mute) Trench.Aimed(host, time, 1, 1, 0, 12);
+                if (!mute) Shots.Aimed(host, time, 1, range: 12);
                 return 1200;
             }
             int step = m.Step;
             m.Step = (step + 1) % 3;
-            if (!mute) Trench.Aimed(host, time, 0, step == 1 ? 3 : 1, 12, 12);
+            if (!mute) Shots.Aimed(host, time, 0, step == 1 ? 3 : 1, 12, 12);
             return 400;
         }
     }
 }
-// Last modified by raymond at 8:18 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

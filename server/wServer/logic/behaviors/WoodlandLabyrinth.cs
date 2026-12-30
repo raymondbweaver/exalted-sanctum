@@ -42,8 +42,7 @@ namespace wServer.logic.behaviors
         {
             var s = state as PukeState;
             if (s == null || s.Left.Count == 0 || host.Owner == null) return;
-            s.Cool -= time.thisTickTimes;
-            if (s.Cool > 0) return;
+            if (!Cooldown.Elapse(ref s.Cool, time)) return;
             s.Cool = 200;
             int batch = Math.Min(s.Left.Count, 2);
             for (int i = 0; i < batch; i++)
@@ -51,14 +50,7 @@ namespace wServer.logic.behaviors
                 int[] t = s.Left[0];
                 s.Left.RemoveAt(0);
                 int x = (int) host.X + t[0], y = (int) host.Y + t[1];
-                host.Owner.BroadcastPacket(new ShowEffectPacket
-                {
-                    EffectType = EffectType.Throw,
-                    Color = new ARGB(ThrowColour),
-                    TargetId = host.Id, PosB = new Position { X = host.X, Y = host.Y },
-                    PosA = new Position { X = x + 0.5f, Y = y + 0.5f },
-                    Duration = Landing / 1000f
-                }, null);
+                Fx.Throw(host, Fx.Spot(x + 0.5f, y + 0.5f), Landing / 1000f, ThrowColour);
                 var owner = host.Owner;
                 owner.Timers.Add(new WorldTimer(Landing, (world, rt) => Lay(world, x, y)));
             }
@@ -170,9 +162,7 @@ namespace wServer.logic.behaviors
                 float px = e.Host.X, py = e.Host.Y;
                 w.Timers.Add(new WorldTimer(200, (world, t) =>
                 {
-                    Entity next = Entity.Resolve(world.Manager, target);
-                    next.Move(px, py);
-                    world.EnterWorld(next);
+                    Bring.In(world, target, px, py);
                 }));
             };
         }
@@ -217,8 +207,7 @@ namespace wServer.logic.behaviors
                     s.Pending = null;
                 }
             }
-            s.Cool -= time.thisTickTimes;
-            if (s.Cool > 0) return;
+            if (!Cooldown.Elapse(ref s.Cool, time)) return;
             s.Cool = 2200;
             s.Pending = Rings[Random.Next(Rings.Length)];
             s.PinkIn = 1000;
@@ -229,7 +218,7 @@ namespace wServer.logic.behaviors
         {
             int cx = (int) host.X, cy = (int) host.Y;
             foreach (int[] t in ring)
-                LibraryShots.Fire(host, id, cx + t[0] + 0.5, cy + t[1] + 0.5, 0, time);
+                Shots.At(host, time, id, cx + t[0] + 0.5, cy + t[1] + 0.5, 0);
         }
     }
 
@@ -257,8 +246,7 @@ namespace wServer.logic.behaviors
         {
             var s = state as BombState;
             if (s == null) state = s = new BombState();
-            s.Cool -= time.thisTickTimes;
-            if (s.Cool > 0) return;
+            if (!Cooldown.Elapse(ref s.Cool, time)) return;
             s.Cool = 1000;
             Entity player = host.GetNearestEntity(range, null);
             if (player == null) return;
@@ -273,26 +261,11 @@ namespace wServer.logic.behaviors
 
         private static void Bomb(Entity host, Position target)
         {
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Throw,
-                Color = new ARGB(0xff008000),
-                TargetId = host.Id, PosB = new Position { X = host.X, Y = host.Y },
-                PosA = target,
-                Duration = Flight / 1000f
-            }, null);
+            Fx.Throw(host, target, Flight / 1000f, 0xff008000);
             host.Owner.Timers.Add(new WorldTimer(Flight, (world, t) =>
             {
                 if (host.Owner == null) return;
-                world.BroadcastPacket(new AOEPacket
-                {
-                    Position = target,
-                    Radius = 2,
-                    Damage = 200,
-                    OriginType = host.ObjectType,
-                    Color = 0x008000
-                }, null);
-                world.FoesAOE(target, 2, p => p.Damage(200, host as Character, false));
+                Fx.Blast(world, target, 2, 200, host, host.ObjectType, colour: 0x008000);
             }));
         }
     }
@@ -314,8 +287,7 @@ namespace wServer.logic.behaviors
             var s = state as FanState;
             if (s == null) state = s = new FanState();
             s.Elapsed += time.thisTickTimes;
-            s.Cool -= time.thisTickTimes;
-            if (s.Cool > 0) return;
+            if (!Cooldown.Elapse(ref s.Cool, time)) return;
             s.Cool = 200;
             int n = s.Volley < 6 ? s.Volley + 1 : (s.Volley % 2 == 0 ? 5 : 6);
             s.Volley++;
@@ -323,7 +295,7 @@ namespace wServer.logic.behaviors
             double first = -7.5 * (n / 2);
             double middle = first + 7.5 * (n - 1) / 2;
             for (int k = 0; k < 4; k++)
-                LibraryShots.Fire(host, 8, host.X, host.Y, turn + 90 * k + middle, time, n, 7.5);
+                Shots.Fan(host, time, 8, turn + 90 * k + middle, n, 7.5);
         }
     }
 
@@ -397,4 +369,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

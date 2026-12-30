@@ -48,6 +48,7 @@ namespace ExaltedSanctum.Game
                 splashTex.LoadImage(AssetFiles.ReadBytes("UI/Menus/Splash.png"), true);
             }
 #endif
+            yield return FetchPlugins();
             double t = LoadTimes.Now;
             Debug.Log(string.Format(System.Globalization.CultureInfo.InvariantCulture, "[load] data starts {0:0} ms after the process", Time.realtimeSinceStartup * 1000f));
             var files = GameData.ReadDataFiles(true);
@@ -171,4 +172,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

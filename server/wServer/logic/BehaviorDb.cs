@@ -51,6 +51,7 @@ namespace wServer.logic
             ApplyPetEggDrops();
             ApplyBossMarks();
             ApplyQuestChests();
+            plugins.PluginEnemies.Add(this);
             behaviors.ShotCheck.Run(this);
 
             InitDb = null;
@@ -268,4 +269,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

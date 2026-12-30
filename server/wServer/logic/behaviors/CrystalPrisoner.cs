@@ -87,15 +87,7 @@ namespace wServer.logic.behaviors
             foreach (float[] s in Spots)
             {
                 var spot = new Position { X = host.X + s[0], Y = host.Y + s[1] };
-                world.BroadcastPacket(new ShowEffectPacket
-                {
-                    EffectType = EffectType.BeachBall,
-                    Color = new ARGB(0x7fd2),
-                    TargetId = host.Id,
-                    PosA = spot,
-                    PosB = new Position { X = host.X, Y = host.Y },
-                    Duration = ThrowMs/1000f
-                }, null);
+                Fx.ThrowObject(world, host, spot, ThrowMs/1000f, 0x7fd2);
                 world.Timers.Add(new WorldTimer(LandMs, (w, t) =>
                 {
                     if (host.Owner == w) PrisonerSpawn.At(host, child, spot.X, spot.Y);
@@ -165,4 +157,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

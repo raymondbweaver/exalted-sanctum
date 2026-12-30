@@ -14,9 +14,7 @@ namespace wServer.logic.behaviors
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
             if (host.Owner == null) return;
-            Entity e = Entity.Resolve(host.Manager, choices[Random.Next(choices.Length)]);
-            e.Move(host.X, host.Y);
-            host.Owner.EnterWorld(e);
+            Bring.By(host, choices[Random.Next(choices.Length)], host.X, host.Y);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
@@ -42,12 +40,12 @@ namespace wServer.logic.behaviors
             Func<int, bool> at = ms => before < ms && s.T >= ms;
             double a = s.A, rad = a * Math.PI / 180;
             double ex = host.X + 5 * Math.Cos(rad), ey = host.Y + 5 * Math.Sin(rad);
-            if (at(1)) LibraryShots.Fire(host, 8, host.X, host.Y, a, time);
-            if (at(600)) LibraryShots.Fire(host, 8, host.X, host.Y, a, time);
-            if (at(1200)) LibraryShots.Fire(host, 8, host.X, host.Y, a, time);
-            if (at(1800)) LibraryShots.Fire(host, 9, host.X, host.Y, a, time);
-            if (at(2600)) LibraryShots.Fire(host, 4, host.X, host.Y, a, time);
-            if (at(3600)) LibraryShots.Fire(host, 5, ex, ey, 180, time, 8, 45);
+            if (at(1)) Shots.Fan(host, time, 8, a);
+            if (at(600)) Shots.Fan(host, time, 8, a);
+            if (at(1200)) Shots.Fan(host, time, 8, a);
+            if (at(1800)) Shots.Fan(host, time, 9, a);
+            if (at(2600)) Shots.Fan(host, time, 4, a);
+            if (at(3600)) Shots.At(host, time, 5, ex, ey, 180, 8, 45);
             for (int k = 0; k < Steps.Length; k++)
             {
                 if (at(4200 + 200 * k)) Rings(host, 6, ex, ey, a, Steps[k], time);
@@ -61,7 +59,7 @@ namespace wServer.logic.behaviors
             foreach (int j in js)
             {
                 double r = (a + 180 + 45 * j) * Math.PI / 180;
-                LibraryShots.Fire(host, id, ex + 3 * Math.Cos(r), ey + 3 * Math.Sin(r), 180, time, 8, 45);
+                Shots.At(host, time, id, ex + 3 * Math.Cos(r), ey + 3 * Math.Sin(r), 180, 8, 45);
             }
         }
     }
@@ -118,16 +116,16 @@ namespace wServer.logic.behaviors
             int beat = s.T / 200;
             int swing = beat % 10 < 5 ? beat % 10 : 10 - beat % 10;
             double off = 15 + 15 * swing;
-            LibraryShots.Fire(host, 1, host.X, host.Y, s.Axis + off, time, 5, 9);
-            LibraryShots.Fire(host, 2, host.X, host.Y, s.Axis - off, time, 5, 9);
+            Shots.Fan(host, time, 1, s.Axis + off, 5, 9);
+            Shots.Fan(host, time, 2, s.Axis - off, 5, 9);
             double toward = s.Axis + 180;
             if (beat % 4 == 2)
             {
                 double half = 45 - 15 * ((beat / 4) % 3);
                 for (int id = 3; id <= 7; id++)
                 {
-                    LibraryShots.Fire(host, id, host.X, host.Y, toward - half, time);
-                    LibraryShots.Fire(host, id, host.X, host.Y, toward + half, time);
+                    Shots.Fan(host, time, id, toward - half);
+                    Shots.Fan(host, time, id, toward + half);
                 }
             }
             if (beat % 4 == 1)
@@ -137,7 +135,7 @@ namespace wServer.logic.behaviors
                 for (int k = 0; k < 5; k++)
                 {
                     double d = 2.4 + 3.6 * k;
-                    LibraryShots.Fire(host, 8, host.X + d * Math.Cos(r), host.Y + d * Math.Sin(r), line, time, 4, 90);
+                    Shots.At(host, time, 8, host.X + d * Math.Cos(r), host.Y + d * Math.Sin(r), line, 4, 90);
                 }
             }
         }
@@ -215,7 +213,7 @@ namespace wServer.logic.behaviors
             }
             if (s.Point < 0 || s.T < 0) return;
             for (int k = 0; k < 3; k++)
-                if (at(2000 * k)) LibraryShots.Fire(host, 1, host.X, host.Y, FungalFire.Bearing(host, s.Bx, s.By) - 30, time, 5, 15);
+                if (at(2000 * k)) Shots.Fan(host, time, 1, FungalFire.Bearing(host, s.Bx, s.By) - 30, 5, 15);
             for (int k = 0; k < Walls; k++)
                 if (at(200 * k))
                     foreach (int side in new[] { -1, 1 })
@@ -223,7 +221,7 @@ namespace wServer.logic.behaviors
                         double[] a = Points[s.Point], b = Points[(s.Point + side + Points.Length) % Points.Length];
                         double dx = b[0] - a[0], dy = b[1] - a[1], len = Math.Sqrt(dx * dx + dy * dy);
                         double wx = s.Bx + a[0] + dx / len * k, wy = s.By + a[1] + dy / len * k;
-                        if (host.Owner.IsPassable((int)wx, (int)wy)) NestFire.Make(host.Owner, "Crystal Wall", wx, wy);
+                        if (host.Owner.IsPassable((int)wx, (int)wy)) Bring.In(host.Owner, "Crystal Wall", wx, wy);
                     }
             if (at(OpenMs)) FungalFire.Shield(host, true);
         }
@@ -249,11 +247,11 @@ namespace wServer.logic.behaviors
             for (int id = 4; id <= 6; id++)
                 if (at(1400 + 200 * (id - 4)))
                 {
-                    LibraryShots.Fire(host, id, host.X, host.Y, s.A, time);
-                    LibraryShots.Fire(host, id, host.X, host.Y, s.A + 135, time, 2, 90);
+                    Shots.Fan(host, time, id, s.A);
+                    Shots.Fan(host, time, id, s.A + 135, 2, 90);
                 }
-            if (at(2000)) LibraryShots.Fire(host, 7, host.X, host.Y, s.A, time);
-            if (at(2200)) LibraryShots.Fire(host, 8, host.X, host.Y, s.A, time);
+            if (at(2000)) Shots.Fan(host, time, 7, s.A);
+            if (at(2200)) Shots.Fan(host, time, 8, s.A);
         }
     }
 
@@ -279,7 +277,7 @@ namespace wServer.logic.behaviors
                 double a = Random.NextDouble() * 2 * Math.PI, d = minTiles + Random.NextDouble() * (maxTiles - minTiles);
                 double x = host.X + Math.Cos(a) * d, y = host.Y + Math.Sin(a) * d;
                 if (!host.Owner.IsPassable((int)x, (int)y)) continue;
-                NestFire.Make(host.Owner, child, x, y);
+                Bring.In(host.Owner, child, x, y);
                 i++;
             }
         }
@@ -299,4 +297,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

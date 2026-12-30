@@ -395,11 +395,7 @@ namespace wServer.logic.behaviors
                         SanctuaryBlast.Burst(host.Owner, at, 2.5f, damage, ConditionEffectIndex.Nothing, 0, host);
                         continue;
                     }
-                    host.Owner.BroadcastPacket(new ShowEffectPacket
-                    {
-                        EffectType = EffectType.Throw, TargetId = host.Id, Color = new ARGB(0xffff0000),
-                        PosA = at, PosB = new Position { X = host.X, Y = host.Y }, Duration = throwMs / 1000f
-                    }, null);
+                    Fx.Throw(host, at, throwMs / 1000f, 0xffff0000);
                     host.Owner.Timers.Add(new WorldTimer(throwMs, (w, tm) =>
                     {
                         if (w.Players != null) SanctuaryBlast.Burst(w, at, 2.5f, damage, ConditionEffectIndex.Nothing, 0, host);
@@ -578,14 +574,9 @@ namespace wServer.logic.behaviors
             for (int i = 0; i < count; i++)
             {
                 double a = 2 * Math.PI * i / count;
-                host.Owner.BroadcastPacket(new ShowEffectPacket
-                {
-                    EffectType = EffectType.Throw, TargetId = host.Id, Color = new ARGB(color),
-                    PosA = new Position { X = (float)(cx + radius * Math.Cos(a)), Y = (float)(cy + radius * Math.Sin(a)) },
-                    PosB = new Position { X = cx, Y = cy }, Duration = throwMs / 1000f
-                }, null);
+                Fx.Throw(host, Fx.Spot(cx + radius * Math.Cos(a), cy + radius * Math.Sin(a)), throwMs / 1000f, color, Fx.Spot(cx, cy));
             }
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

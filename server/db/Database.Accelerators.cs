@@ -28,9 +28,9 @@ namespace db
                     if (cmd.ExecuteNonQuery() == 1) return Tuple.Create(result, list);
                 }
                 if (attempt >= 3) throw new InvalidOperationException("accounts.accelerators of " + accId + " kept changing");
-                add = new Accelerator { Id = add.Id, Labels = add.Labels, DustTypes = add.DustTypes, Mult = add.Mult, Display = add.Display };
+                add = new Accelerator { Id = add.Id, Labels = add.Labels, DustTypes = add.DustTypes, Mult = add.Mult, Display = add.Display, Season = add.Season };
             }
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

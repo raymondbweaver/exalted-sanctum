@@ -190,7 +190,7 @@ namespace wServer.logic.behaviors
                 f.Engaged = true;
                 TombAncients.Log(f.Name + " engaged at " + me.HP + "/" + me.MaxHP);
             }
-            double share = NestFire.Share(host) * 100;
+            double share = Foe.Share(host) * 100;
             HealthLines(host, f, share);
             while (f.Phase + 1 < f.Phases.Count && share < f.Phases[f.Phase + 1].Line)
                 Enter(host, f, f.Phase + 1, time);
@@ -253,8 +253,8 @@ namespace wServer.logic.behaviors
             if (ph.Text.Length > 0 && Says(f, ph.TextOdds)) NestFire.Say(host, f.Name, ph.Text, Bubble);
             if (ph.Artifacts)
                 for (int i = 1; i <= 3; i++)
-                    NestFire.Make(host.Owner, f.Artifact + " " + i, host.X, host.Y);
-            TombAncients.Log(f.Name + " phase " + phase + " at " + (NestFire.Share(host) * 100).ToString("0.0") + "%"
+                    Bring.In(host.Owner, f.Artifact + " " + i, host.X, host.Y);
+            TombAncients.Log(f.Name + " phase " + phase + " at " + (Foe.Share(host) * 100).ToString("0.0") + "%"
                 + (ph.Artifacts ? " with artifacts" : ""));
         }
 
@@ -264,9 +264,9 @@ namespace wServer.logic.behaviors
             {
                 var v = ph.Volleys[f.NextVolley++];
                 if (v.ms < from) continue;
-                double aim = v.aimed ? TdFire.Aim(host, AimRange) : double.NaN;
-                if (double.IsNaN(aim)) TdFire.First(host, time, v.id, v.first, v.count, v.gap);
-                else LibraryShots.Fire(host, v.id, host.X, host.Y, aim, time, v.count, v.gap);
+                double aim = v.aimed ? Shots.Aim(host, AimRange) : double.NaN;
+                if (double.IsNaN(aim)) Shots.First(host, time, v.id, v.first, v.count, v.gap);
+                else Shots.Fan(host, time, v.id, aim, v.count, v.gap);
                 f.Volleys++;
                 if (f.Fired.Count < 400) f.Fired.Add(v.id + "x" + v.count);
             }
@@ -286,8 +286,8 @@ namespace wServer.logic.behaviors
                     if (w.effect == ConditionEffectIndex.Armored) arm = true;
                     else inv = true;
                 }
-            if (inv != f.Invulnerable) NestFire.On(host, ConditionEffectIndex.Invulnerable, f.Invulnerable = inv);
-            if (arm != f.Armored) NestFire.On(host, ConditionEffectIndex.Armored, f.Armored = arm);
+            if (inv != f.Invulnerable) host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, f.Invulnerable = inv);
+            if (arm != f.Armored) host.ForceConditionEffect(ConditionEffectIndex.Armored, f.Armored = arm);
         }
 
         private static void Walk(Entity host, Fight f, TombScript.Phase ph, RealmTime time)
@@ -304,7 +304,7 @@ namespace wServer.logic.behaviors
             double pathSpeed = b.ms > a.ms ? Math.Sqrt((b.dx - a.dx) * (b.dx - a.dx) + (b.dy - a.dy) * (b.dy - a.dy)) * 1000 / (b.ms - a.ms) : 0;
             if (pathSpeed > DashOver)
             {
-                NestFire.Toward(host, time, f.AnchorX + px, f.AnchorY + py, PathSpeed);
+                Steps.Toward(host, time, f.AnchorX + px, f.AnchorY + py, PathSpeed);
                 return;
             }
             Circle(host, f, Math.Max(MinRadius, Math.Min(MaxRadius, Math.Sqrt(px * px + py * py))), time);
@@ -392,7 +392,7 @@ namespace wServer.logic.behaviors
         {
             var s = state as Stages;
             if (s == null || host.Owner == null) return;
-            double share = NestFire.Share(host);
+            double share = Foe.Share(host);
             if (s.GrowMs >= 0)
             {
                 s.GrowMs += time.thisTickTimes;
@@ -404,13 +404,13 @@ namespace wServer.logic.behaviors
             {
                 s.Yellow = true;
                 s.GrowMs = 0;
-                NestFire.Flash(host, 0xFFFF00, yellowPeriod, yellowRepeats);
+                Fx.Flash(host, yellowPeriod, yellowRepeats, 0xffFFFF00);
                 if (Random.NextDouble() < yellowChance) NestFire.Say(host, name, yellowLine, 10);
             }
             if (!s.Black && share < TombPriests.BlackUnder)
             {
                 s.Black = true;
-                NestFire.Flash(host, 0x000000, 1.0, 100);
+                Fx.Flash(host, 1.0, 100, 0xff000000);
                 if (Random.NextDouble() < blackChance) NestFire.Say(host, name, blackLine, 10);
             }
         }
@@ -429,7 +429,7 @@ namespace wServer.logic.behaviors
             if (me == null || host.Owner == null) return;
             if (priestess && (TombFight.ForcedLines == 1 || (TombFight.ForcedLines == 0 && Random.NextDouble() < LineChance)))
                 NestFire.Say(host, TombPriests.PriestessName, "The power... it's too much!", 10);
-            TdFire.First(host, time, 0, 0, 12, 30);
+            Shots.First(host, time, 0, 0, 12, 30);
             me.Death(time);
         }
     }
@@ -462,7 +462,7 @@ namespace wServer.logic.behaviors
             if (s == null || host.Owner == null) return;
             if (s.Fired < 0)
             {
-                if (NestFire.Share(host) >= FireUnder) return;
+                if (Foe.Share(host) >= FireUnder) return;
                 s.Fired = 0;
                 s.Ms = RingEvery;
             }
@@ -471,7 +471,7 @@ namespace wServer.logic.behaviors
             if (s.Ms < RingEvery) return;
             s.Ms = 0;
             int i = s.Fired++;
-            TdFire.First(host, time, 0, RingFirst[i], Rings[i], RingGap[i]);
+            Shots.First(host, time, 0, RingFirst[i], Rings[i], RingGap[i]);
         }
     }
     internal sealed class TombVolley
@@ -534,7 +534,7 @@ namespace wServer.logic.behaviors
         {
             var s = state as Clock;
             if (s == null || host.Owner == null) return;
-            double share = NestFire.Share(host);
+            double share = Foe.Share(host);
             int phase = Math.Max(0, s.Phase);
             while (phase + 1 < phases.Length && share < phases[phase + 1].Under) phase++;
             var volleys = phases[phase].Volleys;
@@ -559,8 +559,8 @@ namespace wServer.logic.behaviors
         {
             var player = v.Range > 0 ? host.GetNearestEntity(v.Range, null) : null;
             if (v.Range > 0 && player == null) return;
-            if (!v.Aimed) { TdFire.First(host, time, v.Id, v.First, v.Count, v.Gap); return; }
-            if (player != null) TdFire.At(host, time, v.Id, Math.Atan2(player.Y - host.Y, player.X - host.X) * 180 / Math.PI, v.Count, v.Gap);
+            if (!v.Aimed) { Shots.First(host, time, v.Id, v.First, v.Count, v.Gap); return; }
+            if (player != null) TdFire.At(host, time, v.Id, Shots.Angle(host, player), v.Count, v.Gap);
         }
     }
 
@@ -572,8 +572,8 @@ namespace wServer.logic.behaviors
         {
             var me = host as Enemy;
             if (me == null || host.Owner == null) return;
-            double aim = TdFire.Aim(host, 15);
-            TdFire.First(host, time, 0, double.IsNaN(aim) ? 0 : aim - 180, 12, 30);
+            double aim = Shots.Aim(host, 15);
+            Shots.First(host, time, 0, double.IsNaN(aim) ? 0 : aim - 180, 12, 30);
             me.Death(time);
         }
     }
@@ -594,4 +594,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 1:47 PM EST December 25th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

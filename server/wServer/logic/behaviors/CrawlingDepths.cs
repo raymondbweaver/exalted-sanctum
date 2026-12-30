@@ -32,15 +32,6 @@ namespace wServer.logic.behaviors
             bool has = e.HasConditionEffect((ConditionEffects)(1 << ((int)c - 1)));
             if (has != on) e.ApplyConditionEffect(new ConditionEffect { Effect = c, DurationMS = on ? -1 : 0 });
         }
-
-        internal static void Flash(Entity e, uint rgb, double period, int cycles)
-        {
-            e.Owner?.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Flashing, PosA = new Position { X = (float)period, Y = cycles }, TargetId = e.Id,
-                Color = new ARGB(0xff000000 | rgb)
-            }, null);
-        }
     }
 
     internal class ArachnaBuffs : Behavior
@@ -101,7 +92,7 @@ namespace wServer.logic.behaviors
                 if (p.Target != null)
                     foreach (var s in sacs.Where(s => s != p.Target))
                     {
-                        Arachna.Flash(s, 0xFFFFFF, 0.2, 5);
+                        Fx.Flash(s, 0.2, 5, 0xffFFFFFF);
                         s.HP = s.MaxHP;
                         s.UpdateCount++;
                     }
@@ -211,7 +202,7 @@ namespace wServer.logic.behaviors
                 case 3:
                     if ((p.Cool -= dt) <= 0)
                     {
-                        foreach (int a in lines) LibraryShots.Fire(host, p.Mode == 1 ? 0 : 2, host.X, host.Y, a, time);
+                        foreach (int a in lines) Shots.Fan(host, time, p.Mode == 1 ? 0 : 2, a);
                         p.Cool += 400;
                     }
                     break;
@@ -219,14 +210,14 @@ namespace wServer.logic.behaviors
                 case 4:
                     if ((p.Star -= dt) <= 0)
                     {
-                        NestFire.Aimed(host, time, 1, 1, 0);
+                        Shots.Aimed(host, time, 1);
                         p.Star += 2200;
                     }
                     if ((p.Burst -= dt) <= 0)
                     {
                         if (p.Shots == 0) host.SetPresentationStyle("SetAlt1", time);
                         if (p.Shots == 2) host.SetPresentationStyle("", time);
-                        foreach (int a in lines) LibraryShots.Fire(host, p.Mode == 2 ? 0 : 2, host.X, host.Y, a, time);
+                        foreach (int a in lines) Shots.Fan(host, time, p.Mode == 2 ? 0 : 2, a);
                         p.Shots++;
                         if (p.Shots < 4) p.Burst += 200;
                         else
@@ -242,7 +233,7 @@ namespace wServer.logic.behaviors
                         for (int i = 0; i < lines.Length; i++)
                         {
                             int id = n >= 7 ? 0 : n >= 4 ? 2 : i == 1 ? 2 : 0;
-                            LibraryShots.Fire(host, id, host.X, host.Y, lines[i], time);
+                            Shots.Fan(host, time, id, lines[i]);
                         }
                         p.Cool += 400;
                     }
@@ -282,7 +273,7 @@ namespace wServer.logic.behaviors
             host.UpdateCount++;
             if ((p.Cool -= time.thisTickTimes) <= 0)
             {
-                LibraryShots.Fire(host, 11, host.X, host.Y, p.Angle * 180 / Math.PI, time);
+                Shots.Fan(host, time, 11, p.Angle * 180 / Math.PI);
                 p.Cool += 400;
             }
         }
@@ -317,8 +308,8 @@ namespace wServer.logic.behaviors
             if (cool <= 0)
             {
                 double a = Arachna.Rand.NextDouble() * 360;
-                LibraryShots.Fire(host, id, host.X, host.Y, a, time, count, gap);
-                if (opposite) LibraryShots.Fire(host, id, host.X, host.Y, a + 180, time, count, gap);
+                Shots.Fan(host, time, id, a, count, gap);
+                if (opposite) Shots.Fan(host, time, id, a + 180, count, gap);
                 cool += coolDown;
             }
             state = cool;
@@ -392,16 +383,9 @@ namespace wServer.logic.behaviors
                     case "SetAlt4": sac = "Red"; spider = "Crawling Red Spotted Spider"; count = 1 + Arachna.Rand.Next(2); break;
                     default: sac = "Blue"; spider = "Crawling Spider Hatchling"; count = 3 + Arachna.Rand.Next(3); break;
                 }
-                Spawn(host, "Crawling Spider Broken Sac " + sac);
-                for (int i = 0; i < count; i++) Spawn(host, spider);
+                Bring.By(host, "Crawling Spider Broken Sac " + sac, host.X, host.Y);
+                for (int i = 0; i < count; i++) Bring.By(host, spider, host.X, host.Y);
             };
-        }
-
-        private static void Spawn(Entity host, string name)
-        {
-            var e = Entity.Resolve(host.Manager, name);
-            e.Move(host.X, host.Y);
-            host.Owner.EnterWorld(e);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
@@ -418,16 +402,10 @@ namespace wServer.logic.behaviors
                 var host = e.Host;
                 if (host.Owner == null) return;
                 string id = host.ObjectDesc.ObjectId;
-                Spawn(host, "Crawling Spider Broken Sac Yellow" + (id.EndsWith(" 2") ? " 3" : id.EndsWith(" 3") ? " 2" : ""));
-                if (Arachna.Rand.NextDouble() < HatchlingChance) Spawn(host, "Crawling Spider Hatchling");
+                Bring.By(host, "Crawling Spider Broken Sac Yellow" + (id.EndsWith(" 2") ? " 3" : id.EndsWith(" 3") ? " 2" : ""),
+                    host.X, host.Y);
+                if (Arachna.Rand.NextDouble() < HatchlingChance) Bring.By(host, "Crawling Spider Hatchling", host.X, host.Y);
             };
-        }
-
-        private static void Spawn(Entity host, string name)
-        {
-            var e = Entity.Resolve(host.Manager, name);
-            e.Move(host.X, host.Y);
-            host.Owner.EnterWorld(e);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
@@ -441,20 +419,11 @@ namespace wServer.logic.behaviors
             if (cool <= 0 && host.Owner != null && host.GetNearestEntity(12, null) != null)
             {
                 var at = new Position { X = host.X, Y = host.Y };
-                host.Owner.BroadcastPacket(new AOEPacket
-                {
-                    Position = at, Radius = 2.5f, Damage = 45, Effects = ConditionEffectIndex.Slowed, EffectDuration = 2.5f,
-                    OriginType = host.ObjectType, Color = 0xFFFFFF
-                }, null);
-                host.Owner.FoesAOE(at, 2.5f, pl =>
-                {
-                    pl.Damage(45, host as Character, false);
-                    (pl as Entity)?.ApplyConditionEffect(new ConditionEffect { Effect = ConditionEffectIndex.Slowed, DurationMS = 2500 });
-                });
+                Fx.Blast(host, at, 2.5f, 45, ConditionEffectIndex.Slowed, 2500, 0xFFFFFF);
                 cool += 400;
             }
             state = Math.Max(cool, -400);
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -1,6 +1,5 @@
 using db;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using wServer.networking.cliPackets;
 using wServer.networking.svrPackets;
@@ -25,142 +24,155 @@ namespace wServer.networking.handlers
             if (client.Player.Paused)
                 return;
 
-            client.Manager.Logic.AddArrivalAction(t => { client.Player?.WhenIdle(() =>
+            client.Manager.Logic.AddArrivalAction(t => { client.Player?.WhenIdle(() => Swap(client, packet)); });
+        }
+
+        private void Swap(Client client, InvSwapPacket packet)
+        {
+            if (client.Player == null || client.Player.Owner == null) return;
+            int me = client.Player.Id;
+            if ((Player.IsQuickSlot(packet.Obj1.SlotId) && packet.Obj1.ObjectId == me) || (Player.IsQuickSlot(packet.Obj2.SlotId) && packet.Obj2.ObjectId == me))
             {
-                if (client.Player == null || client.Player.Owner == null) return;
-                int me = client.Player.Id;
-                if ((Player.IsQuickSlot(packet.Obj1.SlotId) && packet.Obj1.ObjectId == me) || (Player.IsQuickSlot(packet.Obj2.SlotId) && packet.Obj2.ObjectId == me))
-                {
-                    client.Player.SwapQuickSlot(packet.Obj1, packet.Obj2);
-                    return;
-                }
-                Entity en1 = client.Player.Owner.GetEntity(packet.Obj1.ObjectId);
-                Entity en2 = client.Player.Owner.GetEntity(packet.Obj2.ObjectId);
-                var pet = client.Player.ActivePet;
-                if (pet != null && (packet.Obj1.ObjectId == pet.Id || packet.Obj2.ObjectId == pet.Id))
-                {
-                    client.Player.SwapPetSlot(packet);
-                    return;
-                }
-                var con1 = en1 as IContainer;
-                var con2 = en2 as IContainer;
-                if (con1 == null || con2 == null || !HasSlot(con1, packet.Obj1.SlotId) || !HasSlot(con2, packet.Obj2.SlotId))
-                {
-                    client.Player.ResendSlots(client.Player);
-                    if (en1 != null && en1 != client.Player) client.Player.ResendSlots(en1);
-                    if (en2 != null && en2 != client.Player) client.Player.ResendSlots(en2);
-                    client.SendPacket(new InvResultPacket { Result = -1 });
-                    return;
-                }
+                client.Player.SwapQuickSlot(packet.Obj1, packet.Obj2);
+                return;
+            }
+            Entity en1 = client.Player.Owner.GetEntity(packet.Obj1.ObjectId);
+            Entity en2 = client.Player.Owner.GetEntity(packet.Obj2.ObjectId);
+            var pet = client.Player.ActivePet;
+            if (pet != null && (packet.Obj1.ObjectId == pet.Id || packet.Obj2.ObjectId == pet.Id))
+            {
+                client.Player.SwapPetSlot(packet);
+                return;
+            }
+            var con1 = en1 as IContainer;
+            var con2 = en2 as IContainer;
+            if (con1 == null || con2 == null || !HasSlot(con1, packet.Obj1.SlotId) || !HasSlot(con2, packet.Obj2.SlotId))
+            {
+                client.Player.ResendSlots(client.Player);
+                if (en1 != null && en1 != client.Player) client.Player.ResendSlots(en1);
+                if (en2 != null && en2 != client.Player) client.Player.ResendSlots(en2);
+                client.SendPacket(new InvResultPacket { Result = -1 });
+                return;
+            }
 
-                if (con1 is Vault.GiftStorage || con2 is Vault.GiftStorage)
-                {
-                    ClaimGift(client, packet, en1, en2);
-                    return;
-                }
+            if (con1 is Vault.GiftStorage || con2 is Vault.GiftStorage)
+            {
+                ClaimGift(client, packet, en1, en2);
+                return;
+            }
 
-                if ((en1 is Player && en1 != client.Player) || (en2 is Player && en2 != client.Player))
-                {
-                    client.Disconnect("inventory swap with another player's inventory");
-                    return;
-                }
-                if (!MayOpen(client.Player, en1) || !MayOpen(client.Player, en2))
-                {
-                    Refused(client, en1, en2);
-                    return;
-                }
+            SwapContainers(client, packet, en1, en2);
+        }
 
-                Item item1 = con1.Inventory[packet.Obj1.SlotId];
-                Item item2 = con2.Inventory[packet.Obj2.SlotId];
+        private void SwapContainers(Client client, InvSwapPacket packet, Entity en1, Entity en2)
+        {
+            var con1 = (IContainer)en1;
+            var con2 = (IContainer)en2;
+            if ((en1 is Player && en1 != client.Player) || (en2 is Player && en2 != client.Player))
+            {
+                client.Disconnect("inventory swap with another player's inventory");
+                return;
+            }
+            if (!MayOpen(client.Player, en1) || !MayOpen(client.Player, en2))
+            {
+                Refused(client, en1, en2);
+                return;
+            }
 
-                ItemData data1 = con1.Inventory.Data[packet.Obj1.SlotId];
-                ItemData data2 = con2.Inventory.Data[packet.Obj2.SlotId];
+            Item item1 = con1.Inventory[packet.Obj1.SlotId];
+            Item item2 = con2.Inventory[packet.Obj2.SlotId];
 
-                var refuses = item1 != null && con2 is Container && !((Container)con2).Accepts(item1) ? (Container)con2
-                            : item2 != null && con1 is Container && !((Container)con1).Accepts(item2) ? (Container)con1 : null;
-                if (refuses != null)
-                {
-                    client.Player.SendError(refuses.Refusal);
-                    en1.UpdateCount++; en2.UpdateCount++;
-                    client.Player.ResendSlots(client.Player);
-                    client.SendPacket(new InvResultPacket { Result = -1 });
-                    return;
-                }
+            ItemData data1 = con1.Inventory.Data[packet.Obj1.SlotId];
+            ItemData data2 = con2.Inventory.Data[packet.Obj2.SlotId];
 
-                bool Savespots = en1.Owner.Id == World.MARKET_ID;
-                bool Savespots2 = en2.Owner.Id == World.MARKET_ID;
+            var refuses = item1 != null && con2 is Container && !((Container)con2).Accepts(item1) ? (Container)con2
+                        : item2 != null && con1 is Container && !((Container)con1).Accepts(item2) ? (Container)con1 : null;
+            if (refuses != null)
+            {
+                client.Player.SendError(refuses.Refusal);
+                en1.UpdateCount++; en2.UpdateCount++;
+                client.Player.ResendSlots(client.Player);
+                client.SendPacket(new InvResultPacket { Result = -1 });
+                return;
+            }
 
-                if (item1 != null && item1.AdminOnly && !client.Account.Admin)
-                    return;
-                if (item2 != null && item2.AdminOnly && !client.Account.Admin)
-                    return;
+            if (item1 != null && item1.AdminOnly && !client.Account.Admin)
+                return;
+            if (item2 != null && item2.AdminOnly && !client.Account.Admin)
+                return;
 
-                if (en1.Dist(en2) > 1)
-                {
-                    if (en1 is Player far1)
-                        far1.Client.SendPacket(new InvResultPacket
-                        {
-                            Result = -1
-                        });
-                    else if (en2 is Player far2)
-                        far2.Client.SendPacket(new InvResultPacket
-                        {
-                            Result = -1
-                        });
-                    en1.UpdateCount++;
-                    en2.UpdateCount++;
-                    return;
-                }
+            if (en1.Dist(en2) > 1)
+            {
+                RefuseTooFar(en1, en2);
+                return;
+            }
 
-                if (!IsValid(item1, item2, con1, con2, packet, client))
-                {
-                    client.Disconnect("invalid inventory swap");
-                    return;
-                }
+            if (!IsValid(item1, item2, con1, con2, packet, client))
+            {
+                client.Disconnect("invalid inventory swap");
+                return;
+            }
 
-                Func<ushort, bool> publicBag = t => t == 0x0501 || wServer.logic.loot.LootBagPolicy.IsPublicBag(t);
+            Func<ushort, bool> publicBag = t => t == 0x0501 || wServer.logic.loot.LootBagPolicy.IsPublicBag(t);
 
-                if (!publicBag(en1.ObjectType) && !publicBag(en2.ObjectType) &&
-                    Merge(client.Manager.GameData, con1, packet.Obj1.SlotId, con2, packet.Obj2.SlotId))
-                {
-                    en1.UpdateCount++;
-                    en2.UpdateCount++;
-                    foreach (var en in new[] { en1, en2 }.Distinct())
-                        if (en is Player merged) merged.Client.SendPacket(new InvResultPacket { Result = 0 });
-                    return;
-                }
-
-                if ((item1 != null && (item1.Soulbound || (data1 != null && data1.Soulbound)) && (en2 as Container)?.RefusesSoulbound == true) ||
-                    (item2 != null && (item2.Soulbound || (data2 != null && data2.Soulbound)) && (en1 as Container)?.RefusesSoulbound == true))
-                {
-                    Refused(client, en1, en2);
-                    return;
-                }
-
-                con1.Inventory.Data[packet.Obj1.SlotId] = data2;
-                con2.Inventory.Data[packet.Obj2.SlotId] = data1;
-
-                con1.Inventory[packet.Obj1.SlotId] = item2;
-                con2.Inventory[packet.Obj2.SlotId] = item1;
-
+            if (!publicBag(en1.ObjectType) && !publicBag(en2.ObjectType) &&
+                Merge(client.Manager.GameData, con1, packet.Obj1.SlotId, con2, packet.Obj2.SlotId))
+            {
                 en1.UpdateCount++;
                 en2.UpdateCount++;
+                foreach (var en in new[] { en1, en2 }.Distinct())
+                    if (en is Player merged) merged.Client.SendPacket(new InvResultPacket { Result = 0 });
+                return;
+            }
 
-                if (en1 is Player swapped1)
+            if ((item1 != null && (item1.Soulbound || (data1 != null && data1.Soulbound)) && (en2 as Container)?.RefusesSoulbound == true) ||
+                (item2 != null && (item2.Soulbound || (data2 != null && data2.Soulbound)) && (en1 as Container)?.RefusesSoulbound == true))
+            {
+                Refused(client, en1, en2);
+                return;
+            }
+
+            if ((item1?.Sealed == true && (en2 as Container)?.IsLootBag == true) || (item2?.Sealed == true && (en1 as Container)?.IsLootBag == true))
+            {
+                Refused(client, en1, en2);
+                return;
+            }
+
+            con1.Inventory.Data[packet.Obj1.SlotId] = data2;
+            con2.Inventory.Data[packet.Obj2.SlotId] = data1;
+
+            con1.Inventory[packet.Obj1.SlotId] = item2;
+            con2.Inventory[packet.Obj2.SlotId] = item1;
+
+            en1.UpdateCount++;
+            en2.UpdateCount++;
+
+            Swapped(en1);
+            Swapped(en2);
+        }
+
+        private static void RefuseTooFar(Entity en1, Entity en2)
+        {
+            if (en1 is Player far1)
+                far1.Client.SendPacket(new InvResultPacket
                 {
-                    if (Savespots)
-                        swapped1.Client.Save();
-                    swapped1.CalculateBoost();
-                    swapped1.Client.SendPacket(new InvResultPacket { Result = 0 });
-                }
-                if (en2 is Player swapped2)
+                    Result = -1
+                });
+            else if (en2 is Player far2)
+                far2.Client.SendPacket(new InvResultPacket
                 {
-                    if (Savespots2)
-                        swapped2.Client.Save();
-                    swapped2.CalculateBoost();
-                    swapped2.Client.SendPacket(new InvResultPacket { Result = 0 });
-                }
-            }); });
+                    Result = -1
+                });
+            en1.UpdateCount++;
+            en2.UpdateCount++;
+        }
+
+        private static void Swapped(Entity en)
+        {
+            if (!(en is Player player)) return;
+            if (en.Owner.Id == World.MARKET_ID) player.Client.Save();
+            player.CalculateBoost();
+            player.Client.SendPacket(new InvResultPacket { Result = 0 });
         }
 
         private static bool HasSlot(IContainer con, int slot) { return slot >= 0 && slot < con.Inventory.Length; }
@@ -297,4 +309,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

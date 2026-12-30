@@ -51,31 +51,22 @@ namespace wServer.logic.behaviors
         {
             double r = turn * Math.PI / 180, c = Math.Cos(r), s = Math.Sin(r);
             foreach (double[] p in pts)
-                LibraryShots.Fire(host, id, ox + p[0] * c - p[1] * s, oy + p[0] * s + p[1] * c, aim, time, count, gap, turning: turning);
+                Shots.At(host, time, id, ox + p[0] * c - p[1] * s, oy + p[0] * s + p[1] * c, aim, count, gap, turning);
         }
 
         public static void Say(Entity host, string text, int bubble)
         {
-            host.Owner?.BroadcastPacket(new TextPacket
-            {
-                Name = "#" + (host.ObjectDesc.DisplayId ?? host.ObjectDesc.ObjectId), ObjectId = host.Id, Stars = -1, BubbleTime = (byte)bubble,
-                Recipient = "", Text = text, CleanText = ""
-            }, null);
-        }
-
-        public static void Style(Entity host, string style, RealmTime time)
-        {
-            host.SetPresentationStyle(style, time);
+            Fx.Say(host, text, bubble);
         }
 
         public static void Invincible(Entity host, bool on)
         {
-            LibraryShots.Condition(host, ConditionEffectIndex.Invincible, on);
+            Foe.Condition(host, ConditionEffectIndex.Invincible, on);
         }
 
         public static void Invulnerable(Entity host, bool on)
         {
-            LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, on);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, on);
         }
 
         public static Entity Nearest(Entity host, double range)
@@ -100,17 +91,6 @@ namespace wServer.logic.behaviors
                 if (e.ObjectDesc != null && e.ObjectDesc.ObjectId == name && e.Owner != null) yield return e;
             foreach (var e in w.StaticObjects.Values)
                 if (e.ObjectDesc != null && e.ObjectDesc.ObjectId == name && e.Owner != null) yield return e;
-        }
-
-        public static bool StepTo(Entity host, double tx, double ty, double speed, RealmTime time)
-        {
-            double dx = tx - host.X, dy = ty - host.Y, d = Math.Sqrt(dx * dx + dy * dy);
-            if (d < 0.01) return true;
-            double step = speed * time.thisTickTimes / 1000.0;
-            if (step >= d) host.Move((float)tx, (float)ty);
-            else host.Move((float)(host.X + dx / d * step), (float)(host.Y + dy / d * step));
-            host.UpdateCount++;
-            return step >= d;
         }
 
         public static double[] Hop(Entity host, double cx, double cy, Random random, int minSteps = 1, int maxSteps = 4)
@@ -227,7 +207,7 @@ namespace wServer.logic.behaviors
                     }
                     if (t >= 3600)
                     {
-                        f.Demon = LibraryShots.Spawn(host, f.Round == 1 ? Cult.Molek : Cult.Balaam, f.CX, f.CY);
+                        f.Demon = Bring.By(host, f.Round == 1 ? Cult.Molek : Cult.Balaam, f.CX, f.CY);
                         Go(f, f.Round == 1 ? Stage.Molek : Stage.Balaam, now);
                     }
                     break;
@@ -282,7 +262,7 @@ namespace wServer.logic.behaviors
                     if (!f.Summoned && t >= 5000)
                     {
                         f.Summoned = true;
-                        f.Final = LibraryShots.Spawn(host, Cult.Malus2, f.CX, f.CY);
+                        f.Final = Bring.By(host, Cult.Malus2, f.CX, f.CY);
                         f.FinalAt = now;
                         f.NextWave = now + 6000;
                     }
@@ -296,7 +276,7 @@ namespace wServer.logic.behaviors
                     if (!f.CirclesShown && now - f.FinalAt >= 1200)
                     {
                         f.CirclesShown = true;
-                        foreach (var c in Cult.Named(host.Owner, Cult.Circle)) Cult.Style(c, Cult.Normal, time);
+                        foreach (var c in Cult.Named(host.Owner, Cult.Circle)) c.SetPresentationStyle(Cult.Normal, time);
                     }
                     if (f.Final == null || f.Final.Owner == null)
                     {
@@ -466,8 +446,8 @@ namespace wServer.logic.behaviors
                     else if (Below(c, enemy)) Fade(c, now, time);
                     break;
                 case Mode.Fading:
-                    if (t >= 200 && t < 400) Cult.Style(host, Cult.Alt2, time);
-                    if (t >= 400 && t < 600) Cult.Style(host, Cult.Alt1, time);
+                    if (t >= 200 && t < 400) host.SetPresentationStyle(Cult.Alt2, time);
+                    if (t >= 400 && t < 600) host.SetPresentationStyle(Cult.Alt1, time);
                     if (t >= 1000)
                     {
                         double[] spot = Cult.Hop(host, c.CX, c.CY, c.Random);
@@ -480,18 +460,18 @@ namespace wServer.logic.behaviors
                     }
                     break;
                 case Mode.Hopping:
-                    if (Cult.StepTo(host, c.TX, c.TY, 9, time) && t >= 200 * c.Steps)
+                    if (Steps.To(host, c.TX, c.TY, 9, time.thisTickTimes) && t >= 200 * c.Steps)
                     {
                         c.Mode = Mode.Coming;
                         c.At = now;
                     }
                     break;
                 case Mode.Coming:
-                    if (t < 200) Cult.Style(host, Cult.Alt2, time);
-                    else if (t < 400) Cult.Style(host, Cult.Alt3, time);
+                    if (t < 200) host.SetPresentationStyle(Cult.Alt2, time);
+                    else if (t < 400) host.SetPresentationStyle(Cult.Alt3, time);
                     else
                     {
-                        Cult.Style(host, Cult.Normal, time);
+                        host.SetPresentationStyle(Cult.Normal, time);
                         Cult.Invincible(host, false);
                         c.Mode = Mode.Shooting;
                         c.NextShot = now + 800;
@@ -499,14 +479,14 @@ namespace wServer.logic.behaviors
                     }
                     break;
                 case Mode.Returning:
-                    if (t >= 200 && t < 400) Cult.Style(host, Cult.Alt2, time);
-                    if (t >= 400 && t < 3400) Cult.Style(host, Cult.Alt4, time);
-                    if (t >= 800) Cult.StepTo(host, c.HomeX, c.HomeY, 10, time);
-                    if (t >= 3400 && t < 3600) Cult.Style(host, Cult.Alt2, time);
+                    if (t >= 200 && t < 400) host.SetPresentationStyle(Cult.Alt2, time);
+                    if (t >= 400 && t < 3400) host.SetPresentationStyle(Cult.Alt4, time);
+                    if (t >= 800) Steps.To(host, c.HomeX, c.HomeY, 10, time.thisTickTimes);
+                    if (t >= 3400 && t < 3600) host.SetPresentationStyle(Cult.Alt2, time);
                     if (t >= 3600 && !c.Spoke)
                     {
                         c.Spoke = true;
-                        Cult.Style(host, Cult.Alt3, time);
+                        host.SetPresentationStyle(Cult.Alt3, time);
                         int round = c.Round / 2;
                         if (!malus && lines.Length > round) Cult.Say(host, lines[round], 1);
                         if (!malus) c.Done = true;
@@ -515,31 +495,31 @@ namespace wServer.logic.behaviors
                     {
                         host.Move((float)c.HomeX, (float)c.HomeY);
                         host.UpdateCount++;
-                        Cult.Style(host, Cult.Normal, time);
+                        host.SetPresentationStyle(Cult.Normal, time);
                         c.Mode = Mode.Home;
                         c.Done = true;
                     }
                     break;
                 case Mode.Hiding:
-                    if (t < 200) Cult.Style(host, Cult.Alt3, time);
-                    else if (t < 400) Cult.Style(host, Cult.Alt2, time);
+                    if (t < 200) host.SetPresentationStyle(Cult.Alt3, time);
+                    else if (t < 400) host.SetPresentationStyle(Cult.Alt2, time);
                     else
                     {
-                        Cult.Style(host, Cult.Alt4, time);
+                        host.SetPresentationStyle(Cult.Alt4, time);
                         c.Mode = Mode.Hidden;
                     }
                     break;
                 case Mode.Showing:
-                    if (t < 200) Cult.Style(host, Cult.Alt2, time);
-                    else if (t < 400) Cult.Style(host, Cult.Alt3, time);
+                    if (t < 200) host.SetPresentationStyle(Cult.Alt2, time);
+                    else if (t < 400) host.SetPresentationStyle(Cult.Alt3, time);
                     else
                     {
-                        Cult.Style(host, Cult.Normal, time);
+                        host.SetPresentationStyle(Cult.Normal, time);
                         c.Mode = Mode.Home;
                     }
                     break;
                 case Mode.Walking:
-                    Cult.StepTo(host, c.TX, c.TY, 9, time);
+                    Steps.To(host, c.TX, c.TY, 9, time.thisTickTimes);
                     break;
             }
         }
@@ -552,7 +532,7 @@ namespace wServer.logic.behaviors
         private static void Fade(Cultist c, long now, RealmTime time)
         {
             var enemy = c.Host as Enemy;
-            Cult.Style(c.Host, Cult.Alt3, time);
+            c.Host.SetPresentationStyle(Cult.Alt3, time);
             Cult.Invincible(c.Host, true);
             c.At = now;
             if (Below(c, enemy))
@@ -602,18 +582,19 @@ namespace wServer.logic.behaviors
                 if (now >= s.NextSpread)
                 {
                     s.NextSpread += SecondSpreadMs;
-                    LibraryShots.Fire(host, 2, host.X, host.Y, Cult.Aim(host, 30, host.X, host.Y), time, 4, 20);
+                    Shots.Fan(host, time, 2, Cult.Aim(host, 30, host.X, host.Y), 4, 20);
                 }
                 if (now >= s.NextBig)
                 {
                     s.NextBig += BigRingMs;
-                    LibraryShots.Fire(host, 0, host.X, host.Y, Cult.Aim(host, 30, host.X, host.Y), time, 10, 36);
+                    Shots.Fan(host, time, 0, Cult.Aim(host, 30, host.X, host.Y), 10, 36);
                 }
                 Entity target = Cult.Nearest(host, 30);
                 if (now - s.Start >= ChaseAt && target != null)
                 {
                     double dx = target.X - host.X, dy = target.Y - host.Y, d = Math.Sqrt(dx * dx + dy * dy);
-                    if (d > ChaseStop) Cult.StepTo(host, host.X + dx / d * (d - ChaseStop), host.Y + dy / d * (d - ChaseStop), ChaseSpeed, time);
+                    if (d > ChaseStop) Steps.To(host, host.X + dx / d * (d - ChaseStop), host.Y + dy / d * (d - ChaseStop), ChaseSpeed,
+                        time.thisTickTimes);
                 }
             }
             else
@@ -621,12 +602,12 @@ namespace wServer.logic.behaviors
                 if (now >= s.NextRing)
                 {
                     s.NextRing += 2800;
-                    LibraryShots.Fire(host, 0, host.X, host.Y, Cult.Aim(host, 30, host.X, host.Y), time, 24, 15);
+                    Shots.Fan(host, time, 0, Cult.Aim(host, 30, host.X, host.Y), 24, 15);
                 }
                 if (now >= s.NextSpread)
                 {
                     s.NextSpread += 600;
-                    LibraryShots.Fire(host, 2, host.X, host.Y, Cult.Aim(host, 30, host.X, host.Y), time, s.Spreads++ % 2 == 0 ? 3 : 2, 40);
+                    Shots.Fan(host, time, 2, Cult.Aim(host, 30, host.X, host.Y), s.Spreads++ % 2 == 0 ? 3 : 2, 40);
                 }
             }
             if (now >= s.NextThrow)
@@ -635,18 +616,14 @@ namespace wServer.logic.behaviors
                 Entity p = Cult.Nearest(host, 30);
                 if (p != null)
                 {
-                    host.Owner.BroadcastPacket(new ShowEffectPacket
-                    {
-                        EffectType = EffectType.Throw, TargetId = host.Id, PosA = new Position { X = p.X, Y = p.Y },
-                        PosB = new Position { X = host.X, Y = host.Y }, Color = new ARGB(0xFFFFA500), Duration = 1.6f
-                    }, null);
+                    Fx.Throw(host, Fx.Spot(p.X, p.Y), 1.6f, 0xFFFFA500);
                     s.Landing.Add(Tuple.Create(now + 1600, (double)p.X, (double)p.Y));
                 }
             }
             for (int i = s.Landing.Count - 1; i >= 0; i--)
                 if (now >= s.Landing[i].Item1)
                 {
-                    LibraryShots.Spawn(host, Cult.Flame, s.Landing[i].Item2, s.Landing[i].Item3);
+                    Bring.By(host, Cult.Flame, s.Landing[i].Item2, s.Landing[i].Item3);
                     s.Landing.RemoveAt(i);
                 }
         }
@@ -666,8 +643,8 @@ namespace wServer.logic.behaviors
             var s = state as S;
             if (s == null || host.Owner == null || time.tickTimes < s.Next) return;
             double aim = Cult.Aim(host, 30, host.X, host.Y);
-            if (s.Red) LibraryShots.Fire(host, 2, host.X, host.Y, aim, time, 3, 144);
-            else LibraryShots.Fire(host, 1, host.X, host.Y, aim, time, 5, 28);
+            if (s.Red) Shots.Fan(host, time, 2, aim, 3, 144);
+            else Shots.Fan(host, time, 1, aim, 5, 28);
             s.Next += s.Red ? 1400 : 800;
         }
     }
@@ -686,11 +663,11 @@ namespace wServer.logic.behaviors
             var s = state as S;
             if (s == null || host.Owner == null) return;
             var f = Cult.FightIn(host.Owner);
-            if (f != null) Cult.StepTo(host, f.CX, f.CY, 3.2, time);
+            if (f != null) Steps.To(host, f.CX, f.CY, 3.2, time.thisTickTimes);
             if (time.tickTimes < s.Next) return;
             s.Next += 1600;
             double first = s.Volleys++ % 2 == 0 ? 180 : 195;
-            LibraryShots.Fire(host, 0, host.X, host.Y, first + 30 * 5.5, time, 12, 30);
+            Shots.Fan(host, time, 0, first + 30 * 5.5, 12, 30);
         }
     }
 
@@ -779,8 +756,8 @@ namespace wServer.logic.behaviors
                     }
                     break;
                 case P.Change:
-                    if (t >= 200 && t < 400) Cult.Style(host, Cult.Alt6, time);
-                    if (t >= 400 && t < 1600) Cult.Style(host, Cult.Alt1, time);
+                    if (t >= 200 && t < 400) host.SetPresentationStyle(Cult.Alt6, time);
+                    if (t >= 400 && t < 1600) host.SetPresentationStyle(Cult.Alt1, time);
                     if (t >= 600 && !s.Moved)
                     {
                         s.Moved = true;
@@ -788,29 +765,29 @@ namespace wServer.logic.behaviors
                         s.TX = spot[0];
                         s.TY = spot[1];
                     }
-                    if (s.Moved) Cult.StepTo(host, s.TX, s.TY, 9, time);
-                    if (t >= 1600 && t < 1800) Cult.Style(host, Cult.Alt6, time);
-                    if (t >= 1800 && t < 2000) Cult.Style(host, Between[s.NextColour], time);
+                    if (s.Moved) Steps.To(host, s.TX, s.TY, 9, time.thisTickTimes);
+                    if (t >= 1600 && t < 1800) host.SetPresentationStyle(Cult.Alt6, time);
+                    if (t >= 1800 && t < 2000) host.SetPresentationStyle(Between[s.NextColour], time);
                     if (t >= 2000) SetColour(host, s, now, time);
                     break;
                 case P.Sixty:
-                    if (t >= 200 && t < 400) Cult.Style(host, Cult.Alt6, time);
-                    if (t >= 400 && t < 800) Cult.Style(host, Cult.Alt1, time);
+                    if (t >= 200 && t < 400) host.SetPresentationStyle(Cult.Alt6, time);
+                    if (t >= 400 && t < 800) host.SetPresentationStyle(Cult.Alt1, time);
                     if (Once(s, 1, t >= 800))
                     {
-                        Cult.Style(host, Cult.Alt12, time);
+                        host.SetPresentationStyle(Cult.Alt12, time);
                         SetHealth(enemy, 0.60);
                     }
-                    if (t >= 1000 && t < 1200) Cult.Style(host, Cult.Alt6, time);
+                    if (t >= 1000 && t < 1200) host.SetPresentationStyle(Cult.Alt6, time);
                     if (t >= 1200 && !s.Said)
                     {
                         s.Said = true;
-                        Cult.Style(host, Cult.Alt7, time);
+                        host.SetPresentationStyle(Cult.Alt7, time);
                         Cult.Say(host, "Azamoth will protect me!", 10);
                     }
                     if (Once(s, 2, t >= 1400))
                     {
-                        Cult.Style(host, Cult.Normal, time);
+                        host.SetPresentationStyle(Cult.Normal, time);
                         Cult.Invincible(host, false);
                         Cult.Invulnerable(host, true);
                     }
@@ -818,16 +795,16 @@ namespace wServer.logic.behaviors
                     {
                         Cult.Invulnerable(host, false);
                         Cult.Invincible(host, true);
-                        Cult.Style(host, Cult.Alt7, time);
+                        host.SetPresentationStyle(Cult.Alt7, time);
                     }
-                    if (t >= 2200 && t < 2400) Cult.Style(host, Cult.Alt6, time);
-                    if (t >= 2400 && t < 2600) Cult.Style(host, Cult.Alt12, time);
-                    if (t >= 2600 && t < 3000) Cult.Style(host, Cult.Alt1, time);
-                    if (t >= 3000 && t < 3200) Cult.Style(host, Cult.Alt6, time);
+                    if (t >= 2200 && t < 2400) host.SetPresentationStyle(Cult.Alt6, time);
+                    if (t >= 2400 && t < 2600) host.SetPresentationStyle(Cult.Alt12, time);
+                    if (t >= 2600 && t < 3000) host.SetPresentationStyle(Cult.Alt1, time);
+                    if (t >= 3000 && t < 3200) host.SetPresentationStyle(Cult.Alt6, time);
                     if (t >= 3200 && t < 3400)
                     {
                         if (s.NextColour < 0) s.NextColour = Pick(s);
-                        Cult.Style(host, Between[s.NextColour], time);
+                        host.SetPresentationStyle(Between[s.NextColour], time);
                     }
                     if (t >= 3400)
                     {
@@ -837,15 +814,15 @@ namespace wServer.logic.behaviors
                     }
                     break;
                 case P.Fifteen:
-                    if (t >= 200 && t < 400) Cult.Style(host, Cult.Alt6, time);
-                    if (t >= 400 && t < 4600) Cult.Style(host, Cult.Alt1, time);
-                    if (t >= 400) Cult.StepTo(host, s.CX, s.CY, 9, time);
+                    if (t >= 200 && t < 400) host.SetPresentationStyle(Cult.Alt6, time);
+                    if (t >= 400 && t < 4600) host.SetPresentationStyle(Cult.Alt1, time);
+                    if (t >= 400) Steps.To(host, s.CX, s.CY, 9, time.thisTickTimes);
                     if (Once(s, 1, t >= 1000)) SetHealth(enemy, 0.15);
-                    if (t >= 4600 && t < 4800) Cult.Style(host, Cult.Alt6, time);
-                    if (t >= 4800 && t < 5000) Cult.Style(host, Cult.Alt7, time);
+                    if (t >= 4600 && t < 4800) host.SetPresentationStyle(Cult.Alt6, time);
+                    if (t >= 4800 && t < 5000) host.SetPresentationStyle(Cult.Alt7, time);
                     if (t >= 5000)
                     {
-                        Cult.Style(host, Cult.Normal, time);
+                        host.SetPresentationStyle(Cult.Normal, time);
                         Cult.Say(host, "Even if you are victorious, that... that THING still crawls within the halls! You make an irredeemable mistake by defeating the only people keeping it suppressed!", 3);
                         s.Phase = P.Rings;
                         s.At = now;
@@ -860,10 +837,10 @@ namespace wServer.logic.behaviors
                         s.Volleys++;
                     }
                     for (int k = 1; k < 5; k++)
-                        if (Once(s, 1 << k, t >= RingAt[k] + 200)) Cult.Style(host, ColourStyle[RingColours[k]], time);
+                        if (Once(s, 1 << k, t >= RingAt[k] + 200)) host.SetPresentationStyle(ColourStyle[RingColours[k]], time);
                     if (t >= 8600)
                     {
-                        Cult.Style(host, Cult.Normal, time);
+                        host.SetPresentationStyle(Cult.Normal, time);
                         Cult.Invincible(host, false);
                         s.Phase = P.Open;
                         s.Fired = 0;
@@ -891,7 +868,7 @@ namespace wServer.logic.behaviors
 
         private void Begin(S s, P phase, long now, Entity host, RealmTime time)
         {
-            Cult.Style(host, Between[s.Colour], time);
+            host.SetPresentationStyle(Between[s.Colour], time);
             Cult.Invincible(host, true);
             Cult.Invulnerable(host, false);
             s.Phase = phase;
@@ -905,7 +882,7 @@ namespace wServer.logic.behaviors
         private static void SetColour(Entity host, S s, long now, RealmTime time)
         {
             s.Colour = s.NextColour;
-            Cult.Style(host, ColourStyle[s.Colour], time);
+            host.SetPresentationStyle(ColourStyle[s.Colour], time);
             Cult.Invincible(host, false);
             s.Phase = P.Colour;
             s.At = now;
@@ -942,23 +919,23 @@ namespace wServer.logic.behaviors
                 switch (s.Colour)
                 {
                     case Red:
-                        LibraryShots.Fire(host, 5, host.X, host.Y, aim, time, s.Volleys % 2 == 0 ? 8 : 7, 20);
+                        Shots.Fan(host, time, 5, aim, s.Volleys % 2 == 0 ? 8 : 7, 20);
                         s.Next += 400;
                         break;
                     case Purple:
-                        LibraryShots.Fire(host, 9, host.X, host.Y, 270 + 22.5 * 7.5, time, 16, 22.5);
+                        Shots.Fan(host, time, 9, 270 + 22.5 * 7.5, 16, 22.5);
                         s.Next += 1400;
                         break;
                     case White:
                         int k = s.Volleys % 10;
                         double mid = 330 + 12 * (k <= 5 ? k : 10 - k);
-                        LibraryShots.Fire(host, 8, host.X, host.Y, mid, time, 6, 60);
+                        Shots.Fan(host, time, 8, mid, 6, 60);
                         s.Next += 200;
                         break;
                     case Yellow:
-                        LibraryShots.Fire(host, 7, host.X, host.Y, aim, time, 1, 0);
-                        LibraryShots.Fire(host, 7, host.X, host.Y, aim, time, 1, 0);
-                        LibraryShots.Fire(host, 7, host.X, host.Y, aim - 25, time, 1, 0);
+                        Shots.Fan(host, time, 7, aim);
+                        Shots.Fan(host, time, 7, aim);
+                        Shots.Fan(host, time, 7, aim - 25);
                         NextAt(s, EarlyYellowAt);
                         break;
                     default:
@@ -1044,7 +1021,7 @@ namespace wServer.logic.behaviors
             if (host.GetNearestEntity(20, null) == null) { s[0] = time.tickTimes + 400; return; }
             int k = (int)(s[1]++ % 10);
             double first = 180 + 18 * (k <= 5 ? k : 10 - k);
-            LibraryShots.Fire(host, 0, host.X, host.Y, first + 135, time, 4, 90);
+            Shots.Fan(host, time, 0, first + 135, 4, 90);
             s[0] += 400;
             if (s[0] < time.tickTimes) s[0] = time.tickTimes + 400;
         }
@@ -1111,7 +1088,7 @@ namespace wServer.logic.behaviors
                 double a = Random.NextDouble() * Math.PI * 2, r = 0.6 + Random.NextDouble() * 1.9;
                 double x = host.X + Math.Cos(a) * r, y = host.Y + Math.Sin(a) * r;
                 if (!host.Owner.IsPassable((int)x, (int)y)) { x = host.X; y = host.Y; }
-                s.Demons[i] = LibraryShots.Spawn(host, Kinds[i], x, y);
+                s.Demons[i] = Bring.By(host, Kinds[i], x, y);
                 s.Dead[i] = 0;
             }
         }
@@ -1135,4 +1112,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -88,8 +88,7 @@ namespace wServer.logic.behaviors
         {
             var s = state as S;
             if (s == null) return;
-            s.Cool -= time.thisTickTimes;
-            if (s.Cool > 0) return;
+            if (!Cooldown.Elapse(ref s.Cool, time)) return;
             if (host.HasConditionEffect(ConditionEffects.Stunned) || host.GetNearestEntity(radius, null) == null)
             {
                 s.Cool = 200;
@@ -121,4 +120,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

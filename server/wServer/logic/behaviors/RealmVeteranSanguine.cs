@@ -47,8 +47,7 @@ namespace wServer.logic.behaviors
                 return;
             }
             if (c.Done >= ticks) return;
-            c.Next -= time.thisTickTimes;
-            if (c.Next > 0) return;
+            if (!Cooldown.Elapse(ref c.Next, time)) return;
             c.Next += periodMs;
             c.Done++;
             Blast(host, radius, damage, effect, effectMs);
@@ -59,16 +58,7 @@ namespace wServer.logic.behaviors
             World world = host.Owner;
             if (world == null) return;
             var at = new Position { X = host.X, Y = host.Y };
-            world.BroadcastPacket(new AOEPacket
-            {
-                Position = at, Radius = radius, Damage = (ushort)damage, Effects = effect ?? 0, EffectDuration = effectMs / 1000f,
-                OriginType = host.ObjectType, Color = -1, ArmorPierce = true
-            }, null);
-            world.FoesAOE(at, radius, p =>
-            {
-                p.Damage(damage, host as Character, true);
-                if (effect != null) (p as Entity)?.ApplyConditionEffect(new ConditionEffect { Effect = effect.Value, DurationMS = effectMs });
-            });
+            Fx.Blast(world, at, radius, damage, host, host.ObjectType, effect ?? ConditionEffectIndex.Nothing, effectMs, -1, true);
         }
     }
 
@@ -104,10 +94,7 @@ namespace wServer.logic.behaviors
                 double a = Random.Next(steps) * stepDeg * Math.PI / 180;
                 double d = minRange + Random.NextDouble() * (maxRange - minRange);
                 var target = new Position { X = host.X + (float)(d * Math.Cos(a)), Y = host.Y + (float)(d * Math.Sin(a)) };
-                host.Owner.BroadcastPacket(new ShowEffectPacket
-                {
-                    EffectType = EffectType.Throw, Color = new ARGB(0xffffc600), TargetId = host.Id, PosB = new Position { X = host.X, Y = host.Y }, PosA = target, Duration = TossMs / 1000f
-                }, null);
+                Fx.Throw(host, target, TossMs / 1000f, 0xffffc600);
                 var enemy = host as Enemy;
                 host.Owner.Timers.Add(new WorldTimer(TossMs, (world, t) =>
                 {
@@ -207,4 +194,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

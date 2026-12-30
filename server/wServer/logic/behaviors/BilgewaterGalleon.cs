@@ -126,7 +126,7 @@ namespace wServer.logic.behaviors
             s.Cool = Cooldown.Rearm(s.Cool, periodMs, time);
             Entity mark = GalleonShots.Mark(host);
             if (mark == null) return;
-            LeucoryxShots.Place(host.Owner, "Galleon Cannon Target", mark.X, mark.Y);
+            Bring.In(host.Owner, "Galleon Cannon Target", mark.X, mark.Y);
             s.Angle = Math.Atan2(mark.Y - host.Y, mark.X - host.X);
             LeucoryxShots.Fire(host, time, 6, s.Angle, host.X, host.Y);
             s.Hurt = DelayMs;
@@ -212,17 +212,7 @@ namespace wServer.logic.behaviors
             }
             double a = (15 + Random.NextDouble() * 150) * Math.PI / 180;
             var target = new Position { X = host.X + (float)(r * Math.Cos(a)), Y = host.Y + (float)(r * Math.Sin(a)) };
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Throw,
-                Color = new ARGB(0xffff0000),
-                TargetId = host.Id,
-                PosA = target,
-                PosB = new Position { X = host.X, Y = host.Y },
-                Duration = FlightMs / 1000f
-            }, null);
-            host.Owner.Timers.Add(new WorldTimer(FlightMs, (world, t) =>
-                SanctuaryBlast.Burst(world, target, 1.5f, 60, ConditionEffectIndex.Bleeding, 5000, host, look: Tuple.Create(0xFF0000, true))));
+            Fx.Bomb(host, target, FlightMs, 0xffff0000, 1.5f, 60, ConditionEffectIndex.Bleeding, 5000, pierce: true);
         }
     }
 
@@ -307,15 +297,9 @@ namespace wServer.logic.behaviors
         {
             if (host.Owner == null) return;
             LeucoryxShots.Fire(host, time, 0, 1.5 * Math.PI, host.X, host.Y);
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Flashing,
-                PosA = new Position { X = 0.2f, Y = 1 },
-                TargetId = host.Id,
-                Color = new ARGB(0xff00ff00)
-            }, null);
+            Fx.Flash(host, 0.2f, 1, 0xff00ff00);
             GalleonShots.Cone(host, host.X, host.Y - 5);
-            LeucoryxShots.Place(host.Owner, "Beached Cannon Ball", host.X, host.Y - 0.25f);
+            Bring.In(host.Owner, "Beached Cannon Ball", host.X, host.Y - 0.25f);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
@@ -359,10 +343,10 @@ namespace wServer.logic.behaviors
             f.Left -= time.thisTickTimes;
             if (hit == null && f.Left > 0) return;
             state = null;
-            LeucoryxShots.Place(host.Owner, "Beached Cannon Explosion", host.X, host.Y);
+            Bring.In(host.Owner, "Beached Cannon Explosion", host.X, host.Y);
             if (hit != null) DamageEnemy.Strike(host, hit, time, damage, true);
             (host as Enemy)?.Death(time);
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -19,13 +19,7 @@ namespace wServer.logic.behaviors
             long now = time.tickTimes;
             if (now < c.Next) return;
             c.Next = now - c.Next < every ? c.Next + every : now + every;
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Flashing,
-                PosA = new Position { X = 0.75f, Y = 1 },
-                TargetId = host.Id,
-                Color = new ARGB(0xff000000 | Blue)
-            }, null);
+            Fx.Flash(host, 0.75f, 1, 0xff000000 | Blue);
         }
     }
 
@@ -50,4 +44,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

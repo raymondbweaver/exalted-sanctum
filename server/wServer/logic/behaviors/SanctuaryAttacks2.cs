@@ -508,28 +508,18 @@ namespace wServer.logic.behaviors
     {
         public static void Strike(World w, float x, float y, Entity by, int delayMs = 1000)
         {
-            var mark = Place(w, "O3 Holy Beam", x, y);
+            var mark = Bring.In(w, "O3 Holy Beam", x, y);
             BirthEffects.Attach(mark, new ShowEffectPacket { EffectType = EffectType.CircleTelegraph, PosA = new Position { X = delayMs / 1000f, Y = 0.7f } });
             ushort origin = by != null ? by.ObjectType : (ushort)0;
             w.Timers.Add(new WorldTimer(delayMs, (world, t) =>
             {
                 if (world == null || world.Players == null) return;
                 if (mark != null && mark.Owner != null) world.LeaveWorld(mark);
-                var strike = Place(world, "O3 Holy Beam Strike", x, y);
+                var strike = Bring.In(world, "O3 Holy Beam Strike", x, y);
                 BirthEffects.Attach(strike, new ShowEffectPacket { EffectType = EffectType.HolyBeam, PosA = new Position { X = 1f } });
                 SanctuaryBlast.Burst(world, new Position { X = x, Y = y }, 1.4f, 200, ConditionEffectIndex.Silenced, 4000, null, strike != null ? strike.ObjectType : origin);
                 world.Timers.Add(new WorldTimer(1000, (w2, t2) => { if (strike != null && strike.Owner != null) w2.LeaveWorld(strike); }));
             }));
-        }
-
-        public static Entity Place(World w, string id, float x, float y)
-        {
-            ushort type;
-            if (!w.Manager.GameData.IdToObjectType.TryGetValue(id, out type)) return null;
-            var e = Entity.Resolve(w.Manager, type);
-            e.Move(x, y);
-            w.EnterWorld(e);
-            return e;
         }
     }
 
@@ -836,9 +826,7 @@ namespace wServer.logic.behaviors
             SanctuaryRooms.Centre(host.Owner, room, out cx, out cy);
             foreach (double a in angles)
             {
-                var e = Entity.Resolve(w.Manager, type);
-                e.Move((float)(cx + radius * Math.Cos(a * Math.PI / 180)), (float)(cy + radius * Math.Sin(a * Math.PI / 180)));
-                w.EnterWorld(e);
+                var e = Bring.In(w, type, cx + radius * Math.Cos(a * Math.PI / 180), cy + radius * Math.Sin(a * Math.PI / 180));
                 SpawnClock.Mark(e, time.tickTimes);
                 if (target != null && e.CurrentState != null && !e.CurrentState.Is(target))
                 {
@@ -1029,4 +1017,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using wServer.networking.svrPackets;
+using wServer.realm.terrain;
 
 namespace wServer.realm.entities
 {
@@ -30,9 +31,28 @@ namespace wServer.realm.entities
 
         internal bool MayBringForShot(Entity owner)
         {
+            if (Withheld(owner)) return false;
             int x = (int)owner.X, y = (int)owner.Y;
             if (Owner != null && Owner.FloorFillSight) return SightContains(x, y) && OverGround(owner);
             return SightContains(x, y) && TileSent(x, y);
+        }
+
+        internal void SquaresChanged(List<IntPoint> squares)
+        {
+            if (Owner == null || tiles == null) return;
+            lastScanX = -1;
+            fillX = -1;
+            var map = Owner.Map;
+            var list = new List<UpdatePacket.TileData>();
+            foreach (var i in squares)
+            {
+                if (i.X >= tiles.Width || i.Y >= tiles.Height || tiles[i.X, i.Y] == 0) continue;
+                byte count = map[i.X, i.Y].UpdateCount;
+                if (!WmapTile.NeedsSend(tiles[i.X, i.Y], count)) continue;
+                tiles[i.X, i.Y] = count;
+                list.Add(new UpdatePacket.TileData { X = (short)i.X, Y = (short)i.Y, Tile = (Tile)map[i.X, i.Y].TileId });
+            }
+            if (list.Count > 0) client.SendPacket(new UpdatePacket { Tiles = list.ToArray(), NewObjects = new ObjectDef[0], RemovedObjectIds = new int[0] });
         }
 
         bool KeptForShot(Entity e)
@@ -61,4 +81,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

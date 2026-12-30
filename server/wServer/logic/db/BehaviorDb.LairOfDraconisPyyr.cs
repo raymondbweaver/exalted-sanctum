@@ -72,7 +72,7 @@ namespace wServer.logic
             def.Phases.Add(new LodPhase
             {
                 Name = "p4 end", StartOnClear = true, ClearOf = new[] { "LOD Crimson Soul Shard" }, ClearFromMs = 10600, Invincible = true,
-                OnEntry = (e, w) => LibraryShots.Flash(e, 0.2f, 15, 0x0000FF00)
+                OnEntry = (e, w) => Fx.Flash(e, 0.2f, 15, 0x0000FF00)
             });
 
             def.Phases.Add(new LodPhase { Name = "p5", StartAfterMs = 3200, OnEntry = (e, w) => w.PyyrDiamondOn = true });
@@ -181,4 +181,4 @@ namespace wServer.logic
                 new LodShots(new LodVolley { Id = 0, PeriodMs = 1210, Range = 7.5 })));
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

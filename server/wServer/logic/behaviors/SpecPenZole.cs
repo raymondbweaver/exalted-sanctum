@@ -103,7 +103,7 @@ namespace wServer.logic.behaviors
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            Marble.On(host, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
             var e = host as Enemy;
             if (e != null && e.AltTextureIndex != 1) { e.AltTextureIndex = 1; host.UpdateCount++; }
             state = new Fight();
@@ -165,7 +165,7 @@ namespace wServer.logic.behaviors
             Add(f, 13300, 0, n =>
             {
                 Marble.Say(host, "After all, somebody has to keep the grief!");
-                Marble.Flash(host, 3, 1, 0xFF0000);
+                Fx.Flash(host, 3, 1, 0xFF0000);
                 var e = host as Enemy;
                 if (e != null) { e.AltTextureIndex = 0; host.UpdateCount++; }
             });
@@ -190,13 +190,13 @@ namespace wServer.logic.behaviors
             f.DashUntil = f.HoldUntil = f.QuietUntil = f.AimUntil = int.MinValue;
             f.Paced = false; f.Striking = false; f.Capped = false; f.StageHp = -1;
             f.Aim = null; f.Left = f.Right = null;
-            Marble.On(host, ConditionEffectIndex.ArmorBroken, false);
-            Marble.Flash(host, 3, 1, 0xFFFFFF);
+            Foe.Condition(host, ConditionEffectIndex.ArmorBroken, false);
+            Fx.Flash(host, 3, 1, 0xFFFFFF);
             var old = f.Guards.Select(g => g.E).Concat(f.Others).ToList();
             f.Guards.Clear(); f.Others.Clear(); f.Charges.Clear(); f.Counters.Clear();
-            Marble.On(host, ConditionEffectIndex.SlowedImmune, true);
-            Add(f, -600, 0, n => Marble.On(host, ConditionEffectIndex.SlowedImmune, false));
-            Add(f, -2800, 0, n => Marble.On(host, ConditionEffectIndex.Invulnerable, true));
+            Foe.Condition(host, ConditionEffectIndex.SlowedImmune, true);
+            Add(f, -600, 0, n => Foe.Condition(host, ConditionEffectIndex.SlowedImmune, false));
+            Add(f, -2800, 0, n => Foe.Condition(host, ConditionEffectIndex.Invulnerable, true));
             Add(f, -2000, 0, n => { foreach (var o in old) Leave(o); });
             var spots = Spots(s);
             Add(f, 0, 0, n =>
@@ -211,7 +211,7 @@ namespace wServer.logic.behaviors
             });
             Add(f, Vulnerable, 0, n =>
             {
-                Marble.On(host, ConditionEffectIndex.Invulnerable, false);
+                Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
                 var e = host as Enemy;
                 f.StageHp = e != null ? e.HP : -1;
             });
@@ -230,7 +230,7 @@ namespace wServer.logic.behaviors
         {
             if (f.Capped || f.StageHp < 0 || f.StageHp - e.HP < e.MaxHP * CapShare) return;
             f.Capped = true;
-            Marble.On(host, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
             if (f.Ms + CapEndMs < StageMs - ChangeMs) Add(f, f.Ms + CapEndMs, 0, n => Begin(host, f, Draw(f)));
         }
 
@@ -360,8 +360,8 @@ namespace wServer.logic.behaviors
             });
             Add(f, Live, ExaltTick, n => Interregnum.Aoe(host, new Position { X = host.X, Y = host.Y }, 1.5f, 50, ConditionEffectIndex.Quiet, 1000,
                 0xFF0000, false));
-            Add(f, Live, 3000, n => Marble.Flash(host, 3.2f, 1, 0xFF0000));
-            Add(f, Live + 1500, 3000, n => Marble.Flash(host, 0.2f, 3, 0xFFFFFF));
+            Add(f, Live, 3000, n => Fx.Flash(host, 3.2f, 1, 0xFF0000));
+            Add(f, Live + 1500, 3000, n => Fx.Flash(host, 0.2f, 3, 0xFFFFFF));
             foreach (var at in new[] { 5700, 19500 }) Add(f, at, 0, n => Sweep(host, f, true));
             foreach (var at in new[] { 13200, 29200 }) Add(f, at, 0, n => Sweep(host, f, false));
         }
@@ -432,8 +432,8 @@ namespace wServer.logic.behaviors
             f.Striking = true;
             var gone = f.Counters.ToList();
             f.Counters.Clear();
-            foreach (var c in gone) Marble.Flash(c, 0.4f, 5, 0xFF0000);
-            Marble.Flash(helper, 1.0f, 2, 0xFF0000);
+            foreach (var c in gone) Fx.Flash(c, 0.4f, 5, 0xFF0000);
+            Fx.Flash(helper, 1.0f, 2, 0xFF0000);
             Add(f, f.Ms + ExaltTick, ExaltTick, n =>
             {
                 int size = Math.Max(0, 75 - 8 * (n + 1));
@@ -565,12 +565,12 @@ namespace wServer.logic.behaviors
             {
                 Marble.Say(host, "BBBBBBBBONNNNEEEESTORRMMMMM!!!");
                 f.HoldUntil = at + 5000;
-                Marble.On(host, ConditionEffectIndex.ArmorBroken, true);
+                Foe.Condition(host, ConditionEffectIndex.ArmorBroken, true);
             });
             Add(f, at + 2000, ExaltTick, n => AtAim(host, f, aim, 5, 5, 10), at + 5000 - 1);
             Add(f, at + 5000, 0, n =>
             {
-                Marble.On(host, ConditionEffectIndex.ArmorBroken, false);
+                Foe.Condition(host, ConditionEffectIndex.ArmorBroken, false);
                 f.Others.Remove(aim);
                 Leave(aim);
             });
@@ -579,7 +579,7 @@ namespace wServer.logic.behaviors
         private static void AtAim(Entity host, Fight f, Entity aim, int id, int count, double gap)
         {
             if (aim.Owner == null) return;
-            double a = Math.Atan2(aim.Y - host.Y, aim.X - host.X) * 180 / Math.PI;
+            double a = Shots.Angle(host, aim);
             Marble.Fire(host, f.Time, id, a - gap * (count - 1) / 2, count, gap);
         }
 
@@ -591,8 +591,8 @@ namespace wServer.logic.behaviors
             f.Ms = 0;
             f.Feet = Feet.Home;
             f.DashUntil = f.HoldUntil = f.AimUntil = int.MinValue;
-            Marble.On(host, ConditionEffectIndex.Invulnerable, true);
-            Marble.On(host, ConditionEffectIndex.ArmorBroken, false);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(host, ConditionEffectIndex.ArmorBroken, false);
             foreach (var e in f.Guards.Select(g => g.E).Concat(f.Others).ToList()) Leave(e);
             f.Guards.Clear(); f.Others.Clear(); f.Charges.Clear(); f.Counters.Clear();
             Marble.Say(host, "ERKGH... well done... The Warden will be very happy with your performance here.");
@@ -634,16 +634,16 @@ namespace wServer.logic.behaviors
             switch (f.Feet)
             {
                 case Feet.Home:
-                    Marble.MoveTo(host, f.Cx, f.Cy, HomeSpeed, dt);
+                    Steps.To(host, f.Cx, f.Cy, HomeSpeed, dt);
                     return;
                 case Feet.Pace:
-                    if (!f.Paced) { f.Paced = Marble.MoveTo(host, f.Cx, f.Cy - 5.1, 3.0, dt); return; }
-                    if (Marble.MoveTo(host, f.Cx + 10 * f.PaceDir, f.Cy - 5.1, 3.0, dt)) f.PaceDir = -f.PaceDir;
+                    if (!f.Paced) { f.Paced = Steps.To(host, f.Cx, f.Cy - 5.1, 3.0, dt); return; }
+                    if (Steps.To(host, f.Cx + 10 * f.PaceDir, f.Cy - 5.1, 3.0, dt)) f.PaceDir = -f.PaceDir;
                     return;
                 case Feet.Follow:
-                    if (f.Ms < f.DashUntil) { Marble.MoveTo(host, f.DashX, f.DashY, f.DashSpeed, dt); return; }
+                    if (f.Ms < f.DashUntil) { Steps.To(host, f.DashX, f.DashY, f.DashSpeed, dt); return; }
                     var q = host.GetNearestEntity(Range, null);
-                    if (q != null && q.Dist(host) > 1) Marble.MoveTo(host, q.X, q.Y, f.Speed, dt);
+                    if (q != null && q.Dist(host) > 1) Steps.To(host, q.X, q.Y, f.Speed, dt);
                     return;
             }
         }
@@ -669,7 +669,7 @@ namespace wServer.logic.behaviors
                         break;
                 }
             }
-            foreach (var c in f.Charges) if (c.Owner != null) Marble.MoveTo(c, c.X, f.Cy + 10, 5, dt);
+            foreach (var c in f.Charges) if (c.Owner != null) Steps.To(c, c.X, f.Cy + 10, 5, dt);
         }
 
         private static IEnumerable<Guard> Of(Fight f, string kind) { return f.Guards.Where(g => g.Kind == kind && g.E.Owner != null).ToList(); }
@@ -712,11 +712,7 @@ namespace wServer.logic.behaviors
         {
             ushort type;
             if (host.Owner == null || !host.Manager.GameData.IdToObjectType.TryGetValue("SpecPen Bone Shot", out type)) return;
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.BeachBall, TargetId = host.Id, PosA = new Position { X = (float) toX, Y = (float) toY },
-                PosB = new Position { X = (float) fromX, Y = (float) fromY }, Color = new ARGB(type), Duration = ms / 1000f
-            }, null);
+            Fx.ThrowObject(host, Fx.Spot(toX, toY), ms / 1000f, type, Fx.Spot(fromX, fromY));
         }
     }
 
@@ -737,4 +733,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

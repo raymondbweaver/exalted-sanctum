@@ -34,7 +34,7 @@ public sealed partial class SiteServer
         (context.Connection.LocalPort == sitePort && !GameApi(context.Request.Path)) || (httpPort > 0 && context.Connection.LocalPort == httpPort);
 
     public static bool GameApi(PathString path) =>
-        path.StartsWithSegments("/api") || (path.HasValue && System.Array.IndexOf(LegacyProxy.Routes, path.Value) >= 0);
+        path.StartsWithSegments("/api") || path.StartsWithSegments("/downloads/content") || (path.HasValue && System.Array.IndexOf(LegacyProxy.Routes, path.Value) >= 0);
 
     public void Listen(Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerOptions options, Action<Microsoft.AspNetCore.Server.Kestrel.Core.ListenOptions> useHttps)
     {
@@ -181,4 +181,4 @@ public sealed partial class SiteServer
     private static bool Listening(int port) =>
         System.Net.NetworkInformation.IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners().Any(listener => listener.Port == port);
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

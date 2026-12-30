@@ -79,7 +79,7 @@ namespace ExaltedSanctum.Game
             GiftChest c;
             if (!giftChests.TryGetValue(interactive.Id, out c)) c = null;
             bool spoils = interactive.Info.Class == SpoilsClass;
-            HudArt.Text(new Rect(6, y + 4, 188, 26), spoils ? "Seasonal Spoils" : "Gifts", 25f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
+            HudArt.Text(new Rect(6, y + 4, 188, 26), spoils ? "Seasonal Spoils" : StorageTitle("Gifts"), 25f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
             HudArt.Text(new Rect(6, y + 30, 188, 20), (c != null ? c.Items.Length : 0).ToString(), 18f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
             float left = c != null ? SoonestEnd(c) : -1f;
             if (left >= 0f) HudArt.Text(new Rect(6, y + 52, 188, 20), EndsIn(left), 16f, new Color32(0xFF, 0xC0, 0x00, 255), TextAnchor.MiddleCenter, HudArt.Look.Plain);
@@ -135,7 +135,7 @@ namespace ExaltedSanctum.Game
             var w = VaultWindow;
             Fill(new Rect(w.x + 4f, w.y + 4f, w.width - 8f, w.height - 8f), new Color32(0x33, 0x33, 0x33, 255));
             HudArt.Sliced(w, "side_back");
-            HudArt.Text(VaultTitle, spoils ? "Seasonal Spoils" : "Gifts", 25f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
+            HudArt.Text(VaultTitle, spoils ? "Seasonal Spoils" : StorageTitle("Gifts"), 25f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
             var info = VaultInfoButton;
             HudArt.Draw(info, "icon_info");
             WithGiftView(c, () =>
@@ -152,14 +152,11 @@ namespace ExaltedSanctum.Game
             HudArt.Sliced(list, "gui_container");
             float age = WindowFade.Age(spoils ? "spoils" : "gifts");
             bool filling = WindowFade.Filling(age);
-            float room = list.height - 2f * VaultPad + 3f, below = 0f;
-            int last = c.Lines.Count;
-            for (int i = c.Lines.Count - 1; i >= 0 && below + VaultLineStep(c.Lines[i]) <= room; i--) { below += VaultLineStep(c.Lines[i]); last = i; }
+            float room = list.height - 2f * VaultPad + 3f;
+            int last = LastChestLine(c.Lines, room);
             if (list.Contains(mouse) && e.type == EventType.ScrollWheel) { c.Scroll += e.delta.y > 0 ? 1f : -1f; e.Use(); }
             c.Scroll = Mathf.Clamp(c.Scroll, 0f, last);
-            var barTrack = new Rect(list.xMax - 10f, list.y + 6f, 5f, list.height - 12f);
-            float barH = last > 0 ? barTrack.height * (c.Lines.Count - last) / c.Lines.Count : 0f;
-            if (!filling) { c.Scroll = Mathf.Round(ScrollDrag.Update("gifts", barTrack, ScrollDrag.Handle(barTrack, barH, Mathf.Floor(c.Scroll), last, true), c.Scroll, last, c.Lines.Count - last, true, mouse)); }
+            if (!filling) c.Scroll = ChestScroll("gifts", list, c.Scroll, last, c.Lines.Count, mouse);
             int first = filling ? c.Lines.Count : (int)c.Scroll;
             float left = list.x + 3f + VaultPad, y = list.y + VaultPad;
             c.Slots.Clear();
@@ -170,14 +167,7 @@ namespace ExaltedSanctum.Game
                 var line = c.Lines[i];
                 float step = VaultLineStep(line);
                 if (y + step > list.y + VaultPad + room) break;
-                if (line.Header != null)
-                {
-                    HudArt.Sliced(new Rect(left, y, 374f, 16f), "divider");
-                    HudArt.Text(new Rect(left, y - 1f, 374f, 16f), line.Header, 14f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
-                }
-                else if (line.Note != null)
-                    HudArt.Text(new Rect(left, y - 2f, 374f, 32f), line.Note, 18f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain, 12f);
-                else
+                if (!ChestLineWords(line, left, y, 374f))
                     for (int col = 0; col < line.Slots.Count; col++)
                     {
                         int n = line.Slots[col];
@@ -192,12 +182,7 @@ namespace ExaltedSanctum.Game
                 y += step;
             }
             ChestFill(list, age);
-            HudArt.Draw(new Rect(list.x + 1f, list.yMax - 17f, list.width - 2f, 16f), "scrollView_gradient_bottom");
-            if (last > 0 && !filling)
-            {
-                float track = list.height - 12f, handle = track * (c.Lines.Count - last) / c.Lines.Count;
-                Fill(new Rect(list.xMax - 10f, list.y + 6f + (track - handle) * first / last, 5f, handle), new Color32(0x7B, 0x7B, 0x7B, 255));
-            }
+            ChestListEnd(list, first, last, c.Lines.Count, !filling);
 
             int over = -1;
             if (list.Contains(mouse))
@@ -274,4 +259,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

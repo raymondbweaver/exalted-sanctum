@@ -32,9 +32,7 @@ namespace wServer.logic.behaviors
             }
             taken.Add(a);
             double r = near + Random.NextDouble() * (far - near);
-            Entity e = Entity.Resolve(host.Manager, part);
-            e.Move(host.X + (float) (r * Math.Cos(a)), host.Y + (float) (r * Math.Sin(a)));
-            host.Owner.EnterWorld(e);
+            Bring.By(host, part, host.X + (float) (r * Math.Cos(a)), host.Y + (float) (r * Math.Sin(a)));
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -133,4 +131,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

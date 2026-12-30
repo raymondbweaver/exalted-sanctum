@@ -6,6 +6,7 @@ using System.Linq;
 using log4net;
 using Newtonsoft.Json;
 using ExaltedSanctum.Protocol;
+using db;
 using wServer.realm.entities;
 using wServer.realm.terrain;
 using wServer.realm.worlds;
@@ -23,11 +24,10 @@ namespace wServer.realm
         public const int MaxLifetime = 3600;
     }
 
-    public static class FolderWorlds
+    public static partial class FolderWorlds
     {
         private static readonly ILog log = LogManager.GetLogger(typeof(FolderWorlds));
         private const int KeepVersions = 5;
-        private const ushort GateOfDeparture = 0x5145;
 
         public sealed class Live
         {
@@ -36,26 +36,12 @@ namespace wServer.realm
             public byte[] Wmap;
             public string Json;
             public ushort PortalType;
+            public bool Plugin;
+            public Func<World> Make;
         }
 
         private static readonly object sync = new object(), edit = new object();
         private static Dictionary<string, Live> live;
-
-        private static readonly string[] None = new string[0], Pads = { "Realm Portals" };
-        private static readonly Dictionary<string, string[]> Replaceable = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase)
-        {
-            { "Nexus", Pads }, { "Winter Nexus", Pads },
-            { "Vault", new[] { "Vault", "Potion Chest", "Gifting Chest", "Forge Chest" } },
-            { "Arena", None }, { "Beachzone", None }, { "Cloth Bazaar", None }, { "Cnidarian Reef", None }, { "Daily Quest Room", None },
-            { "Guild Hall", None }, { "Guild Hall 2", None }, { "Guild Hall 3", None }, { "Guild Hall 4", None }, { "Haunted Cemetery", None },
-            { "Hidden Interregnum", None }, { "Kitchen", None }, { "Lair of Draconis", None }, { "Lair of Shaitan", None },
-            { "Legacy Heroic Abyss of Demons", None }, { "Legacy Heroic Undead Lair", None }, { "Legacy Shatters", None },
-            { "Moonlight Village", None }, { "Oryx Mania Sanctuary", None }, { "Oryx's Castle", None }, { "Oryx's Chamber", None },
-            { "Oryx's Sanctuary", None }, { "Pet Yard", None }, { "Puppet Master's Encore", None }, { "Secluded Thicket", None }, { "Spectral Penitentiary", None },
-            { "The Crawling Depths", None }, { "The Inner Workings", None }, { "The Machine", None }, { "The Shatters", None },
-            { "Crystal Cavern", None }, { "High Tech Terror", None }, { "Ice Citadel", None }, { "Ice Tomb", None }, { "Santa Workshop", None },
-            { "Tutorial", None }, { "The Tavern", None }, { "The Void", None }, { "Tomb of the Ancients", None }, { "Treasure Room", None }, { "Wine Cellar", None }
-        };
 
         private static readonly string[] NexusPortals = { "Vault Portal", "Guild Hall Portal", "Cloth Bazaar Portal", "Pet Yard Portal", "Daily Quest Portal" };
         private static readonly string[] NexusNpcs = { "Guild Register", "Name Changer", "Character Changer", "Crucible Changer", "Nexus Crier" };
@@ -64,8 +50,6 @@ namespace wServer.realm
         {
             return entry != null && string.Equals(entry.Reg.Replaces, "Nexus", StringComparison.OrdinalIgnoreCase);
         }
-
-        public static bool CanBeReplaced(string worldName) { return worldName != null && Replaceable.ContainsKey(worldName); }
 
         public static string LiveFolder { get { return Path.Combine(MapStore.EditorFolder, "live"); } }
         public static string HistoryFolder { get { return Path.Combine(LiveFolder, "history"); } }
@@ -121,7 +105,7 @@ namespace wServer.realm
                 errors.AddRange(NexusLacks(map, catalog));
             if (hasPortal && !issues.Any(i => i.IsError))
             {
-                string path = ExitPath(manager, map, catalog);
+                string path = ExitPath(map, catalog, ExitIds(manager.GameData));
                 if (path != null) errors.Add(path);
             }
             return errors;
@@ -142,53 +126,6 @@ namespace wServer.realm
             return other == null ? null : "portal: \"" + portal + "\" already leads into the live map " + other.Map;
         }
 
-        private static readonly int[] StepX = { 1, -1, 0, 0 }, StepY = { 0, 0, 1, -1 };
-
-        private static string ExitPath(RealmManager manager, JmMap map, JmCatalog catalog)
-        {
-            var exitIds = new HashSet<string>(manager.GameData.IdToObjectType.Where(p => Portal.IsExit(p.Value) || p.Value == GateOfDeparture).Select(p => p.Key),
-                StringComparer.OrdinalIgnoreCase);
-            var exits = new List<int>();
-            for (int i = 0; i < map.Width * map.Height; i++)
-                if (map.Object[i] != null && exitIds.Contains(map.Object[i])) exits.Add(i);
-            if (exits.Count == 0) return "A dungeon needs an exit: place a Portal of Cowardice or a Realm Portal";
-            var seen = FromSpawn(map, catalog);
-            if (exits.Any(e => Reached(map, seen, e))) return null;
-            int first = exits[0];
-            return "No walkable path from the Spawn to an exit (the first exit is at " + first % map.Width + "," + first / map.Width + ")";
-        }
-
-        private static bool[] FromSpawn(JmMap map, JmCatalog catalog)
-        {
-            var queue = new Queue<int>();
-            var seen = new bool[map.Width * map.Height];
-            for (int i = 0; i < seen.Length; i++)
-                if (map.Region[i] == "Spawn" && Walkable(map, catalog, i)) { seen[i] = true; queue.Enqueue(i); }
-            while (queue.Count > 0)
-            {
-                int i = queue.Dequeue(), x = i % map.Width, y = i / map.Width;
-                for (int d = 0; d < 4; d++)
-                {
-                    int nx = x + StepX[d], ny = y + StepY[d];
-                    if (!map.Contains(nx, ny)) continue;
-                    int n = map.Index(nx, ny);
-                    if (seen[n] || !Walkable(map, catalog, n)) continue;
-                    seen[n] = true;
-                    queue.Enqueue(n);
-                }
-            }
-            return seen;
-        }
-
-        private static bool Reached(JmMap map, bool[] seen, int i)
-        {
-            int x = i % map.Width, y = i / map.Width;
-            for (int dy = -1; dy <= 1; dy++)
-                for (int dx = -1; dx <= 1; dx++)
-                    if (map.Contains(x + dx, y + dy) && seen[map.Index(x + dx, y + dy)]) return true;
-            return false;
-        }
-
         private static List<string> NexusLacks(JmMap map, JmCatalog catalog)
         {
             var lacks = new List<string>();
@@ -205,13 +142,6 @@ namespace wServer.realm
                 else if (!placed.Any(i => Reached(map, seen, i))) lacks.Add("The " + portal + " cannot be walked to from the Spawn");
             }
             return lacks;
-        }
-
-        private static bool Walkable(JmMap map, JmCatalog catalog, int i)
-        {
-            JmCatalog.Entry g, o;
-            if (map.Ground[i] == null || !catalog.Grounds.TryGetValue(map.Ground[i], out g) || g.Blocks) return false;
-            return map.Object[i] == null || !catalog.Objects.TryGetValue(map.Object[i], out o) || !o.Blocks;
         }
 
         private static Live Prepare(RealmManager manager, string mapName, string mapPath, string regPath, out List<string> errors, Dictionary<string, Live> against = null)
@@ -249,6 +179,7 @@ namespace wServer.realm
 
         private static void ReadFolder(RealmManager manager, Dictionary<string, Live> into)
         {
+            foreach (var entry in PluginWorlds(manager)) into[entry.Map] = entry;
             if (!Directory.Exists(LiveFolder)) return;
             foreach (var file in Directory.GetFiles(LiveFolder, "*.jm"))
             {
@@ -260,6 +191,45 @@ namespace wServer.realm
                 into[name] = entry;
                 log.Info("Folder map " + name + " is live as " + entry.Reg.World);
             }
+        }
+
+        private static List<Live> pluginWorlds;
+
+        private static List<Live> PluginWorlds(RealmManager manager)
+        {
+            if (pluginWorlds != null) return pluginWorlds;
+            var made = new List<Live>();
+            foreach (var m in manager.GameData.Plugins.Maps)
+            {
+                var errors = new List<string>();
+                try
+                {
+                    var reg = new MapRegistration { World = m.World, Portal = m.Portal, Capacity = m.Capacity, Lifetime = m.Lifetime };
+                    if (CanBeReplaced(m.World) || RealmManager.IsRealmName(m.World)) errors.Add("world: \"" + m.World + "\" is a world of the base game");
+                    errors.AddRange(Check(manager, JmMap.Parse(m.Json), reg, m.Name, made.ToDictionary(l => l.Map, StringComparer.OrdinalIgnoreCase)));
+                    if (errors.Count == 0)
+                    {
+                        made.Add(new Live { Map = m.Name, Reg = reg, Wmap = Json2Wmap.Convert(manager, m.Json), Json = m.Json, PortalType = manager.GameData.IdToObjectType[m.Portal], Plugin = true });
+                        log.Info("Plugin map " + m.Name + " is live as " + m.World);
+                    }
+                }
+                catch (Exception e)
+                {
+                    log.Error("Could not prepare plugin map " + m.Name, e);
+                    errors.Add("it could not be loaded");
+                }
+                if (errors.Count == 0) continue;
+                plugins.PluginDungeons.Closed[m.Name] = string.Join("; ", errors);
+                log.Error("Plugin map " + m.Name + " is not live: " + string.Join("; ", errors));
+            }
+            made.AddRange(plugins.PluginDungeons.Prepare(manager, made));
+            return pluginWorlds = made;
+        }
+
+        public static bool PluginPortal(RealmManager manager, ushort type)
+        {
+            if (!PluginIds.IsObject(type)) return false;
+            lock (sync) return Loaded(manager).Values.Any(l => l.Plugin && l.PortalType == type);
         }
 
         private static string seenState;
@@ -565,7 +535,7 @@ namespace wServer.realm
 
         public static List<string> Versions(string map)
         {
-            if (!Directory.Exists(HistoryFolder)) return new List<string>();
+            if (!Directory.Exists(HistoryFolder) || !MapStore.ValidName.IsMatch(map)) return new List<string>();
             return Directory.GetFiles(HistoryFolder, map + ".*.jm").Select(f => Path.GetFileNameWithoutExtension(f).Substring(map.Length + 1))
                 .Where(s => s.Length == 17 && s.All(char.IsDigit)).OrderByDescending(s => s, StringComparer.Ordinal).ToList();
         }
@@ -598,9 +568,9 @@ namespace wServer.realm
                 refusal = portal.Name + " is no longer in the game.";
                 return true;
             }
-            world = new FolderDungeon(entry);
+            world = entry.Make != null ? entry.Make() : new FolderDungeon(entry);
             return true;
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

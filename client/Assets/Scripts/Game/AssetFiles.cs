@@ -24,7 +24,7 @@ namespace ExaltedSanctum.Game
             return lines.ToArray();
         }
 
-        private static AudioType TypeOf(string path)
+        internal static AudioType TypeOf(string path)
         {
             switch (Path.GetExtension(path).ToLowerInvariant())
             {
@@ -67,10 +67,11 @@ namespace ExaltedSanctum.Game
             }
         }
 
-        public static bool Exists(string path) { return files != null && files.ContainsKey(Key(path)); }
+        public static bool Exists(string path) { return PluginAssets.Owns(path) ? PluginAssets.FileOf(path) != null : files != null && files.ContainsKey(Key(path)); }
 
         public static byte[] ReadBytes(string path)
         {
+            if (PluginAssets.Owns(path)) return PluginAssets.Read(path);
             byte[] bytes;
             if (files == null || !files.TryGetValue(Key(path), out bytes) || bytes == null) throw new FileNotFoundException("Not in the web archive: " + path, path);
             return bytes;
@@ -95,6 +96,7 @@ namespace ExaltedSanctum.Game
 
         public static IEnumerator LoadAudio(string path, bool stream, Action<AudioClip, string> done)
         {
+            if (PluginAssets.Owns(path)) { yield return PluginAssets.LoadSound(path, stream, done); yield break; }
             var type = TypeOf(path);
             if (type == AudioType.OGGVORBIS) type = AudioType.MPEG;
             using (var req = UnityWebRequestMultimedia.GetAudioClip(Url(path), type))
@@ -105,17 +107,17 @@ namespace ExaltedSanctum.Game
             }
         }
 
-        public static void Release(AudioClip clip) { if (clip != null) UnityEngine.Object.Destroy(clip); }
+        public static void Release(AudioClip clip) { PluginAssets.Release(clip); if (clip != null) UnityEngine.Object.Destroy(clip); }
 #elif !EXALTEDSANCTUM_DEPLOY
         public const string Source = "StreamingAssets";
 
         private static string Full(string path) { return Path.Combine(Application.streamingAssetsPath, path); }
 
-        public static bool Exists(string path) { return File.Exists(Full(path)); }
+        public static bool Exists(string path) { return PluginAssets.Owns(path) ? PluginAssets.FileOf(path) != null : File.Exists(Full(path)); }
 
-        public static byte[] ReadBytes(string path) { return File.ReadAllBytes(Full(path)); }
+        public static byte[] ReadBytes(string path) { return PluginAssets.Owns(path) ? PluginAssets.Read(path) : File.ReadAllBytes(Full(path)); }
 
-        public static string PlainPath(string path) { return Full(path); }
+        public static string PlainPath(string path) { return PluginAssets.Owns(path) ? PluginAssets.FileOf(path) : Full(path); }
 
         public static string[] List(string folder, string extension, bool recursive)
         {
@@ -128,6 +130,7 @@ namespace ExaltedSanctum.Game
 
         public static IEnumerator LoadAudio(string path, bool stream, Action<AudioClip, string> done)
         {
+            if (PluginAssets.Owns(path)) { yield return PluginAssets.LoadSound(path, stream, done); yield break; }
             using (var req = UnityWebRequestMultimedia.GetAudioClip(new Uri(Full(path)).AbsoluteUri, TypeOf(path)))
             {
                 if (stream) ((DownloadHandlerAudioClip)req.downloadHandler).streamAudio = true;
@@ -137,7 +140,7 @@ namespace ExaltedSanctum.Game
             }
         }
 
-        public static void Release(AudioClip clip) { if (clip != null) UnityEngine.Object.Destroy(clip); }
+        public static void Release(AudioClip clip) { PluginAssets.Release(clip); if (clip != null) UnityEngine.Object.Destroy(clip); }
 #else
         public const string Source = "packs";
 
@@ -171,12 +174,13 @@ namespace ExaltedSanctum.Game
             return key.StartsWith("audio/sfx/") ? sfx : key.StartsWith("audio/music/") ? music : files;
         }
 
-        public static bool Exists(string path) { Open(); return present.Contains(Key(path)); }
+        public static bool Exists(string path) { if (PluginAssets.Owns(path)) return PluginAssets.FileOf(path) != null; Open(); return present.Contains(Key(path)); }
 
-        public static string PlainPath(string path) { return null; }
+        public static string PlainPath(string path) { return PluginAssets.Owns(path) ? PluginAssets.FileOf(path) : null; }
 
         public static byte[] ReadBytes(string path)
         {
+            if (PluginAssets.Owns(path)) return PluginAssets.Read(path);
             Open();
             var key = Key(path);
             var asset = present.Contains(key) && files != null ? files.LoadAsset<TextAsset>(key) : null;
@@ -203,6 +207,7 @@ namespace ExaltedSanctum.Game
 
         public static IEnumerator LoadAudio(string path, bool stream, Action<AudioClip, string> done)
         {
+            if (PluginAssets.Owns(path)) { yield return PluginAssets.LoadSound(path, stream, done); yield break; }
             Open();
             var key = Key(path);
             var pack = PackOf(key);
@@ -218,7 +223,7 @@ namespace ExaltedSanctum.Game
             done(clip, clip == null ? "not an audio clip in its pack" : null);
         }
 
-        public static void Release(AudioClip clip) { }
+        public static void Release(AudioClip clip) { if (PluginAssets.Release(clip)) UnityEngine.Object.Destroy(clip); }
 #endif
     }
 
@@ -343,4 +348,4 @@ namespace ExaltedSanctum.Game
     }
 #endif
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

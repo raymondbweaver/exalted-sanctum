@@ -25,7 +25,7 @@ namespace wServer.networking.handlers
         {
             "Portal", "GuildHallPortal", "Container", "Merchant", "GuildMerchant", "VaultContainer", "PremiumVaultContainer", "VaultGiftContainer",
             "TemporaryGiftContainer", "VaultForgeContainer", "GuildRegister", "GuildBoard", "GuildChronicle", "NameChanger", "MarketplaceGround",
-            "BloodRitualSwitcher", "InteractiveInfoObject", "YardUpgrader", "ReskinVendor", "PetUpgrader", "QuestRewards", "DailyLoginRewards",
+            "BloodRitualSwitcher", "SeasonalitySwitcher", "InteractiveInfoObject", "YardUpgrader", "ReskinVendor", "PetUpgrader", "QuestRewards", "DailyLoginRewards",
         };
 
         internal static string KeyRefusal(Player player)
@@ -42,4 +42,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -109,9 +109,7 @@ namespace wServer.logic.behaviors
             int cool = (int)state;
             if (Cooldown.Elapse(ref cool, time) && host.Owner != null)
             {
-                Entity e = Entity.Resolve(host.Manager, kind);
-                e.Move((int)host.X + 0.5f, (int)host.Y + 0.5f);
-                host.Owner.EnterWorld(e);
+                Bring.By(host, kind, (int)host.X + 0.5f, (int)host.Y + 0.5f);
                 cool = Cooldown.Rearm(cool, periodMs, time);
             }
             state = cool;
@@ -196,4 +194,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

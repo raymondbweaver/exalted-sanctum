@@ -81,7 +81,7 @@ namespace wServer.logic.behaviors
                 if (me.HP > WakeAt * me.MaxHP) return;
                 m.Awake = 1;
                 m.Ms = 0;
-                LibraryShots.Condition(me, ConditionEffectIndex.Invulnerable, true);
+                Foe.Condition(me, ConditionEffectIndex.Invulnerable, true);
                 Picture(me, 3);
                 return;
             }
@@ -90,7 +90,7 @@ namespace wServer.logic.behaviors
             if (m.Ms < 1050) return;
             Picture(me, 0);
             me.HP = me.MaxHP;
-            LibraryShots.Condition(me, ConditionEffectIndex.Invulnerable, false);
+            Foe.Condition(me, ConditionEffectIndex.Invulnerable, false);
             Enter(me, m, 1);
         }
 
@@ -108,21 +108,21 @@ namespace wServer.logic.behaviors
             m.Ms = m.Was = m.Beat = m.Volley = 0;
             me.StateStorage[Key] = phase;
             if (phase < Lines.Length) ThessalFight.Say(me, Lines[phase], 0);
-            LibraryShots.Condition(me, ConditionEffectIndex.Armored, false);
-            LibraryShots.Condition(me, ConditionEffectIndex.Invulnerable, phase == 3);
-            LibraryShots.Condition(me, ConditionEffectIndex.Invincible, phase == 8);
-            if (phase == 3) foreach (var s in m.Seeds) LibraryShots.Condition(s, ConditionEffectIndex.Invulnerable, false);
+            Foe.Condition(me, ConditionEffectIndex.Armored, false);
+            Foe.Condition(me, ConditionEffectIndex.Invulnerable, phase == 3);
+            Foe.Condition(me, ConditionEffectIndex.Invincible, phase == 8);
+            if (phase == 3) foreach (var s in m.Seeds) Foe.Condition(s, ConditionEffectIndex.Invulnerable, false);
             if (phase == 6)
             {
                 Wilt(m);
                 for (int i = 0; i < 4; i++)
                 {
-                    var bud = LibraryShots.Spawn(me, BudNames[i], me.X, me.Y);
-                    LibraryShots.Condition(bud, ConditionEffectIndex.Invincible, true);
+                    var bud = Bring.By(me, BudNames[i], me.X, me.Y);
+                    Foe.Condition(bud, ConditionEffectIndex.Invincible, true);
                     m.Buds.Add(bud);
                 }
             }
-            if (phase == 8) foreach (var b in m.Buds) LibraryShots.Condition(b, ConditionEffectIndex.Invincible, false);
+            if (phase == 8) foreach (var b in m.Buds) Foe.Condition(b, ConditionEffectIndex.Invincible, false);
         }
 
         private static void Dance(Entity host, Mind m, RealmTime time)
@@ -131,8 +131,8 @@ namespace wServer.logic.behaviors
             if (part == 0)
             {
                 m.Angle += 200.0 * time.thisTickTimes / 1000;
-                Walk(host, X0 + 1.5 * Cos(m.Angle), Y0 + 1.5 * Sin(m.Angle), 6, time);
-                if (m.Every(200)) ThessalFight.Fan(host, time, 0, m.Angle / 4, 4, 90, true);
+                Walk(host, X0 + 1.5 * Shots.Cos(m.Angle), Y0 + 1.5 * Shots.Sin(m.Angle), 6, time);
+                if (m.Every(200)) Shots.First(host, time, 0, m.Angle / 4, 4, 90, true);
                 if (m.Every(1000)) Ways(host, time, 3, 45 + m.Angle / 4, 3, 12);
                 return;
             }
@@ -156,14 +156,14 @@ namespace wServer.logic.behaviors
                         host.Owner.BroadcastPacket(new networking.svrPackets.ShowEffectPacket
                         {
                             EffectType = EffectType.Throw, Color = new ARGB(0xff905030), TargetId = host.Id, Duration = 1,
-                            PosA = new Position { X = (float) (X0 + radius * Cos(30 * i)), Y = (float) (Y0 + radius * Sin(30 * i)) },
+                            PosA = new Position { X = (float) (X0 + radius * Shots.Cos(30 * i)), Y = (float) (Y0 + radius * Shots.Sin(30 * i)) },
                             PosB = new Position { X = host.X, Y = host.Y }
                         }, null);
                 if (m.At(1000))
                     for (int i = 0; i < 12; i++)
                     {
-                        var seed = LibraryShots.Spawn(host, SeedName, X0 + radius * Cos(30 * i), Y0 + radius * Sin(30 * i));
-                        LibraryShots.Condition(seed, ConditionEffectIndex.Invulnerable, true);
+                        var seed = Bring.By(host, SeedName, X0 + radius * Shots.Cos(30 * i), Y0 + radius * Shots.Sin(30 * i));
+                        Foe.Condition(seed, ConditionEffectIndex.Invulnerable, true);
                         seed.StateStorage[Key] = 30.0 * i;
                         m.Seeds.Add(seed);
                         m.Ring = 0;
@@ -178,13 +178,13 @@ namespace wServer.logic.behaviors
             foreach (var s in m.Seeds)
             {
                 double a = m.Ring + (double) s.StateStorage[Key];
-                Walk(s, X0 + radius * Cos(a), Y0 + radius * Sin(a), 8, time);
+                Walk(s, X0 + radius * Shots.Cos(a), Y0 + radius * Shots.Sin(a), 8, time);
                 double inward = a + 180;
-                if (petals) LibraryShots.Fire(s, 0, s.X, s.Y, tight ? inward + 40 : inward, time);
-                if (spears) LibraryShots.Fire(s, 1, s.X, s.Y, a, time, 3, 15);
+                if (petals) Shots.Fan(s, time, 0, tight ? inward + 40 : inward);
+                if (spears) Shots.Fan(s, time, 1, a, 3, 15);
             }
             if (m.Every(beams ? 2000 : 3500, 1000)) Bombs(host, beams ? 9 : 6, 3 + Random.NextDouble() * 6);
-            if (beams && m.Every(200)) ThessalFight.Fan(host, time, 0, 45, 4, 90);
+            if (beams && m.Every(200)) Shots.First(host, time, 0, 45, 4, 90);
         }
 
         private static void Medley(Entity host, Mind m, RealmTime time)
@@ -203,7 +203,7 @@ namespace wServer.logic.behaviors
         {
             Wander(host, m, 2.5, time);
             bool armored = m.Ms / 4000 % 2 == 1;
-            if (armored != (m.Was / 4000 % 2 == 1)) LibraryShots.Condition(host, ConditionEffectIndex.Armored, armored);
+            if (armored != (m.Was / 4000 % 2 == 1)) Foe.Condition(host, ConditionEffectIndex.Armored, armored);
             if (armored)
             {
                 if (m.Every(1000)) Ring(host, time, 1, 24, m.Volley++ * 7.5);
@@ -221,8 +221,8 @@ namespace wServer.logic.behaviors
             for (int i = 0; i < m.Buds.Count; i++)
             {
                 double radius = 2.5 + 2 * i, a = m.Ring * (i % 2 == 0 ? 1 : -0.7) + 90 * i;
-                Walk(m.Buds[i], X0 + radius * Cos(a), Y0 + radius * Sin(a), 10, time);
-                if (fire) ThessalFight.Fan(m.Buds[i], time, 0, a, 6, 60, true);
+                Walk(m.Buds[i], X0 + radius * Shots.Cos(a), Y0 + radius * Shots.Sin(a), 10, time);
+                if (fire) Shots.First(m.Buds[i], time, 0, a, 6, 60, true);
             }
             var p = host.GetNearestEntity(20, null);
             if (p != null && m.Every(1500, 1000)) Berry(host, p.X, p.Y);
@@ -238,9 +238,9 @@ namespace wServer.logic.behaviors
             {
                 int i = Array.IndexOf(BudNames, b.ObjectDesc.ObjectId);
                 double a = 45 + 90 * i;
-                Walk(b, X0 + c * Math.Sign(Cos(a)), Y0 + c * Math.Sign(Sin(a)), 8, time);
-                if (spiral) ThessalFight.Fan(b, time, 2, m.Angle, 4, 90, true);
-                if (petals) ThessalFight.Fan(b, time, 1, a + 180 + 60, 7, 40);
+                Walk(b, X0 + c * Math.Sign(Shots.Cos(a)), Y0 + c * Math.Sign(Shots.Sin(a)), 8, time);
+                if (spiral) Shots.First(b, time, 2, m.Angle, 4, 90, true);
+                if (petals) Shots.First(b, time, 1, a + 180 + 60, 7, 40);
             }
             if (m.Every(2400, 1200))
             {
@@ -275,9 +275,9 @@ namespace wServer.logic.behaviors
                     default: Ring(me, time, 13, 4, 0); Ring(me, time, 14, 4, 45); break;
                 }
             }
-            if (at(1300)) LibraryShots.Condition(me, ConditionEffectIndex.Invincible, true);
+            if (at(1300)) Foe.Condition(me, ConditionEffectIndex.Invincible, true);
             if (at(1600)) Aimed(me, time, 5, 1, 0);
-            if (at(2000)) LibraryShots.Condition(me, ConditionEffectIndex.Invincible, false);
+            if (at(2000)) Foe.Condition(me, ConditionEffectIndex.Invincible, false);
         }
 
         private static void Desperation(Entity host, Mind m, RealmTime time)
@@ -293,7 +293,7 @@ namespace wServer.logic.behaviors
             {
                 double x = Math.Floor(X0 - 9 + Random.NextDouble() * 19) + 0.5, y = Math.Floor(Y0 - 9 + Random.NextDouble() * 19) + 0.5;
                 if (m.Flowers.Any(f => Math.Abs(f.X - x) < 2 && Math.Abs(f.Y - y) < 2)) continue;
-                m.Flowers.Add(LibraryShots.Spawn(host, FlowerNames[Random.Next(3)], x, y));
+                m.Flowers.Add(Bring.By(host, FlowerNames[Random.Next(3)], x, y));
                 return;
             }
         }
@@ -321,8 +321,6 @@ namespace wServer.logic.behaviors
             host.UpdateCount++;
         }
 
-        private static double Cos(double degrees) { return Math.Cos(degrees * Math.PI / 180); }
-        private static double Sin(double degrees) { return Math.Sin(degrees * Math.PI / 180); }
         private static double Inside(double v, double middle) { return Math.Max(middle - 9, Math.Min(middle + 9, v)); }
 
         private static void Walk(Entity host, double x, double y, double tps, RealmTime time)
@@ -342,17 +340,17 @@ namespace wServer.logic.behaviors
 
         private static void Ring(Entity host, RealmTime time, int id, int count, double first)
         {
-            ThessalFight.Fan(host, time, id, first, count, 360.0 / count);
+            Shots.First(host, time, id, first, count, 360.0 / count);
         }
 
         private static void Ways(Entity host, RealmTime time, int id, double angle, int count, double gap)
         {
-            for (int k = 0; k < 4; k++) LibraryShots.Fire(host, id, host.X, host.Y, angle + 90 * k, time, count, gap);
+            for (int k = 0; k < 4; k++) Shots.Fan(host, time, id, angle + 90 * k, count, gap);
         }
 
         private static void Aimed(Entity host, RealmTime time, int id, int count, double gap)
         {
-            Trench.Aimed(host, time, id, count, gap, 30);
+            Shots.Aimed(host, time, id, count, gap, 30);
         }
 
         private static void Berry(Entity host, double x, double y)
@@ -363,7 +361,7 @@ namespace wServer.logic.behaviors
         private static void Bombs(Entity host, int count, double radius)
         {
             double from = Random.NextDouble() * 360;
-            for (int i = 0; i < count; i++) Berry(host, host.X + radius * Cos(from + 360.0 * i / count), host.Y + radius * Sin(from + 360.0 * i / count));
+            for (int i = 0; i < count; i++) Berry(host, host.X + radius * Shots.Cos(from + 360.0 * i / count), host.Y + radius * Shots.Sin(from + 360.0 * i / count));
         }
     }
 
@@ -389,7 +387,7 @@ namespace wServer.logic.behaviors
             }
             if (ms >= DotMs) BelladonnaFight.Picture(host, Math.Min(6, 2 + (ms - DotMs) / StepMs));
             const int open = DotMs + 5 * StepMs;
-            if (ms >= open && (was < open || (ms - open) / FireMs != (was - open) / FireMs)) ThessalFight.Fan(host, time, 0, 0, 4, 90);
+            if (ms >= open && (was < open || (ms - open) / FireMs != (was - open) / FireMs)) Shots.First(host, time, 0, 0, 4, 90);
         }
     }
 
@@ -403,4 +401,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

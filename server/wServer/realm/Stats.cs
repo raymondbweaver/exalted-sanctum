@@ -34,7 +34,7 @@
         Defense = 21,
         Speed = 22,
         Discoverable = 23,
-        RealmOpenedAt = 24,
+        Seasonal = 24,
         Vitality = 26,
         Wisdom = 27,
         Dexterity = 28,
@@ -137,6 +137,7 @@
         AccountLevelEarned = 152,
         AccountXp = 153,
         HexStacks = 159,
+        RealmOpenedAt = 203,
         SetProjectile = 205,
         BaseSkin = 206,
         SummonPower = 207,
@@ -178,4 +179,4 @@
         Backpack15 = 146
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

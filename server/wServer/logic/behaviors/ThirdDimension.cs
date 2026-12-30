@@ -14,54 +14,26 @@ namespace wServer.logic.behaviors
     {
         internal static Random Rand => NestFire.Rand;
 
-        internal static double Aim(Entity host, double range)
-        {
-            var p = host.GetNearestEntity(range, null);
-            return p == null ? double.NaN : Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
-        }
-
         internal static void At(Entity host, RealmTime time, int id, double angle, int count = 1, double gap = 0, double f = 0, double l = 0)
         {
             if (f == 0 && l == 0)
             {
-                LibraryShots.Fire(host, id, host.X, host.Y, angle, time, count, gap);
+                Shots.Fan(host, time, id, angle, count, gap);
                 return;
             }
             double a = angle * Math.PI / 180;
-            LibraryShots.Fire(host, id, host.X + f * Math.Cos(a) - l * Math.Sin(a), host.Y + f * Math.Sin(a) + l * Math.Cos(a), angle, time, count, gap);
-        }
-
-        internal static void First(Entity host, RealmTime time, int id, double first, int count, double gap, bool turning = false)
-        {
-            LibraryShots.Fire(host, id, host.X, host.Y, first + gap * (count - 1) / 2, time, count, gap, turning: turning);
+            Shots.At(host, time, id, host.X + f * Math.Cos(a) - l * Math.Sin(a), host.Y + f * Math.Sin(a) + l * Math.Cos(a), angle, count, gap);
         }
 
         internal static void From(Entity host, RealmTime time, int id, double dx, double dy, double angle, int count = 1, double gap = 0)
         {
-            LibraryShots.Fire(host, id, host.X + dx, host.Y + dy, angle, time, count, gap);
-        }
-
-        internal static void Size(Entity e, int size)
-        {
-            if (e == null || e.Size == size) return;
-            e.Size = size;
-            e.UpdateCount++;
-        }
-
-        internal static bool Alive(Entity e)
-        {
-            return e != null && e.Owner != null;
-        }
-
-        internal static void Gone(Entity e)
-        {
-            if (Alive(e)) e.Owner.LeaveWorld(e);
+            Shots.At(host, time, id, host.X + dx, host.Y + dy, angle, count, gap);
         }
 
         internal static Entity Make(World w, string name, double x, double y, int size = -1)
         {
-            Entity e = NestFire.Make(w, name, x, y);
-            if (size >= 0) Size(e, size);
+            Entity e = Bring.In(w, name, x, y);
+            if (size >= 0) Foe.Resize(e, size);
             return e;
         }
 
@@ -94,7 +66,7 @@ namespace wServer.logic.behaviors
 
         internal static void Clear(List<Entity> list)
         {
-            foreach (var e in list) Gone(e);
+            foreach (var e in list) Foe.Leave(e);
             list.Clear();
         }
     }
@@ -169,7 +141,7 @@ namespace wServer.logic.behaviors
             {
                 s.Wait -= dt;
                 if (s.Wait > 0) return;
-                double a = TdFire.Aim(host, range);
+                double a = Shots.Aim(host, range);
                 if (double.IsNaN(a)) return;
                 s.Angle = Snap(a);
                 s.Ms = 0;
@@ -180,7 +152,7 @@ namespace wServer.logic.behaviors
             {
                 if (aimEach && s.Next > 0)
                 {
-                    double b = TdFire.Aim(host, range * 1.5);
+                    double b = Shots.Aim(host, range * 1.5);
                     if (!double.IsNaN(b)) s.Angle = Snap(b);
                 }
                 double a = s.Angle + step * s.Next;
@@ -209,7 +181,7 @@ namespace wServer.logic.behaviors
         {
             int t = (state is int i ? i : 0) + time.thisTickTimes;
             state = t;
-            if (t >= ms) TdFire.Gone(host);
+            if (t >= ms) Foe.Leave(host);
         }
     }
 
@@ -270,15 +242,7 @@ namespace wServer.logic.behaviors
 
         private static void Throw(Entity host, float x, float y, int k)
         {
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.BeachBall,
-                Color = new ARGB(host.Manager.GameData.IdToObjectType[Thrown[k]]),
-                TargetId = host.Id,
-                PosA = new Position { X = x, Y = y },
-                PosB = new Position { X = host.X, Y = host.Y },
-                Duration = Air[k] / 1000f
-            }, null);
+            Fx.ThrowObject(host, Fx.Spot(x, y), Air[k] / 1000f, host.Manager.GameData.IdToObjectType[Thrown[k]]);
             if (k == 0) host.Owner.Timers.Add(new WorldTimer(Air[0], (w, t) => TdFire.Make(w, "3D Block Tower", x, y)));
         }
     }
@@ -308,9 +272,8 @@ namespace wServer.logic.behaviors
                     s.Off = Math.Max(0, Math.Min(10, 2.5 * (Math.Round(ring) - 2)));
                 }
             }
-            s.Wait -= time.thisTickTimes;
-            if (s.Wait > 0) return;
-            double a = TdFire.Aim(host, Range);
+            if (!Cooldown.Elapse(ref s.Wait, time)) return;
+            double a = Shots.Aim(host, Range);
             if (double.IsNaN(a)) return;
             TdFire.At(host, time, 0, a + s.Off * (2 * TdFire.Rand.NextDouble() - 1));
             s.Wait = Gap();
@@ -327,7 +290,7 @@ namespace wServer.logic.behaviors
             if (host.GetNearestEntity(10, null) == null) return;
             state = true;
             TdFire.Make(host.Owner, "3D Mimic", host.X, host.Y);
-            host.Owner.Timers.Add(new WorldTimer(200, (w, t) => TdFire.Gone(host)));
+            host.Owner.Timers.Add(new WorldTimer(200, (w, t) => Foe.Leave(host)));
         }
     }
 
@@ -368,7 +331,7 @@ namespace wServer.logic.behaviors
             }
             state = f;
             host.StateStorage[Key] = f;
-            NestFire.On(host, ConditionEffectIndex.Invincible, true);
+            host.ForceConditionEffect(ConditionEffectIndex.Invincible, true);
             f.Helper = TdFire.Make(host.Owner, "3D Mimic Helper", host.X, host.Y);
             f.Pieces.Add(f.Helper);
             TdFire.Log("Mimic forms " + f.A + " then " + f.B);
@@ -400,12 +363,12 @@ namespace wServer.logic.behaviors
                     if (f.Ms >= 2800) Start(host, f, f.A, 1, time);
                     return;
                 case 1:
-                    if (NestFire.Share(host) <= 0.5)
+                    if (Foe.Share(host) <= 0.5)
                     {
                         f.Stage = 2;
                         f.FormMs = 0;
                         f.Rhythms.Clear();
-                        NestFire.On(host, ConditionEffectIndex.Invincible, true);
+                        host.ForceConditionEffect(ConditionEffectIndex.Invincible, true);
                     }
                     break;
                 case 2:
@@ -430,7 +393,7 @@ namespace wServer.logic.behaviors
             var p = host.GetNearestEntity(14, null);
             if (p == null) return;
             double dx = p.X - host.X, dy = p.Y - host.Y, d = Math.Sqrt(dx * dx + dy * dy);
-            if (d > 3.8) NestFire.Toward(host, time, p.X, p.Y, 2.6);
+            if (d > 3.8) Steps.Toward(host, time, p.X, p.Y, 2.6);
         }
 
         private static void Start(Entity host, Fight f, Form form, int stage, RealmTime time)
@@ -438,23 +401,25 @@ namespace wServer.logic.behaviors
             f.Stage = stage;
             f.FormMs = 0;
             f.Rhythms.Clear();
-            NestFire.On(host, ConditionEffectIndex.Invincible, false);
+            host.ForceConditionEffect(ConditionEffectIndex.Invincible, false);
             TdFire.Log("Mimic form " + form);
             switch (form)
             {
                 case Form.Shaman:
-                    f.Rhythms.Add(new NestRhythm(0, 800, n => NestFire.Aimed(host, f.Now, 14, 3, 120)));
-                    f.Rhythms.Add(new NestRhythm(0, 1000, n => { if (TdFire.Alive(f.Helper)) TdFire.First(f.Helper, f.Now, 0, 240 + 15 * n, 4, 90); }));
+                    f.Rhythms.Add(new NestRhythm(0, 800, n => Shots.Aimed(host, f.Now, 14, 3, 120)));
+                    f.Rhythms.Add(new NestRhythm(0, 1000, n => { if (Foe.Alive(f.Helper)) Shots.First(f.Helper, f.Now, 0, 240 + 15 * n, 4,
+                        90); }));
                     break;
                 case Form.Swarm:
-                    f.Rhythms.Add(new NestRhythm(0, 400, n => NestFire.Aimed(host, f.Now, 9, n % 2 == 0 ? 1 : 2, 45)));
+                    f.Rhythms.Add(new NestRhythm(0, 400, n => Shots.Aimed(host, f.Now, 9, n % 2 == 0 ? 1 : 2, 45)));
                     f.Rhythms.Add(new NestRhythm(4000, 4000, n =>
                     {
                         double a0 = TdFire.Rand.Next(8) * 45;
                         for (int k = 0; k < 3; k++)
                         {
                             double a = a0 + 45 * k;
-                            host.Owner?.Timers.Add(new WorldTimer(400 * k, (w, t) => { if (TdFire.Alive(host)) { TdFire.At(host, t, 10, a, 4, 90); TdFire.At(host, t, 11, a, 4, 90); } }));
+                            host.Owner?.Timers.Add(new WorldTimer(400 * k, (w, t) => { if (Foe.Alive(host)) { TdFire.At(host, t, 10, a, 4,
+                                90); TdFire.At(host, t, 11, a, 4, 90); } }));
                         }
                     }));
                     break;
@@ -471,14 +436,14 @@ namespace wServer.logic.behaviors
                         f.Pieces.Add(TdFire.Make(host.Owner, "3D Queen Pattern", host.X + TdFire.Rand.Next(-5, 6), host.Y + TdFire.Rand.Next(-5, 6)))));
                     break;
                 case Form.Sprite:
-                    f.Rhythms.Add(new NestRhythm(0, 400, n => NestFire.Aimed(host, f.Now, 12, 1, 0)));
+                    f.Rhythms.Add(new NestRhythm(0, 400, n => Shots.Aimed(host, f.Now, 12)));
                     f.Rhythms.Add(new NestRhythm(1200, 3200, n =>
                     {
                         for (int k = 0; k < 3; k++)
                             host.Owner?.Timers.Add(new WorldTimer(600 * k, (w, t) =>
                             {
-                                if (!TdFire.Alive(host)) return;
-                                double a = NestFire.Aimed(host, t, 8, 1, 0);
+                                if (!Foe.Alive(host)) return;
+                                double a = Shots.Aimed(host, t, 8);
                                 if (double.IsNaN(a)) return;
                                 TdFire.At(host, t, 7, a, 2, 45);
                                 TdFire.At(host, t, 6, a, 2, 90);
@@ -488,8 +453,8 @@ namespace wServer.logic.behaviors
                 case Form.Golem:
                     f.Rhythms.Add(new NestRhythm(0, 600, n =>
                     {
-                        double a = TdFire.Aim(host, 20);
-                        if (!double.IsNaN(a)) TdFire.First(host, f.Now, 0, a, 2, GolemPairGap);
+                        double a = Shots.Aim(host, 20);
+                        if (!double.IsNaN(a)) Shots.First(host, f.Now, 0, a, 2, GolemPairGap);
                     }));
                     f.Rhythms.Add(new NestRhythm(GolemFirstPattern, 4430, n =>
                     {
@@ -503,7 +468,7 @@ namespace wServer.logic.behaviors
                 case Form.Drake:
                     f.Rhythms.Add(new NestRhythm(0, 800, n =>
                     {
-                        double a = TdFire.Aim(host, 12);
+                        double a = Shots.Aim(host, 12);
                         if (double.IsNaN(a)) a = 90;
                         for (int id = 1; id <= 4; id++) TdFire.At(host, f.Now, id, a, 4, 90);
                         TdFire.At(host, f.Now, 5, a + 72 * n, 1, 0);
@@ -564,7 +529,7 @@ namespace wServer.logic.behaviors
                     int[] c = Square[g.Corner];
                     double dx = g.X0 + c[0] - host.X, dy = g.Y0 + c[1] - host.Y, d = Math.Sqrt(dx * dx + dy * dy), step = 6 * time.thisTickTimes / 1000.0;
                     if (d > 0.001) Move(host, host.X + dx * Math.Min(1, step / d), host.Y + dy * Math.Min(1, step / d));
-                    if (before < 0 || Crossed(before, now, 1000)) NestFire.Aimed(host, time, 0, 3, 120);
+                    if (before < 0 || Crossed(before, now, 1000)) Shots.Aimed(host, time, 0, 3, 120);
                     break;
                 }
                 case TdMimicFight.Form.Sprite:
@@ -574,7 +539,7 @@ namespace wServer.logic.behaviors
                         host.ValidateAndMove((float) (host.X + 0.8 * TdFire.Rand.Next(-1, 2)), (float) (host.Y + 0.8 * TdFire.Rand.Next(-1, 2)));
                     if (from < 1600 && into >= 1600)
                     {
-                        double a = NestFire.Aimed(host, time, 2, 1, 0);
+                        double a = Shots.Aimed(host, time, 2);
                         if (!double.IsNaN(a)) { TdFire.At(host, time, 1, a, 2, 45); TdFire.At(host, time, 0, a, 2, 90); }
                     }
                     break;
@@ -582,7 +547,7 @@ namespace wServer.logic.behaviors
                 case TdMimicFight.Form.Swarm:
                 {
                     var p = host.GetNearestEntity(12, null);
-                    if (p != null && (p.X - host.X) * (p.X - host.X) + (p.Y - host.Y) * (p.Y - host.Y) > 16) NestFire.Toward(host, time, p.X, p.Y, 1.2);
+                    if (p != null && (p.X - host.X) * (p.X - host.X) + (p.Y - host.Y) * (p.Y - host.Y) > 16) Steps.Toward(host, time, p.X, p.Y, 1.2);
                     if (Crossed(before, now, 1200)) { double a = TdFire.Rand.Next(8) * 45; TdFire.At(host, time, 0, a, 4, 90); TdFire.At(host, time, 1, a + 45, 4, 90); }
                     break;
                 }
@@ -606,14 +571,14 @@ namespace wServer.logic.behaviors
             if (into < 1400)
             {
                 var p = host.GetNearestEntity(14, null);
-                if (p != null && (p.X - host.X) * (p.X - host.X) + (p.Y - host.Y) * (p.Y - host.Y) > 1) NestFire.Toward(host, time, p.X, p.Y, 4);
+                if (p != null && (p.X - host.X) * (p.X - host.X) + (p.Y - host.Y) * (p.Y - host.Y) > 1) Steps.Toward(host, time, p.X, p.Y, 4);
             }
             for (int at = 0; at <= 1200; at += 400)
             {
                 if (from >= at || into < at) continue;
-                double a = TdFire.Aim(host, 20);
+                double a = Shots.Aim(host, 20);
                 if (!double.IsNaN(a) && (at > 0 || before < 0)) g.Aim = a;
-                TdFire.First(host, time, 2, g.Aim - 90, 2, TdMimicFight.GolemPairGap);
+                Shots.First(host, time, 2, g.Aim - 90, 2, TdMimicFight.GolemPairGap);
             }
             for (int w = 0; w < 5; w++)
             {
@@ -761,16 +726,16 @@ namespace wServer.logic.behaviors
             }
             if (before < fireAt && (now / 200 != before / 200 || first && (kind == Kind.Decoy || kind == Kind.Laser)))
             {
-                if (kind == Kind.Laser) TdFire.First(host, time, teleId, angle, 4, 90);
+                if (kind == Kind.Laser) Shots.First(host, time, teleId, angle, 4, 90);
                 else foreach (var s in Spots(kind)) TdFire.From(host, time, teleId, s[0], s[1], angle);
             }
             if (before < fireAt && now >= fireAt)
             {
-                if (kind == Kind.Laser) TdFire.First(host, time, fireId, angle, 4, 90);
+                if (kind == Kind.Laser) Shots.First(host, time, fireId, angle, 4, 90);
                 else foreach (var s in Spots(kind)) TdFire.From(host, time, fireId, s[0], s[1], angle);
-                if (kind == Kind.KingLeft || kind == Kind.KingRight) NestFire.Aimed(host, time, 3, 1, 0);
+                if (kind == Kind.KingLeft || kind == Kind.KingRight) Shots.Aimed(host, time, 3);
             }
-            if (now >= life) TdFire.Gone(host);
+            if (now >= life) Foe.Leave(host);
         }
 
         private static void GolemTick(Entity host, RealmTime time, ref object state)
@@ -782,8 +747,8 @@ namespace wServer.logic.behaviors
                 for (int x = -3; x <= 3; x += 2)
                     for (int y = -3; y <= 3; y += 2) TdFire.From(host, time, 0, x, y, 90);
             if (first || now / 200 != before / 200) TdFire.At(host, time, 2, 90, 1, 0);
-            if (first || now / 400 != before / 400) NestFire.Aimed(host, time, 1, 1, 0);
-            if (now >= 1400) TdFire.Gone(host);
+            if (first || now / 400 != before / 400) Shots.Aimed(host, time, 1);
+            if (now >= 1400) Foe.Leave(host);
         }
 
         private static void CubyteTick(Entity host, RealmTime time, ref object state)
@@ -793,10 +758,10 @@ namespace wServer.logic.behaviors
             foreach (int at in new[] { 1400, 1600, 1800 })
                 if (before < at && now >= at)
                 {
-                    TdFire.First(host, time, blue == 1 ? 7 : 3, 270, 4, 90);
-                    TdFire.First(host, time, blue == 1 ? 10 : 6, 315, 4, 90);
+                    Shots.First(host, time, blue == 1 ? 7 : 3, 270, 4, 90);
+                    Shots.First(host, time, blue == 1 ? 10 : 6, 315, 4, 90);
                 }
-            if (now >= 2200) TdFire.Gone(host);
+            if (now >= 2200) Foe.Leave(host);
         }
     }
 
@@ -824,7 +789,7 @@ namespace wServer.logic.behaviors
             var f = new Fight { HomeX = host.X, HomeY = host.Y };
             state = f;
             host.StateStorage[Key] = f;
-            NestFire.On(host, ConditionEffectIndex.Invincible, true);
+            host.ForceConditionEffect(ConditionEffectIndex.Invincible, true);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -845,7 +810,7 @@ namespace wServer.logic.behaviors
                     if (f.StageMs < ArmAfter) return;
                     w?.WarnHall(1, time);
                     Worm(host, f);
-                    NestFire.Flash(host, 0xFF0000, 0.2, 20);
+                    Fx.Flash(host, 0.2, 20, 0xffFF0000);
                     TdFire.Log("Shadow Cube fight starts");
                     Enter(f, 5);
                     break;
@@ -853,7 +818,7 @@ namespace wServer.logic.behaviors
                     if (f.Clock < 0 && f.StageMs >= ThirdDimension.TelegraphMs - ClockLead) { f.Clock = 0; Clock(host, f, w, 0); }
                     if (f.StageMs < ThirdDimension.TelegraphMs) return;
                     w?.CloseHall(1, time);
-                    NestFire.On(host, ConditionEffectIndex.Invincible, false);
+                    host.ForceConditionEffect(ConditionEffectIndex.Invincible, false);
                     host.SetPresentationStyle("Vul", time);
                     f.Lives = 1;
                     Enter(f, 2);
@@ -861,26 +826,26 @@ namespace wServer.logic.behaviors
                     break;
                 case 2:
                     Fire(host, f, time, dt);
-                    if (NestFire.Share(host) <= 0.10)
+                    if (Foe.Share(host) <= 0.10)
                     {
                         Enter(f, 3);
                         f.Now = Pattern.None;
                         if (w != null) w.DefenderDown = true;
-                        NestFire.On(host, ConditionEffectIndex.ArmorBroken, true);
-                        NestFire.On(host, ConditionEffectIndex.Invulnerable, true);
-                        NestFire.On(host, ConditionEffectIndex.Stunned, true);
+                        host.ForceConditionEffect(ConditionEffectIndex.ArmorBroken, true);
+                        host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
+                        host.ForceConditionEffect(ConditionEffectIndex.Stunned, true);
                         host.SetPresentationStyle("Invul", time);
                     }
                     break;
                 case 3:
-                    if (f.StageMs - dt < 7800 && f.StageMs >= 7800) NestFire.Flash(host, 0xFF0000, 0.2, 10);
+                    if (f.StageMs - dt < 7800 && f.StageMs >= 7800) Fx.Flash(host, 0.2, 10, 0xffFF0000);
                     if (f.StageMs >= 10000)
                     {
                         Enter(f, 4);
                         if (w != null) w.DefenderDown = false;
                         TdFire.Hp(host, 1);
-                        NestFire.On(host, ConditionEffectIndex.Invulnerable, false);
-                        NestFire.On(host, ConditionEffectIndex.Stunned, false);
+                        host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, false);
+                        host.ForceConditionEffect(ConditionEffectIndex.Stunned, false);
                         host.SetPresentationStyle("Vul", time);
                         Revive(f, w);
                     }
@@ -889,7 +854,7 @@ namespace wServer.logic.behaviors
                     Fire(host, f, time, dt);
                     if (f.StageMs >= 600)
                     {
-                        NestFire.On(host, ConditionEffectIndex.ArmorBroken, false);
+                        host.ForceConditionEffect(ConditionEffectIndex.ArmorBroken, false);
                         f.Stage = 2;
                     }
                     break;
@@ -911,7 +876,7 @@ namespace wServer.logic.behaviors
             f.Slot = slot;
             bool free = w != null && w.HeadFree;
             if (free) return;
-            NestFire.Flash(host, 0xAE3CDB, 0.2, KindOf(f, w, slot));
+            Fx.Flash(host, 0.2, KindOf(f, w, slot), 0xffAE3CDB);
             if (f.Stage == 5 || f.Stage == 2 || f.Stage == 4) Start(f, SlotPattern(f, w, slot), -Offset(f, w, slot));
             else f.Now = Pattern.None;
         }
@@ -977,8 +942,8 @@ namespace wServer.logic.behaviors
                 if (prev < step * 800 + 400 && f.PatMs >= step * 800 + 400) Wall(host, time, step, 4, OpeningWall);
                 if (prev < ring * 600)
                 {
-                    double aim = TdFire.Aim(host, 20);
-                    if (!double.IsNaN(aim)) TdFire.First(host, time, 0, aim + 45, 4, 90);
+                    double aim = Shots.Aim(host, 20);
+                    if (!double.IsNaN(aim)) Shots.First(host, time, 0, aim + 45, 4, 90);
                 }
                 return;
             }
@@ -998,31 +963,31 @@ namespace wServer.logic.behaviors
             {
                 case Pattern.A1:
                     int d = n < 4 ? 0 : 10 * (n - 3);
-                    TdFire.First(host, time, 1, 165 + d, 4, 90, true);
-                    TdFire.First(host, time, 1, 195 + d, 4, 90, true);
-                    TdFire.First(host, time, 2, 210 + d, 4, 90, true);
-                    TdFire.First(host, time, 2, 150 + d, 4, 90, true);
-                    TdFire.First(host, time, 3, 225 + d, 4, 90, true);
+                    Shots.First(host, time, 1, 165 + d, 4, 90, true);
+                    Shots.First(host, time, 1, 195 + d, 4, 90, true);
+                    Shots.First(host, time, 2, 210 + d, 4, 90, true);
+                    Shots.First(host, time, 2, 150 + d, 4, 90, true);
+                    Shots.First(host, time, 3, 225 + d, 4, 90, true);
                     break;
                 case Pattern.B7:
                     int[] ids = { 0, 1, 2, 3, 2, 1, 0 };
-                    for (int k = 0; k < ids.Length; k++) TdFire.First(host, time, ids[k], 275 + 95 * n + 15 * k, 2, 180, true);
+                    for (int k = 0; k < ids.Length; k++) Shots.First(host, time, ids[k], 275 + 95 * n + 15 * k, 2, 180, true);
                     break;
                 case Pattern.A:
-                    TdFire.First(host, time, 3, 230 + 5 * n, 4, 90, true);
-                    TdFire.First(host, time, 2, 215 + 5 * n, 4, 90, true);
-                    TdFire.First(host, time, 2, 155 + 5 * n, 4, 90, true);
+                    Shots.First(host, time, 3, 230 + 5 * n, 4, 90, true);
+                    Shots.First(host, time, 2, 215 + 5 * n, 4, 90, true);
+                    Shots.First(host, time, 2, 155 + 5 * n, 4, 90, true);
                     break;
                 case Pattern.B:
-                    TdFire.First(host, time, 0, 5 + 95 * n, 2, 180, true);
-                    TdFire.First(host, time, 1, 350 + 95 * n, 2, 180, true);
-                    TdFire.First(host, time, 2, 335 + 95 * n, 2, 180, true);
-                    TdFire.First(host, time, 3, 320 + 95 * n, 2, 180, true);
+                    Shots.First(host, time, 0, 5 + 95 * n, 2, 180, true);
+                    Shots.First(host, time, 1, 350 + 95 * n, 2, 180, true);
+                    Shots.First(host, time, 2, 335 + 95 * n, 2, 180, true);
+                    Shots.First(host, time, 3, 320 + 95 * n, 2, 180, true);
                     break;
                 default:
                     int c = f.CTurn++;
-                    TdFire.First(host, time, 6, 195 + 15 * c, 4, 90, true);
-                    TdFire.First(host, time, 7, 240 + 15 * c, 4, 90, true);
+                    Shots.First(host, time, 6, 195 + 15 * c, 4, 90, true);
+                    Shots.First(host, time, 7, 240 + 15 * c, 4, 90, true);
                     break;
             }
         }
@@ -1042,15 +1007,14 @@ namespace wServer.logic.behaviors
 
         private static void Worm(Entity host, Fight f)
         {
-            if (f.Worm || !TdFire.Alive(host)) return;
+            if (f.Worm || !Foe.Alive(host)) return;
             f.Worm = true;
             TdFire.Make(host.Owner, "3D Boss Head", f.HomeX, f.HomeY - TdShadowHead.Half);
         }
 
         internal static string Status(Entity host)
         {
-            object o;
-            if (!host.StateStorage.TryGetValue(Key, out o) || !(o is Fight f)) return "?";
+            if (!(Foe.Held<Fight>(host, Key) is Fight f)) return "?";
             return f.Stage + "," + f.Now;
         }
 
@@ -1058,12 +1022,12 @@ namespace wServer.logic.behaviors
         {
             var td = w as ThirdDimension;
             Entity d = td?.Defender;
-            if (!TdFire.Alive(d)) return;
-            NestFire.On(d, ConditionEffectIndex.Invincible, true);
+            if (!Foe.Alive(d)) return;
+            d.ForceConditionEffect(ConditionEffectIndex.Invincible, true);
             for (int k = 1; k <= 5; k++)
             {
                 int size = 100 - 20 * k;
-                w.Timers.Add(new WorldTimer(200 * k, (world, t) => { if (TdFire.Alive(d)) TdFire.Size(d, size); if (size <= 0) TdFire.Gone(d); }));
+                w.Timers.Add(new WorldTimer(200 * k, (world, t) => { if (Foe.Alive(d)) Foe.Resize(d, size); if (size <= 0) Foe.Leave(d); }));
             }
         }
     }
@@ -1096,13 +1060,12 @@ namespace wServer.logic.behaviors
             var f = new Fight();
             state = f;
             host.StateStorage[Key] = f;
-            TdFire.Size(host, 140);
+            Foe.Resize(host, 140);
         }
 
         internal static string Status(Entity host)
         {
-            object o;
-            if (!host.StateStorage.TryGetValue(Key, out o) || !(o is Fight f)) return "?";
+            if (!(Foe.Held<Fight>(host, Key) is Fight f)) return "?";
             return f.Stage + "," + f.Gone.Count(g => !g);
         }
 
@@ -1117,9 +1080,8 @@ namespace wServer.logic.behaviors
 
         internal static void Died(Entity host)
         {
-            object o;
-            if (!host.StateStorage.TryGetValue(Key, out o) || !(o is Fight f)) return;
-            foreach (var e in f.Body) TdFire.Gone(e);
+            if (!(Foe.Held<Fight>(host, Key) is Fight f)) return;
+            foreach (var e in f.Body) Foe.Leave(e);
             TdFire.Clear(f.Pieces);
         }
 
@@ -1134,7 +1096,7 @@ namespace wServer.logic.behaviors
             for (int k = 0; k <= Segments; k++)
             {
                 var e = TdFire.Make(host.Owner, k < Segments ? "3D Boss Segment" : "3D Boss Tail", host.X, host.Y, 0);
-                NestFire.On(e, ConditionEffectIndex.Invincible, true);
+                e.ForceConditionEffect(ConditionEffectIndex.Invincible, true);
                 e.SetPresentationStyle("Invul", time);
                 f.Body[k] = e;
                 f.Back[k] = Gap * (k + 1);
@@ -1203,21 +1165,21 @@ namespace wServer.logic.behaviors
         {
             Run(host, f, Speed * dt / 1000.0);
             bool shut = f.Stage == 1;
-            NestFire.On(host, ConditionEffectIndex.Invincible, shut);
-            NestFire.On(host, ConditionEffectIndex.ArmorBroken, defenderDown && !shut);
-            if (f.Stage == 0 && NestFire.Share(host) <= ShutAt) Shut(host, f, time);
+            host.ForceConditionEffect(ConditionEffectIndex.Invincible, shut);
+            host.ForceConditionEffect(ConditionEffectIndex.ArmorBroken, defenderDown && !shut);
+            if (f.Stage == 0 && Foe.Share(host) <= ShutAt) Shut(host, f, time);
             else if (f.Stage == 1 && !f.BodyOpen)
             {
                 f.BodyOpen = true;
                 foreach (var e in f.Body)
-                    if (TdFire.Alive(e)) { NestFire.On(e, ConditionEffectIndex.Invincible, false); e.SetPresentationStyle("Vul", time); }
+                    if (Foe.Alive(e)) { e.ForceConditionEffect(ConditionEffectIndex.Invincible, false); e.SetPresentationStyle("Vul", time); }
             }
             int rank = 0;
             for (int k = 0; k <= Segments; k++)
             {
                 var e = f.Body[k];
                 if (f.Gone[k]) continue;
-                if (!TdFire.Alive(e)) { f.Gone[k] = true; continue; }
+                if (!Foe.Alive(e)) { f.Gone[k] = true; continue; }
                 double x, y;
                 rank++;
                 f.Back[k] = Math.Max(Gap * rank, f.Back[k] - Catch * dt / 1000.0);
@@ -1225,11 +1187,11 @@ namespace wServer.logic.behaviors
                 e.Move((float)x, (float)y);
                 e.UpdateCount++;
                 int grow = f.Ms - (2200 + (int)(k * Gap / Speed * 1000));
-                if (grow >= 0 && e.Size < 150) TdFire.Size(e, Math.Min(150, 60 + grow / 200 * 15));
+                if (grow >= 0 && e.Size < 150) Foe.Resize(e, Math.Min(150, 60 + grow / 200 * 15));
                 var en = e as Enemy;
                 if (en == null || !f.BodyOpen) continue;
                 bool dying = k == Segments && f.TailDying;
-                if (!dying) NestFire.On(e, ConditionEffectIndex.ArmorBroken, defenderDown);
+                if (!dying) e.ForceConditionEffect(ConditionEffectIndex.ArmorBroken, defenderDown);
                 if (k < Segments)
                 {
                     if (en.HP <= 1)
@@ -1240,15 +1202,16 @@ namespace wServer.logic.behaviors
                         en.Death(time);
                     }
                 }
-                else if (!f.TailDying && NestFire.Share(e) <= 0.02)
+                else if (!f.TailDying && Foe.Share(e) <= 0.02)
                 {
                     f.TailDying = true;
-                    NestFire.On(e, ConditionEffectIndex.ArmorBroken, false);
-                    NestFire.On(e, ConditionEffectIndex.Invincible, true);
+                    e.ForceConditionEffect(ConditionEffectIndex.ArmorBroken, false);
+                    e.ForceConditionEffect(ConditionEffectIndex.Invincible, true);
                     for (int s = 1; s <= 5; s++)
                     {
                         int size = s < 5 ? 150 - 21 * s : 0;
-                        host.Owner.Timers.Add(new WorldTimer(200 * s, (w, t) => { TdFire.Size(e, size); if (size <= 0 && TdFire.Alive(e)) (e as Enemy)?.Death(t); }));
+                        host.Owner.Timers.Add(new WorldTimer(200 * s, (w, t) => { Foe.Resize(e,
+                            size); if (size <= 0 && Foe.Alive(e)) (e as Enemy)?.Death(t); }));
                     }
                 }
             }
@@ -1256,32 +1219,32 @@ namespace wServer.logic.behaviors
             if (f.FireAt >= 0 && f.StageMs >= f.FireAt)
             {
                 f.FireAt += FireEvery;
-                double a = NestFire.Aimed(host, time, 2, 1, 0, 14);
+                double a = Shots.Aimed(host, time, 2, range: 14);
                 if (!double.IsNaN(a)) TdFire.At(host, time, 0, a, 2, 90);
                 if (!double.IsNaN(a) && f.Stage == 2) TdFire.At(host, time, 1, a, 2, 45);
                 var tail = f.Body[Segments];
-                if (f.Stage == 1 && !f.Gone[Segments] && !f.TailDying && TdFire.Alive(tail))
+                if (f.Stage == 1 && !f.Gone[Segments] && !f.TailDying && Foe.Alive(tail))
                 {
-                    double b = NestFire.Aimed(tail, time, 1, 1, 0, 14);
+                    double b = Shots.Aimed(tail, time, 1, range: 14);
                     if (!double.IsNaN(b)) TdFire.At(tail, time, 0, b, 2, 90);
                 }
             }
             if (f.Stage == 2)
             {
-                if (f.FreeIn < 0 && NestFire.Share(host) <= FreeAt) f.FreeIn = f.StageMs + FreeDelay;
+                if (f.FreeIn < 0 && Foe.Share(host) <= FreeAt) f.FreeIn = f.StageMs + FreeDelay;
                 if (f.FreeIn >= 0 && f.StageMs >= f.FreeIn) EnterFree(host, f, time);
             }
         }
 
         private static void Shut(Entity host, Fight f, RealmTime time)
         {
-            TdFire.Log("Shadow Cube Head shut at " + (NestFire.Share(host) * 100).ToString("0.0") + "%");
+            TdFire.Log("Shadow Cube Head shut at " + (Foe.Share(host) * 100).ToString("0.0") + "%");
             f.Stage = 1;
             f.StageMs = 0;
             f.FireAt = 0;
             TdFire.Hp(host, ShutAt);
-            NestFire.On(host, ConditionEffectIndex.ArmorBroken, false);
-            NestFire.On(host, ConditionEffectIndex.Invincible, true);
+            host.ForceConditionEffect(ConditionEffectIndex.ArmorBroken, false);
+            host.ForceConditionEffect(ConditionEffectIndex.Invincible, true);
             host.SetPresentationStyle("Invul", time);
         }
 
@@ -1291,21 +1254,21 @@ namespace wServer.logic.behaviors
             f.Stage = 2;
             f.StageMs = 0;
             f.FireAt = 1800;
-            NestFire.Flash(host, 0xFF0000, 0.2, 10);
+            Fx.Flash(host, 0.2, 10, 0xffFF0000);
             TdFire.Hp(host, ShutAt);
-            NestFire.On(host, ConditionEffectIndex.Invincible, false);
+            host.ForceConditionEffect(ConditionEffectIndex.Invincible, false);
             host.SetPresentationStyle("Vul", time);
         }
 
         private static void EnterFree(Entity host, Fight f, RealmTime time)
         {
-            TdFire.Log("Shadow Cube phase B at " + (NestFire.Share(host) * 100).ToString("0.0") + "%");
+            TdFire.Log("Shadow Cube phase B at " + (Foe.Share(host) * 100).ToString("0.0") + "%");
             f.Stage = 3;
             f.StageMs = 0;
             f.LegMs = -1;
             TdFire.Hp(host, 1);
-            NestFire.On(host, ConditionEffectIndex.Invincible, false);
-            NestFire.On(host, ConditionEffectIndex.Invulnerable, true);
+            host.ForceConditionEffect(ConditionEffectIndex.Invincible, false);
+            host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
             host.SetPresentationStyle("Ragetransform", time);
             var w = host.Owner as ThirdDimension;
             if (w != null) w.HeadFree = true;
@@ -1313,12 +1276,12 @@ namespace wServer.logic.behaviors
 
         private static void FreeTick(Entity host, Fight f, RealmTime time, int dt, bool defenderDown)
         {
-            if (f.StageMs >= InvulnerableMs) NestFire.On(host, ConditionEffectIndex.Invulnerable, false);
+            if (f.StageMs >= InvulnerableMs) host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, false);
             if (f.StageMs - dt < RageAfter && f.StageMs >= RageAfter) host.SetPresentationStyle("Rage", time);
-            NestFire.On(host, ConditionEffectIndex.ArmorBroken, defenderDown);
+            host.ForceConditionEffect(ConditionEffectIndex.ArmorBroken, defenderDown);
             Leg(host, f, time, dt);
             int warn = f.StageMs - (FirstAttack - 1000);
-            if (warn >= 0 && (warn - dt < 0 || (warn - dt) / AttackEvery != warn / AttackEvery)) NestFire.Flash(host, 0xFF0000, 0.2, 5);
+            if (warn >= 0 && (warn - dt < 0 || (warn - dt) / AttackEvery != warn / AttackEvery)) Fx.Flash(host, 0.2, 5, 0xffFF0000);
             int into = f.StageMs - FirstAttack;
             if (into < 0) return;
             int slot = into / AttackEvery, at = into % AttackEvery;
@@ -1333,17 +1296,18 @@ namespace wServer.logic.behaviors
             switch (f.Attack)
             {
                 case 0:
-                    if (f.Volleys < 16 && at >= f.Volleys * 200) { f.Volleys++; TdFire.First(host, time, 3, 174 + TdFire.Rand.NextDouble() * 13, 4, 90); }
+                    if (f.Volleys < 16 && at >= f.Volleys * 200) { f.Volleys++; Shots.First(host, time, 3, 174 + TdFire.Rand.NextDouble() * 13, 4,
+                        90); }
                     break;
                 case 1:
                     if (f.Volleys < 4 && at >= f.Volleys * 800)
                     {
                         f.Volleys++;
                         double a = TdFire.Rand.NextDouble() * 360;
-                        TdFire.First(host, time, 4, a, 4, 90);
-                        TdFire.First(host, time, 5, a - 22.5, 4, 90);
-                        TdFire.First(host, time, 6, a - 45, 4, 90);
-                        TdFire.First(host, time, 5, a - 67.5, 4, 90);
+                        Shots.First(host, time, 4, a, 4, 90);
+                        Shots.First(host, time, 5, a - 22.5, 4, 90);
+                        Shots.First(host, time, 6, a - 45, 4, 90);
+                        Shots.First(host, time, 5, a - 67.5, 4, 90);
                     }
                     break;
                 case 2:
@@ -1393,13 +1357,13 @@ namespace wServer.logic.behaviors
             for (int s = 1; s <= 6; s++)
             {
                 int size = 140 - 15 * s;
-                w.Timers.Add(new WorldTimer(200 * s, (world, t) => TdFire.Size(target, size)));
+                w.Timers.Add(new WorldTimer(200 * s, (world, t) => Foe.Resize(target, size)));
             }
-            w.Timers.Add(new WorldTimer(1200, (world, t) => TdFire.Gone(target)));
+            w.Timers.Add(new WorldTimer(1200, (world, t) => Foe.Leave(target)));
             double cx = Math.Floor(tx) + 0.5, cy = Math.Floor(ty) + 0.5;
             w.Timers.Add(new WorldTimer(1000, (world, t) =>
             {
-                if (!TdFire.Alive(host)) return;
+                if (!Foe.Alive(host)) return;
                 Shock(host, world, cx, cy);
                 int[] dx = { 0, 1, 0, -1 }, dy = { -1, 0, 1, 0 };
                 for (int a = 0; a < 4; a++)
@@ -1416,18 +1380,9 @@ namespace wServer.logic.behaviors
         {
             if (w == null) return;
             var wave = TdFire.Make(w, "3D Boss Shockwave", x, y);
-            w.Timers.Add(new WorldTimer(1200, (w2, t) => TdFire.Gone(wave)));
+            w.Timers.Add(new WorldTimer(1200, (w2, t) => Foe.Leave(wave)));
             var pos = new Position { X = (float)x, Y = (float)y };
-            w.BroadcastPacket(new AOEPacket
-            {
-                Position = pos, Radius = 1.5f, Damage = 120, Effects = ConditionEffectIndex.Silenced, EffectDuration = 2,
-                OriginType = wave.ObjectType, Color = 0xF45EFF
-            }, null);
-            w.FoesAOE(pos, 1.5f, p =>
-            {
-                p.Damage(120, host as Character, false);
-                (p as Entity)?.ApplyConditionEffect(new ConditionEffect { Effect = ConditionEffectIndex.Silenced, DurationMS = 2000 });
-            });
+            Fx.Blast(w, pos, 1.5f, 120, host, wave.ObjectType, ConditionEffectIndex.Silenced, 2000, 0xF45EFF);
         }
     }
 
@@ -1447,28 +1402,28 @@ namespace wServer.logic.behaviors
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
             state = 0;
-            TdFire.Size(host, from);
+            Foe.Resize(host, from);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             int now = (state is int i ? i : 0) + time.thisTickTimes;
             state = now;
-            TdFire.Size(host, from + (to - from) * Math.Min(now, ms) / ms);
+            Foe.Resize(host, from + (to - from) * Math.Min(now, ms) / ms);
             if (now < ms) return;
             if (grenade)
             {
                 int pair = TdFire.Rand.Next(2) * 2;
                 double a = TdFire.Rand.NextDouble() * 360;
-                TdFire.First(host, time, pair, a, 4, 90);
-                TdFire.First(host, time, pair + 1, a + 45, 4, 90);
+                Shots.First(host, time, pair, a, 4, 90);
+                Shots.First(host, time, pair + 1, a + 45, 4, 90);
             }
             else
             {
-                TdFire.First(host, time, 0, 180, 4, 90);
-                TdFire.First(host, time, 1, 225, 4, 90);
+                Shots.First(host, time, 0, 180, 4, 90);
+                Shots.First(host, time, 1, 225, 4, 90);
             }
-            TdFire.Gone(host);
+            Foe.Leave(host);
         }
     }
 
@@ -1536,33 +1491,30 @@ namespace wServer.logic.behaviors
             f.Order = new[] { Kind.Decoy, Kind.Cubytes, Kind.Laser }.OrderBy(x => TdFire.Rand.Next()).ToArray();
             state = f;
             host.StateStorage[Key] = f;
-            NestFire.On(host, ConditionEffectIndex.StasisImmune, true);
-            NestFire.On(host, ConditionEffectIndex.Invincible, true);
+            host.ForceConditionEffect(ConditionEffectIndex.StasisImmune, true);
+            host.ForceConditionEffect(ConditionEffectIndex.Invincible, true);
             host.SetPresentationStyle("Invis", time);
             TdFire.Log("Goddess phases " + string.Join(", ", f.Order));
         }
 
         internal static string Status(Entity host)
         {
-            object o;
-            if (!host.StateStorage.TryGetValue(Key, out o) || !(o is Fight f)) return "?";
+            if (!(Foe.Held<Fight>(host, Key) is Fight f)) return "?";
             return f.Phase + "," + string.Join(">", f.Order);
         }
 
         internal static string Carried(Entity host)
         {
-            object o;
-            if (!host.StateStorage.TryGetValue(Key, out o) || !(o is Fight f) || f.Carried.Count == 0) return "";
+            if (!(Foe.Held<Fight>(host, Key) is Fight f) || f.Carried.Count == 0) return "";
             return f.Carried.Count + ":" + string.Join("/", f.Carried.Zip(f.Carried.Skip(1), (x, y) => y - x));
         }
 
         internal static void Died(Entity host)
         {
-            object o;
-            if (!host.StateStorage.TryGetValue(Key, out o) || !(o is Fight f)) return;
+            if (!(Foe.Held<Fight>(host, Key) is Fight f)) return;
             TdFire.Clear(f.Minions);
             TdFire.Clear(f.Pieces);
-            foreach (var d in f.Decoys) TdFire.Gone(d.E);
+            foreach (var d in f.Decoys) Foe.Leave(d.E);
             f.Decoys.Clear();
         }
 
@@ -1580,7 +1532,7 @@ namespace wServer.logic.behaviors
                 f.Helper = TdFire.Make(host.Owner, "3D Tesseract Helper", host.X, host.Y);
                 f.Pieces.Add(f.Helper);
             }
-            f.Minions.RemoveAll(e => !TdFire.Alive(e));
+            f.Minions.RemoveAll(e => !Foe.Alive(e));
             var me = host as Enemy;
             if (f.Phase != Phase.Dying && me != null && me.MaxHP > 1 && me.HP <= 1)
             {
@@ -1588,7 +1540,7 @@ namespace wServer.logic.behaviors
                 host.SetPresentationStyle("SetDeath", time);
                 foreach (var c in new[] { ConditionEffectIndex.Invulnerable, ConditionEffectIndex.Invincible, ConditionEffectIndex.Armored,
                     ConditionEffectIndex.ArmorBroken, ConditionEffectIndex.StasisImmune })
-                    NestFire.On(host, c, false);
+                    host.ForceConditionEffect(c, false);
                 TdFire.Log("Goddess SetDeath");
             }
             switch (f.Phase)
@@ -1631,10 +1583,10 @@ namespace wServer.logic.behaviors
                         EndPhase(host, f);
                         TdFire.Hp(host, index == 2 ? RageShare : Floors[index]);
                         Enter(host, f, index == 0 ? Phase.Gap1 : index == 1 ? Phase.Gap2 : Phase.Gap3);
-                        NestFire.On(host, ConditionEffectIndex.Invincible, true);
-                        NestFire.On(host, ConditionEffectIndex.Invulnerable, false);
-                        NestFire.On(host, ConditionEffectIndex.Armored, false);
-                        NestFire.On(host, ConditionEffectIndex.ArmorBroken, false);
+                        host.ForceConditionEffect(ConditionEffectIndex.Invincible, true);
+                        host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, false);
+                        host.ForceConditionEffect(ConditionEffectIndex.Armored, false);
+                        host.ForceConditionEffect(ConditionEffectIndex.ArmorBroken, false);
                         host.SetPresentationStyle("", time);
                         if (ended == Kind.Cubytes)
                         {
@@ -1668,19 +1620,19 @@ namespace wServer.logic.behaviors
 
         private static void RagePulse(Entity host, Fight f)
         {
-            if (f.RagePulses >= RagePulseSteps - 1 || NestFire.Share(host) > RageShare * (RagePulseSteps - 1 - f.RagePulses) / RagePulseSteps) return;
+            if (f.RagePulses >= RagePulseSteps - 1 || Foe.Share(host) > RageShare * (RagePulseSteps - 1 - f.RagePulses) / RagePulseSteps) return;
             f.RagePulses++;
-            NestFire.Flash(host, 0xFFFFFF, 0.1, 4);
-            NestFire.On(host, ConditionEffectIndex.Invincible, true);
-            f.Rhythms.Add(new NestRhythm(f.PhaseMs + RagePulseMs, 0, n => NestFire.On(host, ConditionEffectIndex.Invincible, false)));
-            TdFire.Log("Goddess Rage pulse " + f.RagePulses + " at " + (NestFire.Share(host) * 100).ToString("0.0") + "%");
+            Fx.Flash(host, 0.1, 4, 0xffFFFFFF);
+            host.ForceConditionEffect(ConditionEffectIndex.Invincible, true);
+            f.Rhythms.Add(new NestRhythm(f.PhaseMs + RagePulseMs, 0, n => host.ForceConditionEffect(ConditionEffectIndex.Invincible, false)));
+            TdFire.Log("Goddess Rage pulse " + f.RagePulses + " at " + (Foe.Share(host) * 100).ToString("0.0") + "%");
         }
 
         private static bool PhaseOver(Entity host, Fight f, Kind kind, int index)
         {
             if (kind == Kind.Cubytes)
                 return f.PhaseMs >= 2000 && !f.Minions.Any(m => m.ObjectDesc?.ObjectId == "3D Cubyte Overseer");
-            return NestFire.Share(host) <= Floors[index] + 1e-6;
+            return Foe.Share(host) <= Floors[index] + 1e-6;
         }
 
         private static void Enter(Entity host, Fight f, Phase phase)
@@ -1690,7 +1642,7 @@ namespace wServer.logic.behaviors
             f.Rhythms.Clear();
             f.CarriedRuns = false;
             f.Carried.Clear();
-            TdFire.Log("Goddess " + phase + " at " + (NestFire.Share(host) * 100).ToString("0.0") + "%");
+            TdFire.Log("Goddess " + phase + " at " + (Foe.Share(host) * 100).ToString("0.0") + "%");
         }
 
         private static void Intros(Entity host, Fight f, int start)
@@ -1702,7 +1654,7 @@ namespace wServer.logic.behaviors
         {
             World w = host.Owner;
             var e = TdFire.Make(w, TdFire.Rand.Next(2) == 0 ? "3D Intro Blue" : "3D Intro Pink", f.Cx, f.Cy);
-            w.Timers.Add(new WorldTimer(IntroLife, (world, t) => TdFire.Gone(e)));
+            w.Timers.Add(new WorldTimer(IntroLife, (world, t) => Foe.Leave(e)));
         }
 
         private static void Shrink(Fight f, string style, int at)
@@ -1716,19 +1668,19 @@ namespace wServer.logic.behaviors
             if (f.Phase == Phase.Asleep || f.Phase == Phase.Armed) return;
             if (f.Phase == Phase.Gap3 || f.Phase == Phase.Rage)
             {
-                if (Math.Abs(host.X - f.Cx) + Math.Abs(host.Y - f.Cy) > 0.05) NestFire.Toward(host, time, f.Cx, f.Cy, 5);
+                if (Math.Abs(host.X - f.Cx) + Math.Abs(host.Y - f.Cy) > 0.05) Steps.Toward(host, time, f.Cx, f.Cy, 5);
                 return;
             }
             Kind? kind = f.Phase == Phase.One ? f.Order[0] : f.Phase == Phase.Two ? f.Order[1] : f.Phase == Phase.Three ? f.Order[2] : (Kind?)null;
             if (kind == Kind.Decoy)
             {
-                if (f.Walk != null) NestFire.Toward(host, time, f.Walk.X1, f.Walk.Y1, 5);
+                if (f.Walk != null) Steps.Toward(host, time, f.Walk.X1, f.Walk.Y1, 5);
                 return;
             }
             if (kind == Kind.Cubytes)
             {
                 double cx = f.Cx + Corners[f.Corner][0], cy = f.Cy + Corners[f.Corner][1];
-                if (Math.Abs(host.X - cx) + Math.Abs(host.Y - cy) > 0.05) { NestFire.Toward(host, time, cx, cy, 5); return; }
+                if (Math.Abs(host.X - cx) + Math.Abs(host.Y - cy) > 0.05) { Steps.Toward(host, time, cx, cy, 5); return; }
                 f.CornerMs += time.thisTickTimes;
                 if (f.CornerMs >= 1800) { f.Corner = (f.Corner + f.Turn + 4) % 4; f.CornerMs = 0; }
                 return;
@@ -1739,17 +1691,17 @@ namespace wServer.logic.behaviors
                 f.GoX = f.Cx + TdFire.Rand.NextDouble() * 16 - 8;
                 f.GoY = f.Cy + TdFire.Rand.NextDouble() * 16 - 8;
             }
-            NestFire.Toward(host, time, f.GoX, f.GoY, 5);
+            Steps.Toward(host, time, f.GoX, f.GoY, 5);
         }
 
         private static void EndPhase(Entity host, Fight f)
         {
-            TdFire.Gone(f.PhaseHelper);
+            Foe.Leave(f.PhaseHelper);
             f.PhaseHelper = null;
             TdFire.Clear(f.Minions);
-            TdFire.Gone(f.Inherited);
+            Foe.Leave(f.Inherited);
             f.Inherited = null;
-            foreach (var d in f.Decoys) TdFire.Gone(d.E);
+            foreach (var d in f.Decoys) Foe.Leave(d.E);
             f.Decoys.Clear();
             f.Walk = null;
             f.Frags = -1;
@@ -1759,17 +1711,17 @@ namespace wServer.logic.behaviors
         {
             Enter(host, f, phase);
             World w = host.Owner;
-            NestFire.On(host, ConditionEffectIndex.Invincible, false);
+            host.ForceConditionEffect(ConditionEffectIndex.Invincible, false);
             Intro(host, f);
             switch (kind)
             {
                 case Kind.Decoy:
                     f.PhaseHelper = TdFire.Make(w, "3D Decoy Helper", f.Cx, f.Cy);
-                    NestFire.On(host, ConditionEffectIndex.Invulnerable, true);
-                    f.Rhythms.Add(new NestRhythm(6000, 0, n => NestFire.On(host, ConditionEffectIndex.Invulnerable, false)));
+                    host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
+                    f.Rhythms.Add(new NestRhythm(6000, 0, n => host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, false)));
                     f.Rhythms.Add(new NestRhythm(0, 2000, n => f.Minions.Add(TdFire.Make(w, "3D Decoy Pattern", host.X, host.Y))));
                     foreach (int at in new[] { 3000, 8300, 14700 })
-                        f.Rhythms.Add(new NestRhythm(at, 800, n => { if (n < 3) NestFire.Aimed(host, f.Now, 22, 1, 0); }));
+                        f.Rhythms.Add(new NestRhythm(at, 800, n => { if (n < 3) Shots.Aimed(host, f.Now, 22); }));
                     for (int i = 0; i < 12; i++)
                     {
                         if (i % 3 == 0) f.Ways = new[] { Kind.Decoy, Kind.Cubytes, Kind.Laser }.OrderBy(x => TdFire.Rand.Next()).ToArray();
@@ -1778,7 +1730,7 @@ namespace wServer.logic.behaviors
                     break;
                 case Kind.Cubytes:
                     f.PhaseHelper = TdFire.Make(w, "3D Cubytes Helper", f.Cx, f.Cy);
-                    NestFire.On(host, ConditionEffectIndex.Invulnerable, true);
+                    host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
                     f.Corner = TdFire.Rand.Next(4);
                     f.Turn = TdFire.Rand.Next(2) == 0 ? 1 : -1;
                     f.CornerMs = 0;
@@ -1787,7 +1739,7 @@ namespace wServer.logic.behaviors
                     f.Rhythms.Add(new NestRhythm(600, 1210, n =>
                     {
                         if (n >= 4) return;
-                        double a = NestFire.Aimed(host, f.Now, 15, 1, 0);
+                        double a = Shots.Aimed(host, f.Now, 15);
                         if (double.IsNaN(a)) return;
                         TdFire.At(host, f.Now, 14, a, 2, 30);
                         TdFire.At(host, f.Now, 13, a, 2, 60);
@@ -1799,21 +1751,23 @@ namespace wServer.logic.behaviors
                     }));
                     foreach (int at in new[] { 5200, 15800 })
                         f.Rhythms.Add(new NestRhythm(at, 100, n => { if (n < 36) TdFire.At(host, f.Now, 11, TdFire.Rand.Next(360), 1, 0); }));
-                    f.Rhythms.Add(new NestRhythm(9900, 2420, n => { if (n < 3) { TdFire.First(host, f.Now, 3, 180, 4, 90); TdFire.First(host, f.Now, 6, 225, 4, 90); } }));
-                    f.Rhythms.Add(new NestRhythm(11100, 2420, n => { if (n < 2) { TdFire.First(host, f.Now, 7, 270, 4, 90); TdFire.First(host, f.Now, 10, 315, 4, 90); } }));
+                    f.Rhythms.Add(new NestRhythm(9900, 2420, n => { if (n < 3) { Shots.First(host, f.Now, 3, 180, 4, 90); Shots.First(host, f.Now, 6,
+                        225, 4, 90); } }));
+                    f.Rhythms.Add(new NestRhythm(11100, 2420, n => { if (n < 2) { Shots.First(host, f.Now, 7, 270, 4, 90); Shots.First(host, f.Now,
+                        10, 315, 4, 90); } }));
                     break;
                 case Kind.Laser:
                     f.PhaseHelper = TdFire.Make(w, "3D Laser Helper", f.Cx, f.Cy);
-                    NestFire.On(host, ConditionEffectIndex.Invulnerable, true);
-                    NestFire.On(host, ConditionEffectIndex.Invincible, true);
-                    f.Rhythms.Add(new NestRhythm(6000, 0, n => NestFire.On(host, ConditionEffectIndex.Invulnerable, false)));
+                    host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
+                    host.ForceConditionEffect(ConditionEffectIndex.Invincible, true);
+                    f.Rhythms.Add(new NestRhythm(6000, 0, n => host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, false)));
                     f.Rhythms.Add(new NestRhythm(400, 0, n => host.SetPresentationStyle("SetLaser", f.Now)));
                     f.Rhythms.Add(new NestRhythm(1000, 0, n =>
                     {
                         foreach (var c in new[] { new[] { -6.0, -6 }, new[] { 6.0, -6 }, new[] { -6.0, 6 }, new[] { 6.0, 6 } })
                             f.Minions.Add(TdFire.Make(w, "3D Fragment", f.Cx + c[0], f.Cy + c[1]));
                     }));
-                    f.Rhythms.Add(new NestRhythm(1400, 600, n => NestFire.Aimed(host, f.Now, 21, 2, 12)));
+                    f.Rhythms.Add(new NestRhythm(1400, 600, n => Shots.Aimed(host, f.Now, 21, 2, 12)));
                     LaserAttack(host, f, LaserFirstMs);
                     break;
             }
@@ -1894,8 +1848,8 @@ namespace wServer.logic.behaviors
                 f.Rhythms.Add(new NestRhythm(at, 400, n =>
                 {
                     if (n >= 9) return;
-                    TdFire.First(host, f.Now, 0, a0 + 10 * n, 4, 90, true);
-                    if (n > 0) TdFire.First(host, f.Now, 1, a0 + 10 * (n - 1), 4, 90, true);
+                    Shots.First(host, f.Now, 0, a0 + 10 * n, 4, 90, true);
+                    if (n > 0) Shots.First(host, f.Now, 1, a0 + 10 * (n - 1), 4, 90, true);
                 }));
             else
                 for (int fan = 0; fan < 2; fan++)
@@ -1906,8 +1860,8 @@ namespace wServer.logic.behaviors
                         if (n >= 6) return;
                         for (int k = 0; k < 5; k++)
                         {
-                            TdFire.First(host, f.Now, 0, first + 22.5 * k, 2, 180);
-                            if (n == 5) TdFire.First(host, f.Now, 1, first + 22.5 * k, 2, 180);
+                            Shots.First(host, f.Now, 0, first + 22.5 * k, 2, 180);
+                            if (n == 5) Shots.First(host, f.Now, 1, first + 22.5 * k, 2, 180);
                         }
                     }));
                 }
@@ -1943,9 +1897,9 @@ namespace wServer.logic.behaviors
             if (alive == f.Frags) return;
             f.Frags = alive;
             host.SetPresentationStyle(alive >= 4 ? "SeT5Frag" : alive == 3 ? "SeT4Frag" : alive == 2 ? "SeT3Frag" : alive == 1 ? "Set1Frag" : "Set0Frag", time);
-            if (alive < 4) NestFire.On(host, ConditionEffectIndex.Invincible, false);
-            NestFire.On(host, ConditionEffectIndex.Armored, alive == 3);
-            NestFire.On(host, ConditionEffectIndex.ArmorBroken, alive == 0);
+            if (alive < 4) host.ForceConditionEffect(ConditionEffectIndex.Invincible, false);
+            host.ForceConditionEffect(ConditionEffectIndex.Armored, alive == 3);
+            host.ForceConditionEffect(ConditionEffectIndex.ArmorBroken, alive == 0);
         }
 
         private static void DecoyWay(Entity host, Fight f, Kind way, int at)
@@ -2050,10 +2004,10 @@ namespace wServer.logic.behaviors
             for (int i = f.Decoys.Count - 1; i >= 0; i--)
             {
                 var d = f.Decoys[i];
-                if (!TdFire.Alive(d.E)) { f.Decoys.RemoveAt(i); continue; }
+                if (!Foe.Alive(d.E)) { f.Decoys.RemoveAt(i); continue; }
                 int before = d.Age;
                 d.Age += dt;
-                if (d.Age >= d.Life) { TdFire.Gone(d.E); f.Decoys.RemoveAt(i); continue; }
+                if (d.Age >= d.Life) { Foe.Leave(d.E); f.Decoys.RemoveAt(i); continue; }
                 double s = (double)d.Age / d.Life;
                 d.E.Move((float)(d.X0 + (d.X1 - d.X0) * s), (float)(d.Y0 + (d.Y1 - d.Y0) * s));
                 d.E.UpdateCount++;
@@ -2089,7 +2043,7 @@ namespace wServer.logic.behaviors
         {
             for (int i = f.Kept.Count - 1; i >= 0; i--)
             {
-                if (TdFire.Alive(f.Kept[i])) continue;
+                if (Foe.Alive(f.Kept[i])) continue;
                 f.Refills.Add(new KeyValuePair<int, string>(f.PhaseMs + RageRefillMs, f.Kept[i].ObjectDesc?.ObjectId));
                 f.Kept.RemoveAt(i);
             }
@@ -2108,23 +2062,24 @@ namespace wServer.logic.behaviors
             World w = host.Owner;
             bool cubytes = f.Order[0] == Kind.Cubytes;
             host.SetPresentationStyle(f.Order[0] == Kind.Decoy ? "noMapSetRageLoop" : "SetRageLoop", time);
-            NestFire.On(host, ConditionEffectIndex.Invincible, !cubytes);
-            NestFire.On(host, ConditionEffectIndex.Invulnerable, true);
-            f.Rhythms.Add(new NestRhythm(1200, 0, n => NestFire.On(host, ConditionEffectIndex.Invincible, false)));
-            f.Rhythms.Add(new NestRhythm(cubytes ? RageCubytesMs : 6200, 0, n => NestFire.On(host, ConditionEffectIndex.Invulnerable, false)));
+            host.ForceConditionEffect(ConditionEffectIndex.Invincible, !cubytes);
+            host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
+            f.Rhythms.Add(new NestRhythm(1200, 0, n => host.ForceConditionEffect(ConditionEffectIndex.Invincible, false)));
+            f.Rhythms.Add(new NestRhythm(cubytes ? RageCubytesMs : 6200, 0, n => host.ForceConditionEffect(ConditionEffectIndex.Invulnerable,
+                false)));
             switch (f.Order[0])
             {
                 case Kind.Decoy:
                     for (int i = 0; i < 7; i++) f.Minions.Add(TdFire.Make(w, "3D Rage Decoy", f.Cx, f.Cy));
                     f.Rhythms.Add(new NestRhythm(0, 200, n => TdFire.At(host, f.Now, 25, 90, 1, 0)));
-                    f.Rhythms.Add(new NestRhythm(1600, 1600, n => NestFire.Aimed(host, f.Now, 23, 1, 0)));
-                    f.Rhythms.Add(new NestRhythm(2400, 1600, n => NestFire.Aimed(host, f.Now, 24, 1, 0)));
+                    f.Rhythms.Add(new NestRhythm(1600, 1600, n => Shots.Aimed(host, f.Now, 23)));
+                    f.Rhythms.Add(new NestRhythm(2400, 1600, n => Shots.Aimed(host, f.Now, 24)));
                     break;
                 case Kind.Laser:
-                    NestFire.Flash(host, 0xFFFFFF, 0.1, 4);
+                    Fx.Flash(host, 0.1, 4, 0xffFFFFFF);
                     f.Minions.Add(TdFire.Make(w, "3D Rage Laser", f.Cx - 4, f.Cy));
                     f.Minions.Add(TdFire.Make(w, "3D Rage Laser", f.Cx + 4, f.Cy));
-                    f.Rhythms.Add(new NestRhythm(1400, 600, n => NestFire.Aimed(host, f.Now, 21, 2, 12)));
+                    f.Rhythms.Add(new NestRhythm(1400, 600, n => Shots.Aimed(host, f.Now, 21, 2, 12)));
                     break;
                 default:
                     var kinds = new[] { "3D Rage Blaster", "3D Rage Defender", "3D Rage Overseer" };
@@ -2138,20 +2093,20 @@ namespace wServer.logic.behaviors
                     f.Rhythms.Add(new NestRhythm(2000, 200, n => RageRefill(host, f)));
                     f.Rhythms.Add(new NestRhythm(1810, 1810, n =>
                     {
-                        NestFire.Aimed(host, f.Now, 15, 1, 0);
-                        NestFire.Aimed(host, f.Now, 14, 2, 30);
-                        NestFire.Aimed(host, f.Now, 13, 2, 60);
-                        NestFire.Aimed(host, f.Now, 12, 2, 90);
+                        Shots.Aimed(host, f.Now, 15);
+                        Shots.Aimed(host, f.Now, 14, 2, 30);
+                        Shots.Aimed(host, f.Now, 13, 2, 60);
+                        Shots.Aimed(host, f.Now, 12, 2, 90);
                     }));
                     f.Rhythms.Add(new NestRhythm(1810, 2420, n =>
                     {
-                        TdFire.First(host, f.Now, 7, 112 - 15 * n, 4, 90, true);
-                        TdFire.First(host, f.Now, 10, 157 - 15 * n, 4, 90, true);
+                        Shots.First(host, f.Now, 7, 112 - 15 * n, 4, 90, true);
+                        Shots.First(host, f.Now, 10, 157 - 15 * n, 4, 90, true);
                     }));
                     f.Rhythms.Add(new NestRhythm(3020, 2420, n =>
                     {
-                        TdFire.First(host, f.Now, 3, 142 + 15 * n, 4, 90, true);
-                        TdFire.First(host, f.Now, 6, 187 + 15 * n, 4, 90, true);
+                        Shots.First(host, f.Now, 3, 142 + 15 * n, 4, 90, true);
+                        Shots.First(host, f.Now, 6, 187 + 15 * n, 4, 90, true);
                     }));
                     break;
             }
@@ -2163,7 +2118,7 @@ namespace wServer.logic.behaviors
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
             state = 0;
-            NestFire.On(host, ConditionEffectIndex.Invulnerable, true);
+            host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -2172,17 +2127,17 @@ namespace wServer.logic.behaviors
             state = now;
             if (now < 4000)
             {
-                TdFire.Size(host, 60 + 70 * now / 4000);
+                Foe.Resize(host, 60 + 70 * now / 4000);
                 return;
             }
             if (before < 4000)
             {
-                TdFire.Size(host, 130);
-                NestFire.On(host, ConditionEffectIndex.Invulnerable, false);
+                Foe.Resize(host, 130);
+                host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, false);
             }
             var p = host.GetNearestEntity(20, null);
-            if (p != null) NestFire.Toward(host, time, p.X, p.Y, 4.69);
-            if ((now - 4000) / 2000 != (before - 4000) / 2000 || before < 4000) NestFire.Aimed(host, time, 0, 1, 0);
+            if (p != null) Steps.Toward(host, time, p.X, p.Y, 4.69);
+            if ((now - 4000) / 2000 != (before - 4000) / 2000 || before < 4000) Shots.Aimed(host, time, 0);
         }
     }
 
@@ -2217,7 +2172,7 @@ namespace wServer.logic.behaviors
             else { x = s.Cx - 6; y = s.Cy + 6 - (d - 36); }
             host.Move((float)x, (float)y);
             host.UpdateCount++;
-            if (s.Ms / 400 != before / 400) NestFire.Aimed(host, time, 0, 1, 0, 14);
+            if (s.Ms / 400 != before / 400) Shots.Aimed(host, time, 0, range: 14);
         }
     }
 
@@ -2237,7 +2192,7 @@ namespace wServer.logic.behaviors
             var s = state as S;
             if (s == null || host.Owner == null) return;
             var p = host.GetNearestEntity(Sees, null);
-            if (p != null) NestFire.Toward(host, time, p.X, p.Y, Speed);
+            if (p != null) Steps.Toward(host, time, p.X, p.Y, Speed);
             if (s.Grow < 0)
             {
                 if (p == null || (p.X - host.X) * (p.X - host.X) + (p.Y - host.Y) * (p.Y - host.Y) > Trigger * Trigger) return;
@@ -2247,16 +2202,16 @@ namespace wServer.logic.behaviors
             int size = 105 + 5 * (s.Grow / 200);
             if (size >= 200)
             {
-                TdFire.Gone(host);
+                Foe.Leave(host);
                 return;
             }
-            TdFire.Size(host, size);
+            Foe.Resize(host, size);
             if (size >= 195 && host.Size == 195 && s.Grow % 200 < time.thisTickTimes)
             {
-                TdFire.First(host, time, 2, 180, 4, 90);
-                TdFire.First(host, time, 1, 202.5, 4, 90);
-                TdFire.First(host, time, 0, 225, 4, 90);
-                TdFire.First(host, time, 1, 247.5, 4, 90);
+                Shots.First(host, time, 2, 180, 4, 90);
+                Shots.First(host, time, 1, 202.5, 4, 90);
+                Shots.First(host, time, 0, 225, 4, 90);
+                Shots.First(host, time, 1, 247.5, 4, 90);
             }
         }
     }
@@ -2294,7 +2249,7 @@ namespace wServer.logic.behaviors
                     if (s.Ms / 1000 != before / 1000) s.Made.Add(TdFire.Make(host.Owner, "3D Inherited Blaster", host.X, host.Y));
                     break;
                 case Kind.InheritedDecoy:
-                    if (p != null) NestFire.Toward(host, time, p.X, p.Y, 4.45);
+                    if (p != null) Steps.Toward(host, time, p.X, p.Y, 4.45);
                     if (s.Ms / 1200 != before / 1200) TdFire.Make(host.Owner, "3D Inherited Decoy Pattern", Math.Floor(host.X) + 0.5, Math.Floor(host.Y) + 0.5);
                     break;
                 case Kind.InheritedLaser:
@@ -2303,7 +2258,7 @@ namespace wServer.logic.behaviors
                     int at = into < 0 ? -1 : into % LaserEvery;
                     bool still = at >= 200 && at < 2200;
                     var q = host.GetNearestEntity(30, null);
-                    if (q != null && !still) NestFire.Toward(host, time, Math.Max(s.Cx - 12, Math.Min(s.Cx + 12, q.X)), s.Cy, 10);
+                    if (q != null && !still) Steps.Toward(host, time, Math.Max(s.Cx - 12, Math.Min(s.Cx + 12, q.X)), s.Cy, 10);
                     for (int w = 0; w < 5 && into >= 0; w++)
                     {
                         int due = 200 * w;
@@ -2316,16 +2271,16 @@ namespace wServer.logic.behaviors
                 }
                 case Kind.RageDecoy:
                     s.A += 5.0 / 4 * time.thisTickTimes / 1000.0;
-                    NestFire.Toward(host, time, s.Cx + 4 * Math.Cos(s.A), s.Cy + 4 * Math.Sin(s.A), 5);
+                    Steps.Toward(host, time, s.Cx + 4 * Math.Cos(s.A), s.Cy + 4 * Math.Sin(s.A), 5);
                     if (s.Ms / 200 != before / 200) TdFire.At(host, time, 2, 90, 1, 0);
-                    if (s.Ms / 2400 != before / 2400) { NestFire.Aimed(host, time, 0, 1, 0); NestFire.Aimed(host, time, 1, 1, 0); }
+                    if (s.Ms / 2400 != before / 2400) { Shots.Aimed(host, time, 0); Shots.Aimed(host, time, 1); }
                     break;
                 case Kind.RageLaser:
-                    if (p != null) NestFire.Toward(host, time, p.X, p.Y, 1.1);
-                    if (s.Ms / 200 != before / 200) NestFire.Aimed(host, time, 0, 1, 0);
+                    if (p != null) Steps.Toward(host, time, p.X, p.Y, 1.1);
+                    if (s.Ms / 200 != before / 200) Shots.Aimed(host, time, 0);
                     if (s.Ms / 2400 != before / 2400)
                     {
-                        double a = NestFire.Aimed(host, time, 1, 1, 0);
+                        double a = Shots.Aimed(host, time, 1);
                         if (!double.IsNaN(a))
                             foreach (double l in new[] { 3.0, 7, 11 }) TdFire.At(host, time, 2, a + 90, 2, 180, 0, l);
                     }
@@ -2357,13 +2312,13 @@ namespace wServer.logic.behaviors
             state = now;
             if (grow > 0 && before < 1200)
             {
-                if (now >= 200) TdFire.Size(host, Math.Min(grow, 60 + grow / 5 * (now / 200 - 1)));
-                NestFire.On(host, ConditionEffectIndex.Invincible, now >= 200 && now < 1200);
+                if (now >= 200) Foe.Resize(host, Math.Min(grow, 60 + grow / 5 * (now / 200 - 1)));
+                host.ForceConditionEffect(ConditionEffectIndex.Invincible, now >= 200 && now < 1200);
             }
             var p = host.GetNearestEntity(16, null);
             if (p == null) return;
-            NestFire.Toward(host, time, p.X, p.Y, speed);
-            if (now / every != before / every) NestFire.Aimed(host, time, 0, 1, 0);
+            Steps.Toward(host, time, p.X, p.Y, speed);
+            if (now / every != before / every) Shots.Aimed(host, time, 0);
         }
     }
 
@@ -2429,4 +2384,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

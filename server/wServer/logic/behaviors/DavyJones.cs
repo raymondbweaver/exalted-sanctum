@@ -132,7 +132,7 @@ namespace wServer.logic.behaviors
             if (e.HP > 0 && e.HP < e.MaxHP * 0.1)
             {
                 m.Lit = true;
-                DavyFight.Effect(e, ConditionEffectIndex.Invincible, true);
+                Foe.Condition(e, ConditionEffectIndex.Invincible, true);
                 var on = Entity.Resolve(e.Manager, "Ghost Lanturn On");
                 on.Move(e.X, e.Y);
                 e.Owner.Timers.Add(new WorldTimer(0, (w, t) =>
@@ -179,7 +179,7 @@ namespace wServer.logic.behaviors
             var f = new Fight();
             host.SetPresentationStyle("PreInvisible", time);
             host.Size = 1;
-            Effect(host, ConditionEffectIndex.Invincible, true);
+            Foe.Condition(host, ConditionEffectIndex.Invincible, true);
             state = f;
         }
 
@@ -199,8 +199,8 @@ namespace wServer.logic.behaviors
                     Go(f, Phase.Rising);
                     host.SetPresentationStyle("SetAlt4", time);
                     host.Size = 60;
-                    Effect(host, ConditionEffectIndex.Invincible, false);
-                    Effect(host, ConditionEffectIndex.Invulnerable, true);
+                    Foe.Condition(host, ConditionEffectIndex.Invincible, false);
+                    Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
                     host.UpdateCount++;
                     return;
                 case Phase.Rising:
@@ -226,7 +226,7 @@ namespace wServer.logic.behaviors
                     if (f.Ms >= BreathStartMs + BreathMs)
                     {
                         Go(f, Phase.Vulnerable);
-                        Effect(host, ConditionEffectIndex.Invulnerable, false);
+                        Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
                         double q = e.MaxHP / 4.0;
                         f.Line = Math.Floor((e.HP - 1) / q) * q;
                     }
@@ -236,16 +236,12 @@ namespace wServer.logic.behaviors
                     if (f.Line > 0 && f.Line <= e.MaxHP * 0.25 + 1 && !f.Taunted && e.HP < f.Line + e.MaxHP * 0.05)
                     {
                         f.Taunted = true;
-                        host.Owner.BroadcastPacket(new TextPacket
-                        {
-                            Name = "#" + (host.ObjectDesc.DisplayId ?? host.ObjectDesc.ObjectId), ObjectId = host.Id, Stars = -1, BubbleTime = 4,
-                            Recipient = "", Text = Lines[f.Random.Next(Lines.Length)], CleanText = ""
-                        }, null);
+                        Fx.Say(host, Lines[f.Random.Next(Lines.Length)], 4);
                     }
                     if ((f.Line > 0 && e.HP <= f.Line) || f.Ms >= VulnerableCapMs)
                     {
                         Go(f, Phase.Reset);
-                        Effect(host, ConditionEffectIndex.Invulnerable, true);
+                        Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
                         host.SetPresentationStyle("SetAlt4", time);
                     }
                     return;
@@ -314,7 +310,7 @@ namespace wServer.logic.behaviors
             foreach (var l in lit)
             {
                 Flash(host, l);
-                LibraryShots.Fire(l, 0, l.X, l.Y, 0, time, 6, 60);
+                Shots.Fan(l, time, 0, 0, 6, 60);
                 var off = Entity.Resolve(host.Manager, "Ghost Lanturn Off");
                 off.Move(l.X, l.Y);
                 var old = l;
@@ -338,7 +334,7 @@ namespace wServer.logic.behaviors
             }
             if (f.ShotB <= 0)
             {
-                LibraryShots.Fire(host, Spinner, host.X, host.Y, f.SpinAngle, time, 1, 0);
+                Shots.Fan(host, time, Spinner, f.SpinAngle);
                 f.SpinAngle = (f.SpinAngle + (hp > 0.5 ? 90 : 45)) % 360;
                 f.ShotB += hp > 0.5 ? 1200 : 600;
             }
@@ -394,7 +390,7 @@ namespace wServer.logic.behaviors
             var p = host.GetNearestEntity(16, null);
             if (p == null) return;
             double tx = p.X, ty = p.Y;
-            LibraryShots.Fire(host, id, host.X, host.Y, Math.Atan2(ty - host.Y, tx - host.X) * 180 / Math.PI, time, count, gap);
+            Shots.Fan(host, time, id, Math.Atan2(ty - host.Y, tx - host.X) * 180 / Math.PI, count, gap);
         }
 
         private static void Flash(Entity host, Entity target)
@@ -403,11 +399,6 @@ namespace wServer.logic.behaviors
             {
                 EffectType = EffectType.NovaNoAoe, TargetId = target.Id, PosA = new Position { X = 1 }, Color = new ARGB(0)
             }, null);
-        }
-
-        internal static void Effect(Entity host, ConditionEffectIndex effect, bool on)
-        {
-            host.ApplyConditionEffect(new ConditionEffect { Effect = effect, DurationMS = on ? -1 : 0 });
         }
     }
 
@@ -418,7 +409,7 @@ namespace wServer.logic.behaviors
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
             state = new Rise { Wait = 4500 + wServer.logic.Behavior.Random.Next(4001) };
-            DavyFight.Effect(host, ConditionEffectIndex.Invincible, true);
+            Foe.Condition(host, ConditionEffectIndex.Invincible, true);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -434,7 +425,7 @@ namespace wServer.logic.behaviors
             if (was < 1200 && t >= 1200)
             {
                 host.SetPresentationStyle("", time);
-                DavyFight.Effect(host, ConditionEffectIndex.Invincible, false);
+                Foe.Condition(host, ConditionEffectIndex.Invincible, false);
             }
         }
     }
@@ -539,4 +530,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

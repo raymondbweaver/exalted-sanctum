@@ -23,12 +23,12 @@ namespace wServer.realm.entities
 
         internal static void WatchGifts(RealmManager manager)
         {
-            Database.GiftAdded += accId => manager.Logic.AddPendingAction(_ =>
+            Database.GiftAdded += storage => manager.Logic.AddPendingAction(_ =>
             {
                 Client client;
-                if (manager.Clients.TryGetValue(accId, out client)) client.Player?.GiftReceived();
+                if (manager.Clients.TryGetValue(storage.AccountId, out client) && client.Account?.CharacterSeason == storage.Season) client.Player?.GiftReceived();
             });
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

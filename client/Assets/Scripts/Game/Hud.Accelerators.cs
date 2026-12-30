@@ -39,7 +39,7 @@ namespace ExaltedSanctum.Game
             Rect hoverCell = default(Rect);
             foreach (var e in accelerators)
             {
-                if (e.Seconds - passed <= 0) continue;
+                if (e.Seconds >= 0 && e.Seconds - passed <= 0) continue;
                 var cell = new Rect(AcceleratorRow.x + shown * (AcceleratorCell + AcceleratorGap), AcceleratorRow.y, AcceleratorCell, AcceleratorCell);
                 HudArt.Sliced(cell, "slot_rarity_1");
                 HudArt.Draw(new Rect(cell.center.x - 10f, cell.center.y - 10f, 20f, 20f), AcceleratorIcon(e));
@@ -63,7 +63,7 @@ namespace ExaltedSanctum.Game
             var tipShown = tipEntry;
             tipEntry = null;
             var rows = new List<AcceleratorsPacket.Entry>();
-            if (tipShown.Seconds - tipPassed > 0) rows.Add(tipShown);
+            if (tipShown.Seconds < 0 || tipShown.Seconds - tipPassed > 0) rows.Add(tipShown);
             if (rows.Count == 0) return;
             float contentH = AccTipPad * 2f + rows.Count * AccTipRow + (rows.Count - 1) * AccTipGap;
             var all = new Rect(tipAt.x, tipAt.y, AccTipWidth, contentH);
@@ -77,7 +77,7 @@ namespace ExaltedSanctum.Game
                 HudArt.Sliced(row, "quests_checkbox_small");
                 HudArt.Text(new Rect(row.x + 8f, row.y + 1f, 233f, row.height), string.IsNullOrEmpty(e.Display) ? e.Id : e.Display, 17f, Color.white,
                     TextAnchor.MiddleLeft, HudArt.Look.Plain, 11f);
-                string time = AcceleratorRules.Left((long)(e.Seconds - tipPassed));
+                string time = AcceleratorRules.Left(e.Seconds < 0 ? SeasonView.SeasonLeft : (long)(e.Seconds - tipPassed));
                 if (string.IsNullOrEmpty(time)) continue;
                 float timeW = row.width - 215.61f;
                 HudArt.Text(new Rect(row.xMax - 20f - timeW, row.y + 2f, timeW, row.height - 2f), time, 18f, AccTipTime, TextAnchor.MiddleRight, HudArt.Look.Plain, 11f);
@@ -88,4 +88,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 7:59 PM EST December 14th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

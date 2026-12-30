@@ -45,7 +45,9 @@ namespace wServer.realm.worlds
 
         public static JmMap Generate(int seed, out Summary summary)
         {
+#pragma warning disable S2245
             double[] radii = Radii(new Random(seed));
+#pragma warning restore S2245
             for (int attempt = 0; attempt < 400; attempt++)
             {
                 var random = new Random(unchecked(seed + attempt * 7919));
@@ -394,4 +396,4 @@ namespace wServer.realm.worlds
         private static double Dist(double x0, double y0, double x1, double y1) { return Math.Sqrt((x0 - x1) * (x0 - x1) + (y0 - y1) * (y0 - y1)); }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

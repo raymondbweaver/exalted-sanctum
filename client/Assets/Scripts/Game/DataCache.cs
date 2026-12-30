@@ -191,6 +191,14 @@ namespace ExaltedSanctum.Game
             public override object DefaultComparer { get { return EqualityComparer<K>.Default; } }
         }
 
+        private sealed class ObjectsColl : Coll
+        {
+            public override object New(int size, object comparer) { return new ObjectTable(size); }
+            public override int Count(object c) { return ((ObjectTable)c).Count; }
+            public override object Comparer(object c) { return null; }
+            public override object DefaultComparer { get { return null; } }
+        }
+
         private sealed class SetColl<T> : Coll
         {
             public override object New(int size, object comparer) { return new HashSet<T>((IEqualityComparer<T>)comparer); }
@@ -271,6 +279,11 @@ namespace ExaltedSanctum.Game
                     {
                         i.Ref = RefKind.Dict; i.Key = t.GetGenericArguments()[0]; i.Elem = t.GetGenericArguments()[1];
                         i.Coll = (Coll)Activator.CreateInstance(typeof(DictColl<,>).MakeGenericType(i.Key, i.Elem));
+                    }
+                    else if (t == typeof(ObjectTable))
+                    {
+                        i.Ref = RefKind.Dict; i.Key = typeof(int); i.Elem = typeof(ObjectInfo);
+                        i.Coll = new ObjectsColl();
                     }
                     else if (t.IsGenericType && t.GetGenericTypeDefinition() == typeof(HashSet<>))
                     {
@@ -749,4 +762,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

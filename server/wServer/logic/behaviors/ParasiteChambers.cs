@@ -92,7 +92,7 @@ namespace wServer.logic.behaviors
         {
             if (host.Owner == null || host.StateStorage.ContainsKey(Burst)) return;
             host.StateStorage[Burst] = true;
-            NestFire.Make(host.Owner, "pD Obstacle Explosion", host.X, host.Y);
+            Bring.In(host.Owner, "pD Obstacle Explosion", host.X, host.Y);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -129,7 +129,7 @@ namespace wServer.logic.behaviors
         {
             if (state != null || host.Owner == null) return;
             state = true;
-            NestFire.Fan(host, time, id, centres[NestFire.Rand.Next(centres.Length)], count, gap);
+            Shots.Fan(host, time, id, centres[NestFire.Rand.Next(centres.Length)], count, gap);
         }
     }
 
@@ -158,8 +158,7 @@ namespace wServer.logic.behaviors
 
         internal static Fight Of(Entity host)
         {
-            object st;
-            return host.StateStorage.TryGetValue(Key, out st) ? st as Fight : null;
+            return Foe.Held<Fight>(host, Key);
         }
 
         protected internal override void Resolve(State parent)
@@ -192,7 +191,7 @@ namespace wServer.logic.behaviors
             if (f.InvulnerableUntil >= 0 && f.Ms >= f.InvulnerableUntil)
             {
                 f.InvulnerableUntil = -1;
-                if (!f.Held) NestFire.On(host, ConditionEffectIndex.Invulnerable, false);
+                if (!f.Held) host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, false);
             }
             if (f.Phase == Phase.Asleep)
             {
@@ -200,7 +199,7 @@ namespace wServer.logic.behaviors
                 if (f.EnteredAt >= 0 && f.Ms - f.EnteredAt >= EntryWakeMs)
                 {
                     f.Held = false;
-                    NestFire.On(host, ConditionEffectIndex.Invulnerable, false);
+                    host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, false);
                     NestFire.Log("Nightmare Colony: a player in her room");
                     Wake(host, f, time);
                     return;
@@ -226,19 +225,19 @@ namespace wServer.logic.behaviors
         {
             if (f.Ms < f.FlashNext) return;
             f.FlashNext = f.Ms - f.FlashNext < 810 ? f.FlashNext + 810 : f.Ms + 810;
-            NestFire.Flash(host, 0x2b47fe, 0.8, 1);
+            Fx.Flash(host, 0.8, 1, 0xff2b47fe);
         }
 
         private static void Hold(Entity host, Fight f)
         {
             f.Held = true;
-            NestFire.On(host, ConditionEffectIndex.Invulnerable, true);
+            host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
         }
 
         private static void Brief(Entity host, Fight f)
         {
             f.InvulnerableUntil = f.Ms + 1000;
-            NestFire.On(host, ConditionEffectIndex.Invulnerable, true);
+            host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
         }
 
         private static void Enter(Entity host, Fight f, Phase phase)
@@ -247,12 +246,12 @@ namespace wServer.logic.behaviors
             f.PhaseMs = 0;
             f.Rhythms.Clear();
             Maws(host, false);
-            NestFire.Log("Nightmare Colony " + phase + " at " + (NestFire.Share(host) * 100).ToString("0.0") + "%");
+            NestFire.Log("Nightmare Colony " + phase + " at " + (Foe.Share(host) * 100).ToString("0.0") + "%");
         }
 
         private static void Wake(Entity host, Fight f, RealmTime time)
         {
-            f.Support = NestFire.Make(host.Owner, "pD Boss Support", host.X, host.Y + SupportDy);
+            f.Support = Bring.In(host.Owner, "pD Boss Support", host.X, host.Y + SupportDy);
             Enter(host, f, Phase.Spreads1);
             Spreads(host, f, time, 400, false);
         }
@@ -288,9 +287,9 @@ namespace wServer.logic.behaviors
             f.Rhythms.Add(new NestRhythm(start, 800, n =>
             {
                 int slot = n % 5;
-                if (slot < 4) NestFire.Fan(host, time, BossShot, SpreadFirsts[slot] + 90, 7, 30);
+                if (slot < 4) Shots.Fan(host, time, BossShot, SpreadFirsts[slot] + 90, 7, 30);
             }));
-            if (second) f.Rhythms.Add(new NestRhythm(start, 1400, n => NestFire.Fan(host, time, SlowShot, 15 + 75, 6, 30)));
+            if (second) f.Rhythms.Add(new NestRhythm(start, 1400, n => Shots.Fan(host, time, SlowShot, 15 + 75, 6, 30)));
         }
 
         private static readonly double[][] StreamOpening =
@@ -332,8 +331,8 @@ namespace wServer.logic.behaviors
             {
                 foreach (double a in StreamAngles(n))
                 {
-                    NestFire.Fan(host, time, MawShot2, a, 1, 0);
-                    NestFire.Fan(host, time, MawShot3, a, 2, 0);
+                    Shots.Fan(host, time, MawShot2, a);
+                    Shots.Fan(host, time, MawShot3, a, 2);
                 }
             }));
             f.Rhythms.Add(new NestRhythm(800, bombEvery, n =>
@@ -367,10 +366,10 @@ namespace wServer.logic.behaviors
                 string row = WallRow(n);
                 double y = host.Y - 0.4;
                 for (int k = -4; k <= 4; k++)
-                    if (row[k + 4] == 'X') LibraryShots.Fire(host, WallShot, host.X + k, y, 90, time);
+                    if (row[k + 4] == 'X') Shots.At(host, time, WallShot, host.X + k, y, 90);
                 if (n < 2) return;
-                LibraryShots.Fire(host, WallShot, host.X - 5, y, 90 + 13.2, time, 5, 6.6);
-                LibraryShots.Fire(host, WallShot, host.X + 5, y, 63.4 + 13.2, time, 5, 6.6);
+                Shots.At(host, time, WallShot, host.X - 5, y, 90 + 13.2, 5, 6.6);
+                Shots.At(host, time, WallShot, host.X + 5, y, 63.4 + 13.2, 5, 6.6);
             }));
         }
 
@@ -398,7 +397,7 @@ namespace wServer.logic.behaviors
             var s = f.Support;
             if (f.SupportNext < 0 || s == null || s.Owner == null || f.Ms < f.SupportNext) return;
             f.SupportNext += SupportMs(host.Owner);
-            NestFire.Fan(s, time, Wheel, (f.SupportVolleys++ % 2 == 0 ? 306 : 270) + 144, 5, 72);
+            Shots.Fan(s, time, Wheel, (f.SupportVolleys++ % 2 == 0 ? 306 : 270) + 144, 5, 72);
             var p = s.GetNearestEntity(SupportReach, null);
             if (p != null) NestFire.Bomb(s, p.X, p.Y, 0xff6084e0, 3, 10, ConditionEffectIndex.Quiet, 4000);
         }
@@ -411,11 +410,11 @@ namespace wServer.logic.behaviors
             int x = (int)host.X, y = (int)host.Y;
             Maws(host, false);
             Chambers.Light(w, x - 2, y - 1, x + 2, y + 2);
-            NestFire.Make(w, "Realm Portal", host.X, host.Y + PortalDy);
+            Bring.In(w, "Realm Portal", host.X, host.Y + PortalDy);
             var support = f?.Support;
             if (support != null)
                 w.Timers.Add(new WorldTimer(600, (world, t) => { if (support.Owner != null) world.LeaveWorld(support); }));
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

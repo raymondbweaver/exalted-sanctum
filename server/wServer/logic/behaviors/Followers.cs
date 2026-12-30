@@ -131,8 +131,7 @@ namespace wServer.logic.behaviors
         {
             var t = state as Timer;
             if (t == null) state = t = new Timer { Next = delayMS };
-            t.Next -= time.thisTickTimes;
-            if (t.Next > 0) return;
+            if (!Cooldown.Elapse(ref t.Next, time)) return;
             var target = creep.GetNearestEntity(range, false, Hittable) as Enemy;
             if (target == null) return;
             t.Next = AllyWaits.Wait(coolMS);
@@ -296,4 +295,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

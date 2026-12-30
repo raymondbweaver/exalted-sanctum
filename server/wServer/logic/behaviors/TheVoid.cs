@@ -41,17 +41,7 @@ namespace wServer.logic.behaviors
         {
             var p = RandomPlayer(host, r);
             if (p == null) return null;
-            return Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
-        }
-
-        internal static void From(Entity host, RealmTime time, int id, double first, int count = 1, double gap = 0, bool turning = false)
-        {
-            LibraryShots.Fire(host, id, host.X, host.Y, first + gap * (count - 1) / 2, time, count, gap, turning: turning);
-        }
-
-        internal static void Round(Entity host, RealmTime time, int id, double centre, int count = 1, double gap = 0)
-        {
-            LibraryShots.Fire(host, id, host.X, host.Y, centre, time, count, gap);
+            return Shots.Angle(host, p);
         }
 
         internal static void Throw(Entity host, string name, double x, double y)
@@ -60,16 +50,10 @@ namespace wServer.logic.behaviors
             if (w == null) return;
             ushort type;
             if (!host.Manager.GameData.IdToObjectType.TryGetValue(name, out type)) return;
-            w.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = (EffectType) 16, TargetId = host.Id, PosA = new Position { X = (float) x, Y = (float) y },
-                PosB = new Position { X = host.X, Y = host.Y }, Color = new ARGB(type), Duration = 1.6f
-            }, null);
+            Fx.ThrowObject(w, host, Fx.Spot(x, y), 1.6f, type);
             w.Timers.Add(new WorldTimer(1600, (ww, t) =>
             {
-                Entity e = Entity.Resolve(ww.Manager, name);
-                e.Move((float) x, (float) y);
-                ww.EnterWorld(e);
+                Bring.In(ww, name, x, y);
             }));
         }
 
@@ -83,16 +67,9 @@ namespace wServer.logic.behaviors
 
         internal static void Say(Entity host, string text, int bubble, int objectId = 0)
         {
-            host.Owner?.BroadcastPacket(new TextPacket
-            {
-                Name = "#Void Entity", ObjectId = objectId == 0 ? host.Id : objectId, Stars = -1, BubbleTime = (byte) bubble,
-                Recipient = "", Text = text, CleanText = ""
-            }, null);
-        }
-
-        internal static void On(Entity host, ConditionEffectIndex effect, bool on)
-        {
-            host.ApplyConditionEffect(new ConditionEffect { Effect = effect, DurationMS = on ? -1 : 0 });
+            var packet = Fx.Line(host, text, bubble, "Void Entity");
+            if (objectId != 0) packet.ObjectId = objectId;
+            host.Owner?.BroadcastPacket(packet, null);
         }
 
         internal static bool Cross(int ms, int dt, int at) => ms >= at && ms - dt < at;
@@ -207,8 +184,8 @@ namespace wServer.logic.behaviors
             fights.Remove(host);
             fights.Add(host, f);
             host.SetPresentationStyle("SetAlt30", time);
-            VoidShots.On(host, ConditionEffectIndex.Invincible, true);
-            VoidShots.On(host, ConditionEffectIndex.ArmorBrokenImmune, true);
+            Foe.Condition(host, ConditionEffectIndex.Invincible, true);
+            Foe.Condition(host, ConditionEffectIndex.ArmorBrokenImmune, true);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -275,7 +252,7 @@ namespace wServer.logic.behaviors
             }
             if (f.Ms >= 33620)
             {
-                VoidShots.On(host, ConditionEffectIndex.Invincible, false);
+                Foe.Condition(host, ConditionEffectIndex.Invincible, false);
                 Go(f, Phase.Orbit);
                 f.Ms = 0;
                 f.Radius = w.Orbit;
@@ -411,20 +388,20 @@ namespace wServer.logic.behaviors
             {
                 case 0:
                     if (!Every(ref f.C0, 600, dt) || (a = VoidShots.Aim(host, f.R)) == null) return;
-                    if (f.Step++ % 3 == 0) VoidShots.Round(host, time, 4, a.Value, 5, 20);
+                    if (f.Step++ % 3 == 0) Shots.Fan(host, time, 4, a.Value, 5, 20);
                     int k = f.R.Next(3);
-                    VoidShots.Round(host, time, 0, a.Value, k == 0 ? 1 : 2, k == 1 ? 15 : 25);
+                    Shots.Fan(host, time, 0, a.Value, k == 0 ? 1 : 2, k == 1 ? 15 : 25);
                     return;
                 case 1:
                     if (!Every(ref f.C0, f.Step % 3 == 2 ? 2420 : 800, dt) || (a = VoidShots.Aim(host, f.R)) == null) return;
                     f.Step++;
-                    VoidShots.Round(host, time, 6, a.Value, 8, 20);
+                    Shots.Fan(host, time, 6, a.Value, 8, 20);
                     return;
                 case 2:
                     if (Every(ref f.C0, 600, dt) && (a = VoidShots.Aim(host, f.R)) != null)
                     {
-                        VoidShots.Round(host, time, 8, a.Value);
-                        if (f.C1 <= 0) { VoidShots.Round(host, time, 10, a.Value); f.C1 = 2000; }
+                        Shots.Fan(host, time, 8, a.Value);
+                        if (f.C1 <= 0) { Shots.Fan(host, time, 10, a.Value); f.C1 = 2000; }
                     }
                     f.C1 -= dt;
                     return;
@@ -434,45 +411,46 @@ namespace wServer.logic.behaviors
                     {
                         int leg = f.Step / 19, i = f.Step % 19;
                         double turn = (leg % 2 == 0 ? -i : i - 18) * 5.65;
-                        VoidShots.From(host, time, 11, f.C2 / 10.0 + turn);
+                        Shots.First(host, time, 11, f.C2 / 10.0 + turn);
                         f.Step++;
                     }
-                    if (Every(ref f.C1, 2000, dt)) VoidShots.From(host, time, 0, 270, 16, 22.5);
+                    if (Every(ref f.C1, 2000, dt)) Shots.First(host, time, 0, 270, 16, 22.5);
                     return;
                 case 4:
-                    if (Every(ref f.C0, 600, dt) && (a = VoidShots.Aim(host, f.R)) != null) VoidShots.Round(host, time, 5, a.Value, 2, 15);
-                    if (Every(ref f.C1, 1400, dt) && (a = VoidShots.Aim(host, f.R)) != null) VoidShots.Round(host, time, 4, a.Value, 16, 22.5);
+                    if (Every(ref f.C0, 600, dt) && (a = VoidShots.Aim(host, f.R)) != null) Shots.Fan(host, time, 5, a.Value, 2, 15);
+                    if (Every(ref f.C1, 1400, dt) && (a = VoidShots.Aim(host, f.R)) != null) Shots.Fan(host, time, 4, a.Value, 16, 22.5);
                     return;
                 case 5:
                     if (!Every(ref f.C0, 1000, dt) || (a = VoidShots.Aim(host, f.R)) == null) return;
-                    VoidShots.Round(host, time, 0, a.Value, new[] { 5, 4, 7, 6 }[f.Step++ % 4], 20);
+                    Shots.Fan(host, time, 0, a.Value, new[] { 5, 4, 7, 6 }[f.Step++ % 4], 20);
                     return;
                 case 6:
                     if (Every(ref f.C0, f.Step % 2 == 0 ? 600 : 400, dt) && (a = VoidShots.Aim(host, f.R)) != null)
-                        VoidShots.Round(host, time, 3, a.Value, f.Step++ % 2 == 0 ? 4 : 3, 50);
-                    if (Every(ref f.C1, 800, dt) && (a = VoidShots.Aim(host, f.R)) != null) VoidShots.Round(host, time, 16, a.Value, 2, 10);
+                        Shots.Fan(host, time, 3, a.Value, f.Step++ % 2 == 0 ? 4 : 3, 50);
+                    if (Every(ref f.C1, 800, dt) && (a = VoidShots.Aim(host, f.R)) != null) Shots.Fan(host, time, 16, a.Value, 2, 10);
                     return;
                 case 7:
-                    if (Every(ref f.C0, f.Step % 3 == 2 ? 2800 : 400, dt) && (a = VoidShots.Aim(host, f.R)) != null) { f.Step++; VoidShots.Round(host, time, 14, a.Value); }
-                    if (Every(ref f.C1, 1200, dt) && (a = VoidShots.Aim(host, f.R)) != null) VoidShots.Round(host, time, 15, a.Value, 5, 10);
+                    if (Every(ref f.C0, f.Step % 3 == 2 ? 2800 : 400, dt) && (a = VoidShots.Aim(host, f.R)) != null) { f.Step++; Shots.Fan(host,
+                        time, 14, a.Value); }
+                    if (Every(ref f.C1, 1200, dt) && (a = VoidShots.Aim(host, f.R)) != null) Shots.Fan(host, time, 15, a.Value, 5, 10);
                     return;
                 case 8:
-                    if (Every(ref f.C0, 400, dt) && (a = VoidShots.Aim(host, f.R)) != null) VoidShots.Round(host, time, 12, a.Value, 4, 30);
-                    if (Every(ref f.C1, 1000, dt) && (a = VoidShots.Aim(host, f.R)) != null) VoidShots.Round(host, time, 1, a.Value, 2, 75);
+                    if (Every(ref f.C0, 400, dt) && (a = VoidShots.Aim(host, f.R)) != null) Shots.Fan(host, time, 12, a.Value, 4, 30);
+                    if (Every(ref f.C1, 1000, dt) && (a = VoidShots.Aim(host, f.R)) != null) Shots.Fan(host, time, 1, a.Value, 2, 75);
                     return;
             }
         }
 
         private static void ToMiddle(Entity host, Fight f, TheVoid w, RealmTime time, int dt)
         {
-            if (f.Ms == dt) VoidShots.On(host, ConditionEffectIndex.Invincible, true);
+            if (f.Ms == dt) Foe.Condition(host, ConditionEffectIndex.Invincible, true);
             VoidShots.Sink(host, f.Ms - dt, time);
             if (f.Ms < 800) return;
             VoidShots.MoveToward(host, TheVoid.MidX, TheVoid.MidY, Speeds[f.Stage + 1] * dt / 1000.0);
             if (!VoidShots.Near(host, TheVoid.MidX, TheVoid.MidY)) return;
             Go(f, Phase.Middle);
-            VoidShots.On(host, ConditionEffectIndex.Invulnerable, true);
-            VoidShots.On(host, ConditionEffectIndex.Invincible, false);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(host, ConditionEffectIndex.Invincible, false);
             int last = f.LastAttack;
             do f.Attack = f.R.Next(2); while (f.Attack == last);
             f.LastAttack = f.Attack;
@@ -484,12 +462,12 @@ namespace wServer.logic.behaviors
             VoidShots.Rise(host, f.Ms, time);
             if (f.Ms >= 2200 + 400 * f.Volley && f.Volley < 18)
             {
-                if (f.Attack == 0) VoidShots.From(host, time, 19, 180 + 5 * f.R.Next(9), 8, 45);
-                else VoidShots.From(host, time, 18, f.Volley % 2 == 0 ? 270 : 202.5, 8, 45);
+                if (f.Attack == 0) Shots.First(host, time, 19, 180 + 5 * f.R.Next(9), 8, 45);
+                else Shots.First(host, time, 18, f.Volley % 2 == 0 ? 270 : 202.5, 8, 45);
                 f.Volley++;
             }
-            if (VoidShots.Cross(f.Ms, dt, 2400)) VoidShots.On(host, ConditionEffectIndex.Armored, true);
-            if (VoidShots.Cross(f.Ms, dt, 3000)) VoidShots.On(host, ConditionEffectIndex.Invulnerable, false);
+            if (VoidShots.Cross(f.Ms, dt, 2400)) Foe.Condition(host, ConditionEffectIndex.Armored, true);
+            if (VoidShots.Cross(f.Ms, dt, 3000)) Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
             if (f.Ms >= 11460) { Go(f, Phase.FromMiddle); f.ArrivedMs = -1; }
         }
 
@@ -497,9 +475,9 @@ namespace wServer.logic.behaviors
         {
             if (f.Ms == dt)
             {
-                VoidShots.On(host, ConditionEffectIndex.Invincible, true);
-                VoidShots.On(host, ConditionEffectIndex.Armored, false);
-                VoidShots.On(host, ConditionEffectIndex.Invulnerable, false);
+                Foe.Condition(host, ConditionEffectIndex.Invincible, true);
+                Foe.Condition(host, ConditionEffectIndex.Armored, false);
+                Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
             }
             double exit = f.EntryAngle + Math.PI;
             if (f.ArrivedMs < 0)
@@ -514,7 +492,7 @@ namespace wServer.logic.behaviors
             int up = f.Ms - f.ArrivedMs - 500;
             VoidShots.Rise(host, up, time);
             if (up < 1600) return;
-            VoidShots.On(host, ConditionEffectIndex.Invincible, false);
+            Foe.Condition(host, ConditionEffectIndex.Invincible, false);
             Go(f, Phase.Orbit);
             f.Angle = exit;
             if (f.Stage >= 2) f.ThrowWait = 0;
@@ -531,8 +509,8 @@ namespace wServer.logic.behaviors
             f.ThrowWait = -1;
             f.ShrinkMs = -1;
             host.SetPresentationStyle("", time);
-            VoidShots.On(host, ConditionEffectIndex.Armored, false);
-            VoidShots.On(host, ConditionEffectIndex.Invincible, false);
+            Foe.Condition(host, ConditionEffectIndex.Armored, false);
+            Foe.Condition(host, ConditionEffectIndex.Invincible, false);
             f.EndAngle = EndingEnd(Math.Atan2(host.Y - TheVoid.MidY, host.X - TheVoid.MidX));
             Go(f, Phase.Ending);
         }
@@ -550,7 +528,7 @@ namespace wServer.logic.behaviors
 
         private static void Ending(Entity host, Fight f, TheVoid w, RealmTime time, int dt)
         {
-            if (VoidShots.Cross(f.Ms, dt, 400)) VoidShots.On(host, ConditionEffectIndex.Invulnerable, true);
+            if (VoidShots.Cross(f.Ms, dt, 400)) Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
             double step = 5.0 * dt / 1000;
             double nx = TheVoid.MidX + f.Radius * Math.Cos(f.EndAngle), ny = TheVoid.MidY + f.Radius * Math.Sin(f.EndAngle);
             double r = Math.Sqrt((host.X - TheVoid.MidX) * (host.X - TheVoid.MidX) + (host.Y - TheVoid.MidY) * (host.Y - TheVoid.MidY));
@@ -564,8 +542,8 @@ namespace wServer.logic.behaviors
             }
             if (!VoidShots.Near(host, nx, ny, 0.2) || f.Ms < 400) return;
             Go(f, Phase.Sinking);
-            VoidShots.On(host, ConditionEffectIndex.Invincible, true);
-            VoidShots.On(host, ConditionEffectIndex.Invulnerable, false);
+            Foe.Condition(host, ConditionEffectIndex.Invincible, true);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
         }
 
         private static void Sinking(Entity host, Fight f, RealmTime time, int dt)
@@ -575,8 +553,8 @@ namespace wServer.logic.behaviors
             VoidShots.MoveToward(host, TheVoid.MidX, TheVoid.MidY, 5.0 * dt / 1000);
             if (!VoidShots.Near(host, TheVoid.MidX, TheVoid.MidY)) return;
             Go(f, Phase.Rising);
-            VoidShots.On(host, ConditionEffectIndex.Invulnerable, true);
-            VoidShots.On(host, ConditionEffectIndex.Invincible, false);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(host, ConditionEffectIndex.Invincible, false);
         }
 
         private static void Rising(Entity host, Fight f, RealmTime time, int dt)
@@ -609,9 +587,9 @@ namespace wServer.logic.behaviors
                 int every = f.Attack == 0 ? 200 : 400, count = f.Attack == 0 ? 16 : 8;
                 while (f.Volley < count && f.AttackMs >= every * f.Volley + dt)
                 {
-                    if (f.Attack == 0) VoidShots.From(host, time, 20, 180 + 10 * (f.Blue++ % 6), 6, 60, true);
-                    else if (f.Attack == 1) VoidShots.From(host, time, 19, 180 + 5 * f.R.Next(9), 8, 45);
-                    else VoidShots.From(host, time, 18, f.Volley % 2 == 0 ? 270 : 202.5, 8, 45);
+                    if (f.Attack == 0) Shots.First(host, time, 20, 180 + 10 * (f.Blue++ % 6), 6, 60, true);
+                    else if (f.Attack == 1) Shots.First(host, time, 19, 180 + 5 * f.R.Next(9), 8, 45);
+                    else Shots.First(host, time, 18, f.Volley % 2 == 0 ? 270 : 202.5, 8, 45);
                     f.Volley++;
                 }
             }
@@ -633,8 +611,8 @@ namespace wServer.logic.behaviors
         {
             if (VoidShots.Cross(f.Ms, dt, 200))
             {
-                VoidShots.On(host, ConditionEffectIndex.Invincible, true);
-                VoidShots.On(host, ConditionEffectIndex.Invulnerable, false);
+                Foe.Condition(host, ConditionEffectIndex.Invincible, true);
+                Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
             }
             if (f.Ms >= 2200) VoidShots.Sink(host, f.Ms - 2200, time);
             if (VoidShots.Cross(f.Ms, dt, 3010))
@@ -681,21 +659,21 @@ namespace wServer.logic.behaviors
             bool at(int ms) => before < ms && c >= ms;
             if (at(200))
             {
-                VoidShots.On(host, ConditionEffectIndex.Invulnerable, true);
-                VoidShots.On(host, ConditionEffectIndex.Invincible, false);
+                Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
+                Foe.Condition(host, ConditionEffectIndex.Invincible, false);
                 host.SetPresentationStyle("", time);
             }
             if (at(1000) || at(6020)) VoidShots.ThrowAtNearest(host, "LH Greater Void Shade");
-            if (at(2200) || at(3410)) VoidShots.From(host, time, 21, 180, 24, 15);
-            if (at(2810)) VoidShots.From(host, time, 21, 187.5, 24, 15);
+            if (at(2200) || at(3410)) Shots.First(host, time, 21, 180, 24, 15);
+            if (at(2810)) Shots.First(host, time, 21, 187.5, 24, 15);
             for (int k = 0; k < 9; k++)
                 if (at(4210 + 600 * k))
                 {
                     double? a = VoidShots.Aim(host, f.R);
                     double first = a ?? f.R.Next(360);
-                    for (int q = 0; q < 4; q++) VoidShots.Round(host, time, 21, first + 90 * q, 4, 20);
+                    for (int q = 0; q < 4; q++) Shots.Fan(host, time, 21, first + 90 * q, 4, 20);
                 }
-            if (at(9430)) VoidShots.On(host, ConditionEffectIndex.Invulnerable, false);
+            if (at(9430)) Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
             if (c >= 9430 && e.HP <= e.MaxHP * 0.10) StartDying(host, f, w, time);
         }
 
@@ -715,7 +693,7 @@ namespace wServer.logic.behaviors
 
         private static void Dying(Entity host, Fight f, TheVoid w, RealmTime time, int dt)
         {
-            if (VoidShots.Cross(f.Ms, dt, 200)) VoidShots.On(host, ConditionEffectIndex.Invulnerable, true);
+            if (VoidShots.Cross(f.Ms, dt, 200)) Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
             for (int k = 0; k < Forms.Length; k++)
             {
                 int at = FormMs[k];
@@ -739,7 +717,7 @@ namespace wServer.logic.behaviors
             if (VoidShots.Cross(f.Ms, dt, 25140)) VoidShots.Say(host, "I am the embodiment of your own sin! To destroy me would be to destroy yourselves!", 2);
             if (f.Ms >= 25340)
             {
-                VoidShots.On(host, ConditionEffectIndex.Invulnerable, false);
+                Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
                 Go(f, Phase.Flame);
                 f.FlameX = host.X;
                 f.FlameY = host.Y;
@@ -791,8 +769,8 @@ namespace wServer.logic.behaviors
             c.Angle = c.Spoke;
             state = c;
             host.SetPresentationStyle("SetAlt30", time);
-            VoidShots.On(host, ConditionEffectIndex.Invincible, true);
-            VoidShots.On(host, ConditionEffectIndex.ArmorBrokenImmune, true);
+            Foe.Condition(host, ConditionEffectIndex.Invincible, true);
+            Foe.Condition(host, ConditionEffectIndex.ArmorBrokenImmune, true);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -804,7 +782,7 @@ namespace wServer.logic.behaviors
             int dt = time.thisTickTimes;
             if (w.Fight.Sink)
             {
-                if (c.SinkMs < 0) { c.SinkMs = 0; VoidShots.On(host, ConditionEffectIndex.Invulnerable, true); }
+                if (c.SinkMs < 0) { c.SinkMs = 0; Foe.Condition(host, ConditionEffectIndex.Invulnerable, true); }
                 c.SinkMs += dt;
                 VoidShots.Sink(host, c.SinkMs - 200, time);
                 if (c.SinkMs >= 1210) w.LeaveWorld(host);
@@ -817,7 +795,7 @@ namespace wServer.logic.behaviors
                 VoidShots.ThrowAtNearest(host, "LH Void Fragment");
                 VoidShots.Say(host, DownLines[Math.Min(3, w.Fight.Down)], 10);
                 w.Fight.Down++;
-                VoidShots.On(host, ConditionEffectIndex.Invulnerable, true);
+                Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
                 e.HP = e.MaxHP;
                 e.UpdateCount++;
             }
@@ -837,7 +815,7 @@ namespace wServer.logic.behaviors
                 VoidEntityFight.OnRing(host, c.Angle, r);
             }
             if (c.Ms >= 4200 && c.Ms - dt < 4200 + 1600) VoidShots.Rise(host, c.Ms - 4200, time);
-            if (VoidShots.Cross(c.Ms, dt, 5810)) VoidShots.On(host, ConditionEffectIndex.Invincible, false);
+            if (VoidShots.Cross(c.Ms, dt, 5810)) Foe.Condition(host, ConditionEffectIndex.Invincible, false);
             if (VoidShots.Cross(c.Ms, dt, 6410)) VoidShots.Say(host, "Join us, heroes! The Void lusts for your souls!", 2);
             if (c.Ms < 7610) return;
             if (w.Fight.ShootPaused) { c.Block = -1; return; }
@@ -855,15 +833,15 @@ namespace wServer.logic.behaviors
             switch (c.Block)
             {
                 case 0:
-                    VoidShots.From(host, time, 2, 180 + 10 * (c.Step++ % 6), 6, 60, true);
+                    Shots.First(host, time, 2, 180 + 10 * (c.Step++ % 6), 6, 60, true);
                     c.C0 += 1000;
                     return;
                 case 1:
-                    if ((a = VoidShots.Aim(host, c.R)) != null) VoidShots.Round(host, time, 1, a.Value, new[] { 1, 4, 7, 2 }[c.Step++ % 4], 45);
+                    if ((a = VoidShots.Aim(host, c.R)) != null) Shots.Fan(host, time, 1, a.Value, new[] { 1, 4, 7, 2 }[c.Step++ % 4], 45);
                     c.C0 += 1200;
                     return;
                 default:
-                    if ((a = VoidShots.Aim(host, c.R)) != null) VoidShots.Round(host, time, 0, a.Value, 3, 45);
+                    if ((a = VoidShots.Aim(host, c.R)) != null) Shots.Fan(host, time, 0, a.Value, 3, 45);
                     c.C0 += 1800;
                     return;
             }
@@ -899,4 +877,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -101,6 +101,10 @@ namespace ExaltedSanctum.Protocol
         public string ReleaseVersion = DefaultRelease;
         public static string DefaultRelease = RepositoryVersion();
 
+        public string ContentRevision = DefaultContent ?? "";
+        public static string DefaultContent;
+        public const int ContentFailure = 20;
+
         private static string RepositoryVersion()
         {
 #if NETCOREAPP
@@ -137,6 +141,7 @@ namespace ExaltedSanctum.Protocol
             w.WriteUTF(GameNetworkUserId);
             w.WriteUTF(PlayPlatform);
             w.WriteUTF(ReleaseVersion ?? "");
+            w.WriteUTF(ContentRevision ?? "");
         }
     }
 
@@ -151,9 +156,10 @@ namespace ExaltedSanctum.Protocol
     {
         public ushort ObjectType;
         public ushort SkinType;
+        public bool Seasonal;
         public bool Upgrades;
         public override PacketId Id { get { return PacketId.Create; } }
-        public override void Write(PacketWriter w) { w.Write(ObjectType); w.Write(SkinType); w.Write(false); w.Write(false); w.Write(Upgrades); }
+        public override void Write(PacketWriter w) { w.Write(ObjectType); w.Write(SkinType); w.Write(false); w.Write(Seasonal); w.Write(Upgrades); }
     }
 
     public sealed class MovePacket : ClientPacket
@@ -508,6 +514,12 @@ namespace ExaltedSanctum.Protocol
         public byte Kind = BloodRitual.Kind;
         public override PacketId Id { get { return PacketId.ActivateCrucible; } }
         public override void Write(PacketWriter w) { w.WriteUTF(CrucibleId); w.Write(Activate); w.Write(Kind); }
+    }
+
+    public sealed class ConvertSeasonalPacket : ClientPacket
+    {
+        public override PacketId Id { get { return PacketId.ConvertSeasonal; } }
+        public override void Write(PacketWriter w) { }
     }
 
     public sealed class ClaimExaltationRewardPacket : ClientPacket
@@ -1269,6 +1281,15 @@ namespace ExaltedSanctum.Protocol
             { PacketId.AccountLevelRewardResult, () => new AccountLevelRewardResultPacket() },
             { PacketId.ClaimMissionResult, () => new ClaimMissionResultPacket() },
             { PacketId.MissionList, () => new MissionListPacket() },
+            { PacketId.SeasonState, () => new SeasonStatePacket() },
+            { PacketId.PluginEffect, () => new PluginEffectPacket() },
+            { PacketId.ShotsEnded, () => new ShotsEndedPacket() },
+            { PacketId.PluginLook, () => new PluginLookPacket() },
+            { PacketId.PluginPanel, () => new PluginPanelPacket() },
+            { PacketId.PluginBeneath, () => new PluginBeneathPacket() },
+            { PacketId.PluginMusic, () => new PluginMusicPacket() },
+            { PacketId.PluginTrail, () => new PluginTrailPacket() },
+            { PacketId.ClaimBattlePassResult, () => new ClaimPassResultPacket() },
             { PacketId.CustomizeResult, () => new CustomizeResultPacket() },
             { PacketId.EntranceResult, () => new EntranceResultPacket() },
             { PacketId.InvitedToParty, () => new InvitedToPartyPacket() },
@@ -1290,4 +1311,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

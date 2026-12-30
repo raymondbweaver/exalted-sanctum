@@ -224,7 +224,7 @@ namespace wServer.logic.behaviors
         {
             double s = T / 1000.0;
             if (Lead != null && C.Dancer != null) { var p = Lead(s); Follow(C.Dancer, new Position { X = CX + p.X, Y = CY + p.Y }, Ms); }
-            if (Lamp != null && C.Lantern != null) { var p = Lamp(s); Mv.Walk(C.Lantern, CX + p.X, CY + p.Y, LampSpeed, Ms); }
+            if (Lamp != null && C.Lantern != null) { var p = Lamp(s); Steps.To(C.Lantern, CX + p.X, CY + p.Y, LampSpeed, Ms); }
             fresh.Clear();
             for (int i = arrivals.Count - 1; i >= 0; i--)
                 if (T >= arrivals[i].F.Arrive) { arrivals[i].E.AddRange(Make(arrivals[i].F)); fresh.Add(arrivals[i].E); arrivals.RemoveAt(i); }
@@ -261,7 +261,7 @@ namespace wServer.logic.behaviors
             for (int i = r.E.Count - 1; i >= 0; i--)
             {
                 var h = r.E[i];
-                if (h.Owner == null || Mv.Walk(h, h.X, CY + f.Y1, f.Speed, Ms)) { Mv.Remove(h); r.E.RemoveAt(i); }
+                if (h.Owner == null || Steps.To(h, h.X, CY + f.Y1, f.Speed, Ms)) { Foe.Leave(h); r.E.RemoveAt(i); }
             }
         }
 
@@ -401,7 +401,7 @@ namespace wServer.logic.behaviors
             Position at = Interregnum.Rand.Next(5) == 0 ? Mv.Around(CX, CY, 4.7, Mv.Random(0, 360))
                 : new Position { X = CX + (float)Mv.Random(-0.4, 0.4), Y = CY + (float)Mv.Random(-0.4, 0.4) };
             var mark = Helper("MV Pattern Helper 1", at.X, at.Y);
-            if (mark != null) C.After(2200, () => Mv.Remove(mark));
+            if (mark != null) C.After(2200, () => Foe.Leave(mark));
             int steps = cross ? 4 : 3, lead = cross ? 400 : 800;
             for (int k = 0; k <= steps; k++)
             {
@@ -424,7 +424,7 @@ namespace wServer.logic.behaviors
             double angle = cross ? 180 : -135;
             Mv.Volley(h, C.Now, tele, 4, 90, angle);
             for (int j = 0; j < 4; j++) C.After(600 + 200 * j, () => { if (h.Owner != null) Mv.Volley(h, C.Now, strike, 4, 90, angle); });
-            C.After(1400, () => Mv.Remove(h));
+            C.After(1400, () => Foe.Leave(h));
         }
     }
 
@@ -484,7 +484,7 @@ namespace wServer.logic.behaviors
 
         private void NewSet(int v)
         {
-            foreach (var d in drums) Mv.Remove(d.H);
+            foreach (var d in drums) Foe.Leave(d.H);
             drums.Clear();
             setAngle = v == 1 ? setAngle + 60 : 20 * Interregnum.Rand.Next(6);
             if (v == 0) ringStart = setAngle;
@@ -584,13 +584,13 @@ namespace wServer.logic.behaviors
         private void Drum(Position at)
         {
             var mark = Helper("MV Telegraph 2", at.X, at.Y);
-            if (mark != null) C.After(1850, () => Mv.Remove(mark));
+            if (mark != null) C.After(1850, () => Foe.Leave(mark));
             C.After(200, () =>
             {
                 var a = Helper("MV Pattern Helper A", at.X, at.Y);
                 if (a == null) return;
                 C.After(1, () => { for (int k = 0; k < 4; k++) Mv.Volley(a, C.Now, 40, 1, 0, 90 * k, Mv.Around(at.X, at.Y, 1.2, 90 * k)); });
-                C.After(200, () => Mv.Remove(a));
+                C.After(200, () => Foe.Leave(a));
             });
             C.After(1920, () =>
             {
@@ -600,7 +600,7 @@ namespace wServer.logic.behaviors
                     if (h == null) continue;
                     C.After(1, () => Mv.Volley(h, C.Now, 2, 4, 90, 180));
                     C.After(200, () => Mv.Volley(h, C.Now, 2, 4, 90, 180));
-                    C.After(300, () => Mv.Remove(h));
+                    C.After(300, () => Foe.Leave(h));
                 }
             });
         }
@@ -694,7 +694,7 @@ namespace wServer.logic.behaviors
                 var p = Mv.Around(at.X, at.Y, 1.49 * k, bolt);
                 C.After(200 + 400 * (k - 1), () => { if (h.Owner != null) Mv.Volley(h, C.Now, 4, 1, 0, b + 180, p); });
             }
-            C.After(6300, () => Mv.Remove(h));
+            C.After(6300, () => Foe.Leave(h));
         }
     }
 
@@ -815,7 +815,7 @@ namespace wServer.logic.behaviors
                 Interregnum.Aoe(host, new Position { X = x, Y = y }, 0.9f, 80, ConditionEffectIndex.Stunned, 1000, 0xFFFFFF, true);
             });
             C.After(1200, () => { if (tele.Owner != null) { tele.Size = 120; tele.UpdateCount++; } });
-            C.After(3200, () => Mv.Remove(tele));
+            C.After(3200, () => Foe.Leave(tele));
         }
 
         private void Hex(RealmTime time, double b)
@@ -834,7 +834,7 @@ namespace wServer.logic.behaviors
                     Mv.Volley(h, C.Now, 12, 1, 0, a, Mv.Around(at.X, at.Y, 1.2, b + 90 * side));
                 }
             });
-            C.After(600, () => Mv.Remove(h));
+            C.After(600, () => Foe.Leave(h));
         }
 
         public override void End(RealmTime time)
@@ -914,7 +914,7 @@ namespace wServer.logic.behaviors
                 h.SetPresentationStyle("KaguyaHelper", time);
                 c.After(1420, () => { if (h.Owner != null) for (int k = 0; k < 5; k++) Mv.Volley(h, c.Now, 12, 2, 15, -15 + 72 * k); });
                 c.After(1620, () => { if (h.Owner != null) Mv.Volley(h, c.Now, 13, 12, 30, 180); });
-                c.After(2020, () => Mv.Remove(h));
+                c.After(2020, () => Foe.Leave(h));
             }
         }
     }
@@ -1002,7 +1002,7 @@ namespace wServer.logic.behaviors
             if (d == null || d.Owner == null) return;
             float lx = CX + leg.X, ly = CY + leg.Y;
             if (Math.Abs(lx - d.X) + Math.Abs(ly - d.Y) > 0.05) heading = Math.Atan2(ly - d.Y, lx - d.X) * 180 / Math.PI;
-            if (Mv.Walk(d, lx, ly, 2.5, Ms)) leg = NextLeg();
+            if (Steps.To(d, lx, ly, 2.5, Ms)) leg = NextLeg();
             scytheLeft -= Ms;
             for (int n = 0; scytheLeft <= 0 && n < 5; n++)
             {
@@ -1214,7 +1214,7 @@ namespace wServer.logic.behaviors
             double d = Math.Sqrt((x - C.Dancer.X) * (x - C.Dancer.X) + (y - C.Dancer.Y) * (y - C.Dancer.Y));
             int left = FirstSide + SideMs * j - T;
             double speed = left > 0 ? Math.Min(8, Math.Max(2.6, d * 1000 / left)) : 2.6;
-            Mv.Walk(C.Dancer, x, y, speed, Ms);
+            Steps.To(C.Dancer, x, y, speed, Ms);
         }
 
         private static bool InHole(int[] hole, int k)
@@ -1347,7 +1347,7 @@ namespace wServer.logic.behaviors
             C.After(1000, () => Splash(hs, 18, 90));
             for (int b = 0; b < 2; b++) C.After(1000 + 400 * b, () => Splash(hs, 19, -140));
             for (int b = 0; b < 3; b++) C.After(1000 + 400 * b, () => Splash(hs, 20, -100));
-            C.After(2000, () => { foreach (var h in hs) Mv.Remove(h); });
+            C.After(2000, () => { foreach (var h in hs) Foe.Leave(h); });
         }
 
         private void Splash(List<Entity> hs, int id, double rel)
@@ -1442,14 +1442,11 @@ namespace wServer.logic.behaviors
         {
             var h = Helper("MV Pattern Helper 1", x, y);
             if (h == null) return null;
-            h.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Flashing, PosA = new Position { X = 0.6f, Y = 6 }, TargetId = h.Id, Color = new ARGB(0xff00baff)
-            }, null);
+            Fx.Flash(h, 0.6f, 6, 0xff00baff);
             C.After(200, () => { if (h.Owner != null) h.SetPresentationStyle("GenjiHelper", C.Now); });
             double turn = Interregnum.Rand.Next(2) == 0 ? 0 : Mv.Random(-40, 30);
             foreach (var at in new[] { 600, 2000 }) C.After(at, () => { if (h.Owner != null) Mv.Volley(h, C.Now, 37, 4, 90, turn); });
-            C.After(3000, () => Mv.Remove(h));
+            C.After(3000, () => Foe.Leave(h));
             return h;
         }
 
@@ -1798,7 +1795,7 @@ namespace wServer.logic.behaviors
                 if (h.Owner == null) return;
                 foreach (var side in new[] { -35, 0, 35 }) Mv.Volley(h, C.Now, helper == 1 ? 21 : 20, 2, 180, a + side);
             });
-            C.After(2630, () => Mv.Remove(h));
+            C.After(2630, () => Foe.Leave(h));
         }
     }
 
@@ -1991,4 +1988,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

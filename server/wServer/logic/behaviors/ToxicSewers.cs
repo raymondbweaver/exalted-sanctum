@@ -31,9 +31,7 @@ namespace wServer.logic.behaviors
                 left += periodMs;
                 if (host.Owner != null && host.GetNearestEntity(20, null) != null)
                 {
-                    Entity e = Entity.Resolve(host.Manager, child);
-                    e.Move((float)Math.Round(host.X * 2) / 2, (float)Math.Round(host.Y * 2) / 2);
-                    host.Owner.EnterWorld(e);
+                    Bring.By(host, child, (float)Math.Round(host.X * 2) / 2, (float)Math.Round(host.Y * 2) / 2);
                 }
             }
             state = left;
@@ -81,21 +79,7 @@ namespace wServer.logic.behaviors
             World world = host.Owner;
             if (world == null) return;
             var at = new Position { X = host.X, Y = host.Y };
-            world.BroadcastPacket(new AOEPacket
-            {
-                Position = at,
-                Radius = radius,
-                Damage = (ushort)damage,
-                Effects = effect ?? 0,
-                EffectDuration = effectMs / 1000f,
-                OriginType = host.ObjectType,
-                Color = -1
-            }, null);
-            world.FoesAOE(at, radius, p =>
-            {
-                p.Damage(damage, host as Character, false);
-                if (effect != null) (p as Entity)?.ApplyConditionEffect(new ConditionEffect { Effect = effect.Value, DurationMS = effectMs });
-            });
+            Fx.Blast(world, at, radius, damage, host, host.ObjectType, effect ?? ConditionEffectIndex.Nothing, effectMs, -1);
         }
     }
 
@@ -127,15 +111,6 @@ namespace wServer.logic.behaviors
             var enemy = host as Enemy;
             return enemy != null ? enemy.SpawnPoint : new Position { X = host.X, Y = host.Y };
         }
-
-        public static void Step(Entity host, float tx, float ty, float tiles)
-        {
-            float dx = tx - host.X, dy = ty - host.Y, d = (float)Math.Sqrt(dx * dx + dy * dy);
-            if (d < 0.001f) return;
-            float s = Math.Min(tiles, d);
-            host.Move(host.X + dx / d * s, host.Y + dy / d * s);
-            host.UpdateCount++;
-        }
     }
 
     internal class SewerCircle : Behavior
@@ -164,7 +139,7 @@ namespace wServer.logic.behaviors
             state = angle;
             Position c = SewerPlace.Centre(host, treasure);
             float tx = c.X + radius * (float)Math.Cos(angle), ty = c.Y + radius * (float)Math.Sin(angle);
-            SewerPlace.Step(host, tx, ty, tilesPerSecond * 1.5f * time.thisTickTimes / 1000f);
+            Steps.By(host, tx, ty, tilesPerSecond * 1.5f * time.thisTickTimes / 1000f);
         }
     }
 
@@ -184,7 +159,7 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             Position c = SewerPlace.Centre(host, treasure);
-            SewerPlace.Step(host, c.X + dx, c.Y + dy, tilesPerSecond * time.thisTickTimes / 1000f);
+            Steps.By(host, c.X + dx, c.Y + dy, tilesPerSecond * time.thisTickTimes / 1000f);
         }
     }
 
@@ -222,7 +197,7 @@ namespace wServer.logic.behaviors
             if (host.HasConditionEffect(ConditionEffects.Paralyzed)) return;
             Position c = SewerPlace.Centre(host, false);
             float px = c.X + dx + (across ? s.Sign * reach : 0), py = c.Y + dy + (across ? 0 : s.Sign * reach);
-            SewerPlace.Step(host, px, py, tilesPerSecond * time.thisTickTimes / 1000f);
+            Steps.By(host, px, py, tilesPerSecond * time.thisTickTimes / 1000f);
             if (Math.Abs(host.X - px) < 0.01f && Math.Abs(host.Y - py) < 0.01f) s.Sign = -s.Sign;
         }
     }
@@ -253,8 +228,8 @@ namespace wServer.logic.behaviors
                 if (!host.HasConditionEffect(ConditionEffects.Stunned) && host.GetNearestEntity(20, null) != null)
                 {
                     Position c = SewerPlace.Centre(host, false);
-                    double angle = Math.Atan2(host.Y - c.Y, host.X - c.X) * 180 / Math.PI + offsetDeg;
-                    LibraryShots.Fire(host, projectileId, host.X, host.Y, angle, time);
+                    double angle = Shots.Angle(c, host) + offsetDeg;
+                    Shots.Fan(host, time, projectileId, angle);
                 }
             }
             state = left;
@@ -275,9 +250,7 @@ namespace wServer.logic.behaviors
             if (host.Owner == null) return;
             foreach (string c in children)
             {
-                Entity e = Entity.Resolve(host.Manager, c);
-                e.Move(host.X, host.Y);
-                host.Owner.EnterWorld(e);
+                Bring.By(host, c, host.X, host.Y);
             }
         }
 
@@ -299,9 +272,7 @@ namespace wServer.logic.behaviors
         {
             if (host.Owner == null) return;
             Position c = SewerPlace.Centre(host, true);
-            Entity e = Entity.Resolve(host.Manager, child);
-            e.Move(c.X, c.Y);
-            host.Owner.EnterWorld(e);
+            Bring.By(host, child, c.X, c.Y);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -309,4 +280,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

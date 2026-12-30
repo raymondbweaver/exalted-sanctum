@@ -1,6 +1,6 @@
 {
  "build": "512c0bba0",
- "made": "2026-12-27",
+ "made": "2026-12-30",
  "pictures": {
   "files": {
    "client/Assets/StreamingAssets/Sheets/RRProjectiles8x8Embed_.png": {
@@ -10697,11 +10697,11 @@
   ]
  },
  "data": {
-  "entries": 48853,
-  "from_client": 47042,
-  "overrides": 1811,
-  "lines_from_client": 718302,
-  "lines_override": 29176,
+  "entries": 49431,
+  "from_client": 47269,
+  "overrides": 2162,
+  "lines_from_client": 723002,
+  "lines_override": 29616,
   "files": [
    {
     "name": "exalt_abyss_ground.xml",
@@ -11260,6 +11260,15 @@
     "overrides": 26,
     "lines_from_client": 2701,
     "lines_override": 1969
+   },
+   {
+    "name": "exalt_enemy_bxp.xml",
+    "profile": "data/tails",
+    "entries": 347,
+    "from_client": 0,
+    "overrides": 347,
+    "lines_from_client": 0,
+    "lines_override": 347
    },
    {
     "name": "exalt_enemy_exp.xml",
@@ -12216,6 +12225,42 @@
     "lines_override": 3159
    },
    {
+    "name": "exalt_mountaintemple_ground.xml",
+    "profile": "data/tails",
+    "entries": 49,
+    "from_client": 49,
+    "overrides": 0,
+    "lines_from_client": 349,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_mountaintemple_objects.xml",
+    "profile": "data/tails",
+    "entries": 166,
+    "from_client": 166,
+    "overrides": 0,
+    "lines_from_client": 4120,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_mountaintemple_shared_ground.xml",
+    "profile": "data/tails",
+    "entries": 3,
+    "from_client": 3,
+    "overrides": 0,
+    "lines_from_client": 18,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_mountaintemple_shared_objects.xml",
+    "profile": "data/tails",
+    "entries": 3,
+    "from_client": 3,
+    "overrides": 0,
+    "lines_from_client": 82,
+    "lines_override": 0
+   },
+   {
     "name": "exalt_nest_colony_objects.xml",
     "profile": "data/tails",
     "entries": 1,
@@ -13140,6 +13185,24 @@
     "from_client": 111,
     "overrides": 0,
     "lines_from_client": 2239,
+    "lines_override": 0
+   },
+   {
+    "name": "exalt_seasonal_items.xml",
+    "profile": "data/indent",
+    "entries": 10,
+    "from_client": 6,
+    "overrides": 4,
+    "lines_from_client": 131,
+    "lines_override": 93
+   },
+   {
+    "name": "exalt_seasons.xml",
+    "profile": "data/tails",
+    "entries": 0,
+    "from_client": 0,
+    "overrides": 0,
+    "lines_from_client": 0,
     "lines_override": 0
    },
    {

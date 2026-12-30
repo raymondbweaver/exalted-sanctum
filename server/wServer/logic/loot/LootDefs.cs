@@ -85,7 +85,7 @@ namespace wServer.logic.loot
 
         public static bool Drops(Item item)
         {
-            return item.ObjectId == null || !item.ObjectId.EndsWith(" (SB)");
+            return !PluginIds.IsObject(item.ObjectType) && (item.ObjectId == null || !item.ObjectId.EndsWith(" (SB)"));
         }
 
         public void Populate(RealmManager manager, Enemy enemy, Tuple<Player, int> playerDat,
@@ -167,4 +167,4 @@ namespace wServer.logic.loot
     }
 
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

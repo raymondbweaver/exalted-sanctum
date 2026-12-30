@@ -97,15 +97,15 @@ namespace wServer.logic.behaviors
                     r.Age = int.MaxValue;
                     Cleared++;
                 }
-            foreach (var r in Ripples) if (r.Age >= GoneAt[r.Kind]) Mv.Remove(r.E);
+            foreach (var r in Ripples) if (r.Age >= GoneAt[r.Kind]) Foe.Leave(r.E);
             Ripples.RemoveAll(r => r.Age >= GoneAt[r.Kind]);
         }
 
         public void End(MoonlightVillage w)
         {
-            foreach (var r in Ripples) Mv.Remove(r.E);
+            foreach (var r in Ripples) Foe.Leave(r.E);
             Ripples.Clear();
-            Mv.Remove(Spawner);
+            Foe.Leave(Spawner);
         }
 
         public void AddScore(int points)
@@ -192,7 +192,7 @@ namespace wServer.logic.behaviors
 
             int before = g.T;
             g.Tick(w, time);
-            if (before < 1000 && g.T >= 1000) Mv.Remove(w.Find("MV Fishing Minigame"));
+            if (before < 1000 && g.T >= 1000) Foe.Leave(w.Find("MV Fishing Minigame"));
             if (g.Stage == "game")
             {
                 if (!g.Helping && before < HelpAt && g.T >= HelpAt && g.Share < 0.2)
@@ -236,7 +236,7 @@ namespace wServer.logic.behaviors
                         float to = s.SpotX + (Interregnum.Rand.Next(2) == 0 ? -2 : 2);
                         s.SpotX = to < 118 ? s.SpotX + 2 : to > 128 ? s.SpotX - 2 : to;
                     }
-                    if (!Mv.Walk(host, s.SpotX, host.Y, WalkSpeed, ms)) return;
+                    if (!Steps.To(host, s.SpotX, host.Y, WalkSpeed, ms)) return;
                     s.Step = 1;
                     s.StepMs = 400;
                     return;
@@ -269,11 +269,7 @@ namespace wServer.logic.behaviors
 
         private static void Throw(Entity host, Position to, uint rgb, float seconds)
         {
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Throw, Color = new ARGB(0xff000000 | rgb), TargetId = host.Id,
-                PosA = to, PosB = new Position { X = host.X, Y = host.Y }, Duration = seconds
-            }, null);
+            Fx.Throw(host, to, seconds, 0xff000000 | rgb);
         }
     }
 
@@ -344,7 +340,7 @@ namespace wServer.logic.behaviors
                     if (host.Size != size) { host.Size = size; host.UpdateCount++; }
                     if (!s.Scored && shown >= 3000) { s.Scored = true; g.AddScore(s.Points); }
                 }
-                if (shown >= s.Life) { Mv.Remove(host); return; }
+                if (shown >= s.Life) { Foe.Leave(host); return; }
             }
             s.Age += time.thisTickTimes;
         }
@@ -363,4 +359,4 @@ namespace wServer.logic.behaviors
         public MvFishingLoot() : base(DungeonBossShare) { }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

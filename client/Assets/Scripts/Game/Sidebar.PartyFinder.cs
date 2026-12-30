@@ -121,7 +121,7 @@ namespace ExaltedSanctum.Game
             var st = new GUIStyle(text) { fontSize = 14 };
             while (st.fontSize > 9 && TmpGui.CalcSize(st, shown).x > area.width) st.fontSize--;
             PlainLabel(area, shown.Length == 0 ? hint : shown, st, shown.Length == 0 ? new Color(0.55f, 0.55f, 0.55f) : Color.white);
-            if (e.type == EventType.MouseDown && e.button == 0 && r.Contains(mouse)) { partyField = field; e.Use(); }
+            if (Clicked(r, mouse, e)) { partyField = field; e.Use(); }
             if (focus && e.type == EventType.KeyDown)
             {
                 if (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter || e.keyCode == KeyCode.Escape) { partyField = 0; e.Use(); }
@@ -222,7 +222,7 @@ namespace ExaltedSanctum.Game
                 var t = new Rect(panel.x + 8 + i * 108f, panel.y + 48, 108, 32);
                 if (e.type == EventType.Repaint) PfSlice(t, partyTab == i ? "tab_on" : "tab_off", 4, 4, 4, 9, Color.white);
                 PfLabel(t, names[i], text, 15, partyTab == i ? Color.white : Grey, TextAnchor.MiddleCenter);
-                if (e.type == EventType.MouseDown && e.button == 0 && t.Contains(mouse)) { partyTab = i; partyField = 0; partyPollAt = 0f; e.Use(); }
+                if (Clicked(t, mouse, e)) { partyTab = i; partyField = 0; partyPollAt = 0f; e.Use(); }
             }
             var body = new Rect(panel.x + 8, panel.y + 80, 324, 372);
             if (e.type == EventType.Repaint) PfSlice(body, "side_list_back", 5, 1, 5, 5, Color.white);
@@ -328,7 +328,7 @@ namespace ExaltedSanctum.Game
             if (arrow != null && e.type == EventType.Repaint)
                 GuiBatch.DrawTextureWithTexCoords(new Rect(box.xMax - 18.1f, box.center.y - 6.9f, 7.9f, 13.8f), arrow, new Rect(1f, 0f, -1f, 1f));
             if (box.Contains(mouse)) pfTip = tip;
-            if (e.type == EventType.MouseDown && e.button == 0 && box.Contains(mouse))
+            if (Clicked(box, mouse, e))
             {
                 PfListOpen(id, box, options, index);
                 partyField = 0; e.Use();
@@ -470,7 +470,7 @@ namespace ExaltedSanctum.Game
             if (e.type == EventType.Repaint) PfSlice(tog, "toggle_bg", 4, 4, 4, 4, Color.white);
             PfLabel(new Rect(tog.center.x - 41f, tog.y + 3, 32, 24), "OFF", text, 13, formAllowInvites ? Grey : Color.white, TextAnchor.MiddleCenter);
             PfLabel(new Rect(tog.center.x + 12f, tog.y + 3, 32, 24), "ON", text, 13, formAllowInvites ? GoodGreen : Grey, TextAnchor.MiddleCenter);
-            if (e.type == EventType.MouseDown && e.button == 0 && tog.Contains(mouse)) { formAllowInvites = !formAllowInvites; partyField = 0; e.Use(); }
+            if (Clicked(tog, mouse, e)) { formAllowInvites = !formAllowInvites; partyField = 0; e.Use(); }
 
             var cb = new Rect(px + 171.9f - 60f, py + 424.3f - 16f, 120f, 32f);
             float wait = partyCreatedAt + PfCreateLock - Time.unscaledTime;
@@ -582,4 +582,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

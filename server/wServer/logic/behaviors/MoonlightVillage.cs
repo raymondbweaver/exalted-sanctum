@@ -20,10 +20,7 @@ namespace wServer.logic.behaviors
         public static void Say(Entity host, string name, string text, int bubble = 5)
         {
             if (host == null || host.Owner == null) return;
-            host.Owner.BroadcastPacket(new TextPacket
-            {
-                Name = "#" + name, ObjectId = host.Id, Stars = -1, BubbleTime = (byte)bubble, Recipient = "", Text = text, CleanText = ""
-            }, null);
+            Fx.Say(host, text, bubble, name);
         }
 
         public static bool Heard(Entity host)
@@ -55,7 +52,7 @@ namespace wServer.logic.behaviors
             if (host == null || host.Owner == null) return;
             var p = NearestPlayer(host, range);
             if (p == null) return;
-            double a = Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
+            double a = Shots.Angle(host, p);
             Volley(host, time, id, count, gap, a - gap * (count - 1) / 2);
         }
 
@@ -68,16 +65,6 @@ namespace wServer.logic.behaviors
         {
             double a = degrees * Math.PI / 180;
             return new Position { X = cx + (float)(radius * Math.Cos(a)), Y = cy + (float)(radius * Math.Sin(a)) };
-        }
-
-        public static bool Walk(Entity e, float x, float y, double speed, int ms)
-        {
-            if (e == null) return true;
-            double dx = x - e.X, dy = y - e.Y, d = Math.Sqrt(dx * dx + dy * dy), step = speed * ms / 1000.0;
-            if (d <= step || d < 0.01) { e.Move(x, y); e.UpdateCount++; return true; }
-            e.Move((float)(e.X + dx / d * step), (float)(e.Y + dy / d * step));
-            e.UpdateCount++;
-            return false;
         }
 
         public static void Orbit(Entity e, float cx, float cy, double radius, double speed, int ms, int dir)
@@ -95,11 +82,6 @@ namespace wServer.logic.behaviors
             if (e == null || e.Owner == null) return;
             e.Move(at.X, at.Y);
             e.UpdateCount++;
-        }
-
-        public static void Remove(Entity e)
-        {
-            if (e != null && e.Owner != null) e.Owner.LeaveWorld(e);
         }
 
         public static void Give(Player p, ConditionEffectIndex effect, int ms)
@@ -209,7 +191,7 @@ namespace wServer.logic.behaviors
             }
             int ms = time.thisTickTimes;
             s.T += ms;
-            if (s.Walking && Mv.Walk(s.Umi, s.WalkX, s.WalkY, 3.5, ms)) s.Walking = false;
+            if (s.Walking && Steps.To(s.Umi, s.WalkX, s.WalkY, 3.5, ms)) s.Walking = false;
 
             switch (s.Phase)
             {
@@ -368,9 +350,9 @@ namespace wServer.logic.behaviors
 
         private void EndPart(Entity host, MoonlightVillage w, Tut s, RealmTime time)
         {
-            foreach (var h in s.Helpers) Mv.Remove(h);
+            foreach (var h in s.Helpers) Foe.Leave(h);
             s.Helpers.Clear();
-            Mv.Remove(s.Lantern);
+            Foe.Leave(s.Lantern);
             s.Lantern = null;
             w.HideBar();
             s.Phase = 3;
@@ -405,7 +387,7 @@ namespace wServer.logic.behaviors
 
         protected static void Follow(Entity dancer, Position at, int ms)
         {
-            Mv.Walk(dancer, at.X, at.Y, 8, ms);
+            Steps.To(dancer, at.X, at.Y, 8, ms);
         }
 
         protected Entity Helper(string id, float x, float y)
@@ -557,7 +539,7 @@ namespace wServer.logic.behaviors
             }
             var d = C.Dancer;
             if (d == null || d.Owner == null) return;
-            if (T < 1800) Mv.Walk(d, CX, CY - 5.4f, 3, Ms);
+            if (T < 1800) Steps.To(d, CX, CY - 5.4f, 3, Ms);
             else Follow(d, Mv.Around(CX, CY, 5.45, -90 + 31.2 * (secs - 1.8)), Ms);
             double b = Bearing();
             if (T < 9400)
@@ -611,7 +593,7 @@ namespace wServer.logic.behaviors
                 float cx = C.Dancer.X, cy = C.Dancer.Y;
                 C.After(200, () => Dome(C.Now, id, 7.5, cx, cy));
                 var tele = C.W.Add("MV Telegraph 1", C.Dancer.X, C.Dancer.Y);
-                C.After(1000, () => Mv.Remove(tele));
+                C.After(1000, () => Foe.Leave(tele));
             }
             for (int n = marks.Due(Ms); n > 0; n--)
             {
@@ -621,7 +603,7 @@ namespace wServer.logic.behaviors
                 h.SetPresentationStyle("KaguyaHelper", time);
                 C.After(1380, () => { for (int k = 0; k < 5; k++) Mv.Volley(h, C.Now, 12, 2, 15, -15 + 72 * k); });
                 C.After(1580, () => Mv.Volley(h, C.Now, 13, 12, 30, 180));
-                C.After(1800, () => Mv.Remove(h));
+                C.After(1800, () => Foe.Leave(h));
             }
         }
 
@@ -697,7 +679,7 @@ namespace wServer.logic.behaviors
             double secs = T / 1000.0;
             if (C.Lantern != null) Mv.Place(C.Lantern, Mv.Around(CX, CY, 3, 180 + secs * 360 / 21));
             var go = Mv.Around(CX, CY, 7, StationAt(T));
-            Mv.Walk(C.Dancer, go.X, go.Y, 6, Ms);
+            Steps.To(C.Dancer, go.X, go.Y, 6, Ms);
             sinceWall += Ms;
             Drift();
             bool came = wheel2 == null && T >= 2000;
@@ -764,7 +746,7 @@ namespace wServer.logic.behaviors
                     Wall(h, 19, true, sy < 0 ? 90 : 270);
                     Wall(v, 19, false, sx < 0 ? 0 : 180);
                 });
-            C.After(1100, () => { Mv.Remove(h); Mv.Remove(v); });
+            C.After(1100, () => { Foe.Leave(h); Foe.Leave(v); });
         }
 
         private void Wall(Entity e, int id, bool across, double angle)
@@ -865,7 +847,7 @@ namespace wServer.logic.behaviors
                 Interregnum.Aoe(host, new Position { X = x, Y = y }, 0.8f, 90, ConditionEffectIndex.Slowed, 2000, 0xFFFFFF, true);
             });
             C.After(1400, () => { if (tele.Owner != null) { tele.Size = 120; tele.UpdateCount++; } });
-            C.After(3200, () => Mv.Remove(tele));
+            C.After(3200, () => Foe.Leave(tele));
         }
     }
 
@@ -1118,7 +1100,7 @@ namespace wServer.logic.behaviors
                 if (SupportWalk(d, kv.Key, kv.Value, ms)) continue;
                 var c = Circling[kv.Key];
                 var at = Mv.Around(MoonlightVillage.CentreX, MoonlightVillage.CentreY, c[0], Array.IndexOf(Dancers, kv.Key) * 120 + c[1] * d.T / 1000.0);
-                Mv.Walk(kv.Value, at.X, at.Y, 8, ms);
+                Steps.To(kv.Value, at.X, at.Y, 8, ms);
             }
         }
 
@@ -1141,7 +1123,7 @@ namespace wServer.logic.behaviors
                 d.SupportLeg = leg;
                 d.SupportTo = Mv.Around(cx, cy, 9.0, Math.Atan2(e.Y - cy, e.X - cx) * 180 / Math.PI + 180);
             }
-            Mv.Walk(e, d.SupportTo.Value.X, d.SupportTo.Value.Y, 3.0, ms);
+            Steps.To(e, d.SupportTo.Value.X, d.SupportTo.Value.Y, 3.0, ms);
             return true;
         }
 
@@ -1494,7 +1476,7 @@ namespace wServer.logic.behaviors
             {
                 var f = d.Flames[i];
                 if (f.E.Owner == null) { d.Flames.RemoveAt(i); continue; }
-                if (f.Home) Mv.Walk(f.E, MoonlightVillage.CentreX, MoonlightVillage.CentreY, f.Speed, ms);
+                if (f.Home) Steps.To(f.E, MoonlightVillage.CentreX, MoonlightVillage.CentreY, f.Speed, ms);
                 else Mv.Orbit(f.E, MoonlightVillage.CentreX, MoonlightVillage.CentreY, f.R, f.Speed, ms, 1);
             }
         }
@@ -1508,7 +1490,7 @@ namespace wServer.logic.behaviors
                     Mv.Place(e, new Position { X = e.X + 0.45f * Interregnum.Rand.Next(-1, 2), Y = e.Y + 0.45f * Interregnum.Rand.Next(-1, 2) });
             if (!d.Walking) return;
             foreach (var kv in d.Homes.ToList())
-                if (Mv.Walk(kv.Key, kv.Value.X, kv.Value.Y, 3.5, ms))
+                if (Steps.To(kv.Key, kv.Value.X, kv.Value.Y, 3.5, ms))
                 {
                     kv.Key.SetPresentationStyle("Idle", time);
                     d.Homes.Remove(kv.Key);
@@ -1558,7 +1540,7 @@ namespace wServer.logic.behaviors
         private void EndFog(MoonlightVillage w, Dance d)
         {
             if (d.Fog == null && d.Fogs.Count == 0) return;
-            foreach (var f in d.Fogs) Mv.Remove(f);
+            foreach (var f in d.Fogs) Foe.Leave(f);
             d.Fogs.Clear();
             d.Fog = null;
             w.Floor(1);
@@ -1570,10 +1552,10 @@ namespace wServer.logic.behaviors
         {
             var ph = d.Phase;
             ph.End(time);
-            foreach (var h in d.C.Helpers) Mv.Remove(h);
+            foreach (var h in d.C.Helpers) Foe.Leave(h);
             d.C.Helpers.Clear();
             d.C.Later.Clear();
-            Mv.Remove(d.C.Lantern);
+            Foe.Leave(d.C.Lantern);
             d.C.Lantern = null;
             w.LanternStyle = "";
             w.HideBar();
@@ -1650,7 +1632,7 @@ namespace wServer.logic.behaviors
             EndFog(w, d);
             foreach (var f in d.Flames)
             {
-                Mv.Remove(f.E);
+                Foe.Leave(f.E);
                 var wisp = w.Add("MV Festival Wisp", 55.5f, 113.5f);
                 if (wisp == null) continue;
                 double a = Mv.Random(0, 2 * Math.PI), r = Mv.Random(0, 2.5), b = Mv.Random(0, 2 * Math.PI);
@@ -1689,7 +1671,7 @@ namespace wServer.logic.behaviors
                 {
                     ModSpawnOnDeath.Death(done, chest.DamageCounter.GetPlayerData(), exalt == null ? null
                         : exalt == "Moonlight Life Exaltation" ? "ExaltationBanner_LIFE" : exalt == "Moonlight Mana Exaltation" ? "ExaltationBanner_MANA" : "ExaltationBanner_ATT");
-                    Mv.Remove(done);
+                    Foe.Leave(done);
                 }
                 chest.Death(time);
             }
@@ -1748,4 +1730,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

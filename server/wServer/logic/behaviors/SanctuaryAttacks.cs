@@ -133,24 +133,7 @@ namespace wServer.logic.behaviors
         {
             ushort type = host != null ? host.ObjectType : origin;
             look = look ?? LookOf(w, type);
-            if (drawn) w.BroadcastPacket(new AOEPacket
-            {
-                Position = at,
-                Radius = radius,
-                Damage = (ushort) damage,
-                Effects = effect,
-                EffectDuration = effectMs / 1000f,
-                OriginType = type,
-                Color = look.Item1,
-                ArmorPierce = look.Item2
-            }, null);
-            w.FoesAOE(at, radius, p =>
-            {
-                p.Damage(damage, host as Character, look.Item2);
-                var hit = p as Entity;
-                if (hit != null && effect != ConditionEffectIndex.Nothing && effectMs > 0)
-                    hit.ApplyConditionEffect(new ConditionEffect { Effect = effect, DurationMS = effectMs });
-            });
+            Fx.Blast(w, at, radius, damage, host, type, effect, effectMs, look.Item1, look.Item2, drawn: drawn);
         }
     }
 
@@ -301,4 +284,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

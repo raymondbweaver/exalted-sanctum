@@ -122,6 +122,23 @@ namespace wServer.realm
             }
         }
 
+        public enum Part { Far, CollectActive, Shared, TickWalk, TickExport }
+        private static readonly long[] partTicks = new long[5], partCounts = new long[5];
+        [Conditional("EXALTEDSANCTUM_TEST")]
+        public static void Took(Part p, long since, long count = 1)
+        {
+            Interlocked.Add(ref partTicks[(int)p], Stopwatch.GetTimestamp() - since);
+            Interlocked.Add(ref partCounts[(int)p], count);
+        }
+        [Conditional("EXALTEDSANCTUM_TEST")]
+        private static void ReportParts(double n, bool write)
+        {
+            if (write)
+                log.Info("[perf] parts, all threads (b58): " + string.Join(", ", Enumerable.Range(0, partTicks.Length).Select(k =>
+                    string.Format("{0} {1:F3} ms ({2:F1})", (Part)k, Ms(partTicks[k]) / n, partCounts[k] / n))));
+            Array.Clear(partTicks, 0, partTicks.Length); Array.Clear(partCounts, 0, partCounts.Length);
+        }
+
         public static double Ms(long ticks) { return ticks * 1000.0 / Stopwatch.Frequency; }
 
         private static long allocatedAtStart = -1;
@@ -193,6 +210,7 @@ namespace wServer.realm
                         kv.Key.Name, kv.Key.Id, t.Count, Ms((long)t.Average()), Ms(t[Math.Min(t.Count - 1, (t.Count * 99) / 100)]), Ms(kv.Value.Max), kv.Value.MaxWhat);
                 }
             }
+            ReportParts(Math.Max(1, ticks), write);
             worlds.Clear();
             handled.Clear();
             missedHitsBy.Clear(); MissedHitShots = MissedHitReplays = MissedHitTicks = 0;
@@ -214,4 +232,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

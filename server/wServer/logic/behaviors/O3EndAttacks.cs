@@ -81,15 +81,7 @@ namespace wServer.logic.behaviors
                     y += (cy - y) / r;
                 }
                 var at = new Position { X = (float)x, Y = (float)y };
-                w.BroadcastPacket(new ShowEffectPacket
-                {
-                    EffectType = EffectType.BeachBall,
-                    Color = new ARGB(rock),
-                    TargetId = host.Id,
-                    PosA = at,
-                    PosB = from,
-                    Duration = flightMs / 1000f
-                }, null);
+                Fx.ThrowObject(w, host, at, flightMs / 1000f, rock, from);
                 w.Timers.Add(new WorldTimer(flightMs - 1, (world, t) =>
                 {
                     if (world == null || world.Players == null) return;
@@ -149,4 +141,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -32,9 +32,7 @@ namespace wServer.logic.behaviors
                 int count = Random.Next(kind.Item2, kind.Item3 + 1);
                 for (int i = 0; i < count; i++)
                 {
-                    Entity spider = Entity.Resolve(host.Manager, kind.Item1);
-                    spider.Move(host.X, host.Y);
-                    world.EnterWorld(spider);
+                    Bring.In(world, kind.Item1, host.X, host.Y);
                 }
                 Entity sac = Entity.Resolve(host.Manager, kind.Item4);
                 sac.Size = host.Size;
@@ -90,9 +88,7 @@ namespace wServer.logic.behaviors
             }
             for (int i = 0; i < Spiders; i++)
             {
-                Entity spider = Entity.Resolve(host.Manager, Kinds[Random.Next(Kinds.Length)]);
-                spider.Move(host.X, host.Y);
-                world.EnterWorld(spider);
+                Bring.In(world, Kinds[Random.Next(Kinds.Length)], host.X, host.Y);
             }
             chest.Death(time);
         }
@@ -126,15 +122,7 @@ namespace wServer.logic.behaviors
             for (int i = 0; i < Spokes.Length; i++)
             {
                 spots[i] = Spot(host, i);
-                world.BroadcastPacket(new ShowEffectPacket
-                {
-                    EffectType = EffectType.Throw,
-                    Color = new ARGB(0xffffffff),
-                    TargetId = host.Id,
-                    PosA = spots[i],
-                    PosB = new Position { X = host.X, Y = host.Y },
-                    Duration = 1.6f
-                }, null);
+                Fx.Throw(world, host, spots[i], 1.6f, 0xffffffff);
             }
             Entity queen = host;
             world.Timers.Add(new WorldTimer(1410, (w, t) =>
@@ -142,9 +130,7 @@ namespace wServer.logic.behaviors
                 if (queen.Owner != w) return;
                 for (int i = 0; i < Spokes.Length; i++)
                 {
-                    Entity spoke = Entity.Resolve(w.Manager, "Arachna Web Spoke " + (i + 1));
-                    spoke.Move(spots[i].X, spots[i].Y);
-                    w.EnterWorld(spoke);
+                    Bring.In(w, "Arachna Web Spoke " + (i + 1), spots[i].X, spots[i].Y);
                 }
             }));
         }
@@ -299,32 +285,17 @@ namespace wServer.logic.behaviors
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
-            int cool = (int)state - time.thisTickTimes;
-            if (cool > 0)
-            {
-                state = cool;
-                return;
-            }
+            if (Cooldown.Waiting(ref state, time, out int cool)) return;
             state = cool + coolDown;
             World world = host.Owner;
             if (world == null) return;
             Entity player = host.GetNearestEntity(20, null);
             if (player == null) return;
             var at = new Position { X = player.X, Y = player.Y };
-            world.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = (EffectType)16,
-                Color = new ARGB(0x00003738),
-                TargetId = host.Id,
-                PosA = at,
-                PosB = new Position { X = host.X, Y = host.Y },
-                Duration = 1.6f
-            }, null);
+            Fx.ThrowObject(world, host, at, 1.6f, 0x00003738);
             world.Timers.Add(new WorldTimer(1600, (w, t) =>
             {
-                Entity egg = Entity.Resolve(w.Manager, "Spider Egg Sac");
-                egg.Move(at.X, at.Y);
-                w.EnterWorld(egg);
+                Bring.In(w, "Spider Egg Sac", at.X, at.Y);
             }));
         }
     }
@@ -345,12 +316,7 @@ namespace wServer.logic.behaviors
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
-            int cool = (int)state - time.thisTickTimes;
-            if (cool > 0)
-            {
-                state = cool;
-                return;
-            }
+            if (Cooldown.Waiting(ref state, time, out int cool)) return;
             state = cool + 4000;
             Entity player = host.GetNearestEntity(range, null);
             World world = host.Owner;
@@ -386,12 +352,7 @@ namespace wServer.logic.behaviors
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
-            int cool = (int)state - time.thisTickTimes;
-            if (cool > 0)
-            {
-                state = cool;
-                return;
-            }
+            if (Cooldown.Waiting(ref state, time, out int cool)) return;
             state = cool + 200;
             if (host.Owner == null) return;
             foreach (double a in angles)
@@ -444,4 +405,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

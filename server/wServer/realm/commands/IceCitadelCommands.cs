@@ -23,10 +23,11 @@ namespace wServer.realm.commands
                 player.SendInfo("Blizzard " + player.Blizzard);
                 return true;
             }
-            CastleCommand.Go(player, player.Manager.AddWorld(new IceCitadel()));
+            bool roll = a.StartsWith("left=") && int.TryParse(a.Substring(5), out n);
+            CastleCommand.Go(player, player.Manager.AddWorld(roll ? new IceCitadel(int.Parse(a.Substring(5))) : new IceCitadel()));
             return true;
         }
     }
 }
 #endif
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

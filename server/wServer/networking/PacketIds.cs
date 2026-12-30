@@ -87,6 +87,8 @@
         InvitedToParty = 85,
         JoinParty = 86,
         PartyInvite = 87,
+        PluginEffect = 89,
+        PluginLook = 110,
         ItemResult = 90,
         GetTextInput = 91,
         TextInputResult = 92,
@@ -100,11 +102,20 @@
         PartyAction = 139,
         PartyInfo = 140,
         SwitchAbility = 98,
+        ConvertSeasonal = 100,
         UpdateAck = 101,
         ShotCount = 102,
         MissionList = 103,
+        SeasonState = 104,
+        ShotsEnded = 105,
+        ClaimBattlePass = 149,
+        ClaimBattlePassResult = 150,
         EmoteRequest = 108,
         EmoteShow = 109,
+        PluginBeneath = 112,
+        PluginMusic = 113,
+        PluginTrail = 114,
+        PluginPanel = 111,
         KeyRefineResult = 135,
         KeyRefine = 136,
         DungeonEvents = 72,
@@ -161,4 +172,4 @@
 
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

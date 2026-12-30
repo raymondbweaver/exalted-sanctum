@@ -119,12 +119,13 @@ namespace ExaltedSanctum.Game
 
         private void DrawPotionPanel(float y, Vector2 mouse, Event e)
         {
-            HudArt.Text(new Rect(6, y + 14f, 188, 26), "Potion Rack", 25f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
+            HudArt.Text(new Rect(6, y + 14f, 188, 26), StorageTitle("Potion Rack"), 25f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
             if (potionCost < 0)
             {
-                HudArt.Text(new Rect(6, y + 50f, 188, 22), "Fully Maxed", 20f, new Color32(0x14, 0xF8, 0x0C, 255), TextAnchor.MiddleCenter, HudArt.Look.Plain);
+                HudArt.Text(new Rect(6, y + 50f, 188, 22), PlaysSeasonal ? "Seasonal Fully Maxed" : "Fully Maxed", 20f, new Color32(0x14, 0xF8, 0x0C, 255), TextAnchor.MiddleCenter, HudArt.Look.Plain);
                 return;
             }
+            if (PlaysSeasonal) { DrawByItemOnly(y + 50f); return; }
             var b = new Rect(12f, y + 48f, 176f, 30f);
             HudArt.Sliced(b, "button_buy", b.Contains(mouse) ? new Color(0.85f, 0.85f, 0.85f) : Color.white);
             string label = "Upgrade " + potionCost;
@@ -132,7 +133,7 @@ namespace ExaltedSanctum.Game
             HudArt.Text(new Rect(x, b.y, tw + 2f, b.height - 2f), label, 18f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Plain);
             HudArt.Draw(new Rect(x + tw + 4f, b.center.y - 11f, 22f, 22f), "gold_icon");
             if (TakePanelKey()) { potionUpgradeOpen = true; AudioManager.Play("button_click"); }
-            else if (e.type == EventType.MouseDown && e.button == 0 && b.Contains(mouse)) { potionUpgradeOpen = true; AudioManager.Play("button_click"); e.Use(); }
+            else if (Clicked(b, mouse, e)) { potionUpgradeOpen = true; AudioManager.Play("button_click"); e.Use(); }
         }
 
         private void DrawPotionUpgradePopup(Vector2 mouse, Event e)
@@ -209,8 +210,8 @@ namespace ExaltedSanctum.Game
             return new Rect(PotionList.x + 4f + (s % 2) * (PotionCellW + PotionGapX), PotionList.y + 10f + (s / 2) * (PotionCellH + PotionGapY), PotionCellW, PotionCellH);
         }
 
-        private static Rect PotionTitleRect { get { float tw = HudArt.Width("Potion Rack", 24f); return new Rect(PotionWindow.center.x - tw / 2f, PotionWindow.y + 7f, tw, 36f); } }
-        private static Rect PotionInfoRect { get { var t = PotionTitleRect; return new Rect(t.xMax + 17.4f - 12f, t.center.y - 2.4f - 0.72f - 12f, 24f, 24f); } }
+        private Rect PotionTitleRect { get { float tw = HudArt.Width(StorageTitle("Potion Rack"), 24f); return new Rect(PotionWindow.center.x - tw / 2f, PotionWindow.y + 7f, tw, 36f); } }
+        private Rect PotionInfoRect { get { var t = PotionTitleRect; return new Rect(t.xMax + 17.4f - 12f, t.center.y - 2.4f - 0.72f - 12f, 24f, 24f); } }
 
         private void DrawPotionWindow(WorldObject me, Vector2 myPos, Vector2 mouse, Event e, GUIStyle text)
         {
@@ -220,7 +221,7 @@ namespace ExaltedSanctum.Game
             var w = PotionWindow;
             Fill(new Rect(w.x + 4f, w.y + 4f, w.width - 8f, w.height - 8f), new Color32(0x33, 0x33, 0x33, 255));
             HudArt.Sliced(w, "side_back");
-            HudArt.Text(PotionTitleRect, "Potion Rack", 24f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
+            HudArt.Text(PotionTitleRect, StorageTitle("Potion Rack"), 24f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
             var info = PotionInfoRect;
             HudArt.Draw(info, "icon_info");
             var list = PotionList;
@@ -234,7 +235,7 @@ namespace ExaltedSanctum.Game
                 var max = new Rect(cell.xMax - 23.8f - 17.8f, cell.y + 7f - 9.9f, 35.65f, 19.75f);
                 HudArt.Sliced(max, "button_primary");
                 HudArt.Text(new Rect(max.x, max.y - 1f, max.width, max.height), "Max", 18f, PotionButtonText, TextAnchor.MiddleCenter, HudArt.Look.Plain, 12f);
-                if (e.type == EventType.MouseDown && e.button == 0 && max.Contains(mouse) && dragSlot < 0 && dragQuick < 0)
+                if (Clicked(max, mouse, e) && dragSlot < 0 && dragQuick < 0)
                 {
                     MaxOutPotion(me, myPos, s);
                     e.Use();
@@ -248,7 +249,7 @@ namespace ExaltedSanctum.Game
                     Icon(new Rect(slot.center.x - 24f, slot.center.y - 24f, 48f, 48f), type);
                     HudArt.Text(new Rect(slot.x + 4f, slot.yMax - 8f - 7f, slot.width - 8f, 14f), count.ToString(), 14.55f, Color.white, TextAnchor.MiddleRight, HudArt.Look.Numbers);
                     if (slot.Contains(mouse)) hover = s * 2 + g;
-                    if (e.type == EventType.MouseDown && e.button == 0 && slot.Contains(mouse) && dragSlot < 0 && dragQuick < 0)
+                    if (Clicked(slot, mouse, e) && dragSlot < 0 && dragQuick < 0)
                     {
                         if (count > 0) TakePotion(me, myPos, type);
                         else AudioManager.Play("error");
@@ -397,4 +398,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

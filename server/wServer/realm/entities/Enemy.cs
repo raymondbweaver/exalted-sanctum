@@ -94,6 +94,9 @@ namespace wServer.realm.entities
 
         public Enemy Maker { get; set; }
 
+        internal Enemy BroughtBy;
+        internal logic.plugins.PluginFight Fight;
+
         public string SpecialSpawnOf { get; set; }
 
         public Position LeashCentre
@@ -448,4 +451,4 @@ namespace wServer.realm.entities
         private bool hexSent;
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

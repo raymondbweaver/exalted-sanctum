@@ -29,8 +29,8 @@ namespace db
                 if (dustTable) return;
                 using (var cmd = CreateQuery())
                 {
-                    cmd.CommandText = "CREATE TABLE IF NOT EXISTS dust (accId INT NOT NULL PRIMARY KEY, dust VARCHAR(64) NOT NULL DEFAULT '0,0,0', " +
-                                      "capBonus VARCHAR(64) NOT NULL DEFAULT '0,0,0') ENGINE=InnoDB DEFAULT CHARSET=utf8;";
+                    cmd.CommandText = "CREATE TABLE IF NOT EXISTS dust (accId INT NOT NULL, season INT NOT NULL DEFAULT 0, dust VARCHAR(64) NOT NULL DEFAULT '0,0,0', " +
+                                      "capBonus VARCHAR(64) NOT NULL DEFAULT '0,0,0', PRIMARY KEY (accId, season)) ENGINE=InnoDB DEFAULT CHARSET=utf8;";
                     cmd.ExecuteNonQuery();
                     cmd.CommandText = "ALTER TABLE dust ADD COLUMN IF NOT EXISTS tutorial TINYINT NOT NULL DEFAULT 0;";
                     cmd.ExecuteNonQuery();
@@ -39,33 +39,34 @@ namespace db
             }
         }
 
-        public DustState ReadDust(int accId)
+        public DustState ReadDust(StorageOwner owner)
         {
             EnsureDustTable();
             var d = new DustState();
             using (var cmd = CreateQuery())
             {
-                cmd.CommandText = "SELECT dust, capBonus, tutorial FROM dust WHERE accId=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
+                cmd.CommandText = "SELECT season, dust, capBonus, tutorial FROM dust WHERE accId=@accId AND season IN (0, @season);";
+                owner.AddTo(cmd);
                 using (MySqlDataReader rdr = cmd.ExecuteReader())
-                    if (rdr.Read())
+                    while (rdr.Read())
                     {
+                        d.Tutorial |= rdr.GetInt32("tutorial") != 0;
+                        if (rdr.GetInt32("season") != owner.Season) continue;
                         d.Dust = Three(rdr.GetString("dust"));
                         d.CapBonus = Three(rdr.GetString("capBonus"));
-                        d.Tutorial = rdr.GetInt32("tutorial") != 0;
                     }
             }
             return d;
         }
 
-        public void SaveDust(int accId, DustState d)
+        public void SaveDust(StorageOwner owner, DustState d)
         {
             EnsureDustTable();
             using (var cmd = CreateQuery())
             {
-                cmd.CommandText = "INSERT INTO dust(accId, dust, capBonus, tutorial) VALUES(@accId, @dust, @capBonus, @tutorial) " +
+                cmd.CommandText = "INSERT INTO dust(accId, season, dust, capBonus, tutorial) VALUES(@accId, @season, @dust, @capBonus, @tutorial) " +
                                   "ON DUPLICATE KEY UPDATE dust=@dust, capBonus=@capBonus, tutorial=@tutorial;";
-                cmd.Parameters.AddWithValue("@accId", accId);
+                owner.AddTo(cmd);
                 cmd.Parameters.AddWithValue("@dust", string.Join(",", d.Dust));
                 cmd.Parameters.AddWithValue("@capBonus", string.Join(",", d.CapBonus));
                 cmd.Parameters.AddWithValue("@tutorial", d.Tutorial ? 1 : 0);
@@ -80,4 +81,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

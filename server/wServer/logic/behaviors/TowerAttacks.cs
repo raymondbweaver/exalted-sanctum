@@ -156,15 +156,7 @@ namespace wServer.logic.behaviors
             if (host.Owner == null) return;
             double way = (AxisHeading.Get(host) ?? Random.Next(4) * Math.PI / 2) + angle;
             var target = new Position { X = host.X + (float)(range * Math.Cos(way)), Y = host.Y + (float)(range * Math.Sin(way)) };
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.BeachBall,
-                Color = new ARGB(child),
-                TargetId = host.Id,
-                PosA = target,
-                PosB = new Position { X = host.X, Y = host.Y },
-                Duration = TossMs / 1000f
-            }, null);
+            Fx.ThrowObject(host, target, TossMs / 1000f, child);
             host.Owner.Timers.Add(new WorldTimer(TossMs, (world, t) =>
             {
                 Entity entity = Entity.Resolve(world.Manager, child);
@@ -286,4 +278,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

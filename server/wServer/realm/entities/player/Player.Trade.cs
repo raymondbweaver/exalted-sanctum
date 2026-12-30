@@ -47,6 +47,12 @@ namespace wServer.realm.entities
                 return;
             }
 
+            if (target.Seasonal != Seasonal)
+            {
+                SendError(Seasonal ? "Seasonal Characters can only trade with other Seasonal Characters." : target.Name + " plays a Seasonal Character, which can only trade with other Seasonal Characters.");
+                return;
+            }
+
             if (client.Player == target)
             {
                 SendError("Trading with yourself is too pointless to attempt.");
@@ -336,4 +342,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

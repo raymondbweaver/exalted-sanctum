@@ -51,8 +51,6 @@ namespace wServer.realm.worlds
             Add("shtrs The Forgotten King", ThroneX, 9.5f);
         }
 
-        public int MonumentsLeft { get { return monuments - destroyed; } }
-
         internal void MonumentDestroyed(Entity monument)
         {
             if (destroyed >= monuments) return;
@@ -179,4 +177,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

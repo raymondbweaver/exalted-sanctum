@@ -53,10 +53,18 @@ namespace wServer.logic
             return left <= 0;
         }
 
+        public static bool Waiting(ref object state, wServer.realm.RealmTime time, out int left)
+        {
+            left = (int) state;
+            if (Elapse(ref left, time)) return false;
+            state = left;
+            return true;
+        }
+
         public static int Rearm(int left, int next, wServer.realm.RealmTime time)
         {
             return Math.Max(next, wServer.realm.LogicTicker.ExaltTickMs) + Math.Max(Math.Min(left, 0), -time.thisTickTimes);
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

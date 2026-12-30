@@ -59,11 +59,19 @@ namespace wServer.realm.entities
                 NoteEnd();
                 if (ProjectileOwner is Player)
                     (ProjectileOwner as Player).FameCounter.RemoveProjectile(this);
-                if (ProjectileOwner != null && ProjectileOwner.Self is Enemy) Player.EnemyShotEnded(this);
+                if (ProjectileOwner != null && ProjectileOwner.Self is Enemy && !cancelled) Player.EnemyShotEnded(this);
                 var world = Owner;
                 Owner.LeaveWorld(this);
                 RetireShot(this, world);
             }
+        }
+
+        private bool cancelled;
+        internal void Cancel()
+        {
+            cancelled = true;
+            NoteStop("cancelled");
+            Destroy(true);
         }
 
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<long, string> ends = new System.Collections.Concurrent.ConcurrentDictionary<long, string>();
@@ -116,13 +124,25 @@ namespace wServer.realm.entities
             if (px < 0 || py < 0 || px >= world.Map.Width || py >= world.Map.Height) return "the map's edge";
             int x = (int)px, y = (int)py;
             var tile = world.Map[x, y];
-            if (ShotCover.GroundStops(tile.TileId != 0xff)) return "no tile";
+            if (!Descriptor.IgnoresNoGround && ShotCover.GroundStops(tile.TileId != 0xff)) return "no tile";
             if (!ShotCover.AtObject(px, py, x + 0.5, y + 0.5, 0.5 * Descriptor.CollisionMult)) return null;
             bool players = !(ProjectileOwner != null && ProjectileOwner.Self is Enemy), cover = Descriptor.PassesCover;
             ObjectDesc desc;
+            if (Descriptor.Cover != null && Descriptor.Cover != "normal")
+                return tile.ObjType != 0 && world.Manager.GameData.ObjectDescs.TryGetValue(tile.ObjType, out desc)
+                    && ShotCover.ProfileStops(Descriptor.Cover, Descriptor.CoverOnly.Contains(desc.ObjectId), false) ? desc.ObjectId : null;
             if (tile.ObjType != 0 && world.Manager.GameData.ObjectDescs.TryGetValue(tile.ObjType, out desc) && desc.ShotStops(players, cover)) return desc.ObjectId;
             if (world.Blockers.StopsShot(x, y, players, cover)) return "a wall";
             return null;
+        }
+
+        internal bool SeenAt(float x, float y)
+        {
+            if (Descriptor.SeenOver == null) return true;
+            var world = Owner ?? lastWorld;
+            if (world == null || world.Map == null || x < 0 || y < 0 || x >= world.Map.Width || y >= world.Map.Height) return false;
+            string ground;
+            return world.Manager.GameData.TileTypeToId.TryGetValue(world.Map[(int)x, (int)y].TileId, out ground) && Descriptor.SeenOver.Contains(ground);
         }
 
         private float SweepStep { get { return Math.Max(0.05f, Math.Min(0.25f, 0.5f * Descriptor.CollisionMult)); } }
@@ -230,7 +250,7 @@ namespace wServer.realm.entities
                 Destroy(true);
                 return false;
             }
-            if (Owner.Map[(int) pos.X, (int) pos.Y].TileId == 0xff)
+            if (Owner.Map[(int) pos.X, (int) pos.Y].TileId == 0xff && !Descriptor.IgnoresNoGround)
             {
                 Destroy(true);
                 return false;
@@ -354,4 +374,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

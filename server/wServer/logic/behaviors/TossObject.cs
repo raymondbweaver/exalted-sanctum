@@ -65,30 +65,20 @@ namespace wServer.logic.behaviors
                     X = host.X + (float)(range * Math.Cos(tossAngle.Value)),
                     Y = host.Y + (float)(range * Math.Sin(tossAngle.Value)),
                 };
-                host.Owner.BroadcastPacket(picture != null ? new ShowEffectPacket
-                {
-                    EffectType = EffectType.BeachBall,
-                    Color = new ARGB(picture.Value),
-                    TargetId = host.Id,
-                    PosA = target,
-                    PosB = new Position { X = host.X, Y = host.Y },
-                    Duration = TossMs / 1000f
-                } : new ShowEffectPacket
-                {
-                    EffectType = EffectType.Throw,
-                    Color = new ARGB(0xffffc600),
-                    TargetId = host.Id, PosB = new Position { X = host.X, Y = host.Y },
-                    PosA = target,
-                    Duration = TossMs / 1000f
-                }, null);
+                int shown = 0;
+                if (picture != null) Fx.ThrowObject(host, target, TossMs / 1000f, picture.Value);
+                else shown = Fx.Lob(host, target, TossMs, TossMs / 1000f, 0xffffc600);
                 host.Owner.Timers.Add(new WorldTimer(TossMs, (world, t) =>
                 {
                     Entity entity = Entity.Resolve(world.Manager, child);
                     entity.Move(target.X, target.Y);
                     if (entity is Enemy && host is Enemy)
+                    {
                         (entity as Enemy).Terrain = (host as Enemy).Terrain;
+                        (entity as Enemy).BroughtBy = host as Enemy;
+                    }
                     world.EnterWorld(entity);
-                }));
+                }) { By = host, Shows = shown });
                 cool = Cooldown.Rearm(cool, coolDown.Next(Random), time);
             }
 
@@ -96,4 +86,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

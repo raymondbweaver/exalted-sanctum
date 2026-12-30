@@ -12,13 +12,16 @@ namespace wServer.logic.behaviors
         public static double Ahead(Position from, Entity target, int leadMs)
         {
             double x = target.X, y = target.Y;
-            Position? was = leadMs > 0 ? target.TryGetHistory(StepMs) : null;
-            if (was != null)
-            {
-                x += (target.X - was.Value.X) * leadMs / StepMs;
-                y += (target.Y - was.Value.Y) * leadMs / StepMs;
-            }
+            Lead(target, leadMs, ref x, ref y);
             return Math.Atan2(y - from.Y, x - from.X);
+        }
+
+        public static void Lead(Entity target, double leadMs, ref double x, ref double y)
+        {
+            Position? was = leadMs > 0 ? target.TryGetHistory(StepMs) : null;
+            if (was == null) return;
+            x += (target.X - was.Value.X) * leadMs / StepMs;
+            y += (target.Y - was.Value.Y) * leadMs / StepMs;
         }
 
         public static double Behind(Entity host, Entity target, int agoMs)
@@ -28,4 +31,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

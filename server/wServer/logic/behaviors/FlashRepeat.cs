@@ -30,17 +30,11 @@ namespace wServer.logic.behaviors
             int cool = (int) state - time.thisTickTimes;
             if (cool <= 0)
             {
-                host.Owner.BroadcastPacket(new ShowEffectPacket
-                {
-                    EffectType = EffectType.Flashing,
-                    PosA = new Position {X = flashPeriod, Y = flashRepeats},
-                    TargetId = host.Id,
-                    Color = new ARGB(0xff000000 | color)
-                }, null);
+                Fx.Flash(host, flashPeriod, flashRepeats, 0xff000000 | color);
                 cool += every;
             }
             state = cool;
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

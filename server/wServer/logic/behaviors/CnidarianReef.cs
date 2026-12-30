@@ -50,10 +50,7 @@ namespace wServer.logic.behaviors
 
         internal static void FlashOff(Entity host)
         {
-            host.Owner?.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Flashing, PosA = new Position { X = 0, Y = 0 }, TargetId = host.Id, Color = new ARGB(0)
-            }, null);
+            Fx.Flash(host, 0, 0, 0);
         }
     }
 
@@ -164,11 +161,7 @@ namespace wServer.logic.behaviors
             World w = host.Owner;
             if (w == null) return;
             var at = new Position { X = host.X, Y = host.Y };
-            w.BroadcastPacket(new AOEPacket
-            {
-                Position = at, Radius = 3.25f, Damage = 150, Effects = 0, EffectDuration = 0, OriginType = host.ObjectType, Color = 0xFF478A
-            }, null);
-            w.FoesAOE(at, 3.25f, p => p.Damage(150, host as Character, false));
+            Fx.Blast(w, at, 3.25f, 150, host, host.ObjectType, colour: 0xFF478A);
         }
     }
 
@@ -237,8 +230,8 @@ namespace wServer.logic.behaviors
             if (cool <= 0)
             {
                 var c = Reef.Centre(host);
-                double a = Math.Atan2(c.Y - host.Y, c.X - host.X) * 180 / Math.PI;
-                LibraryShots.Fire(host, id, host.X, host.Y, a, time, count, gap);
+                double a = Shots.Angle(host, c);
+                Shots.Fan(host, time, id, a, count, gap);
                 cool += coolDown;
             }
             state = cool;
@@ -282,17 +275,13 @@ namespace wServer.logic.behaviors
             {
                 long next = (long)host.StateStorage[NextKey];
                 if (time.tickTimes + 200 >= next && time.tickTimes + 200 - time.thisTickTimes < next)
-                    host.Owner?.BroadcastPacket(new ShowEffectPacket
-                    {
-                        EffectType = EffectType.Flashing, PosA = new Position { X = 1, Y = 1 }, TargetId = host.Id, Color = new ARGB(0xFFFFA172)
-                    }, null);
+                    Fx.Flash(host, 1, 1, 0xFFFFA172);
                 if (time.tickTimes < next) return;
                 host.StateStorage[NextKey] = next + CycleMin + Random.Next(CycleMax - CycleMin + 1);
                 state = b = new Burst { Left = 5, Cool = 0 };
             }
-            b.Cool -= time.thisTickTimes;
-            if (b.Cool > 0) return;
-            NestFire.Aimed(host, time, 3, 1, 0);
+            if (!Cooldown.Elapse(ref b.Cool, time)) return;
+            Shots.Aimed(host, time, 3);
             b.Cool += Gaps[b.Step++ % Gaps.Length];
             if (--b.Left == 0)
             {
@@ -416,9 +405,7 @@ namespace wServer.logic.behaviors
             }
             if (have.Count > 0) return;
             var c = Reef.Centre(host);
-            var l = Entity.Resolve(host.Manager, Reef.Lasers);
-            l.Move(c.X, c.Y);
-            w.EnterWorld(l);
+            Bring.In(w, Reef.Lasers, c.X, c.Y);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
@@ -473,4 +460,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -373,12 +373,12 @@ namespace wServer.logic.behaviors
                     break;
                 case LodAim.Heading: angle = r.Heading + v.Angle; break;
                 case LodAim.Random: angle = v.Angle + v.Turn * Random.Next(Math.Max(1, (int)Math.Round(360 / Math.Max(1, v.Turn)))); break;
-                default: angle = Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI + v.Angle; break;
+                default: angle = Shots.Angle(host, p) + v.Angle; break;
             }
-            LibraryShots.Fire(host, v.Id, host.X, host.Y, angle, time, v.Count, v.Gap, v.Aim == LodAim.Turn);
+            Shots.Fan(host, time, v.Id, angle, v.Count, v.Gap, v.Aim == LodAim.Turn);
             if (v.Also != null)
                 foreach (var o in v.Also)
-                    LibraryShots.Fire(host, v.Id, host.X, host.Y, angle + o, time, v.Count, v.Gap, v.Aim == LodAim.Turn);
+                    Shots.Fan(host, time, v.Id, angle + o, v.Count, v.Gap, v.Aim == LodAim.Turn);
         }
 
         private static void Unvanish(Entity host, Run r)
@@ -428,8 +428,8 @@ namespace wServer.logic.behaviors
             var p = e.GetNearestEntity(RoomReach, null) as Player;
             switch (m.Move)
             {
-                case LodMove.Home: Toward(e, roomX, roomY, step); break;
-                case LodMove.Charge: Toward(e, r.AimX, r.AimY, step); break;
+                case LodMove.Home: Steps.By(e, roomX, roomY, step); break;
+                case LodMove.Charge: Steps.By(e, r.AimX, r.AimY, step); break;
                 case LodMove.Dash:
                 {
                     double x = e.X + r.DashX * step, y = e.Y + r.DashY * step;
@@ -442,12 +442,12 @@ namespace wServer.logic.behaviors
                     e.UpdateCount++;
                     break;
                 }
-                case LodMove.Follow: if (p != null) Toward(e, p.X, p.Y, step); break;
+                case LodMove.Follow: if (p != null) Steps.By(e, p.X, p.Y, step); break;
                 case LodMove.Circle:
                 {
                     if (double.IsNaN(r.OrbitAngle)) r.OrbitAngle = Math.Atan2(e.Y - roomY, e.X - roomX);
                     r.OrbitAngle += Math.Sign(m.Speed) * step / Math.Max(0.5, m.Radius);
-                    Toward(e, roomX + (float)(Math.Cos(r.OrbitAngle) * m.Radius), roomY + (float)(Math.Sin(r.OrbitAngle) * m.Radius),
+                    Steps.By(e, roomX + (float)(Math.Cos(r.OrbitAngle) * m.Radius), roomY + (float)(Math.Sin(r.OrbitAngle) * m.Radius),
                         Math.Max(step * 2, 0.5));
                     break;
                 }
@@ -461,15 +461,6 @@ namespace wServer.logic.behaviors
                     break;
                 }
             }
-        }
-
-        internal static void Toward(Entity e, float x, float y, double step)
-        {
-            double dx = x - e.X, dy = y - e.Y, len = Math.Sqrt(dx * dx + dy * dy);
-            if (len < 0.01) return;
-            double k = Math.Min(1, step / len);
-            e.Move(e.X + (float)(dx * k), e.Y + (float)(dy * k));
-            e.UpdateCount++;
         }
     }
 
@@ -512,4 +503,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

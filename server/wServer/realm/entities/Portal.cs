@@ -82,7 +82,7 @@ namespace wServer.realm.entities
 
         public static bool IsExit(ushort type)
         {
-            return type == 0x0703 || type == 0x0704 || type == 0x070d || type == 0x070e || type == 0x0d40 || type == 0x071d;
+            return FolderWorlds.IsExitType(type);
         }
 
         public void MarkOpened(DateTime utc)
@@ -129,4 +129,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

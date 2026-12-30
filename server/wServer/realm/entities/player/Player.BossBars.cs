@@ -17,14 +17,14 @@ namespace wServer.realm.entities
         {
             var near = new List<Enemy>();
             foreach (var kv in Owner.BarBosses)
-                if (this.DistSqr(kv.Value) <= BossBarRange * BossBarRange) near.Add(kv.Value);
+                if (this.DistSqr(kv.Value) <= BossBarRange * BossBarRange && !Withheld(kv.Value)) near.Add(kv.Value);
             IEnumerable<Enemy> shown = near.Count > MaxBossBars ? near.OrderBy(e => this.DistSqr(e)).Take(MaxBossBars) : near;
             return shown.Select(e => e.Id).OrderBy(id => id).ToArray();
         }
 
         private void TellQuest()
         {
-            int quest = questEntity == null ? -1 : questEntity.Id;
+            int quest = questEntity == null || Withheld(questEntity) ? -1 : questEntity.Id;
             int[] bars = BossBars();
             bool first = toldBars == null;
             if (!first && quest == toldQuest && bars.SequenceEqual(toldBars)) return;
@@ -35,4 +35,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

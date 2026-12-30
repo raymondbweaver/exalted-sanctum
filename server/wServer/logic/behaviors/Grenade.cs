@@ -78,26 +78,11 @@ namespace wServer.logic.behaviors
                         double a = Random.NextDouble() * 2 * Math.PI, d = spread * Math.Sqrt(Random.NextDouble());
                         target = new Position { X = target.X + (float)(d * Math.Cos(a)), Y = target.Y + (float)(d * Math.Sin(a)) };
                     }
+                    int shown = 0;
                     if (thrown != null)
-                        host.Owner.BroadcastPacket(new ShowEffectPacket
-                        {
-                            EffectType = EffectType.BeachBall,
-                            Color = new ARGB(thrown.Value),
-                            TargetId = host.Id,
-                            PosA = target,
-                            PosB = new Position { X = host.X, Y = host.Y },
-                            Duration = flightMs / 1000f
-                        }, null);
+                        Fx.ThrowObject(host, target, flightMs / 1000f, thrown.Value);
                     else
-                        host.Owner.BroadcastPacket(new ShowEffectPacket
-                        {
-                            EffectType = EffectType.Throw,
-                            Color = new ARGB(0xffff0000),
-                            TargetId = host.Id,
-                            PosA = target,
-                            PosB = new Position { X = host.X, Y = host.Y },
-                            Duration = flightMs != 1500 ? flightMs / 1000f : 0
-                        }, null);
+                        shown = Fx.Lob(host, target, flightMs, flightMs != 1500 ? flightMs / 1000f : 0, 0xffff0000);
                     host.Owner.Timers.Add(new WorldTimer(flightMs, (world, t) =>
                     {
                         if (host != null && (player != null || fixedAngle != null))
@@ -106,26 +91,11 @@ namespace wServer.logic.behaviors
                             {
                                 var look = SanctuaryBlast.LookOf(world, host.ObjectType);
                                 var pierce = armorPiercing ?? look.Item2;
-                                world.BroadcastPacket(new AOEPacket
-                                {
-                                    Position = target,
-                                    Radius = radius,
-                                    Damage = (ushort)damage,
-                                    EffectDuration = effectMs / 1000f,
-                                    Effects = effectMs > 0 ? effect : (ConditionEffectIndex)0,
-                                    OriginType = host.ObjectType,
-                                    Color = look.Item1,
-                                    ArmorPierce = pierce
-                                }, null);
-                                world.FoesAOE(target, radius, p =>
-                                {
-                                    p.Damage(damage, host as Character, pierce);
-                                    if (effectMs > 0) (p as Entity)?.ApplyConditionEffect(new ConditionEffect { Effect = effect, DurationMS = effectMs });
-                                });
+                                Fx.Blast(world, target, radius, damage, host, host.ObjectType, effectMs > 0 ? effect : ConditionEffectIndex.Nothing, effectMs, look.Item1, pierce);
                             }
                             catch { }
                         }
-                    }));
+                    }) { By = host, Shows = shown });
                 }
                 cool = Cooldown.Rearm(cool, coolDown.Next(Random), time);
             }
@@ -134,4 +104,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

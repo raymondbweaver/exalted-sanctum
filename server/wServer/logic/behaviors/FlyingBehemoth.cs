@@ -78,7 +78,7 @@ namespace wServer.logic.behaviors
                     Entity at = aim == BehemothAim.Player ? host.GetNearestEntity(radius, null) : host.GetNearestEntity(40, target);
                     if (at == null) return;
                     double extra = aim == BehemothAim.Toward ? turned : 0;
-                    along = p => Math.Atan2(at.Y - p.Y, at.X - p.X) * 180 / Math.PI + extra;
+                    along = p => Shots.Angle(p, at) + extra;
                     break;
                 }
             }
@@ -144,7 +144,7 @@ namespace wServer.logic.behaviors
             s.Cool = Cooldown.Rearm(s.Cool, coolDownMs, time);
             Entity at = host.GetNearestEntity(radius, null);
             if (at == null || host.HasConditionEffect(ConditionEffects.Stunned)) return;
-            s.Angle = Math.Atan2(at.Y - host.Y, at.X - host.X) * 180 / Math.PI;
+            s.Angle = Shots.Angle(host, at);
             double a = s.Angle;
             ShootVolleys.Fire(host, time, p => a * Math.PI / 180, warnId, 1, 0);
             if (delayMs <= 0) Thorns(host, time, a);
@@ -342,22 +342,8 @@ namespace wServer.logic.behaviors
             double a = Random.NextDouble() * Math.PI * 2, d = distances[Random.Next(distances.Length)];
             var at = new Position { X = host.X + (float)(d * Math.Cos(a)), Y = host.Y + (float)(d * Math.Sin(a)) };
             int flight = Random.Next(minFlightMs, maxFlightMs + 1);
-            var look = Tuple.Create(color, true);
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Throw,
-                Color = new ARGB(0xff000000 | (uint)color),
-                TargetId = host.Id,
-                PosA = at,
-                PosB = new Position { X = host.X, Y = host.Y },
-                Duration = flight / 1000f
-            }, null);
-            host.Owner.Timers.Add(new WorldTimer(flight, (w, t) =>
-            {
-                if (w == null || w.Players == null) return;
-                SanctuaryBlast.Burst(w, at, radius, damage, effect, effectMs, host, 0, look);
-            }));
+            Fx.Bomb(host, at, flight, 0xff000000 | (uint)color, radius, damage, effect, effectMs, color, true);
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

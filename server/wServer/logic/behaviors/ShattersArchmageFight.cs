@@ -109,7 +109,7 @@ namespace wServer.logic.behaviors
             for (int i = 0, n = 0; i < 4; i++)
             {
                 if (i == left) continue;
-                f.Gen[n] = (Enemy) LibraryShots.Spawn(s.Host, Generators[i], f.X + spots[i][0], f.Y + spots[i][1]);
+                f.Gen[n] = (Enemy) Bring.By(s.Host, Generators[i], f.X + spots[i][0], f.Y + spots[i][1]);
                 f.Gen[n++].ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
             }
             s.Say("Eheh…heh…eheheheheh! Oh, it must have taken you quite some power to bring me back here!");
@@ -138,7 +138,6 @@ namespace wServer.logic.behaviors
         private static void Floor(Fight f) { f.S.Host.HpFloor = Math.Max(1, (int) (f.S.Host.MaxHP * Gates[f.Stage])); }
         private static bool AtGate(Fight f) { return f.S.Host.HP <= f.S.Host.HpFloor; }
         private static int Majority(Fight f) { return f.Fire.Count(x => x) >= 2 ? 0 : 1; }
-        private static void Name(Fight f, string name) { f.S.Host.StateStorage[AttackKey] = name; }
 
         private static readonly string[] ChargeLines =
         {
@@ -158,13 +157,13 @@ namespace wServer.logic.behaviors
         private static IEnumerable<int> Charge(Fight f)
         {
             f.Shield = true;
-            Name(f, "charge");
+            f.S.Now(AttackKey, "charge");
             for (int i = 0; i < 3; i++)
             {
                 if (!f.Sealed[i]) f.Fire[i] = f.S.Random.Next(2) == 0;
-                if (f.Gen[i]?.Owner != null) LibraryShots.Flash(f.Gen[i], 0.5f, 6, f.Fire[i] ? Orange : Blue);
+                if (f.Gen[i]?.Owner != null) Fx.Flash(f.Gen[i], 0.5f, 6, f.Fire[i] ? Orange : Blue);
             }
-            LibraryShots.Flash(f.S.Host, 0.5f, 6, Majority(f) == 0 ? Orange : Blue);
+            Fx.Flash(f.S.Host, 0.5f, 6, Majority(f) == 0 ? Orange : Blue);
             f.S.Say(ChargeLines[f.S.Random.Next(ChargeLines.Length)]);
             yield return ChargeMs;
         }
@@ -184,7 +183,7 @@ namespace wServer.logic.behaviors
             var s = f.S;
             f.Element = name[0] == 'f' ? 0 : 1;
             f.Nuke = name[1] == 'n';
-            Name(f, name);
+            f.S.Now(AttackKey, name);
             s.Say(Lines[name]);
             var up = new List<Bird>();
             if (f.Stage >= 1) up.Add(Summon(f, f.Element));
@@ -215,7 +214,7 @@ namespace wServer.logic.behaviors
         private static IEnumerable<int> Stagger(Fight f, List<Bird> up)
         {
             var s = f.S;
-            Name(f, "stagger");
+            f.S.Now(AttackKey, "stagger");
             s.Say("…");
             yield return GraceMs;
             for (int i = 0; i < up.Count; i++)
@@ -249,7 +248,7 @@ namespace wServer.logic.behaviors
         {
             var s = f.S;
             f.Shield = true;
-            Name(f, "generators");
+            f.S.Now(AttackKey, "generators");
             foreach (var line in GeneratorLines[f.Stage]) s.Say(line);
             s.Tint(45, 0, 1);
             for (int i = 0; i < 2; i++)
@@ -303,7 +302,7 @@ namespace wServer.logic.behaviors
             var s = f.S;
             f.Shield = true;
             s.Host.HpFloor = 0;
-            Name(f, "birds");
+            f.S.Now(AttackKey, "birds");
             s.Say("I leave the rest to you, my undying hosts. Time is short!");
             s.Host.HP = Math.Max(s.Host.HP, s.Host.MaxHP / 5);
             s.Host.UpdateCount++;
@@ -330,7 +329,7 @@ namespace wServer.logic.behaviors
             var s = f.S;
             s.Host.HpFloor = 0;
             f.Stage = 3;
-            Name(f, element == 0 ? "finalefire" : "finaleice");
+            f.S.Now(AttackKey, element == 0 ? "finalefire" : "finaleice");
             s.Say("That’s IT! You brought this fate upon yourselves!");
             f.Shield = true;
             if (element == 0) FireFinale(f); else IceFinale(f);
@@ -347,7 +346,7 @@ namespace wServer.logic.behaviors
             var b = f.Birds[element];
             Dismiss(b);
             b.Angle = f.S.Random.Next(360);
-            b.E = (Enemy) LibraryShots.Spawn(f.S.Host, Birds[element], f.X + 8 * Math.Cos(Rad(b.Angle)), f.Y + 8 * Math.Sin(Rad(b.Angle)));
+            b.E = (Enemy) Bring.By(f.S.Host, Birds[element], f.X + 8 * Math.Cos(Rad(b.Angle)), f.Y + 8 * Math.Sin(Rad(b.Angle)));
             if (b.Saved > 1) b.E.HP = Math.Min(b.Saved, b.E.MaxHP);
             b.E.HpFloor = 1;
             b.Vulnerable = true;
@@ -425,4 +424,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

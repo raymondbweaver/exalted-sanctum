@@ -115,7 +115,7 @@ namespace wServer.realm.commands
             }
             Item item;
             if (!data.IdToObjectType.TryGetValue(name, out type) || !data.Items.TryGetValue(type, out item))
-                item = data.Items.Values.FirstOrDefault(i => string.Equals(i.DisplayId, name, StringComparison.OrdinalIgnoreCase));
+                item = data.Items.Values.FirstOrDefault(i => !i.Sealed && string.Equals(i.DisplayId, name, StringComparison.OrdinalIgnoreCase));
             if (name.Length == 0 || item == null)
             {
                 player.SendHelp("Usage: /enchanted <item> [Uncommon|Rare|Legendary|Divine|0-4]");
@@ -149,4 +149,4 @@ namespace wServer.realm.commands
 
 }
 #endif
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

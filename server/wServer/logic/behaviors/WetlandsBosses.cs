@@ -48,20 +48,6 @@ namespace wServer.logic.behaviors
             return Math.Atan2(ty - fy, tx - fx) * 180 / Math.PI;
         }
 
-        internal static Entity Make(World w, string name, double x, double y)
-        {
-            Entity e = Entity.Resolve(w.Manager, name);
-            if (e == null) return null;
-            e.Move((float)x, (float)y);
-            w.EnterWorld(e);
-            return e;
-        }
-
-        internal static void Leave(Entity e)
-        {
-            if (e != null && e.Owner != null) e.Owner.LeaveWorld(e);
-        }
-
         internal static void Log(string text)
         {
         }
@@ -208,8 +194,7 @@ namespace wServer.logic.behaviors
 
         internal static Fight Of(Entity host)
         {
-            object st;
-            return host.StateStorage.TryGetValue(Key, out st) ? st as Fight : null;
+            return Foe.Held<Fight>(host, Key);
         }
 
         protected internal override void Resolve(State parent)
@@ -410,7 +395,7 @@ namespace wServer.logic.behaviors
                 for (int i = 0; i < 4; i++)
                 {
                     double a = (-90 + 90 * i) * Math.PI / 180;
-                    var g = WetlandsShots.Make(host.Owner, Guard, f.CX + Math.Cos(a) * GuardRadius, f.CY + Math.Sin(a) * GuardRadius);
+                    var g = Bring.In(host.Owner, Guard, f.CX + Math.Cos(a) * GuardRadius, f.CY + Math.Sin(a) * GuardRadius);
                     if (g == null) continue;
                     g.Size = 60;
                     f.Guards.Add(g);
@@ -518,10 +503,10 @@ namespace wServer.logic.behaviors
                 {
                     string kind;
                     if (!RegrowthKinds.TryGetValue(Regrowth[dy + 17][dx + 17], out kind)) continue;
-                    WetlandsShots.Make(w, kind, bx + dx + 0.5, by + dy + 0.5);
+                    Bring.In(w, kind, bx + dx + 0.5, by + dy + 0.5);
                 }
             var guards = f.Guards.ToList();
-            w.Timers.Add(new WorldTimer(1000, (ww, t) => { foreach (var g in guards) WetlandsShots.Leave(g); }));
+            w.Timers.Add(new WorldTimer(1000, (ww, t) => { foreach (var g in guards) Foe.Leave(g); }));
             WetlandsShots.Log("Heart dead: floor dried, regrowth placed");
         }
 
@@ -556,8 +541,7 @@ namespace wServer.logic.behaviors
 
         internal static Fight Of(Entity host)
         {
-            object st;
-            return host.StateStorage.TryGetValue(Key, out st) ? st as Fight : null;
+            return Foe.Held<Fight>(host, Key);
         }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
@@ -610,7 +594,7 @@ namespace wServer.logic.behaviors
                 for (int i = 0; i < 4; i++)
                 {
                     double a = 90 * i * Math.PI / 180;
-                    var b = WetlandsShots.Make(host.Owner, Attacker, f.CX + Math.Cos(a) * AttackerOut, f.CY + Math.Sin(a) * AttackerOut);
+                    var b = Bring.In(host.Owner, Attacker, f.CX + Math.Cos(a) * AttackerOut, f.CY + Math.Sin(a) * AttackerOut);
                     if (b != null) f.Attackers.Add(b);
                 }
             });
@@ -704,7 +688,7 @@ namespace wServer.logic.behaviors
             host.ForceConditionEffect(ConditionEffectIndex.Invincible, true);
             f.Clock.At(1000, () =>
             {
-                foreach (var b in f.Attackers) WetlandsShots.Leave(b);
+                foreach (var b in f.Attackers) Foe.Leave(b);
                 e.HP = (int)(e.MaxHP * HelplessShare);
                 e.UpdateCount++;
                 host.ForceConditionEffect(ConditionEffectIndex.Invincible, false);
@@ -719,4 +703,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

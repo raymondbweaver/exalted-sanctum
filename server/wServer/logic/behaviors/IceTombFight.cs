@@ -153,7 +153,7 @@ namespace wServer.logic.behaviors
                 f.Engaged = true;
                 IceTomb.Log(f.Name + " engaged at " + me.HP + "/" + me.MaxHP);
             }
-            double share = NestFire.Share(host) * 100;
+            double share = Foe.Share(host) * 100;
             while (f.Phase + 1 < f.Phases.Count && share < f.Phases[f.Phase + 1].Line)
                 Enter(host, f, f.Phase + 1);
 
@@ -201,13 +201,13 @@ namespace wServer.logic.behaviors
             if (ph.Artifacts)
                 for (int i = 1; i <= 3; i++)
                     Make(host, f, f.Artifact + " " + i);
-            IceTomb.Log(f.Name + " phase " + phase + " at " + (NestFire.Share(host) * 100).ToString("0.0") + "%"
+            IceTomb.Log(f.Name + " phase " + phase + " at " + (Foe.Share(host) * 100).ToString("0.0") + "%"
                 + (ph.Artifacts ? " with artifacts" : ""));
         }
 
         private static void Make(Entity host, Fight f, string name)
         {
-            NestFire.Make(host.Owner, name, host.X, host.Y);
+            Bring.In(host.Owner, name, host.X, host.Y);
             f.Helpers++;
         }
 
@@ -217,9 +217,9 @@ namespace wServer.logic.behaviors
             {
                 var v = ph.Volleys[f.NextVolley++];
                 if (v.ms < from) continue;
-                double aim = v.aimed ? TdFire.Aim(host, AimRange) : double.NaN;
-                if (double.IsNaN(aim)) TdFire.First(host, time, v.id, v.first, v.count, v.gap);
-                else LibraryShots.Fire(host, v.id, host.X, host.Y, aim, time, v.count, v.gap);
+                double aim = v.aimed ? Shots.Aim(host, AimRange) : double.NaN;
+                if (double.IsNaN(aim)) Shots.First(host, time, v.id, v.first, v.count, v.gap);
+                else Shots.Fan(host, time, v.id, aim, v.count, v.gap);
                 f.Volleys++;
                 if (f.Fired.Count < 400) f.Fired.Add(v.id + "x" + v.count);
             }
@@ -244,8 +244,8 @@ namespace wServer.logic.behaviors
                     if (w.effect == ConditionEffectIndex.Armored) arm = true;
                     else inv = true;
                 }
-            if (inv != f.Invulnerable) NestFire.On(host, ConditionEffectIndex.Invulnerable, f.Invulnerable = inv);
-            if (arm != f.Armored) NestFire.On(host, ConditionEffectIndex.Armored, f.Armored = arm);
+            if (inv != f.Invulnerable) host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, f.Invulnerable = inv);
+            if (arm != f.Armored) host.ForceConditionEffect(ConditionEffectIndex.Armored, f.Armored = arm);
         }
 
         private static void Walk(Entity host, Fight f, IceTombScript.Phase ph, RealmTime time)
@@ -262,7 +262,7 @@ namespace wServer.logic.behaviors
             double pathSpeed = b.ms > a.ms ? Math.Sqrt((b.dx - a.dx) * (b.dx - a.dx) + (b.dy - a.dy) * (b.dy - a.dy)) * 1000 / (b.ms - a.ms) : 0;
             if (pathSpeed > DashOver)
             {
-                NestFire.Toward(host, time, f.AnchorX + px, f.AnchorY + py, PathSpeed);
+                Steps.Toward(host, time, f.AnchorX + px, f.AnchorY + py, PathSpeed);
                 return;
             }
             Circle(host, f, Math.Max(MinRadius, Math.Min(MaxRadius, Math.Sqrt(px * px + py * py))), time);
@@ -302,4 +302,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -31,9 +31,7 @@ namespace wServer.logic
                 for (int i = have; i < count; i++)
                 {
                     double a = Random.NextDouble() * 2 * Math.PI, r = minR + Random.NextDouble() * (maxR - minR);
-                    Entity e = Entity.Resolve(host.Manager, kind);
-                    e.Move((float) (host.X + r * Math.Cos(a)), (float) (host.Y + r * Math.Sin(a)));
-                    host.Owner.EnterWorld(e);
+                    Bring.By(host, kind, host.X + r * Math.Cos(a), host.Y + r * Math.Sin(a));
                 }
             }
 
@@ -76,13 +74,11 @@ namespace wServer.logic
                 b.Left += period;
                 if (b.Left <= 0) b.Left = period;
                 if (b.Live.Count >= count || (total > 0 && b.Made >= total)) return;
-                Entity c = Entity.Resolve(host.Manager, child);
-                c.Move(host.X, host.Y);
-                host.Owner.EnterWorld(c);
+                Entity c = Bring.By(host, child, host.X, host.Y);
                 b.Live.Add(c);
                 b.Made++;
             }
         }
     }
 }
-// Last modified by raymond at 7:11 PM EST December 10th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

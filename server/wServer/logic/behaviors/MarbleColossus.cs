@@ -66,9 +66,7 @@ namespace wServer.logic.behaviors
                     w.Map[t[0], t[1]] = under;
                 }
                 if (t[2] != batch || w.Map[t[0], t[1]].ObjType != 0) continue;
-                Entity wall = Entity.Resolve(w.Manager, "LH Main Wall");
-                wall.Move(t[0] + .5f, t[1] + .5f);
-                w.EnterWorld(wall);
+                Entity wall = Bring.In(w, "LH Main Wall", t[0] + .5f, t[1] + .5f);
                 walls.Add(wall);
             }
         }
@@ -103,10 +101,6 @@ namespace wServer.logic.behaviors
 
         public static void Say(Entity host, string text) { ThessalFight.Say(host, text, 5); }
 
-        public static void On(Entity host, ConditionEffectIndex effect, bool on) { ThessalFight.On(host, effect, on); }
-
-        public static void Flash(Entity host, float period, float cycles, uint colour) { LibraryShots.Flash(host, period, cycles, colour); }
-
         public static void FireFrom(Entity host, RealmTime time, int id, double x, double y, double startDeg, int count, double gapDeg)
         {
             if (host.Owner == null) return;
@@ -123,18 +117,9 @@ namespace wServer.logic.behaviors
         {
             Entity p = host.GetNearestEntity(Range, null);
             if (p == null) return false;
-            double a = Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI + offsetDeg;
+            double a = Shots.Angle(host, p) + offsetDeg;
             Fire(host, time, id, a - gapDeg * (count - 1) / 2, count, gapDeg);
             return true;
-        }
-
-        public static bool MoveTo(Entity host, double x, double y, double speed, int dt)
-        {
-            double dx = x - host.X, dy = y - host.Y, d = Math.Sqrt(dx * dx + dy * dy), step = speed * dt / 1000.0;
-            if (d <= step || d < 0.01) { host.Move((float) x, (float) y); host.UpdateCount++; return true; }
-            host.Move((float) (host.X + dx / d * step), (float) (host.Y + dy / d * step));
-            host.UpdateCount++;
-            return false;
         }
 
         public static void Orbit(Entity host, double cx, double cy, double radius, double degPerSec, double radial, int dt)
@@ -146,11 +131,6 @@ namespace wServer.logic.behaviors
             a += degPerSec * Math.PI / 180 * dt / 1000.0;
             host.Move((float) (cx + Math.Cos(a) * r), (float) (cy + Math.Sin(a) * r));
             host.UpdateCount++;
-        }
-
-        public static void Sound(Entity host, int id)
-        {
-            host.Owner?.BroadcastPacket(new PlaySoundPacket { OwnerId = host.Id, SoundId = (byte) id }, null);
         }
 
         public static void SetHpShare(Entity host, double share)
@@ -214,7 +194,7 @@ namespace wServer.logic.behaviors
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            Marble.On(host, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
             state = new Fight();
         }
 
@@ -273,13 +253,13 @@ namespace wServer.logic.behaviors
             f.Clocks.Clear();
             if (p == Phase.One)
             {
-                f.Clocks.Add(new Every(2230, 0, n => Marble.On(host, ConditionEffectIndex.Invulnerable, false)));
+                f.Clocks.Add(new Every(2230, 0, n => Foe.Condition(host, ConditionEffectIndex.Invulnerable, false)));
                 f.GapPos = 0; f.GapStep = 1;
                 f.Clocks.Add(new Every(830, 401, n => Wave(host, f, f.Time, Sweep(f))));
                 return;
             }
-            f.Clocks.Add(new Every(200, 0, n => Marble.On(host, ConditionEffectIndex.Invulnerable, true)));
-            f.Clocks.Add(new Every(2200, 0, n => Marble.On(host, ConditionEffectIndex.Invulnerable, false)));
+            f.Clocks.Add(new Every(200, 0, n => Foe.Condition(host, ConditionEffectIndex.Invulnerable, true)));
+            f.Clocks.Add(new Every(2200, 0, n => Foe.Condition(host, ConditionEffectIndex.Invulnerable, false)));
             f.Clocks.Add(new Every(p == Phase.Two ? 1410 : 1400, p == Phase.Two ? 1005 : 1810,
                 n => Wave(host, f, f.Time, Lines[f.Random.Next(Lines.Length)])));
             if (p == Phase.Three) f.Clocks.Add(new Every(0, 3020, n => Corners(host, f, f.Time)));
@@ -409,7 +389,7 @@ namespace wServer.logic.behaviors
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            Marble.On(host, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
             var room = new ColossusRoom { Boss = host, Cx = host.X, Cy = host.Y };
             Marble.SetRoom(host.Owner, room);
             state = new Fight { Room = room };
@@ -458,7 +438,7 @@ namespace wServer.logic.behaviors
             f.LaserB = Marble.Spawn(host, Marble.LaserB, host.X, host.Y);
             f.Clocks.Clear();
             f.Clocks.Add(new Every(1610, 1610, n => host.SetPresentationStyle(n < 3 ? "SetAlt" + (n + 2) : "", f.Time), 1610 * 4));
-            f.Clocks.Add(new Every(6230, 3610, n => Marble.Flash(host, 0.6f, 20, 0xFFFFFF), 9840));
+            f.Clocks.Add(new Every(6230, 3610, n => Fx.Flash(host, 0.6f, 20, 0xFFFFFF), 9840));
             f.Clocks.Add(new Every(10060, 3000, n => { Marble.Seal(host.Owner, n + 1); f.Room.Sealed = n + 1; }, 16060));
             f.Clocks.Add(new Every(16060, 0, n => Go(host, f, P.Bulwark, f.Time)));
         }
@@ -472,9 +452,9 @@ namespace wServer.logic.behaviors
             f.Clocks.Clear();
             f.Move = Move.Stay;
             if (Lines[(int) p] != null && p != P.End) Marble.Say(host, Lines[(int) p]);
-            if (CorePhases.Contains(p)) Marble.Flash(host, p == P.Core4 ? 0.6f : 0.8f, p == P.Core1 ? 10000 : 1000, 0x0000FF);
-            else if (CorePhases.Contains(from)) Marble.Flash(host, 0, 0, 0x0000FF);
-            if (p == P.Bulwark) Marble.Flash(host, 0, 0, 0xFFFFFF);
+            if (CorePhases.Contains(p)) Fx.Flash(host, p == P.Core4 ? 0.6f : 0.8f, p == P.Core1 ? 10000 : 1000, 0x0000FF);
+            else if (CorePhases.Contains(from)) Fx.Flash(host, 0, 0, 0x0000FF);
+            if (p == P.Bulwark) Fx.Flash(host, 0, 0, 0xFFFFFF);
 
             bool armoured = Armoured.Contains(p);
             if (p == P.End) { End(host, f, time); return; }
@@ -482,8 +462,8 @@ namespace wServer.logic.behaviors
             {
                 Later(f, 200, () =>
                 {
-                    Marble.On(host, ConditionEffectIndex.Invulnerable, true);
-                    Marble.On(host, ConditionEffectIndex.Armored, false);
+                    Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
+                    Foe.Condition(host, ConditionEffectIndex.Armored, false);
                     if (p == P.Cannot) Marble.SetHpShare(host, 0.10);
                 });
             }
@@ -493,11 +473,11 @@ namespace wServer.logic.behaviors
                 bool hasShare = SetTo.TryGetValue(p, out share);
                 Later(f, 200, () =>
                 {
-                    Marble.On(host, ConditionEffectIndex.Invulnerable, true);
-                    Marble.On(host, ConditionEffectIndex.Armored, armoured);
+                    Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
+                    Foe.Condition(host, ConditionEffectIndex.Armored, armoured);
                     if (hasShare) Marble.SetHpShare(host, share);
                 });
-                Later(f, p == P.Bulwark ? 1600 : 2200, () => Marble.On(host, ConditionEffectIndex.Invulnerable, false));
+                Later(f, p == P.Bulwark ? 1600 : 2200, () => Foe.Condition(host, ConditionEffectIndex.Invulnerable, false));
             }
             Attacks(host, f, p, time);
         }
@@ -652,8 +632,8 @@ namespace wServer.logic.behaviors
                     break;
                 case P.Rage:
                     room.Mode = PillarMode.Gold; room.ModeChangedAt = -1;
-                    Later(f, 200, () => { host.SetPresentationStyle("", f.Time); Marble.On(host, ConditionEffectIndex.Armored, true); });
-                    Later(f, 2200, () => Marble.On(host, ConditionEffectIndex.Invulnerable, false));
+                    Later(f, 200, () => { host.SetPresentationStyle("", f.Time); Foe.Condition(host, ConditionEffectIndex.Armored, true); });
+                    Later(f, 2200, () => Foe.Condition(host, ConditionEffectIndex.Invulnerable, false));
                     f.Started = false;
                     Later(f, 1210, () => NewAttack(host, f, RageAttack.Streams));
                     break;
@@ -667,11 +647,11 @@ namespace wServer.logic.behaviors
             f.Voided++;
             f.RageMark -= 0.2;
             host.SetPresentationStyle("SetAlt" + (4 + f.Voided), time);
-            Marble.On(host, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
             if (f.Voided == 2) { f.Room.Mode = PillarMode.Void; f.Room.ModeChangedAt = f.Room.Clock; }
             f.Clocks.RemoveAll(c => c.Period > 0);
             f.Started = false;
-            Later(f, f.Ms + 2000, () => Marble.On(host, ConditionEffectIndex.Invulnerable, false));
+            Later(f, f.Ms + 2000, () => Foe.Condition(host, ConditionEffectIndex.Invulnerable, false));
             Later(f, f.Ms + 1000, () => NewAttack(host, f, AllAttacks[f.Room.Random.Next(4)]));
         }
 
@@ -680,7 +660,7 @@ namespace wServer.logic.behaviors
             f.Clocks.RemoveAll(c => c.Period > 0);
             f.AttackMs = 0;
             f.Started = true;
-            Marble.On(host, ConditionEffectIndex.Armored, a == RageAttack.Streams);
+            Foe.Condition(host, ConditionEffectIndex.Armored, a == RageAttack.Streams);
             var c = f.Clocks;
             int now = f.Ms;
             switch (a)
@@ -758,7 +738,7 @@ namespace wServer.logic.behaviors
             if (count == 2)
             {
                 Entity p = host.GetNearestEntity(Marble.Range, null);
-                double a = p != null ? Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI : 0;
+                double a = p != null ? Shots.Angle(host, p) : 0;
                 Marble.Spawn(host, "LH Colossus Rock 8", host.X, host.Y, new PopOrder(a - 15, 8, 600, 5));
                 Marble.Spawn(host, "LH Colossus Rock 9", host.X, host.Y, new PopOrder(a + 15, 8, 600, 5));
                 return;
@@ -814,16 +794,17 @@ namespace wServer.logic.behaviors
             switch (f.Move)
             {
                 case Move.Centre:
-                    Marble.MoveTo(host, room.Cx, room.Cy, 7, dt);
+                    Steps.To(host, room.Cx, room.Cy, 7, dt);
                     break;
                 case Move.Chase:
                 case Move.Dash:
                     Entity p = host.GetNearestEntity(Marble.Range, null);
-                    if (p != null && p.Dist(host) > 1) Marble.MoveTo(host, p.X, p.Y, f.MoveSpeed, dt);
+                    if (p != null && p.Dist(host) > 1) Steps.To(host, p.X, p.Y, f.MoveSpeed, dt);
                     break;
                 case Move.Circle:
                     double r = Math.Sqrt((host.X - room.Cx) * (host.X - room.Cx) + (host.Y - room.Cy) * (host.Y - room.Cy));
-                    if (r < 5.9) Marble.MoveTo(host, room.Cx + 6 * Math.Cos(f.CircleAngle * Math.PI / 180), room.Cy + 6 * Math.Sin(f.CircleAngle * Math.PI / 180), f.MoveSpeed, dt);
+                    if (r < 5.9) Steps.To(host, room.Cx + 6 * Math.Cos(f.CircleAngle * Math.PI / 180),
+                        room.Cy + 6 * Math.Sin(f.CircleAngle * Math.PI / 180), f.MoveSpeed, dt);
                     else
                     {
                         f.CircleAngle = Math.Atan2(host.Y - room.Cy, host.X - room.Cx) * 180 / Math.PI;
@@ -831,7 +812,7 @@ namespace wServer.logic.behaviors
                     }
                     break;
                 case Move.Wander:
-                    if (Marble.MoveTo(host, f.WanderX, f.WanderY, f.MoveSpeed, dt) || f.WanderX == 0)
+                    if (Steps.To(host, f.WanderX, f.WanderY, f.MoveSpeed, dt) || f.WanderX == 0)
                     {
                         double a = room.Random.NextDouble() * Math.PI * 2, d = 3 + room.Random.NextDouble() * 6;
                         f.WanderX = room.Cx + Math.Cos(a) * d; f.WanderY = room.Cy + Math.Sin(a) * d;
@@ -844,8 +825,9 @@ namespace wServer.logic.behaviors
         {
             Marble.SetHpShare(host, 0.10);
             f.Move = Move.Centre;
-            Marble.Flash(host, 0.6f, 1000, 0x450D99);
-            Later(f, 200, () => { Marble.On(host, ConditionEffectIndex.Invulnerable, true); Marble.On(host, ConditionEffectIndex.Armored, false); });
+            Fx.Flash(host, 0.6f, 1000, 0x450D99);
+            Later(f, 200, () => { Foe.Condition(host, ConditionEffectIndex.Invulnerable, true); Foe.Condition(host, ConditionEffectIndex.Armored,
+                false); });
             Later(f, 2010, () => Marble.Say(host, Lines[(int) P.End]));
             Later(f, 2210, () => Rift(host, f, 0));
             Later(f, 5210, () => Rift(host, f, 1));
@@ -937,7 +919,7 @@ namespace wServer.logic.behaviors
             var s = new S { Colour = o != null ? o.Colour : 0, Mode = o != null && o.Room != null ? o.Room.Mode : PillarMode.Fixed };
             if (o != null && o.Room != null) s.Seen = o.Room.ModeChangedAt;
             host.SetPresentationStyle(Marble.StyleOf(s.Colour), time);
-            Marble.On(host, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
             s.Armoured = s.Mode >= PillarMode.Strong;
             s.Wait = s.Armoured ? 1400 : 1000;
             s.Block = Block.Ring8;
@@ -953,8 +935,8 @@ namespace wServer.logic.behaviors
             s.Ms += dt;
             if (room != null && room.Dead) { host.Owner.LeaveWorld(host); return; }
             if (s.Ms >= 30000) { host.Owner.LeaveWorld(host); return; }
-            if (s.Armoured && s.Ms - dt < 1200 && s.Ms >= 1200) Marble.On(host, ConditionEffectIndex.Armored, true);
-            if (s.Ms - dt < 3200 && s.Ms >= 3200) Marble.On(host, ConditionEffectIndex.Invulnerable, false);
+            if (s.Armoured && s.Ms - dt < 1200 && s.Ms >= 1200) Foe.Condition(host, ConditionEffectIndex.Armored, true);
+            if (s.Ms - dt < 3200 && s.Ms >= 3200) Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
 
             if (room != null && room.ModeChangedAt != s.Seen && room.ModeChangedAt >= 0)
             {
@@ -963,7 +945,7 @@ namespace wServer.logic.behaviors
                 if (next == PillarMode.Void) { s.Colour = 9; host.SetPresentationStyle("SetAlt9", time); s.Mode = next; s.Wait = 1200; s.N = 0; s.BlockMs = 0; }
                 else
                 {
-                    Marble.Flash(host, 1.0f, 3, 0xFFFFFF);
+                    Fx.Flash(host, 1.0f, 3, 0xFFFFFF);
                     s.Paused = next == PillarMode.Strong ? 3420 : 3030;
                     s.Mode = next;
                 }
@@ -972,7 +954,7 @@ namespace wServer.logic.behaviors
             {
                 if ((s.Paused -= dt) > 0) return;
                 s.Paused = -1;
-                if (s.Mode == PillarMode.Strong && !s.Armoured) { s.Armoured = true; Marble.On(host, ConditionEffectIndex.Armored, true); }
+                if (s.Mode == PillarMode.Strong && !s.Armoured) { s.Armoured = true; Foe.Condition(host, ConditionEffectIndex.Armored, true); }
                 s.Wait = 0; s.N = 0; s.BlockMs = 0; s.Block = Block.Ring8;
             }
             s.Wait -= dt;
@@ -1053,11 +1035,11 @@ namespace wServer.logic.behaviors
             if (s.Ms >= 3800 || p != null && p.Dist(host) <= 1.5)
             {
                 s.Crack = 0;
-                Marble.Sound(host, 0);
-                Marble.Flash(host, 0.2f, 3, 0xFF0000);
+                Fx.Sound(host, 0);
+                Fx.Flash(host, 0.2f, 3, 0xFF0000);
                 return;
             }
-            if (p != null) Marble.MoveTo(host, p.X, p.Y, o.ChaseSpeed, dt);
+            if (p != null) Steps.To(host, p.X, p.Y, o.ChaseSpeed, dt);
         }
     }
 
@@ -1099,10 +1081,10 @@ namespace wServer.logic.behaviors
                 if (s.Burst >= 600) { Marble.Fire(host, time, s.Colour, 0, 8, 45); host.Owner.LeaveWorld(host); }
                 return;
             }
-            if (o.Burst) { s.Burst = 0; Marble.Flash(host, 0.2f, 3, 0xFF0000); return; }
+            if (o.Burst) { s.Burst = 0; Fx.Flash(host, 0.2f, 3, 0xFF0000); return; }
             if (o.OnBoss && room != null && room.Boss != null) Marble.Orbit(host, room.Boss.X, room.Boss.Y, o.Radius, o.Speed, 4, dt);
             else if (o.Radius > 0) Marble.Orbit(host, o.Cx, o.Cy, o.Radius, o.Speed, 4, dt);
-            else Marble.MoveTo(host, o.Cx, o.Cy, 4, dt);
+            else Steps.To(host, o.Cx, o.Cy, 4, dt);
             s.BlockMs += dt;
             if ((s.Wait -= dt) > 0) return;
             s.Wait += 200;
@@ -1140,4 +1122,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

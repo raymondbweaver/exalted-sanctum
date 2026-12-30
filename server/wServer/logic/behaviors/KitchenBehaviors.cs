@@ -41,20 +41,10 @@ namespace wServer.logic.behaviors
                 {
                     if (w != world || host.Owner != world) return;
                     ushort type = data.IdToObjectType[th.Child];
-                    w.BroadcastPacket(new ShowEffectPacket
-                    {
-                        EffectType = EffectType.BeachBall,
-                        Color = new ARGB(type),
-                        TargetId = host.Id,
-                        PosA = new Position { X = th.X, Y = th.Y },
-                        PosB = new Position { X = th.X, Y = th.FromY },
-                        Duration = FlyMs / 1000f
-                    }, null);
+                    Fx.ThrowObject(w, host, Fx.Spot(th.X, th.Y), FlyMs / 1000f, type, Fx.Spot(th.X, th.FromY));
                     w.Timers.Add(new WorldTimer(FlyMs, (w2, __) =>
                     {
-                        Entity e = Entity.Resolve(w2.Manager, type);
-                        e.Move(th.X, th.Y);
-                        w2.EnterWorld(e);
+                        Bring.In(w2, type, th.X, th.Y);
                     }));
                 }));
             }
@@ -124,4 +114,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

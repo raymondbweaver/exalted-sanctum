@@ -85,14 +85,7 @@ namespace wServer.logic.behaviors
 
         private void Throw(Entity host, Position at)
         {
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Throw,
-                Color = new ARGB(0xff000000 | (uint) look.Item1),
-                TargetId = host.Id, PosB = new Position { X = host.X, Y = host.Y },
-                PosA = at,
-                Duration = delayMs != 1500 ? delayMs / 1000f : 0
-            }, null);
+            Fx.Throw(host, at, delayMs != 1500 ? delayMs / 1000f : 0, 0xff000000 | (uint) look.Item1);
             host.Owner.Timers.Add(new WorldTimer(delayMs, (w, t) =>
             {
                 if (w == null || w.Players == null) return;
@@ -101,4 +94,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -74,16 +74,8 @@ namespace wServer.logic.behaviors
         {
             var w = host.Owner;
             float tx = host.X + (float)(dist * Math.Cos(angle)), ty = host.Y + (float)(dist * Math.Sin(angle));
-            w.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.BeachBall,
-                TargetId = host.Id,
-                PosA = new Position { X = tx, Y = ty },
-                PosB = new Position { X = host.X, Y = host.Y },
-                Color = new ARGB(0x00006dea),
-                Duration = 1.2f
-            }, null);
-            var mark = SanctuaryBeams.Place(w, "O3B P3A1 Telegraph", tx, ty);
+            Fx.ThrowObject(w, host, Fx.Spot(tx, ty), 1.2f, 0x00006dea);
+            var mark = Bring.In(w, "O3B P3A1 Telegraph", tx, ty);
             BirthEffects.Attach(mark, new ShowEffectPacket { EffectType = EffectType.CircleTelegraph, PosA = new Position { X = 1.2f, Y = 1.125f } });
             w.Timers.Add(new WorldTimer(Flight, (world, t) =>
             {
@@ -94,4 +86,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

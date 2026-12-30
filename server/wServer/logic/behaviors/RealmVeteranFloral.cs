@@ -115,17 +115,7 @@ namespace wServer.logic.behaviors
             Entity player = host.GetNearestEntity(range, null);
             if (player == null) return false;
             var at = new Position { X = player.X, Y = player.Y };
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.BeachBall,
-                TargetId = host.Id, PosA = at, PosB = new Position { X = host.X, Y = host.Y },
-                Color = new ARGB((uint)thrown), Duration = flightMs / 1000f
-            }, null);
-            host.Owner.Timers.Add(new WorldTimer(flightMs, (w, t) =>
-            {
-                if (w == null || w.Players == null) return;
-                SanctuaryBlast.Burst(w, at, radius, damage, ConditionEffectIndex.Nothing, 0, host, 0, Tuple.Create(colour, false));
-            }));
+            Fx.Bomb(host, at, flightMs, 0, radius, damage, colour: colour, picture: (uint)thrown);
             return true;
         }
     }
@@ -162,4 +152,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

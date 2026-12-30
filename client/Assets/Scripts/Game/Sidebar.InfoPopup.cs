@@ -62,7 +62,7 @@ namespace ExaltedSanctum.Game
             MenuUi.Sliced(r, "popup_mask", new Color32(0xCC, 0xB9, 0x9B, 255));
             MenuUi.Sliced(r, "popup frame_mask", new Color32(0x6B, 0x56, 0x51, 255));
             float y = r.y + 52f;
-            var image = InfoPopupImage(infoPopup.Text("image"));
+            var image = PluginNoteOpen ? notePicture : InfoPopupImage(infoPopup.Text("image"));
             if (image != null)
             {
                 var box = MenuUi.Px(new Rect(r.center.x - 300f, y, 600f, 125f));
@@ -72,10 +72,10 @@ namespace ExaltedSanctum.Game
                 GuiBatch.DrawTexture(box, image, ScaleMode.StretchToFill);
                 y += 125f + 20f;
             }
-            MenuUi.Text(new Rect(r.x, y, r.width, 34f), InfoMarkup(infoPopup.Text("title")), 32f, ink, TextAnchor.MiddleCenter, false, true);
+            MenuUi.Text(new Rect(r.x, y, r.width, 34f), PluginNoteOpen ? infoPopup.Text("title") : InfoMarkup(infoPopup.Text("title")), 32f, ink, TextAnchor.MiddleCenter, false, true);
             y += 42f;
             var area = new Rect(r.x + 44f, y, r.width - 88f, r.yMax - 28f - 32f - 16f - y);
-            string text = InfoMarkup(infoPopup.Text("text"));
+            string text = PluginNoteOpen ? infoPopup.Text("text") : InfoMarkup(infoPopup.Text("text"));
             float tall = MenuUi.TextHeight(text, 20f, area.width, true);
             if (e.type == EventType.ScrollWheel && area.Contains(MenuUi.Mouse)) { infoScroll += e.delta.y * 20f; e.Use(); }
             infoScroll = Mathf.Clamp(infoScroll, 0f, Mathf.Max(0f, tall - area.height));
@@ -98,4 +98,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

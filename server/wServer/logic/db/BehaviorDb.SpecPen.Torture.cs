@@ -136,10 +136,7 @@ namespace wServer.logic.behaviors
         {
             ushort type;
             if (host.Owner == null || !host.Manager.GameData.IdToObjectType.TryGetValue(name, out type)) return null;
-            Entity e = Entity.Resolve(host.Manager, type);
-            e.Move(x, y);
-            host.Owner.EnterWorld(e);
-            return e;
+            return Bring.By(host, type, x, y);
         }
 
         internal static List<Enemy> Slimes(Entity host, string colour, float x, float y, double dist)
@@ -595,7 +592,7 @@ namespace wServer.logic.behaviors
         {
             if (state != null) return;
             state = true;
-            LibraryShots.Fire(host, id, host.X, host.Y, Random.Next(360), time, count, gap);
+            Shots.Fan(host, time, id, Random.Next(360), count, gap);
         }
     }
 
@@ -619,15 +616,15 @@ namespace wServer.logic.behaviors
             int step = (int)(((time.tickCount - r.Start) % cycle) / beat);
             r.Next = time.tickCount + beat;
             if (p == null) return;
-            double aim = Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
+            double aim = Shots.Angle(host, p);
             int ms = step * Beat;
             if (ms < AimedMs)
             {
-                if (ms % 600 == 0) LibraryShots.Fire(host, 0, host.X, host.Y, aim, time, 2, 20);
-                if (ms % 2000 == 0) LibraryShots.Fire(host, 2, host.X, host.Y, aim, time, 8, 45);
+                if (ms % 600 == 0) Shots.Fan(host, time, 0, aim, 2, 20);
+                if (ms % 2000 == 0) Shots.Fan(host, time, 2, aim, 8, 45);
                 return;
             }
-            for (int i = 0; i < 3; i++) LibraryShots.Fire(host, 1, host.X, host.Y, Random.Next(360), time);
+            for (int i = 0; i < 3; i++) Shots.Fan(host, time, 1, Random.Next(360));
         }
     }
 
@@ -651,18 +648,18 @@ namespace wServer.logic.behaviors
             int ms = (int)(((time.tickCount - r.Start) % cycle) / beat) * Beat;
             r.Next = time.tickCount + beat;
             if (p == null) return;
-            double aim = Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
+            double aim = Shots.Angle(host, p);
             if (ms < VolleyMs)
             {
-                if (ms % 600 == 0) LibraryShots.Fire(host, 0, host.X, host.Y, aim, time, 3, 5);
-                if (ms % 1600 == 800) LibraryShots.Fire(host, 0, host.X, host.Y, aim, time, 8, 45);
+                if (ms % 600 == 0) Shots.Fan(host, time, 0, aim, 3, 5);
+                if (ms % 1600 == 800) Shots.Fan(host, time, 0, aim, 8, 45);
                 return;
             }
             if (ms < VolleyMs + PauseMs) return;
             int k = (ms - VolleyMs - PauseMs) / Beat;
-            LibraryShots.Fire(host, 0, host.X, host.Y, aim, time, 3, 0);
-            LibraryShots.Fire(host, 1, host.X, host.Y, aim - 13 + 20 * k + 120, time, 3, 120);
+            Shots.Fan(host, time, 0, aim, 3);
+            Shots.Fan(host, time, 1, aim - 13 + 20 * k + 120, 3, 120);
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

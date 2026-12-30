@@ -57,12 +57,12 @@ namespace wServer.logic.behaviors
             var p = host.GetNearestEntity(range, null);
             if (p == null) { state = 0; return; }
             state = Math.Max(0, cool + EveryMs);
-            double aim = Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI, rad = aim * Math.PI / 180;
+            double aim = Shots.Angle(host, p), rad = aim * Math.PI / 180;
             double ox = -Math.Sin(rad) * 0.5, oy = Math.Cos(rad) * 0.5;
             for (int k = -1; k <= 1; k++)
             {
-                LibraryShots.Fire(host, 0, host.X + ox * k, host.Y + oy * k, aim, time);
-                LibraryShots.Fire(host, 0, host.X + ox * k, host.Y + oy * k, aim, time, 2, 80);
+                Shots.At(host, time, 0, host.X + ox * k, host.Y + oy * k, aim);
+                Shots.At(host, time, 0, host.X + ox * k, host.Y + oy * k, aim, 2, 80);
             }
         }
     }
@@ -93,14 +93,14 @@ namespace wServer.logic.behaviors
             c.Clock = to % CycleMs;
             var p = host.GetNearestEntity(range, null);
             if (p == null) return;
-            double aim = Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
+            double aim = Shots.Angle(host, p);
             for (int at = 0; at < CycleMs * 2; at += Beat)
             {
                 if (at < from || at >= to) continue;
                 int t = at % CycleMs;
-                if (t <= 4000 && t % 1000 == 0) LibraryShots.Fire(host, 1, host.X, host.Y, RingAngles[t / 1000], time, 6, 60);
+                if (t <= 4000 && t % 1000 == 0) Shots.Fan(host, time, 1, RingAngles[t / 1000], 6, 60);
                 if (t >= 4000 && t <= 8000 && t % 400 == 0)
-                    LibraryShots.Fire(host, 0, host.X, host.Y, aim, time, (t - 4000) / 400 % 2 == 0 ? 2 : 1, 20, true);
+                    Shots.Fan(host, time, 0, aim, (t - 4000) / 400 % 2 == 0 ? 2 : 1, 20, true);
             }
         }
     }
@@ -116,8 +116,7 @@ namespace wServer.logic.behaviors
         {
             var r = state as Run ?? new Run();
             state = r;
-            object o;
-            var segs = host.StateStorage.TryGetValue(SegmentsKey, out o) ? o as List<Entity> : null;
+            var segs = Foe.Held<List<Entity>>(host, SegmentsKey);
             bool chain = segs != null && segs.Any(s => s.Owner == host.Owner && s.Owner != null);
             KogboldSteamworks.Hold(host, ConditionEffectIndex.Invulnerable, chain);
             if (segs == null) return;
@@ -128,19 +127,19 @@ namespace wServer.logic.behaviors
                 if (r.Clock < 1210) return;
                 if (p == null) { r.Clock = 1210; return; }
                 r.Clock -= 1210;
-                double aim = Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
+                double aim = Shots.Angle(host, p);
                 bool near = Math.Sqrt((p.X - host.X) * (p.X - host.X) + (p.Y - host.Y) * (p.Y - host.Y)) <= 20;
-                LibraryShots.Fire(host, 1, host.X, host.Y, near ? aim : FarAngle, time, 5, 50);
+                Shots.Fan(host, time, 1, near ? aim : FarAngle, 5, 50);
                 return;
             }
             if (r.Clock < 400) return;
             r.Clock -= 400;
             if (p == null) return;
             r.Volley++;
-            double bearing = Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI + 15 * (r.Volley + 1);
-            LibraryShots.Fire(host, 1, host.X, host.Y, bearing, time, 4, 90, true);
-            if (r.Volley > 0) LibraryShots.Fire(host, 0, host.X, host.Y, bearing + 30, time, 4, 90, true);
+            double bearing = Shots.Angle(host, p) + 15 * (r.Volley + 1);
+            Shots.Fan(host, time, 1, bearing, 4, 90, true);
+            if (r.Volley > 0) Shots.Fan(host, time, 0, bearing + 30, 4, 90, true);
         }
     }
 }
-// Last modified by raymond at 7:34 PM EST December 15th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -53,12 +53,7 @@ namespace wServer.logic.behaviors
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
-            int cool = (int) state - time.thisTickTimes;
-            if (cool > 0)
-            {
-                state = cool;
-                return;
-            }
+            if (Cooldown.Waiting(ref state, time, out int cool)) return;
             Entity player = host.GetNearestEntity(range, null);
             if (host.HasConditionEffect(ConditionEffects.Stunned) || player == null)
             {
@@ -71,20 +66,7 @@ namespace wServer.logic.behaviors
 
         internal static void Throw(Entity host, Position target, int flightMs, float radius, int damage, uint color)
         {
-            World w = host.Owner;
-            if (w == null) return;
-            w.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Throw,
-                Color = new ARGB(0xff000000 | color),
-                TargetId = host.Id,
-                PosA = target,
-                PosB = new Position { X = host.X, Y = host.Y },
-                Duration = flightMs / 1000f,
-            }, null);
-            ushort origin = host.ObjectType;
-            Entity thrower = host;
-            w.Timers.Add(new WorldTimer(flightMs, (world, t) => Lob.Blast(world, thrower, target, radius, damage, origin)));
+            Fx.Bomb(host, target, flightMs, 0xff000000 | color, radius, damage);
         }
     }
 
@@ -153,12 +135,7 @@ namespace wServer.logic.behaviors
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
-            int cool = (int) state - time.thisTickTimes;
-            if (cool > 0)
-            {
-                state = cool;
-                return;
-            }
+            if (Cooldown.Waiting(ref state, time, out int cool)) return;
             state = cool + coolDown.Next(Random);
             IEnumerable<Entity> whom = targets.Length == 0 ? new[] { host } : targets.SelectMany(t => host.GetNearestEntities(range, t));
             foreach (Enemy e in whom.OfType<Enemy>())
@@ -287,8 +264,7 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             var s = (Turn) state;
-            s.Left -= time.thisTickTimes;
-            if (s.Left > 0) return;
+            if (!Cooldown.Elapse(ref s.Left, time)) return;
             s.Left += coolDown.Next(Random);
             int about = host.Owner.Enemies.Values.Count(e => e.Dist(host) < 20 && Pool.Contains(e.ObjectDesc.ObjectId));
             int fountains = s.First ? 2 : 1;
@@ -300,12 +276,10 @@ namespace wServer.logic.behaviors
                 int count = fountains == 2 ? 3 : 1 + Random.Next(most);
                 for (int i = 0; i < count && about < cap; i++, about++)
                 {
-                    Entity e = Entity.Resolve(host.Manager, Pool[Random.Next(Pool.Length)]);
-                    e.Move(host.X + c[0], host.Y + c[1]);
-                    host.Owner.EnterWorld(e);
+                    Bring.By(host, Pool[Random.Next(Pool.Length)], host.X + c[0], host.Y + c[1]);
                 }
             }
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

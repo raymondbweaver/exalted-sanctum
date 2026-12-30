@@ -18,6 +18,7 @@ namespace wServer.networking.cliPackets
         public string __LK { get; set; }
         public string PlayPlatform { get; set; }
         public string ReleaseVersion { get; set; }
+        public string ContentRevision { get; set; }
 
         public override PacketID ID
         {
@@ -46,6 +47,7 @@ namespace wServer.networking.cliPackets
             __LK = rdr.ReadUTF();
             PlayPlatform = rdr.ReadUTF();
             ReleaseVersion = rdr.BaseStream.Length - rdr.BaseStream.Position >= 2 ? rdr.ReadUTF() : "";
+            ContentRevision = rdr.BaseStream.Length - rdr.BaseStream.Position >= 2 ? rdr.ReadUTF() : "";
         }
 
         protected override void Write(NWriter wtr)
@@ -66,7 +68,8 @@ namespace wServer.networking.cliPackets
             wtr.WriteUTF(__LK);
             wtr.WriteUTF(PlayPlatform);
             wtr.WriteUTF(ReleaseVersion ?? "");
+            wtr.WriteUTF(ContentRevision ?? "");
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

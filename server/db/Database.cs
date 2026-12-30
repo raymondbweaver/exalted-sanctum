@@ -295,7 +295,7 @@ namespace db
             }
         }
 
-        private const string AccountRowColumns = "id, name, rank, tag, namechosen, verified, guild, guildRank, maxCharSlot, guest, banned, locked, ignored, muted, beginnerPackageTimeLeft, accountLevel, alxp, tutorialStage";
+        private const string AccountRowColumns = "id, name, rank, season, tag, namechosen, verified, guild, guildRank, maxCharSlot, guest, banned, locked, ignored, muted, beginnerPackageTimeLeft, accountLevel, alxp, tutorialStage";
 
         private static Account ReadAccountRow(MySqlDataReader rdr)
         {
@@ -310,6 +310,7 @@ namespace db
                 AccountLevel = rdr.GetInt32("accountLevel"),
                 AccountXp = rdr.GetInt64("alxp"),
                 TutorialStage = rdr.GetInt32("tutorialStage"),
+                StoredSeason = Column(rdr, "season"),
                 Tag = rdr.GetString("tag"),
                 Muted = rdr.GetBoolean("muted"),
                 BeginnerPackageTimeLeft = rdr.GetInt32("beginnerPackageTimeLeft"),
@@ -736,7 +737,7 @@ namespace db
                 acc.Stats.ClassStates = ReadClassStates(acc);
                 if (acc.Stats.ClassStates.Count > 0)
                     acc.Stats.BestCharFame = acc.Stats.ClassStates.Max(_ => _.BestFame);
-                acc.Vault = ReadVault(acc);
+                acc.Vault = ReadVault(acc.Storage);
             }
         }
 
@@ -775,14 +776,14 @@ namespace db
             return ret;
         }
 
-        public VaultData ReadVault(Account acc)
+        public VaultData ReadVault(StorageOwner owner)
         {
             var ret = new VaultData { Chests = new List<VaultChest>() };
             using (var cmd = CreateQuery())
             {
                 cmd.CommandText = "SELECT v.chestId, IFNULL(w.items, v.items) AS items, IFNULL(w.itemDatas, v.itemDatas) AS itemDatas " +
-                    "FROM vaults v LEFT JOIN vaultwrites w ON w.accId=v.accId AND w.chestId=v.chestId WHERE v.accId=@accId ORDER BY v.chestId;";
-                cmd.Parameters.AddWithValue("@accId", acc.AccountId);
+                    "FROM vaults v LEFT JOIN vaultwrites w ON w.accId=v.accId AND w.chestId=v.chestId WHERE v.accId=@accId AND v.season=@season ORDER BY v.chestId;";
+                owner.AddTo(cmd);
                 using (MySqlDataReader rdr = cmd.ExecuteReader())
                 {
                     if (rdr.HasRows)
@@ -798,13 +799,13 @@ namespace db
             return ret;
         }
 
-        public void SaveChest(Account acc, VaultChest chest)
+        public void SaveChest(int accId, VaultChest chest)
         {
             chestsWritten = true;
             using (var cmd = CreateQuery())
             {
                 cmd.CommandText = "REPLACE INTO vaultwrites(accId, chestId, items, itemDatas) VALUES(@accId, @chestId, @items, @itemDatas);";
-                cmd.Parameters.AddWithValue("@accId", acc.AccountId);
+                cmd.Parameters.AddWithValue("@accId", accId);
                 cmd.Parameters.AddWithValue("@chestId", chest.ChestId);
                 cmd.Parameters.AddWithValue("@items", chest._Items);
                 cmd.Parameters.AddWithValue("@itemDatas", chest._Datas);
@@ -820,21 +821,21 @@ namespace db
             if (potionTable) return;
             using (var cmd = CreateQuery())
             {
-                cmd.CommandText = "CREATE TABLE IF NOT EXISTS potion_storage (accId INT NOT NULL PRIMARY KEY, items MEDIUMTEXT NOT NULL, size INT NOT NULL DEFAULT 16) ENGINE=InnoDB DEFAULT CHARSET=utf8;";
+                cmd.CommandText = "CREATE TABLE IF NOT EXISTS potion_storage (accId INT NOT NULL, season INT NOT NULL DEFAULT 0, items MEDIUMTEXT NOT NULL, size INT NOT NULL DEFAULT 16, PRIMARY KEY (accId, season)) ENGINE=InnoDB DEFAULT CHARSET=utf8;";
                 cmd.ExecuteNonQuery();
             }
             potionTable = true;
         }
 
-        public ushort[] ReadPotions(Account acc, out int size)
+        public ushort[] ReadPotions(StorageOwner owner, out int size)
         {
             EnsurePotionTable();
             size = 0;
             var items = Enumerable.Repeat((ushort)0xffff, PotionSlots).ToArray();
             using (var cmd = CreateQuery())
             {
-                cmd.CommandText = "SELECT items, size FROM potion_storage WHERE accId=@accId;";
-                cmd.Parameters.AddWithValue("@accId", acc.AccountId);
+                cmd.CommandText = "SELECT items, size FROM potion_storage WHERE accId=@accId AND season=@season;";
+                owner.AddTo(cmd);
                 using (var rdr = cmd.ExecuteReader())
                 {
                     if (!rdr.Read()) return items;
@@ -846,40 +847,40 @@ namespace db
                     }
                     catch (Exception ex)
                     {
-                        log.WarnFormat("potion storage of account {0} is unreadable ({1}); it reads as empty", acc.AccountId, ex.Message);
+                        log.WarnFormat("potion storage of account {0} is unreadable ({1}); it reads as empty", owner, ex.Message);
                     }
                 }
             }
             return items;
         }
 
-        public void SavePotions(Account acc, ushort[] items)
+        public void SavePotions(StorageOwner owner, ushort[] items)
         {
             EnsurePotionTable();
             using (var cmd = CreateQuery())
             {
-                cmd.CommandText = "INSERT INTO potion_storage(accId, items, size) VALUES(@accId, @items, @size) ON DUPLICATE KEY UPDATE items=@items, size=GREATEST(size, @size);";
-                cmd.Parameters.AddWithValue("@accId", acc.AccountId);
+                cmd.CommandText = "INSERT INTO potion_storage(accId, season, items, size) VALUES(@accId, @season, @items, @size) ON DUPLICATE KEY UPDATE items=@items, size=GREATEST(size, @size);";
+                owner.AddTo(cmd);
                 cmd.Parameters.AddWithValue("@items", Utils.GetCommaSepString(items));
                 cmd.Parameters.AddWithValue("@size", items.Length);
                 cmd.ExecuteNonQuery();
             }
         }
 
-        public int UpgradePotionRack(Account acc, int price, int from, int to)
+        public int UpgradePotionRack(StorageOwner owner, int price, int from, int to)
         {
             EnsurePotionTable();
             using (var tx = BeginTransaction())
             using (var cmd = CreateQuery())
             {
                 cmd.Transaction = tx;
-                cmd.Parameters.AddWithValue("@accId", acc.AccountId);
+                owner.AddTo(cmd);
                 cmd.Parameters.AddWithValue("@items", Utils.GetCommaSepString(Enumerable.Repeat((ushort)0xffff, from).ToArray()));
                 cmd.Parameters.AddWithValue("@from", from);
                 cmd.Parameters.AddWithValue("@to", to);
                 cmd.Parameters.AddWithValue("@price", price);
-                return GrowAndSpend(tx, cmd, "INSERT IGNORE INTO potion_storage(accId, items, size) VALUES(@accId, @items, @from);",
-                    "UPDATE potion_storage SET size=@to WHERE accId=@accId AND size=@from;");
+                return GrowAndSpend(tx, cmd, "INSERT IGNORE INTO potion_storage(accId, season, items, size) VALUES(@accId, @season, @items, @from);",
+                    "UPDATE potion_storage SET size=@to WHERE accId=@accId AND season=@season AND size=@from;");
             }
         }
 
@@ -909,16 +910,16 @@ namespace db
             public int SecondsLeft = -1;
         }
 
-        public static event Action<int> GiftAdded;
+        public static event Action<StorageOwner> GiftAdded;
 
-        public List<Gift> ReadGifts(int accId, bool spoils = false)
+        public List<Gift> ReadGifts(StorageOwner owner, bool spoils = false)
         {
             var gifts = new List<Gift>();
             using (var cmd = CreateQuery())
             {
                 cmd.CommandText = "SELECT id, itemType, itemData, IFNULL(TIMESTAMPDIFF(SECOND, NOW(), expires), -1) AS secondsLeft FROM gifts " +
-                                  "WHERE accId=@accId AND spoils=@spoils AND " + Unexpired + " ORDER BY id;";
-                cmd.Parameters.AddWithValue("@accId", accId);
+                                  "WHERE accId=@accId AND season=@season AND spoils=@spoils AND " + Unexpired + " ORDER BY id;";
+                owner.AddTo(cmd);
                 cmd.Parameters.AddWithValue("@spoils", spoils ? 1 : 0);
                 using (var rdr = cmd.ExecuteReader())
                     while (rdr.Read())
@@ -928,27 +929,27 @@ namespace db
             return gifts;
         }
 
-        public int CountGifts(int accId)
+        public int CountGifts(StorageOwner owner)
         {
             using (var cmd = CreateQuery())
             {
-                cmd.CommandText = "SELECT COUNT(*) FROM gifts WHERE accId=@accId AND spoils=0 AND " + Unexpired + ";";
-                cmd.Parameters.AddWithValue("@accId", accId);
+                cmd.CommandText = "SELECT COUNT(*) FROM gifts WHERE accId=@accId AND season=@season AND spoils=0 AND " + Unexpired + ";";
+                owner.AddTo(cmd);
                 return Convert.ToInt32(cmd.ExecuteScalar());
             }
         }
 
-        public int AddGift(int accId, ushort type, string data)
+        public int AddGift(StorageOwner owner, ushort type, string data)
         {
             using (var cmd = CreateQuery())
             {
-                cmd.CommandText = "INSERT INTO gifts(accId, itemType, itemData) VALUES(@accId, @type, @data);";
-                cmd.Parameters.AddWithValue("@accId", accId);
+                cmd.CommandText = "INSERT INTO gifts(accId, season, itemType, itemData) VALUES(@accId, @season, @type, @data);";
+                owner.AddTo(cmd);
                 cmd.Parameters.AddWithValue("@type", (int)type);
                 cmd.Parameters.AddWithValue("@data", string.IsNullOrEmpty(data) ? "{}" : data);
                 cmd.ExecuteNonQuery();
                 int id = (int)cmd.LastInsertedId;
-                GiftAdded?.Invoke(accId);
+                GiftAdded?.Invoke(owner);
                 return id;
             }
         }
@@ -975,14 +976,14 @@ namespace db
             return true;
         }
 
-        public void GiftHeldChest(int accId, int charId, ushort type, string data)
+        public void GiftHeldChest(StorageOwner owner, int charId, ushort type, string data)
         {
             using (var tx = BeginTransaction())
             {
-                GiftHeldChest(tx, accId, charId, type, data);
+                GiftHeldChest(tx, owner.AccountId, charId, type, data);
                 tx.Commit();
             }
-            GiftAdded?.Invoke(accId);
+            GiftAdded?.Invoke(owner);
         }
 
         private void GiftHeldChest(MySqlTransaction tx, int accId, int charId, ushort type, string data)
@@ -990,7 +991,7 @@ namespace db
             using (var cmd = CreateQuery())
             {
                 cmd.Transaction = tx;
-                cmd.CommandText = "INSERT INTO gifts(accId, itemType, itemData) VALUES(@accId, @type, @data); " +
+                cmd.CommandText = "INSERT INTO gifts(accId, season, itemType, itemData) SELECT accId, season, @type, @data FROM characters WHERE accId=@accId AND charId=@charId; " +
                                   "UPDATE characters SET heldChest='' WHERE accId=@accId AND charId=@charId;";
                 cmd.Parameters.AddWithValue("@accId", accId);
                 cmd.Parameters.AddWithValue("@charId", charId);
@@ -1057,25 +1058,25 @@ namespace db
                 return id == null ? 0 : Convert.ToInt32(id);
             }
         }
-        public int CountChests(int accId)
+        public int CountChests(StorageOwner owner)
         {
             using (var cmd = CreateQuery())
             {
-                cmd.CommandText = "SELECT COUNT(*) FROM vaults WHERE accId=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
+                cmd.CommandText = "SELECT COUNT(*) FROM vaults WHERE accId=@accId AND season=@season;";
+                owner.AddTo(cmd);
                 return Convert.ToInt32(cmd.ExecuteScalar());
             }
         }
 
-        public VaultChest CreateChest(Account acc)
+        public VaultChest CreateChest(StorageOwner owner)
         {
             var id = 0;
             using (var cmd = CreateQuery())
             {
                 cmd.CommandText =
-                       @"INSERT INTO vaults(accId, items, itemDatas) VALUES(@accId, '65535, 65535, 65535, 65535, 65535, 65535, 65535, 65535', @itemDatas);
-SELECT MAX(chestId) FROM vaults WHERE accId = @accId;UPDATE accounts SET vaultCount=vaultCount+1 WHERE id=@accId;";
-                cmd.Parameters.AddWithValue("@accId", acc.AccountId);
+                       @"INSERT INTO vaults(accId, season, items, itemDatas) VALUES(@accId, @season, '65535, 65535, 65535, 65535, 65535, 65535, 65535, 65535', @itemDatas);
+SELECT MAX(chestId) FROM vaults WHERE accId = @accId AND season = @season;UPDATE accounts SET vaultCount=vaultCount+1 WHERE id=@accId AND @season=0;";
+                owner.AddTo(cmd);
                 cmd.Parameters.AddWithValue("@itemDatas", ItemDataList.GetJson(new ItemData[12]));
                 id = (int)cmd.ExecuteScalar();
             }
@@ -1313,6 +1314,7 @@ SELECT MAX(chestId) FROM vaults WHERE accId = @accId;UPDATE accounts SET vaultCo
                             Exp = rdr.GetInt32("exp"),
                             CurrentFame = rdr.GetInt32("fame"),
                             BloodRitual = ritualCol >= 0 && !rdr.IsDBNull(ritualCol) ? rdr.GetInt32(ritualCol) : 0,
+                            Season = Column(rdr, "season"),
                             _Equipment = rdr.GetString("items"),
                             _EquipData = rdr.GetString("itemDatas"),
                             MaxHitPoints = stats[0],
@@ -1473,6 +1475,7 @@ SELECT MAX(chestId) FROM vaults WHERE accId = @accId;UPDATE accounts SET vaultCo
                             _Equipment = rdr.GetString("items"),
                             BackpackSlots = rdr.GetInt32("backpackSlots"),
                             BloodRitual = rdr.GetInt32("bloodRitual"),
+                            Season = Column(rdr, "season"),
                             Entrance = Column(rdr, "entrance"),
                             ArcaneStyle = rdr.GetInt32("arcaneStyle"),
                             LootDropTimer = rdr.GetInt32("lootDropTimer"),
@@ -1932,4 +1935,4 @@ VALUES(@accId, 0, @offerItems, @offerData, @requestItems, @requestData);";
         public UncertainWriteException(string message, Exception inner) : base(message, inner) { }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

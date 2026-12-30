@@ -69,6 +69,7 @@ namespace wServer.realm.worlds
         }
         internal bool DrillStarted { get { return drillMs >= 0; } }
         internal bool DrillDone { get; private set; }
+        internal int AmbushGroups { get; set; }
         internal int WallsLeft { get { int n = 0; foreach (var c in columns) foreach (var w in c.Walls) if (TileHas(w[0], w[1], FungalCavernMapGenerator.DrillWall)) n++; return n; } }
         internal double DrillX { get { return drill != null && drill.Owner == this ? Along(drill.X, drill.Y) : -1; } }
 
@@ -249,4 +250,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -11,34 +11,7 @@ namespace wServer.logic.behaviors
 
     internal static class LibraryShots
     {
-        internal static void Fire(Entity host, int id, double x, double y, double angle, RealmTime time, int count = 1, double gap = 0,
-            bool turning = false, bool afterMove = false)
-        {
-            ProjectileDesc desc = host.ObjectDesc.ProjectileById(id);
-            if (desc == null || host.Owner == null) return;
-            int dmg = Enemy.ScaleShot(host, wServer.logic.Behavior.Random.Next(desc.MinDamage, desc.MaxDamage));
-            double rad = angle * Math.PI / 180, step = gap * Math.PI / 180;
-            double start = rad - step * (count - 1) / 2;
-            Action<Position> fire = at =>
-            {
-                double from = start;
-                int shots = DazedVolley.Cut(host, count, step, turning, ref from);
-                byte first = 0;
-                for (int i = 0; i < shots; i++)
-                {
-                    Projectile prj = host.CreateProjectile(desc, host.ObjectType, dmg, time.tickTimes, at, (float) (from + step * i));
-                    host.Owner.EnterWorld(prj);
-                    if (i == 0) first = prj.ProjectileId;
-                }
-                host.Owner.BroadcastPacket(new MultiShootPacket
-                {
-                    BulletId = first, OwnerId = host.Id, Position = at, Angle = (float) from, Damage = (short) dmg,
-                    BulletType = (byte) desc.BulletType, AngleIncrement = (float) step, NumShots = (byte) shots
-                }, null);
-            };
-            if (afterMove) ShotStart.Fire(host, true, fire);
-            else ShotStart.Fire(host, desc, x, y, fire);
-        }
+        internal const uint BigBook = 0xab79;
 
         internal static void Waves(Entity host, int id, double cx, double cy, int holeWidth, RealmTime time, Random random)
         {
@@ -61,39 +34,9 @@ namespace wServer.logic.behaviors
                 {
                     if (k >= hole && k < hole + holeWidth) continue;
                     double x = cx + ways[w][0] * 2 + ways[w][1] * k, y = cy + ways[w][1] * 2 + ways[w][0] * k;
-                    Fire(host, id, x, y, angles[w], time);
+                    Shots.At(host, time, id, x, y, angles[w]);
                 }
             }
-        }
-
-        internal static void Throw(Entity host, double toX, double toY, double fromX, double fromY, float seconds)
-        {
-            host.Owner?.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = (EffectType) 16, TargetId = host.Id, PosA = new Position { X = (float) toX, Y = (float) toY },
-                PosB = new Position { X = (float) fromX, Y = (float) fromY }, Color = new ARGB(0xab79), Duration = seconds
-            }, null);
-        }
-
-        internal static void Flash(Entity host, float period, float cycles, uint colour)
-        {
-            host.Owner?.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Flashing, TargetId = host.Id, PosA = new Position { X = period, Y = cycles }, Color = new ARGB(colour)
-            }, null);
-        }
-
-        internal static Entity Spawn(Entity host, string name, double x, double y)
-        {
-            Entity e = Entity.Resolve(host.Manager, name);
-            e.Move((float) x, (float) y);
-            host.Owner.EnterWorld(e);
-            return e;
-        }
-
-        internal static void Condition(Entity host, ConditionEffectIndex effect, bool on)
-        {
-            host.ApplyConditionEffect(new ConditionEffect { Effect = effect, DurationMS = on ? -1 : 0 });
         }
     }
 
@@ -133,11 +76,11 @@ namespace wServer.logic.behaviors
         {
             int before = (int) state, now = before + time.thisTickTimes;
             state = now;
-            if (before < 200 && now >= 200) LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, true);
+            if (before < 200 && now >= 200) Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
             if (before < 600 && now >= 600)
             {
-                LibraryShots.Throw(host, host.X, host.Y, host.X, host.Y, 1.0f);
-                LibraryShots.Flash(host, 2.0f, 1.0f, 0xFFCE332C);
+                Fx.ThrowObject(host, Fx.Spot(host.X, host.Y), 1.0f, LibraryShots.BigBook, Fx.Spot(host.X, host.Y));
+                Fx.Flash(host, 2.0f, 1.0f, 0xFFCE332C);
             }
             if (before < 1600 && now >= 1600)
             {
@@ -180,16 +123,7 @@ namespace wServer.logic.behaviors
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
             state = new Fight { CX = host.X, CY = host.Y };
-            LibraryShots.Condition(host, ConditionEffectIndex.Invincible, true);
-        }
-
-        private static void Say(Entity host, string text)
-        {
-            host.Owner.BroadcastPacket(new TextPacket
-            {
-                Name = "#" + (host.ObjectDesc.DisplayId ?? host.ObjectDesc.ObjectId), ObjectId = host.Id, Stars = -1, BubbleTime = 5,
-                Recipient = "", Text = text, CleanText = ""
-            }, null);
+            Foe.Condition(host, ConditionEffectIndex.Invincible, true);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -203,16 +137,16 @@ namespace wServer.logic.behaviors
                 var b = f.Bombs[i];
                 if (b.Item1 - dt > 0) { f.Bombs[i] = Tuple.Create(b.Item1 - dt, b.Item2, b.Item3); continue; }
                 f.Bombs.RemoveAt(i);
-                LibraryShots.Spawn(host, "Library Book Bomb", b.Item2, b.Item3);
+                Bring.By(host, "Library Book Bomb", b.Item2, b.Item3);
             }
 
             if (f.Phase == 0)
             {
                 if (host.GetNearestEntity(Wake, null) == null) return;
                 f.Phase = 1;
-                Say(host, "Stay back! You have no business here!");
-                LibraryShots.Condition(host, ConditionEffectIndex.Invincible, false);
-                f.Candle = LibraryShots.Spawn(host, "Library Avalon Candle Helper", host.X, host.Y);
+                Fx.Say(host, "Stay back! You have no business here!");
+                Foe.Condition(host, ConditionEffectIndex.Invincible, false);
+                f.Candle = Bring.By(host, "Library Avalon Candle Helper", host.X, host.Y);
                 f.Side = Random.Next(2) == 0 ? -1 : 1;
                 f.Step = 0;
                 LeaveSquare(host, f);
@@ -261,8 +195,8 @@ namespace wServer.logic.behaviors
                         Phase3Stop(host, f, time);
                         break;
                     }
-                    LibraryShots.Condition(host, ConditionEffectIndex.Armored, false);
-                    LibraryShots.Condition(host, ConditionEffectIndex.ArmorBroken, true);
+                    Foe.Condition(host, ConditionEffectIndex.Armored, false);
+                    Foe.Condition(host, ConditionEffectIndex.ArmorBroken, true);
                     var next = Neighbours(f.SX, f.SY);
                     var pick = next[Random.Next(next.Count)];
                     GoTo(f, pick[0], pick[1]);
@@ -274,7 +208,7 @@ namespace wServer.logic.behaviors
 
         private void LeaveSquare(Entity host, Fight f)
         {
-            LibraryShots.Spawn(host, "Library Book Bomb", f.CX + f.SX * Pitch, f.CY + f.SY * Pitch);
+            Bring.By(host, "Library Book Bomb", f.CX + f.SX * Pitch, f.CY + f.SY * Pitch);
             int[] to = Round[f.Step % Round.Length];
             f.Step++;
             GoTo(f, to[0] * f.Side, to[1]);
@@ -308,9 +242,9 @@ namespace wServer.logic.behaviors
         {
             f.Phase = 2;
             if (enemy.HP < enemy.MaxHP * Phase2) enemy.HP = (int) (enemy.MaxHP * Phase2);
-            Say(host, "Leave me be!");
-            LibraryShots.Flash(host, 0.5f, 6.0f, 0xFF0000FF);
-            LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, true);
+            Fx.Say(host, "Leave me be!");
+            Fx.Flash(host, 0.5f, 6.0f, 0xFF0000FF);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
             if (f.Candle != null && f.Candle.Owner != null) host.Owner.LeaveWorld(f.Candle);
             f.Candle = null;
             f.Step = 0;
@@ -320,7 +254,7 @@ namespace wServer.logic.behaviors
 
         private void Phase2Volley(Entity host, Fight f, RealmTime time)
         {
-            if (host.HasConditionEffect(ConditionEffects.Invulnerable)) LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, false);
+            if (host.HasConditionEffect(ConditionEffects.Invulnerable)) Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
             int[][] order = { new[] { 0, -1 }, new[] { 0, 1 }, new[] { 1, 0 }, new[] { -1, 0 } };
             int[] sq = order[f.Step % 4];
             f.Step++;
@@ -334,16 +268,16 @@ namespace wServer.logic.behaviors
         private void ThrowBook(Entity host, Fight f, int sx, int sy)
         {
             double x = f.CX + sx * Pitch, y = f.CY + sy * Pitch;
-            LibraryShots.Throw(host, x, y, host.X, host.Y, 1.6f);
+            Fx.ThrowObject(host, Fx.Spot(x, y), 1.6f, LibraryShots.BigBook, Fx.Spot(host.X, host.Y));
             f.Bombs.Add(Tuple.Create(1600, x, y));
         }
 
         private static void Fireballs(Entity host, RealmTime time)
         {
-            LibraryShots.Fire(host, FireballA, host.X, host.Y, 0, time, 4, 90);
+            Shots.Fan(host, time, FireballA, 0, 4, 90);
             foreach (double a in new[] { 247.5, 67.5, 337.5, 157.5 })
-                LibraryShots.Fire(host, FireballB, host.X, host.Y, a, time, 2, 45);
-            LibraryShots.Fire(host, FireballC, host.X, host.Y, 45, time, 4, 90);
+                Shots.Fan(host, time, FireballB, a, 2, 45);
+            Shots.Fan(host, time, FireballC, 45, 4, 90);
         }
 
         private void StartPhase3(Entity host, Enemy enemy, Fight f, RealmTime time)
@@ -352,11 +286,11 @@ namespace wServer.logic.behaviors
             if (enemy.HP < enemy.MaxHP * Phase3) enemy.HP = (int) (enemy.MaxHP * Phase3);
             enemy.UpdateCount++;
             LibraryShots.Waves(host, WaveId, host.X, host.Y, 1, time, Random);
-            LibraryShots.Flash(host, 0.5f, 2.0f, 0xFF0000FF);
-            Say(host, "I cast off you mongrels! Do not tamper with my collection!");
+            Fx.Flash(host, 0.5f, 2.0f, 0xFF0000FF);
+            Fx.Say(host, "I cast off you mongrels! Do not tamper with my collection!");
             Summon(host);
-            LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, true);
-            LibraryShots.Condition(host, ConditionEffectIndex.ArmorBroken, true);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(host, ConditionEffectIndex.ArmorBroken, true);
             f.Moving = false;
             f.Step = -1;
             f.Wait = 2030;
@@ -366,7 +300,7 @@ namespace wServer.logic.behaviors
 
         private void Summon(Entity host)
         {
-            LibraryShots.Spawn(host, Soulless[Random.Next(Soulless.Length)], host.X, host.Y);
+            Bring.By(host, Soulless[Random.Next(Soulless.Length)], host.X, host.Y);
         }
 
         private static List<int[]> Neighbours(int sx, int sy)
@@ -379,10 +313,10 @@ namespace wServer.logic.behaviors
 
         private void Phase3Stop(Entity host, Fight f, RealmTime time)
         {
-            LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, false);
-            LibraryShots.Condition(host, ConditionEffectIndex.ArmorBroken, false);
-            LibraryShots.Condition(host, ConditionEffectIndex.Armored, true);
-            LibraryShots.Flash(host, 1.0f, 3.0f, 0xFF8B0000);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
+            Foe.Condition(host, ConditionEffectIndex.ArmorBroken, false);
+            Foe.Condition(host, ConditionEffectIndex.Armored, true);
+            Fx.Flash(host, 1.0f, 3.0f, 0xFF8B0000);
             Fireballs(host, time);
             var next = Neighbours(f.SX, f.SY);
             int books = 1 + Random.Next(2);
@@ -474,11 +408,11 @@ namespace wServer.logic.behaviors
             {
                 f.ShootCool += 200;
                 double way = f.Angle - 8 * Math.Sign(f.Turn);
-                if (f.Phase == 1) LibraryShots.Fire(host, Bolt, host.X, host.Y, way, time, afterMove: true);
+                if (f.Phase == 1) Shots.At(host, time, Bolt, host.X, host.Y, way, afterMove: true);
                 else
                 {
                     f.Spiral += 10 * Math.Sign(f.Turn);
-                    LibraryShots.Fire(host, Bolt, host.X, host.Y, f.Spiral, time, 4, 90, turning: true);
+                    Shots.Fan(host, time, Bolt, f.Spiral, 4, 90, true);
                 }
             }
 
@@ -490,7 +424,7 @@ namespace wServer.logic.behaviors
                 if (f.Wave == Wisps.Length)
                 {
                     f.Wave++;
-                    LibraryShots.Flash(host, 0.5f, 4.0f, 0xFF8B0000);
+                    Fx.Flash(host, 0.5f, 4.0f, 0xFF8B0000);
                     f.Wait = 2240;
                     return;
                 }
@@ -500,7 +434,7 @@ namespace wServer.logic.behaviors
                 f.Turn = 10;
                 f.Spiral = f.Angle;
                 f.StarCool = 0;
-                LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, false);
+                Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
                 return;
             }
 
@@ -508,25 +442,26 @@ namespace wServer.logic.behaviors
             if (f.SpinnerCool <= 0 && near != null)
             {
                 f.SpinnerCool += 1016;
-                LibraryShots.Fire(host, Spinner, host.X, host.Y, Math.Atan2(near.Y - host.Y, near.X - host.X) * 180 / Math.PI, time);
+                Shots.Fan(host, time, Spinner, Shots.Angle(host, near));
             }
             f.StarCool -= dt;
             if (f.StarCool <= 0)
             {
                 f.StarCool += 8100;
                 bool eight = f.Stars++ % 2 == 0;
-                LibraryShots.Fire(host, Star, host.X, host.Y, 180, time, eight ? 8 : 5, eight ? 45 : 72);
+                Shots.Fan(host, time, Star, 180, eight ? 8 : 5, eight ? 45 : 72);
             }
         }
 
         private void NextWave(Entity host, Fight f)
         {
             f.Wave++;
-            LibraryShots.Flash(host, 2.0f, 1.0f, 0xFF8B0000);
+            Fx.Flash(host, 2.0f, 1.0f, 0xFF8B0000);
             for (int i = 0; i < f.Wave; i++)
-                f.Alive.Add(LibraryShots.Spawn(host, Wisps[i], host.X, host.Y));
+                f.Alive.Add(Bring.By(host, Wisps[i], host.X, host.Y));
             var me = host;
-            host.Owner.Timers.Add(new WorldTimer(200, (w, t) => { if (me.Owner != null) LibraryShots.Condition(me, ConditionEffectIndex.Invulnerable, true); }));
+            host.Owner.Timers.Add(new WorldTimer(200, (w, t) => { if (me.Owner != null) Foe.Condition(me, ConditionEffectIndex.Invulnerable,
+                true); }));
             f.SizeGoal = 150 - 20 * f.Wave;
         }
 
@@ -553,10 +488,7 @@ namespace wServer.logic.behaviors
                 {
                     var at = new Position { X = p.X, Y = p.Y };
                     var me = host;
-                    host.Owner.BroadcastPacket(new ShowEffectPacket
-                    {
-                        EffectType = EffectType.Throw, TargetId = host.Id, PosB = new Position { X = host.X, Y = host.Y }, PosA = at, Color = new ARGB(0xFF8B0000), Duration = 1.0f
-                    }, null);
+                    Fx.Throw(host, at, 1.0f, 0xFF8B0000);
                     host.Owner.Timers.Add(new WorldTimer(1000, (w, t) =>
                     {
                         if (me.Owner == null) return;
@@ -582,8 +514,8 @@ namespace wServer.logic.behaviors
         {
             bool someone = host.GetNearestEntity(12, null) != null;
             bool shielded = host.HasConditionEffect(ConditionEffects.Invulnerable);
-            if (someone == shielded) LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, !someone);
+            if (someone == shielded) Foe.Condition(host, ConditionEffectIndex.Invulnerable, !someone);
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

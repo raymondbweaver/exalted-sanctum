@@ -107,9 +107,7 @@ namespace wServer.logic.behaviors
             s.Children.RemoveAll(e => !e.IsValid() || e is Enemy en && en.HP <= 0);
             if (s.Children.Count < maxAlive && s.Made < total)
             {
-                Entity entity = Entity.Resolve(host.Manager, children);
-                entity.Move(host.X, host.Y);
-                host.Owner.EnterWorld(entity);
+                Entity entity = Bring.By(host, children, host.X, host.Y);
                 s.Children.Add(entity);
                 s.Made++;
             }
@@ -124,4 +122,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

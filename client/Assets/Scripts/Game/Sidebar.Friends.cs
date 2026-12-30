@@ -133,7 +133,7 @@ namespace ExaltedSanctum.Game
                 var tab = new Rect(p.x + 8f + i * (tabW + 2f), p.y + 48f, tabW, 32f);
                 if (e.type == EventType.Repaint) PfSlice(tab, i == socialTab ? "tab_on" : "tab_off", 4, 4, 4, 9, Color.white);
                 HudArt.Text(new Rect(tab.x, tab.y - 1f, tab.width, tab.height), SocialTabs[i], 18f, i == socialTab ? Color.white : SocialOff, TextAnchor.MiddleCenter, HudArt.Look.Plain, 12f);
-                if (e.type == EventType.MouseDown && e.button == 0 && tab.Contains(mouse)) { socialTab = i; friendFilterFocus = false; HideNoteEditor(); e.Use(); }
+                if (Clicked(tab, mouse, e)) { socialTab = i; friendFilterFocus = false; HideNoteEditor(); e.Use(); }
             }
             var back = new Rect(p.x + 8f, p.y + 80f, SocialW - 16f, p.height - 88f);
             if (e.type == EventType.Repaint) PfSlice(back, "side_list_back", 5, 1, 5, 5, Color.white);
@@ -526,4 +526,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -14,16 +14,6 @@ namespace wServer.logic.behaviors
         internal static double Cx(Entity host) { return TheTavern.CentreX; }
         internal static double Cy(Entity host) { return TheTavern.CentreY; }
 
-        internal static bool StepTo(Entity host, double x, double y, double tilesPerSec, RealmTime time)
-        {
-            double dx = x - host.X, dy = y - host.Y, d = Math.Sqrt(dx * dx + dy * dy);
-            double step = tilesPerSec * time.thisTickTimes / 1000.0;
-            if (d <= step) { host.Move((float)x, (float)y); host.UpdateCount++; return true; }
-            host.Move((float)(host.X + dx / d * step), (float)(host.Y + dy / d * step));
-            host.UpdateCount++;
-            return false;
-        }
-
         internal static Entity Nearest(Entity host, double range = 30)
         {
             return host.GetNearestEntity(range, null);
@@ -37,19 +27,6 @@ namespace wServer.logic.behaviors
                 PosA = new Position { X = (float)ax, Y = (float)ay }, PosB = new Position { X = (float)bx, Y = (float)by }
             }, null);
         }
-
-        internal static Entity Spawn(Entity host, string name, double x, double y)
-        {
-            var e = Entity.Resolve(host.Manager, name);
-            e.Move((float)x, (float)y);
-            host.Owner.EnterWorld(e);
-            return e;
-        }
-
-        internal static void On(Entity host, ConditionEffectIndex effect, bool on)
-        {
-            host.ApplyConditionEffect(new ConditionEffect { Effect = effect, DurationMS = on ? -1 : 0 });
-        }
     }
 
     internal class TavernWalk : Behavior
@@ -61,7 +38,7 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             if (state != null) return;
-            if (Tavern.StepTo(host, Tavern.Cx(host) + dx, Tavern.Cy(host) + dy, speed, time)) state = true;
+            if (Steps.To(host, Tavern.Cx(host) + dx, Tavern.Cy(host) + dy, speed, time.thisTickTimes)) state = true;
         }
     }
 
@@ -127,7 +104,7 @@ namespace wServer.logic.behaviors
             if (p == null) return;
             double step = speed * time.thisTickTimes / 1000.0;
             double a = Math.Atan2(host.Y - p.Y, host.X - p.X) + (clockwise ? 1 : -1) * step / radius;
-            Tavern.StepTo(host, p.X + radius * Math.Cos(a), p.Y + radius * Math.Sin(a), speed, time);
+            Steps.To(host, p.X + radius * Math.Cos(a), p.Y + radius * Math.Sin(a), speed, time.thisTickTimes);
         }
     }
 
@@ -141,7 +118,7 @@ namespace wServer.logic.behaviors
         {
             var p = Tavern.Nearest(host);
             if (p == null || host.Dist(p) <= stop) return;
-            Tavern.StepTo(host, p.X, p.Y, speed, time);
+            Steps.To(host, p.X, p.Y, speed, time.thisTickTimes);
         }
     }
 
@@ -283,7 +260,7 @@ namespace wServer.logic.behaviors
             if (cool <= 0)
             {
                 for (int i = 0; i + 1 < offsets.Length; i += 2)
-                    Tavern.Spawn(host, name, Tavern.Cx(host) + offsets[i], Tavern.Cy(host) + offsets[i + 1]);
+                    Bring.By(host, name, Tavern.Cx(host) + offsets[i], Tavern.Cy(host) + offsets[i + 1]);
                 cool = repeatMs > 0 ? cool + repeatMs : int.MinValue;
             }
             state = cool;
@@ -317,7 +294,7 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             var t = (double[])state;
-            if (t != null && Tavern.StepTo(host, t[0], t[1], speed, time)) state = null;
+            if (t != null && Steps.To(host, t[0], t[1], speed, time.thisTickTimes)) state = null;
         }
     }
 
@@ -330,11 +307,7 @@ namespace wServer.logic.behaviors
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            host.Owner?.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.BeachBall, TargetId = host.Id, Color = new ARGB((uint)objectType), Duration = seconds,
-                PosA = new Position { X = TheTavern.CentreX, Y = TheTavern.CentreY }, PosB = new Position { X = host.X, Y = host.Y }
-            }, null);
+            Fx.ThrowObject(host, Fx.Spot(TheTavern.CentreX, TheTavern.CentreY), seconds, (uint)objectType);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
@@ -358,10 +331,7 @@ namespace wServer.logic.behaviors
             state = now;
             if (Crossed(was, now, delay + 200)) host.SetPresentationStyle("SetAlt1", time);
             if (Crossed(was, now, delay + 1000))
-                host.Owner?.BroadcastPacket(new ShowEffectPacket
-                {
-                    EffectType = EffectType.Flashing, TargetId = host.Id, PosA = new Position { X = 0.4f, Y = 10 }, Color = new ARGB(0xffff002f)
-                }, null);
+                Fx.Flash(host, 0.4f, 10, 0xffff002f);
             if (Crossed(was, now, delay + 1200)) host.SetPresentationStyle("SetAlt2", time);
             if (Crossed(was, now, delay + 2600))
             {
@@ -386,16 +356,7 @@ namespace wServer.logic.behaviors
             ushort origin = host.ObjectType;
             host.Owner.Timers.Add(new WorldTimer(flightMs, (w, t) =>
             {
-                w.BroadcastPacket(new AOEPacket
-                {
-                    Position = at, Radius = radius, Damage = (ushort)damage, OriginType = origin, Color = 0xff0000,
-                    Effects = effect, EffectDuration = effectMs / 1000f
-                }, null);
-                w.FoesAOE(at, radius, p =>
-                {
-                    p.Damage(damage, host as Character, false);
-                    if (effectMs > 0) (p as Entity)?.ApplyConditionEffect(new ConditionEffect { Effect = effect, DurationMS = effectMs });
-                });
+                Fx.Blast(w, at, radius, damage, host, origin, effect, effectMs);
             }));
         }
     }
@@ -487,7 +448,7 @@ namespace wServer.logic.behaviors
             bool cooling = (s[0] -= time.thisTickTimes) > 0;
             if (s[1] > 0)
             {
-                if (Tavern.StepTo(host, s[2], s[3], 6, time) || (s[1] -= time.thisTickTimes) <= 0) s[1] = 0;
+                if (Steps.To(host, s[2], s[3], 6, time.thisTickTimes) || (s[1] -= time.thisTickTimes) <= 0) s[1] = 0;
                 return;
             }
             var p = Tavern.Nearest(host, 20);
@@ -519,11 +480,7 @@ namespace wServer.logic.behaviors
     {
         internal static void Throw(Entity npc)
         {
-            npc.Owner?.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.BeachBall, TargetId = npc.Id, Color = new ARGB(0x4552), Duration = 1.6f,
-                PosA = new Position { X = TheTavern.CentreX, Y = TheTavern.CentreY }, PosB = new Position { X = npc.X, Y = npc.Y }
-            }, null);
+            Fx.ThrowObject(npc, Fx.Spot(TheTavern.CentreX, TheTavern.CentreY), 1.6f, 0x4552);
         }
     }
 
@@ -550,4 +507,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

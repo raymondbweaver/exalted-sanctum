@@ -39,20 +39,24 @@ namespace ExaltedSanctum.Game
 
         private void DrawUpgradesToggle(Rect v)
         {
-            var c = new Vector2(v.center.x - 121.8f, v.center.y - 49.9f);
+            if (CreateToggle(new Vector2(v.center.x - 121.8f, v.center.y - 49.9f), "Upgrades", ref createUpgrades)) upgradesTipAt = MenuUi.Mouse;
+        }
+
+        private static bool CreateToggle(Vector2 c, string title, ref bool on)
+        {
             var hit = new Rect(c.x - 75f, c.y - 33.95f, 150f, 67.9f);
             var back = new Rect(c.x - 57.33f, c.y + 12.1f - 15f, 114.67f, 30f);
-            MenuUi.Text(new Rect(c.x - 100f, c.y - 25.3f - 22.5f, 200f, 45f), "Upgrades", 24f, Color.white, TextAnchor.LowerCenter);
-            var sp = ExaltedSanctum.UI.UiAtlas.Get(createUpgrades ? "options_on" : "options_off");
+            MenuUi.Text(new Rect(c.x - 100f, c.y - 25.3f - 22.5f, 200f, 45f), title, 24f, Color.white, TextAnchor.LowerCenter);
+            var sp = ExaltedSanctum.UI.UiAtlas.Get(on ? "options_on" : "options_off");
             if (sp != null)
             {
                 var t = sp.texture; var tr = sp.textureRect;
                 GuiBatch.DrawTextureWithTexCoords(MenuUi.Px(back), t, new Rect(tr.x / t.width, tr.y / t.height, tr.width / t.width, tr.height / t.height));
             }
-            if (createUpgrades) MenuUi.Text(new Rect(back.center.x + 28f - 16f, back.center.y - 12f, 32f, 24f), "ON", 24f, Color.white, TextAnchor.MiddleCenter);
+            if (on) MenuUi.Text(new Rect(back.center.x + 28f - 16f, back.center.y - 12f, 32f, 24f), "ON", 24f, Color.white, TextAnchor.MiddleCenter);
             else MenuUi.Text(new Rect(back.center.x - 25f - 16f, back.center.y - 12f, 32f, 24f), "OFF", 24f, new Color32(0x52, 0x15, 0x15, 255), TextAnchor.MiddleCenter);
-            if (GUI.enabled && MenuUi.Clicked(hit)) createUpgrades = !createUpgrades;
-            if (GUI.enabled && MenuUi.Over(hit)) upgradesTipAt = MenuUi.Mouse;
+            if (GUI.enabled && MenuUi.Clicked(hit)) on = !on;
+            return GUI.enabled && MenuUi.Over(hit);
         }
 
         private Vector2? upgradesTipAt;
@@ -139,4 +143,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

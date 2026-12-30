@@ -22,7 +22,7 @@ namespace ExaltedSanctum.Game
         private static readonly string[] MarketSorts = { "Newest", "Oldest", "A-Z" };
         private const string MarketInfo = "Trade items with other players. An offer puts up to 8 items from your backpack in the marketplace and names up to 8 items wanted; whoever gives those items takes yours. Collect what you get, or close an offer to take your items back.";
         private static readonly Color MarketGrey = new Color32(0xB4, 0xB4, 0xB4, 255), MarketGreen = new Color32(0x80, 0xFF, 0x00, 255),
-            MarketOrange = new Color32(0xFC, 0x86, 0x42, 255), MarketHeld = new Color(0.55f, 1f, 0.45f);
+            MarketHeld = new Color(0.55f, 1f, 0.45f);
 
         private bool marketOpen, marketCreating;
         private int marketTab, marketSort, marketPage, marketPageCount = 1;
@@ -638,4 +638,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

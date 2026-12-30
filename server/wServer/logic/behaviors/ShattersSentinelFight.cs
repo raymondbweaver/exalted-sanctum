@@ -130,14 +130,12 @@ namespace wServer.logic.behaviors
                 {
                     foreach (var ms in Attack(f, name)) yield return ms;
                     f.Between = true;
-                    f.S.Host.StateStorage[AttackKey] = "between";
+                    f.S.Now(AttackKey, "between");
                     yield return GapMs;
                     f.Between = false;
                 }
             }
         }
-
-        private static void Began(Fight f, string name) { f.S.Host.StateStorage[AttackKey] = name; }
 
         private static IEnumerable<int> ObeliskPhases(Fight f)
         {
@@ -173,7 +171,7 @@ namespace wServer.logic.behaviors
                 for (int n = 0; n < 4; n++)
                 {
                     foreach (var o in Standing(f.S))
-                        LibraryShots.Spawn(f.S.Host, ObeliskClaymore, o.X + (f.S.Random.NextDouble() * 4 - 2), o.Y + (f.S.Random.NextDouble() * 4 - 2));
+                        Bring.By(f.S.Host, ObeliskClaymore, o.X + (f.S.Random.NextDouble() * 4 - 2), o.Y + (f.S.Random.NextDouble() * 4 - 2));
                     yield return 400;
                 }
                 yield return 14600;
@@ -183,7 +181,7 @@ namespace wServer.logic.behaviors
         private static IEnumerable<int> A1Sweep(Fight f)
         {
             var s = f.S;
-            Began(f, "a1");
+            f.S.Now(AttackKey, "a1");
             foreach (var ms in s.MoveTo(Cx, TopY, 14)) yield return ms;
             for (int i = 0; i < 75; i++)
             {
@@ -227,7 +225,7 @@ namespace wServer.logic.behaviors
 
         private static IEnumerable<int> A2Bounce(Fight f)
         {
-            Began(f, "a2");
+            f.S.Now(AttackKey, "a2");
             var rings = f.S.Run(Rings(f.S, 1000, 24, 20, 21));
             foreach (var ms in Bounce(f.S, 12000, 9)) { if (Interrupted(f, "a2")) f.S.Stop(rings); yield return ms; }
             f.S.Stop(rings);
@@ -261,7 +259,7 @@ namespace wServer.logic.behaviors
         private static IEnumerable<int> A3Swords(Fight f)
         {
             var s = f.S;
-            Began(f, "a3");
+            f.S.Now(AttackKey, "a3");
             foreach (var ms in s.MoveTo(Cx, TopY, 14)) yield return ms;
             var anchor = s.World.Enemies.Values.FirstOrDefault(e => e.ObjectDesc?.ObjectId == Anchor);
             if (anchor == null) yield break;
@@ -302,11 +300,7 @@ namespace wServer.logic.behaviors
         {
             var p = s.Nearest();
             double x = p == null ? Cx : p.X, y = p == null ? Cy : p.Y;
-            if (p != null && leadSeconds > 0)
-            {
-                var was = p.TryGetHistory(200);
-                if (was != null) { x += (p.X - was.Value.X) * 5 * leadSeconds; y += (p.Y - was.Value.Y) * 5 * leadSeconds; }
-            }
+            if (p != null) CaptureAim.Lead(p, leadSeconds * 1000, ref x, ref y);
             if (past) y -= 2;
             x = Math.Max(Left, Math.Min(Right, x));
             y = Math.Max(TopY, Math.Min(Bottom, y));
@@ -332,7 +326,7 @@ namespace wServer.logic.behaviors
         private static IEnumerable<int> B1Leaps(Fight f)
         {
             var s = f.S;
-            Began(f, "b1");
+            f.S.Now(AttackKey, "b1");
             for (int n = 1; n <= 11; n++)
             {
                 bool lead = n == 3 || n == 9 || (n == 6 && s.Random.Next(2) == 0), above = n == 5 || n == 11;
@@ -346,10 +340,10 @@ namespace wServer.logic.behaviors
         private static IEnumerable<int> B2Claymores(Fight f)
         {
             var s = f.S;
-            Began(f, "b2");
+            f.S.Now(AttackKey, "b2");
             foreach (var ms in s.MoveTo(Cx, Cy, 12)) yield return ms;
             Action<string, double, double> put = (name, r, a) =>
-                LibraryShots.Spawn(s.Host, name, Cx + r * Math.Cos(a * Math.PI / 180), Cy + r * Math.Sin(a * Math.PI / 180));
+                Bring.By(s.Host, name, Cx + r * Math.Cos(a * Math.PI / 180), Cy + r * Math.Sin(a * Math.PI / 180));
             s.Run(EdgeRing(f, put));
             yield return 1000;
             foreach (int rest in new[] { 400, 1200 })
@@ -381,7 +375,7 @@ namespace wServer.logic.behaviors
         private static IEnumerable<int> B3Spin(Fight f)
         {
             var s = f.S;
-            Began(f, "b3");
+            f.S.Now(AttackKey, "b3");
             var rings = s.Run(Rings(s, 800, 20, 7, 8));
             foreach (var ms in Bounce(s, 9000, 13)) { if (Interrupted(f, "b3")) s.Stop(rings); yield return ms; }
             s.Stop(rings);
@@ -404,7 +398,7 @@ namespace wServer.logic.behaviors
         private static IEnumerable<int> Desperation(Fight f)
         {
             var s = f.S;
-            Began(f, "last");
+            f.S.Now(AttackKey, "last");
             f.DesperationDue = false;
             f.DesperationKnown = true;
             foreach (var ms in s.MoveTo(Cx, TopY, 14)) yield return ms;
@@ -436,7 +430,7 @@ namespace wServer.logic.behaviors
                     for (int id = 1; id <= 5; id++) s.Ring(id, count, first);
                 }))
                 {
-                    if ((trail += s.Time.thisTickTimes) >= 400) { trail = 0; LibraryShots.Spawn(s.Host, Short, s.Host.X, s.Host.Y); }
+                    if ((trail += s.Time.thisTickTimes) >= 400) { trail = 0; Bring.By(s.Host, Short, s.Host.X, s.Host.Y); }
                     yield return ms;
                 }
                 yield return 1000;
@@ -462,4 +456,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

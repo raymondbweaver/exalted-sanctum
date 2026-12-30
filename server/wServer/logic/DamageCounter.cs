@@ -9,7 +9,7 @@ using db;
 
 namespace wServer.logic
 {
-    public class DamageCounter
+    public partial class DamageCounter
     {
         private Enemy enemy;
         private readonly WeakDictionary<Player, int> hitters = new WeakDictionary<Player, int>();
@@ -41,6 +41,7 @@ namespace wServer.logic
                 if (!hitters.TryGetValue(i.Key, out total)) total = 0;
                 hitters[i.Key] = total + i.Value;
             }
+            TakeLinked(from);
             if (from.LastHitter != null)
             {
                 LastHitter = from.LastHitter;
@@ -59,12 +60,14 @@ namespace wServer.logic
                 if (!to.hitters.TryGetValue(i.Key, out total)) total = 0;
                 to.hitters[i.Key] = total + i.Value;
             }
+            to.TakeLinked(from);
             if (from.LastHitter != null)
             {
                 to.LastHitter = from.LastHitter;
                 to.LastProjectile = from.LastProjectile;
             }
             from.hitters.Clear();
+            from.linked = null;
         }
 
         public void UpdateEnemy(Enemy enemy)
@@ -82,6 +85,7 @@ namespace wServer.logic
 
             LastProjectile = projectile;
             LastHitter = player;
+            if (dmg > 0) Enter(player.AccountId, enemy.HP + (long)dmg);
 
             player.FameCounter.Hit(projectile, enemy);
         }
@@ -92,6 +96,7 @@ namespace wServer.logic
             hitters.TryGetValue(player, out total);
             hitters[player] = total + dmg;
             LastHitter = player;
+            if (dmg > 0) Enter(player.AccountId, enemy.HP);
         }
 
         public Tuple<Player, int>[] GetPlayerData()
@@ -104,6 +109,7 @@ namespace wServer.logic
                 if (i.Key.Owner == null) continue;
                 dat.Add(new Tuple<Player, int>(i.Key, i.Value));
             }
+            AddLinked(dat);
             return dat.ToArray();
         }
 
@@ -144,6 +150,7 @@ namespace wServer.logic
             Enemy enemy = (Parent ?? this).enemy;
             foreach (var i in (Parent ?? this).hitters)
                 if (i.Key.Owner != null) eligiblePlayers.Add(new Tuple<Player, int>(i.Key, i.Value));
+            (Parent ?? this).AddLinked(eligiblePlayers);
             if (eligiblePlayers.Count != 0)
             {
                 var near = NearEnemy(enemy);
@@ -183,4 +190,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

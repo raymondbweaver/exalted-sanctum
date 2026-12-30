@@ -18,6 +18,12 @@ namespace ExaltedSanctum.Game
         private static readonly Dictionary<string, CharAnim> cache = new Dictionary<string, CharAnim>();
         private static readonly Dictionary<(string, int), CharAnim> plainCache = new Dictionary<(string, int), CharAnim>();
 
+        internal static void DropPlugins()
+        {
+            foreach (var key in new List<string>(cache.Keys)) if (PluginAssets.IsNamed(key)) cache.Remove(key);
+            foreach (var key in new List<(string, int)>(plainCache.Keys)) if (PluginAssets.IsNamed(key.Item1)) plainCache.Remove(key);
+        }
+
         private readonly Sprite[][][] frames = new Sprite[4][][];
         private sealed class Later { public Color[][] Cells, Masks; public int B, W, H; public bool Mirror, DownOrUp, StandFirst; }
         private readonly Later[] later = new Later[4];
@@ -300,4 +306,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

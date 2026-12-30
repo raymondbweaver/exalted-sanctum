@@ -119,6 +119,7 @@ namespace wServer.realm.entities
             if (e.World != Owner) return;
             int margin = MissedHitMarginMs, from = e.SentMs - margin, to = e.SentMs + e.FlownMs + margin;
             if (everUnhittable && unhittableAtMs - from >= 0) return;
+            if (shot.Descriptor.SeenOver != null) return;
             long key = World.ShotKey(shot.ProjectileOwner.Self.Id, shot.ProjectileId);
             for (int i = 0; i < HitRing; i++)
                 if (hitKeys[i] == key && hitKeyAt[i] - e.SentMs >= 0) return;
@@ -191,4 +192,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -42,8 +42,7 @@ namespace wServer.logic.behaviors
         {
             var rs = state as RingState;
             if (rs == null || host.Owner == null) return;
-            rs.Cool -= time.thisTickTimes;
-            if (rs.Cool > 0) return;
+            if (!Cooldown.Elapse(ref rs.Cool, time)) return;
             rs.Cool += periodMs;
             if (host.HasConditionEffect(ConditionEffects.Stunned)) return;
             double range = ranges[rs.Next];
@@ -53,18 +52,9 @@ namespace wServer.logic.behaviors
             {
                 double a = (startDeg + k * 360.0 / count) * Math.PI / 180;
                 var at = new Position { X = from.X + (float) (range * Math.Cos(a)), Y = from.Y + (float) (range * Math.Sin(a)) };
-                host.Owner.BroadcastPacket(new ShowEffectPacket
-                {
-                    EffectType = EffectType.Throw,
-                    Color = new ARGB(0xffff0000),
-                    TargetId = host.Id, PosB = new Position { X = host.X, Y = host.Y },
-                    PosA = at,
-                    Duration = flightMs / 1000f
-                }, null);
-                host.Owner.Timers.Add(new WorldTimer(flightMs, (w, t) =>
-                    SanctuaryBlast.Burst(w, at, radius, damage, effect, effectMs, host, look: Tuple.Create(0xFF0000, true))));
+                Fx.Bomb(host, at, flightMs, 0xffff0000, radius, damage, effect, effectMs, pierce: true);
             }
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

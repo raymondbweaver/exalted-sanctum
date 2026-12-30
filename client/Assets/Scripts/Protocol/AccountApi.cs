@@ -17,6 +17,7 @@ namespace ExaltedSanctum.Protocol
         public bool Dead;
         public int DeathFame, DeathTime;
         public int LastSeen;
+        public bool Seasonal;
         public int BloodRitual;
         public string Killer = "";
         public int Fame;
@@ -91,6 +92,7 @@ namespace ExaltedSanctum.Protocol
         public List<int> OwnedSkins = new List<int>();
         public int MaxChars;
         public int NextCharId, ActiveCharacterId;
+        public string RunningSeason = "";
         public int FreeCharacterSlots(int currentCharId = 0)
         {
             var alive = new HashSet<int>();
@@ -456,7 +458,8 @@ namespace ExaltedSanctum.Protocol
             {
                 MaxChars = AttrInt(root, "maxNumChars"),
                 NextCharId = AttrInt(root, "nextCharId"),
-                ActiveCharacterId = ElemInt(root, "ActiveCharacterId")
+                ActiveCharacterId = ElemInt(root, "ActiveCharacterId"),
+                RunningSeason = (string)root.Element("RunningSeason") ?? ""
             };
             var acc = root.Element("Account");
             if (acc != null)
@@ -498,6 +501,7 @@ namespace ExaltedSanctum.Protocol
                     MaxHp = ElemInt(c, "MaxHitPoints"), MaxMp = ElemInt(c, "MaxMagicPoints"),
                     Att = ElemInt(c, "Attack"), Def = ElemInt(c, "Defense"), Spd = ElemInt(c, "Speed"), Dex = ElemInt(c, "Dexterity"),
                     Vit = ElemInt(c, "HpRegen"), Wis = ElemInt(c, "MpRegen"),
+                    Seasonal = string.Equals((string)c.Element("Seasonal"), "true", StringComparison.OrdinalIgnoreCase),
                     PetId = ElemInt(c, "PetId"), PetSkin = ElemInt(c, "PetSkin")
                 });
             }
@@ -532,4 +536,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

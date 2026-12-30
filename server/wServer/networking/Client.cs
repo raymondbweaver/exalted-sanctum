@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net.Sockets;
 using System.Runtime.CompilerServices;
 using System.Threading;
@@ -119,8 +120,17 @@ namespace wServer.networking
             handler.BeginHandling();
         }
 
+        internal Packet Shown(Packet pkt)
+        {
+            var player = Player;
+            var hidden = player?.Owner?.Hidden;
+            return hidden == null ? pkt : player.Shown(pkt, hidden);
+        }
+
         public void SendPacket(Packet pkt, Action callback = null)
         {
+            pkt = Shown(pkt);
+            if (pkt == null) { callback?.Invoke(); return; }
             if (pkt is GotoPacket go) GotoSent(go);
             if (pkt is AOEPacket aoe) Player?.AoeSent(aoe);
             handler?.SendPacket(pkt, callback);
@@ -129,6 +139,7 @@ namespace wServer.networking
         public void SendPackets(IEnumerable<Packet> pkts)
         {
             if (handler == null) return;
+            if (Player?.Owner?.Hidden != null) pkts = pkts.Select(Shown).Where(p => p != null).ToList();
             var list = pkts as ICollection<Packet> ?? new List<Packet>(pkts);
             foreach (var p in list)
             {
@@ -347,6 +358,7 @@ namespace wServer.networking
                         Entry.Entered();
                         SendPacket(new CreateSuccessPacket { CharacterID = Character.CharacterId, ObjectID = id });
                         SendPacket(new MissionProgressPacket { Text = "pool/#" });
+                        Player.LoadBattlePass();
                         Player.LoadMissions();
                         SendPacket(wServer.realm.DungeonEventBoard.Packet());
                         if (Stage != ProtocalStage.Disconnected) Stage = ProtocalStage.Ready;
@@ -470,4 +482,4 @@ namespace wServer.networking
 
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

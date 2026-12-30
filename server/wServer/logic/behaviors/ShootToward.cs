@@ -40,12 +40,7 @@ namespace wServer.logic.behaviors
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
-            int cool = (int) state - time.thisTickTimes;
-            if (cool > 0)
-            {
-                state = cool;
-                return;
-            }
+            if (Cooldown.Waiting(ref state, time, out int cool)) return;
             Entity at = host.GetNearestEntity(range, target);
             if (host.HasConditionEffect(ConditionEffects.Stunned) || at == null)
             {
@@ -60,4 +55,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

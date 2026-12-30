@@ -23,14 +23,8 @@ namespace wServer.logic.behaviors
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Flashing,
-                PosA = new Position {X = flashPeriod, Y = flashRepeats},
-                TargetId = host.Id,
-                Color = new ARGB(0xff000000 | color)
-            }, null);
+            Fx.Flash(host, flashPeriod, flashRepeats, 0xff000000 | color);
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

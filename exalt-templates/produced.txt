@@ -1231,6 +1231,7 @@ server/db/data/exalt_encounters_b24.xml
 server/db/data/exalt_encounters_b53.xml
 server/db/data/exalt_encounters_heroes.xml
 server/db/data/exalt_encounters_new_objects.xml
+server/db/data/exalt_enemy_bxp.xml
 server/db/data/exalt_enemy_exp.xml
 server/db/data/exalt_enemy_realmscore.xml
 server/db/data/exalt_enemy_shots_objects.xml
@@ -1337,6 +1338,10 @@ server/db/data/exalt_missions.xml
 server/db/data/exalt_modifier_targets.xml
 server/db/data/exalt_moonlight_village_ground.xml
 server/db/data/exalt_moonlight_village_objects.xml
+server/db/data/exalt_mountaintemple_ground.xml
+server/db/data/exalt_mountaintemple_objects.xml
+server/db/data/exalt_mountaintemple_shared_ground.xml
+server/db/data/exalt_mountaintemple_shared_objects.xml
 server/db/data/exalt_nest_colony_objects.xml
 server/db/data/exalt_nexus_ground.xml
 server/db/data/exalt_nexus_info_objects.xml
@@ -1440,6 +1445,8 @@ server/db/data/exalt_retro_pirate_objects.xml
 server/db/data/exalt_retro_spiderden_objects.xml
 server/db/data/exalt_santa_workshop_ground.xml
 server/db/data/exalt_santa_workshop_objects.xml
+server/db/data/exalt_seasonal_items.xml
+server/db/data/exalt_seasons.xml
 server/db/data/exalt_secluded_thicket_ground.xml
 server/db/data/exalt_secluded_thicket_objects.xml
 server/db/data/exalt_set_projectiles.xml
@@ -1567,6 +1574,7 @@ client/Assets/StreamingAssets/Data/exalt_encounters_b24.xml
 client/Assets/StreamingAssets/Data/exalt_encounters_b53.xml
 client/Assets/StreamingAssets/Data/exalt_encounters_heroes.xml
 client/Assets/StreamingAssets/Data/exalt_encounters_new_objects.xml
+client/Assets/StreamingAssets/Data/exalt_enemy_bxp.xml
 client/Assets/StreamingAssets/Data/exalt_enemy_exp.xml
 client/Assets/StreamingAssets/Data/exalt_enemy_realmscore.xml
 client/Assets/StreamingAssets/Data/exalt_enemy_shots_objects.xml
@@ -1673,6 +1681,10 @@ client/Assets/StreamingAssets/Data/exalt_missions.xml
 client/Assets/StreamingAssets/Data/exalt_modifier_targets.xml
 client/Assets/StreamingAssets/Data/exalt_moonlight_village_ground.xml
 client/Assets/StreamingAssets/Data/exalt_moonlight_village_objects.xml
+client/Assets/StreamingAssets/Data/exalt_mountaintemple_ground.xml
+client/Assets/StreamingAssets/Data/exalt_mountaintemple_objects.xml
+client/Assets/StreamingAssets/Data/exalt_mountaintemple_shared_ground.xml
+client/Assets/StreamingAssets/Data/exalt_mountaintemple_shared_objects.xml
 client/Assets/StreamingAssets/Data/exalt_nest_colony_objects.xml
 client/Assets/StreamingAssets/Data/exalt_nexus_ground.xml
 client/Assets/StreamingAssets/Data/exalt_nexus_info_objects.xml
@@ -1776,6 +1788,8 @@ client/Assets/StreamingAssets/Data/exalt_retro_pirate_objects.xml
 client/Assets/StreamingAssets/Data/exalt_retro_spiderden_objects.xml
 client/Assets/StreamingAssets/Data/exalt_santa_workshop_ground.xml
 client/Assets/StreamingAssets/Data/exalt_santa_workshop_objects.xml
+client/Assets/StreamingAssets/Data/exalt_seasonal_items.xml
+client/Assets/StreamingAssets/Data/exalt_seasons.xml
 client/Assets/StreamingAssets/Data/exalt_secluded_thicket_ground.xml
 client/Assets/StreamingAssets/Data/exalt_secluded_thicket_objects.xml
 client/Assets/StreamingAssets/Data/exalt_set_projectiles.xml

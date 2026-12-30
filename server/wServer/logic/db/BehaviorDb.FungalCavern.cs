@@ -7,7 +7,7 @@ namespace wServer.logic
 {
     partial class BehaviorDb
     {
-        private const double FungalBossShare = 0.5, FungalCrystalShare = 0.1;
+        private const double FungalBossShare = 0.5;
         private const uint FungalOrange = 0xFF7D0C, FungalAmber = 0xFFA60F, FungalGold = 0xFFC518, FungalRed = 0xFF0000;
 
         private static ILootDef[] FungalLeaderLoot()
@@ -24,7 +24,7 @@ namespace wServer.logic
 
         private _ FungalCavern = () => Behav()
             .Init("GC Crystal",
-                new State(new HeroicHealthScale(FungalCrystalShare), new SpawnOnDeath("GC Destroyed Crystal Explo", 1)),
+                new State(new CrystalHealthScale(), new SpawnOnDeath("GC Destroyed Crystal Explo", 1)),
                 new Threshold(0.01, new ItemLoot("Ring of Decades", 0.002))
             )
             .Init("GC Destroyed Crystal Explo", new State(new ConditionalEffect(ConditionEffectIndex.Invincible, true), new FungalRing(0, 12, 30, 0), new Decay(200)))
@@ -135,12 +135,12 @@ namespace wServer.logic
             .Init("GC Mushroom Passive Mage",
                 new State(
                     new MinionHealthScale(),
-                    new Prioritize(new StayBack(NestTps(1.5), 6), new Follow(NestTps(1.5), 12, 8), new Wander(NestTps(1.0))),
-                    new Shoot(12, 2, 40, 0, coolDown: 1600),
-                    new Shoot(12, 2, 40, 1, coolDown: 1600),
-                    new Shoot(12, 2, 40, 2, coolDown: 1600),
-                    new Shoot(12, 2, 40, 3, coolDown: 1600),
-                    new Shoot(12, 2, 40, 4, coolDown: 1600)
+                    new Prioritize(new Follow(NestTps(2.5), 12, 8), new Wander(NestTps(3.0))),
+                    new Shoot(8.5, 2, 9, 0, coolDown: 1200),
+                    new Shoot(8.5, 2, 9, 1, coolDown: 1200),
+                    new Shoot(8.5, 2, 9, 2, coolDown: 1200),
+                    new Shoot(8.5, 2, 9, 3, coolDown: 1200),
+                    new Shoot(8.5, 2, 9, 4, coolDown: 1200)
                     )
             )
             .Init("GC Mushroom Passive Leader",
@@ -253,27 +253,34 @@ namespace wServer.logic
             .Init("GC Mushroom Spiral Melee",
                 new State(
                     new MinionHealthScale(),
-                    new Prioritize(new Follow(NestTps(3.5), 12, 1), new Wander(NestTps(1.0))),
-                    new ShootTurning(10, 1, 0, 0, turn: 30, coolDown: 150)
+                    new Prioritize(new Follow(NestTps(3.25), 8, 1), new Wander(NestTps(0.75))),
+                    new State("Crosses", new ShootTurning(30, 4, 90, 0, startAngle: 330, turn: 15, coolDown: 200), new TimedTransition(1300, "Still")),
+                    new State("Still", new TimedTransition(1500, "Crosses"))
                     )
             )
             .Init("GC Mushroom Spiral Mage",
                 new State(
                     new MinionHealthScale(),
-                    new Wander(NestTps(1.0)),
-                    new ShootTurning(10, 3, 120, 1, turn: 12, coolDown: 300),
-                    new ShootTurning(10, 3, 120, 0, turn: -20, coolDown: 900)
+                    new Wander(NestTps(2.4)),
+                    new ShootTurning(14, 3, 120, 1, startAngle: 45, turn: -15, coolDown: 200),
+                    new ShootTurning(14, 3, 120, 0, startAngle: 15, turn: 15, coolDown: 400)
                     )
             )
             .Init("GC Mushroom Spiral Leader",
                 new State(
                     new MinionHealthScale(),
-                    new State("Barrage", new ShootTurning(12, 4, 90, 1, turn: 17, coolDown: 300), new HpLessTransition(0.5, "Shift")),
-                    FungalShift(1500, "Swirl"),
-                    new State("Swirl",
-                        new ShootTurning(12, 6, 60, 3, turn: 10, coolDown: 800),
-                        new ShootTurning(12, 6, 60, 4, startAngle: 20, turn: 10, coolDown: 800),
-                        new ShootTurning(12, 6, 60, 5, startAngle: 40, turn: 10, coolDown: 800)
+                    new State("Spores",
+                        new Prioritize(new StayCloseToSpawn(NestTps(0.75), 2), new Wander(NestTps(0.75))),
+                        new HpLessTransition(0.5, "Crosses"),
+                        new State("Forth", new ShootTurning(30, 2, 180, 1, startAngle: 240, turn: 10, coolDown: 200), new TimedTransition(10700, "Back")),
+                        new State("Back", new ShootTurning(30, 2, 180, 1, startAngle: 260, turn: -10, coolDown: 200), new TimedTransition(10700, "Forth"))
+                        ),
+                    new State("Crosses",
+                        new State("Guarded", new ConditionalEffect(ConditionEffectIndex.Invulnerable), new TimedTransition(3000, "Open")),
+                        new State("Open"),
+                        new ShootTurning(30, 4, 90, 3, startAngle: 60, turn: 15, coolDown: 400),
+                        new ShootTurning(30, 4, 90, 4, startAngle: 65, turn: 15, coolDownOffset: 200, coolDown: 400),
+                        new ShootTurning(30, 4, 90, 5, startAngle: 70, turn: 15, coolDownOffset: 400, coolDown: 400)
                         )
                     ),
                 FungalLeaderLoot()
@@ -282,7 +289,7 @@ namespace wServer.logic
             .Init("GC Cavecrawler Bat",
                 new State(
                     new MinionHealthScale(),
-                    new Prioritize(new Follow(NestTps(3.0), 12, 1), new Wander(NestTps(1.5))),
+                    new Prioritize(new Follow(NestTps(6.0), 9, 1), new Wander(NestTps(3.5))),
                     new Shoot(12, 3, 12, 0, coolDown: 1000),
                     new Shoot(12, 1, 0, 1, coolDown: 800)
                     )
@@ -290,12 +297,12 @@ namespace wServer.logic
             .Init("GC Cavecrawler Webslinger",
                 new State(
                     new MinionHealthScale(),
-                    new State("Threads", new Wander(NestTps(1.0)), new Shoot(12, 3, 60, 0, coolDown: 600), new TimedTransition(6000, "Flash")),
+                    new State("Threads", new Wander(NestTps(1.0)), new Shoot(12, 3, 60, 0, coolDown: 600), new TimedTransition(4000, "Flash")),
                     new State("Flash", new FungalFlash(FungalRed, 0.2, 1, 9999), new TimedTransition(200, "Lunge")),
                     new State("Lunge",
                         new FungalDash(8.8, 5.3, 9999, 0, 12),
                         new ShootTurning(12, 3, 60, 1, startAngle: -40, turn: -40, coolDown: 200),
-                        new TimedTransition(2200, "Threads")
+                        new TimedTransition(2000, "Threads")
                         )
                     )
             )
@@ -376,4 +383,4 @@ namespace wServer.logic
         private const string FungalCavernDrill = "GC Drill";
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

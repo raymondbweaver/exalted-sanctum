@@ -44,7 +44,7 @@ namespace wServer.realm.commands
             ushort objType;
             if (!player.Manager.GameData.IdToObjectType.TryGetValue(itemName, out objType) || !player.Manager.GameData.Items.ContainsKey(objType))
             {
-                var shown = player.Manager.GameData.Items.Values.FirstOrDefault(i => string.Equals(i.DisplayId, itemName, StringComparison.OrdinalIgnoreCase));
+                var shown = player.Manager.GameData.Items.Values.FirstOrDefault(i => !i.Sealed && string.Equals(i.DisplayId, itemName, StringComparison.OrdinalIgnoreCase));
                 if (shown == null)
                 {
                     player.SendError("Unknown item type!");
@@ -80,4 +80,4 @@ namespace wServer.realm.commands
     }
 }
 #endif
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

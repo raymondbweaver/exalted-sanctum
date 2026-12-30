@@ -337,14 +337,8 @@ namespace ExaltedSanctum.Game
         private float EnchantScrollbar(Rect track, float scroll, float total, float view, float stepSize)
         {
             float max = Mathf.Max(0f, total - view);
-            ForgeSliced(track, "attributes_stats_list_dynamic", new Color32(0x32, 0x32, 0x32, 255));
-            var up = new Rect(track.center.x - 8f, track.y - 10f - 8f, 16f, 16f);
-            var down = new Rect(track.center.x - 8f, track.yMax + 10f - 8f, 16f, 16f);
-            ForgeImage(up, "scroll_up");
-            ForgeImage(down, "scroll_down");
-            float hh = Mathf.Max(20f, track.height * Mathf.Min(1f, view / Mathf.Max(1f, total)));
-            var handle = new Rect(track.x, track.y + (track.height - hh) * (max > 0f ? Mathf.Clamp01(scroll / max) : 0f), track.width, hh);
-            if (max > 0f) ForgeSliced(handle, "attributes_stats_list_dynamic", new Color32(0xB3, 0xB3, 0xB3, 255));
+            Rect up, down, handle;
+            DrawScreenScrollbar(track, scroll, total, view, false, out up, out down, out handle);
             if (MenuUi.Clicked(up)) scroll -= stepSize;
             else if (MenuUi.Clicked(down)) scroll += stepSize;
             else scroll = ScrollDrag.Update("enchant", track, handle, Mathf.Clamp(scroll, 0f, max), max, view, true, MenuUi.Mouse);
@@ -446,7 +440,7 @@ namespace ExaltedSanctum.Game
             enchantTutButton = button;
             bool waiting = EnchantBlocked;
             if (!can || waiting) enchantPressing = false;
-            if (can && !waiting && e.type == EventType.MouseDown && e.button == 0 && button.Contains(mouse)) { enchantPressing = true; e.Use(); }
+            if (can && !waiting && Clicked(button, mouse, e)) { enchantPressing = true; e.Use(); }
             if (enchantPressing && e.rawType == EventType.MouseUp)
             {
                 enchantPressing = false;
@@ -703,4 +697,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

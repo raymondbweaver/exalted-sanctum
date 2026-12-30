@@ -89,8 +89,8 @@ namespace wServer.logic.behaviors
             fights.Remove(host);
             fights.Add(host, f);
             host.SetPresentationStyle("Invis", time);
-            Marble.On(host, ConditionEffectIndex.Invincible, true);
-            Marble.On(host, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(host, ConditionEffectIndex.Invincible, true);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
             state = f;
         }
 
@@ -116,7 +116,7 @@ namespace wServer.logic.behaviors
             if (f.Stage == Stage.Phase && !f.Capped && e.HP <= f.PhaseStartHp - e.MaxHP / 2)
             {
                 f.Capped = true;
-                Marble.On(host, ConditionEffectIndex.Invulnerable, true);
+                Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
             }
             if ((f.Stage == Stage.Phase || f.Stage == Stage.Change) && e.HP <= Math.Max(1, e.MaxHP / 100))
                 Leave(host, f);
@@ -163,7 +163,7 @@ namespace wServer.logic.behaviors
             At(f, 11190, () => Style(host, f, ""));
             At(f, 12230, () =>
             {
-                Marble.On(host, ConditionEffectIndex.Invincible, false);
+                Foe.Condition(host, ConditionEffectIndex.Invincible, false);
                 Change(host, f, Pick(f), false);
             });
         }
@@ -178,8 +178,8 @@ namespace wServer.logic.behaviors
         private static void Change(Entity host, Fight f, LbtPhase next, bool vanish = true)
         {
             Reset(f, Stage.Change);
-            Marble.On(host, ConditionEffectIndex.Invulnerable, true);
-            Marble.On(host, ConditionEffectIndex.ArmorBroken, false);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(host, ConditionEffectIndex.ArmorBroken, false);
             f.Still = false;
             if (vanish) Style(host, f, "Invis");
             ClearHelpers(host, f);
@@ -212,7 +212,7 @@ namespace wServer.logic.behaviors
             At(f, 3200, () =>
             {
                 Style(host, f, "");
-                if (!f.Capped) Marble.On(host, ConditionEffectIndex.Invulnerable, false);
+                if (!f.Capped) Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
             });
             At(f, PhaseMs, () => Change(host, f, Pick(f)));
             switch (p)
@@ -227,8 +227,8 @@ namespace wServer.logic.behaviors
         private static void Leave(Entity host, Fight f)
         {
             Reset(f, Stage.Leaving);
-            Marble.On(host, ConditionEffectIndex.Invincible, true);
-            Marble.On(host, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(host, ConditionEffectIndex.Invincible, true);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
             Style(host, f, "Invis");
             At(f, 200, () =>
             {
@@ -249,9 +249,7 @@ namespace wServer.logic.behaviors
                     w.Timers.Add(new WorldTimer(4920, (world, t) =>
                     {
                         if (!world.Manager.GameData.IdToObjectType.ContainsKey(ReturnTp)) return;
-                        Entity tp = Entity.Resolve(world.Manager, ReturnTp);
-                        tp.Move((float) x, (float) y);
-                        world.EnterWorld(tp);
+                        Bring.In(world, ReturnTp, x, y);
                     }));
                 var e = host as Enemy;
                 if (e != null) e.Death(f.Time);
@@ -384,7 +382,7 @@ namespace wServer.logic.behaviors
                 if (free.Count == 0) return;
                 var cd = free[Random.Next(free.Count)];
                 cd.Used = true;
-                Marble.Flash(cd.E, 0.5f, 2, CauldronColours[cd.Colour]);
+                Fx.Flash(cd.E, 0.5f, 2, CauldronColours[cd.Colour]);
                 double a0 = Random.Next(360), turn = cd.Colour == 1 ? 40 : 30;
                 for (int v = 0; v < 8; v++)
                 {
@@ -432,17 +430,17 @@ namespace wServer.logic.behaviors
                 At(f, clear + 3890, () =>
                 {
                     Style(host, f, "SetLaugh");
-                    Marble.On(host, ConditionEffectIndex.ArmorBroken, true);
+                    Foe.Condition(host, ConditionEffectIndex.ArmorBroken, true);
                 });
-                At(f, clear + 5930, () => Marble.On(host, ConditionEffectIndex.ArmorBroken, false));
+                At(f, clear + 5930, () => Foe.Condition(host, ConditionEffectIndex.ArmorBroken, false));
                 At(f, clear + 6890, () => { if (f.Stage == Stage.Phase) Style(host, f, ""); });
             }
         }
 
         private static void Flashes(Entity host, Entity h7, float period, float cycles)
         {
-            Marble.Flash(host, period, cycles, 0x38EBFF);
-            if (h7 != null && h7.Owner != null) Marble.Flash(h7, period, cycles, 0x38EBFF);
+            Fx.Flash(host, period, cycles, 0x38EBFF);
+            if (h7 != null && h7.Owner != null) Fx.Flash(h7, period, cycles, 0x38EBFF);
         }
 
         private static void Transformation(Entity host, Fight f)
@@ -453,8 +451,8 @@ namespace wServer.logic.behaviors
             {
                 f.FormE = Spawn(host, f, Form, 5, -5);
                 f.Helpers.Remove(f.FormE);
-                Marble.On(f.FormE, ConditionEffectIndex.Invulnerable, true);
-                Marble.Flash(f.FormE, 0.5f, 2, 0xBB550D);
+                Foe.Condition(f.FormE, ConditionEffectIndex.Invulnerable, true);
+                Fx.Flash(f.FormE, 0.5f, 2, 0xBB550D);
                 for (int c = 0; c < 4; c++)
                 {
                     Entity t = Spawn(host, f, FormTurret, Corners[c][0], Corners[c][1], "SetAppear");
@@ -472,7 +470,7 @@ namespace wServer.logic.behaviors
             At(f, 2640, () =>
             {
                 Style(host, f, "InvisNoHud");
-                Marble.On(host, ConditionEffectIndex.Invincible, true);
+                Foe.Condition(host, ConditionEffectIndex.Invincible, true);
             });
             At(f, 4480, () =>
             {
@@ -485,7 +483,7 @@ namespace wServer.logic.behaviors
                 if (FormGone(f)) return;
                 for (int i = 0; i < Spots.Length; i++) AddMinion(host, f, Spots[i][0], Spots[i][1], i);
             });
-            At(f, 5720, () => { if (!FormGone(f)) Marble.On(f.FormE, ConditionEffectIndex.Invulnerable, false); });
+            At(f, 5720, () => { if (!FormGone(f)) Foe.Condition(f.FormE, ConditionEffectIndex.Invulnerable, false); });
             f.Clocks.Add(new Every(5720, 2040, n =>
             {
                 if (FormGone(f)) return;
@@ -496,15 +494,15 @@ namespace wServer.logic.behaviors
                 if (FormGone(f)) return;
                 Marble.Say(f.FormE, "Clap Clap Clap!");
                 foreach (var s in new[] { new[] { 0.0, -3 }, new[] { -3.0, 0 }, new[] { 0.0, 3 }, new[] { 3.0, 0 } }) Throw(f, s[0], s[1]);
-                Marble.Flash(f.FormE, 0.5f, 2, 0xFF0000);
+                Fx.Flash(f.FormE, 0.5f, 2, 0xFF0000);
             });
-            At(f, 16330, () => { if (!FormGone(f)) Marble.On(f.FormE, ConditionEffectIndex.Invulnerable, true); });
+            At(f, 16330, () => { if (!FormGone(f)) Foe.Condition(f.FormE, ConditionEffectIndex.Invulnerable, true); });
             At(f, 17170, () =>
             {
                 if (FormGone(f)) return;
                 foreach (var s in new[] { new[] { 0.0, -3 }, new[] { -3.0, 0 }, new[] { 0.0, 3 }, new[] { 3.0, 0 } }) AddMinion(host, f, s[0], s[1], -1);
             });
-            At(f, 18390, () => { if (!FormGone(f)) Marble.On(f.FormE, ConditionEffectIndex.Invulnerable, false); });
+            At(f, 18390, () => { if (!FormGone(f)) Foe.Condition(f.FormE, ConditionEffectIndex.Invulnerable, false); });
             f.Clocks.Add(new Every(18390, 1640, n =>
             {
                 if (FormGone(f)) return;
@@ -553,13 +551,13 @@ namespace wServer.logic.behaviors
             Entity form = f.FormE;
             if (form != null && form.Owner != null)
             {
-                Marble.Flash(form, 0.5f, 1, 0xBB550D);
-                Marble.On(form, ConditionEffectIndex.Invulnerable, true);
+                Fx.Flash(form, 0.5f, 1, 0xBB550D);
+                Foe.Condition(form, ConditionEffectIndex.Invulnerable, true);
             }
             At(f, 600, () => { if (form != null && form.Owner != null) form.Owner.LeaveWorld(form); });
             At(f, 1000, () =>
             {
-                Marble.On(host, ConditionEffectIndex.Invincible, false);
+                Foe.Condition(host, ConditionEffectIndex.Invincible, false);
                 Home(host, f);
                 Style(host, f, "SetSmoke");
             });
@@ -570,7 +568,7 @@ namespace wServer.logic.behaviors
 
         private static void Move(Entity host, Fight f, int dt)
         {
-            if (f.Stage == Stage.Form && !FormGone(f) && f.Ms < 18390) Marble.MoveTo(f.FormE, f.Hx, f.Hy, 4, dt);
+            if (f.Stage == Stage.Form && !FormGone(f) && f.Ms < 18390) Steps.To(f.FormE, f.Hx, f.Hy, 4, dt);
             if (f.Stage != Stage.Phase || f.Still || f.Ms < 3200) return;
             bool runs = f.Phase == LbtPhase.Sutures;
             double speed = runs ? 5 : 4;
@@ -585,7 +583,7 @@ namespace wServer.logic.behaviors
                 }
                 f.Heading = Math.Atan2(f.Ty - host.Y, f.Tx - host.X) * 180 / Math.PI;
             }
-            if (Marble.MoveTo(host, f.Tx, f.Ty, speed, dt)) f.Tx = double.NaN;
+            if (Steps.To(host, f.Tx, f.Ty, speed, dt)) f.Tx = double.NaN;
         }
 
         private static void MoveMinions(Fight f, int dt)
@@ -597,7 +595,7 @@ namespace wServer.logic.behaviors
                 if (m.Owner == null || p[0] < 0) continue;
                 double sx = Spots[p[0]][0], sy = Spots[p[0]][1], d = Math.Sqrt(sx * sx + sy * sy);
                 double reach = p[1] > 0 ? d + 3 : Math.Max(1, d - 3);
-                if (Marble.MoveTo(m, f.Hx + sx / d * reach, f.Hy + sy / d * reach, 4, dt)) p[1] = -p[1];
+                if (Steps.To(m, f.Hx + sx / d * reach, f.Hy + sy / d * reach, 4, dt)) p[1] = -p[1];
             }
         }
 
@@ -643,4 +641,4 @@ namespace wServer.logic.behaviors
 
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

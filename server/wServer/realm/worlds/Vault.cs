@@ -59,8 +59,10 @@ namespace wServer.realm.worlds
             }
         }
 
-        private sealed class VaultRows
+        internal sealed class VaultRows
         {
+            public StorageOwner Owner;
+            public List<VaultChest> Chests;
             public ushort[] Potions;
             public int PotionSize;
             public List<Database.Gift> Gifts, Spoils;
@@ -72,14 +74,29 @@ namespace wServer.realm.worlds
         public override object ReadInstance(Database db, Client client)
         {
             var acc = client.Account;
-            var rows = new VaultRows();
-            rows.Potions = db.ReadPotions(acc, out rows.PotionSize);
-            rows.Gifts = db.ReadGifts(acc.AccountId);
-            db.ReadForgeChest(acc.AccountId, Manager.GameData.ForgeSettings.ChestSlots, out rows.ForgeTypes, out rows.ForgeDatas);
+            var rows = ReadRows(db, new StorageOwner(acc.AccountId, 0), Manager);
+            rows.Chests = acc.Vault.Chests;
             try { rows.Levels = db.ReadExaltationLevels(acc.AccountId); }
             catch (Exception e) { log.WarnFormat("the Vault's statues: {0}", e.Message); }
             db.DeleteExpiredGifts(acc.AccountId);
-            rows.Spoils = db.ReadGifts(acc.AccountId, true);
+            rows.Spoils = db.ReadGifts(rows.Owner, true);
+            return rows;
+        }
+
+        internal static VaultRows ReadSeasonal(Database db, StorageOwner owner, RealmManager manager)
+        {
+            var rows = ReadRows(db, owner, manager);
+            rows.Chests = db.ReadOrOpenVault(owner).Chests;
+            rows.Spoils = new List<Database.Gift>();
+            return rows;
+        }
+
+        private static VaultRows ReadRows(Database db, StorageOwner owner, RealmManager manager)
+        {
+            var rows = new VaultRows { Owner = owner };
+            rows.Potions = db.ReadPotions(owner, out rows.PotionSize);
+            rows.Gifts = db.ReadGifts(owner);
+            db.ReadForgeChest(owner, manager.GameData.ForgeSettings.ChestSlots, out rows.ForgeTypes, out rows.ForgeDatas);
             return rows;
         }
 
@@ -87,11 +104,35 @@ namespace wServer.realm.worlds
         {
             var rows = client.InstanceData as VaultRows ?? client.ReadNow(db => (VaultRows)ReadInstance(db, client));
             client.InstanceData = null;
+            ShowStorage(rows);
+            if (rows.Levels != null) GoldStatues(rows.Levels);
+            AddEnchanter();
+        }
+
+        private StorageOwner owner;
+
+        public override int EnterWorld(Entity entity)
+        {
+            var player = entity as Player;
+            var rows = player?.Client.SeasonVault;
+            if (rows != null)
+            {
+                player.Client.SeasonVault = null;
+                foreach (var old in new Entity[] { storage, potions, gifts, forgeChest, spoils }) if (old != null) LeaveWorld(old);
+                storage = null; potions = null; gifts = null; forgeChest = null; spoils = null;
+                ShowStorage(rows);
+            }
+            return base.EnterWorld(entity);
+        }
+
+        private void ShowStorage(VaultRows rows)
+        {
+            owner = rows.Owner;
             for (int y = 0; y < Map.Height; y++)
                 for (int x = 0; x < Map.Width; x++)
                     if (Map[x, y].Region == TileRegion.Vault && storage == null)
                     {
-                        storage = new VaultStorage(Manager, client.Account.Vault.Chests, SavedItem);
+                        storage = new VaultStorage(Manager, rows.Chests, SavedItem);
                         storage.Move(x + 0.5f, y + 0.5f);
                         EnterWorld(storage);
                     }
@@ -115,10 +156,13 @@ namespace wServer.realm.worlds
                     }
             if (storage == null)
                 log.Error("the Vault map has no Vault region: no Vault Chest");
-            if (rows.Levels != null) GoldStatues(rows.Levels);
             spoils = new GiftStorage(Manager, rows.Spoils, SavedItem, GiftStorage.SpoilsType);
             spoils.Move(44.5f, 62.5f);
             EnterWorld(spoils);
+        }
+
+        private void AddEnchanter()
+        {
             ushort enchanter;
             if (Manager.GameData.IdToObjectType.TryGetValue(Player.EnchanterObject, out enchanter))
             {
@@ -153,19 +197,21 @@ namespace wServer.realm.worlds
 
         private Item SavedItem(ushort type)
         {
-            Item item;
-            if (type == 0xffff) return null;
-            if (Manager.GameData.Items.TryGetValue(type, out item)) return item;
+            Item item = Manager.GameData.SavedItem(type);
+            if (item != null || type == 0xffff) return item;
             log.WarnFormat("a vault chest of account {0} holds unknown item type 0x{1:x4}; the slot is emptied", account?.AccountId, type);
             return null;
         }
 
         public VaultStorage Storage { get { return storage; } }
 
+        private const string ByItemOnly = "Can only be expanded by item";
+
         public void AddStorage(Player player)
         {
             string refusal = null;
             if (storage == null || player.Dist(storage) > VaultStorage.Range) refusal = "Stand at the Vault Chest to add storage.";
+            else if (player.Seasonal) refusal = ByItemOnly;
             else if (storage.Chests.Count >= VaultStorage.MaxChests) refusal = "Your Vault is as big as it gets.";
             else if (!player.NameChosen) refusal = "Not enough Gold";
             if (refusal != null)
@@ -209,7 +255,7 @@ namespace wServer.realm.worlds
             int price = Manager.GameData.ForgeSettings.ChestUpgradeCost;
             int from = forgeChest.Inventory.Length, to = forgeChest.NextSize;
             forgeBuying = true;
-            player.DatabaseStep(db => db.UpgradeForgeChest(acc.AccountId, price, from, to), (left, error) =>
+            player.DatabaseStep(db => db.UpgradeForgeChest(owner, price, from, to), (left, error) =>
             {
                 forgeBuying = false;
                 if (error != null || left < 0)
@@ -228,6 +274,7 @@ namespace wServer.realm.worlds
         {
             string refusal = null;
             if (potions == null || player.Dist(potions) > VaultStorage.Range) refusal = "Stand at the Potion Rack to add storage.";
+            else if (player.Seasonal) refusal = ByItemOnly;
             else if (potions.Full) refusal = "Your Potion Rack is as big as it gets.";
             else if (potionBuying) refusal = "The Vault is busy, try again.";
             else if (!player.NameChosen) refusal = "Not enough Gold";
@@ -240,7 +287,7 @@ namespace wServer.realm.worlds
             int price = Manager.GameData.PotionRackUpgradeCost;
             int from = potions.Inventory.Length, to = potions.NextSize;
             potionBuying = true;
-            player.DatabaseStep(db => db.UpgradePotionRack(acc, price, from, to), (left, error) =>
+            player.DatabaseStep(db => db.UpgradePotionRack(owner, price, from, to), (left, error) =>
             {
                 potionBuying = false;
                 if (error != null || left < 0)
@@ -254,6 +301,15 @@ namespace wServer.realm.worlds
                 player.Client.SendPacket(new BuyResultPacket { Result = 0, Message = "" });
             });
         }
+
+        public bool ExpandPotionRack(int slots)
+        {
+            if (potions == null || potions.Inventory.Length + slots > Database.PotionSlots) return false;
+            potions.Expand(slots);
+            return true;
+        }
+
+        public bool HasPotionRack { get { return potions != null; } }
 
         public bool UnlockForgeChest()
         {
@@ -275,17 +331,18 @@ namespace wServer.realm.worlds
         {
             if (storage == null || c == null || account == null) return false;
             bool any = false;
+            var owner = this.owner;
             if (potions != null && potions.UpdateCount != potionsOwed)
             {
                 potionsOwed = potions.UpdateCount;
                 var now = potions.Types();
-                if (potions.TakeChanged(now)) { c.Owe("potions", db => db.SavePotions(account, now)); any = true; }
+                if (potions.TakeChanged(now)) { c.Owe("potions", db => db.SavePotions(owner, now)); any = true; }
             }
             if (forgeChest != null && forgeChest.UpdateCount != forgeOwed)
             {
                 forgeOwed = forgeChest.UpdateCount;
                 int[] types; ItemData[] datas;
-                if (forgeChest.TakeChanged(out types, out datas)) { c.Owe("forgechest", db => db.SaveForgeChest(account.AccountId, types, datas)); any = true; }
+                if (forgeChest.TakeChanged(out types, out datas)) { c.Owe("forgechest", db => db.SaveForgeChest(owner, types, datas)); any = true; }
             }
             if (storage.UpdateCount != storageOwed)
             {
@@ -293,7 +350,7 @@ namespace wServer.realm.worlds
                 foreach (var chest in storage.TakeChanged())
                 {
                     var row = new VaultChest { ChestId = chest.ChestId, _Items = chest._Items, _Datas = chest._Datas };
-                    c.Owe("chest " + row.ChestId, db => db.SaveChest(account, row));
+                    c.Owe("chest " + row.ChestId, db => db.SaveChest(owner.AccountId, row));
                     any = true;
                 }
             }
@@ -339,142 +396,6 @@ namespace wServer.realm.worlds
             }
         }
 
-        public class PotionStorage : Container
-        {
-            public static readonly ushort[] Normal = { 0xa1f, 0xa20, 0xa21, 0xa4c, 0xa34, 0xa35, 0xae9, 0xaea };
-            public static readonly ushort[] Greater = { 0x2368, 0x2369, 0x236a, 0x236d, 0x236b, 0x236c, 0x236e, 0x236f };
-
-            private string saved;
-            private readonly XmlData data;
-
-            public PotionStorage(RealmManager manager, ushort[] types, int size, Func<ushort, Item> item)
-                : base(manager, 0x0743, null, false, true)
-            {
-                data = manager.GameData;
-                var kept = new Item[types.Length];
-                int last = -1;
-                for (int i = 0; i < types.Length; i++)
-                {
-                    Item it = item(types[i]);
-                    kept[i] = it != null && Accepts(it) ? it : null;
-                    if (kept[i] != null) last = i;
-                }
-                int slots = size > 0 ? size : data.PotionRackSizes[0];
-                if (last >= slots) slots = data.PotionRackSizeFor(last);
-                Resize(Math.Min(Database.PotionSlots, slots));
-                for (int i = 0; i < kept.Length && i < Inventory.Length; i++) Inventory[i] = kept[i];
-                saved = slots == size ? Utils.GetCommaSepString(Types()) : null;
-            }
-
-            public int NextSize { get { return data.NextPotionRackSize(Inventory.Length); } }
-
-            public bool Full { get { return NextSize < 0; } }
-
-            public void Grow()
-            {
-                if (Full) return;
-                Resize(NextSize);
-                UpdateCount++;
-            }
-
-            protected override bool SlotsAsStats { get { return false; } }
-
-            public override bool Accepts(Item item)
-            {
-                return Array.IndexOf(Normal, item.ObjectType) >= 0 || Array.IndexOf(Greater, item.ObjectType) >= 0;
-            }
-
-            public ushort[] Types()
-            {
-                return Enumerable.Range(0, Inventory.Length).Select(i => Inventory[i] == null ? (ushort)0xffff : Inventory[i].ObjectType).ToArray();
-            }
-
-            public bool TakeChanged(ushort[] types)
-            {
-                string now = Utils.GetCommaSepString(types);
-                if (now == saved) return false;
-                saved = now;
-                return true;
-            }
-
-            public PotionContentPacket Content()
-            {
-                return new PotionContentPacket
-                {
-                    ObjectId = Id,
-                    Items = Enumerable.Range(0, Inventory.Length).Select(i => Inventory[i] == null ? -1 : (int)Inventory[i].ObjectType).ToArray(),
-                    NextMax = NextSize,
-                    UpgradeCost = Full ? -1 : data.PotionRackUpgradeCost
-                };
-            }
-        }
-
-        public class ForgeStorage : Container
-        {
-            public const string Label = "FORGESTORE";
-
-            private string saved;
-
-            private readonly ExaltedSanctum.Protocol.ForgeSettings settings;
-
-            public ForgeStorage(RealmManager manager, int[] types, ItemData[] datas, Func<ushort, Item> item)
-                : base(manager, 0x046f, null, false, true)
-            {
-                settings = manager.GameData.ForgeSettings;
-                Resize(types.Length);
-                for (int i = 0; i < types.Length; i++)
-                {
-                    Item it = types[i] < 0 ? null : item((ushort)types[i]);
-                    Inventory[i] = it != null && Accepts(it) ? it : null;
-                    Inventory.Data[i] = Inventory[i] == null ? null : datas[i];
-                }
-                saved = Saved();
-            }
-
-            protected override bool SlotsAsStats { get { return false; } }
-
-            public override bool Accepts(Item item) { return item.Labels.Any(l => l.Trim() == Label); }
-
-            public override string Refusal { get { return "You cannot store item of that type here."; } }
-
-            private int[] Types() { return Enumerable.Range(0, Inventory.Length).Select(i => Inventory[i] == null ? -1 : (int)Inventory[i].ObjectType).ToArray(); }
-
-            private ItemData[] Datas() { return Enumerable.Range(0, Inventory.Length).Select(i => Inventory.Data[i]).ToArray(); }
-
-            private string Saved() { return string.Join(",", Types()) + "|" + ItemDataList.GetJson(Datas()); }
-
-            public bool TakeChanged(out int[] types, out ItemData[] datas)
-            {
-                types = Types();
-                datas = Datas();
-                string now = Saved();
-                if (now == saved) return false;
-                saved = now;
-                return true;
-            }
-
-            public bool Full { get { return Inventory.Length >= settings.ChestSlotsMax; } }
-
-            public int NextSize { get { return Math.Min(settings.ChestSlotsMax, Inventory.Length + settings.ChestUpgradeSlots); } }
-
-            public void Grow()
-            {
-                Resize(NextSize);
-                UpdateCount++;
-            }
-
-            public ForgeChestContentPacket Content()
-            {
-                return new ForgeChestContentPacket
-                {
-                    ObjectId = Id,
-                    Items = Types(),
-                    Datas = Enumerable.Range(0, Inventory.Length).Select(i => Inventory.Data[i] == null ? "{}" : Inventory.Data[i].GetJson()).ToArray(),
-                    UpgradeCost = Full ? -1 : settings.ChestUpgradeCost
-                };
-            }
-        }
-
         public void GiftArrived(Database.Gift gift)
         {
             gifts?.Arrive(gift, SavedItem(gift.Type));
@@ -482,7 +403,7 @@ namespace wServer.realm.worlds
 
         public void SpoilsArrived(Database.Gift gift)
         {
-            spoils?.Arrive(gift, SavedItem(gift.Type));
+            if (owner.Season == 0) spoils?.Arrive(gift, SavedItem(gift.Type));
         }
 
         private void TickSpoils(Player plr)
@@ -508,154 +429,6 @@ namespace wServer.realm.worlds
                 plr.SendInfo(GiftStorage.CleanupNotice);
             }
         }
-
-        public class GiftStorage : Container
-        {
-            public const string NoStoring = "You cannot store any items here, only get items out from the Gift Chest.";
-            public const ushort GiftType = 0x0744, SpoilsType = 0x2944;
-            public const string CleanupNotice = "Your Seasonal Spoils will be emptied soon. Please transfer out any items you wish to keep after the end of the season.";
-
-            private readonly List<int> ids = new List<int>();
-            private readonly List<DateTime?> expiries = new List<DateTime?>();
-
-            public GiftStorage(RealmManager manager, List<Database.Gift> rows, Func<ushort, Item> item, ushort type = GiftType)
-                : base(manager, type, null, false, true)
-            {
-                Resize(0);
-                foreach (var row in rows)
-                    Arrive(row, item(row.Type));
-            }
-
-            public bool Spoils { get { return ObjectType == SpoilsType; } }
-
-            public bool Expires { get { return expiries.Any(e => e != null); } }
-
-            protected override bool SlotsAsStats { get { return false; } }
-
-            public override bool Accepts(Item item) { return false; }
-
-            public int GiftId(int slot) { return ids[slot]; }
-
-            public int SlotOf(int id) { return ids.IndexOf(id); }
-
-            public void Arrive(Database.Gift row, Item item)
-            {
-                if (item == null) return;
-                int n = ids.Count;
-                Resize(n + 1);
-                ids.Add(row.Id);
-                expiries.Add(row.SecondsLeft < 0 ? (DateTime?)null : DateTime.UtcNow.AddSeconds(row.SecondsLeft));
-                Inventory[n] = item;
-                ItemData data = null;
-                try { if (row.Data != "{}") data = ItemData.CreateData(row.Data); }
-                catch (Exception) { log.WarnFormat("gift {0} has unreadable item data; it is given without", row.Id); }
-                Inventory.Data[n] = data;
-                UpdateCount++;
-            }
-
-            public void Remove(int slot)
-            {
-                var items = Enumerable.Range(0, Inventory.Length).Where(i => i != slot).Select(i => Inventory[i]).ToArray();
-                var datas = Enumerable.Range(0, Inventory.Length).Where(i => i != slot).Select(i => Inventory.Data[i]).ToArray();
-                ids.RemoveAt(slot);
-                expiries.RemoveAt(slot);
-                Resize(items.Length);
-                for (int i = 0; i < items.Length; i++)
-                {
-                    Inventory[i] = items[i];
-                    Inventory.Data[i] = datas[i];
-                }
-                UpdateCount++;
-            }
-
-            public int Expire(DateTime now)
-            {
-                int gone = 0;
-                for (int i = expiries.Count - 1; i >= 0; i--)
-                    if (expiries[i] != null && expiries[i] <= now) { Remove(i); gone++; }
-                return gone;
-            }
-
-            public GiftContentPacket Content()
-            {
-                var now = DateTime.UtcNow;
-                return new GiftContentPacket
-                {
-                    ObjectId = Id,
-                    Items = Enumerable.Range(0, Inventory.Length).Select(i => (int)Inventory[i].ObjectType).ToArray(),
-                    Datas = Enumerable.Range(0, Inventory.Length).Select(i => Inventory.Data[i] == null ? "{}" : Inventory.Data[i].GetJson()).ToArray(),
-                    SecondsLeft = expiries.Select(e => e == null ? -1 : Math.Max(0, (int)Math.Ceiling((e.Value - now).TotalSeconds))).ToArray()
-                };
-            }
-        }
-
-        public class VaultStorage : Container
-        {
-            public const int Price = 500;
-            public const int MaxChests = 31;
-            public const float Range = 1f;
-
-            public List<VaultChest> Chests { get; }
-            private readonly string[] saved;
-
-            public VaultStorage(RealmManager manager, List<VaultChest> chests, Func<ushort, Item> item)
-                : base(manager, 0x0504, null, false, true)
-            {
-                Chests = chests.Take(MaxChests).ToList();
-                saved = new string[MaxChests];
-                Resize(Chests.Count * 8);
-                for (int c = 0; c < Chests.Count; c++)
-                {
-                    ushort[] types = Chests[c].Items;
-                    ItemData[] datas = Chests[c].Datas;
-                    for (int j = 0; j < 8; j++)
-                    {
-                        Inventory[c * 8 + j] = j < types.Length ? item(types[j]) : null;
-                        Inventory.Data[c * 8 + j] = datas != null && j < datas.Length ? datas[j] : null;
-                    }
-                    saved[c] = Chests[c]._Items + "|" + Chests[c]._Datas;
-                }
-            }
-
-            protected override bool SlotsAsStats { get { return false; } }
-
-            public void Add(VaultChest chest)
-            {
-                Chests.Add(chest);
-                saved[Chests.Count - 1] = chest._Items + "|" + chest._Datas;
-                Resize(Chests.Count * 8);
-                UpdateCount++;
-            }
-
-            public IEnumerable<VaultChest> TakeChanged()
-            {
-                var changed = new List<VaultChest>();
-                for (int c = 0; c < Chests.Count; c++)
-                {
-                    var chest = Chests[c];
-                    chest._Items = Utils.GetCommaSepString(Enumerable.Range(c * 8, 8)
-                        .Select(i => Inventory[i] == null ? (ushort)0xffff : Inventory[i].ObjectType).ToArray());
-                    chest._Datas = ItemDataList.GetJson(Enumerable.Range(c * 8, 8).Select(i => Inventory.Data[i]).ToArray());
-                    string now = chest._Items + "|" + chest._Datas;
-                    if (now == saved[c]) continue;
-                    saved[c] = now;
-                    changed.Add(chest);
-                }
-                return changed;
-            }
-
-            public VaultContentPacket Content()
-            {
-                return new VaultContentPacket
-                {
-                    ObjectId = Id,
-                    Items = Enumerable.Range(0, Inventory.Length).Select(i => Inventory[i] == null ? -1 : (int)Inventory[i].ObjectType).ToArray(),
-                    Datas = Enumerable.Range(0, Inventory.Length).Select(i => Inventory.Data[i] == null ? "{}" : Inventory.Data[i].GetJson()).ToArray(),
-                    UpgradeCost = Chests.Count >= MaxChests ? -1 : Price,
-                    UpgradeCurrency = (int)CurrencyType.Gold
-                };
-            }
-        }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

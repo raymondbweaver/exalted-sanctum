@@ -45,12 +45,6 @@ namespace wServer.realm.entities
             return Tuple.Create(level, min, max, kind);
         };
 
-        private bool QuestOffered(Enemy e)
-        {
-            var q = QuestRange(e.ObjectDesc);
-            return q != null && Level >= q.Item2 && Level <= q.Item3;
-        }
-
         private Entity questEntity;
 
         public Entity Quest
@@ -273,4 +267,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

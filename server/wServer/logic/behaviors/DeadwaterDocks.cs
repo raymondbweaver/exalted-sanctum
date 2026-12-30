@@ -72,8 +72,7 @@ namespace wServer.logic.behaviors
             var cs = state as CannonState;
             if (cs == null || host.Owner == null) return;
             if (cs.Angle == null) cs.Angle = Aim(host);
-            cs.Cool -= time.thisTickTimes;
-            if (cs.Cool > 0) return;
+            if (!Cooldown.Elapse(ref cs.Cool, time)) return;
             if (host.GetNearestEntity(range, null) == null) { cs.Cool = 200; return; }
             Fire(host, projectiles[projectiles.Length == 1 ? 0 : Random.Next(projectiles.Length)], cs.Angle.Value, time);
             cs.Cool += coolDown;
@@ -146,8 +145,7 @@ namespace wServer.logic.behaviors
             if (s == null || host.Owner == null) return;
             if (s.Angle == null) s.Angle = DeadwaterCannon.Aim(host);
             s.Ms += time.thisTickTimes;
-            s.Cool -= time.thisTickTimes;
-            if (s.Cool > 0) return;
+            if (!Cooldown.Elapse(ref s.Cool, time)) return;
             if (host.GetNearestEntity(range, null) == null) { s.Cool = 200; return; }
             int kind = s.Ms < LoadMs + KindMs ? 0 : s.Ms < LoadMs + 2 * KindMs ? s.Second : 4;
             DeadwaterCannon.Fire(host, kind, s.Angle.Value, time);
@@ -215,9 +213,7 @@ namespace wServer.logic.behaviors
             {
                 int x = (int)crack.X, y = (int)crack.Y;
                 if (crack.Owner != null) w.LeaveWorld(crack);
-                var anim = Entity.Resolve(host.Manager, crack.ObjectDesc.ObjectId + " Anim");
-                anim.Move(crack.X, crack.Y);
-                w.EnterWorld(anim);
+                var anim = Bring.In(w, crack.ObjectDesc.ObjectId + " Anim", crack.X, crack.Y);
                 if (w.Map[x, y].TileId == wood) SetGround(w, x, y, cracked);
                 var moving = anim;
                 w.Timers.Add(new WorldTimer(BreakMs, (world, t) =>
@@ -232,9 +228,7 @@ namespace wServer.logic.behaviors
                 .OrderBy(p => Random.Next()).Take(lay).ToList();
             foreach (var p in free)
             {
-                var crack = Entity.Resolve(host.Manager, Cracks[Random.Next(Cracks.Length)]);
-                crack.Move(p.X + 0.5f, p.Y + 0.5f);
-                w.EnterWorld(crack);
+                var crack = Bring.In(w, Cracks[Random.Next(Cracks.Length)], p.X + 0.5f, p.Y + 0.5f);
                 laid.Add(crack);
             }
 
@@ -299,9 +293,7 @@ namespace wServer.logic.behaviors
             var wall = w.StaticObjects.Values.FirstOrDefault(o => o.ObjectType == whole && (int)o.X == x && (int)o.Y == y);
             if (wall == null) return;
             w.LeaveWorld(wall);
-            var crack = Entity.Resolve(w.Manager, "DWD Ship Wall Cracked");
-            crack.Move(x + 0.5f, y + 0.5f);
-            w.EnterWorld(crack);
+            Bring.In(w, "DWD Ship Wall Cracked", x + 0.5f, y + 0.5f);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -331,9 +323,7 @@ namespace wServer.logic.behaviors
                         for (int y = cy + 12; y <= cy + 18; y++)
                         {
                             if (y >= world.Map.Height || world.Map[x, y].ObjType != 0) continue;
-                            var wall = Entity.Resolve(world.Manager, "DWD Ship Wall");
-                            wall.Move(x + 0.5f, y + 0.5f);
-                            world.EnterWorld(wall);
+                            Bring.In(world, "DWD Ship Wall", x + 0.5f, y + 0.5f);
                         }
                         for (int y = cy + 10; y <= cy + 11; y++)
                         {
@@ -426,15 +416,7 @@ namespace wServer.logic.behaviors
                     var at = flightMs > 0 ? new Position { X = player.X, Y = player.Y } : new Position { X = host.X, Y = host.Y };
                     if (flightMs > 0)
                     {
-                        host.Owner.BroadcastPacket(new ShowEffectPacket
-                        {
-                            EffectType = EffectType.Throw,
-                            Color = new ARGB(color),
-                            TargetId = host.Id,
-                            PosA = at,
-                            PosB = new Position { X = host.X, Y = host.Y },
-                            Duration = flightMs / 1000f,
-                        }, null);
+                        Fx.Throw(host, at, flightMs / 1000f, color);
                         host.Owner.Timers.Add(new WorldTimer(flightMs, (world, t) => Blast(world, host, at)));
                     }
                     else
@@ -448,23 +430,7 @@ namespace wServer.logic.behaviors
         private void Blast(World world, Entity host, Position at)
         {
             if (world == null) return;
-            world.BroadcastPacket(new AOEPacket
-            {
-                Position = at,
-                Radius = radius,
-                Damage = (ushort)damage,
-                Effects = effect,
-                EffectDuration = effectMs / 1000f,
-                OriginType = host.ObjectType,
-                ArmorPierce = armorPierce
-            }, null);
-            world.FoesAOE(at, radius, p =>
-            {
-                p.Damage(damage, host as Character, armorPierce);
-                var e = p as Entity;
-                if (effect != ConditionEffectIndex.Nothing && e != null)
-                    e.ApplyConditionEffect(new ConditionEffect { Effect = effect, DurationMS = effectMs });
-            });
+            Fx.Blast(world, at, radius, damage, host, host.ObjectType, effect, effectMs, pierce: armorPierce);
         }
     }
 
@@ -475,8 +441,7 @@ namespace wServer.logic.behaviors
             var w = host.Owner;
             if (w == null) return;
             var at = new Position { X = host.X, Y = host.Y };
-            w.BroadcastPacket(new AOEPacket { Position = at, Radius = 4.5f, Damage = 120, OriginType = host.ObjectType }, null);
-            w.FoesAOE(at, 4.5f, p => p.Damage(120, host as Character, false));
+            Fx.Blast(w, at, 4.5f, 120, host, host.ObjectType);
             var self = host;
             w.Timers.Add(new WorldTimer(500, (world, t) => { if (self.Owner != null) world.LeaveWorld(self); }));
         }
@@ -752,4 +717,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

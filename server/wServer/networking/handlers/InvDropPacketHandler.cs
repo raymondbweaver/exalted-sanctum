@@ -73,6 +73,13 @@ namespace wServer.networking.handlers
                 }
 
                 item = con.Inventory[slot];
+                if (item.Sealed)
+                {
+                    player.SendError("This item is sealed and cannot be dropped.");
+                    player.ResendSlots(player);
+                    player.Client.SendPacket(new InvResultPacket { Result = -1 });
+                    return;
+                }
                 data = con.Inventory.Data[slot];
                 con.Inventory[slot] = null;
                 con.Inventory.Data[slot] = null;
@@ -133,4 +140,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

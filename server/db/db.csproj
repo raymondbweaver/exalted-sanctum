@@ -12,12 +12,21 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\..\client\Assets\Scripts\Protocol\Exaltation.cs" Link="Exaltation.cs" />
+    <Compile Include="..\..\client\Assets\Scripts\Protocol\ContentCatalog.cs" Link="ContentCatalog.cs" />
+    <Compile Include="..\..\client\Assets\Scripts\Protocol\PluginEffects.cs" Link="PluginEffects.cs" />
+    <Compile Include="..\..\client\Assets\Scripts\Protocol\PluginLooks.cs" Link="PluginLooks.cs" />
+    <Compile Include="..\..\client\Assets\Scripts\Protocol\PluginPanels.cs" Link="PluginPanels.cs" />
+    <Compile Include="..\..\client\Assets\Scripts\Protocol\PluginBytes.cs" Link="PluginBytes.cs" />
+    <Compile Include="..\..\client\Assets\Scripts\Protocol\PluginBeneath.cs" Link="PluginBeneath.cs" />
+    <Compile Include="..\..\client\Assets\Scripts\Protocol\PluginTrails.cs" Link="PluginTrails.cs" />
     <Compile Include="..\..\client\Assets\Scripts\Protocol\KeyRefine.cs" Link="KeyRefine.cs" />
     <Compile Include="..\..\client\Assets\Scripts\Protocol\DungeonEvents.cs" Link="DungeonEvents.cs" />
     <Compile Include="..\..\client\Assets\Scripts\Protocol\Missions.cs" Link="Missions.cs" />
+    <Compile Include="..\..\client\Assets\Scripts\Protocol\Seasons.cs" Link="Seasons.cs" />
     <Compile Include="..\..\shared\Authentication\PasswordHash.cs" Link="PasswordHash.cs" />
     <Compile Include="..\..\client\Assets\Scripts\Protocol\ProjectilePath.cs" Link="ProjectilePath.cs" />
     <Compile Include="..\..\client\Assets\Scripts\Protocol\ShotCover.cs" Link="ShotCover.cs" />
+    <Compile Include="..\..\client\Assets\Scripts\Protocol\GroundSlip.cs" Link="GroundSlip.cs" />
     <Compile Include="..\..\client\Assets\Scripts\Protocol\ConditionWords.cs" Link="ConditionWords.cs" />
     <Compile Include="..\..\client\Assets\Scripts\Protocol\ProcRule.cs" Link="ProcRule.cs" />
     <Compile Include="..\..\client\Assets\Scripts\Protocol\ForgeRules.cs" Link="ForgeRules.cs" />

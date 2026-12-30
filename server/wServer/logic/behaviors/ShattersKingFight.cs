@@ -92,7 +92,7 @@ namespace wServer.logic.behaviors
             var room = s.World as Shatters;
             if (room != null) { f.X = Shatters.ThroneX; f.Y = Shatters.ThroneY; }
             f.Running = true;
-            Name(f, "wake");
+            f.S.Now(AttackKey, "wake");
             s.Say("So my path to the realm has been revealed at last…");
             foreach (var ms in s.MoveTo(f.X, f.Y, Speed)) yield return ms;
             yield return 2000;
@@ -116,7 +116,7 @@ namespace wServer.logic.behaviors
             s.Host.HpFloor = 1;
             if (!f.Accursed)
             {
-                Name(f, "curse");
+                f.S.Now(AttackKey, "curse");
                 s.Say("Drown, and be swallowed by those who have failed before!");
                 Pose(f, "SetAnimClone");
                 yield return 3000;
@@ -138,7 +138,6 @@ namespace wServer.logic.behaviors
             return pick[f.S.Random.Next(pick.Count)];
         }
 
-        private static void Name(Fight f, string name) { f.S.Host.StateStorage[AttackKey] = name; }
         private static void Pose(Fight f, string style) { f.S.Host.SetPresentationStyle(style, f.S.Time); }
 
         private static IEnumerable<int> Hold(Fight f, int ms, bool toTheEnd)
@@ -175,7 +174,7 @@ namespace wServer.logic.behaviors
             var s = f.S;
             f.Shield = true;
             EndAttack(f);
-            Name(f, "eyes");
+            f.S.Now(AttackKey, "eyes");
             s.Say("TRAITOR! FIEND! I treat him as though he were my…own……?");
             Pose(f, "SetAnimIntermission");
             foreach (var ms in s.MoveTo(f.X, f.Y - Reach + 1, Speed * 2)) yield return ms;
@@ -210,11 +209,11 @@ namespace wServer.logic.behaviors
             for (int t = f.S.Random.Next(1500); e.Owner != null; t += f.S.Time.thisTickTimes)
             {
                 double a = n * 360.0 / Eyes + t * 0.03;
-                if (circles) Place(e, f.X + 10 * Cos(a), f.Y + 10 * Sin(a));
+                if (circles) Place(e, f.X + 10 * Shots.Cos(a), f.Y + 10 * Shots.Sin(a));
                 else
                 {
-                    double way = 5 * Sin(t * 0.09), side = n / 3 * 90;
-                    Place(e, f.X + 6 * Cos(side) - way * Sin(side), f.Y + 6 * Sin(side) + way * Cos(side));
+                    double way = 5 * Shots.Sin(t * 0.09), side = n / 3 * 90;
+                    Place(e, f.X + 6 * Shots.Cos(side) - way * Shots.Sin(side), f.Y + 6 * Shots.Sin(side) + way * Shots.Cos(side));
                 }
                 if (Due(f, t, 1800)) f.S.ShotFrom(e, 1, e.X, e.Y, ToPlayer(f, e));
                 if (Due(f, t, 3500)) RingFrom(f, e, 0, 5, t / 50.0);
@@ -247,7 +246,7 @@ namespace wServer.logic.behaviors
                 if (f.Helpers.Count(e => e.ObjectDesc.ObjectId == Soul) < Souls)
                 {
                     double along = f.S.Random.NextDouble() * 2 * Reach - Reach, side = f.S.Random.Next(4) * 90;
-                    var e = Help(f, Soul, Reach * Cos(side) - along * Sin(side), Reach * Sin(side) + along * Cos(side));
+                    var e = Help(f, Soul, Reach * Shots.Cos(side) - along * Shots.Sin(side), Reach * Shots.Sin(side) + along * Shots.Cos(side));
                     e.Size = 100;
                     Part(f, SoulRush(f, e));
                 }
@@ -281,7 +280,7 @@ namespace wServer.logic.behaviors
             f.Shield = true;
             EndAttack(f);
             for (int i = 0; i < 4; i++) Remove(ref f.Shades[i]);
-            Name(f, "death");
+            f.S.Now(AttackKey, "death");
             s.Say("Impossible…");
             Pose(f, "SetAnimShake");
             foreach (var ms in s.MoveTo(f.X, f.Y - Reach + 1, Speed * 2)) yield return ms;
@@ -300,21 +299,18 @@ namespace wServer.logic.behaviors
             Pose(f, null);
             s.Host.AltTextureIndex = 2;
             s.Host.UpdateCount++;
-            Name(f, "crown");
+            f.S.Now(AttackKey, "crown");
             var crown = Help(f, Crown, 0, -Reach + 1);
             for (int t = 0; t < CrownMs && crown.Owner != null; t += s.Time.thisTickTimes) yield return 0;
             s.Host.HpFloor = 0;
             s.Host.Death(s.Time);
         }
 
-        private static double Cos(double degrees) { return Math.Cos(degrees * Math.PI / 180); }
-        private static double Sin(double degrees) { return Math.Sin(degrees * Math.PI / 180); }
-
         private static bool Due(Fight f, int t, int period) { return t / period != (t - f.S.Time.thisTickTimes) / period || t == 0; }
 
         private static Entity Help(Fight f, string name, double dx, double dy)
         {
-            var e = LibraryShots.Spawn(f.S.Host, name, f.X + dx, f.Y + dy);
+            var e = Bring.By(f.S.Host, name, f.X + dx, f.Y + dy);
             f.Helpers.Add(e);
             return e;
         }
@@ -327,10 +323,10 @@ namespace wServer.logic.behaviors
         private static double ToPlayer(Fight f, Entity from)
         {
             var p = Closest(f, from);
-            return p == null ? 90 : Math.Atan2(p.Y - from.Y, p.X - from.X) * 180 / Math.PI;
+            return p == null ? 90 : Shots.Angle(from, p);
         }
 
-        private static double Inward(Fight f, Entity e) { return Math.Atan2(f.Y - e.Y, f.X - e.X) * 180 / Math.PI; }
+        private static double Inward(Fight f, Entity e) { return Shots.Angle(e, Fx.Spot(f.X, f.Y)); }
 
         private static void RingFrom(Fight f, Entity e, int id, int count, double first)
         {
@@ -346,7 +342,7 @@ namespace wServer.logic.behaviors
 
         private static bool Step(Fight f, Entity e, double x, double y, double speed)
         {
-            return ShaitanFight.MoveTo(e, (float) x, (float) y, speed, f.S.Time.thisTickTimes);
+            return Steps.To(e, x, y, speed, f.S.Time.thisTickTimes);
         }
 
         private static IEnumerable<int> Every(Fight f, int ms, Action<int> act, int delay = 0)
@@ -404,4 +400,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

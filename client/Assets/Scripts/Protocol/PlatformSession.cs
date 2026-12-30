@@ -44,6 +44,10 @@ namespace ExaltedSanctum.Protocol
         {
             [DataMember(Name = "ticket")] public string Ticket { get; set; }
         }
+        [DataContract] private sealed class ContentReply
+        {
+            [DataMember(Name = "revision")] public string Revision { get; set; }
+        }
         [DataContract] private sealed class Identity
         {
             [DataMember(Name = "username")] public string Username { get; set; }
@@ -277,14 +281,23 @@ namespace ExaltedSanctum.Protocol
             }
         }
 
+        private string serverContent;
+        private string ServerContent()
+        {
+            if (serverContent != null) return serverContent;
+            try { serverContent = Request<ContentReply>("/api/v1/content", null).Revision ?? ""; }
+            catch (InvalidOperationException) { return ""; }
+            return serverContent;
+        }
+
         public HelloPacket WorldHello(int gameId)
         {
             lock (gate)
             {
                 var ticket = Request<TicketReply>("/api/v1/tickets/world", new TicketBody { GameId = gameId }, AccessToken).Ticket;
-                return new HelloPacket { GameId = gameId, Guid = Username, Password = "", Secret = ticket };
+                return new HelloPacket { GameId = gameId, Guid = Username, Password = "", Secret = ticket, ContentRevision = HelloPacket.DefaultContent ?? ServerContent() };
             }
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

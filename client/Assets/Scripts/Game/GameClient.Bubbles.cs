@@ -108,6 +108,8 @@ namespace ExaltedSanctum.Game
             }
         }
 
+        private readonly Dictionary<int, KeyValuePair<string, float>> bubbles = new Dictionary<int, KeyValuePair<string, float>>();
+        private readonly Dictionary<int, int> bubbleKind = new Dictionary<int, int>();
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

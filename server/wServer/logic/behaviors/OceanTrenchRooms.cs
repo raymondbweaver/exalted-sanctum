@@ -79,13 +79,13 @@ namespace wServer.logic.behaviors
                     r.ShotWait += BlastMs;
                     double a = Math.Atan2(p.Y - host.Y, p.X - host.X);
                     double x = host.X + Ahead * Math.Cos(a), y = host.Y + Ahead * Math.Sin(a);
-                    for (int id = 0; id <= 3; id++) LibraryShots.Fire(host, id, x, y, a * 180 / Math.PI, time);
+                    for (int id = 0; id <= 3; id++) Shots.At(host, time, id, x, y, a * 180 / Math.PI);
                 }
                 if (host.HP <= host.MaxHP * TurnAt)
                 {
                     r.TurnedAt = r.Ms;
                     r.RingWait = FirstRingMs;
-                    Trench.Flash(host, 1f, 2f, 0xFF0000);
+                    Fx.Flash(host, 1f, 2f, 0xFF0000);
                 }
                 return;
             }
@@ -93,16 +93,16 @@ namespace wServer.logic.behaviors
             int since = r.Ms - r.TurnedAt, before = was - r.TurnedAt;
             if (since >= ArmourAtMs && before < ArmourAtMs)
             {
-                ThessalFight.On(host, ConditionEffectIndex.Invulnerable, true);
-                ThessalFight.On(host, ConditionEffectIndex.Armored, true);
+                Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
+                Foe.Condition(host, ConditionEffectIndex.Armored, true);
             }
             if (since >= ArmourAtMs + ArmourForMs && before < ArmourAtMs + ArmourForMs)
-                ThessalFight.On(host, ConditionEffectIndex.Invulnerable, false);
+                Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
             if ((r.RingWait -= dt) <= 0)
             {
                 r.RingWait += RingMs;
-                Trench.Fan(host, time, 2, 270, 6, 30);
-                Trench.Fan(host, time, 2, 90, 6, 30);
+                Shots.First(host, time, 2, 270, 6, 30);
+                Shots.First(host, time, 2, 90, 6, 30);
             }
             if (p != null && p.Dist(host) <= 4) Trench.Step(host, p.X, p.Y, DriftTps, dt, 1);
             else Idle(host, r, dt, DriftTps, 6);
@@ -122,4 +122,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -152,17 +152,6 @@ namespace wServer.realm
             }
         }
 
-        private static void CompactWhileEmpty()
-        {
-            var watch = System.Diagnostics.Stopwatch.StartNew();
-            long before = GC.GetTotalMemory(false);
-            System.Runtime.GCSettings.LargeObjectHeapCompactionMode = System.Runtime.GCLargeObjectHeapCompactionMode.CompactOnce;
-            TickJitter.InducedGen2 = GC.CollectionCount(2) + 1;
-            GC.Collect(2, GCCollectionMode.Forced, true, true);
-            log.InfoFormat("Nobody online after the realms' build: compacted the heap from {0} to {1} MB in {2} ms.",
-                before >> 20, GC.GetTotalMemory(false) >> 20, watch.ElapsedMilliseconds);
-        }
-
         public void WorldClosed(World world)
         {
             lock (worldLock)
@@ -193,4 +182,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

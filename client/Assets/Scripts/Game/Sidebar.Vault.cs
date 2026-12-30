@@ -209,8 +209,9 @@ namespace ExaltedSanctum.Game
 
         private void DrawVaultPanel(float y, GUIStyle text, Vector2 mouse, Event e)
         {
-            HudArt.Text(new Rect(6, y + 4, 188, 26), "Vault", 25f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
+            HudArt.Text(new Rect(6, y + 4, 188, 26), StorageTitle("Vault"), 25f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
             HudArt.Text(new Rect(6, y + 30, 188, 20), VaultUsed() + "/" + vaultItems.Length, 18f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
+            if (PlaysSeasonal) { DrawByItemOnly(y + 58f); return; }
             if (vaultCost < 0) return;
             var b = new Rect(12f, y + 56f, 176f, 30f);
             HudArt.Sliced(b, "button_buy", b.Contains(mouse) ? new Color(0.85f, 0.85f, 0.85f) : Color.white);
@@ -219,7 +220,7 @@ namespace ExaltedSanctum.Game
             HudArt.Text(new Rect(x, b.y, tw + 2f, b.height - 2f), label, 18f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Plain);
             HudArt.Draw(new Rect(x + tw + 4f, b.center.y - 11f, 22f, 22f), vaultCurrency == 1 ? "fame_icon" : "gold_icon");
             if (TakePanelKey()) { upgradeOpen = true; AudioManager.Play("button_click"); }
-            else if (e.type == EventType.MouseDown && e.button == 0 && b.Contains(mouse)) { upgradeOpen = true; AudioManager.Play("button_click"); e.Use(); }
+            else if (Clicked(b, mouse, e)) { upgradeOpen = true; AudioManager.Play("button_click"); e.Use(); }
         }
 
         private static bool Clicked(Rect r, Vector2 mouse, Event e) { return e.type == EventType.MouseDown && e.button == 0 && r.Contains(mouse); }
@@ -229,7 +230,7 @@ namespace ExaltedSanctum.Game
             var w = VaultWindow;
             Fill(new Rect(w.x + 4f, w.y + 4f, w.width - 8f, w.height - 8f), new Color32(0x33, 0x33, 0x33, 255));
             HudArt.Sliced(w, "side_back");
-            HudArt.Text(VaultTitle, "Vault", 25f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
+            HudArt.Text(VaultTitle, StorageTitle("Vault"), 25f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
             var info = VaultInfoButton;
             HudArt.Draw(info, "icon_info");
             if (e.type != EventType.Repaint && !upgradeOpen) HandleVaultTopBar(mouse, e);
@@ -241,14 +242,11 @@ namespace ExaltedSanctum.Game
             BuildVaultLines();
             float age = WindowFade.Age("vault");
             bool filling = WindowFade.Filling(age);
-            float room = list.height - 2f * VaultPad + 3f, below = 0f;
-            int last = vaultLines.Count;
-            for (int i = vaultLines.Count - 1; i >= 0 && below + VaultLineStep(vaultLines[i]) <= room; i--) { below += VaultLineStep(vaultLines[i]); last = i; }
+            float room = list.height - 2f * VaultPad + 3f;
+            int last = LastChestLine(vaultLines, room);
             if (list.Contains(mouse) && e.type == EventType.ScrollWheel) { vaultScroll += e.delta.y > 0 ? 1f : -1f; e.Use(); }
             vaultScroll = Mathf.Clamp(vaultScroll, 0f, last);
-            var barTrack = new Rect(list.xMax - 10f, list.y + 6f, 5f, list.height - 12f);
-            float barH = last > 0 ? barTrack.height * (vaultLines.Count - last) / vaultLines.Count : 0f;
-            if (!filling) { vaultScroll = Mathf.Round(ScrollDrag.Update("vault", barTrack, ScrollDrag.Handle(barTrack, barH, Mathf.Floor(vaultScroll), last, true), vaultScroll, last, vaultLines.Count - last, true, mouse)); }
+            if (!filling) vaultScroll = ChestScroll("vault", list, vaultScroll, last, vaultLines.Count, mouse);
             int first = filling ? vaultLines.Count : (int)vaultScroll;
             float left = list.x + 3f + VaultPad, y = list.y + VaultPad;
             for (int n = 0; n < VaultMax; n++) slotRects[VaultFirst + n] = new Rect(-1000, -1000, 0, 0);
@@ -257,21 +255,13 @@ namespace ExaltedSanctum.Game
                 var line = vaultLines[i];
                 float step = VaultLineStep(line);
                 if (y + step > list.y + VaultPad + room) break;
-                if (line.Header != null)
-                {
-                    HudArt.Sliced(new Rect(left, y, 374f, 16f), "divider");
-                    HudArt.Text(new Rect(left, y - 1f, 374f, 16f), line.Header, 14f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
-                }
-                else if (line.Note != null)
-                    HudArt.Text(new Rect(left, y - 2f, 374f, 32f), line.Note, 18f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain, 12f);
-                else
+                if (!ChestLineWords(line, left, y, 374f))
                     for (int c = 0; c < VaultRow; c++)
                     {
                         var slot = new Rect(left + c * VaultCell, y, VaultSlotSize, VaultSlotSize);
                         if (line.Locked)
                         {
-                            HudArt.Sliced(slot, "slot_off", new Color(1f, 1f, 1f, 0.2f));
-                            HudArt.Draw(new Rect(slot.center.x - 12f, slot.center.y - 12f, 24f, 24f), "icon_lock", new Color32(0x66, 0x66, 0x66, 255));
+                            LockedSlot(slot);
                             if (Clicked(slot, mouse, e) && !upgradeOpen) { upgradeOpen = true; e.Use(); }
                             continue;
                         }
@@ -287,12 +277,7 @@ namespace ExaltedSanctum.Game
                 y += step;
             }
             ChestFill(list, age);
-            HudArt.Draw(new Rect(list.x + 1f, list.yMax - 17f, list.width - 2f, 16f), "scrollView_gradient_bottom");
-            if (last > 0 && !filling)
-            {
-                float track = list.height - 12f, handle = track * (vaultLines.Count - last) / vaultLines.Count;
-                Fill(new Rect(list.xMax - 10f, list.y + 6f + (track - handle) * first / last, 5f, handle), new Color32(0x7B, 0x7B, 0x7B, 255));
-            }
+            ChestListEnd(list, first, last, vaultLines.Count, !filling);
             if (upgradeOpen) DrawUpgradePopup(mouse, e);
             else if (info.Contains(mouse)) DrawVaultTip(VaultInfo, mouse, 260f);
         }
@@ -451,4 +436,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

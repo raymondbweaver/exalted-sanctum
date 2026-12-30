@@ -208,9 +208,14 @@ namespace ExaltedSanctum.Game
             var view = new Rect(w.x + 2f, w.y + 46.24f, w.width - 4f, w.height - 100.63f);
             var rows = new List<KeyValuePair<float, System.Action<float>>>();
             var now = System.DateTime.UtcNow;
+            if (SeasonView.Season.Length > 0)
+            {
+                MissionTimeRow(rows, view, SeasonView.Season, SeasonView.SeasonLeft, MsYellow);
+                if (SeasonView.PassOpen) MissionTimeRow(rows, view, SeasonView.PassName, SeasonView.PassLeft, BpTime);
+            }
             foreach (var s in OpenMissionSeasons)
             {
-                if (s.Name.Length == 0) continue;
+                if (s.Name.Length == 0 || SeasonView.Season.Length > 0) continue;
                 var season = s;
                 rows.Add(new KeyValuePair<float, System.Action<float>>(20f, y =>
                 {
@@ -265,6 +270,15 @@ namespace ExaltedSanctum.Game
             if (hover != null && e.type == EventType.Repaint) DrawMissionTip(hover, mouse, -(UnityEngine.Screen.width - Width * Scale) / Scale, Height);
         }
 
+        private static void MissionTimeRow(List<KeyValuePair<float, System.Action<float>>> rows, Rect view, string name, long left, Color color)
+        {
+            rows.Add(new KeyValuePair<float, System.Action<float>>(20f, y =>
+            {
+                HudArt.Text(new Rect(view.x + 12f, y, 150f, 18f), name, 16f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Plain);
+                HudArt.Text(new Rect(view.xMax - 82f, y, 70f, 18f), MissionTimeText(left), 16f, color, TextAnchor.MiddleRight, HudArt.Look.Plain);
+            }));
+        }
+
         private float MissionSlotHeight(MissionDef def)
         {
             float h = 6f;
@@ -302,7 +316,7 @@ namespace ExaltedSanctum.Game
             float repeatH = repeat.Length > 0 ? HudArt.Height(repeat, 15f, inner - 22f) + 4f : 0f;
             float condH = 0f;
             foreach (var c in def.Conds) condH += HudArt.Height(c.Display, 14f, inner - 10f) + 14f;
-            float h = 44f + 6f + descH + 4f + repeatH + 20f + condH + 6f + 20f + def.Rewards.Count * 26f + 10f;
+            float h = 44f + 6f + descH + 4f + repeatH + 20f + condH + 6f + 20f + (def.Rewards.Count + (def.Bxp > 0 ? 1 : 0)) * 26f + 10f;
             float x = mouse.x - 15f - MsTipW;
             if (x < minX + 4f) x = mouse.x + 15f;
             var r = new Rect(x, Mathf.Clamp(mouse.y + 15f, 8f, maxY - h - 8f), MsTipW, h);
@@ -341,6 +355,11 @@ namespace ExaltedSanctum.Game
                 string name = (info != null ? ItemName(info) : reward.Item) + " <color=#FAF23D>x" + reward.Amount + "</color>";
                 HudArt.Text(new Rect(r.x + 42f, y, inner - 30f, 24f), name, 15f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Plain);
                 y += 26f;
+            }
+            if (def.Bxp > 0)
+            {
+                HudArt.Draw(new Rect(r.x + 14f, y + 2f, 20f, 20f), "icon_bxp");
+                HudArt.Text(new Rect(r.x + 42f, y, inner - 30f, 24f), "Battle Pass <color=#FAF23D>" + def.Bxp + " BXP</color>", 15f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Plain);
             }
         }
 
@@ -465,6 +484,12 @@ namespace ExaltedSanctum.Game
                 if (info != null) AlPicture(slot, info);
                 MenuUi.Text(new Rect(slot.x, slot.yMax - 11f, slot.width - 1f, 11f), "x" + def.Rewards[i].Amount, 9f, Color.white, TextAnchor.MiddleRight);
             }
+            if (def.Bxp > 0)
+            {
+                var slot = new Rect(r.x + 10f + Mathf.Min(6, def.Rewards.Count) * 32f + 6f, ry + 18f, 28f, 28f);
+                ForgeImage(new Rect(slot.x + 4f, slot.y, 20f, 20f), "icon_bxp");
+                MenuUi.Text(new Rect(slot.x - 6f, slot.yMax - 10f, slot.width + 12f, 11f), def.Bxp.ToString(), 9f, Color.white, TextAnchor.MiddleCenter);
+            }
         }
 
         private void DrawMissionClaimedPopup()
@@ -479,11 +504,17 @@ namespace ExaltedSanctum.Game
             MenuUi.Text(new Rect(r.x + 20f, r.y + 128f, r.width - 40f, 30f), def.Desc, 15f, Color.white, TextAnchor.MiddleCenter, true);
             var strip = new Rect(r.x + 18f, r.y + 177f, r.width - 36f, 87f);
             MenuUi.Fill(strip, MsPopBox);
-            int n = def.Rewards.Count;
+            int n = def.Rewards.Count + (def.Bxp > 0 ? 1 : 0);
             for (int i = 0; i < n; i++)
             {
                 var slot = new Rect(strip.center.x - n * 44f + i * 88f + 2f, strip.y + 4f, 84f, 79f);
                 MenuUi.Fill(slot, MsSlot);
+                if (i == def.Rewards.Count)
+                {
+                    ForgeImage(new Rect(slot.center.x - 13f, slot.y + 9f, 26f, 26f), "icon_bxp");
+                    MenuUi.Text(new Rect(slot.x + 2f, slot.y + 40f, slot.width - 4f, 36f), def.Bxp + " BXP", 11f, Color.white, TextAnchor.UpperCenter, true);
+                    continue;
+                }
                 var info = MissionRewardInfo(def.Rewards[i]);
                 if (info != null) AlPicture(new Rect(slot.center.x - 16f, slot.y + 6f, 32f, 32f), info);
                 string label = (info != null ? ItemName(info) : def.Rewards[i].Item) + " x" + def.Rewards[i].Amount;
@@ -494,4 +525,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

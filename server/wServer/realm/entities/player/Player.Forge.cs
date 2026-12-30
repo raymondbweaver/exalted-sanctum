@@ -39,9 +39,9 @@ namespace wServer.realm.entities
             if (forgeReading || (forgeReadAt != 0 && unchecked(Environment.TickCount - forgeReadAt) < ForgeRetryMs)) return;
             forgeReading = true;
             forgeReadAt = Environment.TickCount;
-            int accId = AccountId;
+            var storage = Storage;
             var settings = ForgeSettings;
-            DatabaseStep(db => db.ReadForge(accId, settings), (read, error) =>
+            DatabaseStep(db => db.ReadForge(storage, settings), (read, error) =>
             {
                 forgeReading = false;
                 if (error != null || read == null) return;
@@ -53,9 +53,9 @@ namespace wServer.realm.entities
         private void SaveForge()
         {
             if (forge == null) return;
-            int accId = AccountId;
+            var storage = Storage;
             var f = forge.Copy();
-            Client.SaveWith("forge", db => db.SaveForge(accId, f));
+            Client.SaveWith("forge", db => db.SaveForge(storage, f));
         }
 
         private void SendForge()
@@ -241,14 +241,14 @@ namespace wServer.realm.entities
                 SendInfo("New material chest unlocked successfully!");
                 return true;
             }
-            int accId = AccountId;
+            var storage = Storage;
             DatabaseStep(db =>
             {
                 int[] types; ItemData[] datas;
-                db.ReadForgeChest(accId, s.ChestSlots, out types, out datas);
+                db.ReadForgeChest(storage, s.ChestSlots, out types, out datas);
                 if (types.Length >= s.ChestSlotsMax) return false;
                 int n = Math.Min(s.ChestSlotsMax, types.Length + s.ChestUpgradeSlots);
-                db.SaveForgeChest(accId, Enumerable.Range(0, n).Select(i => i < types.Length ? types[i] : -1).ToArray(),
+                db.SaveForgeChest(storage, Enumerable.Range(0, n).Select(i => i < types.Length ? types[i] : -1).ToArray(),
                     Enumerable.Range(0, n).Select(i => i < datas.Length ? datas[i] : null).ToArray());
                 return true;
             }, (grown, error) =>
@@ -278,8 +278,8 @@ namespace wServer.realm.entities
                 SendError("Your Vault is as big as it gets.");
                 return false;
             }
-            Account acc = Client.Account;
-            DatabaseStep(db => db.CountChests(acc.AccountId) >= Vault.VaultStorage.MaxChests ? null : db.CreateChest(acc), (chest, error) =>
+            var storage = Storage;
+            DatabaseStep(db => db.CountChests(storage) >= Vault.VaultStorage.MaxChests ? null : db.CreateChest(storage), (chest, error) =>
             {
                 if (error != null || chest == null)
                 {
@@ -307,4 +307,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

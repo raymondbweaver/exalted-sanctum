@@ -49,12 +49,7 @@ namespace wServer.logic.behaviors
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
-            int cool = (int) state - time.thisTickTimes;
-            if (cool > 0)
-            {
-                state = cool;
-                return;
-            }
+            if (Cooldown.Waiting(ref state, time, out int cool)) return;
             Entity player = host.GetNearestEntity(range, null);
             if (host.HasConditionEffect(ConditionEffects.Stunned) || player == null)
             {
@@ -63,15 +58,7 @@ namespace wServer.logic.behaviors
             }
             World w = host.Owner;
             var target = new Position { X = player.X, Y = player.Y };
-            w.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Throw,
-                Color = new ARGB(color),
-                TargetId = host.Id,
-                PosA = target,
-                PosB = new Position { X = host.X, Y = host.Y },
-                Duration = flightMs / 1000f,
-            }, null);
+            Fx.Throw(w, host, target, flightMs / 1000f, color);
             ushort origin = host.ObjectType;
             Entity thrower = host;
             ushort? egg = child;
@@ -80,28 +67,13 @@ namespace wServer.logic.behaviors
                 if (world == null) return;
                 if (egg != null)
                 {
-                    Entity entity = Entity.Resolve(world.Manager, egg.Value);
-                    entity.Move(target.X, target.Y);
-                    world.EnterWorld(entity);
+                    Bring.In(world, egg.Value, target.X, target.Y);
                     return;
                 }
-                world.BroadcastPacket(new AOEPacket
-                {
-                    Position = target,
-                    Radius = radius,
-                    Damage = (ushort) damage,
-                    Effects = effect,
-                    EffectDuration = effectMs / 1000f,
-                    OriginType = origin
-                }, null);
-                world.FoesAOE(target, radius, p =>
-                {
-                    p.Damage(damage, thrower as Character, false);
-                    (p as Entity)?.ApplyConditionEffect(new ConditionEffect { Effect = effect, DurationMS = effectMs });
-                });
+                Fx.Blast(world, target, radius, damage, thrower, origin, effect, effectMs);
             }));
             state = cool + coolDown.Next(Random);
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

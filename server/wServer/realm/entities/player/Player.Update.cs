@@ -88,7 +88,7 @@ namespace wServer.realm.entities
         private void AddNewEntities(HashSet<Entity> into)
         {
             var w = Owner;
-            if (w.PlayersVersion != seenPlayersVersion || playerDropped)
+            if (w.PlayersVersion != seenPlayersVersion || playerDropped || w.Hidden != null)
             {
                 seenPlayersVersion = w.PlayersVersion;
                 playerDropped = false;
@@ -121,13 +121,13 @@ namespace wServer.realm.entities
                 if (SightContains((int)i.X, (int)i.Y))
                     Bring(i, into);
             }
-            if (questEntity != null && questEntity.Owner != null && clientEntities.Add(questEntity))
+            if (questEntity != null && questEntity.Owner != null && !Withheld(questEntity) && clientEntities.Add(questEntity))
                 into.Add(questEntity);
             foreach (var e in Owner.SeenEverywhere)
-                if (e.Owner != null && clientEntities.Add(e))
+                if (e.Owner != null && !Withheld(e) && clientEntities.Add(e))
                     into.Add(e);
             foreach (var b in Owner.BeaconArray)
-                if (SeesFromAfar(b) && clientEntities.Add(b))
+                if (SeesFromAfar(b) && !Withheld(b) && clientEntities.Add(b))
                     into.Add(b);
         }
 
@@ -138,7 +138,7 @@ namespace wServer.realm.entities
             else into.Add(i);
         }
 
-        bool HiddenFrom(Entity e) { var p = e as Player; return p != null && p.isNotVisible && p != this; }
+        bool HiddenFrom(Entity e) { var p = e as Player; return p != null && p.isNotVisible && p != this || Withheld(e); }
 
         private static int addedAndRemovedSaid;
 
@@ -163,9 +163,10 @@ namespace wServer.realm.entities
                 var player = i as Player;
                 if (player != null)
                 {
-                    if (player.Owner == null || player.isNotVisible && player != this) Drop(player.Id);
+                    if (player.Owner == null || HiddenFrom(player)) Drop(player.Id);
                     continue;
                 }
+                if (Withheld(i)) { Drop(i.Id); continue; }
                 var st = i as StaticObject;
                 bool isStatic = st != null && st.Static;
                 if (isStatic && i != questEntity && !Owner.SeenEverywhere.Contains(i) && PastSightCircle((int)i.X, (int)i.Y))
@@ -179,6 +180,7 @@ namespace wServer.realm.entities
 
         void GetNewStatics(List<IntPoint> area, List<ObjectDef> ret)
         {
+            var hidden = Owner.Hidden;
             foreach (var i in area)
             {
                 int x = i.X;
@@ -186,6 +188,7 @@ namespace wServer.realm.entities
 
                 if (x < 0 || x >= mapWidth || y < 0 || y >= mapHeight)
                     continue;
+                if (hidden != null && hidden.At(x, y)) continue;
 
                 var tile = Owner.Map[x, y];
                 if (tile.ObjId != 0 && tile.ObjType != 0 && clientStatic.TryAdd(i, new SentStatic { ObjId = tile.ObjId, ObjType = tile.ObjType, Name = tile.Name }))
@@ -327,9 +330,13 @@ namespace wServer.realm.entities
             var list = scanTiles;
             list.Clear();
             int sent = 0;
+            var hidden = Owner.Hidden;
             if (scanMap)
                 for (int k = 0; k < SightTiles.Count; k++)
+                {
+                    if (hidden != null && hidden.At(SightTiles[k].X, SightTiles[k].Y)) continue;
                     if (ScanSquare(map, SightTiles[k], list)) sent++;
+                }
             fames.TileSent(sent);
             t1 = System.Diagnostics.Stopwatch.GetTimestamp(); TickProfile.UpdTiles += t1 - t0; t0 = t1; TickProfile.AllocStage(2);
 
@@ -476,7 +483,7 @@ namespace wServer.realm.entities
 
         private void BuildNewTick(bool timed)
         {
-            long t0 = timed ? System.Diagnostics.Stopwatch.GetTimestamp() : 0, t1;
+            long t0 = timed ? System.Diagnostics.Stopwatch.GetTimestamp() : 0, t1, w0 = System.Diagnostics.Stopwatch.GetTimestamp();
             var sendEntities = tickSent;
             var records = tickRecords;
             sendEntities.Clear();
@@ -506,10 +513,13 @@ namespace wServer.realm.entities
             p.ServerLastRttMs = (ushort)Math.Min(ushort.MaxValue, Math.Max(0, LastRttMs));
             long a0 = 0;
             if (timed) { t1 = System.Diagnostics.Stopwatch.GetTimestamp(); TickProfile.NtLoop += t1 - t0; t0 = t1; a0 = TickJitter.Allocated(); }
+            TickProfile.Took(TickProfile.Part.TickWalk, w0, clientEntities.Count);
+            w0 = System.Diagnostics.Stopwatch.GetTimestamp();
             int count = sendEntities.Count;
             var statuses = System.Buffers.ArrayPool<ObjectStats>.Shared.Rent(Math.Max(1, count));
             for (int k = 0; k < count; k++) statuses[k] = sendEntities[k].ExportStats(this, records[k]);
             p.SetPooled(statuses, count);
+            TickProfile.Took(TickProfile.Part.TickExport, w0, count);
             if (timed) { TickProfile.NtExport += System.Diagnostics.Stopwatch.GetTimestamp() - t0; TickProfile.AllocNtExport += TickJitter.Allocated() - a0; }
             builtTick = p;
         }
@@ -532,4 +542,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

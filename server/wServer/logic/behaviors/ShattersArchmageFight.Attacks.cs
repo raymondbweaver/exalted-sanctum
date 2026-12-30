@@ -40,7 +40,7 @@ namespace wServer.logic.behaviors
         private static double ToPlayer(Fight f, Entity from)
         {
             var p = f.S.World.Players.Values.Where(x => x.IsValid()).OrderBy(x => from.Dist(x)).FirstOrDefault();
-            return p == null ? 90 : Math.Atan2(p.Y - from.Y, p.X - from.X) * 180 / Math.PI;
+            return p == null ? 90 : Shots.Angle(from, p);
         }
 
         private static List<Portal> Portals(Fight f, string name, int count, double radius, double first = 0)
@@ -49,7 +49,7 @@ namespace wServer.logic.behaviors
             for (int i = 0; i < count; i++)
             {
                 double a = first + 360.0 / count * i;
-                var e = LibraryShots.Spawn(f.S.Host, name, f.X + radius * Math.Cos(Rad(a)), f.Y + radius * Math.Sin(Rad(a)));
+                var e = Bring.By(f.S.Host, name, f.X + radius * Math.Cos(Rad(a)), f.Y + radius * Math.Sin(Rad(a)));
                 f.Helpers.Add(e);
                 made.Add(new Portal { E = e, Angle = a, Radius = radius });
             }
@@ -83,13 +83,13 @@ namespace wServer.logic.behaviors
 
         private static void ThrowBomb(Fight f, double angle, double radius)
         {
-            LibraryShots.Spawn(f.S.Host, Bomb, f.X + radius * Math.Cos(Rad(angle)), f.Y + radius * Math.Sin(Rad(angle)));
+            Bring.By(f.S.Host, Bomb, f.X + radius * Math.Cos(Rad(angle)), f.Y + radius * Math.Sin(Rad(angle)));
         }
 
         private static IEnumerable<int> IceSphere(Fight f)
         {
             double a = f.S.Random.Next(360), r = 3 + f.S.Random.NextDouble() * 6;
-            var e = LibraryShots.Spawn(f.S.Host, Sphere, f.X + r * Math.Cos(Rad(a)), f.Y + r * Math.Sin(Rad(a)));
+            var e = Bring.By(f.S.Host, Sphere, f.X + r * Math.Cos(Rad(a)), f.Y + r * Math.Sin(Rad(a)));
             f.Helpers.Add(e);
             for (int size = 10; size <= 100; size += 10)
             {
@@ -377,10 +377,10 @@ namespace wServer.logic.behaviors
                 }
                 var p = b.E == null ? null : s.World.Players.Values.Where(x => x.IsValid()).OrderBy(x => b.E.Dist(x)).FirstOrDefault();
                 if (p != null && b.E.Dist(p) > 1.5 && Math.Abs(p.X - f.X) < 14 && Math.Abs(p.Y - f.Y) < 14)
-                    ShaitanFight.MoveTo(b.E, p.X, p.Y, 3, s.Time.thisTickTimes);
+                    Steps.To(b.E, p.X, p.Y, 3, s.Time.thisTickTimes);
                 yield return 0;
             }
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

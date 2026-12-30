@@ -85,9 +85,7 @@ namespace wServer.logic.behaviors
         {
             World w = host.Owner;
             Branch b = Of(w);
-            Entity counter = Entity.Resolve(host.Manager, CounterId);
-            counter.Move(host.X, host.Y);
-            w.EnterWorld(counter);
+            Bring.In(w, CounterId, host.X, host.Y);
             if (b.Max != BranchSteps) { b.BranchBarTick = -1; Show(w, b, BranchSteps); }
             b.Freed++;
             Step(w, b, Math.Min(b.Freed, BranchSteps));
@@ -141,19 +139,11 @@ namespace wServer.logic.behaviors
             host.ApplyConditionEffect(new ConditionEffect { Effect = effect, DurationMS = on ? -1 : 0 });
         }
 
-        internal static void Flash(Entity host, float period, float cycles, uint argb)
-        {
-            host.Owner?.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Flashing, PosA = new Position { X = period, Y = cycles }, TargetId = host.Id, Color = new ARGB(argb)
-            }, null);
-        }
-
         internal static void Guard(Entity host, ConditionEffectIndex guard)
         {
             bool near = Near(host, NearTiles);
             bool guarded = host.HasConditionEffect(ConditionEffect.Flag(guard));
-            if (near && guarded) { Condition(host, guard, false); Flash(host, 0.2f, 1, 0xffffffff); }
+            if (near && guarded) { Condition(host, guard, false); Fx.Flash(host, 0.2f, 1, 0xffffffff); }
             else if (!near && !guarded) Condition(host, guard, true);
         }
     }
@@ -265,9 +255,9 @@ namespace wServer.logic.behaviors
             {
                 s.Seen = true;
                 SpecPenCells.TutorialSeen(host, time);
-                SpecPenCells.Flash(host, 1, 5, 0xffffffff);
+                Fx.Flash(host, 1, 5, 0xffffffff);
                 foreach (var e in host.Owner.Enemies.Values.Where(e => e.ObjectDesc?.ObjectId == SpecPenCells.SwitchId && e.Dist(host) <= SpecPenCells.SightTiles).ToList())
-                    SpecPenCells.Flash(e, 1, 5, 0xffffffff);
+                    Fx.Flash(e, 1, 5, 0xffffffff);
             }
             if (s.Free)
             {
@@ -275,7 +265,7 @@ namespace wServer.logic.behaviors
                 {
                     s.UnchainTick = -1;
                     host.SetPresentationStyle("Unchained", time);
-                    SpecPenCells.Flash(host, 1, 2, 0xff000000);
+                    Fx.Flash(host, 1, 2, 0xff000000);
                     SpecPenCells.TutorialFreed(host, time);
                     s.GoneTick = SpecPenCells.After(host, time, SpecPenCells.TutorialGoneMs);
                 }
@@ -333,4 +323,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

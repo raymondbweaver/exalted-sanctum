@@ -98,11 +98,7 @@ namespace wServer.logic.behaviors
             foreach (var s in spots)
             {
                 var to = new Position { X = host.X + (float)s[0], Y = host.Y + (float)s[1] };
-                host.Owner.BroadcastPacket(new ShowEffectPacket
-                {
-                    EffectType = EffectType.Throw, TargetId = host.Id, PosA = to, PosB = from,
-                    Color = new ARGB(0xff000000 | colour), Duration = flightMs / 1000f
-                }, null);
+                Fx.Throw(host, to, flightMs / 1000f, 0xff000000 | colour, from);
                 var enemy = host as Enemy;
                 host.Owner.Timers.Add(new WorldTimer(flightMs, (world, t) =>
                 {
@@ -398,15 +394,10 @@ namespace wServer.logic.behaviors
         {
             Entity at = host.GetNearestEntity(40, target);
             if (at == null) return;
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.BeachBall,
-                TargetId = host.Id, PosA = new Position { X = at.X, Y = at.Y },
-                PosB = new Position { X = host.X, Y = host.Y }, Color = new ARGB(host.ObjectType), Duration = flightMs / 1000f
-            }, null);
+            Fx.ThrowObject(host, Fx.Spot(at.X, at.Y), flightMs / 1000f, host.ObjectType);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

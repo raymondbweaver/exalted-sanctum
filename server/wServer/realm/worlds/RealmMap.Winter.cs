@@ -44,8 +44,6 @@ namespace wServer.realm.worlds
             return gw != null && gw.Winter && winter?.beacons != null ? Beacons.Concat(winter.beacons).ToArray() : Beacons;
         }
 
-        internal static Beacon[] WinterBeacons { get { return winter?.beacons ?? new Beacon[0]; } }
-
         internal static Beacon[] AllBeacons
         {
             get
@@ -198,4 +196,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

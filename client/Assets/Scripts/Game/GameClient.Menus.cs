@@ -34,131 +34,6 @@ namespace ExaltedSanctum.Game
         }
         private static Rect Offset(Rect r, Vector2 by) { return new Rect(r.x + by.x, r.y + by.y, r.width, r.height); }
 
-        private static void DrawConnecting(string message)
-        {
-            float W = MenuUi.W, H = MenuUi.H;
-            MenuUi.Fill(new Rect(0, 0, W, H), new Color(0f, 0f, 0f, 32f / 255f));
-            MenuUi.Loader(new Rect(W / 2f - 16f, H / 2f + 84f - 16f, 32f, 32f));
-            MenuUi.Text(new Rect(W / 2f - 200f, H / 2f + 110f - 8f, 400f, 16f), message, 18f, Color.white, TextAnchor.MiddleCenter);
-        }
-
-        private bool DrawStatusPopup()
-        {
-            if (busy || string.IsNullOrEmpty(status)) return false;
-            GUI.enabled = true;
-            float w = 400f, text = MenuUi.TextHeight(status, 18f, 360f), h = Mathf.Max(200f, 41f + 30f + text + 70f);
-            var r = new Rect(MenuUi.W / 2f - w / 2f, MenuUi.H / 2f - h / 2f, w, h);
-            var body = MenuUi.Popup(r, statusTitle);
-            MenuUi.Text(new Rect(r.x + 20f, body.y + 15f, w - 40f, body.height - 70f), status, 18f, Color.white, TextAnchor.MiddleCenter, true);
-            var ok = new Rect(r.center.x - 60f, r.yMax - 35f - 16f, 120f, 32f);
-            if (statusLink != null)
-            {
-                var site = new Rect(r.center.x - 130f, ok.y, 120f, 32f);
-                ok.x = r.center.x + 10f;
-                if (MenuUi.Button(site, "Website", "button_primary")) Application.OpenURL(statusLink);
-            }
-            var e = Event.current;
-            if (MenuUi.Button(ok, "OK") || (e.type == EventType.KeyDown && (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter || e.keyCode == KeyCode.Escape)))
-            {
-                status = ""; statusLink = null; if (e.type == EventType.KeyDown) e.Use();
-            }
-            return true;
-        }
-
-        private static int FieldKey(Event e)
-        {
-            if (e.type != EventType.KeyDown) return 0;
-            if (e.keyCode == KeyCode.Tab) { e.Use(); return 1; }
-            if (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter) { e.Use(); return 2; }
-            if (e.keyCode == KeyCode.Escape) { e.Use(); return 3; }
-            if (e.character == '\t' || e.character == '\n' || e.character == '\r') e.Use();
-            return 0;
-        }
-
-        private void DrawLogin()
-        {
-            float W = MenuUi.W, H = MenuUi.H;
-            DrawLandingBackground();
-            MenuUi.Image(new Rect(W / 2f - 200f, H / 2f - 120f - 154f, 400f, 308f), "Logo", null, true);
-            bool popup = registerOpen || (!busy && !string.IsNullOrEmpty(status));
-            if (busy) { DrawConnecting("Connecting"); return; }
-            GUI.enabled = !popup;
-            if (MenuUi.Button(new Rect(20f, 20f, 180f, 32f), "Register", "button_secondary")) OpenRegister();
-#if !(UNITY_WEBGL && !UNITY_EDITOR)
-            if (MenuUi.Button(new Rect(W - 20f - 180f, H - 20f - 32f, 180f, 32f), "Quit", "button_secondary")) Application.Quit();
-#endif
-            MenuUi.Text(new Rect(20f, H - 20f - 32f, 180f, 32f), "v" + Application.version, 14f, Color.white, TextAnchor.MiddleLeft);
-
-            float cx = W / 2f, bottom = H / 2f + 150f + 75f;
-            bool ready = !string.IsNullOrEmpty(user) && !string.IsNullOrEmpty(pass);
-            if (!popup)
-            {
-                int key = FieldKey(Event.current);
-                if (key == 1) GUI.FocusControl(GUI.GetNameOfFocusedControl() == "login-user" ? "login-pass" : "login-user");
-                else if (key == 2 && ready) { statusTitle = "Sign in"; Login(); }
-            }
-            user = MenuUi.Field(new Rect(cx - 120f, bottom - 140f - 18f, 240f, 36f), user, "Email or account name", "login-user", false, 100);
-            pass = MenuUi.Field(new Rect(cx - 120f, bottom - 100f - 18f, 240f, 36f), pass, "Password", "login-pass", true, 128);
-            remember = MenuUi.Toggle(new Rect(cx - 20.85f - 100f, bottom - 75f + 7.65f - 10.65f, 200f, 21.3f), remember, "Remember me");
-            ready = !string.IsNullOrEmpty(user) && !string.IsNullOrEmpty(pass);
-            if (MenuUi.Button(new Rect(cx - 120f, bottom - 20f - 32f, 240f, 32f), "Sign in", "button_primary", 18f, ready)) { statusTitle = "Sign in"; Login(); }
-            var forgot = new Rect(cx - 89f, bottom - 7f - 7f, 178f, 14f);
-            MenuUi.Text(forgot, "Forgot your password? Click here!", 14f, MenuUi.Over(forgot) && GUI.enabled ? new Color(0.96f, 0.96f, 0.96f) : Color.white, TextAnchor.MiddleCenter);
-            if (MenuUi.Clicked(forgot)) OpenAccount();
-            GUI.enabled = true;
-            if (registerOpen) DrawRegister();
-            else DrawStatusPopup();
-        }
-
-        private void OpenRegister()
-        {
-            registerOpen = true; regName = user; regEmail = email; regPass = ""; regPass2 = ""; regError = "";
-            GUI.FocusControl(null);
-        }
-
-        private void DrawRegister()
-        {
-            float w = 320f, h = 380f;
-            var r = new Rect(MenuUi.W / 2f - w / 2f, MenuUi.H / 2f - h / 2f, w, h);
-            MenuUi.Popup(r, "Create new Account");
-            float cx = r.center.x;
-            string[] titles = { "Account name", "Email", "Password", "Retype Password" };
-            string[] names = { "reg-name", "reg-email", "reg-pass", "reg-pass2" };
-            bool shift = Event.current.shift;
-            int key = FieldKey(Event.current), submit = 0;
-            if (key == 1)
-            {
-                int at = System.Array.IndexOf(names, GUI.GetNameOfFocusedControl());
-                GUI.FocusControl(names[at < 0 ? 0 : (at + (shift ? 3 : 1)) % 4]);
-            }
-            else if (key == 2) submit = 1;
-            else if (key == 3) { registerOpen = false; return; }
-            for (int i = 0; i < 4; i++)
-            {
-                float y = r.y + 94.7f + i * 60f;
-                MenuUi.Text(new Rect(cx - 145f, y - 28f - 7f, 290f, 14f), titles[i], 18f, Color.white);
-                var field = new Rect(cx - 145f, y - 20f, 290f, 40f);
-                if (i == 0) regName = MenuUi.Field(field, regName, "Account name", "reg-name", false, 21);
-                else if (i == 1) regEmail = MenuUi.Field(field, regEmail, "Email", "reg-email", false, 128);
-                else if (i == 2) regPass = MenuUi.Field(field, regPass, "Password", "reg-pass", true, 128);
-                else regPass2 = MenuUi.Field(field, regPass2, "Retype Password", "reg-pass2", true, 128);
-            }
-            if (!string.IsNullOrEmpty(regError))
-                MenuUi.Text(new Rect(r.x + 20f, r.y + 94.7f + 3 * 60f + 26f, w - 40f, 36f), regError, 15f, new Color32(0xFF, 0x50, 0x50, 255), TextAnchor.MiddleCenter, true);
-            float by = r.yMax - 35f - 16f;
-            if (MenuUi.Button(new Rect(cx - 90f - 45f, by, 90f, 32f), "Cancel", "button_secondary")) { registerOpen = false; return; }
-            if (MenuUi.Button(new Rect(cx + 50f - 85f, by, 170f, 32f), "Register") || submit == 1)
-            {
-                if (regPass != regPass2) regError = "Password does not match";
-                else if (regEmail.IndexOf('@') < 1) regError = "Not a valid email address";
-                else
-                {
-                    regError = ""; user = regName; pass = regPass; email = regEmail; registerOpen = false; statusTitle = "Create new Account";
-                    Register();
-                }
-            }
-        }
-
         private CharactersPanel MenuCharacters()
         {
             if (menuChars == null)
@@ -225,109 +100,6 @@ namespace ExaltedSanctum.Game
             float iconW = icon != null ? 26f : 0f;
             MenuUi.Text(new Rect(r.x, r.y, r.width - iconW, r.height), fame.ToString(), 26f, Color.white, TextAnchor.MiddleRight);
             if (icon != null) MenuUi.Picture(new Rect(r.xMax - 24f, r.y + 1f, 24f, 24f), icon.texture);
-        }
-
-        private bool newsOpen;
-
-        private void DrawNews()
-        {
-            float pw = 400f, ph = 440f;
-            var r = new Rect(MenuUi.W / 2f - pw / 2f, MenuUi.H / 2f - ph / 2f, pw, ph);
-            var body = MenuUi.Popup(r, "News");
-            var e0 = Event.current;
-            if (MenuUi.Button(new Rect(r.center.x - 50f, r.yMax - 35f - 16f, 100f, 32f), "Close", "button_red") || (e0.type == EventType.KeyDown && e0.keyCode == KeyCode.Escape))
-            {
-                newsOpen = false; if (e0.type == EventType.KeyDown) e0.Use(); return;
-            }
-            var list = new Rect(r.x + 40f, body.y + 12f, pw - 80f, body.height - 12f - 70f);
-            MenuUi.Sliced(list, "side_list_back");
-            if (account.News.Count == 0) { MenuUi.Text(new Rect(list.x, list.y + 10f, list.width, 20f), "No news yet.", 16f, MenuUi.Grey, TextAnchor.MiddleCenter); return; }
-            const float rowH = 74f;
-            float max = Mathf.Max(0f, account.News.Count * (rowH + 5f) + 5f - list.height);
-            var e = Event.current;
-            if (e.type == EventType.ScrollWheel && MenuUi.Over(list)) { newsScroll = Mathf.Clamp(newsScroll + e.delta.y * 20f, 0f, max); e.Use(); }
-            newsScroll = Mathf.Clamp(newsScroll, 0f, max);
-            GUI.BeginGroup(MenuUi.Px(list));
-            for (int i = 0; i < account.News.Count; i++)
-            {
-                var news = account.News[i];
-                var row = new Rect(5f, 5f + i * (rowH + 5f) - newsScroll, list.width - 10f, rowH);
-                if (row.yMax < 0f || row.y > list.height) continue;
-                var abs = new Rect(list.x + row.x, list.y + row.y, row.width, row.height);
-                MenuUi.Sliced(row, "options_volume_slider", GUI.enabled && MenuUi.Over(abs) ? new Color32(0x3B, 0x3B, 0x3B, 255) : new Color32(0x2F, 0x2F, 0x2F, 255));
-                MenuUi.Text(new Rect(row.x + 10f, row.y + 6f, row.width - 20f, 20f), news.Title ?? "", 18f, Color.white);
-                string text = news.Text ?? "";
-                MenuUi.Text(new Rect(row.x + 10f, row.y + 28f, row.width - 20f, 40f), text.Length > 90 ? text.Substring(0, 87) + "..." : text, 14f, MenuUi.Light, TextAnchor.UpperLeft, true);
-                if (MenuUi.Clicked(abs)) { selectedNews = news; newsFame = null; status = ""; newsTextScroll = 0f; }
-            }
-            GUI.EndGroup();
-        }
-
-        private float newsTextScroll;
-        private const float NewsTextSize = 18f;
-
-        private void DrawNewsText(Rect area, string text)
-        {
-            float full = NewsTextHeight(text, area.width - 12f);
-            float max = Mathf.Max(0f, full - area.height);
-            var e = Event.current;
-            if (e.type == EventType.ScrollWheel && MenuUi.Over(area)) { newsTextScroll += e.delta.y * 24f; e.Use(); }
-            newsTextScroll = Mathf.Clamp(newsTextScroll, 0f, max);
-            var textTrack = new Rect(area.xMax - 6f, area.y, 4f, area.height);
-            float barH = max > 0f ? Mathf.Max(24f, area.height * area.height / full) : 0f;
-            newsTextScroll = ScrollDrag.Update("news.text", textTrack, ScrollDrag.Handle(textTrack, barH, newsTextScroll, max, true), newsTextScroll, max, area.height, true, MenuUi.Mouse);
-            GUI.BeginGroup(MenuUi.Px(area));
-            MenuUi.Text(new Rect(0f, -newsTextScroll, area.width - (max > 0f ? 12f : 0f), full), text, NewsTextSize, new Color32(0xCC, 0xCC, 0xCC, 255), TextAnchor.UpperCenter, true);
-            GUI.EndGroup();
-            if (max > 0f)
-            {
-                MenuUi.Fill(textTrack, new Color32(0x2F, 0x2F, 0x2F, 255));
-                MenuUi.Fill(ScrollDrag.Handle(textTrack, barH, newsTextScroll, max, true), new Color32(0x88, 0x88, 0x88, 255));
-            }
-        }
-
-        private static float NewsTextHeight(string text, float width)
-        {
-            return Mathf.Max(20f, MenuUi.TextHeight(text, NewsTextSize, width)) + 6f;
-        }
-
-        private void DrawNewsDetails()
-        {
-            float w = 460f, h = 360f;
-            var r = new Rect(MenuUi.W / 2f - w / 2f, MenuUi.H / 2f - h / 2f, w, h);
-            var body = MenuUi.Popup(r, selectedNews.Title ?? "News");
-            float x = r.x + 40f, tw = w - 80f, y = body.y + 14f;
-            var date = DateTimeOffset.FromUnixTimeSeconds(selectedNews.Date).UtcDateTime;
-            MenuUi.Text(new Rect(x, y, tw, 16f), date.ToString("d MMM yyyy") + " UTC", 14f, MenuUi.Light, TextAnchor.MiddleCenter);
-            DrawNewsText(new Rect(x, y + 24f, tw, 150f), selectedNews.Text ?? "");
-            DrawNewsAction(selectedNews, new Rect(r.center.x - 95f, r.yMax - 35f - 16f - 42f, 190f, 32f), x, tw);
-            var e = Event.current;
-            if (MenuUi.Button(new Rect(r.center.x - 50f, r.yMax - 35f - 16f, 100f, 32f), "Close", "button_red") || (e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape))
-            {
-                selectedNews = null; if (e.type == EventType.KeyDown) e.Use();
-            }
-        }
-
-        private void DrawNewsAction(NewsInfo item, Rect action, float x, float tw)
-        {
-            int charId; Uri url;
-            string link = item.Link ?? "";
-            if (link.StartsWith("fame:", StringComparison.Ordinal) && int.TryParse(link.Substring(5), out charId))
-            {
-                if (newsFame != null) MenuUi.Text(new Rect(x, action.y, tw, 32f), "Base fame: " + newsFame.BaseFame + "   Total fame earned: " + newsFame.TotalFame, 16f, MenuUi.FameOrange, TextAnchor.MiddleCenter);
-                else if (MenuUi.Button(action, "View fame earned", "button_secondary", 16f, !busy))
-                {
-                    busy = true; var id = account.AccountId; var hostName = host; var port = apiPort;
-                    Offload.Run(() =>
-                    {
-                        FameDetails details = null; string error = null;
-                        try { details = new AccountApi(hostName, port).GetFame(id, charId); } catch (Exception ex) { error = Short(ex); }
-                        mainThread.Enqueue(() => { busy = false; newsFame = details; if (error != null) { statusTitle = "News"; status = error; } });
-                    });
-                }
-            }
-            else if (Uri.TryCreate(link, UriKind.Absolute, out url) && (url.Scheme == Uri.UriSchemeHttps || url.Scheme == Uri.UriSchemeHttp))
-                if (MenuUi.Button(action, "Read more", "button_secondary", 16f)) Application.OpenURL(url.AbsoluteUri);
         }
 
         private void BeginDeleteCharacter(ExaltedSanctum.Protocol.CharacterInfo character)
@@ -436,7 +208,7 @@ namespace ExaltedSanctum.Game
             DrawClassList(new Rect(content.x, content.yMax - 80f, cw, 80f), classes);
 
             GUI.enabled = true;
-            if (!popup) { DrawUpgradesTip(); DrawCreateExaltTip(sel); } else { upgradesTipAt = null; createExaltTip = -1; }
+            if (!popup) { DrawUpgradesTip(); DrawSeasonalTip(); DrawCreateExaltTip(sel); } else { upgradesTipAt = null; seasonalTipAt = null; createExaltTip = -1; }
             if (hoverClass >= 0 && hoverClass < classes.Count && !popup) DrawClassTooltip(classes[hoverClass], mouse);
             if (createHoverItem > 0)
             {
@@ -457,6 +229,7 @@ namespace ExaltedSanctum.Game
             if (sp != null) MenuUi.Picture(new Rect(back.center.x - 48f, back.center.y - 48f, 96f, 96f), sp.texture, locked ? new Color(0.35f, 0.35f, 0.35f) : Color.white);
             if (locked) MenuUi.Image(new Rect(back.xMax - 30f, back.y + 6f, 24f, 24f), "icon_lock");
             DrawUpgradesToggle(v);
+            DrawSeasonalToggle(v);
             float mid = v.center.y;
             MenuUi.Text(new Rect(v.x + 8f, mid - 5f, v.width - 16f, 34f), sel.Description ?? "", 18f, MenuUi.Grey, TextAnchor.UpperCenter, true);
             var div = new Rect(v.center.x - 15.3f, mid + 40f - 4.3f, 30.67f, 8.67f);
@@ -695,4 +468,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

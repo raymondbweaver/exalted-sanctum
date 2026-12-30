@@ -150,9 +150,8 @@ namespace ExaltedSanctum.Game
 
             var list = GiveList;
             HudArt.Sliced(list, "gui_container");
-            float room = list.height - 2f * VaultPad + 3f, below = 0f;
-            int last = giveLines.Count;
-            for (int i = giveLines.Count - 1; i >= 0 && below + VaultLineStep(giveLines[i]) <= room; i--) { below += VaultLineStep(giveLines[i]); last = i; }
+            float room = list.height - 2f * VaultPad + 3f;
+            int last = LastChestLine(giveLines, room);
             if (list.Contains(mouse) && e.type == EventType.ScrollWheel) { giveScroll += e.delta.y > 0 ? 3f : -3f; e.Use(); }
             giveScroll = Mathf.Clamp(giveScroll, 0f, last);
             int first = (int)giveScroll;
@@ -165,14 +164,7 @@ namespace ExaltedSanctum.Game
                 float step = VaultLineStep(line);
                 if (y + step > list.y + VaultPad + room) break;
                 shownLines++;
-                if (line.Header != null)
-                {
-                    HudArt.Sliced(new Rect(left, y, 374f, 16f), "divider");
-                    HudArt.Text(new Rect(left, y - 1f, 374f, 16f), line.Header, 14f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
-                }
-                else if (line.Note != null)
-                    HudArt.Text(new Rect(left, y - 2f, 374f, 32f), line.Note, 18f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain, 12f);
-                else
+                if (!ChestLineWords(line, left, y, 374f))
                     for (int c = 0; c < line.Slots.Count; c++)
                     {
                         var slot = new Rect(left + c * VaultCell, y, VaultSlotSize, VaultSlotSize);
@@ -214,4 +206,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

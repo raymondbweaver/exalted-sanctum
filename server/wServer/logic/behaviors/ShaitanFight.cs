@@ -28,7 +28,7 @@ namespace wServer.logic.behaviors
             "Yes, little mortals. Meet your doom at the hands of SHAITAN!",
             "My firey fingers of frustrating flame force foes to fumble, fall, and fail!"
         };
-        private static readonly float[][] Steps = { new[] { 39.5f, 41.5f }, new[] { 32.5f, 48.5f }, new[] { 25.5f, 41.5f }, new[] { 32.5f, 34.5f } };
+        private static readonly float[][] PhaseSteps = { new[] { 39.5f, 41.5f }, new[] { 32.5f, 48.5f }, new[] { 25.5f, 41.5f }, new[] { 32.5f, 34.5f } };
         private static readonly float[][] Heads70 = { new[] { 40.5f, 41.5f }, new[] { 28.5f, 48.43f }, new[] { 28.5f, 34.57f } };
         private static readonly float[][] Heads50 = { new[] { 38.157f, 47.157f }, new[] { 26.843f, 47.157f }, new[] { 26.843f, 35.843f }, new[] { 37.089f, 34.947f } };
         private static readonly int[] Upset2 = { 250, 220, 210, 220, 250, 210, 260, 210, 230 };
@@ -129,8 +129,6 @@ namespace wServer.logic.behaviors
             return was < from || (f.Ms - from) / period != (was - from) / period;
         }
 
-        private static void Cond(Entity host, ConditionEffectIndex c, bool on) { host.ForceConditionEffect(c, on); }
-
         private static bool Open(Entity host)
         {
             return !host.HasConditionEffect(ConditionEffects.Invulnerable) && !host.HasConditionEffect(ConditionEffects.Invincible);
@@ -138,16 +136,17 @@ namespace wServer.logic.behaviors
 
         private static void Waking(Entity host, Fight f, int dt, RealmTime time, double hp)
         {
-            if (At(f, dt, 5440)) { Cond(host, ConditionEffectIndex.Invincible, false); Cond(host, ConditionEffectIndex.Invulnerable, true); }
+            if (At(f, dt, 5440)) { host.ForceConditionEffect(ConditionEffectIndex.Invincible,
+                false); host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true); }
             if (f.Ms > 5440 && host.Size < 250 && Every(f, dt, 5640, 200)) { host.Size = Math.Min(250, host.Size + 10); host.UpdateCount++; }
             if (At(f, dt, 12300)) Say(host, WakeLine, 1);
             if (Every(f, dt, 12500, 1000))
             {
                 double a = new[] { 300, 145, 30 }[f.Volley++ % 3];
-                Fan(host, time, FireStorm, a, 5, 30);
-                Fan(host, time, FireStorm, a + 180, 5, 30);
+                Shots.First(host, time, FireStorm, a, 5, 30);
+                Shots.First(host, time, FireStorm, a + 180, 5, 30);
             }
-            if (At(f, dt, 15530)) Cond(host, ConditionEffectIndex.Invulnerable, false);
+            if (At(f, dt, 15530)) host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, false);
             if (f.Ms >= 15530 && hp <= f.Next)
             {
                 Go(host, f, Phase.Hands93);
@@ -160,14 +159,14 @@ namespace wServer.logic.behaviors
         {
             HandsWait(host, f, dt);
             if (f.Phase != Phase.Hands93) return;
-            if (Every(f, dt, 200, 2000)) Fan(host, time, FireBall, f.Volley++ % 2 == 0 ? 180 : 195, 12, 30);
+            if (Every(f, dt, 200, 2000)) Shots.First(host, time, FireBall, f.Volley++ % 2 == 0 ? 180 : 195, 12, 30);
             if (Every(f, dt, 200, 600)) Aimed(host, time, FireStorm, 1, 0, 0, 6.5);
             f.Next = 0.8;
         }
 
         private static void HandsWait(Entity host, Fight f, int dt)
         {
-            if (At(f, dt, 200)) Cond(host, ConditionEffectIndex.Invulnerable, true);
+            if (At(f, dt, 200)) host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
             bool alive = f.HandsOf.Any(h => h != null && h.Owner != null) || f.HandBack[0] >= 0 || f.HandBack[1] >= 0;
             if (alive || f.Ms < 200) return;
             if (f.HandsDeadAt < 0)
@@ -178,7 +177,7 @@ namespace wServer.logic.behaviors
             }
             if (f.Ms - f.HandsDeadAt < 200) return;
             f.HandsDeadAt = -1;
-            Cond(host, ConditionEffectIndex.Invulnerable, false);
+            host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, false);
             Go(host, f, Phase.Cycle);
             f.Turn = 240;
         }
@@ -188,24 +187,24 @@ namespace wServer.logic.behaviors
             int step = f.Ms / 4000, s = f.Ms % 4000, was = s - dt;
             if (step >= 4)
             {
-                if (At(f, dt, 16000)) { Cond(host, ConditionEffectIndex.Invulnerable, true); host.SetPresentationStyle("", time); }
-                MoveTo(host, Cx, Cy, 10, dt);
-                if (f.Ms >= 18000) { Cond(host, ConditionEffectIndex.Invulnerable, false); Go(host, f, Phase.Centre); f.Turn = 240; }
+                if (At(f, dt, 16000)) { host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true); host.SetPresentationStyle("", time); }
+                Steps.To(host, Cx, Cy, 10, dt);
+                if (f.Ms >= 18000) { host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, false); Go(host, f, Phase.Centre); f.Turn = 240; }
                 return;
             }
-            if (was < 0) { Cond(host, ConditionEffectIndex.Invincible, true); host.SetPresentationStyle("SetAlt1", time); }
-            if (s < 2000) { MoveTo(host, Steps[step][0], Steps[step][1], 10, dt); return; }
-            if (was < 2000) { Cond(host, ConditionEffectIndex.Invincible, false); host.SetPresentationStyle("", time); }
+            if (was < 0) { host.ForceConditionEffect(ConditionEffectIndex.Invincible, true); host.SetPresentationStyle("SetAlt1", time); }
+            if (s < 2000) { Steps.To(host, PhaseSteps[step][0], PhaseSteps[step][1], 10, dt); return; }
+            if (was < 2000) { host.ForceConditionEffect(ConditionEffectIndex.Invincible, false); host.SetPresentationStyle("", time); }
             if (was < 2000 || (s >= 3200 && was < 3200)) Aimed(host, time, FireStorm, 5, 30, Random.Next(-60, 61), 20);
             foreach (int at in new[] { 2200, 2600, 3000, 3400 })
-                if (s >= at && was < at) { Fan(host, time, Firewave, f.Turn, 4, 90); f.Turn += 22.5; }
+                if (s >= at && was < at) { Shots.First(host, time, Firewave, f.Turn, 4, 90); f.Turn += 22.5; }
             if (s >= 2000) Threshold(host, f, hp, time);
         }
 
         private static void Centre(Entity host, Fight f, int dt, RealmTime time, double hp)
         {
             if (Every(f, dt, 0, 1200)) Aimed(host, time, FireStorm, 5, 30, Random.Next(-60, 61), 20);
-            if (Every(f, dt, 200, 400)) { Fan(host, time, Firewave, f.Turn, 4, 90); f.Turn += 22.5; }
+            if (Every(f, dt, 200, 400)) { Shots.First(host, time, Firewave, f.Turn, 4, 90); f.Turn += 22.5; }
             Threshold(host, f, hp, time);
         }
 
@@ -213,15 +212,16 @@ namespace wServer.logic.behaviors
         {
             if (hp > f.Next || !Open(host)) return;
             host.SetPresentationStyle("", time);
-            if (f.Next >= 0.8) { Go(host, f, Phase.P80); Cond(host, ConditionEffectIndex.Invulnerable, true); f.CreepsOn = true; f.Next = 0.7; }
+            if (f.Next >= 0.8) { Go(host, f, Phase.P80); host.ForceConditionEffect(ConditionEffectIndex.Invulnerable,
+                true); f.CreepsOn = true; f.Next = 0.7; }
             else if (f.Next >= 0.5) { StartP50(host, f); }
             else { StartP30(host, f); }
         }
 
         private static void P80(Entity host, Fight f, int dt, RealmTime time, double hp)
         {
-            MoveTo(host, Cx, Cy, 10, dt);
-            if (At(f, dt, 1620)) Cond(host, ConditionEffectIndex.Invulnerable, false);
+            Steps.To(host, Cx, Cy, 10, dt);
+            if (At(f, dt, 1620)) host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, false);
             if (Every(f, dt, 1410, 1200)) LavaThrow(host, f);
             if (At(f, dt, 2220)) FillCreeps(host, f);
             if (f.Ms >= 2620)
@@ -229,7 +229,7 @@ namespace wServer.logic.behaviors
                 int c = (f.Ms - 2620) % 2000, w = c - dt;
                 int[] at = { 0, 200, 400, 600 }, angle = { 216, 234, 252, 258 };
                 for (int i = 0; i < 4; i++)
-                    if (c >= at[i] && w < at[i]) Fan(host, time, FireStorm, angle[i], 5, 72);
+                    if (c >= at[i] && w < at[i]) Shots.First(host, time, FireStorm, angle[i], 5, 72);
             }
             if (f.Ms >= 1620 && hp <= 0.7 && Open(host)) StartP70(host, f);
         }
@@ -238,23 +238,23 @@ namespace wServer.logic.behaviors
         {
             Go(host, f, Phase.P70);
             f.CreepsOn = false;
-            Cond(host, ConditionEffectIndex.Invulnerable, true);
+            host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
             (host.Owner as Shaitan)?.Relay("Upset");
         }
 
         private static void P70(Entity host, Fight f, int dt, RealmTime time, double hp)
         {
-            MoveTo(host, Cx, Cy, 10, dt);
+            Steps.To(host, Cx, Cy, 10, dt);
             if (At(f, dt, 1410)) { Say(host, UpsetLine, 2); Flash(host); }
             if (At(f, dt, 4440)) foreach (var p in Heads70) Throw(host, p[0], p[1], 0.6f);
-            if (At(f, dt, 5040)) foreach (var p in Heads70) f.Heads.Add(Spawn(host, CreepyHead, p[0], p[1]));
-            if (At(f, dt, 5450)) Cond(host, ConditionEffectIndex.Invulnerable, false);
+            if (At(f, dt, 5040)) foreach (var p in Heads70) f.Heads.Add(Bring.By(host, CreepyHead, p[0], p[1]));
+            if (At(f, dt, 5450)) host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, false);
             if (Every(f, dt, 5250, 600)) Aimed(host, time, FireStorm, 1, 0, 0, 20);
             if (f.Ms >= 5850)
             {
                 int c = (f.Ms - 5850) % 1000, w = c - dt;
                 foreach (int at in new[] { 0, 200, 400 })
-                    if (c >= at && w < at) Fan(host, time, FireBall, Upset2[f.Volley % Upset2.Length], 4, 90);
+                    if (c >= at && w < at) Shots.First(host, time, FireBall, Upset2[f.Volley % Upset2.Length], 4, 90);
                 if (c >= 400 && w < 400) f.Volley++;
             }
             if (f.Ms > 5040) ArmorAfterHeads(host, f);
@@ -262,7 +262,7 @@ namespace wServer.logic.behaviors
             {
                 Go(host, f, Phase.P61);
                 f.ArmorAt = -1;
-                Cond(host, ConditionEffectIndex.ArmorBroken, false);
+                host.ForceConditionEffect(ConditionEffectIndex.ArmorBroken, false);
                 Say(host, FistsLine, 1);
                 SpawnHands(host, f, ShaitanHand.Mode.Patrol);
                 f.Next = 0.5;
@@ -275,7 +275,7 @@ namespace wServer.logic.behaviors
             if (f.Heads.Count > 0) { f.ArmorAt = -1; return; }
             if (host.HasConditionEffect(ConditionEffects.ArmorBroken)) return;
             if (f.ArmorAt < 0) f.ArmorAt = f.Ms + 200;
-            else if (f.Ms >= f.ArmorAt) { f.ArmorAt = -1; Cond(host, ConditionEffectIndex.ArmorBroken, true); }
+            else if (f.Ms >= f.ArmorAt) { f.ArmorAt = -1; host.ForceConditionEffect(ConditionEffectIndex.ArmorBroken, true); }
         }
 
         private static void P61(Entity host, Fight f, int dt, RealmTime time)
@@ -283,8 +283,8 @@ namespace wServer.logic.behaviors
             if (f.Ms >= 200)
             {
                 int c = (f.Ms - 200) % 3000, w = c - dt;
-                if (w < 0) Fan(host, time, FireStorm, new[] { 300, 120, 30, 210 }[f.Volley++ % 4], 5, 30);
-                if (c >= 1600 && w < 1600) Fan(host, time, FireStorm, new[] { 300, 120, 30, 210 }[f.Volley++ % 4], 5, 30);
+                if (w < 0) Shots.First(host, time, FireStorm, new[] { 300, 120, 30, 210 }[f.Volley++ % 4], 5, 30);
+                if (c >= 1600 && w < 1600) Shots.First(host, time, FireStorm, new[] { 300, 120, 30, 210 }[f.Volley++ % 4], 5, 30);
             }
             HandsWait(host, f, dt);
         }
@@ -293,7 +293,7 @@ namespace wServer.logic.behaviors
         {
             Go(host, f, Phase.P50);
             f.CreepsOn = false;
-            Cond(host, ConditionEffectIndex.Invulnerable, true);
+            host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
             f.WaveAt = 2000;
             f.Turn = 0;
             f.Next = 0.41;
@@ -301,14 +301,17 @@ namespace wServer.logic.behaviors
 
         private static void P50(Entity host, Fight f, int dt, RealmTime time, double hp)
         {
-            MoveTo(host, Cx, Cy, 10, dt);
+            Steps.To(host, Cx, Cy, 10, dt);
             int w = f.WaveAt;
             if (w >= 0)
             {
                 if (At(f, dt, w)) foreach (var p in Heads50) Throw(host, p[0], p[1], 0.6f);
-                if (At(f, dt, w + 220)) { Cond(host, ConditionEffectIndex.ArmorBroken, false); Cond(host, ConditionEffectIndex.Armored, true); Cond(host, ConditionEffectIndex.Invulnerable, true); }
-                if (At(f, dt, w + 620)) foreach (var p in Heads50) f.Heads.Add(Spawn(host, CreepyHead, p[0], p[1]));
-                if (At(f, dt, w + 1020)) { Cond(host, ConditionEffectIndex.Armored, false); Cond(host, ConditionEffectIndex.Invulnerable, false); }
+                if (At(f, dt, w + 220)) { host.ForceConditionEffect(ConditionEffectIndex.ArmorBroken,
+                    false); host.ForceConditionEffect(ConditionEffectIndex.Armored,
+                        true); host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true); }
+                if (At(f, dt, w + 620)) foreach (var p in Heads50) f.Heads.Add(Bring.By(host, CreepyHead, p[0], p[1]));
+                if (At(f, dt, w + 1020)) { host.ForceConditionEffect(ConditionEffectIndex.Armored,
+                    false); host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, false); }
                 if (f.Ms >= w + 820 && !host.HasConditionEffect(ConditionEffects.ArmorBroken) && Every(f, dt, w + 820, 1200)) LavaThrow(host, f);
                 if (f.Ms >= w + 1020 && !host.HasConditionEffect(ConditionEffects.ArmorBroken))
                 {
@@ -321,16 +324,16 @@ namespace wServer.logic.behaviors
             {
                 double a = 180 + 10 * f.Volley, b = 270 - 10 * f.Volley;
                 f.Volley++;
-                Fan(host, time, FireBall, a, 4, 90);
-                if (((a - b) % 90 + 90) % 90 > 0.5) Fan(host, time, FireBall, b, 4, 90);
+                Shots.First(host, time, FireBall, a, 4, 90);
+                if (((a - b) % 90 + 90) % 90 > 0.5) Shots.First(host, time, FireBall, b, 4, 90);
             }
             if (hp <= 0.41 && !host.HasConditionEffect(ConditionEffects.Invulnerable) && f.Ms > 2000)
             {
                 Go(host, f, Phase.P41);
                 f.WaveAt = f.ArmorAt = -1;
-                Cond(host, ConditionEffectIndex.ArmorBroken, false);
-                Cond(host, ConditionEffectIndex.Armored, false);
-                Cond(host, ConditionEffectIndex.Invulnerable, true);
+                host.ForceConditionEffect(ConditionEffectIndex.ArmorBroken, false);
+                host.ForceConditionEffect(ConditionEffectIndex.Armored, false);
+                host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
                 SpawnHands(host, f, ShaitanHand.Mode.Orbit);
                 f.Next = 0.3;
             }
@@ -347,7 +350,7 @@ namespace wServer.logic.behaviors
         {
             Go(host, f, Phase.P30);
             f.CreepsOn = false;
-            Cond(host, ConditionEffectIndex.Invulnerable, true);
+            host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
             f.SlideTo = Cx + 4;
             (host.Owner as Shaitan)?.Relay("Foolish");
         }
@@ -356,16 +359,16 @@ namespace wServer.logic.behaviors
         {
             if (At(f, dt, 1410)) { Say(host, FoolishLine, 5); Flash(host); }
             if (At(f, dt, 5850)) SpawnHands(host, f, ShaitanHand.Mode.Slide);
-            if (f.Ms < 6450) MoveTo(host, Cx, Cy, 10, dt);
+            if (f.Ms < 6450) Steps.To(host, Cx, Cy, 10, dt);
             else
             {
-                if (MoveTo(host, f.SlideTo, Cy, 3, dt)) f.SlideTo = f.SlideTo > Cx ? Cx - 4 : Cx + 4;
+                if (Steps.To(host, f.SlideTo, Cy, 3, dt)) f.SlideTo = f.SlideTo > Cx ? Cx - 4 : Cx + 4;
             }
             if (Every(f, dt, 6050, 1000))
             {
                 double a = Foolish0[f.Volley++ % Foolish0.Length];
-                Fan(host, time, FireStorm, a, 3, 20);
-                Fan(host, time, FireStorm, a + 180, 3, 20);
+                Shots.First(host, time, FireStorm, a, 3, 20);
+                Shots.First(host, time, FireStorm, a + 180, 3, 20);
             }
             if (Every(f, dt, 6450, 3000)) Aimed(host, time, FireBall, 3, 30, 30, 20);
             if (f.Ms < 5850 + dt) return;
@@ -377,26 +380,27 @@ namespace wServer.logic.behaviors
 
         private static void Consumed(Entity host, Fight f, int dt, RealmTime time, double hp)
         {
-            MoveTo(host, Cx, Cy, 10, dt);
+            Steps.To(host, Cx, Cy, 10, dt);
             if (f.NextHead >= 0 && f.Ms >= f.NextHead)
             {
                 float x = host.X, y = 49.5f;
                 Throw(host, x, y, 0.6f);
                 f.NextHead = f.Ms + 15000;
-                f.Later.Add(new KeyValuePair<int, Action>(f.Clock + 600, () => { if (host.Owner != null) f.Heads.Add(Spawn(host, CreepyHead, x, y)); }));
+                f.Later.Add(new KeyValuePair<int, Action>(f.Clock + 600, () => { if (host.Owner != null) f.Heads.Add(Bring.By(host, CreepyHead, x,
+                    y)); }));
             }
-            if (At(f, dt, 2210)) Cond(host, ConditionEffectIndex.Invulnerable, false);
+            if (At(f, dt, 2210)) host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, false);
             if (Every(f, dt, 1200, 1200)) LavaThrow(host, f);
             if (f.Ms >= 1410)
             {
                 int c = (f.Ms - 1410) % 3600, w2 = c - dt;
                 for (int i = 0; i < 3; i++)
-                    if (c >= i * 1000 && w2 < i * 1000) Fan(host, time, FireStorm, 255 + 40 * i, 3, 120);
+                    if (c >= i * 1000 && w2 < i * 1000) Shots.First(host, time, FireStorm, 255 + 40 * i, 3, 120);
             }
             if (f.Ms >= 2210 && hp <= 0.2 && Open(host))
             {
                 Go(host, f, Phase.P20);
-                Cond(host, ConditionEffectIndex.Invulnerable, true);
+                host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
                 (host.Owner as Shaitan)?.Relay("Chaos");
             }
         }
@@ -407,15 +411,16 @@ namespace wServer.logic.behaviors
             int[] styleAt = { 200, 810, 1210, 1410, 1610, 1810, 2220 };
             string[] styles = { "SetAlt10", "SetAlt11", "SetAlt12", "SetAlt13", "SetAlt14", "SetAlt15", "SetAlt9" };
             for (int i = 0; i < styleAt.Length; i++) if (At(f, dt, styleAt[i])) host.SetPresentationStyle(styles[i], time);
-            if (At(f, dt, 6430)) Cond(host, ConditionEffectIndex.Invulnerable, false);
+            if (At(f, dt, 6430)) host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, false);
             if (f.Ms >= 7440)
             {
                 int c = (f.Ms - 7440) % 5850, w = c - dt;
-                if (w < 0) Cond(host, ConditionEffectIndex.ArmorBroken, true);
-                if (c >= 2200 && w < 2200) { Cond(host, ConditionEffectIndex.ArmorBroken, false); Cond(host, ConditionEffectIndex.Invulnerable, true); }
-                if (c >= 3800 && w < 3800) Cond(host, ConditionEffectIndex.Invulnerable, false);
+                if (w < 0) host.ForceConditionEffect(ConditionEffectIndex.ArmorBroken, true);
+                if (c >= 2200 && w < 2200) { host.ForceConditionEffect(ConditionEffectIndex.ArmorBroken,
+                    false); host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true); }
+                if (c >= 3800 && w < 3800) host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, false);
             }
-            if (Every(f, dt, 3620, 5850)) for (int i = 0; i < 4; i++) Spawn(host, CreepyHands, Cx, Cy);
+            if (Every(f, dt, 3620, 5850)) for (int i = 0; i < 4; i++) Bring.By(host, CreepyHands, Cx, Cy);
             if (Every(f, dt, 3620, 800)) Aimed(host, time, FireStorm, 4, 90, 45, 20);
             if (Every(f, dt, 3620, 1200)) LavaThrow(host, f);
             if (f.Ms >= 6230)
@@ -424,31 +429,31 @@ namespace wServer.logic.behaviors
                 if (w < 0)
                 {
                     var p = host.GetNearestEntity(30, true);
-                    f.LaserAngle = p == null ? 90 : Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
+                    f.LaserAngle = p == null ? 90 : Shots.Angle(host, p);
                 }
-                for (int i = 0; i < 6; i++) if (c >= i * 200 && w < i * 200) Fan(host, time, Web, f.LaserAngle, 3, 120);
-                if (c >= 1000 && w < 1000) Fan(host, time, LaserHead, f.LaserAngle, 3, 120);
-                for (int i = 0; i < 10; i++) if (c >= 1200 + i * 200 && w < 1200 + i * 200) Fan(host, time, LaserBody, f.LaserAngle, 3, 120);
-                if (c >= 3200 && w < 3200) Fan(host, time, LaserTail, f.LaserAngle, 3, 120);
+                for (int i = 0; i < 6; i++) if (c >= i * 200 && w < i * 200) Shots.First(host, time, Web, f.LaserAngle, 3, 120);
+                if (c >= 1000 && w < 1000) Shots.First(host, time, LaserHead, f.LaserAngle, 3, 120);
+                for (int i = 0; i < 10; i++) if (c >= 1200 + i * 200 && w < 1200 + i * 200) Shots.First(host, time, LaserBody, f.LaserAngle, 3, 120);
+                if (c >= 3200 && w < 3200) Shots.First(host, time, LaserTail, f.LaserAngle, 3, 120);
             }
             if (hp <= 0.1 && f.Ms > 6430)
             {
                 Go(host, f, Phase.P10);
-                Cond(host, ConditionEffectIndex.ArmorBroken, false);
-                Cond(host, ConditionEffectIndex.Invulnerable, true);
+                host.ForceConditionEffect(ConditionEffectIndex.ArmorBroken, false);
+                host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
                 Say(host, MadGodLine, 2);
             }
         }
 
         private static void P10(Entity host, Enemy e, Fight f, int dt, RealmTime time)
         {
-            if (At(f, dt, 3020)) Fan(host, time, FireStorm, 0, 5, 72);
+            if (At(f, dt, 3020)) Shots.First(host, time, FireStorm, 0, 5, 72);
             if (f.Ms < 3230) return;
             f.Phase = Phase.Dead;
             host.StateStorage[PhaseKey] = Phase.Dead;
             var world = host.Owner as Shaitan;
-            Spawn(host, "Realm Portal", Cx, Cy);
-            Cond(host, ConditionEffectIndex.Invulnerable, false);
+            Bring.By(host, "Realm Portal", Cx, Cy);
+            host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, false);
             e.Death(time);
             world?.Gone();
         }
@@ -504,7 +509,7 @@ namespace wServer.logic.behaviors
         {
             float[][] at = { new[] { 25.5f, 41.5f }, new[] { 39.5f, 41.5f }, new[] { 32.5f, 34.5f }, new[] { 32.5f, 48.5f } };
             for (int i = 0; i < 4; i++)
-                if (f.Creeps[i] == null || f.Creeps[i].Owner == null) f.Creeps[i] = Spawn(host, CreepyHands, at[i][0], at[i][1]);
+                if (f.Creeps[i] == null || f.Creeps[i].Owner == null) f.Creeps[i] = Bring.By(host, CreepyHands, at[i][0], at[i][1]);
         }
 
         private static void LavaThrow(Entity host, Fight f)
@@ -516,54 +521,23 @@ namespace wServer.logic.behaviors
             (host.Owner as Shaitan)?.LavaAt((int) p.X, (int) p.Y, 1800, 10100);
         }
 
-        internal static bool MoveTo(Entity host, float x, float y, double speed, int dt)
-        {
-            double dx = x - host.X, dy = y - host.Y, d = Math.Sqrt(dx * dx + dy * dy), step = speed * dt / 1000;
-            if (d < 0.01) return true;
-            if (d <= step) host.Move(x, y);
-            else host.Move((float) (host.X + dx / d * step), (float) (host.Y + dy / d * step));
-            host.UpdateCount++;
-            return d <= step;
-        }
-
-        internal static void Fan(Entity host, RealmTime time, int id, double first, int count, double gap)
-        {
-            LibraryShots.Fire(host, id, host.X, host.Y, first + gap * (count - 1) / 2, time, count, gap);
-        }
-
         internal static void Aimed(Entity host, RealmTime time, int id, int count, double gap, double offset, double range)
         {
             var p = host.GetNearestEntity(range, true);
             if (p == null) return;
-            LibraryShots.Fire(host, id, host.X, host.Y, Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI + offset, time, count, gap);
-        }
-
-        internal static Entity Spawn(Entity host, string name, float x, float y)
-        {
-            if (host.Owner == null) return null;
-            Entity e = Entity.Resolve(host.Manager, name);
-            e.Move(x, y);
-            host.Owner.EnterWorld(e);
-            return e;
+            Shots.Fan(host, time, id, Shots.Angle(host, p) + offset, count, gap);
         }
 
         internal static void Throw(Entity host, float x, float y, float seconds)
         {
-            host.Owner?.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Throw, TargetId = host.Id, PosA = new Position { X = x, Y = y },
-                PosB = new Position { X = host.X, Y = host.Y }, Color = new ARGB(0xFFC600), Duration = seconds
-            }, null);
+            Fx.Throw(host, Fx.Spot(x, y), seconds, 0xFFC600);
         }
 
-        private static void Flash(Entity host) { LibraryShots.Flash(host, 0.8f, 4f, 0xFF0000); }
+        private static void Flash(Entity host) { Fx.Flash(host, 0.8f, 4f, 0xFF0000); }
 
         internal static void Say(Entity host, string text, int bubble)
         {
-            host.Owner?.BroadcastPacket(new TextPacket
-            {
-                Name = "#Shaitan the Advisor", ObjectId = host.Id, Stars = -1, BubbleTime = (byte) bubble, Recipient = "", Text = text, CleanText = ""
-            }, null);
+            Fx.Say(host, text, bubble, "Shaitan the Advisor");
         }
     }
 
@@ -605,7 +579,7 @@ namespace wServer.logic.behaviors
                         int n = c / 200;
                         double dir = (s.Left ? -1 : 1) * (out_ ? 1 : -1);
                         double start = out_ ? (s.Left ? 195 : 285) : (s.Left ? 195 - 108 : 285 + 108);
-                        ShaitanFight.Fan(host, time, 0, start + dir * 12 * n, 2, 120);
+                        Shots.First(host, time, 0, start + dir * 12 * n, 2, 120);
                     }
                     break;
                 }
@@ -624,8 +598,9 @@ namespace wServer.logic.behaviors
                 {
                     if (now >= PatrolStillMs)
                     {
-                        if (host.Y < ShaitanFight.SouthY - 0.01f) ShaitanFight.MoveTo(host, s.HomeX, ShaitanFight.SouthY, 1.5, dt);
-                        else if (ShaitanFight.MoveTo(host, s.Dir > 0 ? (s.Left ? ShaitanFight.RightX : ShaitanFight.LeftX) : s.HomeX, ShaitanFight.SouthY, 1.5, dt)) s.Dir = -s.Dir;
+                        if (host.Y < ShaitanFight.SouthY - 0.01f) Steps.To(host, s.HomeX, ShaitanFight.SouthY, 1.5, dt);
+                        else if (Steps.To(host, s.Dir > 0 ? (s.Left ? ShaitanFight.RightX : ShaitanFight.LeftX) : s.HomeX, ShaitanFight.SouthY, 1.5,
+                            dt)) s.Dir = -s.Dir;
                     }
                     int c = (now - 200) % 1200;
                     if (now >= 200 && c < 1000 && every(200, 200)) Pair(host, time, s, c < 200);
@@ -634,9 +609,9 @@ namespace wServer.logic.behaviors
                 case Mode.Slide:
                 {
                     float to = s.Dir > 0 ? ShaitanFight.SouthY : ShaitanFight.Cy;
-                    if (ShaitanFight.MoveTo(host, s.HomeX, to, 1.5, dt)) s.Dir = -s.Dir;
-                    if (every(0, 1200)) ShaitanFight.Fan(host, time, 0, 180, 4, 90);
-                    if (every(400, 1200)) ShaitanFight.Fan(host, time, 0, 225, 4, 90);
+                    if (Steps.To(host, s.HomeX, to, 1.5, dt)) s.Dir = -s.Dir;
+                    if (every(0, 1200)) Shots.First(host, time, 0, 180, 4, 90);
+                    if (every(400, 1200)) Shots.First(host, time, 0, 225, 4, 90);
                     break;
                 }
             }
@@ -646,10 +621,9 @@ namespace wServer.logic.behaviors
         private static void Pair(Entity host, RealmTime time, S s, bool burst)
         {
             if (burst) s.Gap = Gaps[Random.Next(Gaps.Length)];
-            object h;
-            var head = host.StateStorage.TryGetValue(HeadKey, out h) ? h as Entity : null;
-            double to = head == null ? 0 : Math.Atan2(head.Y - host.Y, head.X - host.X) * 180 / Math.PI;
-            ShaitanFight.Fan(host, time, 0, to - s.Gap / 2.0, 2, s.Gap);
+            var head = Foe.Held<Entity>(host, HeadKey);
+            double to = head == null ? 0 : Shots.Angle(host, head);
+            Shots.First(host, time, 0, to - s.Gap / 2.0, 2, s.Gap);
         }
 
         private static void Place(Entity host, double degrees)
@@ -682,9 +656,9 @@ namespace wServer.logic.behaviors
             if (ms / period == was / period && was != 0) return;
             if (head)
             {
-                if (p != null) ShaitanFight.Fan(host, time, 1, Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI, 4, 90);
+                if (p != null) Shots.First(host, time, 1, Shots.Angle(host, p), 4, 90);
             }
-            else ShaitanFight.Fan(host, time, 0, 185, 6, 60);
+            else Shots.First(host, time, 0, 185, 6, 60);
         }
     }
 
@@ -705,7 +679,7 @@ namespace wServer.logic.behaviors
             var s = state as S;
             if (s == null || host.Owner == null) return;
             int dt = time.thisTickTimes;
-            if (ShaitanFight.MoveTo(host, s.Tx, s.Ty, 1.75, dt))
+            if (Steps.To(host, s.Tx, s.Ty, 1.75, dt))
             {
                 double a = Random.NextDouble() * Math.PI * 2, r = 1 + Random.NextDouble() * 2;
                 float x = (float) (host.X + r * Math.Cos(a)), y = (float) (host.Y + r * Math.Sin(a));
@@ -726,4 +700,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

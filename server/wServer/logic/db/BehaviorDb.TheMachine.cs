@@ -26,12 +26,12 @@ namespace wServer.logic
 
         private static System.Collections.Generic.IEnumerable<IntStep> MachStyle(int ms, string style)
         {
-            return IntStep.At(ms, (h, t) => Interregnum.Style(h, style, t));
+            return IntStep.At(ms, (h, t) => h.SetPresentationStyle(style, t));
         }
 
         private static System.Collections.Generic.IEnumerable<IntStep> MachCond(int ms, ConditionEffectIndex effect, bool on)
         {
-            return IntStep.At(ms, (h, t) => Interregnum.SetCond(h, effect, on));
+            return IntStep.At(ms, (h, t) => Foe.Condition(h, effect, on));
         }
 
         private static System.Collections.Generic.IEnumerable<IntStep> MachSay(int ms, string text)
@@ -58,15 +58,15 @@ namespace wServer.logic
                         object n;
                         int loop = h.StateStorage.TryGetValue(MachLoopKey, out n) ? (int)n + 1 : 0;
                         h.StateStorage[MachLoopKey] = loop;
-                        Interregnum.Style(h, "", t);
-                        Interregnum.SetCond(h, ConditionEffectIndex.Invincible, false);
-                        if (loop == 0) Interregnum.SetCond(h, ConditionEffectIndex.Armored, true);
+                        h.SetPresentationStyle("", t);
+                        Foe.Condition(h, ConditionEffectIndex.Invincible, false);
+                        if (loop == 0) Foe.Condition(h, ConditionEffectIndex.Armored, true);
                     }),
                     IntStep.Every(0, 800, 5, (h, t, k) => Interregnum.Volley(h, t, 1, 15, 24, k % 2 == 0 ? 192 : 204)),
                     IntStep.At(2000, (h, t) =>
                     {
                         object n;
-                        if (h.StateStorage.TryGetValue(MachLoopKey, out n) && (int)n == 0) Interregnum.SetCond(h, ConditionEffectIndex.Armored, false);
+                        if (h.StateStorage.TryGetValue(MachLoopKey, out n) && (int)n == 0) Foe.Condition(h, ConditionEffectIndex.Armored, false);
                     }),
                     MachCond(3800, ConditionEffectIndex.Invincible, true),
                     MachStyle(3800, "SetAlt2"),
@@ -102,7 +102,7 @@ namespace wServer.logic
                     MachStyle(10600, "SetAlt1"),
                     MachStyle(10800, "SetAlt2")
                     ),
-                new IntWhen(h => Interregnum.HpShare(h) <= 0.8, "servers1")
+                new IntWhen(h => Foe.Share(h) <= 0.8, "servers1")
                 );
         }
 
@@ -112,10 +112,10 @@ namespace wServer.logic
                 new IntTimeline(0, null,
                     IntStep.At(0, (h, t) =>
                     {
-                        Interregnum.SetCond(h, ConditionEffectIndex.Invulnerable, false);
-                        Interregnum.SetCond(h, ConditionEffectIndex.Invincible, true);
+                        Foe.Condition(h, ConditionEffectIndex.Invulnerable, false);
+                        Foe.Condition(h, ConditionEffectIndex.Invincible, true);
                         Interregnum.SetShare(h, mark);
-                        Interregnum.Style(h, "SetAlt2", t);
+                        h.SetPresentationStyle("SetAlt2", t);
                         MachSetStage(h, stage);
                         var w = MachWorld(h);
                         if (w != null) w.FloorBack();
@@ -176,10 +176,10 @@ namespace wServer.logic
         {
             if (e.Owner == null) return;
             Interregnum.Switch(e, "wake", t);
-            Interregnum.SetCond(e, ConditionEffectIndex.Invincible, true);
-            Machine.Flash(e, 0x6DDBA8, 0.2f, 20);
+            Foe.Condition(e, ConditionEffectIndex.Invincible, true);
+            Fx.Flash(e, 0.2f, 20, 0xff6DDBA8);
             Machine.Taunt(e);
-            Interregnum.Style(e, "", t);
+            e.SetPresentationStyle("", t);
         }
 
         private static bool MachGroupAlive(Entity h)
@@ -222,9 +222,9 @@ namespace wServer.logic
             foreach (var s in MachSay(400, line)) yield return s;
             yield return new IntStep(400, (h, t) =>
             {
-                Interregnum.Style(h, "", t);
-                Interregnum.SetCond(h, ConditionEffectIndex.Invulnerable, true);
-                Interregnum.SetCond(h, ConditionEffectIndex.Invincible, false);
+                h.SetPresentationStyle("", t);
+                Foe.Condition(h, ConditionEffectIndex.Invulnerable, true);
+                Foe.Condition(h, ConditionEffectIndex.Invincible, false);
             });
             foreach (var s in MachCond(open, ConditionEffectIndex.Invulnerable, false)) yield return s;
         }
@@ -242,9 +242,9 @@ namespace wServer.logic
                             IntStep.At(0, (h, t) =>
                             {
                                 MachSetStage(h, Stage.Breach);
-                                Interregnum.Style(h, "SetAlt3", t);
-                                Interregnum.SetCond(h, ConditionEffectIndex.Invincible, true);
-                                Interregnum.SetCond(h, ConditionEffectIndex.Invulnerable, false);
+                                h.SetPresentationStyle("SetAlt3", t);
+                                Foe.Condition(h, ConditionEffectIndex.Invincible, true);
+                                Foe.Condition(h, ConditionEffectIndex.Invulnerable, false);
                                 if (!Interregnum.Alive(h, "Disconnector").Any()) Interregnum.SpawnAt(h, "Disconnector", Machine.Centre.X, Machine.Centre.Y);
                             }),
                             MachSay(0, "A breach? This can't be right. You must leave this place at once!"),
@@ -252,8 +252,8 @@ namespace wServer.logic
                             MachStyle(3400, "SetAlt2"),
                             IntStep.At(3800, (h, t) =>
                             {
-                                Interregnum.Style(h, "", t);
-                                Machine.Flash(h, 0xFF0000, 0.2f, 10);
+                                h.SetPresentationStyle("", t);
+                                Fx.Flash(h, 0.2f, 10, 0xffFF0000);
                             })
                             ),
                         new TimedTransition(5800, "breach")
@@ -270,7 +270,7 @@ namespace wServer.logic
                             ),
                         new IntEvery(400, 1000, null, (h, t, k) => MachBomb(h, t)),
                         new MachineOrbit(4, 5.5, 600),
-                        new IntWhen(h => Interregnum.HpShare(h) <= 0.6, "servers2")
+                        new IntWhen(h => Foe.Share(h) <= 0.6, "servers2")
                         ),
                     MachServers("servers2", 0.6, Stage.Servers2, 200, 400, 800, 1, "disconnect"),
 
@@ -284,11 +284,11 @@ namespace wServer.logic
                         {
                             var p = Machine.Target(h);
                             int n = k % 8 + 1;
-                            double aim = p != null ? Interregnum.AngleTo(h, p) : 0;
+                            double aim = p != null ? Shots.Angle(h, p) : 0;
                             for (int id = 2; id <= 6; id++) Interregnum.Volley(h, t, id, n, 40, aim - 20 * (n - 1));
                         }),
                         new MachineJitter(),
-                        new IntWhen(h => Interregnum.HpShare(h) <= 0.4, "servers3")
+                        new IntWhen(h => Foe.Share(h) <= 0.4, "servers3")
                         ),
                     MachServers("servers3", 0.4, Stage.Servers3, 200, 400, 800, 2, "crash"),
 
@@ -302,7 +302,7 @@ namespace wServer.logic
                         new IntEvery(1200, 1200, new[] { 7 }, (h, t, k) => Interregnum.Volley(h, t, 7, 3, 120, 20 + 50 * k, turning: true)),
                         new IntEvery(3610, 6000, null, (h, t, k) => { var w = MachWorld(h); if (w != null) w.Disconnect(true); }),
                         new MachineOrbit(1.7, 4, 600),
-                        new IntWhen(h => Interregnum.HpShare(h) <= 0.2, "servers4")
+                        new IntWhen(h => Foe.Share(h) <= 0.2, "servers4")
                         ),
                     MachServers("servers4", 0.2, Stage.Servers4, 200, 400, 800, 3, "crashing"),
 
@@ -316,7 +316,7 @@ namespace wServer.logic
                             int tri = k % 32 <= 16 ? k % 32 : 32 - k % 32;
                             Interregnum.Volley(h, t, 8, 5, 72, 8 + 8 * tri, turning: true);
                         }),
-                        new IntWhen(h => Interregnum.HpShare(h) <= 0.1, "reboot")
+                        new IntWhen(h => Foe.Share(h) <= 0.1, "reboot")
                         ),
 
                     new State("reboot",
@@ -337,17 +337,17 @@ namespace wServer.logic
                             IntStep.Every(1800, 400, 15, (h, t, k) => MachRiftSpawns(h, 0, 1)),
                             MachSay(7000, "REBOOT!"),
                             IntStep.At(7000, (h, t) => { var w = MachWorld(h); if (w != null) w.RebootFlash(); }),
-                            IntStep.At(8600, (h, t) => Machine.Sound(h, 0)),
+                            IntStep.At(8600, (h, t) => Fx.Sound(h, 0)),
                             MachStyle(8600, "SetAlt2"),
                             IntStep.At(8600, (h, t) => MachRifts(h, "SetAlt4", t)),
                             IntStep.At(8800, (h, t) => MachRifts(h, "SetAlt3", t)),
                             MachStyle(9000, "SetAlt1"),
                             IntStep.At(9000, (h, t) => MachRifts(h, "SetAlt2", t)),
                             IntStep.At(9200, (h, t) => MachRifts(h, "SetAlt1", t)),
-                            IntStep.At(9400, (h, t) => Machine.Sound(h, 1)),
+                            IntStep.At(9400, (h, t) => Fx.Sound(h, 1)),
                             IntStep.At(9400, (h, t) =>
                             {
-                                Interregnum.Style(h, "SetAlt3", t);
+                                h.SetPresentationStyle("SetAlt3", t);
                                 MachRifts(h, "SetAlt0", t);
                                 foreach (var e in h.Owner.StaticObjects.Values.Where(e => e.ObjectDesc != null && e.ObjectDesc.ObjectId == "Rift Spawn").ToList())
                                     h.Owner.LeaveWorld(e);
@@ -502,7 +502,7 @@ namespace wServer.logic
                 {
                     var p = Machine.Target(h);
                     if (p == null) return;
-                    double first = Interregnum.AngleTo(h, p) + (Interregnum.Rand.Next(2) == 0 ? -20 : 20) - 30;
+                    double first = Shots.Angle(h, p) + (Interregnum.Rand.Next(2) == 0 ? -20 : 20) - 30;
                     Interregnum.Volley(h, t, 0, 2, 60, first);
                     Interregnum.Volley(h, t, 0, 2, 20, first + 20);
                 })), MachAbilityLoot())
@@ -570,9 +570,9 @@ namespace wServer.logic
                 new State("idle"),
                 new State("fire",
                     new IntTimeline(0, null,
-                        IntStep.At(lag, (h, t) => Machine.Size(h, 40)),
-                        IntStep.At(lag + 200, (h, t) => Machine.Size(h, 80)),
-                        IntStep.At(lag + 400, (h, t) => Machine.Size(h, 110))
+                        IntStep.At(lag, (h, t) => Foe.Resize(h, 40)),
+                        IntStep.At(lag + 200, (h, t) => Foe.Resize(h, 80)),
+                        IntStep.At(lag + 400, (h, t) => Foe.Resize(h, 110))
                         ),
                     new IntEvery(lag + 600, 200, new[] { 0 }, (h, t, k) => Interregnum.Volley(h, t, 0, 1, 0, angle)),
                     new IntEvery(lag + 600, 2200, null, (h, t, k) =>
@@ -583,9 +583,9 @@ namespace wServer.logic
                     ),
                 new State("shrink",
                     new IntTimeline(0, null,
-                        IntStep.At(lag + 200, (h, t) => Machine.Size(h, 69)),
-                        IntStep.At(lag + 400, (h, t) => Machine.Size(h, 28)),
-                        IntStep.At(lag + 600, (h, t) => Machine.Size(h, 0))
+                        IntStep.At(lag + 200, (h, t) => Foe.Resize(h, 69)),
+                        IntStep.At(lag + 400, (h, t) => Foe.Resize(h, 28)),
+                        IntStep.At(lag + 600, (h, t) => Foe.Resize(h, 0))
                         ),
                     new TimedTransition(lag + 800, "idle")
                     )
@@ -595,7 +595,7 @@ namespace wServer.logic
         private static void MachRifts(Entity h, string style, RealmTime t)
         {
             foreach (var e in h.Owner.StaticObjects.Values.Where(e => e.ObjectDesc != null && e.ObjectDesc.ObjectId == "Dimensional Rift").ToList())
-                Interregnum.Style(e, style, t);
+                e.SetPresentationStyle(style, t);
         }
 
         private static void MachRiftSpawns(Entity h, int a, int b)
@@ -608,7 +608,7 @@ namespace wServer.logic
         {
             var p = Machine.Target(h);
             if (p == null) return;
-            Interregnum.Volley(h, t, id, count, gap, Interregnum.AngleTo(h, p) - gap * (count - 1) / 2);
+            Interregnum.Volley(h, t, id, count, gap, Shots.Angle(h, p) - gap * (count - 1) / 2);
         }
 
         private const string MachLeapKey = "MachLeap";
@@ -700,7 +700,7 @@ namespace wServer.logic
                 new MachineOrbit(13, 6),
                 new IntEvery(0, 200, new[] { 1 }, (h, t, k) => Interregnum.VolleyHere(h, t, 1, 1, 0, Interregnum.Polar(h) + 90)),
                 new IntEvery(0, 400, new[] { 0 }, (h, t, k) =>
-                    Interregnum.Volley(h, t, 0, 1, 0, Math.Atan2(Machine.Centre.Y - h.Y, Machine.Centre.X - h.X) * 180 / Math.PI))
+                    Interregnum.Volley(h, t, 0, 1, 0, Shots.Angle(h, Machine.Centre)))
             };
         }
 
@@ -737,4 +737,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

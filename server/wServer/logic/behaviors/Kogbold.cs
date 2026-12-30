@@ -34,12 +34,12 @@ namespace wServer.logic.behaviors
             if (((t % periodMs) + periodMs) % periodMs >= fireMs) return;
             if (!pairs || slot % 2 == 0)
             {
-                LibraryShots.Fire(host, 0, host.X, host.Y, aim.Angle, time);
+                Shots.Fan(host, time, 0, aim.Angle);
                 return;
             }
             double rad = aim.Angle * Math.PI / 180, ox = -Math.Sin(rad) * 0.5, oy = Math.Cos(rad) * 0.5;
-            LibraryShots.Fire(host, 0, host.X + ox, host.Y + oy, aim.Angle, time);
-            LibraryShots.Fire(host, 0, host.X - ox, host.Y - oy, aim.Angle, time);
+            Shots.At(host, time, 0, host.X + ox, host.Y + oy, aim.Angle);
+            Shots.At(host, time, 0, host.X - ox, host.Y - oy, aim.Angle);
         }
     }
 
@@ -57,7 +57,7 @@ namespace wServer.logic.behaviors
             if (state == null) { state = slot; return; }
             if ((long)state == slot) return;
             state = slot;
-            LibraryShots.Fire(host, 0, host.X, host.Y, aim.Angle, time);
+            Shots.Fan(host, time, 0, aim.Angle);
         }
     }
 
@@ -115,7 +115,7 @@ namespace wServer.logic.behaviors
         {
             if (state != null || host.Owner == null) return;
             state = true;
-            LibraryShots.Fire(host, id, host.X, host.Y, 0, time, count, gap);
+            Shots.Fan(host, time, id, 0, count, gap);
         }
     }
 
@@ -133,7 +133,7 @@ namespace wServer.logic.behaviors
                 if (p == null) return;
                 b.Clock = 0;
                 b.Slot = -1;
-                b.Aim = Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
+                b.Aim = Shots.Angle(host, p);
                 var w = host.Owner as KogboldSteamworks;
                 if (Random.NextDouble() < (w != null ? w.LungeChance : KswStemwalkerLunge.Chance)) KswStemwalkerLunge.Begin(host, p);
             }
@@ -153,11 +153,11 @@ namespace wServer.logic.behaviors
             if (b.Clock < KswStemwalkerLunge.Ms || b.Clock > 2800) return;
             long slot = (long)((b.Clock - KswStemwalkerLunge.Ms) / 200);
             if (slot == b.Slot) return;
-            if (b.Slot < 0 && p != null) b.Aim = Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
+            if (b.Slot < 0 && p != null) b.Aim = Shots.Angle(host, p);
             b.Slot = slot;
-            LibraryShots.Fire(host, 0, host.X, host.Y, b.Aim + 25, time, 1, 0);
-            LibraryShots.Fire(host, 1, host.X, host.Y, b.Aim - 25, time, 1, 0);
-            if (slot % 2 == 0) LibraryShots.Fire(host, 4, host.X, host.Y, b.Aim + 180, time, 6, 30);
+            Shots.Fan(host, time, 0, b.Aim + 25);
+            Shots.Fan(host, time, 1, b.Aim - 25);
+            if (slot % 2 == 0) Shots.Fan(host, time, 4, b.Aim + 180, 6, 30);
         }
     }
 
@@ -294,12 +294,11 @@ namespace wServer.logic.behaviors
                 }
             }
             if (s.Cool < 0) s.Cool = Random.Next(everyMs);
-            s.Cool -= time.thisTickTimes;
-            if (s.Cool > 0) return;
+            if (!Cooldown.Elapse(ref s.Cool, time)) return;
             s.Cool = everyMs;
             if (host.GetNearestEntity(30, null) == null) return;
             double middle = tail ? Random.Next(12) * 30 : s.Link.Heading + 90;
-            LibraryShots.Fire(host, 0, host.X, host.Y, middle, time, 2, 180);
+            Shots.Fan(host, time, 0, middle, 2, 180);
         }
     }
 
@@ -344,7 +343,7 @@ namespace wServer.logic.behaviors
                 if (was < GuardMs && r.Ringing >= GuardMs) KogboldSteamworks.Hold(host, ConditionEffectIndex.Invulnerable, false);
                 while (r.Ringing >= r.NextRing)
                 {
-                    foreach (var v in r.Ring++ % 2 == 1 ? Axes : Diagonals) LibraryShots.Fire(host, v[0], host.X, host.Y, v[1], time, 4, 90);
+                    foreach (var v in r.Ring++ % 2 == 1 ? Axes : Diagonals) Shots.Fan(host, time, v[0], v[1], 4, 90);
                     r.NextRing += RingEveryMs;
                 }
                 return;
@@ -352,16 +351,16 @@ namespace wServer.logic.behaviors
             var p = host.GetNearestEntity(AimRange, null);
             r.Aimed1 -= dt;
             r.Aimed0 -= dt;
-            double aim = p == null ? 0 : Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
+            double aim = p == null ? 0 : Shots.Angle(host, p);
             if (r.Aimed1 <= 0)
             {
                 r.Aimed1 += 400;
-                if (p != null) LibraryShots.Fire(host, 1, host.X, host.Y, aim, time, 1, 0, true);
+                if (p != null) Shots.Fan(host, time, 1, aim, turning: true);
             }
             if (r.Aimed0 <= 0)
             {
                 r.Aimed0 += 600;
-                if (p != null) LibraryShots.Fire(host, 0, host.X, host.Y, aim, time, 2, 15, true);
+                if (p != null) Shots.Fan(host, time, 0, aim, 2, 15, true);
             }
             if (r.Aimed1 < 0) r.Aimed1 = 0;
             if (r.Aimed0 < 0) r.Aimed0 = 0;
@@ -381,14 +380,14 @@ namespace wServer.logic.behaviors
             state = r;
             var p = host.GetNearestEntity(Range, null) as Player;
             if (p == null) return;
-            double aim = Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
+            double aim = Shots.Angle(host, p);
             var enemy = host as Enemy;
             if (!r.Lined && enemy != null && enemy.MaxHP > 0 && enemy.HP < LineShare * enemy.MaxHP)
             {
                 r.Lined = true;
                 KogboldSteamworks.Hold(host, ConditionEffectIndex.Armored, true);
                 KogboldSteamworks.Hold(host, ConditionEffectIndex.Speedy, true);
-                for (int id = 1; id <= 7; id++) LibraryShots.Fire(host, id, host.X, host.Y, aim, time, 1, 0, true);
+                for (int id = 1; id <= 7; id++) Shots.Fan(host, time, id, aim, turning: true);
             }
             int dt = time.thisTickTimes;
             if (!r.Started)
@@ -405,7 +404,7 @@ namespace wServer.logic.behaviors
                 {
                     r.Spray += SprayEveryMs;
                     r.Left--;
-                    for (int id = 9; id <= 12; id++) LibraryShots.Fire(host, id, host.X, host.Y, Random.NextDouble() * 360, time);
+                    for (int id = 9; id <= 12; id++) Shots.Fan(host, time, id, Random.NextDouble() * 360);
                 }
                 if (r.Left == 0)
                 {
@@ -416,7 +415,7 @@ namespace wServer.logic.behaviors
             }
             int was = r.Shoot;
             r.Shoot += dt;
-            if (was / 200 != r.Shoot / 200 || was == 0) LibraryShots.Fire(host, 0, host.X, host.Y, aim, time, 1, 0, true);
+            if (was / 200 != r.Shoot / 200 || was == 0) Shots.Fan(host, time, 0, aim, turning: true);
             if (r.Shoot >= ShootMs)
             {
                 r.Left = 1 + Random.Next(9);
@@ -548,11 +547,11 @@ namespace wServer.logic.behaviors
                     double heading = Math.Atan2(ty - hy, tx - hx) * 180 / Math.PI;
                     if (MoveToward(host, tx, ty, 7.0 * dt / 1000)) r.Stood = r.Clock;
                     if (!beat) break;
-                    LibraryShots.Fire(host, 0, host.X, host.Y, heading + 90, time, 2, 180);
+                    Shots.Fan(host, time, 0, heading + 90, 2, 180);
                     if (slot % 2 == 0)
                     {
-                        LibraryShots.Fire(host, 5, host.X, host.Y, heading + 90, time, 2, 30);
-                        LibraryShots.Fire(host, 5, host.X, host.Y, heading - 90, time, 2, 30);
+                        Shots.Fan(host, time, 5, heading + 90, 2, 30);
+                        Shots.Fan(host, time, 5, heading - 90, 2, 30);
                     }
                     w.Add("KSW Mini Flame", host.X, host.Y);
                     break;
@@ -566,13 +565,13 @@ namespace wServer.logic.behaviors
                     if (slot % 2 == 0)
                     {
                         double ox = -Math.Sin(aim * Math.PI / 180) / 2, oy = Math.Cos(aim * Math.PI / 180) / 2;
-                        LibraryShots.Fire(host, 3, hx + ox, hy + oy, aim, time, 1, 0);
-                        LibraryShots.Fire(host, 3, hx - ox, hy - oy, aim, time, 1, 0);
+                        Shots.At(host, time, 3, hx + ox, hy + oy, aim);
+                        Shots.At(host, time, 3, hx - ox, hy - oy, aim);
                     }
                     if (slot >= 6 && slot % 5 == 1)
                     {
-                        LibraryShots.Fire(host, 4, host.X, host.Y, aim + 90, time, 5, 20);
-                        LibraryShots.Fire(host, 4, host.X, host.Y, aim - 90, time, 5, 20);
+                        Shots.Fan(host, time, 4, aim + 90, 5, 20);
+                        Shots.Fan(host, time, 4, aim - 90, 5, 20);
                     }
                     break;
                 }
@@ -580,8 +579,8 @@ namespace wServer.logic.behaviors
                 {
                     if (!beat || slot < 5 || slot % 5 != 0) break;
                     bool odd = r.Volley++ % 2 == 1;
-                    LibraryShots.Fire(host, 1, host.X, host.Y, inward, time, odd ? 6 : 7, 45);
-                    LibraryShots.Fire(host, 7, host.X, host.Y, inward, time, odd ? 5 : 6, 23);
+                    Shots.Fan(host, time, 1, inward, odd ? 6 : 7, 45);
+                    Shots.Fan(host, time, 7, inward, odd ? 5 : 6, 23);
                     break;
                 }
                 case 3:
@@ -589,7 +588,7 @@ namespace wServer.logic.behaviors
                     if (r.Clock >= r.NextRing)
                     {
                         bool odd = r.Volley++ % 2 == 1;
-                        LibraryShots.Fire(host, 8, host.X, host.Y, (odd ? -30 : -60) + 157.5, time, 8, 45);
+                        Shots.Fan(host, time, 8, (odd ? -30 : -60) + 157.5, 8, 45);
                         r.NextRing += odd ? 610 : 1210;
                     }
                     if (r.Clock >= r.NextMissile)
@@ -613,13 +612,13 @@ namespace wServer.logic.behaviors
                     if (into >= SprayMs && r.Spot == 0) { r.Stood = -1; r.Spot = 1; break; }
                     if (!beat) break;
                     double d2 = Swing(into, 0, 86, 72), d6 = Swing(into, 8, 94, 86);
-                    if (r.Volley++ % 3 == 0) LibraryShots.Fire(host, 0, host.X, host.Y, inward + 180, time, 5, 36);
-                    LibraryShots.Fire(host, 2, host.X, host.Y, inward + d2, time, 1, 0);
-                    LibraryShots.Fire(host, 2, host.X, host.Y, inward - d2, time, 1, 0);
+                    if (r.Volley++ % 3 == 0) Shots.Fan(host, time, 0, inward + 180, 5, 36);
+                    Shots.Fan(host, time, 2, inward + d2);
+                    Shots.Fan(host, time, 2, inward - d2);
                     if (slot % 2 == 0)
                     {
-                        LibraryShots.Fire(host, 6, host.X, host.Y, inward + d6, time, 1, 0);
-                        LibraryShots.Fire(host, 6, host.X, host.Y, inward - d6, time, 1, 0);
+                        Shots.Fan(host, time, 6, inward + d6);
+                        Shots.Fan(host, time, 6, inward - d6);
                     }
                     break;
                 }
@@ -670,10 +669,10 @@ namespace wServer.logic.behaviors
             if (!f.Rang && f.Age >= RingMs)
             {
                 f.Rang = true;
-                LibraryShots.Fire(host, 0, host.X, host.Y, f.Heading * 180 / Math.PI, time, 10, 36);
+                Shots.Fan(host, time, 0, f.Heading * 180 / Math.PI, 10, 36);
             }
             if (f.Age >= LifeMs && host.Owner != null) host.Owner.LeaveWorld(host);
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

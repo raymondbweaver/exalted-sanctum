@@ -24,8 +24,8 @@ namespace wServer.logic.behaviors
             Pose(f, "SetAlt4");
             for (int i = 0; i < 4; i++)
             {
-                f.Shades[i] = LibraryShots.Spawn(f.S.Host, "Shatters The Forgotten King Clone " + (i + 1),
-                    f.X + Corner * (i % 3 == 0 ? -1 : 1), f.Y + Corner * (i < 2 ? -1 : 1));
+                f.Shades[i] = Bring.By(f.S.Host, "Shatters The Forgotten King Clone " + (i + 1), f.X + Corner * (i % 3 == 0 ? -1 : 1),
+                    f.Y + Corner * (i < 2 ? -1 : 1));
                 f.Shades[i].Size = 150;
                 f.Shades[i].SetPresentationStyle("SetAnimDMActive", f.S.Time);
             }
@@ -39,7 +39,7 @@ namespace wServer.logic.behaviors
             var s = f.S;
             f.Shield = true;
             f.Last = name;
-            Name(f, name);
+            f.S.Now(AttackKey, name);
             foreach (var ms in Warp(f)) yield return ms;
             if (f.Taunted.Add(name)) s.Say(AccursedLines[name]);
             Pose(f, name == "3b" || name == "3c" ? "SetAnimCorruptDefendStance" : name == "3d" ? "SetAnimCorruptReflectActive" : "SetAlt5");
@@ -76,7 +76,7 @@ namespace wServer.logic.behaviors
         {
             for (double a = 225; f.S.World != null; a += degrees * f.S.Time.thisTickTimes / 1000.0)
             {
-                ForShades(f, (e, i) => Step(f, e, f.X + radius * Cos(a + i * 90), f.Y + radius * Sin(a + i * 90), 14));
+                ForShades(f, (e, i) => Step(f, e, f.X + radius * Shots.Cos(a + i * 90), f.Y + radius * Shots.Sin(a + i * 90), 14));
                 yield return 0;
             }
         }
@@ -121,7 +121,7 @@ namespace wServer.logic.behaviors
                     });
                     yield return 500;
                 }
-                foreach (var ms in ShadesTo(f, i => f.X + 2 * Cos(225 + i * 90), i => f.Y + 2 * Sin(225 + i * 90), 8)) yield return ms;
+                foreach (var ms in ShadesTo(f, i => f.X + 2 * Shots.Cos(225 + i * 90), i => f.Y + 2 * Shots.Sin(225 + i * 90), 8)) yield return ms;
                 for (int n = 0; n < 3; n++)
                 {
                     ForShades(f, (e, i) => { for (int id = 39; id <= 41; id++) f.S.ShotFrom(e, id, e.X, e.Y, 225 + i * 90 + n * 15, 3, 30); });
@@ -142,7 +142,7 @@ namespace wServer.logic.behaviors
                 Part(f, Every(f, 200, n =>
                 {
                     foreach (var side in new[] { -3.0, 3.0 }) Across(f, zone, 0, way, side);
-                    if (n % 3 == 0) s.ShotFrom(zone, 0, zone.X, zone.Y, way + 45 + 22 * Sin(n * 6));
+                    if (n % 3 == 0) s.ShotFrom(zone, 0, zone.X, zone.Y, way + 45 + 22 * Shots.Sin(n * 6));
                 }));
             }
             Part(f, CornerShades(f));
@@ -151,7 +151,7 @@ namespace wServer.logic.behaviors
 
         private static void Across(Fight f, Entity shooter, int id, double way, double side)
         {
-            f.S.ShotFrom(shooter, id, f.X - side * Sin(way), f.Y + side * Cos(way), way);
+            f.S.ShotFrom(shooter, id, f.X - side * Shots.Sin(way), f.Y + side * Shots.Cos(way), way);
         }
 
         private static IEnumerable<int> CornerShades(Fight f)
@@ -161,7 +161,7 @@ namespace wServer.logic.behaviors
                 double a = t * 0.09;
                 ForShades(f, (e, i) =>
                 {
-                    Step(f, e, CornerX(f, i) + 2 * Cos(a), CornerY(f, i) + 2 * Sin(a), 14);
+                    Step(f, e, CornerX(f, i) + 2 * Shots.Cos(a), CornerY(f, i) + 2 * Shots.Sin(a), 14);
                     if (Due(f, t, 1600)) f.S.ShotFrom(e, 100, e.X, e.Y, Inward(f, e), 2, 40);
                 });
                 yield return 0;
@@ -248,7 +248,7 @@ namespace wServer.logic.behaviors
             foreach (var ms in f.S.MoveTo(f.X, f.Y - 8, 6)) yield return ms;
             for (double a = -90; f.S.World != null; a += 30 * f.S.Time.thisTickTimes / 1000.0)
             {
-                Place(f.S.Host, f.X + 8 * Cos(a), f.Y + 8 * Sin(a));
+                Place(f.S.Host, f.X + 8 * Shots.Cos(a), f.Y + 8 * Shots.Sin(a));
                 yield return 0;
             }
         }
@@ -258,7 +258,7 @@ namespace wServer.logic.behaviors
             var p = Closest(f, f.S.Host);
             if (p == null) yield break;
             double x = p.X - f.X, y = p.Y - f.Y;
-            var from = Enumerable.Range(0, 6).Select(i => new[] { Reach * Cos(i * 60), Reach * Sin(i * 60) }).ToList();
+            var from = Enumerable.Range(0, 6).Select(i => new[] { Reach * Shots.Cos(i * 60), Reach * Shots.Sin(i * 60) }).ToList();
             for (int step = 0; step <= 5; step++)
             {
                 foreach (var at in from) Part(f, Burst(f, at[0] + (x - at[0]) * step / 5, at[1] + (y - at[1]) * step / 5, 600, 2));
@@ -302,7 +302,7 @@ namespace wServer.logic.behaviors
                 var p = Closest(f, s.Host);
                 if (e?.Owner == null || p == null) return;
                 double dx = p.X - f.X, dy = p.Y - f.Y;
-                LibraryShots.Throw(e, p.X, p.Y, e.X, e.Y, 1);
+                Fx.ThrowObject(e, Fx.Spot(p.X, p.Y), 1, 0xab79, Fx.Spot(e.X, e.Y));
                 Part(f, Once(1000, () =>
                 {
                     for (int i = -2; i <= 2; i++)
@@ -324,7 +324,7 @@ namespace wServer.logic.behaviors
                 foreach (var side in new[] { 0, -0.5, 0.5, -1, 1 })
                 {
                     double a = first + i * 90, back = -Math.Abs(side);
-                    f.S.ShotFrom(h, id, h.X + back * Cos(a) - side * Sin(a), h.Y + back * Sin(a) + side * Cos(a), a);
+                    f.S.ShotFrom(h, id, h.X + back * Shots.Cos(a) - side * Shots.Sin(a), h.Y + back * Shots.Sin(a) + side * Shots.Cos(a), a);
                 }
         }
 
@@ -333,7 +333,7 @@ namespace wServer.logic.behaviors
             var s = f.S;
             f.Shield = true;
             f.Patience = true;
-            Name(f, "patience");
+            f.S.Now(AttackKey, "patience");
             foreach (var ms in Warp(f)) yield return ms;
             s.Say("You test the patience of a GOD!");
             Pose(f, "SetAnimLaughIdle1");
@@ -349,10 +349,10 @@ namespace wServer.logic.behaviors
                 for (int k = -2; k <= 2; k++)
                 {
                     double way = i * 90, across = k * 6;
-                    var e = Help(f, "Shatters King DM Tendril " + sides[i], Reach * Cos(way) - across * Sin(way), Reach * Sin(way) + across * Cos(way));
+                    var e = Help(f, "Shatters King DM Tendril " + sides[i], Reach * Shots.Cos(way) - across * Shots.Sin(way), Reach * Shots.Sin(way) + across * Shots.Cos(way));
                     e.SetPresentationStyle("SetAnimIdle", s.Time);
-                    Part(f, Every(f, 2500, n => s.ShotFrom(e, s.Random.Next(6), e.X + s.Random.Next(-2, 3) * Math.Abs(Sin(way)),
-                        e.Y + s.Random.Next(-2, 3) * Math.Abs(Cos(way)), way + 180), s.Random.Next(2500)));
+                    Part(f, Every(f, 2500, n => s.ShotFrom(e, s.Random.Next(6), e.X + s.Random.Next(-2, 3) * Math.Abs(Shots.Sin(way)),
+                        e.Y + s.Random.Next(-2, 3) * Math.Abs(Shots.Cos(way)), way + 180), s.Random.Next(2500)));
                 }
             Part(f, PatienceShades(f));
             yield return 30000;
@@ -380,4 +380,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

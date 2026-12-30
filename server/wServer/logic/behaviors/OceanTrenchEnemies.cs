@@ -54,23 +54,12 @@ namespace wServer.logic.behaviors
 
     internal static class Trench
     {
-        internal static void Fan(Entity host, RealmTime time, int id, double first, int count, double gap)
-        {
-            ThessalFight.Fan(host, time, id, first, count, gap);
-        }
-
         internal const double LeadS = 0.8;
 
         internal static double AimAt(Entity host, Entity p, double leadS)
         {
             double tx = p.X, ty = p.Y;
-            var was = leadS > 0 ? p.TryGetHistory(LogicTicker.ExaltTickMs) : null;
-            if (was != null)
-            {
-                double k = leadS * 1000.0 / LogicTicker.ExaltTickMs;
-                tx += k * (p.X - was.Value.X);
-                ty += k * (p.Y - was.Value.Y);
-            }
+            CaptureAim.Lead(p, leadS * 1000, ref tx, ref ty);
             return Math.Atan2(ty - host.Y, tx - host.X) * 180 / Math.PI;
         }
 
@@ -81,13 +70,8 @@ namespace wServer.logic.behaviors
             if (p == null) return double.NaN;
             double a = AimAt(host, p, leadS);
             double x = host.X + fromAhead * Math.Cos(a * Math.PI / 180), y = host.Y + fromAhead * Math.Sin(a * Math.PI / 180);
-            LibraryShots.Fire(host, id, x, y, a, time, count, gap);
+            Shots.At(host, time, id, x, y, a, count, gap);
             return a;
-        }
-
-        internal static void Flash(Entity host, float period, float cycles, uint colour)
-        {
-            LibraryShots.Flash(host, period, cycles, colour);
         }
 
         internal static Entity NearestOf(Entity host, string name, double range)
@@ -140,10 +124,10 @@ namespace wServer.logic.behaviors
             if (at(2820)) host.SetPresentationStyle("SetSpriteBoom", time);
             if (at(3020))
             {
-                Trench.Fan(host, time, 0, 180, 4, 90);
+                Shots.First(host, time, 0, 180, 4, 90);
                 double[][] side = { new[] { 0.0, -1, 180 }, new[] { 1.0, 0, 270 }, new[] { 0.0, 1, 0 }, new[] { -1.0, 0, 90 },
                                     new[] { 0.0, 1, 180 }, new[] { -1.0, 0, 270 }, new[] { 0.0, -1, 0 }, new[] { 1.0, 0, 90 } };
-                foreach (var s in side) LibraryShots.Fire(host, 0, host.X + s[0], host.Y + s[1], s[2], time);
+                foreach (var s in side) Shots.At(host, time, 0, host.X + s[0], host.Y + s[1], s[2]);
             }
             if (ms >= 3220 && host.Owner != null) host.Owner.LeaveWorld(host);
         }
@@ -198,7 +182,7 @@ namespace wServer.logic.behaviors
             host.UpdateCount++;
             if ((o.ShotWait -= dt) <= 0)
             {
-                LibraryShots.Fire(host, 0, host.X, host.Y, 90, time);
+                Shots.Fan(host, time, 0, 90);
                 o.ShotWait += LogicTicker.ExaltTickMs;
             }
         }
@@ -231,17 +215,17 @@ namespace wServer.logic.behaviors
             Func<int, bool> at = t => b.Ms >= t && was < t;
             if (hers && role == ThessalFight.Role.Circle)
             {
-                if (was == 0) { ThessalFight.On(host, ConditionEffectIndex.Invulnerable, true); host.Size = 1; }
+                if (was == 0) { Foe.Condition(host, ConditionEffectIndex.Invulnerable, true); host.Size = 1; }
                 Grow(host, b.Ms, 10);
-                if (at(2000)) Trench.Flash(host, 0.2f, 5f, 0xFF0000);
+                if (at(2000)) Fx.Flash(host, 0.2f, 5f, 0xFF0000);
                 int c = b.Ms - 4030;
                 if (c < 0) return;
                 int inCycle = c % 12130;
-                if (inCycle < dt) Trench.Flash(host, 0.2f, 3f, 0xFF0000);
+                if (inCycle < dt) Fx.Flash(host, 0.2f, 3f, 0xFF0000);
                 if (inCycle >= 400 && inCycle < 400 + 9 * 1010 && (inCycle - 400) % 1010 < dt)
                 {
-                    Trench.Fan(host, time, 2, 270, 6, 30);
-                    Trench.Fan(host, time, 2, 90, 6, 30);
+                    Shots.First(host, time, 2, 270, 6, 30);
+                    Shots.First(host, time, 2, 90, 6, 30);
                 }
                 if (inCycle >= 400 + 8 * 1010 + 200)
                 {
@@ -253,9 +237,9 @@ namespace wServer.logic.behaviors
             }
             if (hers && role == ThessalFight.Role.Final)
             {
-                if (was == 0) { ThessalFight.On(host, ConditionEffectIndex.Invulnerable, true); host.Size = 1; }
+                if (was == 0) { Foe.Condition(host, ConditionEffectIndex.Invulnerable, true); host.Size = 1; }
                 Grow(host, b.Ms, 20);
-                if (at(2200)) ThessalFight.On(host, ConditionEffectIndex.Invulnerable, false);
+                if (at(2200)) Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
                 if (!b.Turned && b.Ms >= 2 * LogicTicker.ExaltTickMs)
                 {
                     int since = b.Ms - 5440;
@@ -269,14 +253,14 @@ namespace wServer.logic.behaviors
                 b.Turned = true;
                 b.TurnedAt = b.Ms;
                 Blasts(host, time);
-                Trench.Flash(host, 0.2f, 3f, 0xFF0000);
-                ThessalFight.On(host, ConditionEffectIndex.Invulnerable, true);
-                ThessalFight.On(host, ConditionEffectIndex.Armored, true);
+                Fx.Flash(host, 0.2f, 3f, 0xFF0000);
+                Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
+                Foe.Condition(host, ConditionEffectIndex.Armored, true);
                 b.ShotWait = 1000;
             }
             if (b.Turned)
             {
-                if (b.Ms - b.TurnedAt >= 1200 && b.Ms - dt - b.TurnedAt < 1200) ThessalFight.On(host, ConditionEffectIndex.Invulnerable, false);
+                if (b.Ms - b.TurnedAt >= 1200 && b.Ms - dt - b.TurnedAt < 1200) Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
                 var p = host.GetNearestEntity(20, null);
                 if (p == null) return;
                 Trench.Step(host, p.X, p.Y, 2.0, dt, 1);
@@ -295,8 +279,8 @@ namespace wServer.logic.behaviors
         {
             var p = host.GetNearestEntity(20, null);
             if (p == null) return;
-            double a = Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
-            for (int id = 0; id <= 3; id++) LibraryShots.Fire(host, id, host.X, host.Y, a, time);
+            double a = Shots.Angle(host, p);
+            for (int id = 0; id <= 3; id++) Shots.Fan(host, time, id, a);
         }
     }
 
@@ -333,13 +317,13 @@ namespace wServer.logic.behaviors
             var h = (Home) state;
             int dt = time.thisTickTimes;
             bool guarded = Trench.NearestOf(host, turret, TurretReach) != null;
-            if (guarded && !h.Armour) { h.Armour = true; ThessalFight.On(host, ConditionEffectIndex.Armored, true); h.Unguarded = -1; }
+            if (guarded && !h.Armour) { h.Armour = true; Foe.Condition(host, ConditionEffectIndex.Armored, true); h.Unguarded = -1; }
             if (!guarded && h.Armour)
             {
                 if (h.Unguarded < 0) h.Unguarded = 0;
-                if ((h.Unguarded += dt) >= 200) { h.Armour = false; ThessalFight.On(host, ConditionEffectIndex.Armored, false); }
+                if ((h.Unguarded += dt) >= 200) { h.Armour = false; Foe.Condition(host, ConditionEffectIndex.Armored, false); }
             }
-            if (h.Armour && (h.FlashWait -= dt) <= 0) { Trench.Flash(host, 1f, 1f, colour); h.FlashWait += 1010; }
+            if (h.Armour && (h.FlashWait -= dt) <= 0) { Fx.Flash(host, 1f, 1f, colour); h.FlashWait += 1010; }
             if (host.GetNearestEntity(17, null) == null) return;
             if ((h.Wait -= dt) > 0) return;
             h.Wait = 7800 + h.Random.Next(23000 - 7800);
@@ -364,8 +348,8 @@ namespace wServer.logic.behaviors
         {
             int was = (int) state, ms = was + time.thisTickTimes;
             state = ms;
-            if (ms >= 200 && was < 200) ThessalFight.On(host, ConditionEffectIndex.Invulnerable, true);
-            if (ms >= 800 && was < 800) ThessalFight.On(host, ConditionEffectIndex.Invulnerable, false);
+            if (ms >= 200 && was < 200) Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
+            if (ms >= 800 && was < 800) Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
         }
     }
 
@@ -379,14 +363,14 @@ namespace wServer.logic.behaviors
             if (ms < 0)
             {
                 if (host.GetNearestEntity(9, null) == null) return;
-                Trench.Flash(host, 0.4f, 10f, 0xFF0000);
+                Fx.Flash(host, 0.4f, 10f, 0xFF0000);
                 state = 0;
                 return;
             }
             int was = ms;
             ms += time.thisTickTimes;
             state = ms;
-            if (ms >= 2000 && was < 2000) Trench.Fan(host, time, 0, 0, 5, 72);
+            if (ms >= 2000 && was < 2000) Shots.First(host, time, 0, 0, 5, 72);
             if (ms >= 2200 && host.Owner != null) host.Owner.LeaveWorld(host);
         }
     }
@@ -412,7 +396,7 @@ namespace wServer.logic.behaviors
             if (ms < 0)
             {
                 if (e == null || e.HP > 1) return;
-                ThessalFight.On(host, ConditionEffectIndex.Invincible, true);
+                Foe.Condition(host, ConditionEffectIndex.Invincible, true);
                 first?.Invoke(host, time);
                 state = 0;
                 if (afterMs > 0) return;
@@ -424,7 +408,7 @@ namespace wServer.logic.behaviors
             if (ms >= afterMs && was < afterMs)
             {
                 second?.Invoke(host, time);
-                ThessalFight.On(host, ConditionEffectIndex.Invincible, false);
+                Foe.Condition(host, ConditionEffectIndex.Invincible, false);
                 e?.Death(time);
             }
         }
@@ -448,18 +432,12 @@ namespace wServer.logic.behaviors
                 t.Left--;
                 t.Gap = 400;
                 float x = p.X, y = p.Y;
-                host.Owner.BroadcastPacket(new ShowEffectPacket
-                {
-                    EffectType = EffectType.Throw, TargetId = host.Id, PosA = new Position { X = x, Y = y }, PosB = new Position { X = host.X, Y = host.Y },
-                    Color = new ARGB(0), Duration = 1.6f
-                }, null);
+                Fx.Throw(host, Fx.Spot(x, y), 1.6f, 0);
                 var owner = host.Owner;
                 owner.Timers.Add(new WorldTimer(1600, (w, tt) =>
                 {
                     if (w != owner) return;
-                    Entity bubble = Entity.Resolve(w.Manager, "OT Ink Bubble");
-                    bubble.Move(x, y);
-                    w.EnterWorld(bubble);
+                    Bring.In(w, "OT Ink Bubble", x, y);
                 }));
             }
         }
@@ -471,20 +449,16 @@ namespace wServer.logic.behaviors
         {
             state = false;
             host.SetPresentationStyle("HideHUD", time);
-            ThessalFight.On(host, ConditionEffectIndex.Invincible, true);
+            Foe.Condition(host, ConditionEffectIndex.Invincible, true);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             bool near = host.GetNearestEntity(4.5, null) != null;
             if (near && !(bool) state)
-                host.Owner.BroadcastPacket(new ShowEffectPacket
-                {
-                    EffectType = EffectType.Throw, TargetId = host.Id, PosA = new Position { X = host.X, Y = host.Y + 2 }, PosB = new Position { X = host.X, Y = host.Y },
-                    Color = new ARGB(0x4E46C1), Duration = 1f
-                }, null);
+                Fx.Throw(host, Fx.Spot(host.X, host.Y + 2), 1f, 0x4E46C1);
             state = near;
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

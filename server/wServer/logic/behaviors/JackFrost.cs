@@ -69,10 +69,7 @@ namespace wServer.logic.behaviors
 
         private static Entity Stand(World world, string id, float x, float y)
         {
-            Entity e = Entity.Resolve(world.Manager, id);
-            e.Move(x, y);
-            world.EnterWorld(e);
-            return e;
+            return Bring.In(world, id, x, y);
         }
 
         private static void Wake(World world, Snowman man)
@@ -109,11 +106,7 @@ namespace wServer.logic.behaviors
                 if (!host.Manager.GameData.IdToObjectType.TryGetValue(id, out type)) continue;
                 double a = first + i * 2 * Math.PI / 3;
                 var at = new Position { X = host.X + (float)(3 * Math.Cos(a)), Y = host.Y + (float)(3 * Math.Sin(a)) };
-                world.BroadcastPacket(new ShowEffectPacket
-                {
-                    EffectType = EffectType.BeachBall, TargetId = host.Id, PosA = at, PosB = new Position { X = host.X, Y = host.Y },
-                    Color = new ARGB(type), Duration = flightMs / 1000f
-                }, null);
+                Fx.ThrowObject(world, host, at, flightMs / 1000f, type);
                 world.Timers.Add(new WorldTimer(flightMs, (w, t) => Stand(w, id, at.X, at.Y)));
             }
         }
@@ -166,11 +159,7 @@ namespace wServer.logic.behaviors
             parent.Death += (sender, e) =>
             {
                 if (e.Host.Owner == null) return;
-                e.Host.Owner.BroadcastPacket(new TextPacket
-                {
-                    Name = "#" + e.Host.ObjectDesc.DisplayId, ObjectId = e.Host.Id, Stars = -1, BubbleTime = 5,
-                    Recipient = "", Text = "Nooo! I'll be back again someday!", CleanText = ""
-                }, null);
+                Fx.Say(e.Host, "Nooo! I'll be back again someday!", 5, e.Host.ObjectDesc.DisplayId);
                 JackFrost.ThrowMarks(e.Host);
             };
         }
@@ -220,16 +209,7 @@ namespace wServer.logic.behaviors
             var at = new Position { X = x + (float)(far * Math.Cos(a)), Y = y + (float)(far * Math.Sin(a)) };
             ushort type;
             host.Manager.GameData.IdToObjectType.TryGetValue(Thrown, out type);
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.BeachBall, TargetId = host.Id, PosA = at, PosB = new Position { X = host.X, Y = host.Y },
-                Color = new ARGB(type), Duration = flightMs / 1000f
-            }, null);
-            host.Owner.Timers.Add(new WorldTimer(flightMs, (w, t) =>
-            {
-                if (w == null || w.Players == null) return;
-                SanctuaryBlast.Burst(w, at, 2, damage, ConditionEffectIndex.Nothing, 0, host, 0, Tuple.Create(0xFFFFFF, false));
-            }));
+            Fx.Bomb(host, at, flightMs, 0, 2, damage, colour: 0xFFFFFF, picture: type);
         }
     }
 
@@ -277,4 +257,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

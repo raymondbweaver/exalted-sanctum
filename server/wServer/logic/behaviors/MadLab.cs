@@ -69,11 +69,7 @@ namespace wServer.logic.behaviors
     {
         internal static void Say(Entity host, string text)
         {
-            host.Owner?.BroadcastPacket(new TextPacket
-            {
-                Name = "#" + (host.ObjectDesc.DisplayId ?? host.ObjectDesc.ObjectId), ObjectId = host.Id, Stars = -1, BubbleTime = 5,
-                Recipient = "", Text = text, CleanText = ""
-            }, null);
+            Fx.Say(host, text);
         }
 
         internal static void Effect(Entity host, EffectType type, float ax, float ay, uint colour = 0xFFFFFFFF, float duration = 0, float bx = 0, float by = 0)
@@ -96,11 +92,6 @@ namespace wServer.logic.behaviors
             var w = host.Owner;
             if (w == null || x < 0 || y < 0 || x >= w.Map.Width || y >= w.Map.Height) return false;
             return w.IsPassable((int) x, (int) y, true, true);
-        }
-
-        internal static void Ring(Entity host, int id, double start, RealmTime time, int count, double gap)
-        {
-            LibraryShots.Fire(host, id, host.X, host.Y, start + gap * (count - 1) / 2, time, count, gap);
         }
 
         internal static Player Nearest(Entity host, double range)
@@ -150,7 +141,7 @@ namespace wServer.logic.behaviors
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
             state = new Fight { SX = host.X, SY = host.Y };
-            LibraryShots.Condition(host, ConditionEffectIndex.Invincible, true);
+            Foe.Condition(host, ConditionEffectIndex.Invincible, true);
         }
 
         private static void Find(Entity host, Fight f)
@@ -183,7 +174,7 @@ namespace wServer.logic.behaviors
                 if (host.GetNearestEntity(Wake, null) == null) return;
                 f.Awake = true;
                 Find(host, f);
-                LibraryShots.Condition(host, ConditionEffectIndex.Invincible, false);
+                Foe.Condition(host, ConditionEffectIndex.Invincible, false);
                 StartFight(host, f, time);
                 return;
             }
@@ -226,7 +217,7 @@ namespace wServer.logic.behaviors
                         foreach (var s in f.Firing) LabFight.Effect(s, EffectType.Flashing, 0.5f, 40);
                     f.LastGas = n;
                     foreach (var s in f.Firing)
-                        if (s.Owner != null) LabFight.Ring(s, 0, 270, time, 18, 20);
+                        if (s.Owner != null) Shots.First(s, time, 0, 270, 18, 20);
                 }
             }
             if (t >= PotionFirstMs)
@@ -319,7 +310,7 @@ namespace wServer.logic.behaviors
                 var th = f.Throws[i];
                 if (time.tickTimes < th.Item1) continue;
                 f.Throws.RemoveAt(i);
-                LibraryShots.Spawn(host, th.Item2, th.Item3, th.Item4);
+                Bring.By(host, th.Item2, th.Item3, th.Item4);
             }
         }
 
@@ -327,7 +318,7 @@ namespace wServer.logic.behaviors
         {
             f.InBubble = true;
             f.LastBlink = f.LastCage = -1;
-            LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
             foreach (var c in f.Cages) c.SetPresentationStyle("SetAlt2", time);
             LabFight.Say(host, BubbleTaunts[Random.Next(BubbleTaunts.Length)]);
             if (Random.Next(2) == 0) LabFight.Say(host, "Time to delegate your death to my minions.");
@@ -376,13 +367,13 @@ namespace wServer.logic.behaviors
             }
             int r = Random.Next(20);
             string kind = r < 9 ? "Dr Terrible Rampage Cyborg" : r < 18 ? "Dr Terrible Escaped Experiment" : "Dr Terrible Mini Bot";
-            LibraryShots.Spawn(host, kind, cage.X, cage.Y);
+            Bring.By(host, kind, cage.X, cage.Y);
         }
 
         private void EndBubble(Entity host, Fight f, RealmTime time)
         {
             f.InBubble = false;
-            LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, false);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
             host.SetPresentationStyle("", time);
             if (f.Bubble != null) f.Bubble.SetPresentationStyle("", time);
             foreach (var c in f.Cages) c.SetPresentationStyle("SetAlt1", time);
@@ -422,7 +413,7 @@ namespace wServer.logic.behaviors
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
             state = new Fight();
-            LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
         }
 
         private static bool OnGround(Entity host, string prefix)
@@ -464,7 +455,7 @@ namespace wServer.logic.behaviors
                 case Mode.Leap:
                     if (Step(host, f.TX, f.TY, LeapSpeed, dt, 0.3) || f.Ms > 1500)
                     {
-                        LabFight.Ring(host, ShockId, 270, time, 8, 45);
+                        Shots.First(host, time, ShockId, 270, 8, 45);
                         if (OnGround(host, "Lab Bad Vat")) { BecomePet(host, f, time); return; }
                         f.Rings = enemy.HP > enemy.MaxHP * 2 / 3 ? 2 : 3;
                         f.RingsDone = 0;
@@ -479,7 +470,7 @@ namespace wServer.logic.behaviors
                     {
                         if (f.Shots == 0) host.SetPresentationStyle("SetAlt1", time);
                         f.Shots++;
-                        if (p != null) LibraryShots.Fire(host, BlastId, host.X, host.Y, Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI, time);
+                        if (p != null) Shots.Fan(host, time, BlastId, Shots.Angle(host, p));
                         if (f.Shots >= 11)
                         {
                             host.SetPresentationStyle("", time);
@@ -491,7 +482,7 @@ namespace wServer.logic.behaviors
                 case Mode.Pet:
                     if (f.Ms >= 3000)
                     {
-                        LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, false);
+                        Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
                         if ((f.Ms - 3000) / 400 != (f.Ms - 3000 - dt) / 400)
                         {
                             float nx = host.X + 2 * f.RunDir;
@@ -513,9 +504,9 @@ namespace wServer.logic.behaviors
                 case Mode.Blue:
                     if (f.Ms >= 1200)
                     {
-                        LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, true);
+                        Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
                         host.SetPresentationStyle("", time);
-                        if (p != null) LibraryShots.Fire(host, WaveId, host.X, host.Y, Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI, time, 3, 25);
+                        if (p != null) Shots.Fan(host, time, WaveId, Shots.Angle(host, p), 3, 25);
                         f.ChargeCool = 3000;
                         f.NextAttack = 600;
                         f.Attack = 0;
@@ -578,7 +569,7 @@ namespace wServer.logic.behaviors
             if (f.Attack == 3)
             {
                 f.Attack = 0;
-                LibraryShots.Flash(host, 0.1f, 20, 0xF7C0C1);
+                Fx.Flash(host, 0.1f, 20, 0xF7C0C1);
                 if (Random.Next(2) == 0) LabFight.Say(host, Random.Next(2) == 0 ? "You stay still!" : "RAHHHHHHH!");
                 To(f, Mode.Stream);
                 return;
@@ -592,8 +583,8 @@ namespace wServer.logic.behaviors
             if (f.Shots >= count) { f.Attack = 0; return; }
             if ((time.tickTimes / every) == ((time.tickTimes - time.thisTickTimes) / every) && f.Shots > 0) return;
             f.Shots++;
-            if (f.Attack == 1) LibraryShots.Fire(host, WaveId, host.X, host.Y, Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI, time, 3, 25);
-            else LabFight.Ring(host, ShockId, 270, time, 8, 45);
+            if (f.Attack == 1) Shots.Fan(host, time, WaveId, Shots.Angle(host, p), 3, 25);
+            else Shots.First(host, time, ShockId, 270, 8, 45);
         }
 
         private void ChargedTick(Entity host, Enemy enemy, Fight f, RealmTime time)
@@ -603,9 +594,9 @@ namespace wServer.logic.behaviors
             {
                 f.Shots = 1;
                 LabFight.Say(host, Taunts[Random.Next(Taunts.Length)]);
-                LibraryShots.Flash(host, 0.1f, 20, 0xF7C0C1);
-                LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, false);
-                LibraryShots.Condition(host, ConditionEffectIndex.Invincible, true);
+                Fx.Flash(host, 0.1f, 20, 0xF7C0C1);
+                Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
+                Foe.Condition(host, ConditionEffectIndex.Invincible, true);
             }
             int ringStart = f.RingsDone == 0 ? 600 : 600 + 2000 + (f.RingsDone - 1) * 1800 + 800;
             if (f.Shots >= 1 && f.RingsDone < f.Rings && t >= ringStart)
@@ -615,26 +606,26 @@ namespace wServer.logic.behaviors
                 if (host.Size < want) LabFight.Resize(host, want);
                 if (t >= ringStart + 1800)
                 {
-                    LabFight.Ring(host, EnergyId, f.RingsDone % 2 == 0 ? 202.5 : 180, time, 8, 45);
+                    Shots.First(host, time, EnergyId, f.RingsDone % 2 == 0 ? 202.5 : 180, 8, 45);
                     f.Size += 20;
                     f.Size = Math.Min(f.Size, 300);
                     f.RingsDone++;
                     if (f.RingsDone == 1)
                     {
-                        LibraryShots.Condition(host, ConditionEffectIndex.Invincible, false);
-                        LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, true);
+                        Foe.Condition(host, ConditionEffectIndex.Invincible, false);
+                        Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
                     }
                     host.SetPresentationStyle("SetAlt1", time);
-                    if (f.RingsDone == 3) LabFight.Ring(host, BlastRingId, 180, time, 8, 45);
-                    if (f.RingsDone < f.Rings) LibraryShots.Flash(host, 0.1f, 10, 0xF7C0C1);
+                    if (f.RingsDone == 3) Shots.First(host, time, BlastRingId, 180, 8, 45);
+                    if (f.RingsDone < f.Rings) Fx.Flash(host, 0.1f, 10, 0xF7C0C1);
                 }
             }
             else if (f.RingsDone > 0 && t >= ringStart - 800 + 800 && f.RingsDone < f.Rings) host.SetPresentationStyle("", time);
             if (f.RingsDone >= f.Rings && t >= ringStart + 800)
             {
                 host.SetPresentationStyle("", time);
-                LibraryShots.Condition(host, ConditionEffectIndex.Invincible, false);
-                LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, true);
+                Foe.Condition(host, ConditionEffectIndex.Invincible, false);
+                Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
                 f.ChargeCool = 8000;
                 f.NextAttack = 2000;
                 To(f, Mode.Walk);
@@ -643,8 +634,8 @@ namespace wServer.logic.behaviors
 
         private void BecomePet(Entity host, Fight f, RealmTime time)
         {
-            LibraryShots.Condition(host, ConditionEffectIndex.Invincible, false);
-            LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(host, ConditionEffectIndex.Invincible, false);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
             host.SetPresentationStyle("SetAlt" + (2 + Random.Next(6)), time);
             f.Attack = 0;
             To(f, Mode.Pet);
@@ -668,4 +659,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

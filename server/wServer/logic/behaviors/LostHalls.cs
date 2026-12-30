@@ -11,18 +11,6 @@ namespace wServer.logic.behaviors
 
     internal static class Halls
     {
-        internal static Entity Bring(Entity host, string name, double x, double y)
-        {
-            Entity e = Entity.Resolve(host.Manager, name);
-            e.Move((float)x, (float)y);
-            host.Owner.EnterWorld(e);
-            return e;
-        }
-
-        internal static void Ring(Entity host, int id, double first, RealmTime time, int count, double gap, bool turning = false)
-        {
-            LibraryShots.Fire(host, id, host.X, host.Y, first + gap * (count - 1) / 2, time, count, gap, turning: turning);
-        }
     }
 
     internal class HallsHealthScale : Behavior
@@ -75,7 +63,7 @@ namespace wServer.logic.behaviors
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
             state = true;
         }
 
@@ -84,7 +72,7 @@ namespace wServer.logic.behaviors
             bool shut = state is bool && (bool)state;
             bool near = host.GetNearestEntity(Near, null) != null;
             if (near == !shut) return;
-            LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, !near);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, !near);
             state = !near;
         }
     }
@@ -143,7 +131,7 @@ namespace wServer.logic.behaviors
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
             state = new Fight();
         }
 
@@ -162,13 +150,13 @@ namespace wServer.logic.behaviors
             if (!f.Open && since >= VulnerableAt)
             {
                 f.Open = true;
-                LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, false);
+                Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
             }
             if (!f.Firing) return;
             if (f.Open && !f.Spirits && enemy.HP < enemy.MaxHP * SpiritsBelow)
             {
                 f.Spirits = true;
-                for (int i = 0; i < 3; i++) Halls.Bring(host, "LH Evil Spirit 1", host.X, host.Y);
+                for (int i = 0; i < 3; i++) Bring.By(host, "LH Evil Spirit 1", host.X, host.Y);
                 f.GuardOn = now + GuardFromMs;
                 f.GuardOff = f.GuardOn + GuardMs;
                 f.Volley = 0;
@@ -177,19 +165,19 @@ namespace wServer.logic.behaviors
             if (f.GuardOn >= 0 && !f.Guarded && now >= f.GuardOn)
             {
                 f.Guarded = true;
-                LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, true);
+                Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
             }
             if (f.Guarded && now >= f.GuardOff)
             {
                 f.Guarded = false;
                 f.GuardOn = -1;
-                LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, false);
+                Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
             }
             if (now >= f.NextRing)
             {
-                Halls.Ring(host, Bullet, First + Turn * (f.Volley % Steps), time, Rings, 360.0 / Rings, true);
+                Shots.First(host, time, Bullet, First + Turn * (f.Volley % Steps), Rings, 360.0 / Rings, true);
                 if (f.Volley % Steps == StatusAt)
-                    Halls.Ring(host, 1 + Random.Next(7), First, time, StatusShots, StatusGap);
+                    Shots.First(host, time, 1 + Random.Next(7), First, StatusShots, StatusGap);
                 f.Volley++;
                 f.LastRing = now;
                 f.NextRing = now + RingMs;
@@ -226,7 +214,7 @@ namespace wServer.logic.behaviors
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
             state = new Body { Born = time.tickTimes, NextShot = time.tickTimes + FirstShotMs };
-            SetSize(host, grows ? Grow[0] : Full);
+            Foe.Resize(host, grows ? Grow[0] : Full);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -234,12 +222,12 @@ namespace wServer.logic.behaviors
             var b = state as Body;
             if (b == null || host.Owner == null) return;
             long now = time.tickTimes, age = now - b.Born;
-            if (grows && age < GrowStepMs * Grow.Length) SetSize(host, Grow[Math.Min(Grow.Length - 1, (int)(age / GrowStepMs))]);
+            if (grows && age < GrowStepMs * Grow.Length) Foe.Resize(host, Grow[Math.Min(Grow.Length - 1, (int)(age / GrowStepMs))]);
             if (!dying && b.ShrinkAt < 0 && age >= stayMs) b.ShrinkAt = now;
             if (b.ShrinkAt >= 0)
             {
                 long k = now - b.ShrinkAt;
-                SetSize(host, Math.Max(0, Full - ShrinkBy * (1 + (int)(k / ShrinkStepMs))));
+                Foe.Resize(host, Math.Max(0, Full - ShrinkBy * (1 + (int)(k / ShrinkStepMs))));
                 if (!b.Passed && k >= NextAtMs)
                 {
                     b.Passed = true;
@@ -247,7 +235,7 @@ namespace wServer.logic.behaviors
                     double a = Random.NextDouble() * Math.PI * 2;
                     double x = target.X + Math.Cos(a) * NextOff, y = target.Y + Math.Sin(a) * NextOff;
                     if (!host.Owner.IsPassable((int)x, (int)y)) { x = target.X; y = target.Y; }
-                    LibraryShots.Spawn(host, next, x, y);
+                    Bring.By(host, next, x, y);
                 }
                 if (k >= GoneAtMs) host.Owner.LeaveWorld(host);
                 return;
@@ -266,7 +254,7 @@ namespace wServer.logic.behaviors
             if (now >= b.NextShot)
             {
                 int[] v = Volleys[b.Volley % Volleys.Length];
-                Halls.Ring(host, v[0], v[3], time, v[1], v[2]);
+                Shots.First(host, time, v[0], v[3], v[1], v[2]);
                 b.Volley++;
                 b.NextShot += VolleyMs;
                 if (dying && b.Volley >= DyingVolleys)
@@ -278,33 +266,26 @@ namespace wServer.logic.behaviors
                 }
             }
         }
-
-        private static void SetSize(Entity host, int size)
-        {
-            if (host.Size == size) return;
-            host.Size = size;
-            host.UpdateCount++;
-        }
     }
 
     internal class BlobBrood : Behavior
     {
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
             if (host.Owner == null) return;
             for (int i = 0; i < 3; i++)
             {
                 double a = Random.NextDouble() * Math.PI * 2;
-                Halls.Bring(host, "LH Grotto Slime", host.X + Math.Cos(a), host.Y + Math.Sin(a));
+                Bring.By(host, "LH Grotto Slime", host.X + Math.Cos(a), host.Y + Math.Sin(a));
             }
-            Halls.Bring(host, "LH Grotto Bat", host.X, host.Y);
-            Halls.Bring(host, "LH Grotto Rat", host.X, host.Y);
+            Bring.By(host, "LH Grotto Bat", host.X, host.Y);
+            Bring.By(host, "LH Grotto Rat", host.X, host.Y);
         }
 
         protected override void OnStateExit(Entity host, RealmTime time, ref object state)
         {
-            LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, false);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -332,9 +313,9 @@ namespace wServer.logic.behaviors
             Entity target = host.GetNearestEntity(Reach, null);
             if (target == null) return;
             if (b.Step == 0) b.CycleStart = time.tickTimes;
-            double a = Math.Atan2(target.Y - host.Y, target.X - host.X) * 180 / Math.PI;
-            LibraryShots.Fire(host, 0, host.X, host.Y, a, time, Counts[b.Step], 10);
-            LibraryShots.Fire(host, 0, host.X, host.Y, a + 180, time, Counts[b.Step], 10);
+            double a = Shots.Angle(host, target);
+            Shots.Fan(host, time, 0, a, Counts[b.Step], 10);
+            Shots.Fan(host, time, 0, a + 180, Counts[b.Step], 10);
             b.Step = (b.Step + 1) % Counts.Length;
             b.Next = b.Step == 0 ? b.CycleStart + CycleMs : time.tickTimes + StepMs;
         }
@@ -404,7 +385,7 @@ namespace wServer.logic.behaviors
             if (target == null) return;
             string style = host.PresentationStyle ?? "";
             int id = style.StartsWith("SetAlt") ? int.Parse(style.Substring(6)) : 0;
-            LibraryShots.Fire(host, id, host.X, host.Y, Math.Atan2(target.Y - host.Y, target.X - host.X) * 180 / Math.PI, time, 1, 0);
+            Shots.Fan(host, time, id, Shots.Angle(host, target));
             state = next > 0 && time.tickTimes - next < Every ? next + Every : time.tickTimes + Every;
         }
     }
@@ -438,7 +419,7 @@ namespace wServer.logic.behaviors
                 for (int i = 0; i < counts[k]; i++)
                 {
                     double a = Random.NextDouble() * Math.PI * 2, r = Random.NextDouble() * 2;
-                    Halls.Bring(host, names[k], host.X + Math.Cos(a) * r, host.Y + Math.Sin(a) * r);
+                    Bring.By(host, names[k], host.X + Math.Cos(a) * r, host.Y + Math.Sin(a) * r);
                 }
         }
 
@@ -501,4 +482,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

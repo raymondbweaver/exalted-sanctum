@@ -105,6 +105,7 @@ builder.Services.AddSingleton<IAccountMail>(services =>
     return new LocalAccountMail(outbox, actionUrl);
 });
 builder.Services.AddSingleton<AccountRecovery>();
+builder.Services.AddSingleton(new ContentFiles(Path.GetDirectoryName(serverConfig)!));
 builder.Services.AddSingleton(services => new LauncherInfo(Path.GetDirectoryName(serverConfig)!, siteFolder, publicHost, builder.Configuration, services.GetRequiredService<PlatformDatabase>()));
 builder.Services.AddSingleton(rateLimits);
 builder.Services.AddSingleton<LoginThrottle>();
@@ -386,6 +387,8 @@ NewsAdmin.Map(app, siteFolder);
 SiteSession.Map(app, rateLimits);
 app.MapGet("/api/v1/launcher/init", async (LauncherInfo launcher) => Results.Ok(await launcher.Init())).RequireRateLimiting("tickets");
 app.MapMethods("/downloads/build/{**path}", new[] { "GET", "HEAD" }, (string path, LauncherInfo launcher) => launcher.Download(path)).RequireRateLimiting("downloads");
+app.MapGet("/api/v1/content", (ContentFiles content) => content.Catalog()).RequireRateLimiting("downloads");
+app.MapMethods("/downloads/content/{hash}", new[] { "GET", "HEAD" }, (string hash, ContentFiles content) => content.Download(hash)).RequireRateLimiting("downloads");
 app.MapGet("/api/v1/compatibility", (string? protocolVersion, string? launcherVersion) =>
 {
     if (string.IsNullOrWhiteSpace(protocolVersion) || !Version.TryParse(launcherVersion, out var launcher))
@@ -410,4 +413,4 @@ partial class Program
 {
     const string ClientUpdateMessage = "This client is out of date. You need to use the launcher to update (exaltedsanctum.com).";
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

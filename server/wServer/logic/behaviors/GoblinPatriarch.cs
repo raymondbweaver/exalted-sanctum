@@ -32,9 +32,7 @@ namespace wServer.logic.behaviors
                     double d = Math.Sqrt((tx + 0.5 - cx) * (tx + 0.5 - cx) + (ty + 0.5 - cy) * (ty + 0.5 - cy));
                     if (d < inner || d > outer) continue;
                     if (tx < 0 || ty < 0 || tx >= world.Map.Width || ty >= world.Map.Height || world.Map[tx, ty].TileId == 0xff) continue;
-                    Entity e = Entity.Resolve(world.Manager, bush);
-                    e.Move(tx + 0.5f, ty + 0.5f);
-                    world.EnterWorld(e);
+                    Bring.In(world, bush, tx + 0.5f, ty + 0.5f);
                 }
         }
     }
@@ -161,15 +159,7 @@ namespace wServer.logic.behaviors
             {
                 double a = (startDeg + stepDeg * lap + 360.0 * i / count) * Math.PI / 180;
                 var at = new Position { X = host.X + (float)(radius * Math.Cos(a)), Y = host.Y + (float)(radius * Math.Sin(a)) };
-                world.BroadcastPacket(new ShowEffectPacket
-                {
-                    EffectType = EffectType.Throw,
-                    Color = new ARGB(0xffffc600),
-                    TargetId = host.Id,
-                    PosA = at,
-                    PosB = from,
-                    Duration = flightMs / 1000f
-                }, null);
+                Fx.Throw(world, host, at, flightMs / 1000f, 0xffffc600, from);
                 var terrain = (host as Enemy)?.Terrain;
                 world.Timers.Add(new WorldTimer(flightMs, (w, t) =>
                 {
@@ -243,8 +233,7 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             if (!(state is int)) return;
-            int cool = (int)state - time.thisTickTimes;
-            if (cool > 0) { state = cool; return; }
+            if (Cooldown.Waiting(ref state, time, out int cool)) return;
             state = false;
             ProjectileDesc desc = host.ObjectDesc.ProjectileById(id);
             if (desc == null || host.Owner == null) return;
@@ -259,4 +248,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -17,27 +17,6 @@ namespace wServer.logic.behaviors
             return host.Owner as TheMachine;
         }
 
-        public static void Flash(Entity host, uint rgb, float period, float cycles)
-        {
-            if (host.Owner == null) return;
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Flashing, TargetId = host.Id, PosA = new Position { X = period, Y = cycles }, Color = new ARGB(0xFF000000 | rgb)
-            }, null);
-        }
-
-        public static void Sound(Entity host, int id)
-        {
-            host.Owner?.BroadcastPacket(new PlaySoundPacket { OwnerId = host.Id, SoundId = (byte)id }, null);
-        }
-
-        public static void Size(Entity host, int size)
-        {
-            if (host.Size == size) return;
-            host.Size = size;
-            host.UpdateCount++;
-        }
-
         public static void Taunt(Entity host)
         {
             string id = host.ObjectDesc.ObjectId;
@@ -109,7 +88,7 @@ namespace wServer.logic.behaviors
         {
             state = 0;
             var t = target(host);
-            if (t != null) Machine.SetHeading(host, Interregnum.AngleTo(host, t));
+            if (t != null) Machine.SetHeading(host, Shots.Angle(host, t));
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -120,7 +99,7 @@ namespace wServer.logic.behaviors
             var t = target(host);
             if (t == null) return;
             double h = Machine.Heading(host);
-            h = Machine.TurnToward(h, Interregnum.AngleTo(host, t), (turnOf != null ? turnOf(host) : turnDeg) * time.thisTickTimes / 200.0);
+            h = Machine.TurnToward(h, Shots.Angle(host, t), (turnOf != null ? turnOf(host) : turnDeg) * time.thisTickTimes / 200.0);
             Machine.SetHeading(host, h);
             if (stopAt > 0 && host.Dist(t) <= stopAt) return;
             double step = Interregnum.Speed(host, speed) * time.thisTickTimes / 1000.0;
@@ -165,8 +144,7 @@ namespace wServer.logic.behaviors
                 }
                 return;
             }
-            s.Wait -= time.thisTickTimes;
-            if (s.Wait > 0) return;
+            if (!Cooldown.Elapse(ref s.Wait, time)) return;
             for (int tries = 0; tries < 8; tries++)
             {
                 double a = Interregnum.Rand.NextDouble() * Math.PI * 2, d = 1 + Interregnum.Rand.Next(3);
@@ -384,7 +362,7 @@ namespace wServer.logic.behaviors
             if (!s.Started)
             {
                 s.Started = true;
-                s.Angle = Math.Atan2(host.Y - Machine.Centre.Y, host.X - Machine.Centre.X) * 180 / Math.PI;
+                s.Angle = Shots.Angle(Machine.Centre, host);
             }
             s.Angle += degPerSec * time.thisTickTimes / 1000.0;
             double r = mid + amp * Math.Sin(2 * Math.PI * (s.Ms - delayMs) / periodMs), a = s.Angle * Math.PI / 180;
@@ -478,4 +456,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

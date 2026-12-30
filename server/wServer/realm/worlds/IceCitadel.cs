@@ -29,8 +29,15 @@ namespace wServer.realm.worlds
 
         internal bool BlizzardOver { get; private set; }
 
-        public IceCitadel()
+        private readonly int leftWing;
+        private readonly bool leftOpen;
+
+        public IceCitadel() : this(-1) { }
+
+        internal IceCitadel(int leftWing)
         {
+            leftOpen = leftWing >= 0;
+            this.leftWing = leftWing >= 0 && leftWing < LeftWing.Length ? leftWing : wServer.logic.Behavior.Random.Next(LeftWing.Length);
             Name = "Ice Citadel";
             SetMusic("Long Time Cold");
             Background = 0;
@@ -43,13 +50,44 @@ namespace wServer.realm.worlds
         protected override void Init()
         {
             LoadMap(MAP, MapType.Json);
+            if (leftOpen) OpenLeftWing();
+            LayIce(HallIce, wServer.logic.Behavior.Random.Next(HallIce.Length));
+            LayIce(WingIce, leftWing);
             foreach (var line in Spawns) AddSpawn(line);
+            foreach (var line in LeftWing[leftWing]) AddSpawn(line);
             Add("Portal of Cowardice", SpawnX, SpawnY);
             foreach (var kv in placed.Where(p => p.Key.Contains("Stair Case Teleporter") && !p.Key.Contains("Helper")))
             {
                 Entity helper;
                 string to = kv.Key.EndsWith(" F2") ? kv.Key.Substring(0, kv.Key.Length - 3) + " Helper F2" : kv.Key + " Helper";
                 if (placed.TryGetValue(to, out helper)) stairs.Add(new KeyValuePair<Entity, Entity>(kv.Value, helper));
+            }
+        }
+
+        private void OpenLeftWing()
+        {
+            for (int y = 212; y <= 213; y++) SetStatic(103, y, null);
+            SetStatic(120, 215, "Ice Citadel Bricked Tunnel Wall B");
+            SetStatic(120, 216, "Ice Citadel Bricked Tunnel Wall A");
+        }
+
+        private void SetStatic(int x, int y, string id)
+        {
+            var next = Map[x, y].Clone();
+            next.ObjType = id == null ? (ushort)0 : Manager.GameData.IdToObjectType[id];
+            next.ObjectDesc = id == null ? null : Manager.GameData.ObjectDescs[next.ObjType];
+            if (id != null && next.ObjId == 0) next.ObjId = GetNextEntityId();
+            Map[x, y] = next;
+        }
+
+        private void LayIce(string[] runs, int run)
+        {
+            ushort ice = Manager.GameData.IdToTileType["Ice Citadel Dark Ice"], wood = Manager.GameData.IdToTileType["Ice Citadel Dark Hardwood"];
+            var iced = new HashSet<string>(runs[run].Split(' '));
+            foreach (var square in runs.SelectMany(r => r.Split(' ')).Distinct())
+            {
+                var xy = square.Split(',');
+                SetGround(int.Parse(xy[0], CultureInfo.InvariantCulture), int.Parse(xy[1], CultureInfo.InvariantCulture), iced.Contains(square) ? ice : wood);
             }
         }
 
@@ -98,10 +136,17 @@ namespace wServer.realm.worlds
                     }
         }
 
-        internal void EndBlizzard()
+        internal List<Position> EndBlizzard()
         {
             BlizzardOver = true;
-            foreach (var g in glows) if (g.Owner == this) LeaveWorld(g);
+            var places = new List<Position>();
+            foreach (var g in glows)
+            {
+                if (g.Owner != this) continue;
+                places.Add(new Position { X = g.X, Y = g.Y });
+                LeaveWorld(g);
+            }
+            return places;
         }
 
         internal static bool InHall(Entity e)
@@ -113,17 +158,9 @@ namespace wServer.realm.worlds
         {
             if (doorsShut) return;
             doorsShut = true;
-            ushort a = Manager.GameData.IdToObjectType["Ice Citadel Blood Brick Wall A"];
-            ushort b = Manager.GameData.IdToObjectType["Ice Citadel Blood Brick Wall B"];
             foreach (int x in DoorXs)
                 for (int y = DoorTop; y <= DoorBottom; y++)
-                {
-                    var next = Map[x, y].Clone();
-                    next.ObjType = (y - DoorTop) % 2 == 0 ? a : b;
-                    next.ObjectDesc = Manager.GameData.ObjectDescs[next.ObjType];
-                    if (next.ObjId == 0) next.ObjId = GetNextEntityId();
-                    Map[x, y] = next;
-                }
+                    SetStatic(x, y, "Ice Citadel Blood Brick Wall " + ((y - DoorTop) % 2 == 0 ? "A" : "B"));
         }
 
         public override void Tick(RealmTime time)
@@ -155,4 +192,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -32,9 +32,9 @@ namespace wServer.logic.behaviors
             Status = CycleStatus.InProgress;
             if (!Cooldown.Elapse(ref c.Left, time)) return;
             if (allRows)
-                for (int row = -1; row <= 1; row++) LibraryShots.Fire(host, 0, host.X, host.Y + row, angle, time);
+                for (int row = -1; row <= 1; row++) Shots.At(host, time, 0, host.X, host.Y + row, angle);
             else
-                LibraryShots.Fire(host, 0, host.X, host.Y + Random.Next(-1, 2), angle, time);
+                Shots.At(host, time, 0, host.X, host.Y + Random.Next(-1, 2), angle);
             c.Fired++;
             if (c.Fired < volleys)
                 c.Left = Cooldown.Rearm(c.Left, VolleyGapMs, time);
@@ -71,7 +71,7 @@ namespace wServer.logic.behaviors
                 if (c != null)
                 {
                     double angle = System.Math.Atan2(host.Y - c.Y, host.X - c.X) * 180 / System.Math.PI;
-                    LibraryShots.Fire(host, 0, host.X, host.Y, angle, time);
+                    Shots.Fan(host, time, 0, angle);
                 }
                 left = Cooldown.Rearm(left, everyMs, time);
             }
@@ -106,15 +106,7 @@ namespace wServer.logic.behaviors
                     var to = new Position { X = x + (float)(r * System.Math.Cos(a)), Y = y + (float)(r * System.Math.Sin(a)) };
                     float s = ThrowSeconds[Random.Next(ThrowSeconds.Length)];
                     string picture = i % 2 == 0 ? "Evil Chicken Remnant" : "Evil Chicken Remnant AltTexture";
-                    world.BroadcastPacket(new ShowEffectPacket
-                    {
-                        EffectType = EffectType.BeachBall,
-                        Color = new ARGB(world.Manager.GameData.IdToObjectType[picture]),
-                        TargetId = e.Host.Id,
-                        PosA = to,
-                        PosB = new Position { X = x, Y = y },
-                        Duration = s
-                    }, null);
+                    Fx.ThrowObject(world, e.Host, to, s, world.Manager.GameData.IdToObjectType[picture], Fx.Spot(x, y));
                     world.Timers.Add(new WorldTimer((int)(s * 1000), (w, t) => Leave(w, "Evil Chicken Remnant", to.X, to.Y)));
                 }
             };
@@ -122,9 +114,7 @@ namespace wServer.logic.behaviors
 
         private static void Leave(World world, string name, float x, float y)
         {
-            Entity entity = Entity.Resolve(world.Manager, name);
-            entity.Move(x, y);
-            world.EnterWorld(entity);
+            Bring.In(world, name, x, y);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -132,4 +122,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -69,12 +69,7 @@ namespace wServer.logic.behaviors
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
-            int cool = (int) state - time.thisTickTimes;
-            if (cool > 0)
-            {
-                state = cool;
-                return;
-            }
+            if (Cooldown.Waiting(ref state, time, out int cool)) return;
             Entity player = host.GetNearestEntity(range, null);
             if (host.HasConditionEffect(ConditionEffects.Stunned) || player == null)
             {
@@ -90,35 +85,13 @@ namespace wServer.logic.behaviors
 
         internal static void Throw(Entity host, Position target, int flightMs, float radius, int damage)
         {
-            World w = host.Owner;
-            if (w == null) return;
-            w.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Throw,
-                Color = new ARGB(0xffff0000),
-                TargetId = host.Id,
-                PosA = target,
-                PosB = new Position {X = host.X, Y = host.Y},
-                Duration = flightMs/1000f,
-            }, null);
-            ushort origin = host.ObjectType;
-            Entity thrower = host;
-            w.Timers.Add(new WorldTimer(flightMs, (world, t) => Blast(world, thrower, target, radius, damage, origin)));
+            Fx.Bomb(host, target, flightMs, 0xffff0000, radius, damage);
         }
 
         internal static void Blast(World world, Entity host, Position at, float radius, int damage, ushort? origin = null)
         {
             if (world == null) return;
-            world.BroadcastPacket(new AOEPacket
-            {
-                Position = at,
-                Radius = radius,
-                Damage = (ushort) damage,
-                EffectDuration = 0,
-                Effects = 0,
-                OriginType = origin ?? host.ObjectType
-            }, null);
-            world.FoesAOE(at, radius, p => p.Damage(damage, host as Character, false));
+            Fx.Blast(world, at, radius, damage, host, origin ?? host.ObjectType);
         }
     }
 
@@ -185,9 +158,7 @@ namespace wServer.logic.behaviors
                 foreach (ushort c in children) near += host.CountEntity(densityRadius, c);
                 if (near < max && host.GetNearestEntity(playerRange, null) != null)
                 {
-                    Entity snake = Entity.Resolve(host.Manager, children[Random.Next(children.Length)]);
-                    snake.Move(host.X, host.Y);
-                    host.Owner.EnterWorld(snake);
+                    Bring.By(host, children[Random.Next(children.Length)], host.X, host.Y);
                 }
             }
             state = cool;
@@ -208,9 +179,7 @@ namespace wServer.logic.behaviors
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            Entity e = Entity.Resolve(host.Manager, child);
-            e.Move(host.X + dx, host.Y + dy);
-            host.Owner.EnterWorld(e);
+            Bring.By(host, child, host.X + dx, host.Y + dy);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -245,9 +214,7 @@ namespace wServer.logic.behaviors
             {
                 if (host.CountEntity(radius, child) < max)
                 {
-                    Entity e = Entity.Resolve(host.Manager, child);
-                    e.Move(host.X, host.Y);
-                    host.Owner.EnterWorld(e);
+                    Bring.By(host, child, host.X, host.Y);
                     cool += coolDown.Next(Random);
                 }
                 else cool = 0;
@@ -256,4 +223,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

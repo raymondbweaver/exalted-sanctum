@@ -65,8 +65,7 @@ namespace wServer.logic.behaviors
         private double[] Ring(Entity host, Entity centre, RealmTime time, float tilesPerSec)
         {
             string key = "OrbitSlots:" + host.ObjectType;
-            object o;
-            double[] ring = centre.StateStorage.TryGetValue(key, out o) ? o as double[] : null;
+            double[] ring = Foe.Held<double[]>(centre, key);
             if (ring == null)
             {
                 double dx = host.X - centre.X, dy = host.Y - centre.Y;
@@ -88,4 +87,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

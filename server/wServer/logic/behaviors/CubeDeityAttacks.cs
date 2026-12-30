@@ -12,12 +12,12 @@ namespace wServer.logic.behaviors
         internal static void Ring(Entity host, int id, double x, double y, double first, int count, double gap, RealmTime time,
             bool turning = false)
         {
-            LibraryShots.Fire(host, id, x, y, first + gap * (count - 1) / 2, time, count, gap, turning: turning);
+            Shots.At(host, time, id, x, y, first + gap * (count - 1) / 2, count, gap, turning);
         }
 
         internal static double AimAt(Entity host, Entity target)
         {
-            return Math.Atan2(target.Y - host.Y, target.X - host.X) * 180 / Math.PI;
+            return Shots.Angle(host, target);
         }
     }
 
@@ -212,11 +212,7 @@ namespace wServer.logic.behaviors
 
         private static void Throw(Entity host, Position at)
         {
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Throw, Color = new ARGB(0xffff0000), TargetId = host.Id, PosA = at,
-                PosB = new Position { X = host.X, Y = host.Y }, Duration = Flight / 1000f
-            }, null);
+            Fx.Throw(host, at, Flight / 1000f, 0xffff0000);
             host.Owner.Timers.Add(new WorldTimer(Flight, (world, t) =>
             {
                 if (world == null || world.Players == null) return;
@@ -330,4 +326,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

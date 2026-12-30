@@ -15,6 +15,10 @@ namespace wServer.realm.entities
         public int LastRttMs;
         readonly int[] tickSentIds = new int[16], tickSentMs = new int[16];
 
+        int tickAnswered;
+        internal int TickAnswered { get { return Volatile.Read(ref tickAnswered); } }
+        internal int LastTickSent { get { return tickId; } }
+
         void TickSent(int id, int ms)
         {
             tickSentIds[id & 15] = id;
@@ -24,6 +28,7 @@ namespace wServer.realm.entities
         internal void MoveArrived(int tickId, int ms)
         {
             Volatile.Write(ref lastAnswerMs, ms);
+            Volatile.Write(ref tickAnswered, tickId);
             int slot = tickId & 15;
             if (tickSentIds[slot] == tickId) LastRttMs = ms - tickSentMs[slot];
         }
@@ -48,4 +53,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -76,14 +76,14 @@ namespace wServer.logic
                         new TrenchCycle.Step(0, (h, t, n) => { BigAxe(h, t); AxeRing(h, t); }),
                         new TrenchCycle.Step(1000, (h, t, n) => AxeRing(h, t)),
                         new TrenchCycle.Step(2000, (h, t, n) => { BigAxe(h, t); AxeRing(h, t); }),
-                        new TrenchCycle.Step(3000, (h, t, n) => { AxeRing(h, t); Trench.Flash(h, 0.4f, 3f, 0xFF0000); }),
-                        new TrenchCycle.Step(4200, (h, t, n) => Trench.Aimed(h, t, 2, 1, 0, 11)),
+                        new TrenchCycle.Step(3000, (h, t, n) => { AxeRing(h, t); Fx.Flash(h, 0.4f, 3f, 0xFF0000); }),
+                        new TrenchCycle.Step(4200, (h, t, n) => Shots.Aimed(h, t, 2, range: 11)),
                         new TrenchCycle.Step(4400, (h, t, n) =>
                         {
                             WaveRing(h, t);
                             h.ApplyConditionEffect(new ConditionEffect { Effect = ConditionEffectIndex.Berserk, DurationMS = 1000 });
                         }),
-                        new TrenchCycle.Step(5000, (h, t, n) => { WaveRing(h, t); Trench.Aimed(h, t, 2, 1, 0, 11); })
+                        new TrenchCycle.Step(5000, (h, t, n) => { WaveRing(h, t); Shots.Aimed(h, t, 2, range: 11); })
                     )
                 ),
                 TrenchBigLoot()
@@ -101,7 +101,7 @@ namespace wServer.logic
                     new Prioritize(new Follow(TrenchTps(3.3), 14, 1), new Wander(TrenchTps(1))),
                     new TrenchEvery(7, 606, (h, t) => Trench.Aimed(h, t, 0, 3, 12, 7, 0, Trench.LeadS)),
                     new TrenchEvery(7, 3000, (h, t) => Trench.Aimed(h, t, 1, 2, 60, 7, 0, Trench.LeadS)),
-                    new LastGasp((h, t) => Trench.Fan(h, t, 2, 0, 1, 0), 200, (h, t) => Trench.Fan(h, t, 0, 0, 5, 72))
+                    new LastGasp((h, t) => Shots.First(h, t, 2, 0), 200, (h, t) => Shots.First(h, t, 0, 0, 5, 72))
                 ),
                 TrenchPotions()
             )
@@ -126,15 +126,15 @@ namespace wServer.logic
                             new[] { 8, 8, 4, 2, 5, 1 }, new[] { 20, 12, 7, 7, 4, 4, 9, 3, 6, 1, 2, 2 }, 8.9),
                         new StayCloseToSpawn(TrenchTps(3), 8), new StayBack(TrenchTps(2), 8), new Wander(TrenchTps(1))),
                     new TrenchCycle(0, 8300,
-                        new TrenchCycle.Step(0, (h, t, n) => Trench.Fan(h, t, 1, 240, 3, 120)),
-                        new TrenchCycle.Step(400, (h, t, n) => Trench.Fan(h, t, 1, 300, 3, 120)),
-                        new TrenchCycle.Step(800, (h, t, n) => Trench.Fan(h, t, 1, 0, 3, 120)),
-                        new TrenchCycle.Step(2000, (h, t, n) => Trench.Fan(h, t, 0, 240, 3, 120)),
-                        new TrenchCycle.Step(2400, (h, t, n) => Trench.Fan(h, t, 0, 300, 3, 120)),
-                        new TrenchCycle.Step(2800, (h, t, n) => Trench.Fan(h, t, 0, 0, 3, 120)),
-                        new TrenchCycle.Step(4800, (h, t, n) => Trench.Fan(h, t, 0, 240, 3, 120)),
-                        new TrenchCycle.Step(5200, (h, t, n) => Trench.Fan(h, t, 0, 300, 3, 120)),
-                        new TrenchCycle.Step(5600, (h, t, n) => Trench.Fan(h, t, 0, 0, 3, 120))
+                        new TrenchCycle.Step(0, (h, t, n) => Shots.First(h, t, 1, 240, 3, 120)),
+                        new TrenchCycle.Step(400, (h, t, n) => Shots.First(h, t, 1, 300, 3, 120)),
+                        new TrenchCycle.Step(800, (h, t, n) => Shots.First(h, t, 1, 0, 3, 120)),
+                        new TrenchCycle.Step(2000, (h, t, n) => Shots.First(h, t, 0, 240, 3, 120)),
+                        new TrenchCycle.Step(2400, (h, t, n) => Shots.First(h, t, 0, 300, 3, 120)),
+                        new TrenchCycle.Step(2800, (h, t, n) => Shots.First(h, t, 0, 0, 3, 120)),
+                        new TrenchCycle.Step(4800, (h, t, n) => Shots.First(h, t, 0, 240, 3, 120)),
+                        new TrenchCycle.Step(5200, (h, t, n) => Shots.First(h, t, 0, 300, 3, 120)),
+                        new TrenchCycle.Step(5600, (h, t, n) => Shots.First(h, t, 0, 0, 3, 120))
                     )
                 ),
                 TrenchBigLoot()
@@ -162,13 +162,13 @@ namespace wServer.logic
             .Init("OT Ink Bubble",
                 new State(
                     new TrenchCycle(0, 60000,
-                        new TrenchCycle.Step(1000, (h, t, n) => Trench.Fan(h, t, 0, 330, 3, 130)),
-                        new TrenchCycle.Step(2000, (h, t, n) => Trench.Fan(h, t, 0, 340, 3, 130)),
-                        new TrenchCycle.Step(3000, (h, t, n) => Trench.Fan(h, t, 0, 350, 3, 130)),
-                        new TrenchCycle.Step(4000, (h, t, n) => Trench.Fan(h, t, 0, 0, 3, 130)),
-                        new TrenchCycle.Step(5200, (h, t, n) => { Trench.Fan(h, t, 0, 0, 6, 60); if (h.Owner != null) h.Owner.LeaveWorld(h); })
+                        new TrenchCycle.Step(1000, (h, t, n) => Shots.First(h, t, 0, 330, 3, 130)),
+                        new TrenchCycle.Step(2000, (h, t, n) => Shots.First(h, t, 0, 340, 3, 130)),
+                        new TrenchCycle.Step(3000, (h, t, n) => Shots.First(h, t, 0, 350, 3, 130)),
+                        new TrenchCycle.Step(4000, (h, t, n) => Shots.First(h, t, 0, 0, 3, 130)),
+                        new TrenchCycle.Step(5200, (h, t, n) => { Shots.First(h, t, 0, 0, 6, 60); if (h.Owner != null) h.Owner.LeaveWorld(h); })
                     ),
-                    new LastGasp((h, t) => Trench.Fan(h, t, 0, 0, 6, 60), 0, null)
+                    new LastGasp((h, t) => Shots.First(h, t, 0, 0, 6, 60), 0, null)
                 )
             )
             .Init("OT Lost Pink Cnidarian", Cnidarian(), TrenchPotions())
@@ -178,8 +178,8 @@ namespace wServer.logic
             .Init("OT Pink Coral Turret",
                 new State(new TrenchCycle(0, 1400, new TrenchCycle.Step(0, (h, t, n) =>
                 {
-                    Trench.Fan(h, t, 0, 16 + 10 * n, 5, 72);
-                    Trench.Fan(h, t, 0, 28 + 10 * n, 5, 72);
+                    Shots.First(h, t, 0, 16 + 10 * n, 5, 72);
+                    Shots.First(h, t, 0, 28 + 10 * n, 5, 72);
                 }))),
                 TrenchBigLoot()
             )
@@ -190,7 +190,7 @@ namespace wServer.logic
                     for (int o = 0; o < 4; o++)
                     {
                         double a = (off + 90 * o) * Math.PI / 180;
-                        for (int d = 0; d < 4; d++) LibraryShots.Fire(h, 0, h.X + Math.Cos(a), h.Y + Math.Sin(a), off + 90 * d, t);
+                        for (int d = 0; d < 4; d++) Shots.At(h, t, 0, h.X + Math.Cos(a), h.Y + Math.Sin(a), off + 90 * d);
                     }
                 }))),
                 TrenchBigLoot()
@@ -198,8 +198,8 @@ namespace wServer.logic
             .Init("OT Yellow Coral Turret",
                 new State(new TrenchCycle(0, 1600, new TrenchCycle.Step(0, (h, t, n) =>
                 {
-                    Trench.Fan(h, t, 0, 15 * n, 5, 72);
-                    Trench.Fan(h, t, 1, 15 * n + 10, 5, 72);
+                    Shots.First(h, t, 0, 15 * n, 5, 72);
+                    Shots.First(h, t, 1, 15 * n + 10, 5, 72);
                 }))),
                 TrenchBigLoot()
             )
@@ -208,8 +208,8 @@ namespace wServer.logic
                 {
                     for (int q = 0; q < 4; q++)
                     {
-                        Trench.Fan(h, t, 0, 45 * n + 90 * q - 15, 3, 15);
-                        Trench.Fan(h, t, 1, 45 * n + 90 * q - 15, 3, 15);
+                        Shots.First(h, t, 0, 45 * n + 90 * q - 15, 3, 15);
+                        Shots.First(h, t, 1, 45 * n + 90 * q - 15, 3, 15);
                     }
                 }))),
                 TrenchBigLoot()
@@ -224,7 +224,7 @@ namespace wServer.logic
             .Init("OT Orange Sea Slurp", Slurp(7, new Shoot(7, 1, projectileIndex: 0, coolDown: 405)))
             .Init("OT Yellow Sea Slurp", Slurp(10,
                 new TrenchCycle(11, LogicTicker.ExaltTickMs, new TrenchCycle.Step(0, (h, t, n) => Trench.Aimed(h, t, 0, 1, 0, 11, 2.0))),
-                new TrenchCycle(23, 607, new TrenchCycle.Step(0, (h, t, n) => Trench.Fan(h, t, 1, 315 + 45 * n, 4, 90)))))
+                new TrenchCycle(23, 607, new TrenchCycle.Step(0, (h, t, n) => Shots.First(h, t, 1, 315 + 45 * n, 4, 90)))))
             .Init("OT Cyan Sea Slurp", Slurp(4, new Shoot(10, 1, projectileIndex: 0, coolDown: 606)))
             .Init("OT Lime Sea Slurp", Slurp(2))
             .Init("OT Pink Sea Slurp", Slurp(7, new PinkSlurpBlast()))
@@ -248,19 +248,19 @@ namespace wServer.logic
         {
             var vent = (h.Owner as realm.worlds.OceanTrench)?.NearestVent(h.X, h.Y);
             if (vent == null || h.GetNearestEntity(31, null) == null) return;
-            LibraryShots.Fire(h, 0, h.X, h.Y, Math.Atan2(vent.Y - h.Y, vent.X - h.X) * 180 / Math.PI, t);
+            Shots.Fan(h, t, 0, Shots.Angle(h, vent));
         }
 
         private static void AxeRing(Entity h, RealmTime t)
         {
-            Trench.Fan(h, t, 2, 300, 3, 60);
-            Trench.Fan(h, t, 2, 120, 3, 60);
+            Shots.First(h, t, 2, 300, 3, 60);
+            Shots.First(h, t, 2, 120, 3, 60);
         }
 
         private static void WaveRing(Entity h, RealmTime t)
         {
-            Trench.Fan(h, t, 1, 300, 3, 60);
-            Trench.Fan(h, t, 1, 120, 3, 60);
+            Shots.First(h, t, 1, 300, 3, 60);
+            Shots.First(h, t, 1, 120, 3, 60);
         }
 
         private static TrenchCycle.Step[] FishmancerBurst()
@@ -283,7 +283,7 @@ namespace wServer.logic
                     var p = h.GetNearestEntity(10, null);
                     if (p == null) return;
                     double away = Math.Atan2(h.Y - p.Y, h.X - p.X);
-                    LibraryShots.Fire(h, 0, h.X + 1.26 * Math.Cos(away), h.Y + 1.26 * Math.Sin(away), away * 180 / Math.PI, t);
+                    Shots.At(h, t, 0, h.X + 1.26 * Math.Cos(away), h.Y + 1.26 * Math.Sin(away), away * 180 / Math.PI);
                 }));
             return steps.ToArray();
         }
@@ -318,4 +318,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

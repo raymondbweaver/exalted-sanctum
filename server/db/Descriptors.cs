@@ -190,6 +190,7 @@ public static class StatNames
     {
         switch ((stat ?? "").Trim().ToUpperInvariant())
         {
+            case "XP": return 6;
             case "MAXHP": return 0;
             case "MAXMP": return 3;
             case "ATT": return 20;
@@ -440,6 +441,13 @@ public class ProjectileDesc
 
         MultiHit = elem.Element("MultiHit") != null;
         PassesCover = elem.Element("PassesCover") != null;
+        if ((n = elem.Element("ShotProfile")) != null)
+        {
+            Cover = (string)n.Attribute("cover") ?? "normal";
+            CoverOnly = new HashSet<string>(n.Elements("ObjectId").Select(o => o.Value));
+            IgnoresNoGround = (string)n.Attribute("ground") == "none";
+            if (n.Element("GroundId") != null) SeenOver = new HashSet<string>(n.Elements("GroundId").Select(o => o.Value));
+        }
         ArmorPiercing = elem.Element("ArmorPiercing") != null;
         Boomerang = elem.Element("Boomerang") != null;
 
@@ -523,6 +531,10 @@ public class ProjectileDesc
     public bool MultiHit { get; private set; }
     public bool ProtectFromSink { get; private set; }
     public bool PassesCover { get; private set; }
+    public string Cover { get; private set; }
+    public HashSet<string> CoverOnly { get; private set; }
+    public bool IgnoresNoGround { get; private set; }
+    public HashSet<string> SeenOver { get; private set; }
     public bool ArmorPiercing { get; private set; }
     public bool Boomerang { get; private set; }
 
@@ -600,6 +612,8 @@ public enum ActivateEffects
     CreatePet,
     UnlockPetSkin,
     Unlock,
+    ExpandSeasonalVault,
+    ExpandSeasonalPotion,
     AddDust,
     IncreaseDustCap,
     UnlockTitle,
@@ -1151,6 +1165,9 @@ public class Item
             Tier = -1;
         if ((n = elem.Element("ItemTier")) != null) { int itemTier; if (int.TryParse(n.Value, out itemTier)) ItemTier = itemTier; }
         Description = (n = elem.Element("Description")) != null ? n.Value : "";
+        SeasonEndSwap = (n = elem.Element("SwapOnSeasonEnd")) != null ? Convert.ToInt32(n.Value.Trim())
+            : elem.Element("SeasonalOnly") != null && (Description.Contains("destroyed at the end of the season") || Description.Contains("disappear once the season ends")) ? 0xffff : -1;
+        SeasonalOnly = elem.Element("SeasonalOnly") != null;
         foreach (var text in new[] { Description }.Concat(elem.Elements("ExtraTooltipData").Elements("EffectInfo").Select(e => (string)e.Attribute("description") ?? "")))
         {
             if (text.IndexOf(StarRule, StringComparison.Ordinal) < 0) continue;
@@ -1196,6 +1213,7 @@ public class Item
         MaxProjSpawnDist = (n = elem.Element("MaxProjSpawnDist")) != null ? float.Parse(n.Value, inv) : 0;
         Consumable = elem.Element("Consumable") != null;
         Potion = elem.Element("Potion") != null;
+        Sealed = elem.Element("Sealed") != null;
         AddsQuickslot = elem.Element("AddsQuickslot") != null;
         var quick = elem.Element("QuickslotAllowed");
         QuickSlotOnly = elem.Element("OnlyUsableFromQuickslot") != null;
@@ -1371,6 +1389,8 @@ public class Item
     public int Tier { get; private set; }
     public int ItemTier { get; private set; }
     public string Description { get; private set; }
+    public bool SeasonalOnly { get; private set; }
+    public int SeasonEndSwap { get; private set; }
     public int MinStars { get; private set; }
     public string MinStarsText { get; private set; }
     public float RateOfFire { get; private set; }
@@ -1387,6 +1407,7 @@ public class Item
     public bool Consumable { get; private set; }
     public bool AddsQuickslot { get; private set; }
     public bool Potion { get; private set; }
+    public bool Sealed { get; private set; }
     public int QuickslotMax { get; private set; }
     public bool ForbidUseOnMaxHP { get; private set; }
     public bool ForbidUseOnMaxMP { get; private set; }
@@ -1610,6 +1631,8 @@ public class ObjectDesc
             ExpMultiplier = null;
         if ((n = elem.Element("Exp")) != null)
             Exp = float.Parse(n.Value, System.Globalization.CultureInfo.InvariantCulture);
+        if ((n = elem.Element("BXP")) != null)
+            Bxp = float.Parse(n.Value, System.Globalization.CultureInfo.InvariantCulture);
     }
 
     public int MaxHitPoints { get; private set; }
@@ -1722,6 +1745,7 @@ public class ObjectDesc
     }
     public float? ExpMultiplier { get; private set; }
     public float? Exp { get; internal set; }
+    public float? Bxp { get; internal set; }
 }
 
 public class TileDesc
@@ -1813,4 +1837,4 @@ public class SkinDesc
     public bool NoSkinSelect { get; private set; }
 }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

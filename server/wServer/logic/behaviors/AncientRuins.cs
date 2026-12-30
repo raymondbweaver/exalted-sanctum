@@ -47,20 +47,7 @@ namespace wServer.logic.behaviors
         internal static void Blast(World world, Entity host, Position at, float radius, int damage, ConditionEffectIndex effect, int effectMs)
         {
             if (world == null) return;
-            world.BroadcastPacket(new AOEPacket
-            {
-                Position = at,
-                Radius = radius,
-                Damage = (ushort) damage,
-                Effects = effect,
-                EffectDuration = effectMs / 1000f,
-                OriginType = host.ObjectType
-            }, null);
-            world.FoesAOE(at, radius, p =>
-            {
-                if (damage > 0) p.Damage(damage, host as Character, false);
-                (p as Entity)?.ApplyConditionEffect(new ConditionEffect { Effect = effect, DurationMS = effectMs });
-            });
+            Fx.Blast(world, at, radius, damage, host, host.ObjectType, effect, effectMs, hurts: damage > 0);
         }
     }
 
@@ -72,9 +59,7 @@ namespace wServer.logic.behaviors
         {
             World w = host.Owner;
             if (w == null) return;
-            Entity burst = Entity.Resolve(host.Manager, "Ruins Cactus Burst");
-            burst.Move(host.X, host.Y);
-            w.EnterWorld(burst);
+            Bring.In(w, "Ruins Cactus Burst", host.X, host.Y);
             foreach (Enemy e in w.EnemiesCollision.HitTest(host.X, host.Y, Reach).OfType<Enemy>())
             {
                 if (e == host || e.ObjectType != host.ObjectType || !e.IsValid() || e.HP < e.MaxHP) continue;
@@ -280,8 +265,7 @@ namespace wServer.logic.behaviors
         {
             var run = state as Run;
             if (run == null) return;
-            run.Cool -= time.thisTickTimes;
-            if (run.Cool > 0) return;
+            if (!Cooldown.Elapse(ref run.Cool, time)) return;
             run.Cool += coolDown.Next(Random);
             if (host.GetNearestEntity(20, null) == null) return;
             var points = new List<Position>();
@@ -318,19 +302,7 @@ namespace wServer.logic.behaviors
 
         private static void Throw(Entity host, Position target, int flightMs)
         {
-            World w = host.Owner;
-            w.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Throw,
-                Color = new ARGB(0xffa61e1e),
-                TargetId = host.Id,
-                PosA = target,
-                PosB = new Position { X = host.X, Y = host.Y },
-                Duration = flightMs / 1000f,
-            }, null);
-            Entity lamp = host;
-            w.Timers.Add(new WorldTimer(flightMs, (world, t) =>
-                RuinsPulse.Blast(world, lamp, target, 2.5f, 40, ConditionEffectIndex.Exposed, 2000)));
+            Fx.Bomb(host, target, flightMs, 0xffa61e1e, 2.5f, 40, ConditionEffectIndex.Exposed, 2000);
         }
     }
 
@@ -360,12 +332,7 @@ namespace wServer.logic.behaviors
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
-            int cool = (int) state - time.thisTickTimes;
-            if (cool > 0)
-            {
-                state = cool;
-                return;
-            }
+            if (Cooldown.Waiting(ref state, time, out int cool)) return;
             Entity player = host.GetNearestEntity(range, null);
             if (player == null || host.HasConditionEffect(ConditionEffects.Stunned))
             {
@@ -373,18 +340,7 @@ namespace wServer.logic.behaviors
                 return;
             }
             var target = new Position { X = player.X, Y = player.Y };
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Throw,
-                Color = new ARGB(0xffb5884f),
-                TargetId = host.Id,
-                PosA = target,
-                PosB = new Position { X = host.X, Y = host.Y },
-                Duration = flightMs / 1000f,
-            }, null);
-            Entity thrower = host;
-            host.Owner.Timers.Add(new WorldTimer(flightMs, (world, t) =>
-                RuinsPulse.Blast(world, thrower, target, radius, damage, effect, effectMs)));
+            Fx.Bomb(host, target, flightMs, 0xffb5884f, radius, damage, effect, effectMs);
             state = cool + coolDown.Next(Random);
         }
     }
@@ -418,4 +374,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

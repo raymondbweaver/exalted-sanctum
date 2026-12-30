@@ -324,6 +324,45 @@ namespace wServer.realm.worlds
                         Set(ground, objects, x, y, cell);
                     }
 
+            OpenDoorways(layout, ground, objects);
+            WallUpDoorways(layout, ground, objects);
+            ListObjects(layout, ground, objects, summary);
+            foreach (Piece piece in layout.Route) summary.RouteSpots.Add(FloorSpot(piece, ground, objects));
+
+            Func<Piece, int[]> spotOf = p => new[]
+            {
+                p.X + (p.MirrorX ? p.W - 1 - p.Prefab.SpotX : p.Prefab.SpotX), p.Y + (p.MirrorY ? p.H - 1 - p.Prefab.SpotY : p.Prefab.SpotY)
+            };
+            int[] s = spotOf(layout.Spawn), b = spotOf(layout.Boss);
+            summary.SpawnX = s[0];
+            summary.SpawnY = s[1];
+            summary.BossX = b[0];
+            summary.BossY = b[1];
+            if (layout.Treasure != null)
+            {
+                int[] t = spotOf(layout.Treasure);
+                summary.HasTreasure = true;
+                summary.TreasureX = t[0];
+                summary.TreasureY = t[1];
+            }
+            PlaceGoldenRat(layout, ground, objects, random, summary);
+
+            var map = new JmMap(Width, Height);
+            for (int y = 0; y < Height; y++)
+                for (int x = 0; x < Width; x++)
+                {
+                    int index = map.Index(x, y);
+                    map.Ground[index] = ground[x, y];
+                    map.Object[index] = objects[x, y];
+                }
+            int spawnIndex = map.Index(s[0], s[1]);
+            map.Object[spawnIndex] = "Portal of Cowardice";
+            map.Region[spawnIndex] = "Spawn";
+            return map;
+        }
+
+        private static void OpenDoorways(Layout layout, string[,] ground, string[,] objects)
+        {
             foreach (Link link in layout.Links)
             {
                 Door da = link.A.Doors[link.DoorA], db = link.B.Doors[link.DoorB];
@@ -343,7 +382,10 @@ namespace wServer.realm.worlds
                     Set(ground, objects, t[0], t[1], cell);
                 }
             }
+        }
 
+        private static void WallUpDoorways(Layout layout, string[,] ground, string[,] objects)
+        {
             foreach (Piece piece in layout.Pieces)
                 for (int di = 0; di < piece.Doors.Length; di++)
                 {
@@ -372,7 +414,10 @@ namespace wServer.realm.worlds
                         objects[t[0], t[1]] = obj;
                     }
                 }
+        }
 
+        private static void ListObjects(Layout layout, string[,] ground, string[,] objects, Summary summary)
+        {
             foreach (Piece piece in layout.Pieces)
             {
                 int[] spot = FloorSpot(piece, ground, objects);
@@ -404,24 +449,10 @@ namespace wServer.realm.worlds
                 if (layout.Boss.MirrorY) ly = Mirror(ly, layout.Boss.H);
                 summary.Objects.Add(new Placed { Name = o.Substring(0, at), X = layout.Boss.X + lx, Y = layout.Boss.Y + ly });
             }
-            foreach (Piece piece in layout.Route) summary.RouteSpots.Add(FloorSpot(piece, ground, objects));
+        }
 
-            Func<Piece, int[]> spotOf = p => new[]
-            {
-                p.X + (p.MirrorX ? p.W - 1 - p.Prefab.SpotX : p.Prefab.SpotX), p.Y + (p.MirrorY ? p.H - 1 - p.Prefab.SpotY : p.Prefab.SpotY)
-            };
-            int[] s = spotOf(layout.Spawn), b = spotOf(layout.Boss);
-            summary.SpawnX = s[0];
-            summary.SpawnY = s[1];
-            summary.BossX = b[0];
-            summary.BossY = b[1];
-            if (layout.Treasure != null)
-            {
-                int[] t = spotOf(layout.Treasure);
-                summary.HasTreasure = true;
-                summary.TreasureX = t[0];
-                summary.TreasureY = t[1];
-            }
+        private static void PlaceGoldenRat(Layout layout, string[,] ground, string[,] objects, Random random, Summary summary)
+        {
             if (random.NextDouble() < GoldenRatChance)
             {
                 var rooms = layout.Pieces.FindAll(p => p.Prefab.Kind == "Room");
@@ -433,19 +464,6 @@ namespace wServer.realm.worlds
                     summary.GoldenRatY = g[1] + 0.5f;
                 }
             }
-
-            var map = new JmMap(Width, Height);
-            for (int y = 0; y < Height; y++)
-                for (int x = 0; x < Width; x++)
-                {
-                    int index = map.Index(x, y);
-                    map.Ground[index] = ground[x, y];
-                    map.Object[index] = objects[x, y];
-                }
-            int spawnIndex = map.Index(s[0], s[1]);
-            map.Object[spawnIndex] = "Portal of Cowardice";
-            map.Region[spawnIndex] = "Spawn";
-            return map;
         }
 
         private static float Mirror(float v, int size)
@@ -471,4 +489,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -67,8 +67,8 @@ namespace wServer.logic.behaviors
                 var h = e.Host;
                 if (h.Owner == null) return;
                 var room = h.Owner as IThessalRoom;
-                if (room == null) { Make(h, "Realm Portal", h.X, h.Y); return; }
-                Make(h, "Realm Portal", room.RoomMiddleX, room.RoomMiddleY);
+                if (room == null) { Bring.By(h, "Realm Portal", h.X, h.Y); return; }
+                Bring.By(h, "Realm Portal", room.RoomMiddleX, room.RoomMiddleY);
                 room.ThessalFell(h.X, h.Y);
             };
         }
@@ -101,14 +101,14 @@ namespace wServer.logic.behaviors
             f.StepMs += dt;
             if (f.InvFrom >= 0 && f.Ms >= f.InvFrom)
             {
-                ThessalFight.On(host, ConditionEffectIndex.Invulnerable, true);
+                Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
                 f.InvUntil = Math.Max(f.InvUntil, f.InvFrom + 2600);
                 f.InvFrom = -1;
             }
             if (f.InvUntil >= 0 && f.Ms >= f.InvUntil)
             {
                 f.InvUntil = -1;
-                ThessalFight.On(host, ConditionEffectIndex.Invulnerable, false);
+                Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
             }
             RunStep(host, f, time);
             Throws(host, f, dt);
@@ -125,16 +125,16 @@ namespace wServer.logic.behaviors
         {
             Go(f, p);
             f.InvFrom = -1;
-            LibraryShots.Flash(host, 0.2f, 10f, 0x888800);
-            ThessalFight.On(host, ConditionEffectIndex.StunImmune, false);
+            Fx.Flash(host, 0.2f, 10f, 0x888800);
+            Foe.Condition(host, ConditionEffectIndex.StunImmune, false);
             if (p == Phase.Third)
             {
-                ThessalFight.On(host, ConditionEffectIndex.Invulnerable, true);
+                Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
                 f.InvUntil = 8400;
             }
             else
             {
-                if (f.InvUntil >= 0) ThessalFight.On(host, ConditionEffectIndex.Invulnerable, false);
+                if (f.InvUntil >= 0) Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
                 f.InvUntil = -1;
             }
             Rules r = PhaseRules[(int) p];
@@ -149,7 +149,7 @@ namespace wServer.logic.behaviors
             f.StepMs = 0;
             f.Count = 0;
             f.Flag = false;
-            ThessalFight.On(host, ConditionEffectIndex.StunImmune, false);
+            Foe.Condition(host, ConditionEffectIndex.StunImmune, false);
             f.InvFrom = f.Ms + 200;
         }
 
@@ -189,15 +189,15 @@ namespace wServer.logic.behaviors
                     if (!f.Flag && f.StepMs >= last - 600)
                     {
                         f.Flag = true;
-                        LibraryShots.Flash(host, 0.5f, 2f, 0xAA00AA);
+                        Fx.Flash(host, 0.5f, 2f, 0xAA00AA);
                     }
                     while (f.Count < r.Volleys && f.StepMs >= VolleyAt(r, f.Count))
                     {
                         if (!stunned)
                         {
                             double a = f.Count % 2 == 0 ? 215 : 170;
-                            ThessalFight.Fan(host, time, SuperTrident, a + 20, 4, 90);
-                            ThessalFight.Fan(host, time, SuperTrident, a, 4, 90);
+                            Shots.First(host, time, SuperTrident, a + 20, 4, 90);
+                            Shots.First(host, time, SuperTrident, a, 4, 90);
                         }
                         f.Count++;
                     }
@@ -208,11 +208,11 @@ namespace wServer.logic.behaviors
                     if (!f.Flag && f.StepMs >= 200)
                     {
                         f.Flag = true;
-                        ThessalFight.On(host, ConditionEffectIndex.StunImmune, true);
+                        Foe.Condition(host, ConditionEffectIndex.StunImmune, true);
                     }
                     while (f.Count < r.Rings && f.StepMs >= f.Count * r.RingGap)
                     {
-                        if (!stunned) ThessalFight.Fan(host, time, Swirl, 235, r.PerRing, 360.0 / r.PerRing);
+                        if (!stunned) Shots.First(host, time, Swirl, 235, r.PerRing, 360.0 / r.PerRing);
                         f.Count++;
                     }
                     if (f.StepMs >= (r.Rings - 1) * r.RingGap + (f.Phase == Phase.First ? 810 : 1600))
@@ -225,11 +225,11 @@ namespace wServer.logic.behaviors
                     if (!f.Flag && f.StepMs >= 200)
                     {
                         f.Flag = true;
-                        ThessalFight.On(host, ConditionEffectIndex.StunImmune, true);
+                        Foe.Condition(host, ConditionEffectIndex.StunImmune, true);
                     }
                     while (f.Count < 3 && f.StepMs >= f.WallsFrom + 1400 * f.Count)
                     {
-                        if (!stunned) ThessalFight.Fan(host, time, YellowWall, 235, 30, 12);
+                        if (!stunned) Shots.First(host, time, YellowWall, 235, 30, 12);
                         f.Count++;
                     }
                     if (f.StepMs >= f.WallsFrom + 2800 + 810) StartTridents(host, f);
@@ -261,17 +261,10 @@ namespace wServer.logic.behaviors
         {
             var world = host.Owner;
             if (world == null) return;
-            world.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Throw, TargetId = host.Id, PosA = new Position { X = (float) x, Y = (float) y },
-                PosB = new Position { X = host.X, Y = host.Y }, Color = new ARGB(0xFFC600), Duration = 1.6f
-            }, null);
+            Fx.Throw(world, host, Fx.Spot(x, y), 1.6f, 0xFFC600);
             world.Timers.Add(new WorldTimer(1610, (w, t) =>
             {
-                Entity b = Entity.Resolve(w.Manager, name);
-                if (b == null) return;
-                b.Move((float) x, (float) y);
-                w.EnterWorld(b);
+                Bring.In(w, name, x, y);
             }));
         }
 
@@ -324,21 +317,12 @@ namespace wServer.logic.behaviors
                 if (b != null) { f.Beasts[i] = null; f.BeastWait[i] = RespawnMs; }
                 if (f.BeastsPlaced && (f.BeastWait[i] -= dt) > 0) continue;
                 float[] s = room.Beasts[i];
-                var made = Make(host, Beast, s[0], s[1]);
+                var made = Bring.By(host, Beast, s[0], s[1]);
                 if (made == null) continue;
                 owners.Add(made, host);
                 f.Beasts[i] = made;
             }
             f.BeastsPlaced = true;
-        }
-
-        private static Entity Make(Entity host, string name, float x, float y)
-        {
-            Entity e = Entity.Resolve(host.Manager, name);
-            if (e == null) return null;
-            e.Move(x, y);
-            host.Owner.EnterWorld(e);
-            return e;
         }
     }
 
@@ -370,7 +354,7 @@ namespace wServer.logic.behaviors
             var thessal = ArenaThessal.ThessalOf(host);
             if (thessal != null && thessal.Owner == null)
             {
-                ThessalFight.Fan(host, time, 2, 0, 8, 45);
+                Shots.First(host, time, 2, 0, 8, 45);
                 b.GoneAt = b.Ms + 200;
             }
         }
@@ -412,10 +396,10 @@ namespace wServer.logic.behaviors
             if (!f.Burst && f.Ms >= (big ? 800 : 400))
             {
                 f.Burst = true;
-                ThessalFight.Fan(host, time, 0, 0, 5, 72);
+                Shots.First(host, time, 0, 0, 5, 72);
             }
             if (f.Ms >= (big ? 1000 : 600)) host.Owner.LeaveWorld(host);
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

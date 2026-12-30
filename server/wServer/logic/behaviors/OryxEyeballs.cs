@@ -37,9 +37,7 @@ namespace wServer.logic.behaviors
             for (int i = 0; i < count; i++)
             {
                 double a = stepDeg * i * Math.PI / 180;
-                var e = Entity.Resolve(host.Manager, child);
-                e.Move(host.X + (float)(radius * Math.Cos(a)), host.Y + (float)(radius * Math.Sin(a)));
-                host.Owner.EnterWorld(e);
+                Bring.By(host, child, host.X + (float)(radius * Math.Cos(a)), host.Y + (float)(radius * Math.Sin(a)));
             }
         }
     }
@@ -220,4 +218,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -146,7 +146,7 @@ namespace wServer.logic
                 new State(new CourtyardCycle(30, 200, 0, At(0, r =>
                 {
                     foreach (double dx in new[] { -1.0, 0, 1.0 })
-                        LibraryShots.Fire(r.Host, 0, r.Host.X + dx, r.Host.Y, 270, r.Time, 2, 180);
+                        Shots.At(r.Host, r.Time, 0, r.Host.X + dx, r.Host.Y, 270, 2, 180);
                 }))))
             .Init("SpecPen Gretch Helper 3 Dirtbomb Spawner", new State(new GretchDirtbombSpawner()))
             .Init("SpecPen Gretch Dirtbomb Telegraph", new State(new SouthHazard(950, 1170, 0.75f, 100, ConditionEffectIndex.Slowed, 2400)));
@@ -182,4 +182,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

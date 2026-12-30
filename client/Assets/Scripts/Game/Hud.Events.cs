@@ -11,7 +11,7 @@ namespace ExaltedSanctum.Game
         private const float EventPitch = 44f;
         private const int EventsPerRow = 6;
         public const string NotHereText = "Not on this server";
-        public const string AccountLevelTitle = "Account Levels", CustomizeTitle = "Customize Character", CalendarTitle = "Events Calendar",
+        public const string CustomizeTitle = "Customize Character", CalendarTitle = "Events Calendar",
             LeaderboardsTitle = "Leaderboards", ClickToOpen = "Click to open!";
         private readonly List<EventButton> eventRow = new List<EventButton>(EventsPerRow + 1);
 
@@ -113,4 +113,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

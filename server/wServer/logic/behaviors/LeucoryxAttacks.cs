@@ -98,16 +98,6 @@ namespace wServer.logic.behaviors
             if (desc == null || host.Owner == null) return;
             ShotStart.FireOffset(host, desc, dx, dy, at => Fire(host, time, id, angle, at.X, at.Y));
         }
-
-        public static Entity Place(World w, string id, float x, float y)
-        {
-            ushort type;
-            if (w == null || !w.Manager.GameData.IdToObjectType.TryGetValue(id, out type)) return null;
-            var e = Entity.Resolve(w.Manager, type);
-            e.Move(x, y);
-            w.EnterWorld(e);
-            return e;
-        }
     }
 
     internal class LeucoryxWalls : Behavior, IShootsProjectiles
@@ -184,7 +174,7 @@ namespace wServer.logic.behaviors
                 for (int i = 0; i < 8; i++)
                 {
                     double a = (off + 45 * i) * Math.PI / 180;
-                    var e = LeucoryxShots.Place(host.Owner, ray, host.X, host.Y);
+                    var e = Bring.In(host.Owner, ray, host.X, host.Y);
                     if (e != null) SlideMark.Ends.Add(e, new SlideMark.End { X = host.X + (float)(r * Math.Cos(a)), Y = host.Y + (float)(r * Math.Sin(a)) });
                 }
                 if (s.Rings++ > 0) { s.Dir = -s.Dir; s.N = 0; }
@@ -237,15 +227,15 @@ namespace wServer.logic.behaviors
             foreach (var p in new[] { spot(size[0], 0), spot(size[0], 67.5), spot(size[0], -67.5), spot(size[1], 22.5), spot(size[1], -22.5) })
             {
                 var at = p;
-                w.BroadcastPacket(new ShowEffectPacket { EffectType = EffectType.Throw, TargetId = host.Id, PosB = new Position { X = host.X, Y = host.Y }, PosA = at, Color = new ARGB(0xFFC700C7), Duration = 1.4f }, null);
+                Fx.Throw(w, host, at, 1.4f, 0xFFC700C7);
                 w.Timers.Add(new WorldTimer(1420, (w2, t) => { if (w2.Players != null) SanctuaryBlast.Burst(w2, at, 3, damage, ConditionEffectIndex.Nothing, 0, null, host.ObjectType); }));
             }
             if (k % 3 != 0) return;
             foreach (var p in new[] { spot(15, 0), spot(13, 30), spot(13, -30), spot(6, 60), spot(6, -60) })
             {
                 var at = p;
-                w.BroadcastPacket(new ShowEffectPacket { EffectType = EffectType.Throw, TargetId = host.Id, PosB = new Position { X = host.X, Y = host.Y }, PosA = at, Color = new ARGB(0xFFFFFFFF), Duration = 1.4f }, null);
-                w.Timers.Add(new WorldTimer(1420, (w2, t) => { if (w2.Players != null) LeucoryxShots.Place(w2, orb, at.X, at.Y); }));
+                Fx.Throw(w, host, at, 1.4f, 0xFFFFFFFF);
+                w.Timers.Add(new WorldTimer(1420, (w2, t) => { if (w2.Players != null) Bring.In(w2, orb, at.X, at.Y); }));
             }
         }
     }
@@ -285,8 +275,7 @@ namespace wServer.logic.behaviors
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
-            int left = (int)state - time.thisTickTimes;
-            if (left > 0) { state = left; return; }
+            if (Cooldown.Waiting(ref state, time, out int left)) return;
             state = 10000 + Random.Next(5000);
             var idle = host.GetNearestEntities(25, orb).OfType<Enemy>().Where(o => o.CurrentState == null || !o.CurrentState.Name.StartsWith(calledState)).ToList();
             int n = Math.Min(idle.Count, 1 + Random.Next(2));
@@ -456,7 +445,7 @@ namespace wServer.logic.behaviors
     {
         public static void Strike(World w, float x, float y, Entity by, bool chaos)
         {
-            var mark = LeucoryxShots.Place(w, chaos ? "Leucoryx Chaos Beam Strike" : "Leucoryx Holy Beam Strike", x, y);
+            var mark = Bring.In(w, chaos ? "Leucoryx Chaos Beam Strike" : "Leucoryx Holy Beam Strike", x, y);
             if (mark == null) return;
             BirthEffects.Attach(mark, new ShowEffectPacket { EffectType = EffectType.CircleTelegraph, PosA = new Position { X = 1.4f, Y = 0.5f } });
             ushort origin = by.ObjectType;
@@ -520,4 +509,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

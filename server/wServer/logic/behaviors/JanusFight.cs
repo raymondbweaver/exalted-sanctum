@@ -43,7 +43,7 @@ namespace wServer.logic.behaviors
         {
             state = new Mind();
             host.StateStorage[Key] = Asleep;
-            LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
             BelladonnaFight.Picture(host, 2);
         }
 
@@ -71,7 +71,7 @@ namespace wServer.logic.behaviors
             m.Volley = 0;
             m.Ms = m.Was = -1;
             me.StateStorage[Key] = phase;
-            LibraryShots.Condition(me, ConditionEffectIndex.Invulnerable, phase != Hourglass);
+            Foe.Condition(me, ConditionEffectIndex.Invulnerable, phase != Hourglass);
             me.HpFloor = phase == Last ? 0 : (int) (LastAt * me.MaxHP);
             if (phase == Hourglass) ThessalFight.Say(me, Hour[Random.Next(Hour.Length)], 0);
             if (phase == Last) ThessalFight.Say(me, End[Random.Next(End.Length)], 0);
@@ -109,7 +109,7 @@ namespace wServer.logic.behaviors
             {
                 double x, y;
                 Edge(me, i, out x, out y);
-                var key = LibraryShots.Spawn(me, pre + (i % 2 == 0 ? "md LightKey" : "md DarkKey"), x, y);
+                var key = Bring.By(me, pre + (i % 2 == 0 ? "md LightKey" : "md DarkKey"), x, y);
                 m.Keys.Add(key);
                 m.Slot[key] = i;
             }
@@ -118,8 +118,8 @@ namespace wServer.logic.behaviors
         private static void Edge(Entity me, int i, out double x, out double y)
         {
             double a = 45 * i;
-            x = me.X + EdgeOut * Math.Sign(Math.Round(Cos(a), 3));
-            y = me.Y + EdgeOut * Math.Sign(Math.Round(Sin(a), 3));
+            x = me.X + EdgeOut * Math.Sign(Math.Round(Shots.Cos(a), 3));
+            y = me.Y + EdgeOut * Math.Sign(Math.Round(Shots.Sin(a), 3));
         }
 
         private static void Drop(Enemy me, Mind m)
@@ -138,8 +138,8 @@ namespace wServer.logic.behaviors
                 Edge(me, m.Slot[k], out x, out y);
                 Trench.Step(k, x, y, 8, time.thisTickTimes);
             }
-            if (m.Every(1200, 1000)) ThessalFight.Fan(me, time, 0, 18 * (m.Volley++ % 2), 10, 36);
-            if (m.Every(1000, 800)) foreach (var k in m.Keys) ThessalFight.Fan(k, time, 0, 0, 15, 24);
+            if (m.Every(1200, 1000)) Shots.First(me, time, 0, 18 * (m.Volley++ % 2), 10, 36);
+            if (m.Every(1000, 800)) foreach (var k in m.Keys) Shots.First(k, time, 0, 0, 15, 24);
             if (m.Ms >= StarMs) Enter(me, m, Pull);
         }
 
@@ -151,11 +151,11 @@ namespace wServer.logic.behaviors
             foreach (var k in m.Keys)
             {
                 double a = 45 * m.Slot[k];
-                Trench.Step(k, me.X + PullOut * Cos(a), me.Y + PullOut * Sin(a), 8, time.thisTickTimes);
+                Trench.Step(k, me.X + PullOut * Shots.Cos(a), me.Y + PullOut * Shots.Sin(a), 8, time.thisTickTimes);
             }
             if (m.Every(1000, 1500))
                 foreach (var k in m.Keys)
-                    for (int i = 0; i < 15; i++) LibraryShots.Fire(k, 0, k.X, k.Y, Random.NextDouble() * 360, time);
+                    for (int i = 0; i < 15; i++) Shots.Fan(k, time, 0, Random.NextDouble() * 360);
             if (m.Ms >= PullMs) Enter(me, m, Star);
         }
 
@@ -183,29 +183,26 @@ namespace wServer.logic.behaviors
             for (int v = 0; v < 3; v++)
                 if (at(WarnMs + 350 * v))
                     for (int side = 0; side < 2; side++)
-                        LibraryShots.Fire(me, 1, me.X, me.Y, (standing ? 90 : 0) + 180 * side + (v % 2 == 0 ? 0 : 3.5), time, 11, 7);
+                        Shots.Fan(me, time, 1, (standing ? 90 : 0) + 180 * side + (v % 2 == 0 ? 0 : 3.5), 11, 7);
         }
 
         private static void Final(Enemy me, Mind m, RealmTime time)
         {
-            if (m.At(GuardMs)) LibraryShots.Condition(me, ConditionEffectIndex.Invulnerable, false);
+            if (m.At(GuardMs)) Foe.Condition(me, ConditionEffectIndex.Invulnerable, false);
             if (m.Every(500, 500))
             {
                 double first = m.Volley++ % 2 == 0 ? 90 : 0;
-                for (int side = 0; side < 2; side++) LibraryShots.Fire(me, 0, me.X, me.Y, first + 180 * side, time, 5, 10);
+                for (int side = 0; side < 2; side++) Shots.Fan(me, time, 0, first + 180 * side, 5, 10);
             }
             m.Turn += 45.0 * time.thisTickTimes / 1000;
             bool ring = m.Every(2000, 1500);
             foreach (var k in m.Keys)
             {
                 double a = 45 * m.Slot[k] + m.Turn;
-                Trench.Step(k, me.X + OrbitOut * Cos(a), me.Y + OrbitOut * Sin(a), 10, time.thisTickTimes);
-                if (ring) ThessalFight.Fan(k, time, 1, 0, 15, 24);
+                Trench.Step(k, me.X + OrbitOut * Shots.Cos(a), me.Y + OrbitOut * Shots.Sin(a), 10, time.thisTickTimes);
+                if (ring) Shots.First(k, time, 1, 0, 15, 24);
             }
         }
-
-        private static double Cos(double degrees) { return Math.Cos(degrees * Math.PI / 180); }
-        private static double Sin(double degrees) { return Math.Sin(degrees * Math.PI / 180); }
 
         internal static void Fell(Entity host)
         {
@@ -227,4 +224,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

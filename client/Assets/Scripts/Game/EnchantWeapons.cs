@@ -9,6 +9,8 @@ namespace ExaltedSanctum.Game
     {
         private static readonly Dictionary<string, ObjectInfo> made = new Dictionary<string, ObjectInfo>();
 
+        internal static void DropPlugins() { made.Clear(); }
+
         public static ObjectInfo For(GameData data, ObjectInfo weapon, ItemDataInfo d, out string key)
         {
             key = "";
@@ -65,4 +67,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

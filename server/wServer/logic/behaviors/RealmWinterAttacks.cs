@@ -53,18 +53,8 @@ namespace wServer.logic.behaviors
         {
             double a = Random.NextDouble() * 2 * Math.PI, d = near + Random.NextDouble() * (far - near);
             var at = new Position { X = host.X + (float)(d * Math.Cos(a)), Y = host.Y + (float)(d * Math.Sin(a)) };
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.BeachBall,
-                TargetId = host.Id, PosA = at, PosB = new Position { X = host.X, Y = host.Y },
-                Color = new ARGB((uint)thrown), Duration = flightMs / 1000f
-            }, null);
-            host.Owner.Timers.Add(new WorldTimer(flightMs, (w, t) =>
-            {
-                if (w == null || w.Players == null) return;
-                SanctuaryBlast.Burst(w, at, radius, damage, ConditionEffectIndex.Nothing, 0, host, 0, Tuple.Create(colour, false));
-            }));
+            Fx.Bomb(host, at, flightMs, 0, radius, damage, colour: colour, picture: (uint)thrown);
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

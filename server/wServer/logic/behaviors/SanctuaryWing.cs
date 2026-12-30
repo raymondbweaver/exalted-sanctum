@@ -31,8 +31,7 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             if (!(state is int)) return;
-            int left = (int)state - time.thisTickTimes;
-            if (left > 0) { state = left; return; }
+            if (Cooldown.Waiting(ref state, time, out int left)) return;
             state = null;
             var w = host.Owner;
             if (w == null) return;
@@ -184,8 +183,7 @@ namespace wServer.logic.behaviors
         {
             var s = state as S;
             if (s == null || host.Owner == null) return;
-            s.Cool -= time.thisTickTimes;
-            if (s.Cool > 0) return;
+            if (!Cooldown.Elapse(ref s.Cool, time)) return;
             s.Cool += coolDown;
             foreach (double c in centres)
                 foreach (double side in new[] { 1, -1 })
@@ -397,4 +395,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

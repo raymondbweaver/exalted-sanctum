@@ -47,9 +47,7 @@ namespace wServer.logic
                 ushort kind = child;
                 w.Timers.Add(new WorldTimer(flightMs, (world, t) =>
                 {
-                    Entity e = Entity.Resolve(world.Manager, kind);
-                    e.Move(at.X, at.Y);
-                    world.EnterWorld(e);
+                    Bring.In(world, kind, at.X, at.Y);
                 }));
             }
 
@@ -77,9 +75,7 @@ namespace wServer.logic
             {
                 if (host.Owner == null) return;
                 double a = Random.NextDouble() * 2 * Math.PI, r = minR + Random.NextDouble() * (maxR - minR);
-                Entity e = Entity.Resolve(host.Manager, child);
-                e.Move((float) (host.X + r * Math.Cos(a)), (float) (host.Y + r * Math.Sin(a)));
-                host.Owner.EnterWorld(e);
+                Bring.By(host, child, host.X + r * Math.Cos(a), host.Y + r * Math.Sin(a));
             }
 
             protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
@@ -733,4 +729,4 @@ namespace wServer.logic
             ;
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

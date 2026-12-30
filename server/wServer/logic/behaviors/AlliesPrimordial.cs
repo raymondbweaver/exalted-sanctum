@@ -23,8 +23,7 @@ namespace wServer.logic.behaviors
             var t = state as Spores;
             if (t == null)
                 state = t = new Spores { First = creep.Master.Summons.Any(s => s.ObjectDesc?.ObjectId == "Healing Shroom Shiny") ? 3 : 0 };
-            t.Next -= time.thisTickTimes;
-            if (t.Next > 0) return;
+            if (!Cooldown.Elapse(ref t.Next, time)) return;
             t.Next += Wait(CoolMS);
             float turn = t.Done++ * TurnDegrees;
             for (int i = 0; i < 3; i++)
@@ -110,4 +109,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

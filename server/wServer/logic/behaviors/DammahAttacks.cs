@@ -287,8 +287,7 @@ namespace wServer.logic.behaviors
         {
             var s = state as S;
             if (s == null) return;
-            s.Left -= time.thisTickTimes;
-            if (s.Left > 0) return;
+            if (!Cooldown.Elapse(ref s.Left, time)) return;
             var skip = s.Open = RowGaps(half, s.Open);
             s.Left += Gaps[s.Row++ % Gaps.Length];
             for (int dx = half; dx >= -half; dx--)
@@ -336,8 +335,7 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             if (!(state is int)) return;
-            int left = (int)state - time.thisTickTimes;
-            if (left > 0) { state = left; return; }
+            if (Cooldown.Waiting(ref state, time, out int left)) return;
             state = periodMs > 0 ? (object)(left + periodMs) : null;
             for (int i = 0; i + 1 < offsets.Length; i += 2)
                 Spawn(host.Owner, name, (float)(host.X + offsets[i]), (float)(host.Y + offsets[i + 1]));
@@ -421,8 +419,7 @@ namespace wServer.logic.behaviors
         {
             var s = state as S;
             if (s == null || host.Owner == null) return;
-            s.Left -= time.thisTickTimes;
-            if (s.Left > 0) return;
+            if (!Cooldown.Elapse(ref s.Left, time)) return;
             s.Left += periodMs;
             double ang = (startDeg + stepDeg * s.N) * Math.PI / 180;
             string name = s.N++ % 2 == 0 ? a : b;
@@ -438,11 +435,7 @@ namespace wServer.logic.behaviors
             var w = host.Owner as OryxSanctuary;
             if (w == null) return;
             string who = w.Wing == "south" ? "archbishop" : w.Wing == "north" ? "chancellor" : w.Wing == "east" ? "treasurer" : "chief";
-            w.BroadcastPacket(new TextPacket
-            {
-                Name = "#" + (host.ObjectDesc.DisplayId ?? host.ObjectDesc.ObjectId), ObjectId = host.Id, Stars = -1, BubbleTime = 5, Recipient = "",
-                Text = "So the " + who + " has fallen... No matter. He will return. YOU will not.", CleanText = ""
-            }, null);
+            Fx.Say(host, "So the " + who + " has fallen... No matter. He will return. YOU will not.");
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
@@ -490,4 +483,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

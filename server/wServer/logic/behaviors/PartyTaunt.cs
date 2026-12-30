@@ -17,11 +17,7 @@ namespace wServer.logic.behaviors
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            var packet = new TextPacket
-            {
-                Name = "#" + (host.ObjectDesc.DisplayId ?? host.ObjectDesc.ObjectId), ObjectId = host.Id, Stars = -1, BubbleTime = 5,
-                Recipient = "", Text = host.Owner.Players.Count > 1 ? party : alone, CleanText = ""
-            };
+            var packet = Fx.Line(host, host.Owner.Players.Count > 1 ? party : alone);
             foreach (Player p in host.Owner.PlayersCollision.HitTest(host.X, host.Y, 15).OfType<Player>())
                 if (host.Dist(p) < 15)
                     p.Client.SendPacket(packet);
@@ -30,4 +26,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

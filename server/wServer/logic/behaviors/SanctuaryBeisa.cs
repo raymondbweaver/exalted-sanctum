@@ -237,29 +237,18 @@ namespace wServer.logic.behaviors
             bool big = bigToo && host.Owner.Enemies.Values.Any(e => e.ObjectDesc != null && e.ObjectDesc.ObjectId == "O3B Big Buff Banner");
             if (big)
             {
-                if (s.Next <= 0) { Send(host, 0xff0000, 2.0, 2); s.Next = 200; }
+                if (s.Next <= 0) { Fx.Flash(host, 2.0, 2, 0xffff0000); s.Next = 200; }
             }
             else if (berserk)
             {
-                if (s.Next <= 0) { Send(host, 0xff0000, 0.5, 2); s.Next = 1000; }
+                if (s.Next <= 0) { Fx.Flash(host, 0.5, 2, 0xffff0000); s.Next = 1000; }
             }
             else if (s.Berserk)
             {
-                Send(host, 0x0000a0, 0.25, 4);
+                Fx.Flash(host, 0.25, 4, 0xff0000a0);
                 s.Next = 0;
             }
             s.Berserk = berserk;
-        }
-
-        public static void Send(Entity host, uint color, double period, int repeats)
-        {
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Flashing,
-                PosA = new Position { X = (float)period, Y = repeats },
-                TargetId = host.Id,
-                Color = new ARGB(0xff000000 | color)
-            }, null);
         }
     }
 
@@ -288,7 +277,7 @@ namespace wServer.logic.behaviors
             int left = (int)state - time.thisTickTimes;
             state = left;
             if (left > 0 || left + time.thisTickTimes <= 0) return;
-            BeisaBannerFlash.Send(host, color, period, repeats);
+            Fx.Flash(host, period, repeats, 0xff000000 | color);
         }
     }
 
@@ -367,9 +356,7 @@ namespace wServer.logic.behaviors
                 host.Owner.Timers.Add(new WorldTimer(ms, (w, t) =>
                 {
                     if (w.Players == null) return;
-                    var e = Entity.Resolve(w.Manager, child);
-                    e.Move(spot.X, spot.Y);
-                    w.EnterWorld(e);
+                    Bring.In(w, child, spot.X, spot.Y);
                 }));
             }
         }
@@ -557,4 +544,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -22,24 +22,24 @@ namespace wServer.logic.behaviors
 
         public void Fire(int id, double off = 0, int count = 1, double gap = 0)
         {
-            LibraryShots.Fire(Host, id, Host.X, Host.Y, Aim + off, Time, count, gap);
+            Shots.Fan(Host, Time, id, Aim + off, count, gap);
         }
 
         public void FireAt(int id, double angle, int count = 1, double gap = 0)
         {
-            LibraryShots.Fire(Host, id, Host.X, Host.Y, angle, Time, count, gap);
+            Shots.Fan(Host, Time, id, angle, count, gap);
         }
 
         public void FireFrom(int id, double along, double across, double off = 0)
         {
             double a = Aim * Math.PI / 180;
             double x = Host.X + Math.Cos(a) * along - Math.Sin(a) * across, y = Host.Y + Math.Sin(a) * along + Math.Cos(a) * across;
-            LibraryShots.Fire(Host, id, x, y, Aim + off, Time);
+            Shots.At(Host, Time, id, x, y, Aim + off);
         }
 
         public void Flash(float period, float cycles, uint colour)
         {
-            LibraryShots.Flash(Host, period, cycles, colour);
+            Fx.Flash(Host, period, cycles, colour);
         }
 
         public void Condition(ConditionEffectIndex effect, int ms)
@@ -49,11 +49,7 @@ namespace wServer.logic.behaviors
 
         public void Throw(int objectType, double fromX, double fromY, float seconds)
         {
-            Host.Owner?.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = (EffectType) 16, TargetId = Host.Id, PosA = new Position { X = Host.X, Y = Host.Y },
-                PosB = new Position { X = (float) fromX, Y = (float) fromY }, Color = new ARGB((uint) objectType), Duration = seconds
-            }, null);
+            Fx.ThrowObject(Host, Fx.Spot(Host.X, Host.Y), seconds, (uint) objectType, Fx.Spot(fromX, fromY));
         }
 
         private enum Feet { Still, Chase, Away, Line, Circle }
@@ -181,7 +177,7 @@ namespace wServer.logic.behaviors
                 r.Tick = 0;
                 r.Loops++;
             }
-            if (player != null) r.Aim = Math.Atan2(player.Y - host.Y, player.X - host.X) * 180 / Math.PI;
+            if (player != null) r.Aim = Shots.Angle(host, player);
             r.Time = time;
             r.Player = player;
             int last = 0;
@@ -248,15 +244,9 @@ namespace wServer.logic.transitions
             this.fromEntryMs = fromEntryMs;
         }
 
-        private static double Share(Entity host)
-        {
-            var e = host as realm.entities.Enemy;
-            return e == null || e.MaxHP <= 0 ? 1 : (double) e.HP / e.MaxHP;
-        }
-
         protected internal override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            state = new Mark { Armed = fromEntryMs > 0 || Share(host) >= mark };
+            state = new Mark { Armed = fromEntryMs > 0 || behaviors.Foe.Share(host) >= mark };
         }
 
         protected override bool TickCore(Entity host, RealmTime time, ref object state)
@@ -264,7 +254,7 @@ namespace wServer.logic.transitions
             var m = state as Mark;
             if (m == null) return false;
             m.Ms += time.thisTickTimes;
-            return m.Armed && m.Ms > fromEntryMs && Share(host) < mark;
+            return m.Armed && m.Ms > fromEntryMs && behaviors.Foe.Share(host) < mark;
         }
     }
 
@@ -308,4 +298,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

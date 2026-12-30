@@ -57,20 +57,11 @@ namespace wServer.logic.behaviors
         {
             var w = host.Owner;
             if (w == null) return;
-            var packet = new TextPacket
-            {
-                Name = "#" + (host.ObjectDesc.DisplayId ?? host.ObjectDesc.ObjectId),
-                ObjectId = host.Id,
-                Stars = -1,
-                BubbleTime = Bubble,
-                Recipient = "",
-                Text = text,
-                CleanText = ""
-            };
+            var packet = Fx.Line(host, text, Bubble);
             float r = w.SightRadius;
             foreach (var p in w.Players.Values)
                 if (p.Client != null && p.DistSqr(host) <= r * r) p.Client.SendPacket(packet);
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

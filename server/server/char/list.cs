@@ -124,6 +124,7 @@ namespace server.@char
                     NextCharId = 2,
                     MaxNumChars = 1,
                     Account = acc,
+                    RunningSeason = SeasonClock.Current(db)?.Name,
                     Servers = acc == null ? new List<ServerItem>() : GetServerList(acc.Admin)
                 };
 
@@ -147,4 +148,4 @@ namespace server.@char
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

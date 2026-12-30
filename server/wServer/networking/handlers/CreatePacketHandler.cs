@@ -42,6 +42,7 @@ namespace wServer.networking.handlers
                 client.Character = made.Character;
                 client.Preload = made.Preload;
                 log.InfoFormat("Character created: {0} class {1}{2}", client.Describe(), ClassName(client, packet.ObjectType), packet.Upgrades ? " with Upgrades (claimed " + acc.AccountLevel + "): " + made.Character._Equipment : "");
+                if (made.Character.Season != 0) log.InfoFormat("Seasonal character of season {0}: {1}", made.Character.Season, client.Describe());
                 client.EnterWorldThenReady(client.EntryWorld());
             });
         }
@@ -60,6 +61,10 @@ namespace wServer.networking.handlers
                     return Created.Refused("You do not own this skin.", "create refused: skin 0x" + packet.SkinType.ToString("x4") + " not owned for class 0x" + packet.ObjectType.ToString("x4"));
                 skin = packet.SkinType;
             }
+            int season = packet.Seasonal ? SeasonEnd.RunningId(db, acc.AccountId) : 0;
+            if (packet.Seasonal && season == 0) return Created.Refused("There is no season running.", "create refused: seasonal, but no season runs");
+            if (season != 0 && acc.StoredSeason != 0 && acc.StoredSeason != season)
+                return Created.Refused("The season has changed. Please try again.", "create refused: seasonal of " + season + " while the account holds " + acc.StoredSeason);
             int nextCharId = db.GetNextCharID(acc);
             if (!db.ReserveCharacter(acc, nextCharId)) return Created.Refused("Account in use.", "create refused: another server holds the account");
             if (!client.MarkCharacterReserved())
@@ -101,8 +106,8 @@ namespace wServer.networking.handlers
                 cmd.Parameters.Clear();
 
                 cmd.CommandText =
-                    @"INSERT INTO characters(accId, charId, charType, level, exp, fame, items, itemDatas, hp, mp, stats, dead, skin, activePet)
-VALUES(@accId, @charId, @charType, 1, 0, 0, @items, @itemDatas, 100, 100, @stats, FALSE, @skin,
+                    @"INSERT INTO characters(accId, charId, charType, level, exp, fame, items, itemDatas, hp, mp, stats, dead, skin, season, activePet)
+VALUES(@accId, @charId, @charType, 1, 0, 0, @items, @itemDatas, 100, 100, @stats, FALSE, @skin, @season,
 IFNULL((SELECT p.id FROM pets p JOIN accounts a ON a.favoritePet = p.id WHERE a.id = @accId AND p.accId = @accId), 0));";
                 cmd.Parameters.AddWithValue("@accId", acc.AccountId);
                 cmd.Parameters.AddWithValue("@charId", nextCharId);
@@ -111,15 +116,20 @@ IFNULL((SELECT p.id FROM pets p JOIN accounts a ON a.favoritePet = p.id WHERE a.
                 cmd.Parameters.AddWithValue("@itemDatas", chr._EquipData);
                 cmd.Parameters.AddWithValue("@stats", Utils.GetCommaSepString(stats));
                 cmd.Parameters.AddWithValue("@skin", skin);
+                cmd.Parameters.AddWithValue("@season", season);
                 if (cmd.ExecuteNonQuery() <= 0)
                 {
                     tx.Rollback();
                     return Created.Refused("Failed to create character.", "create failed: character insert wrote no row");
                 }
+                if (season != 0) db.OpenSeasonStorage(tx, acc.AccountId, season);
                 tx.Commit();
             }
+            chr.Season = acc.CharacterSeason = season;
+            if (season != 0) acc.StoredSeason = season;
+            client.ReadSeasonVault(db);
             return new Created { Character = chr, Preload = PlayerPreload.Read(db, acc, packet.ObjectType, data.ForgeSettings, chr.CharacterId) };
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

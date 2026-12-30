@@ -75,8 +75,7 @@ namespace wServer.logic.behaviors
         {
             var s = state as S;
             if (s == null || (volleys > 0 && s.Done >= volleys)) return;
-            s.Wait -= time.thisTickTimes;
-            if (s.Wait > 0) return;
+            if (!Cooldown.Elapse(ref s.Wait, time)) return;
             s.Wait += periodMs;
             if (s.Wait <= 0) s.Wait = periodMs;
             Entity player = host.GetNearestEntity(range, null);
@@ -157,8 +156,7 @@ namespace wServer.logic.behaviors
         {
             var s = state as S;
             if (s == null || s.Round >= rounds) return;
-            s.Wait -= time.thisTickTimes;
-            if (s.Wait > 0) return;
+            if (!Cooldown.Elapse(ref s.Wait, time)) return;
             if (s.Second == 0)
             {
                 double t;
@@ -200,8 +198,7 @@ namespace wServer.logic.behaviors
                     s.Lead = -1;
                 }
             }
-            s.Wait -= time.thisTickTimes;
-            if (s.Wait > 0) return;
+            if (!Cooldown.Elapse(ref s.Wait, time)) return;
             if (s.Gap)
             {
                 s.Gap = false;
@@ -267,8 +264,7 @@ namespace wServer.logic.behaviors
         {
             var s = state as S;
             if (s == null || s.Done >= waves || host.Owner == null) return;
-            s.Wait -= time.thisTickTimes;
-            if (s.Wait > 0) return;
+            if (!Cooldown.Elapse(ref s.Wait, time)) return;
             s.Wait += 2630;
             bool b = s.Done++ % 2 == 1;
             var at = new List<double[]>
@@ -280,9 +276,7 @@ namespace wServer.logic.behaviors
             foreach (double[] p in at)
             {
                 double a = p[1] * Math.PI / 180;
-                Entity e = Entity.Resolve(host.Manager, explosion);
-                e.Move(host.X + (float)(Math.Cos(a) * p[0]), host.Y + (float)(Math.Sin(a) * p[0]));
-                host.Owner.EnterWorld(e);
+                Bring.By(host, explosion, host.X + (float)(Math.Cos(a) * p[0]), host.Y + (float)(Math.Sin(a) * p[0]));
             }
         }
     }
@@ -363,9 +357,7 @@ namespace wServer.logic.behaviors
         {
             if (host.Owner == null) return;
             double a = MonolithFire.Rand.NextDouble() * Math.PI * 2;
-            Entity e = Entity.Resolve(host.Manager, kind);
-            e.Move(host.X + (float)(Math.Cos(a) * radius), host.Y + (float)(Math.Sin(a) * radius));
-            host.Owner.EnterWorld(e);
+            Bring.By(host, kind, host.X + (float)(Math.Cos(a) * radius), host.Y + (float)(Math.Sin(a) * radius));
         }
     }
 
@@ -404,4 +396,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -49,7 +49,7 @@ namespace wServer.logic.behaviors
             if (look.Woke < plainMs) return;
             look.Woke = -1;
             host.SetPresentationStyle("", time);
-            if (times > 0) LibraryShots.Flash(host, period, times, argb);
+            if (times > 0) Fx.Flash(host, period, times, argb);
         }
     }
 
@@ -77,7 +77,7 @@ namespace wServer.logic.behaviors
             double radius = o.OnPlayer ? 4 : 5;
             if (double.IsNaN(o.Angle)) o.Angle = Math.Atan2(host.Y - centre.Y, host.X - centre.X);
             o.Angle += o.DegPerSec * Math.PI / 180 * time.thisTickTimes / 1000.0;
-            LodFight.Toward(host, centre.X + (float)(Math.Cos(o.Angle) * radius), centre.Y + (float)(Math.Sin(o.Angle) * radius),
+            Steps.By(host, centre.X + (float)(Math.Cos(o.Angle) * radius), centre.Y + (float)(Math.Sin(o.Angle) * radius),
                 4.0 * time.thisTickTimes / 1000.0);
         }
     }
@@ -162,4 +162,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

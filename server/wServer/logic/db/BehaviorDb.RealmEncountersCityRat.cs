@@ -24,7 +24,7 @@ namespace wServer.logic
         private static double CityRatAim(Entity host, double range = 20, double fallback = 0)
         {
             var p = host.GetNearestEntity(range, null);
-            return p == null ? fallback : Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
+            return p == null ? fallback : Shots.Angle(host, p);
         }
 
         private static void CityRatFan(Entity host, RealmTime time, int id, int count, double gap, double centre)
@@ -249,7 +249,7 @@ namespace wServer.logic
             private static double Aim(Entity host, S s)
             {
                 var t = s.Target != null && s.Target.Owner == host.Owner ? s.Target : host.GetNearestEntity(15, null);
-                return t == null ? 0 : Math.Atan2(t.Y - host.Y, t.X - host.X) * 180 / Math.PI;
+                return t == null ? 0 : Shots.Angle(host, t);
             }
 
             protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -722,4 +722,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -30,6 +30,8 @@ namespace wServer.networking.handlers
             return Version.TryParse(own, out parsed) ? own : null;
         }
 
+        private const int ContentFailure = 20;
+
         internal static bool RecentEnough(string have, string needed)
         {
             if (needed == null) return true;
@@ -56,6 +58,13 @@ namespace wServer.networking.handlers
                 SendFailure(client, UpdateText(needed, packet.ReleaseVersion), 4);
                 client.Disconnect("Hello rejected: client v" + (string.IsNullOrEmpty(packet.ReleaseVersion) ? "?" : packet.ReleaseVersion) + " protocol '" + packet.BuildVersion +
                     "', server wants v" + needed + " protocol '" + Client.Version + "'");
+                return;
+            }
+            string content = client.Manager.GameData.Plugins.Client.Revision;
+            if (content.Length > 0 && packet.ContentRevision != content)
+            {
+                SendFailure(client, "This server has new content. Close the game and start it again to get it.", ContentFailure);
+                client.Disconnect("Hello rejected: content '" + (packet.ContentRevision.Length > 16 ? packet.ContentRevision.Substring(0, 16) : packet.ContentRevision) + "', server has '" + content.Substring(0, 16) + "'");
                 return;
             }
             bool legacy = string.IsNullOrEmpty(packet.Secret) && Program.Settings.GetValue<bool>("allowLegacyWorldLogin", "false");
@@ -142,7 +151,9 @@ namespace wServer.networking.handlers
             {
                 int? timeout = null;
                 int? held = db.CheckAccountInUse(acc, ref timeout) ? timeout ?? -1 : (int?)null;
-                return Tuple.Create(held, held == null ? db.GetAccount(acc.AccountId) : null);
+                var fresh = held == null ? db.GetAccount(acc.AccountId) : null;
+                if (fresh != null && fresh.StoredSeason != 0 && (client.SeasonEnded = SeasonEnd.Settle(db, client.Manager, fresh)) != null) fresh = db.GetAccount(acc.AccountId);
+                return Tuple.Create(held, fresh);
             }, (read, error) =>
             {
                 if (error != null)
@@ -340,4 +351,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

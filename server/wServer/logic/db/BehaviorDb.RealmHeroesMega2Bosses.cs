@@ -149,9 +149,7 @@ namespace wServer.logic
                 }
                 s.Angle = Math.Atan2(player.Y - host.Y, player.X - host.X);
                 Fire(host, time, warnId, 1, 0, s.Angle);
-                Entity mark = Entity.Resolve(host.Manager, target);
-                mark.Move((float) (host.X + 4 * Math.Cos(s.Angle)), (float) (host.Y + 4 * Math.Sin(s.Angle)));
-                host.Owner.EnterWorld(mark);
+                Bring.By(host, target, host.X + 4 * Math.Cos(s.Angle), host.Y + 4 * Math.Sin(s.Angle));
                 s.Since = 0;
                 s.Cool += period;
             }
@@ -251,9 +249,7 @@ namespace wServer.logic
 
             private static void Place(World world, ushort kind, Position at)
             {
-                Entity e = Entity.Resolve(world.Manager, kind);
-                e.Move(at.X, at.Y);
-                world.EnterWorld(e);
+                Bring.In(world, kind, at.X, at.Y);
             }
 
             protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -326,9 +322,7 @@ namespace wServer.logic
                 for (int i = 0; i < angles.Length; i++)
                 {
                     double a = angles[i] * Math.PI / 180;
-                    Entity e = Entity.Resolve(host.Manager, kinds[Math.Min(i, kinds.Length - 1)]);
-                    e.Move((float) (host.X + r * Math.Cos(a)), (float) (host.Y + r * Math.Sin(a)));
-                    host.Owner.EnterWorld(e);
+                    Bring.By(host, kinds[Math.Min(i, kinds.Length - 1)], host.X + r * Math.Cos(a), host.Y + r * Math.Sin(a));
                 }
             }
 
@@ -370,9 +364,7 @@ namespace wServer.logic
                 int live = 0;
                 foreach (Entity e in host.GetNearestEntities(radius, kind)) live++;
                 if (live >= count) return;
-                Entity c = Entity.Resolve(host.Manager, kind);
-                c.Move(host.X, host.Y);
-                host.Owner.EnterWorld(c);
+                Bring.By(host, kind, host.X, host.Y);
                 s.Made++;
             }
         }
@@ -1029,4 +1021,4 @@ namespace wServer.logic
             );
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

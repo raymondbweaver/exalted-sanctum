@@ -53,8 +53,7 @@ namespace wServer.logic.behaviors
         {
             var due = state as Due;
             if (due == null || due.Done >= times) return;
-            due.Left -= time.thisTickTimes;
-            if (due.Left > 0) return;
+            if (!Cooldown.Elapse(ref due.Left, time)) return;
             due.Done++;
             due.Left += periodMs;
             var c = MurcianRoom.Centre(host);
@@ -79,11 +78,7 @@ namespace wServer.logic.behaviors
             var world = host.Owner;
             if (world == null) return;
             if (throwMs <= 0) { Enter(host, world, x, y); return; }
-            world.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.BeachBall, Color = new ARGB(host.Manager.GameData.IdToObjectType[child]), TargetId = host.Id,
-                PosA = new Position { X = x, Y = y }, PosB = new Position { X = host.X, Y = host.Y }, Duration = throwMs / 1000f
-            }, null);
+            Fx.ThrowObject(world, host, Fx.Spot(x, y), throwMs / 1000f, host.Manager.GameData.IdToObjectType[child]);
             world.Timers.Add(new WorldTimer(throwMs, (w, t) => { if (host.Owner == w) Enter(host, w, x, y); }));
         }
 
@@ -205,17 +200,7 @@ namespace wServer.logic.behaviors
             var w = host.Owner;
             if (w == null) return;
             var at = new Position { X = host.X, Y = host.Y };
-            w.BroadcastPacket(new AOEPacket
-            {
-                Position = at, Radius = radius, Damage = (ushort)damage, Effects = effect, EffectDuration = effectMs / 1000f,
-                OriginType = host.ObjectType, Color = (int)color
-            }, null);
-            w.FoesAOE(at, radius, p =>
-            {
-                if (damage > 0) p.Damage(damage, host as Character, false);
-                if (effect != ConditionEffectIndex.Nothing)
-                    (p as Entity)?.ApplyConditionEffect(new ConditionEffect { Effect = effect, DurationMS = effectMs });
-            });
+            Fx.Blast(w, at, radius, damage, host, host.ObjectType, effect, effectMs, (int)color, hurts: damage > 0);
         }
     }
 
@@ -241,15 +226,10 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             if (!(state is int)) return;
-            int left = (int)state - time.thisTickTimes;
-            if (left > 0) { state = left; return; }
+            if (Cooldown.Waiting(ref state, time, out int left)) return;
             state = null;
             string line = hard != null && SpecPenHard.Is(host) ? hard : party != null && host.Owner.Players.Count > 1 ? party : text;
-            var packet = new TextPacket
-            {
-                Name = "#" + (host.ObjectDesc.DisplayId ?? host.ObjectDesc.ObjectId), ObjectId = host.Id, Stars = -1, BubbleTime = 5,
-                Recipient = "", Text = line, CleanText = ""
-            };
+            var packet = Fx.Line(host, line);
             foreach (Player p in host.Owner.PlayersCollision.HitTest(host.X, host.Y, MurcianRoom.Reach).OfType<Player>())
                 if (host.Dist(p) < MurcianRoom.Reach)
                     p.Client.SendPacket(packet);
@@ -286,9 +266,7 @@ namespace wServer.logic.behaviors
                 left += minMs + (maxMs > minMs ? Random.Next(maxMs - minMs + 1) : 0);
                 var c = MurcianRoom.Centre(host);
                 double a = Math.Atan2(host.Y - c.Y, host.X - c.X);
-                var e = Entity.Resolve(world.Manager, Line);
-                e.Move(c.X + (float)(Out * Math.Cos(a)), c.Y + (float)(Out * Math.Sin(a)));
-                world.EnterWorld(e);
+                var e = Bring.In(world, Line, c.X + (float)(Out * Math.Cos(a)), c.Y + (float)(Out * Math.Sin(a)));
                 var st = world.Manager.Behaviors.Definitions[e.ObjectType].Item1.Find(states[Random.Next(states.Length)]);
                 if (st != null) e.SwitchTo(st);
             }
@@ -326,9 +304,9 @@ namespace wServer.logic.behaviors
             if (f.Volleys > chains) { host.Owner.LeaveWorld(host); return; }
             if (f.Volleys * EveryMs > f.Ms - time.thisTickTimes) return;
             var c = MurcianRoom.Centre(host);
-            double angle = Math.Atan2(c.Y - host.Y, c.X - host.X) * 180 / Math.PI;
-            if (f.Volleys > 0 || companionWithCuff) TdFire.First(host, time, companion, angle, 1, 0);
-            TdFire.First(host, time, f.Volleys == 0 ? cuff : chain, angle, 1, 0);
+            double angle = Shots.Angle(host, c);
+            if (f.Volleys > 0 || companionWithCuff) Shots.First(host, time, companion, angle);
+            Shots.First(host, time, f.Volleys == 0 ? cuff : chain, angle);
             f.Volleys++;
         }
     }
@@ -407,8 +385,7 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             if (!(state is int)) return;
-            int left = (int)state - time.thisTickTimes;
-            if (left > 0) { state = left; return; }
+            if (Cooldown.Waiting(ref state, time, out int left)) return;
             state = null;
             var w = host.Owner;
             if (w?.Map == null) return;
@@ -466,8 +443,7 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             if (!(state is int)) return;
-            int left = (int)state - time.thisTickTimes;
-            if (left > 0) { state = left; return; }
+            if (Cooldown.Waiting(ref state, time, out int left)) return;
             var w = host.Owner;
             if (w?.Map == null) { state = null; return; }
             var c = MurcianRoom.Centre(host);
@@ -600,9 +576,7 @@ namespace wServer.logic.behaviors
                 {
                     float x = tile.Item1 + 0.5f, y = tile.Item2 + 0.5f;
                     if (!where(x - (column ? host.X : c.X), y - (column ? host.Y : c.Y))) continue;
-                    var m = Entity.Resolve(w.Manager, MurcianWheel.Mark);
-                    m.Move(x, y);
-                    w.EnterWorld(m);
+                    var m = Bring.In(w, MurcianWheel.Mark, x, y);
                     s.Marks.Add(m);
                 }
             }
@@ -711,12 +685,10 @@ namespace wServer.logic.behaviors
             foreach (var tile in t.Tiles)
             {
                 if (tile.Item3 < 1 ? !centre : !red(SectorOf(tile.Item1 + 0.5 - c.X, tile.Item2 + 0.5 - c.Y))) continue;
-                var m = Entity.Resolve(w.Manager, Mark);
-                m.Move(tile.Item1 + 0.5f, tile.Item2 + 0.5f);
-                w.EnterWorld(m);
+                var m = Bring.In(w, Mark, tile.Item1 + 0.5f, tile.Item2 + 0.5f);
                 t.Marks.Add(m);
             }
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

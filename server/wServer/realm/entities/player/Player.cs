@@ -2,13 +2,10 @@ using System;
 using db;
 using System.Collections.Generic;
 using System.Linq;
-using System.Xml.Linq;
 using log4net;
-using ExaltedSanctum.Protocol;
 using wServer.logic;
 using wServer.networking;
 using wServer.networking.svrPackets;
-using Char = db.Char;
 
 namespace wServer.realm.entities
 {
@@ -27,7 +24,6 @@ namespace wServer.realm.entities
         private float hpRegenCounter;
         public bool isNotVisible = false;
         private float mpRegenCounter;
-        private bool resurrecting;
         public StatsManager statsMgr;
         private SentTiles tiles;
         public bool usingShuriken = false;
@@ -178,15 +174,6 @@ namespace wServer.realm.entities
 
         public int? XpBoost { get; set; }
 
-        private static Item SavedItem(Client client, ushort type)
-        {
-            Item item;
-            if (type == 0xffff) return null;
-            if (client.Manager.GameData.Items.TryGetValue(type, out item)) return item;
-            log.WarnFormat("{0} holds unknown item type 0x{1:x4}; the slot is emptied (see server/setup/tools/remap-item-types.ps1)", client.Describe(), type);
-            return null;
-        }
-
         public Party Party { get; set; }
 
         public string Effect { get; set; }
@@ -198,324 +185,6 @@ namespace wServer.realm.entities
 
         public int[] SlotTypes { get; private set; }
         public Inventory Inventory { get; private set; }
-
-        public void Damage(int dmg, Entity chr, bool noDef)
-        {
-            Damage(dmg, chr, noDef, null);
-        }
-
-        public void Damage(int dmg, Entity chr, bool noDef, ProjectileDesc shot)
-        {
-            if (Paused || HasConditionEffect(ConditionEffects.Stasis) || HasConditionEffect(ConditionEffects.Invincible)) return;
-            if (exitAccepted) return;
-            if (chr != this && DashUnhittable) return;
-
-            float taken = statsMgr.GetPlayerDamage(dmg, noDef);
-            dmg = taken > 0 ? Math.Max(1, (int)taken) : 0;
-            float curShare = (shot != null ? shot.CurrentHealthDamage : 0f) + DungeonCurrentHealthShare(chr), maxShare = shot != null ? shot.MaxHealthDamage : 0f;
-            if (dmg > 0 && (curShare > 0 || maxShare > 0))
-                dmg += (int)((ShotRoll.Taken(dmg, HP, Stats[0] + Boost[0], curShare, maxShare, 1f) - dmg) * DamageTakenMult);
-            if (!HasConditionEffect(ConditionEffects.Invulnerable))
-            {
-                HP -= dmg;
-                EnterCombat(dmg);
-                LeachedBy(chr as Enemy, dmg);
-            }
-            UpdateCount++;
-            Owner.BroadcastPacket(new DamagePacket
-            {
-                TargetId = Id,
-                Effects = 0,
-                Damage = (ushort)dmg,
-                Killed = HP <= 0,
-                ArmorPierce = StatsManager.Pierces(this, noDef),
-                BulletId = 0,
-                ObjectId = chr != null ? chr.Id : -1
-            }, null);
-            if (HP > 0 && dmg > 0)
-                RunHitProcs(dmg, chr);
-
-            string killerName = chr is Player
-                ? chr.Name
-                : chr != null ? (chr.ObjectDesc.DisplayId ?? chr.ObjectDesc.ObjectId) : "Unknown";
-
-            if (HP <= 0) Death(killerName);
-        }
-
-        private void LeachedBy(Enemy enemy, int dmg)
-        {
-            if (enemy == null || dmg <= 0 || enemy.ObjectDesc == null || !enemy.ObjectDesc.LeachHealth || enemy.Owner == null || enemy.HP <= 0) return;
-            int hp = Math.Min(enemy.MaxHP, enemy.HP + dmg);
-            if (hp == enemy.HP) return;
-            enemy.HP = hp;
-            enemy.UpdateCount++;
-            enemy.Owner.BroadcastPacket(new ShowEffectPacket { EffectType = EffectType.Potion, TargetId = enemy.Id, Color = new ARGB(0xffffffff) }, null);
-        }
-
-        internal void Leech(int amount)
-        {
-            amount = DungeonHeal(amount);
-            int newHp = Math.Min(Stats[0] + Boost[0], HP + amount);
-            if (amount <= 0 || newHp <= HP || HP <= 0 || Owner == null || !CanBeHealed) return;
-            Owner.BroadcastPacket(new NotificationPacket { Color = new ARGB(0xff00ff00), ObjectId = Id, Text = "+" + (newHp - HP) }, null);
-            Healed(newHp - HP);
-            HP = newHp;
-            UpdateCount++;
-        }
-
-        private void EnterCombat(int dmg)
-        {
-            if (dmg < CombatTrigger()) return;
-            ApplyConditionEffect(new ConditionEffect { Effect = ConditionEffectIndex.InCombat, DurationMS = InCombatMS() });
-        }
-
-        public int CombatTrigger()
-        {
-            int def = statsMgr.GetStats(3);
-            float t = Math.Min(def, 15)
-                + 0.75f * Math.Max(0, Math.Min(def, 35) - 15)
-                + 0.5f * Math.Max(0, Math.Min(def, 65) - 35)
-                + 0.25f * Math.Max(0, Math.Min(def, 125) - 65);
-            return Math.Max(1, (int)t);
-        }
-
-        public int InCombatMS()
-        {
-            return Math.Max(1000, 7000 - 40 * statsMgr.GetStats(5)) - ExaltationInCombatMs;
-        }
-
-        private readonly db.ItemData.JsonCache[] invJson = NewJsonCaches(12);
-        internal static db.ItemData.JsonCache[] NewJsonCaches(int n)
-        {
-            var c = new db.ItemData.JsonCache[n];
-            for (int i = 0; i < n; i++) c[i] = new db.ItemData.JsonCache();
-            return c;
-        }
-
-        private string accountKey;
-
-        protected override void ExportStats(IDictionary<StatsType, object> stats)
-        {
-            base.ExportStats(stats);
-            if (Paused) stats[StatsType.Effects] = StatBox.Int((int) stats[StatsType.Effects] | (int) ConditionEffects.Stasis);
-            stats[StatsType.AccountId] = StatBox.Int(AccountId);
-            stats[StatsType.SinkOffset] = StatBox.Int(SinkLevel);
-            var realm = Owner as worlds.GameWorld;
-            if (realm != null && realm.OpenedAt > 0) stats[StatsType.RealmOpenedAt] = StatBox.Int(realm.OpenedAt);
-
-            stats[StatsType.Experience] = StatBox.Int(Experience - GetLevelExp(Level));
-            stats[StatsType.ExperienceGoal] = StatBox.Int(ExperienceGoal);
-            stats[StatsType.Level] = StatBox.Int(Level);
-
-            stats[StatsType.CurrentFame] = StatBox.Int(CurrentFame);
-            stats[StatsType.Fame] = StatBox.Int(Fame);
-            stats[StatsType.FameGoal] = StatBox.Int(FameGoal);
-            stats[StatsType.Stars] = StatBox.Int(Stars);
-            ExportDiscoverable(stats);
-
-            var guild = Guild.Of(accountKey ?? (accountKey = AccountId.ToString()));
-            stats[StatsType.Guild] = guild.Name;
-            stats[StatsType.GuildRank] = StatBox.Int(guild.Rank);
-
-            stats[StatsType.Credits] = StatBox.Int(Credits);
-            stats[StatsType.Keys] = StatBox.Int(Keys);
-            stats[StatsType.NameChosen] = StatBox.Int(NameChosen ? 1 : 0);
-            stats[StatsType.BloodRitual] = StatBox.Int(BloodRitualLevel);
-            stats[StatsType.AccountLevel] = StatBox.Int(AccountLevel);
-            stats[StatsType.AccountLevelEarned] = StatBox.Int(EarnedAccountLevel);
-            stats[StatsType.AccountXp] = StatBox.Int((int)Math.Min(AccountXp, int.MaxValue));
-            ExportExaltationStats(stats);
-            ExportTitleStats(stats);
-            stats[StatsType.Texture1] = StatBox.Int(Texture1);
-            stats[StatsType.Texture2] = StatBox.Int(Texture2);
-            stats[StatsType.ArcaneStyle] = StatBox.Int(ArcaneStyle);
-            ExportEntranceStats(stats);
-            stats[StatsType.WorldPlayers] = StatBox.Int(Owner?.PlayerCount ?? 0);
-            stats[StatsType.Skin] = StatBox.Int(ShownSkin);
-
-            stats[StatsType.Glowing] = StatBox.Int(Glowing);
-            stats[StatsType.SetProjectile] = StatBox.Int(SetProjectile);
-            stats[StatsType.BaseSkin] = StatBox.Int(Skin);
-            stats[StatsType.HP] = StatBox.Int(HP);
-            stats[StatsType.MP] = StatBox.Int(MP);
-
-            for (int i = 0; i < 12; i++)
-                stats[(StatsType)((int)StatsType.InvData0 + i)] = invJson[i].Get(Inventory.Data[i]);
-
-            stats[StatsType.Inventory0] = StatBox.Int((Inventory[0] != null ? Inventory[0].ObjectType : -1));
-            stats[StatsType.Inventory1] = StatBox.Int((Inventory[1] != null ? Inventory[1].ObjectType : -1));
-            stats[StatsType.Inventory2] = StatBox.Int((Inventory[2] != null ? Inventory[2].ObjectType : -1));
-            stats[StatsType.Inventory3] = StatBox.Int((Inventory[3] != null ? Inventory[3].ObjectType : -1));
-            stats[StatsType.Inventory4] = StatBox.Int((Inventory[4] != null ? Inventory[4].ObjectType : -1));
-            stats[StatsType.Inventory5] = StatBox.Int((Inventory[5] != null ? Inventory[5].ObjectType : -1));
-            stats[StatsType.Inventory6] = StatBox.Int((Inventory[6] != null ? Inventory[6].ObjectType : -1));
-            stats[StatsType.Inventory7] = StatBox.Int((Inventory[7] != null ? Inventory[7].ObjectType : -1));
-            stats[StatsType.Inventory8] = StatBox.Int((Inventory[8] != null ? Inventory[8].ObjectType : -1));
-            stats[StatsType.Inventory9] = StatBox.Int((Inventory[9] != null ? Inventory[9].ObjectType : -1));
-            stats[StatsType.Inventory10] = StatBox.Int((Inventory[10] != null ? Inventory[10].ObjectType : -1));
-            stats[StatsType.Inventory11] = StatBox.Int((Inventory[11] != null ? Inventory[11].ObjectType : -1));
-
-            if (Boost == null) CalculateBoost();
-
-            stats[StatsType.MaximumHP] = StatBox.Int(Stats[0] + Boost[0]);
-            stats[StatsType.MaximumMP] = StatBox.Int(Stats[1] + Boost[1]);
-            stats[StatsType.Attack] = StatBox.Int(Stats[2] + Boost[2]);
-            stats[StatsType.Defense] = StatBox.Int(Stats[3] + Boost[3]);
-            stats[StatsType.Speed] = StatBox.Int(Stats[4] + Boost[4]);
-            stats[StatsType.Vitality] = StatBox.Int(Stats[5] + Boost[5]);
-            stats[StatsType.Wisdom] = StatBox.Int(Stats[6] + Boost[6]);
-            stats[StatsType.Dexterity] = StatBox.Int(Stats[7] + Boost[7]);
-
-            if (Owner is worlds.IUnderwater)
-                stats[StatsType.OxygenBar] = StatBox.Int(OxygenBar);
-            if (Owner is worlds.IceCitadel)
-                stats[StatsType.Blizzard] = StatBox.Int(Blizzard);
-
-            stats[StatsType.HPBoost] = StatBox.Int(Boost[0]);
-            stats[StatsType.MPBoost] = StatBox.Int(Boost[1]);
-            stats[StatsType.AttackBonus] = StatBox.Int(Boost[2]);
-            stats[StatsType.DefenseBonus] = StatBox.Int(Boost[3]);
-            stats[StatsType.SpeedBonus] = StatBox.Int(Boost[4]);
-            stats[StatsType.VitalityBonus] = StatBox.Int(Boost[5]);
-            stats[StatsType.WisdomBonus] = StatBox.Int(Boost[6]);
-            stats[StatsType.DexterityBonus] = StatBox.Int(Boost[7]);
-
-            stats[StatsType.XpBoost] = XpBoost;
-            stats[StatsType.PowerLevel] = StatBox.Int(PowerLevel);
-            stats[StatsType.SummonPower] = StatBox.Int((int)Math.Round(SummonPower));
-            stats[StatsType.ProjectileSpeedMult] = StatBox.Int((int)System.Math.Round(ShotSpeedMult * 1000));
-            stats[StatsType.ProjectileLifeMult] = StatBox.Int((int)System.Math.Round(ShotLifeMult * 1000));
-
-            stats[StatsType.LootDropTimer] = StatBox.Int(LootDropTimer);
-            stats[StatsType.LootTierTimer] = StatBox.Int(LootTierTimer);
-            stats[StatsType.Party] = StatBox.Int(Party != null ? Party.ID : -1);
-            stats[StatsType.PartyLeader] = StatBox.Int(Party != null ? (Party.Leader == this ? 1 : 0) : 0);
-        }
-
-        public void SaveToCharacter()
-        {
-            Char chr = client.Character;
-            chr.Exp = Experience;
-            chr.Level = Level;
-            chr.Tex1 = Texture1;
-            chr.Tex2 = Texture2;
-            chr.ArcaneStyle = ArcaneStyle;
-            chr.Effect = Effect;
-            chr.Skin = Skin;
-            chr.PermaSkin = PermaSkin ? 1 : 0;
-            chr.CurrentFame = Fame;
-            chr.HitPoints = HP;
-            chr.MagicPoints = MP;
-            chr.Equipment = Inventory.Select(_ => _ == null ? (ushort)0xffff : _.ObjectType).ToArray();
-            chr.EquipData = Inventory.Data;
-            chr.MaxHitPoints = Stats[0];
-            chr.MaxMagicPoints = Stats[1];
-            chr.Attack = Stats[2];
-            chr.Defense = Stats[3];
-            chr.Speed = Stats[4];
-            chr.HpRegen = Stats[5];
-            chr.MpRegen = Stats[6];
-            chr.Dexterity = Stats[7];
-            chr.XpBoost = XpBoost;
-            chr.LootDropTimer = LootDropTimer;
-            chr.LootTierTimer = LootTierTimer;
-            chr.QuickSlots = QuickSlotsText();
-            chr.BackpackSlots = BackpackSlots;
-            chr.BloodRitual = BloodRitualLevel;
-            SaveHeldChest(chr);
-        }
-
-        public void CalculateBoost()
-        {
-            if (Boost == null)
-                Boost = new int[12];
-            else
-                for (int i = 0; i < Boost.Length; i++) Boost[i] = 0;
-            for (int i = 0; i < 4; i++)
-            {
-                if (Inventory[i] == null) continue;
-                foreach (var b in Inventory[i].StatsBoost) AddBoost(b.Key, b.Value);
-            }
-            AddSetBoosts();
-            AddEnchantmentBoosts();
-            AddRelativeBoosts();
-            AddTimedBoosts();
-            AddExaltationBoosts();
-            AddDungeonModBoosts();
-            AddRitualBoost();
-            if (Stats != null)
-            {
-                HP = Math.Min(HP, Stats[0] + Boost[0]);
-                MP = Math.Min(MP, Stats[1] + Boost[1]);
-            }
-        }
-
-        private void AddBoost(int stat, int amount)
-        {
-            int idx = BoostIndex(stat);
-            if (idx >= 0) Boost[idx] += amount;
-        }
-
-        private void AddSetBoosts()
-        {
-            var sets = Manager.GameData.SetsOfPiece;
-            Dictionary<EquipmentSetDesc, int> worn = null;
-            for (int i = 0; i < 4; i++)
-            {
-                List<EquipmentSetDesc> of;
-                if (Inventory[i] == null || !sets.TryGetValue(Inventory[i].ObjectType, out of)) continue;
-                foreach (var set in of)
-                {
-                    if (set.Pieces[Inventory[i].ObjectType] != i) continue;
-                    if (worn == null) worn = new Dictionary<EquipmentSetDesc, int>();
-                    int n;
-                    worn.TryGetValue(set, out n);
-                    worn[set] = n + 1;
-                }
-            }
-            SetSkinDesc look = null;
-            if (worn != null)
-            {
-                var items = new HashSet<ushort>();
-                for (int i = 0; i < 4; i++)
-                    if (Inventory[i] != null) items.Add(Inventory[i].ObjectType);
-                foreach (var w in worn)
-                {
-                    for (int t = 0; t < w.Key.TiersFor(w.Value); t++)
-                        foreach (var b in w.Key.Tiers[t]) AddBoost(b.Key, b.Value);
-                    if (look == null) look = w.Key.SkinFor(w.Value, items);
-                }
-            }
-            ApplySetLook(look);
-        }
-
-        private SetSkinDesc setLook;
-        private int sizeBeforeSet = -1;
-
-        private void ApplySetLook(SetSkinDesc look)
-        {
-            if (look == setLook) return;
-            if (look != null && !Manager.GameData.Skins.ContainsKey((ushort)look.Skin))
-            {
-                Missing("ChangeSkin skin", "0x" + look.Skin.ToString("x4"));
-                look = null;
-                if (setLook == null) return;
-            }
-            if (setLook == null) sizeBeforeSet = Size;
-            setLook = look;
-            Size = look != null ? look.Size : sizeBeforeSet;
-            UpdateCount++;
-        }
-
-        private int SetProjectile
-        {
-            get
-            {
-                ushort type;
-                if (setLook == null || setLook.BulletType == null) return -1;
-                return Manager.GameData.IdToObjectType.TryGetValue(setLook.BulletType, out type) ? type : -1;
-            }
-        }
 
         public override void Init(World owner)
         {
@@ -545,6 +214,7 @@ namespace wServer.realm.entities
             SendAccountList(Ignored, Client.IGNORED_LIST_ID);
             SendOwnedEmotes();
             SendAccelerators();
+            TellSeasonEnded();
 
             UpdateCount++;
             if (Party != null) Party.BroadcastInfo();
@@ -570,19 +240,16 @@ namespace wServer.realm.entities
                 Client.Disconnect("account lock is held by another server");
                 return;
             }
+            TickBattlePass(time);
             if (!Client.SavesClosed && ++lockRenew >= Manager.Logic.TicksFor(LockRenewMs))
             {
                 lockRenew = 0;
-                var lockAcc = Client.Account;
-                Client.QueueDatabaseOperation(db => { if (!db.RenewAccountLock(lockAcc)) accountLockLost = true; });
+                RenewLock();
             }
             if (!Client.SavesClosed && ++accountHeartbeat >= Manager.Logic.TicksFor(60000))
             {
                 accountHeartbeat = 0;
-                var accountId = Client.Account.AccountId;
-                var charId = Client.Character.CharacterId;
-                var location = Owner.Name;
-                Client.QueueDatabaseOperation(db => db.UpdateLastSeen(accountId, charId, location));
+                SaveLastSeen();
             }
             if (!KeepAlive()) return;
             AbilityTick(time);
@@ -618,6 +285,20 @@ namespace wServer.realm.entities
             }
 
             base.Tick(time);
+        }
+
+        private void RenewLock()
+        {
+            var lockAcc = Client.Account;
+            Client.QueueDatabaseOperation(db => { if (!db.RenewAccountLock(lockAcc)) accountLockLost = true; });
+        }
+
+        private void SaveLastSeen()
+        {
+            var accountId = Client.Account.AccountId;
+            var charId = Client.Character.CharacterId;
+            var location = Owner.Name;
+            Client.QueueDatabaseOperation(db => db.UpdateLastSeen(accountId, charId, location));
         }
 
         private bool tickSendDue;
@@ -682,6 +363,8 @@ namespace wServer.realm.entities
             if (other != null && !Owner.AllowTeleport) { SendError("You are not allowed to teleport in this area!"); return; }
             if (other != null && (other.isNotVisible || other == this)) return;
             if (other != null && other.HasConditionEffect(ConditionEffects.Invisible)) { SendError("Can not teleport to " + other.Name + " while they are invisible"); return; }
+            string closed = Owner.ArrivalRefusal(this, target.X, target.Y);
+            if (closed != null) { SendError(closed); return; }
             if (!TPCooledDown())
             {
                 SendNotice(NoticeType.TeleportationError, "You need to wait at least " + (int)System.Math.Ceiling(TPCooldownLeft / 1000.0) + " seconds between teleports");
@@ -718,233 +401,6 @@ namespace wServer.realm.entities
                 }, null);
             }
         }
-
-        public override bool HitByProjectile(Projectile projectile, RealmTime time)
-        {
-            return false;
-        }
-
-        public void Hit(Projectile proj)
-        {
-            if (exitAccepted) return;
-            int dmg = (int)statsMgr.GetPlayerDamage(proj.Damage, proj.Descriptor.ArmorPiercing);
-            if (!HasConditionEffect(ConditionEffects.Invulnerable))
-                HP -= dmg;
-            ApplyConditionEffect(proj.Descriptor.Effects);
-            UpdateCount++;
-            Owner.BroadcastPacket(new DamagePacket
-            {
-                TargetId = Id,
-                Effects = HasConditionEffect(ConditionEffects.Invincible) ? 0 : proj.ConditionEffects,
-                Damage = (ushort)dmg,
-                Killed = HP <= 0,
-                ArmorPierce = StatsManager.Pierces(this, proj.Descriptor.ArmorPiercing),
-                BulletId = proj.ProjectileId,
-                ObjectId = proj.ProjectileOwner.Self.Id
-            }, this);
-
-            string killerName = proj.ProjectileOwner is Player
-                ? proj.ProjectileOwner.Self.Name
-                : (proj.ProjectileOwner.Self.ObjectDesc.DisplayId ?? proj.ProjectileOwner.Self.ObjectDesc.ObjectId);
-
-            if (HP <= 0)
-                Death(killerName);
-
-            if (HP <= 0 && !isDead)
-                Death(killerName);
-        }
-
-        private bool CheckResurrection()
-        {
-            for (int i = 0; i < 4; i++)
-            {
-                Item item = Inventory[i];
-                if (item == null || !item.Resurrects) continue;
-
-                HP = Stats[0] + Stats[0];
-                MP = Stats[1] + Stats[1];
-                Inventory[i] = null;
-                Inventory.Data[i] = null;
-                foreach (Player player in Owner.Players.Values)
-                    player.SendInfo(string.Format("{0}'s {1} breaks and he disappears", Name, item.ObjectId));
-
-                client.Reconnect(new ReconnectPacket
-                {
-                    Host = "",
-                    Port = Program.Port,
-                    GameId = World.NEXUS_ID,
-                    Name = "Nexus",
-                    Key = Empty<byte>.Array,
-                });
-                newbieTime += 1000;
-
-                resurrecting = true;
-                return true;
-            }
-            return false;
-        }
-
-        public List<string> GetMaxed()
-        {
-            List<string> maxed = new List<string>();
-            foreach (XElement i in Manager.GameData.ObjectTypeToElement[ObjectType].Elements("LevelIncrease"))
-            {
-                int limit =
-                    int.Parse(Manager.GameData.ObjectTypeToElement[ObjectType].Element(i.Value).Attribute("max").Value);
-                int idx = StatsManager.StatsNameToIndex(i.Value);
-                if (Stats[idx] >= limit)
-                    maxed.Add(i.Value);
-            }
-            return maxed;
-        }
-
-        public int PowerLevel
-        {
-            get
-            {
-                double items = 0;
-                for (int i = 0; i < 4; i++)
-                    if (Inventory[i] != null) items += ItemPower(i);
-                double stats = Stats[2] + Stats[3] + Stats[4] + Stats[5] + Stats[6] + Stats[7] + (Stats[0] + Stats[1]) / 5.0;
-                return (int) (items + Math.Round(stats * 0.16));
-            }
-        }
-
-        private sealed class SlotPower { public Item Item; public int[] Codes; public int Rarity, Power; }
-        private readonly SlotPower[] slotPowers = new SlotPower[4];
-        private int ItemPower(int slot)
-        {
-            var item = Inventory[slot];
-            var data = Inventory.Data[slot];
-            var codes = data == null ? null : data.Enchantments;
-            int rarity = codes == null ? 0 : data.Rarity;
-            var was = slotPowers[slot];
-            if (was != null && was.Item == item && was.Codes == codes && was.Rarity == rarity) return was.Power;
-            int power = EnchantRules.PowerLevel(Enchanting, item.PowerLevel, codes == null ? null : codes.Take(Math.Min(EnchantRules.MaxSlots, rarity)));
-            slotPowers[slot] = new SlotPower { Item = item, Codes = codes, Rarity = rarity, Power = power };
-            return power;
-        }
-
-        private int GenerateGravestone()
-        {
-            int tier = WardrobeTabRules.Tier(Level, GetMaxed().Count);
-            int objType = Manager.GameData.Wardrobe.GraveObject(graveChoice, tier, gravesOwned);
-            if (objType == 0 || !Manager.GameData.ObjectDescs.ContainsKey((ushort)objType)) objType = 0x0723 + Math.Min(tier, 8);
-            int? time = WardrobeTabRules.LifetimeMs(tier);
-            var obj = new StaticObject(Manager, (ushort)objType, time, true, time != null, false);
-            obj.Move(X, Y);
-            obj.Name = Name;
-            Owner.EnterWorld(obj);
-            return objType;
-        }
-
-        public bool CompareName(string name)
-        {
-            string rn = name.ToLower();
-            if (rn.Split(' ')[0].StartsWith('[') || Name.Split(' ').Length == 1)
-                if (Name.ToLower().StartsWith(rn)) return true;
-                else return false;
-            if (Name.Split(' ')[1].ToLower().StartsWith(rn)) return true;
-            return false;
-        }
-
-        public void Death(string killer)
-        {
-            if (client.Stage == ProtocalStage.Disconnected || resurrecting || isDead)
-                return;
-            if (exitAccepted) return;
-
-            isDead = true;
-
-            switch (Owner.Name)
-            {
-                case "Editor":
-                    Owner.BroadcastPacket(new TextPacket
-                    {
-                        BubbleTime = 0,
-                        Stars = -1,
-                        Name = "",
-                        Text = Name + " was eliminated by " + killer
-                    }, null);
-                    HP = Stats[0] + Stats[0];
-                    MP = Stats[1] + Stats[1];
-                    client.Reconnect(new ReconnectPacket
-                    {
-                        Host = "",
-                        Port = Program.Port,
-                        GameId = World.NEXUS_ID,
-                        Name = "Nexus",
-                        Key = Empty<byte>.Array,
-                    });
-                    return;
-                case "Nexus":
-                    HP = Stats[0] + Stats[0];
-                    MP = Stats[1] + Stats[1];
-                    client.Disconnect("died in the Nexus, killed by " + killer);
-                    return;
-            }
-            if (CheckResurrection())
-                return;
-
-            RemoveActivePet();
-
-            if (client.Character.Dead)
-            {
-                client.Disconnect("died, but the character was already dead");
-                return;
-            }
-
-            int grave = GenerateGravestone();
-            if (killer != "" && killer != "Unknown" && killer != "???")
-            {
-                Owner.BroadcastPacket(new TypedNotificationPacket
-                {
-                    Type = NoticeType.PlayerDeath,
-                    Text = Name,
-                    Extra = killer,
-                    A = Level,
-                    B = grave
-                }, null);
-            }
-            try
-            {
-                log.InfoFormat("Character died: {0} level {1} fame {2}, killed by {3}", client.Describe(), Level, Fame, killer);
-                client.Character.Dead = true;
-                heldChest = null;
-                long alxpBefore = AccountXpBefore();
-                var buried = EarnDeathAccountXp();
-                SaveToCharacter();
-                var acc = client.Account;
-                var dead = client.Character.Snapshot();
-                var gameData = client.Manager.GameData;
-                var who = client;
-                Client.QueueDatabaseWrite(db => { who.WriteTrades(db); db.Death(gameData, acc, dead, killer); buried(); }, error =>
-                {
-                    if (error != null)
-                        log.ErrorFormat("Death write failed for {0}, killed by {1}: {2}; {3} ({4}: {5})", who.Describe(), killer.Length > 40 ? killer.Substring(0, 40) + "..." : killer,
-                            "no grave and no fame", error is UncertainWriteException ? "it may or may not have been written (the COMMIT failed)" : "nothing was written, the character stays alive at its last save",
-                            error.GetType().Name, error.Message);
-                });
-                var death = new DeathPacket
-                {
-                    AccountId = AccountId,
-                    CharId = dead.CharacterId,
-                    Killer = killer,
-                    AlxpBefore = alxpBefore,
-                    AlxpAfter = AccountXp
-                };
-                Client.QueueAfterDatabaseWork(() =>
-                {
-                    client.SendPacket(death);
-                    System.Threading.Tasks.Task.Delay(1000).ContinueWith(_ => client.Disconnect("died, killed by " + killer));
-                });
-                Owner.LeaveWorld(this);
-            }
-            catch (Exception e)
-            {
-                log.Error("Death failed for " + client.Describe() + ", killed by " + killer, e);
-            }
-        }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

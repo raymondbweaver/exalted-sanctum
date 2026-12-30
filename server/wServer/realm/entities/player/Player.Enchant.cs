@@ -45,8 +45,8 @@ namespace wServer.realm.entities
             if (dustReading || (dustReadAt != 0 && unchecked(Environment.TickCount - dustReadAt) < DustRetryMs)) return;
             dustReading = true;
             dustReadAt = Environment.TickCount;
-            int accId = AccountId;
-            DatabaseStep(db => db.ReadDust(accId), (read, error) =>
+            var storage = Storage;
+            DatabaseStep(db => db.ReadDust(storage), (read, error) =>
             {
                 dustReading = false;
                 if (error != null || read == null) return;
@@ -64,9 +64,9 @@ namespace wServer.realm.entities
         private void SaveDust()
         {
             if (dust == null) return;
-            int accId = AccountId;
+            var storage = Storage;
             var d = dust.Copy();
-            Client.SaveWith("dust", db => db.SaveDust(accId, d));
+            Client.SaveWith("dust", db => db.SaveDust(storage, d));
         }
 
         private void SendDust()
@@ -243,10 +243,11 @@ namespace wServer.realm.entities
             return d;
         }
 
-        public static ItemData RollDrop(XmlData data, Item item, float slotMod = 1f, int min = 0)
+        public static ItemData RollDrop(XmlData data, Item item, float slotMod = 1f, int min = 0, bool seasonal = false)
         {
             EnchantSlotsDef slots;
             if (item == null || !data.Enchant.Slots.TryGetValue(item.ObjectType, out slots)) return null;
+            if (seasonal) slotMod *= slots.SeasonalSlotMod;
             int rarity = EnchantRules.RollRarity(slots, slotMod, enchantRandom.NextDouble, min);
             return rarity > 0 ? Enchanted(data, item, null, rarity) : null;
         }
@@ -405,7 +406,7 @@ namespace wServer.realm.entities
                 if (s.Prob < 1 && enchantRandom.NextDouble() >= s.Prob) continue;
                 int amount = enchantRandom.Next(s.Min, Math.Max(s.Min, s.Max) + 1);
                 double modDust = DungeonEffects != null ? DungeonEffects.DustMult : 1.0;
-                amount = (int)Math.Round(amount * (100.0 + enchants.DustGain) / 100.0 * DustAccelerator(s.Dust) * modDust, MidpointRounding.AwayFromZero);
+                amount = (int)Math.Round(amount * (100.0 + enchants.DustGain) / 100.0 * DustAccelerator(s.Dust) * modDust * (Seasonal ? 1.0 + s.SeasonalBonus : 1.0), MidpointRounding.AwayFromZero);
                 if (DustOf() == null)
                 {
                     if (dustOwed == null) dustOwed = new int[EnchantRules.Dusts.Length];
@@ -417,4 +418,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

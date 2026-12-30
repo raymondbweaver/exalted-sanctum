@@ -59,11 +59,10 @@ namespace wServer.logic.behaviors
             if (ahead != null) s.Link.Keep(host, ahead, gap, 0, time);
             if (backMs <= 0) return;
             if (s.Cool < 0) s.Cool = Random.Next(backMs);
-            s.Cool -= time.thisTickTimes;
-            if (s.Cool > 0) return;
+            if (!Cooldown.Elapse(ref s.Cool, time)) return;
             s.Cool = backMs;
             if (host.GetNearestEntity(15, null) == null) return;
-            LibraryShots.Fire(host, 0, host.X, host.Y, s.Link.Heading + 180, time, 1, 0);
+            Shots.Fan(host, time, 0, s.Link.Heading + 180);
         }
     }
 
@@ -126,9 +125,7 @@ namespace wServer.logic.behaviors
             cool -= time.thisTickTimes;
             if (cool <= 0 && host.Owner != null)
             {
-                var e = Entity.Resolve(host.Manager, kind);
-                e.Move(host.X, host.Y);
-                host.Owner.EnterWorld(e);
+                Bring.By(host, kind, host.X, host.Y);
                 cool = coolDown;
             }
             state = cool;
@@ -149,20 +146,19 @@ namespace wServer.logic.behaviors
                 s.Tick += 200;
                 if (host.GetNearestEntity(20, null) != null)
                 {
-                    LibraryShots.Fire(host, 13, host.X, host.Y, s.Spin, time, 4, 11.3);
-                    LibraryShots.Fire(host, 13, host.X, host.Y, s.Spin + 180, time, 4, 11.3);
+                    Shots.Fan(host, time, 13, s.Spin, 4, 11.3);
+                    Shots.Fan(host, time, 13, s.Spin + 180, 4, 11.3);
                 }
                 s.Spin -= 2.2;
             }
-            s.GemCool -= time.thisTickTimes;
-            if (s.GemCool > 0) return;
+            if (!Cooldown.Elapse(ref s.GemCool, time)) return;
             s.GemCool += 2010;
             if (host.GetNearestEntity(20, null) == null) return;
             for (int id = 39; id <= 53; id++)
             {
                 double a = s.Gem + (id % 2 == 1 ? 0 : 45);
-                LibraryShots.Fire(host, id, host.X, host.Y, a, time, 1, 0);
-                LibraryShots.Fire(host, id, host.X, host.Y, a + 174, time, 1, 0);
+                Shots.Fan(host, time, id, a);
+                Shots.Fan(host, time, id, a + 174);
             }
             s.Gem -= 22.2;
         }
@@ -172,7 +168,7 @@ namespace wServer.logic.behaviors
     {
         private sealed class S
         {
-            public double Dx, Dy, Speed, Left, Heading;
+            public double Dx, Dy, Speed, Heading;
             public int DashMs = -1, Tick;
             public bool Done;
         }
@@ -196,7 +192,7 @@ namespace wServer.logic.behaviors
                     double dx = p.X - host.X, dy = p.Y - host.Y, d = Math.Sqrt(dx * dx + dy * dy);
                     if (d > 0.1)
                     {
-                        s.Dx = dx / d; s.Dy = dy / d; s.Left = d; s.Speed = 2.9; s.DashMs = 0;
+                        s.Dx = dx / d; s.Dy = dy / d; s.Speed = 2.9; s.DashMs = 0;
                         s.Heading = Math.Atan2(dy, dx) * 180 / Math.PI;
                     }
                 }
@@ -204,7 +200,7 @@ namespace wServer.logic.behaviors
             double step;
             if (s.DashMs >= 0)
             {
-                step = Math.Min(s.Speed * sec, Math.Max(0.05, s.Left + 0.5));
+                step = s.Speed * sec;
                 s.Speed = Math.Min(9.75, s.Speed + 6.75 * sec);
                 s.DashMs += time.thisTickTimes;
             }
@@ -223,15 +219,15 @@ namespace wServer.logic.behaviors
             if (s.Tick <= 0 && host.GetNearestEntity(20, null) != null)
             {
                 s.Tick += 200;
-                LibraryShots.Fire(host, 1, host.X, host.Y, s.Heading, time, 2, 180);
+                Shots.Fan(host, time, 1, s.Heading, 2, 180);
             }
             if (s.DashMs < 0) return;
-            s.Left -= moved;
-            if (moved < step * 0.5 || s.Left <= -0.5 || s.DashMs >= 2000)
+            if (moved < step * 0.5)
             {
                 s.Done = true;
                 host.StateStorage[DoneKey] = true;
             }
+            else if (s.DashMs >= 2000) s.DashMs = -1;
         }
 
         internal const string DoneKey = "IcBearDone";
@@ -259,7 +255,7 @@ namespace wServer.logic.behaviors
                 state = 0;
                 return true;
             }
-            if (ms < 3400) return false;
+            if (ms < 4300) return false;
             state = 0;
             return true;
         }
@@ -284,11 +280,11 @@ namespace wServer.logic.behaviors
                 var p = host.GetNearestEntity(20, null);
                 if (p != null)
                 {
-                    double a = Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
+                    double a = Shots.Angle(host, p);
                     for (int k = -2; k <= 2; k++)
                     {
                         double arm = (a + 180 + (k < 0 ? -56 : 56)) * Math.PI / 180, r = Math.Abs(k) * 0.9;
-                        LibraryShots.Fire(host, 1, host.X + r * Math.Cos(arm), host.Y + r * Math.Sin(arm), a, time);
+                        Shots.At(host, time, 1, host.X + r * Math.Cos(arm), host.Y + r * Math.Sin(arm), a);
                     }
                 }
             }
@@ -310,9 +306,9 @@ namespace wServer.logic.behaviors
                 var p = host.GetNearestEntity(20, null);
                 if (p != null)
                 {
-                    double b = Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
-                    foreach (double d in Pairs) LibraryShots.Fire(host, 25, host.X, host.Y, b + d + 90, time, 2, 180);
-                    foreach (double d in Singles) LibraryShots.Fire(host, 25, host.X, host.Y, b + d, time);
+                    double b = Shots.Angle(host, p);
+                    foreach (double d in Pairs) Shots.Fan(host, time, 25, b + d + 90, 2, 180);
+                    foreach (double d in Singles) Shots.Fan(host, time, 25, b + d);
                 }
             }
             state = cool;
@@ -333,8 +329,8 @@ namespace wServer.logic.behaviors
                 if (host.GetNearestEntity(20, null) != null)
                 {
                     double c = Random.NextDouble() * 360;
-                    LibraryShots.Fire(host, 1, host.X, host.Y, c, time, seven ? 7 : 6, 45);
-                    LibraryShots.Fire(host, 2, host.X, host.Y, c, time, seven ? 6 : 5, 22.5);
+                    Shots.Fan(host, time, 1, c, seven ? 7 : 6, 45);
+                    Shots.Fan(host, time, 2, c, seven ? 6 : 5, 22.5);
                     seven = !seven;
                 }
             }
@@ -353,8 +349,9 @@ namespace wServer.logic.behaviors
         };
         private static readonly string[] Big =
         {
-            "Creepy Weird Dark Spirit Mental Manifestation Horde 2", "Creepy Weird Dark Spirit Mental Manifestation Horde 3",
-            "Creepy Weird Dark Spirit Mental Manifestation Horde 4",
+            "Creepy Weird Dark Spirit Mental Manifestation Horde 1", "Creepy Weird Dark Spirit Mental Manifestation Horde 2",
+            "Creepy Weird Dark Spirit Mental Manifestation Horde 3", "Creepy Weird Dark Spirit Mental Manifestation Horde 4",
+            "Creepy Weird Dark Spirit Mental Manifestation Horde 5",
         };
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
@@ -378,9 +375,8 @@ namespace wServer.logic.behaviors
             if (host.Owner == null || !host.Manager.GameData.IdToObjectType.TryGetValue("ic Boss Horde", out marker)) return;
             foreach (var m in host.Owner.Enemies.Values.Where(e => e.ObjectType == marker).ToArray())
             {
-                bool side = m.Y < 10 || m.Y > 31;
-                string kind = side && Random.Next(2) == 0 ? Big[Random.Next(Big.Length)] : Minor[Random.Next(Minor.Length)];
-                LibraryShots.Spawn(host, kind, m.X, m.Y);
+                string kind = Random.Next(6) == 0 ? Big[Random.Next(Big.Length)] : Minor[Random.Next(Minor.Length)];
+                Bring.By(host, kind, m.X, m.Y);
             }
         }
     }
@@ -406,14 +402,14 @@ namespace wServer.logic.behaviors
             }
             object final;
             if (esben.StateStorage.TryGetValue(IcHordeWaves.FinalKey, out final) && (bool)final)
-                LibraryShots.Spawn(host, "ic Ase's Soul Collector", host.X, host.Y);
+                Bring.By(host, "ic Ase's Soul Collector", host.X, host.Y);
             host.Owner.LeaveWorld(host);
         }
     }
 
     internal class IcPillarsFall : Behavior
     {
-        internal const int WallsMs = 350, GlowsMs = 570, SecondMs = 7120;
+        internal const int WallsMs = 350, GlowsMs = 570;
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
@@ -429,10 +425,14 @@ namespace wServer.logic.behaviors
             if (was < WallsMs && now >= WallsMs) citadel.FellPillars();
             if (was < GlowsMs && now >= GlowsMs)
             {
-                citadel.EndBlizzard();
-                LibraryShots.Spawn(host, "ic Broken Flame", 84.5f, 12.5f);
+                var places = citadel.EndBlizzard();
+                for (int left = Random.Next(2, 6); left > 0 && places.Count > 0; left--)
+                {
+                    int i = Random.Next(places.Count);
+                    Bring.By(host, "ic Broken Flame", places[i].X, places[i].Y);
+                    places.RemoveAt(i);
+                }
             }
-            if (was < SecondMs && now >= SecondMs) LibraryShots.Spawn(host, "ic Broken Flame", 98.8f, 25f);
         }
     }
 
@@ -461,4 +461,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

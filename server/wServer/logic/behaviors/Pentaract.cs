@@ -38,7 +38,7 @@ namespace wServer.logic.behaviors
             {
                 double a = i * 72 * Math.PI / 180;
                 h.Spots[i] = new Position { X = host.X + (float)(Radius * Math.Cos(a)), Y = host.Y + (float)(Radius * Math.Sin(a)) };
-                h.Towers[i] = Make(host, tower, h.Spots[i]);
+                h.Towers[i] = Bring.By(host, tower, h.Spots[i].X, h.Spots[i].Y);
             }
             state = h;
         }
@@ -58,11 +58,11 @@ namespace wServer.logic.behaviors
             }
             int up = 0;
             for (int i = 0; i < 5; i++)
-                if (Alive(h.Towers[i])) up++;
+                if (Foe.Alive(h.Towers[i])) up++;
             if (up == 0)
             {
                 h.Corpses = new Entity[5];
-                for (int i = 0; i < 5; i++) h.Corpses[i] = Make(host, corpse, h.Spots[i]);
+                for (int i = 0; i < 5; i++) h.Corpses[i] = Bring.By(host, corpse, h.Spots[i].X, h.Spots[i].Y);
                 return;
             }
             if (up < 5)
@@ -71,20 +71,19 @@ namespace wServer.logic.behaviors
                 if (h.Since >= ReviveMs)
                 {
                     for (int i = 0; i < 5; i++)
-                        if (!Alive(h.Towers[i])) h.Towers[i] = Make(host, tower, h.Spots[i]);
+                        if (!Foe.Alive(h.Towers[i])) h.Towers[i] = Bring.By(host, tower, h.Spots[i].X, h.Spots[i].Y);
                     h.Since = -1;
                     up = 5;
                 }
             }
-            h.Beam -= time.thisTickTimes;
-            if (h.Beam > 0) return;
+            if (!Cooldown.Elapse(ref h.Beam, time)) return;
             h.Beam += BeamMs;
             if (h.Beam <= 0) h.Beam = BeamMs;
             var beams = new List<Packet>();
             for (int i = 0; i < 5; i++)
             {
                 Entity t = h.Towers[i];
-                if (!Alive(t)) continue;
+                if (!Foe.Alive(t)) continue;
                 int j = Random.Next(4);
                 if (j >= i) j++;
                 beams.Add(new ShowEffectPacket
@@ -99,19 +98,6 @@ namespace wServer.logic.behaviors
                 if (dx * dx + dy * dy <= SendRange * SendRange) p.Client.SendPackets(beams);
             }
         }
-
-        private static bool Alive(Entity e)
-        {
-            return e != null && e.Owner != null;
-        }
-
-        private static Entity Make(Entity host, ushort kind, Position at)
-        {
-            Entity e = Entity.Resolve(host.Manager, kind);
-            e.Move(at.X, at.Y);
-            host.Owner.EnterWorld(e);
-            return e;
-        }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

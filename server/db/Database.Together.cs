@@ -73,7 +73,7 @@ namespace db
                 {
                     int left = TrySpend(acc, false, price);
                     if (left < 0) { tx.Rollback(); return left; }
-                    chest = CreateChest(acc);
+                    chest = CreateChest(new StorageOwner(acc.AccountId, 0));
                     tx.Commit();
                     return left;
                 }
@@ -96,4 +96,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

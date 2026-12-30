@@ -7,7 +7,7 @@ using UnityEngine.Networking;
 
 namespace ExaltedSanctum.Game
 {
-    public sealed class AudioManager : MonoBehaviour
+    public sealed partial class AudioManager : MonoBehaviour
     {
         public const float DefaultMaster = 100f, DefaultMusic = 100f, DefaultSfx = 100f;
         private const float MusicLevel = 0.65f, FadeSeconds = 1.2f, FadePerSecond = MusicLevel / FadeSeconds;
@@ -157,15 +157,48 @@ namespace ExaltedSanctum.Game
             while (queue.Count > 0)
             {
                 var name = queue.Dequeue();
-                var file = sfxFiles[name];
+                string file; int set = pluginSet;
+                if (!sfxFiles.TryGetValue(name, out file)) continue;
                 AudioClip clip = null; string error = null;
                 yield return AssetFiles.LoadAudio(file, false, (c, e) => { clip = c; error = e; });
                 sfxTried++;
                 if (clip == null) { Debug.LogWarning("Could not load " + file + ": " + error); continue; }
+                if (set != pluginSet && PluginAssets.IsNamed(name)) { AssetFiles.Release(clip); continue; }
                 sfx[name] = clip;
                 sfxStart[name] = FirstSound(clip);
             }
             done();
+        }
+
+        public static void AddPluginSounds()
+        {
+            if (instance == null) return;
+            var queue = new Queue<string>();
+            foreach (var s in PluginAssets.Sounds(false)) if (!instance.sfxFiles.ContainsKey(s.Key)) { instance.sfxFiles[s.Key] = s.Value; queue.Enqueue(s.Key); }
+            foreach (var s in PluginAssets.Sounds(true)) if (!instance.musicFiles.ContainsKey(s.Key)) instance.musicFiles[s.Key] = s.Value;
+            int count = queue.Count;
+            if (count > 0) instance.StartCoroutine(instance.LoadEffectLane(queue, () => Debug.Log("Audio: the plugins' " + count + " sounds loaded")));
+        }
+
+        private int pluginSet;
+
+        public static void DropPluginSounds()
+        {
+            if (instance == null) return;
+            var a = instance;
+            a.pluginSet++;
+            foreach (var k in new List<string>(a.voices.Keys))
+                if (PluginAssets.IsNamed(k)) { foreach (var v in a.voices[k]) { v.Stop(); v.clip = null; Destroy(v); } a.voices.Remove(k); }
+            foreach (var k in new List<string>(a.sfxFiles.Keys))
+            {
+                AudioClip clip;
+                if (!PluginAssets.IsNamed(k)) continue;
+                if (a.sfx.TryGetValue(k, out clip)) { a.sfx.Remove(k); AssetFiles.Release(clip); }
+                a.sfxFiles.Remove(k); a.sfxStart.Remove(k);
+            }
+            foreach (var k in new List<string>(a.musicFiles.Keys)) if (PluginAssets.IsNamed(k)) a.musicFiles.Remove(k);
+            a.reported.RemoveWhere(PluginAssets.IsNamed);
+            if (PluginAssets.IsNamed(a.musicTrack)) a.musicKey = a.musicTrack = "";
         }
 
         public static float EffectsProgress()
@@ -258,6 +291,7 @@ namespace ExaltedSanctum.Game
         {
             string[] tracks;
             if (!string.IsNullOrEmpty(world) && musicMap.TryGetValue("world:" + world.ToLowerInvariant(), out tracks)) return Pick(tracks);
+            if (PluginAssets.IsNamed(name)) return name;
             name = name.Substring(name.LastIndexOf('/') + 1);
             return musicMap.TryGetValue(name.ToLowerInvariant(), out tracks) ? Pick(tracks) : name;
         }
@@ -308,7 +342,7 @@ namespace ExaltedSanctum.Game
 
         private void Update()
         {
-            float step = FadePerSecond * Time.unscaledDeltaTime;
+            float step = fadePerSecond * Time.unscaledDeltaTime;
             levelIn = Mathf.Min(MusicLevel, levelIn + step);
             levelOut = Mathf.Max(0f, levelOut - step);
             if (levelOut <= 0f && musicOut.clip != null) Release(musicOut);
@@ -328,4 +362,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -59,6 +59,7 @@ namespace wServer.realm.entities
             var list = Manager.GameData.LoginCalendar;
             var today = LoginCalendarList.Today;
             int acc = AccountId;
+            var storage = Storage;
             int monthDays = DateTime.DaysInMonth(today.Year, today.Month);
             if (day < 0 || day > monthDays) { CalendarRefused("That day is not on this month's calendar."); return; }
             string data = new ItemData { Soulbound = true }.GetJson();
@@ -82,7 +83,7 @@ namespace wServer.realm.entities
                 try
                 {
                     foreach (var r in claim)
-                        for (int i = 0; i < r.Quantity; i++) gifts.Add(db.AddGift(acc, r.Item, data));
+                        for (int i = 0; i < r.Quantity; i++) gifts.Add(db.AddGift(storage, r.Item, data));
                 }
                 catch
                 {
@@ -115,4 +116,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

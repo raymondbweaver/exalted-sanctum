@@ -121,13 +121,7 @@ namespace wServer.logic.behaviors
                 puppet.Move(statue.X, statue.Y);
                 world.LeaveWorld(statue);
                 world.EnterWorld(puppet);
-                world.BroadcastPacket(new ShowEffectPacket
-                {
-                    EffectType = EffectType.Flashing,
-                    TargetId = puppet.Id,
-                    PosA = new Position { X = 0.4f, Y = 10 },
-                    Color = new ARGB(0xffffff11)
-                }, null);
+                Fx.Flash(puppet, 0.4f, 10, 0xffffff11);
             }
         }
 
@@ -171,19 +165,11 @@ namespace wServer.logic.behaviors
                 if (target != null)
                 {
                     var at = new Position { X = target.X, Y = target.Y };
-                    host.Owner.BroadcastPacket(new ShowEffectPacket
-                    {
-                        EffectType = EffectType.Throw,
-                        Color = new ARGB(0xffff0000),
-                        TargetId = host.Id, PosB = new Position { X = host.X, Y = host.Y },
-                        PosA = at,
-                        Duration = 1.6f
-                    }, null);
+                    Fx.Throw(host, at, 1.6f, 0xffff0000);
                     ushort origin = host.ObjectType;
                     host.Owner.Timers.Add(new WorldTimer(1600, (w, t) =>
                     {
-                        w.BroadcastPacket(new AOEPacket { Position = at, Radius = radius, Damage = (ushort)damage, OriginType = origin, Color = 0xff0000 }, null);
-                        w.FoesAOE(at, radius, p => p.Damage(damage, null, false));
+                        Fx.Blast(w, at, radius, damage, null, origin);
                     }));
                 }
                 cool = coolDown.Next(Random);
@@ -208,4 +194,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -49,15 +49,7 @@ namespace wServer.realm
         public const string RealmFull = "Realm is full";
         private static readonly ILog log = LogManager.GetLogger(typeof (RealmManager));
 
-        public static readonly string[] AllRealmNames =
-        {
-            "Bat", "Beholder", "Blob", "Chimera", "Cube", "Cyclops", "Deathmage", "Demon", "Djinn",
-            "Dragon", "Drake", "Flayer", "Gargoyle", "Ghost", "Giant", "Goblin", "Golem", "Gorgon",
-            "Harpy", "Hobbit", "Hydra", "Imp", "Kraken", "Leviathan", "Lich", "Medusa", "Minotaur",
-            "Mummy", "Ogre", "Orc", "Phoenix", "Pirate", "Reaper", "Satyr", "Scorpion", "Skeleton",
-            "Slime", "Snake", "Spectre", "Spider", "Sprite", "Titan", "Unicorn", "Wyrm", "Hearth",
-            "Squall", "Frontier", "Reverie", "Horizon", "Lumen", "Cronus", "Mesa", "Zephyr", "Meridian"
-        };
+        public static readonly string[] AllRealmNames = FolderWorlds.RealmNames;
 
         public static List<string> realmNames { get; } = new List<string>(AllRealmNames);
 
@@ -300,7 +292,8 @@ namespace wServer.realm
         {
             log.Info("Initializing Realm Manager...");
 
-            GameData = new XmlData();
+            GameData = new XmlData("data", PluginSet.ReadAtStart(Program.Settings.GetValue("conn")));
+            GameData.Plugins.Client.Drop();
             ObjectDesc.WinterNow = () => Season.WinterActive;
             Behaviors = new BehaviorDb(this);
 
@@ -336,6 +329,7 @@ namespace wServer.realm
                 beforeLogic.Clear();
             }
             Player.WatchGifts(this);
+            SeasonEnd.Watch(this);
             Save = new AutoSave(this);
             network = new Thread(Network.TickLoop)
             {
@@ -394,4 +388,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

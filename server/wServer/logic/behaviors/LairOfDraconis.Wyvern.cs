@@ -31,11 +31,7 @@ namespace wServer.logic.behaviors
 
         internal static void ThrowPicture(LairOfDraconis w, Entity by, string name, float toX, float toY)
         {
-            w.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = (EffectType)16, TargetId = by.Id, PosA = new Position { X = toX, Y = toY }, PosB = new Position { X = by.X, Y = by.Y },
-                Color = new ARGB(w.Type(name)), Duration = 1.6f
-            }, null);
+            Fx.ThrowObject(w, by, Fx.Spot(toX, toY), 1.6f, w.Type(name));
         }
     }
 
@@ -195,7 +191,7 @@ namespace wServer.logic.behaviors
                     }
                     if (double.IsNaN(s.Angle)) s.Angle = Math.Atan2(host.Y - LairOfDraconis.AltarY, host.X - LairOfDraconis.AltarX);
                     s.Angle += 46 * Math.PI / 180 * dt / 1000.0;
-                    LodFight.Toward(host, LairOfDraconis.AltarX + (float)(Math.Cos(s.Angle) * 5), LairOfDraconis.AltarY + (float)(Math.Sin(s.Angle) * 5),
+                    Steps.By(host, LairOfDraconis.AltarX + (float)(Math.Cos(s.Angle) * 5), LairOfDraconis.AltarY + (float)(Math.Sin(s.Angle) * 5),
                         8.0 * dt / 1000.0);
                     LodFight.Volley(host, w, s.Run, s.Blast, s.Clock, time);
                     break;
@@ -207,7 +203,7 @@ namespace wServer.logic.behaviors
                     }
                     double dx = s.ToX - host.X, dy = s.ToY - host.Y;
                     if (dx * dx + dy * dy < 0.25) Pick(s);
-                    LodFight.Toward(host, s.ToX, s.ToY, 3.0 * dt / 1000.0);
+                    Steps.By(host, s.ToX, s.ToY, 3.0 * dt / 1000.0);
                     LodFight.Volley(host, w, s.Run, Wander, s.Clock, time);
                     break;
             }
@@ -254,11 +250,11 @@ namespace wServer.logic.behaviors
             float ox = (float)(-Math.Sin(a) * 1.8), oy = (float)(Math.Cos(a) * 1.8);
             foreach (double dir in new[] { a, a + Math.PI })
                 for (int k = -1; k <= 1; k++)
-                    LibraryShots.Fire(host, 11, host.X + ox * k, host.Y + oy * k, dir * 180 / Math.PI, time);
+                    Shots.At(host, time, 11, host.X + ox * k, host.Y + oy * k, dir * 180 / Math.PI);
             double fan = random.Next(360);
-            LibraryShots.Fire(host, 11, host.X, host.Y, fan, time, 3, 15);
-            LibraryShots.Fire(host, 11, host.X, host.Y, fan + 180, time, 3, 15);
+            Shots.Fan(host, time, 11, fan, 3, 15);
+            Shots.Fan(host, time, 11, fan + 180, 3, 15);
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

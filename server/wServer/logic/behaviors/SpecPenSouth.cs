@@ -236,7 +236,7 @@ namespace wServer.logic.behaviors
             Add(f, at + 1200, 0, n =>
             {
                 if (tree == null || tree.Owner == null) return;
-                double a = tree.Dist(host) < 0.5 ? AimAngle(host) : Math.Atan2(tree.Y - host.Y, tree.X - host.X) * 180 / Math.PI;
+                double a = tree.Dist(host) < 0.5 ? AimAngle(host) : Shots.Angle(host, tree);
                 Marble.Fire(host, f.Time, 6, a, 1, 0);
                 GretchTree.Cut(tree, a);
             });
@@ -251,8 +251,8 @@ namespace wServer.logic.behaviors
                 Add(f, 400, 0, n => f.Helpers.Add(Shooter(host, Digger, x, y)));
                 Add(f, 2430, 0, n => f.Helpers.Add(Shooter(host, Spawner, x, y)));
             }
-            Add(f, 1020, 0, n => Marble.Flash(host, 1f, 1, 0xFF00FF));
-            Add(f, 1980, 0, n => Marble.Flash(host, 1f, 1, 0xFF0000));
+            Add(f, 1020, 0, n => Fx.Flash(host, 1f, 1, 0xFF00FF));
+            Add(f, 1980, 0, n => Fx.Flash(host, 1f, 1, 0xFF0000));
             Add(f, 3210, 1000, n => Aim(host, f, 5, 7, 15));
         }
 
@@ -300,16 +300,16 @@ namespace wServer.logic.behaviors
         private static void Walk(Entity host, Fight f, int dt)
         {
             if (f.Mode != Mode.Fight) return;
-            if (f.Ms < f.DashUntil) { Marble.MoveTo(host, f.DashX, f.DashY, 5, dt); return; }
+            if (f.Ms < f.DashUntil) { Steps.To(host, f.DashX, f.DashY, 5, dt); return; }
             if (f.Ms < f.HoldUntil) return;
             var p = host.GetNearestEntity(Range, null);
-            if (p != null && p.Dist(host) > 6) Marble.MoveTo(host, p.X, p.Y, 2.0, dt);
+            if (p != null && p.Dist(host) > 6) Steps.To(host, p.X, p.Y, 2.0, dt);
         }
 
         private static double AimAngle(Entity host)
         {
             var p = host.GetNearestEntity(Range, null);
-            return p == null ? Random.NextDouble() * 360 : Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
+            return p == null ? Random.NextDouble() * 360 : Shots.Angle(host, p);
         }
 
         private static void Aim(Entity host, Fight f, int id, int count, double gap)
@@ -322,11 +322,7 @@ namespace wServer.logic.behaviors
         {
             ushort type;
             if (host.Owner == null || !host.Manager.GameData.IdToObjectType.TryGetValue(kind, out type)) return;
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.BeachBall, TargetId = host.Id, PosA = new Position { X = (float) toX, Y = (float) toY },
-                PosB = new Position { X = (float) fromX, Y = (float) fromY }, Color = new ARGB(type), Duration = ms / 1000f
-            }, null);
+            Fx.ThrowObject(host, Fx.Spot(toX, toY), ms / 1000f, type, Fx.Spot(fromX, fromY));
         }
 
         private static Entity Shooter(Entity host, string kind, double x, double y)
@@ -438,7 +434,7 @@ namespace wServer.logic.behaviors
                 foreach (double dx in new[] { -2.5, 0, 2.5 })
                     Marble.Spawn(host, GretchFight.Telegraph, host.X + dx, host.Y + 1);
             if (host.Y - w.Sy >= 22) { host.Move(w.Sx, w.Sy); host.UpdateCount++; w.Ms = -1; return; }
-            Marble.MoveTo(host, host.X, w.Sy + 30, 3.3, time.thisTickTimes);
+            Steps.To(host, host.X, w.Sy + 30, 3.3, time.thisTickTimes);
         }
     }
 
@@ -501,4 +497,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

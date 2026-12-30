@@ -252,7 +252,7 @@ namespace ExaltedSanctum.Game
                 HudArt.Sliced(b, "button_primary");
                 if (b.Contains(mouse)) HudArt.Sliced(b, "button_hover");
                 HudArt.Text(b, "Claim Reward", 18f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
-                if (e.type == EventType.MouseDown && e.button == 0 && b.Contains(mouse)) { host.Send(new ClaimExaltationRewardPacket()); e.Use(); }
+                if (Clicked(b, mouse, e)) { host.Send(new ClaimExaltationRewardPacket()); e.Use(); }
                 return picture != null && pictureRect.Contains(mouse);
             }
             HudArt.Text(new Rect(r.x + 58f, r.center.y - 12f, 165f, 14f), "Next Reward", 14f, new Color32(0x7D, 0x7D, 0x7D, 255), TextAnchor.MiddleLeft, HudArt.Look.Plain);
@@ -448,4 +448,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

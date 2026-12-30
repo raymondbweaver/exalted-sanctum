@@ -54,8 +54,8 @@ namespace wServer.logic.behaviors
                 {
                     double u = 1 - Random.NextDouble(), v = Random.NextDouble();
                     double off = sigma * Math.Sqrt(-2 * Math.Log(u)) * Math.Cos(2 * Math.PI * v);
-                    double aim = Math.Atan2(player.Y - host.Y, player.X - host.X) * 180 / Math.PI;
-                    LibraryShots.Fire(host, id, host.X, host.Y, aim + off, time, count, gap);
+                    double aim = Shots.Angle(host, player);
+                    Shots.Fan(host, time, id, aim + off, count, gap);
                     cool += coolDown;
                     if (cool <= 0) cool = coolDown;
                 }
@@ -111,11 +111,11 @@ namespace wServer.logic.behaviors
                 Entity player = host.GetNearestEntity(radius, null);
                 if (player != null)
                 {
-                    double aim = Math.Atan2(player.Y - host.Y, player.X - host.X) * 180 / Math.PI, step = 360.0 / arms;
+                    double aim = Shots.Angle(host, player), step = 360.0 / arms;
                     for (int i = 0; i < arms; i++)
                     {
-                        LibraryShots.Fire(host, idOn, host.X, host.Y, aim + step * i, time, count, gap);
-                        LibraryShots.Fire(host, idBetween, host.X, host.Y, aim + step * i + step / 2, time, count, gap);
+                        Shots.Fan(host, time, idOn, aim + step * i, count, gap);
+                        Shots.Fan(host, time, idBetween, aim + step * i + step / 2, count, gap);
                     }
                     cool += coolDown;
                     if (cool <= 0) cool = coolDown;
@@ -156,12 +156,9 @@ namespace wServer.logic.behaviors
             if (s.Child != null && s.Child.Owner == host.Owner) return;
             s.Child = null;
             if (s.Left < 0) s.Left = min + Random.Next(max - min + 1);
-            s.Left -= time.thisTickTimes;
-            if (s.Left > 0) return;
+            if (!Cooldown.Elapse(ref s.Left, time)) return;
             s.Left = -1;
-            Entity e = Entity.Resolve(host.Manager, child);
-            e.Move(host.X, host.Y);
-            host.Owner.EnterWorld(e);
+            Entity e = Bring.By(host, child, host.X, host.Y);
             s.Child = e;
         }
     }
@@ -290,4 +287,4 @@ namespace wServer.logic.transitions
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

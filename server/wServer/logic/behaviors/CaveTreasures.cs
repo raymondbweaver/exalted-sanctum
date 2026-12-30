@@ -174,7 +174,7 @@ namespace wServer.logic.behaviors
             if (frame == c.Frame) return;
             c.Frame = frame;
             host.SetPresentationStyle(frame < Frames ? "SetAlt" + (frame + 1) : "", time);
-            if (frame < Frames) LibraryShots.Fire(host, 0, host.X, host.Y, 0, time);
+            if (frame < Frames) Shots.Fan(host, time, 0, 0);
         }
     }
 
@@ -192,7 +192,7 @@ namespace wServer.logic.behaviors
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
             state = new Guard();
-            LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -205,20 +205,20 @@ namespace wServer.logic.behaviors
             {
                 g.Open = false;
                 g.Ms = 0;
-                LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, true);
+                Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
                 return;
             }
             Entity player = host.GetNearestEntity(Reach, null);
             if (player == null || host.HasConditionEffect(ConditionEffects.Stunned)) return;
             g.Open = true;
             g.Ms = 0;
-            LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, false);
-            LibraryShots.Fire(host, CoinId, host.X, host.Y, Math.Atan2(player.Y - host.Y, player.X - host.X) * 180 / Math.PI, time);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
+            Shots.Fan(host, time, CoinId, Shots.Angle(host, player));
         }
 
         protected override void OnStateExit(Entity host, RealmTime time, ref object state)
         {
-            LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, false);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
         }
     }
 
@@ -249,9 +249,9 @@ namespace wServer.logic.behaviors
                 if (enemy.HP >= enemy.MaxHP * Below) return;
                 f.Clock = 0;
                 var player = host.GetNearestEntity(10, null);
-                double aim = player != null ? Math.Atan2(player.Y - host.Y, player.X - host.X) * 180 / Math.PI : 90;
-                LibraryShots.Fire(host, 0, host.X, host.Y, aim + 180, time, 9, 40);
-                LibraryShots.Fire(host, 0, host.X, host.Y, aim, time);
+                double aim = player != null ? Shots.Angle(host, player) : 90;
+                Shots.Fan(host, time, 0, aim + 180, 9, 40);
+                Shots.Fan(host, time, 0, aim);
                 host.SetPresentationStyle("SetAlt1", time);
                 return;
             }
@@ -261,11 +261,11 @@ namespace wServer.logic.behaviors
                 if (before < (step - 1) * StepMs && f.Clock >= (step - 1) * StepMs)
                 {
                     host.SetPresentationStyle("SetAlt" + step, time);
-                    if (step == 6) LibraryShots.Condition(host, ConditionEffectIndex.Invisible, true);
+                    if (step == 6) Foe.Condition(host, ConditionEffectIndex.Invisible, true);
                 }
             if (f.Clock >= 5 * StepMs + HiddenMs)
             {
-                LibraryShots.Condition(host, ConditionEffectIndex.Invisible, false);
+                Foe.Condition(host, ConditionEffectIndex.Invisible, false);
                 host.SetPresentationStyle("", time);
                 f.Done = true;
             }
@@ -326,7 +326,7 @@ namespace wServer.logic.behaviors
             if (enemy.HitsTaken == d.Hits || d.Cool > 0) return;
             d.Hits = enemy.HitsTaken;
             d.Cool = CoolMs;
-            LibraryShots.Spawn(host, "Treasure Dropper", host.X, host.Y);
+            Bring.By(host, "Treasure Dropper", host.X, host.Y);
         }
     }
 
@@ -372,7 +372,7 @@ namespace wServer.logic.behaviors
                 var host = e.Host;
                 if (host.Owner == null) return;
                 foreach (var p in Of(host, Planet)) host.Owner.LeaveWorld(p);
-                LibraryShots.Spawn(host, "Realm Portal", host.X, host.Y - 2);
+                Bring.By(host, "Realm Portal", host.X, host.Y - 2);
             };
         }
 
@@ -382,22 +382,9 @@ namespace wServer.logic.behaviors
             return host.Owner.Enemies.Values.Where(en => en.ObjectType == type && en.Dist(host) < 30).ToList();
         }
 
-        private static void Say(Entity host, string text)
-        {
-            host.Owner.BroadcastPacket(new TextPacket
-            {
-                Name = "#" + (host.ObjectDesc.DisplayId ?? host.ObjectDesc.ObjectId), ObjectId = host.Id, Stars = -1, BubbleTime = 5,
-                Recipient = "", Text = text, CleanText = ""
-            }, null);
-        }
-
         private static void Throw(Entity host, float x, float y, uint colour)
         {
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Throw, Color = new ARGB(colour), TargetId = host.Id, PosB = new Position { X = host.X, Y = host.Y }, PosA = new Position { X = x, Y = y },
-                Duration = TossMs / 1000f
-            }, null);
+            Fx.Throw(host, Fx.Spot(x, y), TossMs / 1000f, colour);
         }
 
         private static void Toss(Entity host, string kind, int count, double range)
@@ -410,7 +397,7 @@ namespace wServer.logic.behaviors
                 host.Owner.Timers.Add(new WorldTimer(TossMs, (w, t) =>
                 {
                     if (host.Owner == null) return;
-                    LibraryShots.Spawn(host, kind, x, y);
+                    Bring.By(host, kind, x, y);
                 }));
             }
         }
@@ -461,13 +448,13 @@ namespace wServer.logic.behaviors
                     return;
 
                 case Stage.Guarded:
-                    if (before < 200 && f.Clock >= 200) LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, true);
+                    if (before < 200 && f.Clock >= 200) Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
                     if (f.Clock < TossMs + 400 || Of(host, Defender).Any()) return;
                     f.Stage = Stage.Open;
                     f.Clock = 0;
-                    LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, false);
+                    Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
                     f.Blink = 800;
-                    if (Random.NextDouble() < 5 / 6.0) Say(host, Taunts[Random.Next(Taunts.Length)]);
+                    if (Random.NextDouble() < 5 / 6.0) Fx.Say(host, Taunts[Random.Next(Taunts.Length)]);
                     return;
 
                 case Stage.Open:
@@ -483,7 +470,7 @@ namespace wServer.logic.behaviors
                         f.Stage = Stage.Phase2;
                         f.Clock = 0;
                         f.Blink = 800;
-                        LibraryShots.Flash(host, 0.1f, 10, 0xff0000ff);
+                        Fx.Flash(host, 0.1f, 10, 0xff0000ff);
                         foreach (var p in Of(host, Planet)) Near(p, time);
                         return;
                     }
@@ -523,8 +510,7 @@ namespace wServer.logic.behaviors
                 f.Landing.RemoveAt(i);
                 var at = new Position { X = b.Item2, Y = b.Item3 };
                 float radius = b.Item4;
-                host.Owner.BroadcastPacket(new AOEPacket { Position = at, Radius = radius, Damage = BombDamage, OriginType = host.ObjectType }, null);
-                host.Owner.FoesAOE(at, radius, p => p.Damage(BombDamage, host as Character, false));
+                Fx.Blast(host, at, radius, BombDamage);
             }
         }
 
@@ -556,13 +542,13 @@ namespace wServer.logic.behaviors
                 case 1:
                     if (was / 200 != f.PartClock / 200)
                     {
-                        LibraryShots.Fire(host, Fireball, host.X, host.Y, f.Angle + 135, time, 4, 90, turning: true);
+                        Shots.Fan(host, time, Fireball, f.Angle + 135, 4, 90, true);
                         f.Shot++;
                         int next = f.Angle + f.Sweep;
                         if (next < 180 || next > 270)
                         {
                             f.Sweep = -f.Sweep;
-                            LibraryShots.Fire(host, Fireball, host.X, host.Y, 270 + 157.5, time, 8, 45);
+                            Shots.Fan(host, time, Fireball, 270 + 157.5, 8, 45);
                             next = f.Angle + f.Sweep;
                         }
                         f.Angle = next;
@@ -570,7 +556,7 @@ namespace wServer.logic.behaviors
                     if (f.PartClock >= 7200) Next(host, f, time);
                     return;
                 default:
-                    if (was == 0) LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, true);
+                    if (was == 0) Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
                     if (was / 1000 != f.PartClock / 1000 && f.PartClock <= 3000)
                     {
                         me.HP = Math.Min(me.MaxHP, me.HP + 200);
@@ -584,7 +570,7 @@ namespace wServer.logic.behaviors
                     }
                     if (f.PartClock >= 3000)
                     {
-                        LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, false);
+                        Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
                         Next(host, f, time);
                     }
                     return;
@@ -598,7 +584,7 @@ namespace wServer.logic.behaviors
             f.BombWait = 0;
             f.Angle = 270;
             f.Sweep = -10;
-            if (f.Part != 1) LibraryShots.Flash(host, 0.1f, 10, 0xff0000ff);
+            if (f.Part != 1) Fx.Flash(host, 0.1f, 10, 0xff0000ff);
         }
 
         internal static string StageOf(Entity host)
@@ -649,4 +635,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

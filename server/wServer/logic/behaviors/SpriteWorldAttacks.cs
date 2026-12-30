@@ -118,12 +118,11 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             var s = (FanState) state;
-            s.Cool -= time.thisTickTimes;
-            if (s.Cool > 0) return;
+            if (!Cooldown.Elapse(ref s.Cool, time)) return;
             s.Cool += coolDown.Next(Random);
             Entity player = host.GetNearestEntity(radius, null);
             if (player == null || host.HasConditionEffect(ConditionEffects.Stunned)) return;
-            double aim = Math.Atan2(player.Y - host.Y, player.X - host.X) * 180 / Math.PI;
+            double aim = Shots.Angle(host, player);
             for (int v = 0; v < s.Volleys; v++)
                 SpriteShots.Volley(host, projectile, host.X, host.Y, aim + (v - (s.Volleys - 1) / 2.0) * step, count, gap, time);
             s.Volleys = s.Volleys % max + 1;
@@ -201,7 +200,7 @@ namespace wServer.logic.behaviors
                 if (player != null && !host.HasConditionEffect(ConditionEffects.Stunned))
                 {
                     int k = Random.Next(counts.Length);
-                    double aim = Math.Atan2(player.Y - host.Y, player.X - host.X) * 180 / Math.PI;
+                    double aim = Shots.Angle(host, player);
                     SpriteShots.Volley(host, projectile, host.X, host.Y, aim, counts[k], gaps[k], time);
                 }
             }
@@ -230,13 +229,10 @@ namespace wServer.logic.behaviors
         {
             var s = (PortalState) state;
             if (s.Left <= 0) return;
-            s.Cool -= time.thisTickTimes;
-            if (s.Cool > 0) return;
+            if (!Cooldown.Elapse(ref s.Cool, time)) return;
             s.Cool += s.Gap;
             s.Left--;
-            Entity e = Entity.Resolve(host.Manager, host.Manager.GameData.IdToObjectType[s.Kinds[Random.Next(s.Kinds.Length)]]);
-            e.Move(host.X, host.Y);
-            host.Owner.EnterWorld(e);
+            Bring.By(host, host.Manager.GameData.IdToObjectType[s.Kinds[Random.Next(s.Kinds.Length)]], host.X, host.Y);
         }
     }
 
@@ -250,9 +246,7 @@ namespace wServer.logic.behaviors
                 if (host.Owner == null) return;
                 SpriteArena.Stamp(host, (x, y) => SpriteWorldPrefabs.ArenaGround(SpriteWorldPrefabs.ArenaDead, x, y));
                 Position c = SpriteArena.Centre(host);
-                Entity portal = Entity.Resolve(host.Manager, host.Manager.GameData.IdToObjectType["Realm Portal"]);
-                portal.Move(c.X, c.Y);
-                host.Owner.EnterWorld(portal);
+                Bring.By(host, host.Manager.GameData.IdToObjectType["Realm Portal"], c.X, c.Y);
             };
         }
 
@@ -453,4 +447,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

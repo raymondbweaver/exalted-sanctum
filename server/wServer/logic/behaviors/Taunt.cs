@@ -113,16 +113,7 @@ namespace wServer.logic.behaviors
             }
             taunt = taunt.Replace("{HP}", (host as Enemy).HP.ToString());
 
-            TextPacket packet = new TextPacket
-            {
-                Name = "#" + (host.ObjectDesc.DisplayId ?? host.ObjectDesc.ObjectId),
-                ObjectId = host.Id,
-                Stars = -1,
-                BubbleTime = BubbleTime,
-                Recipient = "",
-                Text = taunt,
-                CleanText = ""
-            };
+            TextPacket packet = Fx.Line(host, taunt, BubbleTime);
             if (broadcast)
                 host.Owner.BroadcastPacket(packet, null);
             else
@@ -132,4 +123,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

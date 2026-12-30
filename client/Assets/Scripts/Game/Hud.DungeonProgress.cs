@@ -8,6 +8,7 @@ namespace ExaltedSanctum.Game
         public const byte Fresh = 0x2a, Step = 0x28;
         public static bool Shown { get; private set; }
         public static string Title = "";
+        public static string StepName = "";
         public static int Max, Value;
         private static float since, fullAt = -1f;
         private static float[] litAt = new float[0];
@@ -17,12 +18,25 @@ namespace ExaltedSanctum.Game
         public static void OnNotice(TypedNotificationPacket n)
         {
             int was = Value;
-            if (n.Flag == Fresh) { Title = n.Text ?? ""; Shown = true; was = 0; }
+            if (n.Flag == Fresh) { Title = n.Text ?? ""; StepName = ""; Shown = true; was = 0; }
             else if (!Shown) return;
-            Max = Mathf.Max(0, n.A);
-            Value = Mathf.Clamp(n.B, 0, Max);
+            Fill(was, n.A, n.B);
+        }
+
+        public static void Set(string title, int steps, int done, string stepName)
+        {
+            bool goesOn = Shown && Title == title && Max == steps;
+            Title = title; StepName = stepName; Shown = true;
+            Fill(goesOn ? Value : done, steps, done);
+        }
+
+        private static void Fill(int was, int steps, int done)
+        {
+            Max = Mathf.Max(0, steps);
+            Value = Mathf.Clamp(done, 0, Max);
             since = Time.time;
             if (litAt.Length < Max) System.Array.Resize(ref litAt, Max);
+            for (int k = 0; k < Mathf.Min(was, Value); k++) litAt[k] = Mathf.Min(litAt[k], Time.time - FlashSeconds);
             for (int k = was; k < Value; k++) litAt[k] = Time.time;
             fullAt = Max > 0 && Value >= Max ? Time.time : -1f;
         }
@@ -34,10 +48,10 @@ namespace ExaltedSanctum.Game
             Hide();
         }
 
-        private static void Hide()
+        public static void Hide()
         {
             Shown = false;
-            Title = "";
+            Title = StepName = "";
             Max = Value = 0;
             fullAt = -1f;
         }
@@ -48,12 +62,14 @@ namespace ExaltedSanctum.Game
             return age < FlashSeconds ? Color.Lerp(Color.white, Done, Mathf.Clamp01((age - FlashSeconds * 0.6f) / (FlashSeconds * 0.4f))) : Done;
         }
 
-        public const float Height = 48f;
+        private const float NameHeight = 16f;
+        public static float Height { get { return StepName.Length > 0 ? 48f + NameHeight : 48f; } }
         private static readonly Color Back = new Color(0f, 0.83f, 1f, 0.75f), Done = new Color(0f, 0.83f, 1f, 1f);
 
         public static void Draw(float y)
         {
-            HudArt.Sliced(new Rect(9f, y, 220f, 44f), "hud_keys_back", Back);
+            HudArt.Sliced(new Rect(9f, y, 220f, Height - 4f), "hud_keys_back", Back);
+            if (StepName.Length > 0) HudArt.Text(new Rect(17f, y + 40f, 204f, NameHeight), StepName, 13f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Numbers, 9f);
             HudArt.Text(new Rect(17f, y + 5f, 204f, 18f), Title, 16f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Numbers, 10f);
             for (int k = 0; k < Max; k++)
             {
@@ -85,4 +101,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

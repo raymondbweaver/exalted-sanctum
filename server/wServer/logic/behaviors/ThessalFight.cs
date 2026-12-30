@@ -66,7 +66,7 @@ namespace wServer.logic.behaviors
             var f = new Fight { SpotX = host.X, SpotY = host.Y };
             f.Weapon = Forced(host) ?? (Weapon) f.Random.Next(3);
             host.SetPresentationStyle(WeaponStyles[(int) f.Weapon], time);
-            On(host, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
             state = f;
         }
 
@@ -94,7 +94,7 @@ namespace wServer.logic.behaviors
                     var forced = Forced(host);
                     if (forced != null && forced.Value != f.Weapon) { f.Weapon = forced.Value; host.SetPresentationStyle(WeaponStyles[(int) f.Weapon], time); }
                     Say(host, "Those from the surface are not welcomed here!", 5);
-                    LibraryShots.Flash(host, 1f, 5f, 0xFF0000);
+                    Fx.Flash(host, 1f, 5f, 0xFF0000);
                     var trench = host.Owner as OceanTrench;
                     string order = trench != null ? trench.Order : "";
                     f.First = order.Length > 0 ? (Sub) (order[0] - 'A') : (Sub) f.Random.Next(3);
@@ -106,14 +106,14 @@ namespace wServer.logic.behaviors
                     if (f.Ms >= 5030) { Go(f, Phase.First); f.Ms = 5030; StartSub(host, f, f.First, time); Always(host, f, time, 0); RunSub(host, f, time, 0); }
                     return;
                 case Phase.First:
-                    if (f.Ms >= 8250 && f.Ms - dt < 8250) On(host, ConditionEffectIndex.Invulnerable, false);
+                    if (f.Ms >= 8250 && f.Ms - dt < 8250) Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
                     if (hp <= 0.25) { PhaseTaunt(host, f, time); return; }
-                    if (hp <= 2.0 / 3) { Go(f, Phase.Switch); LibraryShots.Flash(host, 1f, 3f, 0xFF0000); return; }
+                    if (hp <= 2.0 / 3) { Go(f, Phase.Switch); Fx.Flash(host, 1f, 3f, 0xFF0000); return; }
                     Always(host, f, time, dt);
                     RunSub(host, f, time, dt);
                     return;
                 case Phase.Switch:
-                    if (f.Ms >= 200 && f.Ms - dt < 200) { On(host, ConditionEffectIndex.Invulnerable, true); ClearHelpers(host, f); }
+                    if (f.Ms >= 200 && f.Ms - dt < 200) { Foe.Condition(host, ConditionEffectIndex.Invulnerable, true); ClearHelpers(host, f); }
                     if (f.Ms >= 3000)
                     {
                         int ms = f.Ms;
@@ -125,7 +125,7 @@ namespace wServer.logic.behaviors
                     }
                     return;
                 case Phase.Second:
-                    if (f.Ms >= 6220 && f.Ms - dt < 6220) On(host, ConditionEffectIndex.Invulnerable, false);
+                    if (f.Ms >= 6220 && f.Ms - dt < 6220) Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
                     if (hp <= 0.25) { PhaseTaunt(host, f, time); return; }
                     if (f.Ms >= 4300) Circle(host, f, dt);
                     Always(host, f, time, dt);
@@ -151,7 +151,7 @@ namespace wServer.logic.behaviors
                 case Phase.Truth:
                     if (f.Ms >= 200 && f.Ms - dt < 200) host.SetPresentationStyle("SetTruth", time);
                     if (f.Ms >= 1610 && f.Ms - dt < 1610) Gifts(host, f);
-                    if (f.Ms >= 3230 && f.Ms - dt < 3230) On(host, ConditionEffectIndex.Invulnerable, false);
+                    if (f.Ms >= 3230 && f.Ms - dt < 3230) Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
                     if (f.Ms >= 3840 && f.Ms - dt < 3840) Portal(host, f);
                     if (f.Ms >= 4240) Die(host, f, time);
                     return;
@@ -183,12 +183,12 @@ namespace wServer.logic.behaviors
                 case Weapon.Trident:
                     if ((f.SmallWait -= dt) <= 0)
                     {
-                        Aimed(host, time, SmallTrident, 3, 30);
+                        Shots.Aimed(host, time, SmallTrident, 3, 30, ShotRange);
                         f.SmallWait += 1615;
                     }
                     if (f.AuraLeft > 0 && (f.AuraGap -= dt) <= 0)
                     {
-                        Aimed(host, time, AuraSmall, 3, 5);
+                        Shots.Aimed(host, time, AuraSmall, 3, 5, ShotRange);
                         f.AuraLeft--;
                         f.AuraGap += 1010;
                     }
@@ -205,9 +205,9 @@ namespace wServer.logic.behaviors
                         var p = host.GetNearestEntity(ShotRange, null);
                         if (p != null)
                         {
-                            double a = Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
-                            LibraryShots.Fire(host, Arrow, host.X, host.Y, a, time, 2, 15);
-                            LibraryShots.Fire(host, SlowArrow, host.X, host.Y, a, time, 2, 15);
+                            double a = Shots.Angle(host, p);
+                            Shots.Fan(host, time, Arrow, a, 2, 15);
+                            Shots.Fan(host, time, SlowArrow, a, 2, 15);
                             f.AuraAngle = a - 7.5;
                         }
                         f.SmallLeft++;
@@ -229,13 +229,13 @@ namespace wServer.logic.behaviors
                 default:
                     if ((f.SmallWait -= dt) <= 0)
                     {
-                        Aimed(host, time, Music, 1, 0);
+                        Shots.Aimed(host, time, Music, range: ShotRange);
                         f.SmallLeft++;
                         f.SmallWait += f.SmallLeft % 6 == 0 ? 5040 - 5 * 200 : 200;
                     }
                     if ((f.AuraWait -= dt) <= 0)
                     {
-                        Aimed(host, time, WideMusic, 3, 25);
+                        Shots.Aimed(host, time, WideMusic, 3, 25, ShotRange);
                         f.AuraWait += 5040;
                     }
                     return;
@@ -247,8 +247,8 @@ namespace wServer.logic.behaviors
             foreach (double a in new[] { first, first + 15 })
             {
                 double r = a * Math.PI / 180, px = -Math.Sin(r) * 1.5, py = Math.Cos(r) * 1.5;
-                LibraryShots.Fire(host, SideArrow, host.X + px, host.Y + py, a, time);
-                LibraryShots.Fire(host, SideArrow, host.X - px, host.Y - py, a, time);
+                Shots.At(host, time, SideArrow, host.X + px, host.Y + py, a);
+                Shots.At(host, time, SideArrow, host.X - px, host.Y - py, a);
             }
         }
 
@@ -300,8 +300,8 @@ namespace wServer.logic.behaviors
                 case Sub.B:
                     if ((f.SpiralWait -= dt) > 0) return;
                     double a = f.SpiralHalf == 0 ? 192 + 12 * f.SpiralVolley : 168 - 12 * f.SpiralVolley;
-                    Fan(host, time, Bubble, a, 4, 90);
-                    Fan(host, time, Bubble, a + 10, 4, 90);
+                    Shots.First(host, time, Bubble, a, 4, 90);
+                    Shots.First(host, time, Bubble, a + 10, 4, 90);
                     f.SpiralVolley++;
                     if (f.SpiralVolley < 11) { f.SpiralWait += 404; return; }
                     Walls(host, time, 180);
@@ -313,7 +313,7 @@ namespace wServer.logic.behaviors
                     if (f.BeastWait > 0 && (f.BeastWait -= dt) <= 0) CircleBeasts(host, f);
                     if ((f.TridentWait -= dt) <= 0)
                     {
-                        for (int q = 0; q < 4; q++) Fan(host, time, BigTrident, f.TridentAngle + 90 * q, 2, 15, true);
+                        for (int q = 0; q < 4; q++) Shots.First(host, time, BigTrident, f.TridentAngle + 90 * q, 2, 15, true);
                         f.TridentAngle = (f.TridentAngle + 340) % 360;
                         f.TridentWait += 1010;
                     }
@@ -331,7 +331,7 @@ namespace wServer.logic.behaviors
                     if (f.Fish != null && f.Fish.Owner != null) { f.FishX = f.Fish.X; f.FishY = f.Fish.Y; }
                     if (f.AuraFishLeft > 0 && (f.AuraFishWait -= dt) <= 0)
                     {
-                        Fan(host, time, AuraBig, Math.Atan2(f.FishY - host.Y, f.FishX - host.X) * 180 / Math.PI, 1, 0);
+                        Shots.First(host, time, AuraBig, Math.Atan2(f.FishY - host.Y, f.FishX - host.X) * 180 / Math.PI);
                         f.AuraFishLeft--;
                         f.AuraFishWait += 400;
                     }
@@ -343,8 +343,8 @@ namespace wServer.logic.behaviors
         {
             if ((f.SwirlWait -= dt) > 0) return;
             bool big = f.SwirlCount % 5 == 4;
-            Fan(host, time, Swirl, 270, big ? 12 : 6, big ? 15 : 30);
-            Fan(host, time, Swirl, 90, big ? 12 : 6, big ? 15 : 30);
+            Shots.First(host, time, Swirl, 270, big ? 12 : 6, big ? 15 : 30);
+            Shots.First(host, time, Swirl, 90, big ? 12 : 6, big ? 15 : 30);
             f.SwirlCount++;
             f.SwirlWait += big ? 3220 : 3020;
         }
@@ -361,11 +361,7 @@ namespace wServer.logic.behaviors
                 double a = (diagonal ? 45 : 0) + 90 * q;
                 double r = diagonal ? 10.182 * Math.Sqrt(2) : 10;
                 float bx = cx + (float) (r * Math.Cos(a * Math.PI / 180)), by = cy + (float) (r * Math.Sin(a * Math.PI / 180));
-                host.Owner.BroadcastPacket(new ShowEffectPacket
-                {
-                    EffectType = EffectType.Throw, TargetId = host.Id, PosA = new Position { X = bx, Y = by },
-                    PosB = new Position { X = cx, Y = cy }, Color = new ARGB(0xF46AA1), Duration = 0.6f
-                }, null);
+                Fx.Throw(host, Fx.Spot(bx, by), 0.6f, 0xF46AA1, Fx.Spot(cx, cy));
                 host.Owner.Timers.Add(new WorldTimer(610, (w, t) =>
                 {
                     if (host.Owner == null) return;
@@ -376,8 +372,8 @@ namespace wServer.logic.behaviors
 
         private static void Walls(Entity host, RealmTime time, double first)
         {
-            Fan(host, time, Wall, first, 12, 30);
-            Fan(host, time, HangingWall, first + 30, 12, 30);
+            Shots.First(host, time, Wall, first, 12, 30);
+            Shots.First(host, time, HangingWall, first + 30, 12, 30);
         }
 
         private static void Circle(Entity host, Fight f, int dt)
@@ -409,7 +405,7 @@ namespace wServer.logic.behaviors
         {
             Go(f, Phase.Final);
             Say(host, PhaseLines[f.Random.Next(PhaseLines.Length)], 3);
-            LibraryShots.Flash(host, 1f, 3f, 0xFF0000);
+            Fx.Flash(host, 1f, 3f, 0xFF0000);
             f.SubMs = -1;
         }
 
@@ -419,7 +415,7 @@ namespace wServer.logic.behaviors
             Func<int, bool> at = t => ms >= t && was < t;
             if (at(200))
             {
-                On(host, ConditionEffectIndex.Invulnerable, true);
+                Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
                 ClearHelpers(host, f);
             }
             if (ms >= 200 && (host.X.CompareTo(f.SpotX) != 0 || host.Y.CompareTo(f.SpotY) != 0))
@@ -437,7 +433,7 @@ namespace wServer.logic.behaviors
                 StartAlways(f, true);
                 f.WallWait = 5030 - 3020; f.BurstLeft = 0; f.ShieldFlashWait = 3800 - 3020;
             }
-            if (at(3220)) On(host, ConditionEffectIndex.Invulnerable, false);
+            if (at(3220)) Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
             if (at(3640))
             {
                 int k = 0;
@@ -448,18 +444,18 @@ namespace wServer.logic.behaviors
                     f.Beasts.Add(b);
                 }
             }
-            if (at(4020)) On(host, ConditionEffectIndex.Invulnerable, true);
+            if (at(4020)) Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
             if (ms > 4020 && !f.ShieldDown)
             {
                 if ((f.ShieldFlashWait -= dt) <= 0 && !f.BeastsGone)
                 {
                     f.ShieldFlashWait += 1010;
                     if (f.Beasts.TrueForAll(b => b.Owner == null)) { f.BeastsGone = true; f.ShieldOffAt = ms + 400; }
-                    else LibraryShots.Flash(host, 1f, 1f, 0xFF0000);
+                    else Fx.Flash(host, 1f, 1f, 0xFF0000);
                 }
-                if (f.BeastsGone && ms >= f.ShieldOffAt) { f.ShieldDown = true; On(host, ConditionEffectIndex.Invulnerable, false); }
+                if (f.BeastsGone && ms >= f.ShieldOffAt) { f.ShieldDown = true; Foe.Condition(host, ConditionEffectIndex.Invulnerable, false); }
             }
-            else if (ms <= 4020 && (f.ShieldFlashWait -= dt) <= 0) { LibraryShots.Flash(host, 1f, 1f, 0xFF0000); f.ShieldFlashWait += 1010; }
+            else if (ms <= 4020 && (f.ShieldFlashWait -= dt) <= 0) { Fx.Flash(host, 1f, 1f, 0xFF0000); f.ShieldFlashWait += 1010; }
             Swirls(host, f, time, dt);
             Bombs(host, f, time, dt, 3230);
             Always(host, f, time, dt);
@@ -477,7 +473,7 @@ namespace wServer.logic.behaviors
             }
             if (f.BurstLeft > 0 && (f.BurstWait -= dt) <= 0)
             {
-                foreach (var a in new[] { 310, 40, 130, 220 }) Fan(host, time, BigTrident, a, 2, 25);
+                foreach (var a in new[] { 310, 40, 130, 220 }) Shots.First(host, time, BigTrident, a, 2, 25);
                 f.BurstLeft--;
                 f.BurstWait += f.BurstLeft == 1 ? 1210 : 1200;
             }
@@ -488,7 +484,7 @@ namespace wServer.logic.behaviors
             Go(f, Phase.Dying);
             var trench = host.Owner as OceanTrench;
             f.Dying = trench != null ? trench.RollDying(f.Random) : f.Random.NextDouble() < OceanTrench.DyingChance;
-            On(host, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
             var e = host as Enemy;
             if (e != null && e.HP > 1) { e.HP = 1; host.UpdateCount++; }
             ClearHelpers(host, f, false);
@@ -539,11 +535,7 @@ namespace wServer.logic.behaviors
         {
             Say(host, "Thank you, kind sailor.", 4);
             foreach (var g in GiftSpots(f))
-                host.Owner.BroadcastPacket(new ShowEffectPacket
-                {
-                    EffectType = EffectType.Throw, TargetId = host.Id, PosA = new Position { X = host.X, Y = host.Y },
-                    PosB = new Position { X = g[0], Y = g[1] }, Color = new ARGB(0xFFC600), Duration = 1.6f
-                }, null);
+                Fx.Throw(host, Fx.Spot(host.X, host.Y), 1.6f, 0xFFC600, Fx.Spot(g[0], g[1]));
         }
 
         private static IEnumerable<float[]> GiftSpots(Fight f)
@@ -566,7 +558,7 @@ namespace wServer.logic.behaviors
         {
             host.SetPresentationStyle("SetLiar", time);
             Say(host, "You speak LIES!", 3);
-            On(host, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
             f.SwirlWait = 0; f.SwirlCount = 0; f.BombWait = 0; f.BombCount = 0;
             StartAlways(f, true);
             f.WallWait = 0; f.BurstLeft = 0;
@@ -602,7 +594,7 @@ namespace wServer.logic.behaviors
             if (f.Phase == Phase.Dead) return;
             f.Phase = Phase.Dead;
             Listen(host, null);
-            On(host, ConditionEffectIndex.Invulnerable, false);
+            Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
             var world = host.Owner;
             (host as Enemy)?.Death(time);
             string missions = f.Dying ? MissionsDying : MissionsNormal;
@@ -631,18 +623,6 @@ namespace wServer.logic.behaviors
             if (trench != null) trench.Listener = listener;
         }
 
-        internal static void Fan(Entity host, RealmTime time, int id, double first, int count, double gap, bool turning = false)
-        {
-            LibraryShots.Fire(host, id, host.X, host.Y, first + gap * (count - 1) / 2, time, count, gap, turning: turning);
-        }
-
-        private static void Aimed(Entity host, RealmTime time, int id, int count, double gap)
-        {
-            var p = host.GetNearestEntity(ShotRange, null);
-            if (p == null) return;
-            LibraryShots.Fire(host, id, host.X, host.Y, Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI, time, count, gap);
-        }
-
         internal static Entity Make(Entity host, string name, float x, float y)
         {
             Entity e = Entity.Resolve(host.Manager, name);
@@ -655,17 +635,8 @@ namespace wServer.logic.behaviors
 
         internal static void Say(Entity host, string text, int bubble)
         {
-            host.Owner?.BroadcastPacket(new TextPacket
-            {
-                Name = "#" + (host.ObjectDesc.DisplayId ?? host.ObjectDesc.ObjectId), ObjectId = host.Id, Stars = -1, BubbleTime = (byte) bubble,
-                Recipient = "", Text = text, CleanText = ""
-            }, null);
-        }
-
-        internal static void On(Entity host, ConditionEffectIndex effect, bool on)
-        {
-            host.ApplyConditionEffect(new ConditionEffect { Effect = effect, DurationMS = on ? -1 : 0 });
+            Fx.Say(host, text, bubble);
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

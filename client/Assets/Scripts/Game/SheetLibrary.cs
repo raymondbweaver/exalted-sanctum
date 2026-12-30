@@ -17,7 +17,7 @@ namespace ExaltedSanctum.Game
     [Serializable]
     internal class SheetList { public SheetDef[] items; }
 
-    public sealed class SheetLibrary
+    public sealed partial class SheetLibrary
     {
         private readonly Dictionary<string, SheetDef> defs = new Dictionary<string, SheetDef>();
         private readonly Dictionary<string, Sprite> sprites = new Dictionary<string, Sprite>();
@@ -53,6 +53,7 @@ namespace ExaltedSanctum.Game
             var json = AssetFiles.ReadText(folder + "/sheets.json");
             var list = JsonUtility.FromJson<SheetList>("{\"items\":" + json + "}");
             foreach (var d in list.items) defs[d.name] = d;
+            AddPluginSheets();
             var heightsFile = folder + "/sprite-heights.txt";
             if (AssetFiles.Exists(heightsFile))
                 foreach (var line in AssetFiles.ReadLines(heightsFile))
@@ -61,6 +62,28 @@ namespace ExaltedSanctum.Game
                     int index, h;
                     if (f.Length == 3 && int.TryParse(f[1], out index) && int.TryParse(f[2], out h)) heights[f[0] + "#" + index] = h;
                 }
+        }
+
+        private void AddPluginSheets()
+        {
+            foreach (var d in PluginAssets.Sheets()) if (!defs.ContainsKey(d.name)) defs[d.name] = d;
+        }
+
+        internal void SwapPlugins()
+        {
+            while (System.Threading.Volatile.Read(ref decoding) > 0) System.Threading.Thread.Sleep(1);
+            foreach (var k in new List<string>(defs.Keys)) if (PluginAssets.IsNamed(k)) defs.Remove(k);
+            foreach (var k in new List<string>(sprites.Keys)) if (PluginAssets.IsNamed(k)) sprites.Remove(k);
+            foreach (var k in new List<CellKey>(cells.Keys)) if (PluginAssets.IsNamed(k.Sheet)) cells.Remove(k);
+            foreach (var k in new List<string>(decoded.Keys)) if (PluginAssets.Owns(k)) decoded.Remove(k);
+            foreach (var k in new List<string>(wholes.Keys)) if (PluginAssets.Owns(k)) wholes.Remove(k);
+            Pixels p; byte[] bytes; bool was;
+            foreach (var k in new List<string>(decodedAhead.Keys)) if (PluginAssets.Owns(k)) decodedAhead.TryRemove(k, out p);
+            foreach (var k in new List<string>(prefetched.Keys)) if (PluginAssets.Owns(k)) prefetched.TryRemove(k, out bytes);
+            foreach (var k in new List<string>(loadedFiles.Keys)) if (PluginAssets.Owns(k)) loadedFiles.TryRemove(k, out was);
+            aheadQueued.RemoveWhere(PluginAssets.Owns);
+            sheetFilesMade = null;
+            AddPluginSheets();
         }
 
         private readonly Dictionary<string, int> heights = new Dictionary<string, int>();
@@ -72,6 +95,8 @@ namespace ExaltedSanctum.Game
             SheetDef def;
             return defs.TryGetValue(sheet, out def) ? def.cellH : 0;
         }
+
+        private string PathOf(string file) { return PluginAssets.Owns(file) ? file : folder + "/" + file; }
 
         public bool Has(string sheet) { return defs.ContainsKey(sheet); }
 
@@ -106,8 +131,8 @@ namespace ExaltedSanctum.Game
             foreach (var d in defs.Values)
                 foreach (var f in new[] { d.file, d.mask })
                 {
-                    if (string.IsNullOrEmpty(f) || !seen.Add(f)) continue;
-                    var path = AssetFiles.PlainPath(folder + "/" + f);
+                    if (string.IsNullOrEmpty(f) || !seen.Add(f) || PluginAssets.Owns(f)) continue;
+                    var path = AssetFiles.PlainPath(PathOf(f));
                     if (path != null) files.Add(new KeyValuePair<string, string>(f, path));
                 }
             if (files.Count == 0) return;
@@ -173,7 +198,7 @@ namespace ExaltedSanctum.Game
                 byte[] bytes;
                 if (!prefetched.TryGetValue(f, out bytes) || bytes == null)
                 {
-                    bytes = AssetFiles.ReadBytes(folder + "/" + f);
+                    bytes = AssetFiles.ReadBytes(PathOf(f));
                     if (bytes != null) prefetched[f] = bytes;
                 }
                 if (OldSheets || !PngPixels.Readable(bytes))
@@ -265,7 +290,7 @@ namespace ExaltedSanctum.Game
             if (NeededFiles != null && !unityDecodingAhead) NeededFiles.Add(file);
             byte[] bytes;
             bool early = prefetched.TryRemove(file, out bytes);
-            if (!early) bytes = AssetFiles.ReadBytes(folder + "/" + file);
+            if (!early) bytes = AssetFiles.ReadBytes(PathOf(file));
             int w = 0, h = 0;
             byte[] px = OldSheets ? null : PngPixels.Decode(bytes, out w, out h);
             if (px == null) px = UnityDecode(bytes, out w, out h);
@@ -589,4 +614,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

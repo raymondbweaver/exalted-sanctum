@@ -86,7 +86,7 @@ public static class SiteAccountData
         {
             await using var command = Command(connection, "SELECT items,size FROM potion_storage WHERE accId=@acc", id);
             await using var reader = await command.ExecuteReaderAsync();
-            if (await reader.ReadAsync()) { potions = Ids(reader.GetString(0)); potionSlots = reader.GetInt32(1); }
+            while (await reader.ReadAsync()) { potions = [.. potions, .. Ids(reader.GetString(0))]; potionSlots += reader.GetInt32(1); }
         }
         catch (MySqlException error) when (Missing(error)) { }
 
@@ -134,4 +134,4 @@ public static class SiteNews
         return new NewsPage(items.ToArray(), number, pages, total);
     }
 }
-// Last modified by raymond at 6:35 PM EST December 17th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

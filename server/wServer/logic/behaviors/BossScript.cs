@@ -34,9 +34,16 @@ namespace wServer.logic.behaviors
             return r;
         }
 
+        public void Now(string key, string what) { Host.StateStorage[key] = what; }
+
         public void Stop(Routine r)
         {
             if (r != null) r.Done = true;
+        }
+
+        public void StopAll()
+        {
+            foreach (var r in routines) r.Done = true;
         }
 
         public void Tick(RealmTime time)
@@ -61,7 +68,7 @@ namespace wServer.logic.behaviors
         public void ShotFrom(Entity shooter, int id, double x, double y, double angle, int count = 1, double gap = 0)
         {
             if (shooter?.Owner == null || shooter.HasConditionEffect(ConditionEffects.Stunned)) return;
-            LibraryShots.Fire(shooter, id, x, y, angle, Time, count, gap);
+            Shots.At(shooter, Time, id, x, y, angle, count, gap);
         }
 
         public void Ring(int id, int count, double first = 0) { Shot(id, first + 180.0 - 180.0 / count, count, 360.0 / count); }
@@ -76,16 +83,12 @@ namespace wServer.logic.behaviors
 
         public IEnumerable<int> MoveTo(double x, double y, double speed)
         {
-            while (!ShaitanFight.MoveTo(Host, (float) x, (float) y, speed, Time.thisTickTimes)) yield return 0;
+            while (!Steps.To(Host, x, y, speed, Time.thisTickTimes)) yield return 0;
         }
 
         public void Say(string text)
         {
-            World?.BroadcastPacket(new TextPacket
-            {
-                Name = "#" + (Host.ObjectDesc.DisplayId ?? Host.ObjectDesc.ObjectId), ObjectId = Host.Id, Stars = -1, BubbleTime = 5,
-                Recipient = "", Text = text, CleanText = ""
-            }, null);
+            Fx.Say(Host, text);
         }
 
         public void Tint(int percent, uint rgb, float seconds)
@@ -119,4 +122,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

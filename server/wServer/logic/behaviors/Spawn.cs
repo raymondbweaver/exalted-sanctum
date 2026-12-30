@@ -49,6 +49,7 @@ namespace wServer.logic.behaviors
             var child = entity as Enemy;
             if (maker == null || child == null) return;
             child.Terrain = maker.Terrain;
+            child.BroughtBy = maker;
             if (maker.Terrain != wServer.realm.terrain.WmapTerrain.None) { child.Home = maker.SpawnPoint; child.Maker = maker; }
         }
 
@@ -90,4 +91,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

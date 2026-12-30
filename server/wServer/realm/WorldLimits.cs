@@ -29,6 +29,7 @@ namespace wServer.realm
             { "Spectral Penitentiary", 8000 },
             { "Santa Workshop", 0 },
             { "Sulfurous Wetlands", 6000 },
+            { "Mountain Temple", 6000 },
             { "Legacy Ocean Trench", 5000 },
             { "Advanced Kogbold Steamworks", 9000 },
             { "Court of Oryx", 3500 },
@@ -87,4 +88,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

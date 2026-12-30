@@ -14,12 +14,9 @@ namespace wServer.logic.behaviors
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
-            Entity entity = Entity.Resolve(host.Manager, target);
-
-            entity.Move(host.X, host.Y);
-            host.Owner.EnterWorld(entity);
+            Bring.By(host, target, host.X, host.Y);
             host.Owner.LeaveWorld(host);
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

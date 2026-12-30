@@ -50,8 +50,7 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             var s = (BombState) state;
-            s.Cool -= time.thisTickTimes;
-            if (s.Cool > 0) return;
+            if (!Cooldown.Elapse(ref s.Cool, time)) return;
             int spot = round ? s.Next : Random.Next(SpotX.Length);
             if (round) s.Next = (s.Next + SpotX.Length - 1)%SpotX.Length;
             Throw(host, host.X + SpotX[spot], host.Y + SpotY[spot]);
@@ -62,15 +61,7 @@ namespace wServer.logic.behaviors
         {
             World w = host.Owner;
             if (w == null) return;
-            w.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Throw,
-                Color = new ARGB(0xffffc600),
-                TargetId = host.Id,
-                PosA = new Position {X = tx, Y = ty},
-                PosB = new Position {X = host.X, Y = host.Y},
-                Duration = 1.6f,
-            }, null);
+            Fx.Throw(w, host, Fx.Spot(tx, ty), 1.6f, 0xffffc600);
             var patch = new Patch(w, (int) tx, (int) ty);
             if (patch.Count == 0) return;
             Patches.GetOrCreateValue(host).Add(patch);
@@ -194,4 +185,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

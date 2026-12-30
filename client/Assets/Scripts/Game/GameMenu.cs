@@ -328,16 +328,7 @@ namespace ExaltedSanctum.Game
             PanelButton(close, "Close", mouse);
             if (e.type == EventType.MouseDown && e.button == 0 && close.Contains(mouse)) { Close(); e.Use(); AudioManager.Click(); }
 
-            for (int i = 0; i < tabs.Length; i++)
-            {
-                var r = new Rect(ViewX + i * (ViewW + 5.3f) / tabs.Length, 118, (ViewW + 5.3f) / tabs.Length - 5.3f, 52);
-                bool on = i == tab;
-                Fill(r, on ? new Color32(0x5C, 0x5C, 0x5C, 255) : new Color32(0x2A, 0x2A, 0x2A, 255));
-                if (on) Fill(new Rect(r.x, r.y, r.width, 4), new Color32(0x86, 0x86, 0x86, 255));
-                else Fill(new Rect(r.x, r.yMax - 4, r.width, 4), new Color32(0x1E, 0x1E, 0x1E, 255));
-                Plain(new Rect(r.x, r.y, r.width, r.height - 4), TabNames[i], Chrono(18, TextAnchor.MiddleCenter), on ? Color.white : new Color(0.58f, 0.58f, 0.58f));
-                if (e.type == EventType.MouseDown && e.button == 0 && r.Contains(mouse)) { tab = i; scroll = 0f; listening = false; openRow = null; e.Use(); }
-            }
+            for (int i = 0; i < tabs.Length; i++) DrawTab(i, mouse, e);
 
             var view = new Rect(ViewX, ViewY, ViewW, ViewH);
             Fill(view, PanelGrey);
@@ -379,31 +370,7 @@ namespace ExaltedSanctum.Game
             }
             if (e.type == EventType.MouseUp && e.button == 0) dragSlider = null;
 
-            if (openRow != null)
-            {
-                int n = openRow.Choices.Length;
-                const float itemH = 50f;
-                float top = openRect.yMax + 2f;
-                if (top + n * itemH > PanelH - 10f) top = Mathf.Max(10f, openRect.y - 2f - n * itemH);
-                var list = new Rect(openRect.x, top, openRect.width, n * itemH);
-                Fill(new Rect(list.x - 2, list.y - 2, list.width + 4, list.height + 4), new Color32(0x8A, 0x8A, 0x8A, 255));
-                Fill(list, new Color32(0x2C, 0x2C, 0x2C, 255));
-                int current = openRow.IndexOf(Options.Int(openRow.Name, (int)openRow.Def));
-                for (int i = 0; i < n; i++)
-                {
-                    var item = new Rect(list.x, list.y + i * itemH, list.width, itemH);
-                    bool hot = item.Contains(mouse);
-                    if (hot) Fill(item, new Color32(0x5B, 0x86, 0x8C, 255));
-                    else if (i == current) Fill(item, new Color32(0x44, 0x44, 0x44, 255));
-                    Plain(new Rect(item.x + 24, item.y, item.width - 30, item.height), openRow.Choices[i], Chrono(24, TextAnchor.MiddleLeft), Color.white);
-                    if (hot && e.type == EventType.MouseDown && e.button == 0)
-                    {
-                        Options.SetInt(openRow.Name, openRow.StoredFor(i)); Apply(openRow.Name); openRow = null; e.Use(); break;
-                    }
-                }
-                if (openRow != null && e.type == EventType.MouseDown) { openRow = null; e.Use(); }
-                else if (openRow != null && e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape) { openRow = null; e.Use(); }
-            }
+            if (openRow != null) DrawDropDown(mouse, e);
             if (listening)
             {
                 Fill(new Rect(0, 0, PanelW, PanelH), new Color(0f, 0f, 0f, 0.63f));
@@ -430,6 +397,43 @@ namespace ExaltedSanctum.Game
             else if (e.type == EventType.KeyDown && (e.keyCode == KeyCode.Escape || (e.keyCode != KeyCode.None && e.keyCode == Options.Key(Act.OptionsMenu)))) { Close(); e.Use(); }
 
             GUI.matrix = oldMatrix;
+        }
+
+        private void DrawDropDown(Vector2 mouse, Event e)
+        {
+            int n = openRow.Choices.Length;
+            const float itemH = 50f;
+            float top = openRect.yMax + 2f;
+            if (top + n * itemH > PanelH - 10f) top = Mathf.Max(10f, openRect.y - 2f - n * itemH);
+            var list = new Rect(openRect.x, top, openRect.width, n * itemH);
+            Fill(new Rect(list.x - 2, list.y - 2, list.width + 4, list.height + 4), new Color32(0x8A, 0x8A, 0x8A, 255));
+            Fill(list, new Color32(0x2C, 0x2C, 0x2C, 255));
+            int current = openRow.IndexOf(Options.Int(openRow.Name, (int)openRow.Def));
+            for (int i = 0; i < n; i++)
+            {
+                var item = new Rect(list.x, list.y + i * itemH, list.width, itemH);
+                bool hot = item.Contains(mouse);
+                if (hot) Fill(item, new Color32(0x5B, 0x86, 0x8C, 255));
+                else if (i == current) Fill(item, new Color32(0x44, 0x44, 0x44, 255));
+                Plain(new Rect(item.x + 24, item.y, item.width - 30, item.height), openRow.Choices[i], Chrono(24, TextAnchor.MiddleLeft), Color.white);
+                if (hot && e.type == EventType.MouseDown && e.button == 0)
+                {
+                    Options.SetInt(openRow.Name, openRow.StoredFor(i)); Apply(openRow.Name); openRow = null; e.Use(); break;
+                }
+            }
+            if (openRow != null && e.type == EventType.MouseDown) { openRow = null; e.Use(); }
+            else if (openRow != null && e.type == EventType.KeyDown && e.keyCode == KeyCode.Escape) { openRow = null; e.Use(); }
+        }
+
+        private void DrawTab(int i, Vector2 mouse, Event e)
+        {
+            var r = new Rect(ViewX + i * (ViewW + 5.3f) / tabs.Length, 118, (ViewW + 5.3f) / tabs.Length - 5.3f, 52);
+            bool on = i == tab;
+            Fill(r, on ? new Color32(0x5C, 0x5C, 0x5C, 255) : new Color32(0x2A, 0x2A, 0x2A, 255));
+            if (on) Fill(new Rect(r.x, r.y, r.width, 4), new Color32(0x86, 0x86, 0x86, 255));
+            else Fill(new Rect(r.x, r.yMax - 4, r.width, 4), new Color32(0x1E, 0x1E, 0x1E, 255));
+            Plain(new Rect(r.x, r.y, r.width, r.height - 4), TabNames[i], Chrono(18, TextAnchor.MiddleCenter), on ? Color.white : new Color(0.58f, 0.58f, 0.58f));
+            if (e.type == EventType.MouseDown && e.button == 0 && r.Contains(mouse)) { tab = i; scroll = 0f; listening = false; openRow = null; e.Use(); }
         }
 
         private static void Arrow(Rect r, bool up, Vector2 mouse)
@@ -568,4 +572,4 @@ namespace ExaltedSanctum.Game
         private static void Apply(string name) { OptionRows.Apply(name); }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

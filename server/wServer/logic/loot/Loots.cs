@@ -51,12 +51,12 @@ namespace wServer.logic.loot
             }
         }
 
-        public static void Fill(Container container, IList<Item> items, float slotMod = 1f, int minRarity = 0)
+        public static void Fill(Container container, IList<Item> items, float slotMod = 1f, int minRarity = 0, bool seasonal = false)
         {
             for (int j = 0; j < items.Count && j < container.Inventory.Length; j++)
             {
                 container.Inventory[j] = items[j];
-                container.Inventory.Data[j] = Player.RollDrop(container.Manager.GameData, items[j], slotMod, minRarity);
+                container.Inventory.Data[j] = Player.RollDrop(container.Manager.GameData, items[j], slotMod, minRarity, seasonal);
             }
         }
 
@@ -86,7 +86,7 @@ namespace wServer.logic.loot
                     double odds = dat.Item1.RitualLoot * dat.Item1.ExaltationLoot * dat.Item1.EnchantLoot * dat.Item1.LootAccelerator(i.Item);
                     if (modFx != null) odds *= modFx.DropMult(i.Item.ObjectId, minion, enemy.ObjectDesc);
                     if (rand.NextDouble() < i.Probabilty * odds)
-                        playerLoot.Add(dat.Item1.BoostTier(i.Item, MaxTier(i.Item.SlotType), rand));
+                        playerLoot.Add(dat.Item1.FitClass(dat.Item1.BoostTier(i.Item, MaxTier(i.Item.SlotType), rand), rand));
                 }
             }
 
@@ -129,11 +129,12 @@ namespace wServer.logic.loot
             int bagType = LootBagPolicy.Choose(loots.Select(i => i.BagType).ToArray(), loots.Any(i => i.Soulbound));
             float slotMod = owners.Length == 0 ? 1f : owners.Max(o => o.SlotAccelerator);
             bool boost = owners.Any(o => o.LootBoostRuns);
+            bool seasonal = owners.Any(o => o.Seasonal);
             foreach (var group in LootBagPolicy.Split(loots))
             {
                 var items = new Item[8];
                 group.CopyTo(items);
-                ShowBag(enemy, ownerIds, items, bagType, slotMod, boost);
+                ShowBag(enemy, ownerIds, items, bagType, slotMod, boost, seasonal);
             }
         }
 
@@ -141,18 +142,18 @@ namespace wServer.logic.loot
         {
             int bagType = LootBagPolicy.Choose(new[] { item.BagType }, item.Soulbound);
             var container = new Container(world.Manager, LootBagPolicy.ObjectFor(bagType, owner.LootBoostRuns), LootBagPolicy.LifetimeMs(bagType), true);
-            Fill(container, new[] { item }, owner.SlotAccelerator, world.Advanced ? 1 : 0);
+            Fill(container, new[] { item }, owner.SlotAccelerator, world.Advanced ? 1 : 0, owner.Seasonal);
             container.BagOwners = new[] { owner.AccountId };
             container.Move(x, y);
             container.Size = 80;
             world.EnterWorld(container);
         }
 
-        private static void ShowBag(Enemy enemy, int[] owners, Item[] items, int bagType, float slotMod, bool boost)
+        private static void ShowBag(Enemy enemy, int[] owners, Item[] items, int bagType, float slotMod, bool boost, bool seasonal)
         {
             ushort bag = LootBagPolicy.ObjectFor(bagType, boost);
             var container = new Container(enemy.Manager, bag, LootBagPolicy.LifetimeMs(bagType), true);
-            Fill(container, items, slotMod, enemy.Owner != null && enemy.Owner.Advanced ? 1 : 0);
+            Fill(container, items, slotMod, enemy.Owner != null && enemy.Owner.Advanced ? 1 : 0, seasonal);
             container.BagOwners = owners;
             container.Move(
                 enemy.X + (float) ((rand.NextDouble()*2 - 1)*0.5),
@@ -162,4 +163,4 @@ namespace wServer.logic.loot
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

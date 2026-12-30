@@ -32,6 +32,8 @@ public class Chars
 
     public Account Account { get; set; }
 
+    public string RunningSeason { get; set; }
+
     [XmlArray("News")]
     [XmlArrayItem("Item")]
     public List<NewsItem> News { get; set; }
@@ -61,6 +63,9 @@ public class Account
     public int Rank;
     [XmlIgnore] public int AccountLevel = 30;
     [XmlIgnore] public long AccountXp = -1;
+    [XmlIgnore] public int StoredSeason;
+    [XmlIgnore] public int CharacterSeason;
+    [XmlIgnore] public StorageOwner Storage { get { return new StorageOwner(AccountId, CharacterSeason); } }
     [XmlIgnore] public int TutorialStage;
     [XmlElement("TutorialStage")]
     public int TutorialStageXml { get { return TutorialStage; } set { TutorialStage = value; } }
@@ -380,6 +385,10 @@ public class Char
     [XmlElement("BloodRitualActive")]
     public int BloodRitual { get; set; }
     [XmlIgnore]
+    public int Season { get; set; }
+    [XmlElement("Seasonal")]
+    public string SeasonalText { get { return Season != 0 ? "True" : "False"; } set { } }
+    [XmlIgnore]
     public int Entrance { get; set; }
 
     [XmlElement("EquipData")]
@@ -515,4 +524,4 @@ public class Offer
     }
 }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

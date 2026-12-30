@@ -12,8 +12,7 @@ namespace wServer.logic.behaviors
 
         internal static void Join(Entity head, Entity piece, string key)
         {
-            object o;
-            var chain = head.StateStorage.TryGetValue(key + "Chain", out o) ? o as List<Entity> : null;
+            var chain = Foe.Held<List<Entity>>(head, key + "Chain");
             if (chain == null)
             {
                 chain = new List<Entity> { head };
@@ -25,8 +24,7 @@ namespace wServer.logic.behaviors
 
         internal static Entity Ahead(Entity host, string key)
         {
-            object o;
-            var chain = host.StateStorage.TryGetValue(key + "Chain", out o) ? o as List<Entity> : null;
+            var chain = Foe.Held<List<Entity>>(host, key + "Chain");
             if (chain == null || host.Owner == null) return null;
             for (int i = chain.IndexOf(host) - 1; i >= 0; i--)
                 if (chain[i].Owner == host.Owner) return chain[i];
@@ -50,4 +48,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

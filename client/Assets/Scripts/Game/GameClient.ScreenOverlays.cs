@@ -93,6 +93,53 @@ namespace ExaltedSanctum.Game
             }
             else lowHpTime = -1f;
         }
+
+        private static Texture2D darknessTexture;
+
+        private static Texture2D DarknessTexture()
+        {
+            if (darknessTexture != null) return darknessTexture;
+            const int n = 256;
+            darknessTexture = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            var px = new Color32[n * n];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float dx = (x + 0.5f) / n * 2f - 1f, dy = (y + 0.5f) / n * 2f - 1f;
+                    float d = Mathf.Sqrt(dx * dx + dy * dy);
+                    float mask = d < 0.19f ? 0.49f * Mathf.Pow(1f - d / 0.19f, 1.3f) : 0f;
+                    px[y * n + x] = new Color32(0, 0, 0, (byte)Mathf.RoundToInt(0.984f * (1f - mask) * 255f));
+                }
+            darknessTexture.SetPixels32(px); darknessTexture.Apply(false, true);
+            return darknessTexture;
+        }
+
+        private void DrawScreenEffects()
+        {
+            if (me == null) return;
+            var area = new Rect(0, 0, UnityEngine.Screen.width - Sidebar.PixelWidth, UnityEngine.Screen.height);
+            var old = GUI.color;
+            int fx = Stat(StatsType.Effects);
+            if ((fx & (1 << 21)) != 0)
+            {
+                GUI.color = new Color(0.5f, 0.52f, 0.58f, 0.55f); GuiBatch.DrawTexture(area, Texture2D.whiteTexture);
+            }
+            if ((fx & CombatSystem.FxDarkness) != 0)
+            {
+                var at = DrunkBlur.Project(cam, WorldView.ToWorld(me.Position));
+                float cx = at.x, cy = UnityEngine.Screen.height - at.y;
+                GUI.BeginGroup(area);
+                GUI.color = Color.white;
+                GuiBatch.DrawTexture(new Rect(cx - area.width, cy - area.height, area.width * 2f, area.height * 2f), DarknessTexture());
+                GUI.EndGroup();
+            }
+            if ((fx & (1 << 7)) != 0)
+            {
+                GUI.color = new Color(0f, 0f, 0f, 0.85f); GuiBatch.DrawTexture(area, Texture2D.whiteTexture);
+            }
+            DrawScreenOverlays();
+            GUI.color = old;
+        }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

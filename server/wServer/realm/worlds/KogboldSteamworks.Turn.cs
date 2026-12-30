@@ -37,8 +37,6 @@ namespace wServer.realm.worlds
 
         private BossTurn turn = Turns[0];
 
-        internal string TurnName { get { return turn.Name; } }
-
         private BossTurn PickTurn(Random rnd)
         {
             if (TurnPick >= 0 && TurnPick < Turns.Length) return Turns[TurnPick];
@@ -155,4 +153,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

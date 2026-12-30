@@ -13,7 +13,7 @@ namespace ExaltedSanctum.Game
 
         public const int MaxSlots = 8;
         public const float Width = 220f, Gap = 3f;
-        public const float ShowSeconds = 6f, PortalSeconds = 12f, HoverSeconds = 10f, FadeSeconds = 0.167f, SlideSeconds = 0.25f;
+        public const float ShowSeconds = 6f, FadeSeconds = 0.167f, SlideSeconds = 0.25f;
         public static float Top = 102f, Left = 9f;
         public const float BelowHeader = 4f;
         public const float TextSize = 16f, LineHeight = 12.9f, PadLeft = 8f, PadIconLeft = 32f, PadRight = 4f, PadTop = 6f, PadBottom = 4f, MinHeight = 25f;
@@ -216,4 +216,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

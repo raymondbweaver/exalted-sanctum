@@ -18,21 +18,12 @@ namespace wServer.logic.behaviors
         internal static void FlashShards(LairOfDraconis w)
         {
             ushort type = w.Type(Shard);
-            foreach (var s in w.Enemies.Values.Where(x => x.ObjectType == type).ToList()) LibraryShots.Flash(s, 0.5f, 2, 0xFFFFFFFF);
+            foreach (var s in w.Enemies.Values.Where(x => x.ObjectType == type).ToList()) Fx.Flash(s, 0.5f, 2, 0xFFFFFFFF);
         }
 
         internal static void Throw(Entity from, float toX, float toY, float fromX, float fromY, float seconds, ushort type)
         {
-            from.Owner?.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = (EffectType) 16, TargetId = from.Id, PosA = new Position { X = toX, Y = toY },
-                PosB = new Position { X = fromX, Y = fromY }, Color = new ARGB(type), Duration = seconds
-            }, null);
-        }
-
-        internal static void Sound(Entity host, int id)
-        {
-            host.Owner?.BroadcastPacket(new PlaySoundPacket { OwnerId = host.Id, SoundId = (byte) id }, null);
+            Fx.ThrowObject(from, Fx.Spot(toX, toY), seconds, type, Fx.Spot(fromX, fromY));
         }
 
         internal static void ThrowShot(Entity dragon, LairOfDraconis w, float fromX, float fromY, float spread)
@@ -46,20 +37,6 @@ namespace wServer.logic.behaviors
         }
 
         internal static Player Nearest(Entity host) { return host.GetNearestEntity(LodFight.RoomReach, null) as Player; }
-
-        internal static double AngleTo(Entity from, Entity to)
-        {
-            return Math.Atan2(to.Y - from.Y, to.X - from.X) * 180 / Math.PI;
-        }
-
-        internal static void Step(Entity e, float x, float y, double step)
-        {
-            double dx = x - e.X, dy = y - e.Y, len = Math.Sqrt(dx * dx + dy * dy);
-            if (len < 0.01) return;
-            double k = Math.Min(1, step / len);
-            e.Move(e.X + (float) (dx * k), e.Y + (float) (dy * k));
-            e.UpdateCount++;
-        }
     }
 
     internal class LimozControl : Behavior
@@ -144,18 +121,18 @@ namespace wServer.logic.behaviors
                     r.NextLeave = w.Clock + 5420 + LeaveMs;
                     break;
                 case 2:
-                    LibraryShots.Flash(e, 0.5f, 4, 0x0000FF00);
+                    Fx.Flash(e, 0.5f, 4, 0x0000FF00);
                     for (int k = 1; k <= 10; k++)
                     {
                         int size = 180 + 2 * k;
                         w.Later(200 * k, () => { e.Size = size; e.UpdateCount++; });
                     }
-                    w.Later(2000, () => { if (w.LimozPhase == 2 && e.Owner == w) LibraryShots.Flash(e, 1.0f, 2, 0xFFFFFFFF); });
+                    w.Later(2000, () => { if (w.LimozPhase == 2 && e.Owner == w) Fx.Flash(e, 1.0f, 2, 0xFFFFFFFF); });
                     r.Throws = 0;
                     break;
                 case 3:
                     RetireAll(w, r, 1150);
-                    LibraryShots.Flash(e, 0.5f, 4, 0x00497024);
+                    Fx.Flash(e, 0.5f, 4, 0x00497024);
                     LimozFx.FlashShards(w);
                     e.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
                     for (int i = 0; i < 8; i++)
@@ -168,12 +145,12 @@ namespace wServer.logic.behaviors
                     r.NextThrow = double.MaxValue;
                     break;
                 case 4:
-                    LibraryShots.Flash(e, 0.5f, 4, 0x00497024);
+                    Fx.Flash(e, 0.5f, 4, 0x00497024);
                     r.NextThrow = double.MaxValue;
                     w.Later(2000, () =>
                     {
                         if (w.LimozPhase != 4) return;
-                        LibraryShots.Flash(e, 1.0f, 4, 0xFFFFFFFF);
+                        Fx.Flash(e, 1.0f, 4, 0xFFFFFFFF);
                         for (int k = 0; k < 8; k++) ThrowShield(e, w, r, phase, LimozFx.Shield, 4, 45 * k, 3, 1.0f);
                     });
                     r.SegAt = w.Clock + 3000;
@@ -185,7 +162,7 @@ namespace wServer.logic.behaviors
                 case 5:
                     RetireAll(w, r, 1150);
                     w.LimozExcursion = false;
-                    LibraryShots.Flash(e, 0.5f, 6, 0x00497024);
+                    Fx.Flash(e, 0.5f, 6, 0x00497024);
                     LimozFx.FlashShards(w);
                     w.Later(1000, () => w.RemoveAll(LimozFx.Shard));
                     w.Later(2000, () =>
@@ -249,11 +226,11 @@ namespace wServer.logic.behaviors
             s.E.ForceConditionEffect(ConditionEffectIndex.Invincible, true);
             s.E.HP = s.E.MaxHP;
             s.E.UpdateCount++;
-            w.Later(ms - 200, () => LimozFx.Sound(s.E, 1));
+            w.Later(ms - 200, () => Fx.Sound(s.E, 1));
             w.Later(ms, () =>
             {
                 if (s.E.Owner != w) return;
-                LibraryShots.Fire(s.E, 1, s.E.X, s.E.Y, 0, w.LimozNow, 6, 60);
+                Shots.Fan(s.E, w.LimozNow, 1, 0, 6, 60);
                 w.Remove(s.E);
             });
         }
@@ -292,13 +269,13 @@ namespace wServer.logic.behaviors
                 {
                     s.NextShot += 200;
                     double a = s.Angle + 90;
-                    LibraryShots.Fire(s.E, 0, s.E.X, s.E.Y, a, time);
-                    LibraryShots.Fire(s.E, 0, s.LastX, s.LastY, a, time);
+                    Shots.Fan(s.E, time, 0, a);
+                    Shots.At(s.E, time, 0, s.LastX, s.LastY, a);
                 }
                 if (s.Kind == 5 && w.Clock >= s.NextShot && r.Phase == 5)
                 {
                     s.NextShot += 200;
-                    LibraryShots.Fire(s.E, 4, s.E.X, s.E.Y, s.ShotAngle, time, 2, 180, true);
+                    Shots.Fan(s.E, time, 4, s.ShotAngle, 2, 180, true);
                     s.ShotAngle += s.ShotTurn;
                 }
             }
@@ -309,14 +286,14 @@ namespace wServer.logic.behaviors
             var p = LimozFx.Nearest(s.E);
             if (w.Clock - s.ChaseAt < 1650)
             {
-                if (p != null) LimozFx.Step(s.E, p.X, p.Y, 3.7 * time.thisTickTimes / 1000.0);
+                if (p != null) Steps.By(s.E, p.X, p.Y, 3.7 * time.thisTickTimes / 1000.0);
                 return;
             }
             s.Retired = true;
             s.E.ForceConditionEffect(ConditionEffectIndex.Invulnerable, false);
             s.E.ForceConditionEffect(ConditionEffectIndex.Invincible, true);
-            LimozFx.Sound(s.E, 1);
-            LibraryShots.Fire(s.E, 1, s.E.X, s.E.Y, 0, time, 6, 60);
+            Fx.Sound(s.E, 1);
+            Shots.Fan(s.E, time, 1, 0, 6, 60);
             w.Add(LimozFx.Shard, s.E.X, s.E.Y);
             var gone = s.E;
             w.Later(200, () => w.Remove(gone));
@@ -333,7 +310,7 @@ namespace wServer.logic.behaviors
                 pick.E.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
                 pick.E.HP = pick.E.MaxHP;
                 pick.E.UpdateCount++;
-                LimozFx.Sound(pick.E, 0);
+                Fx.Sound(pick.E, 0);
                 return;
             }
             LimozFx.ThrowShot(e, w, pick.E.X, pick.E.Y, 1);
@@ -365,11 +342,11 @@ namespace wServer.logic.behaviors
             if (t < 2000) return;
             var p = LimozFx.Nearest(e);
             if (p != null && Math.Sqrt((p.X - e.X) * (p.X - e.X) + (p.Y - e.Y) * (p.Y - e.Y)) > 4.8)
-                LodFight.Toward(e, p.X, p.Y, 3.97 * time.thisTickTimes / 1000.0);
+                Steps.By(e, p.X, p.Y, 3.97 * time.thisTickTimes / 1000.0);
             double at = 7500 + 1000 * (r.Throws % 3) + 10000 * (r.Throws / 3);
             if (t < at || p == null) return;
             r.Throws++;
-            LibraryShots.Flash(e, 1.0f, 1.0f, 0x0000FF00);
+            Fx.Flash(e, 1.0f, 1.0f, 0x0000FF00);
             for (int k = 0; k < 3; k++)
             {
                 float x = p.X + (float) (Math.Cos(k * 2 * Math.PI / 3) * 3), y = p.Y + (float) (Math.Sin(k * 2 * Math.PI / 3) * 3);
@@ -394,7 +371,7 @@ namespace wServer.logic.behaviors
             if (n == 0 && t >= 6800)
             {
                 r.ShardsDone = true;
-                LibraryShots.Flash(e, 1.0f, 1, 0xFFFFFFFF);
+                Fx.Flash(e, 1.0f, 1, 0xFFFFFFFF);
                 foreach (var s in r.Shields.Where(s => s.Kind == 3 && !s.Retired).ToList())
                 {
                     LimozFx.ThrowShot(e, w, s.E.X, s.E.Y, 2);
@@ -489,7 +466,7 @@ namespace wServer.logic.behaviors
                 {
                     if (w.LimozPhase != 4 || e.Owner != w) return;
                     e.ApplyConditionEffect(new ConditionEffect { Effect = ConditionEffectIndex.Invulnerable, DurationMS = 3000 });
-                    LibraryShots.Flash(e, 0.5f, 2.0f, 0x00FF00FF);
+                    Fx.Flash(e, 0.5f, 2.0f, 0x00FF00FF);
                     for (int i = 0; i < 8; i++)
                     {
                         int k = i;
@@ -508,11 +485,11 @@ namespace wServer.logic.behaviors
         {
             var p = LimozFx.Nearest(e);
             if (p == null) return;
-            double a = LimozFx.AngleTo(e, p);
+            double a = Shots.Angle(e, p);
             foreach (double d in new[] { a, a + 90, a - 90 })
             {
-                for (int i = 0; i < Cross.Length; i += 2) LibraryShots.Fire(e, 3, e.X + Cross[i], e.Y + Cross[i + 1], d, time);
-                for (int i = 0; i < Diagonals.Length; i += 2) LibraryShots.Fire(e, 12, e.X + Diagonals[i], e.Y + Diagonals[i + 1], d, time);
+                for (int i = 0; i < Cross.Length; i += 2) Shots.At(e, time, 3, e.X + Cross[i], e.Y + Cross[i + 1], d);
+                for (int i = 0; i < Diagonals.Length; i += 2) Shots.At(e, time, 12, e.X + Diagonals[i], e.Y + Diagonals[i + 1], d);
             }
         }
     }
@@ -529,21 +506,21 @@ namespace wServer.logic.behaviors
             if (c == null)
             {
                 state = c = new Clock();
-                LibraryShots.Flash(host, 0.2f, 5, 0x00FF00FF);
+                Fx.Flash(host, 0.2f, 5, 0x00FF00FF);
             }
             c.Ms += time.thisTickTimes;
             if (c.Ms >= 800 && !c.Heard)
             {
                 c.Heard = true;
-                LimozFx.Sound(host, 1);
+                Fx.Sound(host, 1);
             }
             if (c.Ms < 1000)
             {
                 var p = LimozFx.Nearest(host);
-                if (p != null) LimozFx.Step(host, p.X, p.Y, 5.0 * time.thisTickTimes / 1000.0);
+                if (p != null) Steps.By(host, p.X, p.Y, 5.0 * time.thisTickTimes / 1000.0);
                 return;
             }
-            LibraryShots.Fire(host, 0, host.X, host.Y, 0, time, 6, 60);
+            Shots.Fan(host, time, 0, 0, 6, 60);
             w.Remove(host);
         }
     }
@@ -583,14 +560,14 @@ namespace wServer.logic.behaviors
         {
             var p = host.GetNearestEntity(LodFight.RoomReach, null) as Player;
             if (p == null) return;
-            double a = LimozFx.AngleTo(host, p);
+            double a = Shots.Angle(host, p);
             for (int k = 0; k < 4; k++)
             {
                 double d = a + 90 * k;
                 for (int side = -1; side <= 1; side += 2)
                 {
                     double o = (d + 45 * side) * Math.PI / 180;
-                    LibraryShots.Fire(host, 5, host.X + Math.Cos(o), host.Y + Math.Sin(o), d - 5 * side, time);
+                    Shots.At(host, time, 5, host.X + Math.Cos(o), host.Y + Math.Sin(o), d - 5 * side);
                 }
             }
         }
@@ -603,8 +580,8 @@ namespace wServer.logic.behaviors
             if (state != null) return;
             state = true;
             host.ApplyConditionEffect(new ConditionEffect { Effect = ConditionEffectIndex.Invulnerable, DurationMS = 960 });
-            LibraryShots.Flash(host, 0.5f, 2, 0xFFFFFFFF);
+            Fx.Flash(host, 0.5f, 2, 0xFFFFFFFF);
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -36,17 +36,7 @@ namespace wServer.realm
         internal static JmCatalog Catalog(RealmManager manager)
         {
             if (catalog != null) return catalog;
-            var data = manager.GameData;
-            var built = new JmCatalog();
-            foreach (var i in data.IdToTileType)
-                built.AddGround(i.Key, data.Tiles[i.Value].NoWalk);
-            foreach (var i in data.IdToObjectType)
-            {
-                ObjectDesc desc;
-                if (data.ObjectDescs.TryGetValue(i.Value, out desc)) built.AddObject(i.Key, desc.Class, data.Items.ContainsKey(i.Value), desc.OccupySquare || desc.FullOccupy);
-                else built.AddObject(i.Key, "", data.Items.ContainsKey(i.Value), false);
-            }
-            return catalog = built;
+            return catalog = FolderWorlds.CatalogOf(manager.GameData);
         }
 
         internal static string PathOf(string name)
@@ -107,4 +97,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

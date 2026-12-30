@@ -347,61 +347,8 @@ namespace wServer.realm.worlds
                     if (floor[x, y] && !room[x, y]) cave.Add(new[] { x, y });
             s.Cave = cave.Count;
 
-            double nx = random.NextDouble() * 1000, ny = random.NextDouble() * 1000;
-            foreach (var t in cave)
-            {
-                int x = t[0], y = t[1];
-                double band = 1.2 + 1.6 * Noise(x / 6.0 + nx, y / 6.0 + ny);
-                ground[x, y] = rock[x, y] <= band ? WebGround : Dirt;
-            }
-            foreach (var c in chain)
-            {
-                if (c.Kind == Kind.Spawn) continue;
-                int streaks = 1 + random.Next(3);
-                for (int k = 0; k < streaks; k++)
-                {
-                    double a = random.NextDouble() * Math.PI, off = (random.NextDouble() * 2 - 1) * c.Radius * 0.6;
-                    double ux = Math.Cos(a), uy = Math.Sin(a);
-                    int reach = (int)Math.Ceiling(c.Radius + RoomRough);
-                    for (int y = c.Y - reach; y <= c.Y + reach; y++)
-                        for (int x = c.X - reach; x <= c.X + reach; x++)
-                        {
-                            if (!In(x, y, 0) || !floor[x, y] || room[x, y] || Dist(x, y, c.X, c.Y) > c.Radius) continue;
-                            double across = (x - c.X) * -uy + (y - c.Y) * ux - off;
-                            if (Math.Abs(across) <= 1.5) ground[x, y] = WebGround;
-                        }
-                }
-            }
-            var points = new List<double[]>();
-            foreach (var c in chain)
-                points.Add(c.Kind == Kind.Spawn ? new double[] { c.X, c.Y }
-                    : new[] { c.X + (random.NextDouble() * 2 - 1) * c.Radius * 0.4, c.Y + (random.NextDouble() * 2 - 1) * c.Radius * 0.4 });
-            points.Add(new[] { s.BossBox[0] + (CrawlingDepthsPrefabs.MouthX0 + CrawlingDepthsPrefabs.MouthX1) / 2.0, s.BossBox[3] + 1.0 });
-            foreach (var t in cave)
-                for (int k = 1; k < points.Count; k++)
-                    if (SegmentDist(t[0], t[1], points[k - 1][0], points[k - 1][1], points[k][0], points[k][1]) <= 0.7) { ground[t[0], t[1]] = Clean; break; }
-            foreach (var t in cave)
-                if (inSpawn(t[0], t[1])) ground[t[0], t[1]] = Clean;
-
-            int web = 0, near = 0, clean = 0;
-            foreach (var t in cave)
-            {
-                int x = t[0], y = t[1];
-                if (ground[x, y] == WebGround) { objects[x, y] = GroundWeb; web++; if (rock[x, y] <= 3) near++; }
-                else if (ground[x, y] == Clean) clean++;
-            }
-            s.Web = web / (double)cave.Count;
-            s.WebNearWall = web == 0 ? 0 : near / (double)web;
-            s.CleanShare = clean / (double)cave.Count;
-
-            for (int y = 0; y < Size; y++)
-                for (int x = 0; x < Size; x++)
-                    if (!floor[x, y] && !room[x, y] && NearFloor(floor, x, y))
-                    {
-                        int w = random.Next(1112);
-                        objects[x, y] = w < 654 ? "Crawling Spider Wall" : w < 967 ? "Crawling Spider Wall Decor" : "Crawling Spider Wall Eyes";
-                        ground[x, y] = null;
-                    }
+            PaintFloor(cave, floor, room, rock, ground, objects, chain, inSpawn, random, s);
+            PaintWalls(floor, room, ground, objects, random);
 
             Func<int, int, bool> bare = (x, y) => floor[x, y] && !room[x, y] && objects[x, y] == null && !inSpawn(x, y);
             Scatter(cave, random, Fungi, bare, (x, y) => objects[x, y] = "Crawling Spider Fungi");
@@ -507,6 +454,69 @@ namespace wServer.realm.worlds
                 }
         }
 
+        private static void PaintFloor(List<int[]> cave, bool[,] floor, bool[,] room, double[,] rock, string[,] ground, string[,] objects, List<Chamber> chain,
+            Func<int, int, bool> inSpawn, Random random, Summary s)
+        {
+            double nx = random.NextDouble() * 1000, ny = random.NextDouble() * 1000;
+            foreach (var t in cave)
+            {
+                int x = t[0], y = t[1];
+                double band = 1.2 + 1.6 * Noise(x / 6.0 + nx, y / 6.0 + ny);
+                ground[x, y] = rock[x, y] <= band ? WebGround : Dirt;
+            }
+            foreach (var c in chain)
+            {
+                if (c.Kind == Kind.Spawn) continue;
+                int streaks = 1 + random.Next(3);
+                for (int k = 0; k < streaks; k++)
+                {
+                    double a = random.NextDouble() * Math.PI, off = (random.NextDouble() * 2 - 1) * c.Radius * 0.6;
+                    double ux = Math.Cos(a), uy = Math.Sin(a);
+                    int reach = (int)Math.Ceiling(c.Radius + RoomRough);
+                    for (int y = c.Y - reach; y <= c.Y + reach; y++)
+                        for (int x = c.X - reach; x <= c.X + reach; x++)
+                        {
+                            if (!In(x, y, 0) || !floor[x, y] || room[x, y] || Dist(x, y, c.X, c.Y) > c.Radius) continue;
+                            double across = (x - c.X) * -uy + (y - c.Y) * ux - off;
+                            if (Math.Abs(across) <= 1.5) ground[x, y] = WebGround;
+                        }
+                }
+            }
+            var points = new List<double[]>();
+            foreach (var c in chain)
+                points.Add(c.Kind == Kind.Spawn ? new double[] { c.X, c.Y }
+                    : new[] { c.X + (random.NextDouble() * 2 - 1) * c.Radius * 0.4, c.Y + (random.NextDouble() * 2 - 1) * c.Radius * 0.4 });
+            points.Add(new[] { s.BossBox[0] + (CrawlingDepthsPrefabs.MouthX0 + CrawlingDepthsPrefabs.MouthX1) / 2.0, s.BossBox[3] + 1.0 });
+            foreach (var t in cave)
+                for (int k = 1; k < points.Count; k++)
+                    if (SegmentDist(t[0], t[1], points[k - 1][0], points[k - 1][1], points[k][0], points[k][1]) <= 0.7) { ground[t[0], t[1]] = Clean; break; }
+            foreach (var t in cave)
+                if (inSpawn(t[0], t[1])) ground[t[0], t[1]] = Clean;
+
+            int web = 0, near = 0, clean = 0;
+            foreach (var t in cave)
+            {
+                int x = t[0], y = t[1];
+                if (ground[x, y] == WebGround) { objects[x, y] = GroundWeb; web++; if (rock[x, y] <= 3) near++; }
+                else if (ground[x, y] == Clean) clean++;
+            }
+            s.Web = web / (double)cave.Count;
+            s.WebNearWall = web == 0 ? 0 : near / (double)web;
+            s.CleanShare = clean / (double)cave.Count;
+        }
+
+        private static void PaintWalls(bool[,] floor, bool[,] room, string[,] ground, string[,] objects, Random random)
+        {
+            for (int y = 0; y < Size; y++)
+                for (int x = 0; x < Size; x++)
+                    if (!floor[x, y] && !room[x, y] && NearFloor(floor, x, y))
+                    {
+                        int w = random.Next(1112);
+                        objects[x, y] = w < 654 ? "Crawling Spider Wall" : w < 967 ? "Crawling Spider Wall Decor" : "Crawling Spider Wall Eyes";
+                        ground[x, y] = null;
+                    }
+        }
+
         private static void Scatter(List<int[]> cave, Random random, double density, Func<int, int, bool> ok, Action<int, int> place)
         {
             int count = (int)Math.Round(cave.Count * density);
@@ -608,4 +618,4 @@ namespace wServer.realm.worlds
         private static double Dist(double x0, double y0, double x1, double y1) { return Math.Sqrt((x0 - x1) * (x0 - x1) + (y0 - y1) * (y0 - y1)); }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

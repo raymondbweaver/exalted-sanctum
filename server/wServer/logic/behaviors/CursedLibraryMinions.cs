@@ -41,8 +41,7 @@ namespace wServer.logic.behaviors
             if (host.HasConditionEffect(ConditionEffects.Paralyzed)) return;
             if (!s.Dashing)
             {
-                s.Rest -= time.thisTickTimes;
-                if (s.Rest > 0) return;
+                if (!Cooldown.Elapse(ref s.Rest, time)) return;
                 Entity player = host.GetNearestEntity(range, null);
                 if (player == null) return;
                 s.Angle = Math.Atan2(player.Y - host.Y, player.X - host.X);
@@ -92,8 +91,7 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             var s = state as S ?? (S) (state = new S());
-            s.Cool -= time.thisTickTimes;
-            if (s.Cool > 0) return;
+            if (!Cooldown.Elapse(ref s.Cool, time)) return;
             Entity player = host.GetNearestEntity(radius, null);
             if (player == null || host.HasConditionEffect(ConditionEffects.Stunned))
             {
@@ -129,12 +127,7 @@ namespace wServer.logic.behaviors
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
-            int cool = (int) state - time.thisTickTimes;
-            if (cool > 0)
-            {
-                state = cool;
-                return;
-            }
+            if (Cooldown.Waiting(ref state, time, out int cool)) return;
             World w = host.Owner;
             Entity player = host.GetNearestEntity(range, null);
             if (w == null || player == null || host.HasConditionEffect(ConditionEffects.Stunned))
@@ -143,18 +136,7 @@ namespace wServer.logic.behaviors
                 return;
             }
             var target = new Position {X = player.X, Y = player.Y};
-            w.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.BeachBall,
-                Color = new ARGB(host.ObjectType),
-                TargetId = host.Id,
-                PosA = target,
-                PosB = new Position {X = host.X, Y = host.Y},
-                Duration = flightMs/1000f
-            }, null);
-            ushort origin = host.ObjectType;
-            Entity thrower = host;
-            w.Timers.Add(new WorldTimer(flightMs, (world, t) => Lob.Blast(world, thrower, target, radius, damage, origin)));
+            Fx.Bomb(host, target, flightMs, 0, radius, damage, picture: host.ObjectType);
             state = cool + coolDown;
         }
     }
@@ -186,4 +168,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

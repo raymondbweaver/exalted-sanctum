@@ -79,7 +79,7 @@ namespace wServer.realm.entities
             string biome = BiomeName(enemy.Terrain);
             string tier = enemy.ObjectDesc.Encounter && enemy.Terrain != WmapTerrain.None
                 ? (Oryx.MarkOf(enemy.Terrain) == Oryx.VeteranMark ? "Veteran" : "Adept") : null;
-            CountMissions((type, target) =>
+            CountMissions((type, target, cond) =>
                 type == "KillBiome" && biome != null && string.Equals(target, biome, StringComparison.OrdinalIgnoreCase) ||
                 type == "KillEncounter" && tier != null && string.Equals(target, tier, StringComparison.OrdinalIgnoreCase));
         }
@@ -87,7 +87,9 @@ namespace wServer.realm.entities
         public void MissionDungeonCompleted(string world)
         {
             if (!missionsLoaded || string.IsNullOrEmpty(world)) return;
-            CountMissions((type, target) => type == "CompleteDungeon" && string.Equals(target, world, StringComparison.OrdinalIgnoreCase));
+            int difficulty = WorldLimits.DifficultyOfName(world);
+            CountMissions((type, target, cond) => type == "CompleteDungeon" && string.Equals(target, world, StringComparison.OrdinalIgnoreCase) ||
+                type == "CompleteDifficulty" && difficulty >= cond.Min && difficulty <= cond.Max);
         }
 
         public bool AddMissionProgress(int season, int id, int cond, int n)
@@ -99,15 +101,16 @@ namespace wServer.realm.entities
             return Count(def, add);
         }
 
-        private void CountMissions(Func<string, string, bool> matches)
+        private void CountMissions(Func<string, string, MissionCond, bool> matches)
         {
             var moved = new List<KeyValuePair<MissionDef, int[]>>();
             foreach (var def in MissionData.Seasons.Where(MissionClock.Open).SelectMany(s => s.Missions))
             {
+                if (def.Seasonal && !Seasonal) continue;
                 var add = new int[MissionTable.MaxConds];
                 bool any = false;
                 for (int i = 0; i < def.Conds.Count; i++)
-                    if (matches(def.Conds[i].Type, def.Conds[i].Target)) { add[i] = 1; any = true; }
+                    if (matches(def.Conds[i].Type, def.Conds[i].Target, def.Conds[i])) { add[i] = 1; any = true; }
                 if (any && Count(def, add, false)) moved.Add(new KeyValuePair<MissionDef, int[]>(def, add));
             }
             if (moved.Count > 0) Client.SendPacket(new MissionProgressPacket { Text = MissionText.Progress(moved) });
@@ -146,6 +149,7 @@ namespace wServer.realm.entities
             if (Waiting(def, r, now)) { MissionRefused(request, "You have already claimed this mission's rewards."); return; }
             if (!Complete(def, r)) { MissionRefused(request, "Complete the mission before claiming its rewards."); return; }
             int accId = AccountId;
+            var storage = Storage;
             var need = def.Conds.Select(c => c.Amount).ToArray();
             DateTime? before = r.ClaimedAt;
             DateTime? openBefore = def.Repeatable ? now.AddHours(-def.IntervalHours) : (DateTime?)null;
@@ -162,7 +166,7 @@ namespace wServer.realm.entities
                     {
                         ushort type;
                         if (!ids.TryGetValue(reward.Item, out type)) continue;
-                        for (int n = 0; n < reward.Amount; n++) gifts.Add(db.AddGift(accId, type, data));
+                        for (int n = 0; n < reward.Amount; n++) gifts.Add(db.AddGift(storage, type, data));
                     }
                 }
                 catch
@@ -184,6 +188,7 @@ namespace wServer.realm.entities
                 if (gifts > 0) SendInfo(gifts > 1 ? "New Gifts in Vault" : "New Gift in Vault");
                 Client.SendPacket(new ClaimMissionResultPacket { Request = request, Success = true, Error = "" });
                 SendMissionList();
+                GainBxp(def.Bxp);
                 MissionClaimed?.Invoke(this, season, id);
             });
         }
@@ -219,8 +224,8 @@ namespace wServer.realm.entities
         public static bool Open(MissionSeason s)
         {
             if (Forced.Contains(s.Id)) return true;
-            return s.Active == "winter" && Season.WinterActive;
+            return s.Active == "winter" ? Season.WinterActive : SeasonCalendar.Now.Id != 0 && string.Equals(s.Active, SeasonCalendar.Now.Name, StringComparison.OrdinalIgnoreCase);
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -219,13 +219,7 @@ namespace wServer.logic.behaviors
         {
             Position aim = AimAt(host, player);
             double x = aim.X, y = aim.Y;
-            Position? was = leadMs > 0 ? player.TryGetHistory(LogicTicker.ExaltTickMs) : null;
-            if (was != null)
-            {
-                double k = leadMs / (double) LogicTicker.ExaltTickMs;
-                x += (player.X - was.Value.X) * k;
-                y += (player.Y - was.Value.Y) * k;
-            }
+            CaptureAim.Lead(player, leadMs, ref x, ref y);
             return Math.Atan2(y - prjPos.Y, x - prjPos.X);
         }
 
@@ -361,4 +355,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

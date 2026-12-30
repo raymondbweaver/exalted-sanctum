@@ -30,7 +30,7 @@ namespace wServer.realm.entities
                 int type, count;
                 Item item;
                 if (pair.Length == 2 && int.TryParse(pair[0], out type) && int.TryParse(pair[1], out count) && count > 0 &&
-                    Manager.GameData.Items.TryGetValue((ushort)type, out item) && item.QuickslotMax > 0)
+                    (item = Manager.GameData.SavedItem(type)) != null && item.QuickslotMax > 0)
                 {
                     quickItems[k] = item;
                     quickCounts[k] = Math.Min(count, item.QuickslotMax);
@@ -140,7 +140,7 @@ namespace wServer.realm.entities
 
         public Item TakeQuickForDrop(int k)
         {
-            if (tradeTarget != null || k < 0 || k >= QuickSlotsOpen || quickItems[k] == null) return null;
+            if (tradeTarget != null || k < 0 || k >= QuickSlotsOpen || quickItems[k] == null || quickItems[k].Sealed) return null;
             Item item = quickItems[k];
             if (--quickCounts[k] <= 0) { quickItems[k] = null; quickCounts[k] = 0; }
             UpdateCount++;
@@ -206,4 +206,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -28,7 +28,7 @@ namespace wServer.logic.behaviors
         public static double Polar(Entity host)
         {
             var c = Centre(host);
-            return Math.Atan2(host.Y - c.Y, host.X - c.X) * 180 / Math.PI;
+            return Shots.Angle(c, host);
         }
 
         public static HiddenInterregnum World(Entity host)
@@ -69,11 +69,6 @@ namespace wServer.logic.behaviors
             Volley(host, time, id, count, gap, first, new Position { X = host.X, Y = host.Y }, turning: turning);
         }
 
-        public static double AngleTo(Entity from, Entity to)
-        {
-            return Math.Atan2(to.Y - from.Y, to.X - from.X) * 180 / Math.PI;
-        }
-
         public static Player RandomPlayer(Entity host, double range = 30)
         {
             if (host.Owner == null) return null;
@@ -91,46 +86,26 @@ namespace wServer.logic.behaviors
         public static void Say(Entity host, string text, int bubble)
         {
             if (host.Owner == null) return;
-            host.Owner.BroadcastPacket(new TextPacket
-            {
-                Name = "#" + (host.ObjectDesc.DisplayId ?? host.ObjectDesc.ObjectId), ObjectId = host.Id, Stars = -1, BubbleTime = (byte)bubble,
-                Recipient = "", Text = text, CleanText = ""
-            }, null);
-        }
-
-        public static void Style(Entity host, string style, RealmTime time)
-        {
-            host.SetPresentationStyle(style, time);
+            Fx.Say(host, text, bubble);
         }
 
         public static void Flash(Entity host, float period, float cycles)
         {
             if (host.Owner == null) return;
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Flashing, TargetId = host.Id, PosA = new Position { X = period, Y = cycles }, Color = new ARGB(0xFFFFFFFF)
-            }, null);
+            Fx.Flash(host, period, cycles, 0xFFFFFFFF);
         }
 
         public static void Throw(Entity host, Position at, uint rgb, int flightMs)
         {
             if (host.Owner == null) return;
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Throw, TargetId = host.Id, PosA = at, PosB = new Position { X = host.X, Y = host.Y },
-                Color = new ARGB(0xFF000000 | rgb), Duration = flightMs / 1000f
-            }, null);
+            Fx.Throw(host, at, flightMs / 1000f, 0xFF000000 | rgb);
         }
 
         public static void ThrowObject(Entity host, Position at, string objectId, int flightMs)
         {
             ushort type;
             if (host.Owner == null || !host.Manager.GameData.IdToObjectType.TryGetValue(objectId, out type)) return;
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.BeachBall, TargetId = host.Id, PosA = at, PosB = new Position { X = host.X, Y = host.Y },
-                Color = new ARGB(type), Duration = flightMs / 1000f
-            }, null);
+            Fx.ThrowObject(host, at, flightMs / 1000f, type);
         }
 
         public static void Effect(Entity host, EffectType kind, float x, float y)
@@ -157,21 +132,13 @@ namespace wServer.logic.behaviors
         {
             if (host.Owner == null) return null;
             var at = At(host, dx, dy);
-            var e = Entity.Resolve(host.Manager, id);
-            if (e == null) return null;
-            e.Move(at.X, at.Y);
-            host.Owner.EnterWorld(e);
-            return e;
+            return Bring.By(host, id, at.X, at.Y);
         }
 
         public static Entity SpawnAt(Entity host, string id, float x, float y)
         {
             if (host.Owner == null) return null;
-            var e = Entity.Resolve(host.Manager, id);
-            if (e == null) return null;
-            e.Move(x, y);
-            host.Owner.EnterWorld(e);
-            return e;
+            return Bring.By(host, id, x, y);
         }
 
         public static Entity SpawnMerc(Entity host, string id, float x, float y, RealmTime time)
@@ -200,24 +167,9 @@ namespace wServer.logic.behaviors
             e.UpdateCount++;
         }
 
-        public static double HpShare(Entity host)
-        {
-            var e = host as Enemy;
-            return e == null || e.MaxHP <= 0 ? 1 : (double)e.HP / e.MaxHP;
-        }
-
         public static bool StepTo(Entity host, RealmTime time, float tx, float ty, double tilesPerSecond)
         {
-            double dx = tx - host.X, dy = ty - host.Y, d = Math.Sqrt(dx * dx + dy * dy);
-            double step = Speed(host, tilesPerSecond) * time.thisTickTimes / 1000.0;
-            if (d <= step || d < 1e-4)
-            {
-                if (d > 0) { host.Move(tx, ty); host.UpdateCount++; }
-                return true;
-            }
-            host.Move((float)(host.X + dx / d * step), (float)(host.Y + dy / d * step));
-            host.UpdateCount++;
-            return false;
+            return Steps.To(host, tx, ty, Speed(host, tilesPerSecond), time.thisTickTimes);
         }
 
         public static double Speed(Entity host, double tilesPerSecond)
@@ -237,11 +189,6 @@ namespace wServer.logic.behaviors
             host.Move((float)(host.X + vx), (float)(host.Y + vy));
             host.UpdateCount++;
             return Math.Atan2(vy, vx) * 180 / Math.PI;
-        }
-
-        public static void SetCond(Entity host, ConditionEffectIndex effect, bool on)
-        {
-            host.ApplyConditionEffect(new ConditionEffect { Effect = effect, DurationMS = on ? -1 : 0 });
         }
 
         public static State Find(Entity e, string name)
@@ -393,12 +340,12 @@ namespace wServer.logic.behaviors
             bool on = test(host);
             if (state is bool && (bool)state == on) return;
             state = on;
-            Interregnum.SetCond(host, effect, on);
+            Foe.Condition(host, effect, on);
         }
 
         protected override void OnStateExit(Entity host, RealmTime time, ref object state)
         {
-            if (state is bool && (bool)state) Interregnum.SetCond(host, effect, false);
+            if (state is bool && (bool)state) Foe.Condition(host, effect, false);
             state = null;
         }
     }
@@ -755,7 +702,7 @@ namespace wServer.logic.behaviors
             if (s.Ms >= 400 && double.IsNaN(s.Angle))
             {
                 var p = Interregnum.RandomPlayer(host);
-                s.Angle = p != null ? Interregnum.AngleTo(host, p) : Interregnum.Polar(host) + 180;
+                s.Angle = p != null ? Shots.Angle(host, p) : Interregnum.Polar(host) + 180;
                 for (int i = 0; i < 7; i++) Interregnum.Volley(host, time, 21, 1, 0, s.Angle);
             }
             if (!double.IsNaN(s.Angle))
@@ -906,4 +853,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -57,7 +57,8 @@ namespace wServer.realm.entities
 
         private bool UseAcceleratorItem(Item item, ItemData data, int slot, ActivateEffect eff)
         {
-            if (eff.DurationMS < 0)
+            int season = eff.DurationMS < 0 ? SeasonCalendar.Now.Id : 0;
+            if (eff.DurationMS < 0 && season == 0)
             {
                 SendError(AcceleratorRules.SeasonError);
                 return false;
@@ -68,7 +69,7 @@ namespace wServer.realm.entities
                 return false;
             }
             long now = AcceleratorRules.Now();
-            var add = new Accelerator { Id = eff.AcceleratorId, Labels = eff.AcceleratorLabels, DustTypes = eff.DustTypes, Mult = eff.Mult, Display = eff.DisplayText };
+            var add = new Accelerator { Id = eff.AcceleratorId, Labels = eff.AcceleratorLabels, DustTypes = eff.DustTypes, Mult = eff.Mult, Display = eff.DisplayText, Season = season };
             if (!eff.TimeStack && accelerators.Any(a => a.Key == add.Key && a.Running(now)))
             {
                 SendError(AcceleratorRules.ActivateError);
@@ -90,4 +91,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

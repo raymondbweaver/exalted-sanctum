@@ -207,13 +207,14 @@ namespace wServer.realm.entities
                 a.InvSlots = Math.Max(a.InvSlots, b.InvSlots);
                 var lost = SaddlebagItems(b);
                 int accId = AccountId, otherRec = b.Id;
+                var storage = Storage;
                 var saved = a;
                 Client.QueueDatabaseOperation(db =>
                 {
                     db.SavePet(saved);
                     db.DeletePet(accId, otherRec);
                     if (saved.Skin != oldSkin) db.AddOwnedPetSkin(accId, saved.Skin);
-                    foreach (var item in lost) db.AddGift(accId, (ushort)item.Key, item.Value);
+                    foreach (var item in lost) db.AddGift(storage, (ushort)item.Key, item.Value);
                 });
                 foreach (var item in lost) GiftReceived();
                 if (lost.Count > 0) SendInfo("The fused pet's saddlebag items were sent to your Gift Chest.");
@@ -398,4 +399,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

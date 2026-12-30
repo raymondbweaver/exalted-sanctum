@@ -24,6 +24,7 @@ namespace wServer.networking.handlers
         private void Handle(Player player, RealmTime time, int tradeId)
         {
             if (player == null || player.Owner == null || player.trade != null) return;
+            if (player.Seasonal) { MarketCreatePacketHandler.Refuse(player, MarketCreatePacketHandler.NoSeasonal); return; }
 
             var acc = player.Client.Account;
             player.DatabaseStep(db => db.GetOffer(tradeId, acc), (offer, e) =>
@@ -36,154 +37,126 @@ namespace wServer.networking.handlers
 
         private void Trade(Player player, int tradeId, Offer offer)
         {
-            if (offer == null)
+            if (offer == null) Answer(player, false, "Trade no longer exists");
+            else if (!offer.Mine) Buy(player, tradeId, offer);
+            else if (offer.Status != 0) Collect(player, tradeId, offer);
+            else Cancel(player, tradeId);
+        }
+
+        private static void Answer(Player player, bool success, string message)
+        {
+            player.Client.SendPacket(new MarketTradeResultPacket { Success = success, ResultMessage = message });
+        }
+
+        private void Buy(Player player, int tradeId, Offer offer)
+        {
+            if (offer.Status != 0)
             {
-                player.Client.SendPacket(new MarketTradeResultPacket
-                {
-                    Success = false,
-                    ResultMessage = "Trade no longer exists"
-                });
+                Answer(player, false, "Must be trade owner to collect items");
                 return;
             }
-            if (!offer.Mine)
+            var paidData = new ItemData[offer.RequestItems.Length];
+            List<int> paidSlots = PaymentSlots(player, offer, paidData);
+            if (paidSlots == null)
             {
-                if (offer.Status != 0)
-                {
-                    player.Client.SendPacket(new MarketTradeResultPacket
-                    {
-                        Success = false,
-                        ResultMessage = "Must be trade owner to collect items"
-                    });
-                    return;
-                }
-                List<int> matchedSlots = new List<int>();
-                var paidData = new ItemData[offer.RequestItems.Length];
-                for (int i = 0; i < offer.RequestItems.Length; i++)
-                {
-                    Item requestItem = player.Manager.GameData.Items[offer.RequestItems[i]];
-                    bool success = false;
-                    for (int p = 4; p < player.Inventory.Length; p++)
-                    {
-                        if (matchedSlots.Contains(p) || player.Inventory[p] == null || player.Inventory[p] != requestItem)
-                            continue;
-                        Item myItem = player.Inventory[p];
-                        ItemData myData = player.Inventory.Data[p];
-                        if (myItem.Soulbound || (myData != null && myData.Soulbound))
-                            continue;
-                        success = true;
-                        matchedSlots.Add(p);
-                        paidData[i] = myData;
-                        break;
-                    }
-                    if (!success)
-                    {
-                        player.Client.SendPacket(new MarketTradeResultPacket
-                        {
-                            Success = false,
-                            ResultMessage = "Invalid items for trade"
-                        });
-                        return;
-                    }
-                }
-                int availableSlots = 0;
-                for (int i = 4; i < player.Inventory.Length; i++)
-                    if (player.Inventory[i] == null || matchedSlots.Contains(i))
-                        availableSlots++;
-                if (availableSlots < offer.OfferItems.Length)
-                {
-                    player.Client.SendPacket(new MarketTradeResultPacket
-                    {
-                        Success = false,
-                        ResultMessage = "Not enough space for trade"
-                    });
-                    return;
-                }
-                else
-                {
-                    var before = Backup(player);
-                    var saved = player.SavedNow();
-                    string paidJson = ItemDataList.GetJson(paidData);
-                    foreach (var i in matchedSlots)
-                    {
-                        player.Inventory[i] = null;
-                        player.Inventory.Data[i] = null;
-                    }
-                    Queue<ushort> retrievingItems = new Queue<ushort>(offer.OfferItems);
-                    Queue<ItemData> retrievingData = new Queue<ItemData>(offer.OfferData);
-                    for (int i = 4; i < player.Inventory.Length; i++)
-                    {
-                        if (player.Inventory[i] != null)
-                            continue;
-                        player.Inventory[i] = player.Manager.GameData.Items[retrievingItems.Dequeue()];
-                        player.Inventory.Data[i] = retrievingData.Dequeue();
-                        if (retrievingItems.Count == 0)
-                            break;
-                    }
-                    Commit(player, before, saved, (db, acc, snapshot) => db.BuyOffer(tradeId, acc, snapshot, paidJson), "Trade no longer exists", () =>
-                    {
-                        player.Client.SendPacket(new MarketTradeResultPacket
-                        {
-                            Success = true,
-                            ResultMessage = "Successfully completed trade"
-                        });
-                        foreach (var i in player.Client.Manager.Clients.Values)
-                            if (i != null && i.Account != null && i.Player != null && i.Account.AccountId == offer.AccId)
-                            {
-                                i.Player.SendNotice(NoticeType.Global, "A user has just purchased one of your open trades");
-                                i.Player.SendInfo("Marketplace: A user have just purchased one of your open trades");
-                            }
-                    });
-                }
+                Answer(player, false, "Invalid items for trade");
+                return;
             }
-            else if (offer.Status != 0)
+            if (FreeSlots(player) + paidSlots.Count < offer.OfferItems.Length)
             {
-                int available = 0;
-                for (int i = 4; i < player.Inventory.Length; i++)
-                    if (player.Inventory[i] == null)
-                        available++;
-                if (available < (offer.Status == 1 ? offer.OfferItems.Length : offer.RequestItems.Length))
-                    player.Client.SendPacket(new MarketTradeResultPacket
-                    {
-                        Success = false,
-                        ResultMessage = "Not enough space to collect items"
-                    });
-                else
-                {
-                    var before = Backup(player);
-                    var saved = player.SavedNow();
-                    Queue<ushort> retrievingItems = new Queue<ushort>(offer.Status == 1 ? offer.OfferItems : offer.RequestItems);
-                    Queue<ItemData> retrievingData = new Queue<ItemData>(offer.Status == 1 ? offer.OfferData : offer.RequestData);
-                    for (int i = 4; i < player.Inventory.Length; i++)
-                    {
-                        if (player.Inventory[i] != null)
-                            continue;
-                        player.Inventory[i] = player.Manager.GameData.Items[retrievingItems.Dequeue()];
-                        player.Inventory.Data[i] = retrievingData.Dequeue();
-                        if (retrievingItems.Count == 0)
-                            break;
-                    }
-                    int status = offer.Status;
-                    Commit(player, before, saved, (db, acc, snapshot) => db.CollectOffer(tradeId, status, acc, snapshot), "Trade no longer exists", () =>
-                        player.Client.SendPacket(new MarketTradeResultPacket
-                        {
-                            Success = true,
-                            ResultMessage = "Successfully collected items"
-                        }));
-                }
+                Answer(player, false, "Not enough space for trade");
+                return;
             }
-            else
+            var before = Backup(player);
+            var saved = player.SavedNow();
+            string paidJson = ItemDataList.GetJson(paidData);
+            foreach (var i in paidSlots)
             {
-                int accId = player.AccountId;
-                player.DatabaseStep(db => db.CancelOffer(tradeId, accId), (closed, e) =>
-                {
-                    if (e != null) MarketCreatePacketHandler.log.Error("Market cancel failed for " + player.Client.Describe(), e);
-                    player.Client.SendPacket(new MarketTradeResultPacket
-                    {
-                        Success = closed,
-                        ResultMessage = closed ? "Successfully closed trade" : "Trade could not be closed"
-                    });
-                });
+                player.Inventory[i] = null;
+                player.Inventory.Data[i] = null;
             }
+            PutInFreeSlots(player, offer.OfferItems, offer.OfferData);
+            Commit(player, before, saved, (db, acc, snapshot) => db.BuyOffer(tradeId, acc, snapshot, paidJson), "Trade no longer exists", () =>
+            {
+                Answer(player, true, "Successfully completed trade");
+                foreach (var i in player.Client.Manager.Clients.Values)
+                    if (i != null && i.Account != null && i.Player != null && i.Account.AccountId == offer.AccId)
+                    {
+                        i.Player.SendNotice(NoticeType.Global, "A user has just purchased one of your open trades");
+                        i.Player.SendInfo("Marketplace: A user have just purchased one of your open trades");
+                    }
+            });
+        }
+
+        private static List<int> PaymentSlots(Player player, Offer offer, ItemData[] paidData)
+        {
+            var slots = new List<int>();
+            for (int i = 0; i < offer.RequestItems.Length; i++)
+            {
+                Item requestItem = player.Manager.GameData.SavedItem(offer.RequestItems[i]);
+                int slot = -1;
+                for (int p = 4; p < player.Inventory.Length && slot < 0; p++)
+                {
+                    if (slots.Contains(p) || player.Inventory[p] == null || player.Inventory[p] != requestItem)
+                        continue;
+                    ItemData data = player.Inventory.Data[p];
+                    if (!requestItem.Soulbound && (data == null || !data.Soulbound)) slot = p;
+                }
+                if (slot < 0) return null;
+                slots.Add(slot);
+                paidData[i] = player.Inventory.Data[slot];
+            }
+            return slots;
+        }
+
+        private static int FreeSlots(Player player)
+        {
+            int free = 0;
+            for (int i = 4; i < player.Inventory.Length; i++)
+                if (player.Inventory[i] == null)
+                    free++;
+            return free;
+        }
+
+        private static void PutInFreeSlots(Player player, ushort[] items, ItemData[] data)
+        {
+            var retrievingItems = new Queue<ushort>(items);
+            var retrievingData = new Queue<ItemData>(data);
+            for (int i = 4; i < player.Inventory.Length; i++)
+            {
+                if (player.Inventory[i] != null)
+                    continue;
+                player.Inventory[i] = player.Manager.GameData.SavedItem(retrievingItems.Dequeue());
+                player.Inventory.Data[i] = retrievingData.Dequeue();
+                if (retrievingItems.Count == 0)
+                    break;
+            }
+        }
+
+        private void Collect(Player player, int tradeId, Offer offer)
+        {
+            int status = offer.Status;
+            ushort[] items = status == 1 ? offer.OfferItems : offer.RequestItems;
+            if (FreeSlots(player) < items.Length)
+            {
+                Answer(player, false, "Not enough space to collect items");
+                return;
+            }
+            var before = Backup(player);
+            var saved = player.SavedNow();
+            PutInFreeSlots(player, items, status == 1 ? offer.OfferData : offer.RequestData);
+            Commit(player, before, saved, (db, acc, snapshot) => db.CollectOffer(tradeId, status, acc, snapshot), "Trade no longer exists",
+                () => Answer(player, true, "Successfully collected items"));
+        }
+
+        private static void Cancel(Player player, int tradeId)
+        {
+            int accId = player.AccountId;
+            player.DatabaseStep(db => db.CancelOffer(tradeId, accId), (closed, e) =>
+            {
+                if (e != null) MarketCreatePacketHandler.log.Error("Market cancel failed for " + player.Client.Describe(), e);
+                Answer(player, closed, closed ? "Successfully closed trade" : "Trade could not be closed");
+            });
         }
 
         private static InventoryBackup Backup(Player player)
@@ -229,4 +202,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

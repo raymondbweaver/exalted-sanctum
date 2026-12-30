@@ -26,7 +26,7 @@ namespace ExaltedSanctum.Game
         private float scroll;
         private int order;
         private bool orderOpen;
-        private static readonly string[] OrderNames = { "Fame Desc.", "Fame Asc.", "Class" };
+        private static readonly string[] OrderNames = { "Fame Desc.", "Fame Asc.", "Class", "Seasonality" };
         private CharInfo hoverChar; private float hoverY; private Rect lastPanel;
 
         public int FirstAliveId { get; private set; }
@@ -84,6 +84,7 @@ namespace ExaltedSanctum.Game
             Func<CharInfo, string> className = c => { var i = Info(c.ObjectType); return i != null ? i.ClassName : ""; };
             Comparison<CharInfo> cmp = order == 0 ? (Comparison<CharInfo>)((a, b) => { int d = b.Fame.CompareTo(a.Fame); return d != 0 ? d : b.Level.CompareTo(a.Level); })
                 : order == 1 ? (a, b) => { int d = a.Fame.CompareTo(b.Fame); return d != 0 ? d : a.Level.CompareTo(b.Level); }
+                : order == 3 ? (a, b) => { int d = b.Seasonal.CompareTo(a.Seasonal); return d != 0 ? d : b.Fame.CompareTo(a.Fame); }
                 : (Comparison<CharInfo>)((a, b) => { int d = string.Compare(className(a), className(b), StringComparison.OrdinalIgnoreCase); return d != 0 ? d : b.Level.CompareTo(a.Level); });
             alive.Sort((a, b) => { bool fa = IsFavorite(acc, a), fb = IsFavorite(acc, b); return fa != fb ? (fa ? -1 : 1) : cmp(a, b); }); dead.Sort((a, b) => b.DeathTime.CompareTo(a.DeathTime));
             FirstAliveId = alive.Count > 0 ? alive[0].Id : 0;
@@ -167,6 +168,7 @@ namespace ExaltedSanctum.Game
             var info = Info(c.ObjectType);
             MenuUi.Sliced(r, c.Id == current && InGame ? "characters_list_active" : "characters_list_normal", hot ? new Color(1.15f, 1.15f, 1.15f) : Color.white);
             Portrait(new Rect(r.x + 21f - 17f, r.center.y - 17f, 34f, 34f), c, info);
+            if (c.Seasonal) Sidebar.SeasonalTag(new Rect(r.xMax - 5f - 48f, r.y + 11.75f - 7.65f, 48f, 15.3f));
             RitualIcon(r.x + 33.48f, r.center.y + 12.08f, 12f, c);
             string title = (info != null ? info.ClassName : "Class") + " " + c.Level;
             MenuUi.Text(new Rect(r.x + 45f, r.y + 9f - 2f, ClassW, 18f), title, FitSize(title, 18f, 14f, ClassW), Color.white);
@@ -273,6 +275,7 @@ namespace ExaltedSanctum.Game
             MenuUi.Text(new Rect(r.x + 54f, r.y + 7f, 144f, 34f), "Your " + (info != null ? info.ClassName : "character") + " died at " + (c.Level > 0 ? "level " + c.Level : "an unknown level"), 18f, Color.white, TextAnchor.MiddleLeft, true);
             MenuUi.Text(new Rect(r.x + 54f, r.yMax - 20f, 202f, 14f), "You earned " + c.DeathFame + " glorious Fame", 14f, MenuUi.FameOrange);
             MenuUi.Text(new Rect(r.xMax - 4f - 60f, r.center.y + 6.4f - 17f, 60f, 34f), Ago(c.DeathTime), 18f, MenuUi.Light, TextAnchor.MiddleRight);
+            if (c.Seasonal) Sidebar.SeasonalTag(new Rect(r.xMax - 33.6f - 28.8f, r.center.y - 15.2f - 7.65f, 57.6f, 15.3f));
             if (hot && e.type == EventType.MouseDown && e.button == 0) { e.Use(); AudioManager.Click(); if (ViewDeath != null) ViewDeath(c); }
         }
 
@@ -335,6 +338,7 @@ namespace ExaltedSanctum.Game
             MenuUi.Fill(new Rect(card.x, card.y, card.width, 40f), new Color32(0x1F, 0x1F, 0x21, 255));
             MenuUi.Sliced(new Rect(card.x - 5f, card.y - 5f, card.width + 10f, card.height + 10f), "tooltip_normal");
             Portrait(new Rect(card.x + 6f, card.y + 2f, 36f, 36f), c, info);
+            if (c.Seasonal) Sidebar.SeasonalTag(new Rect(card.xMax - 41.8f - 27.3f, card.y + 17.2f - 7.65f, 54.58f, 15.3f));
             RitualIcon(card.x + 35f, card.y + 31f, 10f, c);
             MenuUi.Text(new Rect(card.x + 46f, card.y + 3f, 300f, 18f), acc.Name, 18f, new Color32(0x62, 0xE0, 0x30, 255));
             MenuUi.Text(new Rect(card.x + 46f, card.y + 21f, 300f, 14f), (info != null ? info.ClassName : "") + " " + GameClient.LevelOrFame(c.Level, c.Fame), 14f, MenuUi.Light);
@@ -386,4 +390,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

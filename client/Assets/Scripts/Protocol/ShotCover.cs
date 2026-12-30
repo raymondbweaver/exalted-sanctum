@@ -25,7 +25,18 @@ namespace ExaltedSanctum.Protocol
             return m;
         }
 
+        public const string Feature = "shots.1";
+
+        public const string SeenFeature = "shots.2";
+        public const int MaxSeen = 8;
+
+        public static bool SeenHits(bool masked, bool shotSeen, bool targetSeen) { return !masked || (shotSeen && targetSeen); }
+
+        public static string[] Covers { get; } = { "normal", "none", "only" };
+
+        public static bool ProfileStops(string cover, bool named, bool byRule) { return cover == "none" ? false : cover == "only" ? named : byRule; }
+
         public static int Bit(bool playersShot, bool passesCover) { return 1 << ((playersShot ? 1 : 0) | (passesCover ? 2 : 0)); }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

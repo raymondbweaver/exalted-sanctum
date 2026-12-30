@@ -35,7 +35,7 @@ namespace wServer.logic.behaviors
         {
             var f = new Fight { CX = (float) Math.Floor(host.X) + 1, CY = (float) Math.Floor(host.Y) + 1 };
             state = f;
-            LibraryShots.Condition(host, ConditionEffectIndex.Invincible, true);
+            Foe.Condition(host, ConditionEffectIndex.Invincible, true);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -101,7 +101,7 @@ namespace wServer.logic.behaviors
                         f.PhaseTime = now;
                         LabFight.Effect(host, (EffectType) 25, 0.5f, 2.5f);
                         LabFight.Effect(host, EffectType.Flashing, 0.5f, 1, 0xFFFFFFFF);
-                        for (int i = 0; i < 3; i++) Spawn(host, "Vampire Bat Swarmer Ruthven", host.X, host.Y);
+                        for (int i = 0; i < 3; i++) Bring.By(host, "Vampire Bat Swarmer Ruthven", host.X, host.Y);
                     }
                     if (f.Landed && !f.Normal && now - f.PhaseTime >= 200)
                     {
@@ -136,8 +136,8 @@ namespace wServer.logic.behaviors
                     if (!f.OpenedCoffins && now - f.PhaseTime >= TauntToOpen)
                     {
                         f.OpenedCoffins = true;
-                        LibraryShots.Condition(host, ConditionEffectIndex.Invincible, false);
-                        LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, true);
+                        Foe.Condition(host, ConditionEffectIndex.Invincible, false);
+                        Foe.Condition(host, ConditionEffectIndex.Invulnerable, true);
                         foreach (var c in f.Coffins) CoffinCreature.Open(c);
                     }
                     Volley(host, f, now, time);
@@ -155,7 +155,7 @@ namespace wServer.logic.behaviors
                     if (!f.Open && now - f.PhaseTime >= TauntToOpen)
                     {
                         f.Open = true;
-                        LibraryShots.Condition(host, ConditionEffectIndex.Invulnerable, false);
+                        Foe.Condition(host, ConditionEffectIndex.Invulnerable, false);
                     }
                     Circle(host, f, time);
                     Volley(host, f, now, time);
@@ -183,7 +183,7 @@ namespace wServer.logic.behaviors
                     if (f.Taunted && now - f.PhaseTime >= DeathMs)
                     {
                         LabFight.Effect(host, EffectType.NovaNoAoe, 1.0f, 0, 0xFFFF0000);
-                        for (int i = 0; i < 5; i++) Spawn(host, "Vampire Bat Swarmer Ruthven", host.X, host.Y);
+                        for (int i = 0; i < 5; i++) Bring.By(host, "Vampire Bat Swarmer Ruthven", host.X, host.Y);
                         f.Phase = Phase.Dead;
                         enemy.Death(time);
                     }
@@ -193,7 +193,7 @@ namespace wServer.logic.behaviors
 
         private void Ring(Entity host, Fight f, long now, RealmTime time)
         {
-            LibraryShots.Fire(host, Dagger, host.X, host.Y, Random.NextDouble() * 360, time, 20, 18);
+            Shots.Fan(host, time, Dagger, Random.NextDouble() * 360, 20, 18);
             LabFight.Effect(host, (EffectType) 25, 0.5f, 2.5f);
             f.CornerIndex = f.CornerIndex < 0 ? Random.Next(4) : (f.CornerIndex + (Random.Next(2) == 0 ? 1 : 3)) % 4;
             StartFlight(host, f, now, f.CX + Corners[f.CornerIndex][0] * (float) Corner, f.CY + Corners[f.CornerIndex][1] * (float) Corner);
@@ -219,7 +219,7 @@ namespace wServer.logic.behaviors
             {
                 if (host.PresentationStyle != "SetInvis")
                 {
-                    LibraryShots.Condition(host, ConditionEffectIndex.Invincible, true);
+                    Foe.Condition(host, ConditionEffectIndex.Invincible, true);
                     host.SetPresentationStyle("SetInvis", time);
                 }
                 double dx = f.TX - host.X, dy = f.TY - host.Y, d = Math.Sqrt(dx * dx + dy * dy);
@@ -232,7 +232,7 @@ namespace wServer.logic.behaviors
             if (now >= f.NextBat || !f.Flying)
             {
                 f.NextBat += 200;
-                Spawn(host, "Vampire Bat Swarmer Boss", host.X, host.Y);
+                Bring.By(host, "Vampire Bat Swarmer Boss", host.X, host.Y);
             }
             return !f.Flying;
         }
@@ -253,7 +253,7 @@ namespace wServer.logic.behaviors
             if (!f.Open && t >= OpenAt)
             {
                 f.Open = true;
-                LibraryShots.Condition(host, ConditionEffectIndex.Invincible, false);
+                Foe.Condition(host, ConditionEffectIndex.Invincible, false);
             }
             if (f.Volley < Volleys && t >= FirstVolley + f.Volley * VolleyMs)
             {
@@ -278,27 +278,27 @@ namespace wServer.logic.behaviors
         {
             Entity target = host.GetNearestEntity(20, null);
             if (target == null) return;
-            double aim = Math.Atan2(target.Y - host.Y, target.X - host.X) * 180 / Math.PI;
+            double aim = Shots.Angle(host, target);
             int shape;
             do shape = Random.Next(4); while (shape == f.LastShape);
             f.LastShape = shape;
             switch (shape)
             {
                 case 0:
-                    LibraryShots.Fire(host, Dagger, host.X, host.Y, aim, time);
-                    LibraryShots.Fire(host, Dagger, host.X, host.Y, aim - 50, time, 4, 15);
-                    LibraryShots.Fire(host, Dagger, host.X, host.Y, aim + 50, time, 4, 15);
+                    Shots.Fan(host, time, Dagger, aim);
+                    Shots.Fan(host, time, Dagger, aim - 50, 4, 15);
+                    Shots.Fan(host, time, Dagger, aim + 50, 4, 15);
                     break;
                 case 1:
-                    foreach (int a in new[] { -80, 0, 80 }) LibraryShots.Fire(host, Dagger, host.X, host.Y, aim + a, time, 3, 15);
+                    foreach (int a in new[] { -80, 0, 80 }) Shots.Fan(host, time, Dagger, aim + a, 3, 15);
                     break;
                 case 2:
-                    LibraryShots.Fire(host, Dagger, host.X, host.Y, aim - 80, time, 2, 15);
-                    LibraryShots.Fire(host, Dagger, host.X, host.Y, aim + 20, time, 6, 15);
+                    Shots.Fan(host, time, Dagger, aim - 80, 2, 15);
+                    Shots.Fan(host, time, Dagger, aim + 20, 6, 15);
                     break;
                 default:
-                    LibraryShots.Fire(host, Dagger, host.X, host.Y, aim + 80, time, 2, 15);
-                    LibraryShots.Fire(host, Dagger, host.X, host.Y, aim - 20, time, 6, 15);
+                    Shots.Fan(host, time, Dagger, aim + 80, 2, 15);
+                    Shots.Fan(host, time, Dagger, aim - 20, 6, 15);
                     break;
             }
         }
@@ -319,7 +319,7 @@ namespace wServer.logic.behaviors
             f.CoffinsOut = true;
             foreach (var w in new[] { new[] { 0, -1 }, new[] { 1, 0 }, new[] { 0, 1 }, new[] { -1, 0 } })
             {
-                var c = Spawn(host, "Coffin Creature", f.CX + w[0] * CoffinOut, f.CY + w[1] * CoffinOut);
+                var c = Bring.By(host, "Coffin Creature", f.CX + w[0] * CoffinOut, f.CY + w[1] * CoffinOut);
                 LabFight.Effect(c, EffectType.Flashing, 0.6f, 5, 0xFFFF0000);
                 CoffinCreature.Close(c, w[1] < 0);
                 f.Coffins.Add(c);
@@ -328,19 +328,7 @@ namespace wServer.logic.behaviors
 
         private static void CursedLibraryThrow(Entity host, double x, double y)
         {
-            host.Owner?.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = (EffectType) 16, TargetId = host.Id, PosA = new Position { X = (float) x, Y = (float) y },
-                PosB = new Position { X = host.X, Y = host.Y }, Color = new ARGB(CoffinType), Duration = ThrowMs / 1000f
-            }, null);
-        }
-
-        private static Entity Spawn(Entity host, string name, double x, double y)
-        {
-            Entity e = Entity.Resolve(host.Manager, name);
-            e.Move((float) x, (float) y);
-            host.Owner.EnterWorld(e);
-            return e;
+            Fx.ThrowObject(host, Fx.Spot(x, y), ThrowMs / 1000f, CoffinType);
         }
     }
 
@@ -361,7 +349,7 @@ namespace wServer.logic.behaviors
         internal static void Close(Entity coffin, bool north)
         {
             lids.AddOrUpdate(coffin, new Lid { North = north, Set = true });
-            LibraryShots.Condition(coffin, ConditionEffectIndex.Invulnerable, true);
+            Foe.Condition(coffin, ConditionEffectIndex.Invulnerable, true);
         }
 
         internal static void Arm(Entity coffin)
@@ -374,7 +362,7 @@ namespace wServer.logic.behaviors
         {
             if (coffin.Owner == null) return;
             Arm(coffin);
-            LibraryShots.Condition(coffin, ConditionEffectIndex.Invulnerable, false);
+            Foe.Condition(coffin, ConditionEffectIndex.Invulnerable, false);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -387,7 +375,7 @@ namespace wServer.logic.behaviors
                 lid.LastCross = now;
                 double a = (lid.Crosses + (lid.North ? 1 : 0)) % 2 == 0 ? 126 : 306;
                 lid.Crosses++;
-                LibraryShots.Fire(host, 1, host.X, host.Y, a + 144, time, 5, 72);
+                Shots.Fan(host, time, 1, a + 144, 5, 72);
             }
             if (lid.Open && now - lid.LastAim >= AimMs)
             {
@@ -395,7 +383,7 @@ namespace wServer.logic.behaviors
                 if (target != null)
                 {
                     lid.LastAim = now;
-                    LibraryShots.Fire(host, 0, host.X, host.Y, Math.Atan2(target.Y - host.Y, target.X - host.X) * 180 / Math.PI, time);
+                    Shots.Fan(host, time, 0, Shots.Angle(host, target));
                 }
             }
         }
@@ -445,20 +433,13 @@ namespace wServer.logic.behaviors
             if (o.Nosferatu < nosferatu && t >= o.Nosferatu * SecondMs)
             {
                 o.Nosferatu++;
-                Spawn(host, "Nosferatu");
+                Bring.By(host, "Nosferatu", host.X, host.Y);
             }
             while (o.Waves < BatWaves && t >= o.Waves * WaveMs)
             {
                 o.Waves++;
-                for (int i = 0; i < BatsAWave; i++) Spawn(host, "Vampire Bat Swarmer");
+                for (int i = 0; i < BatsAWave; i++) Bring.By(host, "Vampire Bat Swarmer", host.X, host.Y);
             }
-        }
-
-        private static void Spawn(Entity host, string name)
-        {
-            Entity e = Entity.Resolve(host.Manager, name);
-            e.Move(host.X, host.Y);
-            host.Owner.EnterWorld(e);
         }
     }
 
@@ -473,7 +454,12 @@ namespace wServer.logic.behaviors
             bool chasing = state is bool && (bool) state;
             Status = CycleStatus.NotStarted;
             var lord = host.GetNearestEntity(40, host.Manager.GameData.IdToObjectType["Lord Ruthven"]) as Enemy;
-            double d = lord == null || lord.HP <= 0 ? 0 : host.Dist(lord);
+            if (lord == null || lord.HP <= 0)
+            {
+                state = false;
+                return;
+            }
+            double d = host.Dist(lord);
             state = chasing = d >= Far || chasing && d > Near;
             if (!chasing) return;
             Trench.Step(host, lord.X, lord.Y, Speed, time.thisTickTimes);
@@ -481,4 +467,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

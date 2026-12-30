@@ -176,7 +176,8 @@ namespace ExaltedSanctum.Game
             else HudArt.Sliced(new Rect(header.x + 29.6f, header.y + 13.8f, 196.2f, 2f), "tooltip_separateLine", new Color32(0x7B, 0x7C, 0x7D, 255));
             if ((realm || castle) && arrow.Contains(vm) && Event.current.type == EventType.MouseDown && Event.current.button == 0) { logClosed = !logClosed; Event.current.Use(); }
             LogHeader = header;
-            float keys = DrawDavyKeys(header.yMax + 4f);
+            float keys = DrawSeasonCard(mapName, header.yMax, vm);
+            keys += DrawDavyKeys(header.yMax + 4f + keys);
             keys += DrawDungeonProgress(header.yMax + 4f + keys);
             DrawToasts(header.yMax + keys + Notices.BelowHeader);
 
@@ -205,6 +206,7 @@ namespace ExaltedSanctum.Game
                 HudArt.Text(new Rect(gameW / 2f - 60, 4, 120, 24), timerText, 24f, new Color32(0xFF, 0xC0, 0x00, 255), TextAnchor.MiddleCenter, HudArt.Look.Numbers);
                 HudArt.Text(new Rect(gameW / 2f - 100, 22, 200, 18), "Time Opened", 18f, white, TextAnchor.MiddleCenter, HudArt.Look.Numbers);
             }
+            DrawSeasonCardTip();
             DrawAcceleratorTip();
         }
 
@@ -352,4 +354,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

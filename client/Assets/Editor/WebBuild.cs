@@ -9,7 +9,9 @@ using UnityEngine;
 
 public static class WebBuild
 {
-    private const string Output = "BuildWeb";
+    private static readonly bool Test = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-exaltedsanctumTest") >= 0;
+    private static readonly string Output = Test ? "BuildWebTest" : "BuildWeb";
+    private const string Stage = "BuildWebStage";
     private const string Source = "Assets/StreamingAssets";
 
     [MenuItem("Exalted Sanctum/Build web player")]
@@ -32,16 +34,22 @@ public static class WebBuild
         PlayerSettings.SetIl2CppCodeGeneration(NamedBuildTarget.WebGL, Il2CppCodeGeneration.OptimizeSpeed);
         Debug.Log("Web build: IL2CPP " + PlayerSettings.GetIl2CppCompilerConfiguration(NamedBuildTarget.WebGL) + ", " + PlayerSettings.GetIl2CppCodeGeneration(NamedBuildTarget.WebGL));
 
-        if (Directory.Exists(Output)) Directory.Delete(Output, true);
+        if (Directory.Exists(Stage)) Directory.Delete(Stage, true);
         var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
         {
             scenes = new[] { "Assets/Scenes/Main.unity" },
-            locationPathName = Output,
+            locationPathName = Stage,
             target = BuildTarget.WebGL,
+            extraScriptingDefines = Test ? new[] { "EXALTEDSANCTUM_TEST" } : null,
             options = BuildOptions.None
         });
         bool ok = report.summary.result == BuildResult.Succeeded;
-        if (ok) ok = PackStreamingAssets(Path.Combine(Output, "StreamingAssets"));
+        if (ok) ok = PackStreamingAssets(Path.Combine(Stage, "StreamingAssets"));
+        if (ok)
+        {
+            if (Directory.Exists(Output)) Directory.Delete(Output, true);
+            Directory.Move(Stage, Output);
+        }
         Debug.Log("Build result: " + (ok ? report.summary.result.ToString() : "Failed") + ", size " + (report.summary.totalSize / 1024 / 1024) + " MB, errors " + report.summary.totalErrors);
         EditorApplication.Exit(ok ? 0 : 1);
     }
@@ -74,4 +82,4 @@ public static class WebBuild
         return true;
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

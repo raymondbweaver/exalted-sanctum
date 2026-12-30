@@ -49,8 +49,7 @@ namespace wServer.logic.behaviors
                 }
             }
             if (s.Cool == int.MaxValue) return;
-            s.Cool -= time.thisTickTimes;
-            if (s.Cool > 0) return;
+            if (!Cooldown.Elapse(ref s.Cool, time)) return;
             Entity player = host.GetNearestEntity(range, null);
             s.Angle = player != null ? Math.Atan2(player.Y - host.Y, player.X - host.X) : Random.NextDouble() * 2 * Math.PI;
             Fire(host, time, warnId, s.Angle);
@@ -84,4 +83,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

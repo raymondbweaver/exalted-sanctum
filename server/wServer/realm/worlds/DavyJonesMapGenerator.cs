@@ -88,75 +88,8 @@ namespace wServer.realm.worlds
             var hall = new bool[Width, Height];
             var used = new bool[Width, Height];
 
-            var nx = new int[4];
-            var ny = new int[4];
-            nx[0] = 34 + random.Next(6);
-            ny[0] = 52 + random.Next(6);
-            for (int i = 1; i < 4; i++) { nx[i] = nx[i - 1] + 40 + random.Next(11); ny[i] = ny[i - 1] + 34 + random.Next(9); }
-            var inTree = new bool[4, 4];
-            var segs = new List<Seg>();
-            int ci = random.Next(4), cj = 1 + random.Next(2);
-            inTree[ci, cj] = true;
-            int want = 8 + random.Next(3), have = 1;
-            var edges = new HashSet<string>();
-            while (have < want)
-            {
-                var options = new List<int[]>();
-                for (int i = 0; i < 4; i++)
-                    for (int j = 0; j < 4; j++)
-                    {
-                        if (!inTree[i, j]) continue;
-                        foreach (var d in new[] { new[] { 1, 0 }, new[] { -1, 0 }, new[] { 0, 1 }, new[] { 0, -1 } })
-                        {
-                            int a = i + d[0], b = j + d[1];
-                            if (a < 0 || b < 0 || a > 3 || b > 3 || inTree[a, b]) continue;
-                            options.Add(new[] { i, j, a, b });
-                        }
-                    }
-                if (options.Count == 0) break;
-                var o = options[random.Next(options.Count)];
-                inTree[o[2], o[3]] = true;
-                have++;
-                int i0 = Math.Min(o[0], o[2]), j0 = Math.Min(o[1], o[3]), i1 = Math.Max(o[0], o[2]), j1 = Math.Max(o[1], o[3]);
-                if (j0 == j1) segs.Add(new Seg { Horizontal = true, X = nx[i0], Y = ny[j0], Len = nx[i1] - nx[i0] + HallW });
-                else segs.Add(new Seg { Horizontal = false, X = nx[i0], Y = ny[j0], Len = ny[j1] - ny[j0] + HallW });
-                edges.Add(o[0] + "," + o[1] + ">" + o[2] + "," + o[3]);
-            }
-            for (int i = 0; i < 4; i++)
-                for (int j = 0; j < 4; j++)
-                {
-                    if (!inTree[i, j]) continue;
-                    bool up = j > 0 && inTree[i, j - 1] && Linked(segs, nx[i], ny[j - 1], nx[i], ny[j]);
-                    bool down = j < 3 && inTree[i, j + 1] && Linked(segs, nx[i], ny[j], nx[i], ny[j + 1]);
-                    if (!up && random.NextDouble() < 0.45)
-                    {
-                        int len = 12 + random.Next(10);
-                        segs.Add(new Seg { Horizontal = false, X = nx[i], Y = ny[j] - len, Len = len + HallW, Stub = true, StubUp = true });
-                    }
-                    else if (!down && j >= 2 && random.NextDouble() < 0.35)
-                    {
-                        int len = 10 + random.Next(8);
-                        segs.Add(new Seg { Horizontal = false, X = nx[i], Y = ny[j], Len = len + HallW, Stub = true, StubDown = true });
-                    }
-                }
-
-            foreach (var s in segs)
-                for (int a = 0; a < s.Len; a++)
-                    for (int b = 0; b < HallW; b++)
-                    {
-                        int x = s.Horizontal ? s.X + a : s.X + b, y = s.Horizontal ? s.Y + b : s.Y + a;
-                        if (x < 2 || y < 2 || x >= Width - 2 || y >= Height - 2) return null;
-                        if (!hall[x, y]) ground[x, y] = Stripe[b];
-                        hall[x, y] = true;
-                    }
-            for (int x = 1; x < Width - 1; x++)
-                for (int y = 1; y < Height - 1; y++)
-                {
-                    if (hall[x, y]) { used[x, y] = true; continue; }
-                    for (int dx = -1; dx <= 1 && !used[x, y]; dx++)
-                        for (int dy = -1; dy <= 1; dy++)
-                            if (hall[x + dx, y + dy]) { used[x, y] = true; ground[x, y] = UnderWall; objects[x, y] = Wall; break; }
-                }
+            List<Seg> segs = LayHalls(random);
+            if (!PaintHalls(segs, hall, used, ground, objects)) return null;
             int hallTiles = 0;
             foreach (var h in hall) if (h) hallTiles++;
             summary.HallTiles = hallTiles;
@@ -167,24 +100,7 @@ namespace wServer.realm.worlds
             var east = new List<int[]>();
             var west = new List<int[]>();
             var north = new List<int[]>();
-            foreach (var s in segs)
-            {
-                if (s.Horizontal)
-                {
-                    for (int x = s.X + HallW + 3; x + 4 <= s.X + s.Len - HallW - 3; x++)
-                        if (Straight(hall, x - 2, s.Y - 1, 6, true)) south.Add(new[] { x, s.Y - 1 });
-                }
-                else if (s.StubUp)
-                    south.Add(new[] { s.X + 3, s.Y - 1 });
-                else if (s.StubDown)
-                    north.Add(new[] { s.X + 3, s.Y + s.Len });
-                if (!s.Horizontal && !s.Stub)
-                    for (int y = s.Y + HallW + 2; y + 3 <= s.Y + s.Len - HallW - 2; y++)
-                    {
-                        if (Straight(hall, s.X - 1, y - 1, 4, false)) east.Add(new[] { s.X - 1, y });
-                        if (Straight(hall, s.X + HallW, y - 1, 4, false)) west.Add(new[] { s.X + HallW, y });
-                    }
-            }
+            FindDoors(segs, hall, south, east, west, north);
             Shuffle(random, south);
             Shuffle(random, east);
             Shuffle(random, west);
@@ -218,6 +134,135 @@ namespace wServer.realm.worlds
             for (int k = 0; k < normal.Count; k++)
                 normal[k].Colour = k < purple ? 'P' : k < purple + green ? 'G' : k < purple + green + red ? 'R' : 'Y';
 
+            StampRooms(summary, ground, objects, hall);
+
+            PlaceKeys(random, normal, summary, ground, objects);
+            foreach (var r in normal)
+            {
+                if (r.HasKey || random.NextDouble() >= TreasureChance) continue;
+                r.HasTreasure = true;
+                var t = TreasureSpot(r, ground, objects);
+                summary.Objects.Add(new Placed { Name = Treasure, X = t[0], Y = t[1] });
+                summary.Treasures++;
+            }
+
+            Dress(random, segs, hall, ground, objects, summary);
+            SpreadEnemies(random, hall, objects, summary);
+
+            var map = new JmMap(Width, Height);
+            for (int y = 0; y < Height; y++)
+                for (int x = 0; x < Width; x++)
+                {
+                    int index = map.Index(x, y);
+                    map.Ground[index] = ground[x, y];
+                    map.Object[index] = objects[x, y];
+                }
+            int spawnIndex = map.Index(summary.SpawnX, summary.SpawnY);
+            map.Object[spawnIndex] = "Portal of Cowardice";
+            map.Region[spawnIndex] = "Spawn";
+            return map;
+        }
+
+        private static List<Seg> LayHalls(Random random)
+        {
+            var nx = new int[4];
+            var ny = new int[4];
+            nx[0] = 34 + random.Next(6);
+            ny[0] = 52 + random.Next(6);
+            for (int i = 1; i < 4; i++) { nx[i] = nx[i - 1] + 40 + random.Next(11); ny[i] = ny[i - 1] + 34 + random.Next(9); }
+            var inTree = new bool[4, 4];
+            var segs = new List<Seg>();
+            int ci = random.Next(4), cj = 1 + random.Next(2);
+            inTree[ci, cj] = true;
+            int want = 8 + random.Next(3), have = 1;
+            while (have < want)
+            {
+                var options = new List<int[]>();
+                for (int i = 0; i < 4; i++)
+                    for (int j = 0; j < 4; j++)
+                    {
+                        if (!inTree[i, j]) continue;
+                        foreach (var d in new[] { new[] { 1, 0 }, new[] { -1, 0 }, new[] { 0, 1 }, new[] { 0, -1 } })
+                        {
+                            int a = i + d[0], b = j + d[1];
+                            if (a < 0 || b < 0 || a > 3 || b > 3 || inTree[a, b]) continue;
+                            options.Add(new[] { i, j, a, b });
+                        }
+                    }
+                if (options.Count == 0) break;
+                var o = options[random.Next(options.Count)];
+                inTree[o[2], o[3]] = true;
+                have++;
+                int i0 = Math.Min(o[0], o[2]), j0 = Math.Min(o[1], o[3]), i1 = Math.Max(o[0], o[2]), j1 = Math.Max(o[1], o[3]);
+                if (j0 == j1) segs.Add(new Seg { Horizontal = true, X = nx[i0], Y = ny[j0], Len = nx[i1] - nx[i0] + HallW });
+                else segs.Add(new Seg { Horizontal = false, X = nx[i0], Y = ny[j0], Len = ny[j1] - ny[j0] + HallW });
+            }
+            for (int i = 0; i < 4; i++)
+                for (int j = 0; j < 4; j++)
+                {
+                    if (!inTree[i, j]) continue;
+                    bool up = j > 0 && inTree[i, j - 1] && Linked(segs, nx[i], ny[j - 1], nx[i], ny[j]);
+                    bool down = j < 3 && inTree[i, j + 1] && Linked(segs, nx[i], ny[j], nx[i], ny[j + 1]);
+                    if (!up && random.NextDouble() < 0.45)
+                    {
+                        int len = 12 + random.Next(10);
+                        segs.Add(new Seg { Horizontal = false, X = nx[i], Y = ny[j] - len, Len = len + HallW, Stub = true, StubUp = true });
+                    }
+                    else if (!down && j >= 2 && random.NextDouble() < 0.35)
+                    {
+                        int len = 10 + random.Next(8);
+                        segs.Add(new Seg { Horizontal = false, X = nx[i], Y = ny[j], Len = len + HallW, Stub = true, StubDown = true });
+                    }
+                }
+            return segs;
+        }
+
+        private static bool PaintHalls(List<Seg> segs, bool[,] hall, bool[,] used, string[,] ground, string[,] objects)
+        {
+            foreach (var s in segs)
+                for (int a = 0; a < s.Len; a++)
+                    for (int b = 0; b < HallW; b++)
+                    {
+                        int x = s.Horizontal ? s.X + a : s.X + b, y = s.Horizontal ? s.Y + b : s.Y + a;
+                        if (x < 2 || y < 2 || x >= Width - 2 || y >= Height - 2) return false;
+                        if (!hall[x, y]) ground[x, y] = Stripe[b];
+                        hall[x, y] = true;
+                    }
+            for (int x = 1; x < Width - 1; x++)
+                for (int y = 1; y < Height - 1; y++)
+                {
+                    if (hall[x, y]) { used[x, y] = true; continue; }
+                    for (int dx = -1; dx <= 1 && !used[x, y]; dx++)
+                        for (int dy = -1; dy <= 1; dy++)
+                            if (hall[x + dx, y + dy]) { used[x, y] = true; ground[x, y] = UnderWall; objects[x, y] = Wall; break; }
+                }
+            return true;
+        }
+
+        private static void FindDoors(List<Seg> segs, bool[,] hall, List<int[]> south, List<int[]> east, List<int[]> west, List<int[]> north)
+        {
+            foreach (var s in segs)
+            {
+                if (s.Horizontal)
+                {
+                    for (int x = s.X + HallW + 3; x + 4 <= s.X + s.Len - HallW - 3; x++)
+                        if (Straight(hall, x - 2, s.Y - 1, 6, true)) south.Add(new[] { x, s.Y - 1 });
+                }
+                else if (s.StubUp)
+                    south.Add(new[] { s.X + 3, s.Y - 1 });
+                else if (s.StubDown)
+                    north.Add(new[] { s.X + 3, s.Y + s.Len });
+                if (!s.Horizontal && !s.Stub)
+                    for (int y = s.Y + HallW + 2; y + 3 <= s.Y + s.Len - HallW - 2; y++)
+                    {
+                        if (Straight(hall, s.X - 1, y - 1, 4, false)) east.Add(new[] { s.X - 1, y });
+                        if (Straight(hall, s.X + HallW, y - 1, 4, false)) west.Add(new[] { s.X + HallW, y });
+                    }
+            }
+        }
+
+        private static void StampRooms(Summary summary, string[,] ground, string[,] objects, bool[,] hall)
+        {
             foreach (var r in summary.Rooms)
             {
                 var p = r.Prefab;
@@ -262,7 +307,10 @@ namespace wServer.realm.worlds
                     summary.SpawnY = r.Y + (int)spot[1];
                 }
             }
+        }
 
+        private static void PlaceKeys(Random random, List<Room> normal, Summary summary, string[,] ground, string[,] objects)
+        {
             var start = summary.StartRoom;
             SetKey(start, 0, KeySpot(start, ground, objects));
             for (int k = 1; k < 4; k++)
@@ -276,30 +324,6 @@ namespace wServer.realm.worlds
                 var r = summary.Rooms.Find(x => x.Key == k);
                 summary.KeySpots[k] = new[] { (int)r.KeyX, (int)r.KeyY };
             }
-            foreach (var r in normal)
-            {
-                if (r.HasKey || random.NextDouble() >= TreasureChance) continue;
-                r.HasTreasure = true;
-                var t = TreasureSpot(r, ground, objects);
-                summary.Objects.Add(new Placed { Name = Treasure, X = t[0], Y = t[1] });
-                summary.Treasures++;
-            }
-
-            Dress(random, segs, hall, ground, objects, summary);
-            SpreadEnemies(random, hall, objects, summary);
-
-            var map = new JmMap(Width, Height);
-            for (int y = 0; y < Height; y++)
-                for (int x = 0; x < Width; x++)
-                {
-                    int index = map.Index(x, y);
-                    map.Ground[index] = ground[x, y];
-                    map.Object[index] = objects[x, y];
-                }
-            int spawnIndex = map.Index(summary.SpawnX, summary.SpawnY);
-            map.Object[spawnIndex] = "Portal of Cowardice";
-            map.Region[spawnIndex] = "Spawn";
-            return map;
         }
 
         private static bool Linked(List<Seg> segs, int x0, int y0, int x1, int y1)
@@ -552,4 +576,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -55,31 +55,26 @@ namespace wServer.logic.behaviors
         public static double AimAt(Entity host, double range = 25)
         {
             var p = host.GetNearestEntity(range, null);
-            return p == null ? 90 : Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
+            return p == null ? 90 : Shots.Angle(host, p);
         }
 
         public static double AngleFromCentre(Entity host)
         {
             var c = Centre(host);
-            return Math.Atan2(host.Y - c.Y, host.X - c.X) * 180 / Math.PI;
+            return Shots.Angle(c, host);
         }
 
         public static void Say(Entity host, string text)
         {
             if (host.Owner == null) return;
-            host.Owner.BroadcastPacket(new TextPacket
-            {
-                Name = "#Treasurer Gemsbok", ObjectId = host.Id, Stars = -1, BubbleTime = 5, Recipient = "", Text = text, CleanText = ""
-            }, null);
+            Fx.Say(host, text, 5, "Treasurer Gemsbok");
         }
 
         public static Entity Place(World w, string id, float x, float y, int lifeMs, Action<World, Entity> onPlaced = null)
         {
             ushort type;
             if (w == null || !w.Manager.GameData.IdToObjectType.TryGetValue(id, out type)) return null;
-            var e = Entity.Resolve(w.Manager, type);
-            e.Move(x, y);
-            w.EnterWorld(e);
+            var e = Bring.In(w, type, x, y);
             if (onPlaced != null) w.Timers.Add(new WorldTimer(100, (w2, t) => { if (w2.Players != null && e.Owner == w2) onPlaced(w2, e); }));
             w.Timers.Add(new WorldTimer(lifeMs, (w2, t) => { if (w2.Players != null && e.Owner == w2) w2.LeaveWorld(e); }));
             return e;
@@ -97,11 +92,7 @@ namespace wServer.logic.behaviors
         {
             ushort type;
             if (host.Owner == null || !host.Manager.GameData.IdToObjectType.TryGetValue(objectId, out type)) return;
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.BeachBall, TargetId = host.Id, PosA = at, PosB = new Position { X = host.X, Y = host.Y },
-                Color = new ARGB(type), Duration = flightMs / 1000f
-            }, null);
+            Fx.ThrowObject(host, at, flightMs / 1000f, type);
         }
 
         public static void Gem(Entity host, Position at, char colour, double radius, int flightMs)
@@ -302,7 +293,7 @@ namespace wServer.logic.behaviors
         {
             if (host.Owner == null) return;
             var c = Vault.Centre(host);
-            double toCentre = Math.Atan2(c.Y - host.Y, c.X - host.X) * 180 / Math.PI;
+            double toCentre = Shots.Angle(host, c);
             foreach (var g in gems)
             {
                 double a = (toCentre + g.Item2) * Math.PI / 180;
@@ -512,9 +503,7 @@ namespace wServer.logic.behaviors
                     host.Owner.Timers.Add(new WorldTimer(1000, (w, t) =>
                     {
                         if (w.Players == null || boss.Owner != w) return;
-                        var e = Entity.Resolve(w.Manager, Vault.Artifacts[0]);
-                        e.Move(at.X, at.Y);
-                        w.EnterWorld(e);
+                        var e = Bring.In(w, Vault.Artifacts[0], at.X, at.Y);
                         Vault.Switch(e, "ChargeAim", t);
                     }));
                 }
@@ -736,11 +725,7 @@ namespace wServer.logic.behaviors
 
         private static void Pulse(Entity host, Entity on, float period, uint argb)
         {
-            if (host.Owner == null || on == null) return;
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Flashing, TargetId = on.Id, PosA = new Position { X = period, Y = 5 }, Color = new ARGB(argb)
-            }, null);
+            if (on != null) Fx.Flash(on, period, 5, argb);
         }
     }
 
@@ -752,7 +737,7 @@ namespace wServer.logic.behaviors
         {
             var boss = Vault.AliveOf(host, "Treasurer Gemsbok").FirstOrDefault();
             if (boss == null) return;
-            Vault.Fire(host, time, 0, Math.Atan2(boss.Y - host.Y, boss.X - host.X) * 180 / Math.PI, host.X, host.Y);
+            Vault.Fire(host, time, 0, Shots.Angle(host, boss), host.X, host.Y);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
@@ -781,4 +766,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object st) { }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

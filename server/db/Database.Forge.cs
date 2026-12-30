@@ -52,25 +52,25 @@ namespace db
             if (forgeTable) return;
             using (var cmd = CreateQuery())
             {
-                cmd.CommandText = "CREATE TABLE IF NOT EXISTS forge (accId INT NOT NULL PRIMARY KEY, forgefire INT NOT NULL, fireMinute BIGINT NOT NULL, " +
+                cmd.CommandText = "CREATE TABLE IF NOT EXISTS forge (accId INT NOT NULL, season INT NOT NULL DEFAULT 0, forgefire INT NOT NULL, fireMinute BIGINT NOT NULL, " +
                                   "materials VARCHAR(64) NOT NULL DEFAULT '0,0,0,0', capBonus VARCHAR(64) NOT NULL DEFAULT '0,0,0,0', " +
-                                  "blueprints MEDIUMTEXT NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8;";
+                                  "blueprints MEDIUMTEXT NOT NULL, PRIMARY KEY (accId, season)) ENGINE=InnoDB DEFAULT CHARSET=utf8;";
                 cmd.ExecuteNonQuery();
-                cmd.CommandText = "CREATE TABLE IF NOT EXISTS forgechest (accId INT NOT NULL PRIMARY KEY, slots INT NOT NULL, items TEXT NOT NULL, " +
-                                  "datas MEDIUMTEXT NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8;";
+                cmd.CommandText = "CREATE TABLE IF NOT EXISTS forgechest (accId INT NOT NULL, season INT NOT NULL DEFAULT 0, slots INT NOT NULL, items TEXT NOT NULL, " +
+                                  "datas MEDIUMTEXT NOT NULL, PRIMARY KEY (accId, season)) ENGINE=InnoDB DEFAULT CHARSET=utf8;";
                 cmd.ExecuteNonQuery();
             }
             forgeTable = true;
         }
 
-        public ForgeState ReadForge(int accId, ForgeSettings settings)
+        public ForgeState ReadForge(StorageOwner owner, ForgeSettings settings)
         {
             EnsureForgeTable();
             var f = new ForgeState { Forgefire = settings.ForgefireStart, FireMinute = ForgeState.NowMinute };
             using (var cmd = CreateQuery())
             {
-                cmd.CommandText = "SELECT forgefire, fireMinute, materials, capBonus, blueprints FROM forge WHERE accId=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
+                cmd.CommandText = "SELECT forgefire, fireMinute, materials, capBonus, blueprints FROM forge WHERE accId=@accId AND season=@season;";
+                owner.AddTo(cmd);
                 using (MySqlDataReader rdr = cmd.ExecuteReader())
                 {
                     if (rdr.Read())
@@ -91,15 +91,15 @@ namespace db
             return f;
         }
 
-        public void ReadForgeChest(int accId, int slots, out int[] items, out ItemData[] datas)
+        public void ReadForgeChest(StorageOwner owner, int slots, out int[] items, out ItemData[] datas)
         {
             EnsureForgeTable();
             items = Enumerable.Repeat(-1, slots).ToArray();
             datas = new ItemData[slots];
             using (var cmd = CreateQuery())
             {
-                cmd.CommandText = "SELECT slots, items, datas FROM forgechest WHERE accId=@accId;";
-                cmd.Parameters.AddWithValue("@accId", accId);
+                cmd.CommandText = "SELECT slots, items, datas FROM forgechest WHERE accId=@accId AND season=@season;";
+                owner.AddTo(cmd);
                 using (MySqlDataReader rdr = cmd.ExecuteReader())
                 {
                     if (!rdr.Read()) return;
@@ -107,21 +107,21 @@ namespace db
                     var types = rdr.GetString("items").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(s => ForgeRules.Int(s.Trim(), -1)).ToArray();
                     ItemData[] read = null;
                     try { read = ItemDataList.CreateData(rdr.GetString("datas")); }
-                    catch (Exception) { log.WarnFormat("forge chest of account {0} has unreadable datas; they read as none", accId); }
+                    catch (Exception) { log.WarnFormat("forge chest of account {0} has unreadable datas; they read as none", owner); }
                     items = Enumerable.Range(0, n).Select(i => i < types.Length ? types[i] : -1).ToArray();
                     datas = Enumerable.Range(0, n).Select(i => read != null && i < read.Length ? read[i] : null).ToArray();
                 }
             }
         }
 
-        public void SaveForgeChest(int accId, int[] items, ItemData[] datas)
+        public void SaveForgeChest(StorageOwner owner, int[] items, ItemData[] datas)
         {
             EnsureForgeTable();
             using (var cmd = CreateQuery())
             {
-                cmd.CommandText = "INSERT INTO forgechest(accId, slots, items, datas) VALUES(@accId, @slots, @items, @datas) " +
+                cmd.CommandText = "INSERT INTO forgechest(accId, season, slots, items, datas) VALUES(@accId, @season, @slots, @items, @datas) " +
                                   "ON DUPLICATE KEY UPDATE slots=GREATEST(slots, @slots), items=@items, datas=@datas;";
-                cmd.Parameters.AddWithValue("@accId", accId);
+                owner.AddTo(cmd);
                 cmd.Parameters.AddWithValue("@slots", items.Length);
                 cmd.Parameters.AddWithValue("@items", string.Join(",", items));
                 cmd.Parameters.AddWithValue("@datas", ItemDataList.GetJson(datas));
@@ -129,32 +129,33 @@ namespace db
             }
         }
 
-        public int UpgradeForgeChest(int accId, int price, int from, int to)
+        public int UpgradeForgeChest(StorageOwner owner, int price, int from, int to)
         {
             EnsureForgeTable();
             using (var tx = BeginTransaction())
             using (var cmd = CreateQuery())
             {
                 cmd.Transaction = tx;
-                cmd.Parameters.AddWithValue("@accId", accId);
+                owner.AddTo(cmd);
                 cmd.Parameters.AddWithValue("@items", string.Join(",", Enumerable.Repeat(-1, from)));
                 cmd.Parameters.AddWithValue("@datas", ItemDataList.GetJson(new ItemData[from]));
                 cmd.Parameters.AddWithValue("@from", from);
                 cmd.Parameters.AddWithValue("@to", to);
                 cmd.Parameters.AddWithValue("@price", price);
-                return GrowAndSpend(tx, cmd, "INSERT IGNORE INTO forgechest(accId, slots, items, datas) VALUES(@accId, @from, @items, @datas);",
-                    "UPDATE forgechest SET slots=@to WHERE accId=@accId AND slots=@from;");
+                return GrowAndSpend(tx, cmd, "INSERT IGNORE INTO forgechest(accId, season, slots, items, datas) VALUES(@accId, @season, @from, @items, @datas);",
+                    "UPDATE forgechest SET slots=@to WHERE accId=@accId AND season=@season AND slots=@from;");
             }
         }
 
-        public void SaveForge(int accId, ForgeState f)
+        public void SaveForge(StorageOwner owner, ForgeState f)
         {
             EnsureForgeTable();
+            if (owner.Seasonal) ShareBlueprints(owner.AccountId, f.Blueprints);
             using (var cmd = CreateQuery())
             {
-                cmd.CommandText = "INSERT INTO forge(accId, forgefire, fireMinute, materials, capBonus, blueprints) VALUES(@accId, @fire, @minute, @materials, @caps, @blueprints) " +
+                cmd.CommandText = "INSERT INTO forge(accId, season, forgefire, fireMinute, materials, capBonus, blueprints) VALUES(@accId, @season, @fire, @minute, @materials, @caps, @blueprints) " +
                                   "ON DUPLICATE KEY UPDATE forgefire=@fire, fireMinute=@minute, materials=@materials, capBonus=@caps, blueprints=@blueprints;";
-                cmd.Parameters.AddWithValue("@accId", accId);
+                owner.AddTo(cmd);
                 cmd.Parameters.AddWithValue("@fire", f.Forgefire);
                 cmd.Parameters.AddWithValue("@minute", f.FireMinute);
                 cmd.Parameters.AddWithValue("@materials", string.Join(",", f.Materials));
@@ -165,4 +166,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

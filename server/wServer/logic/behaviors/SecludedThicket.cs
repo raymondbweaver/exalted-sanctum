@@ -107,38 +107,13 @@ namespace wServer.logic.behaviors
         internal static void Throw(Entity host, Position at, double radius, int damage, uint color, int flightMs, ConditionEffectIndex effect,
             int effectMs)
         {
-            var world = host.Owner;
-            world.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Throw,
-                Color = new ARGB(0xff000000 | color),
-                TargetId = host.Id,
-                PosA = at,
-                PosB = new Position { X = host.X, Y = host.Y },
-                Duration = flightMs / 1000f
-            }, null);
-            ushort origin = host.ObjectType;
-            world.Timers.Add(new WorldTimer(flightMs, (w, t) => Blast(w, at, radius, damage, color, origin, host as Character, effect, effectMs)));
+            Fx.Bomb(host, at, flightMs, 0xff000000 | color, (float)radius, damage, effectMs > 0 ? effect : ConditionEffectIndex.Nothing, effectMs, (int)(color & 0xffffff));
         }
 
         internal static void Blast(World w, Position at, double radius, int damage, uint color, ushort origin, Character from,
             ConditionEffectIndex effect, int effectMs)
         {
-            w.BroadcastPacket(new AOEPacket
-            {
-                Position = at,
-                Radius = (float)radius,
-                Damage = (ushort)damage,
-                Effects = effectMs > 0 ? effect : 0,
-                EffectDuration = effectMs / 1000f,
-                OriginType = origin,
-                Color = (int)(color & 0xffffff)
-            }, null);
-            w.FoesAOE(at, (float)radius, p =>
-            {
-                p.Damage(damage, from, false);
-                if (effectMs > 0) (p as Entity)?.ApplyConditionEffect(new ConditionEffect { Effect = effect, DurationMS = effectMs });
-            });
+            Fx.Blast(w, at, (float)radius, damage, from, origin, effectMs > 0 ? effect : ConditionEffectIndex.Nothing, effectMs, (int) (color & 0xffffff));
         }
     }
 
@@ -263,13 +238,7 @@ namespace wServer.logic.behaviors
         {
             r.Step = 1;
             r.Ms = FlashMs;
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Flashing,
-                TargetId = host.Id,
-                PosA = new Position { X = 0.2f, Y = 5 },
-                Color = new ARGB(0xff000000 | Yellow)
-            }, null);
+            Fx.Flash(host, 0.2f, 5, 0xff000000 | Yellow);
         }
 
         private static void Strike(Entity host, Run r, RealmTime time)
@@ -317,8 +286,7 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state)
         {
             var b = (Beat)state;
-            b.Cool -= time.thisTickTimes;
-            if (b.Cool > 0) return;
+            if (!Cooldown.Elapse(ref b.Cool, time)) return;
             b.Cool += everyMs;
             if (groups)
             {
@@ -385,16 +353,7 @@ namespace wServer.logic.behaviors
             int cool = (int)state - time.thisTickTimes;
             if (cool <= 0 && host.Owner.Players.Values.Any(p => p.Dist(host) >= range))
             {
-                host.Owner.BroadcastPacket(new TextPacket
-                {
-                    Name = "#" + host.ObjectDesc.ObjectId,
-                    ObjectId = host.Id,
-                    Stars = -1,
-                    BubbleTime = 3,
-                    Recipient = "",
-                    Text = lines[Random.Next(lines.Length)],
-                    CleanText = ""
-                }, null);
+                Fx.Say(host, lines[Random.Next(lines.Length)], 3, host.ObjectDesc.ObjectId);
                 cool = 12000;
             }
             state = Math.Max(cool, 0);
@@ -528,13 +487,7 @@ namespace wServer.logic.behaviors
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Flashing,
-                TargetId = host.Id,
-                PosA = new Position { X = period, Y = repeats },
-                Color = new ARGB(0xff000000 | color)
-            }, null);
+            Fx.Flash(host, period, repeats, 0xff000000 | color);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state)
@@ -720,15 +673,7 @@ namespace wServer.logic.behaviors
         {
             ushort type;
             if (!host.Manager.GameData.IdToObjectType.TryGetValue(sprite, out type)) return;
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.BeachBall,
-                Color = new ARGB(type),
-                TargetId = host.Id,
-                PosA = at,
-                PosB = new Position { X = host.X, Y = host.Y },
-                Duration = flightMs / 1000f
-            }, null);
+            Fx.ThrowObject(host, at, flightMs / 1000f, type);
         }
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
@@ -877,4 +822,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

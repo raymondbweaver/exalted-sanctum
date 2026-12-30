@@ -30,7 +30,7 @@ namespace wServer.logic
 
         private static IEnumerableSteps IntStyles(int first, params string[] styles)
         {
-            return new IEnumerableSteps(styles.Select((s, i) => new IntStep(first + 200 * i, (h, t) => Interregnum.Style(h, s, t))));
+            return new IEnumerableSteps(styles.Select((s, i) => new IntStep(first + 200 * i, (h, t) => h.SetPresentationStyle(s, t))));
         }
 
         private static readonly string[] IntOpen = { "SetAlt1", "SetAlt2", "SetAlt3", "SetAlt4", "SetAlt5" };
@@ -41,7 +41,7 @@ namespace wServer.logic
             foreach (var s in IntStyles(first, IntClose)) yield return s;
             yield return new IntStep(first + 800, (h, t) =>
             {
-                Interregnum.Style(h, "SetAlt2", t);
+                h.SetPresentationStyle("SetAlt2", t);
                 if (h.Owner != null) h.Owner.LeaveWorld(h);
             });
         }
@@ -119,7 +119,7 @@ namespace wServer.logic
 
         private static System.Collections.Generic.IEnumerable<IntStep> IntCond(int ms, ConditionEffectIndex effect, bool on)
         {
-            return IntStep.At(ms, (h, t) => Interregnum.SetCond(h, effect, on));
+            return IntStep.At(ms, (h, t) => Foe.Condition(h, effect, on));
         }
 
         private static Entity IntSpawnSwitch(Entity h, string id, double dx, double dy, string state)
@@ -226,7 +226,7 @@ namespace wServer.logic
                             ),
                         new IntEvery(4410, 2200, new[] { 38 }, (h, t, k) => Interregnum.Volley(h, t, 38, 8, 15, 82.5 + 45 * k, turning: true)),
                         new IntGuard(ConditionEffectIndex.Invulnerable, h => IntWorld(h) == null || !IntWorld(h).IzelDown),
-                        new IntWhen(h => IntWorld(h) != null && IntWorld(h).IzelDown && Interregnum.HpShare(h) < 0.33, "rotation")
+                        new IntWhen(h => IntWorld(h) != null && IntWorld(h).IzelDown && Foe.Share(h) < 0.33, "rotation")
                         ),
                     new State("rotation",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
@@ -266,7 +266,7 @@ namespace wServer.logic
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
                         new IntTimeline(0, null, IntStep.At(0, (h, t) =>
                         {
-                            Interregnum.Style(h, "DespawnAnim", t);
+                            h.SetPresentationStyle("DespawnAnim", t);
                             IntSetStage(h, Stage.MercsDown);
                         })),
                         new TimedTransition(5630, "die")
@@ -285,7 +285,7 @@ namespace wServer.logic
                         IntStyles(3210, "SetAlt5", "SetAlt4", "SetAlt3", "SetAlt2", "SetAlt1"),
                         IntStep.At(4210, (h, t) =>
                         {
-                            Interregnum.Style(h, "SetAlt2", t);
+                            h.SetPresentationStyle("SetAlt2", t);
                             if (h.Owner != null) h.Owner.LeaveWorld(h);
                         })
                         )
@@ -303,7 +303,7 @@ namespace wServer.logic
                         new IzelCircle(),
                         new IntTimeline(0, null, IntStep.At(200, (h, t) =>
                         {
-                            Interregnum.Style(h, "", t);
+                            h.SetPresentationStyle("", t);
                             if (!Interregnum.Alive(h, "INT Left Anchor").Any()) Interregnum.Spawn(h, "INT Left Anchor", 0, 12);
                             if (!Interregnum.Alive(h, "INT Right Anchor").Any()) Interregnum.Spawn(h, "INT Right Anchor", 0, -12);
                         })),
@@ -357,7 +357,7 @@ namespace wServer.logic
                         new State("bombs",
                             new RammBombs()
                             ),
-                        new IntWhen(h => IntWorld(h) != null && IntWorld(h).NefretDown && Interregnum.HpShare(h) < 0.30, "finale")
+                        new IntWhen(h => IntWorld(h) != null && IntWorld(h).NefretDown && Foe.Share(h) < 0.30, "finale")
                         ),
                     IntFinaleState("B", -5, 6, 1, 3820, 7230, 8030, true, true),
                     IntDespawn()
@@ -445,7 +445,7 @@ namespace wServer.logic
                             new IntTimeline(0, IntDodgeIds,
                                 IntStep.At(0, (h, t) =>
                                 {
-                                    Interregnum.SetCond(h, ConditionEffectIndex.Invulnerable, true);
+                                    Foe.Condition(h, ConditionEffectIndex.Invulnerable, true);
                                     Interregnum.Say(h, "Dodge this!", 10);
                                     Interregnum.Flash(h, 0.2f, 20);
                                 }),
@@ -592,8 +592,8 @@ namespace wServer.logic
                         new IntTimeline(0, null,
                             IntStep.At(0, (h, t) =>
                             {
-                                Interregnum.SetCond(h, ConditionEffectIndex.Armored, false);
-                                Interregnum.SetCond(h, ConditionEffectIndex.Invulnerable, false);
+                                Foe.Condition(h, ConditionEffectIndex.Armored, false);
+                                Foe.Condition(h, ConditionEffectIndex.Invulnerable, false);
                             }),
                             IntStep.At(200, (h, t) => Interregnum.Say(h, "You are stronger than I, more determined than I.", 3)),
                             IntStep.At(1000, (h, t) => IntClearHelpers(h)),
@@ -610,7 +610,7 @@ namespace wServer.logic
                             IntStep.At(1010, (h, t) =>
                             {
                                 Interregnum.SetShare(h, 1);
-                                Interregnum.SetCond(h, ConditionEffectIndex.Invulnerable, true);
+                                Foe.Condition(h, ConditionEffectIndex.Invulnerable, true);
                                 h.StateStorage[IntHealed] = true;
                             }),
                             IntStep.At(5030, (h, t) =>
@@ -665,7 +665,7 @@ namespace wServer.logic
                         new IntTimeline(0, null, IntStep.At(0, (h, t) =>
                         {
                             IntSetStage(h, Stage.Done);
-                            Interregnum.SetCond(h, ConditionEffectIndex.Invulnerable, true);
+                            Foe.Condition(h, ConditionEffectIndex.Invulnerable, true);
                         })),
                         new TimedTransition(400, "dead")
                         ),
@@ -797,7 +797,7 @@ namespace wServer.logic
         private static void IntShadeFan(Entity h, RealmTime t, int count)
         {
             var p = Interregnum.NearestPlayer(h);
-            double aim = p != null ? Interregnum.AngleTo(h, p) : 90;
+            double aim = p != null ? Shots.Angle(h, p) : 90;
             Interregnum.Volley(h, t, 9, count, 20, aim - 20 * (count - 1) / 2.0);
         }
 
@@ -896,4 +896,4 @@ namespace wServer.logic
         System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() { return steps.GetEnumerator(); }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

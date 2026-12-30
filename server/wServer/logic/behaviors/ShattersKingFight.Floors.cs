@@ -32,7 +32,7 @@ namespace wServer.logic.behaviors
             var s = f.S;
             f.Shield = true;
             f.Last = name;
-            Name(f, name);
+            f.S.Now(AttackKey, name);
             if (f.Taunted.Add(name)) s.Say(FloorLines[name]);
             Pose(f, "SetAnimCrystalSummon");
             yield return 2000;
@@ -53,7 +53,7 @@ namespace wServer.logic.behaviors
         private static List<Entity> Circle(Fight f, string name, int count, double radius, double first = 0)
         {
             return Enumerable.Range(0, count).Select(i => first + i * 360.0 / count)
-                .Select(a => Crystal(f, name, radius * Cos(a), radius * Sin(a))).ToList();
+                .Select(a => Crystal(f, name, radius * Shots.Cos(a), radius * Shots.Sin(a))).ToList();
         }
 
         private static IEnumerable<int> Turn(Fight f, List<Entity> all, double radius, double degrees, double first = 0)
@@ -63,7 +63,7 @@ namespace wServer.logic.behaviors
                 for (int i = 0; i < all.Count; i++)
                 {
                     double a = first + i * 360.0 / all.Count + degrees * t;
-                    Place(all[i], f.X + radius * Cos(a), f.Y + radius * Sin(a));
+                    Place(all[i], f.X + radius * Shots.Cos(a), f.Y + radius * Shots.Sin(a));
                 }
                 yield return 0;
             }
@@ -73,8 +73,8 @@ namespace wServer.logic.behaviors
         {
             for (double t = 0; f.S.World != null; t += f.S.Time.thisTickTimes / 1000.0)
             {
-                double radius = 8.5 + 5.5 * Cos(t * 45);
-                for (int i = 0; i < all.Count; i++) Place(all[i], f.X + radius * Cos(i * 360.0 / all.Count), f.Y + radius * Sin(i * 360.0 / all.Count));
+                double radius = 8.5 + 5.5 * Shots.Cos(t * 45);
+                for (int i = 0; i < all.Count; i++) Place(all[i], f.X + radius * Shots.Cos(i * 360.0 / all.Count), f.Y + radius * Shots.Sin(i * 360.0 / all.Count));
                 yield return 0;
             }
         }
@@ -162,7 +162,7 @@ namespace wServer.logic.behaviors
                 for (int t = 0; t < 1500; t += f.S.Time.thisTickTimes)
                 {
                     a += 30 * f.S.Time.thisTickTimes / 1000.0;
-                    for (int i = 0; i < all.Count; i++) Place(all[i], f.X + 7 * Cos(a + i * 90), f.Y + 7 * Sin(a + i * 90));
+                    for (int i = 0; i < all.Count; i++) Place(all[i], f.X + 7 * Shots.Cos(a + i * 90), f.Y + 7 * Shots.Sin(a + i * 90));
                     yield return 0;
                 }
                 for (int i = 0; i < 4; i++)
@@ -213,7 +213,7 @@ namespace wServer.logic.behaviors
 
         private static double[][] Around(int count, double radius, double first)
         {
-            return Enumerable.Range(0, count).Select(i => new[] { radius * Cos(first + i * 360.0 / count), radius * Sin(first + i * 360.0 / count) }).ToArray();
+            return Enumerable.Range(0, count).Select(i => new[] { radius * Shots.Cos(first + i * 360.0 / count), radius * Shots.Sin(first + i * 360.0 / count) }).ToArray();
         }
 
         private static IEnumerable<int> Gardens(Fight f, string name, Func<int, double[][]> where)
@@ -269,7 +269,7 @@ namespace wServer.logic.behaviors
                 foreach (var stance in order)
                 {
                     EndStance(f);
-                    f.S.Host.StateStorage[AttackKey] = floor + " " + stance;
+                    f.S.Now(AttackKey, floor + " " + stance);
                     Pose(f, stance == "offense" ? "SetAlt3" : stance == "defense" ? "SetAnimDefendStance" : stance == "reflect" ? "SetAnimReflectStance" : null);
                     f.StanceParts.Add(f.S.Run(stance == "offense" ? Chase(f, 2.5) : stance == "neutral" ? Paths(f) : stance == "reflect" ? Drift(f) : Still()));
                     Attack(f, floor + stance[0]);
@@ -286,7 +286,7 @@ namespace wServer.logic.behaviors
             for (int n = 0; f.S.World != null; n++)
             {
                 double a = shape == 0 ? (from + n * 2) * 90 : (from + n) * 90 + (shape == 1 ? 45 : 0), r = shape == 1 ? 11 : 9;
-                foreach (var ms in f.S.MoveTo(f.X + r * Cos(a), f.Y + r * Sin(a), Speed)) yield return ms;
+                foreach (var ms in f.S.MoveTo(f.X + r * Shots.Cos(a), f.Y + r * Shots.Sin(a), Speed)) yield return ms;
             }
         }
 
@@ -331,7 +331,7 @@ namespace wServer.logic.behaviors
 
         private static void Bursting(Fight f, int id, double angle, double flight, string split, int pieces)
         {
-            double x = f.S.Host.X + flight * Cos(angle), y = f.S.Host.Y + flight * Sin(angle);
+            double x = f.S.Host.X + flight * Shots.Cos(angle), y = f.S.Host.Y + flight * Shots.Sin(angle);
             f.S.Shot(id, angle);
             var e = Help(f, split, x - f.X, y - f.Y);
             Part(f, Once(1000, () =>
@@ -348,7 +348,7 @@ namespace wServer.logic.behaviors
             {
                 case "1an": Again(f, 2200, n => { for (int id = 0; id < 16; id++) s.Ring(id, 4, n * 30); }); break;
                 case "1ao": Again(f, 1100, n => { for (int id = 16; id <= 18; id++) s.Ring(id, 12, n * 15 + id * 10); }); break;
-                case "1ad": Again(f, 400, n => s.Ring(26 + n % 2, 8, 20 * Sin(n * 30))); break;
+                case "1ad": Again(f, 400, n => s.Ring(26 + n % 2, 8, 20 * Shots.Sin(n * 30))); break;
                 case "1ar": Answer(f, 500, () => s.Shot(33, Aim(f), 5, 12)); break;
                 case "1bn": Again(f, 1500, n => s.Ring(68, 14, n * 13)); break;
                 case "1bo": Again(f, 1300, n => { s.Ring(23, 10, n * 18); s.Ring(24, 10, n * 18); }); break;
@@ -391,4 +391,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

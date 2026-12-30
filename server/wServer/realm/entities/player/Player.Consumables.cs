@@ -17,6 +17,14 @@ namespace wServer.realm.entities
             UpdateCount++;
         }
 
+        private void UseExperience(int amount)
+        {
+            if (Level >= 20 || amount <= 0) return;
+            Experience += amount;
+            while (CheckLevelUp()) { }
+            UpdateCount++;
+        }
+
         private Item createdForSlot;
         private ItemData usedData;
 
@@ -133,6 +141,8 @@ namespace wServer.realm.entities
                 SendError("Teleporting is disabled.");
                 return false;
             }
+            string closed = Owner.ArrivalRefusal(this, markPos.X, markPos.Y);
+            if (closed != null) { SendError(closed); return false; }
             markUntil = Environment.TickCount;
             ServerTeleport(markPos.X, markPos.Y);
             this.AOE(MarkBlastRadius, false, e =>
@@ -180,4 +190,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

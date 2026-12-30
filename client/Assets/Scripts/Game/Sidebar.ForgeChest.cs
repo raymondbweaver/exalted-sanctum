@@ -43,7 +43,7 @@ namespace ExaltedSanctum.Game
 
         private void DrawForgeChestPanel(float y, Vector2 mouse, Event e)
         {
-            HudArt.Text(new Rect(6, y + 4, 188, 26), ForgeChestTitle, 22f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
+            HudArt.Text(new Rect(6, y + 4, 188, 26), StorageTitle(ForgeChestTitle), 22f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain, 14f);
             HudArt.Text(new Rect(6, y + 30, 188, 20), ForgeChestUsed() + "/" + forgeChestItems.Length, 18f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
             if (forgeChestCost < 0) return;
             var b = new Rect(12f, y + 56f, 176f, 30f);
@@ -53,7 +53,7 @@ namespace ExaltedSanctum.Game
             HudArt.Text(new Rect(x, b.y, tw + 2f, b.height - 2f), label, 18f, Color.white, TextAnchor.MiddleLeft, HudArt.Look.Plain);
             HudArt.Draw(new Rect(x + tw + 4f, b.center.y - 11f, 22f, 22f), "gold_icon");
             if (TakePanelKey()) { forgeUpgradeOpen = true; AudioManager.Play("button_click"); }
-            else if (e.type == EventType.MouseDown && e.button == 0 && b.Contains(mouse)) { forgeUpgradeOpen = true; AudioManager.Play("button_click"); e.Use(); }
+            else if (Clicked(b, mouse, e)) { forgeUpgradeOpen = true; AudioManager.Play("button_click"); e.Use(); }
         }
 
         private void DrawForgeUpgradePopup(Vector2 mouse, Event e)
@@ -61,7 +61,7 @@ namespace ExaltedSanctum.Game
             var p = UpgradePopup;
             int now = forgeChestItems.Length, after = Mathf.Min(data.ForgeSettings.ChestSlotsMax, now + data.ForgeSettings.ChestUpgradeSlots);
             Rect buy, close;
-            DrawAddStorage(p, "Upgrade Storage", "Upgrade your Material Storage to store more items", now, after, forgeChestCost, false, mouse, out buy, out close);
+            DrawAddStorage(p, "Upgrade Storage", PlaysSeasonal ? "Upgrade your Seasonal Material Storage to store more items. Seasonal upgrades will be reset at the end of current season." : "Upgrade your Material Storage to store more items", now, after, forgeChestCost, false, mouse, out buy, out close);
 
             if (e.type != EventType.MouseDown || e.button != 0 || !p.Contains(mouse)) return;
             if (buy.Contains(mouse)) { host.Send(new BuyPacket { ObjectId = forgeChestId }); forgeUpgradeOpen = false; AudioManager.Play("button_click"); }
@@ -109,7 +109,7 @@ namespace ExaltedSanctum.Game
             var w = VaultWindow;
             Fill(new Rect(w.x + 4f, w.y + 4f, w.width - 8f, w.height - 8f), new Color32(0x33, 0x33, 0x33, 255));
             HudArt.Sliced(w, "side_back");
-            HudArt.Text(VaultTitle, ForgeChestTitle, 25f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
+            HudArt.Text(VaultTitle, StorageTitle(ForgeChestTitle), 25f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
             var info = VaultInfoButton;
             HudArt.Draw(info, "icon_info");
             if (e.type != EventType.Repaint && !forgeUpgradeOpen && forgeChestDrag < 0) HandleChestTopBar(mouse, e, ref matSearching, ref matSearch, ref matSort, ref matScroll);
@@ -120,14 +120,11 @@ namespace ExaltedSanctum.Game
             float age = WindowFade.Age("materials");
             bool filling = WindowFade.Filling(age);
             BuildChestLines(matLines, forgeChestItems, forgeChestItems.Length, matSort, matSearch, null, forgeChestCost >= 0);
-            float room = list.height - 2f * VaultPad + 3f, below = 0f;
-            int last = matLines.Count;
-            for (int i = matLines.Count - 1; i >= 0 && below + VaultLineStep(matLines[i]) <= room; i--) { below += VaultLineStep(matLines[i]); last = i; }
+            float room = list.height - 2f * VaultPad + 3f;
+            int last = LastChestLine(matLines, room);
             if (list.Contains(mouse) && e.type == EventType.ScrollWheel && !forgeUpgradeOpen) { matScroll += e.delta.y > 0 ? 1f : -1f; e.Use(); }
             matScroll = Mathf.Clamp(matScroll, 0f, last);
-            var barTrack = new Rect(list.xMax - 10f, list.y + 6f, 5f, list.height - 12f);
-            float barH = last > 0 ? barTrack.height * (matLines.Count - last) / matLines.Count : 0f;
-            if (!forgeUpgradeOpen) { matScroll = Mathf.Round(ScrollDrag.Update("forgechest", barTrack, ScrollDrag.Handle(barTrack, barH, Mathf.Floor(matScroll), last, true), matScroll, last, matLines.Count - last, true, mouse)); }
+            if (!forgeUpgradeOpen) matScroll = ChestScroll("forgechest", list, matScroll, last, matLines.Count, mouse);
             int first = (int)matScroll;
             if (forgeChestRects.Length != forgeChestItems.Length) forgeChestRects = new Rect[forgeChestItems.Length];
             for (int n = 0; n < forgeChestRects.Length; n++) forgeChestRects[n] = new Rect(-1000, -1000, 0, 0);
@@ -137,21 +134,13 @@ namespace ExaltedSanctum.Game
                 var line = matLines[i];
                 float step = VaultLineStep(line);
                 if (y + step > list.y + VaultPad + room) break;
-                if (line.Header != null)
-                {
-                    HudArt.Sliced(new Rect(content + 5f, y, 409f, 16f), "divider");
-                    HudArt.Text(new Rect(content + 5f, y - 1f, 409f, 16f), line.Header, 14f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain);
-                }
-                else if (line.Note != null)
-                    HudArt.Text(new Rect(content + 5f, y - 2f, 409f, 32f), line.Note, 18f, Color.white, TextAnchor.MiddleCenter, HudArt.Look.Plain, 12f);
-                else
+                if (!ChestLineWords(line, content + 5f, y, 409f))
                     for (int c = 0; c < VaultRow; c++)
                     {
                         var slot = new Rect(left + c * VaultCell, y, VaultSlotSize, VaultSlotSize);
                         if (line.Locked)
                         {
-                            HudArt.Sliced(slot, "slot_off", new Color(1f, 1f, 1f, 0.2f));
-                            HudArt.Draw(new Rect(slot.center.x - 12f, slot.center.y - 12f, 24f, 24f), "icon_lock", new Color32(0x66, 0x66, 0x66, 255));
+                            LockedSlot(slot);
                             if (Clicked(slot, mouse, e) && !forgeUpgradeOpen) { forgeUpgradeOpen = true; e.Use(); }
                             continue;
                         }
@@ -165,12 +154,7 @@ namespace ExaltedSanctum.Game
                 y += step;
             }
             ChestFill(list, age);
-            HudArt.Draw(new Rect(list.x + 1f, list.yMax - 17f, list.width - 2f, 16f), "scrollView_gradient_bottom");
-            if (last > 0)
-            {
-                float track = list.height - 12f, handle = track * (matLines.Count - last) / matLines.Count;
-                Fill(new Rect(list.xMax - 10f, list.y + 6f + (track - handle) * first / last, 5f, handle), new Color32(0x7B, 0x7B, 0x7B, 255));
-            }
+            ChestListEnd(list, first, last, matLines.Count, true);
 
             int over = filling ? -1 : ForgeChestAt(mouse);
             bool full = over >= 0 && !Empty(forgeChestItems[over]);
@@ -213,4 +197,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

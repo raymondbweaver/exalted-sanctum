@@ -117,8 +117,7 @@ namespace wServer.logic.behaviors
             var t = state as Timer ?? new Timer();
             state = t;
             t.Done += time.thisTickTimes;
-            t.Next -= time.thisTickTimes;
-            if (t.Next > 0) return;
+            if (!Cooldown.Elapse(ref t.Next, time)) return;
             var shot = creep.Shot;
             float reach = range > 0 ? range : shot != null ? shot.Speed * shot.LifetimeMS / 10000f : 4;
             var target = creep.GetNearestEntity(reach, false, Hittable) as Enemy;
@@ -219,8 +218,7 @@ namespace wServer.logic.behaviors
             var t = state as Timer;
             if (t == null) state = t = new Timer { Next = delayMS };
             if (volleys > 0 && t.Done >= volleys) return;
-            t.Next -= time.thisTickTimes;
-            if (t.Next > 0) return;
+            if (!Cooldown.Elapse(ref t.Next, time)) return;
             if (need > 0 && creep.GetNearestEntity(need, false, Hittable) == null) return;
             t.Next = Math.Max(0, t.Next) + Wait(coolMS);
             float turn = t.Done++ * spin;
@@ -342,8 +340,7 @@ namespace wServer.logic.behaviors
                 if (!creep.Kept) creep.Owner.LeaveWorld(creep);
                 return;
             }
-            t.Next -= time.thisTickTimes;
-            if (t.Next > 0) return;
+            if (!Cooldown.Elapse(ref t.Next, time)) return;
             if (trigger > 0 && creep.GetNearestEntity(trigger, false, Hittable) == null) return;
             t.Next += Wait(coolMS);
             t.Done++;
@@ -393,8 +390,7 @@ namespace wServer.logic.behaviors
         {
             var t = state as Timer ?? new Timer();
             state = t;
-            t.Next -= time.thisTickTimes;
-            if (t.Next > 0) return;
+            if (!Cooldown.Elapse(ref t.Next, time)) return;
             t.Next += Wait(coolMS);
             t.Done++;
             creep.AOE(radius, !enemies, e =>
@@ -707,8 +703,7 @@ namespace wServer.logic.behaviors
         {
             var t = state as Timer ?? new Timer();
             state = t;
-            t.Next -= time.thisTickTimes;
-            if (t.Next > 0) return;
+            if (!Cooldown.Elapse(ref t.Next, time)) return;
             var target = creep.GetNearestEntity(range, false, Hittable) as Enemy;
             if (target == null) return;
             t.Next = Wait(coolMS);
@@ -783,8 +778,7 @@ namespace wServer.logic.behaviors
                 state = c = new Coin { Next = 1000 };
                 creep.Decoy = true;
             }
-            c.Next -= time.thisTickTimes;
-            if (c.Next > 0) return;
+            if (!Cooldown.Elapse(ref c.Next, time)) return;
             c.Next += 1000;
             if (Random.Next(2) == 0) return;
             if (c.Silver)
@@ -813,8 +807,7 @@ namespace wServer.logic.behaviors
         {
             var t = state as Timer ?? new Timer();
             state = t;
-            t.Next -= time.thisTickTimes;
-            if (t.Next > 0) return;
+            if (!Cooldown.Elapse(ref t.Next, time)) return;
             var target = creep.GetNearestEntity(length, false, Hittable) as Enemy;
             var shot = creep.Projectile(0);
             if (target == null || shot == null) return;
@@ -900,8 +893,7 @@ namespace wServer.logic.behaviors
             if (s == null) state = s = new Still { X = creep.X, Y = creep.Y };
             if (creep.X.CompareTo(s.X) != 0 || creep.Y.CompareTo(s.Y) != 0) { s.MS = 0; s.X = creep.X; s.Y = creep.Y; }
             else s.MS += time.thisTickTimes;
-            s.Next -= time.thisTickTimes;
-            if (s.Next > 0) return;
+            if (!Cooldown.Elapse(ref s.Next, time)) return;
             int step = Math.Min(4, s.MS / StepMS);
             var shot = creep.Projectile(step);
             if (shot == null) return;
@@ -930,8 +922,7 @@ namespace wServer.logic.behaviors
                 t.Done = level;
                 creep.SetPresentationStyle("SetAlt" + level, time);
             }
-            t.Next -= time.thisTickTimes;
-            if (t.Next > 0) return;
+            if (!Cooldown.Elapse(ref t.Next, time)) return;
             var leaf = creep.Projectile(0);
             if (leaf == null) return;
             var target = creep.GetNearestEntity(Creep.Range(leaf), false, Hittable) as Enemy;
@@ -1033,8 +1024,7 @@ namespace wServer.logic.behaviors
                 t.Grown = true;
                 creep.SetPresentationStyle("SetAlt" + (3 + 3 * t.Colour), time);
             }
-            t.Next -= time.thisTickTimes;
-            if (t.Next > 0) return;
+            if (!Cooldown.Elapse(ref t.Next, time)) return;
             int first = 3 * t.Colour + (t.Grown ? 1 : 0);
             var far = creep.Projectile(first + 1);
             if (far == null) return;
@@ -1076,4 +1066,4 @@ namespace wServer.logic.behaviors
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

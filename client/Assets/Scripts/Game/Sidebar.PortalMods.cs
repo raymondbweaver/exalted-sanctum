@@ -5,7 +5,7 @@ namespace ExaltedSanctum.Game
 {
     public sealed partial class Sidebar
     {
-        internal const float ModSlotW = 224f, ModBannerW = 224.42f, ModBannerH = 17.61f, ModFooterH = 30f;
+        internal const float ModSlotW = 224f, ModBannerW = 224.42f, ModBannerH = 17.61f;
         private static readonly Color32 ModInfoBack = new Color32(0x33, 0x33, 0x33, 255), ModTitle = new Color32(0xB3, 0xB3, 0xB3, 255),
             ModDesc = new Color32(0xD9, 0xD9, 0xD9, 255), ModSlotBack = new Color32(0x16, 0x16, 0x16, 0xBF), ModSlotBorder = new Color32(0x51, 0x53, 0x56, 255),
             NoGradeBanner = new Color32(0x4B, 0x46, 0xC8, 255), NoGradeDecor = new Color32(0x2E, 0x2B, 0x7B, 255),
@@ -145,28 +145,7 @@ namespace ExaltedSanctum.Game
             GUI.color = old;
         }
 
-        private static void ModAtlas(Rect r, string name, Color tint, bool sliced, bool mirror = false)
-        {
-            var sp = ExaltedSanctum.UI.UiAtlas.Get(name);
-            if (sp == null) return;
-            var t = sp.texture; var tr = sp.textureRect;
-            float k = 100f / sp.pixelsPerUnit;
-            var b = sliced ? sp.border : Vector4.zero;
-            float sx = Mathf.Min(1f, r.width / Mathf.Max(0.001f, (b.x + b.z) * k)), sy = Mathf.Min(1f, r.height / Mathf.Max(0.001f, (b.y + b.w) * k));
-            float[] xs = { r.x, r.x + b.x * k * sx, r.xMax - b.z * k * sx, r.xMax }, ys = { r.y, r.y + b.w * k * sy, r.yMax - b.y * k * sy, r.yMax };
-            float[] us = { tr.x, tr.x + b.x, tr.xMax - b.z, tr.xMax }, vs = { tr.yMax, tr.yMax - b.w, tr.y + b.y, tr.y };
-            var old = GUI.color; GUI.color = old * tint;
-            for (int i = 0; i < 3; i++)
-                for (int j = 0; j < 3; j++)
-                {
-                    var dest = new Rect(xs[i], ys[j], xs[i + 1] - xs[i], ys[j + 1] - ys[j]);
-                    if (dest.width <= 0f || dest.height <= 0f || us[i + 1] <= us[i] || vs[j] <= vs[j + 1]) continue;
-                    var uv = new Rect(us[i] / t.width, vs[j + 1] / t.height, (us[i + 1] - us[i]) / t.width, (vs[j] - vs[j + 1]) / t.height);
-                    if (mirror) { dest.x = r.x + r.xMax - dest.xMax; uv = new Rect(uv.xMax, uv.y, -uv.width, uv.height); }
-                    GuiBatch.DrawTextureWithTexCoords(dest, t, uv);
-                }
-            GUI.color = old;
-        }
+        private static void ModAtlas(Rect r, string name, Color tint, bool sliced, bool mirror = false) { AtlasDraw(r, name, tint, sliced, false, mirror); }
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

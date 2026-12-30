@@ -194,7 +194,7 @@ namespace ExaltedSanctum.Game
                 var t = new Rect(w.x + 8f + i * 113f, w.y + 228f, 111f, 32f);
                 HudArt.Sliced(t, i == attrTab ? "tab_on" : "tab_off");
                 HudArt.Text(new Rect(t.x, t.y - 1f, t.width, t.height), names[i], 18f, i == attrTab ? Color.white : (Color)new Color32(0x7B, 0x7C, 0x7D, 255), TextAnchor.MiddleCenter, HudArt.Look.Plain);
-                if (e.type == EventType.MouseDown && e.button == 0 && t.Contains(mouse)) { if (attrTab != i) attrScroll = 0f; attrTab = i; e.Use(); }
+                if (Clicked(t, mouse, e)) { if (attrTab != i) attrScroll = 0f; attrTab = i; e.Use(); }
             }
             var list = new Rect(w.x + 8f, w.y + 260f, 224f, 300f);
             HudArt.Sliced(list, "side_list_back");
@@ -304,4 +304,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

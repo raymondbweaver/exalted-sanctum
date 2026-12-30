@@ -344,6 +344,24 @@ namespace wServer.realm.worlds
             var map = new JmMap(Width, Height);
             var s = summary = new Summary { Rooms = plan.Rooms.Count, Halls = plan.Links.Count };
             var placed = new List<KeyValuePair<string, double[]>>();
+            StampRooms(plan, map, placed, random, s);
+            StampHalls(plan, map, placed, s);
+            WallUpEdges(map, random);
+            PlaceObjects(map, placed, s);
+            PlaceChest(plan, map, random, s);
+            foreach (var r in plan.Way) s.Way.Add(plan.Rooms.IndexOf(r));
+            s.Way.Insert(0, plan.Rooms.IndexOf(plan.Spawn));
+            s.Way.Add(plan.Rooms.IndexOf(plan.BossRoom));
+            foreach (var r in plan.Ends) s.DeadEnds.Add(plan.Rooms.IndexOf(r));
+            foreach (var r in plan.From) s.ChainFrom.Add(plan.Rooms.IndexOf(r));
+            var entry = plan.Links.Find(l => l.To == plan.BossRoom);
+            s.BossEntry = entry.B.Side.ToString();
+            map.Region[map.Index(s.SpawnX, s.SpawnY)] = "Spawn";
+            return map;
+        }
+
+        private static void StampRooms(Plan plan, JmMap map, List<KeyValuePair<string, double[]>> placed, Random random, Summary s)
+        {
             foreach (var r in plan.Rooms)
             {
                 var rows = r.Copy.Rows;
@@ -381,6 +399,10 @@ namespace wServer.realm.worlds
                     if (t.Name == Boss) s.BossBox = new[] { r.X, r.Y, r.X + r.W - 1, r.Y + r.H - 1 };
                 }
             }
+        }
+
+        private static void StampHalls(Plan plan, JmMap map, List<KeyValuePair<string, double[]>> placed, Summary s)
+        {
             foreach (var link in plan.Links)
             {
                 var h = link.Hall;
@@ -410,6 +432,10 @@ namespace wServer.realm.worlds
                 }
                 s.Links.Add(new[] { plan.Rooms.IndexOf(link.From), plan.Rooms.IndexOf(link.To) });
             }
+        }
+
+        private static void WallUpEdges(JmMap map, Random random)
+        {
             var add = new List<int>();
             for (int y = 1; y < Height - 1; y++)
                 for (int x = 1; x < Width - 1; x++)
@@ -430,6 +456,10 @@ namespace wServer.realm.worlds
                 map.Ground[i] = WallGround;
                 map.Object[i] = PickShare(random, ParasiteChambersPrefabs.RingWalls);
             }
+        }
+
+        private static void PlaceObjects(JmMap map, List<KeyValuePair<string, double[]>> placed, Summary s)
+        {
             foreach (var kv in placed)
             {
                 int x = (int)Math.Floor(kv.Value[0]), y = (int)Math.Floor(kv.Value[1]);
@@ -455,6 +485,10 @@ namespace wServer.realm.worlds
                     s.Barrels++;
                     s.BarrelSpots.Add(new[] { x, y });
                 }
+        }
+
+        private static void PlaceChest(Plan plan, JmMap map, Random random, Summary s)
+        {
             var rooms = plan.Rooms.FindAll(r => r.Kind == "Chain" || r.Kind == "End" || r.Kind == "Way");
             for (int tries = 0; tries < 400 && s.ChestX < 0 && rooms.Count > 0; tries++)
             {
@@ -465,15 +499,6 @@ namespace wServer.realm.worlds
                 s.ChestX = x;
                 s.ChestY = y;
             }
-            foreach (var r in plan.Way) s.Way.Add(plan.Rooms.IndexOf(r));
-            s.Way.Insert(0, plan.Rooms.IndexOf(plan.Spawn));
-            s.Way.Add(plan.Rooms.IndexOf(plan.BossRoom));
-            foreach (var r in plan.Ends) s.DeadEnds.Add(plan.Rooms.IndexOf(r));
-            foreach (var r in plan.From) s.ChainFrom.Add(plan.Rooms.IndexOf(r));
-            var entry = plan.Links.Find(l => l.To == plan.BossRoom);
-            s.BossEntry = entry.B.Side.ToString();
-            map.Region[map.Index(s.SpawnX, s.SpawnY)] = "Spawn";
-            return map;
         }
 
         private static bool Decal(string name)
@@ -506,4 +531,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 9:22 AM EST December 13th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

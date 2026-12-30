@@ -48,7 +48,8 @@ namespace wServer.logic.behaviors
                 float cx = f != null ? f.X : host.X, cy = f != null ? f.Y : host.Y;
                 if (double.IsNaN(r.Angle)) r.Angle = Random.NextDouble() * 2 * Math.PI;
                 r.Angle -= OrbitDegreesPerSecond * Math.PI / 180 * dt / 1000.0;
-                LodFight.Toward(host, cx + (float)(Math.Cos(r.Angle) * r.Radius), cy + (float)(Math.Sin(r.Angle) * r.Radius), 8.0 * dt / 1000);
+                Steps.By(host, cx + (float)(Math.Cos(r.Angle) * r.Radius), cy + (float)(Math.Sin(r.Angle) * r.Radius),
+                    8.0 * dt / 1000);
                 if (r.Ms < r.OrbitMs) return;
                 r.Charging = true;
                 var p = host.GetNearestEntity(LodFight.RoomReach, null) as Player;
@@ -67,7 +68,7 @@ namespace wServer.logic.behaviors
                 if (p != null)
                 {
                     r.BurstAt = r.Ms;
-                    LibraryShots.Fire(host, 0, host.X, host.Y, Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI, time, 6, 60);
+                    Shots.Fan(host, time, 0, Shots.Angle(host, p), 6, 60);
                 }
             }
             if (r.BurstAt >= 0 && r.Ms >= r.BurstAt + 200 || r.Ms >= r.OrbitMs + r.ChargeMs) w.Remove(host);
@@ -135,7 +136,7 @@ namespace wServer.logic.behaviors
             double radius = 8.75;
             if (leg == 1)
             {
-                if (p != null) LodFight.Toward(host, p.X, p.Y, step);
+                if (p != null) Steps.By(host, p.X, p.Y, step);
                 return;
             }
             if (leg == 2)
@@ -147,7 +148,7 @@ namespace wServer.logic.behaviors
             }
             if (double.IsNaN(s.Angle)) s.Angle = Math.Atan2(host.Y - cy, host.X - cx);
             s.Angle += step / radius;
-            LodFight.Toward(host, cx + (float)(Math.Cos(s.Angle) * radius), cy + (float)(Math.Sin(s.Angle) * radius), Math.Max(step * 2, 0.5));
+            Steps.By(host, cx + (float)(Math.Cos(s.Angle) * radius), cy + (float)(Math.Sin(s.Angle) * radius), Math.Max(step * 2, 0.5));
         }
     }
 
@@ -181,7 +182,7 @@ namespace wServer.logic.behaviors
             if (slot == g.Slot) return;
             g.Slot = slot;
             int off = Random.Next(23) - 11;
-            LibraryShots.Fire(host, 1, host.X + (alongX ? off : 0), host.Y + (alongX ? 0 : off), angle, time);
+            Shots.At(host, time, 1, host.X + (alongX ? off : 0), host.Y + (alongX ? 0 : off), angle);
         }
     }
 
@@ -205,14 +206,14 @@ namespace wServer.logic.behaviors
                 if (look.Phase == "dormant")
                 {
                     host.SetPresentationStyle(phase == "dying" ? "" : "SetAlt8", time);
-                    Flash(host, 0.5f, 6);
+                    Fx.Flash(host, 0.5f, 6, 0xFFFFFF);
                     look.Woke = 0;
                 }
-                else if (phase == "t12") Flash(host, 1, 3);
+                else if (phase == "t12") Fx.Flash(host, 1, 3, 0xFFFFFF);
                 else if (phase == "t34")
                 {
                     var first = (host.Owner as LairOfDraconis)?.First;
-                    Flash(host, 1, 5, first == LodDragon.Pyyr ? 0xFF0000u : first == LodDragon.Nikao ? 0x0000FFu : first == LodDragon.Limoz ? 0x00FF00u : 0xFFFFFFu);
+                    Fx.Flash(host, 1, 5, first == LodDragon.Pyyr ? 0xFF0000u : first == LodDragon.Nikao ? 0x0000FFu : first == LodDragon.Limoz ? 0x00FF00u : 0xFFFFFFu);
                 }
                 look.Phase = phase;
             }
@@ -221,14 +222,6 @@ namespace wServer.logic.behaviors
             if (look.Woke < 1410) return;
             look.Woke = -1;
             if (phase != "p3") host.SetPresentationStyle("", time);
-        }
-
-        internal static void Flash(Entity host, float period, int times, uint colour = 0xFFFFFF)
-        {
-            host.Owner?.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.Flashing, TargetId = host.Id, PosA = new Position { X = period, Y = times }, Color = new ARGB(colour)
-            }, null);
         }
     }
 
@@ -239,8 +232,8 @@ namespace wServer.logic.behaviors
             var w = host.Owner as LairOfDraconis;
             if (w == null || !w.FeargusDying) return;
             var room = LairOfDraconis.DragonOf(LodDragon.Feargus);
-            LodFight.Toward(host, room.RoomX, room.RoomY, 6.3 * time.thisTickTimes / 1000);
+            Steps.By(host, room.RoomX, room.RoomY, 6.3 * time.thisTickTimes / 1000);
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

@@ -14,60 +14,61 @@ namespace wServer.logic
             .Init("SulfW Rose Red",
                 new State(
                     new WetScript(10,
-                        WAt(1815, (h, t, c) => WetFire.Shot(h, 0, c.Aim, t, 3, 30)),
-                        WAt(200, (h, t, c) => WetFire.Shot(h, 1, c.Aim, t, 3, 30)),
-                        WAt(200, (h, t, c) => WetFire.Shot(h, 2, c.Aim, t, 3, 30)))),
+                        WAt(1815, (h, t, c) => Shots.Fan(h, t, 0, c.Aim, 3, 30)),
+                        WAt(200, (h, t, c) => Shots.Fan(h, t, 1, c.Aim, 3, 30)),
+                        WAt(200, (h, t, c) => Shots.Fan(h, t, 2, c.Aim, 3, 30)))),
                 WetMinorLoot())
             .Init("SulfW Rose Blue",
                 new State(
                     new WetScript(7,
-                        WAt(1600, (h, t, c) => WetFire.Shot(h, 0, c.Aim, t, 2, 45)),
-                        WAt(200, (h, t, c) => WetFire.Shot(h, 1, c.Aim, t, 2, 55)),
-                        WAt(200, (h, t, c) => WetFire.Shot(h, 2, c.Aim, t, 2, 65))),
+                        WAt(1600, (h, t, c) => Shots.Fan(h, t, 0, c.Aim, 2, 45)),
+                        WAt(200, (h, t, c) => Shots.Fan(h, t, 1, c.Aim, 2, 55)),
+                        WAt(200, (h, t, c) => Shots.Fan(h, t, 2, c.Aim, 2, 65))),
                     new WetScript(8,
                         WAt(1410, (h, t, c) => WetFire.Throw(h, c.Target.X, c.Target.Y, 1.5f, 30, 0x96C7E3, 1200, ConditionEffectIndex.Silenced, 800, true)))),
                 WetMinorLoot())
             .Init("SulfW Rose Green",
                 new State(
                     new WetScript(21,
-                        WAt(800, (h, t, c) => WetFire.FromFirst(h, 0, 45 * (c.K % 2), t, 4, 90)))),
+                        WAt(800, (h, t, c) => Shots.First(h, t, 0, 45 * (c.K % 2), 4, 90)))),
                 WetMinorLoot())
             .Init("SulfW CatTail",
                 new State(
                     new State("cattail",
-                        new WetScript(11, WAt(800, (h, t, c) => WetFire.Shot(h, 0, c.Aim, t, CatTailCount(), 37.5))),
+                        new WetScript(11, WAt(800, (h, t, c) => Shots.Fan(h, t, 0, c.Aim, CatTailCount(), 37.5))),
                         new WetAtOneTransition("cattail dies")),
                     new State("cattail dies",
                         WetScript.Once(
                             WAt(0, (h, t, c) => WetFire.Shield(h, ConditionEffectIndex.Invincible, true)),
-                            WAt(800, (h, t, c) => WetFire.FromFirst(h, 0, 0, t, 10, 36)),
+                            WAt(800, (h, t, c) => Shots.First(h, t, 0, 0, 10, 36)),
                             WAt(100, (h, t, c) => WetFire.Die(h, t))))),
                 WetMinorLoot())
             .Init("SulfW Sludge",
                 new State(
                     new State("sludge",
                         new WetScript(30,
-                            WAt(1600, (h, t, c) => WetFire.Shot(h, 2, WetScript.Dice.NextDouble() * 360, t)),
-                            WAt(400, (h, t, c) => WetFire.Shot(h, 2, WetScript.Dice.NextDouble() * 360, t)),
-                            WAt(400, (h, t, c) => WetFire.Shot(h, 2, WetScript.Dice.NextDouble() * 360, t))),
+                            WAt(1600, (h, t, c) => Shots.Fan(h, t, 2, WetScript.Dice.NextDouble() * 360)),
+                            WAt(400, (h, t, c) => Shots.Fan(h, t, 2, WetScript.Dice.NextDouble() * 360)),
+                            WAt(400, (h, t, c) => Shots.Fan(h, t, 2, WetScript.Dice.NextDouble() * 360))),
                         new WetScript(30, WAt(10000, (h, t, c) => WetFoes.SludgeRing(h))),
                         new WetAtOneTransition("sludge dies")),
                     new State("sludge dies",
                         WetScript.Once(
-                            WAt(0, (h, t, c) => { WetFire.Shield(h, ConditionEffectIndex.Invulnerable, true); WetFire.Flash(h, 0xFF0000, 0.2f, 6); WetFire.Grow(h, 10); }),
+                            WAt(0, (h, t, c) => { WetFire.Shield(h, ConditionEffectIndex.Invulnerable, true); Fx.Flash(h, 0.2f, 6,
+                                0xffFF0000); WetFire.Grow(h, 10); }),
                             WAt(200, (h, t, c) => WetFire.Grow(h, 10)),
                             WAt(200, (h, t, c) => { WetFire.Grow(h, 10); h.SetPresentationStyle("SetAlt1", t); }),
                             WAt(200, (h, t, c) => WetFire.Grow(h, 10)),
                             WAt(200, (h, t, c) => { WetFire.Grow(h, 10); h.SetPresentationStyle("SetAlt2", t); }),
                             WAt(200, (h, t, c) => WetFire.Grow(h, 10)),
-                            WAt(200, (h, t, c) => WetFire.FromFirst(h, 1, 0, t, 12, 30)),
+                            WAt(200, (h, t, c) => Shots.First(h, t, 1, 0, 12, 30)),
                             WAt(100, (h, t, c) => WetFire.Die(h, t))))),
                 WetBigLoot(false, true, true))
             .Init("SulfW Sludget",
                 new State(
                     new State("sludget",
                         new Wander(WetTps(0.6)),
-                        new WetScript(10, WAt(600, (h, t, c) => WetFire.Shot(h, 2, c.Aim, t))),
+                        new WetScript(10, WAt(600, (h, t, c) => Shots.Fan(h, t, 2, c.Aim))),
                         new WetLifeTransition(10000, "SulfW Sludge", 20, "sludget withers"),
                         new WetAtOneTransition("sludget dies")),
                     new State("sludget withers",
@@ -88,7 +89,7 @@ namespace wServer.logic
                             WAt(200, (h, t, c) =>
                             {
                                 WetFire.Shield(h, ConditionEffectIndex.Invincible, true);
-                                for (int i = 0; i < 5; i++) WetFire.Shot(h, 1, WetScript.Dice.NextDouble() * 360, t);
+                                for (int i = 0; i < 5; i++) Shots.Fan(h, t, 1, WetScript.Dice.NextDouble() * 360);
                             }),
                             WAt(200, (h, t, c) => WetFire.Die(h, t))))),
                 new ItemLoot("Health Potion", 0.04),
@@ -96,8 +97,8 @@ namespace wServer.logic
             .Init("SulfW Spitter",
                 new State(
                     new WetScript(12,
-                        WAt(1400, (h, t, c) => { if (!WetFoes.SpitterBurst(h, c)) WetFire.Shot(h, 0, c.Aim, t); }),
-                        WAt(200, (h, t, c) => { if (c.Mode != c.K) WetFire.Shot(h, 0, c.Aim, t, 2, 65); }))),
+                        WAt(1400, (h, t, c) => { if (!WetFoes.SpitterBurst(h, c)) Shots.Fan(h, t, 0, c.Aim); }),
+                        WAt(200, (h, t, c) => { if (c.Mode != c.K) Shots.Fan(h, t, 0, c.Aim, 2, 65); }))),
                 WetMinorLoot())
             .Init("SulfW Thornbush",
                 new State(
@@ -113,23 +114,23 @@ namespace wServer.logic
                     new WetScript(10, WAt(1000, (h, t, c) =>
                     {
                         double a = c.Aim + 30 * c.K;
-                        WetFire.Shot(h, 1, a, t, 3, 120);
-                        WetFire.Shot(h, 2, a + 60, t, 3, 120);
+                        Shots.Fan(h, t, 1, a, 3, 120);
+                        Shots.Fan(h, t, 2, a + 60, 3, 120);
                     }))),
                 WetMinorLoot())
             .Init("SulfW Entling",
                 new State(
                     new WetScript(10,
-                        WAt(1200, (h, t, c) => WetFire.FromFirst(h, 1, -48, t, 2, 180)),
-                        WAt(800, (h, t, c) => WetFire.FromFirst(h, 1, -6, t, 2, 180)))),
+                        WAt(1200, (h, t, c) => Shots.First(h, t, 1, -48, 2, 180)),
+                        WAt(800, (h, t, c) => Shots.First(h, t, 1, -6, 2, 180)))),
                 WetMinorLoot())
             .Init("SulfW Centipede",
                 new State(
                     new State("centipede thorns",
                         new Wander(WetTps(0.8)),
                         new WetScript(20,
-                            WAt(810, (h, t, c) => WetFire.FromFirst(h, 3, -90, t, 6, 60)),
-                            WAt(400, (h, t, c) => WetFire.FromFirst(h, 4, -90, t, 6, 60))),
+                            WAt(810, (h, t, c) => Shots.First(h, t, 3, -90, 6, 60)),
+                            WAt(400, (h, t, c) => Shots.First(h, t, 4, -90, 6, 60))),
                         new PlayerWithinTransition(8, "centipede hunts")),
                     new State("centipede hunts",
                         new Follow(WetTps(5), 15, 3),
@@ -137,7 +138,7 @@ namespace wServer.logic
                             WAt(440, (h, t, c) =>
                             {
                                 c.Mode = c.Mode < 0 ? WetScript.Dice.Next(2) : c.Mode ^ 1;
-                                WetFire.Flash(h, c.Mode == 0 ? 0x29F228u : 0xFF0000u, 0.2f, 2);
+                                Fx.Flash(h, 0.2f, 2, 0xff000000 | (c.Mode == 0 ? 0x29F228u : 0xFF0000u));
                             }),
                             WAt(400, CentipedeVolley), WAt(600, CentipedeVolley), WAt(600, CentipedeVolley), WAt(600, CentipedeVolley),
                             WAt(600, CentipedeVolley), WAt(600, CentipedeVolley), WAt(600, CentipedeVolley)),
@@ -157,20 +158,20 @@ namespace wServer.logic
                         WetScript.Once(WAt(0, (h, t, c) => h.SetPresentationStyle("", t))),
                         new Follow(WetTps(5), 15, 2),
                         new WetScript(12,
-                            WAt(200, (h, t, c) => WetFire.Shot(h, 0, c.Aim, t, 3, 40)),
-                            WAt(200, (h, t, c) => WetFire.Shot(h, 0, c.Aim, t, 3, 40)),
-                            WAt(200, (h, t, c) => WetFire.Shot(h, 0, c.Aim, t, 3, 40)),
-                            WAt(400, (h, t, c) => WetFire.Shot(h, 1, c.Aim, t, 3, 40)),
-                            WAt(200, (h, t, c) => WetFire.Shot(h, 1, c.Aim, t, 3, 40)),
-                            WAt(200, (h, t, c) => WetFire.Shot(h, 1, c.Aim, t, 3, 40))))),
+                            WAt(200, (h, t, c) => Shots.Fan(h, t, 0, c.Aim, 3, 40)),
+                            WAt(200, (h, t, c) => Shots.Fan(h, t, 0, c.Aim, 3, 40)),
+                            WAt(200, (h, t, c) => Shots.Fan(h, t, 0, c.Aim, 3, 40)),
+                            WAt(400, (h, t, c) => Shots.Fan(h, t, 1, c.Aim, 3, 40)),
+                            WAt(200, (h, t, c) => Shots.Fan(h, t, 1, c.Aim, 3, 40)),
+                            WAt(200, (h, t, c) => Shots.Fan(h, t, 1, c.Aim, 3, 40))))),
                 WetBigLoot(true, true, true, new ItemLoot("SulfW Potion 2", 0.05), new ItemLoot("Sulfuric Stone", 0.004), new ItemLoot("Warped Mantle", 0.004)))
             .Init("SulfW Slasher",
                 new State(
                     new State("ravager idle",
                         new WetScript(20,
-                            WAt(3400, (h, t, c) => WetFire.FromFirst(h, 9, -90, t, 6, 60)),
-                            WAt(200, (h, t, c) => WetFire.FromFirst(h, 9, -165, t, 6, 60)),
-                            WAt(200, (h, t, c) => WetFire.FromFirst(h, 9, -150, t, 6, 60))),
+                            WAt(3400, (h, t, c) => Shots.First(h, t, 9, -90, 6, 60)),
+                            WAt(200, (h, t, c) => Shots.First(h, t, 9, -165, 6, 60)),
+                            WAt(200, (h, t, c) => Shots.First(h, t, 9, -150, 6, 60))),
                         new PlayerWithinTransition(8.5, "ravager hunts")),
                     new State("ravager hunts",
                         new Follow(WetTps(2.5), 15, 5),
@@ -184,8 +185,8 @@ namespace wServer.logic
                     new State("ravager rages",
                         new Follow(WetTps(2.5), 15, 5),
                         new WetScript(15,
-                            WAt(1000, (h, t, c) => WetFire.FromFirst(h, 10, -90, t, 6, 60)),
-                            WAt(600, (h, t, c) => WetFire.FromFirst(h, 10, -90, t, 6, 60)),
+                            WAt(1000, (h, t, c) => Shots.First(h, t, 10, -90, 6, 60)),
+                            WAt(600, (h, t, c) => Shots.First(h, t, 10, -90, 6, 60)),
                             WAt(600, (h, t, c) => WetFoes.SpikeWall(h, c.Aim, t)),
                             WAt(800, RavagerLeft),
                             WAt(400, RavagerRight)))),
@@ -198,8 +199,8 @@ namespace wServer.logic
                     new State("spirit hunts",
                         new Follow(WetTps(4.5), 15, 1),
                         new WetScript(15,
-                            WAt(1200, (h, t, c) => { WetFire.Shot(h, 1, c.Aim, t, 4, 15); WetFire.Shot(h, 0, c.Aim + 45, t, 3, 20); }),
-                            WAt(200, (h, t, c) => WetFire.Shot(h, 0, c.Aim - 45, t, 3, 20))),
+                            WAt(1200, (h, t, c) => { Shots.Fan(h, t, 1, c.Aim, 4, 15); Shots.Fan(h, t, 0, c.Aim + 45, 3, 20); }),
+                            WAt(200, (h, t, c) => Shots.Fan(h, t, 0, c.Aim - 45, 3, 20))),
                         new NoPlayerWithinTransition(15, "spirit drifts", true))),
                 WetBigLoot(true, false, true, new ItemLoot("SulfW Potion 2", 0.05), new ItemLoot("Potion of Wisdom", 0.02), new ItemLoot("Sulfuric Stone", 0.004)))
             .Init("SulfW Thorned Drake",
@@ -218,7 +219,7 @@ namespace wServer.logic
                     new Follow(WetTps(4.7), 12, 2),
                     new WetScript(12, WAt(800, (h, t, c) =>
                     {
-                        WetFire.Shot(h, c.Mode < 0 ? 1 : 0, c.Aim, t);
+                        Shots.Fan(h, t, c.Mode < 0 ? 1 : 0, c.Aim);
                         c.Mode = 1;
                     }))),
                 WetMinorLoot(new ItemLoot("SulfW Potion 2", 0.03), new ItemLoot("Sulfuric Stone", 0.002)))
@@ -237,36 +238,36 @@ namespace wServer.logic
                 new State(
                     new State("helper", new TimedTransition(200, "helper child")),
                     new State("helper child",
-                        WetScript.Once(WAt(0, (h, t, c) => WetFire.Place(h, "SulfW Sapling", h.X, h.Y))),
+                        WetScript.Once(WAt(0, (h, t, c) => Bring.By(h, "SulfW Sapling", h.X, h.Y))),
                         new TimedTransition(400, "helper watches")),
                     new State("helper watches", new EntityNotExistsTransition("SulfW Sapling", 20, "helper maybe")),
                     new State("helper maybe", new RandomTransition(0, "helper second child", "helper done")),
                     new State("helper second child",
-                        WetScript.Once(WAt(0, (h, t, c) => WetFire.Place(h, "SulfW Sapling", h.X, h.Y))),
+                        WetScript.Once(WAt(0, (h, t, c) => Bring.By(h, "SulfW Sapling", h.X, h.Y))),
                         new TimedTransition(400, "helper done")),
                     new State("helper done", WetScript.Once(WAt(4400, (h, t, c) => WetFire.Leave(h))))))
             .Init("SulfW Sapling",
                 new State(
                     new State("child flashes",
                         new ConditionalEffect(ConditionEffectIndex.Invulnerable),
-                        WetScript.Once(WAt(0, (h, t, c) => WetFire.Flash(h, 0xFF0000, 0.2f, 5))),
+                        WetScript.Once(WAt(0, (h, t, c) => Fx.Flash(h, 0.2f, 5, 0xffFF0000))),
                         new TimedTransition(1600, "child hunts")),
                     new State("child hunts",
                         new Wander(WetTps(1.4)),
                         new WetScript(10,
-                            WAt(400, (h, t, c) => WetFire.Shot(h, 2, c.Aim, t)),
-                            WAt(200, (h, t, c) => WetFire.Shot(h, 2, c.Aim, t)),
-                            WAt(200, (h, t, c) => WetFire.Shot(h, 2, c.Aim, t)),
-                            WAt(200, (h, t, c) => WetFire.Shot(h, 1, c.Aim, t)),
-                            WAt(400, (h, t, c) => WetFire.Shot(h, 1, c.Aim, t))),
+                            WAt(400, (h, t, c) => Shots.Fan(h, t, 2, c.Aim)),
+                            WAt(200, (h, t, c) => Shots.Fan(h, t, 2, c.Aim)),
+                            WAt(200, (h, t, c) => Shots.Fan(h, t, 2, c.Aim)),
+                            WAt(200, (h, t, c) => Shots.Fan(h, t, 1, c.Aim)),
+                            WAt(400, (h, t, c) => Shots.Fan(h, t, 1, c.Aim))),
                         new TimedTransition(6000, "child flashes"))),
                 new ItemLoot("Health Potion", 0.04),
                 new ItemLoot("Magic Potion", 0.05))
             .Init("SulfW Chomper",
                 new State(
                     new WetScript(8,
-                        WAt(1600, (h, t, c) => { for (int id = 1; id <= 3; id++) WetFire.Shot(h, id, c.Aim, t, 3, 30); }),
-                        WAt(400, (h, t, c) => { for (int id = 4; id <= 6; id++) WetFire.Shot(h, id, c.Aim, t, 3, 30); }))),
+                        WAt(1600, (h, t, c) => { for (int id = 1; id <= 3; id++) Shots.Fan(h, t, id, c.Aim, 3, 30); }),
+                        WAt(400, (h, t, c) => { for (int id = 4; id <= 6; id++) Shots.Fan(h, t, id, c.Aim, 3, 30); }))),
                 WetBigLoot(true, true, true, new ItemLoot("SulfW Potion 1", 0.05), new ItemLoot("Sulfuric Stone", 0.004)))
             .Init("SulfWFruit", WetFruit("SulfW Red Fruit Helper", ConditionEffectIndex.Healing, 0xFFFFFF), WetFruitLoot())
             .Init("SulfWOrangeFruit", WetFruit("SulfW Orange Fruit Helper", ConditionEffectIndex.Armored, 0x753B00), WetFruitLoot())
@@ -293,15 +294,15 @@ namespace wServer.logic
             return r < 42 ? 2 : r < 100 ? 3 : r < 117 ? 4 : 5;
         }
 
-        private static void CentipedeVolley(Entity h, RealmTime t, WetCtx c) { WetFire.Shot(h, c.Mode == 0 ? 0 : 1, c.Aim, t, 3, 15); }
+        private static void CentipedeVolley(Entity h, RealmTime t, WetCtx c) { Shots.Fan(h, t, c.Mode == 0 ? 0 : 1, c.Aim, 3, 15); }
 
-        private static void RavagerLeft(Entity h, RealmTime t, WetCtx c) { for (int i = 0; i < 4; i++) WetFire.Shot(h, 3 - i, c.Aim - 40 + 10 * i, t); }
+        private static void RavagerLeft(Entity h, RealmTime t, WetCtx c) { for (int i = 0; i < 4; i++) Shots.Fan(h, t, 3 - i, c.Aim - 40 + 10 * i); }
 
-        private static void RavagerRight(Entity h, RealmTime t, WetCtx c) { for (int i = 0; i < 4; i++) WetFire.Shot(h, 4 + i, c.Aim + 10 + 10 * i, t); }
+        private static void RavagerRight(Entity h, RealmTime t, WetCtx c) { for (int i = 0; i < 4; i++) Shots.Fan(h, t, 4 + i, c.Aim + 10 + 10 * i); }
 
-        private static void DrakeRingA(Entity h, RealmTime t, WetCtx c) { WetFire.Shot(h, 0, c.Aim, t, 5, 37.5); WetFire.Shot(h, 1, c.Aim, t, 4, 37.5); }
+        private static void DrakeRingA(Entity h, RealmTime t, WetCtx c) { Shots.Fan(h, t, 0, c.Aim, 5, 37.5); Shots.Fan(h, t, 1, c.Aim, 4, 37.5); }
 
-        private static void DrakeRingB(Entity h, RealmTime t, WetCtx c) { WetFire.Shot(h, 1, c.Aim, t, 5, 37.5); WetFire.Shot(h, 0, c.Aim, t, 4, 37.5); }
+        private static void DrakeRingB(Entity h, RealmTime t, WetCtx c) { Shots.Fan(h, t, 1, c.Aim, 5, 37.5); Shots.Fan(h, t, 0, c.Aim, 4, 37.5); }
 
         private static void GuardianA(Entity h, RealmTime t, WetCtx c) { WetFoes.GuardianVolley(h, 0); }
 
@@ -374,4 +375,4 @@ namespace wServer.logic
         }
     }
 }
-// Last modified by raymond at 3:31 PM EST December 19th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

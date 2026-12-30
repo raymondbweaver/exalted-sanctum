@@ -81,7 +81,7 @@ namespace wServer.realm.entities
             if (error == null)
             {
                 int t = r.Items[petSide.SlotId];
-                if (t > 0 && t != 0xffff) Manager.GameData.Items.TryGetValue((ushort)t, out theirs);
+                if (t > 0) theirs = Manager.GameData.SavedItem(t);
                 if ((mine == null ? -1 : mine.ObjectType) != (mySide.ObjectType == -1 ? -1 : (ushort)mySide.ObjectType) ||
                     (theirs == null ? -1 : theirs.ObjectType) != (petSide.ObjectType == -1 ? -1 : (ushort)petSide.ObjectType))
                     error = "";
@@ -135,4 +135,4 @@ namespace wServer.realm.entities
         private static int Shown(int type) { type &= 0xffff; return type == 0 || type == 0xffff ? -1 : type; }
     }
 }
-// Last modified by raymond at 11:23 AM EST December 11th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

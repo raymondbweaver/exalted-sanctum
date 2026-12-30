@@ -19,7 +19,6 @@ namespace wServer.realm.worlds
         {
             new[] { "pushapart", "semispiral", "scatter" }, new[] { "crush", "minefield", "sawblade" }, new[] { "fury", "storm", "riptear" }
         };
-        internal static readonly string[] AllProtocols = { "windup", "pushapart", "semispiral", "scatter", "crush", "minefield", "sawblade", "fury", "storm", "riptear" };
         private static readonly string[] Stages = { "t90", "t70", "t48", "t33", "t17", "death" };
         private static readonly double[] SlotMarks = { 0.90, 0.70, 0.48, 0.33, 0.17, 0 };
         private static readonly Dictionary<string, string> ProtocolLines = new Dictionary<string, string>
@@ -620,7 +619,7 @@ namespace wServer.realm.worlds
                         var p = Nearest(e, 30);
                         if (p != null) middle = Math.Atan2(p.Y - e.Y, p.X - e.X) * 180 / Math.PI;
                     }
-                    LibraryShots.Fire(e, id, e.X, e.Y, middle, time, count, gap);
+                    Shots.Fan(e, time, id, middle, count, gap);
                     break;
                 }
                 case 'A':
@@ -649,4 +648,4 @@ namespace wServer.realm.worlds
 
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

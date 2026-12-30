@@ -421,20 +421,7 @@ namespace ExaltedSanctum.Game
 
         private static void DyeTooltip(string name, int price, bool fame)
         {
-            const float pad = 15.6f, band = 30.6f, size = 17f;
-            float w = MenuUi.TextWidth(name, size) + 2f * pad, h = price > 0 ? 2f * band : band;
-            var m = MenuUi.Mouse;
-            var box = new Rect(Mathf.Min(m.x + 8f, MenuUi.W - w - 4f), Mathf.Min(m.y + 10f, MenuUi.H - h - 4f), w, h);
-            MenuUi.Fill(new Rect(box.x - 1.5f, box.y - 1.5f, box.width + 3f, box.height + 3f), StyleTipEdge);
-            MenuUi.Fill(box, StyleTipTitle);
-            MenuUi.Text(new Rect(box.x + pad, box.y, w - 2f * pad, band), name, size, Color.white);
-            if (price <= 0) return;
-            var low = new Rect(box.x, box.y + band, w, band);
-            MenuUi.Fill(low, StyleGridBack);
-            string p = price.ToString();
-            float tw = MenuUi.TextWidth(p, 16f);
-            MenuUi.Text(new Rect(low.x + pad, low.y, tw, band), p, 16f, StyleTipPrice);
-            ForgeImage(new Rect(low.x + pad + tw + 4f, low.center.y - 6.5f, 13f, 13f), fame ? "fame_icon" : "gold_icon");
+            PriceTooltip(name, price, fame);
         }
 
         private bool dyeSearchUnfocus;
@@ -460,4 +447,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 5:17 PM EST December 12th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

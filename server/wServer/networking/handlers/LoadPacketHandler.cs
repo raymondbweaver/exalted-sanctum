@@ -43,7 +43,9 @@ namespace wServer.networking.handlers
                 if (db.ClaimHeldChest(acc.AccountId, charId))
                     log.InfoFormat("Character {0} of account {1} was saved with a held chest: it is in the Gift Chest", charId, acc.AccountId);
                 var chr = db.LoadCharacter(acc, charId);
+                if (chr != null) acc.CharacterSeason = chr.Season;
                 var pre = chr != null && !chr.Dead && !acc.isBanned ? PlayerPreload.Read(db, acc, chr.ObjectType, forge, chr.CharacterId) : null;
+                client.ReadSeasonVault(db);
                 return Tuple.Create(chr, pre);
             }, (loaded, error) => Loaded(client, packet, loaded?.Item1, loaded?.Item2, error));
         }
@@ -85,4 +87,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

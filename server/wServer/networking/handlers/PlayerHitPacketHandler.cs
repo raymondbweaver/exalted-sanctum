@@ -50,6 +50,7 @@ namespace wServer.networking.handlers
                     {
                         if (client.Player.DashUnhittable) { Refused(client, packet, "dashing"); return; }
                         if (proj.WallBeforeReaching(client.Player.X, client.Player.Y)) { Refused(client, packet, "a wall first"); return; }
+                        if (!proj.SeenAt(client.Player.X, client.Player.Y)) { Refused(client, packet, "not seen here"); return; }
                         foreach (ConditionEffect effect in proj.Descriptor.Effects)
                         {
                             client.Player.ApplyConditionEffect(effect);
@@ -88,4 +89,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

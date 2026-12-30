@@ -33,9 +33,9 @@ namespace wServer.networking.svrPackets
                 wtr.WriteUTF(a.Labels);
                 wtr.WriteUTF(a.Display);
                 wtr.Write(a.Mult);
-                wtr.Write((int)System.Math.Max(0, System.Math.Min(int.MaxValue, a.EndUnix - Now)));
+                wtr.Write(a.Season > 0 ? -1 : (int)System.Math.Max(0, System.Math.Min(int.MaxValue, a.EndUnix - Now)));
             }
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

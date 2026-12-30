@@ -11,6 +11,7 @@ namespace ExaltedSanctum.Protocol
     {
         public string Type = "", Target = "", Display = "";
         public int Amount;
+        public int Min, Max;
     }
 
     public sealed class MissionReward
@@ -24,6 +25,8 @@ namespace ExaltedSanctum.Protocol
         public int Season, Id;
         public string Name = "", Desc = "";
         public int IntervalHours;
+        public int Bxp;
+        public bool Seasonal;
         public List<MissionCond> Conds { get; } = new List<MissionCond>();
         public List<MissionReward> Rewards { get; } = new List<MissionReward>();
         public bool Repeatable { get { return IntervalHours > 0; } }
@@ -63,6 +66,8 @@ namespace ExaltedSanctum.Protocol
                         Name = (string)m.Attribute("name") ?? "",
                         Desc = (string)m.Attribute("desc") ?? "",
                         IntervalHours = (int?)m.Attribute("interval") ?? 0,
+                        Bxp = (int?)m.Attribute("bxp") ?? 0,
+                        Seasonal = (string)m.Attribute("seasonal") == "true",
                     };
                     foreach (var c in m.Elements("Cond").Take(MaxConds))
                         def.Conds.Add(new MissionCond
@@ -71,6 +76,8 @@ namespace ExaltedSanctum.Protocol
                             Target = (string)c.Attribute("target") ?? "",
                             Amount = (int?)c.Attribute("amount") ?? 1,
                             Display = (string)c.Attribute("display") ?? "",
+                            Min = (int?)c.Attribute("min") ?? 0,
+                            Max = (int?)c.Attribute("max") ?? 0,
                         });
                     foreach (var r in m.Elements("Reward"))
                         def.Rewards.Add(new MissionReward { Item = (string)r.Attribute("item") ?? "", Amount = (int?)r.Attribute("amount") ?? 1 });
@@ -191,4 +198,4 @@ namespace ExaltedSanctum.Protocol
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

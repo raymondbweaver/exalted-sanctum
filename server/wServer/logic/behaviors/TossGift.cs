@@ -19,16 +19,7 @@ namespace wServer.logic.behaviors
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            host.Owner.BroadcastPacket(new TextPacket
-            {
-                Name = "#" + (host.ObjectDesc.DisplayId ?? host.ObjectDesc.ObjectId),
-                ObjectId = host.Id,
-                Stars = -1,
-                BubbleTime = bubble,
-                Recipient = "",
-                Text = text,
-                CleanText = ""
-            }, null);
+            Fx.Say(host, text, bubble);
         }
 
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
@@ -50,24 +41,13 @@ namespace wServer.logic.behaviors
 
         protected override void OnStateEntry(Entity host, RealmTime time, ref object state)
         {
-            object o;
-            var player = host.StateStorage.TryGetValue(ChatTransition.SpeakerKey, out o) ? o as Player : null;
+            var player = Foe.Held<Player>(host, ChatTransition.SpeakerKey);
             if (player == null || player.Owner != host.Owner) return;
             var at = new Position { X = player.X, Y = player.Y };
-            host.Owner.BroadcastPacket(new ShowEffectPacket
-            {
-                EffectType = EffectType.BeachBall,
-                TargetId = host.Id,
-                PosA = at,
-                PosB = new Position { X = host.X, Y = host.Y },
-                Color = new ARGB(gift),
-                Duration = 1.6f
-            }, null);
+            Fx.ThrowObject(host, at, 1.6f, gift);
             host.Owner.Timers.Add(new WorldTimer(1630, (world, t) =>
             {
-                var g = Entity.Resolve(world.Manager, gift);
-                g.Move(at.X, at.Y);
-                world.EnterWorld(g);
+                var g = Bring.In(world, gift, at.X, at.Y);
                 world.Timers.Add(new WorldTimer(1220, (w2, t2) =>
                 {
                     for (int i = 0; i < bags; i++)
@@ -85,4 +65,4 @@ namespace wServer.logic.behaviors
         protected override void TickCore(Entity host, RealmTime time, ref object state) { }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

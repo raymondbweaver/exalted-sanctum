@@ -126,14 +126,7 @@ namespace wServer.logic.behaviors
 
         private static double AngleTo(Entity host, Entity p)
         {
-            return Math.Atan2(p.Y - host.Y, p.X - host.X) * 180 / Math.PI;
-        }
-
-        private static void Size(Entity host, int size)
-        {
-            if (host.Size == size) return;
-            host.Size = size;
-            host.UpdateCount++;
+            return Shots.Angle(host, p);
         }
 
         private void P1(Enemy e, LairOfDraconis w, Body b, RealmTime time)
@@ -157,8 +150,8 @@ namespace wServer.logic.behaviors
                 for (int s = -1; s <= 1; s += 2)
                 {
                     double x = host.X + s * k * Math.Cos(side), y = host.Y + s * k * Math.Sin(side), a = axis + s * 5 * k;
-                    LibraryShots.Fire(host, 2, x, y, a, time);
-                    LibraryShots.Fire(host, 2, x, y, a + 180, time);
+                    Shots.At(host, time, 2, x, y, a);
+                    Shots.At(host, time, 2, x, y, a + 180);
                 }
         }
 
@@ -167,7 +160,7 @@ namespace wServer.logic.behaviors
             var p = Near(e);
             if (p == null || e.HasConditionEffect(ConditionEffects.Paralyzed)) return;
             double d = Math.Sqrt((p.X - e.X) * (p.X - e.X) + (p.Y - e.Y) * (p.Y - e.Y));
-            if (d > keep) LodFight.Toward(e, p.X, p.Y, Math.Min(d - keep, 4.0 * time.thisTickTimes / 1000.0));
+            if (d > keep) Steps.By(e, p.X, p.Y, Math.Min(d - keep, 4.0 * time.thisTickTimes / 1000.0));
         }
 
         private void P3(Enemy e, LairOfDraconis w, Body b, RealmTime time)
@@ -200,19 +193,19 @@ namespace wServer.logic.behaviors
                     case 2: e.SetPresentationStyle("SetAlt6", time); break;
                     case 3: e.SetPresentationStyle("SetAlt3", time); break;
                     case 4:
-                        Size(e, 0);
+                        Foe.Resize(e, 0);
                         e.SetPresentationStyle("", time);
                         break;
                     case 5:
                         Pick(w, b);
                         e.Move(b.SpotX, b.SpotY);
                         e.UpdateCount++;
-                        Size(e, 60);
+                        Foe.Resize(e, 60);
                         e.SetPresentationStyle("SetAlt6", time);
                         w.NikaoSurface(b.SpotX, b.SpotY);
                         break;
                     case 6:
-                        Size(e, 200);
+                        Foe.Resize(e, 200);
                         e.SetPresentationStyle("SetAlt5", time);
                         break;
                     case 7: e.SetPresentationStyle("SetAlt4", time); break;
@@ -261,18 +254,18 @@ namespace wServer.logic.behaviors
                     case 2: e.SetPresentationStyle("SetAlt6", time); break;
                     case 3: e.SetPresentationStyle("SetAlt3", time); break;
                     case 4:
-                        Size(e, 0);
+                        Foe.Resize(e, 0);
                         e.SetPresentationStyle("", time);
                         e.ForceConditionEffect(ConditionEffectIndex.Invincible, false);
                         break;
                     case 5:
                         e.Move(MidX, MidY);
                         e.UpdateCount++;
-                        Size(e, 60);
+                        Foe.Resize(e, 60);
                         e.SetPresentationStyle("SetAlt6", time);
                         break;
                     case 6:
-                        Size(e, 200);
+                        Foe.Resize(e, 200);
                         e.SetPresentationStyle("SetAlt5", time);
                         break;
                     case 7: e.SetPresentationStyle("SetAlt4", time); break;
@@ -299,10 +292,10 @@ namespace wServer.logic.behaviors
 
         private static void Corners(Entity host, RealmTime time)
         {
-            LibraryShots.Fire(host, 11, 112.5, 65.5, 45, time);
-            LibraryShots.Fire(host, 11, 144.5, 65.5, 135, time);
-            LibraryShots.Fire(host, 11, 144.5, 97.5, 225, time);
-            LibraryShots.Fire(host, 11, 112.5, 97.5, 315, time);
+            Shots.At(host, time, 11, 112.5, 65.5, 45);
+            Shots.At(host, time, 11, 144.5, 65.5, 135);
+            Shots.At(host, time, 11, 144.5, 97.5, 225);
+            Shots.At(host, time, 11, 112.5, 97.5, 315);
         }
 
         private static void Wall(Entity host, double a, RealmTime time)
@@ -310,9 +303,9 @@ namespace wServer.logic.behaviors
             double across = (a - 90) * Math.PI / 180, ahead = a * Math.PI / 180;
             for (int s = -1; s <= 1; s += 2)
             {
-                LibraryShots.Fire(host, 3, host.X + s * 3 * Math.Cos(across), host.Y + s * 3 * Math.Sin(across), a, time);
-                LibraryShots.Fire(host, 3, host.X + s * 2 * Math.Cos(across) + 0.5 * Math.Cos(ahead),
-                    host.Y + s * 2 * Math.Sin(across) + 0.5 * Math.Sin(ahead), a, time);
+                Shots.At(host, time, 3, host.X + s * 3 * Math.Cos(across), host.Y + s * 3 * Math.Sin(across), a);
+                Shots.At(host, time, 3, host.X + s * 2 * Math.Cos(across) + 0.5 * Math.Cos(ahead),
+                    host.Y + s * 2 * Math.Sin(across) + 0.5 * Math.Sin(ahead), a);
             }
         }
 
@@ -320,7 +313,7 @@ namespace wServer.logic.behaviors
         {
             double across = (a - 90) * Math.PI / 180;
             for (int s = -1; s <= 1; s += 2)
-                LibraryShots.Fire(host, 3, host.X + s * 2.55 * Math.Cos(across), host.Y + s * 2.55 * Math.Sin(across), a, time);
+                Shots.At(host, time, 3, host.X + s * 2.55 * Math.Cos(across), host.Y + s * 2.55 * Math.Sin(across), a);
         }
 
         private static void P5(Enemy e, Body b, RealmTime time)
@@ -342,13 +335,13 @@ namespace wServer.logic.behaviors
         {
             double side = (axis - 90) * Math.PI / 180;
             for (int s = -1; s <= 1; s++)
-                LibraryShots.Fire(host, 15, host.X + s * Math.Cos(side), host.Y + s * Math.Sin(side), axis + s * 10, time);
+                Shots.At(host, time, 15, host.X + s * Math.Cos(side), host.Y + s * Math.Sin(side), axis + s * 10);
         }
 
         private static void Dying(Enemy e, Body b, RealmTime time)
         {
-            LodFight.Toward(e, MidX, MidY, 7.5 * time.thisTickTimes / 1000.0);
-            if (e.Size > 180) Size(e, Math.Max(180, Math.Min(e.Size, 200 - 3 * (int)(b.Ms / 200))));
+            Steps.By(e, MidX, MidY, 7.5 * time.thisTickTimes / 1000.0);
+            if (e.Size > 180) Foe.Resize(e, Math.Max(180, Math.Min(e.Size, 200 - 3 * (int)(b.Ms / 200))));
         }
     }
 
@@ -371,8 +364,8 @@ namespace wServer.logic.behaviors
                 host.SetPresentationStyle("SetAlt5", time);
                 host.Size = 140;
                 host.UpdateCount++;
-                LodFeargusLook.Flash(host, 1, 4, 0xFFFFFFFF);
-                LodFeargusLook.Flash(host, 1.6f, 1, 0xFFFFFFFF);
+                Fx.Flash(host, 1, 4, 0xFFFFFFFF);
+                Fx.Flash(host, 1.6f, 1, 0xFFFFFFFF);
                 return;
             }
             if (g.Decor || g.Hatched) return;
@@ -392,7 +385,7 @@ namespace wServer.logic.behaviors
                 e.UpdateCount++;
                 host.ForceConditionEffect(ConditionEffectIndex.Invincible, true);
                 host.SetPresentationStyle("SetAlt1", time);
-                LimozFx.Sound(host, 0);
+                Fx.Sound(host, 0);
                 for (int i = 0; i < 2; i++)
                     w.Add("LOD Azure Soul Shard", host.X + (float)(Random.NextDouble() - 0.5), host.Y + (float)(Random.NextDouble() - 0.5));
                 return;
@@ -410,7 +403,7 @@ namespace wServer.logic.behaviors
             if (ms < 0)
             {
                 host.ForceConditionEffect(ConditionEffectIndex.Invulnerable, true);
-                LodFeargusLook.Flash(host, 0.2f, 5, 0xFFFFFFFF);
+                Fx.Flash(host, 0.2f, 5, 0xFFFFFFFF);
             }
             if (ms >= 1000) return;
             ms = Math.Max(0, ms) + time.thisTickTimes;
@@ -469,19 +462,19 @@ namespace wServer.logic.behaviors
             {
                 if (look.Phase == "dormant" && phase != "dying")
                 {
-                    LodFeargusLook.Flash(host, 1, 5, 0xFFFFFFFF);
-                    LodFeargusLook.Flash(host, 1, 1, 0xFFFFFFFF);
+                    Fx.Flash(host, 1, 5, 0xFFFFFFFF);
+                    Fx.Flash(host, 1, 1, 0xFFFFFFFF);
                     look.Woke = 0;
                 }
-                else if (phase == "t12" || phase == "t23") LodFeargusLook.Flash(host, 1, 2, 0xFFFFFFFF);
+                else if (phase == "t12" || phase == "t23") Fx.Flash(host, 1, 2, 0xFFFFFFFF);
                 look.Phase = phase;
             }
             if (look.Woke < 0) return;
             look.Woke += time.thisTickTimes;
             if (look.Woke < 1200) return;
             look.Woke = -1;
-            if (phase != "dying") LodFeargusLook.Flash(host, 1, 1, 0x000000FF);
+            if (phase != "dying") Fx.Flash(host, 1, 1, 0x000000FF);
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

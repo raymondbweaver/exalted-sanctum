@@ -24,6 +24,8 @@ namespace wServer.networking.handlers
             client.Manager.Logic.AddPendingAction(t => client.Player?.WhenIdle(() => Handle(client.Player, t, packet.IncludedSlots, packet.RequestItems, packet.RequestDatas)));
         }
 
+        internal const string NoSeasonal = "Seasonal Characters cannot use the marketplace";
+
         internal static void Refuse(Player player, string message)
         {
             player.Client.SendPacket(new MarketTradeResultPacket { Success = false, ResultMessage = message });
@@ -32,6 +34,7 @@ namespace wServer.networking.handlers
         private void Handle(Player player, RealmTime time, int[] slots, int[] items, ItemData[] datas)
         {
             if (player == null || player.Owner == null || player.trade != null) return;
+            if (player.Seasonal) { Refuse(player, NoSeasonal); return; }
 
             if (slots.Length == 0 || items.Length == 0) { Refuse(player, "No items were put up for trade"); return; }
             if (slots.Length > 8 || items.Length > 8) { Refuse(player, "Please only use 8 or less items!"); return; }
@@ -120,4 +123,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026

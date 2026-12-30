@@ -112,11 +112,6 @@ namespace wServer.realm.worlds
             return e.X >= left && e.X <= right + 1 && e.Y >= top && e.Y <= bottom + 1;
         }
 
-        internal bool AnyPlayerInArena()
-        {
-            return Players.Values.Any(p => p.Owner == this && InBoss(p, ArenaLeft, ArenaTop, ArenaRight, ArenaBottom));
-        }
-
         public override void Tick(RealmTime time)
         {
             base.Tick(time);
@@ -471,4 +466,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 3:22 AM EST December 30th, 2026
