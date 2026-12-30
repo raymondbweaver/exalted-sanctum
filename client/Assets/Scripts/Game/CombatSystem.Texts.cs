@@ -71,9 +71,9 @@ namespace ExaltedSanctum.Game
         private static string NotificationText(string raw)
         {
             if (string.IsNullOrEmpty(raw) || raw[0] != '{') return raw;
-            var m = System.Text.RegularExpressions.Regex.Match(raw, "\"data\"\\s*:\\s*\"([^\"]*)\"");
+            var m = System.Text.RegularExpressions.Regex.Match(raw, "\"data\"\\s*:\\s*\"([^\"]*)\"", System.Text.RegularExpressions.RegexOptions.None, System.TimeSpan.FromSeconds(1));
             if (m.Success) return m.Groups[1].Value;
-            m = System.Text.RegularExpressions.Regex.Match(raw, "\"key\"\\s*:\\s*\"([^\"]*)\"");
+            m = System.Text.RegularExpressions.Regex.Match(raw, "\"key\"\\s*:\\s*\"([^\"]*)\"", System.Text.RegularExpressions.RegexOptions.None, System.TimeSpan.FromSeconds(1));
             return m.Success ? m.Groups[1].Value : raw;
         }
 
@@ -213,4 +213,4 @@ namespace ExaltedSanctum.Game
 
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:49 AM EST December 30th, 2026

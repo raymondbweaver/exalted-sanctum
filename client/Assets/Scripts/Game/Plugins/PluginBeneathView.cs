@@ -137,14 +137,14 @@ namespace ExaltedSanctum.Game
             if (!any) return;
             m.End(picture, order);
             var to = m.Pictured;
-            const bool flat = false;
+            float full = 1f;
             to.SetColor(TintId, PluginEffectsView.Rgb(k.Color));
-            to.SetFloat(DepthId, flat ? 0f : PluginBeneathLayer.Share(k.Depth, p, PluginBeneathRules.MaxDepth));
-            to.SetFloat(SurfaceId, flat ? 0f : k.Surface);
-            to.SetFloat(RefractId, flat ? 0f : k.Refract);
+            to.SetFloat(DepthId, full * PluginBeneathLayer.Share(k.Depth, p, PluginBeneathRules.MaxDepth));
+            to.SetFloat(SurfaceId, full * k.Surface);
+            to.SetFloat(RefractId, full * k.Refract);
             to.SetFloat(TurnId, 2f * Mathf.PI / k.WaveTiles);
             to.SetFloat(PhaseId, (float)(ms / k.WaveMs % 1.0) * 2f * Mathf.PI);
-            to.SetFloat(BlurId, flat ? 0f : k.Blur);
+            to.SetFloat(BlurId, full * k.Blur);
             to.SetTexture(LinesId, s.Lines);
             to.SetVector(SizeId, new Vector4(p.Size, High(p, picture), 0f, 0f));
         }
@@ -264,13 +264,13 @@ namespace ExaltedSanctum.Game
         {
             var px = PixelsOfGround(type);
             int side = px == null ? 0 : Mathf.RoundToInt(Mathf.Sqrt(px.Length));
-            bool drawn = side > 0 && side * side == px.Length;
+            bool drawn = px != null && side > 0 && side * side == px.Length;
             var lines = new Texture2D(drawn ? side : 1, drawn ? side : 1, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Repeat };
             float mean = 0f;
             if (drawn) foreach (var c in px) mean += c.grayscale / px.Length;
             for (int i = 0; i < lines.width * lines.height; i++)
             {
-                float g = mean > 0.01f ? Mathf.Clamp01(0.5f * px[i].grayscale / mean) : 0.5f;
+                float g = px != null && mean > 0.01f ? Mathf.Clamp01(0.5f * px[i].grayscale / mean) : 0.5f;
                 lines.SetPixel(i % lines.width, i / lines.width, new Color(g, g, g, 1f));
             }
             lines.Apply(false, true);
@@ -343,4 +343,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:49 AM EST December 30th, 2026

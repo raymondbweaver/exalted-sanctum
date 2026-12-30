@@ -100,7 +100,7 @@ namespace db
                 problem = old == null ? "it is empty" : old.Problem();
             }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is JsonException) { problem = e.Message; }
-            if (problem != null)
+            if (problem != null || old == null)
             {
                 if (book.Rows.Count == 0) throw new PluginLedgerException(file + " cannot be imported: " + problem);
                 log.WarnFormat("{0} is not a readable copy of the table pluginids ({1}); the table counts", file, problem);
@@ -146,4 +146,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:49 AM EST December 30th, 2026

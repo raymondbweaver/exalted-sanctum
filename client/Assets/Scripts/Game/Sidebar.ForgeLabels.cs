@@ -18,18 +18,20 @@ namespace ExaltedSanctum.Game
 
         private string[] LabelsOf(int type) { ObjectInfo info; return data.Objects.TryGetValue(type, out info) ? info.Labels : new string[0]; }
 
-        private static string ForgeDescription(ForgeRecipe r) { return Regex.Replace(r.Description ?? "", @"(\s+or)?\s*\[sprite=[^\]]*\]", "").Trim(); }
+        private static readonly System.TimeSpan PatternTime = System.TimeSpan.FromSeconds(1);
+
+        private static string ForgeDescription(ForgeRecipe r) { return Regex.Replace(r.Description ?? "", @"(\s+or)?\s*\[sprite=[^\]]*\]", "", RegexOptions.None, PatternTime).Trim(); }
 
         private static string LabelText(string label)
         {
             return string.Join(" ", label.Split('_').Where(w => w.Length > 0)
-                .Select(w => Regex.IsMatch(w, @"^T\d+$") ? w : w.Substring(0, 1) + w.Substring(1).ToLowerInvariant()).ToArray());
+                .Select(w => Regex.IsMatch(w, @"^T\d+$", RegexOptions.None, PatternTime) ? w : w.Substring(0, 1) + w.Substring(1).ToLowerInvariant()).ToArray());
         }
 
         private string LabelSprite(string label, out string tier)
         {
             tier = null;
-            var m = Regex.Match(label, @"^(T\d+|ST)_(WEAPON|ABILITY|ARMOR|RING)$");
+            var m = Regex.Match(label, @"^(T\d+|ST)_(WEAPON|ABILITY|ARMOR|RING)$", RegexOptions.None, PatternTime);
             if (m.Success)
             {
                 tier = m.Groups[1].Value;
@@ -120,4 +122,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:49 AM EST December 30th, 2026

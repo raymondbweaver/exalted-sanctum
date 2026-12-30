@@ -161,7 +161,9 @@ namespace wServer.realm.commands
             if (r.Id == 0) return r;
             using (var cmd = db.CreateQuery())
             {
-                cmd.CommandText = "UPDATE accounts SET " + column + "=@value WHERE id=@id AND rank<=@maxRank";
+                if (column == "banned") cmd.CommandText = "UPDATE accounts SET banned=@value WHERE id=@id AND rank<=@maxRank";
+                else if (column == "muted") cmd.CommandText = "UPDATE accounts SET muted=@value WHERE id=@id AND rank<=@maxRank";
+                else throw new System.ArgumentException("not a column a moderator sets: " + column, nameof(column));
                 cmd.Parameters.AddWithValue("@value", value);
                 cmd.Parameters.AddWithValue("@id", r.Id);
                 cmd.Parameters.AddWithValue("@maxRank", maxRank);
@@ -310,4 +312,4 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:49 AM EST December 30th, 2026

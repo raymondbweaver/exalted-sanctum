@@ -83,7 +83,7 @@ namespace db
                 var o = t as JObject;
                 PluginLint.Lose("sheet", o == null ? "" : o["name"] + "");
                 string name = o == null || o["name"] == null || o["name"].Type != JTokenType.String ? "" : (string)o["name"], at = path + ", \"" + name + "\"";
-                if (!SheetName.IsMatch(name)) throw new PluginRefusedException(at + ": a sheet's name has 1 to 40 letters, digits, - and _");
+                if (o == null || !SheetName.IsMatch(name)) throw new PluginRefusedException(at + ": a sheet's name has 1 to 40 letters, digits, - and _");
                 if (!sheets.TryAdd(name, id + ":" + name)) throw new PluginRefusedException(at + ": the name is there twice");
                 PluginManifest.NoOther(o, at, "name", "file", "mask", "cellW", "cellH", "kind", "sheetW", "sheetH", "facing");
                 string kind = (string)o["kind"] ?? "static", facing = (string)o["facing"] ?? "right";
@@ -223,4 +223,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:49 AM EST December 30th, 2026

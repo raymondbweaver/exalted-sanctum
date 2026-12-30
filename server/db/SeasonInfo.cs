@@ -42,7 +42,7 @@ namespace db
 
     public partial class Database
     {
-        public static string SeasonsTable = "seasons";
+        public const string SeasonsTable = "seasons";
 
         public SeasonInfo ReadRunningSeason(DateTime utc)
         {
@@ -69,4 +69,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:49 AM EST December 30th, 2026

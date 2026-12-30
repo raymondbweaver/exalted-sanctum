@@ -84,8 +84,9 @@ namespace ExaltedSanctum.Game
             {
                 yield return new WaitForSecondsRealtime(WatchEvery);
                 if (watch != contentWatch || screen != Screen.Characters) yield break;
-                string now = null;
-                yield return PluginContent.Ask(host, platformPort, r => now = r);
+                var asked = new string[1];
+                yield return PluginContent.Ask(host, platformPort, r => asked[0] = r);
+                string now = asked[0];
                 if (now == null || now == PluginAssets.Revision) continue;
                 var set = PluginContent.Of(host, platformPort);
                 double t = LoadTimes.Now;
@@ -115,4 +116,4 @@ namespace ExaltedSanctum.Game
         private void EnteredAfterSwap() { carryOnUntil = -1f; swapsInARow = 0; contentWatch++; }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:49 AM EST December 30th, 2026

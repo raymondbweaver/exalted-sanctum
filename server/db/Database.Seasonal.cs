@@ -129,7 +129,8 @@ namespace db
                     foreach (var swap in swaps)
                         using (var cmd = CreateQuery())
                         {
-                            cmd.CommandText = (swap.Value == 0xffff ? "DELETE FROM gifts" : "UPDATE gifts SET itemType=@to") + " WHERE accId=@accId AND season=@season AND itemType=@from;";
+                            if (swap.Value == 0xffff) cmd.CommandText = "DELETE FROM gifts WHERE accId=@accId AND season=@season AND itemType=@from;";
+                            else cmd.CommandText = "UPDATE gifts SET itemType=@to WHERE accId=@accId AND season=@season AND itemType=@from;";
                             owner.AddTo(cmd);
                             cmd.Parameters.AddWithValue("@from", swap.Key);
                             cmd.Parameters.AddWithValue("@to", swap.Value);
@@ -281,4 +282,4 @@ namespace db
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:49 AM EST December 30th, 2026

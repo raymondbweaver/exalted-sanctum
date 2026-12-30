@@ -225,8 +225,8 @@ namespace ExaltedSanctum.Game
             string tip = null;
             if (!chatOpen)
             {
-                ChatButton(social, "icon_socials_0", "Social", mouse, ref tip);
-                ChatButton(party, "icon_socials_1", "Party", mouse, ref tip);
+                tip = ChatButton(social, "icon_socials_0", "Social", mouse) ?? tip;
+                tip = ChatButton(party, "icon_socials_1", "Party", mouse) ?? tip;
             }
             if (sidebar.HasInvites && !chatOpen)
                 HudArt.Draw(new Rect(social.center.x + 6f - 4f, social.center.y - 8f - 4f, 8f, 8f), "circle", new Color32(0x14, 0x8D, 0xFF, 255));
@@ -244,11 +244,12 @@ namespace ExaltedSanctum.Game
             GUI.matrix = oldM;
         }
 
-        private static void ChatButton(Rect r, string icon, string name, Vector2 mouse, ref string tip)
+        private static string ChatButton(Rect r, string icon, string name, Vector2 mouse)
         {
             bool over = r.Contains(mouse);
-            if (over) { tip = name; KeyboardMouseInput.Dragging = true; var oc = GUI.color; GUI.color = new Color(1f, 1f, 1f, 0.25f); GuiBatch.DrawTexture(r, Texture2D.whiteTexture); GUI.color = oc; }
+            if (over) { KeyboardMouseInput.Dragging = true; var oc = GUI.color; GUI.color = new Color(1f, 1f, 1f, 0.25f); GuiBatch.DrawTexture(r, Texture2D.whiteTexture); GUI.color = oc; }
             HudArt.Draw(new Rect(r.center.x - 10f, r.center.y - 10f, 20f, 20f), icon);
+            return over ? name : null;
         }
         private GUIStyle chatTipStyle;
 
@@ -358,4 +359,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:49 AM EST December 30th, 2026
