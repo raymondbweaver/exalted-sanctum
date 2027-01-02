@@ -338,7 +338,7 @@ namespace wServer.realm
             }
         }
 
-        private long perfWindowStart = Environment.TickCount;
+        private long perfWindowStart = Environment.TickCount64;
         private int perfTicks, perfOverruns, perfCatchUpTicks;
         private long perfWorldsSum, perfWorldsMax, perfLoopMax;
         private int perfGc0, perfGc1, perfGc2;
@@ -350,6 +350,15 @@ namespace wServer.realm
         private readonly System.Collections.Generic.List<long> perfBusy = new System.Collections.Generic.List<long>();
         private long busyThisTick = -1;
         private readonly System.Collections.Generic.Dictionary<World, long> perfWorldTicks = new System.Collections.Generic.Dictionary<World, long>();
+
+        public sealed class TickWindow
+        {
+            public DateTime At;
+            public int Ticks, BudgetMs, OverBudget, Late;
+            public double BusyAverageMs;
+            public long Busy95Ms, BusyMaxMs;
+        }
+        public static volatile TickWindow LastWindow;
 
         private void RecordUpdatePerf(long ms)
         {
@@ -370,9 +379,18 @@ namespace wServer.realm
             if (busyThisTick >= 0) perfBusy.Add(busyThisTick);
             busyThisTick = loopMS;
 
-            if (Environment.TickCount - perfWindowStart < 10000) return;
+            if (Environment.TickCount64 - perfWindowStart < 10000) return;
             int players = Manager.Clients.Count(c => c.Value.Player != null);
             int g0 = GC.CollectionCount(0), g1 = GC.CollectionCount(1), g2 = GC.CollectionCount(2);
+            if (perfBusy.Count > 0)
+            {
+                perfBusy.Sort();
+                LastWindow = new TickWindow
+                {
+                    At = DateTime.UtcNow, Ticks = perfTicks, BudgetMs = MsPT, OverBudget = perfOverruns, Late = perfCatchUpTicks,
+                    BusyAverageMs = perfBusy.Average(), Busy95Ms = perfBusy[perfBusy.Count * 95 / 100], BusyMaxMs = perfBusy[perfBusy.Count - 1]
+                };
+            }
             if (players > 0 || perfOverruns > 0)
             {
                 log.InfoFormat("[perf] {0} ticks: world work avg {1:F1} ms, max {2} ms | slowest full loop {3} ms (budget {4} ms) | over budget: {5}, catch-up ticks: {6} | entities ticked/tick: {7} | GC gen0/1/2: {8}/{9}/{10} | players: {11}",
@@ -416,7 +434,7 @@ namespace wServer.realm
             World.PerfTypes.Clear();
             RepeatedErrors.Flush();
             World.PerfPlayersMs = World.PerfEnemiesMs = World.PerfProjectilesMs = World.PerfProjectileCount = 0;
-            perfWindowStart = Environment.TickCount;
+            perfWindowStart = Environment.TickCount64;
             perfTicks = perfOverruns = perfCatchUpTicks = 0;
             perfWorldsSum = perfWorldsMax = perfLoopMax = 0;
             perfUpdates = 0; perfUpdatesSum = perfUpdatesMax = 0;
@@ -449,4 +467,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

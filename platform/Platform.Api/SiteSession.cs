@@ -1,3 +1,5 @@
+using ExaltedSanctum.Platform.Admin;
+
 namespace ExaltedSanctum.Platform;
 
 public sealed record SiteLogin(string? Username, string? Password);
@@ -58,11 +60,17 @@ public static class SiteSession
         context.Response.Cookies.Delete(HintCookie, Options(context, "/", null, httpOnly: false));
     }
 
-    private static object Me(SessionAccount account) => new { name = account.Name, rank = account.Rank, admin = account.Rank >= 7 };
+    private static object Me(HttpContext context, AdminArea? area, SessionAccount account, string family)
+    {
+        var links = area?.Links(context, account);
+        if (links == null) return new { name = account.Name };
+        area!.GiveDoor(context, account, family, DateTimeOffset.UtcNow.AddDays(7));
+        return new { name = account.Name, links };
+    }
 
     private static IResult CrossSite() => Results.Json(new { code = "cross_site", message = "Refused: the request did not come from this site's page." }, statusCode: 403);
 
-    public static void Map(WebApplication app, RateLimits rateLimits)
+    public static void Map(WebApplication app, RateLimits rateLimits, AdminArea? area)
     {
         var site = app.MapGroup("/api/v1/site").RequireRateLimiting("auth");
         site.MapPost("/login", async (SiteLogin request, HttpContext context, AccountSessions sessions, LoginThrottle throttle) =>
@@ -76,6 +84,7 @@ public static class SiteSession
             if (wait > TimeSpan.Zero)
             {
                 context.Response.Headers.RetryAfter = ((int)Math.Ceiling(wait.TotalSeconds)).ToString();
+                app.Logger.LogInformation("Site login refused for {Seconds} s after a wrong-password streak ({Caller})", (int)Math.Ceiling(wait.TotalSeconds), rateLimits.Caller(context));
                 return Results.Json(new { code = "too_many_attempts" }, statusCode: 429);
             }
             SessionTokens? tokens;
@@ -88,8 +97,8 @@ public static class SiteSession
             }
             throttle.Success(key);
             Set(context, tokens);
-            var account = await sessions.Authenticate(tokens.AccessToken);
-            return account == null ? Results.Json(new { code = "invalid_credentials" }, statusCode: 401) : Results.Ok(Me(account));
+            var signedIn = await sessions.Look(tokens.AccessToken);
+            return signedIn is not { } now ? Results.Json(new { code = "invalid_credentials" }, statusCode: 401) : Results.Ok(Me(context, area, now.Account, now.Family));
         });
         site.MapPost("/refresh", async (HttpContext context, AccountSessions sessions) =>
         {
@@ -97,19 +106,21 @@ public static class SiteSession
             var tokens = await sessions.Refresh(context.Request.Cookies[RefreshCookie]);
             if (tokens == null) { Clear(context); return Results.Json(new { code = "invalid_session" }, statusCode: 401); }
             Set(context, tokens);
-            var account = await sessions.Authenticate(tokens.AccessToken);
-            return account == null ? Results.Json(new { code = "invalid_session" }, statusCode: 401) : Results.Ok(Me(account));
+            var signedIn = await sessions.Look(tokens.AccessToken);
+            return signedIn is not { } now ? Results.Json(new { code = "invalid_session" }, statusCode: 401) : Results.Ok(Me(context, area, now.Account, now.Family));
         });
         site.MapGet("/me", async (HttpContext context, AccountSessions sessions) =>
         {
-            var account = await Account(context, sessions);
-            return account == null ? Results.Json(new { code = "signed_out" }, statusCode: 401) : Results.Ok(Me(account));
+            var signedIn = await sessions.Look(context.Request.Cookies[AccessCookie]);
+            return signedIn is not { } now ? Results.Json(new { code = "signed_out" }, statusCode: 401) : Results.Ok(Me(context, area, now.Account, now.Family));
         });
         site.MapPost("/logout", async (HttpContext context, AccountSessions sessions) =>
         {
             if (!SameSite(context)) return CrossSite();
-            await Account(context, sessions, logout: true);
+            var account = await Account(context, sessions, logout: true);
+            if (account == null) await sessions.EndByRefresh(context.Request.Cookies[RefreshCookie]);
             Clear(context);
+            if (area != null && account?.Rank == 7) AdminArea.ClearCookies(context);
             return Results.NoContent();
         });
         site.MapGet("/account", async (HttpContext context, AccountSessions sessions, PlatformDatabase database) =>
@@ -122,4 +133,4 @@ public static class SiteSession
             .RequireRateLimiting("tickets");
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

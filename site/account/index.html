@@ -4,50 +4,87 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your account · Exalted Sanctum</title>
-<meta name="theme-color" content="#120b1c">
+<meta name="description" content="Sign in with your game account to see your characters, vault, gifts, potions and pets.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Exalted Sanctum">
+<meta property="og:title" content="Your account">
+<meta property="og:description" content="Sign in with your game account to see your characters, vault, gifts, potions and pets.">
+<meta property="og:url" content="{site}/account/">
+<meta property="og:image" content="{site}/game/{preview}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Nexus from above with the Exalted Sanctum logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#363638">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preload" href="/fonts/ubuntu-sanctum.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script src="/site.js" defer></script>
 <script src="/account/account.js" defer></script>
 </head>
-<body class="account-page">
-<header class="bar">
-  <div class="inner">
-    <a class="home" href="/"><img src="/crest.png" alt="" width="30" height="30"><span>EXALTED SANCTUM</span></a>
-    <button class="menu" type="button" data-menu aria-expanded="false" aria-label="Menu">☰</button>
-    <nav>
-      <a href="/">Home</a>
-      <a href="/updates/">News</a>
-      <a href="/status/">Status</a>
-      <a href="/account/" data-account-link aria-current="page">Sign in</a>
-      <button class="link" type="button" data-sign-out hidden>Sign out</button>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="hud">
+  <div class="top">
+    <a class="mark" href="/"><img src="/crest.webp" alt="" width="36" height="36"><span>Exalted Sanctum</span></a>
+    <span class="brief" data-field="brief"></span>
+    <button class="menu" type="button" data-menu aria-expanded="false" aria-controls="tray">Menu</button>
+  </div>
+  <div class="tray" id="tray">
+    <figure class="minimap" data-minimap>
+      <div class="view"></div>
+      <figcaption><span data-place>The Nexus</span><span><span data-field="players">?</span> <span data-field="players-word">players</span> online</span></figcaption>
+    </figure>
+    <nav aria-label="Pages">
+      <div class="slots-nav">
+        <a href="/"><span class="icon i-nexus"></span><span class="label">Nexus</span></a>
+        <a href="/dungeons/"><span class="icon i-sword"></span><span class="label">Dungeons</span></a>
+        <a href="/season/"><span class="icon i-clock"></span><span class="label">Season</span></a>
+        <a href="/legends/"><span class="icon i-fame"></span><span class="label">Legends</span></a>
+        <a href="/updates/"><span class="icon i-note"></span><span class="label">News</span></a>
+        <a href="/status/"><span class="icon i-stats"></span><span class="label">Status</span></a>
+        <a href="/account/" aria-current="page" data-account-link><span class="icon i-face"></span><span class="label">Sign in</span></a>
+        <a href="/play/" data-play-link hidden><span class="icon i-gem"></span><span class="label">Play here</span></a>
+        <span class="none" data-play-none aria-hidden="true"></span>
+      </div>
     </nav>
+    <ul class="who" data-who hidden></ul>
+    <div class="bars">
+      <div class="bar season" data-bar="season"><span class="fill"></span><span data-name>Season</span><span data-value></span></div>
+      <div class="bar world" data-bar="world"><span class="fill"></span><span>World server</span><span data-value>?</span></div>
+      <div class="bar account" data-bar="account"><span class="fill"></span><span>Account server</span><span data-value>?</span></div>
+    </div>
+    <div class="get">
+      <a class="button" href="/downloads/ExaltedSanctum-launcher.zip" download>Download for Windows</a>
+      <span class="count">Version <b data-field="version">?</b></span>
+    </div>
   </div>
 </header>
-<main class="widest">
-  <section class="panel sign-in" data-sign-in hidden>
+<main id="main">
+  <noscript><p class="lead">These pages read the game's data with JavaScript, and it is off in your browser.</p></noscript>
+  <section class="sign-in" data-sign-in hidden>
     <h1>Sign in</h1>
-    <p class="small">With your game account: the name or email and the password you use in the launcher.</p>
+    <p>See every character, the whole Vault, gifts, potions and pets, and find any item in them.</p>
     <form data-sign-in-form>
       <label>Account name or email <input name="username" autocomplete="username" maxlength="254" required></label>
       <label>Password <input name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
-      <p class="error" data-sign-in-error hidden></p>
-      <button type="submit" class="button small-button">Sign in</button>
+      <p class="error" data-sign-in-error role="alert" hidden></p>
+      <button type="submit" class="button">Sign in</button>
     </form>
-    <p class="small">No account yet? <a href="/">Download the launcher</a>: it makes one.</p>
+    <p class="small">The name and password of the game. No account yet? The <a href="/">launcher</a> makes one.</p>
   </section>
 
-  <p class="small" data-loading>Loading your account…</p>
+  <p class="small" data-loading>Loading your account.</p>
 
   <div data-account hidden>
     <div class="account-head">
       <h1 data-account-name>Account</h1>
-      <dl class="facts totals" data-totals></dl>
+      <dl class="totals" data-totals></dl>
     </div>
     <div class="toolbar">
-      <label class="search">Find an item <input type="search" data-search placeholder="Name, e.g. Potion of Life" autocomplete="off"></label>
-      <div class="chips" data-filters role="group" aria-label="Show">
+      <label class="search">Find an item <input type="search" data-search autocomplete="off"></label>
+      <div class="tabs" data-filters role="group" aria-label="Show">
         <button type="button" data-filter="all" aria-pressed="true">Everything</button>
         <button type="button" data-filter="characters" aria-pressed="false">Characters</button>
         <button type="button" data-filter="vault" aria-pressed="false">Vault</button>
@@ -56,18 +93,31 @@
         <button type="button" data-filter="pets" aria-pressed="false">Pets</button>
         <button type="button" data-filter="totals" aria-pressed="false">Item totals</button>
       </div>
-      <label class="check"><input type="checkbox" data-hide-empty> Hide empty slots</label>
+      <label class="check"><input type="checkbox" data-hide-empty>Hide empty slots</label>
     </div>
-    <p class="small found" data-found hidden></p>
+    <p class="small found" data-found aria-live="polite" hidden></p>
     <section data-section="characters"><h2>Characters</h2><div class="characters" data-characters></div></section>
-    <section data-section="vault"><h2>Vault <span class="count" data-vault-count></span></h2><div class="chests" data-vault></div></section>
-    <section data-section="gifts"><h2>Gift chest <span class="count" data-gift-count></span></h2><div class="slots wrap" data-gifts></div></section>
-    <section data-section="potions"><h2>Potion storage <span class="count" data-potion-count></span></h2><div class="slots wrap" data-potions></div></section>
-    <section data-section="pets"><h2>Pets <span class="count" data-pet-count></span></h2><div class="pets" data-pets></div></section>
-    <section data-section="totals" hidden><h2>Item totals</h2><p class="small">Every item the account owns, how many and where. Sort by any column heading.</p><div class="table-wrap"><table class="totals-table" data-totals-table><thead><tr><th>Item</th><th>Tier</th><th>How many</th><th>Where</th></tr></thead></table></div></section>
+    <section data-section="vault"><h2>Vault <span class="count-of" data-vault-count></span></h2><div class="chests" data-vault></div></section>
+    <section data-section="gifts"><h2>Gift chest <span class="count-of" data-gift-count></span></h2><div class="slots" data-gifts></div></section>
+    <section data-section="potions"><h2>Potion storage <span class="count-of" data-potion-count></span></h2><div class="slots" data-potions></div></section>
+    <section data-section="pets"><h2>Pets <span class="count-of" data-pet-count></span></h2><div class="pets" data-pets></div></section>
+    <section data-section="totals" hidden><h2>Item totals</h2><p class="small">Everything the account owns, how many and where. A column's heading sorts by it.</p><div class="table-wrap"><table class="totals-table" data-totals-table><thead><tr><th>Item</th><th>Tier</th><th>How many</th><th>Where</th></tr></thead></table></div></section>
   </div>
 </main>
 <div class="tooltip" data-tooltip role="tooltip" hidden></div>
+<footer>
+  <ul>
+    <li><a href="/">Nexus</a></li>
+    <li><a href="/dungeons/">Dungeons</a></li>
+    <li><a href="/season/">Season</a></li>
+    <li><a href="/legends/">Legends</a></li>
+    <li><a href="/updates/">News</a></li>
+    <li><a href="/status/">Status</a></li>
+    <li><a href="/account/">Account</a></li>
+  </ul>
+  <p>Free to play. Gold is not for sale here.</p>
+  <p>A fan project, not affiliated with DECA Games. Realm of the Mad God is their trademark.</p>
+</footer>
 </body>
 </html>
-<!-- Last modified by raymond at 3:30 PM EST December 21st, 2026 -->
+<!-- Last modified by raymond at 11:20 PM EST January 1st, 2027 -->

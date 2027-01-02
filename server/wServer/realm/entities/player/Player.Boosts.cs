@@ -8,7 +8,7 @@ namespace wServer.realm.entities
     {
         private readonly List<TimedBoost> timedBoosts = new List<TimedBoost>();
 
-        private sealed class TimedBoost { public string Key; public string Group; public string Channel; public int Index; public float Amount; public int End; }
+        private sealed class TimedBoost { public string Key; public string Group; public string Channel; public int Index; public float Amount; public long End; }
 
         private static readonly float[] DiminishingShares = { 1f, 0.75f, 0.5f };
         private static readonly float[] Diminishing50Shares = { 1f, 0.5f };
@@ -43,25 +43,25 @@ namespace wServer.realm.entities
                 case "noStackItm": key = channel + "/" + itemType + "/" + idx; break;
                 case "enchantProc":
                     key = channel + "/" + idx;
-                    if (timedBoosts.Exists(b => b.Key == key && unchecked(Environment.TickCount - b.End) < 0)) return false;
+                    if (timedBoosts.Exists(b => b.Key == key && Environment.TickCount64 - b.End < 0)) return false;
                     break;
                 case "diminishingReturns":
                 case "diminishingReturns50":
                 case "statConsumables": group = channel + "/" + idx; break;
                 default: key = channel + "/" + idx; break;
             }
-            int now = Environment.TickCount;
+            long now = Environment.TickCount64;
             if (key != null)
             {
                 int i = timedBoosts.FindIndex(b => b.Key == key);
                 if (i >= 0)
                 {
-                    if (channel == "maxStack" && timedBoosts[i].Amount > amount && unchecked(now - timedBoosts[i].End) < 0) return false;
+                    if (channel == "maxStack" && timedBoosts[i].Amount > amount && now - timedBoosts[i].End < 0) return false;
                     timedBoosts.RemoveAt(i);
                 }
             }
             float adds = amount;
-            if (group != null) adds = DiminishedAmount(channel, timedBoosts.FindAll(b => b.Group == group && unchecked(now - b.End) < 0).Count, amount);
+            if (group != null) adds = DiminishedAmount(channel, timedBoosts.FindAll(b => b.Group == group && now - b.End < 0).Count, amount);
             timedBoosts.Add(new TimedBoost { Key = key, Group = group, Channel = channel, Index = idx, Amount = adds, End = now + durationMS });
             CalculateBoost();
             UpdateStatStateBits();
@@ -80,8 +80,8 @@ namespace wServer.realm.entities
         public bool HasStatState(int stat, bool boost)
         {
             int idx = BoostIndex(stat);
-            int now = Environment.TickCount;
-            return timedBoosts.Exists(b => b.Index == idx && (boost ? b.Amount > 0 : b.Amount < 0) && unchecked(now - b.End) < 0);
+            long now = Environment.TickCount64;
+            return timedBoosts.Exists(b => b.Index == idx && (boost ? b.Amount > 0 : b.Amount < 0) && now - b.End < 0);
         }
 
         private void UpdateStatStateBits()
@@ -99,9 +99,9 @@ namespace wServer.realm.entities
         private void ExpireTimedBoosts()
         {
             if (timedBoosts.Count == 0) return;
-            int now = Environment.TickCount;
+            long now = Environment.TickCount64;
             bool due = false;
-            for (int i = 0; i < timedBoosts.Count; i++) if (unchecked(now - timedBoosts[i].End) >= 0) { due = true; break; }
+            for (int i = 0; i < timedBoosts.Count; i++) if (now - timedBoosts[i].End >= 0) { due = true; break; }
             if (!due) return;
             DropTimedBoosts(now);
             CalculateBoost();
@@ -109,7 +109,7 @@ namespace wServer.realm.entities
             UpdateCount++;
         }
 
-        private void DropTimedBoosts(int now) { timedBoosts.RemoveAll(b => unchecked(now - b.End) >= 0); }
+        private void DropTimedBoosts(long now) { timedBoosts.RemoveAll(b => now - b.End >= 0); }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

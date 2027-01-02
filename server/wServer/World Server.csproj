@@ -15,6 +15,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\..\shared\Transport\ServerCertificate.cs" Link="networking\ServerCertificate.cs" />
+    <Compile Include="..\..\shared\Security\PrivateFile.cs" Link="realm\PrivateFile.cs" />
     <Compile Include="..\..\client\Assets\Scripts\Protocol\PrivateNetwork.cs" Link="networking\PrivateNetwork.cs" />
     <Compile Include="..\..\client\Assets\Scripts\Protocol\WebSocketGameStream.cs" Link="networking\WebSocketGameStream.cs" />
     <Compile Include="..\..\client\Assets\Scripts\Protocol\JmMap.cs" Link="realm\terrain\JmMap.cs" />

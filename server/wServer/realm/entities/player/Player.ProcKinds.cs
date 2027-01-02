@@ -15,11 +15,11 @@ namespace wServer.realm.entities
         private const uint DefaultColor = 0xffffff;
 
         private float damageTakenMult = 1f;
-        private int damageMultUntil;
+        private long damageMultUntil;
 
         internal float DamageTakenMult
         {
-            get { return Environment.TickCount - damageMultUntil < 0 ? damageTakenMult : 1f; }
+            get { return Environment.TickCount64 - damageMultUntil < 0 ? damageTakenMult : 1f; }
         }
 
         private void RunKindProc(RealmTime time, Item item, ProcEffect eff, Position origin, float angle, Entity target)
@@ -177,4 +177,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

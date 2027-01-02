@@ -15,7 +15,7 @@ namespace wServer.realm.entities
 
         private ForgeState forge;
         private bool forgeReading;
-        private int forgeReadAt;
+        private long forgeReadAt;
         private const int ForgeRetryMs = 2000;
         private const string ForgeUnknown = "Your forge is still being read. Try again in a moment.";
 
@@ -36,9 +36,9 @@ namespace wServer.realm.entities
 
         private void ReadForgeAgain()
         {
-            if (forgeReading || (forgeReadAt != 0 && unchecked(Environment.TickCount - forgeReadAt) < ForgeRetryMs)) return;
+            if (forgeReading || (forgeReadAt != 0 && Environment.TickCount64 - forgeReadAt < ForgeRetryMs)) return;
             forgeReading = true;
-            forgeReadAt = Environment.TickCount;
+            forgeReadAt = Environment.TickCount64;
             var storage = Storage;
             var settings = ForgeSettings;
             DatabaseStep(db => db.ReadForge(storage, settings), (read, error) =>
@@ -307,4 +307,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

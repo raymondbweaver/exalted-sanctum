@@ -177,9 +177,9 @@ namespace wServer.realm
                 World[] worlds = portals.Keys.ToArray();
                 if (worlds.Length == 0)
                     return manager.Worlds[World.NEXUS_ID];
-                return worlds[Environment.TickCount%worlds.Length];
+                return worlds[Random.Shared.Next(worlds.Length)];
             }
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

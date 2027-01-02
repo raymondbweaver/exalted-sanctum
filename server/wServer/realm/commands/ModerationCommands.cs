@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using db;
 using wServer.networking;
 using wServer.realm.entities;
@@ -93,26 +92,34 @@ namespace wServer.realm.commands
         }
     }
 
-    internal class KickCommand : Command
+    internal class KickCommand : ConsoleCommand
     {
         public KickCommand() : base("kick", 6)
         {
         }
+        public override string Usage { get { return "<player>"; } }
+        public override string About { get { return "Ends a player's connection; they may come back"; } }
 
         protected override bool OpenBelowRank(Player player) { return true; }
 
         protected override bool Process(Player player, RealmTime time, string args)
         {
-            if (!HasPermission(player)) return BazaarKick.Kick(player, args);
-            int maxRank = MaxTargetRank(player);
-            Client i = player.Manager.Clients.Values.FirstOrDefault(_ => _.Account.Name.EqualsIgnoreCase(args) && _.Account.Rank <= maxRank);
+            return HasPermission(player) ? base.Process(player, time, args) : BazaarKick.Kick(player, args);
+        }
+
+        protected override bool Run(CommandCaller by, RealmTime time, string args)
+        {
+            int maxRank = by.MaxTargetRank;
+            Client i = by.Manager.Clients.Values.FirstOrDefault(_ => _.Account.Name.EqualsIgnoreCase(args) && _.Account.Rank <= maxRank);
             if (i != null)
             {
-                i.Disconnect("kicked by " + player.Name);
-                player.SendInfo("Player disconnected!");
+                int id = i.Account.AccountId;
+                i.Disconnect("kicked by " + by.Name);
+                by.SendInfo("Player disconnected!");
+                by.DatabaseStep(db => { ModerationHistory.Add(db, id, "kick", by); return true; }, (written, error) => { });
                 return true;
             }
-            player.SendError(string.Format("Unable to find player: {0}", args));
+            by.SendError(string.Format("Unable to find player: {0}", args));
             return false;
         }
     }
@@ -172,144 +179,103 @@ namespace wServer.realm.commands
             return r;
         }
 
-        public static bool Refused(Player player, StaffTarget r, string name)
+        public static bool Refused(CommandCaller by, StaffTarget r, string name)
         {
-            if (r.Several) { player.SendError("More than one account is named " + name + "; nothing was changed."); return true; }
-            if (r.Id == 0) { player.SendError("Unable to find player: " + name); return true; }
+            if (r.Several) { by.SendError("More than one account is named " + name + "; nothing was changed."); return true; }
+            if (r.Id == 0) { by.SendError("Unable to find player: " + name); return true; }
             return false;
         }
     }
 
-    internal class BanCommand : Command
+    internal abstract class AccountFlagCommand : ConsoleCommand
     {
-        public BanCommand() : base("ban", 6)
-        {
-        }
+        private readonly string column;
+        private readonly int value;
 
-        protected override bool Process(Player player, RealmTime time, string args)
+        protected AccountFlagCommand(string name, int permLevel, string column, int value) : base(name, permLevel) { this.column = column; this.value = value; }
+
+        public override string Usage { get { return "<player>"; } }
+        protected virtual int Reach(CommandCaller by) { return by.MaxTargetRank; }
+        protected abstract string Failure { get; }
+        protected abstract string Success { get; }
+        protected abstract string OutOfReach { get; }
+        protected abstract void Apply(Client client, CommandCaller by);
+
+        protected override bool Run(CommandCaller by, RealmTime time, string args)
         {
             string name = args;
-            
-            if (name != "")
+            if (name == "") return false;
+            int maxRank = Reach(by);
+            by.DatabaseStep(db =>
             {
-                int maxRank = MaxTargetRank(player);
-                player.DatabaseStep(db => StaffTarget.Set(db, name, "banned", 1, maxRank), (r, error) =>
-                {
-                    if (error != null) { player.SendError("The ban failed: the database failed."); return; }
-                    if (StaffTarget.Refused(player, r, name)) return;
-                    if (r.Changed)
-                    {
-                        player.SendInfo("User was successfully banned");
-                        foreach (Client i in player.Manager.Clients.Values)
-                        {
-                            if (i.Account.AccountId == r.Id)
-                                i.Disconnect("banned by " + player.Name);
-                        }
-                        return;
-                    }
-                    player.SendInfo("You can't ban him/her, he/she's cool!");
-                });
-                return true;
-            }
-            return false;
-        }
-    }
-    
-    internal class UnbanCommand : Command
-    {
-        public UnbanCommand() : base("unban", 6)
-        {
-        }
-
-        protected override bool Process(Player player, RealmTime time, string args)
-        {
-            string name = args;
-            
-            if (name != "")
+                var r = StaffTarget.Set(db, name, column, value, maxRank);
+                if (r.Changed) ModerationHistory.Add(db, r.Id, CommandName, by);
+                return r;
+            }, (r, error) =>
             {
-                player.DatabaseStep(db => StaffTarget.Set(db, name, "banned", 0, 7), (r, error) =>
+                if (error != null) { by.SendError(Failure); return; }
+                if (StaffTarget.Refused(by, r, name)) return;
+                if (!r.Changed)
                 {
-                    if (error != null) player.SendError("The unban failed: the database failed.");
-                    else if (!StaffTarget.Refused(player, r, name) && r.Changed) player.SendInfo("User was successfully unbanned");
-                });
-                return true;
-            }
-            return false;
+                    if (by.World == null) by.SendError(name + " is staff or an admin: nothing was changed.");
+                    else if (OutOfReach != null) by.SendInfo(OutOfReach);
+                    return;
+                }
+                by.SendInfo(Success);
+                foreach (Client i in by.Manager.Clients.Values)
+                    if (i.Account.AccountId == r.Id) Apply(i, by);
+            });
+            return true;
         }
     }
 
-    internal class MuteCommand : Command
+    internal class BanCommand : AccountFlagCommand
     {
-        public MuteCommand() : base("mute", 6)
-        {
-        }
+        public BanCommand() : base("ban", 6, "banned", 1) { }
+        public override string About { get { return "Ends the account's sign-ins and connection and refuses new ones"; } }
+        public override string Confirmation(string args) { return args.Trim().Length == 0 ? null : args.Trim(); }
+        protected override string Failure { get { return "The ban failed: the database failed."; } }
+        protected override string Success { get { return "User was successfully banned"; } }
+        protected override string OutOfReach { get { return "You can't ban him/her, he/she's cool!"; } }
+        protected override void Apply(Client client, CommandCaller by) { client.Disconnect("banned by " + by.Name); }
+    }
 
-        protected override bool Process(Player player, RealmTime time, string args)
-        {
-            string name = args;
+    internal class UnbanCommand : AccountFlagCommand
+    {
+        public UnbanCommand() : base("unban", 6, "banned", 0) { }
+        public override string About { get { return "Lets the account sign in again"; } }
+        protected override int Reach(CommandCaller by) { return by.World == null ? by.MaxTargetRank : 7; }
+        protected override string Failure { get { return "The unban failed: the database failed."; } }
+        protected override string Success { get { return "User was successfully unbanned"; } }
+        protected override string OutOfReach { get { return null; } }
+        protected override void Apply(Client client, CommandCaller by) { }
+    }
 
-            if (name != "")
-            {
-                var users = player.Owner.Players.Values.ToList();
-                int maxRank = MaxTargetRank(player);
-                player.DatabaseStep(db =>
-                {
-                    var r = StaffTarget.Set(db, name, "muted", 1, maxRank);
-                    bool muted = r.Changed;
-                    return new KeyValuePair<StaffTarget, List<KeyValuePair<Player, Account>>>(r, !muted ? null :
-                        users.Where(u => u.AccountId == r.Id).Select(u => new KeyValuePair<Player, Account>(u, db.GetAccount(u.AccountId))).ToList());
-                }, (result, error) =>
-                {
-                    if (error != null) { player.SendError("The mute failed: the database failed."); return; }
-                    if (StaffTarget.Refused(player, result.Key, name)) return;
-                    if (!result.Key.Changed) { player.SendInfo("You can't mute him/her, he/she's cool!"); return; }
-                    foreach (var pair in result.Value)
-                    {
-                        pair.Key.Client.Account.Muted = pair.Value.Muted;
-                        pair.Key.UpdateCount++;
-                    }
-                    player.SendInfo("User was successfully muted");
-                });
-                return true;
-            }
-            return false;
+    internal class MuteCommand : AccountFlagCommand
+    {
+        public MuteCommand() : base("mute", 6, "muted", 1) { }
+        public override string About { get { return "Nobody hears the account's chat any more"; } }
+        protected override string Failure { get { return "The mute failed: the database failed."; } }
+        protected override string Success { get { return "User was successfully muted"; } }
+        protected override string OutOfReach { get { return "You can't mute him/her, he/she's cool!"; } }
+        protected override void Apply(Client client, CommandCaller by) { Set(client, true); }
+
+        internal static void Set(Client client, bool muted)
+        {
+            client.Account.Muted = muted;
+            if (client.Player != null) client.Player.UpdateCount++;
         }
     }
 
-    internal class UnmuteCommand : Command
+    internal class UnmuteCommand : AccountFlagCommand
     {
-        public UnmuteCommand() : base("unmute", 6)
-        {
-        }
-
-        protected override bool Process(Player player, RealmTime time, string args)
-        {
-            string name = args;
-
-            if (name != "")
-            {
-                var users = player.Owner.Players.Values.ToList();
-                player.DatabaseStep(db =>
-                {
-                    var r = StaffTarget.Set(db, name, "muted", 0, 7);
-                    bool unmuted = r.Changed;
-                    return new KeyValuePair<StaffTarget, List<KeyValuePair<Player, Account>>>(r, !unmuted ? null :
-                        users.Where(u => u.AccountId == r.Id).Select(u => new KeyValuePair<Player, Account>(u, db.GetAccount(u.AccountId))).ToList());
-                }, (result, error) =>
-                {
-                    if (error != null) { player.SendError("The unmute failed: the database failed."); return; }
-                    if (StaffTarget.Refused(player, result.Key, name) || !result.Key.Changed) return;
-                    player.SendInfo("User was successfully unmuted");
-                    foreach (var pair in result.Value)
-                    {
-                        pair.Key.Client.Account.Muted = pair.Value.Muted;
-                        pair.Key.UpdateCount++;
-                    }
-                });
-                return true;
-            }
-            return false;
-        }
+        public UnmuteCommand() : base("unmute", 6, "muted", 0) { }
+        public override string About { get { return "The account's chat is heard again"; } }
+        protected override int Reach(CommandCaller by) { return by.World == null ? by.MaxTargetRank : 7; }
+        protected override string Failure { get { return "The unmute failed: the database failed."; } }
+        protected override string Success { get { return "User was successfully unmuted"; } }
+        protected override string OutOfReach { get { return null; } }
+        protected override void Apply(Client client, CommandCaller by) { MuteCommand.Set(client, false); }
     }
 }
-// Last modified by raymond at 11:49 AM EST December 30th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

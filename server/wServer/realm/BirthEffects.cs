@@ -8,7 +8,7 @@ namespace wServer.realm
 {
     public static class BirthEffects
     {
-        private sealed class Pending { public ShowEffectPacket[] Packets; public int Born; public HashSet<int> Sent = new HashSet<int>(); }
+        private sealed class Pending { public ShowEffectPacket[] Packets; public long Born; public HashSet<int> Sent = new HashSet<int>(); }
 
         private static readonly ConditionalWeakTable<Entity, Pending> pending = new ConditionalWeakTable<Entity, Pending>();
 
@@ -18,7 +18,7 @@ namespace wServer.realm
         {
             if (e == null || packets.Length == 0) return;
             pending.Remove(e);
-            pending.Add(e, new Pending { Packets = packets, Born = Environment.TickCount });
+            pending.Add(e, new Pending { Packets = packets, Born = Environment.TickCount64 });
         }
 
         public static void Send(Entity e, params ShowEffectPacket[] packets)
@@ -39,7 +39,7 @@ namespace wServer.realm
                     to.Client.SendPacket(new ShowEffectPacket { EffectType = EffectType.StasisPulse, TargetId = e.Id, PosA = new Position { X = e.StasisMsLeft / 1000f }, Color = new ARGB(0xff00ffff) });
                 Pending p;
                 if (!pending.TryGetValue(e, out p)) continue;
-                if (unchecked(Environment.TickCount - p.Born) > FreshMs) { pending.Remove(e); continue; }
+                if (Environment.TickCount64 - p.Born > FreshMs) { pending.Remove(e); continue; }
                 if (!p.Sent.Add(to.Id)) continue;
                 foreach (var pkt in p.Packets)
                 {
@@ -50,4 +50,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

@@ -54,7 +54,8 @@ namespace wServer.realm.entities
             return bound;
         }
 
-        private readonly int[] ruleLineAt = { -100000, -100000, -100000 }, ruleCount = new int[3];
+        private readonly long[] ruleLineAt = { -100000, -100000, -100000 };
+        private readonly int[] ruleCount = new int[3];
         internal const int UseRefusedCooldown = 0, UseRefusedSlot = 1, HitRefusedPath = 2;
 
         internal void RefuseUse(int kind, string why) { RuleLine(kind, "Use refused for {0}: {1}", "uses", why); }
@@ -63,7 +64,7 @@ namespace wServer.realm.entities
 
         private void RuleLine(int kind, string format, string what, string why)
         {
-            int now = Environment.TickCount;
+            long now = Environment.TickCount64;
             if (now - ruleLineAt[kind] > 10000)
             {
                 if (ruleCount[kind] > 1) log.InfoFormat("{0}: {1} {2} refused in 10 s", Name, ruleCount[kind], what);
@@ -88,7 +89,8 @@ namespace wServer.realm.entities
         private const int SentAoesKeepMs = 10000;
         private const int SentAoesMax = 512;
         internal const float AoeCandidateSlack = 3f;
-        private int aoeAckLineAt = -100000, aoeAckRefusals;
+        private long aoeAckLineAt = -100000;
+        private int aoeAckRefusals;
 
         internal void AoeSent(AOEPacket p)
         {
@@ -158,7 +160,7 @@ namespace wServer.realm.entities
 
         private void AoeAckLine(string what)
         {
-            int now = Environment.TickCount;
+            long now = Environment.TickCount64;
             aoeAckRefusals++;
             if (now - aoeAckLineAt < 10000) return;
             log.InfoFormat("Aoe ack for {0}: {1}{2}", Name, what, aoeAckRefusals > 1 ? " (" + aoeAckRefusals + " in 10 s)" : "");
@@ -166,4 +168,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

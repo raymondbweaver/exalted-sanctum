@@ -419,7 +419,7 @@ namespace wServer.networking
                 }
                 if (acc != null && !crossing)
                 {
-                    Manager.TransferTimes[acc.AccountId] = Environment.TickCount;
+                    Manager.TransferTimes[acc.AccountId] = Environment.TickCount64;
                     Manager.Destinations[acc.AccountId] = pkt.GameId;
                 }
                 SendPacket(pkt);
@@ -427,4 +427,4 @@ namespace wServer.networking
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

@@ -13,7 +13,7 @@ namespace ExaltedSanctum.Game
         private int view = MinView, maxView = MinView;
         private int builtForW = -1, builtForH = -1;
         private readonly System.Collections.Generic.List<WorldObject> far = new System.Collections.Generic.List<WorldObject>();
-        private float nextFar;
+        private int farFrame = -1;
 
         public Minimap(WorldView world)
         {
@@ -88,7 +88,7 @@ namespace ExaltedSanctum.Game
         private const float EnemyDot = 5f;
         private Vector2 Dot(WorldObject o, Color c, Rect panel, float cx, float cy, float s, bool square)
         {
-            float px = panel.center.x + (o.Position.x - cx) * s, py = panel.center.y + (o.Position.y - cy) * s;
+            float px = panel.center.x + (o.MapPosition.x - cx) * s, py = panel.center.y + (o.MapPosition.y - cy) * s;
             float m = FrameEdge + (square ? EnemyDot / 2f : 2.75f);
             float hw = panel.width / 2f - m, hh = panel.height / 2f - m;
             if (Mathf.Abs(px - panel.center.x) > hw || Mathf.Abs(py - panel.center.y) > hh)
@@ -130,7 +130,7 @@ namespace ExaltedSanctum.Game
             var tex = ExaltUi.Tex(o.Info.MiniIcon);
             if (tex == null) return false;
             float scale = IconScale(o.Info.MiniIcon), w = tex.width * scale, h = tex.height * scale;
-            float px = panel.center.x + (o.Position.x - cx) * s, py = panel.center.y + (o.Position.y - cy) * s;
+            float px = panel.center.x + (o.MapPosition.x - cx) * s, py = panel.center.y + (o.MapPosition.y - cy) * s;
             float hw = panel.width / 2f - w / 2f - FrameEdge, hh = panel.height / 2f - h / 2f - FrameEdge;
             bool outside = Mathf.Abs(px - panel.center.x) > hw || Mathf.Abs(py - panel.center.y) > hh;
             if (outside)
@@ -348,6 +348,14 @@ namespace ExaltedSanctum.Game
             var target = new Rect(panel.x + (x0 - (cx - half)) * s, panel.y + (y0 - (cy - half)) * s, (x1 - x0) * s, (y1 - y0) * s);
             var uv = new Rect(x0 / W, (H - y1) / H, (x1 - x0) / W, (y1 - y0) / H);
             GuiBatch.DrawTextureWithTexCoords(target, world.MiniTex, uv);
+            if (world.MiniNear != null)
+            {
+                var nr = world.MiniNearRect;
+                float nx0 = Mathf.Max(x0, nr.xMin), nx1 = Mathf.Min(x1, nr.xMax), ny0 = Mathf.Max(y0, nr.yMin), ny1 = Mathf.Min(y1, nr.yMax);
+                if (nx1 > nx0 && ny1 > ny0)
+                    GuiBatch.DrawTextureWithTexCoords(new Rect(panel.x + (nx0 - (cx - half)) * s, panel.y + (ny0 - (cy - half)) * s, (nx1 - nx0) * s, (ny1 - ny0) * s), world.MiniNear,
+                        new Rect((nx0 - nr.xMin) / WorldView.MiniNearSize, (nr.yMax - ny1) / WorldView.MiniNearSize, (nx1 - nx0) / WorldView.MiniNearSize, (ny1 - ny0) / WorldView.MiniNearSize));
+            }
 
             string myGuild = me.Guild;
             int myParty; me.Stats.TryGetValue(StatsType.Party, out myParty);
@@ -371,7 +379,7 @@ namespace ExaltedSanctum.Game
             }
             int questId = QuestId != null ? QuestId() : -1;
             var quest = questId > 0 ? world.Find(questId) : null;
-            if (Time.unscaledTime >= nextFar) { world.FarMovers(far); nextFar = Time.unscaledTime + 0.25f; }
+            if (farFrame != Time.frameCount) { world.FarMovers(far); farFrame = Time.frameCount; }
             for (int i = 0, n = world.Objects.Count; i < n + far.Count; i++)
             {
                 var o = i < n ? world.Objects[i] : far[i - n];
@@ -443,4 +451,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

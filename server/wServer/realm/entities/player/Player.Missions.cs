@@ -12,6 +12,7 @@ namespace wServer.realm.entities
     {
         private readonly Dictionary<long, MissionRow> missions = new Dictionary<long, MissionRow>();
         private bool missionsLoaded, missionClaimBusy;
+        private MissionSwitches.State missionSwitchesSeen;
 
         public static event Action<Player, int, int> MissionClaimed;
 
@@ -56,9 +57,11 @@ namespace wServer.realm.entities
         private void SendMissionList()
         {
             var now = MissionClock.Now;
-            var open = MissionData.Seasons.Where(MissionClock.Open).ToList();
+            missionSwitchesSeen = MissionSwitches.Now;
+            var live = MissionData.Seasons.ToDictionary(s => s, s => s.Missions.Where(m => MissionClock.Live(s, m)).ToList());
+            var open = MissionData.Seasons.Where(s => live[s].Count > 0 || s.Missions.Count == 0 && MissionClock.Open(s)).ToList();
             var states = new List<MissionState>();
-            foreach (var def in open.SelectMany(s => s.Missions))
+            foreach (var def in open.SelectMany(s => live[s]))
             {
                 var r = Row(def);
                 bool waiting = Waiting(def, r, now);
@@ -104,7 +107,7 @@ namespace wServer.realm.entities
         private void CountMissions(Func<string, string, MissionCond, bool> matches)
         {
             var moved = new List<KeyValuePair<MissionDef, int[]>>();
-            foreach (var def in MissionData.Seasons.Where(MissionClock.Open).SelectMany(s => s.Missions))
+            foreach (var def in MissionData.Seasons.SelectMany(s => s.Missions.Where(m => MissionClock.Live(s, m))))
             {
                 if (def.Seasonal && !Seasonal) continue;
                 var add = new int[MissionTable.MaxConds];
@@ -142,7 +145,7 @@ namespace wServer.realm.entities
         {
             var def = MissionData.Get(season, id);
             var seasonDef = MissionData.Season(season);
-            if (def == null || seasonDef == null || !MissionClock.Open(seasonDef)) { MissionRefused(request, "This mission is not available."); return; }
+            if (def == null || seasonDef == null || !MissionClock.Live(seasonDef, def)) { MissionRefused(request, "This mission is not available."); return; }
             if (!missionsLoaded || missionClaimBusy) { MissionRefused(request, "Your last claim is still being handled."); return; }
             var r = Row(def);
             var now = MissionClock.Now;
@@ -201,6 +204,24 @@ namespace wServer.realm.entities
 
         public void RefreshMissions() { if (missionsLoaded) SendMissionList(); }
 
+        private void TickMissions() { if (missionsLoaded && MissionSwitches.Now != missionSwitchesSeen) SendMissionList(); }
+
+        internal string SetMission(MissionDef def, bool complete, Action<Exception> done)
+        {
+            if (!missionsLoaded) return "They are between two worlds. Try again in a few seconds.";
+            if (missionClaimBusy) return "A claim of theirs is being handled. Try again in a few seconds.";
+            var progress = new int[MissionTable.MaxConds];
+            if (complete) for (int i = 0; i < def.Conds.Count; i++) progress[i] = def.Conds[i].Amount;
+            var r = Row(def);
+            Array.Copy(progress, r.Progress, progress.Length);
+            r.ClaimedAt = null;
+            int accId = AccountId;
+            Client.QueueDatabaseWrite(db => db.SetMission(accId, def.Season, def.Id, progress), done);
+            SendMissionList();
+            if (complete) SendInfo("The mission \"" + def.Name + "\" is now completed");
+            return null;
+        }
+
         private static string BiomeName(WmapTerrain t)
         {
             switch (t)
@@ -226,6 +247,16 @@ namespace wServer.realm.entities
             if (Forced.Contains(s.Id)) return true;
             return s.Active == "winter" ? Season.WinterActive : SeasonCalendar.Now.Id != 0 && string.Equals(s.Active, SeasonCalendar.Now.Name, StringComparison.OrdinalIgnoreCase);
         }
+
+        internal static bool Live(MissionSeason tree, MissionDef def, MissionSwitches.State by = null)
+        {
+            by = by ?? MissionSwitches.Now;
+            var whole = MissionSwitches.Of(by, tree.Id, MissionSwitches.WholeTree);
+            var own = MissionSwitches.Of(by, tree.Id, def.Id);
+            if (whole != null && whole.Off || own != null && own.Off) return false;
+            var window = own != null && own.HasWindow ? own : whole != null && whole.HasWindow ? whole : null;
+            return window != null ? window.InWindow(Now) : Open(tree);
+        }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

@@ -13,7 +13,7 @@ namespace wServer.realm.entities
         private int procDamage = int.MaxValue;
         private Position? procAim;
         private int transformSkin = -1;
-        private int transformUntil;
+        private long transformUntil;
 
         private void RunHitProcs(int damage, Entity attacker)
         {
@@ -109,4 +109,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

@@ -90,7 +90,7 @@ namespace wServer.realm.commands
             get { return cmds; }
         }
 
-        private static string Printable(string s, int max)
+        internal static string Printable(string s, int max)
         {
             var sb = new System.Text.StringBuilder(Math.Min(s.Length, max));
             foreach (char c in s)
@@ -120,4 +120,4 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

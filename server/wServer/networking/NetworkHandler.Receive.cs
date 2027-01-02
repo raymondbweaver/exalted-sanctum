@@ -160,13 +160,15 @@ namespace wServer.networking
                 int n = Interlocked.Increment(ref inQueued);
                 long bytes = Interlocked.Add(ref inBytes, len);
                 string flood = null;
-                int now = Environment.TickCount;
-                if (unchecked(now - rateFrom) >= 1000)
+                long now = Environment.TickCount64;
+                if (now - rateFrom >= 1000)
                 {
-                    TransportLimits.Max(ref TransportLimits.RateMax, rateCount);
+                    TransportLimits.Rate(rateCount, rateKinds);
                     rateFrom = now;
                     rateCount = 0;
+                    Array.Clear(rateKinds, 0, rateKinds.Length);
                 }
+                rateKinds[(byte) id]++;
                 if (++rateCount > TransportLimits.PacketsPerSecond)
                     flood = rateCount + " packets in a second (packetsPerSecond " + TransportLimits.PacketsPerSecond + ")";
                 else if (n > TransportLimits.InboundPackets)
@@ -179,6 +181,7 @@ namespace wServer.networking
                     ArrayPool<byte>.Shared.Return(pkt);
                     TransportLimits.Floods++;
                     ReleaseQueue();
+                    log.WarnFormat("Flood from {0}: {1} in the last {2} ms: {3}", parent.Describe(), rateCount, now - rateFrom, TransportLimits.Kinds(rateKinds));
                     parent.Disconnect("flooding: " + flood);
                     return false;
                 }
@@ -260,4 +263,4 @@ namespace wServer.networking
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

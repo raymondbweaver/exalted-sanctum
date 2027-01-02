@@ -132,6 +132,7 @@ namespace wServer
                 server.Start();
                 slot?.Start(manager);
                 wsServer?.Start();
+                var admin = AdminChannel.Start(manager);
                 log.Info("Exalted Sanctum v" + ReleaseVersion() + ": server initialized.");
                 string oldRestart;
                 if (Settings.TryGetValue("restartMinutes", out oldRestart))
@@ -143,6 +144,7 @@ namespace wServer
                 if (manager.Drain.Finished.WaitOne(0)) manager.Drain.Release();
 
                 log.Info("Terminating...");
+                admin?.Stop();
                 slot?.Stop();
                 server.Stop();
                 wsServer?.Stop();
@@ -171,4 +173,4 @@ namespace wServer
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

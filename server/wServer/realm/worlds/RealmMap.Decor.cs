@@ -121,7 +121,7 @@ namespace wServer.realm.worlds
             var pooled = groundPicks;
             var free = clear;
             var dat = world.Manager.GameData;
-            int seed = Environment.TickCount ^ (world.Id * 7919) ^ Guid.NewGuid().GetHashCode();
+            int seed = (int)Environment.TickCount64 ^ (world.Id * 7919) ^ Guid.NewGuid().GetHashCode();
             var rng = new Random(seed);
             var tally = new DecorTally { Seed = seed, Biomes = b.biomes, Tiles = new int[b.biomes.Length], Strewn = new Dictionary<ushort, int>[b.biomes.Length] };
             for (int i = 0; i < tally.Strewn.Length; i++) tally.Strewn[i] = new Dictionary<ushort, int>();
@@ -184,4 +184,4 @@ namespace wServer.realm.worlds
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

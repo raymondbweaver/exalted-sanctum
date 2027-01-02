@@ -6,6 +6,9 @@ public sealed class PlatformDatabase
 {
     private readonly string connectionString;
 
+    public string Host { get; }
+    public int Port { get; }
+
     public PlatformDatabase(string configPath)
     {
         var line = Lines(configPath).FirstOrDefault(value => value.StartsWith("conn:", StringComparison.Ordinal));
@@ -17,6 +20,7 @@ public sealed class PlatformDatabase
             DefaultCommandTimeout = 10
         };
         connectionString = settings.ConnectionString;
+        (Host, Port) = (settings.Server, (int)settings.Port);
     }
 
     public static string? ConfigValue(string configPath, string key)
@@ -57,4 +61,4 @@ public sealed class PlatformDatabase
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

@@ -111,8 +111,8 @@ namespace wServer.realm
 
         public string Refuses(int accountId)
         {
-            int at;
-            bool moving = manager.TransferTimes.TryGetValue(accountId, out at) && unchecked(Environment.TickCount - at) < TransferGraceMs;
+            long at;
+            bool moving = manager.TransferTimes.TryGetValue(accountId, out at) && Environment.TickCount64 - at < TransferGraceMs;
             lock (gate)
             {
                 if (Finished.WaitOne(0)) return "The server is restarting. Please log in again in a minute.";
@@ -219,7 +219,7 @@ namespace wServer.realm
             {
                 due = now >= deadline;
                 empty = (now - started).TotalSeconds >= 3 && manager.Clients.IsEmpty &&
-                    !manager.TransferTimes.Values.Any(at => unchecked(Environment.TickCount - at) < TransferGraceMs);
+                    !manager.TransferTimes.Values.Any(at => Environment.TickCount64 - at < TransferGraceMs);
                 if (!due && !empty) return;
                 active = false;
                 Finished.Set();
@@ -267,4 +267,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

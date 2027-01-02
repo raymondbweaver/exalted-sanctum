@@ -1,29 +1,32 @@
 using System;
-using wServer.realm.entities;
 
 namespace wServer.realm.commands
 {
-    internal class DrainCommand : Command
+    internal class DrainCommand : ConsoleCommand
     {
         public DrainCommand() : base("drain", 7) { }
+        public override string Usage { get { return "[seconds] | cancel"; } }
+        public override string About { get { return "Refuses new logins, tells everyone, saves and restarts when empty or at the deadline"; } }
+        public override string Confirmation(string args) { return args.Trim().Equals("cancel", StringComparison.OrdinalIgnoreCase) ? null : CommandName; }
+        public override bool OneServer { get { return true; } }
 
-        protected override bool Process(Player player, RealmTime time, string args)
+        protected override bool Run(CommandCaller by, RealmTime time, string args)
         {
             args = (args ?? "").Trim();
             if (args.Equals("cancel", StringComparison.OrdinalIgnoreCase))
             {
-                player.SendInfo(player.Manager.Drain.Cancel(player.Name));
+                by.SendInfo(by.Manager.Drain.Cancel(by.Name));
                 return true;
             }
             int seconds = WorldDrain.DefaultSeconds;
             if (args.Length > 0 && (!int.TryParse(args, out seconds) || seconds < 1 || seconds > 3600))
             {
-                player.SendHelp("Usage: /drain [seconds, 1 to 3600, default " + WorldDrain.DefaultSeconds + "] or /drain cancel");
+                by.SendHelp("Usage: /drain [seconds, 1 to 3600, default " + WorldDrain.DefaultSeconds + "] or /drain cancel");
                 return false;
             }
-            player.SendInfo(player.Manager.Drain.Start(seconds, player.Name));
+            by.SendInfo(by.Manager.Drain.Start(seconds, by.Name));
             return true;
         }
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

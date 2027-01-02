@@ -133,16 +133,18 @@ namespace wServer.realm.commands
         }
     }
 
-    internal class PromotedCommand : Command
+    internal class PromotedCommand : ConsoleCommand
     {
         public PromotedCommand() : base("promoted", 7) { }
+        public override string Usage { get { return ""; } }
+        public override string About { get { return "The editor maps that are live"; } }
 
-        protected override bool Process(Player player, RealmTime time, string args)
+        protected override bool Run(CommandCaller by, RealmTime time, string args)
         {
-            var all = FolderWorlds.All(player.Manager);
-            if (all.Count == 0) { player.SendInfo("No folder map is live."); return true; }
+            var all = FolderWorlds.All(by.Manager);
+            if (all.Count == 0) { by.SendInfo("No folder map is live."); return true; }
             foreach (var l in all)
-                player.SendInfo(l.Map + ": " + l.Reg.World + ", " + (l.PortalType != 0 ? "portal " + l.Reg.Portal : "replaces " + l.Reg.Replaces) +
+                by.SendInfo(l.Map + ": " + l.Reg.World + ", " + (l.PortalType != 0 ? "portal " + l.Reg.Portal : "replaces " + l.Reg.Replaces) +
                     ", " + FolderWorlds.Versions(l.Map).Count + " kept");
             return true;
         }
@@ -170,4 +172,4 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 1:04 AM EST December 12th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

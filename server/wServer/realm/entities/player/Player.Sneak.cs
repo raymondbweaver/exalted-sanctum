@@ -6,20 +6,20 @@ namespace wServer.realm.entities
 {
     partial class Player
     {
-        private int sneakFrom;
+        private long sneakFrom;
         private int sneakCancelMS = int.MaxValue;
         private ConditionEffectIndex? sneakCondition;
         private ConditionEffects lastConditions;
         private ConditionEffectIndex? procEnded;
 
         private float lethalFlat, lethalPerc;
-        private int lethalUntil = Environment.TickCount;
+        private long lethalUntil;
 
         private void ActivateSneak(ActivateEffect eff)
         {
             if (eff.ConditionEffect == null || eff.DurationMS <= 0) return;
             sneakCondition = eff.ConditionEffect;
-            sneakFrom = Environment.TickCount;
+            sneakFrom = Environment.TickCount64;
             sneakCancelMS = eff.CancelTimeMS;
             ApplyConditionEffect(new ConditionEffect { Effect = eff.ConditionEffect.Value, DurationMS = eff.DurationMS });
         }
@@ -28,7 +28,7 @@ namespace wServer.realm.entities
         {
             if (sneakCondition == null) return;
             if (!HasConditionEffect(ConditionEffect.Flag(sneakCondition.Value))) { sneakCondition = null; return; }
-            if (Environment.TickCount - sneakFrom < sneakCancelMS) return;
+            if (Environment.TickCount64 - sneakFrom < sneakCancelMS) return;
             ApplyConditionEffect(new ConditionEffect { Effect = sneakCondition.Value, DurationMS = 0 });
             sneakCondition = null;
         }
@@ -57,7 +57,7 @@ namespace wServer.realm.entities
             float over = eff.ScalingStat >= 0 ? Math.Max(0, ProcStatValue(eff.ScalingStat) - eff.ScalingMin) : 0;
             lethalFlat = eff.IgnoreFlat + eff.ScalingFlat * over;
             lethalPerc = eff.IgnorePerc + eff.ScalingPerc * over;
-            lethalUntil = Environment.TickCount + eff.DurationMS;
+            lethalUntil = Environment.TickCount64 + eff.DurationMS;
             ApplyConditionEffect(new ConditionEffect { Effect = ConditionEffectIndex.LethalStrike, DurationMS = eff.DurationMS });
             BroadcastSync(new ShowEffectPacket
             {
@@ -70,11 +70,11 @@ namespace wServer.realm.entities
         internal void LethalStrike(Projectile prj, out float flat, out float perc)
         {
             flat = perc = 0f;
-            if (Environment.TickCount - lethalUntil >= 0 || prj == null || Inventory[0] == null || prj.Container != Inventory[0].ObjectType)
+            if (Environment.TickCount64 - lethalUntil >= 0 || prj == null || Inventory[0] == null || prj.Container != Inventory[0].ObjectType)
                 return;
             flat = lethalFlat;
             perc = lethalPerc;
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

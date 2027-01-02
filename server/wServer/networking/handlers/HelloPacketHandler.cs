@@ -152,6 +152,7 @@ namespace wServer.networking.handlers
                 int? timeout = null;
                 int? held = db.CheckAccountInUse(acc, ref timeout) ? timeout ?? -1 : (int?)null;
                 var fresh = held == null ? db.GetAccount(acc.AccountId) : null;
+                if (fresh != null && fresh.StoredSeason == 0) SeasonEnd.NothingLeft(acc.AccountId);
                 if (fresh != null && fresh.StoredSeason != 0 && (client.SeasonEnded = SeasonEnd.Settle(db, client.Manager, fresh)) != null) fresh = db.GetAccount(acc.AccountId);
                 return Tuple.Create(held, fresh);
             }, (read, error) =>
@@ -296,7 +297,7 @@ namespace wServer.networking.handlers
                 hlog.InfoFormat("Hello: {0} is full ({1} players), {2} goes to the Nexus", world.Name, world.Players.Count, Who(acc));
                 world = client.Manager.GetWorld(World.NEXUS_ID);
             }
-            uint seed = (uint)((long)Environment.TickCount * packet.GUID.GetHashCode()) % uint.MaxValue;
+            uint seed = (uint)((long)Environment.TickCount64 * packet.GUID.GetHashCode()) % uint.MaxValue;
             client.Random = new wRandom(seed);
             client.ShotSeed = seed; client.ShotsReceived = 0;
             client.targetInstance = world;
@@ -309,9 +310,10 @@ namespace wServer.networking.handlers
                 client.targetInstance = world = client.Manager.AddWorld(new Tutorial(false));
             client.targetWorld = world.Id;
             hlog.InfoFormat("Hello accepted: {0} rank {1} -> {2}({3})", client.Describe(), acc.Rank, world.Name, world.Id);
-            int wait = 0, handoffAt;
+            int wait = 0;
+            long handoffAt;
             if (client.Manager.TransferTimes.TryRemove(acc.AccountId, out handoffAt))
-                wait = Program.Settings.GetValue<int>("transitionDelayMs", "800") - (Environment.TickCount - handoffAt);
+                wait = Program.Settings.GetValue<int>("transitionDelayMs", "800") - (int)Math.Min(int.MaxValue, Environment.TickCount64 - handoffAt);
 
             Action sendMapInfo = () =>
             {
@@ -351,4 +353,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

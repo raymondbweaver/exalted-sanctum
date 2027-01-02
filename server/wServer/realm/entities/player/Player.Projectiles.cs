@@ -18,7 +18,8 @@ namespace wServer.realm.entities
         private float[] shotTokens;
         private int[] shotTokensAt;
         private ushort shotWeapon;
-        private int refusedShots, refusedSince;
+        private int refusedShots;
+        private long refusedSince;
 
         internal bool TakeShot(Item item, int kind, int now)
         {
@@ -59,7 +60,7 @@ namespace wServer.realm.entities
 
         internal void RefuseShot(string why, bool counts = true, int bulletId = -1)
         {
-            int now = Environment.TickCount;
+            long now = Environment.TickCount64;
             if (now - refusedSince > 10000)
             {
                 if (refusedShots > 0) log.InfoFormat("{0}: {1} shots refused in 10 s", Name, refusedShots);
@@ -77,4 +78,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

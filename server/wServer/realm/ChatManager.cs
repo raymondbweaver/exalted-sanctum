@@ -40,7 +40,7 @@ namespace wServer.realm
 
         public int EmoteWaitMs(Player src)
         {
-            long now = Environment.TickCount;
+            long now = Environment.TickCount64;
             lock (lastEmote)
             {
                 long last;
@@ -140,4 +140,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

@@ -4,6 +4,8 @@ import xml.etree.ElementTree as ET
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import site_pages
 DATA = os.path.join(ROOT, 'server', 'db', 'data')
 SHEETS = os.path.join(ROOT, 'client', 'Assets', 'StreamingAssets', 'Sheets')
 CELL = 16
@@ -101,7 +103,7 @@ class Sprites:
         sheet = Image.new('RGBA', (COLUMNS * CELL, rows * CELL))
         for i, cell in enumerate(self.cells):
             sheet.paste(cell, ((i % COLUMNS) * CELL, (i // COLUMNS) * CELL))
-        sheet.save(path, optimize=True)
+        sheet.save(path, lossless=True, quality=100, method=4)
 
 
 def text(element, tag):
@@ -115,15 +117,16 @@ def main():
     out = os.path.join(ROOT, 'site', 'game')
     if '--out' in args:
         out = os.path.abspath(args[args.index('--out') + 1])
-    items_json, sprites_png = os.path.join(out, 'items.json'), os.path.join(out, 'sprites.png')
-    inputs = [os.path.join(DATA, f) for f in os.listdir(DATA) if f.endswith('.xml')] + [os.path.join(SHEETS, 'sheets.json'), os.path.abspath(__file__)]
-    if not force and os.path.exists(items_json) and os.path.exists(sprites_png):
+    items_json, text_json, sprites_file = (os.path.join(out, f) for f in ('items.json', 'item-text.json', 'sprites.webp'))
+    outputs = [items_json, text_json, sprites_file] + [os.path.join(out, f) for f in site_pages.OUTPUTS]
+    inputs = [os.path.join(DATA, f) for f in os.listdir(DATA) if f.endswith('.xml')] + [os.path.join(SHEETS, 'sheets.json'), os.path.abspath(__file__)] + site_pages.inputs(ROOT)
+    if not force and all(os.path.exists(p) for p in outputs):
         newest = max(os.path.getmtime(p) for p in inputs)
-        if min(os.path.getmtime(items_json), os.path.getmtime(sprites_png)) > newest:
+        if min(os.path.getmtime(p) for p in outputs) > newest:
             print(f'Site items are current ({items_json})')
             return
     sprites = Sprites()
-    items, classes, pets, skins, abilities = {}, {}, {}, {}, {}
+    items, classes, pets, skins, abilities, roots = {}, {}, {}, {}, {}, []
     for name in sorted(os.listdir(DATA)):
         if not name.endswith('.xml'):
             continue
@@ -132,6 +135,7 @@ def main():
         except ET.ParseError as error:
             print(f'WARN  {name}: {error}')
             continue
+        roots.append(root)
         for e in root.iter('PetAbility'):
             t = number(e.get('type'))
             if t is not None:
@@ -178,15 +182,17 @@ def main():
             elif kind == 'PetSkin':
                 skins[t] = {'n': shown, 'x': sprites.of(o)}
     os.makedirs(out, exist_ok=True)
-    sprites.atlas(sprites_png)
-    with open(items_json, 'w', encoding='utf-8', newline='\n') as f:
-        json.dump({'cell': CELL, 'columns': COLUMNS, 'items': items, 'classes': classes, 'pets': pets, 'skins': skins,
-                   'abilities': abilities}, f, ensure_ascii=False, separators=(',', ':'))
+    sprites.atlas(sprites_file)
+    drawn = {t: {k: i[k] for k in ('n', 'x', 't') if k in i} for t, i in items.items()}
+    said = {t: rest for t, rest in ((t, {k: v for k, v in i.items() if k not in ('n', 'x', 't', 's', 'b')}) for t, i in items.items()) if rest}
+    site_pages.dump({'cell': CELL, 'columns': COLUMNS, 'items': drawn, 'classes': classes, 'pets': pets, 'skins': skins, 'abilities': abilities}, items_json)
+    site_pages.dump(said, text_json)
     missing = sum(1 for i in items.values() if i['x'] is None)
     print(f'Site items: {len(items)} items ({missing} without a picture), {len(classes)} classes, {len(pets)} pets, {len(skins)} pet skins, '
-          f'{len(sprites.cells)} sprites -> {sprites_png} ({os.path.getsize(sprites_png) // 1024} KB), items.json {os.path.getsize(items_json) // 1024} KB')
+          f'{len(sprites.cells)} sprites -> {sprites_file} ({os.path.getsize(sprites_file) // 1024} KB), items.json {os.path.getsize(items_json) // 1024} KB')
+    site_pages.write(ROOT, roots, sprites, out)
 
 
 if __name__ == '__main__':
     main()
-# Last modified by raymond at 2:02 AM EST December 21st, 2026
+# Last modified by raymond at 11:20 PM EST January 1st, 2027

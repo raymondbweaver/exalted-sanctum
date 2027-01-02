@@ -9,6 +9,8 @@
     <Compile Include="../../shared/Authentication/PasswordHash.cs" Link="Authentication/PasswordHash.cs" />
     <Compile Include="../../client/Assets/Scripts/Protocol/PrivateNetwork.cs" Link="Networking/PrivateNetwork.cs" />
     <Compile Include="../../shared/Transport/ServerCertificate.cs" Link="Networking/ServerCertificate.cs" />
+    <Compile Include="../../shared/Security/PrivateFile.cs" Link="Admin/PrivateFile.cs" />
+    <EmbeddedResource Include="Admin/pages/**" LogicalName="area/%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="MailKit" Version="5.0.0" />

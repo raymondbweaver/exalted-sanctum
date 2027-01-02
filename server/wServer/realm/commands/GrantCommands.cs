@@ -90,6 +90,7 @@ namespace wServer.realm.commands
             {
                 item = args.Remove(args.IndexOf("{")).TrimEnd();
                 data = args.Substring(args.IndexOf("{"));
+                if (player.Client.Account.Rank < 7) { player.SendError("Item data is for admins: /give <item>"); return false; }
             }
             ushort objType;
             if (!player.Manager.GameData.IdToObjectType.TryGetValue(item, out objType))
@@ -135,22 +136,25 @@ namespace wServer.realm.commands
         }
     }
 
-    internal class GiftCommand : Command
+    internal class GiftCommand : ConsoleCommand
     {
         public const int MaxCount = 64;
 
         public GiftCommand() : base("gift", 7) { }
+        public override string Usage { get { return "[player] <item> [count]"; } }
+        public override string About { get { return "Puts items in an account's Gift Chest; without a player, in your own"; } }
+        public override bool OneServer { get { return true; } }
 
-        private static bool FindItem(Player player, string itemName, out ushort objType)
+        private static bool FindItem(CommandCaller by, string itemName, out ushort objType)
         {
-            if (player.Manager.GameData.IdToObjectType.TryGetValue(itemName, out objType) && player.Manager.GameData.Items.ContainsKey(objType)) return true;
-            var shown = player.Manager.GameData.Items.Values.FirstOrDefault(i => !i.Sealed && string.Equals(i.DisplayId, itemName, StringComparison.OrdinalIgnoreCase));
+            if (by.Manager.GameData.IdToObjectType.TryGetValue(itemName, out objType) && by.Manager.GameData.Items.ContainsKey(objType)) return true;
+            var shown = by.Manager.GameData.Items.Values.FirstOrDefault(i => !i.Sealed && string.Equals(i.DisplayId, itemName, StringComparison.OrdinalIgnoreCase));
             if (shown == null) return false;
             objType = shown.ObjectType;
             return true;
         }
 
-        protected override bool Process(Player player, RealmTime time, string args)
+        protected override bool Run(CommandCaller by, RealmTime time, string args)
         {
             string[] words = args.Trim().Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             int count = 1;
@@ -159,28 +163,28 @@ namespace wServer.realm.commands
             else count = 1;
             if (last < 1 || count < 1 || count > MaxCount)
             {
-                player.SendHelp("Usage: /gift [player] <item> [count 1 to " + MaxCount + "]; without a player the gift is for you");
+                by.SendHelp("Usage: /gift [player] <item> [count 1 to " + MaxCount + "]; without a player the gift is for you");
                 return false;
             }
             string name, itemName;
             ushort objType;
-            if (FindItem(player, string.Join(" ", words, 0, last), out objType))
+            if (FindItem(by, string.Join(" ", words, 0, last), out objType))
             {
-                name = player.Name;
+                name = by.Name;
             }
             else
             {
                 name = words[0];
                 itemName = last > 1 ? string.Join(" ", words, 1, last - 1) : null;
-                if (itemName == null || !FindItem(player, itemName, out objType))
+                if (itemName == null || !FindItem(by, itemName, out objType))
                 {
-                    player.SendError("Unknown item type!");
+                    by.SendError("Unknown item type!");
                     return false;
                 }
             }
-            Player target = player.Manager.FindPlayer(name);
+            Player target = by.Manager.FindPlayer(name);
             string data = new ItemData { Soulbound = true }.GetJson();
-            player.DatabaseStep(db =>
+            by.DatabaseStep(db =>
             {
                 var storage = target != null ? target.Storage : new StorageOwner(db.AccountIdByName(name), 0);
                 var gifts = new List<Database.Gift>();
@@ -190,10 +194,10 @@ namespace wServer.realm.commands
                 return gifts;
             }, (gifts, error) =>
             {
-                if (error != null) { player.SendError("The gift could not be saved: the database failed."); return; }
+                if (error != null) { by.SendError("The gift could not be saved: the database failed."); return; }
                 if (gifts.Count == 0)
                 {
-                    player.SendError("No player named " + name + ".");
+                    by.SendError("No player named " + name + ".");
                     return;
                 }
                 if (target != null)
@@ -202,7 +206,7 @@ namespace wServer.realm.commands
                     if (vault != null) foreach (var gift in gifts) vault.GiftArrived(gift);
                     target.SendInfo(gifts.Count > 1 ? "New Gifts in Vault" : "New Gift in Vault");
                 }
-                player.SendInfo(string.Format("{0} x{1} sent to {2}'s Gift Chest.", player.Manager.GameData.Items[objType].ObjectId, count, target?.Name ?? name));
+                by.SendInfo(string.Format("{0} x{1} sent to {2}'s Gift Chest.", by.Manager.GameData.Items[objType].ObjectId, count, target?.Name ?? name));
             });
             return true;
         }
@@ -384,4 +388,4 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

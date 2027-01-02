@@ -1,33 +1,47 @@
+using System.Linq;
 using wServer.realm.entities;
 using wServer.realm.worlds;
 using db;
 
 namespace wServer.realm.commands
 {
-    internal class CloseRealmCommand : Command
+    internal class CloseRealmCommand : ConsoleCommand
     {
         public CloseRealmCommand() : base("closerealm", 7) { }
+        public override string Usage { get { return "<realm> [seconds]"; } }
+        public override string About { get { return "Oryx closes that Realm; its players go to his castle after the countdown"; } }
+        public override string Confirmation(string args) { return CommandName; }
+        public override bool OneServer { get { return true; } }
 
-        protected override bool Process(Player player, RealmTime time, string args)
+        protected override bool Run(CommandCaller by, RealmTime time, string args)
         {
-            var oryx = (player.Owner as GameWorld)?.Overseer;
+            args = (args ?? "").Trim();
+            var realm = by.World as GameWorld;
+            if (by.World == null)
+            {
+                var words = args.Split(new[] { ' ' }, 2);
+                realm = by.Manager.Monitor.OpenRealms().FirstOrDefault(w => w.Name.Equals(words[0], System.StringComparison.OrdinalIgnoreCase)) as GameWorld;
+                if (realm == null) { by.SendError("No open Realm is named " + words[0] + " (/realms lists them)."); return false; }
+                args = words.Length > 1 ? words[1] : "";
+            }
+            var oryx = realm?.Overseer;
             if (oryx == null)
             {
-                player.SendError("Only in a Realm.");
+                by.SendError("Only in a Realm.");
                 return false;
             }
             int seconds = Oryx.CloseCountdownMs / 1000;
             if (!string.IsNullOrWhiteSpace(args) && (!int.TryParse(args.Trim(), out seconds) || seconds < 0 || seconds > 3600))
             {
-                player.SendError("Usage: /closerealm [seconds until the castle, 0 to 3600]");
+                by.SendError("Usage: /closerealm [seconds until the castle, 0 to 3600]");
                 return false;
             }
             if (!oryx.Close(seconds * 1000))
             {
-                player.SendError("This realm is already closed.");
+                by.SendError("This realm is already closed.");
                 return false;
             }
-            player.SendInfo("Realm closed: the castle in " + seconds + " s.");
+            by.SendInfo("Realm closed: the castle in " + seconds + " s.");
             return true;
         }
     }
@@ -145,4 +159,4 @@ namespace wServer.realm.commands
 #endif
 
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

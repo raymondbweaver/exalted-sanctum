@@ -241,6 +241,7 @@ namespace wServer.realm.entities
                 return;
             }
             TickBattlePass(time);
+            TickMissions();
             if (!Client.SavesClosed && ++lockRenew >= Manager.Logic.TicksFor(LockRenewMs))
             {
                 lockRenew = 0;
@@ -403,4 +404,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

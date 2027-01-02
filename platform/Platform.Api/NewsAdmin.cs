@@ -1,14 +1,17 @@
 using System.Security.Cryptography;
+using ExaltedSanctum.Platform.Admin;
 using MySqlConnector;
 
 namespace ExaltedSanctum.Platform;
 
 public sealed record NewsItem(int Id, string Icon, string Title, string Text, string Link, string Image, DateTime Date);
 public sealed record NewsEdit(string? Icon, string? Title, string? Text, string? Link, DateTime? Date);
+public sealed record NewsRemoval(string? Confirm);
 
 public static class NewsAdmin
 {
     public const int MaxText = 4000;
+    public const string DeleteWords = "delete news";
     public const int MaxImageBytes = 3 * 1024 * 1024;
 
     private static string? Invalid(NewsEdit e)
@@ -23,18 +26,6 @@ public static class NewsAdmin
         if (e.Date is { Year: < 2000 or > 2100 }) return "The date must be between 2000 and 2100.";
         return null;
     }
-
-    private static async Task<SessionAccount?> Staff(HttpContext context, AccountSessions sessions)
-    {
-        var header = context.Request.Headers.Authorization.ToString();
-        var token = header.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase) ? header.Substring(7) : null;
-        if (token != null) return await sessions.Authenticate(token);
-        if (!HttpMethods.IsGet(context.Request.Method) && !SiteSession.SameSite(context)) return null;
-        return await SiteSession.Account(context, sessions);
-    }
-
-    private static IResult? Refuse(SessionAccount? account) =>
-        account == null ? Results.Unauthorized() : account.Rank < 7 ? Results.Json(new { code = "forbidden", message = "Only rank 7 accounts can edit the news." }, statusCode: 403) : null;
 
     private static MySqlCommand Command(MySqlConnection connection, string sql, params (string, object)[] values)
     {
@@ -74,13 +65,10 @@ public static class NewsAdmin
         try { File.Delete(file); } catch (IOException error) { log.LogWarning("News picture {File} not removed: {Error}", Path.GetFileName(file), error.GetType().Name); }
     }
 
-    public static void Map(WebApplication app, string siteFolder)
+    public static void Map(AdminRoutes routes, string siteFolder)
     {
-        var news = app.MapGroup("/api/v1/admin/news").RequireRateLimiting("auth");
-        news.MapGet("", async (HttpContext context, AccountSessions sessions, PlatformDatabase database) =>
+        routes.Get("news", async (PlatformDatabase database) =>
         {
-            var refused = Refuse(await Staff(context, sessions));
-            if (refused != null) return refused;
             await NewsSchema.Ensure(database);
             var items = new List<NewsItem>();
             await using var connection = await database.Open();
@@ -90,60 +78,57 @@ public static class NewsAdmin
                 items.Add(new NewsItem(reader.GetInt32(0), reader.GetString(1), reader.GetString(2), reader.GetString(3), reader.GetString(4), reader.GetString(5), reader.GetDateTime(6)));
             return Results.Ok(items);
         });
-        news.MapPost("", async (NewsEdit edit, HttpContext context, AccountSessions sessions, PlatformDatabase database) =>
+        routes.Post("news", async (NewsEdit edit, AdminVisit visit, PlatformDatabase database) =>
         {
-            var account = await Staff(context, sessions);
-            var refused = Refuse(account);
-            if (refused != null) return refused;
             var invalid = Invalid(edit);
             if (invalid != null) return Results.BadRequest(new { code = "invalid_news", message = invalid });
             await NewsSchema.Ensure(database);
-            await using var connection = await database.Open();
-            await using var command = Command(connection, "INSERT INTO news(icon,title,text,link,date) VALUES(@icon,@title,@text,@link,COALESCE(@date,NOW())); SELECT LAST_INSERT_ID();",
-                Values(edit).Append(("@date", (object?)edit.Date ?? DBNull.Value)).ToArray()!);
-            var id = Convert.ToInt32(await command.ExecuteScalarAsync());
-            LauncherInfo.NewsChanged();
-            app.Logger.LogInformation("News {Id} added by {Account}", id, account!.Username);
+            var id = await visit.Run("news added", edit.Title!.Trim(), async () =>
+            {
+                await using var connection = await database.Open();
+                await using var command = Command(connection, "INSERT INTO news(icon,title,text,link,date) VALUES(@icon,@title,@text,@link,COALESCE(@date,NOW())); SELECT LAST_INSERT_ID();",
+                    Values(edit).Append(("@date", (object?)edit.Date ?? DBNull.Value)).ToArray()!);
+                var added = Convert.ToInt32(await command.ExecuteScalarAsync());
+                LauncherInfo.NewsChanged();
+                return ("ok, item " + added, added);
+            });
             return Results.Ok(new { id });
         });
-        news.MapPut("/{id:int}", async (int id, NewsEdit edit, HttpContext context, AccountSessions sessions, PlatformDatabase database) =>
+        routes.Put("news/{id:int}", async (int id, NewsEdit edit, AdminVisit visit, PlatformDatabase database) =>
         {
-            var account = await Staff(context, sessions);
-            var refused = Refuse(account);
-            if (refused != null) return refused;
             var invalid = Invalid(edit);
             if (invalid != null) return Results.BadRequest(new { code = "invalid_news", message = invalid });
             await NewsSchema.Ensure(database);
-            await using var connection = await database.Open();
-            await using var command = Command(connection, "UPDATE news SET icon=@icon,title=@title,text=@text,link=@link,date=COALESCE(@date,date) WHERE id=@id",
-                Values(edit).Append(("@date", (object?)edit.Date ?? DBNull.Value)).Append(("@id", id)).ToArray()!);
-            if (await command.ExecuteNonQueryAsync() == 0) return Results.NotFound();
-            LauncherInfo.NewsChanged();
-            app.Logger.LogInformation("News {Id} edited by {Account}", id, account!.Username);
-            return Results.NoContent();
+            return await visit.Run("news edited", "item " + id + ": " + edit.Title!.Trim(), async () =>
+            {
+                await using var connection = await database.Open();
+                await using var command = Command(connection, "UPDATE news SET icon=@icon,title=@title,text=@text,link=@link,date=COALESCE(@date,date) WHERE id=@id",
+                    Values(edit).Append(("@date", (object?)edit.Date ?? DBNull.Value)).Append(("@id", id)).ToArray()!);
+                if (await command.ExecuteNonQueryAsync() == 0) return NoItem;
+                LauncherInfo.NewsChanged();
+                return Written;
+            });
         });
-        news.MapDelete("/{id:int}", async (int id, HttpContext context, AccountSessions sessions, PlatformDatabase database) =>
+        routes.Delete("news/{id:int}", async (int id, [Microsoft.AspNetCore.Mvc.FromBody] NewsRemoval? removal, AdminVisit visit, PlatformDatabase database, ILogger<AdminArea> log) =>
         {
-            var account = await Staff(context, sessions);
-            var refused = Refuse(account);
-            if (refused != null) return refused;
+            if (AdminVisit.Unconfirmed(removal?.Confirm, DeleteWords) is { } unconfirmed) return unconfirmed;
             await NewsSchema.Ensure(database);
-            await using var connection = await database.Open();
-            string? image;
-            await using (var read = Command(connection, "SELECT image FROM news WHERE id=@id", ("@id", id)))
-                image = (await read.ExecuteScalarAsync()) as string;
-            await using var command = Command(connection, "DELETE FROM news WHERE id=@id", ("@id", id));
-            if (await command.ExecuteNonQueryAsync() == 0) return Results.NotFound();
-            RemoveFile(ImageFile(siteFolder, image), app.Logger);
-            LauncherInfo.NewsChanged();
-            app.Logger.LogInformation("News {Id} removed by {Account}", id, account!.Username);
-            return Results.NoContent();
+            return await visit.Run("news removed", "item " + id, async () =>
+            {
+                await using var connection = await database.Open();
+                string? image = null, title = null;
+                await using (var read = Command(connection, "SELECT image,title FROM news WHERE id=@id", ("@id", id)))
+                await using (var row = await read.ExecuteReaderAsync())
+                    if (await row.ReadAsync()) { image = row.GetString(0); title = row.GetString(1); }
+                await using var command = Command(connection, "DELETE FROM news WHERE id=@id", ("@id", id));
+                if (await command.ExecuteNonQueryAsync() == 0) return NoItem;
+                RemoveFile(ImageFile(siteFolder, image), log);
+                LauncherInfo.NewsChanged();
+                return ("ok: " + title, Results.NoContent());
+            });
         });
-        news.MapPost("/{id:int}/image", async (int id, HttpContext context, AccountSessions sessions, PlatformDatabase database) =>
+        routes.Post("news/{id:int}/image", async (int id, HttpContext context, AdminVisit visit, PlatformDatabase database, ILogger<AdminArea> log) =>
         {
-            var account = await Staff(context, sessions);
-            var refused = Refuse(account);
-            if (refused != null) return refused;
             var limit = context.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>();
             if (limit != null && !limit.IsReadOnly) limit.MaxRequestBodySize = MaxImageBytes + 1;
             var declared = context.Request.ContentLength;
@@ -160,45 +145,47 @@ public static class NewsAdmin
             var kind = PictureKind(data);
             if (kind == null) return Results.BadRequest(new { code = "invalid_image", message = "The picture must be a PNG or a JPEG." });
             await NewsSchema.Ensure(database);
-            await using var connection = await database.Open();
-            string? old;
-            await using (var read2 = Command(connection, "SELECT image FROM news WHERE id=@id", ("@id", id)))
+            return await visit.Run("news picture set", "item " + id + ", " + data.Length + " bytes", async () =>
             {
-                var found = await read2.ExecuteScalarAsync();
-                if (found == null) return Results.NotFound();
-                old = found as string;
-            }
-            var name = id + "-" + Convert.ToHexString(RandomNumberGenerator.GetBytes(8)).ToLowerInvariant() + "." + kind;
-            Directory.CreateDirectory(ImagesFolder(siteFolder));
-            await File.WriteAllBytesAsync(Path.Combine(ImagesFolder(siteFolder), name), data);
-            await using (var update = Command(connection, "UPDATE news SET image=@image WHERE id=@id", ("@image", "/news-images/" + name), ("@id", id)))
-                await update.ExecuteNonQueryAsync();
-            RemoveFile(ImageFile(siteFolder, old), app.Logger);
-            LauncherInfo.NewsChanged();
-            app.Logger.LogInformation("News {Id} picture set by {Account} ({Bytes} bytes)", id, account!.Username, data.Length);
-            return Results.Ok(new { image = "/news-images/" + name });
+                await using var connection = await database.Open();
+                if (await ImageOf(connection, id) is not { } old) return NoItem;
+                var name = id + "-" + Convert.ToHexString(RandomNumberGenerator.GetBytes(8)).ToLowerInvariant() + "." + kind;
+                Directory.CreateDirectory(ImagesFolder(siteFolder));
+                await File.WriteAllBytesAsync(Path.Combine(ImagesFolder(siteFolder), name), data);
+                await using (var update = Command(connection, "UPDATE news SET image=@image WHERE id=@id", ("@image", "/news-images/" + name), ("@id", id)))
+                    await update.ExecuteNonQueryAsync();
+                RemoveFile(ImageFile(siteFolder, old), log);
+                LauncherInfo.NewsChanged();
+                return ("ok", Results.Ok(new { image = "/news-images/" + name }));
+            });
         });
-        news.MapDelete("/{id:int}/image", async (int id, HttpContext context, AccountSessions sessions, PlatformDatabase database) =>
+        routes.Delete("news/{id:int}/image", async (int id, AdminVisit visit, PlatformDatabase database, ILogger<AdminArea> log) =>
         {
-            var account = await Staff(context, sessions);
-            var refused = Refuse(account);
-            if (refused != null) return refused;
             await NewsSchema.Ensure(database);
-            await using var connection = await database.Open();
-            string? old;
-            await using (var read = Command(connection, "SELECT image FROM news WHERE id=@id", ("@id", id)))
+            return await visit.Run("news picture removed", "item " + id, async () =>
             {
-                var found = await read.ExecuteScalarAsync();
-                if (found == null) return Results.NotFound();
-                old = found as string;
-            }
-            await using (var update = Command(connection, "UPDATE news SET image='' WHERE id=@id", ("@id", id)))
-                await update.ExecuteNonQueryAsync();
-            RemoveFile(ImageFile(siteFolder, old), app.Logger);
-            LauncherInfo.NewsChanged();
-            app.Logger.LogInformation("News {Id} picture removed by {Account}", id, account!.Username);
-            return Results.NoContent();
+                await using var connection = await database.Open();
+                if (await ImageOf(connection, id) is not { } old) return NoItem;
+                await using (var update = Command(connection, "UPDATE news SET image='' WHERE id=@id", ("@id", id)))
+                    await update.ExecuteNonQueryAsync();
+                RemoveFile(ImageFile(siteFolder, old), log);
+                LauncherInfo.NewsChanged();
+                return Written;
+            });
         });
+    }
+
+    private static (string, IResult) NoItem => ("not done: there is no such item", Results.NotFound());
+    private static (string, IResult) Written => ("ok", Results.NoContent());
+
+    private static async Task<string?> ImageOf(MySqlConnection connection, int id)
+    {
+        await using var read = Command(connection, "SELECT image FROM news WHERE id=@id", ("@id", id));
+        return await read.ExecuteScalarAsync() as string;
+    }
+
+    public static void MapPictures(WebApplication app, string siteFolder)
+    {
         app.MapMethods("/news-images/{name}", new[] { "GET", "HEAD" }, (string name) =>
         {
             var file = ImageName(name) ? Path.Combine(ImagesFolder(siteFolder), name) : null;
@@ -241,4 +228,4 @@ public static class NewsSchema
         finally { Lock.Release(); }
     }
 }
-// Last modified by raymond at 1:47 PM EST December 25th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

@@ -21,7 +21,7 @@ namespace wServer.networking
             public string File;
             public int Line;
             public int State;
-            public int QueuedAt = Environment.TickCount;
+            public long QueuedAt = Environment.TickCount64;
             public Foldable Fold;
         }
 
@@ -139,8 +139,8 @@ namespace wServer.networking
 
         public static bool WaitForPending(int timeoutMS)
         {
-            var end = Environment.TickCount + timeoutMS;
-            while (PendingTotal > 0 && Environment.TickCount < end)
+            var end = Environment.TickCount64 + timeoutMS;
+            while (PendingTotal > 0 && Environment.TickCount64 < end)
                 Thread.Sleep(20);
             return PendingTotal == 0;
         }
@@ -178,10 +178,10 @@ namespace wServer.networking
         {
             if (Interlocked.CompareExchange(ref draining, 1, 0) == 0)
             {
-                int asked = Environment.TickCount;
+                long asked = Environment.TickCount64;
                 drainSlots.WaitAsync().ContinueWith(t =>
                 {
-                    TickProfile.DbSlotWait(Math.Max(0, unchecked(Environment.TickCount - asked)));
+                    TickProfile.DbSlotWait((int)Math.Max(0, Environment.TickCount64 - asked));
                     Drain(null);
                 }, TaskContinuationOptions.DenyChildAttach);
             }
@@ -203,8 +203,8 @@ namespace wServer.networking
                             if (Interlocked.CompareExchange(ref item.State, Started, Queued) != Queued)
                                 continue;
                             Exception error = null;
-                            long started = Environment.TickCount;
-                            TickProfile.DbQueueWait(Math.Max(0, unchecked(Environment.TickCount - item.QueuedAt)), parent.ConnId);
+                            long started = Environment.TickCount64;
+                            TickProfile.DbQueueWait((int)Math.Max(0, Environment.TickCount64 - item.QueuedAt), parent.ConnId);
                             try
                             {
                                 if (item.Plain != null)
@@ -220,7 +220,7 @@ namespace wServer.networking
                                 error = ex;
                                 if (db != null) { db.Dispose(); db = null; }
                             }
-                            long took = Environment.TickCount - started;
+                            long took = Environment.TickCount64 - started;
                             if (took > SlowWorkMs && item.Plain == null)
                                 log.WarnFormat("Database work from {0} for {1} took {2} ms", Origin(item), parent.Describe(), took);
                             Complete(item, error);
@@ -261,4 +261,4 @@ namespace wServer.networking
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

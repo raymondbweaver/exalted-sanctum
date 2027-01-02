@@ -9,16 +9,18 @@ using System.Linq;
 
 namespace wServer.realm.commands
 {
-    internal class AllOnlineCommand : Command
+    internal class AllOnlineCommand : ConsoleCommand
     {
         public AllOnlineCommand() : base("online", 7)
         {
         }
+        public override string Usage { get { return ""; } }
+        public override string About { get { return "Who is online, where, and from which address"; } }
 
-        protected override bool Process(Player player, RealmTime time, string args)
+        protected override bool Run(CommandCaller by, RealmTime time, string args)
         {
             var sb = new StringBuilder("Users online: \r\n");
-            foreach (Client i in player.Manager.Clients.Values)
+            foreach (Client i in by.Manager.Clients.Values)
             {
                 if (i.Stage == ProtocalStage.Disconnected || i.Player == null || i.Player.Owner == null) continue;
                 sb.AppendFormat("{0}#{1}@{2}\r\n",
@@ -27,7 +29,7 @@ namespace wServer.realm.commands
                     i.Socket.RemoteEndPoint);
             }
 
-            player.SendInfo(sb.ToString());
+            by.SendInfo(sb.ToString());
             return true;
         }
     }
@@ -45,56 +47,64 @@ namespace wServer.realm.commands
         }
     }
 
-    internal class AnnounceCommand : Command
+    internal class AnnounceCommand : ConsoleCommand
     {
         public AnnounceCommand() : base("announce", 7)
         {
         }
+        public override string Usage { get { return "<text>"; } }
+        public override string About { get { return "Says the text to everyone online"; } }
 
-        protected override bool Process(Player player, RealmTime time, string args)
+        protected override bool Run(CommandCaller by, RealmTime time, string args)
         {
-            player.Manager.Chat.Announce(args);
+            by.Manager.Chat.Announce(args);
             return true;
         }
     }
 
-    internal class SaveCommand : Command
+    internal class SaveCommand : ConsoleCommand
     {
         public SaveCommand() : base("save", 7)
         {
         }
+        public override string Usage { get { return ""; } }
+        public override string About { get { return "Saves every character online"; } }
 
-        protected override bool Process(Player player, RealmTime time, string args)
+        protected override bool Run(CommandCaller by, RealmTime time, string args)
         {
-            foreach (Client i in player.Manager.Clients.Values)
+            foreach (Client i in by.Manager.Clients.Values)
                 if (i?.Player?.Owner != null)
                     i.Save();
 
-            player.SendInfo("Saved all clients!");
+            by.SendInfo("Saved all clients!");
             return true;
         }
     }
 
-    internal class RestartCommand : Command
+    internal class RestartCommand : ConsoleCommand
     {
         public RestartCommand() : base("restart", 7) { }
+        public override string Usage { get { return "[minutes] | cancel"; } }
+        public override string About { get { return "Saves everyone and restarts the world server in 10 s, or after a countdown"; } }
+        public override string Confirmation(string args) { return args.Trim().Equals("cancel", StringComparison.OrdinalIgnoreCase) ? null : CommandName; }
+        public override bool OneServer { get { return true; } }
 
         private static int started;
 
-        protected override bool Process(Player player, RealmTime time, string args)
+        protected override bool Run(CommandCaller by, RealmTime time, string args)
         {
             args = (args ?? "").Trim();
-            if (args.Length > 0 && System.Threading.Volatile.Read(ref started) == 0) return Countdown(player, args);
+            if (args.Length > 0 && System.Threading.Volatile.Read(ref started) == 0) return Countdown(by, args);
             if (System.Threading.Interlocked.Exchange(ref started, 1) == 1)
             {
-                player.SendError("The server is already restarting.");
+                by.SendError("The server is already restarting.");
                 return false;
             }
-            player.Manager.Restart.Drop();
+            by.Manager.Restart.Drop();
             var timer = new System.Timers.Timer(10000) { AutoReset = false };
             timer.Elapsed += Program.AutoRestartc;
 
-            foreach (Client i in player.Manager.Clients.Values)
+            foreach (Client i in by.Manager.Clients.Values)
             {
                 if (i?.Player?.Owner != null)
                 {
@@ -103,26 +113,26 @@ namespace wServer.realm.commands
                 }
             }
             timer.Start();
-            
+            if (by.World == null) by.SendInfo("Everyone is saved; the server restarts in 10 seconds.");
             return true;
         }
 
-        private static bool Countdown(Player player, string args)
+        private static bool Countdown(CommandCaller by, string args)
         {
-            var countdown = player.Manager.Restart;
+            var countdown = by.Manager.Restart;
             if (args.Equals("cancel", StringComparison.OrdinalIgnoreCase))
             {
-                player.SendInfo(countdown.Cancel(player.Name));
+                by.SendInfo(countdown.Cancel(by.Name));
                 return true;
             }
             var parts = args.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             int minutes, secondsPerMinute = 60, most = 1;
             if (parts.Length > most || !int.TryParse(parts[0], out minutes) || minutes < 1 || minutes > RestartCountdown.MaxMinutes)
             {
-                player.SendHelp("Usage: /restart, /restart [minutes, 1 to " + RestartCountdown.MaxMinutes + "] or /restart cancel");
+                by.SendHelp("Usage: /restart, /restart [minutes, 1 to " + RestartCountdown.MaxMinutes + "] or /restart cancel");
                 return false;
             }
-            player.SendInfo(countdown.Start(minutes, secondsPerMinute, player.Name));
+            by.SendInfo(countdown.Start(minutes, secondsPerMinute, by.Name));
             return true;
         }
     }
@@ -139,14 +149,16 @@ namespace wServer.realm.commands
         }
     }
 
-    internal class UptimeCommand : Command
+    internal class UptimeCommand : ConsoleCommand
     {
         public UptimeCommand() : base("uptime", 6) { }
+        public override string Usage { get { return ""; } }
+        public override string About { get { return "How long the world server has run"; } }
 
-        protected override bool Process(Player player, RealmTime time, string args)
+        protected override bool Run(CommandCaller by, RealmTime time, string args)
         {
             var uptime = DateTime.Now - Program.StartTime;
-            player.SendInfo("Server Uptime: " + uptime.ToString());
+            by.SendInfo("Server Uptime: " + uptime.ToString());
             return true;
         }
     }
@@ -214,4 +226,4 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

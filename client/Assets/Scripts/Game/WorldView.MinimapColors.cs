@@ -12,9 +12,43 @@ namespace ExaltedSanctum.Game
         private Texture2D miniStaging;
         private readonly Color32[] miniStagingPixels = new Color32[MiniBlock * MiniBlock];
 
+        internal const int MiniNearSize = 64;
+        internal Texture2D MiniNear;
+        internal Rect MiniNearRect;
+        private bool miniNearStale;
+        private static bool BlocksCopy { get { return (SystemInfo.copyTextureSupport & UnityEngine.Rendering.CopyTextureSupport.Basic) != 0 && !MiniNoCopy; } }
+        internal static bool MiniNoCopy;
+
+        private void UpdateMiniNear(Vector2 at)
+        {
+            if (!hasMini || MiniTex == null || BlocksCopy) return;
+            if (MiniNear == null)
+            {
+                MiniNear = new Texture2D(MiniNearSize, MiniNearSize, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+                Debug.Log("minimap: no block copies on this GPU (" + SystemInfo.copyTextureSupport + "), the squares round the player have a picture of their own");
+                miniNearStale = true;
+            }
+            int w = Mathf.Min(MiniNearSize, MapW), h = Mathf.Min(MiniNearSize, MapH);
+            var c = MiniNearRect.center;
+            bool moved = Mathf.Abs(at.x - c.x) > 8f || Mathf.Abs(at.y - c.y) > 8f;
+            if (!miniNearStale && !moved) return;
+            if (moved || MiniNearRect.width.CompareTo(w) != 0 || MiniNearRect.height.CompareTo(h) != 0 || MiniNearRect.xMax > MapW || MiniNearRect.yMax > MapH)
+            {
+                var next = new Rect(Mathf.Clamp(Mathf.FloorToInt(at.x) - w / 2, 0, MapW - w), Mathf.Clamp(Mathf.FloorToInt(at.y) - h / 2, 0, MapH - h), w, h);
+                if (next == MiniNearRect && !miniNearStale) return;
+                MiniNearRect = next;
+            }
+            miniNearStale = false;
+            var to = MiniNear.GetPixelData<Color32>(0);
+            int x0 = (int)MiniNearRect.xMin, row0 = MapH - (int)MiniNearRect.yMax;
+            for (int r = 0; r < h; r++) Unity.Collections.NativeArray<Color32>.Copy(mini, (row0 + r) * MapW + x0, to, r * MiniNearSize, w);
+            MiniNear.Apply(false);
+        }
+
         private void MiniChanged(int i)
         {
             miniDirty = true;
+            miniNearStale = true;
             int b = (i / MapW) / MiniBlock * miniBlocksX + (i % MapW) / MiniBlock;
             if (miniBlockDirty[b]) return;
             miniBlockDirty[b] = true;
@@ -84,7 +118,7 @@ namespace ExaltedSanctum.Game
         private void UpdateMiniTexture()
         {
             if (!miniDirty || MiniTex == null) return;
-            bool blocks = (SystemInfo.copyTextureSupport & UnityEngine.Rendering.CopyTextureSupport.Basic) != 0;
+            bool blocks = BlocksCopy;
             if ((!blocks || MiniHalfSecond) && Time.time - miniApplied < 0.5f) return;
             miniApplied = Time.time;
             int n = blocks && !MiniHalfSecond ? Mathf.Min(MiniBlocksAFrame, miniDirtyBlocks.Count) : miniDirtyBlocks.Count;
@@ -112,4 +146,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

@@ -8,12 +8,12 @@ namespace wServer.realm
     public partial class Entity
     {
         internal const int ShotKeepMs = 5000;
-        private struct RetiredShot { public Projectile Shot; public int At; public World World; }
+        private struct RetiredShot { public Projectile Shot; public long At; public World World; }
         private static readonly Queue<RetiredShot> retiredShots = new Queue<RetiredShot>();
 
         internal static void RetireShot(Projectile shot, World world)
         {
-            int now = Environment.TickCount;
+            long now = Environment.TickCount64;
             lock (retiredShots)
             {
                 retiredShots.Enqueue(new RetiredShot { Shot = shot, At = now, World = world });
@@ -82,4 +82,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

@@ -2,7 +2,7 @@
   var Site = window.Site, el = Site.el;
   var STAT_NAMES = ['HP', 'MP', 'ATT', 'DEF', 'SPD', 'VIT', 'WIS', 'DEX'];
   var RARITIES = ['Common', 'Uncommon', 'Rare', 'Legendary', 'Divine'];
-  var game = null, data = null;
+  var game = null, data = null, said = {};
   var totals = {};
 
   var signIn = document.querySelector('[data-sign-in]');
@@ -46,30 +46,38 @@
     s.setAttribute('aria-label', info ? info.n : 'Unknown item ' + type);
     s.appendChild(sprite(info ? info.x : null, options.small ? 24 : 32));
     var tier = tierText(info);
-    if (tier) s.appendChild(el('span', 'tier ' + (tier === 'UT' ? 'ut' : 'tiered'), tier));
+    if (tier) s.appendChild(el('span', 'tier-tag ' + (tier === 'UT' ? 'ut' : 'tiered'), tier));
     if (n > 1) s.appendChild(el('span', 'qty', String(n)));
     return s;
   }
 
+  var texts = null;
+  function loadTexts(target) {
+    if (texts) return;
+    texts = Site.json('/game/item-text.json').then(function (t) { said = t; if (!tooltip.hidden && target === shownFor) showTip(target); }).catch(function () { });
+  }
+  var shownFor = null;
   function showTip(target) {
+    shownFor = target;
+    loadTexts(target);
     var type = Number.parseInt(target.dataset.type, 10);
-    var info = item(type);
+    var info = item(type), more = said[type] || {};
     tooltip.textContent = '';
     var head = el('div', 'tip-head');
     head.appendChild(el('strong', null, info ? info.n : 'Unknown item'));
     var tier = tierText(info);
-    if (tier) head.appendChild(el('span', 'tier ' + (tier === 'UT' ? 'ut' : 'tiered'), tier));
+    if (tier) head.appendChild(el('span', 'tier-tag ' + (tier === 'UT' ? 'ut' : 'tiered'), tier));
     tooltip.appendChild(head);
-    if (info && info.e) tooltip.appendChild(el('p', 'tip-bonus', 'On equip: ' + info.e.join(', ')));
-    if (info && info.d) tooltip.appendChild(el('p', 'tip-text', info.d));
+    if (more.e) tooltip.appendChild(el('p', 'tip-bonus', 'On equip: ' + more.e.join(', ')));
+    if (more.d) tooltip.appendChild(el('p', 'tip-text', more.d));
     var facts = [];
-    if (info && info.sb) facts.push('Soulbound');
-    if (info && info.fb) facts.push('Fame bonus ' + info.fb + '%');
-    if (info && info.fp) facts.push('Feed power ' + info.fp);
+    if (more.sb) facts.push('Soulbound');
+    if (more.fb) facts.push('Fame bonus ' + more.fb + '%');
+    if (more.fp) facts.push('Feed power ' + more.fp);
     if (target.dataset.note) facts.push(target.dataset.note);
     var t = totals[type];
     if (t && t.count > 1) facts.push('You have ' + t.count);
-    if (facts.length) tooltip.appendChild(el('p', 'tip-facts', facts.join(' · ')));
+    if (facts.length) tooltip.appendChild(el('p', 'tip-facts', facts.join(', ')));
     tooltip.hidden = false;
     var r = target.getBoundingClientRect();
     var w = tooltip.offsetWidth, h = tooltip.offsetHeight;
@@ -119,7 +127,7 @@
     title.appendChild(el('h3', null, info.n));
     var maxed = 0;
     c.stats.forEach(function (v, i) { if (info.max[i] > 0 && v >= info.max[i]) maxed++; });
-    title.appendChild(el('p', 'small', 'Level ' + c.level + ' · ' + c.fame.toLocaleString() + ' fame'));
+    title.appendChild(el('p', 'small', 'Level ' + c.level + ', ' + c.fame.toLocaleString() + ' fame'));
     head.appendChild(title);
     head.appendChild(el('span', 'maxed' + (maxed === 8 ? ' all' : ''), maxed + '/8'));
     card.appendChild(head);
@@ -190,7 +198,7 @@
     var title = el('div', 'title');
     title.appendChild(el('h3', null, petName(p)));
     var form = game.pets[p.type];
-    title.appendChild(el('p', 'small', (RARITIES[p.rarity] || 'Rarity ' + p.rarity) + (form && form.f ? ' · ' + form.f : '')));
+    title.appendChild(el('p', 'small', (RARITIES[p.rarity] || 'Rarity ' + p.rarity) + (form && form.f ? ' ' + form.f.toLowerCase() : '')));
     head.appendChild(title);
     card.appendChild(head);
     var list = el('ul', 'abilities');
@@ -357,7 +365,7 @@
 
   var gamePromise = null;
   function loadGame() {
-    if (!gamePromise) gamePromise = fetch('/game/items.json').then(function (r) { if (!r.ok) throw new Error('items'); return r.json(); });
+    if (!gamePromise) gamePromise = Site.json('/game/items.json');
     return gamePromise;
   }
   function showSignIn() {
@@ -367,7 +375,7 @@
   function load() {
     loading.hidden = false; signIn.hidden = true;
     Promise.all([Site.request('/api/v1/site/account'), loadGame()]).then(function (results) {
-      if (results[0].status === 401) { showSignIn(); return; }
+      if (results[0].status === 401) { Site.forget(); showSignIn(); return; }
       if (!results[0].ok) throw new Error('account ' + results[0].status);
       return results[0].json().then(function (account) {
         data = account; game = results[1];
@@ -397,4 +405,4 @@
   });
   Site.me().then(function (me) { if (me) load(); else showSignIn(); });
 })();
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

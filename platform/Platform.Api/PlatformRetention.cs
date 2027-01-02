@@ -4,7 +4,7 @@ namespace ExaltedSanctum.Platform;
 
 public sealed class PlatformRetention(PlatformDatabase database, ILogger<PlatformRetention> logger) : BackgroundService
 {
-    public static readonly TimeSpan Keep = TimeSpan.FromDays(1);
+    public static readonly TimeSpan Keep = TimeSpan.FromDays(1), KeepAdminSessions = TimeSpan.FromDays(90);
     private static readonly TimeSpan Every = TimeSpan.FromHours(1);
     private const int Batch = 1000;
     private const int MaxBatches = 100;
@@ -38,6 +38,7 @@ public sealed class PlatformRetention(PlatformDatabase database, ILogger<Platfor
         var families = await Sweep(connection,
             "DELETE FROM platform_session_families WHERE created_at<@cut AND NOT EXISTS (SELECT 1 FROM platform_sessions s WHERE s.family_id=platform_session_families.id) LIMIT " + Batch, cut, cancellation);
         var actions = await Sweep(connection, "DELETE FROM platform_account_actions WHERE expires_at<@cut LIMIT " + Batch, cut, cancellation);
+        await Sweep(connection, "DELETE FROM admin_sessions WHERE created_at<@cut LIMIT " + Batch, now - KeepAdminSessions, cancellation);
         return new Deleted(tickets, sessions, families, actions);
     }
 
@@ -55,4 +56,4 @@ public sealed class PlatformRetention(PlatformDatabase database, ILogger<Platfor
         return total;
     }
 }
-// Last modified by raymond at 11:41 AM EST December 8th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

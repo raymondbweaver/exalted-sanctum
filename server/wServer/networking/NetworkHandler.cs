@@ -45,7 +45,9 @@ namespace wServer.networking
         private volatile bool helloSeen;
 
         private int inQueued, overflowed;
-        private int rateFrom, rateCount;
+        private long rateFrom;
+        private int rateCount;
+        private readonly int[] rateKinds = new int[256];
         private long inBytes;
 
         private static readonly ConcurrentDictionary<NetworkHandler, byte> live = new ConcurrentDictionary<NetworkHandler, byte>();
@@ -122,4 +124,4 @@ namespace wServer.networking
         private int disposedOnce;
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

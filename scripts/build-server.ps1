@@ -39,7 +39,7 @@ function Step([string]$what, [scriptblock]$run) {
 
 $protocol = "$root\client\Assets\Scripts\Protocol"
 function InputStamp {
-    $files = @(foreach ($d in $s, "$root\platform", "$root\site", $protocol) { Get-ChildItem -LiteralPath $d -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '\\(bin|obj)\\' -and $_.FullName -notmatch '\\site\\game\\' } }) +
+    $files = @(foreach ($d in $s, "$root\platform", "$root\site", $protocol, "$root\tests\PluginHarness") { Get-ChildItem -LiteralPath $d -Recurse -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '\\(bin|obj)\\' -and $_.FullName -notmatch '\\site\\game\\' } }) +
         @(Get-Item -LiteralPath "$root\VERSION", "$PSScriptRoot\build-server.ps1", "$PSScriptRoot\sync-data.ps1")
     $ticks = [decimal]0; $bytes = [decimal]0
     foreach ($f in $files) { $ticks += $f.LastWriteTimeUtc.Ticks; $bytes += $f.Length }
@@ -81,7 +81,14 @@ foreach ($old in 'server.exe.config', 'wServer.exe.config', 'ExaltedSanctumServi
     Remove-Item -LiteralPath "$rel\$old" -ErrorAction SilentlyContinue
 }
 [void](Step 'sync-data' { & "$PSScriptRoot\sync-data.ps1" *>&1 })
+Remove-Item -LiteralPath "$rel\platform\wwwroot" -Recurse -Force -ErrorAction SilentlyContinue
 $warnings += Step 'Platform build' { & dotnet publish "$root\platform\Platform.Api" -c Release -o "$rel\platform" --nologo -v q }
+if (Test-Path -LiteralPath "$root\tests\PluginHarness\PluginHarness.csproj") {
+    $checker = "$rel\plugin-checker"
+    if (Test-Path -LiteralPath $checker) { Remove-Item -LiteralPath $checker -Recurse -Force }
+    $warnings += Step 'Plugin checker build' { & dotnet publish "$root\tests\PluginHarness\PluginHarness.csproj" -c Release -o $checker --artifacts-path "$root\_local\plugin-checker-build" --nologo -v q }
+    [void](Step 'Plugin checker data' { & "$checker\PluginHarness.exe" --publish $root "$checker\checker" ([IO.File]::ReadAllText("$root\VERSION").Trim()) --beside-servers })
+}
 robocopy "$s\maps" "$rel\maps" /E /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { Write-Host "BUILD FAILED: copying the maps (robocopy $LASTEXITCODE)"; exit 1 }
 $global:LASTEXITCODE = 0
@@ -101,4 +108,4 @@ Copy-Item "$root\VERSION" $rel -Force
 [IO.File]::WriteAllText($stampFile, $stamp)
 [IO.File]::WriteAllText($startFile, $buildStart.Ticks.ToString())
 Write-Host ("Built to $rel (servers, platform, site, maps, start.ps1 and stop.ps1) in {0:0} s{1}; {2} warnings, log: {3}" -f $sw.Elapsed.TotalSeconds, $(if ($env:EXALTEDSANCTUM_TEST_SERVER) { ', the TEST build' } else { '' }), $warnings, $log)
-# Last modified by raymond at 7:52 PM EST December 23rd, 2026
+# Last modified by raymond at 11:20 PM EST January 1st, 2027

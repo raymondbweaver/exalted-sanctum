@@ -2,6 +2,7 @@
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.RateLimiting;
 using ExaltedSanctum.Platform;
+using ExaltedSanctum.Platform.Admin;
 using ExaltedSanctum.Authentication;
 using ExaltedSanctum.Protocol;
 using ExaltedSanctum.Transport;
@@ -9,7 +10,10 @@ using ExaltedSanctum.Transport;
 var migrate = args.Contains("--migrate");
 var mailTestIndex = Array.IndexOf(args, "--mail-test");
 string? mailTest = mailTestIndex >= 0 && mailTestIndex + 1 < args.Length ? args[mailTestIndex + 1] : null;
-var builder = WebApplication.CreateBuilder(args.Where((arg, index) => arg != "--migrate" && (mailTestIndex < 0 || (index != mailTestIndex && index != mailTestIndex + 1))).ToArray());
+var enrolIndex = Array.FindIndex(args, arg => arg is "--admin-enrol" or "--admin-remove" or "--admin-list");
+string? enrolName = enrolIndex >= 0 && args[enrolIndex] != "--admin-list" && enrolIndex + 1 < args.Length ? args[enrolIndex + 1] : null;
+var builder = WebApplication.CreateBuilder(args.Where((arg, index) => arg != "--migrate" && (mailTestIndex < 0 || (index != mailTestIndex && index != mailTestIndex + 1))
+    && (enrolIndex < 0 || (index != enrolIndex && (enrolName == null || index != enrolIndex + 1)))).ToArray());
 builder.WebHost.ConfigureKestrel(options =>
 {
     options.Limits.MaxRequestBodySize = LegacyProxy.BodyLimit;
@@ -52,8 +56,7 @@ var play = new PlayServer(siteFolder, builder.Configuration, publicHost);
 SiteServer? site = null;
 if (sitePort > 0)
 {
-    site = new SiteServer(sitePort, siteHttpPort, serverCertificate != null, siteFolder, publicHost, accountPort, worldPort, httpsPort,
-        new Uri((builder.Configuration["Urls"] ?? "http://127.0.0.1:8090").Split(';')[0]).Port, play);
+    site = new SiteServer(sitePort, siteHttpPort, serverCertificate != null, siteFolder, publicHost, accountPort, worldPort, play);
 }
 if (lanAddress != null || serverCertificate != null || site != null)
 {
@@ -109,6 +112,10 @@ builder.Services.AddSingleton(new ContentFiles(Path.GetDirectoryName(serverConfi
 builder.Services.AddSingleton(services => new LauncherInfo(Path.GetDirectoryName(serverConfig)!, siteFolder, publicHost, builder.Configuration, services.GetRequiredService<PlatformDatabase>()));
 builder.Services.AddSingleton(rateLimits);
 builder.Services.AddSingleton<LoginThrottle>();
+var serverFolder = Path.GetFullPath(builder.Configuration["Admin:ServerFolder"] ?? Path.GetDirectoryName(serverConfig)!);
+builder.Services.AddSingleton(new ServerPlace(serverFolder, accountPort, worldPort));
+builder.Services.AddSingleton(new ServerLogs(serverFolder));
+builder.Services.AddSingleton(services => new WorldChannel(serverFolder, services.GetRequiredService<ILogger<WorldChannel>>()));
 builder.Services.AddRateLimiter(rateLimits.Configure);
 builder.Services.AddResponseCompression(options =>
 {
@@ -159,6 +166,13 @@ if (migrate)
     return;
 }
 
+var adminKeyPath = builder.Configuration["Admin:KeyFile"] ?? AdminKey.DefaultPath;
+if (enrolIndex >= 0)
+{
+    Environment.ExitCode = await AdminEnrol.Run(args[enrolIndex], enrolName, app.Services.GetRequiredService<PlatformDatabase>(), adminKeyPath);
+    return;
+}
+
 if (rateLimits.TrustedProxyCount > 0)
     app.Logger.LogInformation("X-Forwarded-For honoured from {Count} trusted proxy address(es)", rateLimits.TrustedProxyCount);
 if (serverCertificate != null)
@@ -198,6 +212,20 @@ if (publicName != null)
         context.Response.StatusCode = StatusCodes.Status421MisdirectedRequest;
     });
 }
+var area = AdminArea.Create(app, name => builder.Configuration["Admin:" + name] ?? Cfg(name), adminKeyPath, sitePort, requireHttps, routes =>
+{
+    routes.Area.Map(routes);
+    AdminOverview.Map(routes);
+    AdminSeasons.Map(routes);
+    AdminMissions.Map(routes);
+    AdminPlugins.Map(routes, serverFolder);
+    NewsAdmin.Map(routes, siteFolder);
+    AdminConsole.Map(routes);
+    AdminLogs.Map(routes);
+    AdminPlayers.Map(routes);
+    AdminSecurity.Map(routes, new SecurityFacts(requireHttps, httpsPort, serverCertificate?.Certificate.NotAfter, new Uri((builder.Configuration["Urls"] ?? "http://127.0.0.1:8090").Split(';')[0]).Port));
+});
+if (area != null) app.Use(area.Gate);
 if (site != null)
 {
     app.Logger.LogInformation("Website on port {Port} ({Scheme}), http redirect port {HttpPort}, from {Folder}", sitePort, serverCertificate != null ? "https" : "plain, loopback only", siteHttpPort, siteFolder);
@@ -383,8 +411,8 @@ tickets.MapPost("/redeem-launch", async (RedeemLaunchRequest request, AdmissionT
     var tokens = await service.RedeemLaunch(request.Ticket, protocol);
     return tokens == null ? Results.Unauthorized() : Results.Ok(tokens);
 });
-NewsAdmin.Map(app, siteFolder);
-SiteSession.Map(app, rateLimits);
+NewsAdmin.MapPictures(app, siteFolder);
+SiteSession.Map(app, rateLimits, area);
 app.MapGet("/api/v1/launcher/init", async (LauncherInfo launcher) => Results.Ok(await launcher.Init())).RequireRateLimiting("tickets");
 app.MapMethods("/downloads/build/{**path}", new[] { "GET", "HEAD" }, (string path, LauncherInfo launcher) => launcher.Download(path)).RequireRateLimiting("downloads");
 app.MapGet("/api/v1/content", (ContentFiles content) => content.Catalog()).RequireRateLimiting("downloads");
@@ -413,4 +441,4 @@ partial class Program
 {
     const string ClientUpdateMessage = "This client is out of date. You need to use the launcher to update (exaltedsanctum.com).";
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

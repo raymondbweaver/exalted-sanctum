@@ -129,13 +129,32 @@ namespace ExaltedSanctum.Game
 
         public void OnTick(Vector2 target, int tickMs, int tickId, int lastTickId, int nowMs)
         {
-            if (Culled) { motion.Snap(target.x, target.y); Position = target; return; }
+            if (Culled)
+            {
+                var from = MapPosition;
+                mapSpan = Mathf.Clamp(Time.time - mapAt, 0.1f, 0.5f);
+                mapAt = Time.time;
+                mapFrom = (target - from).sqrMagnitude > 64f ? target : from;
+                motion.Snap(target.x, target.y); Position = target;
+                return;
+            }
             motion.X = Position.x; motion.Y = Position.y;
             motion.OnTick(target.x, target.y, tickMs, tickId, lastTickId, nowMs);
             Position = new Vector2(motion.X, motion.Y);
         }
 
-        public void Snap(Vector2 p) { Position = p; motion.Snap(p.x, p.y); }
+        private Vector2 mapFrom;
+        private float mapAt = -10f, mapSpan = 0.1f;
+        public Vector2 MapPosition
+        {
+            get
+            {
+                float t = (Time.time - mapAt) / mapSpan;
+                return !Culled || t >= 1f ? Position : Vector2.Lerp(mapFrom, Position, t);
+            }
+        }
+
+        public void Snap(Vector2 p) { Position = p; mapAt = -10f; motion.Snap(p.x, p.y); }
 
         public bool Settle()
         {
@@ -397,6 +416,7 @@ namespace ExaltedSanctum.Game
             miniBlocksX = (width + MiniBlock - 1) / MiniBlock;
             miniBlockDirty = new bool[miniBlocksX * ((height + MiniBlock - 1) / MiniBlock)];
             miniDirtyBlocks.Clear();
+            miniNearStale = true; MiniNearRect = default(Rect);
         }
 
         public void Clear()
@@ -751,6 +771,7 @@ namespace ExaltedSanctum.Game
             }
             PerfMark(2);
             if (player != null) UpdateSight(player.Position);
+            if (player != null) UpdateMiniNear(player.Position);
             UpdateMiniTexture();
             PerfMark(3);
             if (wallsDirty || wallsYaw.CompareTo(Yaw) != 0) RefreshWalls();
@@ -837,4 +858,4 @@ namespace ExaltedSanctum.Game
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

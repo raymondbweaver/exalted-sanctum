@@ -142,6 +142,18 @@ public sealed class AccountSessions(PlatformDatabase database)
 
     private bool Verify(string stored, string username, string password) => Check(stored, username, password) != PasswordVerificationResult.Failed;
 
+    public async Task<bool> PasswordFits(int accountId, string password)
+    {
+        string? username = null, stored = null;
+        await using (var connection = await database.Open())
+        await using (var command = Command(connection, null!, "SELECT uuid,password FROM accounts WHERE id=@id", ("@id", accountId)))
+        await using (var reader = await command.ExecuteReaderAsync())
+            if (await reader.ReadAsync()) (username, stored) = (reader.GetString(0), reader.GetString(1));
+        if (username != null && stored != null && PasswordHash.IsModern(stored)) return Verify(stored, username, password);
+        hasher.VerifyHashedPassword("", dummyHash, password);
+        return false;
+    }
+
     public async Task<bool> ChangePassword(string login, string currentPassword, string newPassword)
     {
         if (!PasswordHash.Acceptable(newPassword)) return false;
@@ -244,7 +256,26 @@ public sealed class AccountSessions(PlatformDatabase database)
         await command.ExecuteNonQueryAsync();
     }
 
-    public async Task<SessionAccount?> Authenticate(string? token, bool logout = false)
+    public async Task<int?> EndByRefresh(string? token)
+    {
+        if (!ValidToken(token)) return null;
+        await using var connection = await database.Open();
+        await using var transaction = await connection.BeginTransactionAsync();
+        string? family = null;
+        int account = 0;
+        await using (var command = Command(connection, transaction,
+            "SELECT f.id,f.account_id FROM platform_sessions s JOIN platform_session_families f ON f.id=s.family_id WHERE s.refresh_hash=@hash", ("@hash", Hash(token!))))
+        await using (var reader = await command.ExecuteReaderAsync())
+            if (await reader.ReadAsync()) (family, account) = (reader.GetString(0), reader.GetInt32(1));
+        if (family == null) return null;
+        await Revoke(connection, transaction, family);
+        await transaction.CommitAsync();
+        return account;
+    }
+
+    public async Task<SessionAccount?> Authenticate(string? token, bool logout = false) => (await Look(token, logout))?.Account;
+
+    internal async Task<(SessionAccount Account, string Family)?> Look(string? token, bool logout = false)
     {
         if (!ValidToken(token)) return null;
         await using var connection = await database.Open();
@@ -264,7 +295,7 @@ public sealed class AccountSessions(PlatformDatabase database)
         }
         if (logout) await Revoke(connection, transaction, family);
         await transaction.CommitAsync();
-        return account;
+        return (account, family);
     }
 }
-// Last modified by raymond at 2:02 AM EST December 21st, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

@@ -16,10 +16,10 @@ namespace wServer.realm.entities
 
         private DustState dust;
         private bool dustReading;
-        private int dustReadAt;
+        private long dustReadAt;
         private int[] dustOwed;
         private const int DustRetryMs = 2000;
-        private int lastEnchant;
+        private long lastEnchant;
         private EnchantTotals enchants = new EnchantTotals();
 
         private EnchantTable Enchanting { get { return Manager.GameData.Enchant; } }
@@ -42,9 +42,9 @@ namespace wServer.realm.entities
 
         private void ReadDustAgain()
         {
-            if (dustReading || (dustReadAt != 0 && unchecked(Environment.TickCount - dustReadAt) < DustRetryMs)) return;
+            if (dustReading || (dustReadAt != 0 && Environment.TickCount64 - dustReadAt < DustRetryMs)) return;
             dustReading = true;
-            dustReadAt = Environment.TickCount;
+            dustReadAt = Environment.TickCount64;
             var storage = Storage;
             DatabaseStep(db => db.ReadDust(storage), (read, error) =>
             {
@@ -128,7 +128,7 @@ namespace wServer.realm.entities
             if (mode == EnchantRules.Tutorial) { EnchantTutorial(); return; }
             if (mode != EnchantRules.Reroll) return;
 
-            int now = Environment.TickCount;
+            long now = Environment.TickCount64;
             if (lastEnchant != 0 && now - lastEnchant < Enchanting.Settings.CooldownMs) { EnchantRefused("Wait a moment before enchanting again.", slot); return; }
             if (tradeTarget != null) { EnchantRefused("You cannot enchant while trading.", slot); return; }
             if (slot < 0 || slot >= Inventory.Length || Inventory[slot] == null || Inventory[slot].ObjectType != objectType)
@@ -418,4 +418,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

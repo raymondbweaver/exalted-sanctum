@@ -28,15 +28,10 @@ namespace wServer.realm.commands
                 player.SendInfo("Battle pass: " + player.Bxp + " BXP.");
                 return true;
             }
-            if (words.Length == 2 && words[0] == "extend" && int.TryParse(words[1], out bxp) && bxp >= 1 && bxp <= 366)
+            if (words.Length == 2 && words[0] == "extend" && int.TryParse(words[1], out bxp) && bxp >= 1 && bxp <= SeasonControl.MostDays)
             {
                 var data = player.Manager.GameData.Seasons;
-                player.DatabaseStep(db =>
-                {
-                    int id = db.ExtendSeason(bxp, DateTime.UtcNow);
-                    SeasonCalendar.Read(db, data);
-                    return id;
-                }, (extended, error) =>
+                player.DatabaseStep(db => SeasonControl.Extend(db, data, bxp), (extended, error) =>
                 {
                     if (error != null) player.SendError("The database failed.");
                     else if (extended == 0) player.SendError("There is no season to extend: /seasonal start <days> [name].");
@@ -45,28 +40,25 @@ namespace wServer.realm.commands
                 return true;
             }
             int days;
-            if (words[0] == "start" && words.Length > 1 && int.TryParse(words[1], out days) && days >= 1 && days <= 366)
+            if (words[0] == "start" && words.Length > 1 && int.TryParse(words[1], out days) && days >= 1 && days <= SeasonControl.MostDays)
             {
                 string season = words.Length > 2 ? string.Join(" ", words, 2, words.Length - 2) : "Season";
-                var listed = player.Manager.GameData.Seasons.ByName(season);
-                if (listed != null) season = listed.Name;
-                if (season.Length > 64) season = season.Substring(0, 64);
-                player.DatabaseStep(db => SeasonClock.Current(db) != null ? 0 : db.StartSeason(season, days, FirstPass(player, season)), (started, error) =>
+                var data = player.Manager.GameData.Seasons;
+                player.DatabaseStep(db => SeasonControl.Start(db, data, days, season), (started, error) =>
                 {
                     if (error != null) player.SendError("The database failed.");
-                    else if (started == 0) player.SendError("A season is running already: /seasonal stop ends it.");
-                    else player.SendInfo("Season " + started + ", " + season + ", runs for " + days + " days from now" + (listed == null ? ", without a battle pass: only a season of exalt_seasons.xml has one." : " with its battle pass."));
-                    if (error == null) Refresh(player);
+                    else if (started.Id == 0) player.SendError("A season is running already: /seasonal stop ends it.");
+                    else player.SendInfo("Season " + started.Id + ", " + started.Name + ", runs for " + days + " days from now" + (started.Pass ? " with its battle pass." : ", without a battle pass: only a season of exalt_seasons.xml has one."));
                 });
                 return true;
             }
             if (words[0] == "stop" && words.Length == 1)
             {
-                player.DatabaseStep(db => db.StopSeason(), (ended, error) =>
+                var data = player.Manager.GameData.Seasons;
+                player.DatabaseStep(db => SeasonControl.Stop(db, data), (ended, error) =>
                 {
                     if (error != null) player.SendError("The database failed.");
                     else player.SendInfo(ended == 0 ? "No season is running." : "The season is over: seasonal characters online become regular within seconds, the others at their next login.");
-                    if (error == null) Refresh(player);
                 });
                 return true;
             }
@@ -83,18 +75,6 @@ namespace wServer.realm.commands
             return true;
         }
 
-        private static string FirstPass(Player player, string season)
-        {
-            var known = player.Manager.GameData.Seasons.ByName(season);
-            return known == null || known.Passes.Count == 0 ? "" : known.Passes[0].Id;
-        }
-
-        private static void Refresh(Player player)
-        {
-            var data = player.Manager.GameData.Seasons;
-            player.DatabaseStep(db => { SeasonClock.Forget(); SeasonCalendar.Read(db, data); return true; }, (read, error) => { });
-        }
-
         private static string SeasonLine(Player player)
         {
             var now = SeasonCalendar.Now;
@@ -105,4 +85,4 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

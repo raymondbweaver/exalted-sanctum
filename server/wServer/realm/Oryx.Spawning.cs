@@ -196,7 +196,7 @@ namespace wServer.realm
                 later.TryGetValue(kv.Key.Item2, out prev);
                 if (owed - kindMade > 0) later[kv.Key.Item2] = prev + owed - kindMade;
             }
-            if (made > 0) Refilled.Add(Tuple.Create(Environment.TickCount, terrain, made));
+            if (made > 0) Refilled.Add(Tuple.Create(Environment.TickCount64, terrain, made));
             if (Refilled.Count > 200) Refilled.RemoveAt(0);
         }
 
@@ -224,7 +224,7 @@ namespace wServer.realm
             return died.TryGetValue(terrain, out dead) ? dead.Values.Sum() : 0;
         }
 
-        public readonly List<Tuple<int, WmapTerrain, int>> Refilled = new List<Tuple<int, WmapTerrain, int>>();
+        public readonly List<Tuple<long, WmapTerrain, int>> Refilled = new List<Tuple<long, WmapTerrain, int>>();
 
         public int RefillPassMs { get { return table.Count == 0 ? RefillMs : RefillMs / table.Count; } }
 
@@ -302,4 +302,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

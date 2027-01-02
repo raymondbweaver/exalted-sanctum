@@ -6,7 +6,7 @@ namespace wServer
     {
         private uint seed;
 
-        public wRandom() : this((uint) Environment.TickCount)
+        public wRandom() : this((uint) Environment.TickCount64)
         {
         }
 
@@ -40,4 +40,4 @@ namespace wServer
         }
     }
 }
-// Last modified by raymond at 12:52 AM EST December 6th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

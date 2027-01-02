@@ -20,7 +20,7 @@ namespace wServer.networking.handlers
 
         protected override void HandlePacket(Client client, PlayerShootPacket packet)
         {
-            int received = Environment.TickCount, arrivedMs = LogicTicker.ServerMs;
+            int received = (int)Environment.TickCount64, arrivedMs = LogicTicker.ServerMs;
             int shot = ++client.ShotsReceived;
             if (!packet.Position.Finite || !Position.Number(packet.Angle))
             {
@@ -108,4 +108,4 @@ namespace wServer.networking.handlers
         }
     }
 }
-// Last modified by raymond at 1:10 AM EST December 14th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

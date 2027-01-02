@@ -42,9 +42,15 @@ namespace wServer.realm
             if (manager.Clients.TryGetValue(accId, out client)) SendOff(client);
         }
 
+        internal static void NothingLeft(int accId) { endedByAdmin.TryRemove(accId, out _); }
+
         internal static void Watch(RealmManager manager)
         {
-            using (var db = new Database(Program.Settings.GetValue<string>("conn"))) SeasonCalendar.Open(db, manager.GameData.Seasons);
+            using (var db = new Database(Program.Settings.GetValue<string>("conn")))
+            {
+                SeasonCalendar.Open(db, manager.GameData.Seasons);
+                MissionSwitches.Read(db, manager.GameData.Missions);
+            }
             watch = new Timer(_ => Look(manager), null, WatchMs, WatchMs);
         }
 
@@ -60,8 +66,9 @@ namespace wServer.realm
                 {
                     SeasonCalendar.Read(db, manager.GameData.Seasons);
                     seasonal.RemoveAll(c => c.Account == null || RunningId(db, c.Account.AccountId) == c.Account.CharacterSeason);
+                    foreach (var client in seasonal) SendOff(client);
+                    MissionSwitches.Read(db, manager.GameData.Missions);
                 }
-                foreach (var client in seasonal) SendOff(client);
             }
             catch (Exception e) { log.WarnFormat("the season could not be read: {0}: {1}", e.GetType().Name, e.Message); }
             finally { Interlocked.Exchange(ref watching, 0); }
@@ -79,4 +86,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

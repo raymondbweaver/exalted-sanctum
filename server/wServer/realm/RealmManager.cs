@@ -97,7 +97,7 @@ namespace wServer.realm
         public CommandManager Commands { get; private set; }
         public bool Terminating { get; private set; }
 
-        public ConcurrentDictionary<int, int> TransferTimes { get; } = new ConcurrentDictionary<int, int>();
+        public ConcurrentDictionary<int, long> TransferTimes { get; } = new ConcurrentDictionary<int, long>();
 
         public ConcurrentDictionary<int, int> Destinations { get; } = new ConcurrentDictionary<int, int>();
 
@@ -171,7 +171,7 @@ namespace wServer.realm
             world.Building = true;
             System.Threading.Tasks.Task.Factory.StartNew(() =>
             {
-                long started = Environment.TickCount;
+                long started = Environment.TickCount64;
                 bool built = false;
                 try
                 {
@@ -179,7 +179,7 @@ namespace wServer.realm
                     built = true;
                 }
                 catch (Exception ex) { log.Error("World " + world.Id + " " + world.GetType().Name + " could not be built", ex); }
-                int took = Environment.TickCount - (int)started;
+                long took = Environment.TickCount64 - started;
                 OnLogicThread(t =>
                 {
                     world.Building = false;
@@ -388,4 +388,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

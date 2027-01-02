@@ -236,7 +236,7 @@ namespace wServer.realm.worlds
             var watch = System.Diagnostics.Stopwatch.StartNew();
             var taken = Footprints(world);
             var laid = LaidFor(world);
-            int seed = Environment.TickCount ^ (world.Id * 7919) ^ Guid.NewGuid().GetHashCode();
+            int seed = (int)Environment.TickCount64 ^ (world.Id * 7919) ^ Guid.NewGuid().GetHashCode();
             var rand = new Random(seed);
             string[] biomeNames = RealmMap.BiomeNames;
             int tiles = 0, props = 0, moved = 0, stayed = 0;
@@ -685,4 +685,4 @@ namespace wServer.realm.commands
         }
     }
 }
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

@@ -12,26 +12,28 @@ using db;
 
 namespace wServer.realm.commands
 {
-    internal class FindCommand : Command
+    internal class FindCommand : ConsoleCommand
     {
         public FindCommand() : base("find", 6) { }
+        public override string Usage { get { return "<player>"; } }
+        public override string About { get { return "The world, level, fame, gold and account number of a player online"; } }
 
-        protected override bool Process(Player player, RealmTime time, string args)
+        protected override bool Run(CommandCaller by, RealmTime time, string args)
         {
-            foreach (Client x in player.Manager.Clients.Values)
+            foreach (Client x in by.Manager.Clients.Values)
             {
                 if (x != null && x.Player != null && x.Player.Owner != null && x.Account.Name == args)
                 {
-                    player.SendInfo("Found player!");
-                    player.SendInfo("World: " + x.Player.Owner.Name);
-                    player.SendInfo("Level: " + x.Player.Level);
-                    player.SendInfo("Fame: " + x.Player.Fame);
-                    player.SendInfo("Gold: " + x.Player.Credits);
-                    player.SendInfo("AccountID: " + x.Player.AccountId);
+                    by.SendInfo("Found player!");
+                    by.SendInfo("World: " + x.Player.Owner.Name);
+                    by.SendInfo("Level: " + x.Player.Level);
+                    by.SendInfo("Fame: " + x.Player.Fame);
+                    by.SendInfo("Gold: " + x.Player.Credits);
+                    by.SendInfo("AccountID: " + x.Player.AccountId);
                     return true;
                 }
             }
-            player.SendInfo("Player not online!");
+            by.SendInfo("Player not online!");
             return false;
         }
     }
@@ -503,4 +505,4 @@ namespace wServer.realm.commands
         public PartyCommand() : base("party") { }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

@@ -14,14 +14,14 @@ namespace wServer.realm.entities
         private const float PurifyRange = 4f;
         private const uint HexColor = 0x651fff;
 
-        internal sealed class HexStacks { public int Count; public int Until; }
+        internal sealed class HexStacks { public int Count; public long Until; }
 
         private int procHex = -1;
 
         private float rangeSpeed = 1f, rangeLife = 1f;
-        private int rangeUntil;
+        private long rangeUntil;
 
-        private bool RangeBoosted { get { return Environment.TickCount - rangeUntil < 0; } }
+        private bool RangeBoosted { get { return Environment.TickCount64 - rangeUntil < 0; } }
         internal override float ShotSpeedMult { get { return (RangeBoosted ? rangeSpeed : 1f) * EnchantShotSpeed; } }
         internal override float ShotLifeMult { get { return (RangeBoosted ? rangeLife : 1f) * EnchantShotLife; } }
 
@@ -105,7 +105,7 @@ namespace wServer.realm.entities
             foreach (var plr in targets)
             {
                 plr.damageTakenMult = mult;
-                plr.damageMultUntil = Environment.TickCount + durationMS;
+                plr.damageMultUntil = Environment.TickCount64 + durationMS;
             }
             Blast(Id, Math.Max(1, range), color ?? DefaultColor);
         }
@@ -120,7 +120,7 @@ namespace wServer.realm.entities
             }
             lock (h)
             {
-                int now = Environment.TickCount;
+                long now = Environment.TickCount64;
                 if (now - h.Until >= 0) h.Count = 0;
                 h.Count = Math.Min(HexCap, h.Count + 1);
                 h.Until = now + durationMS;
@@ -131,7 +131,7 @@ namespace wServer.realm.entities
         {
             var h = enemy.Hex;
             if (h == null) return 0;
-            lock (h) return Environment.TickCount - h.Until < 0 ? h.Count : 0;
+            lock (h) return Environment.TickCount64 - h.Until < 0 ? h.Count : 0;
         }
 
         private static int TakeHex(Enemy enemy)
@@ -140,7 +140,7 @@ namespace wServer.realm.entities
             if (h == null) return 0;
             lock (h)
             {
-                int n = Environment.TickCount - h.Until < 0 ? h.Count : 0;
+                int n = Environment.TickCount64 - h.Until < 0 ? h.Count : 0;
                 h.Count = 0;
                 return n;
             }
@@ -250,7 +250,7 @@ namespace wServer.realm.entities
 
         private void SetRangeBoost(float speed, float life, int durationMS)
         {
-            int until = Environment.TickCount + durationMS;
+            long until = Environment.TickCount64 + durationMS;
             rangeSpeed = speed;
             rangeLife = life;
             rangeUntil = until;
@@ -261,7 +261,7 @@ namespace wServer.realm.entities
             Owner.Timers.Add(new WorldTimer(durationMS, (w, t) =>
             {
                 if (rangeUntil != until) return;
-                rangeUntil = Environment.TickCount;
+                rangeUntil = Environment.TickCount64;
                 UpdateCount++;
             }));
         }
@@ -317,4 +317,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

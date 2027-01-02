@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Season · Exalted Sanctum</title>
+<meta name="description" content="The season running in Exalted Sanctum: how long it lasts, every reward of its pass, and which bosses fill it fastest.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Exalted Sanctum">
+<meta property="og:title" content="The season">
+<meta property="og:description" content="The season running in Exalted Sanctum: how long it lasts, every reward of its pass, and which bosses fill it fastest.">
+<meta property="og:url" content="{site}/season/">
+<meta property="og:image" content="{site}/game/{preview}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Nexus from above with the Exalted Sanctum logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#363638">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preload" href="/fonts/ubuntu-sanctum.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
+<script src="/season/season.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="hud">
+  <div class="top">
+    <a class="mark" href="/"><img src="/crest.webp" alt="" width="36" height="36"><span>Exalted Sanctum</span></a>
+    <span class="brief" data-field="brief"></span>
+    <button class="menu" type="button" data-menu aria-expanded="false" aria-controls="tray">Menu</button>
+  </div>
+  <div class="tray" id="tray">
+    <figure class="minimap" data-minimap>
+      <div class="view"></div>
+      <figcaption><span data-place>The Nexus</span><span><span data-field="players">?</span> <span data-field="players-word">players</span> online</span></figcaption>
+    </figure>
+    <nav aria-label="Pages">
+      <div class="slots-nav">
+        <a href="/"><span class="icon i-nexus"></span><span class="label">Nexus</span></a>
+        <a href="/dungeons/"><span class="icon i-sword"></span><span class="label">Dungeons</span></a>
+        <a href="/season/" aria-current="page"><span class="icon i-clock"></span><span class="label">Season</span></a>
+        <a href="/legends/"><span class="icon i-fame"></span><span class="label">Legends</span></a>
+        <a href="/updates/"><span class="icon i-note"></span><span class="label">News</span></a>
+        <a href="/status/"><span class="icon i-stats"></span><span class="label">Status</span></a>
+        <a href="/account/" data-account-link><span class="icon i-face"></span><span class="label">Sign in</span></a>
+        <a href="/play/" data-play-link hidden><span class="icon i-gem"></span><span class="label">Play here</span></a>
+        <span class="none" data-play-none aria-hidden="true"></span>
+      </div>
+    </nav>
+    <ul class="who" data-who hidden></ul>
+    <div class="bars">
+      <div class="bar season" data-bar="season"><span class="fill"></span><span data-name>Season</span><span data-value></span></div>
+      <div class="bar world" data-bar="world"><span class="fill"></span><span>World server</span><span data-value>?</span></div>
+      <div class="bar account" data-bar="account"><span class="fill"></span><span>Account server</span><span data-value>?</span></div>
+    </div>
+    <div class="get">
+      <a class="button" href="/downloads/ExaltedSanctum-launcher.zip" download>Download for Windows</a>
+      <span class="count">Version <b data-field="version">?</b></span>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <noscript><p class="lead">These pages read the game's data with JavaScript, and it is off in your browser.</p></noscript>
+  <div class="head">
+    <h1 data-season-name>The season</h1>
+    <div class="when" data-season-when><p class="small">Loading the season.</p></div>
+  </div>
+  <div data-season></div>
+</main>
+<footer>
+  <ul>
+    <li><a href="/">Nexus</a></li>
+    <li><a href="/dungeons/">Dungeons</a></li>
+    <li><a href="/season/">Season</a></li>
+    <li><a href="/legends/">Legends</a></li>
+    <li><a href="/updates/">News</a></li>
+    <li><a href="/status/">Status</a></li>
+    <li><a href="/account/">Account</a></li>
+  </ul>
+  <p>Free to play. Gold is not for sale here.</p>
+  <p>A fan project, not affiliated with DECA Games. Realm of the Mad God is their trademark.</p>
+</footer>
+</body>
+</html>
+<!-- Last modified by raymond at 11:20 PM EST January 1st, 2027 -->

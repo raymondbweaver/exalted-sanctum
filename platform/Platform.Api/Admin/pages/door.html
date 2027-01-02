@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Exalted Sanctum</title>
+  <link rel="stylesheet" href="area.css">
+  <script src="door.js" defer></script>
+</head>
+<body class="door">
+  <main>
+    <h1>Admin sign-in</h1>
+    <form id="enter">
+      <label for="password">Your password, again</label>
+      <input id="password" type="password" autocomplete="current-password" maxlength="256" required autofocus>
+      <label for="code">Code from your authenticator app</label>
+      <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required>
+      <button type="submit">Enter</button>
+    </form>
+    <p id="message" role="status"></p>
+    <p class="dim">No authenticator yet? It is set up on the server machine only, with admin-enrol.ps1.</p>
+    <p><a href="/">Back to the site</a></p>
+  </main>
+</body>
+</html>
+<!-- Last modified by raymond at 11:20 PM EST January 1st, 2027 -->

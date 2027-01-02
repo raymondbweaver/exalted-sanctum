@@ -13,21 +13,22 @@ namespace wServer.realm.entities
         private const int DashTimeSlackMS = 250;
 
         private Item dashItem;
-        private int dashCharges, dashFrom, dashUntil, dashNextAt;
+        private int dashCharges;
+        private long dashFrom, dashUntil, dashNextAt;
         private int dashAmount, dashEndIndex;
         private Position? dashEnd;
-        private int dashEndBy, unhittableUntil = Environment.TickCount;
+        private long dashEndBy, unhittableUntil;
         private bool dashEnded;
         private float dashAngle;
-        private readonly List<int> dashStacks = new List<int>();
+        private readonly List<long> dashStacks = new List<long>();
         private ActivateEffect dashStackEff;
         private int dashStackBoost;
 
-        internal bool DashUnhittable { get { return Environment.TickCount - unhittableUntil < 0; } }
+        internal bool DashUnhittable { get { return Environment.TickCount64 - unhittableUntil < 0; } }
 
         private void ActivateChannelDash(Item item, ActivateEffect eff)
         {
-            int now = Environment.TickCount;
+            long now = Environment.TickCount64;
             dashItem = item;
             dashCharges = Math.Max(1, eff.Amount);
             dashAmount = dashCharges;
@@ -45,7 +46,7 @@ namespace wServer.realm.entities
 
         public void DashStart(RealmTime time, Position start, Position end)
         {
-            int now = Environment.TickCount;
+            long now = Environment.TickCount64;
             Item item = Inventory[1];
             ActivateEffect dash = item != null ? item.StartUseEffects.FirstOrDefault(a => a.Effect == ActivateEffects.Dash) : null;
             string why = null;
@@ -102,7 +103,7 @@ namespace wServer.realm.entities
         public void DashEnd(RealmTime time)
         {
             if (dashEnd == null) return;
-            dashEndBy = Math.Min(dashEndBy, Environment.TickCount + 400);
+            dashEndBy = Math.Min(dashEndBy, Environment.TickCount64 + 400);
             dashEnded = true;
         }
 
@@ -131,7 +132,7 @@ namespace wServer.realm.entities
         {
             if (!dash.Multiplied || dash.AmountPerEnemy.Length == 0 || dash.EffectDurationMS <= 0 || BoostIndex(dash.Stats) < 0) return;
             if (dashStacks.Count >= dash.AmountPerEnemy.Length) dashStacks.RemoveAt(0);
-            dashStacks.Add(Environment.TickCount + dash.EffectDurationMS);
+            dashStacks.Add(Environment.TickCount64 + dash.EffectDurationMS);
             dashStackEff = dash;
             ApplyDashStacks(item.ObjectType);
         }
@@ -140,16 +141,17 @@ namespace wServer.realm.entities
         {
             var dash = dashStackEff;
             if (dash == null) return;
-            int idx = BoostIndex(dash.Stats), now = Environment.TickCount, count = dashStacks.Count;
+            int idx = BoostIndex(dash.Stats), count = dashStacks.Count;
+            long now = Environment.TickCount64;
             float pct = count > 0 ? dash.AmountPerEnemy[Math.Min(count, dash.AmountPerEnemy.Length) - 1] : 0;
             int without = Stats[idx] + Boost[idx] - dashStackBoost;
             dashStackBoost = (int)(without * pct / 100f);
-            AddTimedBoost(itemType, "noStackItm", idx, dashStackBoost, count > 0 ? Math.Max(1, dashStacks.Max() - now) : 1);
+            AddTimedBoost(itemType, "noStackItm", idx, dashStackBoost, count > 0 ? (int)Math.Max(1, dashStacks.Max() - now) : 1);
         }
 
         private void DashTick(RealmTime time)
         {
-            int now = Environment.TickCount;
+            long now = Environment.TickCount64;
             if (dashEnd != null)
             {
                 var end = dashEnd.Value;
@@ -165,7 +167,7 @@ namespace wServer.realm.entities
                 ApplyDashStacks(Inventory[1].ObjectType);
         }
 
-        private int DropDashStacks(int now) { return dashStacks.RemoveAll(e => now - e >= 0); }
+        private int DropDashStacks(long now) { return dashStacks.RemoveAll(e => now - e >= 0); }
 
         private void RunEndUse(RealmTime time, Item item, Position end, int index)
         {
@@ -208,4 +210,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

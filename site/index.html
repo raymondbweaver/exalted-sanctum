@@ -4,87 +4,176 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exalted Sanctum</title>
-<meta name="description" content="Exalted Sanctum: a free online bullet-hell RPG. Download the launcher and play.">
-<meta name="theme-color" content="#120b1c">
+<meta name="description" content="Exalted Sanctum is a free online bullet hell RPG for Windows. Shoot, dodge and loot with everyone who is on; when a character dies, it stays dead.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Exalted Sanctum">
+<meta property="og:title" content="Exalted Sanctum">
+<meta property="og:description" content="Exalted Sanctum is a free online bullet hell RPG for Windows. Shoot, dodge and loot with everyone who is on; when a character dies, it stays dead.">
+<meta property="og:url" content="{site}/">
+<meta property="og:image" content="{site}/game/{preview}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Nexus from above with the Exalted Sanctum logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#363638">
 <link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preload" href="/fonts/ubuntu-sanctum.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script src="/site.js" defer></script>
+<script src="/front.js" defer></script>
 </head>
 <body class="front">
-<header class="bar">
-  <div class="inner">
-    <a class="home" href="/"><img src="/crest.png" alt="" width="30" height="30"><span>EXALTED SANCTUM</span></a>
-    <button class="menu" type="button" data-menu aria-expanded="false" aria-label="Menu">☰</button>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/updates/">News</a>
-      <a href="/status/">Status</a>
-      <a href="/account/" data-account-link>Sign in</a>
-      <button class="link" type="button" data-sign-out hidden>Sign out</button>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="hud">
+  <div class="top">
+    <a class="mark" href="/"><img src="/crest.webp" alt="" width="36" height="36"><span>Exalted Sanctum</span></a>
+    <span class="brief" data-field="brief"></span>
+    <button class="menu" type="button" data-menu aria-expanded="false" aria-controls="tray">Menu</button>
+  </div>
+  <div class="tray" id="tray">
+    <figure class="minimap" data-minimap data-own>
+      <div class="view"></div>
+      <figcaption><span data-place>The Nexus</span><span><span data-field="players">?</span> <span data-field="players-word">players</span> online</span></figcaption>
+    </figure>
+    <nav aria-label="Pages">
+      <div class="slots-nav">
+        <a href="/" aria-current="page"><span class="icon i-nexus"></span><span class="label">Nexus</span></a>
+        <a href="/dungeons/"><span class="icon i-sword"></span><span class="label">Dungeons</span></a>
+        <a href="/season/"><span class="icon i-clock"></span><span class="label">Season</span></a>
+        <a href="/legends/"><span class="icon i-fame"></span><span class="label">Legends</span></a>
+        <a href="/updates/"><span class="icon i-note"></span><span class="label">News</span></a>
+        <a href="/status/"><span class="icon i-stats"></span><span class="label">Status</span></a>
+        <a href="/account/" data-account-link><span class="icon i-face"></span><span class="label">Sign in</span></a>
+        <a href="/play/" data-play-link hidden><span class="icon i-gem"></span><span class="label">Play here</span></a>
+        <span class="none" data-play-none aria-hidden="true"></span>
+      </div>
     </nav>
+    <ul class="who" data-who hidden></ul>
+    <div class="bars">
+      <div class="bar season" data-bar="season"><span class="fill"></span><span data-name>Season</span><span data-value></span></div>
+      <div class="bar world" data-bar="world"><span class="fill"></span><span>World server</span><span data-value>?</span></div>
+      <div class="bar account" data-bar="account"><span class="fill"></span><span>Account server</span><span data-value>?</span></div>
+    </div>
+    <div class="get">
+      <a class="button" href="/downloads/ExaltedSanctum-launcher.zip" download>Download for Windows</a>
+      <span class="count">Version <b data-field="version">?</b></span>
+    </div>
   </div>
 </header>
-<section class="hero art">
-  <div class="hero-inner">
-    <img class="logo" src="/logo.png" alt="Exalted Sanctum" width="380" height="342">
-    <h1 class="sr">Exalted Sanctum</h1>
-    <p class="tagline">A free online bullet-hell RPG. Enter the Realm, clear its dungeons, face its gods.</p>
-    <a class="button" href="/downloads/ExaltedSanctum-launcher.zip" download>Download for Windows</a>
-    <a class="button second" href="/play/" data-play-link hidden>Play in browser</a>
-    <p class="small under">Unzip it anywhere and run the launcher: it makes your account, downloads the game and keeps it up to date.</p>
-    <p class="small under touch-only">The game runs on Windows PCs: open this page on your computer to download it. Here you can sign in and look at your account.</p>
-    <p class="status" data-status><span class="dot"></span><span data-status-text>Checking the server…</span></p>
-  </div>
-</section>
-<main class="wide">
-  <section class="gallery-section">
-    <h2>Into the Realm</h2>
-    <p class="small lead">Pictures from our own play. Open one to see it large.</p>
-    <div class="gallery">
-      <button type="button" class="shot big" data-shot="/gallery/forgotten-king.webp" data-caption="The Avatar of the Forgotten King, in the Realm"><img src="/gallery/forgotten-king-thumb.webp" alt="A Realm boss fight: the Avatar of the Forgotten King fills the screen with stars" width="480" height="268" loading="lazy"><span>The Forgotten King</span></button>
-      <button type="button" class="shot" data-shot="/gallery/oryx-sanctuary.webp" data-caption="Archbishop Leucoryx in Oryx's Sanctuary"><img src="/gallery/oryx-sanctuary-thumb.webp" alt="Oryx's Sanctuary: a blue cathedral floor with fires and the Archbishop" width="480" height="292" loading="lazy"><span>Oryx's Sanctuary</span></button>
-      <button type="button" class="shot" data-shot="/gallery/lair-of-draconis.webp" data-caption="The Altar of Draconis in the Lair of Draconis"><img src="/gallery/lair-of-draconis-thumb.webp" alt="The Lair of Draconis: four dragon statues around the altar" width="480" height="293" loading="lazy"><span>Lair of Draconis</span></button>
-      <button type="button" class="shot" data-shot="/gallery/hidden-interregnum.webp" data-caption="The Hidden Interregnum"><img src="/gallery/hidden-interregnum-thumb.webp" alt="The Hidden Interregnum: a ring arena crossed by a line of purple stars" width="480" height="280" loading="lazy"><span>Hidden Interregnum</span></button>
-      <button type="button" class="shot" data-shot="/gallery/the-machine.webp" data-caption="Null, in The Machine"><img src="/gallery/the-machine-thumb.webp" alt="The Machine: a green circuit floor and its boss, Null" width="480" height="270" loading="lazy"><span>The Machine</span></button>
-      <button type="button" class="shot" data-shot="/gallery/mad-lab.webp" data-caption="Dr Terrible in the Mad Lab"><img src="/gallery/mad-lab-thumb.webp" alt="The Mad Lab: pink spores and Dr Terrible" width="480" height="292" loading="lazy"><span>Mad Lab</span></button>
-      <button type="button" class="shot" data-shot="/gallery/puppet-master.webp" data-caption="The Puppet Master's arena"><img src="/gallery/puppet-master-thumb.webp" alt="The Puppet Master's theatre floor with his puppet" width="480" height="294" loading="lazy"><span>The Puppet Master</span></button>
-      <button type="button" class="shot" data-shot="/gallery/cultist-hideout.webp" data-caption="The Cultist Hideout"><img src="/gallery/cultist-hideout-thumb.webp" alt="The Cultist Hideout: a pentagram and the cultists' rings of fire" width="480" height="279" loading="lazy"><span>Cultist Hideout</span></button>
-      <button type="button" class="shot" data-shot="/gallery/nexus.webp" data-caption="The Nexus, in the browser build"><img src="/gallery/nexus-thumb.webp" alt="The Nexus with its shops and portals, played in a browser" width="480" height="276" loading="lazy"><span>The Nexus</span></button>
+<main id="main">
+  <noscript><p class="lead">These pages read the game's data with JavaScript, and it is off in your browser.</p></noscript>
+  <section class="world">
+    <div class="ground" data-ground tabindex="0" role="group" aria-label="The Nexus from above. Drag it or use the arrow keys to look around."></div>
+    <div class="sign">
+      <h1><img src="/logo.webp" alt="Exalted Sanctum" width="260" height="236" fetchpriority="high"></h1>
+      <p>A free online bullet hell RPG. You shoot, dodge and loot in one world with everyone who is on. When a character dies, it stays dead.</p>
+      <div class="buttons">
+        <a class="button" href="/downloads/ExaltedSanctum-launcher.zip" download>Download for Windows</a>
+        <a class="or" href="/play/" data-play-link hidden>or play in the browser</a>
+      </div>
+      <p class="small">A <span data-field="size"></span>zip. Unzip it anywhere and run the launcher: it makes your account, downloads the game and keeps it up to date.</p>
+      <p class="small touch-only">The game runs on Windows PCs. On this device you can sign in and look at your account.</p>
     </div>
   </section>
 
-  <div class="columns">
-    <section class="panel">
-      <h2>Latest news</h2>
-      <div class="news-cards" data-latest-news><p class="small">Loading the news…</p></div>
-      <p class="small"><a href="/updates/">All the news</a></p>
-    </section>
-    <section class="panel">
-      <h2>Server</h2>
-      <dl class="facts">
-        <div><dt>Players online</dt><dd data-field="players">–</dd></div>
-        <div><dt>Game version</dt><dd data-field="version">–</dd></div>
-        <div><dt>World server</dt><dd data-field="world">–</dd></div>
-        <div><dt>Account server</dt><dd data-field="account">–</dd></div>
-      </dl>
-      <p class="small">Checked <span data-field="checked">–</span>. <a href="/status/">Full status</a>.</p>
-      <h2 class="second-title">Your account</h2>
-      <p class="small">Sign in with your game account to see every character, your vault, gifts and potions, with every item's picture. <a href="/account/">Open your account</a>.</p>
-    </section>
-  </div>
+  <section class="start">
+    <h2>Your first evening</h2>
+    <ol class="steps">
+      <li><h3>Play the Tutorial</h3><p>A new account starts there, once. It ends in the Nexus, the hall on the map above.</p></li>
+      <li><h3>Go to the Realm</h3><p>Walk north from where you arrive and step into a portal. Whoever is on can be in there with you. Kill things, take their loot, reach level 20.</p></li>
+      <li><h3>Leave before you die</h3><p>R takes you back to the Nexus from anywhere, at once. A character that dies is gone.</p></li>
+      <li><h3>Put what you want to keep in the Vault</h3><p>A dead character's gear is gone. Its fame goes to your account, and the Vault is there for the next one.</p></li>
+      <li><h3>Follow a portal down</h3><p>Some of the dead leave a portal to one of the <a href="/dungeons/">dungeons</a>, from a pirate cave to the Shatters. The better gear is in there.</p></li>
+    </ol>
+    <dl class="keys">
+      <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>walk</dd></div>
+      <div><dt><kbd>Left click</kbd></dt><dd>shoot at the cursor</dd></div>
+      <div><dt><kbd>Right click</kbd></dt><dd>your class's ability</dd></div>
+      <div><dt><kbd>Space</kbd></dt><dd>enter a portal, buy, open</dd></div>
+      <div><dt><kbd>R</kbd></dt><dd>back to the Nexus, at once</dd></div>
+      <div><dt><kbd>F</kbd><kbd>V</kbd><kbd>C</kbd></dt><dd>drink from a quick slot</dd></div>
+      <div><dt><kbd>Q</kbd><kbd>E</kbd></dt><dd>turn the camera</dd></div>
+    </dl>
+  </section>
 
-  <footer>
-    <p class="small">Free to play. Gold is not for sale here.</p>
-    <p class="small">A fan project, not affiliated with DECA Games. Realm of the Mad God is their trademark.</p>
-  </footer>
+  <section>
+    <div class="head">
+      <h2><span data-class-count>19</span> classes</h2>
+      <p class="lead">Each has a weapon and an ability of its own.</p>
+    </div>
+    <ul class="classes" data-classes></ul>
+  </section>
+
+  <section class="realm">
+    <div class="head">
+      <h2>The Realm</h2>
+      <p class="lead">One map, <span data-realm-size>2,048</span> tiles on a side, with <span data-biome-count>21</span> biomes. Pick one to see what lives there.</p>
+    </div>
+    <div class="atlas" data-atlas><img src="/game/realm.webp" alt="The whole Realm from above: snow in the north, forests and deserts below it, beaches along the south and east" width="1024" height="1024" loading="lazy"></div>
+    <div class="lives" data-lives>
+      <label class="sr" for="biome-pick">Biome</label>
+      <select class="pick" id="biome-pick" data-biome-pick></select>
+      <h3></h3>
+      <p class="small">The commonest first.</p>
+      <ul></ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="head">
+      <h2>What is shooting at you</h2>
+      <p class="lead">Taken while playing. Open one to see it whole.</p>
+    </div>
+    <div class="shots">
+      <button type="button" class="shot" data-shot="/gallery/forgotten-king.webp" data-caption="The Avatar of the Forgotten King, in the Realm"><img src="/gallery/forgotten-king-thumb.webp" alt="A Realm boss fight: the Avatar of the Forgotten King throws arms of orange stars across the screen" width="900" height="675" loading="lazy"><span>Avatar of the Forgotten King<small>The Realm</small></span></button>
+      <button type="button" class="shot" data-shot="/gallery/oryx-sanctuary.webp" data-caption="Archbishop Leucoryx in Oryx's Sanctuary"><img src="/gallery/oryx-sanctuary-thumb.webp" alt="A blue cathedral floor covered in fires, the Archbishop at its head" width="720" height="405" loading="lazy"><span>Archbishop Leucoryx<small>Oryx's Sanctuary</small></span></button>
+      <button type="button" class="shot" data-shot="/gallery/hidden-interregnum.webp" data-caption="The Wanderer in the Hidden Interregnum"><img src="/gallery/hidden-interregnum-thumb.webp" alt="A round arena crossed by a line of purple stars, blue and red crosses circling in it" width="720" height="405" loading="lazy"><span>The Wanderer<small>Hidden Interregnum</small></span></button>
+      <button type="button" class="shot" data-shot="/gallery/lair-of-draconis.webp" data-caption="The Altar of Draconis in the Lair of Draconis"><img src="/gallery/lair-of-draconis-thumb.webp" alt="Four stone dragons around an altar on a floor of four colours" width="480" height="360" loading="lazy"><span>Altar of Draconis<small>Lair of Draconis</small></span></button>
+      <button type="button" class="shot" data-shot="/gallery/the-machine.webp" data-caption="Null, in The Machine"><img src="/gallery/the-machine-thumb.webp" alt="A green circuit floor and its boss, Null" width="480" height="360" loading="lazy"><span>Null<small>The Machine</small></span></button>
+      <button type="button" class="shot" data-shot="/gallery/mad-lab.webp" data-caption="Dr Terrible in the Mad Lab"><img src="/gallery/mad-lab-thumb.webp" alt="Rings of pink spores around three pots in a stone laboratory" width="480" height="360" loading="lazy"><span>Dr Terrible<small>Mad Lab</small></span></button>
+      <button type="button" class="shot" data-shot="/gallery/puppet-master.webp" data-caption="The Puppet Master in his theatre's arena"><img src="/gallery/puppet-master-thumb.webp" alt="The Puppet Master and his puppet on a checkered floor, green stars around them" width="480" height="360" loading="lazy"><span>The Puppet Master<small>Puppet Master's Theatre</small></span></button>
+      <button type="button" class="shot" data-shot="/gallery/cultist-hideout.webp" data-caption="The cultists of the Cultist Hideout"><img src="/gallery/cultist-hideout-thumb.webp" alt="Four cultists around a blood pentagram, each with its own ring of shots" width="480" height="360" loading="lazy"><span>The cultists<small>Cultist Hideout</small></span></button>
+      <button type="button" class="shot" data-shot="/gallery/nexus.webp" data-caption="The Nexus outside winter, played in a browser"><img src="/gallery/nexus-thumb.webp" alt="White marble and gold around purple carpets, shops on every side" width="480" height="360" loading="lazy"><span>The shops<small>The Nexus outside winter</small></span></button>
+    </div>
+  </section>
+
+  <section class="now">
+    <section>
+      <h2>News</h2>
+      <ul class="lines" data-latest-news><li class="small">Loading the news.</li></ul>
+      <p class="more"><a href="/updates/">All the news</a></p>
+    </section>
+    <section data-season-box>
+      <h2>The season</h2>
+      <p data-season-end></p>
+      <p class="small">The first rewards of its pass:</p>
+      <div class="slots" data-season-prizes></div>
+      <p class="more"><a href="/season/">The whole pass and what fills it</a></p>
+    </section>
+  </section>
 </main>
 <dialog class="lightbox" data-lightbox aria-label="Picture">
   <img src="/gallery/forgotten-king-thumb.webp" alt="">
-  <p data-lightbox-caption></p>
-  <button type="button" class="nav prev" data-lightbox-prev aria-label="Previous picture">‹</button>
-  <button type="button" class="nav next" data-lightbox-next aria-label="Next picture">›</button>
-  <button type="button" class="close" data-lightbox-close aria-label="Close">✕</button>
+  <div class="strip">
+    <p data-lightbox-caption></p>
+    <button type="button" data-lightbox-prev>Previous</button>
+    <button type="button" data-lightbox-next>Next</button>
+    <button type="button" data-lightbox-close>Close</button>
+  </div>
 </dialog>
+<footer>
+  <ul>
+    <li><a href="/">Nexus</a></li>
+    <li><a href="/dungeons/">Dungeons</a></li>
+    <li><a href="/season/">Season</a></li>
+    <li><a href="/legends/">Legends</a></li>
+    <li><a href="/updates/">News</a></li>
+    <li><a href="/status/">Status</a></li>
+    <li><a href="/account/">Account</a></li>
+  </ul>
+  <p>Free to play. Gold is not for sale here.</p>
+  <p>A fan project, not affiliated with DECA Games. Realm of the Mad God is their trademark.</p>
+</footer>
 </body>
 </html>
-<!-- Last modified by raymond at 6:35 PM EST December 17th, 2026 -->
+<!-- Last modified by raymond at 11:20 PM EST January 1st, 2027 -->

@@ -34,3 +34,5 @@ registerPerAddressDay:10
 registerAllHour:100
 httpConnectionsPerAddress:100
 schemaAhead:false
+adminSite:false
+adminSiteAddresses:

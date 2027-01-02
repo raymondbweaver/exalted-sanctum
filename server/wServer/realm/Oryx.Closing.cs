@@ -13,7 +13,7 @@ namespace wServer.realm
         private const string FailedLine = "MY MINIONS HAVE FAILED ME!";
         private const string WrathLine = "BUT NOW YOU SHALL FEEL MY WRATH";
         private const string CastleLine = "COME MEET YOUR DOOM AT THE WALLS OF MY CASTLE";
-        private int castleAt = -1;
+        private long castleAt = -1;
 
         public bool Close(int countdownMs)
         {
@@ -24,12 +24,12 @@ namespace wServer.realm
             BroadcastMsg(ImpudenceLine);
             BroadcastMsg(ClosedLine);
             world.Manager.Monitor.WorldClosed(world);
-            castleAt = Environment.TickCount + countdownMs;
+            castleAt = Environment.TickCount64 + countdownMs;
             world.Timers.Add(new WorldTimer(countdownMs, (w, t) => Shake()));
             return true;
         }
 
-        public int SecondsToCastle { get { return ClosingStarted && !RealmClosed ? Math.Max(0, (castleAt - Environment.TickCount + 999) / 1000) : -1; } }
+        public int SecondsToCastle { get { return ClosingStarted && !RealmClosed ? (int)Math.Max(0, (castleAt - Environment.TickCount64 + 999) / 1000) : -1; } }
 
         private void Shake()
         {
@@ -68,4 +68,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

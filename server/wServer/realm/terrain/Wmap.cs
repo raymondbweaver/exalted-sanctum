@@ -234,13 +234,13 @@ namespace wServer.realm.terrain
             return false;
         }
 
-        private readonly Dictionary<long, KeyValuePair<ushort, int>> changed = new Dictionary<long, KeyValuePair<ushort, int>>();
+        private readonly Dictionary<long, KeyValuePair<ushort, long>> changed = new Dictionary<long, KeyValuePair<ushort, long>>();
         public const int GroundChangeGraceMs = 1000;
-        private int prunedAt = Environment.TickCount;
+        private long prunedAt = Environment.TickCount64;
 
         private void Changed(int x, int y, ushort was)
         {
-            int now = Environment.TickCount;
+            long now = Environment.TickCount64;
             lock (changed)
             {
                 if (changed.Count > 4096 && now - prunedAt >= GroundChangeGraceMs)
@@ -251,8 +251,8 @@ namespace wServer.realm.terrain
                     foreach (var k in old) changed.Remove(k);
                 }
                 long key = ((long)x << 32) | (uint)y;
-                KeyValuePair<ushort, int> c0;
-                if (!changed.TryGetValue(key, out c0) || now - c0.Value >= GroundChangeGraceMs) changed[key] = new KeyValuePair<ushort, int>(was, now);
+                KeyValuePair<ushort, long> c0;
+                if (!changed.TryGetValue(key, out c0) || now - c0.Value >= GroundChangeGraceMs) changed[key] = new KeyValuePair<ushort, long>(was, now);
             }
         }
 
@@ -263,9 +263,9 @@ namespace wServer.realm.terrain
             {
                 if (changed.Count == 0) return false;
                 long key = ((long)x << 32) | (uint)y;
-                KeyValuePair<ushort, int> c;
+                KeyValuePair<ushort, long> c;
                 if (!changed.TryGetValue(key, out c)) return false;
-                if (Environment.TickCount - c.Value >= GroundChangeGraceMs) { changed.Remove(key); return false; }
+                if (Environment.TickCount64 - c.Value >= GroundChangeGraceMs) { changed.Remove(key); return false; }
                 tileId = c.Key;
                 return true;
             }
@@ -440,4 +440,4 @@ namespace wServer.realm.terrain
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

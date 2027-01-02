@@ -8,7 +8,7 @@ namespace wServer.realm.entities
     public partial class Player
     {
         public const float FarPlayerTiles = 30f;
-        public const int FarPlayerStatusMs = 400;
+        public const int FarPlayerStatusMs = 200;
 
         internal int SightRadiusNow { get { return Radius; } }
 
@@ -81,4 +81,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

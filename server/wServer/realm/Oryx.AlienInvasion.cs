@@ -74,7 +74,8 @@ namespace wServer.realm
         private int wave;
         private Enemy invasionController;
         private readonly HashSet<int> waveUnits = new HashSet<int>();
-        private int wavePlaced, waveKilled, bossAt = -1;
+        private int wavePlaced, waveKilled;
+        private long bossAt = -1;
         private readonly Dictionary<int, Tuple<WmapTerrain, ushort>> standIns = new Dictionary<int, Tuple<WmapTerrain, ushort>>();
         private readonly List<Enemy> siteMarks = new List<Enemy>();
         private readonly List<Tuple<Portal, Enemy>> wormholeMarks = new List<Tuple<Portal, Enemy>>();
@@ -176,7 +177,7 @@ namespace wServer.realm
                     break;
                 case Invasion.Waves:
                     if (wave < 4 && wavePlaced > 0 && waveKilled >= WaveDone * wavePlaced) NextWave();
-                    else if (wave == 4 && bossAt >= 0 && Environment.TickCount - bossAt >= 0) BringBoss();
+                    else if (wave == 4 && bossAt >= 0 && Environment.TickCount64 - bossAt >= 0) BringBoss();
                     break;
             }
         }
@@ -414,7 +415,7 @@ namespace wServer.realm
             CalbrikSays(lines[wave - 1]);
             if (wave == 4)
             {
-                bossAt = Environment.TickCount + BossWaitMs;
+                bossAt = Environment.TickCount64 + BossWaitMs;
                 return;
             }
             string tag = "AIInvasion" + (veteranStage ? "Veteran" : "Adept") + "Wave" + wave;
@@ -540,4 +541,4 @@ namespace wServer.realm
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

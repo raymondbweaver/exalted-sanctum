@@ -33,6 +33,17 @@ namespace wServer.realm.commands
                 player.SendInfo("Mission season " + a + ": " + w[2]);
                 return true;
             }
+            if (w.Length == 2 && w[0] == "table" && System.Text.RegularExpressions.Regex.IsMatch(w[1], "^mission_switches(_[a-z0-9_]+)?$", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromSeconds(1)))
+            {
+                var data = player.Manager.GameData.Missions;
+                db.Database.MissionSwitchesTable = w[1];
+                player.DatabaseStep(db => { MissionSwitches.Read(db, data); return true; }, (read, error) =>
+                {
+                    player.RefreshMissions();
+                    player.SendInfo(error != null ? "The database failed: " + error.Message : "Mission switches: " + w[1]);
+                });
+                return true;
+            }
             WmapTerrain biome;
             if (w.Length >= 3 && w[0] == "kill" && Enum.TryParse(w[1], out biome))
             {
@@ -45,10 +56,10 @@ namespace wServer.realm.commands
                 player.SendInfo("Mission kill: " + e.ObjectDesc.ObjectId + " in " + biome + (e.HP <= 0 ? ", dead" : ", still at " + e.HP + " HP"));
                 return true;
             }
-            player.SendError("Usage: /mission add season id cond n | clock hours | season id on|off | kill <WmapTerrain> <enemy>");
+            player.SendError("Usage: /mission add season id cond n | clock hours | season id on|off | table name | kill <WmapTerrain> <enemy>");
             return false;
         }
     }
 }
 #endif
-// Last modified by raymond at 3:30 PM EST December 21st, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

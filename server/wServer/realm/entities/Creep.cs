@@ -26,7 +26,7 @@ namespace wServer.realm.entities
         private RealmTime lastTime;
         private readonly float followSpeed;
         private Position? steerTo;
-        private int steerHeldUntil;
+        private long steerHeldUntil;
 
         private const float SteerReach = 8;
         private const float SteerArrive = 0.3f;
@@ -119,14 +119,14 @@ namespace wServer.realm.entities
             float dx = to.X - master.X, dy = to.Y - master.Y, d = (float)Math.Sqrt(dx * dx + dy * dy);
             if (d > SteerReach) to = new Position { X = master.X + dx / d * SteerReach, Y = master.Y + dy / d * SteerReach };
             steerTo = to;
-            steerHeldUntil = Environment.TickCount + SteerHoldMS;
+            steerHeldUntil = Environment.TickCount64 + SteerHoldMS;
         }
 
         private void SteerTick(RealmTime time)
         {
             var to = steerTo.Value;
             float dx = to.X - X, dy = to.Y - Y, dist = (float)Math.Sqrt(dx * dx + dy * dy);
-            bool held = Environment.TickCount - steerHeldUntil < 0;
+            bool held = Environment.TickCount64 - steerHeldUntil < 0;
             if (held ? dist < SteerHeldStop : dist < SteerArrive)
             {
                 if (!held) steerTo = null;
@@ -503,4 +503,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:45 AM EST December 27th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

@@ -13,11 +13,11 @@ namespace wServer.realm.entities
         private const float DecoyTilesPerSecond = 5, DecoyTiles = 8;
 
         private Vector2 decoyWay;
-        private int decoyWayAt = Environment.TickCount - 1000;
+        private long decoyWayAt = Environment.TickCount64 - 1000;
 
         internal Vector2 DecoyWay()
         {
-            if (unchecked(Environment.TickCount - decoyWayAt) < 50) return decoyWay;
+            if (Environment.TickCount64 - decoyWayAt < 50) return decoyWay;
             Position? history = TryGetHistory(100);
             var way = history == null ? new Vector2() : new Vector2(X - history.Value.X, Y - history.Value.Y);
             if (way.LengthSquared() > 0) way.Normalize();
@@ -27,7 +27,7 @@ namespace wServer.realm.entities
                 way = new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle));
             }
             decoyWay = way;
-            decoyWayAt = Environment.TickCount;
+            decoyWayAt = Environment.TickCount64;
             return way;
         }
 
@@ -74,4 +74,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

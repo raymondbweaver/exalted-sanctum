@@ -18,7 +18,7 @@ function Copy-Build([string]$source) {
     if (-not (Test-Path -LiteralPath (Join-Path $source 'wServer.exe'))) { throw "No wServer.exe in $source" }
     Get-ChildItem -LiteralPath $here -Recurse -File -Filter '*.roll-old' -ErrorAction SilentlyContinue | ForEach-Object { Remove-Item -LiteralPath $_.FullName -ErrorAction SilentlyContinue }
     $skipDirs = 'logs', 'outbox', 'cert', 'news', 'win-acme', 'maps\editor'
-    $skipFiles = 'server.cfg', 'wServer.cfg', '.set-ports', 'dev-cert.pem', 'dev-cert.key'
+    $skipFiles = 'server.cfg', 'wServer.cfg', '.set-ports', 'dev-cert.pem', 'dev-cert.key', 'channel.key', 'channel-a.key', 'channel-b.key'
     $copied = 0; $renamed = 0
     foreach ($f in Get-ChildItem -LiteralPath $source -Recurse -File) {
         $rel = $f.FullName.Substring($source.Length + 1)
@@ -91,4 +91,4 @@ Write-Host "Slot $new admits on port $($state.port) (v$($state.version)). Draini
 $until = (Get-Date).AddSeconds(10)
 do { Start-Sleep -Milliseconds 250; $state = Read-State $new } while ((Get-Date) -lt $until -and $state.front -ne '1')
 Write-Host $(if ($state.front -eq '1') { "Rolled: slot $new holds the front and admits; slot $old is gone." } else { "Slot $old is gone, but slot $new does not hold the front yet; see wserver-$new.log." })
-# Last modified by raymond at 11:41 AM EST December 8th, 2026
+# Last modified by raymond at 11:20 PM EST January 1st, 2027

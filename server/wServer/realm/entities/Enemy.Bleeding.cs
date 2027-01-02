@@ -10,7 +10,7 @@ namespace wServer.realm.entities
     {
         private const float DefaultBleed = 20f;
 
-        private sealed class BleedStack { public Player By; public float PerSecond; public int End; }
+        private sealed class BleedStack { public Player By; public float PerSecond; public long End; }
 
         private readonly List<BleedStack> bleeds = new List<BleedStack>();
         private readonly Dictionary<Player, float> bled = new Dictionary<Player, float>();
@@ -22,11 +22,12 @@ namespace wServer.realm.entities
             foreach (var eff in effs)
             {
                 if (eff.Effect != ConditionEffectIndex.Bleeding || eff.DurationMS <= 0) continue;
-                int now = Environment.TickCount, last = eff.DurationMS;
+                long now = Environment.TickCount64;
+                int last = eff.DurationMS;
                 lock (bleeds)
                 {
                     bleeds.Add(new BleedStack { By = from, PerSecond = eff.Amount > 0 ? eff.Amount : DefaultBleed, End = now + eff.DurationMS });
-                    foreach (var b in bleeds) last = Math.Max(last, unchecked(b.End - now));
+                    foreach (var b in bleeds) last = Math.Max(last, (int)(b.End - now));
                 }
                 if (last > eff.DurationMS) ApplyConditionEffect(new ConditionEffect { Effect = ConditionEffectIndex.Bleeding, DurationMS = last });
             }
@@ -47,8 +48,8 @@ namespace wServer.realm.entities
             {
                 if (bleeds.Count > 0)
                 {
-                    int now = Environment.TickCount;
-                    bleeds.RemoveAll(b => unchecked(now - b.End) >= 0);
+                    long now = Environment.TickCount64;
+                    bleeds.RemoveAll(b => now - b.End >= 0);
                 }
                 if (safe || (bleeds.Count == 0 && !HasConditionEffect(ConditionEffects.Bleeding))) return;
                 float sum = bleeds.Count > 0 ? bleeds.Sum(b => b.PerSecond) : DefaultBleed;
@@ -71,7 +72,7 @@ namespace wServer.realm.entities
                 bled[by] -= whole;
                 lost += whole;
                 if (by.IsValid()) counter.BledBy(by, whole);
-                if (dpsBy == by && Environment.TickCount - dpsEnds < 0) dpsTaken += whole;
+                if (dpsBy == by && Environment.TickCount64 - dpsEnds < 0) dpsTaken += whole;
             }
             if (lost == 0) return;
             if (!dummy) HP -= KeepPositive(lost);
@@ -80,4 +81,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 7:52 PM EST December 23rd, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

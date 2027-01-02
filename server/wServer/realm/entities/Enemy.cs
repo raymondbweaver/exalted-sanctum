@@ -24,7 +24,8 @@ namespace wServer.realm.entities
         private const int DummyHP = 1000000, DpsWindowMS = 5000;
         private const float DpsReach = 2f;
         private Player dpsBy;
-        private int dpsEnds, dpsTaken;
+        private long dpsEnds;
+        private int dpsTaken;
         private Position? pos;
 
         public Enemy(RealmManager manager, ushort objType)
@@ -202,7 +203,7 @@ namespace wServer.realm.entities
         }
 
         private float vulnerableMult = 1f;
-        private int vulnerableUntil;
+        private long vulnerableUntil;
 
         public double ShotDamageMult = 1;
 
@@ -216,13 +217,13 @@ namespace wServer.realm.entities
 
         internal float VulnerableMult
         {
-            get { return Environment.TickCount - vulnerableUntil < 0 ? vulnerableMult : 1f; }
+            get { return Environment.TickCount64 - vulnerableUntil < 0 ? vulnerableMult : 1f; }
         }
 
         private void MakeVulnerable(ProjectileDesc shot)
         {
             if (shot == null || Math.Abs(shot.VulnerableMult - 1f) < 1e-6f || shot.VulnerableMS <= 0) return;
-            int until = Environment.TickCount + shot.VulnerableMS;
+            long until = Environment.TickCount64 + shot.VulnerableMS;
             if (Math.Abs(VulnerableMult - 1f) < 1e-6f || shot.VulnerableMult > vulnerableMult) vulnerableMult = shot.VulnerableMult;
             if (until - vulnerableUntil > 0) vulnerableUntil = until;
         }
@@ -230,7 +231,7 @@ namespace wServer.realm.entities
         internal void Expose(float mult, int ms)
         {
             if (mult <= 1f || ms <= 0) return;
-            int until = Environment.TickCount + ms;
+            long until = Environment.TickCount64 + ms;
             if (Math.Abs(VulnerableMult - 1f) < 1e-6f || mult > vulnerableMult) vulnerableMult = mult;
             if (until - vulnerableUntil > 0) vulnerableUntil = until;
         }
@@ -255,7 +256,7 @@ namespace wServer.realm.entities
                 effDmg = KeepPositive(effDmg);
 
                 if (!dummy) HP -= effDmg;
-                if (dpsBy != null && from == dpsBy && Environment.TickCount - dpsEnds < 0) dpsTaken += effDmg;
+                if (dpsBy != null && from == dpsBy && Environment.TickCount64 - dpsEnds < 0) dpsTaken += effDmg;
                 if (shot != null && shot.LeechLife > 0 && from != null) from.Leech(ShotRoll.Leech(effDmg, shot.LeechLife));
                 Land(effs, from);
                 Owner.BroadcastPacket(new DamagePacket
@@ -298,7 +299,7 @@ namespace wServer.realm.entities
             if (player.Owner != Owner || player.Dist(this) > DpsReach) return false;
             dpsBy = player;
             dpsTaken = 0;
-            dpsEnds = Environment.TickCount + DpsWindowMS;
+            dpsEnds = Environment.TickCount64 + DpsWindowMS;
             HP = MaxHP;
             UpdateCount++;
             return true;
@@ -392,7 +393,7 @@ namespace wServer.realm.entities
         {
             if (pos == null)
                 pos = new Position {X = X, Y = Y};
-            if (dpsBy != null && Environment.TickCount - dpsEnds >= 0) EndDps();
+            if (dpsBy != null && Environment.TickCount64 - dpsEnds >= 0) EndDps();
             if (isDead)
             {
                 if (Owner != null) Owner.LeaveWorld(this);
@@ -451,4 +452,4 @@ namespace wServer.realm.entities
         private bool hexSent;
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027

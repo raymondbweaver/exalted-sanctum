@@ -78,7 +78,7 @@ namespace wServer.realm.entities
                 Missing("SelfTransform skin", "0x" + skin.ToString("x4"));
                 return false;
             }
-            int until = Environment.TickCount + durationMs;
+            long until = Environment.TickCount64 + durationMs;
             transformSkin = skin;
             transformUntil = until;
             UpdateCount++;
@@ -107,24 +107,24 @@ namespace wServer.realm.entities
         {
             lethalFlat = eff.IgnoreFlat;
             lethalPerc = eff.IgnorePerc;
-            lethalUntil = Environment.TickCount + eff.DurationMS;
+            lethalUntil = Environment.TickCount64 + eff.DurationMS;
             ApplyConditionEffect(new ConditionEffect { Effect = ConditionEffectIndex.LethalStrike, DurationMS = eff.DurationMS });
         }
 
         private World markWorld;
         private Position markPos;
-        private int markUntil = Environment.TickCount;
+        private long markUntil = Environment.TickCount64;
         private const float MarkAuraRadius = 3, MarkBlastRadius = 5;
         private const int MarkBlastDamage = 1000, MarkArmoredMs = 5000;
 
         private bool UseMarkAndTeleport(RealmTime time, ActivateEffect eff)
         {
-            bool marked = markWorld == Owner && Environment.TickCount - markUntil < 0;
+            bool marked = markWorld == Owner && Environment.TickCount64 - markUntil < 0;
             if (!marked)
             {
                 markWorld = Owner;
                 markPos = new Position { X = X, Y = Y };
-                int until = markUntil = Environment.TickCount + Math.Max(1000, eff.MaxWaitMS);
+                long until = markUntil = Environment.TickCount64 + Math.Max(1000, eff.MaxWaitMS);
                 BroadcastSync(new ShowEffectPacket
                 {
                     EffectType = EffectType.AreaBlast,
@@ -143,7 +143,7 @@ namespace wServer.realm.entities
             }
             string closed = Owner.ArrivalRefusal(this, markPos.X, markPos.Y);
             if (closed != null) { SendError(closed); return false; }
-            markUntil = Environment.TickCount;
+            markUntil = Environment.TickCount64;
             ServerTeleport(markPos.X, markPos.Y);
             this.AOE(MarkBlastRadius, false, e =>
             {
@@ -166,7 +166,7 @@ namespace wServer.realm.entities
                     plr.ApplyConditionEffect(new ConditionEffect { Effect = ConditionEffectIndex.Armored, DurationMS = MarkArmoredMs });
         }
 
-        private void MarkAura(int until)
+        private void MarkAura(long until)
         {
             var world = Owner;
             var pos = markPos;
@@ -174,7 +174,7 @@ namespace wServer.realm.entities
             pulse = w =>
             {
                 if (Owner != world) return;
-                if (Environment.TickCount - until >= 0)
+                if (Environment.TickCount64 - until >= 0)
                 {
                     ArmorAround(w, pos);
                     return;
@@ -190,4 +190,4 @@ namespace wServer.realm.entities
         }
     }
 }
-// Last modified by raymond at 3:22 AM EST December 30th, 2026
+// Last modified by raymond at 11:20 PM EST January 1st, 2027
